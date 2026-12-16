@@ -1,0 +1,275 @@
+[
+  {
+    "file": "labor",
+    "title": "8時間ちょうども60分にする",
+    "before": "work > 480 ? 60",
+    "after": "work >= 480 ? 60",
+    "caught": [
+      "break-eight"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "6時間ちょうども45分にする",
+    "before": "work > 360 ? 45",
+    "after": "work >= 360 ? 45",
+    "caught": [
+      "break-six"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "出勤率80%を除外",
+    "before": "attended * 5 >= total * 4",
+    "after": "attended * 5 > total * 4",
+    "caught": [
+      "leave-four",
+      "leave-full",
+      "leave-irregular",
+      "leave-217"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "10日の付与を年5日の対象外にする",
+    "before": "grant < 10 ? 0",
+    "after": "grant <= 10 ? 0",
+    "caught": [
+      "designation-three",
+      "designation-two"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "予告日数を1日減らす",
+    "before": "30 - notice",
+    "after": "29 - notice",
+    "caught": [
+      "notice-twenty",
+      "notice-now"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "通算5年ちょうども対象にする",
+    "before": "contracts >= 2 && months > 60",
+    "after": "contracts >= 2 && months >= 60",
+    "caught": [
+      "conversion-five"
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "産後の例外を1日早く認める",
+    "before": "if (day > 42)",
+    "after": "if (day >= 42)",
+    "caught": [
+      "postpartum-week6"
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "成年を20歳に戻す",
+    "before": "lastDay(born, 18 * 12)",
+    "after": "lastDay(born, 20 * 12)",
+    "caught": [
+      "adult-reform",
+      "adult-eve",
+      "adult-leap"
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "選挙の年齢到達日を除外",
+    "before": "on >= reached",
+    "after": "on > reached",
+    "caught": [
+      "election-eve"
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "日中も初日算入する",
+    "before": "start === 'midnight' ? event : dayAfter(event)",
+    "after": "start === 'midnight' ? event : event",
+    "caught": [
+      "period-leap",
+      "period-week",
+      "period-golden"
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "出生届の期間を1日長くする",
+    "before": "birth ? 14 : 7",
+    "after": "birth ? 15 : 7",
+    "caught": [
+      "registry-birth"
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "二つの期間の遅い方をとる",
+    "before": "byKnowledge < byAction",
+    "after": "byKnowledge > byAction",
+    "caught": [
+      "appeal-short",
+      "appeal-long",
+      "suit-normal",
+      "suit-long"
+    ]
+  },
+  {
+    "file": "holidays",
+    "title": "祝日に挟まれる条件を1日ずらす",
+    "before": "national.get(dayAfter(current, 2))",
+    "after": "national.get(dayAfter(current, 3))",
+    "caught": [
+      "holiday-bridge",
+      "court-day-bridge"
+    ]
+  },
+  {
+    "file": "inheritance",
+    "title": "全血と半血の重みを誤る",
+    "before": "f.full * 2 + f.half",
+    "after": "f.full + f.half",
+    "caught": [
+      "inheritance-siblings",
+      "inheritance-half"
+    ]
+  },
+  {
+    "file": "inheritance",
+    "title": "孫ごとに枝全体を割り当てる",
+    "before": "rest * branches * f.grandchildren",
+    "after": "rest * branches",
+    "caught": [
+      "inheritance-grandchildren"
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "所得税の最低税率を1ポイント増やす",
+    "before": "[1950000, 5]",
+    "after": "[1950000, 6]",
+    "caught": [
+      "income-nta",
+      "income-band",
+      "income-over"
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "贈与税で特別措置を見落とす",
+    "before": "total - 1100000",
+    "after": "total - 600000",
+    "caught": [
+      "gift-mixed",
+      "gift-general",
+      "gift-special",
+      "gift-fraction",
+      "gift-allowance"
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "養子の算入上限を外す",
+    "before": "Math.min(adopted, limit)",
+    "after": "adopted",
+    "caught": [
+      "allowance-natural",
+      "allowance-adopted"
+    ]
+  },
+  {
+    "file": "interest",
+    "title": "元本10万円を下の区分に含める",
+    "before": "principal < 100000 ?",
+    "after": "principal <= 100000 ?",
+    "caught": [
+      "interest-limit",
+      "damages-private"
+    ]
+  },
+  {
+    "file": "interest",
+    "title": "元本100万円を下の区分に含める",
+    "before": "principal < 1000000 ?",
+    "after": "principal <= 1000000 ?",
+    "caught": [
+      "interest-over",
+      "interest-combined"
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "クーリング・オフの初日を除外",
+    "before": "dayAfter(start, days - 1)",
+    "after": "dayAfter(start, days)",
+    "caught": [
+      "cooling-last",
+      "cooling-late",
+      "cooling-chain",
+      "cooling-work"
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "通信販売の引渡日を除外",
+    "before": "dayAfter(received, 7)",
+    "after": "dayAfter(received, 8)",
+    "caught": [
+      "mail-return-no-terms",
+      "mail-return-year"
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "借家で1年ちょうどを含める",
+    "before": "months < 12 &&",
+    "after": "months <= 12 &&",
+    "caught": [
+      "building-year"
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "婚姻適齢で片方だけを確認",
+    "before": "Math.min(first, second) >= 18",
+    "after": "Math.max(first, second) >= 18",
+    "caught": [
+      "marriage-younger"
+    ]
+  },
+  {
+    "file": "votes",
+    "title": "定足数を切り捨てる",
+    "before": "Math.ceil(count / 3)",
+    "after": "Math.floor(count / 3)",
+    "caught": [
+      "quorum-round"
+    ]
+  },
+  {
+    "file": "votes",
+    "title": "3分の2を切り捨てる",
+    "before": "Math.ceil((2 * count) / 3)",
+    "after": "Math.floor((2 * count) / 3)",
+    "caught": [
+      "amendment-both",
+      "amendment-one"
+    ]
+  },
+  {
+    "file": "votes",
+    "title": "過半数に半数ちょうどを含める",
+    "before": "Math.floor(count / 2) + 1",
+    "after": "Math.ceil(count / 2)",
+    "caught": [
+      "stock-special",
+      "stock-ordinary",
+      "stock-missing"
+    ]
+  }
+]

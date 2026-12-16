@@ -61,7 +61,7 @@ test('実労働0〜1440分と法定休憩の境界', () => {
     const required = 45 * Number(work >= 361) + 15 * Number(work >= 481)
     for (const rest of [0, 44, 45, 46, 59, 60, 61]) {
       const d = decide('break', { work, rest, applicability: 'standard' })
-      if (work + rest > 1440) assert.equal(d.status, 'invalid')
+      if (work + rest > 1440 || (work === 0 && rest > 0)) assert.equal(d.status, 'invalid')
       else {
         assert.equal(d.values.required, required)
         assert.equal(d.status, rest >= required ? 'met' : 'unmet')
