@@ -15,6 +15,16 @@ const time = { made: '2026-04-01', learned: '2026-04-02', applicability: 'standa
 export const calendarExamples = [
   e(
     'holiday',
+    'foundation',
+    '政令で定める建国記念の日',
+    'table',
+    { day: '2026-02-11' },
+    'calculated',
+    { name: '建国記念の日' },
+    cabinet,
+  ),
+  e(
+    'holiday',
     'bridge',
     '敬老の日と秋分の日に挟まれた9月22日',
     'table',
