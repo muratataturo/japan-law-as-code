@@ -1,0 +1,130 @@
+import { asOf, cite } from './source.ts'
+
+export type Scalar = number | string
+export type Facts = Record<string, Scalar>
+export type Field = { label: string; help?: string } & (
+  | { type: 'integer'; unit: string; min: number; max: number }
+  | { type: 'choice'; choices: Record<string, string> }
+  | { type: 'date' }
+)
+export function integer(label: string, unit: string, min = 0, max = 1_000_000, help?: string) {
+  return { type: 'integer' as const, label, unit, min, max, ...(help ? { help } : {}) }
+}
+export function choice<const C extends Record<string, string>>(label: string, choices: C, help?: string) {
+  return { type: 'choice' as const, label, choices, ...(help ? { help } : {}) }
+}
+export function date(label: string, help?: string) {
+  return { type: 'date' as const, label, ...(help ? { help } : {}) }
+}
+export function scope(label: string, standard: string, extra = '例外や不明点がある') {
+  return choice(label, { standard, review: extra })
+}
+type Fields = Record<string, Field>
+type Input<F extends Fields> = {
+  -readonly [K in keyof F]: F[K] extends { type: 'integer' }
+    ? number
+    : F[K] extends { choices: infer C }
+      ? keyof C & string
+      : string
+}
+export type Status = 'met' | 'unmet' | 'calculated' | 'review' | 'missing' | 'invalid' | 'unsupported'
+export const statusNames: Record<Status, string> = {
+  met: '条件を満たす',
+  unmet: '条件に届かない',
+  calculated: '計算結果',
+  review: '個別確認',
+  missing: '情報不足',
+  invalid: '入力エラー',
+  unsupported: '収録対象外',
+}
+export type Step = { label: string; detail: string; refs: string[] }
+export type Outcome = { status: Status; headline: string; detail: string; values: Facts }
+export type Decision = Outcome & {
+  asOf: string
+  rule: string
+  steps: Step[]
+  refs: string[]
+  issues: string[]
+}
+export type StepFn = (label: string, detail: string, ref: string, ...refs: string[]) => void
+type RuleSpec<F extends Fields> = {
+  id: string
+  area: string
+  name: string
+  question: string
+  scope: string
+  primary: string
+  fields: F
+  run: (facts: Input<F>, step: StepFn) => Outcome
+}
+export type Rule = Omit<RuleSpec<Fields>, 'run'> & { run: (facts: Facts, step: StepFn) => Outcome }
+export function rule<const F extends Fields>(spec: RuleSpec<F>): Rule {
+  cite(spec.primary)
+  return { ...spec, run: (facts, step) => spec.run(facts as Input<F>, step) }
+}
+export function result(status: Status, headline: string, detail: string, values: Facts = {}): Outcome {
+  return { status, headline, detail, values }
+}
+export const review = (detail: string) => result('review', '個別の確認が必要です', detail)
+export const invalid = (detail: string) => result('invalid', '入力の組み合わせを確認してください', detail)
+export function validDate(value: unknown): value is string {
+  if (typeof value !== 'string' || !/^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$/.test(value)) return false
+  const dt = new Date(value + 'T00:00:00Z')
+  return Number.isFinite(dt.getTime()) && dt.toISOString().slice(0, 10) === value
+}
+function check(field: Field, value: unknown): string | undefined {
+  switch (field.type) {
+    case 'integer':
+      if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < field.min || value > field.max)
+        return field.label + 'は' + field.min + '〜' + field.max + field.unit + 'の整数で入力してください。'
+      break
+    case 'date':
+      if (!validDate(value)) return field.label + 'は実在する日付（YYYY-MM-DD）で入力してください。'
+      break
+    case 'choice':
+      if (typeof value !== 'string' || !Object.hasOwn(field.choices, value))
+        return field.label + 'の選択肢を確認してください。'
+  }
+}
+export function assess(rule: Rule | undefined, raw: unknown): Decision {
+  const steps: Step[] = []
+  const step: StepFn = (label, detail, ...refs) => {
+    steps.push({ label, detail, refs })
+  }
+  function finish(out: Outcome, issues: string[] = []): Decision {
+    const refs = rule ? [...new Set([rule.primary, ...steps.flatMap((s) => s.refs)])] : []
+    return { asOf, rule: rule?.id ?? '', ...out, steps, refs, issues }
+  }
+  if (!rule) return finish(result('unsupported', '未収録のルールです', '収録一覧から論点を選んでください。'))
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    Array.isArray(raw) ||
+    ![Object.prototype, null].includes(Object.getPrototypeOf(raw))
+  )
+    return finish(result('invalid', '入力形式を確認してください', '項目名と値の組を一つ入力してください。'))
+  const input = raw as Record<string, unknown>
+  const facts: Facts = {}
+  const missing: string[] = []
+  const errors: string[] = []
+  for (const key of Object.keys(input))
+    if (!Object.hasOwn(rule.fields, key)) errors.push('未定義の項目があります。')
+  for (const [key, field] of Object.entries(rule.fields)) {
+    const value = input[key]
+    if (!Object.hasOwn(input, key) || value === undefined || value === null || value === '')
+      missing.push(field.label)
+    else {
+      const message = check(field, value)
+      if (message) errors.push(message)
+      else facts[key] = value as Scalar
+    }
+  }
+  if (errors.length) return finish(result('invalid', '入力を確認してください', errors.join(' ')), errors)
+  if (missing.length)
+    return finish(
+      result('missing', '判定に必要な情報が足りません', missing.join('、') + 'を入力してください。'),
+      missing,
+    )
+  const outcome = rule.run(facts, step)
+  return finish(outcome)
+}
