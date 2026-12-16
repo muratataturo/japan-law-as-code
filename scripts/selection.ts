@@ -24,4 +24,4 @@ export const selection = {
   appeals: ['426AC0000000068', '18'],
   admin: ['337AC0000000139', '7 14'],
   procedure: ['408AC0000000109', '95'],
-}
+} as const satisfies Record<string, readonly [lawId: string, articles: string]>
