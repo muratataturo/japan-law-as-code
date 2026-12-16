@@ -2,19 +2,22 @@ import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
-import { asOf, selection } from './selection.mjs'
+import { asOf, selection } from './selection.ts'
+import { parseCatalog } from '../src/catalog.ts'
+import { catalogDifferences, parseDocument, parseListing, parseSnapshot } from './source-format.ts'
+import type { Law, Article, Snapshot, ElementNode, LawNode } from './source-format.ts'
 
 const base = 'https://laws.e-gov.go.jp/api/2/'
 const ledger = 'data/provisions.json'
 const index = 'data/catalog.jsonl'
 const lock = 'data/sources.lock.json'
-const hash = (text) => createHash('sha256').update(text).digest('hex')
-const encode = (value) => JSON.stringify(value, null, 2) + '\n'
-const read = (file) => readFileSync(file, 'utf8')
+const hash = (text: string) => createHash('sha256').update(text).digest('hex')
+const encode = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
+const read = (file: string) => readFileSync(file, 'utf8')
 const online = process.argv.includes('--online')
 const refresh = process.argv.includes('--refresh')
 const recatalog = process.argv.includes('--catalog')
-async function get(path) {
+async function get(path: string): Promise<unknown> {
   for (let retry = 0; ; retry++) {
     try {
       const response = await fetch(base + path, { signal: AbortSignal.timeout(90000) })
@@ -31,29 +34,18 @@ async function catalog() {
   const result = await get(
     'laws?asof=' + asOf + '&limit=15000&omit_current_revision_info=true&response_format=json',
   )
-  assert.equal(result.count, result.total_count, 'incomplete e-Gov response')
-  return result.laws
-    .map(({ law_info: l, revision_info: r }) => [
-      l.law_id,
-      r.law_title,
-      l.law_num,
-      r.category,
-      r.current_revision_status,
-      r.law_revision_id,
-      r.abbrev,
-      r.law_type,
-    ])
+  return parseListing(result)
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map((row) => JSON.stringify(row) + '\n')
     .join('')
 }
 
-function* find(node, tag) {
+function* find(node: LawNode, tag: string): Generator<ElementNode> {
   if (typeof node === 'string') return
   if (node.tag === tag) yield node
   else for (const child of node.children) yield* find(child, tag)
 }
-function render(node) {
+function render(node: LawNode): string {
   if (typeof node === 'string') return node
   if (['Rt', 'ParagraphNum'].includes(node.tag)) return ''
   const delimiter =
@@ -66,21 +58,23 @@ function render(node) {
           : ''
   return node.children.map(render).filter(Boolean).join(delimiter).trim()
 }
-function extract(law, id, numbers) {
-  const { law_info: info, revision_info: rev, law_full_text: tree } = law
+function extract(raw: unknown, id: string, numbers: string): Law {
+  const { law_info: info, revision_info: rev, law_full_text: tree } = parseDocument(raw)
   assert.equal(info.law_id, id)
   assert.equal(rev.repeal_status, 'None')
   assert.ok(rev.amendment_enforcement_date <= asOf)
   const [main, ...extra] = find(tree, 'MainProvision')
   assert.ok(main && !extra.length)
-  const articles = {}
+  const articles: Law['articles'] = {}
   for (const num of numbers.split(' ')) {
     const matches = num === 'body' ? [main] : [...find(main, 'Article')].filter((a) => a.attr.Num === num)
     assert.equal(matches.length, 1, rev.law_title + ' ' + num)
     const article = matches[0]
     assert.ok(!['true'].includes(article.attr.Delete) && article.attr.Hide !== 'true')
-    const paragraphs = {}
-    for (const p of article.children.filter((n) => n.tag === 'Paragraph')) {
+    const paragraphs: Article['paragraphs'] = {}
+    for (const p of article.children.filter(
+      (n): n is ElementNode => typeof n !== 'string' && n.tag === 'Paragraph',
+    )) {
       const key = p.attr.Num
       const text = render(p)
       assert.ok(key && !paragraphs[key] && text.length, rev.law_title + ' ' + num + '-' + key)
@@ -89,7 +83,7 @@ function extract(law, id, numbers) {
     assert.ok(Object.keys(paragraphs).length)
     articles[num] = {
       caption: article.children
-        .filter((n) => n.tag === 'ArticleCaption')
+        .filter((n) => typeof n !== 'string' && n.tag === 'ArticleCaption')
         .map(render)
         .join(''),
       paragraphs,
@@ -106,14 +100,30 @@ function extract(law, id, numbers) {
 }
 
 const catalogText = recatalog ? await catalog() : read(index)
-const rows = new Map()
-for (const line of catalogText.trimEnd().split('\n')) {
-  const row = JSON.parse(line)
-  assert.equal(row.length, 8)
-  assert.ok(!rows.has(row[0]) && row[5].startsWith(row[0] + '_'))
-  rows.set(row[0], row)
+const parsed = parseCatalog(catalogText)
+if (process.argv.includes('--audit-catalog')) {
+  const remote = await catalog()
+  const diff = catalogDifferences(parsed, parseCatalog(remote))
+  console.log(
+    JSON.stringify(
+      {
+        savedSha256: hash(catalogText),
+        fetchedSha256: hash(remote),
+        exactMatch: catalogText === remote,
+        changed: diff.changed,
+        statusMissing: diff.statusMissing.length,
+        statusAvailable: diff.statusAvailable.length,
+      },
+      null,
+      2,
+    ),
+  )
+  if (diff.statusMissing.length || diff.statusAvailable.length)
+    console.warn('版状態の欠損状況が異なります。保存した索引は変更しません。')
+  assert.deepEqual(diff.changed, [], '法令 ID・履歴・属性に変更があります。')
 }
-const data = refresh ? { asOf, laws: {} } : JSON.parse(read(ledger))
+const rows = new Map(parsed.map((row) => [row[0], row]))
+const data: Snapshot = refresh ? { asOf, laws: {} } : parseSnapshot(JSON.parse(read(ledger)))
 assert.equal(data.asOf, asOf)
 let count = 0
 for (const [name, [id, numbers]] of Object.entries(selection)) {
@@ -127,8 +137,10 @@ for (const [name, [id, numbers]] of Object.entries(selection)) {
   }
   const law = data.laws[name]
   assert.equal(law.id, id)
-  assert.equal(law.title, rows.get(id)[1])
-  assert.equal(law.revision, rows.get(id)[5])
+  const row = rows.get(id)
+  assert.ok(row, '法令索引に ' + id + ' がありません。')
+  assert.equal(law.title, row[1])
+  assert.equal(law.revision, row[5])
   assert.deepEqual(Object.keys(law.articles).sort(), numbers.split(' ').sort())
   for (const article of Object.values(law.articles)) {
     for (const { text, sha256 } of Object.values(article.paragraphs)) {

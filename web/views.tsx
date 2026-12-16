@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import { parseCatalog } from '../src/catalog.ts'
+import type { CatalogRow } from '../src/catalog.ts'
 import {
   ArrowRight,
   BookOpenCheck,
@@ -397,7 +399,6 @@ export function Results() {
   )
 }
 
-type CatalogRow = [string, string, string, string, string | null, string | null, string | null, string]
 const lawStatus: Record<string, string> = {
   CurrentEnforced: '施行中',
   Repeal: '廃止',
@@ -417,11 +418,7 @@ async function getCatalog() {
     ).join('')
     if (sha !== lock.catalogSha256) throw Error()
   }
-  const rows: CatalogRow[] = new TextDecoder()
-    .decode(raw)
-    .trim()
-    .split('\n')
-    .map((row) => JSON.parse(row))
+  const rows = parseCatalog(new TextDecoder().decode(raw))
   if (rows.length !== lock.catalogRows) throw Error()
   cache = rows
   return rows
