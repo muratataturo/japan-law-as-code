@@ -1,0 +1,283 @@
+import Std
+
+/-!
+  Executable arithmetic specifications. Each theorem quantifies over natural numbers.
+  These specifications assume that scope and units have already been established.
+  They make no assertion about evidence, interpretation or the JavaScript compiler.
+-/
+namespace JapanLaw
+set_option autoImplicit false
+
+-- 労働基準法34条1項。単位は分。
+def breakMinutes (m : Nat) : Nat :=
+  if m > 480 then 60 else if m > 360 then 45 else 0
+
+theorem break_exact (m : Nat) :
+    (breakMinutes m = 0 ↔ m ≤ 360) ∧
+    (breakMinutes m = 45 ↔ 360 < m ∧ m ≤ 480) ∧
+    (breakMinutes m = 60 ↔ 480 < m) := by
+  unfold breakMinutes
+  split <;> try split
+  all_goals omega
+
+theorem break_monotone (a b : Nat) (h : a ≤ b) : breakMinutes a ≤ breakMinutes b := by
+  have ha := break_exact a
+  have hb := break_exact b
+  omega
+
+def shortfall (required actual : Nat) := required - actual
+
+theorem shortfall_minimal (required actual extra : Nat) :
+    shortfall required actual ≤ extra ↔ required ≤ actual + extra := by
+  unfold shortfall
+  omega
+
+-- 労働基準法20条。予告と手当の日数。自然数の減算は0で止まる。
+def notice (days : Nat) := 30 - days
+
+theorem notice_exact (days paid : Nat) :
+    notice days ≤ paid ↔ 30 ≤ days + paid := by
+  unfold notice
+  omega
+
+-- 労働基準法39条。全労働日が正であることは入力側で検査する。
+def attendance (days attended : Nat) : Bool := decide (attended * 5 ≥ days * 4)
+
+theorem attendance_exact (days attended : Nat) (h : attended ≤ days) :
+    attendance days attended = true ↔ days - attended ≤ days / 5 := by
+  simp only [attendance, decide_eq_true_eq]
+  omega
+
+def annualBand (minutes days : Nat) : Nat :=
+  if 1800 ≤ minutes ∨ 217 ≤ days then 5
+  else if 169 ≤ days then 4 else if 121 ≤ days then 3
+  else if 73 ≤ days then 2 else if 48 ≤ days then 1 else 0
+
+theorem full_time (minutes days : Nat) :
+    annualBand minutes days = 5 ↔ 1800 ≤ minutes ∨ 217 ≤ days := by
+  unfold annualBand
+  repeat' split
+  all_goals omega
+
+def designate (grant used : Nat) : Nat := if grant < 10 then 0 else 5 - used
+
+theorem designate_exact (grant used extra : Nat) :
+    designate grant used ≤ extra ↔ grant < 10 ∨ 5 ≤ used + extra := by
+  unfold designate
+  split <;> omega
+
+-- 労働契約法18条。通算可能な満月と契約数に限定。
+def convertible (months count : Nat) : Bool := decide (2 ≤ count ∧ months > 60)
+
+theorem conversion_boundary (months count : Nat) :
+    convertible months count = true ↔ 1 < count ∧ 61 ≤ months := by
+  simp only [convertible, decide_eq_true_eq]
+  omega
+
+-- 労働基準法65条2項。出産の翌日を1とする。請求と医師の判断が確定した場合。
+def restricted (day : Nat) (asked cleared : Bool) : Bool :=
+  decide (day ≤ 56 ∧ ¬(day > 42 ∧ asked = true ∧ cleared = true))
+
+theorem protected_six_weeks (day : Nat) (asked cleared : Bool) (h : day ≤ 42) :
+    restricted day asked cleared = true := by
+  simp [restricted, show day ≤ 56 by omega, show ¬day > 42 by omega]
+
+-- 利息制限法1条・4条・7条。1単位 = 0.01パーセントポイント。
+def cap (principal : Nat) : Nat :=
+  if principal < 100000 then 2000 else if principal < 1000000 then 1800 else 1500
+
+theorem cap_exact (p : Nat) :
+    (cap p = 2000 ↔ p < 100000) ∧
+    (cap p = 1800 ↔ 100000 ≤ p ∧ p < 1000000) ∧
+    (cap p = 1500 ↔ 1000000 ≤ p) := by
+  unfold cap
+  repeat' split
+  all_goals omega
+
+theorem cap_nonincreasing (a b : Nat) (h : a ≤ b) : cap b ≤ cap a := by
+  have ha := cap_exact a
+  have hb := cap_exact b
+  omega
+
+def defaultRate (principal : Nat) (commercial : Bool) : Nat :=
+  if commercial then 2000 else cap principal * 146 / 100
+
+theorem no_rate_rounding (p : Nat) :
+    defaultRate p false * 100 = cap p * 146 := by
+  simp only [defaultRate, Bool.false_eq_true, ite_false]
+  unfold cap
+  repeat' split
+  all_goals decide
+
+-- 日本国憲法56条、59条、96条・会社法309条。切り上げと過半数は異なる。
+def third (n : Nat) := (n + 2) / 3
+def twoThirds (n : Nat) := (2*n + 2) / 3
+def majority (n : Nat) := n / 2 + 1
+
+theorem quorum_exact (n k : Nat) : third n ≤ k ↔ n ≤ 3*k := by
+  unfold third
+  omega
+
+theorem two_thirds_exact (n k : Nat) : twoThirds n ≤ k ↔ 2*n ≤ 3*k := by
+  unfold twoThirds
+  omega
+
+theorem majority_exact (n k : Nat) : majority n ≤ k ↔ n < 2*k := by
+  unfold majority
+  omega
+
+theorem supermajority_implies_majority (n : Nat) (h : n > 0) : majority n ≤ twoThirds n := by
+  unfold majority twoThirds
+  omega
+
+def stock (total present votes : Nat) (special : Bool) : Bool :=
+  decide (majority total ≤ present ∧ (if special then twoThirds present else majority present) ≤ votes)
+
+theorem stock_special (n a v : Nat) :
+    stock n a v true = true ↔ n < 2*a ∧ 2*a ≤ 3*v := by
+  simp [stock, majority_exact, two_thirds_exact]
+
+def amendment (lower lYes upper uYes : Nat) : Bool :=
+  decide (twoThirds lower ≤ lYes ∧ twoThirds upper ≤ uYes)
+
+theorem amendment_both (l a u b : Nat) :
+    amendment l a u b = true ↔ 2*l ≤ 3*a ∧ 2*u ≤ 3*b := by
+  simp [amendment, two_thirds_exact]
+
+-- 民法900条4号の相対ウェイトと901条の代襲。分母を払って保存則を示す。
+theorem sibling_pool (full half : Nat) :
+    full * 2 + half * 1 = 2 * full + half := by omega
+
+theorem represented_branch (living grandchildren : Nat) :
+    living * grandchildren + grandchildren = (living + 1) * grandchildren := by
+  simp [Nat.add_mul]
+
+-- 相続税法15条
+def allowance (n : Nat) := 30000000 + 6000000*n
+
+theorem allowance_increment (n : Nat) : allowance (n+1) = allowance n + 6000000 := by
+  unfold allowance
+  omega
+
+-- 国税通則法118条
+def rounded (yen : Nat) := yen / 1000 * 1000
+
+theorem rounded_bounds (n : Nat) : rounded n ≤ n ∧ n < rounded n + 1000 := by
+  unfold rounded
+  omega
+
+theorem rounded_idempotent (n : Nat) : rounded (rounded n) = rounded n := by
+  unfold rounded
+  omega
+
+
+-- 所得税法89条。入力 k は千円単位、出力は円。国税庁No.2260の速算表と同値。
+def income (k : Nat) : Nat :=
+  min k 1950 * 50 + (min k 3300 - 1950) * 100 + (min k 6950 - 3300) * 200 +
+  (min k 9000 - 6950) * 230 + (min k 18000 - 9000) * 330 +
+  (min k 40000 - 18000) * 400 + (k - 40000) * 450
+
+def quickIncome (k : Nat) : Nat :=
+  if k < 1950 then k * 50
+  else if k < 3300 then k * 100 - 97500
+  else if k < 6950 then k * 200 - 427500
+  else if k < 9000 then k * 230 - 636000
+  else if k < 18000 then k * 330 - 1536000
+  else if k < 40000 then k * 400 - 2796000
+  else k * 450 - 4796000
+
+theorem income_equals_quick (k : Nat) : income k = quickIncome k := by
+  unfold quickIncome income
+  repeat' split
+  all_goals omega
+
+theorem income_monotone (a b : Nat) (h : a ≤ b) : income a ≤ income b := by
+  rw [income_equals_quick, income_equals_quick]
+  unfold quickIncome
+  repeat' split
+  all_goals omega
+
+-- 贈与税（一般）の累進計算。相続税法21条の7。控除後の千円単位。
+def generalGift (k : Nat) : Nat :=
+  min k 2000 * 100 + (min k 3000 - 2000) * 150 + (min k 4000 - 3000) * 200 +
+  (min k 6000 - 4000) * 300 + (min k 10000 - 6000) * 400 +
+  (min k 15000 - 10000) * 450 + (min k 30000 - 15000) * 500 + (k - 30000) * 550
+
+def quickGeneral (k : Nat) : Nat :=
+  if k ≤ 2000 then k * 100
+  else if k ≤ 3000 then k * 150 - 100000
+  else if k ≤ 4000 then k * 200 - 250000
+  else if k ≤ 6000 then k * 300 - 650000
+  else if k ≤ 10000 then k * 400 - 1250000
+  else if k ≤ 15000 then k * 450 - 1750000
+  else if k ≤ 30000 then k * 500 - 2500000
+  else k * 550 - 4000000
+
+theorem general_equals_quick (k : Nat) : generalGift k = quickGeneral k := by
+  unfold generalGift quickGeneral
+  repeat' split
+  all_goals omega
+
+-- 贈与税（特例）。租税特別措置法70条の2の5第1項。
+def specialGift (k : Nat) : Nat :=
+  min k 2000 * 100 + (min k 4000 - 2000) * 150 + (min k 6000 - 4000) * 200 +
+  (min k 10000 - 6000) * 300 + (min k 15000 - 10000) * 400 +
+  (min k 30000 - 15000) * 450 + (min k 45000 - 30000) * 500 + (k - 45000) * 550
+
+def quickSpecial (k : Nat) : Nat :=
+  if k ≤ 2000 then k * 100
+  else if k ≤ 4000 then k * 150 - 100000
+  else if k ≤ 6000 then k * 200 - 300000
+  else if k ≤ 10000 then k * 300 - 900000
+  else if k ≤ 15000 then k * 400 - 1900000
+  else if k ≤ 30000 then k * 450 - 2650000
+  else if k ≤ 45000 then k * 500 - 4150000
+  else k * 550 - 6400000
+
+theorem special_equals_quick (k : Nat) : specialGift k = quickSpecial k := by
+  unfold specialGift quickSpecial
+  repeat' split
+  all_goals omega
+
+-- 相続税法16条。法定相続分に応ずる取得金額1人分を千円単位で扱う。
+def estateTax (k : Nat) : Nat :=
+  min k 10000 * 100 + (min k 30000 - 10000) * 150 + (min k 50000 - 30000) * 200 +
+  (min k 100000 - 50000) * 300 + (min k 200000 - 100000) * 400 +
+  (min k 300000 - 200000) * 450 + (min k 600000 - 300000) * 500 + (k - 600000) * 550
+
+def quickEstate (k : Nat) : Nat :=
+  if k ≤ 10000 then k * 100
+  else if k ≤ 30000 then k * 150 - 500000
+  else if k ≤ 50000 then k * 200 - 2000000
+  else if k ≤ 100000 then k * 300 - 7000000
+  else if k ≤ 200000 then k * 400 - 17000000
+  else if k ≤ 300000 then k * 450 - 27000000
+  else if k ≤ 600000 then k * 500 - 42000000
+  else k * 550 - 72000000
+
+theorem estate_equals_quick (k : Nat) : estateTax k = quickEstate k := by
+  unfold estateTax quickEstate
+  repeat' split
+  all_goals omega
+
+-- 借地借家法3条・4条。最低期間と合意された長い期間の双方を守る最小の値。
+def landTerm (minimum agreed : Nat) := max minimum agreed
+
+theorem land_least (minimum agreed years : Nat) :
+    landTerm minimum agreed ≤ years ↔ minimum ≤ years ∧ agreed ≤ years := by
+  unfold landTerm
+  omega
+
+-- 民法731条。両当事者の年齢のうち小さい方を用いる。
+theorem marriage_condition (a b : Nat) : 18 ≤ min a b ↔ 18 ≤ a ∧ 18 ≤ b := by
+  omega
+
+-- 初日を含めて数える日数。暦日を連続する通し番号にした後の関係のみ。
+def inclusiveEnd (start days : Nat) := start + days - 1
+
+theorem inclusive_window (start days current : Nat) (hp : 0 < days) (hs : start ≤ current) :
+    current ≤ inclusiveEnd start days ↔ current - start < days := by
+  unfold inclusiveEnd
+  omega
+
+end JapanLaw

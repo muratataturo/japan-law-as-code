@@ -17,3 +17,5 @@
 Node.js 24 で `npm ci && npm run verify` を実行します。[法源台帳と再取得手順](data/README.md)では、オフラインの検査と e-Gov への照合を分けています。
 
 [CLI で判定ログを作成して再生する](docs/decisions.md) · [労働分野の設例](src/examples/labor.ts)
+
+[Lean で証明した性質と再現手順](proofs/README.md) · [日本語の定理一覧](proofs/manifest.json) · [比較結果](proofs/results.json)
