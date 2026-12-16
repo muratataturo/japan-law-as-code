@@ -7,8 +7,8 @@ export const leaveSource = {
 const scope = { applicability: 'standard' }
 const attendance = { ...scope, months: 6, total: 100, attended: 80, period: 'weekly', days: 4, minutes: 1440 }
 const order = {
-  title: '秋田労働局｜働き方改革関連法等について p.35',
-  url: 'https://jsite.mhlw.go.jp/akita-roudoukyoku/content/contents/001950868.pdf#page=35',
+  title: '厚生労働省｜年次有給休暇の時季指定義務 1頁',
+  url: 'https://www.mhlw.go.jp/content/000350327.pdf#page=1',
   note: '時季指定の控除例です。対象者の付与日数は10日と仮定。',
 }
 const fixed = {
@@ -49,13 +49,13 @@ export const laborExamples = [
     'duty',
     '休憩とされた時間に電話当番がある',
     'table',
-    { applicability: 'review', work: 480, rest: 60 },
+    { applicability: 'review' },
     'review',
     {},
     {
       title: '厚生労働省｜昼休み中の電話・来客対応',
       url: 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html',
-      note: '時間は仮置きです。公的回答では当番中の対応を労働時間としています。入力の再整理が必要なので自動判定を止めます。',
+      note: '公的回答では当番中の対応を労働時間としています。入力の再整理が必要なので自動判定を止めます。',
     },
   ),
   e(
@@ -63,13 +63,13 @@ export const laborExamples = [
     'nap',
     '仮眠中にも警報への対応を義務付けられた',
     'case',
-    { work: 480, rest: 60, applicability: 'review' },
+    { applicability: 'review' },
     'review',
     {},
     {
       title: '中央労働委員会｜大星ビル管理事件（最一小判 平14.2.28）解説',
       url: 'https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf#page=1',
-      note: '待機義務のある仮眠を労働時間とした事例から論点を抽出。時間数は架空で、裁判の結論を自動で再現するテストではありません。',
+      note: '待機義務のある仮眠を労働時間とした事例から論点を抽出。時間数は補いません。裁判の結論を自動で再現するテストではありません。',
     },
   ),
   e(
@@ -154,6 +154,16 @@ export const laborExamples = [
     'calculated',
     { remaining: 0 },
     order,
+  ),
+  e(
+    'designation',
+    'combined',
+    '本人の請求で3日、計画的付与で2日を取得',
+    'official',
+    { ...scope, grant: 10, credited: 5 },
+    'calculated',
+    { remaining: 0 },
+    { ...order, note: '同じ基準期間に重複なく取得した3日と2日を合算します。法定付与は10日と仮定しました。' },
   ),
   e('designation', 'nine', '今回の法定付与が9日', 'edge', { ...scope, grant: 9, credited: 0 }, 'calculated', {
     remaining: 0,

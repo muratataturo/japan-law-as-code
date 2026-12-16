@@ -8,7 +8,7 @@ const [command, arg] = process.argv.slice(2)
 function output(data: unknown) {
   console.log(JSON.stringify(data, null, 2))
 }
-function load(path: string) {
+function load(path: string): unknown {
   const bytes = readFileSync(path === '-' ? 0 : path)
   if (bytes.byteLength > 1_000_000) throw new Error('1MB を超えるファイルです。')
   return JSON.parse(bytes.toString('utf8'))
@@ -20,10 +20,16 @@ try {
   else if (command === 'example') {
     const example = examples.find((e) => e.id === arg)
     if (!example) throw new Error('設例 ID が見つかりません。')
-    output(await issue(example.rule, example.facts, engineId))
+    output(await issue(example.rule, example.facts, engineId, example.id))
   } else if (command === 'verify') {
-    const result = await replay(load(arg), engineId)
-    output({ result, description: replayLabels[result] })
+    const raw = load(arg)
+    const withNotes = raw !== null && typeof raw === 'object' && 'receipt' in raw
+    const result = await replay(withNotes ? raw.receipt : raw, engineId)
+    output({
+      result,
+      description: replayLabels[result],
+      ...(withNotes ? { excluded: 'レビュー、日時、保存時のコミットは照合対象外です。' } : {}),
+    })
     if (result !== 'match') process.exitCode = 1
   } else if (getRule(command)) {
     const receipt = await issue(command, load(arg ?? '-'), engineId)

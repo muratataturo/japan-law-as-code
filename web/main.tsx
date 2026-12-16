@@ -87,8 +87,8 @@ function App() {
       throw e
     }
   }
-  function save(r: Receipt, d: Draft) {
-    write((list) => (list.some((x) => x.receipt.sha256 === r.sha256) ? list : [createEntry(r, d), ...list]))
+  function save(r: Receipt) {
+    write((list) => (list.some((x) => x.receipt.sha256 === r.sha256) ? list : [createEntry(r), ...list]))
     setSelected(r.sha256)
   }
   function update(e: Entry) {

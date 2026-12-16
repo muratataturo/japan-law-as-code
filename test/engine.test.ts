@@ -72,3 +72,35 @@ test('再計算、版の違い、不整合、破損を区別する', async () =>
   data.sha256 = await digest(data.record)
   assert.equal(await replay(data, engineId), 'mismatch')
 })
+
+test('未入力でも個別確認と分かる場合に値を仮置きしない。不正な入力は先に拒否する', () => {
+  for (const [id, facts] of [
+    ['break', { applicability: 'review' }],
+    ['cooling', { method: 'online' }],
+    ['cooling', { method: 'purchase', applicability: 'review' }],
+    ['mail-return', { terms: 'terms' }],
+    ['cancellation', { applicability: 'review', fee: 7006000 }],
+    ['consumer-delay', { applicability: 'flat' }],
+  ] as const) {
+    const d = decide(id, facts)
+    assert.equal(d.status, 'review', id)
+    assert.deepEqual(d.values, {})
+    assert.ok(d.issues.length && d.steps.length && d.refs.length)
+  }
+  assert.equal(decide('cooling', { method: 'online', sent: '2025-02-29' }).status, 'invalid')
+  assert.equal(decide('cooling', { method: 'door' }).status, 'missing')
+  assert.equal(decide('cancellation', { fee: 7006000, applicability: 'standard' }).status, 'missing')
+})
+
+test('同じ入力でも異なる公表例を区別する。編集した入力に元の出典を付けない', async () => {
+  const facts = { applicability: 'review' }
+  const a = await issue('break', facts, engineId, 'break-nap')
+  const b = await issue('break', facts, engineId, 'break-customer-standby')
+  assert.deepEqual(a.record.decision, b.record.decision)
+  assert.notEqual(a.sha256, b.sha256)
+  await assert.rejects(issue('break', { ...facts, work: 100 }, engineId, 'break-nap'))
+  assert.equal(await replay(a, engineId), 'match')
+  a.record.example!.source!.note = '差し替えた説明'
+  a.sha256 = await digest(a.record)
+  assert.equal(await replay(a, engineId), 'mismatch')
+})

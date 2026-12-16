@@ -329,6 +329,14 @@ export const moneyExamples = [
     { applicability: 'review', fee: 50000, average: 30000 },
     'review',
   ),
+  e(
+    'consumer-delay',
+    'flat',
+    '表示利率は年14.6%だが別に定額の督促料がある',
+    'exception',
+    { applicability: 'flat', rate: 1460 },
+    'review',
+  ),
   e('consumer-delay', 'limit', '消費者契約で年14.6%', 'edge', { ...standard, rate: 1460 }, 'met', {
     cap: 1460,
   }),

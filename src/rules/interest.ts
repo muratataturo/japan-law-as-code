@@ -138,6 +138,14 @@ export const cancellation = rule({
       '平均損害に争い、または適用関係が不明',
     ),
   },
+  incompleteReview({ applicability }) {
+    if (applicability === 'review')
+      return {
+        reason: '同種契約の解除時期や事由に対応する平均的な損害を確認できていません。',
+        detail: '解約料から平均的な損害を推定できません。根拠資料と適用関係を確認してください。',
+        refs: ['consumer.9.1', 'consumer.11.2'],
+      }
+  },
   run({ fee, average, applicability }, step) {
     if (applicability === 'review') {
       step(
@@ -169,13 +177,29 @@ export const consumerDelay = rule({
     '未払額に対する損害賠償予定と違約金の合算単利年率が判明している消費者契約だけを扱います。日数や請求総額は計算しません。',
   fields: {
     rate,
-    applicability: scope(
-      '契約の種類',
-      '通常の消費者契約・他法の特則なし',
-      '金銭消費貸借・割賦販売・他法の特則等がある',
-    ),
+    applicability: choice('契約の種類', {
+      standard: '通常の消費者契約・合算年率を確認済み',
+      flat: '別に定額の違約金や督促手数料がある',
+      review: '金銭消費貸借・割賦販売・他法の特則等がある',
+    }),
+  },
+  incompleteReview({ applicability }) {
+    if (applicability === 'flat')
+      return {
+        reason: '定額の負担があり、年率だけでは合算額を確認できません。',
+        detail: '違約金に当たる費用か、未払額、遅延期間と合算額を確認してください。',
+        refs: ['consumer.9.1'],
+      }
   },
   run({ rate, applicability }, step) {
+    if (applicability === 'flat') {
+      step(
+        '合算対象の確認',
+        '定額の負担が別にあるため、表示された年率だけでは比較できません。',
+        'consumer.9.1',
+      )
+      return review('違約金に当たる費用か、未払額、遅延期間と合算額を確認してください。')
+    }
     if (applicability === 'review') {
       step('他法の特則', '民法・商法以外の法律に別段の定めがあるかを確認します。', 'consumer.11.2')
       return review(
