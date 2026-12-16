@@ -1,0 +1,21 @@
+{
+  "name": "japan-law-as-code",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "sources:check": "node scripts/sources.mjs",
+    "sources:verify": "node scripts/sources.mjs --online",
+    "sources:refresh": "node scripts/sources.mjs --refresh",
+    "test": "node --test test/*.test.*",
+    "verify": "npm run sources:check && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "prettier": "3.7.4",
+    "typescript": "5.9.3"
+  }
+}
