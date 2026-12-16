@@ -1,3 +1,4 @@
+import { moneyExamples } from './money.ts'
 import { calendarExamples } from './calendar.ts'
 import { laborExamples } from './labor.ts'
-export const examples = [...laborExamples, ...calendarExamples]
+export const examples = [...laborExamples, ...calendarExamples, ...moneyExamples]
