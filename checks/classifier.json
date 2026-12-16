@@ -1,0 +1,44 @@
+{
+  "model": "ja-char-tfidf-v2",
+  "baseline": {
+    "model": "ja-char-tfidf-v1",
+    "inScope": 34,
+    "first": 0,
+    "outside": 16,
+    "rejected": 1
+  },
+  "source": "開発者が用意した合成質問。未知の利用者に対する精度を保証しません。",
+  "single": {
+    "total": 99,
+    "first": 99,
+    "any": 99,
+    "abstained": 4
+  },
+  "outside": {
+    "total": 20,
+    "rejected": 20
+  },
+  "multiple": {
+    "total": 8,
+    "clarified": 8
+  },
+  "challenge": {
+    "inScope": 34,
+    "first": 33,
+    "outside": 16,
+    "rejected": 16
+  },
+  "errors": {
+    "challenge": [
+      {
+        "question": "契約更新で雇止めの心配がなくなるのはいつ？",
+        "id": "conversion",
+        "top": null,
+        "state": "outside"
+      }
+    ],
+    "first": [],
+    "outside": [],
+    "multiple": []
+  }
+}
