@@ -93,7 +93,7 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
     steps.push({ label, detail, refs })
   }
   function finish(out: Outcome, issues: string[] = []): Decision {
-    const refs = rule ? [...new Set([rule.primary, ...steps.flatMap((s) => s.refs)])] : []
+    const refs = rule ? [...new Set(steps.length ? steps.flatMap((s) => s.refs) : [rule.primary])] : []
     return { asOf, rule: rule?.id ?? '', ...out, steps, refs, issues }
   }
   if (!rule) return finish(result('unsupported', '未収録のルールです', '収録一覧から論点を選んでください。'))
