@@ -37,6 +37,7 @@ export async function issue(id: string, facts: unknown, engine: string) {
     decision,
     scope: getRule(id)!.scope,
     citations: decision.refs.map(cite),
+    reading: getRule(id)!.reading ?? [],
   }
   return { record, sha256: await digest(record) }
 }

@@ -54,6 +54,7 @@ type RuleSpec<F extends Fields> = {
   question: string
   scope: string
   primary: string
+  reading?: { title: string; url: string }[]
   fields: F
   run: (facts: Input<F>, step: StepFn) => Outcome
 }
