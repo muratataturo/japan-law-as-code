@@ -40,6 +40,9 @@ test('1分の差、条件の固定、例外の保留、入力訂正、原文の�
   await fact(page, 'work').fill('-1')
   await expect(title(page)).toHaveText('入力を確認してください')
   await fact(page, 'work').fill('')
+  await expect(title(page)).toHaveText('個別の確認が必要です')
+  await expect(page.locator('.steps')).toContainText('数値を補わず個別確認')
+  await fact(page, 'applicability').selectOption('standard')
   await expect(title(page)).toHaveText('判定に必要な情報が足りません')
   await button(page, '元に戻す').click()
   await page.locator('.steps .ref-link').first().click()
@@ -196,7 +199,7 @@ test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を�
   for (const e of examples) {
     await page.goto('./#case/' + e.id)
     await expect(page.locator('.case-select'), e.id).toContainText(e.title)
-    const expected = await issue(e.rule, e.facts, engineId)
+    const expected = await issue(e.rule, e.facts, engineId, e.id)
     const decision = expected.record.decision
     expect(decision.status, e.id).toBe(e.status)
     expect(decision.values, e.id).toMatchObject(e.expected)
@@ -249,4 +252,24 @@ test('主要画面とモーダルをアクセシビリティ自動検査に通�
   await checkA11y(page)
   await jump.click()
   await expect(page.locator('.outcome')).toBeInViewport()
+})
+
+test('同じ入力を使う別の公表事例はログとレビューが混ざらない', async ({ page }) => {
+  for (const id of ['break-nap', 'break-customer-standby']) {
+    await page.goto('./#case/' + id)
+    await expect(page.locator('.case-select')).toContainText(examples.find((e) => e.id === id)!.title)
+    await button(page, 'ログに保存').click()
+    await expect(button(page, '保存済み・履歴を見る')).toBeEnabled()
+  }
+  await button(page, '保存済み・履歴を見る').click()
+  await expect(page.locator('.saved-list button')).toHaveCount(2)
+  await expect(page.locator('.log-detail .source-note')).toContainText('休憩と手待時間')
+  await page.locator('.saved-list button').last().click()
+  await expect(page.locator('.log-detail .source-note')).toContainText('大星ビル管理事件')
+  await button(page, '条件を開く').click()
+  await fact(page, 'work').fill('360')
+  await button(page, 'JSON').last().click()
+  const raw = JSON.parse(await page.locator('.tab-body pre').innerText())
+  expect(raw.record.example).toBeUndefined()
+  expect(raw.record.decision.status).toBe('review')
 })

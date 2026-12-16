@@ -26,7 +26,8 @@
       "leave-four",
       "leave-full",
       "leave-irregular",
-      "leave-217"
+      "leave-217",
+      "leave-ehime"
     ]
   },
   {
@@ -46,7 +47,8 @@
     "after": "29 - notice",
     "caught": [
       "notice-twenty",
-      "notice-now"
+      "notice-now",
+      "notice-kochi"
     ]
   },
   {
@@ -55,7 +57,8 @@
     "before": "contracts >= 2 && months > 60",
     "after": "contracts >= 2 && months >= 60",
     "caught": [
-      "conversion-five"
+      "conversion-five",
+      "conversion-first-excluded"
     ]
   },
   {
@@ -211,7 +214,9 @@
       "cooling-last",
       "cooling-late",
       "cooling-chain",
-      "cooling-work"
+      "cooling-work",
+      "cooling-roof-day-eight",
+      "cooling-ring"
     ]
   },
   {

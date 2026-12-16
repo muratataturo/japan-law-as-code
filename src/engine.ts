@@ -56,12 +56,25 @@ type RuleSpec<F extends Fields> = {
   primary: string
   reading?: { title: string; url: string }[]
   fields: F
+  // Incomplete input may only produce a documented hold, never a substantive outcome.
+  incompleteReview?: (facts: Partial<Input<F>>) => Hold | undefined
   run: (facts: Input<F>, step: StepFn) => Outcome
 }
-export type Rule = Omit<RuleSpec<Fields>, 'run'> & { run: (facts: Facts, step: StepFn) => Outcome }
+type Hold = { detail: string; reason: string; refs: [string, ...string[]] }
+export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview'> & {
+  run: (facts: Facts, step: StepFn) => Outcome
+  incompleteReview?: (facts: Facts) => Hold | undefined
+}
 export function rule<const F extends Fields>(spec: RuleSpec<F>): Rule {
   cite(spec.primary)
-  return { ...spec, run: (facts, step) => spec.run(facts as Input<F>, step) }
+  const { incompleteReview, ...rest } = spec
+  return {
+    ...rest,
+    ...(incompleteReview
+      ? { incompleteReview: (facts: Facts) => incompleteReview(facts as Partial<Input<F>>) }
+      : {}),
+    run: (facts, step) => spec.run(facts as Input<F>, step),
+  }
 }
 export function result(status: Status, headline: string, detail: string, values: Facts = {}): Outcome {
   return { status, headline, detail, values }
@@ -121,11 +134,17 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
     }
   }
   if (errors.length) return finish(result('invalid', '入力を確認してください', errors.join(' ')), errors)
-  if (missing.length)
+  if (missing.length) {
+    const hold = rule.incompleteReview?.(facts)
+    if (hold) {
+      step('数値を補わず個別確認', hold.reason, ...hold.refs)
+      return finish(review(hold.detail), missing)
+    }
     return finish(
       result('missing', '判定に必要な情報が足りません', missing.join('、') + 'を入力してください。'),
       missing,
     )
+  }
   const outcome = rule.run(facts, step)
   return finish(outcome)
 }

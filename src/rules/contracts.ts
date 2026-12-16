@@ -22,6 +22,16 @@ const methods = {
   work: '業務提供誘引販売取引',
   online: '通信販売',
 }
+const coolingArticles = {
+  door: '9',
+  phone: '24',
+  service: '48',
+  purchase: '58_14',
+  chain: '40',
+  work: '58',
+} as const
+const onlineExplanation =
+  '通信販売には原則としてクーリング・オフがありません。「通信販売の返品」で返品特約と引渡日を確認してください。'
 export const cooling = rule({
   id: 'cooling',
   area,
@@ -44,16 +54,27 @@ export const cooling = rule({
       '不備・妨害・適用除外・起算日に疑問がある',
     ),
   },
+  incompleteReview({ method, applicability }) {
+    if (method === 'online')
+      return {
+        reason: '通常の通信販売では返品特約の表示や商品引渡しを確認します。',
+        detail: onlineExplanation,
+        refs: ['sale.15_3.1'],
+      }
+    if (method && applicability === 'review')
+      return {
+        reason: methods[method] + 'の起算日や適用条件に不明点があります。',
+        detail:
+          '書面の有無や記載、勧誘の経緯などを確認してください。契約日だけから通常の末日を計算できません。',
+        refs: ['sale.' + coolingArticles[method] + '.1'],
+      }
+  },
   run({ method, start, sent, applicability }, step) {
     if (method === 'online') {
       step('通信販売の扱い', '通常の通信販売では返品特約の表示や商品引渡しを確認します。', 'sale.15_3.1')
-      return review(
-        '通信販売には原則としてクーリング・オフがありません。「通信販売の返品」で返品特約と引渡日を確認してください。',
-      )
+      return review(onlineExplanation)
     }
-    const number = { door: '9', phone: '24', service: '48', purchase: '58_14', chain: '40', work: '58' }[
-      method
-    ]
+    const number = coolingArticles[method]
     const ref = 'sale.' + number + '.'
     const days = ['chain', 'work'].includes(method) ? 20 : 8
     step('取引と日数', methods[method] + 'の通常期間は' + days + '日間です。', ref + '1')
@@ -106,6 +127,15 @@ export const mail = rule({
       terms: '返品特約の表示あり',
       review: '表示や商品・取引に不明点がある',
     }),
+  },
+  incompleteReview({ terms }) {
+    if (terms === 'terms' || terms === 'review')
+      return {
+        reason: '返品特約や取引条件の確認が先に必要です。',
+        detail:
+          '特約の表示と適用範囲を確認してください。引渡しや返品の条件が分からない状態では期間を計算しません。',
+        refs: ['sale.15_3.1'],
+      }
   },
   run({ received, terms }, step) {
     step(

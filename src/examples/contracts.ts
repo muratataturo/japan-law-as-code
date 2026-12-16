@@ -9,7 +9,7 @@ const guidance = {
 const online = {
   title: '国民生活センター｜通信販売はクーリング・オフできません（事例1）',
   url: 'https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html',
-  note: '通販で衣服の色を誤って選んだ事例です。仮の日付を使い、返品特約の確認へ進めるかを検査します。',
+  note: '通販で衣服の色を誤って選んだ事例です。日付を補わず、返品特約の確認へ進めるかを検査します。',
 }
 const votes = { ...standard, total: 100, attending: 60, votes: 40, kind: 'special' }
 const proposal = { lower: 465, lowerYes: 310, upper: 248, upperYes: 166 }
@@ -79,7 +79,7 @@ export const contractExamples = [
     'online',
     '通販で注文した衣類の色を間違えた',
     'case',
-    { ...cooling, method: 'online' },
+    { method: 'online' },
     'review',
     {},
     online,
@@ -107,7 +107,7 @@ export const contractExamples = [
     'terms',
     '返品送料の表示があった通販の事例',
     'case',
-    { received: '2026-06-01', terms: 'terms' },
+    { terms: 'terms' },
     'review',
     {},
     online,
@@ -143,8 +143,8 @@ export const contractExamples = [
     'review',
     {},
     {
-      title: '国民生活センター｜消費者トラブルFAQ No.467',
-      url: 'https://www.faq.kokusen.go.jp/faq/show/467?site_domain=default',
+      title: '国民生活センター｜子どものオンラインゲーム課金と年齢確認',
+      url: 'https://www.kokusen.go.jp/pdf/n-20210812_2.pdf#page=5',
       note: '画面での確認方法等に関する総合判断を、年齢だけで自動化しないことを検査します。',
     },
   ),

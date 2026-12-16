@@ -16,7 +16,6 @@ import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { Facts } from '../src/engine.ts'
 import { getRule } from '../src/registry.ts'
-import { examples } from '../src/examples/index.ts'
 import type { Draft } from './work.tsx'
 import {
   Article,
@@ -38,7 +37,6 @@ export type Entry = {
   at: string
   commit: string
   receipt: Receipt
-  example?: string
   review?: { rating: Rating; note: string; at: string }
 }
 export const storageKey = 'jp-law-lab/history/v1'
@@ -50,21 +48,11 @@ function isFacts(data: unknown): data is Facts {
     Object.values(data).every((v) => typeof v === 'string' || typeof v === 'number')
   )
 }
-function sameAs(id: string | undefined, receipt: Receipt) {
-  const e = examples.find((x) => x.id === id)
-  const f = receipt.record.facts
-  if (!e || e.rule !== receipt.record.decision.rule || !isFacts(f)) return undefined
-  return Object.keys(f).length === Object.keys(e.facts).length &&
-    Object.entries(e.facts).every(([k, v]) => f[k] === v)
-    ? e
-    : undefined
-}
-export function createEntry(receipt: Receipt, draft: Draft): Entry {
+export function createEntry(receipt: Receipt): Entry {
   return {
     receipt,
     commit: __COMMIT__,
     at: new Date().toISOString(),
-    example: sameAs(draft.example, receipt)?.id,
   }
 }
 export function readHistory(): Entry[] {
@@ -149,6 +137,12 @@ function LogDetail({
       {ok && (
         <>
           <h2>{getRule(d.rule)?.name}</h2>
+          {r.record.example && (
+            <a className="text-link" href={'#case/' + r.record.example.id}>
+              {r.record.example.title}
+              <ChevronRight size={15} />
+            </a>
+          )}
           <h3>{d.headline}</h3>
           <p>{d.detail}</p>
           <FactList id={d.rule} facts={facts} />
@@ -172,7 +166,7 @@ function LogDetail({
             </ol>
             {!d.steps.length && d.refs.map((k) => <RefLink key={k} id={k} open={setRef} />)}
             <p className="muted small">{r.record.scope}</p>
-            <SourceNote example={sameAs(entry.example, r)} />
+            <SourceNote example={r.record.example} />
           </details>
           <div className="review">
             <h3>
@@ -256,7 +250,7 @@ function LogDetail({
                 id: d.rule,
                 facts: { ...facts },
                 origin: 'record',
-                example: sameAs(entry.example, r)?.id,
+                example: r.record.example?.id,
               })
             }
           >
@@ -355,7 +349,12 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
               </p>
               <p className="hash">SHA-256　{receipt?.sha256}</p>
               {isFacts(facts) && (
-                <button className="button soft" onClick={() => edit({ id: d.rule, facts, origin: 'record' })}>
+                <button
+                  className="button soft"
+                  onClick={() =>
+                    edit({ id: d.rule, facts, origin: 'record', example: receipt?.record.example?.id })
+                  }
+                >
                   条件を開く
                   <ChevronRight size={15} />
                 </button>
@@ -431,7 +430,11 @@ export function Logs({ entries, selected, select, edit, update, remove, error }:
                     )}
                   </span>
                   <strong>{getRule(entry.receipt.record.decision.rule)?.name ?? '旧版の判定'}</strong>
-                  <p>{entry.receipt.record.decision.headline}</p>
+                  <p>
+                    {typeof entry.receipt.record.example?.title === 'string'
+                      ? entry.receipt.record.example.title
+                      : entry.receipt.record.decision.headline}
+                  </p>
                 </div>
                 <ChevronRight size={17} />
               </button>

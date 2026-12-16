@@ -25,7 +25,7 @@ function json(name: string, data: unknown) {
 json('examples', examples)
 for (const e of examples) {
   assert.match(e.id, /^[a-z0-9-]+$/)
-  const receipt = await issue(e.rule, e.facts, engineId)
+  const receipt = await issue(e.rule, e.facts, engineId, e.id)
   assert.equal(receipt.record.decision.status, e.status, e.id)
   for (const [key, value] of Object.entries(e.expected))
     assert.equal(receipt.record.decision.values[key], value, e.id)

@@ -205,7 +205,7 @@ type Props = {
   draft: Draft
   change: (d: Draft) => void
   load: (e: Example) => void
-  save: (receipt: Receipt, draft: Draft) => void
+  save: (receipt: Receipt) => void
   openLog: (sha: string) => void
   saved: string[]
 }
@@ -215,6 +215,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
   const data = decide(id, facts)
   const scenario = examples.find((e) => e.id === draft.example)
   const altered = !!scenario && Object.keys(rule.fields).some((k) => scenario.facts[k] !== facts[k])
+  const reference = altered ? undefined : scenario?.id
   const [picker, setPicker] = useState<'' | 'rule' | 'case'>('')
   const [ref, setRef] = useState('')
   const [tab, setTab] = useState('steps')
@@ -240,7 +241,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     setReceipt(undefined)
     setError('')
     setNote('')
-    issue(id, facts, __ENGINE__)
+    issue(id, facts, __ENGINE__, reference)
       .then((x) => {
         if (active) setReceipt(x)
       })
@@ -250,12 +251,17 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     return () => {
       active = false
     }
-  }, [id, facts])
+  }, [id, facts, reference])
   useEffect(() => {
     setTab('steps')
     setShowDetails(false)
   }, [id, draft.example])
-  const current = receipt?.record.facts === facts && receipt.record.decision.rule === id ? receipt : undefined
+  const current =
+    receipt?.record.facts === facts &&
+    receipt.record.decision.rule === id &&
+    receipt.record.example?.id === reference
+      ? receipt
+      : undefined
   const isSaved = current && saved.includes(current.sha256)
   function edit(key: string, value: string | number) {
     const next = { ...facts }
@@ -417,7 +423,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                       return
                     }
                     try {
-                      save(current, draft)
+                      save(current)
                       setNote('この端末に保存しました。履歴でレビューを付けられます。')
                     } catch {
                       setError('端末に保存できません。JSONをダウンロードしてください。')
