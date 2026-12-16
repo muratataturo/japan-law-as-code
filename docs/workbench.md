@@ -17,3 +17,20 @@
 - ファイルを選んでも履歴には追加しません。ログの照合には HTTPS または localhost が必要です。サイトを開く際は配信元へ、外部リンクを開く際はリンク先へ通常のアクセスが発生します。
 - `dist/data/receipts/<事例ID>.json` はビルド時に公開設例のみから作成します。[設例一覧 JSON](https://muratataturo.github.io/japan-law-as-code/data/examples.json) と [判定ログの例](https://muratataturo.github.io/japan-law-as-code/data/receipts/break-overtime.json) を取得できます。照合の対象は[判定ログの仕様](decisions.md)を参照してください。
 - 編集の記録、第三者の署名、本人性、記入した事実の真偽は保証しません。法令の一部の条件から算出した結果です。実際の適用では関係法、経過措置、事実認定等を確認してください。
+
+## ブラウザからの再現試験
+
+```sh
+npm ci
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+macOS ではローカルの Google Chrome を、Linux の CI では Playwright 付属の Chromium と日本語フォントを使います。CI は毎回静的サイトをビルドし、テストを通過した成果物を main への push 時だけ公開します。公開中の版と同じコミットでビルドした後、次のコマンドで接続先を変更できます。
+
+```sh
+APP_URL=https://muratataturo.github.io/japan-law-as-code/ npm run e2e
+```
+
+[ブラウザテスト](../e2e/app.spec.ts) は全設例の見出し・根拠・ログを Node.js 版と照合します。入力不足や異常入力、比較、質問の保留、JSON の変更検出、ログの削除、根拠や証明へのリンクも確認します。幅320pxでの横方向のはみ出しと、主要画面の axe-core による検査を含みます。自動検査だけで支援技術の使い心地や WCAG 適合を保証するものではありません。

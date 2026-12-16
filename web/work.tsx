@@ -301,11 +301,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               </button>
             </div>
             <div className="input-body">
-              <button
-                className="topic-select"
-                onClick={() => setPicker('rule')}
-                aria-label={'ルールを変更　' + rule.name}
-              >
+              <button className="topic-select" onClick={() => setPicker('rule')} title="ルールを変更">
                 <div>
                   <span>{rule.area}</span>
                   <strong>{rule.name}</strong>

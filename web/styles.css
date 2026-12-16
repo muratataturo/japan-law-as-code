@@ -2463,3 +2463,8 @@ details > summary:hover {
     display: none;
   }
 }
+/* The save action changes both surface and text when a matching log is found.
+   Do not interpolate between inverse colour schemes. */
+.result-footer .button {
+  transition: box-shadow 0.14s;
+}
