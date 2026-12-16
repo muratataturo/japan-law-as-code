@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { engineId } from '../scripts/engine-id.ts'
+import { decide, rules, getRule } from '../src/registry.ts'
+import { examples } from '../src/examples/index.ts'
+import { cite } from '../src/source.ts'
+import { digest, issue, replay } from '../src/receipt.ts'
+
+test('全設例は一意で、期待値・判定・条文が整合する', () => {
+  assert.equal(new Set(examples.map((e) => e.id)).size, examples.length)
+  for (const e of examples) {
+    assert.ok(getRule(e.rule), e.id)
+    assert.equal(Boolean(e.source), ['official', 'table', 'case'].includes(e.kind), e.id)
+    if (e.source) assert.equal(new URL(e.source.url).protocol, 'https:')
+    const d = decide(e.rule, e.facts)
+    assert.equal(d.status, e.status, e.id + ' ' + d.detail)
+    for (const [k, value] of Object.entries(e.expected)) assert.equal(d.values[k], value, e.id + ' ' + k)
+    if (!['invalid', 'missing', 'review'].includes(d.status)) {
+      assert.ok(d.steps.length > 0, e.id)
+      assert.ok(Object.keys(e.expected).length, e.id)
+    }
+    for (const ref of d.refs) assert.ok(cite(ref).text.length > 0, e.id)
+    assert.deepEqual(d, decide(e.rule, structuredClone(e.facts)))
+  }
+})
+test('未指定・不正な形式・未知の項目を暗黙に補完しない', () => {
+  assert.equal(decide('unknown', {}).status, 'unsupported')
+  for (const rule of rules) {
+    const base = examples.find(
+      (e) => e.rule === rule.id && ['calculated', 'met', 'unmet'].includes(e.status),
+    )!.facts
+    for (const raw of [
+      null,
+      [],
+      false,
+      0,
+      '',
+      new Date(),
+      { ...base, undeclared: true },
+      JSON.parse('{"__proto__":{}}'),
+    ]) {
+      assert.equal(decide(rule.id, raw).status, 'invalid')
+    }
+    for (const [key, field] of Object.entries(rule.fields)) {
+      for (const value of [null, undefined, ''])
+        assert.equal(decide(rule.id, { ...base, [key]: value }).status, 'missing', rule.id + ' ' + key)
+      const bad: unknown[] =
+        field.type === 'integer'
+          ? [field.min - 1, field.max + 1, 0.5, NaN, Infinity, '1', 1e25]
+          : field.type === 'date'
+            ? ['2026-02-29', '2025-13-10', '2025-04-31', '2024-1-1', '2025-01-01T00:00:00Z']
+            : ['__proto__', 'constructor', 'unknown-key']
+      for (const value of [...bad, [], {}, true])
+        assert.equal(decide(rule.id, { ...base, [key]: value }).status, 'invalid', rule.id + ' ' + key)
+    }
+  }
+})
+test('全設例の記録を再生し、項目順に影響されない', async () => {
+  for (const e of examples) {
+    const receipt = await issue(e.rule, e.facts, engineId)
+    const inverted = Object.fromEntries(Object.entries(e.facts).reverse())
+    assert.equal(receipt.sha256, (await issue(e.rule, inverted, engineId)).sha256)
+    assert.equal(await replay(JSON.parse(JSON.stringify(receipt)), engineId), 'match')
+  }
+})
+test('再計算、版の違い、不整合、破損を区別する', async () => {
+  const data = await issue(examples[0].rule, examples[0].facts, engineId)
+  assert.equal(await replay(data, 'old'), 'version')
+  assert.equal(await replay({}, engineId), 'invalid')
+  data.record.decision.headline = '変更済み'
+  assert.equal(await replay(data, engineId), 'modified')
+  data.sha256 = await digest(data.record)
+  assert.equal(await replay(data, engineId), 'mismatch')
+})

@@ -11,7 +11,9 @@
     "sources:verify": "node scripts/sources.mjs --online",
     "sources:refresh": "node scripts/sources.mjs --refresh",
     "test": "node --test test/*.test.*",
-    "verify": "npm run sources:check && npm test"
+    "verify": "npm run sources:check && npm run typecheck && npm test",
+    "typecheck": "tsc",
+    "law": "node scripts/law.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
