@@ -1,0 +1,252 @@
+import { test, expect } from '@playwright/test'
+import type { Page } from '@playwright/test'
+import { AxeBuilder } from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { examples } from '../src/examples/index.ts'
+import { rules } from '../src/registry.ts'
+import { cite } from '../src/source.ts'
+import { issue, replay, replayLabels } from '../src/receipt.ts'
+import { engineId } from '../scripts/engine-id.ts'
+import lock from '../data/sources.lock.json' with { type: 'json' }
+import manifest from '../proofs/manifest.json' with { type: 'json' }
+
+const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
+const title = (p: Page) => p.locator('.headline h3')
+const fact = (p: Page, k: string) => p.locator('#fact-' + k)
+async function checkA11y(page: Page) {
+  const audit = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
+    .analyze()
+  expect(
+    audit.violations.map((x) => [x.id, x.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary])]),
+  ).toEqual([])
+}
+
+test('1分の差、条件の固定、例外の保留、入力訂正、原文の版と証明', async ({ page }) => {
+  await page.goto('./#case/break-overtime')
+  await expect(title(page)).toHaveText('15分不足しています')
+  await expect(page.locator('.break-chart')).toHaveAccessibleName('取得45分、必要60分、不足15分')
+  await button(page, '現在の条件を固定して比較').click()
+  await button(page, '8時間').click()
+  await expect(title(page)).toHaveText('最低時間を満たしています')
+  await expect(page.locator('.compare')).toContainText('481分')
+  await expect(page.locator('.compare')).toContainText('480分')
+  await expect(page).toHaveURL(/#work$/)
+  await button(page, '実労働時間を1増やす').click()
+  await expect(title(page)).toHaveText('15分不足しています')
+  await fact(page, 'applicability').selectOption('review')
+  await expect(title(page)).toHaveText('個別の確認が必要です')
+  await fact(page, 'work').fill('-1')
+  await expect(title(page)).toHaveText('入力を確認してください')
+  await fact(page, 'work').fill('')
+  await expect(title(page)).toHaveText('判定に必要な情報が足りません')
+  await button(page, '元に戻す').click()
+  await page.locator('.steps .ref-link').first().click()
+  const c = cite('labor.34.1')
+  await expect(page.getByRole('dialog')).toHaveAccessibleName(c.label)
+  await expect(page.locator('blockquote')).toHaveText(c.text)
+  await expect(page.getByRole('dialog')).toContainText(c.sha256)
+  await expect(page.getByRole('link', { name: /原文を開く/ })).toHaveAttribute('href', c.url)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await button(page, 'Lean 証明').click()
+  const links = page.locator('.proof-row a')
+  await expect(links).toHaveCount(manifest.filter((r) => r[1].includes('break')).length)
+  await expect(links.first()).toHaveAttribute('href', /JapanLaw\.lean#L[1-9]\d*$/)
+})
+
+test('質問の数値と適用条件を区別し、範囲外と曖昧な質問で自動判定しない', async ({ page }) => {
+  const requests: string[] = []
+  await page.goto('./')
+  await page.locator('.question input').waitFor()
+  page.on('request', (request) => requests.push(request.url()))
+  const ask = async (q: string) => {
+    await page.locator('.question input').fill(q)
+    await button(page, '論点を探す').click()
+  }
+  await ask('天気を教えて')
+  await expect(page.locator('.suggestion-box')).toContainText('特定できません')
+  await ask('相続分と相続税を知りたい')
+  await expect(page.locator('.topic-matches button')).toHaveCount(2)
+  await expect(title(page)).toHaveText('15分不足しています')
+  await ask('課税所得700万円の所得税は？')
+  await page.locator('.topic-matches button').first().click()
+  await expect(fact(page, 'taxable')).toHaveValue('7000000')
+  await expect(fact(page, 'applicability')).toHaveValue('')
+  await expect(title(page)).toHaveText('判定に必要な情報が足りません')
+  await fact(page, 'applicability').selectOption('standard')
+  await expect(title(page)).toHaveText('所得税の本税は974,000円')
+  await ask('実働8時間1分、休憩45分で足りる？')
+  await page.locator('.topic-matches button').first().click()
+  await expect(fact(page, 'work')).toHaveValue('481')
+  await expect(fact(page, 'rest')).toHaveValue('45')
+  await expect(fact(page, 'applicability')).toHaveValue('')
+  expect(requests).toEqual([])
+  expect(await page.evaluate(() => localStorage.getItem('jp-law-lab/history/v1'))).toBeNull()
+})
+
+test('明示的に保存し、レビュー・ダウンロード・CLI照合・不一致・削除を確認', async ({ page }) => {
+  await page.goto('./#case/income-nta')
+  await button(page, 'ログに保存').click()
+  await button(page, '保存済み・履歴を見る').click()
+  await expect(page.locator('.log-detail .recheck')).toHaveText(replayLabels.match)
+  await button(page, '妥当').click()
+  await page.getByRole('textbox', { name: 'レビューの理由' }).fill('国税庁の設例と本税の額を比較')
+  await button(page, 'レビューを保存').click()
+  await page.reload()
+  await expect(page.getByRole('textbox', { name: 'レビューの理由' })).toHaveValue(
+    '国税庁の設例と本税の額を比較',
+  )
+  await expect(button(page, '妥当')).toHaveAttribute('aria-pressed', 'true')
+  const download = page.waitForEvent('download')
+  await button(page, '判定 JSON').click()
+  const file = await (await download).path()
+  const receipt = JSON.parse(readFileSync(file, 'utf8'))
+  expect(receipt.record.decision.values.tax).toBe(974000)
+  expect(
+    JSON.parse(execFileSync(process.execPath, ['scripts/law.ts', 'verify', file], { encoding: 'utf8' }))
+      .result,
+  ).toBe('match')
+  const input = page.locator('input[type=file]')
+  const importStatus = page.locator('.import-result .recheck')
+  await input.setInputFiles(file)
+  await expect(importStatus).toHaveText(replayLabels.match)
+  receipt.record.decision.values.tax = 0
+  await input.setInputFiles({
+    name: 'edited.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(receipt)),
+  })
+  await expect(importStatus).toHaveText(replayLabels.modified)
+  await expect(page.locator('.import-result button')).toHaveCount(0)
+  await input.setInputFiles({ name: 'invalid.json', mimeType: 'application/json', buffer: Buffer.from('{') })
+  await expect(importStatus).toHaveText(replayLabels.invalid)
+  await button(page, '削除').click()
+  await button(page, '削除する').click()
+  await expect(page.locator('.saved-list')).toHaveCount(0)
+  const cli = execFileSync(process.execPath, ['scripts/law.ts', 'example', 'break-overtime'])
+  await input.setInputFiles({ name: 'cli.json', mimeType: 'application/json', buffer: cli })
+  await expect(importStatus).toHaveText(replayLabels.match)
+  await expect(page.locator('.saved-list')).toHaveCount(0)
+  await button(page, '条件を開く').click()
+  await expect(title(page)).toHaveText('15分不足しています')
+})
+
+test('法令・事例・検証レポートの検索と相互参照', async ({ page }) => {
+  await page.goto('./#laws')
+  await expect(page.locator('.list-heading strong')).toHaveText(lock.laws + '件')
+  await page.getByRole('combobox', { name: '法令の対象' }).selectOption('all')
+  await expect(page.locator('.list-heading strong')).toHaveText(
+    lock.catalogRows.toLocaleString('ja-JP') + '件',
+  )
+  await page.getByRole('searchbox').fill('著作権法')
+  await expect(page.locator('.law-row').first()).toContainText('原文参照のみ')
+  await page.getByRole('searchbox').fill('322AC0000000049')
+  await page.locator('.law-row').getByRole('link', { name: '休憩時間' }).click()
+  await expect(title(page)).toHaveText('15分不足しています')
+  await page.getByRole('link', { name: '事例集', exact: true }).click()
+  await page.getByRole('combobox', { name: '事例の種類' }).selectOption('case')
+  await expect(page.locator('.sample-card')).toHaveCount(examples.filter((x) => x.kind === 'case').length)
+  await button(page, '労働').click()
+  await page.locator('.sample-card').first().click()
+  await expect(page.locator('.source-note')).toContainText('大星ビル管理事件')
+  await expect(title(page)).toHaveText('個別の確認が必要です')
+  await page.getByRole('link', { name: '検証レポート', exact: true }).click()
+  await expect(page.locator('.test-row')).toHaveCount(rules.length)
+  await page.locator('.test-row summary').first().click()
+  await expect(page.locator('.test-row[open]')).toContainText('1分刻み')
+  await button(page, 'Lean 証明').click()
+  await expect(page.locator('.proof-row')).toHaveCount(manifest.length)
+  const proofLinks = await page
+    .locator('.proof-row a')
+    .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))
+  for (const h of proofLinks) expect(h).toMatch(/JapanLaw\.lean#L[1-9]\d*$/)
+  await button(page, '質問の分類').click()
+  await expect(page.locator('.mistake')).toContainText('雇止め')
+  await button(page, '誤りの検出').click()
+  await page.locator('.mutation-row summary').first().click()
+  await page.locator('.mutation-row[open] a').first().click()
+  await expect(title(page)).toHaveText('最低時間を満たしています')
+})
+
+test('公的設例の差し替えとルールの選び直し', async ({ page }) => {
+  await page.goto('./#case/income-nta')
+  await expect(page.locator('.source-note')).toContainText('国税庁')
+  await fact(page, 'taxable').fill('９，０００，０００')
+  await expect(fact(page, 'taxable')).toHaveValue('9000000')
+  await expect(page.locator('.tab-body')).toContainText('元の事例と異なります')
+  await page.locator('.topic-select').click()
+  await page.getByRole('dialog').getByRole('searchbox').fill('祝日と休日')
+  await page.locator('.picker-list button').first().click()
+  await expect(title(page)).toHaveText('判定に必要な情報が足りません')
+  await page.locator('.case-select').click()
+  await page.getByRole('dialog').getByText('存在しない2月29日').click()
+  await expect(fact(page, 'day')).toHaveValue('2025-02-29')
+  await expect(title(page)).toHaveText('入力を確認してください')
+  await fact(page, 'day').fill('2026-09-22')
+  await expect(title(page)).toHaveText('国民の休日です')
+})
+
+test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を照合', async ({ page }) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  const errors: string[] = []
+  page.on('pageerror', (error) => errors.push(error.message))
+  for (const e of examples) {
+    await page.goto('./#case/' + e.id)
+    await expect(page.locator('.case-select'), e.id).toContainText(e.title)
+    const expected = await issue(e.rule, e.facts, engineId)
+    const decision = expected.record.decision
+    expect(decision.status, e.id).toBe(e.status)
+    expect(decision.values, e.id).toMatchObject(e.expected)
+    await expect(title(page), e.id).toHaveText(decision.headline)
+    const refs = await page.locator('.outcome-citation button,.tab-body .ref-link').allTextContents()
+    expect(
+      refs.every((label) => decision.refs.map((k) => cite(k).label).includes(label)),
+      e.id,
+    ).toBe(true)
+    for (const k of decision.refs) expect(refs, e.id).toContain(cite(k).label)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), e.id).toBe(true)
+    await button(page, 'JSON').last().click()
+    const raw = await page.locator('.tab-body pre').innerText()
+    expect(JSON.parse(raw), e.id).toEqual(expected)
+    const built = JSON.parse(readFileSync('dist/data/receipts/' + e.id + '.json', 'utf8'))
+    expect(await replay(built, engineId), e.id).toBe('match')
+    expect(built, e.id).toEqual(expected)
+    await button(page, '判定の流れ').click()
+  }
+  expect(errors).toEqual([])
+})
+
+test('主要画面とモーダルをアクセシビリティ自動検査に通す', async ({ page }) => {
+  test.setTimeout(120_000)
+  await page.goto('./#work')
+  await page.locator('.steps').waitFor()
+  await checkA11y(page)
+  await page.locator('.topic-select').click()
+  await checkA11y(page)
+  await page.keyboard.press('Escape')
+  await page.locator('.outcome-citation button').click()
+  await checkA11y(page)
+  await page.keyboard.press('Escape')
+  await button(page, 'ログに保存').click()
+  await button(page, '保存済み・履歴を見る').click()
+  await page.locator('.log-detail h2').waitFor()
+  await checkA11y(page)
+  for (const hash of ['examples', 'results', 'laws']) {
+    await page.goto('./#' + hash)
+    await page
+      .locator({ examples: '.sample-card', results: '.stat', laws: '.law-row' }[hash]!)
+      .first()
+      .waitFor()
+    await checkA11y(page)
+  }
+  await page.setViewportSize({ width: 390, height: 765 })
+  await page.goto('./#case/break-overtime')
+  const jump = page.locator('.mobile-result')
+  await expect(jump).toBeVisible()
+  await checkA11y(page)
+  await jump.click()
+  await expect(page.locator('.outcome')).toBeInViewport()
+})
