@@ -11,3 +11,7 @@
 - 実装、検証、画面は [Pull Requests](https://github.com/muratataturo/japan-law-as-code/pulls?q=is%3Apr) で段階的に公開します。
 
 学習・検証用です。収録していない条項や例外もあります。個別案件の法律相談や公的な判定には使えません。
+
+## 検証を実行する
+
+Node.js 24 で `npm ci && npm run verify` を実行します。[法源台帳と再取得手順](data/README.md)では、オフラインの検査と e-Gov への照合を分けています。
