@@ -1,0 +1,451 @@
+import { useEffect, useRef, useState } from 'react'
+import {
+  BookOpenCheck,
+  Check,
+  CheckCheck,
+  ChevronRight,
+  Download,
+  History,
+  MessageSquareText,
+  RotateCcw,
+  ShieldCheck,
+  Trash2,
+  Upload,
+} from 'lucide-react'
+import type { Receipt } from '../src/receipt.ts'
+import { replay, replayLabels } from '../src/receipt.ts'
+import type { Facts } from '../src/engine.ts'
+import { getRule } from '../src/registry.ts'
+import { examples } from '../src/examples/index.ts'
+import type { Draft } from './work.tsx'
+import {
+  Article,
+  Empty,
+  External,
+  FactList,
+  PageTitle,
+  RefLink,
+  StatusBadge,
+  SourceNote,
+  base,
+  downloadJson,
+  MethodNote,
+} from './ui.tsx'
+
+const reviewLabels = { agree: '妥当', unsure: '要確認', revise: '要修正' }
+type Rating = keyof typeof reviewLabels
+export type Entry = {
+  at: string
+  commit: string
+  receipt: Receipt
+  example?: string
+  review?: { rating: Rating; note: string; at: string }
+}
+export const storageKey = 'jp-law-lab/history/v1'
+function isFacts(data: unknown): data is Facts {
+  return (
+    typeof data === 'object' &&
+    data !== null &&
+    !Array.isArray(data) &&
+    Object.values(data).every((v) => typeof v === 'string' || typeof v === 'number')
+  )
+}
+function sameAs(id: string | undefined, receipt: Receipt) {
+  const e = examples.find((x) => x.id === id)
+  const f = receipt.record.facts
+  if (!e || e.rule !== receipt.record.decision.rule || !isFacts(f)) return undefined
+  return Object.keys(f).length === Object.keys(e.facts).length &&
+    Object.entries(e.facts).every(([k, v]) => f[k] === v)
+    ? e
+    : undefined
+}
+export function createEntry(receipt: Receipt, draft: Draft): Entry {
+  return {
+    receipt,
+    commit: __COMMIT__,
+    at: new Date().toISOString(),
+    example: sameAs(draft.example, receipt)?.id,
+  }
+}
+export function readHistory(): Entry[] {
+  const raw = localStorage.getItem(storageKey)
+  if (!raw) return []
+  const entries = JSON.parse(raw)
+  if (
+    !Array.isArray(entries) ||
+    !entries.every((e: Entry) => {
+      const d = e?.receipt?.record?.decision
+      return (
+        typeof e?.at === 'string' &&
+        Number.isFinite(Date.parse(e.at)) &&
+        typeof e.commit === 'string' &&
+        /^[a-f0-9]{40}$/.test(e.commit) &&
+        typeof e.receipt?.sha256 === 'string' &&
+        /^[a-f0-9]{64}$/.test(e.receipt.sha256) &&
+        typeof d?.rule === 'string' &&
+        typeof d.headline === 'string' &&
+        (!e.review ||
+          (typeof e.review.rating === 'string' &&
+            Object.hasOwn(reviewLabels, e.review.rating) &&
+            typeof e.review.note === 'string'))
+      )
+    })
+  )
+    throw Error('履歴の保存形式を確認してください。')
+  return entries
+}
+function time(iso: string) {
+  return new Date(iso).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })
+}
+type CheckResult = keyof typeof replayLabels
+function Recheck({ label }: { label: CheckResult | undefined }) {
+  return (
+    <div className={'recheck ' + (label === 'match' ? 'green' : label ? 'amber' : '')} role="status">
+      <ShieldCheck size={18} />
+      {label ? replayLabels[label] : 'この版で再計算しています…'}
+    </div>
+  )
+}
+function rawDownload(r: Receipt) {
+  downloadJson(r, 'law-' + r.sha256.slice(0, 10))
+}
+function LogDetail({
+  entry,
+  edit,
+  remove,
+  update,
+}: {
+  entry: Entry
+  edit: (d: Draft) => void
+  remove: () => void
+  update: (e: Entry) => void
+}) {
+  const { receipt: r } = entry
+  const { decision: d, facts } = r.record
+  const [result, setResult] = useState<CheckResult>()
+  const [ref, setRef] = useState('')
+  const [confirm, setConfirm] = useState(false)
+  const [rating, setRating] = useState<Rating | ''>(entry.review?.rating ?? '')
+  const [memo, setMemo] = useState(entry.review?.note ?? '')
+  const [message, setMessage] = useState('')
+  useEffect(() => {
+    let active = true
+    replay(r, __ENGINE__).then((s) => {
+      if (active) setResult(s)
+    })
+    return () => {
+      active = false
+    }
+  }, [r])
+  const ok = result === 'match' && isFacts(facts)
+  const changed = memo !== (entry.review?.note ?? '') || rating !== (entry.review?.rating ?? '')
+  return (
+    <section className="panel log-detail">
+      <div className="section-line">
+        <strong>{time(entry.at)} 保存</strong>
+        {ok && <StatusBadge value={d.status} />}
+      </div>
+      <Recheck label={result} />
+      {ok && (
+        <>
+          <h2>{getRule(d.rule)?.name}</h2>
+          <h3>{d.headline}</h3>
+          <p>{d.detail}</p>
+          <FactList id={d.rule} facts={facts} />
+          <details open>
+            <summary>判定の流れと根拠</summary>
+            <ol className="steps">
+              {d.steps.map((s, i) => (
+                <li key={i}>
+                  <span className="step-num">{i + 1}</span>
+                  <div className="step-copy">
+                    <h4>{s.label}</h4>
+                    <p>{s.detail}</p>
+                    <div className="ref-list">
+                      {s.refs.map((k) => (
+                        <RefLink key={k} id={k} open={setRef} />
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {!d.steps.length && d.refs.map((k) => <RefLink key={k} id={k} open={setRef} />)}
+            <p className="muted small">{r.record.scope}</p>
+            <SourceNote example={sameAs(entry.example, r)} />
+          </details>
+          <div className="review">
+            <h3>
+              <MessageSquareText size={17} />
+              判定へのレビュー
+            </h3>
+            <div className="chips" aria-label="レビューの評価">
+              {(Object.keys(reviewLabels) as Rating[]).map((k) => (
+                <button
+                  className={'chip ' + (rating === k ? 'active' : '')}
+                  key={k}
+                  onClick={() => {
+                    setRating(k)
+                    setMessage('')
+                  }}
+                  aria-pressed={rating === k}
+                >
+                  {reviewLabels[k]}
+                </button>
+              ))}
+            </div>
+            <textarea
+              aria-label="レビューの理由"
+              maxLength={1200}
+              placeholder="妥当と考えた根拠や、気になる例外を書き留める"
+              rows={3}
+              value={memo}
+              onChange={(e) => {
+                setMemo(e.target.value)
+                setMessage('')
+              }}
+            />
+            <div className="actions">
+              <button
+                className="button primary"
+                disabled={!rating || !changed}
+                onClick={() => {
+                  if (!rating) return
+                  try {
+                    update({ ...entry, review: { rating, note: memo, at: new Date().toISOString() } })
+                    setMessage('レビューを保存しました。')
+                  } catch {
+                    setMessage('保存できませんでした。ほかのタブで変更されていないか確認してください。')
+                  }
+                }}
+              >
+                <Check size={16} />
+                レビューを保存
+              </button>
+              {entry.review && (
+                <button
+                  className="plain"
+                  onClick={() => downloadJson(entry, 'review-' + r.sha256.slice(0, 10))}
+                >
+                  <Download size={16} />
+                  レビュー付き JSON
+                </button>
+              )}
+            </div>
+            {message && (
+              <p role="status" className="small">
+                {message}
+              </p>
+            )}
+            <p className="muted small">レビューは照合の対象外です。評価とメモはこの端末に保存されます。</p>
+          </div>
+        </>
+      )}
+      <details>
+        <summary>バージョンと判定ログ</summary>
+        <div className="mono hash">SHA-256　{r.sha256}</div>
+        <External href={base + '/tree/' + entry.commit}>保存時のコード {entry.commit.slice(0, 7)}</External>
+        <pre tabIndex={0}>{JSON.stringify(r, null, 2)}</pre>
+      </details>
+      <div className="actions">
+        {ok && (
+          <button
+            className="button soft"
+            onClick={() =>
+              edit({
+                id: d.rule,
+                facts: { ...facts },
+                origin: 'record',
+                example: sameAs(entry.example, r)?.id,
+              })
+            }
+          >
+            <RotateCcw size={16} />
+            条件を開く
+          </button>
+        )}
+        <button className="button outline" onClick={() => rawDownload(r)}>
+          <Download size={16} />
+          判定 JSON
+        </button>
+        <button className="plain danger" onClick={() => setConfirm(!confirm)}>
+          <Trash2 size={16} />
+          削除
+        </button>
+      </div>
+      {confirm && (
+        <div className="confirmation">
+          <p>この判定ログとレビューをこの端末から削除しますか？</p>
+          <div className="actions">
+            <button className="button outline" onClick={() => setConfirm(false)}>
+              キャンセル
+            </button>
+            <button className="button danger" onClick={remove}>
+              削除する
+            </button>
+          </div>
+        </div>
+      )}
+      {ref && <Article id={ref} close={() => setRef('')} />}
+    </section>
+  )
+}
+
+function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
+  const file = useRef<HTMLInputElement>(null)
+  const [result, setResult] = useState<CheckResult>()
+  const [receipt, setReceipt] = useState<Receipt>()
+  const [name, setName] = useState('')
+  const request = useRef(0)
+  async function verify(f: File) {
+    const seq = ++request.current
+    setReceipt(undefined)
+    setResult(undefined)
+    setName(f.name)
+    try {
+      if (f.size > 1000000) throw Error()
+      const json = JSON.parse(await f.text())
+      const raw = json?.receipt ?? json
+      const answer = await replay(raw, __ENGINE__)
+      if (seq !== request.current) return
+      setResult(answer)
+      if (answer === 'match') setReceipt(raw)
+    } catch {
+      if (seq === request.current) setResult('invalid')
+    }
+  }
+  const d = receipt?.record.decision
+  const facts = receipt?.record.facts
+  return (
+    <section className="panel file-check">
+      <div className="section-line">
+        <div>
+          <h2>
+            <BookOpenCheck size={19} />
+            ログを照合
+          </h2>
+          <p className="small muted">
+            1 MB 以内の JSON を読み込みます。レビューを除く判定部分を端末内で照合します。
+          </p>
+        </div>
+        <input
+          ref={file}
+          hidden
+          type="file"
+          accept=".json,application/json"
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            if (f) void verify(f)
+            e.target.value = ''
+          }}
+        />
+        <button className="button outline" onClick={() => file.current?.click()}>
+          <Upload size={16} />
+          JSON を選ぶ
+        </button>
+      </div>
+      {name && (
+        <div className="import-result">
+          <strong>{name}</strong>
+          <Recheck label={result} />
+          {d && (
+            <>
+              <p>
+                {getRule(d.rule)?.name}　{d.headline}
+              </p>
+              <p className="hash">SHA-256　{receipt?.sha256}</p>
+              {isFacts(facts) && (
+                <button className="button soft" onClick={() => edit({ id: d.rule, facts, origin: 'record' })}>
+                  条件を開く
+                  <ChevronRight size={15} />
+                </button>
+              )}
+              <details>
+                <summary>照合した内容</summary>
+                <pre tabIndex={0}>{JSON.stringify(receipt, null, 2)}</pre>
+              </details>
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  )
+}
+
+type Props = {
+  entries: Entry[]
+  selected: string
+  select: (s: string) => void
+  edit: (d: Draft) => void
+  update: (e: Entry) => void
+  remove: (e: Entry) => void
+  error: boolean
+}
+export function Logs({ entries, selected, select, edit, update, remove, error }: Props) {
+  const active = entries.find((x) => x.receipt.sha256 === selected) ?? entries[0]
+  return (
+    <>
+      <PageTitle
+        title="判定履歴"
+        description="このブラウザで保存した判定ログを再計算し、根拠を読み返せます。"
+      >
+        <span className="privacy">
+          <History size={16} />
+          {entries.length}件を保存
+        </span>
+      </PageTitle>
+      <VerifyFile edit={edit} />
+      {error && (
+        <MethodNote text="端末の履歴を読み書きできませんでした。保存設定と空き容量を確認してください。" />
+      )}
+      {!entries.length ? (
+        <div className="panel">
+          <Empty
+            title="保存された判定はありません"
+            detail="判定画面で「ログに保存」を選ぶと、ここで評価やメモを追加できます。"
+          />
+          <div className="empty-action">
+            <a href="#work" className="button primary">
+              判定する
+              <ChevronRight size={16} />
+            </a>
+          </div>
+        </div>
+      ) : (
+        <div className="log-grid">
+          <div className="panel saved-list">
+            {entries.map((entry) => (
+              <button
+                key={entry.receipt.sha256}
+                onClick={() => select(entry.receipt.sha256)}
+                aria-pressed={active === entry}
+              >
+                <div>
+                  <span>
+                    {time(entry.at)}
+                    {entry.review && (
+                      <span className="review-tag">
+                        <CheckCheck size={14} />
+                        {reviewLabels[entry.review.rating]}
+                      </span>
+                    )}
+                  </span>
+                  <strong>{getRule(entry.receipt.record.decision.rule)?.name ?? '旧版の判定'}</strong>
+                  <p>{entry.receipt.record.decision.headline}</p>
+                </div>
+                <ChevronRight size={17} />
+              </button>
+            ))}
+          </div>
+          <LogDetail
+            key={active.receipt.sha256}
+            entry={active}
+            edit={edit}
+            remove={() => remove(active)}
+            update={update}
+          />
+        </div>
+      )}
+    </>
+  )
+}

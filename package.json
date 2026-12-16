@@ -19,11 +19,26 @@
     "verify:all": "npm run verify && npm run prove",
     "classifier": "node scripts/classifier.ts",
     "matrix": "node scripts/matrix.ts",
-    "mutations": "node scripts/mutations.ts"
+    "mutations": "node scripts/mutations.ts",
+    "dev": "vite --host 127.0.0.1",
+    "build": "npm run typecheck && vite build && node scripts/ship.ts",
+    "preview": "vite preview --host 127.0.0.1",
+    "e2e": "playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0",
     "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
     "prettier": "3.7.4",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  },
+  "dependencies": {
+    "lucide-react": "1.93.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }
