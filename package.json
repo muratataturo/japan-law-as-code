@@ -11,12 +11,13 @@
     "sources:verify": "node scripts/sources.mjs --online",
     "sources:refresh": "node scripts/sources.mjs --refresh",
     "test": "node --test test/*.test.*",
-    "verify": "npm run sources:check && npm run typecheck && npm test",
+    "verify": "npm run sources:check && npm run typecheck && npm test && npm run classifier",
     "typecheck": "tsc",
     "law": "node scripts/law.ts",
     "holidays:verify": "node scripts/check-holidays.mjs",
     "prove": "node scripts/proofs.ts",
-    "verify:all": "npm run verify && npm run prove"
+    "verify:all": "npm run verify && npm run prove",
+    "classifier": "node scripts/classifier.ts"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
