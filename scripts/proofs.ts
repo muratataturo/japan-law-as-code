@@ -1,0 +1,183 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import manifest from '../proofs/manifest.json' with { type: 'json' }
+import { decide, getRule } from '../src/registry.ts'
+import { leaveBand } from '../src/rules/labor.ts'
+import { defaultCap, interestCap } from '../src/rules/interest.ts'
+import { twoThirds, third, majority } from '../src/rules/votes.ts'
+import { thousand } from '../src/rules/tax.ts'
+
+const read = (file: string) => readFileSync(file, 'utf8')
+const version = read('lean-toolchain').trim().split(':v')[1]
+const theoremFile = 'proofs/JapanLaw.lean'
+const body = read(theoremFile)
+const names = Array.from(body.matchAll(/^theorem (\w+)/gm), (m) => m[1])
+assert.equal(new Set(names).size, names.length)
+assert.deepEqual(
+  names,
+  manifest.map((row) => row[0]),
+)
+assert.doesNotMatch(body, /\b(sorry|admit|axiom|unsafe|native_decide)\b/)
+for (const [, ids] of manifest) for (const id of ids) assert.ok(getRule(id), id)
+
+const applicability = 'standard'
+const family = { spouse: 'yes', children: 0, grandchildren: 0, ancestors: 0, full: 0, half: 0, applicability }
+const estate = (k: number) => decide('estate', { ...family, taxable: k * 1000 }).values.tax
+const day = (i: number) => new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10)
+function compare(line: string) {
+  const [kind, ...raw] = line.split(',')
+  assert.ok(
+    raw.every((x) => /^\d+$/.test(x) && Number.isSafeInteger(Number(x))),
+    line,
+  )
+  const [x, y, z, u, v] = raw.map(Number)
+  const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
+  switch (kind) {
+    case 'break':
+      equal(decide('break', { work: x, rest: 0, applicability }).values.required, y)
+      break
+    case 'notice':
+      equal(decide('notice', { notice: x, applicability }).values.days, y)
+      break
+    case 'attendance':
+      equal(
+        decide('leave', {
+          total: x,
+          attended: y,
+          months: 18,
+          minutes: 2400,
+          period: 'weekly',
+          days: 5,
+          applicability,
+        }).values.grant,
+        z ? 11 : 0,
+      )
+      break
+    case 'band':
+      equal(leaveBand(y, 'annual', x), z)
+      break
+    case 'designation':
+      equal(decide(kind, { grant: x, credited: y, applicability }).values.remaining, z)
+      break
+    case 'conversion':
+      equal(decide(kind, { months: x, contracts: y, applicability }).values.eligible, z)
+      break
+    case 'postpartum':
+      equal(
+        decide(kind, { day: x, request: y ? 'yes' : 'no', doctor: z ? 'yes' : 'no' }).values.restricted,
+        u,
+      )
+      break
+    case 'interest':
+      equal(interestCap(x), y)
+      equal(defaultCap(x, false), z)
+      equal(defaultCap(x, true), u)
+      break
+    case 'votes':
+      equal(third(x), y)
+      equal(twoThirds(x), z)
+      equal(majority(x), u)
+      break
+    case 'stock':
+      equal(decide(kind, { total: x, attending: x, votes: y, kind: 'special', applicability }).values.met, z)
+      break
+    case 'amendment':
+      equal(decide(kind, { lower: x, lowerYes: y, upper: 248, upperYes: 166 }).values.met, z)
+      break
+    case 'allowance':
+      equal(
+        decide(kind, { others: x, adopted: 0, natural: x ? 'yes' : 'no', applicability }).values.amount,
+        y,
+      )
+      break
+    case 'land':
+      equal(
+        decide(kind, { stage: x === 30 ? 'first' : x === 20 ? 'renew' : 'later', years: y, applicability })
+          .values.years,
+        z,
+      )
+      break
+    case 'round':
+      equal(thousand(x), y)
+      break
+    case 'tax':
+      equal(decide('income', { taxable: x * 1000, applicability }).values.tax, y)
+      equal(decide('gift', { general: x * 1000 + 1100000, preferred: 0, applicability }).values.tax, z)
+      equal(decide('gift', { general: 0, preferred: x * 1000 + 1100000, applicability }).values.tax, u)
+      equal(estate(x), v)
+      break
+    case 'estate':
+      equal(estate(x), y)
+      break
+    case 'window':
+      equal(
+        decide('cooling', { method: y === 8 ? 'door' : 'work', start: day(x), sent: day(z), applicability })
+          .values.end,
+        day(z),
+      )
+      break
+    default:
+      throw new Error('unexpected Lean vector ' + line)
+  }
+  return kind
+}
+const home = mkdtempSync(join(tmpdir(), 'jp-law-lean-'))
+function lean(...args: string[]) {
+  return execFileSync('lean', ['-DwarningAsError=true', ...args], {
+    env: { ...process.env, LEAN_PATH: home },
+    encoding: 'utf8',
+    maxBuffer: 32 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'inherit'],
+  })
+}
+try {
+  const versionText = lean('--version')
+  assert.ok(versionText.includes('version ' + version + ','), versionText)
+  lean('-R', 'proofs', '-o', join(home, 'JapanLaw.olean'), theoremFile)
+  const audit = join(home, 'Audit.lean')
+  writeFileSync(
+    audit,
+    'import JapanLaw\n' + names.map((name) => '#print axioms JapanLaw.' + name).join('\n') + '\n',
+  )
+  const output = lean(audit)
+  const lines = output.trim().split('\n')
+  assert.equal(lines.length, names.length, output)
+  for (const [i, line] of lines.entries()) {
+    assert.ok(line.startsWith("'JapanLaw." + names[i] + "' "), line)
+    if (line.endsWith('does not depend on any axioms')) continue
+    const axioms = line.match(/depends on axioms: \[(.*)\]/)?.[1].split(', ')
+    assert.ok(axioms && axioms.every((x) => ['propext', 'Classical.choice', 'Quot.sound'].includes(x)), line)
+  }
+  console.log(output)
+  const vectors = lean('--run', 'proofs/Compare.lean')
+  const counts: Record<string, number> = {}
+  const rows = vectors.trim().split('\n')
+  for (const line of rows) {
+    const key = compare(line)
+    counts[key] = (counts[key] ?? 0) + 1
+  }
+  const sha = (s: string) => createHash('sha256').update(s).digest('hex')
+  const report = {
+    version,
+    theorems: names.length,
+    rows: rows.length,
+    counts,
+    proofHash: sha(body),
+    witnessHash: sha(vectors),
+  }
+  const rendered = JSON.stringify(report, null, 2) + '\n'
+  if (process.argv.includes('--update')) writeFileSync('proofs/results.json', rendered)
+  else
+    assert.equal(
+      read('proofs/results.json'),
+      rendered,
+      'Proof report differs. Review definitions and the changed witnesses.',
+    )
+  console.log(rendered)
+} finally {
+  rmSync(home, { recursive: true, force: true })
+}

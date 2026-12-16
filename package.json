@@ -14,7 +14,9 @@
     "verify": "npm run sources:check && npm run typecheck && npm test",
     "typecheck": "tsc",
     "law": "node scripts/law.ts",
-    "holidays:verify": "node scripts/check-holidays.mjs"
+    "holidays:verify": "node scripts/check-holidays.mjs",
+    "prove": "node scripts/proofs.ts",
+    "verify:all": "npm run verify && npm run prove"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
