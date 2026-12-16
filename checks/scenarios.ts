@@ -1,0 +1,351 @@
+import type { Facts, Status } from '../src/engine.ts'
+import { quick } from './quick.ts'
+import cabinet from '../data/cabinet-holidays.json' with { type: 'json' }
+
+// A suite emits expected values, not implementation calls. Keep oracles independent of src/rules.
+export type Probe = (input: Facts, status: Status, expected?: Facts) => void
+export type Suite = { rule: string; method: string; generate: (probe: Probe) => void }
+const group = (rule: string, method: string, generate: (probe: Probe) => void): Suite => ({
+  rule,
+  method,
+  generate,
+})
+const applicability = 'standard'
+const verdict = (ok: boolean) => (ok ? 'met' : 'unmet')
+const date = (year: number, month: number, day: number) =>
+  new Date(Date.UTC(year, month - 1, day)).toISOString().slice(0, 10)
+const nth = (n: number) => date(2024, 1, n)
+const holidays: Record<string, string> = cabinet.days
+const family = { spouse: 'yes', children: 0, grandchildren: 0, ancestors: 0, full: 0, half: 0, applicability }
+const tables = [
+  [10, 7, 5, 3, 1],
+  [11, 8, 6, 4, 2],
+  [12, 9, 6, 4, 2],
+  [14, 10, 8, 5, 2],
+  [16, 12, 9, 6, 3],
+  [18, 13, 10, 6, 3],
+  [20, 15, 11, 7, 3],
+]
+const suites: Suite[] = [
+  group('break', '1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査', (p) => {
+    for (let work = 0; work <= 1440; work++) {
+      const required = 45 * Number(work >= 361) + 15 * Number(work >= 481)
+      for (let rest = 0; rest <= Math.min(1440, 1441 - work); rest++) {
+        const f = { work, rest, applicability }
+        if (work + rest > 1440 || (!work && rest > 0)) p(f, 'invalid')
+        else p(f, verdict(rest >= required), { required, shortfall: rest < required ? required - rest : 0 })
+      }
+    }
+  }),
+  group(
+    'leave',
+    '全労働日1〜366日の全出勤数を欠勤許容日数で判定。比例付与表は全7列・日数・週30時間の前後を照合',
+    (p) => {
+      for (let total = 1; total <= 366; total++)
+        for (let attended = 0; attended <= total + 1; attended++) {
+          const f = { total, attended, months: 18, minutes: 2400, period: 'weekly', days: 5, applicability }
+          if (attended > total) p(f, 'invalid')
+          else if (total - attended > Math.floor(total / 5)) p(f, 'unmet', { grant: 0 })
+          else p(f, 'calculated', { grant: 11 })
+        }
+      for (let year = 0; year <= 10; year++)
+        for (const minutes of [1200, 1799, 1800, 1801])
+          for (let days = 1; days <= 366; days++) {
+            const f = {
+              months: 6 + 12 * year,
+              total: 100,
+              attended: 80,
+              minutes,
+              days,
+              period: 'annual',
+              applicability,
+            }
+            const category =
+              minutes >= 1800
+                ? 0
+                : days <= 47
+                  ? 5
+                  : days <= 72
+                    ? 4
+                    : days <= 120
+                      ? 3
+                      : days <= 168
+                        ? 2
+                        : days <= 216
+                          ? 1
+                          : 0
+            const grant = tables[Math.min(year, 6)][category] ?? 0
+            p(f, grant ? 'calculated' : 'unmet', { grant })
+          }
+    },
+  ),
+  group('designation', '法定付与0〜20日、請求・計画取得0〜40日を全組合せで比較', (p) => {
+    for (let grant = 0; grant <= 20; grant++)
+      for (let credited = 0; credited <= 40; credited++) {
+        p({ grant, credited, applicability }, 'calculated', {
+          remaining: grant <= 9 ? 0 : credited >= 5 ? 0 : 5 - credited,
+        })
+      }
+  }),
+  group('notice', '予告期間0〜3,650日と、30日に届くまでの最小の追加日数を照合', (p) => {
+    for (let notice = 0; notice <= 3650; notice++) {
+      let days = 0
+      while (notice + days < 30) days++
+      p({ notice, applicability }, 'calculated', { days })
+    }
+  }),
+  group('conversion', '契約1〜60件・通算1〜240か月で、月数と契約数の矛盾を含め検査', (p) => {
+    for (let contracts = 1; contracts <= 60; contracts++)
+      for (let months = 1; months <= 240; months++) {
+        const f = { months, contracts, applicability }
+        if (contracts > months) p(f, 'invalid')
+        else p(f, verdict(contracts > 1 && months >= 61))
+      }
+  }),
+  group('postpartum', '産後365日 × 本人の請求3区分 × 医師の判断3区分。未確認の分岐を含む', (p) => {
+    const options = ['yes', 'no', 'unknown']
+    for (let day = 1; day <= 365; day++)
+      for (const request of options)
+        for (const doctor of options) {
+          const f = { day, request, doctor }
+          if (day >= 57) p(f, 'calculated', { restricted: 0 })
+          else if (day <= 42 || request === 'no' || doctor === 'no') p(f, 'calculated', { restricted: 1 })
+          else if (doctor === 'yes' && request === 'yes') p(f, 'calculated', { restricted: 0 })
+          else p(f, 'review')
+        }
+  }),
+  group('holiday', '2022〜2027年の毎日を内閣府のCSVで照合。休日の内訳は同府の備考と比較', (p) => {
+    for (let i = 1; i <= 2191; i++) {
+      const day = date(2022, 1, i)
+      const n = holidays[day]
+      const name = n === '休日' ? (day === '2026-09-22' ? '国民の休日' : '振替休日') : (n ?? 'なし')
+      p({ day }, 'calculated', { name })
+    }
+  }),
+  group('adult', '連続8年分の生年月日を18年後の前後5日間で検査。2月29日の年繰上げを含む', (p) => {
+    for (let i = 1; i <= 2922; i++) {
+      const born = date(2005, 1, i)
+      const [y, m, d] = born.split('-').map(Number)
+      for (let offset = -2; offset <= 2; offset++)
+        p({ born, on: date(y + 18, m, d + offset) }, verdict(offset >= 0), { adult: Number(offset >= 0) })
+    }
+  }),
+  group('election', '国政選挙の投票と6種類の被選挙権を年齢の境界5日間で比較', (p) => {
+    const offices = { voter: 18, lower: 25, upper: 30, governor: 30, mayor: 25, prefecture: 25, council: 25 }
+    for (const [post, minimum] of Object.entries(offices))
+      for (let i = 1; i <= 1461; i++) {
+        const born = date(2005, 1, i)
+        const [y, m, d] = born.split('-').map(Number)
+        for (let offset = -2; offset <= 2; offset++)
+          p({ born, on: date(y + minimum, m, d + offset), post }, verdict(offset >= -1), { minimum })
+      }
+  }),
+  group('period', '初日算入・不算入と、日・週・月・年の末日を暦計算の別式で比較', (p) => {
+    for (let i = 1; i <= 1461; i++)
+      for (const start of ['later', 'midnight'])
+        for (const unit of ['days', 'weeks', 'months', 'years'])
+          for (const amount of [1, 2, 6, 12]) {
+            const event = nth(i),
+              first = nth(i + Number(start === 'later'))
+            const [y, m, d] = first.split('-').map(Number)
+            const target = m + amount * (unit === 'years' ? 12 : 1)
+            const end =
+              unit === 'days' || unit === 'weeks'
+                ? date(y, m, d + amount * (unit === 'weeks' ? 7 : 1) - 1)
+                : date(y, target, Math.min(d - 1, new Date(Date.UTC(y, target, 0)).getUTCDate()))
+            p({ event, start, amount, unit, custom: 'none' }, 'calculated', { first, end, adjusted: end })
+          }
+  }),
+  group('registry', '国内の出生と死亡の届出期間を4年分の日付から初日算入で確認', (p) => {
+    for (let i = 1; i <= 1461; i++)
+      for (const event of ['birth', 'death']) {
+        p({ event, on: nth(i), location: 'jp' }, 'calculated', { end: nth(i + (event === 'birth' ? 13 : 6)) })
+      }
+  }),
+  ...['appeal', 'suit'].map((rule) =>
+    group(rule, '毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較', (p) => {
+      for (let m = 1; m <= 12; m++)
+        for (let d = 1; d <= 27; d++)
+          for (let gap = 0; gap <= 13; gap++) {
+            const made = date(2025, m, d),
+              learned = date(2025, m + gap, d)
+            const byAction = date(2026, m, d),
+              byKnowledge = date(2025, m + gap + (rule === 'appeal' ? 3 : 6), d)
+            p({ made, learned, applicability }, 'calculated', {
+              byAction,
+              byKnowledge,
+              end: [byAction, byKnowledge].sort()[0],
+            })
+          }
+    }),
+  ),
+  group('court-day', '民事訴訟の休日調整を内閣府データ・土日・年末年始から逆順に計算', (p) => {
+    let next = ''
+    for (let i = 2191; i >= 1; i--) {
+      const end = date(2022, 1, i)
+      const w = new Date(end).getUTCDay()
+      if (w > 0 && w < 6 && !holidays[end] && end.slice(5) > '01-03' && end.slice(5) < '12-29') next = end
+      if (next) p({ end, applicability }, 'calculated', { adjusted: next })
+      else p({ end, applicability }, 'review')
+    }
+  }),
+  group('inheritance', '配偶者の有無と第1〜第3順位の人数を変化。均等な取り分の逆数で確認', (p) => {
+    for (const spouse of ['no', 'yes'])
+      for (const key of ['children', 'ancestors', 'full'])
+        for (let count = 1; count <= 100; count++) {
+          const base = spouse === 'no' ? 1 : key === 'children' ? 2 : key === 'ancestors' ? 3 : 4
+          const denom = base * count
+          p({ ...family, spouse, [key]: count }, 'calculated', {
+            [key]: denom === 1 ? '1' : '1/' + denom,
+            ...(spouse === 'yes' ? { spouse: base - 1 + '/' + base } : {}),
+          })
+        }
+  }),
+  group('allowance', '養子の算入人数、実子の有無と上限を検査。実子あり・他の相続人0人は保留', (p) => {
+    for (let others = 0; others <= 8; others++)
+      for (let adopted = 0; adopted <= 20; adopted++)
+        for (const natural of ['yes', 'no']) {
+          const f = { others, adopted, natural, applicability }
+          if (natural === 'yes' && !others) p(f, 'review')
+          else {
+            const count = others + Number(adopted > 0) + Number(natural === 'no' && adopted >= 2)
+            p(f, 'calculated', { count, amount: (5 + count) * 6000000 })
+          }
+        }
+  }),
+  group('estate', '配偶者と子1〜6人の仮定取得額を国税庁の速算表で計算し、総額と比較', (p) => {
+    for (let children = 1; children <= 6; children++)
+      for (let k = 0; k <= 2000000; k += 601) {
+        const taxable = k * 1000
+        const tax =
+          quick('estate', Math.floor(k / 2) * 1000) +
+          children * quick('estate', Math.floor(k / (2 * children)) * 1000)
+        p({ ...family, children, taxable }, 'calculated', { tax })
+      }
+  }),
+  group('income', '0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合', (p) => {
+    for (let taxable = 0; taxable <= 330000000; taxable += 1000)
+      p({ taxable, applicability }, 'calculated', { tax: quick('income', taxable) })
+  }),
+  group('gift', '控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較', (p) => {
+    for (let base = 0; base <= 50000000; base += 1000) {
+      const total = base + 1100000
+      p({ general: total, preferred: 0, applicability }, 'calculated', { tax: quick('general', base) })
+      p({ preferred: total, general: 0, applicability }, 'calculated', { tax: quick('preferred', base) })
+      if (base % 10000 === 0) {
+        const general = Math.floor(total / 7),
+          preferred = total - general
+        const share = (tax: number, part: number) => Number((BigInt(tax) * BigInt(part)) / BigInt(total))
+        const tax = share(quick('general', base), general) + share(quick('preferred', base), preferred)
+        p({ general, preferred, applicability }, 'calculated', { tax })
+      }
+    }
+  }),
+  group('interest', '10万・100万円の前後10円を1円刻み、年0〜25%を0.01ポイント刻みで照合', (p) => {
+    for (const threshold of [100000, 1000000])
+      for (let principal = threshold - 10; principal <= threshold + 10; principal++) {
+        const cap = 2000 - 200 * Number(principal >= 100000) - 300 * Number(principal >= 1000000)
+        for (let rate = 0; rate <= 2500; rate++)
+          p({ kind: 'single', principal, rate, balance: 0 }, verdict(rate <= cap), { cap })
+      }
+  }),
+  group('damages', '営業・非営業、元本区分ごとに年0〜30%を0.01ポイント刻みで検査', (p) => {
+    for (const kind of ['business', 'private'])
+      for (const [principal, limit] of [
+        [99999, 2920],
+        [100000, 2628],
+        [1000000, 2190],
+      ]) {
+        const cap = kind === 'business' ? 2000 : limit
+        for (let rate = 0; rate <= 3000; rate++) p({ kind, principal, rate }, verdict(rate <= cap), { cap })
+      }
+  }),
+  group('cancellation', '解約料と確認済みの平均的損害を1円単位の差額から検査', (p) => {
+    for (const average of [0, 1000, 100000, 1000000])
+      for (let delta = -1000; delta <= 1000; delta++) {
+        if (average + delta < 0) continue
+        p({ average, fee: average + delta, applicability }, verdict(delta <= 0), {
+          excess: Math.max(0, delta),
+        })
+      }
+  }),
+  group('consumer-delay', '単利年率0〜30%で境界と超過分を検査', (p) => {
+    for (let rate = 0; rate <= 3000; rate++)
+      p({ rate, applicability }, verdict(rate <= 1460), { excess: rate > 1460 ? rate - 1460 : 0 })
+  }),
+  group('cooling', 'うるう年366日 × 6類型 × 受領から25日分と通販の保留', (p) => {
+    for (let i = 1; i <= 366; i++) {
+      for (const [method, days] of Object.entries({
+        door: 8,
+        phone: 8,
+        purchase: 8,
+        service: 8,
+        work: 20,
+        chain: 20,
+      })) {
+        for (let k = 1; k <= 25; k++)
+          p({ method, start: nth(i), sent: nth(i + k - 1), applicability }, verdict(k <= days), {
+            end: nth(i + days - 1),
+          })
+      }
+      p({ method: 'online', start: nth(i), sent: nth(i), applicability }, 'review')
+    }
+  }),
+  group('mail-return', '4年分の引渡日ごとに、特約なし・表示あり・未確認を比較', (p) => {
+    for (let i = 1; i <= 1461; i++) {
+      p({ received: nth(i), terms: 'none' }, 'calculated', { end: nth(i + 7) })
+      for (const terms of ['terms', 'review']) p({ received: nth(i), terms }, 'review')
+    }
+  }),
+  group('minor', '有償の契約と例外3類型、事実評価が必要な場合を全件比較', (p) => {
+    p({ action: 'purchase' }, 'calculated', { consent: 1 })
+    for (const action of ['benefit', 'allowed', 'business']) p({ action }, 'calculated', { consent: 0 })
+    p({ action: 'review' }, 'review')
+  }),
+  group('land', '設定・初回更新・2回目以降の更新それぞれで合意期間0〜999年を検査', (p) => {
+    for (const [stage, lower] of Object.entries({ first: 30, renew: 20, later: 10 }))
+      for (let years = 0; years <= 999; years++)
+        p({ stage, years, applicability }, 'calculated', { years: years < lower ? lower : years })
+  }),
+  group('building', '普通借家・定期借家・未確認を1〜1,200か月で比較', (p) => {
+    for (let months = 1; months <= 1200; months++) {
+      p({ months, kind: 'standard' }, 'calculated', { indefinite: Number(months <= 11) })
+      p({ months, kind: 'fixed' }, 'calculated', { indefinite: 0 })
+      p({ months, kind: 'review' }, 'review')
+    }
+  }),
+  group('marriage', '双方の満年齢0〜150歳の組合せを個別の不等式で確認', (p) => {
+    for (let first = 0; first <= 150; first++)
+      for (let second = 0; second <= 150; second++) p({ first, second }, verdict(first >= 18 && second >= 18))
+  }),
+  group('quorum', '総議員1〜1,000人の全出席数と総数超過の矛盾を確認', (p) => {
+    for (let seats = 1; seats <= 1000; seats++)
+      for (let present = 0; present <= seats + 1; present++)
+        p({ seats, present }, present > seats ? 'invalid' : verdict(3 * present >= seats))
+  }),
+  group('repass', '総議員1〜100人で全出席・賛成数を変化させ、分母2種類を照合', (p) => {
+    for (let seats = 1; seats <= 100; seats++)
+      for (let present = 0; present <= seats; present++)
+        for (let yes = 0; yes <= present; yes++)
+          p({ seats, present, yes }, verdict(3 * present >= seats && 3 * yes >= 2 * present))
+  }),
+  group('amendment', '衆院465人・参院248人を仮定し、それぞれの全賛成数を独立に比較', (p) => {
+    for (let lowerYes = 0; lowerYes <= 465; lowerYes++)
+      for (let upperYes = 0; upperYes <= 248; upperYes++)
+        p({ lower: 465, upper: 248, lowerYes, upperYes }, verdict(lowerYes >= 310 && upperYes >= 166))
+  }),
+  group('stock', '行使可能な議決権1〜100個の全出席・賛成数を普通決議・特別決議の両方で確認', (p) => {
+    for (let total = 1; total <= 100; total++)
+      for (let attending = 0; attending <= total; attending++)
+        for (let votes = 0; votes <= attending; votes++)
+          for (const kind of ['ordinary', 'special'])
+            p(
+              { total, attending, votes, kind, applicability },
+              verdict(
+                attending * 2 > total &&
+                  (kind === 'ordinary' ? votes * 2 > attending : votes * 3 >= attending * 2),
+              ),
+            )
+  }),
+]
+export { suites }

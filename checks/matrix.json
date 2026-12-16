@@ -1,0 +1,557 @@
+{
+  "engineId": "702ae16711de72831405e8abcace15d8f7f3b1c6d6d5fb0fd6dd7cd72eb06b08",
+  "overall": 3103087,
+  "counts": {
+    "met": 1683459,
+    "invalid": 6386,
+    "unmet": 846184,
+    "missing": 107,
+    "calculated": 562396,
+    "review": 4555
+  },
+  "examples": 153,
+  "exampleDigest": "5b62e7a29b3238dd3ff0634bd0a92878a3ff0a2d99f19236aaae3daf54d33dd5",
+  "scenariosHash": "9c46d6eab416dd3a729e8a5e61ae4857c175ce5d02e5f0b7dc495bc37ca380da",
+  "results": [
+    {
+      "rule": "break",
+      "method": "1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査",
+      "rows": 1040415,
+      "counts": {
+        "met": 976291,
+        "invalid": 2891,
+        "unmet": 61230,
+        "missing": 3
+      },
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "rule": "leave",
+      "method": "全労働日1〜366日の全出勤数を欠勤許容日数で判定。比例付与表は全7列・日数・週30時間の前後を照合",
+      "rows": 84029,
+      "counts": {
+        "unmet": 54909,
+        "calculated": 28722,
+        "invalid": 391,
+        "missing": 7
+      },
+      "refs": [
+        "labor.39.1",
+        "labor.39.10",
+        "labor.39.2",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "rule": "designation",
+      "method": "法定付与0〜20日、請求・計画取得0〜40日を全組合せで比較",
+      "rows": 875,
+      "counts": {
+        "calculated": 861,
+        "missing": 3,
+        "invalid": 11
+      },
+      "refs": [
+        "labor.39.7",
+        "labor.39.8"
+      ]
+    },
+    {
+      "rule": "notice",
+      "method": "予告期間0〜3,650日と、30日に届くまでの最小の追加日数を照合",
+      "rows": 3660,
+      "counts": {
+        "calculated": 3651,
+        "missing": 2,
+        "invalid": 7
+      },
+      "refs": [
+        "labor.20.1",
+        "labor.20.2"
+      ]
+    },
+    {
+      "rule": "conversion",
+      "method": "契約1〜60件・通算1〜240か月で、月数と契約数の矛盾を含め検査",
+      "rows": 14414,
+      "counts": {
+        "unmet": 2010,
+        "invalid": 1781,
+        "met": 10620,
+        "missing": 3
+      },
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "rule": "postpartum",
+      "method": "産後365日 × 本人の請求3区分 × 医師の判断3区分。未確認の分岐を含む",
+      "rows": 3297,
+      "counts": {
+        "calculated": 3243,
+        "review": 42,
+        "missing": 3,
+        "invalid": 9
+      },
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "rule": "holiday",
+      "method": "2022〜2027年の毎日を内閣府のCSVで照合。休日の内訳は同府の備考と比較",
+      "rows": 2196,
+      "counts": {
+        "calculated": 2191,
+        "missing": 1,
+        "invalid": 4
+      },
+      "refs": [
+        "foundation.body.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "rule": "adult",
+      "method": "連続8年分の生年月日を18年後の前後5日間で検査。2月29日の年繰上げを含む",
+      "rows": 14619,
+      "counts": {
+        "unmet": 5844,
+        "met": 8766,
+        "missing": 2,
+        "invalid": 7
+      },
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.4.1"
+      ]
+    },
+    {
+      "rule": "election",
+      "method": "国政選挙の投票と6種類の被選挙権を年齢の境界5日間で比較",
+      "rows": 51147,
+      "counts": {
+        "unmet": 10227,
+        "met": 40908,
+        "missing": 3,
+        "invalid": 9
+      },
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "election.10.1",
+        "election.10.2",
+        "election.9.1"
+      ]
+    },
+    {
+      "rule": "period",
+      "method": "初日算入・不算入と、日・週・月・年の末日を暦計算の別式で比較",
+      "rows": 46771,
+      "counts": {
+        "calculated": 46752,
+        "missing": 5,
+        "invalid": 14
+      },
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.142.1",
+        "civil.143.1",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "registry",
+      "method": "国内の出生と死亡の届出期間を4年分の日付から初日算入で確認",
+      "rows": 2933,
+      "counts": {
+        "calculated": 2922,
+        "missing": 3,
+        "invalid": 8
+      },
+      "refs": [
+        "registry.43.1",
+        "registry.49.1",
+        "registry.86.1"
+      ]
+    },
+    {
+      "rule": "appeal",
+      "method": "毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較",
+      "rows": 4548,
+      "counts": {
+        "calculated": 4536,
+        "missing": 3,
+        "invalid": 9
+      },
+      "refs": [
+        "appeals.18.1",
+        "appeals.18.2",
+        "civil.140.1",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "suit",
+      "method": "毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較",
+      "rows": 4548,
+      "counts": {
+        "calculated": 4536,
+        "missing": 3,
+        "invalid": 9
+      },
+      "refs": [
+        "admin.14.1",
+        "admin.14.2",
+        "admin.7.1",
+        "civil.140.1",
+        "civil.143.2",
+        "procedure.95.1",
+        "procedure.95.3"
+      ]
+    },
+    {
+      "rule": "court-day",
+      "method": "民事訴訟の休日調整を内閣府データ・土日・年末年始から逆順に計算",
+      "rows": 2199,
+      "counts": {
+        "review": 3,
+        "calculated": 2188,
+        "missing": 2,
+        "invalid": 6
+      },
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "procedure.95.3"
+      ]
+    },
+    {
+      "rule": "inheritance",
+      "method": "配偶者の有無と第1〜第3順位の人数を変化。均等な取り分の逆数で確認",
+      "rows": 632,
+      "counts": {
+        "calculated": 600,
+        "missing": 7,
+        "invalid": 25
+      },
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "rule": "allowance",
+      "method": "養子の算入人数、実子の有無と上限を検査。実子あり・他の相続人0人は保留",
+      "rows": 395,
+      "counts": {
+        "review": 21,
+        "calculated": 357,
+        "missing": 4,
+        "invalid": 13
+      },
+      "refs": [
+        "estate.15.1",
+        "estate.15.2",
+        "estate.15.3"
+      ]
+    },
+    {
+      "rule": "estate",
+      "method": "配偶者と子1〜6人の仮定取得額を国税庁の速算表で計算し、総額と比較",
+      "rows": 20005,
+      "counts": {
+        "calculated": 19968,
+        "missing": 8,
+        "invalid": 29
+      },
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1",
+        "estate.16.1"
+      ]
+    },
+    {
+      "rule": "income",
+      "method": "0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合",
+      "rows": 330010,
+      "counts": {
+        "calculated": 330001,
+        "missing": 2,
+        "invalid": 7
+      },
+      "refs": [
+        "income.89.1",
+        "income.89.2",
+        "tax.118.1"
+      ]
+    },
+    {
+      "rule": "gift",
+      "method": "控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較",
+      "rows": 105017,
+      "counts": {
+        "calculated": 105003,
+        "missing": 3,
+        "invalid": 11
+      },
+      "refs": [
+        "estate.21_5.1",
+        "estate.21_7.1",
+        "special.70_2_4.1",
+        "special.70_2_5.1",
+        "special.70_2_5.3",
+        "tax.118.1"
+      ]
+    },
+    {
+      "rule": "interest",
+      "method": "10万・100万円の前後10円を1円刻み、年0〜25%を0.01ポイント刻みで照合",
+      "rows": 105061,
+      "counts": {
+        "met": 74342,
+        "unmet": 30700,
+        "missing": 4,
+        "invalid": 15
+      },
+      "refs": [
+        "interest.1.1"
+      ]
+    },
+    {
+      "rule": "damages",
+      "method": "営業・非営業、元本区分ごとに年0〜30%を0.01ポイント刻みで検査",
+      "rows": 18020,
+      "counts": {
+        "met": 13744,
+        "unmet": 4262,
+        "missing": 3,
+        "invalid": 11
+      },
+      "refs": [
+        "interest.1.1",
+        "interest.4.1",
+        "interest.4.2",
+        "interest.7.1",
+        "interest.7.2"
+      ]
+    },
+    {
+      "rule": "cancellation",
+      "method": "解約料と確認済みの平均的損害を1円単位の差額から検査",
+      "rows": 7018,
+      "counts": {
+        "met": 3004,
+        "unmet": 4000,
+        "missing": 3,
+        "invalid": 11
+      },
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "rule": "consumer-delay",
+      "method": "単利年率0〜30%で境界と超過分を検査",
+      "rows": 3010,
+      "counts": {
+        "met": 1461,
+        "unmet": 1540,
+        "missing": 2,
+        "invalid": 7
+      },
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "rule": "cooling",
+      "method": "うるう年366日 × 6類型 × 受領から25日分と通販の保留",
+      "rows": 55281,
+      "counts": {
+        "met": 26352,
+        "unmet": 28548,
+        "review": 366,
+        "missing": 4,
+        "invalid": 11
+      },
+      "refs": [
+        "sale.15_3.1",
+        "sale.24.1",
+        "sale.24.2",
+        "sale.40.1",
+        "sale.40.2",
+        "sale.48.1",
+        "sale.48.3",
+        "sale.58.1",
+        "sale.58.2",
+        "sale.58_14.1",
+        "sale.58_14.2",
+        "sale.9.1",
+        "sale.9.2"
+      ]
+    },
+    {
+      "rule": "mail-return",
+      "method": "4年分の引渡日ごとに、特約なし・表示あり・未確認を比較",
+      "rows": 4391,
+      "counts": {
+        "calculated": 1461,
+        "review": 2922,
+        "missing": 2,
+        "invalid": 6
+      },
+      "refs": [
+        "sale.15_3.1",
+        "sale.15_3.2"
+      ]
+    },
+    {
+      "rule": "minor",
+      "method": "有償の契約と例外3類型、事実評価が必要な場合を全件比較",
+      "rows": 9,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "refs": [
+        "civil.21.1",
+        "civil.5.1",
+        "civil.5.2",
+        "civil.5.3",
+        "civil.6.1"
+      ]
+    },
+    {
+      "rule": "land",
+      "method": "設定・初回更新・2回目以降の更新それぞれで合意期間0〜999年を検査",
+      "rows": 3012,
+      "counts": {
+        "calculated": 3000,
+        "missing": 3,
+        "invalid": 9
+      },
+      "refs": [
+        "lease.3.1",
+        "lease.4.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "rule": "building",
+      "method": "普通借家・定期借家・未確認を1〜1,200か月で比較",
+      "rows": 3609,
+      "counts": {
+        "calculated": 2400,
+        "review": 1200,
+        "missing": 2,
+        "invalid": 7
+      },
+      "refs": [
+        "lease.29.1",
+        "lease.38.1",
+        "lease.38.2",
+        "lease.38.3",
+        "lease.38.5",
+        "lease.40.1"
+      ]
+    },
+    {
+      "rule": "marriage",
+      "method": "双方の満年齢0〜150歳の組合せを個別の不等式で確認",
+      "rows": 22812,
+      "counts": {
+        "unmet": 5112,
+        "met": 17689,
+        "missing": 2,
+        "invalid": 9
+      },
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "rule": "quorum",
+      "method": "総議員1〜1,000人の全出席数と総数超過の矛盾を確認",
+      "rows": 502511,
+      "counts": {
+        "unmet": 167167,
+        "met": 334333,
+        "invalid": 1009,
+        "missing": 2
+      },
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "rule": "repass",
+      "method": "総議員1〜100人で全出席・賛成数を変化させ、分母2種類を照合",
+      "rows": 176866,
+      "counts": {
+        "unmet": 123499,
+        "met": 53351,
+        "missing": 3,
+        "invalid": 13
+      },
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "rule": "amendment",
+      "method": "衆院465人・参院248人を仮定し、それぞれの全賛成数を独立に比較",
+      "rows": 116055,
+      "counts": {
+        "unmet": 103086,
+        "met": 12948,
+        "missing": 4,
+        "invalid": 17
+      },
+      "refs": [
+        "constitution.96.1"
+      ]
+    },
+    {
+      "rule": "stock",
+      "method": "行使可能な議決権1〜100個の全出席・賛成数を普通決議・特別決議の両方で確認",
+      "rows": 353722,
+      "counts": {
+        "unmet": 244050,
+        "met": 109650,
+        "missing": 5,
+        "invalid": 17
+      },
+      "refs": [
+        "company.309.1",
+        "company.309.2"
+      ]
+    }
+  ]
+}

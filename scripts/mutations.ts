@@ -1,0 +1,85 @@
+import { mkdtempSync, cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import assert from 'node:assert/strict'
+import { examples } from '../src/examples/index.ts'
+import { decide } from '../src/registry.ts'
+
+// Deliberately wrong changes in throwaway copies. No engine fingerprint or snapshot is used to kill them.
+const changes = [
+  ['labor', 'work > 480 ? 60', 'work >= 480 ? 60', '8時間ちょうども60分にする'],
+  ['labor', 'work > 360 ? 45', 'work >= 360 ? 45', '6時間ちょうども45分にする'],
+  ['labor', 'attended * 5 >= total * 4', 'attended * 5 > total * 4', '出勤率80%を除外'],
+  ['labor', 'grant < 10 ? 0', 'grant <= 10 ? 0', '10日の付与を年5日の対象外にする'],
+  ['labor', '30 - notice', '29 - notice', '予告日数を1日減らす'],
+  ['labor', 'contracts >= 2 && months > 60', 'contracts >= 2 && months >= 60', '通算5年ちょうども対象にする'],
+  ['labor', 'if (day > 42)', 'if (day >= 42)', '産後の例外を1日早く認める'],
+  ['calendar', 'lastDay(born, 18 * 12)', 'lastDay(born, 20 * 12)', '成年を20歳に戻す'],
+  ['calendar', 'on >= reached', 'on > reached', '選挙の年齢到達日を除外'],
+  [
+    'calendar',
+    "start === 'midnight' ? event : dayAfter(event)",
+    "start === 'midnight' ? event : event",
+    '日中も初日算入する',
+  ],
+  ['calendar', 'birth ? 14 : 7', 'birth ? 15 : 7', '出生届の期間を1日長くする'],
+  ['calendar', 'byKnowledge < byAction', 'byKnowledge > byAction', '二つの期間の遅い方をとる'],
+  [
+    'holidays',
+    'national.get(dayAfter(current, 2))',
+    'national.get(dayAfter(current, 3))',
+    '祝日に挟まれる条件を1日ずらす',
+  ],
+  ['inheritance', 'f.full * 2 + f.half', 'f.full + f.half', '全血と半血の重みを誤る'],
+  ['inheritance', 'rest * branches * f.grandchildren', 'rest * branches', '孫ごとに枝全体を割り当てる'],
+  ['tax', '[1950000, 5]', '[1950000, 6]', '所得税の最低税率を1ポイント増やす'],
+  ['tax', 'total - 1100000', 'total - 600000', '贈与税で特別措置を見落とす'],
+  ['tax', 'Math.min(adopted, limit)', 'adopted', '養子の算入上限を外す'],
+  ['interest', 'principal < 100000 ?', 'principal <= 100000 ?', '元本10万円を下の区分に含める'],
+  ['interest', 'principal < 1000000 ?', 'principal <= 1000000 ?', '元本100万円を下の区分に含める'],
+  ['contracts', 'dayAfter(start, days - 1)', 'dayAfter(start, days)', 'クーリング・オフの初日を除外'],
+  ['contracts', 'dayAfter(received, 7)', 'dayAfter(received, 8)', '通信販売の引渡日を除外'],
+  ['contracts', 'months < 12 &&', 'months <= 12 &&', '借家で1年ちょうどを含める'],
+  ['contracts', 'Math.min(first, second) >= 18', 'Math.max(first, second) >= 18', '婚姻適齢で片方だけを確認'],
+  ['votes', 'Math.ceil(count / 3)', 'Math.floor(count / 3)', '定足数を切り捨てる'],
+  ['votes', 'Math.ceil((2 * count) / 3)', 'Math.floor((2 * count) / 3)', '3分の2を切り捨てる'],
+  ['votes', 'Math.floor(count / 2) + 1', 'Math.ceil(count / 2)', '過半数に半数ちょうどを含める'],
+]
+function failures(evaluate: typeof decide) {
+  return examples
+    .filter((e) => {
+      const d = evaluate(e.rule, e.facts)
+      return d.status !== e.status || Object.entries(e.expected).some(([k, v]) => d.values[k] !== v)
+    })
+    .map((e) => e.id)
+}
+assert.deepEqual(failures(decide), [])
+const output = []
+const parent = mkdtempSync(join(tmpdir(), 'jp-law-mutations-'))
+try {
+  for (const [i, [file, before, after, title]] of changes.entries()) {
+    const dir = join(parent, 'case' + i)
+    mkdirSync(join(dir, 'data'), { recursive: true })
+    cpSync('src', join(dir, 'src'), { recursive: true })
+    cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
+    writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
+    const ruleFile = join(dir, 'src/rules/' + file + '.ts')
+    const source = readFileSync(ruleFile, 'utf8')
+    assert.equal(source.split(before).length, 2, 'Expected exactly one target: ' + before)
+    writeFileSync(ruleFile, source.replace(before, after))
+    const changed = await import(pathToFileURL(join(dir, 'src/registry.ts')).href)
+    const caught = failures(changed.decide)
+    output.push({ file, title, before, after, caught })
+    console.log(i + 1, title, caught.length, caught[0] ?? 'MISSED')
+  }
+} finally {
+  rmSync(parent, { recursive: true, force: true })
+}
+assert.ok(
+  output.every((x) => x.caught.length > 0),
+  'Mutation was not caught',
+)
+const result = JSON.stringify(output, null, 2) + '\n'
+if (process.argv.includes('--update')) writeFileSync('checks/mutations.json', result)
+else assert.equal(readFileSync('checks/mutations.json', 'utf8'), result)

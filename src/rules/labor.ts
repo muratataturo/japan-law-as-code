@@ -22,6 +22,7 @@ export const breaks = rule({
     ),
   },
   run({ work, rest, applicability }, step) {
+    if (work === 0 && rest > 0) return invalid('実労働が0分の場合、勤務途中の休憩は入力できません。')
     if (work + rest > 1440) return invalid('実労働と休憩の合計が1日を超えています。')
     if (applicability === 'review') {
       step(
