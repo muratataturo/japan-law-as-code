@@ -1,0 +1,12 @@
+.local/
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+.lake/
+*.olean
+*.log
+.DS_Store
+.env
+.env.*
