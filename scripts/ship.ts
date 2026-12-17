@@ -11,6 +11,7 @@ mkdirSync('dist/data/receipts', { recursive: true })
 for (const path of [
   'data/catalog.jsonl',
   'data/sources.lock.json',
+  'data/references.lock.json',
   'data/provisions.json',
   'checks/matrix.json',
   'checks/mutations.json',

@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import type { Status } from '../src/engine.ts'
 import { statusNames } from '../src/engine.ts'
-import { decide, rules, getRule } from '../src/registry.ts'
+import { rules, getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { kindNames } from '../src/examples/types.ts'
 import { cite } from '../src/source.ts'
@@ -41,13 +41,13 @@ import {
   number,
   report,
 } from './ui.tsx'
+import { References, checkExample } from './evidence.tsx'
 import { metricLabel, metricValue } from './metrics.tsx'
 
 const { matrix, proofReport } = report
 const verifications = examples.map((e) => {
   const rule = getRule(e.rule)!
-  const d = decide(e.rule, e.facts)
-  const matches = d.status === e.status && Object.entries(e.expected).every(([key, v]) => v === d.values[key])
+  const { decision: d, matches } = checkExample(e)
   const expected = Object.entries(e.expected)
     .map(([k, v]) => metricLabel(e.rule, k) + ' ' + metricValue(e.rule, k, v))
     .join('、')
@@ -394,6 +394,7 @@ export function Results() {
           )}
         </div>
       </section>
+      <References />
       <p className="hash">判定コード SHA-256　{__ENGINE__}</p>
     </>
   )

@@ -2468,3 +2468,177 @@ details > summary:hover {
 .result-footer .button {
   transition: box-shadow 0.14s;
 }
+.example-audit {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin: -6px 0 13px 0;
+}
+.example-audit > .plain {
+  font-size: 12px;
+}
+.example-audit > .plain:has(.lucide-check) {
+  color: #066c50;
+}
+.evidence-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 7px;
+}
+.comparison-table {
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.6;
+  border-collapse: collapse;
+  text-align: left;
+  table-layout: fixed;
+}
+.comparison-table th,
+.comparison-table td {
+  padding: 10px 6px;
+  border-bottom: 1px solid var(--fine);
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+.comparison-table .good {
+  gap: 3px;
+  align-items: baseline;
+}
+.comparison-table th:last-child {
+  width: 68px;
+}
+.comparison-table th:first-child {
+  padding-left: 9px;
+}
+.comparison-table caption {
+  font-weight: 650;
+  text-align: left;
+  margin-bottom: 8px;
+}
+.comparison-table thead {
+  color: #455673;
+  background: #f0f4fb;
+  font-size: 13px;
+}
+.comparison-table tbody th {
+  font-weight: 550;
+}
+.test-origin {
+  margin-top: 14px;
+}
+.source-record summary {
+  font-size: 12px;
+  color: var(--muted);
+}
+.source-record p.hash {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.source-note .source-record {
+  padding: 0;
+  border-top: 0;
+}
+.bibliography {
+  margin: 18px 0 14px;
+}
+.bibliography > summary {
+  display: flex;
+  list-style: none;
+  align-items: center;
+  gap: 9px;
+  font-size: 16px;
+  padding: 19px 24px;
+}
+.bibliography > summary::-webkit-details-marker {
+  display: none;
+}
+.bibliography > summary svg {
+  color: var(--blue);
+}
+.bibliography > summary span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-left: auto;
+  flex: none;
+}
+.bibliography[open] > summary svg:last-child {
+  transform: rotate(90deg);
+}
+.bibliography[open] > summary {
+  border-bottom: 1px solid var(--fine);
+}
+.bibliography-body {
+  padding: 20px 24px;
+}
+.bibliography-body p {
+  font-size: 14px;
+}
+.bibliography-body .search-box {
+  margin: 16px 0 10px;
+}
+.bibliography-body .section-line {
+  margin-bottom: 10px;
+}
+.reference-row {
+  border-top: 1px solid var(--fine);
+}
+.reference-row summary {
+  padding: 14px 0;
+}
+.reference-inner {
+  padding: 0 0 16px 15px;
+}
+.reference-inner p.hash {
+  font-size: 12px;
+}
+@media (max-width: 760px) {
+  .comparison-table {
+    font-size: 12px;
+  }
+  .comparison-table th,
+  .comparison-table td {
+    padding: 9px 4px;
+  }
+  .comparison-table th:last-child {
+    width: 56px;
+  }
+  .comparison-table thead {
+    font-size: 12px;
+  }
+  .bibliography > summary {
+    font-size: 14px;
+    padding: 15px;
+    gap: 7px;
+  }
+  .bibliography-body {
+    padding: 15px;
+  }
+  .reference-inner {
+    padding-left: 0;
+  }
+}
+.fact-list dt {
+  flex-shrink: 0;
+  max-width: 50%;
+  text-wrap: pretty;
+}
+.fact-list dd {
+  min-width: 0;
+}
+.comparison-table td {
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 380px) {
+  .comparison-table {
+    table-layout: auto;
+  }
+  .comparison-table td {
+    min-width: 0;
+  }
+  .comparison-table .good {
+    white-space: nowrap;
+    gap: 2px;
+  }
+}
