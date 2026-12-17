@@ -1,8 +1,13 @@
 {
   "version": "4.37.0",
-  "theorems": 40,
-  "rows": 315239,
+  "theorems": 49,
+  "rows": 376590,
   "counts": {
+    "period": 13146,
+    "period-days": 6573,
+    "dual": 26292,
+    "age": 13149,
+    "holiday": 2191,
     "wage": 85164,
     "wage-conversion": 39528,
     "wage-commission": 26784,
@@ -24,6 +29,6 @@
     "estate": 6948,
     "window": 734
   },
-  "proofHash": "d40fd5497d943a93cc54bbd3861297cabb9ef57f3e69bd8e59bb6a5355928d68",
-  "witnessHash": "219873daad3bc027284418ed37f60a540ee211729b6cae8eee51da83766205aa"
+  "proofHash": "fb4b69e60e6bbbfe51fc08185bfaa0c349a4927b4499ddd65a9cfedd10c72d95",
+  "witnessHash": "b2df05dc905e02827e7f8a587fc96e64e37181b65e5d4028df4a59e4333c633f"
 }

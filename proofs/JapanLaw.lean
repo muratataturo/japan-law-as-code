@@ -370,4 +370,113 @@ theorem same_hours (fixed variablePay hours rate : Nat) (hh : 0 < hours) :
   rw [← Nat.add_mul, Nat.mul_right_comm (fixed + variablePay) hours 60]
   exact rate_rescale _ _ _ _ hh
 
+-- 民法140〜143条。base は応当月1日の通し番号、length はその月の日数。
+def monthEnd (base length startDay : Nat) :=
+  base + min (startDay - 1) length - 1
+
+theorem monthEnd_exists (base length startDay : Nat) (hb : 0 < base)
+    (hd : 0 < startDay) (existsDay : startDay ≤ length) :
+    monthEnd base length startDay + 1 = base + startDay - 1 := by
+  unfold monthEnd
+  omega
+
+theorem monthEnd_missing (base length startDay : Nat) (missing : length < startDay) :
+    monthEnd base length startDay = base + length - 1 := by
+  unfold monthEnd
+  omega
+
+def timeEnd (event count : Nat) (midnight : Bool) :=
+  (if midnight then event else event + 1) + count - 1
+
+theorem midnight_boundary (event count : Nat) (positive : 0 < count) :
+    timeEnd event count true + 1 = timeEnd event count false ∧
+    timeEnd event count false = event + count := by
+  simp only [timeEnd, ite_false, ite_true, Bool.false_eq_true]
+  omega
+
+-- 満年齢到達日の終了とその翌日の開始を区別する。
+def atStart (last check : Nat) := decide (last + 1 ≤ check)
+def duringDay (last check : Nat) := decide (last ≤ check)
+
+theorem age_difference (last check : Nat) :
+    atStart last check ≠ duringDay last check ↔ check = last := by
+  by_cases h : last + 1 ≤ check
+  · have h₂ : last ≤ check := by omega
+    simp [atStart, duringDay, h, h₂, show check ≠ last by omega]
+  · by_cases h₂ : last ≤ check
+    · simp [atStart, duringDay, show check = last by omega]
+    · simp [atStart, duringDay, h, h₂, show check ≠ last by omega]
+
+-- 審査請求・出訴の両期間。休日・例外の調整前に限る。
+def earlier (notice action : Nat) := min notice action
+
+theorem both_windows (notice action submitted : Nat) :
+    submitted ≤ earlier notice action ↔ submitted ≤ notice ∧ submitted ≤ action := by
+  unfold earlier
+  omega
+
+theorem late_notice (notice action learned : Nat) (ha : action < learned) :
+    earlier notice action < learned := by
+  unfold earlier
+  omega
+
+-- 第1日から順に該当する日を飛ばす。範囲を使い切ったときは日付を推測しない。
+def firstOpen (closed : Nat → Bool) (start : Nat) : Nat → Option Nat
+  | 0 => none
+  | fuel + 1 => if closed start then firstOpen closed (start + 1) fuel else some start
+
+theorem firstOpen_minimal (closed : Nat → Bool) (start fuel answer : Nat)
+    (found : firstOpen closed start fuel = some answer) :
+    start ≤ answer ∧ answer < start + fuel ∧ closed answer = false ∧
+    ∀ d, start ≤ d → d < answer → closed d = true := by
+  induction fuel generalizing start with
+  | zero => simp [firstOpen] at found
+  | succ n ih =>
+    cases h : closed start with
+    | false =>
+      simp [firstOpen, h] at found
+      subst answer
+      exact ⟨by omega, by omega, h, by intro d lo hi; omega⟩
+    | true =>
+      simp [firstOpen, h] at found
+      obtain ⟨lo, hi, ok, prior⟩ := ih (start + 1) found
+      refine ⟨by omega, by omega, ok, ?_⟩
+      intro d le lt
+      by_cases eq : d = start
+      · exact eq ▸ h
+      · exact prior d (by omega) lt
+
+theorem firstOpen_exhausted (closed : Nat → Bool) (start fuel : Nat) :
+    firstOpen closed start fuel = none ↔
+      ∀ d, start ≤ d → d < start + fuel → closed d = true := by
+  induction fuel generalizing start with
+  | zero =>
+    simp only [firstOpen, true_iff]
+    intro d lo hi
+    omega
+  | succ n ih =>
+    cases h : closed start with
+    | false =>
+      simp only [firstOpen, h, Bool.false_eq_true, ite_false, reduceCtorEq, false_iff]
+      intro allClosed
+      have := allClosed start (by omega) (by omega)
+      simp [h] at this
+    | true =>
+      simp only [firstOpen, h, ite_true, ih]
+      constructor
+      · intro prior d lo hi
+        by_cases eq : d = start
+        · exact eq ▸ h
+        · exact prior d (by omega) (by omega)
+      · intro allClosed d lo hi
+        exact allClosed d (by omega) (by omega)
+
+-- 国民の祝日に挟まれた日。両隣は振替休日等を含めない。
+def bridgeDay (prev today following : Bool) := prev && !today && following
+
+theorem bridge_exact (prev today following : Bool) :
+    bridgeDay prev today following = true ↔
+      prev = true ∧ today = false ∧ following = true := by
+  simp [bridgeDay, and_assoc]
+
 end JapanLaw

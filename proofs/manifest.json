@@ -38,5 +38,14 @@
   ["monthly_threshold", ["wage-conversion"], "年間賃金での比較と、日給分を引いた残りを月給分で満たす条件が等しい"],
   ["commission_threshold", ["wage-commission"], "固定給と歩合給を通分した判定は、固定給で足りない部分を歩合給で満たす条件と一致する"],
   ["pure_commission", ["wage-commission"], "固定給が0円なら、正の所定時間にかかわらず、歩合給と総労働時間だけで判定できる"],
-  ["same_hours", ["wage-commission"], "所定時間と総労働時間が等しく正なら、合算した賃金を一度だけ換算しても判定は同じになる"]
+  ["same_hours", ["wage-commission"], "所定時間と総労働時間が等しく正なら、合算した賃金を一度だけ換算しても判定は同じになる"],
+  ["monthEnd_exists", ["period","adult","election","registry","appeal","suit"], "対象月に応当日があるとき、末日の翌日は応当日になる"],
+  ["monthEnd_missing", ["period","adult","election","registry","appeal","suit"], "対象月に応当日がないとき、末日はその月の最終日になる"],
+  ["midnight_boundary", ["period"], "日単位の正の期間で、午前0時開始と日中開始の末日は1日だけ異なる"],
+  ["age_difference", ["adult","election"], "同じ年齢について、日初とその日の終了までの到達判定が異なるのは満了日当日だけ"],
+  ["both_windows", ["appeal","suit"], "調整前の早い末日までに収まることと、両方の期間内に収まることは等しい"],
+  ["late_notice", ["appeal","suit"], "処分日からの期間を過ぎて知った場合、通常の早い方の末日も既に過ぎている"],
+  ["firstOpen_minimal", ["court-day","period","holiday"], "対象外の日を順に飛ばして見つけた日は、その範囲で最初に条件を満たす日になる"],
+  ["firstOpen_exhausted", ["court-day","period","holiday"], "探索範囲に該当日がないことと、範囲内の全日が除外されることは等しい"],
+  ["bridge_exact", ["holiday"], "祝日に挟まれた休日の条件は、当日が祝日以外で前後とも国民の祝日であることと等しい"]
 ]
