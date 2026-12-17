@@ -8,6 +8,16 @@ import { decide } from '../src/registry.ts'
 
 // Deliberately wrong changes in throwaway copies. No engine fingerprint or snapshot is used to kill them.
 const changes = [
+  ['wages', 'entry.from <= day', 'entry.from < day', '最低賃金を発効日の翌日から適用する'],
+  ['wages', 'hourly >= floor', 'hourly > floor', '最低賃金ちょうどを不足とする'],
+  ['wages', 'monthly - excluded', 'monthly + excluded', '除外賃金を二重に足す'],
+  ['wages', 'variable * scheduled', 'variable * actual', '歩合給も所定時間で割る'],
+  [
+    'wages',
+    'numerator >= rate * denominator',
+    'Math.round(numerator / denominator) >= rate',
+    '時間額を四捨五入してから比較する',
+  ],
   ['labor', 'work > 480 ? 60', 'work >= 480 ? 60', '8時間ちょうども60分にする'],
   ['labor', 'work > 360 ? 45', 'work >= 360 ? 45', '6時間ちょうども45分にする'],
   ['labor', 'attended * 5 >= total * 4', 'attended * 5 > total * 4', '出勤率80%を除外'],
@@ -63,6 +73,7 @@ try {
     mkdirSync(join(dir, 'data'), { recursive: true })
     cpSync('src', join(dir, 'src'), { recursive: true })
     cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
+    cpSync('data/wages.json', join(dir, 'data/wages.json'))
     writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
     const ruleFile = join(dir, 'src/rules/' + file + '.ts')
     const source = readFileSync(ruleFile, 'utf8')

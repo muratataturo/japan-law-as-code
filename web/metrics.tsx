@@ -4,6 +4,11 @@ import { ArrowRight, ArrowDown, ArrowUp } from 'lucide-react'
 import { decide } from '../src/registry.ts'
 
 const labels: Record<string, string> = {
+  floor: '地域別最低賃金',
+  effective: '発効日',
+  deficit: '1時間の不足額',
+  hourlyExact: '換算した時間額',
+  requiredRate: '比較した最低賃金',
   grant: '付与日数',
   band: '付与区分',
   required: '必要な休憩',
@@ -76,7 +81,19 @@ export function metricValue(rule: string, key: string, val: unknown): string {
     )
   if (['cap', 'excess'].includes(key) && rule !== 'cancellation')
     return String(val / 100) + (key === 'cap' ? '%' : 'ポイント')
-  if (['amount', 'base', 'tax', 'generalTax', 'preferredTax', 'excess'].includes(key))
+  if (
+    [
+      'floor',
+      'deficit',
+      'requiredRate',
+      'amount',
+      'base',
+      'tax',
+      'generalTax',
+      'preferredTax',
+      'excess',
+    ].includes(key)
+  )
     return number(val) + '円'
   if (['required', 'shortfall'].includes(key)) return number(val) + '分'
   if (['days', 'remaining', 'grant'].includes(key)) return number(val) + (rule === 'notice' ? '日分' : '日')

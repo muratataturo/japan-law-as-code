@@ -1,18 +1,87 @@
 {
-  "engineId": "2bf6ff306726a61c1eab50e100859329fcbc9a54a0153701926e96bf12960398",
-  "overall": 3103087,
+  "engineId": "d90d7d189d1b7087b08710c1526006e416d777fb90eb99afe2347b76d4d39a64",
+  "overall": 3606053,
   "counts": {
-    "met": 1683459,
-    "invalid": 6386,
-    "unmet": 846184,
-    "missing": 107,
-    "calculated": 562396,
-    "review": 4555
+    "unmet": 997600,
+    "met": 2018715,
+    "review": 4558,
+    "missing": 124,
+    "invalid": 22660,
+    "calculated": 562396
   },
-  "examples": 175,
-  "exampleDigest": "f888fa7d63eef5507abfa20cf5638607bd10048ab623502710d6dda67d973c87",
-  "scenariosHash": "9c46d6eab416dd3a729e8a5e61ae4857c175ce5d02e5f0b7dc495bc37ca380da",
+  "examples": 200,
+  "exampleDigest": "64b3181ea8af6b35731b393fdc7c4b4cfcc1ce6a323e6b4c71bbad6a9e6aa6b4",
+  "scenariosHash": "836f84aad284b3393387e82310e908042688697d8dadc4ab3c6d3f28f6d36e62",
   "results": [
+    {
+      "rule": "wage",
+      "method": "47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較",
+      "rows": 255509,
+      "counts": {
+        "unmet": 85164,
+        "met": 170328,
+        "review": 1,
+        "missing": 4,
+        "invalid": 12
+      },
+      "refs": [
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.16.1",
+        "wage.2.1",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wage.6.1",
+        "wage.7.1",
+        "wage.9.1",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "rule": "wage-conversion",
+      "method": "日給から逆算した必要月額の上下1円。年間1〜366日・日ごとの所定時間・除外賃金を変え、整数で切り上げた必要額と照合",
+      "rows": 158147,
+      "counts": {
+        "unmet": 43188,
+        "met": 105408,
+        "invalid": 9543,
+        "review": 1,
+        "missing": 7
+      },
+      "refs": [
+        "wage.4.1",
+        "wage.4.3",
+        "wage.6.1",
+        "wage.7.1",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1"
+      ]
+    },
+    {
+      "rule": "wage-commission",
+      "method": "月間の総労働時間1〜744時間。所定時間・固定給を変え、必要な歩合給を有理数で逆算し境界の1円前後を比較",
+      "rows": 89310,
+      "counts": {
+        "unmet": 23064,
+        "met": 59520,
+        "invalid": 6719,
+        "review": 1,
+        "missing": 6
+      },
+      "refs": [
+        "wage.4.1",
+        "wage.4.3",
+        "wage.6.1",
+        "wage.7.1",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1"
+      ]
+    },
     {
       "rule": "break",
       "method": "1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査",

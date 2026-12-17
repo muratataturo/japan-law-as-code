@@ -1,5 +1,57 @@
 [
   {
+    "file": "wages",
+    "title": "最低賃金を発効日の翌日から適用する",
+    "before": "entry.from <= day",
+    "after": "entry.from < day",
+    "caught": [
+      "wage-tokyo",
+      "wage-okinawa",
+      "wage-akita"
+    ]
+  },
+  {
+    "file": "wages",
+    "title": "最低賃金ちょうどを不足とする",
+    "before": "hourly >= floor",
+    "after": "hourly > floor",
+    "caught": [
+      "wage-tokyo-before",
+      "wage-okinawa-before",
+      "wage-early"
+    ]
+  },
+  {
+    "file": "wages",
+    "title": "除外賃金を二重に足す",
+    "before": "monthly - excluded",
+    "after": "monthly + excluded",
+    "caught": [
+      "wage-conversion-a",
+      "wage-conversion-b"
+    ]
+  },
+  {
+    "file": "wages",
+    "title": "歩合給も所定時間で割る",
+    "before": "variable * scheduled",
+    "after": "variable * actual",
+    "caught": [
+      "wage-commission-c",
+      "wage-commission-d",
+      "wage-commission-half"
+    ]
+  },
+  {
+    "file": "wages",
+    "title": "時間額を四捨五入してから比較する",
+    "before": "numerator >= rate * denominator",
+    "after": "Math.round(numerator / denominator) >= rate",
+    "caught": [
+      "wage-conversion-below"
+    ]
+  },
+  {
     "file": "labor",
     "title": "8時間ちょうども60分にする",
     "before": "work > 480 ? 60",

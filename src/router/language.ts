@@ -1,6 +1,14 @@
 // Co-occurrence rules supplement lexical retrieval. Matched spans are shown for review.
 // Do not feed a score or a class into the legal decision as if it were a fact.
 const hints: Record<string, RegExp[]> = {
+  'wage-conversion': [
+    /(?:月給|日給).{0,12}(?:最低賃金|最賃|時給|時間額)/,
+    /(?:最低賃金|最賃).{0,12}(?:月給|日給)/,
+  ],
+  'wage-commission': [
+    /(?:歩合|出来高).{0,12}(?:最低賃金|最賃|時給|時間額)/,
+    /(?:最低賃金|最賃).{0,12}(?:歩合|出来高)/,
+  ],
   break: [/(?:時間|働|シフト).{0,12}休(?:め|みなし|めな|ませ)/, /休みなし.{0,12}時間/],
   leave: [/(?:半年|勤務|職場|会社).{0,10}(?:賃金|お給料|給料).{0,6}休/],
   designation: [/(?:有給|有休|年休|休暇).{0,8}(?:5|五)日(?:は|の義務|消化|分取得|取らせ)/],
@@ -35,6 +43,7 @@ const hints: Record<string, RegExp[]> = {
   stock: [/株主.{0,8}(?:賛成|反対|議決|定足数)/],
 }
 const exclusions: Record<string, RegExp> = {
+  wage: /最低賃金.{0,5}(?:審議会|引き上げの理由|歴史|ニュース|ランキング)/,
   break: /休憩(?:室|所|場|スペース)|休憩は(?:いい|結構)/,
   election: /投票所|クラス|アンケート|人気投票|投票用紙/,
   leave: /買い?取|時効|繰り?越|残日数/,

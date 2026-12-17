@@ -10,6 +10,7 @@ assert.equal(matrix.examples, examples.length)
 mkdirSync('dist/data/receipts', { recursive: true })
 for (const path of [
   'data/catalog.jsonl',
+  'data/wages.json',
   'data/sources.lock.json',
   'data/references.lock.json',
   'data/provisions.json',
