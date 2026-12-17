@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import holidays from '../data/cabinet-holidays.json' with { type: 'json' }
 import wages from '../data/wages.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
 import { decide, getRule } from '../src/registry.ts'
@@ -41,6 +42,61 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'age': {
+      const born = iso(x),
+        on = iso(u)
+      const election = decide('election', {
+        born,
+        on,
+        post: y === 18 ? 'voter' : y === 25 ? 'lower' : 'upper',
+      })
+      equal(election.values.reached, iso(z))
+      equal(election.values.met, Number(raw[5]))
+      if (y === 18) {
+        const adult = decide('adult', { born, on })
+        equal(adult.values.adult, v)
+        equal(adult.values.threshold, iso(z + 1))
+      }
+      break
+    }
+    case 'period':
+    case 'period-days': {
+      for (const start of ['midnight', 'later']) {
+        const entry = decide('period', {
+          event: iso(x),
+          start,
+          unit: kind === 'period-days' ? 'days' : 'months',
+          amount: y,
+          custom: 'none',
+        })
+        equal(entry.values.end, iso(start === 'midnight' ? z : u))
+      }
+      break
+    }
+    case 'dual': {
+      const entry = decide(z === 3 ? 'appeal' : 'suit', { made: iso(x), learned: iso(y), applicability })
+      equal(entry.values.byAction, iso(u))
+      equal(entry.values.byKnowledge, iso(v))
+      equal(entry.values.end, iso(Number(raw[5])))
+      break
+    }
+    case 'holiday': {
+      const end = iso(x)
+      equal(decide(kind, { day: end }).values.kind, ['ordinary', 'national', 'substitute', 'bridge'][y])
+      const court = decide('court-day', { end, applicability })
+      const civil = decide('period', {
+        event: end,
+        start: 'midnight',
+        unit: 'days',
+        amount: 1,
+        custom: 'weekend',
+      })
+      if (z) equal(court.values.adjusted, iso(z))
+      else equal(court.status, 'review')
+      if (u) equal(civil.values.adjusted, iso(u))
+      else equal(civil.status, 'review')
+      break
+    }
     case 'wage': {
       const [prefecture, rates] = regions[x]
       const effective = iso(z)
@@ -197,13 +253,23 @@ try {
     [index, firstDay, lastDay, ...entries.map((e) => ordinal(e.from)).reverse()].join(' '),
   )
   writeFileSync(path, rateLines.join('\n') + '\n')
-  const vectors = lean('--run', 'proofs/Compare.lean', path)
+  const calendarPath = join(home, 'national-days.txt')
+  const national = Object.entries(holidays.days)
+    .filter(([, name]) => name !== '休日')
+    .map(([day]) => ordinal(day))
+  assert.equal(national.length, 96)
+  writeFileSync(calendarPath, national.join('\n') + '\n')
+  const vectors = lean('--run', 'proofs/Compare.lean', path, calendarPath)
   const counts: Record<string, number> = {}
   const rows = vectors.trim().split('\n')
   for (const line of rows) {
     const key = compare(line)
     counts[key] = (counts[key] ?? 0) + 1
   }
+  assert.equal(counts.holiday, 2191)
+  assert.equal(counts.period, 2191 * 6)
+  assert.equal(counts.dual, 2191 * 6 * 2)
+  assert.equal(counts.age, 1461 * 3 * 3)
   assert.equal(counts.wage, (lastDay - firstDay + 1) * regions.length)
   const sha = (s: string) => createHash('sha256').update(s).digest('hex')
   const report = {

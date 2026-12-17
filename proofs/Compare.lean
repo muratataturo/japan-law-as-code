@@ -34,8 +34,79 @@ def compareWages (path : String) : IO Unit := do
             emit "wage-commission" [fixed,variablePay,scheduled,hours*60,rate,
               bit (mixedPay fixed variablePay scheduled (hours*60) rate)]
 
+-- Independent proleptic Gregorian arithmetic. Month indices are year * 12 + (month - 1).
+-- Count leap days before March, then March-based months of alternating length.
+-- Offsets are measured from 1970-01-01. Only dates after that epoch occur below.
+def firstOfMonth (index : Nat) : Nat :=
+  let yr := (index - 2) / 12
+  let mon := (index - 2) % 12
+  yr * 365 + yr / 4 - yr / 100 + yr / 400 + (153 * mon + 2) / 5 - 719468
+
+def monthSize (index : Nat) := firstOfMonth (index + 1) - firstOfMonth index
+
+def advanceMonths (index day count : Nat) :=
+  monthEnd (firstOfMonth (index + count)) (monthSize (index + count)) day
+
+def excludeInitial (index day count : Nat) :=
+  if day = monthSize index then advanceMonths (index + 1) 1 count
+  else advanceMonths index (day + 1) count
+
+def comparePeriods : IO Unit := do
+  for month in [2022*12:2028*12] do
+    for d in [1:monthSize month + 1] do
+      let event := firstOfMonth month + d - 1
+      for count in [1,2,3,6,12,13] do
+        emit "period" [event,count,advanceMonths month d count,excludeInitial month d count]
+      for days in [1,14,99] do
+        emit "period-days" [event,days,timeEnd event days true,timeEnd event days false]
+      for gap in [0,1,6,9,12,14] do
+        let learnedDay := min d (monthSize (month + gap))
+        let learned := firstOfMonth (month + gap) + learnedDay - 1
+        let byAction := excludeInitial month d 12
+        for count in [3,6] do
+          let byKnowledge := excludeInitial (month + gap) learnedDay count
+          emit "dual" [event,learned,count,byAction,byKnowledge,earlier byKnowledge byAction]
+  for month in [2005*12:2009*12] do
+    for d in [1:monthSize month + 1] do
+      let born := firstOfMonth month + d - 1
+      for age in [18,25,30] do
+        let last := advanceMonths month d (age * 12)
+        for check in [last-1:last+2] do
+          emit "age" [born,age,last,check,bit (atStart last check),bit (duringDay last check)]
+
+def compareHolidays (path : String) : IO Unit := do
+  let some national := (← IO.FS.lines path).toList.mapM String.toNat?
+    | throw (IO.userError "Invalid holiday list")
+  let start := firstOfMonth (2022*12)
+  let stop := firstOfMonth (2028*12)
+  let isNational := fun day => national.contains day
+  let dow := fun (day : Nat) => (day+4)%7
+  let mut subs := []
+  for day in national do
+    if dow day == 0 then
+      let some next := firstOpen isNational (day + 1) (stop - day - 1)
+        | throw (IO.userError "Substitute holiday beyond calendar")
+      subs := next :: subs
+  let classify := fun (day : Nat) =>
+    if isNational day then 1
+    else if bridgeDay (isNational (day-1)) (isNational day) (isNational (day+1)) then 3
+    else if subs.contains day then 2
+    else 0
+  let yearBreaks := (List.range 7).flatMap fun i =>
+    let jan := firstOfMonth ((2022+i)*12)
+    [jan-3,jan-2,jan-1,jan,jan+1,jan+2]
+  let weekend := fun (day : Nat) => dow day == 0 || dow day == 6
+  let notTrading := fun (day : Nat) => weekend day || classify day != 0
+  let closed := fun (day : Nat) => notTrading day || yearBreaks.contains day
+  for endDay in [start:stop] do
+    let court := (firstOpen closed endDay (stop-endDay)).getD 0
+    let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
+    emit "holiday" [endDay,classify endDay,court,civil]
+
 def main (args : List String) : IO Unit := do
-  let [path] := args | throw (IO.userError "Expected one input path")
+  let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
+  comparePeriods
+  compareHolidays calendarPath
   compareWages path
   for m in [:1441] do
     emit "break" [m, breakMinutes m]
