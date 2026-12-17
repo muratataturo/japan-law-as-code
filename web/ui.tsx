@@ -296,6 +296,7 @@ export function SourceNote({ example: e }: { example?: Example }) {
 }
 export function ProofList({ id }: { id?: string }) {
   const selected = proofs.filter((p) => !id || p.ids.includes(id))
+  const calls = id ? (proofReport.byRule as Record<string, number>)[id] : 0
   return (
     <div className="proof-list">
       <MethodNote
@@ -305,6 +306,15 @@ export function ProofList({ id }: { id?: string }) {
             : 'このルールには、まだ対応する Lean 定理がありません。設例と組合せ検査で確認しています。'
         }
       />
+      {calls > 0 && (
+        <div className="proof-coverage" role="status">
+          <strong>{selected.length}定理</strong>
+          <span>
+            Leanの出力と判定を <b>{number(calls)}回</b> 照合
+          </span>
+          <External href={github('scripts/proofs.ts')}>照合コード</External>
+        </div>
+      )}
       {selected.map((p) => (
         <div className="proof-row" key={p.name}>
           <FileCode2 size={20} />

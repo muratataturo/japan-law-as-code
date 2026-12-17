@@ -7,7 +7,7 @@ import { join } from 'node:path'
 import holidays from '../data/cabinet-holidays.json' with { type: 'json' }
 import wages from '../data/wages.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
-import { decide, getRule } from '../src/registry.ts'
+import { decide as evaluate, getRule, rules } from '../src/registry.ts'
 import { leaveBand } from '../src/rules/labor.ts'
 import { defaultCap, interestCap } from '../src/rules/interest.ts'
 import { twoThirds, third, majority } from '../src/rules/votes.ts'
@@ -26,6 +26,15 @@ assert.deepEqual(
 assert.doesNotMatch(body, /\b(sorry|admit|axiom|unsafe|native_decide)\b/)
 for (const [, ids] of manifest) for (const id of ids) assert.ok(getRule(id), id)
 
+const byRule: Record<string, number> = {}
+const ruleNames = rules.map((r) => r.id).sort()
+assert.deepEqual([...new Set(manifest.flatMap((row) => row[1]))].sort(), ruleNames, 'Missing theorem mapping')
+const decide: typeof evaluate = (id, input) => {
+  const d = evaluate(id, input)
+  assert.ok(!['invalid', 'unsupported', 'missing'].includes(d.status), id + ' ' + d.detail)
+  byRule[id] = (byRule[id] ?? 0) + 1
+  return d
+}
 const applicability = 'standard'
 const family = { spouse: 'yes', children: 0, grandchildren: 0, ancestors: 0, full: 0, half: 0, applicability }
 const estate = (k: number) => decide('estate', { ...family, taxable: k * 1000 }).values.tax
@@ -42,6 +51,70 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'minor':
+    case 'building': {
+      const action = ['purchase', 'benefit', 'allowed', 'business', 'review'][x]
+      const decision =
+        kind === 'minor'
+          ? decide(kind, { action })
+          : decide(kind, { months: x, kind: ['standard', 'fixed', 'review'][y] })
+      const option = kind === 'minor' ? y : z
+      equal(decision.status, option === 0 ? 'review' : 'calculated')
+      equal(
+        decision.values[kind === 'minor' ? 'consent' : 'indefinite'],
+        option === 0 ? undefined : option === 1 ? 1 : 0,
+      )
+      break
+    }
+    case 'consumer-delay': {
+      const d = decide(kind, { rate: x, applicability })
+      equal(d.values.excess, y)
+      equal(d.status, y ? 'unmet' : 'met')
+      if ([0, 1459, 1460, 1461, 100000].includes(x))
+        for (const special of ['flat', 'review'])
+          equal(decide(kind, { rate: x, applicability: special }).status, z === 1 ? 'review' : 'calculated')
+      break
+    }
+    case 'cancellation': {
+      const d = decide(kind, { fee: x, average: y, applicability })
+      equal(d.values.excess, z)
+      equal(d.status, z ? 'unmet' : 'met')
+      break
+    }
+    case 'marriage':
+      equal(decide(kind, { first: x, second: y }).values.met, z)
+      break
+    case 'parliament':
+      equal(decide('quorum', { seats: x, present: y }).values.met, u)
+      equal(decide('repass', { seats: x, present: y, yes: z }).values.met, v)
+      break
+    case 'represented':
+    case 'siblings': {
+      const p = kind === 'siblings' ? { full: x, half: y } : { children: x, grandchildren: y }
+      const d = decide('inheritance', { ...family, ...p, spouse: z ? 'yes' : 'no' })
+      equal(d.status, 'calculated')
+      const share = (key: string, n: number, den: number) => {
+        const value = d.values[key]
+        if (!n) return equal(value, undefined)
+        const [a, b = 1] = String(value).split('/').map(Number)
+        assert.ok(b > 0, line)
+        equal(a * den, n * b)
+      }
+      if (kind === 'siblings') {
+        share('spouse', 3 * z, 4)
+        share('full', x ? 2 : 0, u)
+        share('half', y ? 1 : 0, u)
+      } else {
+        share('spouse', z, 2)
+        share('children', x ? 1 : 0, u)
+        share('grandchildren', 1, v)
+      }
+      break
+    }
+    case 'registry':
+      equal(decide(kind, { on: day(x), location: 'jp', event: 'birth' }).values.end, day(y))
+      equal(decide(kind, { on: day(x), location: 'jp', event: 'death' }).values.end, day(z))
+      break
     case 'age': {
       const born = iso(x),
         on = iso(u)
@@ -166,6 +239,9 @@ function compare(line: string) {
       )
       break
     case 'interest':
+      equal(decide('interest', { principal: x, rate: y, kind: 'single', balance: 0 }).values.cap, y)
+      equal(decide('damages', { principal: x, rate: z, kind: 'private' }).values.cap, z)
+      equal(decide('damages', { principal: x, rate: u, kind: 'business' }).values.cap, u)
       equal(interestCap(x), y)
       equal(defaultCap(x, false), z)
       equal(defaultCap(x, true), u)
@@ -207,6 +283,7 @@ function compare(line: string) {
       equal(estate(x), y)
       break
     case 'window':
+      if (y === 8) equal(decide('mail-return', { received: day(x), terms: 'none' }).values.end, day(z))
       equal(
         decide('cooling', { method: y === 8 ? 'door' : 'work', start: day(x), sent: day(z), applicability })
           .values.end,
@@ -266,6 +343,7 @@ try {
     const key = compare(line)
     counts[key] = (counts[key] ?? 0) + 1
   }
+  assert.deepEqual(Object.keys(byRule).sort(), ruleNames, 'Missing TypeScript differential check')
   assert.equal(counts.holiday, 2191)
   assert.equal(counts.period, 2191 * 6)
   assert.equal(counts.dual, 2191 * 6 * 2)
@@ -277,6 +355,7 @@ try {
     theorems: names.length,
     rows: rows.length,
     counts,
+    byRule: Object.fromEntries(ruleNames.map((id) => [id, byRule[id]])),
     proofHash: sha(body),
     witnessHash: sha(vectors),
   }

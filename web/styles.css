@@ -1166,6 +1166,39 @@ footer {
 .input-body .note {
   margin-bottom: 14px;
 }
+.proof-select,
+.proof-coverage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.proof-select {
+  margin-bottom: 16px;
+}
+.proof-select label {
+  font-weight: 650;
+}
+.proof-select a,
+.proof-coverage a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.proof-coverage {
+  font-size: 13px;
+  color: var(--muted);
+  border-bottom: 1px solid var(--fine);
+  padding: 16px 0;
+}
+.proof-coverage b,
+.proof-coverage strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.proof-coverage a {
+  margin-left: auto;
+}
 .proof-row {
   padding: 18px 0;
   display: flex;

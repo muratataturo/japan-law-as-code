@@ -308,6 +308,7 @@ function RouterResults() {
 const sections = ['組合せ検査', 'Lean 証明', '誤りの検出', '質問の分類']
 export function Results() {
   const [tab, setTab] = useState(0)
+  const [proofRule, setProofRule] = useState('')
   const passed = verifications.filter((v) => v.matches).length
   return (
     <>
@@ -384,7 +385,29 @@ export function Results() {
                 定理のリンクから、前提と結論を含む証明を読めます。別に、Lean と TypeScript
                 の出力を有限の入力で照合しました。
               </p>
-              <ProofList />
+              <div className="proof-select">
+                <label htmlFor="proof-rule">検証したルール</label>
+                <select id="proof-rule" value={proofRule} onChange={(e) => setProofRule(e.target.value)}>
+                  <option value="">すべて（{rules.length}ルール）</option>
+                  {[...new Set(rules.map((r) => r.area))].map((area) => (
+                    <optgroup label={area} key={area}>
+                      {rules
+                        .filter((r) => r.area === area)
+                        .map((r) => (
+                          <option key={r.id} value={r.id}>
+                            {r.name}
+                          </option>
+                        ))}
+                    </optgroup>
+                  ))}
+                </select>
+                {proofRule && (
+                  <a href={'#rule/' + proofRule}>
+                    判定画面へ <ArrowRight size={14} />
+                  </a>
+                )}
+              </div>
+              <ProofList id={proofRule || undefined} />
               <External href={github('proofs/results.json')}>照合結果とハッシュ</External>
             </>
           ) : tab === 2 ? (

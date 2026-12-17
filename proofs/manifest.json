@@ -47,5 +47,13 @@
   ["late_notice", ["appeal","suit"], "処分日からの期間を過ぎて知った場合、通常の早い方の末日も既に過ぎている"],
   ["firstOpen_minimal", ["court-day","period","holiday"], "対象外の日を順に飛ばして見つけた日は、その範囲で最初に条件を満たす日になる"],
   ["firstOpen_exhausted", ["court-day","period","holiday"], "探索範囲に該当日がないことと、範囲内の全日が除外されることは等しい"],
-  ["bridge_exact", ["holiday"], "祝日に挟まれた休日の条件は、当日が祝日以外で前後とも国民の祝日であることと等しい"]
+  ["bridge_exact", ["holiday"], "祝日に挟まれた休日の条件は、当日が祝日以外で前後とも国民の祝日であることと等しい"],
+  ["excess_split", ["cancellation","consumer-delay","interest","damages"], "上限内の分と超過分の和は元の額。超過分が0になる条件は上限以下であること"],
+  ["consumer_below", ["consumer-delay"], "0.01%単位の合算年率で、確認済みかつ1460以下のときに限り超過分0を返す"],
+  ["consumer_hold", ["consumer-delay"], "金額や適用関係が未確認のときだけ、超過分の数値を返さず保留する"],
+  ["consent_partition", ["minor"], "確認済み4類型と争いのある類型で、同意が必要・不要・保留の区分が重ならない"],
+  ["short_lease", ["building"], "普通借家で11か月以下のときだけ期間の定めなし。種類が不明なら保留する"],
+  ["repeat_two_bases", ["repass"], "定足数は総議員、再可決の賛成数は出席議員を分母にした二つの不等式と一致する"],
+  ["represented_all", ["inheritance"], "代襲1系統で、配偶者・子・孫の取り分の分子の合計が共通分母に一致する"],
+  ["siblings_all", ["inheritance"], "全血と半血の重みと配偶者の4分の3を合計すると共通分母に一致する"]
 ]
