@@ -10,8 +10,8 @@
     "calculated": 562396
   },
   "examples": 200,
-  "exampleDigest": "64b3181ea8af6b35731b393fdc7c4b4cfcc1ce6a323e6b4c71bbad6a9e6aa6b4",
-  "scenariosHash": "836f84aad284b3393387e82310e908042688697d8dadc4ab3c6d3f28f6d36e62",
+  "exampleDigest": "4f4597bf5c84ef1d988f7929d581eef7286dcae0da52aede42f20d7bca74da58",
+  "scenariosHash": "cd6becab53d3d702eac250d809416beead09bd018b3fd06a65f9736f856e9758",
   "results": [
     {
       "rule": "wage",
@@ -24,6 +24,14 @@
         "missing": 4,
         "invalid": 12
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 255493,
+        "missing": 255494,
+        "invalid": 255495
+      },
+      "sequenceHash": "ac7befeb37610613d9c32cff7858a6a45ac4baec0a07fcfd66302ffc76181cac",
       "refs": [
         "wage.13.1",
         "wage.14.1",
@@ -51,6 +59,14 @@
         "review": 1,
         "missing": 7
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 19,
+        "review": 158113,
+        "missing": 158114
+      },
+      "sequenceHash": "51b1aff6edc2a8731f93b7a764d08692f42394208f6824a1f7b810f51228c397",
       "refs": [
         "wage.4.1",
         "wage.4.3",
@@ -72,6 +88,14 @@
         "review": 1,
         "missing": 6
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 7,
+        "review": 89281,
+        "missing": 89282
+      },
+      "sequenceHash": "ee162932ea1113e039e1e833833fa5624a7b62fc2d7c80c0296ca857bda8c92b",
       "refs": [
         "wage.4.1",
         "wage.4.3",
@@ -92,6 +116,13 @@
         "unmet": 61230,
         "missing": 3
       },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 455582,
+        "missing": 1040402
+      },
+      "sequenceHash": "708afa1e6336dd0e904055204b05f85cdcd3877289d608d069a5d37d3bf6723a",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -107,6 +138,13 @@
         "invalid": 391,
         "missing": 7
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 2,
+        "invalid": 3,
+        "missing": 83998
+      },
+      "sequenceHash": "11270154b1ace63550aa60338458aceb86aeff25a5667de9866d2e14fbfb5e9e",
       "refs": [
         "labor.39.1",
         "labor.39.10",
@@ -127,6 +165,12 @@
         "missing": 3,
         "invalid": 11
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 862,
+        "invalid": 863
+      },
+      "sequenceHash": "656a13d7e343d978bd51921b67d3e6718fe698fd7ba1076ffdda35f45dc653ea",
       "refs": [
         "labor.39.7",
         "labor.39.8"
@@ -141,6 +185,12 @@
         "missing": 2,
         "invalid": 7
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 3652,
+        "invalid": 3653
+      },
+      "sequenceHash": "e766009a235a3ee90a617f0392058c1881f7451ed14358741d1b87fa2e0bd736",
       "refs": [
         "labor.20.1",
         "labor.20.2"
@@ -156,6 +206,13 @@
         "met": 10620,
         "missing": 3
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 241,
+        "met": 301,
+        "missing": 14401
+      },
+      "sequenceHash": "ccc7aa9f5d0edac066c8aa2e7522b7a41bca965610c98f6a3bf18b7b659a4071",
       "refs": [
         "contract.18.1"
       ]
@@ -170,6 +227,13 @@
         "missing": 3,
         "invalid": 9
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 381,
+        "missing": 3286,
+        "invalid": 3287
+      },
+      "sequenceHash": "5a49cbaca4383c6e2c768aa180496d487e66b008ab5855433a56efed92bb1e09",
       "refs": [
         "labor.65.2"
       ]
@@ -183,6 +247,12 @@
         "missing": 1,
         "invalid": 4
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 2192,
+        "invalid": 2193
+      },
+      "sequenceHash": "9a9865b2dab3cd85070907559851b09b7a5aba9665c58122cf3f57f680127a8d",
       "refs": [
         "foundation.body.1",
         "holiday.2.1",
@@ -201,6 +271,13 @@
         "missing": 2,
         "invalid": 7
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 3,
+        "missing": 14611,
+        "invalid": 14612
+      },
+      "sequenceHash": "cf8a6f9b41d7c515523f64e5894c3952b1a0e2030317313ca15d2da08628ea73",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -220,6 +297,13 @@
         "missing": 3,
         "invalid": 9
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "missing": 51136,
+        "invalid": 51137
+      },
+      "sequenceHash": "01d9a60dda9e0d7183f9f35d174207424e6735ed516c5d9a20dcf1566d120012",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -238,6 +322,12 @@
         "missing": 5,
         "invalid": 14
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 46753,
+        "invalid": 46754
+      },
+      "sequenceHash": "ad09a694156fa902b64f35861fb2a73e124c41ef5fe003c1dd823379969dbebf",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -255,6 +345,12 @@
         "missing": 3,
         "invalid": 8
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 2923,
+        "invalid": 2924
+      },
+      "sequenceHash": "42b884d9826b87cadbdd74ec7483ab16517f95e929990e5b868211558298797e",
       "refs": [
         "registry.43.1",
         "registry.49.1",
@@ -270,6 +366,12 @@
         "missing": 3,
         "invalid": 9
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 4537,
+        "invalid": 4538
+      },
+      "sequenceHash": "450810fe5602d7540c3a2d92b7d6e3ddc9700116ea3a8bbdc307783ee30d0ed3",
       "refs": [
         "appeals.18.1",
         "appeals.18.2",
@@ -286,6 +388,12 @@
         "missing": 3,
         "invalid": 9
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 4537,
+        "invalid": 4538
+      },
+      "sequenceHash": "56d6ee3ede7c6450ce50441184b61085bb3d90b134bdaaebde195e18d4428e46",
       "refs": [
         "admin.14.1",
         "admin.14.2",
@@ -306,6 +414,13 @@
         "missing": 2,
         "invalid": 6
       },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 4,
+        "missing": 2192,
+        "invalid": 2193
+      },
+      "sequenceHash": "62741cf416f31309b9da42212e99c3221dc8bb64dbf7941234d8b024e4f700ed",
       "refs": [
         "holiday.2.1",
         "holiday.3.1",
@@ -323,6 +438,12 @@
         "missing": 7,
         "invalid": 25
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 601,
+        "invalid": 602
+      },
+      "sequenceHash": "21019c8225d79622196a97dde47b1f368d491fc9eec1f6aefd4dfa1cc734ff8b",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -340,6 +461,13 @@
         "missing": 4,
         "invalid": 13
       },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 2,
+        "missing": 379,
+        "invalid": 380
+      },
+      "sequenceHash": "34d4426ef11a08012f8c06df8fd80afcbba0fe0f8e22b12b593b341588747570",
       "refs": [
         "estate.15.1",
         "estate.15.2",
@@ -355,6 +483,12 @@
         "missing": 8,
         "invalid": 29
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 19969,
+        "invalid": 19970
+      },
+      "sequenceHash": "9330fce54239a960aa5f52a998238dc1032c9eacb0c1895314297180c1f689c2",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -372,6 +506,12 @@
         "missing": 2,
         "invalid": 7
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 330002,
+        "invalid": 330003
+      },
+      "sequenceHash": "a1b159ed6ae4ba3f681663772eefd2dc09ba1be42f50c088821ad1ea8b8922e9",
       "refs": [
         "income.89.1",
         "income.89.2",
@@ -387,6 +527,12 @@
         "missing": 3,
         "invalid": 11
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 105004,
+        "invalid": 105005
+      },
+      "sequenceHash": "c8e4e89386873b3fb73b892dbe2ffc446ad88657ea6735174c051619d2036db9",
       "refs": [
         "estate.21_5.1",
         "estate.21_7.1",
@@ -406,6 +552,13 @@
         "missing": 4,
         "invalid": 15
       },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2002,
+        "missing": 105043,
+        "invalid": 105044
+      },
+      "sequenceHash": "027f49e61aca06cd4165b247a7e8c0067e5eccde91d8a8fcf59e8c1655c16694",
       "refs": [
         "interest.1.1"
       ]
@@ -420,6 +573,13 @@
         "missing": 3,
         "invalid": 11
       },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2002,
+        "missing": 18007,
+        "invalid": 18008
+      },
+      "sequenceHash": "10451b7446fa6600ffb03758bb82967f4a62d2af0cf089a694ee46d5e38f76bc",
       "refs": [
         "interest.1.1",
         "interest.4.1",
@@ -438,6 +598,13 @@
         "missing": 3,
         "invalid": 11
       },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "missing": 7005,
+        "invalid": 7006
+      },
+      "sequenceHash": "f56a5d5664fe99a678973a606485add1c8ba15b268a6bcdc5ec64b18dae5348b",
       "refs": [
         "consumer.9.1"
       ]
@@ -452,6 +619,13 @@
         "missing": 2,
         "invalid": 7
       },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 1462,
+        "missing": 3002,
+        "invalid": 3003
+      },
+      "sequenceHash": "394f1393f01eda308c00d077e782d3b2a1eaed63376d5fec857f0ad86702ae2c",
       "refs": [
         "consumer.9.1"
       ]
@@ -467,6 +641,14 @@
         "missing": 4,
         "invalid": 11
       },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 9,
+        "review": 151,
+        "missing": 55267,
+        "invalid": 55268
+      },
+      "sequenceHash": "fbcd5dbc827714bde9438f388d992a665438f08631e505033c5c3eee9e6af00a",
       "refs": [
         "sale.15_3.1",
         "sale.24.1",
@@ -493,6 +675,13 @@
         "missing": 2,
         "invalid": 6
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 4384,
+        "invalid": 4385
+      },
+      "sequenceHash": "c6f0f5c0516d549c9ef6e5c0529756fe0e98bfb181496c7facf0068bbef5aed2",
       "refs": [
         "sale.15_3.1",
         "sale.15_3.2"
@@ -508,6 +697,13 @@
         "missing": 1,
         "invalid": 3
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "5297ff9165f7c8a5f049b043fed44678e97f6ff90289e359cf822e12f57aba79",
       "refs": [
         "civil.21.1",
         "civil.5.1",
@@ -525,6 +721,12 @@
         "missing": 3,
         "invalid": 9
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 3001,
+        "invalid": 3002
+      },
+      "sequenceHash": "828d6dd0734912e4264b315a70a0e8ad6721b912743be0ee192943775405628e",
       "refs": [
         "lease.3.1",
         "lease.4.1",
@@ -541,6 +743,13 @@
         "missing": 2,
         "invalid": 7
       },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 3601,
+        "invalid": 3602
+      },
+      "sequenceHash": "26fdbe2fcf19d68348710b6ba24b73339b54ce8dc534e463a94c0525d14e4ee0",
       "refs": [
         "lease.29.1",
         "lease.38.1",
@@ -560,6 +769,13 @@
         "missing": 2,
         "invalid": 9
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2737,
+        "missing": 22802,
+        "invalid": 22803
+      },
+      "sequenceHash": "1b0ba88714545088003d7e063dd416e92d8d3fe6c64bf30c2f82d867d74eae84",
       "refs": [
         "civil.731.1"
       ]
@@ -574,6 +790,13 @@
         "invalid": 1009,
         "missing": 2
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 3,
+        "missing": 502501
+      },
+      "sequenceHash": "7808de643588e7024ea833e9c105a86269b78110e3cd5b34d9e2759c4153be50",
       "refs": [
         "constitution.56.1"
       ]
@@ -588,6 +811,13 @@
         "missing": 3,
         "invalid": 13
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 3,
+        "missing": 176851,
+        "invalid": 176852
+      },
+      "sequenceHash": "3b5468463151a57b246e8998ae8888576e2e0f22a1769e80e5f799c30ec8eae6",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -603,6 +833,13 @@
         "missing": 4,
         "invalid": 17
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 77357,
+        "missing": 116035,
+        "invalid": 116036
+      },
+      "sequenceHash": "09cfaf2afae395aa3b472067640fc8887c8f46505e512a6c91cfa4553e302f9c",
       "refs": [
         "constitution.96.1"
       ]
@@ -617,6 +854,13 @@
         "missing": 5,
         "invalid": 17
       },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 5,
+        "missing": 353701,
+        "invalid": 353702
+      },
+      "sequenceHash": "c1e31ed35bc3e43ee0510cb8c83f74ac376c4f202133a5dd936bddc1d5392fd0",
       "refs": [
         "company.309.1",
         "company.309.2"

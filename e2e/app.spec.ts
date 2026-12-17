@@ -423,3 +423,34 @@ test('事例集から境界を比較し、判定の種類や出典で探す', as
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   await checkA11y(page)
 })
+
+test('CLI の検査ログをブラウザで再生成し、判定を変えずに期待値だけを編集しても検出する', async ({ page }) => {
+  await page.goto('./#logs')
+  const input = page.locator('input[type=file]')
+  const status = page.locator('.import-result .recheck')
+  const raw = execFileSync(process.execPath, ['scripts/matrix.ts', '--case=income:7001'])
+  await input.setInputFiles({ name: 'check.json', mimeType: 'application/json', buffer: raw })
+  await expect(status).toContainText('検査行を再生成し、入力・期待値・判定・根拠・ハッシュが一致')
+  await expect(page.locator('.verified-probe')).toContainText('7,001 行目')
+  await page.locator('.import-result summary').click()
+  const log = JSON.parse(raw.toString())
+  expect(JSON.parse(await page.locator('.import-result pre').innerText())).toEqual(log)
+  log.probe.expected.values.tax = 0
+  await input.setInputFiles({
+    name: 'changed.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(log)),
+  })
+  await expect(status).toContainText('検査ログの内容と保存されたハッシュが一致しません')
+  await expect(page.locator('.import-result button')).toHaveCount(0)
+  const { sha256: _, ...body } = log
+  const { digest } = await import('../src/receipt.ts')
+  log.sha256 = await digest(body)
+  await input.setInputFiles({
+    name: 'rehash.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(log)),
+  })
+  await expect(status).toContainText('再生成した内容と異なります')
+  await expect(page.locator('.import-result .verified-probe')).toHaveCount(0)
+})
