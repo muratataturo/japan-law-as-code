@@ -4,6 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import wages from '../data/wages.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
 import { decide, getRule } from '../src/registry.ts'
 import { leaveBand } from '../src/rules/labor.ts'
@@ -28,6 +29,9 @@ const applicability = 'standard'
 const family = { spouse: 'yes', children: 0, grandchildren: 0, ancestors: 0, full: 0, half: 0, applicability }
 const estate = (k: number) => decide('estate', { ...family, taxable: k * 1000 }).values.tax
 const day = (i: number) => new Date(Date.UTC(2024, 0, 1 + i)).toISOString().slice(0, 10)
+const regions = Object.entries(wages.regions)
+const ordinal = (s: string) => Date.parse(s) / 86400000
+const iso = (d: number) => new Date(d * 86400000).toISOString().slice(0, 10)
 function compare(line: string) {
   const [kind, ...raw] = line.split(',')
   assert.ok(
@@ -37,6 +41,39 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'wage': {
+      const [prefecture, rates] = regions[x]
+      const effective = iso(z)
+      const floor = rates.find((r) => r.from === effective)!.rate
+      const hourly = floor + (y % 3) - 1
+      const decision = decide(kind, { prefecture, day: iso(y), hourly, applicability })
+      equal(decision.values.effective, effective)
+      equal(decision.values.floor, floor)
+      equal(decision.values.deficit, Math.max(0, floor - hourly))
+      equal(decision.status, hourly >= floor ? 'met' : 'unmet')
+      break
+    }
+    case 'wage-conversion':
+      equal(
+        decide(kind, {
+          daily: x,
+          monthly: y,
+          excluded: 0,
+          annualDays: z,
+          minutes: u,
+          requiredRate: v,
+          applicability,
+        }).status,
+        raw[5] === '1' ? 'met' : 'unmet',
+      )
+      break
+    case 'wage-commission':
+      equal(
+        decide(kind, { fixed: x, variable: y, scheduled: z, actual: u, requiredRate: v, applicability })
+          .status,
+        raw[5] === '1' ? 'met' : 'unmet',
+      )
+      break
     case 'break':
       equal(decide('break', { work: x, rest: 0, applicability }).values.required, y)
       break
@@ -153,13 +190,21 @@ try {
     assert.ok(axioms && axioms.every((x) => ['propext', 'Classical.choice', 'Quot.sound'].includes(x)), line)
   }
   console.log(output)
-  const vectors = lean('--run', 'proofs/Compare.lean')
+  const path = join(home, 'effective-days.txt')
+  const firstDay = ordinal(wages.firstDay)
+  const lastDay = ordinal(wages.lastDay)
+  const rateLines = regions.map(([, entries], index) =>
+    [index, firstDay, lastDay, ...entries.map((e) => ordinal(e.from)).reverse()].join(' '),
+  )
+  writeFileSync(path, rateLines.join('\n') + '\n')
+  const vectors = lean('--run', 'proofs/Compare.lean', path)
   const counts: Record<string, number> = {}
   const rows = vectors.trim().split('\n')
   for (const line of rows) {
     const key = compare(line)
     counts[key] = (counts[key] ?? 0) + 1
   }
+  assert.equal(counts.wage, (lastDay - firstDay + 1) * regions.length)
   const sha = (s: string) => createHash('sha256').update(s).digest('hex')
   const report = {
     version,
