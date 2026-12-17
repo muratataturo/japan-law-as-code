@@ -10,7 +10,9 @@ import {
   ChevronRight,
   CodeXml,
   FileCheck2,
-  FlaskConical,
+  ArrowLeftRight,
+  ArrowUpRight,
+  RotateCcw,
   ShieldCheck,
   TriangleAlert,
 } from 'lucide-react'
@@ -41,6 +43,7 @@ import {
   number,
   report,
 } from './ui.tsx'
+import { Scene } from './scene.tsx'
 import { References, checkExample } from './evidence.tsx'
 import { metricLabel, metricValue } from './metrics.tsx'
 
@@ -69,31 +72,96 @@ for (const row of matrix.results) {
 function ruleExample(id: string) {
   return '#case/' + examples.find((e) => e.rule === id)!.id
 }
-export function Examples() {
-  const [area, setArea] = useState(''),
-    [kind, setKind] = useState(''),
-    [q, setQ] = useState('')
+export type ExampleFilters = {
+  area: string
+  kind: string
+  outcome: string
+  q: string
+  page: number
+  anchor?: string
+}
+export const emptyFilters: ExampleFilters = { area: '', kind: '', outcome: '', q: '', page: 0 }
+const batch = 24
+const pairs = [
+  ['break-eight', 'break-overtime', '休憩時間', '1分の残業で変わる？', '8時間', '8時間1分', 'clock'],
+  ['wage-tokyo-before', 'wage-tokyo', '東京都の最低賃金', '同じ時給で翌日は？', '9月30日', '10月1日', 'wage'],
+  ['building-short', 'building-year', '建物の賃貸借', '契約期間が1年なら？', '11か月', '12か月', 'house'],
+] as const
+function Comparisons() {
+  return (
+    <section className="experiments">
+      <h2>
+        <ArrowLeftRight size={17} />
+        条件をひとつ変えて比較
+      </h2>
+      <div className="pair-grid">
+        {pairs.map(([before, after, label, title, a, b, art]) => (
+          <a className={'study ' + art + '-study'} key={before} href={'#pair/' + before + '/' + after}>
+            <span className="study-label">
+              {label}
+              <ArrowUpRight size={17} />
+            </span>
+            <strong>{title}</strong>
+            <span className="study-change">
+              {a}
+              <ArrowRight size={15} />
+              {b}
+            </span>
+            <Scene art={art} />
+          </a>
+        ))}
+      </div>
+    </section>
+  )
+}
+export function Examples({
+  filters,
+  set,
+}: {
+  filters: ExampleFilters
+  set: (filters: ExampleFilters) => void
+}) {
+  const { area, kind, outcome, q, page } = filters
+  const filtered = Boolean(area || kind || outcome || q)
   const selected = verifications.filter(
-    ({ rule, e, text }) =>
+    ({ rule, e, text, d }) =>
       (!area || rule.area === area) &&
       (!kind || (kind === 'sources' ? !!e.source : kind === e.kind)) &&
+      (!outcome || d.status === outcome) &&
       text.includes(normal(q)),
   )
+  const pages = Math.ceil(selected.length / batch)
+  const shown = selected.slice(batch * page, batch * (page + 1))
+  const update = (change: Partial<ExampleFilters>) =>
+    set({ ...filters, page: 0, anchor: undefined, ...change })
+  function go(page: number) {
+    update({ page })
+    const region = document.getElementById('sample-list')
+    region?.focus({ preventScroll: true })
+    region?.scrollIntoView({ block: 'start' })
+  }
+  useEffect(() => {
+    if (!filters.anchor) return
+    const row = document.getElementById('sample-' + filters.anchor)
+    row?.scrollIntoView({ block: 'center' })
+    row?.focus({ preventScroll: true })
+  }, [])
   return (
-    <>
-      <PageTitle
-        title="事例集"
-        description="事例を開いて条件を変更し、結論が変わる境界や例外を調べられます。"
-      >
-        <span className="privacy">
-          <FlaskConical size={16} />
-          {examples.length}件の事例
-        </span>
+    <div className="library">
+      <PageTitle title="事例集">
+        <div className="library-count">
+          <span>
+            <b>{examples.length}</b> 件
+          </span>
+          <i />
+          出典あり <b>{examples.filter((e) => e.source).length}</b> 件
+        </div>
       </PageTitle>
-      <div className="panel filters">
-        <div className="filters-top">
-          <SearchBox value={q} setValue={setQ} placeholder="キーワード・ルール・法令名で絞り込む" />
-          <select aria-label="事例の種類" value={kind} onChange={(e) => setKind(e.target.value)}>
+      <Comparisons />
+      <section className="filter-zone" aria-label="事例を絞り込む">
+        <div className="facet-search">
+          <SearchBox value={q} setValue={(q) => update({ q })} placeholder="事例・ルール・法令名で検索" />
+          <select aria-label="事例の種類" value={kind} onChange={(e) => update({ kind: e.target.value })}>
             <option value="">すべての種類</option>
             <option value="sources">出典のある事例</option>
             {Object.entries(kindNames).map(([k, l]) => (
@@ -102,45 +170,122 @@ export function Examples() {
               </option>
             ))}
           </select>
+          <select
+            aria-label="判定結果で絞り込む"
+            value={outcome}
+            onChange={(e) => update({ outcome: e.target.value })}
+          >
+            <option value="">すべての判定結果</option>
+            {Object.entries(statusNames).map(
+              ([s, l]) =>
+                verifications.some((x) => x.d.status === s) && (
+                  <option key={s} value={s}>
+                    {l}（{verifications.filter((x) => x.d.status === s).length}）
+                  </option>
+                ),
+            )}
+          </select>
         </div>
-        <AreaChips area={area} onChange={setArea} />
-      </div>
-      <div className="list-heading">
-        <strong aria-live="polite">{selected.length}件</strong>
-        <span>公的設例・公的資料からの作成・再構成と、独自に作った設例を区別しています。</span>
-      </div>
-      <div className="example-grid">
-        {selected.map(({ e, d, rule, matches, expected }) => (
-          <a href={'#case/' + e.id} key={e.id} className="panel sample-card">
-            <div className="section-line">
-              <span className="meta">
-                {rule.area}　{rule.name}
+        <div className="filter-bar">
+          <AreaChips area={area} onChange={(area) => update({ area })} />
+          {filtered && (
+            <button className="clear-query plain" onClick={() => set(emptyFilters)}>
+              <RotateCcw size={14} />
+              絞り込みを解除
+            </button>
+          )}
+        </div>
+      </section>
+      <section className="sample-list" tabIndex={-1} id="sample-list" aria-label="事例の一覧">
+        <div className="list-heading">
+          <strong aria-live="polite">
+            {selected.length} 件
+            {selected.length > batch && (
+              <span>
+                （{page * batch + 1}〜{page * batch + shown.length} 件目）
               </span>
-              <Kind e={e} />
-            </div>
-            <h2>{e.title}</h2>
-            <div className="sample-outcome">
-              <StatusBadge value={d.status} />
-              <span>{d.headline}</span>
-            </div>
-            <p className="muted small">期待値　{expected || statusNames[e.status]}</p>
-            <div className="foot-line">
-              <span className={matches ? 'good' : 'red-text'}>
-                {matches ? <Check size={15} /> : <TriangleAlert size={15} />}
-                {matches ? '期待値と一致' : '不一致'}
+            )}
+          </strong>
+          {pages > 1 && (
+            <div className="page-controls">
+              <button type="button" aria-label="前の24件" disabled={!page} onClick={() => go(page - 1)}>
+                <ChevronLeft size={17} />
+              </button>
+              <span>
+                {page + 1} / {pages}
               </span>
-              <span className="text-link">
-                条件を開く
-                <ArrowRight size={15} />
-              </span>
+              <button
+                type="button"
+                aria-label="次の24件"
+                disabled={page + 1 === pages}
+                onClick={() => go(page + 1)}
+              >
+                <ChevronRight size={17} />
+              </button>
             </div>
-          </a>
-        ))}
-      </div>
-      {!selected.length && (
-        <Empty title="該当する事例はありません" detail="キーワードを減らすか、絞り込みを変えてください。" />
-      )}
-    </>
+          )}
+        </div>
+        {selected.length > 0 ? (
+          <div className="panel catalog">
+            <div className="sample-head" aria-hidden="true">
+              <span>事例・ルール</span>
+              <span>種類</span>
+              <span>判定結果</span>
+              <span>期待値</span>
+            </div>
+            {shown.map(({ e, d, rule, matches, expected }) => (
+              <a
+                href={'#case/' + e.id}
+                key={e.id}
+                id={'sample-' + e.id}
+                onClick={() => set({ ...filters, anchor: e.id })}
+                className="sample-card"
+              >
+                <div className="sample-name">
+                  <h2>{e.title}</h2>
+                  <span>
+                    {rule.area}
+                    <i />
+                    {rule.name}
+                  </span>
+                </div>
+                <Kind e={e} />
+                <div className="sample-result">
+                  <StatusBadge value={d.status} />
+                  <span>{d.headline}</span>
+                </div>
+                <span
+                  className={'sample-check ' + (matches ? 'good' : 'red-text')}
+                  title={expected || statusNames[e.status]}
+                >
+                  {matches ? <Check size={15} /> : <TriangleAlert size={15} />}
+                  <span className="sr-only">期待値と</span>
+                  {matches ? '一致' : '不一致'}
+                </span>
+                <ChevronRight className="sample-open" size={17} />
+              </a>
+            ))}
+            {pages > 1 && (
+              <div className="pagination">
+                <button className="button outline" disabled={!page} onClick={() => go(page - 1)}>
+                  <ChevronLeft size={15} />
+                  前へ
+                </button>
+                <span>
+                  {page + 1} / {pages}
+                </span>
+                <button className="button outline" disabled={page + 1 === pages} onClick={() => go(page + 1)}>
+                  次へ
+                  <ChevronRight size={15} />
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <Empty title="該当する事例はありません" detail="キーワードを減らすか、絞り込みを変えてください。" />
+        )}
+      </section>
+    </div>
   )
 }
 function Counts({ values }: { values: Record<string, number | undefined> }) {

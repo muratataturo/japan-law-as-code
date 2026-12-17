@@ -199,11 +199,13 @@ export function Compare({
   facts,
   id,
   other,
+  comparisonId,
   clear,
 }: {
   facts: Facts
   id: string
   other: Facts
+  comparisonId?: string
   clear: () => void
 }) {
   const before = decide(id, other),
@@ -224,6 +226,14 @@ export function Compare({
         <p className="muted">条件を固定しました。入力を変えると、結果の違いがここに表示されます。</p>
       ) : (
         <>
+          <div className="change comparison-caption">
+            <strong>変更点</strong>
+            <span>
+              {comparisonId ? <a href={'#case/' + comparisonId}>元の事例を開く</a> : '固定した条件'}
+            </span>
+            <span />
+            <span>現在の条件</span>
+          </div>
           {changes.map(([name, a, b]) => (
             <div className="change" key={name}>
               <strong>{name}</strong>

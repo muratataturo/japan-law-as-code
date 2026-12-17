@@ -389,3 +389,37 @@ test('図の数値を実際の入力・出力と照合し、空欄へ移動す�
   await expect(fact(page, 'prefecture')).toBeFocused()
   await checkA11y(page)
 })
+
+test('事例集から境界を比較し、判定の種類や出典で探す', async ({ page }) => {
+  await page.goto('./#examples')
+  const cases = page.locator('.sample-card')
+  await expect(cases).toHaveCount(24)
+  await button(page, '次の24件').click()
+  const id = examples[24].id
+  await expect(cases.first()).toHaveAttribute('href', '#case/' + id)
+  await cases.first().click()
+  await page.goBack()
+  await expect(cases.first()).toBeFocused()
+  await page.getByRole('combobox', { name: '事例の種類' }).selectOption('sources')
+  await page.getByRole('combobox', { name: '判定結果で絞り込む' }).selectOption('review')
+  const hits = examples.filter((e) => e.status === 'review' && e.source)
+  await expect(cases).toHaveCount(Math.min(24, hits.length))
+  await button(page, '絞り込みを解除').click()
+  for (const [art, expected] of [
+    ['clock', '481分'],
+    ['wage', '1,280円'],
+    ['house', '12か月'],
+  ]) {
+    await page.locator('.' + art + '-study').click()
+    await expect(page.locator('.compare')).toContainText(expected)
+    await expect(page.locator('.comparison-caption a')).toHaveAttribute('href', /^#case\//)
+    await page.goBack()
+  }
+  await page.goto('./#pair/wage-tokyo/holiday-bridge')
+  await expect(page.locator('h1')).toHaveText('ページが見つかりません')
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('./#examples')
+  await expect(cases).toHaveCount(24)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await checkA11y(page)
+})

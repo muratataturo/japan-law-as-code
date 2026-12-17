@@ -17,7 +17,7 @@ import type { Example } from '../src/examples/types.ts'
 import { About, External, base, baseline } from './ui.tsx'
 import { Workbench, fromExample, initial } from './work.tsx'
 import type { Draft } from './work.tsx'
-import { Examples, Results, Laws } from './views.tsx'
+import { Examples, Results, Laws, emptyFilters } from './views.tsx'
 import { Logs, createEntry, readHistory, storageKey } from './logs.tsx'
 import type { Entry } from './logs.tsx'
 import { Parliament } from './ornament.tsx'
@@ -25,6 +25,7 @@ import { QuestionBox } from './search.tsx'
 import './styles.css'
 import './workspace.css'
 import './visuals.css'
+import './library.css'
 
 const pages = [
   { id: 'work', label: '判定する', icon: Scale },
@@ -34,7 +35,13 @@ const pages = [
   { id: 'logs', label: '履歴', icon: History },
 ]
 function route() {
-  const [name, key] = location.hash.slice(1).split('/')
+  const [name, key, peer, tail] = location.hash.slice(1).split('/')
+  if (name === 'pair' && !tail) {
+    const a = examples.find((e) => e.id === key)
+    const b = examples.find((e) => e.id === peer)
+    if (a && b && a.rule === b.rule && a !== b)
+      return { page: 'work', draft: { ...fromExample(b), compare: a.facts, comparisonId: a.id } }
+  }
   if (name === 'case') {
     const e = examples.find((x) => x.id === key)
     if (e) return { page: 'work', draft: fromExample(e) }
@@ -52,6 +59,7 @@ function loadSaved() {
 function App() {
   const [page, setPage] = useState(() => route().page)
   const [draft, setDraft] = useState<Draft>(() => route().draft ?? initial)
+  const [filters, setFilters] = useState(emptyFilters)
   const [about, setAbout] = useState(false)
   const [history, setHistory] = useState(loadSaved)
   const [selected, setSelected] = useState('')
@@ -218,7 +226,7 @@ function App() {
             saved={history.list.map((x) => x.receipt.sha256)}
           />
         ) : page === 'examples' ? (
-          <Examples />
+          <Examples filters={filters} set={setFilters} />
         ) : page === 'results' ? (
           <Results />
         ) : page === 'laws' ? (
