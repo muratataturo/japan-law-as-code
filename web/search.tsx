@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Search, ChevronRight, MessageCircleQuestion, CornerDownLeft } from 'lucide-react'
 import { route, suggestions } from '../src/router/index.ts'
 import type { Routing } from '../src/router/index.ts'
@@ -15,13 +15,56 @@ export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts
   const [q, setQ] = useState('')
   const [answer, setAnswer] = useState<Routing>()
   const [expanded, setExpanded] = useState(false)
+  const host = useRef<HTMLElement>(null)
+  const input = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    function close() {
+      setExpanded(false)
+    }
+    function key(event: KeyboardEvent) {
+      if (event.key === 'Escape' && host.current?.contains(document.activeElement)) {
+        event.preventDefault()
+        close()
+        input.current?.blur()
+      }
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === 'k' &&
+        !document.querySelector('dialog[open]')
+      ) {
+        event.preventDefault()
+        window.scrollTo({ top: 0 })
+        input.current?.focus()
+        input.current?.select()
+        setExpanded(true)
+      }
+    }
+    function outside(event: PointerEvent) {
+      if (!host.current?.contains(event.target as Node)) close()
+    }
+    document.addEventListener('keydown', key)
+    document.addEventListener('pointerdown', outside)
+    window.addEventListener('hashchange', close)
+    return () => {
+      document.removeEventListener('keydown', key)
+      document.removeEventListener('pointerdown', outside)
+      window.removeEventListener('hashchange', close)
+    }
+  }, [])
   function ask(text: string) {
     setQ(text)
     setAnswer(route(text))
     setExpanded(true)
   }
   return (
-    <section className="question" aria-label="日本語で論点を探す">
+    <section
+      ref={host}
+      className={'question' + (expanded ? ' searching' : '')}
+      onBlur={(e) => {
+        if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setExpanded(false)
+      }}
+      aria-label="日本語で論点を探す"
+    >
       <form
         onSubmit={(event) => {
           event.preventDefault()
@@ -29,24 +72,34 @@ export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts
           else setExpanded(true)
         }}
       >
-        <Search size={22} aria-hidden />
+        <Search size={18} aria-hidden />
         <input
+          id="question-input"
+          ref={input}
           type="search"
+          autoComplete="off"
           aria-label="質問を入力してルールを検索"
           maxLength={300}
+          onClick={() => setExpanded(true)}
           onFocus={() => setExpanded(true)}
           onChange={(event) => {
             setQ(event.target.value)
             setAnswer(undefined)
             setExpanded(true)
           }}
-          placeholder={small ? '質問を入力' : '質問からルールを探す　例：実働8時間1分で休憩45分は足りる？'}
+          placeholder={small ? '質問から探す' : '質問やキーワードからルールを探す'}
           value={q}
         />
-        <button className="button primary" type="submit">
-          論点を探す
-          <CornerDownLeft size={16} />
-        </button>
+        {!expanded && !q ? (
+          <label htmlFor="question-input" className="shortcut-key" aria-hidden="true">
+            <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>
+          </label>
+        ) : (
+          <button className="submit-query" type="submit" title="論点を探す" aria-label="論点を探す">
+            <span>論点を探す</span>
+            <CornerDownLeft size={17} />
+          </button>
+        )}
       </form>
       {expanded && (
         <div className="suggestion-box">
