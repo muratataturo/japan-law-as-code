@@ -1,0 +1,603 @@
+{
+  "checkedOn": "2026-12-17",
+  "documents": [
+    {
+      "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
+      "examples": [],
+      "rules": [
+        "holiday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 7761,
+      "sha256": "1e24ca9c73914ba833c07901fcd0d1a82709ca4c85bf317ff714d4016db8b48a",
+      "htmlTitle": "暦要項 - 国立天文台暦計算室"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002093685.pdf",
+      "examples": [
+        "notice-twenty"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=27"
+      ],
+      "type": "application/pdf",
+      "bytes": 7664866,
+      "sha256": "651a1723aebe7295ae3d0af8cde338b18702ab6d50b1a0cee727d4802a184cae"
+    },
+    {
+      "url": "https://muki.mhlw.go.jp/",
+      "examples": [
+        "conversion-one",
+        "conversion-three"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 62514,
+      "sha256": "8209264dd976438afb04972b2673a9bd989d73cf399e193f95e00f4387573c7c",
+      "htmlTitle": "有期契約労働者の無期転換サイト"
+    },
+    {
+      "url": "https://muki.mhlw.go.jp/qa/",
+      "examples": [
+        "conversion-first-excluded",
+        "conversion-next-renewal"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 375,
+      "sha256": "7672c94dd205bc73d306779576039032a6af4c7a37be37efdaf58a52b2b6a647",
+      "htmlTitle": "有期契約労働者の無期転換サイト"
+    },
+    {
+      "url": "https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html",
+      "examples": [
+        "postpartum-week6",
+        "postpartum-week7"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34995,
+      "sha256": "c8cf73ca8213129317f6ca2a6315711f27225ced528cf2cdafc6f4048ff7e06b",
+      "htmlTitle": "産前・産後休業を取るときは｜働きながら妊娠・出産を迎えるために｜働く女性の心とからだの応援サイト（厚生労働省）"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf",
+      "examples": [
+        "cancellation-membership",
+        "consumer-delay-support"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=41"
+      ],
+      "type": "application/pdf",
+      "bytes": 6427587,
+      "sha256": "bc9a05a66821c5b82890778815e9c9e5154ebcd85c092a07a6a280a69b3c36f4"
+    },
+    {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_system/consumer_contract_act/annotations/assets/consumer_system_cms203_230915_12.pdf",
+      "examples": [
+        "cancellation-venue"
+      ],
+      "rules": [
+        "cancellation",
+        "consumer-delay"
+      ],
+      "fragments": [
+        "#page=36"
+      ],
+      "type": "application/pdf",
+      "bytes": 783374,
+      "sha256": "51017f6802e8f7c9ead80c6b24730f3eb147b7532d612079e5d350cf060641b8"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html",
+      "examples": [
+        "notice-thirty"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 10195,
+      "sha256": "6e5c72ee580642a4d1a5a217f505c00eac11af34ff1749878dccfeb2d2b72db8",
+      "htmlTitle": "解雇予告の期間＆手当の計算方法と支払時期を教えてください。｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/roudoujikan/q1.html",
+      "examples": [
+        "break-ten-hours"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 10547,
+      "sha256": "cfb52f6a94f5ce989262eea9b6c6092e580640e87ee98422e00c0c90b8319bf4",
+      "htmlTitle": "アルバイトで10時間休憩なし！問題ないですか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q1.html",
+      "examples": [
+        "leave-217",
+        "leave-four",
+        "leave-full",
+        "leave-irregular"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29139,
+      "sha256": "43e2828d6d9e1322055b065f930547037f310381fa154bd6bb3d5a33f6f74def",
+      "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
+      "url": "https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html",
+      "examples": [
+        "election-eve"
+      ],
+      "rules": [
+        "election"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27316,
+      "sha256": "2f9262ad56f9555b8a7eed9edb8393ccbddc740a4c5076e97c75c520800a74c4",
+      "htmlTitle": "選挙クイズ 新潟市"
+    },
+    {
+      "url": "https://www.coj.gr.jp/injunction/topic_250807_02.html",
+      "examples": [
+        "consumer-delay-rent"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13003,
+      "sha256": "54ab3b2275044e7016df7ccf4e0cdbe9c90bc1bb912c9223043e88ded4b46bb2",
+      "htmlTitle": "家賃債務保証サービスを提供する全保連株式会社に対し、家賃滞納時に「保証事務手数料」の名目で支払い義務を課す条項の差止めを求め、差止請求訴訟を起こしました。 | 差止請求訴訟 | ［COJ］消費者機構日本"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80038.pdf",
+      "examples": [
+        "cancellation-college",
+        "cancellation-college-bound"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=3"
+      ],
+      "type": "application/pdf",
+      "bytes": 15863,
+      "sha256": "e18c0d4a350a24e9ca195d2783b6f17ae32099d601c51c7e6ed9d092287a06d8"
+    },
+    {
+      "url": "https://www.fsa.go.jp/policy/kashikin/04.pdf",
+      "examples": [
+        "interest-below",
+        "interest-limit",
+        "interest-over"
+      ],
+      "rules": [
+        "interest"
+      ],
+      "fragments": [
+        "#page=6"
+      ],
+      "type": "application/pdf",
+      "bytes": 372405,
+      "sha256": "9e33eccc9fe8e0cd8284dbd6322824659b17a42ca16cf7cd6159f4f4aa104de2"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
+      "examples": [
+        "cooling-online",
+        "mail-return-notebook",
+        "mail-return-terms"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 11148,
+      "sha256": "f87da08b4ed6e237fe407c9df14091ea503625751b464e2783885629a9cc5de2",
+      "htmlTitle": "通信販売はクーリング・オフできません_国民生活センター"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/pdf/n-20210812_2.pdf",
+      "examples": [
+        "minor-game"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=5"
+      ],
+      "type": "application/pdf",
+      "bytes": 562669,
+      "sha256": "1527f044d400a45c9409946fbe0d162ce98cd771a2cf9eeef76c8f1eb695ce87"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/pdf/n-20240313_1.pdf",
+      "examples": [
+        "minor-parent-account"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 964586,
+      "sha256": "aad3dbff5ad2b586dbf65df3a6da03b74ec922b6e7b992e9a8efd27bc61bb3cb"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/soudan_topics/data/doorstep_purchase.html",
+      "examples": [
+        "cooling-jewellery"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 11161,
+      "sha256": "4a2845f60eb8f4a8dcd1f469d2e676dafad1ca7e8f506959ec1d8ff0b481f61d",
+      "htmlTitle": "訪問購入_国民生活センター"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html",
+      "examples": [
+        "break-duty"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50633,
+      "sha256": "a5df44387a94e35d80c15d2fd7683bb12be1f643254dc436e2ad79d932675c9d",
+      "htmlTitle": "私の職場では、昼休みに電話や来客対応をする昼当番が月に２～３回ありますが、このような場合は勤務時間に含まれるのでしょうか。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf",
+      "examples": [
+        "break-nap"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 131974,
+      "sha256": "aea45d21873a2c54834d954453c57e1b1ff3503e0d1bc3be19c4e01f6c576852"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/000350327.pdf",
+      "examples": [
+        "designation-combined",
+        "designation-five",
+        "designation-three",
+        "designation-two"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 1187649,
+      "sha256": "c8591716031155dd89bd6efd59a46e97c657e926d1009d78169f302df5c11647"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/000900450.pdf",
+      "examples": [
+        "break-customer-standby"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=27"
+      ],
+      "type": "application/pdf",
+      "bytes": 5773447,
+      "sha256": "cb24710396fc98f30cfb1e10089a68d84ceaf07ab80e2d7bdd979875c029c1b0"
+    },
+    {
+      "url": "https://www.mofa.go.jp/mofaj/toko/todoke/koseki/",
+      "examples": [],
+      "rules": [
+        "registry"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 47007,
+      "sha256": "11ba1f2ac9ae63b4ee0702d263737c1b712928d2a01d01597f480ca9087c8bef",
+      "htmlTitle": "戸籍・国籍関係届の届出について｜外務省"
+    },
+    {
+      "url": "https://www.moj.go.jp/MINJI/minji07_00238.html",
+      "examples": [
+        "adult-next",
+        "adult-reform"
+      ],
+      "rules": [
+        "adult"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35268,
+      "sha256": "5389a02d6666340aff7eab6d2102f7480d86d79c5cac3e013d095adff0db9479",
+      "htmlTitle": "法務省：民法（成年年齢関係）改正 Ｑ&Ａ"
+    },
+    {
+      "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html",
+      "examples": [
+        "registry-birth"
+      ],
+      "rules": [
+        "registry"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29883,
+      "sha256": "dfe5f0f0fdaa256571399f53d00b22414564fd6723cc93f892c5b94d47646084",
+      "htmlTitle": "法務省：出生届"
+    },
+    {
+      "url": "https://www.moj.go.jp/seinen/chapter_02/commentary.html",
+      "examples": [
+        "minor-pocket"
+      ],
+      "rules": [
+        "minor"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 57119,
+      "sha256": "7e4d89e764cb82772662790f429476eeaec63bba1cc253c1d26bb6d59ef92178",
+      "htmlTitle": "第２話 | 契約について"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/pdf/20230607_1.pdf",
+      "examples": [
+        "cooling-chain",
+        "cooling-last",
+        "cooling-late",
+        "cooling-purchase",
+        "cooling-service",
+        "cooling-work"
+      ],
+      "rules": [
+        "cooling"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 599683,
+      "sha256": "876834678eb71b4408eabcd569edece148d84637a35637ed2afa0e4047c4246e"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/what/mailorder/",
+      "examples": [
+        "mail-return-no-terms"
+      ],
+      "rules": [
+        "cooling",
+        "mail-return"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 61914,
+      "sha256": "612d6d13c7fcc063468482f52a43891151cab71e5e5c5b7da18eac87e5a62d2b",
+      "htmlTitle": "通信販売｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+      "examples": [
+        "income-nta"
+      ],
+      "rules": [
+        "income"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20526,
+      "sha256": "eefcf231ae9e5393dc6c975dcd79a0c482d9ddb0938df09f8eebba017c84a225",
+      "htmlTitle": "No.2260 所得税の税率｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+      "examples": [
+        "allowance-three"
+      ],
+      "rules": [
+        "allowance"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23218,
+      "sha256": "042ae6046d15b229a658aa0cb5fd6c40b3dea110a8dcbcdc45ef9d6a0d1157a6",
+      "htmlTitle": "No.4102 相続税がかかる場合｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+      "examples": [
+        "inheritance-parents",
+        "inheritance-siblings"
+      ],
+      "rules": [
+        "estate",
+        "inheritance"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15009,
+      "sha256": "58157f201b04bdb75ace00b170c4f6574b2c70fa77cab18323a1bbaccda541a6",
+      "htmlTitle": "No.4132 相続人の範囲と法定相続分｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "examples": [],
+      "rules": [
+        "estate"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22850,
+      "sha256": "fb03acf8aa4dd829503514bf3e2c3e471079bcbfb5ffc8ce0c5b6208106a1418",
+      "htmlTitle": "No.4152 相続税の計算｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm",
+      "examples": [
+        "estate-nta",
+        "inheritance-two"
+      ],
+      "rules": [
+        "estate"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31279,
+      "sha256": "1645b4669b9ca1612de7f336b15ab2a8f92d9801893b31449a5a2e5c316d8d1c",
+      "htmlTitle": "No.4155 相続税の税率｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm",
+      "examples": [
+        "allowance-adopted",
+        "allowance-natural"
+      ],
+      "rules": [
+        "allowance"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13668,
+      "sha256": "293fcb62c9f488c7d1dbf63d48d89a797298c9cf3bd2292a5692a5e1957b67a0",
+      "htmlTitle": "No.4170 相続人の中に養子がいるとき｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm",
+      "examples": [
+        "gift-general",
+        "gift-mixed",
+        "gift-special"
+      ],
+      "rules": [
+        "gift"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22167,
+      "sha256": "c937178b94e85b87f3227a6ab7f01e41495b14a14ed83ad0a73d9a86b5eaf85f",
+      "htmlTitle": "No.4408 贈与税の計算と税率（暦年課税）｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/yoshiki2024/pdf/003.pdf",
+      "examples": [
+        "gift-fraction"
+      ],
+      "rules": [
+        "gift"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 826722,
+      "sha256": "770023bc0364364ac0f5c687e235a37a57c864d4bfce473b1f3b43b2eec5a269"
+    },
+    {
+      "url": "https://www.pref.kagawa.lg.jp/documents/37027/5-1.pdf",
+      "examples": [
+        "leave-ehime"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 110027,
+      "sha256": "00775ac28ac1227d2ea38df4018b25b669a6978b280955430b65b75bd4228cac"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/documents/13949/h28gaiyou.pdf",
+      "examples": [
+        "cooling-roof-day-eight"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=22"
+      ],
+      "type": "application/pdf",
+      "bytes": 3663773,
+      "sha256": "f9800ecb4eab02493e60ac181f07df352d3c375e89af109cf0ab5ff32a92b113"
+    },
+    {
+      "url": "https://www.pref.kanagawa.jp/documents/13949/h29kamisoudangaiyou.pdf",
+      "examples": [
+        "cooling-drain",
+        "cooling-ring"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=49"
+      ],
+      "type": "application/pdf",
+      "bytes": 3758952,
+      "sha256": "f4bc970fc5d769a789bc7753b23ac0c47a8d76b406a643181b895976566c36c8"
+    },
+    {
+      "url": "https://www.pref.kochi.lg.jp/doc/kaikoyokoku/",
+      "examples": [
+        "notice-kochi"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20830,
+      "sha256": "5618d8bba61e020497e39deea03601bfe1fcf492fd9ccb863e9cbc8d9f981cf5",
+      "htmlTitle": "２−４ 解雇予告手続き | 高知県"
+    },
+    {
+      "url": "https://www.pref.miyazaki.lg.jp/documents/53321/53321_20200811111052-1.pdf",
+      "examples": [
+        "leave-miyazaki-18",
+        "leave-miyazaki-30"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 143802,
+      "sha256": "80561d0274a2c6a6ad483d1dc84cf62b380b8902bc4a89616bd5164c2b9b8d0f"
+    },
+    {
+      "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2007-1207-187.html",
+      "examples": [
+        "leave-saitama"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27061,
+      "sha256": "620764957d086061f34314e950dcffb702f0db33236b56668e1d8dc33691ff28",
+      "htmlTitle": "パートタイム労働者の年次有給休暇について - 埼玉県"
+    },
+    {
+      "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "examples": [
+        "holiday-bridge",
+        "holiday-equinox",
+        "holiday-foundation",
+        "holiday-substitute"
+      ],
+      "rules": [
+        "holiday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20682,
+      "sha256": "565ed19991424566812ce202196adc2a5f7932d9e607940ce28df76456413e43",
+      "htmlTitle": "国民の祝日について - 内閣府"
+    }
+  ]
+}

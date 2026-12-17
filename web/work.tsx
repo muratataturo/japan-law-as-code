@@ -50,6 +50,7 @@ import {
   proofs,
   report,
 } from './ui.tsx'
+import { ExampleAudit } from './evidence.tsx'
 import { QuestionBox } from './search.tsx'
 import { Compare, Metrics } from './metrics.tsx'
 
@@ -324,6 +325,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                 </span>
                 <ChevronRight size={16} />
               </button>
+              {scenario && <ExampleAudit example={scenario} altered={altered} />}
               {draft.origin === 'question' && (
                 <MethodNote text="質問から読み取れた数字は仮入力です。未入力の条件を補い、数値と単位を確認してください。" />
               )}
@@ -607,6 +609,11 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
             {cite(k).label}　{cite(k).url}
           </p>
         ))}
+        {current?.record.example?.source && (
+          <p>
+            設例の出典　{current.record.example.source.title}　{current.record.example.source.url}
+          </p>
+        )}
         <p>{current?.sha256}</p>
       </div>
       {picker === 'rule' && <RulePicker close={() => setPicker('')} select={newRule} />}

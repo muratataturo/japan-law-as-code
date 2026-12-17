@@ -27,6 +27,7 @@ import { cite, asOf } from '../src/source.ts'
 import { examples } from '../src/examples/index.ts'
 import { kindNames } from '../src/examples/types.ts'
 import type { Example } from '../src/examples/types.ts'
+import references from '../data/references.lock.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
 import proofReport from '../proofs/results.json' with { type: 'json' }
 import matrix from '../checks/matrix.json' with { type: 'json' }
@@ -275,11 +276,21 @@ export function MethodNote({ text }: { text: string }) {
 }
 export function SourceNote({ example: e }: { example?: Example }) {
   if (!e?.source) return null
+  const info = references.documents.find((r) => r.url === e.source?.url.split('#')[0])
   return (
     <div className="source-note">
       <span className="mini-title">設例の出典</span>
       <External href={e.source.url}>{e.source.title}</External>
       <p>{e.source.note}</p>
+      {info && (
+        <details className="source-record">
+          <summary>
+            取得記録 ・ {references.checkedOn} ・ {info.type === 'text/html' ? 'HTML' : 'PDF'}
+          </summary>
+          <p className="hash">SHA-256　{info.sha256}</p>
+          <External href={github('data/references.lock.json')}>出典の照合記録</External>
+        </details>
+      )}
     </div>
   )
 }
