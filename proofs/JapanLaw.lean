@@ -280,4 +280,94 @@ theorem inclusive_window (start days current : Nat) (hp : 0 < days) (hs : start 
   unfold inclusiveEnd
   omega
 
+-- 最低賃金法4条・14条。発効日を同じ基準からの通し番号で表し、新しい日付から調べる。
+def newest (day : Nat) : List Nat → Option Nat
+  | [] => none
+  | start :: tail => if start ≤ day then some start else newest day tail
+
+theorem newest_none (day : Nat) (dates : List Nat) :
+    newest day dates = none ↔ ∀ d ∈ dates, day < d := by
+  induction dates with
+  | nil => simp [newest]
+  | cons start rest ih =>
+    by_cases h : start ≤ day
+    · simp [newest, h, Nat.not_lt_of_le h]
+    · simp [newest, h, ih, Nat.lt_of_not_ge h]
+
+theorem newest_maximum (day start : Nat) (dates : List Nat)
+    (ordered : dates.Pairwise (· ≥ ·)) (found : newest day dates = some start) :
+    start ∈ dates ∧ start ≤ day ∧ ∀ d ∈ dates, d ≤ day → d ≤ start := by
+  induction dates with
+  | nil => simp [newest] at found
+  | cons first rest ih =>
+    obtain ⟨bound, sorted⟩ := List.pairwise_cons.mp ordered
+    by_cases h : first ≤ day
+    · simp [newest, h] at found
+      subst start
+      refine ⟨by simp, h, ?_⟩
+      intro d member _
+      rcases List.mem_cons.mp member with eq | tail
+      · exact Nat.le_of_eq eq
+      · exact bound d tail
+    · simp [newest, h] at found
+      obtain ⟨member, valid, latest⟩ := ih sorted found
+      refine ⟨List.mem_cons.mpr (Or.inr member), valid, ?_⟩
+      intro d included le
+      rcases List.mem_cons.mp included with eq | tail
+      · exact (h (eq ▸ le)).elim
+      · exact latest d tail le
+
+theorem wage_revision_gap (paid old revised : Nat) (increase : old ≤ revised) :
+    shortfall revised paid - shortfall old paid = min (revised - old) (revised - paid) := by
+  unfold shortfall
+  omega
+
+-- 施行規則2条。比較額は整数、時間換算額は非負の分子と正の分母の組。
+def meetsRate (num den rate : Nat) := decide (rate * den ≤ num)
+
+theorem rate_without_rounding (num den rate : Nat) (positive : 0 < den) :
+    meetsRate num den rate = true ↔ rate ≤ num / den := by
+  simp only [meetsRate, decide_eq_true_eq]
+  exact (Nat.le_div_iff_mul_le positive).symm
+
+theorem rate_rescale (num den rate factor : Nat) (hf : 0 < factor) :
+    meetsRate (num * factor) (den * factor) rate = meetsRate num den rate := by
+  unfold meetsRate
+  rw [← Nat.mul_assoc]
+  have same : rate * den * factor ≤ num * factor ↔ rate * den ≤ num :=
+    ⟨fun h => Nat.le_of_mul_le_mul_right h hf, fun h => Nat.mul_le_mul_right _ h⟩
+  simp only [same]
+
+def fixedAndDaily (daily monthly days minutes rate : Nat) :=
+  meetsRate ((daily * days + monthly * 12) * 60) (days * minutes) rate
+
+theorem monthly_threshold (daily monthly days minutes rate : Nat) :
+    fixedAndDaily daily monthly days minutes rate = true ↔
+    rate * (days * minutes) - daily * days * 60 ≤ monthly * 720 := by
+  simp only [fixedAndDaily, meetsRate, decide_eq_true_eq, Nat.add_mul]
+  rw [Nat.mul_assoc monthly 12 60]
+  omega
+
+def mixedPay (fixed variablePay scheduled actual rate : Nat) :=
+  meetsRate ((fixed * actual + variablePay * scheduled) * 60) (scheduled * actual) rate
+
+theorem commission_threshold (fixed variablePay scheduled actual rate : Nat) :
+    mixedPay fixed variablePay scheduled actual rate = true ↔
+    rate * (scheduled * actual) - fixed * actual * 60 ≤ variablePay * scheduled * 60 := by
+  simp only [mixedPay, meetsRate, decide_eq_true_eq, Nat.add_mul]
+  omega
+
+theorem pure_commission (variablePay scheduled actual rate : Nat) (hs : 0 < scheduled) :
+    mixedPay 0 variablePay scheduled actual rate = meetsRate (variablePay * 60) actual rate := by
+  simp only [mixedPay, Nat.zero_mul, Nat.zero_add]
+  rw [Nat.mul_right_comm variablePay scheduled 60, Nat.mul_comm scheduled actual]
+  exact rate_rescale _ _ _ _ hs
+
+theorem same_hours (fixed variablePay hours rate : Nat) (hh : 0 < hours) :
+    mixedPay fixed variablePay hours hours rate =
+    meetsRate ((fixed + variablePay) * 60) hours rate := by
+  unfold mixedPay
+  rw [← Nat.add_mul, Nat.mul_right_comm (fixed + variablePay) hours 60]
+  exact rate_rescale _ _ _ _ hh
+
 end JapanLaw

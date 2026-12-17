@@ -1,7 +1,7 @@
 [
   ["break_exact", ["break"], "実労働の長さと、最低休憩0・45・60分の3区分が一致する"],
   ["break_monotone", ["break"], "実労働が長くなっても必要な休憩は減らない"],
-  ["shortfall_minimal", ["break", "cancellation", "interest"], "0で下限を設けた差は、不足を埋める最小の追加量になる"],
+  ["shortfall_minimal", ["break", "cancellation", "interest", "wage"], "0で下限を設けた差は、不足を埋める最小の追加量になる"],
   ["notice_exact", ["notice"], "必要な手当日数を満たす条件と、予告と手当の合計が30日以上という条件は等しい"],
   ["attendance_exact", ["leave"], "出勤日数が全労働日以下なら、出勤8割以上と欠勤が全体の5分の1以下は等しい"],
   ["full_time", ["leave"], "年単位の通常付与区分は、週30時間以上または年217日以上と一致する"],
@@ -29,5 +29,14 @@
   ["estate_equals_quick", ["estate"], "1人分の相続税の累進計算と速算表はすべての千円単位の取得金額で一致する"],
   ["land_least", ["land"], "採用する年数は、原則と合意の両方を下回らない最小の値になる"],
   ["marriage_condition", ["marriage"], "若い方が18歳以上であることと、双方が18歳以上であることは等しい"],
-  ["inclusive_window", ["registry","cooling","mail-return"], "日を通し番号に置き換えたとき、正の日数で初日を含む期間の最終日と経過日数の関係が一致する"]
+  ["inclusive_window", ["registry","cooling","mail-return"], "日を通し番号に置き換えたとき、正の日数で初日を含む期間の最終日と経過日数の関係が一致する"],
+  ["newest_none", ["wage"], "勤務日までに発効した日が一つもない場合に限り該当なしになる"],
+  ["newest_maximum", ["wage"], "発効日が新しい順なら、選ばれる日は勤務日以前で最も遅い発効日になる"],
+  ["wage_revision_gap", ["wage"], "最低額の引上げによる不足額の増加は、引上げ幅と改定後の不足額の小さい方になる"],
+  ["rate_without_rounding", ["wage-conversion","wage-commission"], "時間の分母が正なら、整数の最低額との比較は通分後の整数部での比較と一致する"],
+  ["rate_rescale", ["wage-conversion","wage-commission"], "分子と分母を同じ正の整数倍にしても時間額の判定は変わらない"],
+  ["monthly_threshold", ["wage-conversion"], "年間賃金での比較と、日給分を引いた残りを月給分で満たす条件が等しい"],
+  ["commission_threshold", ["wage-commission"], "固定給と歩合給を通分した判定は、固定給で足りない部分を歩合給で満たす条件と一致する"],
+  ["pure_commission", ["wage-commission"], "固定給が0円なら、正の所定時間にかかわらず、歩合給と総労働時間だけで判定できる"],
+  ["same_hours", ["wage-commission"], "所定時間と総労働時間が等しく正なら、合算した賃金を一度だけ換算しても判定は同じになる"]
 ]

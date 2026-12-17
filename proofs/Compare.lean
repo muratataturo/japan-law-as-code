@@ -7,7 +7,36 @@ def emit (kind : String) (fields : List Nat) : IO Unit :=
 
 def bit (b : Bool) : Nat := if b then 1 else 0
 
-def main : IO Unit := do
+-- Data file has 47 rows. Region number, first day, last day, then descending effective days.
+-- Days are integers counted from 1970-01-01. Unknown or incomplete rows stop the check.
+def compareWages (path : String) : IO Unit := do
+  for line in (← IO.FS.lines path) do
+    let some fields := (line.splitOn " ").mapM String.toNat?
+      | throw (IO.userError "Non-numeric rate table")
+    let code :: firstDay :: lastDay :: dates := fields
+      | throw (IO.userError "Incomplete rate table")
+    for day in [firstDay:lastDay+1] do
+      let some key := newest day dates
+        | throw (IO.userError "Missing rate date")
+      emit "wage" [code, day, key]
+  for days in [1:367] do
+    for minutes in [359, 450, 480] do
+      for daily in [0, 3750, 6000] do
+        for monthly in [25000, 159999, 160000, 180000] do
+          for rate in [950, 1000, 1280] do
+            emit "wage-conversion" [daily,monthly,days,minutes,rate,
+              bit (fixedAndDaily daily monthly days minutes rate)]
+  for hours in [1:745] do
+    for scheduled in [9673, 10200] do
+      for fixed in [0, 136000, 169915] do
+        for variablePay in [100, 50000, 168000] do
+          for rate in [950, 1000] do
+            emit "wage-commission" [fixed,variablePay,scheduled,hours*60,rate,
+              bit (mixedPay fixed variablePay scheduled (hours*60) rate)]
+
+def main (args : List String) : IO Unit := do
+  let [path] := args | throw (IO.userError "Expected one input path")
+  compareWages path
   for m in [:1441] do
     emit "break" [m, breakMinutes m]
   for n in [:3651] do

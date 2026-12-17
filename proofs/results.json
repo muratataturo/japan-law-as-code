@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 31,
-  "rows": 163763,
+  "theorems": 40,
+  "rows": 315239,
   "counts": {
+    "wage": 85164,
+    "wage-conversion": 39528,
+    "wage-commission": 26784,
     "break": 1441,
     "notice": 3651,
     "attendance": 67527,
@@ -21,6 +24,6 @@
     "estate": 6948,
     "window": 734
   },
-  "proofHash": "c4d463a97ff4a7acbf6a35d2838f17f5760b42ae05d06f1d3b6443322fac29c7",
-  "witnessHash": "bd29bf3c6f058eef9d51723206ddc6f78af150edb31805d5744c81f14d274a94"
+  "proofHash": "d40fd5497d943a93cc54bbd3861297cabb9ef57f3e69bd8e59bb6a5355928d68",
+  "witnessHash": "219873daad3bc027284418ed37f60a540ee211729b6cae8eee51da83766205aa"
 }
