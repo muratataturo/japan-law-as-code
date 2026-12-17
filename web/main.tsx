@@ -24,6 +24,7 @@ import { Parliament } from './ornament.tsx'
 import { QuestionBox } from './search.tsx'
 import './styles.css'
 import './workspace.css'
+import './visuals.css'
 
 const pages = [
   { id: 'work', label: '判定する', icon: Scale },

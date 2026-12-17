@@ -1,0 +1,345 @@
+/* Charts sit beside the legal outcome. Values remain available as text. */
+.figure-list {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.judgement > :is(.figure-list, .meter-figure, .tallies, .complete-figure) {
+  width: clamp(260px, 23vw, 345px);
+  flex: none;
+}
+.figure-list > div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+.figure-list > div + div {
+  border-top: 1px solid #e1fff033;
+}
+.figure-list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #dcf3eb;
+  font-size: 13px;
+  font-weight: 480;
+}
+.figure-list dd {
+  margin: 0 0 0 auto;
+  font:
+    600 17px/1.48 Manrope,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+}
+.figure-list dt i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+}
+.meter-track {
+  height: 11px;
+  display: flex;
+  position: relative;
+  border-radius: 3px;
+  background: #ffffff1a;
+  margin: 0 3px 6px 0;
+}
+.meter-track > div {
+  height: 100%;
+  background: var(--aqua);
+  border-radius: 3px 0 0 3px;
+}
+.meter-track > .meter-delta {
+  border-radius: 0 3px 3px 0;
+  background: #d4ffef;
+}
+.meter-track i {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 3px;
+  background: white;
+  transform: translateX(-1.5px);
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px #0c302f50;
+}
+.flagged .meter-delta {
+  background: repeating-linear-gradient(-45deg, #ffbe8c 0px, #ffbe8c 3px, #ca8a51 4px, #ca8a51 5px);
+}
+.flagged > .figure-list + div + dl > div:last-child dd {
+  color: var(--peach);
+}
+.meter-figure > dl:first-child dd {
+  font-size: 22px;
+}
+.tallies .meter-figure > dl dd {
+  font-size: 16px;
+}
+.tallies {
+  display: grid;
+  gap: 14px;
+}
+.tallies .flagged dd {
+  color: var(--peach);
+}
+.calendar-figure,
+.ring-figure {
+  display: flex;
+  align-items: center;
+  flex: none;
+  width: clamp(349px, 32vw, 454px);
+  gap: clamp(18px, 2vw, 34px);
+}
+.ring-figure dl > div {
+  gap: 2px 9px;
+}
+.ring-figure dd {
+  font-weight: 590;
+  font-size: 18px;
+}
+.data-ring {
+  width: clamp(135px, 11.6vw, 165px);
+  position: relative;
+  flex: none;
+}
+.data-ring svg {
+  width: 100%;
+  display: block;
+}
+.data-ring > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 3px;
+  position: absolute;
+  inset: 0;
+}
+.data-ring span {
+  font-size: 11px;
+  color: #cef2df;
+  font-weight: 530;
+}
+.data-ring strong {
+  font:
+    620 clamp(23px, 2vw, 31px)/1.25 Manrope,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.desk-calendar {
+  font-family: Manrope, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  width: clamp(164px, 12.5vw, 187px);
+  flex: none;
+}
+.desk-calendar strong {
+  font-weight: 630;
+  font-size: 14px;
+  letter-spacing: 0.05em;
+}
+.desk-calendar > div {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  font-size: 12px;
+  font-weight: 550;
+}
+.desk-calendar small {
+  font-size: 10px;
+  color: #c6ebde;
+  margin-bottom: 3px;
+}
+.desk-calendar span {
+  height: 20px;
+  width: 20px;
+  display: grid;
+  place-items: center;
+  margin: auto;
+}
+.desk-calendar .marked {
+  color: #093f34;
+  background: var(--aqua);
+  border-radius: 100%;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px #d4ffe730;
+}
+.complete-figure {
+  border: 1px solid #fff3;
+  border-radius: 12px;
+  background: #0a2e274f;
+  padding: 14px 17px;
+}
+.complete-figure > div,
+.complete-figure button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #ffdc94;
+  font-size: 13px;
+  font-weight: 550;
+  padding-bottom: 8px;
+}
+.complete-figure > div strong {
+  margin-left: auto;
+}
+.complete-figure button {
+  width: 100%;
+  color: white;
+  padding: 8px 0;
+  text-align: left;
+  justify-content: space-between;
+  border-top: 1px solid #fff2;
+}
+.complete-figure button:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.complete-figure button:last-child {
+  padding-bottom: 0;
+}
+.complete-figure small {
+  font-weight: 500;
+  color: #d9e4df;
+}
+@media (min-width: 761px) and (max-width: 1179px) {
+  .ring-figure,
+  .calendar-figure {
+    width: 316px;
+    gap: 18px;
+  }
+  .data-ring {
+    width: 119px;
+  }
+  .data-ring span {
+    font-size: 10px;
+  }
+  .data-ring strong {
+    font-size: 19px;
+  }
+  .desk-calendar {
+    width: 143px;
+  }
+  .calendar-figure .figure-list > div {
+    row-gap: 0;
+  }
+  .figure-list dt {
+    font-size: 12px;
+  }
+  .figure-list dd {
+    font-size: 16px;
+  }
+}
+@media (max-width: 760px) {
+  .judgement > :is(.figure-list, .meter-figure, .tallies, .complete-figure, .ring-figure, .calendar-figure) {
+    width: 100%;
+  }
+  .judgement > :is(.figure-list, .meter-figure, .tallies, .ring-figure, .calendar-figure) {
+    padding-top: 11px;
+    border-top: 1px solid #fff3;
+  }
+  .figure-list > div {
+    padding: 7px 0;
+    gap: 0 6px;
+  }
+  .figure-list > div:last-child {
+    padding-bottom: 0;
+  }
+  .figure-list dd {
+    font-size: 16px;
+  }
+  .figure-list dt {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .data-ring {
+    width: clamp(103px, 27vw, 124px);
+  }
+  .data-ring span {
+    font-size: 10px;
+  }
+  .data-ring strong {
+    font-size: 18px;
+  }
+  .meter-figure > dl:first-child dd {
+    font-size: 18px;
+  }
+  .calendar-figure,
+  .ring-figure {
+    gap: clamp(14px, 5vw, 34px);
+  }
+  .desk-calendar {
+    width: 143px;
+  }
+  .desk-calendar > div {
+    font-size: 11px;
+  }
+  .desk-calendar span {
+    height: 17px;
+  }
+  .tallies {
+    gap: 8px;
+  }
+  .complete-figure {
+    padding: 12px 14px;
+  }
+}
+@media (max-width: 379px) {
+  .ring-figure,
+  .calendar-figure {
+    gap: 13px;
+  }
+  .data-ring {
+    width: 95px;
+  }
+  .data-ring span {
+    font-size: 9px;
+  }
+  .data-ring strong {
+    font-size: 16px;
+  }
+  .figure-list dd {
+    font-size: 14px;
+  }
+  .desk-calendar {
+    width: 130px;
+  }
+  .desk-calendar > div {
+    gap: 1px 0;
+  }
+  .desk-calendar span {
+    width: 17px;
+  }
+  .figure-list dt {
+    font-size: 11px;
+  }
+  .tallies .meter-figure > dl dd {
+    font-size: 14px;
+  }
+}
+@media print {
+  .meter-track,
+  .desk-calendar,
+  .data-ring,
+  .complete-figure {
+    display: none;
+  }
+  .figure-list > div {
+    padding: 2px 0;
+    gap: 14px;
+    justify-content: start;
+  }
+  .figure-list dd {
+    margin: 0;
+  }
+  .judgement :is(.figure-list, .ring-figure, .calendar-figure, .meter-figure, .tallies) {
+    width: 100%;
+  }
+}

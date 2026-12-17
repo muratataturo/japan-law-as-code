@@ -213,6 +213,13 @@ test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を�
     expect(decision.status, e.id).toBe(e.status)
     expect(decision.values, e.id).toMatchObject(e.expected)
     await expect(title(page), e.id).toHaveText(decision.headline)
+    const figure = await page.locator('.judgement').evaluate((el) => ({
+      text: el.textContent,
+      clipped: el.scrollWidth > el.clientWidth + 1,
+      invalid: !!el.querySelector('svg [stroke-dasharray*="NaN"],svg [stroke-dashoffset*="NaN"]'),
+    }))
+    expect(figure.text, e.id).not.toMatch(/undefined|NaN|Infinity/)
+    expect(figure.clipped || figure.invalid, e.id).toBe(false)
     const refs = await page.locator('.outcome-citation button,.tab-body .ref-link').allTextContents()
     expect(
       refs.every((label) => decision.refs.map((k) => cite(k).label).includes(label)),
@@ -354,4 +361,31 @@ test('キーボードで法令索引から質問検索と結果に移動でき�
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#work$/)
   await expect(fact(page, 'work')).toHaveValue('481')
+})
+
+test('図の数値を実際の入力・出力と照合し、空欄へ移動する', async ({ page }) => {
+  await page.goto('./#case/inheritance-two')
+  const chart = page.locator('.ring-figure')
+  await expect(chart.locator('strong')).toHaveText('3人')
+  await expect(chart.locator('dd')).toHaveText(['1/2', '各 1/4'])
+  await expect(chart.locator('circle[stroke-dasharray]')).toHaveCount(2)
+  await fact(page, 'children').fill('3')
+  await expect(chart.locator('strong')).toHaveText('4人')
+  await expect(chart.locator('dd')).toHaveText(['1/2', '各 1/6'])
+  await page.goto('./#case/income-nta')
+  await expect(chart.locator('strong')).toHaveText('13.91%')
+  await expect(chart.locator('dd')).toHaveText(['974,000円', '7,000,000円'])
+  await fact(page, 'taxable').fill('0')
+  await expect(chart).toHaveCount(0)
+  await expect(page.locator('.judgement dd')).toHaveText(['0円', '0円'])
+  await page.goto('./#case/holiday-bridge')
+  const calendar = page.locator('.calendar-figure')
+  await expect(calendar.locator('.marked')).toHaveText('22')
+  await expect(calendar.locator('dd')).toHaveText(['2026-09-22', '前後が祝日'])
+  await fact(page, 'day').fill('2024-02-29')
+  await expect(calendar.locator('.marked')).toHaveText('29')
+  await page.goto('./#rule/wage')
+  await page.locator('.complete-figure button').first().click()
+  await expect(fact(page, 'prefecture')).toBeFocused()
+  await checkA11y(page)
 })
