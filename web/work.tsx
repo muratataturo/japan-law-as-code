@@ -58,6 +58,7 @@ export type Draft = {
   example?: string
   origin?: 'question' | 'record'
   compare?: Facts
+  comparisonId?: string
 }
 export function fromExample(e: Example): Draft {
   return { id: e.rule, example: e.id, facts: { ...e.facts } }
@@ -399,7 +400,8 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
           facts={facts}
           id={id}
           other={draft.compare}
-          clear={() => change({ ...draft, compare: undefined })}
+          comparisonId={draft.comparisonId}
+          clear={() => change({ ...draft, compare: undefined, comparisonId: undefined })}
         />
       )}
 
@@ -427,7 +429,12 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               <button
                 className="plain"
                 onClick={() => {
-                  if (scenario) change({ ...fromExample(scenario), compare: draft.compare })
+                  if (scenario)
+                    change({
+                      ...fromExample(scenario),
+                      compare: draft.compare,
+                      comparisonId: draft.comparisonId,
+                    })
                   else change({ id, facts: {}, compare: draft.compare })
                 }}
               >
@@ -485,7 +492,13 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                 <button
                   disabled={!canCompare && !draft.compare}
                   className="button outline full"
-                  onClick={() => change({ ...draft, compare: draft.compare ? undefined : { ...facts } })}
+                  onClick={() =>
+                    change({
+                      ...draft,
+                      compare: draft.compare ? undefined : { ...facts },
+                      comparisonId: undefined,
+                    })
+                  }
                 >
                   <ArrowLeftRight size={16} />
                   {draft.compare ? '比較を解除' : '現在の条件を固定して比較'}
