@@ -9,8 +9,8 @@ import type { Receipt } from '../src/receipt.ts'
 import { cite } from '../src/source.ts'
 import {
   ArrowLeftRight,
-  ArrowDown,
-  BadgeCheck,
+  ArrowUp,
+  Bookmark,
   BookOpenText,
   Check,
   ChevronDown,
@@ -24,9 +24,7 @@ import {
   Plus,
   Printer,
   RotateCcw,
-  Save,
   Settings2,
-  ShieldCheck,
   Scale,
 } from 'lucide-react'
 import {
@@ -36,7 +34,7 @@ import {
   External,
   FactList,
   MethodNote,
-  PageTitle,
+  duration,
   ProofList,
   RefLink,
   RulePicker,
@@ -51,7 +49,7 @@ import {
   report,
 } from './ui.tsx'
 import { ExampleAudit } from './evidence.tsx'
-import { QuestionBox } from './search.tsx'
+import { ContourLines } from './ornament.tsx'
 import { Compare, Metrics } from './metrics.tsx'
 
 export type Draft = {
@@ -230,7 +228,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     const observer = new IntersectionObserver(
       (entries) => {
         const entry = entries[0]
-        setShowJump(!entry.isIntersecting && entry.boundingClientRect.top > 0)
+        setShowJump(!entry.isIntersecting && entry.boundingClientRect.bottom < 0)
       },
       { rootMargin: '0px 0px -80px' },
     )
@@ -281,13 +279,143 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
   const detail = data.steps.length ? '' : ' input-issue'
   return (
     <>
-      <PageTitle title="ケースを検証">
-        <span className="privacy">
-          <ShieldCheck size={16} />
-          入力はブラウザ内で処理
-        </span>
-      </PageTitle>
-      <QuestionBox useCandidate={newRule} />
+      <div className={'bench-heading' + (rule.name.length > 6 ? ' long-name' : '')}>
+        <div className="topic-heading">
+          <h1>
+            <button
+              className="topic-select"
+              onClick={() => setPicker('rule')}
+              aria-label={rule.name + '・ルールを変更'}
+              title="ルールを変更"
+            >
+              <span>{rule.name}</span>
+              <ChevronDown size={20} />
+            </button>
+          </h1>
+          <span className="area-label">{rule.area}</span>
+        </div>
+        <div className="result-footer">
+          <div className="actions">
+            <button
+              className={'button ' + (isSaved ? 'soft' : 'primary')}
+              disabled={!current}
+              onClick={() => {
+                if (!current) return
+                if (isSaved) {
+                  openLog(current.sha256)
+                  return
+                }
+                try {
+                  save(current)
+                  setNote('この端末に保存しました。履歴でレビューを付けられます。')
+                } catch {
+                  setError('端末に保存できません。JSONをダウンロードしてください。')
+                }
+              }}
+            >
+              {isSaved ? <History size={16} /> : <Bookmark size={16} />}
+              <span>{isSaved ? '保存済み・履歴を見る' : 'ログに保存'}</span>
+            </button>
+            <button
+              className="button outline file-button"
+              aria-label="JSON"
+              title="JSON をダウンロード"
+              disabled={!current}
+              onClick={() => current && downloadJson(current, 'law-' + id + '-' + current.sha256.slice(0, 8))}
+            >
+              <Download size={16} />
+              <span>JSON</span>
+            </button>
+          </div>
+          <button
+            aria-label="判定を印刷"
+            title="判定を印刷"
+            className="icon-button"
+            onClick={() => window.print()}
+          >
+            <Printer size={18} />
+          </button>
+        </div>
+      </div>
+      <section
+        className={'judgement outcome tone-' + statusTone(data.status) + detail}
+        aria-label="判定結果"
+        ref={outcome}
+        tabIndex={-1}
+      >
+        <ContourLines />
+        <div className="verdict">
+          <div className="status-line">
+            <h2>{scenario && !altered ? '事例の判定' : '判定結果'}</h2>
+            <i />
+            <StatusBadge value={data.status} />
+          </div>
+          <div aria-live="polite" aria-atomic="true" className="headline">
+            <h3>
+              {isBreak && data.status === 'unmet' ? (
+                <>
+                  <b>{data.values.shortfall}</b>
+                  <em>分</em>不足しています
+                </>
+              ) : (
+                data.headline
+              )}
+            </h3>
+            <p>
+              {isBreak && canCompare && typeof facts.work === 'number'
+                ? '実働' + duration(facts.work) + 'の場合、必要な休憩は' + data.values.required + '分です。'
+                : data.detail}
+            </p>
+            <div className="outcome-citation">
+              <RefLink id={data.refs.includes(rule.primary) ? rule.primary : data.refs[0]} open={setRef} />
+              <span className="asof">{baseline} 時点</span>
+            </div>
+          </div>
+          {data.status === 'review' && id === 'cooling' && facts.method === 'online' && (
+            <button className="button outline" onClick={() => newRule('mail-return')}>
+              通信販売の返品を確認
+              <ChevronRight size={16} />
+            </button>
+          )}
+          {draft.origin === 'question' && canCompare && (
+            <p className="muted small">仮入力を含む結果です。入力欄と適用の前提を確認してください。</p>
+          )}
+        </div>
+        <Metrics decision={data} facts={facts} />
+      </section>
+      {error && (
+        <div role="alert" className="red-text small">
+          {error}
+        </div>
+      )}
+      {note && (
+        <div role="status" className="small saved-message">
+          <Check size={15} />
+          {note}
+        </div>
+      )}
+      {draft.compare && (
+        <Compare
+          facts={facts}
+          id={id}
+          other={draft.compare}
+          clear={() => change({ ...draft, compare: undefined })}
+        />
+      )}
+
+      <div className="mobile-shortcut">
+        <button
+          type="button"
+          onClick={() => {
+            const target = document.getElementById('basis-panel')
+            target?.scrollIntoView({ block: 'start' })
+            target?.focus({ preventScroll: true })
+          }}
+        >
+          <BookOpenText size={14} />
+          判定の根拠を見る <ChevronRight size={15} />
+        </button>
+      </div>
       <div className="workspace">
         <div className="left-col">
           <section className="panel input-card">
@@ -308,24 +436,16 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               </button>
             </div>
             <div className="input-body">
-              <button className="topic-select" onClick={() => setPicker('rule')} title="ルールを変更">
-                <div>
-                  <span>{rule.area}</span>
-                  <strong>{rule.name}</strong>
-                </div>
-                <span className="change-rule">
-                  変更
-                  <ChevronDown size={16} />
-                </span>
-              </button>
-              <button className="case-select" onClick={() => setPicker('case')}>
-                <FlaskConical size={16} />
-                <span>
-                  {scenario ? (altered ? '変更中・' : '事例・') + scenario.title : '事例から条件を読み込む'}
-                </span>
-                <ChevronRight size={16} />
-              </button>
-              {scenario && <ExampleAudit example={scenario} altered={altered} />}
+              <div className="case-pane">
+                <button className="case-select" onClick={() => setPicker('case')}>
+                  <FlaskConical size={16} />
+                  <span>
+                    {scenario ? (altered ? '変更中・' : '事例・') + scenario.title : '事例から条件を読み込む'}
+                  </span>
+                  <ChevronRight size={16} />
+                </button>
+                {scenario && <ExampleAudit example={scenario} altered={altered} />}
+              </div>
               {draft.origin === 'question' && (
                 <MethodNote text="質問から読み取れた数字は仮入力です。未入力の条件を補い、数値と単位を確認してください。" />
               )}
@@ -333,18 +453,25 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                 {Object.entries(rule.fields).map(([k, f]) => (
                   <div key={id + k}>
                     <FieldEditor name={k} field={f} value={facts[k]} change={(v) => edit(k, v)} />
-                    {isBreak && k === 'work' && (
+                    {isBreak && (k === 'work' || k === 'rest') && (
                       <div className="quick">
-                        {[
-                          [360, '6時間'],
-                          [480, '8時間'],
-                          [481, '8時間1分'],
-                        ].map(([v, label]) => (
+                        {(k === 'rest'
+                          ? [
+                              [30, '30分'],
+                              [45, '45分'],
+                              [60, '60分'],
+                            ]
+                          : [
+                              [360, '6時間'],
+                              [480, '8時間'],
+                              [481, '8時間1分'],
+                            ]
+                        ).map(([v, label]) => (
                           <button
-                            className={facts.work === v ? 'selected' : ''}
+                            className={facts[k] === v ? 'selected' : ''}
                             key={v}
-                            aria-pressed={facts.work === v}
-                            onClick={() => edit('work', v)}
+                            aria-pressed={facts[k] === v}
+                            onClick={() => edit(k, v)}
                           >
                             {label}
                           </button>
@@ -379,103 +506,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
           </div>
         </div>
         <div className="right-col">
-          <section className={'panel outcome' + detail} aria-label="判定結果" ref={outcome} tabIndex={-1}>
-            <div className="section-line">
-              <h2>
-                <BadgeCheck size={19} />
-                判定結果
-              </h2>
-              <StatusBadge value={data.status} />
-            </div>
-            <div aria-live="polite" aria-atomic="true" className="headline">
-              <h3>
-                {isBreak && data.status === 'unmet' ? (
-                  <>
-                    <b>{data.values.shortfall}分</b>不足しています
-                  </>
-                ) : (
-                  data.headline
-                )}
-              </h3>
-              <p>{data.detail}</p>
-              <div className="outcome-citation">
-                <RefLink id={data.refs.includes(rule.primary) ? rule.primary : data.refs[0]} open={setRef} />
-                <span>法令基準日 {baseline}</span>
-              </div>
-            </div>
-            <Metrics decision={data} facts={facts} />
-            {data.status === 'review' && id === 'cooling' && facts.method === 'online' && (
-              <button className="button outline" onClick={() => newRule('mail-return')}>
-                通信販売の返品を確認
-                <ChevronRight size={16} />
-              </button>
-            )}
-            {draft.origin === 'question' && canCompare && (
-              <p className="muted small">仮入力を含む結果です。入力欄と適用の前提を確認してください。</p>
-            )}
-            <div className="result-footer">
-              <div className="actions">
-                <button
-                  className={'button ' + (isSaved ? 'soft' : 'primary')}
-                  disabled={!current}
-                  onClick={() => {
-                    if (!current) return
-                    if (isSaved) {
-                      openLog(current.sha256)
-                      return
-                    }
-                    try {
-                      save(current)
-                      setNote('この端末に保存しました。履歴でレビューを付けられます。')
-                    } catch {
-                      setError('端末に保存できません。JSONをダウンロードしてください。')
-                    }
-                  }}
-                >
-                  {isSaved ? <History size={16} /> : <Save size={16} />}
-                  {isSaved ? '保存済み・履歴を見る' : 'ログに保存'}
-                </button>
-                <button
-                  className="button outline"
-                  disabled={!current}
-                  onClick={() =>
-                    current && downloadJson(current, 'law-' + id + '-' + current.sha256.slice(0, 8))
-                  }
-                >
-                  <Download size={16} />
-                  JSON
-                </button>
-              </div>
-              <button
-                aria-label="判定を印刷"
-                title="判定を印刷"
-                className="icon-button"
-                onClick={() => window.print()}
-              >
-                <Printer size={18} />
-              </button>
-            </div>
-            {error && (
-              <div role="alert" className="red-text small">
-                {error}
-              </div>
-            )}
-            {note && (
-              <div role="status" className="small saved-message">
-                <Check size={15} />
-                {note}
-              </div>
-            )}
-            {draft.compare && (
-              <Compare
-                facts={facts}
-                id={id}
-                other={draft.compare}
-                clear={() => change({ ...draft, compare: undefined })}
-              />
-            )}
-          </section>
-          <section className="panel explanation">
+          <section className="panel explanation" id="basis-panel" tabIndex={-1}>
             <div className="tabs" role="group" aria-label="検証の詳細">
               {tabs.map(([key, label]) => (
                 <button key={key} aria-pressed={tab === key} onClick={() => setTab(key)}>
@@ -597,7 +628,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
           <strong className={statusTone(data.status)}>{data.headline}</strong>
           <span>
             結果へ
-            <ArrowDown size={15} />
+            <ArrowUp size={15} />
           </span>
         </button>
       )}

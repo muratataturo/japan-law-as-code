@@ -4,11 +4,11 @@ import {
   BookOpenText,
   ChartNoAxesCombined,
   CircleHelp,
-  CodeXml,
-  FlaskConical,
+  LockKeyhole,
+  Files,
   History,
   LibraryBig,
-  Settings2,
+  Scale,
 } from 'lucide-react'
 import { examples } from '../src/examples/index.ts'
 import { getRule } from '../src/registry.ts'
@@ -20,11 +20,14 @@ import type { Draft } from './work.tsx'
 import { Examples, Results, Laws } from './views.tsx'
 import { Logs, createEntry, readHistory, storageKey } from './logs.tsx'
 import type { Entry } from './logs.tsx'
+import { Parliament } from './ornament.tsx'
+import { QuestionBox } from './search.tsx'
 import './styles.css'
+import './workspace.css'
 
 const pages = [
-  { id: 'work', label: '判定する', icon: Settings2 },
-  { id: 'examples', label: '事例集', icon: FlaskConical },
+  { id: 'work', label: '判定する', icon: Scale },
+  { id: 'examples', label: '事例集', icon: Files },
   { id: 'results', label: '検証レポート', icon: ChartNoAxesCombined },
   { id: 'laws', label: '法令索引', icon: LibraryBig },
   { id: 'logs', label: '履歴', icon: History },
@@ -127,37 +130,77 @@ function App() {
       >
         本文へ移動
       </a>
-      <header className="mast">
-        <div className="container topbar">
-          <a href="#work" className="brand">
-            <img src="./mark.svg" width="36" height="36" alt="" />
-            条文ラボ
-          </a>
-          <nav aria-label="メインメニュー">
-            {pages.map(({ id, label, icon: Icon }) => (
-              <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
-                <Icon size={17} />
-                {label}
-                {id === 'logs' && history.list.length > 0 && (
-                  <span className="save-count">{history.list.length}</span>
-                )}
-              </a>
-            ))}
-          </nav>
-          <div className="top-actions">
-            <button
-              className="icon-button"
-              title="使い方と注意点"
-              aria-label="使い方と注意点"
-              onClick={() => setAbout(true)}
+      <aside className="rail">
+        <a href="#work" className="brand">
+          <img src="./mark.svg" width="38" height="38" alt="" />
+          <span>
+            条文ラボ <small>LAW AS CODE</small>
+          </span>
+        </a>
+        <nav aria-label="メインメニュー">
+          {pages.map(({ id, label, icon: Icon }) => (
+            <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
+              <Icon size={19} strokeWidth={1.8} />
+              <span>{label}</span>
+              {id === 'logs' && history.list.length > 0 && (
+                <span className="save-count">{history.list.length}</span>
+              )}
+            </a>
+          ))}
+        </nav>
+        <div className="bookmarks">
+          <h2>ピックアップ</h2>
+          {[
+            ['break-overtime', '休憩時間'],
+            ['wage-tokyo', '地域別最低賃金'],
+            ['income-nta', '所得税の計算'],
+            ['cooling-last', 'クーリング・オフ'],
+            ['inheritance-two', '法定相続分'],
+          ].map(([key, label]) => (
+            <a
+              key={key}
+              href={'#case/' + key}
+              className={page === 'work' && draft.example === key ? 'here' : ''}
             >
-              <CircleHelp size={20} />
-            </button>
-            <External href={base} className="repo-link">
-              <CodeXml size={17} />
-              GitHub
-            </External>
+              <span aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </div>
+        <div className="rail-end">
+          <Parliament />
+          <div className="statute-date">
+            <span>法令基準日</span>
+            <b>{baseline}</b>
           </div>
+          <div className="rail-menu">
+            <button className="plain" onClick={() => setAbout(true)}>
+              <CircleHelp size={16} />
+              使い方
+            </button>
+            <External href={base}>GitHub</External>
+          </div>
+        </div>
+      </aside>
+      <header className="toolbar">
+        <div className="container">
+          <a href="#work" className="compact-brand" aria-label="条文ラボ">
+            <img src="./mark.svg" width="31" height="31" alt="" />
+            <span>条文ラボ</span>
+          </a>
+          <QuestionBox useCandidate={(id, facts) => edit({ id, facts, origin: 'question' })} />
+          <span className="privacy">
+            <LockKeyhole size={13} />
+            入力はこの端末で処理
+          </span>
+          <button
+            className="icon-button compact-help"
+            title="使い方と注意点"
+            aria-label="使い方と注意点"
+            onClick={() => setAbout(true)}
+          >
+            <CircleHelp size={19} />
+          </button>
         </div>
       </header>
       <main className="container" id="content" tabIndex={-1}>

@@ -435,6 +435,18 @@ export function downloadJson(data: unknown, filename: string) {
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
+export function duration(minutes: number) {
+  const h = Math.floor(minutes / 60),
+    m = minutes % 60
+  return (h ? h + '時間' : '') + (m || !h ? m + '分' : '')
+}
+function humanValue(value: unknown, unit: string) {
+  if (typeof value !== 'number') return String(value) + unit
+  if (unit === '分' && Number.isSafeInteger(value) && value >= 60)
+    return number(value) + '分（' + duration(value) + '）'
+  if (unit === 'bp') return String(value / 100) + '%（' + number(value) + 'bp）'
+  return number(value) + unit
+}
 export function describe(id: string, facts: Facts) {
   const fields = getRule(id)?.fields ?? {}
   return Object.entries(fields).map(([key, field]) => {
@@ -448,7 +460,7 @@ export function describe(id: string, facts: Facts) {
             ? field.choices[v]
             : String(v)
           : field.type === 'integer'
-            ? (typeof v === 'number' ? number(v) : String(v)) + field.unit
+            ? humanValue(v, field.unit)
             : String(v),
     ]
   })

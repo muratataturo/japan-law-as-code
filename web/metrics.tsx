@@ -59,6 +59,7 @@ export function metricLabel(rule: string, key: string) {
 export function metricValue(rule: string, key: string, val: unknown): string {
   if (typeof val !== 'number') {
     const s = String(val)
+    if (key === 'hourlyExact' && /^\d+ 円$/.test(s)) return number(Number.parseInt(s, 10)) + '円'
     if (key === 'kind')
       return (
         (
@@ -105,44 +106,75 @@ export function Metrics({ decision: d, facts }: { decision: Decision; facts: Fac
     const required = Number(d.values.required),
       rest = Number(facts.rest),
       missing = Number(d.values.shortfall)
-    const scale = Math.max(required, rest, 1)
-    if (!required && !rest) return null
+    const share = required > 0 ? Math.min(1, rest / required) : 1
     return (
       <div
         className="break-chart"
         role="img"
         aria-label={'取得' + rest + '分、必要' + required + '分、不足' + missing + '分'}
       >
-        <div className="break-label">
-          <span>
-            <span className="dot" />
-            取得 <b>{rest}分</b>
-          </span>
-          <span>
-            最低 <b>{required}分</b>
-          </span>
+        <div className="clock">
+          <svg viewBox="0 0 182 182" aria-hidden="true">
+            {Array.from({ length: 60 }, (_, i) => {
+              const big = i % 5 === 0
+              const f = share * 60 - i
+              return (
+                <g key={i} transform={'rotate(' + 6 * i + ' 91 91)'}>
+                  <path
+                    d={big ? 'M91 5 V24' : 'M91 7 V20'}
+                    stroke={f >= 1 ? 'var(--aqua)' : 'var(--peach)'}
+                    strokeWidth={big ? 4 : 3.1}
+                    strokeLinecap="round"
+                  />
+                  {f > 0 && f < 1 && (
+                    <path
+                      d={big ? 'M91 5 V24' : 'M91 7 V20'}
+                      stroke="var(--aqua)"
+                      strokeWidth={big ? 4 : 3.1}
+                      strokeLinecap="round"
+                      pathLength="1"
+                      strokeDasharray={f + ' 1'}
+                    />
+                  )}
+                </g>
+              )
+            })}
+          </svg>
+          <div aria-hidden="true">
+            <span>充足率</span>
+            <b>
+              {required ? Math.floor(share * 100) : '–'}
+              <small>{required ? '%' : ''}</small>
+            </b>
+          </div>
         </div>
-        <div className="bar">
-          <div className="actual" style={{ width: (rest / scale) * 100 + '%' }} />
-          <div className="gap" style={{ width: (missing / scale) * 100 + '%' }} />
-          {rest > required && required > 0 && (
-            <span className="cut" style={{ left: (required / scale) * 100 + '%' }} />
+        <div className="clock-data">
+          <span>
+            <i />
+            取得した休憩
+            <strong>
+              {number(rest)}
+              <small>分</small>
+            </strong>
+          </span>
+          <span>
+            <i />
+            必要な休憩
+            <strong>
+              {number(required)}
+              <small>分</small>
+            </strong>
+          </span>
+          {missing > 0 && (
+            <span className="deficit">
+              <i />
+              不足
+              <strong>
+                {number(missing)}
+                <small>分</small>
+              </strong>
+            </span>
           )}
-        </div>
-        <div className="bar-caption">
-          <span>0分</span>
-          <span>
-            {missing > 0 ? (
-              <>
-                <i />
-                不足 {missing}分
-              </>
-            ) : rest > required ? (
-              '最低時間より' + (rest - required) + '分多い'
-            ) : (
-              '最低時間と同じ'
-            )}
-          </span>
         </div>
       </div>
     )
