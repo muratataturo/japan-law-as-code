@@ -66,11 +66,12 @@ function App() {
   useEffect(() => {
     function onRoute() {
       const next = route()
+      // Move focus off the departing view before the new view restores its own anchor.
+      window.scrollTo(0, 0)
+      document.querySelector('main')?.focus({ preventScroll: true })
       if (next.draft) setDraft(next.draft)
       setPage(next.page)
       setAbout(false)
-      window.scrollTo(0, 0)
-      document.querySelector('main')?.focus({ preventScroll: true })
     }
     function storage(e: StorageEvent) {
       if (e.key === storageKey || !e.key) setHistory(loadSaved())

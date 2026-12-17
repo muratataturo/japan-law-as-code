@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs'
 import { engineId } from './engine-id.ts'
 import { getRule, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
-import { issue, replay, replayLabels } from '../src/receipt.ts'
+import { issue, replayLabels } from '../src/receipt.ts'
+import { checkMessages, verifyFile } from '../src/check-log.ts'
 
 const [command, arg] = process.argv.slice(2)
 function output(data: unknown) {
@@ -23,12 +24,12 @@ try {
     output(await issue(example.rule, example.facts, engineId, example.id))
   } else if (command === 'verify') {
     const raw = load(arg)
-    const withNotes = raw !== null && typeof raw === 'object' && 'receipt' in raw
-    const result = await replay(withNotes ? raw.receipt : raw, engineId)
+    const { kind, result } = await verifyFile(raw, engineId)
     output({
       result,
-      description: replayLabels[result],
-      ...(withNotes ? { excluded: 'レビュー、日時、保存時のコミットは照合対象外です。' } : {}),
+      kind,
+      description: kind === 'check' ? checkMessages[result] : replayLabels[result],
+      ...(kind === 'review' ? { excluded: 'レビュー、日時、保存時のコミットは照合対象外です。' } : {}),
     })
     if (result !== 'match') process.exitCode = 1
   } else if (getRule(command)) {

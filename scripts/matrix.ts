@@ -1,80 +1,61 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
-import { decide, rules, getRule } from '../src/registry.ts'
+import { decide, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import type { Probe, Suite } from '../checks/scenarios.ts'
 import { suites } from '../checks/scenarios.ts'
+import { walk, generatedRow } from '../checks/generate.ts'
+import { shapeFor } from '../src/shape.ts'
 import { cite } from '../src/source.ts'
 import { engineId } from './engine-id.ts'
 import { issue } from '../src/receipt.ts'
 
 const target = process.argv.find((x) => x.startsWith('--case='))?.slice(7)
 assert.deepEqual(suites.map((s) => s.rule).sort(), rules.map((r) => r.id).sort())
+
 function validate(suite: Suite) {
   const { rule, method } = suite
-  const spec = getRule(rule)!
   const counts: Record<string, number> = {}
+  const firstByStatus: Record<string, number> = {}
   const refs = new Set<string>()
   let rows = 0
+  const digest = createHash('sha256')
   const probe: Probe = (facts, status, expected = {}) => {
     rows++
-    const key = rule + ':' + rows
-    if (target && target !== key) return
     const decision = decide(rule, facts)
-    if (target) {
-      console.log(
-        JSON.stringify(
-          {
-            key,
-            method,
-            expected: { status, values: expected },
-            facts,
-            decision,
-            citations: decision.refs.map(cite),
-          },
-          null,
-          2,
-        ),
-      )
-      process.exitCode = 0
-    }
     if (decision.status !== status || Object.keys(expected).some((k) => decision.values[k] !== expected[k])) {
-      throw new Error('Counterexample ' + JSON.stringify({ key, method, facts, status, expected, decision }))
+      throw new Error(
+        'Counterexample ' +
+          JSON.stringify({ key: rule + ':' + rows, method, facts, status, expected, decision }),
+      )
     }
+    digest.update(JSON.stringify([facts, status, expected]) + '\n')
+    firstByStatus[status] ??= rows
     for (const ref of decision.refs) refs.add(ref)
     counts[status] = (counts[status] ?? 0) + 1
   }
-  suite.generate(probe)
-  // The same shape and type contract is checked even for rules with small finite domains.
-  const initial = examples.find(
-    (e) => e.rule === rule && ['met', 'unmet', 'calculated'].includes(e.status),
-  )!.facts
-  for (const [key, field] of Object.entries(spec.fields)) {
-    const copy = { ...initial }
-    delete copy[key]
-    probe(copy, 'missing')
-    const bad =
-      field.type === 'integer'
-        ? [field.min - 1, field.max + 1, 0.5, '2']
-        : field.type === 'date'
-          ? ['2025-02-29', '2026-11-31', '2026-2-3']
-          : ['not-a-choice', 'constructor']
-    for (const value of bad) probe({ ...initial, [key]: value }, 'invalid')
-  }
-  probe({ ...initial, extra: 1 }, 'invalid')
+  walk(suite, shapeFor(rule), probe)
   const sorted = [...refs].sort()
   for (const key of sorted) cite(key)
-  if (!target) {
-    assert.ok(counts.invalid && counts.missing && (counts.calculated || counts.met), rule)
-    console.log(rule, rows)
-  } else if (!Object.keys(counts).length) throw new Error('No such case: ' + target)
-  return { rule, method, rows, counts, refs: sorted }
+  assert.ok(counts.invalid && counts.missing && (counts.calculated || counts.met), rule)
+  console.log(rule, rows)
+  return { rule, method, rows, counts, firstByStatus, sequenceHash: digest.digest('hex'), refs: sorted }
 }
-if (target) {
-  const suite = suites.find((s) => s.rule === target.split(':')[0])
-  assert.ok(suite, 'Unknown rule ID')
-  validate(suite)
+if (target !== undefined) {
+  const match = target.match(/^([a-z][a-z0-9-]*):([1-9][0-9]*)$/)
+  assert.ok(match, '--case=ルールID:行番号 の形式で指定してください。')
+  const rule = match[1],
+    index = Number(match[2])
+  const { createCheck, checkMeta } = await import('../src/check-log.ts')
+  const meta = checkMeta(rule)
+  assert.ok(meta && Number.isSafeInteger(index) && index <= meta.rows, '検査行の指定が範囲外です。')
+  const input = generatedRow(rule, index, shapeFor(rule))
+  const log = await createCheck(rule, index, input, engineId)
+  const d = log.receipt.record.decision
+  assert.equal(d.status, input.status)
+  for (const [k, v] of Object.entries(input.expected)) assert.equal(d.values[k], v)
+  console.log(JSON.stringify(log, null, 2))
 } else {
   const results = suites.map(validate)
   const counts: Record<string, number> = {}
@@ -82,19 +63,30 @@ if (target) {
     for (const [k, n] of Object.entries(result.counts)) counts[k] = (counts[k] ?? 0) + n
   const exampleDigest = createHash('sha256')
   for (const e of examples) {
-    const receipt = await issue(e.rule, e.facts, engineId)
+    const receipt = await issue(e.rule, e.facts, engineId, e.id)
     exampleDigest.update(e.id + ' ' + receipt.sha256 + '\n')
   }
+  const files = [
+    'checks/scenarios.ts',
+    'checks/quick.ts',
+    'checks/generate.ts',
+    'src/shape.ts',
+    'data/cabinet-holidays.json',
+    'data/wages.json',
+  ]
+  const hash = createHash('sha256')
+  for (const f of files)
+    hash
+      .update(f + '\0')
+      .update(readFileSync(f))
+      .update('\0')
   const report = {
     engineId,
     overall: results.reduce((n, s) => n + s.rows, 0),
     counts,
     examples: examples.length,
     exampleDigest: exampleDigest.digest('hex'),
-    scenariosHash: createHash('sha256')
-      .update(readFileSync('checks/scenarios.ts'))
-      .update(readFileSync('checks/quick.ts'))
-      .digest('hex'),
+    scenariosHash: hash.digest('hex'),
     results,
   }
   const path = 'checks/matrix.json',

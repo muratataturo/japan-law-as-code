@@ -14,6 +14,9 @@ import {
 } from 'lucide-react'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
+import type { CheckLog } from '../src/check-log.ts'
+import { verifyFile, checkMessages } from '../src/check-log.ts'
+import { loadRow } from './load-row.ts'
 import type { Facts } from '../src/engine.ts'
 import { getRule } from '../src/registry.ts'
 import type { Draft } from './work.tsx'
@@ -86,11 +89,11 @@ function time(iso: string) {
   return new Date(iso).toLocaleString('ja-JP', { dateStyle: 'medium', timeStyle: 'short' })
 }
 type CheckResult = keyof typeof replayLabels
-function Recheck({ label }: { label: CheckResult | undefined }) {
+function Recheck({ label, check = false }: { label: CheckResult | undefined; check?: boolean }) {
   return (
     <div className={'recheck ' + (label === 'match' ? 'green' : label ? 'amber' : '')} role="status">
       <ShieldCheck size={18} />
-      {label ? replayLabels[label] : 'この版で再計算しています…'}
+      {label ? (check ? checkMessages : replayLabels)[label] : 'この版で再計算しています…'}
     </div>
   )
 }
@@ -289,21 +292,28 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const file = useRef<HTMLInputElement>(null)
   const [result, setResult] = useState<CheckResult>()
   const [receipt, setReceipt] = useState<Receipt>()
+  const [check, setCheck] = useState<CheckLog>()
+  const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
   const request = useRef(0)
   async function verify(f: File) {
     const seq = ++request.current
     setReceipt(undefined)
+    setGenerated(false)
+    setCheck(undefined)
     setResult(undefined)
     setName(f.name)
     try {
       if (f.size > 1000000) throw Error()
       const json = JSON.parse(await f.text())
-      const raw = json?.receipt ?? json
-      const answer = await replay(raw, __ENGINE__)
+      const { kind, result } = await verifyFile(json, __ENGINE__, loadRow)
       if (seq !== request.current) return
-      setResult(answer)
-      if (answer === 'match') setReceipt(raw)
+      setGenerated(kind === 'check')
+      setResult(result)
+      if (result === 'match') {
+        setReceipt(kind === 'receipt' ? json : json.receipt)
+        if (kind === 'check') setCheck(json)
+      }
     } catch {
       if (seq === request.current) setResult('invalid')
     }
@@ -319,7 +329,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            1 MB 以内の JSON を読み込みます。レビューを除く判定部分を端末内で照合します。
+            判定・検査ログの JSON（1 MB 以内）を端末内で照合します。レビュー本文は照合対象外です。
           </p>
         </div>
         <input
@@ -341,13 +351,18 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       {name && (
         <div className="import-result">
           <strong>{name}</strong>
-          <Recheck label={result} />
+          <Recheck label={result} check={generated} />
+          {check && (
+            <p className="verified-probe">
+              組合せ検査　{check.probe.rule}　{check.probe.index.toLocaleString('ja-JP')} 行目
+            </p>
+          )}
           {d && (
             <>
               <p>
                 {getRule(d.rule)?.name}　{d.headline}
               </p>
-              <p className="hash">SHA-256　{receipt?.sha256}</p>
+              <p className="hash">SHA-256　{check?.sha256 ?? receipt?.sha256}</p>
               {isFacts(facts) && (
                 <button
                   className="button soft"
@@ -361,7 +376,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
               )}
               <details>
                 <summary>照合した内容</summary>
-                <pre tabIndex={0}>{JSON.stringify(receipt, null, 2)}</pre>
+                <pre tabIndex={0}>{JSON.stringify(check ?? receipt, null, 2)}</pre>
               </details>
             </>
           )}
