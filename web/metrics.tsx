@@ -1,6 +1,7 @@
 import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowRight, ArrowDown, ArrowUp } from 'lucide-react'
+import { figureFor } from './visuals.tsx'
 import { decide } from '../src/registry.ts'
 
 const labels: Record<string, string> = {
@@ -143,7 +144,7 @@ export function Metrics({ decision: d, facts }: { decision: Decision; facts: Fac
           <div aria-hidden="true">
             <span>充足率</span>
             <b>
-              {required ? Math.floor(share * 100) : '–'}
+              {required ? Math.min(100, Math.floor((rest * 100) / required)) : '–'}
               <small>{required ? '%' : ''}</small>
             </b>
           </div>
@@ -179,6 +180,8 @@ export function Metrics({ decision: d, facts }: { decision: Decision; facts: Fac
       </div>
     )
   }
+  const art = figureFor({ decision: d, facts })
+  if (art) return art
   const values = Object.entries(d.values)
   if (values.length < 2) return null
   return (
