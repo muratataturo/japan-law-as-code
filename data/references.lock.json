@@ -53,6 +53,34 @@
       "htmlTitle": "有期契約労働者の無期転換サイト"
     },
     {
+      "url": "https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.html",
+      "examples": [],
+      "rules": [
+        "wage"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29699,
+      "sha256": "369d9bbc737bbdc3ffe3b389ea699a299d7f968249e4009e38b3fa52fb01c133",
+      "htmlTitle": "あなたの賃金を比較チェック｜最低賃金制度"
+    },
+    {
+      "url": "https://saiteichingin.mhlw.go.jp/table/page_list_past.html",
+      "examples": [
+        "wage-akita",
+        "wage-akita-before",
+        "wage-early"
+      ],
+      "rules": [
+        "wage"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 68294,
+      "sha256": "0b903f4ecd3127d1bf0e917a679d0c2570709c04f3db86fb354aaa18c5802b7a",
+      "htmlTitle": "あなたの賃金を比較チェック｜最低賃金制度"
+    },
+    {
       "url": "https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html",
       "examples": [
         "postpartum-week6",
@@ -296,6 +324,45 @@
       "type": "application/pdf",
       "bytes": 5773447,
       "sha256": "cb24710396fc98f30cfb1e10089a68d84ceaf07ab80e2d7bdd979875c029c1b0"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11200000/001753406.pdf",
+      "examples": [
+        "wage-okinawa",
+        "wage-okinawa-before",
+        "wage-tokyo",
+        "wage-tokyo-before"
+      ],
+      "rules": [
+        "wage",
+        "wage-commission",
+        "wage-conversion"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 41948,
+      "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
+      "examples": [
+        "wage-commission-c",
+        "wage-commission-d",
+        "wage-conversion-a",
+        "wage-conversion-b"
+      ],
+      "rules": [
+        "wage",
+        "wage-commission",
+        "wage-conversion"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 56820,
+      "sha256": "973d48040c09f3dcd5f3dec9fb007fd1bc96767e5a849fce317d2433ac52bdaa",
+      "htmlTitle": "最低賃金額以上かどうかを確認する方法｜厚生労働省"
     },
     {
       "url": "https://www.mofa.go.jp/mofaj/toko/todoke/koseki/",

@@ -1,5 +1,26 @@
 // Manually authored prototypes. Evaluation queries live separately in checks/questions.ts.
 export const vocabulary: Record<string, string[]> = {
+  wage: ['最低賃金', '地域別の最低額', '最賃', '最低時給', '時給の下限', '最低賃金法4条', '時給の基準'],
+  'wage-conversion': [
+    '月給を時給に',
+    '日給を時給に',
+    '月給の換算',
+    '日給制',
+    '月給制',
+    '日給と月給',
+    '月給の最低賃金',
+    '日給の最低賃金',
+    '最低賃金の月給換算',
+  ],
+  'wage-commission': [
+    '歩合給',
+    '出来高給',
+    '歩合制',
+    '固定給と歩合',
+    '歩合の最低賃金',
+    '出来高払い',
+    '完全歩合',
+  ],
   break: [
     '休憩',
     '休けい',

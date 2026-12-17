@@ -137,7 +137,7 @@ export function suggestions(id: string, question: string): Facts {
       if (/休憩(?:は)?(?:なし|無し)/.test(s) && !rest) facts.rest = 0
     }
   }
-  if (id === 'holiday') {
+  if (id === 'holiday' || id === 'wage') {
     const dates = [...s.matchAll(/(\d{4})[年/-](\d{1,2})[月/-](\d{1,2})日?/g)]
     if (dates.length === 1) {
       const d = dates[0]
@@ -156,6 +156,7 @@ export function suggestions(id: string, question: string): Facts {
     const value = amount(money[0][1])!
     if (id === 'income' && /(?:課税所得|所得控除後|課税総所得金額)(?:が|は|の)?\d/.test(s))
       facts.taxable = value
+    if (id === 'wage' && /時給(?:が|は|の)?\d/.test(s) && !/最低時給|希望時給/.test(s)) facts.hourly = value
     if (id === 'interest' && /元本(?:が|は|の)?\d/.test(s)) facts.principal = value
   }
   if (['interest', 'damages', 'consumer-delay'].includes(id)) {

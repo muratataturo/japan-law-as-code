@@ -1,5 +1,6 @@
 import type { Facts, Status } from '../src/engine.ts'
 import { quick } from './quick.ts'
+import wages from '../data/wages.json' with { type: 'json' }
 import cabinet from '../data/cabinet-holidays.json' with { type: 'json' }
 
 // A suite emits expected values, not implementation calls. Keep oracles independent of src/rules.
@@ -27,6 +28,71 @@ const tables = [
   [20, 15, 11, 7, 3],
 ]
 const suites: Suite[] = [
+  group(
+    'wage',
+    '47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較',
+    (p) => {
+      for (const [prefecture, rates] of Object.entries(wages.regions)) {
+        // Walk the change dates forwards, independently of the reverse lookup in the rule.
+        let index = 0
+        for (let t = Date.parse(wages.firstDay); t <= Date.parse(wages.lastDay); t += 86400000) {
+          const day = new Date(t).toISOString().slice(0, 10)
+          while (index + 1 < rates.length && rates[index + 1].from <= day) index++
+          const { rate: floor, from: effective } = rates[index]
+          for (const delta of [-1, 0, 1])
+            p({ prefecture, day, hourly: floor + delta, applicability }, verdict(delta !== -1), {
+              floor,
+              effective,
+              deficit: delta < 0 ? 1 : 0,
+            })
+        }
+      }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+  group(
+    'wage-conversion',
+    '日給から逆算した必要月額の上下1円。年間1〜366日・日ごとの所定時間・除外賃金を変え、整数で切り上げた必要額と照合',
+    (p) => {
+      for (let annualDays = 1; annualDays <= 366; annualDays++)
+        for (const minutes of [1, 359, 441, 450, 477, 480, 481, 1440])
+          for (const daily of [0, 3000, 7599])
+            for (const requiredRate of [950, 1000, 1280])
+              for (const excluded of [0, 5017]) {
+                const short = BigInt(requiredRate) * BigInt(minutes) - 60n * BigInt(daily)
+                const threshold = short <= 0 ? 0 : Number((short * BigInt(annualDays) + 719n) / 720n)
+                for (const adjustment of [-1, 0, 1]) {
+                  const monthly = threshold + excluded + adjustment
+                  p(
+                    { daily, monthly, excluded, annualDays, minutes, requiredRate, applicability },
+                    monthly < excluded ? 'invalid' : verdict(adjustment >= 0),
+                  )
+                }
+              }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+  group(
+    'wage-commission',
+    '月間の総労働時間1〜744時間。所定時間・固定給を変え、必要な歩合給を有理数で逆算し境界の1円前後を比較',
+    (p) => {
+      for (let actual = 60; actual <= 44640; actual += 60)
+        for (const scheduled of [3600, 9673, 10200, 10500, 44640])
+          for (const fixed of [0, 101337, 136000, 169915])
+            for (const requiredRate of [950, 1280]) {
+              const shortage = BigInt(scheduled) * BigInt(requiredRate) - BigInt(fixed) * 60n
+              const divisor = 60n * BigInt(scheduled)
+              const need = shortage <= 0n ? 0 : Number((BigInt(actual) * shortage + divisor - 1n) / divisor)
+              for (const variable of [need - 1, need, need + 1])
+                p(
+                  { fixed, variable, scheduled, actual, requiredRate, applicability },
+                  variable < 0 ? 'invalid' : verdict(variable >= need),
+                )
+            }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+
   group('break', '1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査', (p) => {
     for (let work = 0; work <= 1440; work++) {
       const required = 45 * Number(work >= 361) + 15 * Number(work >= 481)

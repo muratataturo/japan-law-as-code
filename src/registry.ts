@@ -1,3 +1,4 @@
+import { wageRules } from './rules/wages.ts'
 import { contractRules } from './rules/contracts.ts'
 import { voteRules } from './rules/votes.ts'
 import { taxRules } from './rules/tax.ts'
@@ -8,6 +9,7 @@ import { laborRules } from './rules/labor.ts'
 
 export const rules = [
   ...laborRules,
+  ...wageRules,
   ...calendarRules,
   ...taxRules,
   ...interestRules,

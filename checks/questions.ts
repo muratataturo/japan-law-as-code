@@ -1,5 +1,16 @@
 // Developer-written benchmark, not production traffic or an independently collected sample.
 const groups: Record<string, string[]> = {
+  wage: ['東京都の最低賃金を知りたい', '時給の下限は何円ですか', '最賃が改定された日の金額は？'],
+  'wage-conversion': [
+    '日給制で働いています。時間額にすると？',
+    '月給の最低賃金を比較したい',
+    '日給と月給を時給に換算したい',
+  ],
+  'wage-commission': [
+    '出来高払いの時給換算をしたい',
+    'タクシーの歩合給は最低賃金を満たす？',
+    '歩合制と固定給を併用している場合の換算方法は？',
+  ],
   break: [
     '勤務が7時間のときの法定休憩は？',
     '実働8時間1分で休憩45分は足りる？',
