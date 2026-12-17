@@ -398,8 +398,11 @@ test('事例集から境界を比較し、判定の種類や出典で探す', as
   const id = examples[24].id
   await expect(cases.first()).toHaveAttribute('href', '#case/' + id)
   await cases.first().click()
+  await expect(page.locator('.case-select')).toContainText(examples[24].title)
   await page.goBack()
+  await expect(cases.first()).toHaveAttribute('href', '#case/' + id)
   await expect(cases.first()).toBeFocused()
+  await expect(cases.first()).toBeInViewport()
   await page.getByRole('combobox', { name: '事例の種類' }).selectOption('sources')
   await page.getByRole('combobox', { name: '判定結果で絞り込む' }).selectOption('review')
   const hits = examples.filter((e) => e.status === 'review' && e.source)

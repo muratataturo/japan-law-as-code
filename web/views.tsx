@@ -142,9 +142,12 @@ export function Examples({
   }
   useEffect(() => {
     if (!filters.anchor) return
-    const row = document.getElementById('sample-' + filters.anchor)
-    row?.scrollIntoView({ block: 'center' })
-    row?.focus({ preventScroll: true })
+    const frame = requestAnimationFrame(() => {
+      const row = document.getElementById('sample-' + filters.anchor)
+      row?.scrollIntoView({ block: 'center' })
+      row?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
   }, [])
   return (
     <div className="library">
