@@ -479,4 +479,73 @@ theorem bridge_exact (prev today following : Bool) :
       prev = true ∧ today = false ∧ following = true := by
   simp [bridgeDay, and_assoc]
 
+-- 消費者契約法9条の比較。適用要件を確認した後の額または合算単利年率のみ。
+def overLimit (charged bound : Nat) := charged - bound
+
+theorem excess_split (charged bound : Nat) :
+    min charged bound + overLimit charged bound = charged ∧
+    (overLimit charged bound = 0 ↔ charged ≤ bound) := by
+  unfold overLimit
+  omega
+
+def consumerRate (rate : Nat) (confirmed : Bool) : Option Nat :=
+  if confirmed then some (overLimit rate 1460) else none
+
+theorem consumer_below (rate : Nat) (confirmed : Bool) :
+    consumerRate rate confirmed = some 0 ↔ confirmed = true ∧ rate ≤ 1460 := by
+  cases confirmed <;> simp [consumerRate, overLimit]
+  omega
+
+theorem consumer_hold (rate : Nat) (confirmed : Bool) :
+    consumerRate rate confirmed = none ↔ confirmed = false := by
+  cases confirmed <;> simp [consumerRate]
+
+-- 民法5条・6条。先に入力事実を分類済みとし、争いがあれば同意の要否を返さない。
+inductive MinorAction where
+  | purchase | benefit | allowed | business | disputed
+
+def consent : MinorAction → Option Bool
+  | .purchase => some true
+  | .disputed => none
+  | _ => some false
+
+theorem consent_partition (act : MinorAction) :
+    (consent act = none ↔ act = .disputed) ∧
+    (consent act = some true ↔ act = .purchase) ∧
+    (consent act = some false ↔ act = .benefit ∨ act = .allowed ∨ act = .business) := by
+  cases act <;> simp [consent]
+
+-- 借地借家法29条・38条。ordinary=true は普通借家、false は定期借家、none は未確認。
+def noFixedTerm (months : Nat) (ordinary : Option Bool) :=
+  ordinary.map fun b => b && decide (months < 12)
+
+theorem short_lease (months : Nat) (ordinary : Option Bool) :
+    (noFixedTerm months ordinary = some true ↔ ordinary = some true ∧ months ≤ 11) ∧
+    (noFixedTerm months ordinary = none ↔ ordinary = none) := by
+  cases ordinary with
+  | none => simp [noFixedTerm]
+  | some b =>
+    cases b <;> simp [noFixedTerm]
+    omega
+
+-- 異なる母数を持つ定足数と賛成数の要件。
+def repeatVote (seats present yes : Nat) :=
+  decide ((seats + 2) / 3 ≤ present ∧ (present * 2 + 2) / 3 ≤ yes)
+
+theorem repeat_two_bases (seats present yes : Nat) :
+    repeatVote seats present yes = true ↔ seats ≤ 3 * present ∧ 2 * present ≤ 3 * yes := by
+  simp only [repeatVote, decide_eq_true_eq]
+  omega
+
+-- 代襲が1系統あるとき、共通分母で配偶者・子・孫の合計が遺産全体になる。
+theorem represented_all (living grandchildren : Nat) :
+    ((living + 1) * grandchildren) + living * grandchildren + grandchildren =
+      2 * (living + 1) * grandchildren := by
+  simp only [Nat.add_mul, Nat.one_mul, Nat.mul_assoc]
+  omega
+
+-- 全血2・半血1の重み。配偶者の3/4を含めた共通分母で合計を確認する。
+theorem siblings_all (full half : Nat) :
+    3 * (full * 2 + half) + full * 2 + half = 4 * (full * 2 + half) := by omega
+
 end JapanLaw

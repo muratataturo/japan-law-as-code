@@ -165,6 +165,15 @@ test('法令・事例・検証レポートの検索と相互参照', async ({ pa
     .locator('.proof-row a')
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))
   for (const h of proofLinks) expect(h).toMatch(/JapanLaw\.lean#L[1-9]\d*$/)
+  const filter = page.getByRole('combobox', { name: '検証したルール' })
+  await filter.selectOption('wage')
+  await expect(page.locator('.proof-row')).toHaveCount(
+    manifest.filter((row) => row[1].includes('wage')).length,
+  )
+  await expect(page.locator('.proof-coverage')).toContainText('85,164回')
+  await filter.selectOption('minor')
+  await expect(page.locator('.proof-row')).toContainText(['consent_partition'])
+  await expect(page.locator('.proof-coverage')).toContainText('5回')
   await button(page, '質問の分類').click()
   await expect(page.locator('.mistake')).toContainText('雇止め')
   await button(page, '誤りの検出').click()

@@ -103,8 +103,47 @@ def compareHolidays (path : String) : IO Unit := do
     let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
     emit "holiday" [endDay,classify endDay,court,civil]
 
+def outcomeBit (value : Option Bool) : Nat :=
+  match value with
+  | none => 0
+  | some true => 1
+  | some false => 2
+
+def compareContracts : IO Unit := do
+  let actions : List MinorAction := [.purchase,.benefit,.allowed,.business,.disputed]
+  for action in actions, index in [:5] do
+    emit "minor" [index,outcomeBit (consent action)]
+  for months in [1:1201] do
+    for kind in [some true,some false,none], index in [:3] do
+      emit "building" [months,index,outcomeBit (noFixedTerm months kind)]
+  for r in [:100001] do
+    emit "consumer-delay" [r,(consumerRate r true).getD 0,bit (consumerRate r false).isNone]
+  for bound in [0,1,1000,100000,1000000,7006000,999999999999] do
+    for actual in [0,bound-1,bound,bound+1,1000000000000] do
+      emit "cancellation" [actual,bound,overLimit actual bound]
+  for a in [:151] do
+    for b in [:151] do
+      emit "marriage" [a,b,bit (decide (18 ≤ min a b))]
+  for seats in [1:501] do
+    for present in [third seats-1,third seats,seats] do
+      for yes in [twoThirds present-1,twoThirds present] do
+        emit "parliament" [seats,present,yes,bit (decide (third seats ≤ present)),
+          bit (repeatVote seats present yes)]
+  for hasSpouse in [false,true] do
+    for n in [:101] do
+      for g in [1:101] do
+        let branch := (if hasSpouse then 2 else 1) * (n + 1)
+        emit "represented" [n,g,bit hasSpouse,branch,branch * g]
+      for h in [:101] do
+        if n + h > 0 then
+          let denominator := (if hasSpouse then 4 else 1) * (2*n+h)
+          emit "siblings" [n,h,bit hasSpouse,denominator]
+  for i in [:367] do
+    emit "registry" [i,inclusiveEnd i 14,inclusiveEnd i 7]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
+  compareContracts
   comparePeriods
   compareHolidays calendarPath
   compareWages path
