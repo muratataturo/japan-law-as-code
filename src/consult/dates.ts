@@ -1,0 +1,174 @@
+import { fieldError, validDate, type Facts, type Rule } from '../engine.ts'
+import { dayAfter } from '../rules/dates.ts'
+import { smallNumbers } from './numbers.ts'
+
+export function calendar(raw: string, today: string) {
+  const s = normalizeDates(raw)
+  if (!s) return
+  if (s === '今日' || s === '本日') return today
+  if (s === '昨日') return dayAfter(today, -1)
+  if (s === '一昨日') return dayAfter(today, -2)
+  if (s === '明日') return dayAfter(today)
+  const parts = /^(\d{4})(年|\/|-)(\d{1,2})(月|\/|-)(\d{1,2})(日?)$/.exec(s)
+  if (!parts || (parts[2] === '年' ? parts[4] !== '月' || !parts[6] : parts[2] !== parts[4] || !!parts[6]))
+    return
+  const result = parts[1] + '-' + parts[3].padStart(2, '0') + '-' + parts[5].padStart(2, '0')
+  return validDate(result) ? result : undefined
+}
+
+// A date in the Japanese civil calendar, not a fiscal year. The demarcations and
+// the two-digit input convention for Reiwa are documented in docs/classifier.md.
+const eras = {
+  昭和: ['1926-12-25', '1989-01-07'],
+  平成: ['1989-01-08', '2019-04-30'],
+  令和: ['2019-05-01', '2117-12-31'],
+} as const
+
+function pair(text: string) {
+  const digits = smallNumbers(text)
+  return /^\d{1,2}$/.test(digits) && Number(digits) > 0 ? Number(digits) : undefined
+}
+
+// Convert only complete tokens. Leave an invalid era in place so we can reject
+// the entire date proposal rather than extracting a Gregorian-looking suffix.
+export function normalizeDates(question: string) {
+  const result = question.replace(
+    /(昭和|平成|令和)([元一二三四五六七八九十\d]{1,3})年([一二三四五六七八九十\d]{1,3})月([一二三四五六七八九十\d]{1,3})日/g,
+    (raw: string, name: keyof typeof eras, yy: string, mm: string, dd: string) => {
+      const year = yy === '元' ? 1 : pair(yy)
+      const month = pair(mm)
+      const day = pair(dd)
+      if (!year || !month || !day) return raw
+      const [start, end] = eras[name]
+      const y = Number(start.slice(0, 4)) + year - 1
+      const date = y + '-' + String(month).padStart(2, '0') + '-' + String(day).padStart(2, '0')
+      if (!validDate(date) || date < start || date > end) return raw
+      return y + '年' + month + '月' + day + '日'
+    },
+  )
+  if (/(?:明治|大正|昭和|平成|令和)(?:元|[一二三四五六七八九十〇零\d])/.test(result)) return
+  return result
+}
+
+type Clue = { before: RegExp; after: RegExp }
+const born = {
+  before: /(?:生年月日|出生日|誕生日)(?:が|は|:)?$/,
+  after: /^(?:に)?(?:生まれ|産まれ|生れ)/,
+}
+const learned = {
+  before: /(?:処分(?:があったこと)?を知った(?:日|の)|知った(?:日|の))(?:が|は|:)?$/,
+  after: /^(?:に|付で)?(?:処分(?:があったこと)?を)?知(?:った|りまし)/,
+}
+const proceedings = {
+  made: {
+    before: /(?:処分日|処分(?:が|の)あった日)(?:が|は|:)?$/,
+    after: /^(?:に)?処分(?:があった|がありまし)/,
+  },
+  learned,
+}
+// Distinct clues for the dates of an event, receipt of information and dispatch.
+// A date in the question alone is never treated as all of them.
+const roles: Record<string, Record<string, Clue>> = {
+  adult: { born, on: { before: /(?:基準日|確認日|判定日)(?:が|は|:)?$/, after: /^(?:の)?(?:時点|現在)/ } },
+  election: {
+    born,
+    on: { before: /(?:選挙期日|投票日|選挙日)(?:が|は|:)?$/, after: /^(?:が|の)(?:選挙|投票日)/ },
+  },
+  registry: { on: born },
+  appeal: proceedings,
+  suit: proceedings,
+  'court-day': {
+    end: {
+      before: /(?:調整前の(?:期日|期限|末日)|本来の(?:期限|末日)|期間の末日)(?:が|は|:)?$/,
+      after: /^が(?:本来の期限|期間の末日)/,
+    },
+  },
+  cooling: {
+    start: { before: /(?:起算日)(?:が|は|:)?$/, after: /^が起算日/ },
+    sent: {
+      before: /(?:通知(?:を発した日|の発送日)|通知を送った日)(?:が|は|:)?$/,
+      after: /^(?:に)?(?:解約の)?通知を(?:出した|発送した|発した|送った|出しました|送りました)/,
+    },
+  },
+  'mail-return': {
+    received: {
+      before: /(?:引渡日|引き渡し日|商品を受け取った日)(?:は|が|:)?$/,
+      after: /^(?:に)?商品を(?:受け取った|受け取りました|引き渡された)/,
+    },
+  },
+  period: {
+    event: {
+      before: /(?:期間が始まる日|期間の開始日|開始日)(?:が|は|:)?$/,
+      after: /^から(?:午前0時|[一二三四五六七八九十\d]+(?:年|か月|カ月|箇月|ヶ月|週間|日))/,
+    },
+  },
+}
+const death = {
+  on: {
+    before: /(?:死亡(?:の事実|したこと)?を知った(?:日|の))(?:が|は|:)?$/,
+    after: /^(?:に)?死亡(?:の事実|したこと)?を知(?:った|りまし)/,
+  },
+}
+
+function eventType(text: string) {
+  const birth = /出生届/.test(text)
+  const death = /死亡届/.test(text)
+  if (birth === death) return
+  return birth ? 'birth' : 'death'
+}
+
+export function datedFacts(rule: Rule, s: string, today: string): Facts {
+  if (
+    !Object.hasOwn(roles, rule.id) ||
+    /誕生日会|みたい|間違|とは思|期日前投票|不在者投票|昨年の|去年の|来年の|今日から来週/.test(s)
+  )
+    return {}
+  const event = rule.id === 'registry' ? eventType(s) : undefined
+  if (rule.id === 'registry' && !event) return {}
+  const clues = event === 'death' ? death : roles[rule.id]
+  const seed: Facts = event ? { event } : {}
+  const matches = [
+    ...s.matchAll(
+      /(?<![\d.,/-])(?:\d{4}年\d{1,2}月\d{1,2}日|\d{4}[-/]\d{1,2}[-/]\d{1,2}|一昨日|今日|本日|昨日|明日)(?![\d./-])/g,
+    ),
+  ]
+  if (!matches.length || matches.length > Object.keys(clues).length) return seed
+  let rest = s
+  const captured: Facts = {}
+  for (const match of matches) {
+    const raw = match[0]
+    const date = calendar(raw, today)
+    if (!validDate(date)) return seed
+    const before = s.slice(0, match.index)
+    const after = s.slice(match.index + raw.length)
+    const possible = Object.entries(clues).filter(
+      ([, clue]) => clue.before.test(before) || clue.after.test(after),
+    )
+    if (possible.length !== 1 || /^(?:以前|以降|前|後|間|かも|の翌日|の前日|の翌月|ごろ|頃)/.test(after))
+      return seed
+    const key = possible[0][0]
+    if (Object.hasOwn(captured, key) || (key === 'born' && !/^\d/.test(raw))) return seed
+    captured[key] = date
+    rest = rest.replace(raw, '')
+  }
+  if (
+    /\d+月\d+日|\d{4}年|\d+日(?:生まれ|に知|時点|か|と)|\d{1,4}[/-]\d{1,2}|または|別の日|かどうか|翌日|別の人/.test(
+      rest,
+    )
+  )
+    return seed
+  if (rule.id === 'period' && captured.event) {
+    const duration = smallNumbers(rest)
+    if ((duration.match(/\d+(?:日|年|週間|(?:か|箇|カ|ヶ)月)/g) ?? []).length !== 1)
+      return { ...seed, ...captured }
+    const length = duration.match(
+      /から(\d{1,3})(日|週間|(?:か|箇|カ|ヶ)月|年)(?:間)?(?=$|の|です|で|なら|後|を|[。、!?])/,
+    )
+    if (length && !fieldError(rule.fields.amount, Number(length[1]))) {
+      captured.amount = Number(length[1])
+      captured.unit =
+        length[2] === '日' ? 'days' : length[2] === '週間' ? 'weeks' : length[2] === '年' ? 'years' : 'months'
+    }
+  }
+  return { ...seed, ...captured }
+}

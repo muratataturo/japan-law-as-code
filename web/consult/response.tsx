@@ -179,7 +179,11 @@ export function Response({
               value={text}
               aria-label={field.label + 'の回答'}
               aria-describedby={
-                [help && 'ask-hint', error && 'ask-error', field.type === 'integer' && 'ask-unit']
+                [
+                  help && 'ask-hint',
+                  error && 'ask-error',
+                  (field.type === 'integer' || hasCalendar) && 'ask-unit',
+                ]
                   .filter(Boolean)
                   .join(' ') || undefined
               }
@@ -215,6 +219,17 @@ export function Response({
               <ArrowRight size={16} />
             </button>
           </div>
+          {hasCalendar && (
+            <p className="ask-unit" id="ask-unit">
+              {interpreter.kind === 'answer' ? (
+                <>
+                  入力した日付　<b>{String(interpreter.value)}</b>
+                </>
+              ) : (
+                '西暦または和暦で入力できます。例　令和8年9月22日'
+              )}
+            </p>
+          )}
           {field.type === 'integer' && (
             <p className="ask-unit" id="ask-unit">
               {interpreter.kind === 'answer' ? (

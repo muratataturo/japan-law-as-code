@@ -1,36 +1,12 @@
 import { entryField } from './fields.ts'
 import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field } from '../engine.ts'
 import { minutes, yen } from '../router/inputs.ts'
-import { dayAfter } from '../rules/dates.ts'
+import { calendar } from './dates.ts'
+import { smallNumbers } from './numbers.ts'
 import { japanDay } from './options.ts'
 import { parsePercent } from './percent.ts'
 
 export type Reply = { kind: 'answer'; value: Scalar } | { kind: 'skip' } | { kind: 'error'; message: string }
-
-function calendar(s: string, today: string) {
-  if (s === '今日' || s === '本日') return today
-  if (s === '昨日') return dayAfter(today, -1)
-  if (s === '一昨日') return dayAfter(today, -2)
-  if (s === '明日') return dayAfter(today)
-  const parts = /^(\d{4})(年|\/|-)(\d{1,2})(月|\/|-)(\d{1,2})(日?)$/.exec(s)
-  if (!parts || (parts[2] === '年' ? parts[4] !== '月' || !parts[6] : parts[2] !== parts[4] || !!parts[6]))
-    return
-  return parts[1] + '-' + parts[3].padStart(2, '0') + '-' + parts[5].padStart(2, '0')
-}
-const digits = '〇一二三四五六七八九'
-// Intentionally small grammar. Never split an unrecognized number into smaller valid fragments.
-export function smallNumbers(s: string) {
-  return s.replace(/[〇零一二三四五六七八九十百千万億\d]+/g, (word) => {
-    const match = /^([一二三四五六七八九]?)十([一二三四五六七八九]?)$/.exec(word)
-    if (match)
-      return String(
-        (match[1] ? digits.indexOf(match[1]) : 1) * 10 + (match[2] ? digits.indexOf(match[2]) : 0),
-      )
-    if (word === '零') return '0'
-    if (word.length === 1 && digits.includes(word)) return String(digits.indexOf(word))
-    return word
-  })
-}
 
 function unsigned(s: string) {
   if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)) return
@@ -106,7 +82,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
         .replace(/^(?:勤務日|働いた日|働いたの)(?:は|が)?/, '')
         .replace(/(?:に)?(?:働きました|勤務しました)$/, '')
     v = calendar(s, today)
-    if (!validDate(v)) return fail('西暦の年・月・日をすべて含む実在する日付を入力してください。')
+    if (!validDate(v))
+      return fail(
+        '年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。',
+      )
   } else {
     const unit = field.unit
     s = smallNumbers(s)
