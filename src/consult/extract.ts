@@ -32,6 +32,26 @@ function workplace(rule: Rule, s: string) {
     return names.get(m[0])
 }
 
+// A bare stem such as 働 also starts 働けますか and 働いていません.
+// Accept a stated duration or a specific hypothetical (働いたら), leaving
+// ambiguous phrases in place so that the extra duration prevents autofill.
+function workStatement(match: string, lead: string, time: string, verb: string, at: number, text: string) {
+  const after = text.slice(at + match.length)
+  const form =
+    verb === '働'
+      ? /^(?:いてい?ます|いていた|いてる|きました|きます|いた(?:ら|のに|とき|時)?|いて|き|く(?:とき|と|場合|なら)?)/
+      : /^(?:してい?ます|していた|してる|しました|して|したら?|です|でした|で|し|なら|の場合)?/
+  const ending = form.exec(after)
+  if (
+    !ending ||
+    !/^(?:$|[。、,!?・\d]|ので|けど|けれど|[のん]ですが|が[、。]|日は|休|昼休)/.test(
+      after.slice(ending[0].length),
+    )
+  )
+    return match
+  return lead + '実働' + time
+}
+
 function hours(text: string) {
   // Normalize only descriptions of a single working day. Preserve unmatched text so that
   // suggestions can reject conflicting durations and ask for the actual break.
@@ -42,15 +62,19 @@ function hours(text: string) {
   )
     return text
   return smallNumbers(text)
+    .replace(
+      /(実働|実労働(?:時間)?|勤務時間)(は|が|:)?1日(?:あたり|当たり|につき|に)?(?=\d+(?:時間(?:半|\d+分)?|分)(?:$|[。、,!?・]|です|でした|で(?:休憩|昼休み)))/g,
+      '$1$2',
+    )
     .replace(/(?:昼休み|昼休憩|休けい|休み時間)/g, '休憩')
     .replace(/(^|[。、,!?])勤務(?:は|が)?(?=\d+時間)/g, '$1勤務時間')
     .replace(
-      /(^|今日|昨日|[はがにでを、。!?,])(\d+時間(?:半|\d+分)?|\d+分)(?:だけ)?(?:働|労働|勤務)/g,
-      '$1実働$2',
+      /(^|今日|昨日|[はがにでを、。!?,:・])(?:(?:1日(?:あたり|当たり|につき|に)?|毎日)は?)?(\d+時間(?:半|\d+分)?|\d+分)(?:だけ)?(働|の?(?:労働|勤務))/g,
+      workStatement,
     )
     .replace(/(^|けど|けれども?|[はがにでを、。!?,てときら])(\d+時間(?:半|\d+分)?|\d+分)の?休憩/g, '$1休憩$2')
     .replace(
-      /(^|[、。!?,てきがらは])(\d+時間(?:半|\d+分)?|\d+分)(?:しか休め(?:なかった|ませんでした)|(?:だけ)?休(?:みました|んだ))/g,
+      /(^|[、。!?,てきがらはで])(\d+時間(?:半|\d+分)?|\d+分)(?:しか休め(?:なかった|ませんでした|ません|ない)(?=$|[、。!?,がけの])|(?:だけ)?休(?:みました|んだ))/g,
       '$1休憩$2',
     )
     .replace(
@@ -104,13 +128,16 @@ function leave(rule: Rule, facts: Facts, text: string, today: string) {
   if (!unambiguousText(s) || /(?:希望|予定|シフト次第|隔週|月ごと|変則|増減|変更|ばらばら|不定)/.test(s))
     return
   // Do not infer employment duration from the length of an absence or the age of the employee.
-  if ((s.match(/半年|\d+年(?!間)|\d+(?:か|ヶ|カ|箇)月/g) ?? []).length === 1)
+  if (
+    !/前職|転職|退職|別の会社|掛け持ち|かけもち|掛持ち/.test(s) &&
+    (s.match(/半年|\d+年(?!間)|\d+(?:か|ヶ|カ|箇)月/g) ?? []).length === 1
+  )
     capture(
       rule,
       facts,
       'months',
       s,
-      /(?:勤続(?:期間)?|入社(?:して|から)?|勤務を始めて|働き(?:始|はじ)めて|継続勤務)(?:は|が|:)?(半年|\d+年半?|\d+(?:か|ヶ|カ|箇)月)(?![\d半])/g,
+      /(?:勤続(?:期間)?|入社(?:して|から)?|(?:勤務|パート|アルバイト|バイト)を(?:始|はじ)めて|働き(?:始|はじ)めて|継続勤務)(?:は|が|:)?(半年|\d+年半?|\d+(?:か|ヶ|カ|箇)月)(?![\d半]|後|前|経ってから)/g,
       today,
     )
   if (
@@ -119,7 +146,10 @@ function leave(rule: Rule, facts: Facts, text: string, today: string) {
     )
   )
     return
-  if ((s.match(/(?<![\d.])\d+日(?!目|前|後|付|まで)/g) ?? []).length === 1) {
+  // "週3日で1日5時間" specifies days per week. It does not give the
+  // contractual weekly hours. Do not multiply or strip a second weekly value.
+  const dayCounts = s.replace(/(^|[で、。・,])1日(?:あたり|当たり|につき)?(?=\d+時間)/g, '$1')
+  if ((dayCounts.match(/(?<![\d.])\d+日(?!目|前|後|付|まで)/g) ?? []).length === 1) {
     capture(rule, facts, 'days', s, /(?:毎週|週)(?:に|の所定労働日数は?)?([1-7]日)(?![\d目間前後付])/g, today)
     if (facts.days !== undefined) facts.period = 'weekly'
     else {

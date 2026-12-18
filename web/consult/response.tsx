@@ -23,6 +23,7 @@ function hint(session: Dialog, id: string) {
   if (field.type === 'choice') return '候補の言葉で回答'
   if (field.type === 'date') return '例　2026/9/22'
   const unit = field.unit
+  if (rule.id === 'leave' && id === 'minutes') return '例　週15時間、週20時間'
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
   if (unit === 'bp') return '例　14.6%'
