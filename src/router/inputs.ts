@@ -63,14 +63,20 @@ function calendarDate(s: string) {
   return validDate(date) ? date : undefined
 }
 
+// "他の対象元本" is a separate balance. Do not count it as this loan's principal.
+const loanPrincipal = {
+  key: 'principal',
+  pattern:
+    /(?:^|[、。,:;!?])(?:今回の)?(?:(?:借入れ?|貸付け?|ローン|借金)の?)?元本(?:が|は|の|:)?([\d,億万]+)円/,
+}
 const anchors: Record<string, { key: string; pattern: RegExp }> = {
   income: {
     key: 'taxable',
     pattern: /(?<!非)(?:課税所得|所得控除後(?:の総所得金額)?|課税総所得金額)(?:が|は|の|:)?([\d,億万]+)円/,
   },
   wage: { key: 'hourly', pattern: /(?<!最低|希望|想定)時給(?:が|は|の|:)?([\d,億万]+)円/ },
-  interest: { key: 'principal', pattern: /元本(?:が|は|の|:)?([\d,億万]+)円/ },
-  damages: { key: 'principal', pattern: /元本(?:が|は|の|:)?([\d,億万]+)円/ },
+  interest: loanPrincipal,
+  damages: loanPrincipal,
 }
 
 // Only propose complete labelled amounts. No automatic defaults for applicability,
@@ -81,7 +87,7 @@ export function unambiguousText(question: string) {
   if (/\d\s+\d/.test(normalized)) return
   const s = normalized.replace(/\s/g, '')
   if (
-    /違って|じゃなかった|ではなかった|とは限ら|なかったのに|ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
+    /違って|じゃなかった|ではなかった|とは限ら|なかったのに|ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|(?<!契)約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|(?<!申|申し)込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
       s,
     )
   )
@@ -114,7 +120,7 @@ export function suggestions(id: string, question: string): Facts {
     const raw = anchor.pattern.exec(s)?.[1]
     if (raw) put(anchor.key, yen(raw))
   }
-  const rates = s.replaceAll('パーセント', '%')
+  const rates = s.replaceAll('パーセント', '%').replace('契約年率(0.01%単位)', '契約年率')
   if (['interest', 'damages', 'consumer-delay'].includes(id) && rates.split('%').length === 2) {
     const rate = /(?:年利|年率|(?<!\d)年)(?:が|は|の|:)?(\d{1,4})(?:\.(\d{1,2}))?%(?![\d.])/.exec(rates)
     if (rate) put('rate', Number(rate[1] + (rate[2] ?? '').padEnd(2, '0')))

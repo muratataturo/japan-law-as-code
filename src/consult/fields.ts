@@ -3,6 +3,7 @@ import type { Facts, Rule, Field, Scalar } from '../engine.ts'
 // The declared fields and the stored record stay unchanged. Only display the active unit in the editor.
 export function entryField(rule: Rule, key: string, facts: Facts): Field {
   const field = rule.fields[key]
+  if (field?.type === 'integer' && field.unit === 'bp') return { ...field, label: '契約年率' }
   if (rule.id === 'period' && key === 'amount' && field.type === 'integer' && facts.unit) {
     const units = rule.fields.unit
     if (units.type === 'choice' && Object.hasOwn(units.choices, facts.unit))
