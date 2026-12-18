@@ -41,6 +41,14 @@ function breakTimes(s: string): Facts {
   if (/\d(?:時間|分|秒)/.test(remainder)) return {}
   if (values.work !== undefined && /実働|実労働|勤務時間/.test(remainder)) return {}
   if (values.rest !== undefined && /休憩/.test(remainder)) return {}
+  // A requested, mandatory or denied duration is not evidence of time actually taken.
+  if (
+    /(?:必要|法定|規定|希望|予定|理想)(?:な|の|する)?休憩/.test(s) ||
+    /(?:時間半?|分|休憩|なし)(?:は|を|も|が|の|って|だけ|じゃ)?(?:最低|本当に|必ず)?(?:必要|義務|必須|する予定|予定|希望|欲し|ほし|取るべき|とるべき|とりたい|取りたい|取る必要|とる必要|休みたい|休める|休めます|もらえ|取れる|取れな|取れず|取れません|取れます|とれな|とれます|取らな|取らず|取ってな|取っていな|取っていません|取りません|とりません|取る予定|取るはず|要る|いるの)/.test(
+      s,
+    )
+  )
+    delete values.rest
   return values
 }
 
@@ -73,7 +81,7 @@ export function unambiguousText(question: string) {
   if (/\d\s+\d/.test(normalized)) return
   const s = normalized.replace(/\s/g, '')
   if (
-    /ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
+    /違って|じゃなかった|ではなかった|とは限ら|なかったのに|ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
       s,
     )
   )
@@ -106,8 +114,9 @@ export function suggestions(id: string, question: string): Facts {
     const raw = anchor.pattern.exec(s)?.[1]
     if (raw) put(anchor.key, yen(raw))
   }
-  if (['interest', 'damages', 'consumer-delay'].includes(id) && s.split('%').length === 2) {
-    const rate = /(?:年利|年率|(?<!\d)年)(?:が|は|の|:)?(\d{1,4})(?:\.(\d{1,2}))?%(?![\d.])/.exec(s)
+  const rates = s.replaceAll('パーセント', '%')
+  if (['interest', 'damages', 'consumer-delay'].includes(id) && rates.split('%').length === 2) {
+    const rate = /(?:年利|年率|(?<!\d)年)(?:が|は|の|:)?(\d{1,4})(?:\.(\d{1,2}))?%(?![\d.])/.exec(rates)
     if (rate) put('rate', Number(rate[1] + (rate[2] ?? '').padEnd(2, '0')))
   }
   return facts

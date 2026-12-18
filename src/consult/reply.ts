@@ -50,7 +50,7 @@ function time(s: string) {
 function numeric(s: string, unit: string) {
   if (unit === 'bp') {
     if (/^\d+bp$/i.test(s)) return unsigned(s.slice(0, -2))
-    const rate = parsePercent(s.replace(/^(?:年利|年率|年)/, ''))
+    const rate = parsePercent(s.replace(/^(?:年利|年率|年)(?:は|が)?/, '').replace(/パーセント$/, '%'))
     if (typeof rate === 'number') return rate
     return
   }
@@ -101,22 +101,42 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     v = matchingChoice(field, key, s)
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
+    if (rule.id === 'wage' && key === 'day')
+      s = s
+        .replace(/^(?:勤務日|働いた日|働いたの)(?:は|が)?/, '')
+        .replace(/(?:に)?(?:働きました|勤務しました)$/, '')
     v = calendar(s, today)
     if (!validDate(v)) return fail('西暦の年・月・日をすべて含む実在する日付を入力してください。')
   } else {
     const unit = field.unit
     s = smallNumbers(s)
     if (rule.id === 'break') {
-      s =
-        key === 'work'
-          ? s.replace(/^(?:実働|実労働時間)(?:は|が)?/, '').replace(/(?:働きました|勤務)$/, '')
-          : s
-              .replace(/^(?:休憩時間|休憩)(?:は|を|が)?/, '')
-              .replace(/(?:取りました|とりました|休みました)$/, '')
-      if (key === 'rest' && /^(?:なし|無し|ありません|ありませんでした)$/.test(s)) s = '0'
+      s = s.replace(/^(\d+時間)と(\d+分)$/, '$1$2')
+      if (key === 'work') {
+        s = s
+          .replace(/^(?:実働|実労働時間)(?:は|が)?/, '')
+          .replace(/(?:働きました|働いた|勤務しました|勤務)$/, '')
+      } else {
+        s = s
+          .replace(/^(?:休憩時間|休憩|休けい|昼休み)(?:は|を|が)?/, '')
+          .replace(/^(.*(?:分|時間半?))しか(?:取れ|とれ|休め)(?:なかった|ません)$/, '$1')
+          .replace(/(?:取りました|とりました|休みました|休んだ|休めました|取れました)$/, '')
+        if (
+          /^(?:なし|無し|ゼロ|ありません|(?:全然|全く|まったく|1度も)?(?:取れなかった|とれなかった|取れません|とれません|取ってない|取らなかった|休めなかった|休めません))$/.test(
+            s,
+          )
+        )
+          s = '0'
+      }
+    }
+    if (rule.id === 'leave') {
+      if (key === 'months') s = s.replace(/^(?:入社して|勤続|継続勤務)(?:は|が)?/, '')
+      if (key === 'minutes' || (key === 'days' && facts.period === 'weekly'))
+        s = s.replace(/^(?:週|毎週)(?:に)?/, '')
+      if (key === 'days' && facts.period === 'annual') s = s.replace(/^年間(?:で)?/, '')
     }
     if (rule.id === 'notice' && key === 'notice') s = s === '即日' ? '0' : s.replace(/日前$/, '日')
-    if (rule.id === 'postpartum' && key === 'day') s = s.replace(/日目$/, '日')
+    if (rule.id === 'postpartum' && key === 'day') s = s.replace(/^産後/, '').replace(/日目$/, '日')
     if (rule.id === 'income' && key === 'taxable') s = s.replace(/^課税所得(?:は|が)?/, '')
     if (rule.id === 'wage' && key === 'hourly') s = s.replace(/^時給(?:は|が)?/, '')
     v = numeric(s, unit)

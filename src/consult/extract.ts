@@ -1,0 +1,181 @@
+import type { Facts, Rule } from '../engine.ts'
+import { suggestions, unambiguousText } from '../router/inputs.ts'
+import { japanDay } from './options.ts'
+import { readReply, smallNumbers } from './reply.ts'
+
+function workplace(rule: Rule, s: string) {
+  const f = rule.fields.prefecture
+  if (
+    f?.type !== 'choice' ||
+    /在住|在宅|居住|自宅|住ん|住み|転勤|派遣|引越|引っ越|本社|出張|住所|通勤|出身|研修先/.test(s)
+  )
+    return
+  const names = new Map<string, string>()
+  for (const place of Object.keys(f.choices)) {
+    names.set(place, place)
+    names.set(place.replace(/[都府県]$/, ''), place)
+  }
+  // Match the longest place at each position. 東京都 must not also match 京都.
+  const all = new RegExp([...names.keys()].sort((a, b) => b.length - a.length).join('|'), 'g')
+  const found = [...s.matchAll(all)]
+  if (found.length !== 1) return
+  const [m] = found
+  const before = s.slice(0, m.index)
+  const after = s.slice(m.index! + m[0].length)
+  if (
+    /(?:勤務地|勤務先)(?:は|が|:)?$/.test(before) ||
+    /^(?:で(?:働|勤務|アルバイト|バイト|パート|時給)|の(?:最賃|最低賃金))/.test(after)
+  )
+    return names.get(m[0])
+}
+
+function hours(text: string) {
+  // Normalize only descriptions of a single working day. Preserve unmatched text so that
+  // suggestions can reject conflicting durations and ask for the actual break.
+  if (
+    /拘束|休憩含|分込み|時間込み|引い|含め|うち|毎週|週に|1週間|交代|時から|時間外|残業|交替|[.．]\d|短縮/.test(
+      text,
+    )
+  )
+    return text
+  return smallNumbers(text)
+    .replace(/(?:昼休み|昼休憩|休けい|休み時間)/g, '休憩')
+    .replace(/(^|[。、,!?])勤務(?:は|が)?(?=\d+時間)/g, '$1勤務時間')
+    .replace(
+      /(^|今日|昨日|[はがにでを、。!?,])(\d+時間(?:半|\d+分)?|\d+分)(?:だけ)?(?:働|労働|勤務)/g,
+      '$1実働$2',
+    )
+    .replace(/(^|[はがにでを、。!?,てときら])(\d+時間(?:半|\d+分)?|\d+分)の?休憩/g, '$1休憩$2')
+    .replace(
+      /(^|[、。!?,てきがらは])(\d+時間(?:半|\d+分)?|\d+分)(?:しか休め(?:なかった|ませんでした)|(?:だけ)?休(?:みました|んだ))/g,
+      '$1休憩$2',
+    )
+    .replace(
+      /休憩(?:時間)?(?:は|が|を)?(?:まったく|全く|全然|一切|1度も)?(?:取れませんでした|とれませんでした|取れなかった|とれなかった|ありませんでした|取らなかった|とらなかった|取っていません|取ってない|ゼロ)(?=$|[。、,!?がのけで])/g,
+      '休憩なし',
+    )
+    .replace(
+      /(休憩(?:時間)?(?:は|が|を)?(?:\d+時間(?:半|\d+分)?|\d+分))しか(?:取れ|とれ|休め)(?:なかった|ませんでした)/g,
+      '$1',
+    )
+}
+
+// A single complete labelled token can become a proposal. Parse it with exactly
+// the same validation, scale and units as a reply to the next question.
+function capture(rule: Rule, facts: Facts, key: string, text: string, pattern: RegExp, today: string) {
+  const found = [...text.matchAll(pattern)]
+  if (found.length !== 1) return
+  const raw = found[0][1]
+  if (!raw) return
+  const parsed = readReply(rule, key, facts, raw, today)
+  if (parsed.kind === 'answer') facts[key] = parsed.value
+}
+
+function dateOfDay(rule: Rule, facts: Facts, text: string, today: string) {
+  const relative = [...text.matchAll(/一昨日|今日|本日|昨日|明日/g)]
+  if (rule.id === 'wage' && /支給|給料日|契約日|給与日|支払日|振り?込|発効|改定|採用日|面接/.test(text)) {
+    delete facts.day
+    return
+  }
+  if (!relative.length) return
+  // Do not infer a date from "today" near a conflicting date, or a date of payment.
+  delete facts.day
+  if (
+    relative.length !== 1 ||
+    /\d+(?:年|月|日|[/-]\d)|来月|先月|来週|来年|今月|今週|今年|明後日|あさって|明々後日|明明後日|昨年|去年|先週|週間|何日後/.test(
+      text,
+    )
+  )
+    return
+  if (
+    rule.id === 'wage' &&
+    !/(?:働いた|働きました|勤務した|勤務しました|出勤した|働いた日|勤務日)/.test(text)
+  )
+    return
+  const parsed = readReply(rule, 'day', facts, relative[0][0], today)
+  if (parsed.kind === 'answer') facts.day = parsed.value
+}
+
+function leave(rule: Rule, facts: Facts, text: string, today: string) {
+  const s = smallNumbers(text)
+  if (!unambiguousText(s) || /(?:希望|予定|シフト次第|隔週|月ごと|変則|増減|変更|ばらばら|不定)/.test(s))
+    return
+  // Do not infer employment duration from the length of an absence or the age of the employee.
+  if ((s.match(/半年|\d+年(?!間)|\d+(?:か|ヶ|カ|箇)月/g) ?? []).length === 1)
+    capture(
+      rule,
+      facts,
+      'months',
+      s,
+      /(?:勤続(?:期間)?|入社(?:して|から)?|継続勤務)(?:は|が|:)?(半年|\d+年半?|\d+(?:か|ヶ|カ|箇)月)(?![\d半])/g,
+      today,
+    )
+  if (
+    /今週|先週|来週|毎月|連続|週休|週に?\d+日(?:は|が|を)?(?:休み|休む|休暇|有給|有休|年休|欠勤|休業|休ん|取得|取れ|取りた)|(?:休み|有給|有休|年休|欠勤|休暇)(?:を|が|は)?週(?:に)?\d+日/.test(
+      s,
+    )
+  )
+    return
+  if ((s.match(/(?<![\d.])\d+日(?!目|前|後|付|まで)/g) ?? []).length === 1) {
+    capture(rule, facts, 'days', s, /(?:毎週|週)(?:に|の所定労働日数は?)?([1-7]日)(?![\d目間前後付])/g, today)
+    if (facts.days !== undefined) facts.period = 'weekly'
+  }
+  if ((s.match(/\d+時間/g) ?? []).length === 1 && !/(?:実働|残業|時間外|休憩|実際|今週|先週)/.test(s))
+    capture(
+      rule,
+      facts,
+      'minutes',
+      s,
+      /(?:毎週|週)(?:に|の?所定労働時間(?:は|が)?)?(\d+時間(?:半|\d+分)?)(?![\d.分半秒])/g,
+      today,
+    )
+}
+
+function sale(rule: Rule, facts: Facts, text: string) {
+  // The terms here are the user's description of the method. Never infer that the
+  // transaction satisfies the statutory conditions or that a notice was effective.
+  const method = rule.fields.method
+  if (
+    method.type !== 'choice' ||
+    /ような|ように|かも|疑い|どれ|当たる|あたる|該当|分類|みたい|だろう|かな|なのか|っぽい|に入る|かどうか|でもなく/.test(
+      text,
+    )
+  )
+    return
+  const kinds = Object.entries(method.choices).filter(([, label]) => text.includes(label))
+  if (kinds.length !== 1) return
+  const [value, label] = kinds[0]
+  const rest = text.replace(label, '')
+  if (/通販|ネット販売|ネットで|店頭|店舗購入|テレビ販売|電話勧誘|電話販売|訪問販売|訪問購入/.test(rest))
+    return
+  if (
+    /^(?:で(?:す|した|の|買|購|契|受|クーリ|解約)|の|契約|を|、|。)/.test(
+      text.slice(text.indexOf(label) + label.length),
+    )
+  )
+    facts.method = value
+}
+
+// Initial values remain visible, removable proposals. No assumptions about legal scope.
+export function proposals(rule: Rule, question: string, today = japanDay()): Facts {
+  const s = unambiguousText(question)
+  if (!s) return {}
+  const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : s)
+  if (rule.id === 'wage') {
+    const place = workplace(rule, s)
+    if (place) facts.prefecture = place
+  }
+  if (rule.id === 'holiday' || rule.id === 'wage') dateOfDay(rule, facts, s, today)
+  if (rule.id === 'leave') leave(rule, facts, s, today)
+  if (rule.id === 'postpartum' && (smallNumbers(s).match(/\d+日/g) ?? []).length === 1)
+    capture(
+      rule,
+      facts,
+      'day',
+      smallNumbers(s),
+      /(?:産後|出産(?:してから)?)(?:は|の|:)?(\d+日目)(?![\d半])/g,
+      today,
+    )
+  if (rule.id === 'cooling') sale(rule, facts, s)
+  return facts
+}
