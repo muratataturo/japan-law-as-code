@@ -22,7 +22,7 @@ import {
 import { metricLabel, metricValue } from './metrics.tsx'
 import references from '../data/references.lock.json' with { type: 'json' }
 
-export function checkExample(e: Example) {
+export function checkExample(e: Pick<Example, 'rule' | 'facts' | 'status' | 'expected'>) {
   const decision = decide(e.rule, e.facts)
   const rows = [
     {
@@ -39,6 +39,44 @@ export function checkExample(e: Example) {
     })),
   ]
   return { rows, decision, matches: rows.every((x) => x.ok) }
+}
+
+export function ComparisonTable({ rows }: { rows: ReturnType<typeof checkExample>['rows'] }) {
+  return (
+    <table className="comparison-table">
+      <caption>指定した期待値と再計算の比較</caption>
+      <thead>
+        <tr>
+          <th>検査項目</th>
+          <th>期待値</th>
+          <th>再計算</th>
+          <th>照合</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr key={row.key}>
+            <th scope="row">{row.key}</th>
+            <td>{row.expected}</td>
+            <td>{row.value}</td>
+            <td>
+              {row.ok ? (
+                <span className="good">
+                  <Check size={15} />
+                  一致
+                </span>
+              ) : (
+                <span className="red-text">
+                  <CircleAlert size={15} />
+                  不一致
+                </span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
 }
 
 export function ExampleAudit({ example: e, altered }: { example: Example; altered: boolean }) {
@@ -73,39 +111,7 @@ export function ExampleAudit({ example: e, altered }: { example: Example; altere
               <span className="mono muted">{e.id}</span>
             </div>
             <FactList id={e.rule} facts={e.facts} />
-            <table className="comparison-table">
-              <caption>指定した期待値と再計算の比較</caption>
-              <thead>
-                <tr>
-                  <th>検査項目</th>
-                  <th>期待値</th>
-                  <th>再計算</th>
-                  <th>照合</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.key}>
-                    <th scope="row">{row.key}</th>
-                    <td>{row.expected}</td>
-                    <td>{row.value}</td>
-                    <td>
-                      {row.ok ? (
-                        <span className="good">
-                          <Check size={15} />
-                          一致
-                        </span>
-                      ) : (
-                        <span className="red-text">
-                          <CircleAlert size={15} />
-                          不一致
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+            <ComparisonTable rows={rows} />
             {e.source ? (
               <SourceNote example={e} />
             ) : (

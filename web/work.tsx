@@ -571,7 +571,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                       判定の記録
                       <ChevronDown size={14} />
                     </button>
-                    <a href="#results" className="text-link">
+                    <a href={'#results/rule/' + id} className="text-link">
                       {number(count)}件の検査{proofsCount ? ' ・ ' + proofsCount + '定理' : ''}
                       <ChevronRight size={14} />
                     </a>

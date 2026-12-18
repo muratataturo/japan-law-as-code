@@ -26,6 +26,8 @@ import './styles.css'
 import './workspace.css'
 import './visuals.css'
 import './library.css'
+import './report.css'
+import { Probe } from './probe.tsx'
 
 const pages = [
   { id: 'work', label: '判定する', icon: Scale },
@@ -36,6 +38,7 @@ const pages = [
 ]
 function route() {
   const [name, key, peer, tail] = location.hash.slice(1).split('/')
+  if (name === 'probe') return { page: 'probe' }
   if (name === 'pair' && !tail) {
     const a = examples.find((e) => e.id === key)
     const b = examples.find((e) => e.id === peer)
@@ -59,6 +62,7 @@ function loadSaved() {
 function App() {
   const [page, setPage] = useState(() => route().page)
   const [draft, setDraft] = useState<Draft>(() => route().draft ?? initial)
+  const [fragment, setFragment] = useState(() => location.hash)
   const [filters, setFilters] = useState(emptyFilters)
   const [about, setAbout] = useState(false)
   const [history, setHistory] = useState(loadSaved)
@@ -71,6 +75,7 @@ function App() {
       document.querySelector('main')?.focus({ preventScroll: true })
       if (next.draft) setDraft(next.draft)
       setPage(next.page)
+      setFragment(location.hash)
       setAbout(false)
     }
     function storage(e: StorageEvent) {
@@ -87,7 +92,9 @@ function App() {
     document.title =
       (page === 'work'
         ? getRule(draft.id)?.name
-        : (pages.find((p) => p.id === page)?.label ?? 'ページが見つかりません')) + ' | 条文ラボ'
+        : page === 'probe'
+          ? '検査を再現'
+          : (pages.find((p) => p.id === page)?.label ?? 'ページが見つかりません')) + ' | 条文ラボ'
   }, [page, draft.id])
   function write(change: (entries: Entry[]) => Entry[]) {
     try {
@@ -149,7 +156,11 @@ function App() {
         </a>
         <nav aria-label="メインメニュー">
           {pages.map(({ id, label, icon: Icon }) => (
-            <a key={id} href={'#' + id} aria-current={page === id ? 'page' : undefined}>
+            <a
+              key={id}
+              href={'#' + id}
+              aria-current={page === id || (page === 'probe' && id === 'results') ? 'page' : undefined}
+            >
               <Icon size={19} strokeWidth={1.8} />
               <span>{label}</span>
               {id === 'logs' && history.list.length > 0 && (
@@ -229,7 +240,9 @@ function App() {
         ) : page === 'examples' ? (
           <Examples filters={filters} set={setFilters} />
         ) : page === 'results' ? (
-          <Results />
+          <Results key={fragment} focused={fragment.match(/^#results\/rule\/([a-z0-9-]+)$/)?.[1]} />
+        ) : page === 'probe' ? (
+          <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (
           <Laws />
         ) : page === 'logs' ? (
