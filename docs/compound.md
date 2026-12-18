@@ -184,6 +184,38 @@ npm run e2e -- e2e/everyday.spec.ts e2e/compound-intake.spec.ts
 
 比較には上記のコミットを含むGit履歴が必要です。`git archive` で取り出した改修前の判定と作業中の版に、同じ質問を一度ずつ渡します。
 
+## 表記と挨拶を変えて照合する
+
+[複合質問の検査](https://muratataturo.github.io/japan-law-as-code/#results/compound)で「途中の休憩45分」を検索し、該当する文を開いて「表記を変えて照合」を押します。例えば「末尾に挨拶を追加」を選び、「この表現で相談する」を押すと、この文で相談を始められます。
+
+> 実働8時間1分、途中の休憩45分、時給1,300円。最低賃金と休憩を確認したい　よろしくお願いします。
+
+[改修前の版](https://github.com/muratataturo/japan-law-as-code/tree/cfb936e4c43ca77d381fc21a83e054915a56f235)では、挨拶を付けると3文で実働と休憩の候補が消え、すでに書いた時間をもう一度聞いていました。修正後はこの例で実働481分・休憩45分・時給1,300円を保ちます。「訂正、休憩は60分」のように条件が変わった場合は元の候補をそのまま使わないよう、[別の検査](../test/compound-variants.test.ts)を入れています。
+
+「比較結果を保存」で、元の文、変えた文、テーマの順序、入力候補、最初の確認項目、注意書き、年収比較と贈与額の候補、税額合計の依頼の有無、差が出た項目とコミットをJSONで保存できます。形式は `jp-law-question-variants/v1` です。
+
+[![ローカル版で挨拶の追加を選び、5通りの一致を確認した画面](screenshots/question-variants.png)](screenshots/question-variants.png)
+
+| 変えたところ | 文面が変わった件数 |
+| --- | ---: |
+| Unicodeの正規化（NFKC） | 168 |
+| 半角の英数字と一部の記号を全角に変換 | 177 |
+| 句読点などの後に空白を追加 | 231 |
+| 句読点などの後に改行を追加 | 231 |
+| 冒頭に「教えてください。」を追加 | 270 |
+| 末尾に「よろしくお願いします。」を追加 | 270 |
+
+[270文](../checks/compound.ts)に[6種類の変換](../checks/compound-variants.ts)を一つずつ適用し、変化しない文と重複を除きました。元の文と読み取り結果が一致したのは改修前が1,344 / 1,347通り、改修後が1,347 / 1,347通りです。これで測れるのは表記の違いに対する安定性です。新しい相談の正答率はわかりません。元の文に手で指定してある期待値は、変換後の各文でも照合します。
+
+比較には改修前のコミットを含むGit履歴が必要です。現行版だけなら2行目から実行できます。
+
+```sh
+node scripts/compare-questions.ts --variants
+node --test test/compound-variants.test.ts
+npm run build
+npm run e2e -- e2e/question-variants.spec.ts
+```
+
 ## 手元で再現する
 
 Node.js 24 以上を使い、リポジトリのルートで実行します。ブラウザ検査にはPlaywright対応ブラウザが必要です。macOSのChromium検査ではGoogle Chromeを使います。
