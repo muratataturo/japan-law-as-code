@@ -1,21 +1,83 @@
-# 日本法をコードで検証する / Japan Law as Code
+# 条文ラボ　Japan Law as Code
 
-日本の法令のうち、条件を明示できる規定を一つずつ実装する公開の検証プロジェクトです。対象を限定し、条文の版、入力した事実、計算過程、判定を追えるようにします。
+[**判定画面を開く**](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
-## 検証の約束
+**休憩は45分。実働が8時間から8時間1分になると、どう変わる？**
 
-- e-Gov 法令検索の法令 ID と改正履歴 ID を残し、判定に使った条項を特定します。
-- 公的機関の設例と、実装者が作った境界値・異常入力のテストを区別します。
-- 自然文の分類と法的な条件の計算は分離します。適用関係が分からないときは条件を補いません。
-- Lean による数学的な証明は、明示した定義の性質について行います。法解釈の正しさは別途点検が必要です。
-- 実装、検証、画面は [Pull Requests](https://github.com/muratataturo/japan-law-as-code/pulls?q=is%3Apr) で段階的に公開します。
+[2つの条件を並べて試す](https://muratataturo.github.io/japan-law-as-code/#pair/break-eight/break-overtime)と、判定の差が生じた箇所を確認できます。入力を1分ずつ動かし、計算手順、根拠条文、Lean の証明、再計算できる JSON までたどれます。
 
-学習・検証用です。収録していない条項や例外もあります。個別案件の法律相談や公的な判定には使えません。
+[![実働8時間1分・休憩45分の判定例。上に15分の不足、左に変更できる条件、右に項ごとの判定手順が表示されます。](docs/screenshots/workspace.png)](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime)
 
-## 検証を実行する
+[スマートフォンでの表示と変更前後](docs/interface.md)　·　[初めて使う方へ](docs/workbench.md)　·　[事例を読み解く](https://muratataturo.github.io/japan-law-as-code/#results/readings)
 
-Node.js 24 で `npm ci && npm run verify` を実行します。[法源台帳と再取得手順](data/README.md)では、オフラインの検査と e-Gov への照合を分けています。
+## どこまで判定できるか
 
-[CLI で判定ログを作成して再生する](docs/decisions.md) · [労働分野の設例](src/examples/labor.ts)
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社の7分野で、24法令から257項を抜粋し、条件を限定した36ルールを実装しています。[9,592件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。
 
-[Lean で証明した性質と再現手順](proofs/README.md) · [日本語の定理一覧](proofs/manifest.json) · [比較結果](proofs/results.json)
+通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
+
+| 試す条件 | 出力 | 確認すること |
+| --- | --- | --- |
+| [実働8時間・休憩45分](https://muratataturo.github.io/japan-law-as-code/#case/break-eight) | 最低時間を満たす | 境界ちょうどを含むか |
+| [実働8時間1分・休憩45分](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime) | 15分不足 | 1分の差で必要時間が変わるか |
+| [休憩の入力を省略](https://muratataturo.github.io/japan-law-as-code/#case/break-unknown) | 情報不足 | 空欄を0分と決めつけないか |
+| [1日で実働と休憩が合計25時間](https://muratataturo.github.io/japan-law-as-code/#case/break-impossible) | 入力エラー | 各値と組合せの両方を検査するか |
+| [仮眠中に警報への対応義務がある](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-nap) | 個別確認 | [事例の争点](https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf#page=1)を時間数に置き換えず保留できるか |
+
+**学習・検証用です。** 法令全体の適用、当事者の事実認定、経過措置や個別事情は扱い切れません。実際の案件では原典・適用日・例外を確認し、必要に応じて専門家にご相談ください。
+
+## 根拠から検証する
+
+- [国税庁の設例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)にある課税所得700万円の本税を[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)で再計算できます。入力と計算手順、期待値、引用した各項、ハッシュを見比べてください。
+- [旧版との比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)では、同じ事実を保存時の記録と現在の再計算で比較します。旧ログ285件中、判定区分や数値が変わった1件について、[収録期間の延長と再現手順](data/refresh-2026-12-18.md)を記録しました。
+- [20件を資料と読み比べた記録](docs/review.md)では、出典から転記した内容と検査のために補った仮定を分けました。見直しで見つかった、株主総会の決議に関する引用先の修正も追えます。
+- [公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)で「照合を開始」を押すと、配信された286件をブラウザ内で再計算します。
+
+| 検査 | 規模 | 何を調べたか |
+| --- | ---: | --- |
+| [公開事例](docs/coverage.md) | 286件 | 公的設例24件、公的資料に基づく57件、公表事例を再構成した32件、自作173件 |
+| [生成した入力](checks/README.md) | 3,606,194件 | 各ルールの期待値と比較。入力エラー22,660件、欠落124件、個別確認4,558件を含む |
+| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 42種類中42種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
+| [Lean 4](proofs/README.md) | 57定理 | 明示した定義の境界、最小性、単調性などを証明。[実行結果](proofs/results.json)を TypeScript と547,046行で比較 |
+| [質問の分類](docs/classifier.md) | 合成186問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
+
+件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
+
+## 実行の仕組み
+
+1. [質問の分類](src/router)では、日本語の文字の並びを使う TF-IDF と語の組合せから候補を提示します。候補の数値は項目ごとに外せます。
+2. [判定](src/rules)は、選択したルールと明示した事実を使う TypeScript の関数です。同じ入力と同じ版からは同じ結果が得られます。
+3. [判定ログ](docs/decisions.md)には、入力、判定手順、出典、版と SHA-256 を収録します。ハッシュは変更の検出に使います。作成者を認証する署名は含みません。
+4. 質問の分類と判定はブラウザ内で動きます。質問文は保存しません。明示的に保存した入力とレビューはそのブラウザに残ります。個人情報の入力を避け、共有前に JSON の内容を確認してください。
+
+## 手元で再現する
+
+Node.js 24 以上と npm を用意します。判定、検査用スクリプト、画面には TypeScript の strict モードを使っています。CLI は Node.js の TypeScript 直接実行を使います。
+
+```sh
+git clone https://github.com/muratataturo/japan-law-as-code.git
+cd japan-law-as-code
+npm ci
+npm run verify
+npm run dev
+```
+
+別のターミナルで、同じリポジトリから設例を照合できます。
+
+```sh
+node scripts/law.ts example break-overtime | node scripts/law.ts verify -
+node scripts/law.ts compare checks/archive/wage-4a63f55.json
+node scripts/matrix.ts --case=income:7001
+```
+
+| 目的 | コマンド |
+| --- | --- |
+| [Lean 4.37.0 を含めて実行](proofs/README.md) | `npm run verify:all` |
+| [ブラウザとアクセシビリティの検査](docs/workbench.md) | `npm run build` の後、ブラウザを用意して `npm run e2e` |
+| [公開サイトと同じコミットで配信物を照合](docs/published.md) | `npm run site:verify` |
+| [e-Gov の本文、索引、履歴を再取得](data/README.md) | `npm run sources:verify`、`npm run catalog:audit`、`npm run revisions:verify` |
+| [公的な表や資料を再照合](data/README.md) | `npm run wages:verify`、`npm run holidays:verify`、`npm run references:verify -- --content` |
+
+外部サイトの情報は変化します。通常の CI では保存版を検査します。[12月18日の再取得](data/refresh-2026-12-18.md)では判定用の24法令が一致し、検索専用の索引と外部の HTML 2件に差が出ました。[差分とハッシュ](data/observation-2026-12-18.json)を保存しています。
+
+[変更ごとの Pull Request](https://github.com/muratataturo/japan-law-as-code/pulls?q=is%3Apr+is%3Amerged)　·　[検査と公開の設定](.github/workflows/verify.yml)　·　[配信中のコミットとハッシュ](https://muratataturo.github.io/japan-law-as-code/data/version.json)

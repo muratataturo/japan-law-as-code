@@ -1,0 +1,104 @@
+{
+  "asOf": "2026-12-18",
+  "provisions": {
+    "checkedAt": "2026-12-18T02:36:26Z",
+    "laws": 24,
+    "paragraphs": 257,
+    "matched": true,
+    "sha256": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615"
+  },
+  "catalog": {
+    "checkedAt": "2026-12-18T02:36:36Z",
+    "savedSha256": "f72f0b29d1430bd0550931dc9ba3c2a74b91e6c47d864eae39d418bfb75ccb5b",
+    "fetchedSha256": "ac3087118080b85eb62d0a1964a24e5ec30960bca1802b95e85ff7245e7f2eef",
+    "exactMatch": false,
+    "changed": [
+      "345AC0000000137",
+      "414AC0000000162",
+      "420AC0000000093",
+      "425AC0000000085"
+    ],
+    "details": [
+      {
+        "id": "345AC0000000137",
+        "title": "廃棄物の処理及び清掃に関する法律",
+        "selected": false,
+        "change": "changed",
+        "fields": [
+          {
+            "field": "status",
+            "before": "CurrentEnforced",
+            "after": "PreviousEnforced"
+          }
+        ],
+        "history": "https://laws.e-gov.go.jp/api/2/law_revisions/345AC0000000137?response_format=json"
+      },
+      {
+        "id": "414AC0000000162",
+        "title": "独立行政法人日本スポーツ振興センター法",
+        "selected": false,
+        "change": "changed",
+        "fields": [
+          {
+            "field": "revision",
+            "before": "414AC0000000162_20250601_504AC0000000068",
+            "after": "414AC0000000162_20261218_508AC0000000098"
+          }
+        ],
+        "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000162?response_format=json"
+      },
+      {
+        "id": "420AC0000000093",
+        "title": "高度専門医療に関する研究等を行う国立研究開発法人に関する法律",
+        "selected": false,
+        "change": "changed",
+        "fields": [
+          {
+            "field": "status",
+            "before": "CurrentEnforced",
+            "after": "PreviousEnforced"
+          }
+        ],
+        "history": "https://laws.e-gov.go.jp/api/2/law_revisions/420AC0000000093?response_format=json"
+      },
+      {
+        "id": "425AC0000000085",
+        "title": "再生医療等の安全性の確保等に関する法律",
+        "selected": false,
+        "change": "changed",
+        "fields": [
+          {
+            "field": "status",
+            "before": "CurrentEnforced",
+            "after": "PreviousEnforced"
+          }
+        ],
+        "history": "https://laws.e-gov.go.jp/api/2/law_revisions/425AC0000000085?response_format=json"
+      }
+    ],
+    "statusMissing": 415,
+    "statusAvailable": 0
+  },
+  "references": {
+    "strictAt": "2026-12-18T02:37:32Z",
+    "contentAt": "2026-12-18T02:38:13Z",
+    "documents": 59,
+    "identical": 57,
+    "variants": [
+      {
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
+        "type": "wage-template",
+        "savedSha256": "973d48040c09f3dcd5f3dec9fb007fd1bc96767e5a849fce317d2433ac52bdaa",
+        "strictVisitSha256": "25f1bb9e7cf2bbcf11f6cff3e72be0bed03d74855be41b5f29d7904617071158",
+        "contentVisitSha256": "25f1bb9e7cf2bbcf11f6cff3e72be0bed03d74855be41b5f29d7904617071158"
+      },
+      {
+        "url": "https://www.pref.kochi.lg.jp/doc/kaikoyokoku/",
+        "type": "trailing-script",
+        "savedSha256": "5618d8bba61e020497e39deea03601bfe1fcf492fd9ccb863e9cbc8d9f981cf5",
+        "strictVisitSha256": "682445d42cb2958f8ab7d3f673c38beae053ec6ba7a269054003746ff5e412d9",
+        "contentVisitSha256": "b0f4e092b21afb9c139a27f96bc426d2f5e4b24f5d1fb7adb6b5748ceb3c6294"
+      }
+    ]
+  }
+}

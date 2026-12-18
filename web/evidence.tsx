@@ -174,9 +174,8 @@ export function References() {
           件を取得。ページが異なる同じ資料は1件として数えました。ハッシュは取得したファイルの内容についての記録です。
         </p>
         <p className="recheck-note">
-          12月18日の再照合で高知県の相談例の HTML
-          1件に差がありました。末尾の追加要素を除くと保存版に一致します。{' '}
-          <External href={github('data/recheck-2026-12-18.md')}>再照合結果と差分</External>
+          12月18日の再取得で、厚生労働省の換算例はコメントと空白、高知県の相談例は末尾のスクリプトに差がありました。この差を除くと保存版に一致します。{' '}
+          <External href={github('data/refresh-2026-12-18.md')}>再照合結果と差分</External>
         </p>
         <SearchBox value={query} setValue={setQuery} placeholder="資料名・関連する事例で検索" />
         <div className="section-line">
