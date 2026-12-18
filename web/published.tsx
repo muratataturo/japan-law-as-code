@@ -277,6 +277,9 @@ function Reading({
             入力した事実
           </h2>
           <FactList id={e.rule} facts={e.facts} />
+          <a className="text-link" href={'#results/consult/' + e.id}>
+            相談での聞き返しを確認
+          </a>
           <a className="text-link" href={'#case/' + e.id}>
             判定画面で条件を変える
             <ChevronRight size={16} />

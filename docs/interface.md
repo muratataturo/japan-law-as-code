@@ -32,6 +32,20 @@
 
 通常の判定画面で途中まで入力した場合は「不足項目を一問ずつ入力」を押すと、入力済みの条件を引き継いで相談に移れます。[読み取れる表現と限界](classifier.md)も参照してください。
 
+### 公開事例で聞き返しを確認する
+
+「相談する」の質問例の下、または「検証レポート」から[相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)を開きます。スマートフォンでは検索欄の下の一覧か左右の矢印で事例を切り替えられます。PCでは事例を選ぶと右側にやり取りが表示されます。
+
+[![相談の検査記録。左に検索欄と事例の一覧、右に実働8時間1分の設例、質問の順番、回答、根拠条文](screenshots/consult-inspection.png)](https://muratataturo.github.io/japan-law-as-code/#results/consult/break-overtime)
+
+- [休憩時間がわからないとき](https://muratataturo.github.io/japan-law-as-code/#results/consult/break-unknown)は、未回答の項目を「後で答える」と表示します。
+- [適用関係の確認で保留したとき](https://muratataturo.github.io/japan-law-as-code/#results/consult/cancellation-unknown)は、そこで聞き終えた理由と省略した項目を見られます。
+- [勤務と休憩が合計25時間のとき](https://muratataturo.github.io/japan-law-as-code/#results/consult/break-impossible)は、回答の組み合わせに矛盾があることを示し、判定の確定を止めます。
+
+「判定ログが一致」は、収録した結果と再計算の照合に成功した印です。法律上の条件を満たしているかは、見出しの上の判定区分で確認してください。質問と回答は公開設例と記録した質問順から復元しています。[記録の読み方と検査方法](consult-replay.md)に詳細があります。
+
+上の検査記録の画像は、この画面を追加した版のローカルプレビューで撮影しました。
+
 ## 条件を変えて判定する
 
 [実働8時間1分・休憩45分の例](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime)を開いて比較しました。画像を押すと拡大できます。
