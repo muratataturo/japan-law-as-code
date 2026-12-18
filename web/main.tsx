@@ -27,6 +27,8 @@ import './workspace.css'
 import './visuals.css'
 import './library.css'
 import './report.css'
+import './records.css'
+import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
 const pages = [
@@ -90,12 +92,14 @@ function App() {
   }, [])
   useEffect(() => {
     document.title =
-      (page === 'work'
-        ? getRule(draft.id)?.name
-        : page === 'probe'
-          ? '検査を再現'
-          : (pages.find((p) => p.id === page)?.label ?? 'ページが見つかりません')) + ' | 条文ラボ'
-  }, [page, draft.id])
+      (fragment.startsWith('#logs/public/')
+        ? '公開ログ'
+        : page === 'work'
+          ? getRule(draft.id)?.name
+          : page === 'probe'
+            ? '検査を再現'
+            : (pages.find((p) => p.id === page)?.label ?? 'ページが見つかりません')) + ' | 条文ラボ'
+  }, [page, draft.id, fragment])
   function write(change: (entries: Entry[]) => Entry[]) {
     try {
       const list = change(readHistory())
@@ -245,6 +249,13 @@ function App() {
           <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (
           <Laws />
+        ) : page === 'logs' && fragment.startsWith('#logs/public/') ? (
+          <PublicLog
+            key={fragment}
+            id={fragment.slice('#logs/public/'.length)}
+            save={save}
+            saved={history.list.map((x) => x.receipt.sha256)}
+          />
         ) : page === 'logs' ? (
           <Logs
             entries={history.list}

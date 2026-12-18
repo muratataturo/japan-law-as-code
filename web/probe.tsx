@@ -25,7 +25,7 @@ import {
   CopyButton,
   External,
   FactList,
-  RefLink,
+  DecisionSteps,
   StatusBadge,
   describe,
   downloadJson,
@@ -328,33 +328,7 @@ function Inspection({ log, input, edit }: Loaded & { edit: StartEdit }) {
           <ComparisonTable rows={rows} />
           {rows.length === 1 && <p className="muted small">この行では判定の種類だけを照合しています。</p>}
           <p className="decision-detail">{d.detail}</p>
-          {d.steps.length ? (
-            <ol className="steps">
-              {d.steps.map((s, i) => (
-                <li key={i}>
-                  <span className="step-num">{i + 1}</span>
-                  <div className="step-copy">
-                    <h3>{s.label}</h3>
-                    <p>{s.detail}</p>
-                    <div className="ref-list">
-                      {s.refs.map((k) => (
-                        <RefLink key={k} id={k} open={setRef} />
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <div className="validation-stop">
-              <p>入力の確認で停止しました。関連する条文を参照できます。</p>
-              <div className="ref-list">
-                {d.refs.map((k) => (
-                  <RefLink key={k} id={k} open={setRef} />
-                ))}
-              </div>
-            </div>
-          )}
+          <DecisionSteps data={d} open={setRef} />
         </section>
       </div>
       <section className="panel probe-source">

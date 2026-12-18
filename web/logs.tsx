@@ -16,6 +16,7 @@ import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
+import { SampleShelf, publicLink } from './published.tsx'
 import { loadRow } from './load-row.ts'
 import { rowLink } from './distribution.tsx'
 import { checkMeta } from '../src/check-log.ts'
@@ -24,11 +25,10 @@ import { getRule } from '../src/registry.ts'
 import type { Draft } from './work.tsx'
 import {
   Article,
-  Empty,
   External,
   FactList,
   PageTitle,
-  RefLink,
+  DecisionSteps,
   StatusBadge,
   SourceNote,
   base,
@@ -153,23 +153,7 @@ function LogDetail({
           <FactList id={d.rule} facts={facts} />
           <details open>
             <summary>判定の流れと根拠</summary>
-            <ol className="steps">
-              {d.steps.map((s, i) => (
-                <li key={i}>
-                  <span className="step-num">{i + 1}</span>
-                  <div className="step-copy">
-                    <h4>{s.label}</h4>
-                    <p>{s.detail}</p>
-                    <div className="ref-list">
-                      {s.refs.map((k) => (
-                        <RefLink key={k} id={k} open={setRef} />
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            {!d.steps.length && d.refs.map((k) => <RefLink key={k} id={k} open={setRef} />)}
+            <DecisionSteps data={d} open={setRef} />
             <p className="muted small">{r.record.scope}</p>
             <SourceNote example={r.record.example} />
           </details>
@@ -404,36 +388,77 @@ type Props = {
   remove: (e: Entry) => void
   error: boolean
 }
+function Folio() {
+  return (
+    <svg
+      className="folio"
+      viewBox="0 0 220 158"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.55"
+      strokeLinejoin="round"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <circle cx="117" cy="79" r="67" fill="#d9e8d7" stroke="none" />
+      <path
+        d="M18 135h179m-164 5h46m9 0h89M71 146h56M8 90h39m107-42h53m-20 7h25M33 43h18m-28 5h29"
+        strokeWidth=".8"
+      />
+      <g transform="rotate(-13 112 82)">
+        <path d="M45 110V40q0-8 8-8h88v94H59q-14 0-14-16Z" fill="#91b6a8" />
+        <path d="M45 112a13 13 0 0 1 13-13h85v26H58a13 13 0 0 1-13-13Z" fill="#fbfaf1" />
+        <path d="M58 31V99M52 34v64m7 9h76m-80 5h80m-76 5h80" strokeWidth="1" />
+        <path d="M114 112v26l8-7 8 7v-26" fill="#ecc588" />
+      </g>
+      <g transform="rotate(10 126 67)">
+        <path d="M84 17h74l16 16v89H84Z" fill="#fffefa" />
+        <path d="M158 17v16h16M98 36h39M98 48h62M98 56h58M98 64h62M98 72h48M98 86h61M98 94h62M98 102h26" />
+        <path d="M112 84h14v4h-14Z" fill="#edd29d" stroke="none" />
+      </g>
+      <circle cx="166" cy="105" r="25" fill="#f5d091" />
+      <circle cx="166" cy="105" r="20" strokeWidth="1" />
+      <path d="m156 105 7 7 14-15" strokeWidth="3" />
+    </svg>
+  )
+}
 export function Logs({ entries, selected, select, edit, update, remove, error }: Props) {
   const active = entries.find((x) => x.receipt.sha256 === selected) ?? entries[0]
   return (
     <>
-      <PageTitle
-        title="判定履歴"
-        description="このブラウザで保存した判定ログを再計算し、根拠を読み返せます。"
-      >
-        <span className="privacy">
-          <History size={16} />
-          {entries.length}件を保存
-        </span>
+      <PageTitle title="判定履歴">
+        <div className="history-tools">
+          <span>
+            <History size={16} />
+            保存 {entries.length} 件
+          </span>
+          <a href={publicLink('income-nta')} className="button outline">
+            公開ログを見る
+            <ChevronRight size={15} />
+          </a>
+        </div>
       </PageTitle>
       <VerifyFile edit={edit} />
       {error && (
         <MethodNote text="端末の履歴を読み書きできませんでした。保存設定と空き容量を確認してください。" />
       )}
       {!entries.length ? (
-        <div className="panel">
-          <Empty
-            title="保存された判定はありません"
-            detail="判定画面で「ログに保存」を選ぶと、ここで評価やメモを追加できます。"
-          />
-          <div className="empty-action">
-            <a href="#work" className="button primary">
-              判定する
-              <ChevronRight size={16} />
-            </a>
+        <>
+          <div className="panel new-history">
+            <div>
+              <h2>判定を保存して、根拠を読み返せます</h2>
+              <p>
+                判定画面で「ログに保存」を押すと、このブラウザに記録が残ります。条文を開いて確認し、評価とメモを加えられます。
+              </p>
+              <a href="#work" className="button primary">
+                判定する
+                <ChevronRight size={16} />
+              </a>
+            </div>
+            <Folio />
           </div>
-        </div>
+          <SampleShelf />
+        </>
       ) : (
         <div className="log-grid">
           <div className="panel saved-list">
