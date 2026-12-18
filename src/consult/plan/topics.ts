@@ -1,4 +1,4 @@
-import { spokenTopics } from './spoken.ts'
+import { loanLanguage, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { salary } from '../salary/model.ts'
@@ -48,6 +48,10 @@ const noticePatterns: [RegExp, string][] = [
     '消費税や資産・事業に関する税はこの試算に含まれません。',
   ],
   [/養育費|財産分与|親権/, '養育費・財産分与・親権の判断は扱えません。'],
+  [
+    /^(?=.*(?:相続|贈与))(?=.*(?:土地|不動産|マンション|自宅))/,
+    '不動産の評価額や特例の適用は判断できません。税務上の価額を確認してから入力してください。',
+  ],
   [/天気|天候|明日の気温/, '天気や気温は確認できません。'],
 ]
 
@@ -124,10 +128,7 @@ export function topicsFor(question: string): Intake {
     topics.delete('wage')
   if (topics.has('stock') && !/国会|衆議院|参議院|議院|再可決|再議決/.test(s)) topics.delete('quorum')
   if (topics.has('damages') || topics.has('consumer-delay')) {
-    const loan =
-      /貸金|借金|借入|[万億円]を?借り|借りた(?:金|お金)|貸付|利息制限|ローン|元本|年利|返済|利息の上限|利息と/.test(
-        s,
-      )
+    const loan = loanLanguage(s) || /利息制限|利息の上限|利息と/.test(s)
     const retail = /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s)
     if (/消費者(?:契約)?の遅延損害金/.test(s) && !/(?:貸付|貸金|借入|ローン)(?:の)?遅延損害金/.test(s))
       topics.delete('damages')
@@ -136,7 +137,7 @@ export function topicsFor(question: string): Intake {
     else if (!loan && !retail && topics.size === 2 && topics.has('damages') && topics.has('consumer-delay'))
       return { topics: [], notices }
     if (
-      !/通常|借入(?:れ)?金利|利息制限法1条|利息の上限|年利(?!息)|金利|(?<!遅延|延滞)利息(?!制限法(?:第)?[47]条)/.test(
+      !/通常|借入(?:れ)?金利|利息制限法1条|利息の上限|年利(?!息)|金利|(?<!遅延|延滞)(?:利息|利子)(?!制限法(?:第)?[47]条)/.test(
         s,
       )
     )

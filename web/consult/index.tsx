@@ -614,7 +614,8 @@ export function Consult({
                     )}
                     {plan &&
                       plan.items.length === 1 &&
-                      (session.rule.id !== 'salary' || (step.key === 'profile' && !session.editing)) && (
+                      (session.rule.id !== 'salary' ||
+                        ((step.key === 'profile' || step.key === 'gross') && !session.editing)) && (
                         <Notices plan={plan} />
                       )}
                     {plan?.family && isFamily(session.rule.id) && (

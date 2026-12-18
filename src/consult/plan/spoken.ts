@@ -1,5 +1,20 @@
 import { otherTransfer } from '../../router/language.ts'
 
+export function loanLanguage(s: string) {
+  return /借金|借入|元本|貸付|貸金|年利|[万億円]を?(?:借り|貸した)|(?:借りた|貸した)(?:金|お金|[0-9]+[万億円])|ローン|返済/.test(
+    s,
+  )
+}
+
+// A future grant and a past obligation refer to different periods.
+export function distinctLeavePeriods(text: string) {
+  const s = text.normalize('NFKC').replace(/\s/g, '')
+  return (
+    /(?:取得|取った|消化|使った|付与|付い|つい)/.test(s) &&
+    /(?:次回|来年(?:度)?|翌年(?:度)?)(?:の付与|は何日|に付く|分の年休|の有給)/.test(s)
+  )
+}
+
 // Treat a second everyday expression as a request only in a matching context.
 // "5日" alone is neither the leave obligation nor the date of an administrative act.
 export function spokenTopics(
@@ -24,6 +39,17 @@ export function spokenTopics(
     if (/月給|日給/.test(s) && /休憩/.test(s) && !/年休|有給|有休|休暇|休み|休ん|付与/.test(s))
       topics.delete('leave')
     if (/有休|有給|年休/.test(s)) {
+      if (/(?:取得|取った|消化|使った|付与|付い|つい)/.test(s)) {
+        match(
+          'designation',
+          /(?:会社|勤務先|使用者|雇用主)(?:から|が|に).{0,12}あと何日|あと何日(?:は|を)?(?:取らないと|取る義務|取らせ)/,
+        )
+        if (distinctLeavePeriods(s)) {
+          match('leave', /有給|年休|有休/)
+          if (topics.has('designation'))
+            notices.push('今回の取得義務と次回の付与は別の期間です。日数はそれぞれの期間で確認してください。')
+        }
+      }
       match(
         'designation',
         /(?:会社|雇用主|使用者)(?:側)?(?:は|が)何日(?:分)?(?:を)?(?:取らせ|とらせ|取得させ|指定す)|(?:年に?|毎年|年間に?)?(?:5|五)日(?:は|を)?(?:取らな|とらな|使わな|取らせ|休まな|取得しな|消化しな)|(?:会社|社長|雇用主|使用者)(?:側)?(?:が|から|に)(?:休みを|日を|時季を|取得日を)?指定/,
@@ -36,6 +62,16 @@ export function spokenTopics(
     if (/勤務|働|バイト|労働|シフト|時給/.test(s))
       match('break', /休けい|休み時間|昼休み(?:は|が|って|なし|\d)/)
   }
+  if (/産後|出産|赤ちゃんが生まれ/.test(s) && !/育児休業|育休|夫の休み|父親の休み/.test(s)) {
+    match(
+      'postpartum',
+      /いつまで(?:仕事を|会社を|働くのを)?休|(?:職場|仕事|勤務)に?(?:復帰|戻)|(?:いつ|何週|何日)(?:から|後に)(?:仕事|働|勤務|出勤)/,
+    )
+    if (topics.has('postpartum') && /産前|妊娠/.test(s))
+      notices.push('出産後に働ける時期の条件を確認します。産前の休業や給付額は対象外です。')
+  }
+  if (topics.has('registry') && /どこに|どこで|届出先|提出先/.test(s))
+    notices.push('届出の期限のみを扱います。提出先や必要書類は市区町村に確認してください。')
   // A transfer from family can be a gift, loan or inheritance. Offer the topic,
   // but never assign general / special treatment from the relationship alone.
   if (!s.includes('贈与') && otherTransfer(s)) topics.delete('gift')
@@ -60,6 +96,20 @@ export function spokenTopics(
     }
   }
   if (/相続|遺産|亡くな|死亡届/.test(s)) {
+    if (
+      /(?:生前)?贈与/.test(s) &&
+      /相続(?!時精算課税)/.test(s) &&
+      /どっち|どちら|得[か?]|比べ|有利|差額|節税|比較/.test(s) &&
+      !/相続時精算課税/.test(s)
+    ) {
+      match('gift', /(?:生前)?贈与/)
+      match('estate', /相続/)
+      notices.push(
+        '贈与税と相続税は条件を分けて試算します。生前贈与を相続財産に加算する扱いや、どちらが有利かの判断は対象外です。',
+      )
+    }
+    if (/遺産|相続人|相続分/.test(s) && !/贈与|保険金|遺族年金/.test(s))
+      match('inheritance', /(?:それぞれ|ひとり|一人|各自)(?:が|は)?いくら(?:ずつ)?(?:もら|受け取|相続)/)
     match(
       'inheritance',
       /誰が(?:法定)?相続|相続人(?:は|って|が)(?:誰|だれ)|誰がいくら(?:もら|受け取)|どう分配|誰と分け|遺産分割の割合|(?:兄弟|きょうだい|姉妹|子供|子ども|相続人)でいくらずつ(?:もら|受け取)/,
@@ -73,7 +123,7 @@ export function spokenTopics(
   }
   if (/普通借家|建物賃貸借|借家契約/.test(s) && !/借地借家法/.test(s))
     match('land', /借地(?:は|が|契約は|の期間は)(?:何|[0-9一二三四五六七八九十]+)年/)
-  const loan = /借金|借入|元本|貸付|貸金|年利|[万億円]を?借り|借りた(?:金|お金)|ローン|返済/.test(s)
+  const loan = loanLanguage(s)
   if (
     !loan &&
     topics.has('consumer-delay') &&
@@ -87,10 +137,10 @@ export function spokenTopics(
       'damages',
       /(?:返済|支払[い]?)(?:が|に|を)?遅れ(?:た|る|て)|延滞(?:時|した|すると|すれば|の場合|は)/,
     )
-    match('interest', /(?<!遅延|延滞|遅延時の)金利|通常(?:は|時は)(?:年率?|年利)?\d+(?:\.\d+)?%/)
+    match('interest', /(?<!遅延|延滞|遅延時の)(?:金利|利子)|通常(?:は|時は)(?:年率?|年利)?\d+(?:\.\d+)?%/)
   }
   if (
-    /通販|ネットで|買い物|ネット購入|注文|契約(?:を|は)|自分で契約/.test(s) &&
+    /通販|ネットで|買い物|ネット購入|注文|契約(?:を|は|も|が|でき)|(?:自分|一人|ひとり)で契約/.test(s) &&
     /同意|勝手に|取[り]?消|保護者|親に|親の|返品/.test(s)
   )
     match('minor', /未成年|中学生|小学生|(?<!\d)(?:1[0-7]|[5-9])歳(?!以上|未満|から)/)
@@ -99,12 +149,25 @@ export function spokenTopics(
     if (topics.has('suit') && !/訴訟の期間と休日|休日|土日|年末年始|裁判所の休|末日/.test(s))
       topics.delete('court-day')
   }
+  if (
+    /祝日|休日|土日/.test(s) &&
+    /裁判(?:所)?(?:や|と)役所|役所(?:や|と)裁判(?:所)?/.test(s) &&
+    /期限|締切|締め切り/.test(s)
+  ) {
+    match('court-day', /裁判(?:所)?/)
+    notices.push(
+      '裁判所の休日は民事訴訟での期間の末日について確認します。役所への一般の提出期限には当てはめられません。',
+    )
+  }
   if (/祝日|休日|土日/.test(s))
     match('court-day', /(?:裁判|訴訟)(?:の|手続の)(?:期間の)?(?:末日|最終日|締切|締め切り|期限)/)
   if (/再可決|再議決/.test(s)) match('quorum', /何人(?:が|の)?出席|議事を開|出席者(?:は|が)何人/)
   if (/(?:議会|議員)/.test(s) && topics.has('repass') && !/国会|衆議院|参議院/.test(s))
     notices.push('再可決は衆議院での法律案を扱います。地方議会の議決は扱えません。')
-  if (/(?:1[89]|2[0-9])歳|成人|成年にな/.test(s) && /契約.{0,8}(?:一人|ひとり|親の同意|単独)/.test(s)) {
+  if (
+    /(?:1[89]|2[0-9])歳|成人|成年にな/.test(s) &&
+    /契約.{0,8}(?:一人|ひとり|親の同意|単独)|(?:一人|ひとり|単独)で契約/.test(s)
+  ) {
     if (!/未成年/.test(s))
       notices.push(
         '契約については未成年者の同意の要否を扱います。個別の契約が有効かはこの判定では確認できません。',

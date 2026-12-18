@@ -8,7 +8,14 @@ import { isFamily } from '../../src/consult/plan/family.ts'
 import { progress } from '../../src/consult/dialog.ts'
 import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
-import { isComplete, itemFor, offers, type Part, type Plan } from '../../src/consult/plan/index.ts'
+import {
+  isComplete,
+  itemFor,
+  offers,
+  planNotices,
+  type Part,
+  type Plan,
+} from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { StatusBadge } from '../ui.tsx'
 
@@ -40,10 +47,11 @@ function peek(item: Part, other?: number) {
 }
 
 export function Notices({ plan }: { plan: Plan }) {
-  if (!plan.notices.length) return null
+  const notices = planNotices(plan)
+  if (!notices.length) return null
   return (
     <div className="plan-notices">
-      {plan.notices.map((text) => (
+      {notices.map((text) => (
         <p key={text}>{text}</p>
       ))}
     </div>

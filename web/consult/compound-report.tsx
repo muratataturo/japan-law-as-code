@@ -69,7 +69,7 @@ function Result({
         {row.expectedGross !== undefined && (
           <>
             <b>期待した年収</b>
-            <span>{yen(row.expectedGross)}</span>
+            <span>{row.expectedGross === null ? '一つの金額に決めずに確認' : yen(row.expectedGross)}</span>
           </>
         )}
       </div>
@@ -165,7 +165,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
       <div className="intake-guide">
         <p>
           検査用に作成した質問例です。{amounts}
-          文は給与年収の読み取りも照合します。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
+          文は金額を一つに特定できない場合も含め、給与年収の読み取りを照合します。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
         </p>
         <button
           type="button"
