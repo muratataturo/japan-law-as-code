@@ -142,7 +142,17 @@ test('法令・事例・検証レポートの検索と相互参照', async ({ pa
   await expect(title(page)).toHaveText('15分不足しています')
   await page.getByRole('link', { name: '事例集', exact: true }).click()
   await page.getByRole('combobox', { name: '事例の種類' }).selectOption('case')
-  await expect(page.locator('.sample-card')).toHaveCount(examples.filter((x) => x.kind === 'case').length)
+  const records = examples.filter((x) => x.kind === 'case').map((x) => '#case/' + x.id)
+  const cards = page.locator('.sample-card')
+  for (let start = 0; start < records.length; start += 24) {
+    if (start) await button(page, '次の24件').click()
+    const chunk = records.slice(start, start + 24)
+    await expect(cards).toHaveCount(chunk.length)
+    await expect
+      .poll(() => cards.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href'))))
+      .toEqual(chunk)
+  }
+  if (records.length > 24) await expect(button(page, '次の24件')).toBeDisabled()
   await button(page, '労働').click()
   await page.locator('.sample-card').first().click()
   await expect(page.locator('.source-note')).toContainText('大星ビル管理事件')
