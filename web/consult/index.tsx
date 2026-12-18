@@ -13,7 +13,7 @@ import {
 } from 'lucide-react'
 import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
-import { answer, ask, progress, start, type Dialog } from '../../src/consult/dialog.ts'
+import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
@@ -188,7 +188,11 @@ export function Consult({
   }
   function choose(id: string) {
     if (session?.rule.id === id) return
-    go({ kind: 'dialog', session: start(getRule(id)!, text) })
+    const topics =
+      current.kind === 'choose'
+        ? current.matches.filter((m) => m.direct).map((m) => m.id)
+        : session?.otherTopics
+    go({ kind: 'dialog', session: selectTopic(id, text, topics) })
   }
   function rewrite() {
     go({ kind: 'entry', text })
@@ -211,6 +215,16 @@ export function Consult({
   const step = session && progress(session)
   const shown = current.kind === 'dialog' && !!current.shown
   const title = session?.rule.name
+  const previous = past.at(-1)
+  const fromResult =
+    previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id
+  const otherTopics =
+    shown || step?.stage === 'review'
+      ? session?.otherTopics?.filter(
+          (id) =>
+            !(session.rule.id === 'cooling' && session.facts.method === 'online' && id === 'mail-return'),
+        )
+      : undefined
   const last = session?.last
   const recent =
     last && !session?.editing && step?.stage === 'question' && last !== step.key ? last : undefined
@@ -228,9 +242,10 @@ export function Consult({
       window.scrollTo(0, 0)
       return
     }
-    if (window.matchMedia('(max-width: 760px)').matches) {
+    const nextTopic = main.querySelector('.ask-next button')
+    if (window.matchMedia('(max-width: 760px)').matches || nextTopic) {
       const nav = document.querySelector('.rail')?.getBoundingClientRect()
-      const room = (nav?.top || innerHeight - 65) - 8
+      const room = (nav?.top || innerHeight) - 8
       const review = main.querySelector<HTMLElement>('.stage-ready:not(.result-visible) .ask-facts')
       if (review) {
         // A long form starts at the first condition, even if the submit button is below the fold.
@@ -241,12 +256,17 @@ export function Consult({
         } else window.scrollTo(0, 0)
         return
       }
-      const question = main.querySelector<HTMLElement>('.stage-question .ask-body')
-      if (question && target) {
-        // Snap to the start of a whole block so the bottom bar does not cover the input
-        // or cut through the header. A long prompt gets priority over the earlier quote.
-        const need = question.getBoundingClientRect().bottom + scrollY - room
-        const blocks = [main.querySelector('.ask-top'), main.querySelector('.ask-quote'), question, target]
+      const end = nextTopic ?? main.querySelector('.stage-question .ask-body')
+      if (end && target) {
+        // Prefer a whole block over cutting through the quote or clipping a control
+        // behind the bottom menu. The question/result takes priority on short screens.
+        const need = end.getBoundingClientRect().bottom + scrollY - room
+        const blocks = [
+          main.querySelector('.ask-top'),
+          main.querySelector('.ask-quote'),
+          main.querySelector('.ask-body'),
+          nextTopic ? main.querySelector('.ask-result') : target,
+        ]
         const starts = blocks.flatMap((el) => (el ? [el.getBoundingClientRect().top + scrollY - 8] : []))
         const offset = need <= 0 ? 0 : (starts.find((y) => y >= need) ?? starts.at(-1) ?? 0)
         window.scrollTo(0, Math.max(0, offset))
@@ -419,11 +439,24 @@ export function Consult({
                       />
                     )}
                   </div>
+                  {!!otherTopics?.length && (
+                    <section className="ask-next" aria-labelledby="ask-next-title">
+                      <h3 id="ask-next-title">同じ質問で続ける</h3>
+                      <div className="ask-options picker-answers">
+                        {otherTopics.map((id) => (
+                          <button type="button" key={id} onClick={() => choose(id)}>
+                            <span>{getRule(id)!.name}</span>
+                            <ArrowRight size={17} />
+                          </button>
+                        ))}
+                      </div>
+                    </section>
+                  )}
                   <div className="ask-thread-tools">
                     {!session.editing && (
                       <button type="button" className="plain" onClick={back}>
                         <ArrowLeft size={15} />
-                        {past.length > 1 ? '一つ戻る' : '最初に戻る'}
+                        {fromResult ? '前の判定に戻る' : past.length > 1 ? '一つ戻る' : '最初に戻る'}
                       </button>
                     )}
                     <button
