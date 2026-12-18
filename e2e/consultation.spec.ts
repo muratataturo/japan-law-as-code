@@ -292,3 +292,79 @@ test('口語に含まれる必要時間は実績と分け、聞き返した後�
   await expect(facts(page, 'minutes')).toContainText('20時間')
   await checkWidth(page)
 })
+
+test('相談中に参考条文を開いても、入力途中の返答と質問へのフォーカスが残る', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./#ask')
+  await ask(page, '実働8時間1分。休憩は足りる？')
+  const input = page.locator('#consult-reply')
+  await input.fill('四十五分でした。')
+  const toggle = button(page, '参考条文')
+  await toggle.click()
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  const panel = page.locator('#ask-input-refs')
+  await expect(panel).toContainText('判定に使う条文が変わる')
+  const source = panel.locator('.ref-link').first()
+  const citation = (await source.innerText()).trim()
+  await source.click()
+  await expect(page.getByRole('dialog')).toHaveAccessibleName(citation)
+  await page.keyboard.press('Escape')
+  await expect(input).toHaveValue('四十五分でした。')
+  await expect(facts(page, 'rest')).toHaveAttribute('aria-current', 'step')
+  await expect(headline(page)).toHaveCount(0)
+  await checkA11y(page)
+  await button(page, '回答する').click()
+  await expect(facts(page, 'rest')).toContainText('45分')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(panel).toBeHidden()
+  await button(page, '条件を見直す').click()
+  await expect(page.locator('.ask-facts')).toBeFocused()
+  await checkWidth(page)
+})
+
+test('幅320pxで質問から読み取った条件を見直し、質問や入力が下部メニューに隠れない', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 718 })
+  await page.goto('./#ask')
+  for (const [q, rows] of [
+    ['勤続6か月、週3日・週20時間です。有給は何日もらえる？', 4],
+    ['東京でバイトしていて、時給は1,200円です。大丈夫？', 2],
+    ['8時間働いたら、1時間の休憩が必要？', 1],
+  ] as const) {
+    await ask(page, q)
+    await expect(page.locator('.ask-read button')).toHaveCount(rows)
+    await expect(page.locator('.ask-body h2')).toBeFocused()
+    await expect
+      .poll(
+        async () =>
+          page.evaluate(() => {
+            const bottom = document.querySelector('.rail')!.getBoundingClientRect().top
+            return [
+              ...document.querySelectorAll<HTMLElement>(
+                '.ask-body h2,.ask-read button,.ask-reply-row,.ask-options button',
+              ),
+            ]
+              .filter((el) => {
+                const { top, bottom: end } = el.getBoundingClientRect()
+                return top < -1 || end > bottom + 1 || el.scrollWidth > el.clientWidth + 1
+              })
+              .map((el) => el.innerText)
+          }),
+        { message: q },
+      )
+      .toEqual([])
+    await checkWidth(page)
+    if (rows === 4) {
+      await page
+        .locator('.ask-read')
+        .getByRole('button', { name: /勤続期間/ })
+        .click()
+      await option(page, '18か月').click()
+      await expect(facts(page, 'months')).toContainText('18か月')
+      await expect(facts(page, 'months')).not.toContainText('質問から')
+      await expect(facts(page, 'total')).toHaveAttribute('aria-current', 'step')
+    }
+    await button(page, '新しい相談').click()
+    await expect(page.locator('#consult-input')).toHaveValue('')
+    await expect.poll(() => page.evaluate(() => scrollY)).toEqual(0)
+  }
+})

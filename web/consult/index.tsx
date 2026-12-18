@@ -1,4 +1,3 @@
-import { entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -11,16 +10,15 @@ import {
   MessageCirclePlus,
   Pencil,
   Scale,
-  CheckCheck,
 } from 'lucide-react'
 import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, start, type Dialog } from '../../src/consult/dialog.ts'
-import { formatValue } from '../../src/consult/options.ts'
-import { duration, Article, RulePicker, RefLink, StatusBadge, statusTone, baseline } from '../ui.tsx'
+import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
-import { Summary } from './summary.tsx'
+import { Summary, Readback } from './summary.tsx'
+import { References } from './references.tsx'
 import './consult.css'
 
 type Screen =
@@ -141,17 +139,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
-      <div className="ask-references">
-        <div>
-          {stage === 'review' ? '参考条文' : '根拠条文'}
-          <span>{baseline} 時点</span>
-        </div>
-        <div className="ref-list">
-          {decision.refs.map((key) => (
-            <RefLink key={key} id={key} open={open} />
-          ))}
-        </div>
-      </div>
+      <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
       {rule.id === 'cooling' && session.facts.method === 'online' && (
         <button className="button soft ask-follow" onClick={() => change('mail-return')}>
           通信販売の返品を確認する
@@ -236,18 +224,34 @@ export function Consult({
     if (!main) return
     const target = main.querySelector<HTMLElement>(kind === 'entry' ? '#consult-input' : '[data-ask-focus]')
     target?.focus({ preventScroll: true })
-    const review = main.querySelector<HTMLElement>('.stage-ready:not(.result-visible) .ask-facts')
-    if (review && window.matchMedia('(max-width: 760px)').matches) {
-      // Start a phone review with the facts in view, including the first one on a long form.
-      const submit = main.querySelector('.ask-submit-block .button')
-      if (
-        review.getBoundingClientRect().top < 0 ||
-        (submit && submit.getBoundingClientRect().bottom > innerHeight - 80)
-      ) {
-        review.scrollIntoView({ block: 'start' })
-        review.focus({ preventScroll: true })
-      }
+    if (kind === 'entry') {
+      window.scrollTo(0, 0)
       return
+    }
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      const nav = document.querySelector('.rail')?.getBoundingClientRect()
+      const room = (nav?.top || innerHeight - 65) - 8
+      const review = main.querySelector<HTMLElement>('.stage-ready:not(.result-visible) .ask-facts')
+      if (review) {
+        // A long form starts at the first condition, even if the submit button is below the fold.
+        const submit = main.querySelector('.ask-submit-block .button')
+        if (submit && submit.getBoundingClientRect().bottom + scrollY > room) {
+          review.scrollIntoView({ block: 'start' })
+          review.focus({ preventScroll: true })
+        } else window.scrollTo(0, 0)
+        return
+      }
+      const question = main.querySelector<HTMLElement>('.stage-question .ask-body')
+      if (question && target) {
+        // Snap to the start of a whole block so the bottom bar does not cover the input
+        // or cut through the header. A long prompt gets priority over the earlier quote.
+        const need = question.getBoundingClientRect().bottom + scrollY - room
+        const blocks = [main.querySelector('.ask-top'), main.querySelector('.ask-quote'), question, target]
+        const starts = blocks.flatMap((el) => (el ? [el.getBoundingClientRect().top + scrollY - 8] : []))
+        const offset = need <= 0 ? 0 : (starts.find((y) => y >= need) ?? starts.at(-1) ?? 0)
+        window.scrollTo(0, Math.max(0, offset))
+        return
+      }
     }
     const heading = main.querySelector<HTMLElement>('.ask-body')
     const top = (heading ?? main).getBoundingClientRect().top
@@ -384,38 +388,16 @@ export function Consult({
                         </span>
                       )}
                     </div>
-                    {step.stage === 'question' &&
-                      !session.editing &&
-                      (recent || session.proposed.length > 0) && (
-                        <div className="ask-read">
-                          <span>
-                            <CheckCheck size={15} />
-                            {recent ? '前の回答' : '質問から'}
-                          </span>
-                          {(recent ? [recent] : session.proposed).map((key) => (
-                            <button type="button" key={key} onClick={() => edit(key)}>
-                              <span>
-                                {session.rule.fields[key].label}　
-                                <b>
-                                  {session.skipped.includes(key)
-                                    ? 'あとで回答'
-                                    : formatValue(
-                                        entryField(session.rule, key, session.facts),
-                                        session.facts[key],
-                                      )}
-                                </b>
-                              </span>
-                              <span className="sr-only">を変更</span>
-                              <Pencil size={12} />
-                            </button>
-                          ))}
-                        </div>
-                      )}
+                    {step.stage === 'question' && !session.editing && (
+                      <Readback session={session} recent={recent} edit={edit} />
+                    )}
                     {step.stage === 'question' ? (
                       <Response
                         key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
                         session={session}
                         id={step.key}
+                        references={step.decision.refs}
+                        open={setArticle}
                         reply={reply}
                         edit={edit}
                         cancel={back}
@@ -447,9 +429,11 @@ export function Consult({
                     <button
                       type="button"
                       className="plain ask-jump"
-                      onClick={() =>
-                        root.current?.querySelector('.ask-facts')?.scrollIntoView({ block: 'start' })
-                      }
+                      onClick={() => {
+                        const list = root.current?.querySelector<HTMLElement>('.ask-facts')
+                        list?.scrollIntoView({ block: 'start' })
+                        list?.focus({ preventScroll: true })
+                      }}
                     >
                       条件を見直す
                       <ArrowDown size={15} />

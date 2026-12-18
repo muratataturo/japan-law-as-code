@@ -1,6 +1,16 @@
+import { References } from './references.tsx'
 import { entryField } from '../../src/consult/fields.ts'
-import { useRef, useState } from 'react'
-import { ArrowRight, CalendarDays, ChevronRight, Check, ChevronDown, CircleAlert, Clock3 } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import {
+  ArrowRight,
+  BookOpenText,
+  CalendarDays,
+  ChevronRight,
+  Check,
+  ChevronDown,
+  CircleAlert,
+  Clock3,
+} from 'lucide-react'
 import { fieldError, type Scalar } from '../../src/engine.ts'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
@@ -11,7 +21,7 @@ function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') return '候補の言葉で回答'
-  if (field.type === 'date') return '例　2026年9月22日'
+  if (field.type === 'date') return '例　2026/9/22'
   const unit = field.unit
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
@@ -31,6 +41,8 @@ export function Response({
   session,
   id,
   problem,
+  references,
+  open,
   reply,
   edit,
   cancel,
@@ -38,6 +50,8 @@ export function Response({
   session: Dialog
   id: string
   problem?: { detail: string; keys: string[] }
+  references: string[]
+  open: (id: string) => void
   reply: (v?: Scalar) => void
   edit: (key: string) => void
   cancel: () => void
@@ -46,9 +60,18 @@ export function Response({
   const field = entryField(rule, id, facts)
   const [text, setText] = useState('')
   const [error, setError] = useState('')
+  const [reading, setReading] = useState(false)
+  const sources = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (reading) sources.current?.scrollIntoView({ block: 'nearest' })
+  }, [reading])
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
   const options = optionsFor(rule, id, facts, today)
+  const shortRow =
+    options.length === 3 &&
+    ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
+      (field.type === 'date' && options.every((o) => o.label.length <= 3)))
   const help = guidance(session, id)
   const isChoice = field.type === 'choice'
   const place = id === 'prefecture' && isChoice
@@ -97,7 +120,11 @@ export function Response({
       )}
       {options.length > 0 && (
         <div
-          className={'ask-options ' + (isChoice && !place ? 'picker-answers' : 'quick-answers')}
+          className={
+            'ask-options ' +
+            (isChoice && !place ? 'picker-answers' : 'quick-answers') +
+            (shortRow ? ' short-row' : '')
+          }
           role="group"
           aria-label={field.label + 'の選択肢'}
         >
@@ -213,6 +240,18 @@ export function Response({
         </form>
       )}
       <div className="ask-answer-tools">
+        {!editing && (
+          <button
+            type="button"
+            className="plain ask-source-toggle"
+            onClick={() => setReading(!reading)}
+            aria-expanded={reading}
+            aria-controls="ask-input-refs"
+          >
+            <BookOpenText size={15} />
+            参考条文 <ChevronDown size={13} />
+          </button>
+        )}
         {editing && (
           <button type="button" className="plain" onClick={cancel}>
             変更をやめる
@@ -222,6 +261,9 @@ export function Response({
           <Clock3 size={15} />
           {selected ? 'この項目を未入力に戻す' : 'わからないので後で答える'}
         </button>
+      </div>
+      <div id="ask-input-refs" hidden={!reading} ref={sources}>
+        {reading && <References ids={references} mode="question" open={open} />}
       </div>
     </>
   )
