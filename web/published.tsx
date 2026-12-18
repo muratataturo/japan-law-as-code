@@ -19,7 +19,8 @@ import {
 import { examples } from '../src/examples/index.ts'
 import type { Example } from '../src/examples/types.ts'
 import { getRule } from '../src/registry.ts'
-import { issue, replay, replayLabels } from '../src/receipt.ts'
+import { issue } from '../src/receipt.ts'
+import { receiptPath, checkPublication, publicMessages } from '../src/audit-public.ts'
 import type { Receipt } from '../src/receipt.ts'
 import {
   Article,
@@ -48,7 +49,7 @@ const featured = [
   ['break-overtime', '8時間を1分超えたら', '自作の境界事例'],
 ]
 export const publicLink = (id: string) => '#logs/public/' + id
-const sourceFile = (id: string) => './data/receipts/' + id + '.json'
+const sourceFile = (id: string) => './' + receiptPath(id)
 
 export function SampleShelf() {
   return (
@@ -125,11 +126,9 @@ async function fetchSample(e: Example, signal: AbortSignal): Promise<Result> {
     if (!response.ok) throw Error('unavailable')
     raw = await response.json()
   }
-  const result = await replay(raw, __ENGINE__)
-  if (result !== 'match') return { ok: false, message: replayLabels[result] }
-  const receipt = raw as Receipt
-  if (receipt.record.example?.id !== e.id) return { ok: false, message: '公開ログの事例 ID が一致しません。' }
-  return { ok: true, receipt }
+  const { result } = await checkPublication(e, raw, __ENGINE__)
+  if (result !== 'match') return { ok: false, message: publicMessages[result] }
+  return { ok: true, receipt: raw as Receipt }
 }
 export function PublicLog({ id, save, saved }: PublicProps) {
   const example = examples.find((e) => e.id === id)
