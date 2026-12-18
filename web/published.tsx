@@ -249,7 +249,7 @@ function Reading({
             onClick={() => {
               try {
                 save(r)
-                location.hash = 'logs'
+                location.hash = saved ? 'logs' : 'logs/review'
               } catch {
                 setFailure(true)
               }

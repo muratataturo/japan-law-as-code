@@ -465,12 +465,13 @@ export function ExamplePicker({
   )
 }
 export function downloadJson(data: unknown, filename: string) {
+  downloadFile(JSON.stringify(data, null, 2) + '\n', filename + '.json', 'application/json')
+}
+export function downloadFile(content: string, filename: string, type: string) {
   const a = document.createElement('a')
-  const url = URL.createObjectURL(
-    new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' }),
-  )
+  const url = URL.createObjectURL(new Blob([content], { type }))
   a.href = url
-  a.download = filename + '.json'
+  a.download = filename
   a.click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

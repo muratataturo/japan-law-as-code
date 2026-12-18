@@ -28,6 +28,7 @@ import './visuals.css'
 import './library.css'
 import './report.css'
 import './records.css'
+import './history.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
@@ -115,9 +116,10 @@ function App() {
     write((list) => (list.some((x) => x.receipt.sha256 === r.sha256) ? list : [createEntry(r), ...list]))
     setSelected(r.sha256)
   }
-  function update(e: Entry) {
+  function update(e: Entry, prior?: string) {
     write((list) => {
-      if (!list.some((x) => x.receipt.sha256 === e.receipt.sha256)) throw Error()
+      const before = list.find((x) => x.receipt.sha256 === e.receipt.sha256)
+      if (!before || before.review?.at !== prior) throw Error('レビューは別の画面で変更されています。')
       return list.map((x) => (x.receipt.sha256 === e.receipt.sha256 ? e : x))
     })
   }
@@ -151,7 +153,7 @@ function App() {
       >
         本文へ移動
       </a>
-      <aside className="rail">
+      <aside className="rail" aria-label="サイトメニュー">
         <a href="#work" className="brand">
           <img src="./mark.svg" width="38" height="38" alt="" />
           <span>
