@@ -18,6 +18,8 @@ import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.ts
 import { RecordPanel } from './record.tsx'
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
+import { Overview } from './overview.tsx'
+import { wantsExplanation } from '../../src/consult/plan/overview.ts'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
@@ -486,6 +488,7 @@ export function Consult({
                   <PlanBoard
                     plan={plan}
                     family={showFamily}
+                    open={setArticle}
                     choose={choose}
                     drop={(id) => update(removeTopic(plan, id))}
                     add={() => setPicker(true)}
@@ -573,6 +576,13 @@ export function Consult({
                         </span>
                       )}
                     </div>
+                    {(!plan || plan.items.length === 1) &&
+                      step.stage === 'question' &&
+                      !session.last &&
+                      !session.editing &&
+                      wantsExplanation(session.question) && (
+                        <Overview ids={[session.rule.id]} expanded open={setArticle} />
+                      )}
                     {step.stage === 'question' && !session.editing && (
                       <Readback session={session} recent={recent} edit={edit} />
                     )}
