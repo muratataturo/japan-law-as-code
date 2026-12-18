@@ -213,7 +213,7 @@ function Catalog({ rows, form, change }: ListProps) {
           <span>
             {coded
               ? '判定に使う法令は一部の条項を収録しています。'
-              : 'e-Gov の一覧には廃止・未施行の法令や状態の記載がないものも含みます。'}
+              : 'e-Gov の一覧には廃止・未施行の法令も含まれます。施行状況は取得時の表示です。'}
           </span>
           {term && (
             <button className="plain" onClick={() => change({ ...form, q: '', page: 0 })}>

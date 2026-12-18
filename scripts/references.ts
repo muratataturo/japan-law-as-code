@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import { compareDownload, withoutTrailingScript } from './download-diff.ts'
+import type { Fingerprint } from './download-diff.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -9,6 +11,10 @@ const file = 'data/references.lock.json'
 const update = process.argv.includes('--update')
 const online = update || process.argv.includes('--online')
 const strict = process.argv.includes('--strict')
+const content = process.argv.includes('--content')
+const variants = new Map<string, Fingerprint>()
+const explained: string[] = []
+const different: string[] = []
 const links = new Map<string, { examples: Set<string>; rules: Set<string>; fragments: Set<string> }>()
 function add(href: string, kind: 'rules' | 'examples', id: string) {
   const url = new URL(href)
@@ -93,6 +99,10 @@ async function inspect(ref: Ref): Promise<Row> {
     htmlTitle && !htmlTitle.includes('�') && !/not found|ページが見つかりません/i.test(htmlTitle),
     ref.url,
   )
+  if (sample.length === bytes) {
+    const candidate = withoutTrailingScript(sample)
+    if (candidate) variants.set(ref.url, candidate)
+  }
   return { ...ref, type, bytes, sha256, htmlTitle }
 }
 async function scan() {
@@ -136,10 +146,20 @@ if (online) {
     const other = matches[i]
     assert.equal(other.type, ref.type, ref.url)
     assert.equal(other.htmlTitle, ref.htmlTitle, ref.url)
-    if (ref.sha256 !== other.sha256) {
-      if (strict || ref.type === 'application/pdf') changed.push(ref.url)
-      else console.warn('HTMLのバイト列が変わりました。内容を要確認', ref.url)
+    const result = compareDownload(ref, other, variants.get(ref.url))
+    if (result === 'identical') continue
+    if (result === 'trailing-script') {
+      explained.push(ref.url)
+      console.warn(
+        'HTML全体に差分。末尾に追加された外部スクリプト要素1個を除いたバイト列は保存版と一致',
+        ref.url,
+        other.sha256,
+      )
+    } else {
+      different.push(ref.url)
+      console.warn('保存時から内容が変わりました。要確認', ref.url, other.sha256)
     }
+    if (strict || ref.type === 'application/pdf' || (content && result === 'changed')) changed.push(ref.url)
   }
   assert.deepEqual(changed, [], '出典の内容が保存時から変わりました。')
 }
@@ -147,6 +167,14 @@ const pdf = stored.documents.filter((d) => d.type === 'application/pdf').length
 console.log({
   checkedOn: stored.checkedOn,
   online,
+  ...(online
+    ? {
+        mode: strict ? 'strict' : content ? 'content' : 'default',
+        identical: refs.length - explained.length - different.length,
+        trailingScript: explained,
+        changed: different,
+      }
+    : {}),
   documents: refs.length,
   pdf,
   html: refs.length - pdf,
