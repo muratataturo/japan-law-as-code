@@ -788,10 +788,6 @@ footer {
   margin-top: 12px;
   font-size: 13px;
 }
-.counts span {
-  font-size: 13px;
-  color: var(--muted);
-}
 .compare {
   background: #f3f6f2;
   margin-top: 20px;
@@ -1409,21 +1405,6 @@ details > summary:hover {
   padding: 0 18px 20px;
   line-height: 1.9;
 }
-.counts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  margin: 16px 0;
-}
-.counts div {
-  display: grid;
-  gap: 4px;
-  min-width: 100px;
-  padding: 8px 15px;
-  border: 1px solid var(--line);
-  background: white;
-  border-radius: 8px;
-}
 .row-content .actions {
   margin-top: 14px;
 }
@@ -1930,12 +1911,6 @@ details > summary:hover {
   .row-content,
   .mutation-row summary {
     padding-inline: 10px;
-  }
-  .counts {
-    gap: 8px;
-  }
-  .counts div {
-    padding: 5px 10px;
   }
   .router-grid {
     grid-template-columns: 100%;

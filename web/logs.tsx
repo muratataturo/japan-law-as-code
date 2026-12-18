@@ -17,6 +17,8 @@ import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
 import { loadRow } from './load-row.ts'
+import { rowLink } from './distribution.tsx'
+import { checkMeta } from '../src/check-log.ts'
 import type { Facts } from '../src/engine.ts'
 import { getRule } from '../src/registry.ts'
 import type { Draft } from './work.tsx'
@@ -363,16 +365,23 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
                 {getRule(d.rule)?.name}　{d.headline}
               </p>
               <p className="hash">SHA-256　{check?.sha256 ?? receipt?.sha256}</p>
-              {isFacts(facts) && (
-                <button
-                  className="button soft"
-                  onClick={() =>
-                    edit({ id: d.rule, facts, origin: 'record', example: receipt?.record.example?.id })
-                  }
-                >
-                  条件を開く
+              {check ? (
+                <a className="button soft" href={rowLink(checkMeta(check.probe.rule)!, check.probe.index)}>
+                  検査行を開く
                   <ChevronRight size={15} />
-                </button>
+                </a>
+              ) : (
+                isFacts(facts) && (
+                  <button
+                    className="button soft"
+                    onClick={() =>
+                      edit({ id: d.rule, facts, origin: 'record', example: receipt?.record.example?.id })
+                    }
+                  >
+                    条件を開く
+                    <ChevronRight size={15} />
+                  </button>
+                )
               )}
               <details>
                 <summary>照合した内容</summary>

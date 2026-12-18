@@ -16,7 +16,8 @@ import {
   ShieldCheck,
   TriangleAlert,
 } from 'lucide-react'
-import type { Status } from '../src/engine.ts'
+import { Breakdown, rowLink, Segments, Spotlight, StatusLinks } from './distribution.tsx'
+import { ContourLines } from './ornament.tsx'
 import { statusNames } from '../src/engine.ts'
 import { rules, getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -291,64 +292,85 @@ export function Examples({
     </div>
   )
 }
-function Counts({ values }: { values: Record<string, number | undefined> }) {
-  const items = Object.entries(values).filter(([, n]) => n)
-  return (
-    <div className="counts">
-      {items.map(([s, n]) => (
-        <div key={s}>
-          <span>{statusNames[s as Status]}</span>
-          <b>{number(n!)}</b>
-        </div>
-      ))}
-    </div>
-  )
-}
-function RuleResults() {
+function RuleResults({ focused }: { focused?: string }) {
   const [area, setArea] = useState(''),
-    [ref, setRef] = useState('')
-  const rows = matrix.results.filter((x) => !area || getRule(x.rule)?.area === area)
+    [ref, setRef] = useState(''),
+    [q, setQ] = useState('')
+  const rows = matrix.results.filter((x) => {
+    const r = getRule(x.rule)!
+    return (
+      (!area || r.area === area) &&
+      normal([r.name, r.id, cite(r.primary).label].join(' ')).includes(normal(q))
+    )
+  })
+  useEffect(() => {
+    if (!focused) return
+    const frame = requestAnimationFrame(() => {
+      const item = document.getElementById('check-' + focused)
+      item?.scrollIntoView({ block: 'start' })
+      item?.querySelector('summary')?.focus({ preventScroll: true })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [focused])
   return (
     <>
-      <h2>ルール別の組合せ検査</h2>
-      <p className="muted">
-        各行を開くと、検査した入力と結果の内訳を確認できます。件数は生成した入力の組合せです。同一の判定を別の観点から調べた検査を含みます。
-      </p>
-      <AreaChips area={area} onChange={setArea} />
-      <div className="table-title">
-        <span>分野</span>
-        <span>ルール</span>
-        <span>検査件数</span>
+      <div className="section-line check-intro">
+        <h2>ルール別の検査</h2>
+        <Spotlight />
       </div>
-      {rows.map((x) => {
-        const r = getRule(x.rule)!
-        return (
-          <details key={x.rule} className="test-row">
-            <summary>
-              <span className="meta">{r.area}</span>
-              <strong>{r.name}</strong>
-              <b>{number(x.rows)}</b>
-              <ChevronRight size={16} />
-            </summary>
-            <div className="row-content">
-              <p>{x.method}</p>
-              <Counts values={x.counts} />
-              <div className="ref-list">
-                {x.refs.map((k) => (
-                  <RefLink id={k} key={k} open={setRef} />
-                ))}
-              </div>
-              <div className="actions">
-                <a className="button soft" href={ruleExample(r.id)}>
-                  事例で試す
-                  <ArrowRight size={15} />
-                </a>
-                <External href={github('checks/scenarios.ts')}>検査コード</External>
-              </div>
-            </div>
-          </details>
-        )
-      })}
+      <p className="muted check-sub">
+        件数は自動生成した入力の数です。入力エラーや個別確認も、期待どおりの判定なら一致に含めます。
+      </p>
+      <div className="check-filters">
+        <AreaChips area={area} onChange={setArea} />
+        <SearchBox value={q} setValue={setQ} placeholder="ルール名・法令名で絞り込む" />
+      </div>
+      {rows.length > 0 ? (
+        <>
+          <Breakdown rows={rows} />
+          <div className="table-title">
+            <span>分野</span>
+            <span>ルール</span>
+            <span className="mix-heading">判定の内訳</span>
+            <span>検査件数</span>
+          </div>
+          {rows.map((x) => {
+            const r = getRule(x.rule)!
+            return (
+              <details key={x.rule} className="test-row" id={'check-' + r.id} open={focused === r.id}>
+                <summary>
+                  <span className="meta">{r.area}</span>
+                  <strong>{r.name}</strong>
+                  <Segments values={x.counts} />
+                  <b>{number(x.rows)}</b>
+                  <ChevronRight size={16} />
+                </summary>
+                <div className="row-content">
+                  <p>{x.method}</p>
+                  <StatusLinks meta={x} />
+                  <div className="actions">
+                    <a className="button primary" href={rowLink(x, 1)}>
+                      1行目を再現
+                      <ArrowRight size={15} />
+                    </a>
+                    <a className="button outline" href={ruleExample(r.id)}>
+                      事例で試す
+                    </a>
+                    <External href={github('checks/scenarios.ts')}>検査コード</External>
+                  </div>
+                  <div className="ref-list">
+                    {x.refs.map((k) => (
+                      <RefLink id={k} key={k} open={setRef} />
+                    ))}
+                  </div>
+                </div>
+              </details>
+            )
+          })}
+        </>
+      ) : (
+        <Empty title="該当するルールがありません" detail="分野を変えるか、検索する語を短くしてください。" />
+      )}
       {ref && <Article id={ref} close={() => setRef('')} />}
       <div className="foot-line">
         <External href={github('checks/README.md')}>検査の方法と限界</External>
@@ -454,22 +476,20 @@ function RouterResults() {
   )
 }
 const sections = ['組合せ検査', 'Lean 証明', '誤りの検出', '質問の分類']
-export function Results() {
+export function Results({ focused }: { focused?: string }) {
   const [tab, setTab] = useState(0)
   const [proofRule, setProofRule] = useState('')
   const passed = verifications.filter((v) => v.matches).length
   return (
     <>
-      <PageTitle
-        title="検証レポート"
-        description="公開しているコードと同じ版の検査結果です。検査の対象と、確認できた範囲を開示しています。"
-      >
+      <PageTitle title="検証レポート">
         <External href={base + '/actions'} className="button outline">
           <CodeXml size={16} />
           CI の実行履歴
         </External>
       </PageTitle>
       <div className="stat-grid">
+        <ContourLines />
         <div className="panel stat">
           <span>
             <ChartNoAxesCombined size={18} />
@@ -525,7 +545,7 @@ export function Results() {
         </div>
         <div className="report-content">
           {tab === 0 ? (
-            <RuleResults />
+            <RuleResults focused={focused} />
           ) : tab === 1 ? (
             <>
               <h2>Lean {proofReport.version} で証明した性質</h2>
