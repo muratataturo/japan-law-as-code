@@ -1,3 +1,4 @@
+import { JourneyLink } from './journey-menu.tsx'
 import { useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -141,6 +142,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
           <ArrowLeft size={16} />
           検証レポート
         </a>
+        <JourneyLink />
         <a className="text-link" href="#results/consult">
           事例ごとの検査記録
           <ArrowRight size={16} />

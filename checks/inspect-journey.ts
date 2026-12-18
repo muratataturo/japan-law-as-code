@@ -1,0 +1,63 @@
+import { journeys, parts, scenarioDigest } from './compound-journeys.ts'
+import { replayJourney } from './replay-journey.ts'
+import { digest } from '../src/receipt.ts'
+import { begin, itemFor } from '../src/consult/plan/index.ts'
+import { entryField } from '../src/consult/fields.ts'
+import { promptFor } from '../src/consult/prompts.ts'
+import { formatValue } from '../src/consult/options.ts'
+import { topicRule } from '../src/consult/plan/topics.ts'
+import { assess } from '../src/engine.ts'
+import capture from '../docs/compound-replay.json' with { type: 'json' }
+
+export { capture }
+export type Snapshot = (typeof capture.rows)[number]
+export async function inspectJourney(row: Snapshot, engine: string, consult: string) {
+  if (capture.engineId !== engine || capture.consultId !== consult)
+    throw Error('記録時と計算コードの版が異なります。')
+  const sample = journeys.find((j) => j.id === row.id)
+  if (!sample || row.scenario !== (await scenarioDigest(sample)))
+    throw Error('質問または検査事例が記録時と異なります。')
+  const initial = begin(sample.question)
+  if (initial.kind !== 'plan') throw Error('テーマを再現できません。')
+  const { order, turns, record } = await replayJourney(sample, engine, consult)
+  if (
+    (await digest({ order: row.order, turns: row.turns })) !==
+    (await digest(JSON.parse(JSON.stringify({ order, turns }))))
+  )
+    throw Error('テーマまたは聞き返しの順序が異なります。')
+  if (record.sha256 !== row.sha256) throw Error('相談ログを再計算した結果が検査記録と異なります。')
+  const segment = parts(sample).map((e, i) => {
+    const turn = turns[i]
+    const role = topicRule(e.rule)!
+    const start = itemFor(initial.plan, e.rule).session
+    const entry = record.inputs.find((x) => x.id === e.rule)!
+    const decision = assess(role, e.facts)
+    const names = Object.keys(role.fields)
+    const base = { ...start.facts }
+    const origin = Object.keys(entry.origins ?? {})
+    for (const key of origin) base[key] = e.facts[key]
+    const steps = [...names.filter((k) => k in base), ...turn.questions].map((key) => {
+      const field = entryField(role, key, base)
+      const source = entry.origins?.[key]
+      const label = turn.questions.includes(key) ? promptFor(role, key, base) : field.label
+      const via = source
+        ? topicRule(source.from)!.name + (source.kind === 'result' ? 'の結果から' : 'の回答から')
+        : key in start.facts
+          ? '質問から'
+          : undefined
+      const value = formatValue(field, e.facts[key])
+      base[key] = e.facts[key]
+      return { key, label, value, via }
+    })
+    return {
+      id: e.rule,
+      name: role.name,
+      example: e.id,
+      decision,
+      steps,
+      questionCount: turn.questions.length,
+    }
+  })
+  return { sample, segment, record }
+}
+export type Reproduced = Awaited<ReturnType<typeof inspectJourney>>

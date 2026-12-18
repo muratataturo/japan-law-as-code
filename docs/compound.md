@@ -30,6 +30,15 @@
 
 [国税庁 No.4408](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm)にある500万円の設例で、一般税率なら53万円、特例税率なら48万5,000円になることを[テスト](../test/gift-guide.test.ts)で照合します。相続時精算課税を選んだケースや特別な非課税措置等はこの入力補助の対象外です。[課税方法の説明](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4402.htm)を確認してください。
 
+## 過去の検査を画面で再現する
+
+[給与と贈与の再現例](https://muratataturo.github.io/japan-law-as-code/#results/compound/pay-gift)を開き、テーマごとに質問、選んだ値、結論、その理由を確認できます。この事例は一般贈与100万円・特例贈与400万円を合わせた比較用の条件です。上記の「親から500万円を1件だけ」の試算とは条件が異なります。
+
+- [年休の例](https://muratataturo.github.io/japan-law-as-code/#results/compound/paid-days)では付与10日が次の判定に引き継がれます。取得済み3日を入力すると、あと2日と答えます。
+- [休憩の例](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked)では入力の矛盾を指摘します。時給の判定は残り、未確定の休憩の入力はダウンロードしたログに含まれません。
+
+[公開画面の検査記録](compound-replay.json)には、検査した版とブラウザ、検査事例のハッシュ、テーマと設問の順序、引き継ぎ、判定の状態、相談ログのハッシュが入っています。再現画面は、いまのコードで同じ事例を計算して照合できた場合にだけ結果を表示します。質問や選択肢の文言は現在の表示用コードで組み立てています。保存したログは[履歴](https://muratataturo.github.io/japan-law-as-code/#logs)で再検算できます。
+
 ## 検査の範囲
 
 - [質問の読み取り](../checks/compound.ts)では開発者が用意した120文に対し、期待するテーマの集合を順不同で照合します。12文は給与年収の読み取りも確認します。画面からダウンロードできるのはこの検査結果です。別のテストで37テーマの名前を2つずつ組み合わせた1,332通りの語順を検査します。
@@ -51,9 +60,9 @@ npm run e2e -- e2e/compound-completion.spec.ts e2e/compound-intake.spec.ts e2e/c
 オンラインの公開版を検査し、各相談のログを手元に保存できます。画面の版、検査の前後の配布情報、ローカルの計算結果を照合し、不一致で止まります。作成先は実行ごとに異なる `.local/compound-…/` です。最後に表示する `folder` の値で確認できます。
 
 ~~~sh
-npm run replay:compound -- --online
+npm run replay:compound -- --online --compare
 E2E_BROWSER=webkit npm run replay:compound -- --online loan paid-days blocked
 E2E_BROWSER=firefox npm run replay:compound -- --online pay-gift family
 ~~~
 
-`report.json` には検査したサイトのコミット、ブラウザ、質問順、引き継ぎ元、ログのSHA-256を記録します。同じフォルダーの `pay-gift.json` などを[履歴](https://muratataturo.github.io/japan-law-as-code/#logs)で照合できます。ローカル版では、別のターミナルで `npm run preview -- --port 4173 --strictPort` を起動し、上記の `--online` を外します。
+`--compare` を指定すると、上記の検査記録とテーマや設問の順序、引き継ぎ、判定の状態、各ハッシュを比較します。記録した版と別のコミットでも、計算コードの識別子と検査内容が同じなら一致します。`report.json` には検査したサイトのコミット、ブラウザ、質問順、引き継ぎ元、ログのSHA-256を記録します。同じフォルダーの `pay-gift.json` などを[履歴](https://muratataturo.github.io/japan-law-as-code/#logs)で照合できます。ローカル版では、別のターミナルで `npm run preview -- --port 4173 --strictPort` を起動し、上記の `--online` を外します。
