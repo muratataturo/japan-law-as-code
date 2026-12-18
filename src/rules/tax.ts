@@ -92,8 +92,16 @@ export const income = rule({
     ),
   },
   run({ taxable, applicability }, step) {
-    if (applicability === 'review' || taxable > 330000000)
+    if (applicability === 'review' || taxable > 330000000) {
+      step(
+        '収録した所得税の計算範囲',
+        taxable > 330000000
+          ? 'この実装では入力額が3億3千万円を超えると、本税の試算を止めています。特例の適用判定は行いません。'
+          : '所得区分や特例について個別確認が選ばれました。',
+        'income.89.1',
+      )
       return review('所得区分や特定の基準所得金額に対する課税の特例を確認してください。')
+    }
     const base = thousand(taxable)
     step('千円未満を切り捨て', yen(taxable) + ' → ' + yen(base), 'tax.118.1', 'income.89.2')
     const tax = progressive(base, incomeBands, (part, rate, due) =>
@@ -226,8 +234,18 @@ export const deduction = rule({
     ),
   },
   run({ others, adopted, natural, applicability }, step) {
-    if (applicability === 'review' || (natural === 'yes' && others === 0))
+    if (applicability === 'review' || (natural === 'yes' && others === 0)) {
+      step(
+        '控除の人数を確認',
+        natural === 'yes' && others === 0
+          ? '実子等がいるという回答と人数の入力が一致しません。'
+          : '養子の区分や相続人の数え方に確認が必要です。',
+        'estate.15.1',
+        'estate.15.2',
+        'estate.15.3',
+      )
       return review('実子やこれと同じ扱いを受ける人の有無と人数を確認してください。')
+    }
     const limit = natural === 'yes' ? 1 : 2
     const counted = Math.min(adopted, limit)
     step(
@@ -278,8 +296,16 @@ export const estate = rule({
     ),
   },
   run(f, step) {
-    if (f.applicability === 'review')
+    if (f.applicability === 'review') {
+      step(
+        '相続人の範囲と課税の前提',
+        '法定相続分による仮計算の前に、課税上の人数と内訳を確認します。',
+        'estate.15.2',
+        'estate.15.3',
+        'estate.16.1',
+      )
       return review('税法上の法定相続人と適用する人数制限を確認してください。')
+    }
     const portions = allocate(f, step)
     if (!portions.length) return review('相続人がいないケースは扱っていません。')
     step('法定相続分の仮定', shareSummary(portions), 'civil.900.1', 'estate.16.1')

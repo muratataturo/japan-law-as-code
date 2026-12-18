@@ -30,8 +30,9 @@ export const breaks = rule({
       }
   },
   run({ work, rest, applicability }, step) {
-    if (work === 0 && rest > 0) return invalid('実労働が0分の場合、勤務途中の休憩は入力できません。')
-    if (work + rest > 1440) return invalid('実労働と休憩の合計が1日を超えています。')
+    if (work === 0 && rest > 0)
+      return invalid('実労働が0分の場合、勤務途中の休憩は入力できません。', 'work', 'rest')
+    if (work + rest > 1440) return invalid('実労働と休憩の合計が1日を超えています。', 'work', 'rest')
     if (applicability === 'review') {
       step(
         '適用関係',
@@ -125,10 +126,11 @@ export const leave = rule({
     ),
   },
   run({ months, total, attended, minutes, period, days, applicability }, step) {
-    if (attended > total) return invalid('出勤日数が全労働日を超えています。')
+    if (attended > total) return invalid('出勤日数が全労働日を超えています。', 'attended', 'total')
     if (period === 'weekly' && (days > 7 || minutes > days * 1440))
-      return invalid('週所定日数と労働時間が両立しません。')
-    if (months === 6 && total > 184) return invalid('最初の6か月の全労働日が184日を超えています。')
+      return invalid('週所定日数と労働時間が両立しません。', 'days', 'minutes', 'period')
+    if (months === 6 && total > 184)
+      return invalid('最初の6か月の全労働日が184日を超えています。', 'total', 'months')
     step('継続勤務', months + 'か月。通常は6か月後、以降12か月ごとの付与です。', 'labor.39.1', 'labor.39.2')
     if (applicability === 'review') {
       step('出勤扱い', 'みなし出勤や基準日の確認が必要です。', 'labor.39.10')
@@ -319,7 +321,8 @@ export const conversion = rule({
       step('通算期間の確認', '空白期間や特例の有無で通算対象が変わります。', 'contract.18.2')
       return review('空白期間の前後で契約期間を通算できるか、特例対象者かを確認してください。')
     }
-    if (contracts > months) return invalid('1件あたり1か月以上である前提と契約数が両立しません。')
+    if (contracts > months)
+      return invalid('1件あたり1か月以上である前提と契約数が両立しません。', 'contracts', 'months')
     const eligible = conversionEligible(months, contracts)
     step('契約回数', contracts + '件' + (contracts >= 2 ? ' ≥ ' : ' < ') + '2件', 'contract.18.1')
     step(

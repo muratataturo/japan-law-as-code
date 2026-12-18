@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { validDate } from '../src/engine.ts'
+import { fieldError, validDate } from '../src/engine.ts'
 import type { Facts, Field } from '../src/engine.ts'
 import { getRule, decide } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -16,6 +16,7 @@ import {
   ChevronDown,
   ChevronRight,
   CircleHelp,
+  CircleAlert,
   Download,
   FileJson2,
   FlaskConical,
@@ -71,25 +72,34 @@ function FieldEditor({
   field,
   value,
   change,
+  issue,
 }: {
   name: string
   field: Field
   value: string | number | undefined
   change: (v: string | number) => void
+  issue?: string
 }) {
   const id = inputId(name)
+  const ids = [issue ? id + '-issue' : undefined, field.help ? id + '-help' : undefined].filter(Boolean)
+  const accessibility = {
+    'aria-invalid': issue ? true : undefined,
+    'aria-describedby': ids.join(' ') || undefined,
+  }
   const [help, setHelp] = useState(false)
   const hours = field.type === 'integer' && field.unit === '分' && typeof value === 'number' && value >= 60
   const bp = field.type === 'integer' && field.unit === 'bp' && typeof value === 'number'
-  const caption = hours
-    ? Math.floor(Number(value) / 60) + '時間' + (Number(value) % 60 ? (Number(value) % 60) + '分' : '')
-    : bp
-      ? '年' + Number(value) / 100 + '%'
-      : field.type === 'integer' && field.unit === '円' && typeof value === 'number' && value >= 1000
-        ? number(value) + '円'
-        : ''
+  const caption = issue
+    ? ''
+    : hours
+      ? Math.floor(Number(value) / 60) + '時間' + (Number(value) % 60 ? (Number(value) % 60) + '分' : '')
+      : bp
+        ? '年' + Number(value) / 100 + '%'
+        : field.type === 'integer' && field.unit === '円' && typeof value === 'number' && value >= 1000
+          ? number(value) + '円'
+          : ''
   return (
-    <div className="form-field">
+    <div className={'form-field' + (issue ? ' needs-edit' : '')}>
       <div className="field-label">
         <label htmlFor={id}>{field.label}</label>
         {field.help && (
@@ -108,12 +118,7 @@ function FieldEditor({
       </div>
       {field.type === 'choice' ? (
         <div className="select-control">
-          <select
-            id={id}
-            value={value ?? ''}
-            onChange={(e) => change(e.target.value)}
-            aria-describedby={field.help ? id + '-help' : undefined}
-          >
+          <select id={id} value={value ?? ''} onChange={(e) => change(e.target.value)} {...accessibility}>
             <option value="">選択してください</option>
             {value !== undefined && !Object.hasOwn(field.choices, value) && (
               <option value={value}>不明な値（{value}）</option>
@@ -133,7 +138,7 @@ function FieldEditor({
           placeholder="YYYY-MM-DD"
           value={value ?? ''}
           onChange={(e) => change(e.target.value)}
-          aria-describedby={field.help ? id + '-help' : undefined}
+          {...accessibility}
         />
       ) : (
         <div className="numeric">
@@ -163,7 +168,7 @@ function FieldEditor({
                   : text,
               )
             }}
-            aria-describedby={field.help ? id + '-help' : undefined}
+            {...accessibility}
           />
           <span>{field.unit}</span>
           <button
@@ -175,6 +180,12 @@ function FieldEditor({
             <Plus size={17} />
           </button>
         </div>
+      )}
+      {issue && (
+        <p className="inline-issue" id={id + '-issue'}>
+          <CircleAlert size={15} aria-hidden="true" />
+          {issue}
+        </p>
       )}
       {field.help && (
         <p
@@ -193,6 +204,20 @@ function FieldEditor({
         Object.hasOwn(field.choices, value) &&
         field.choices[value].length > 15 && <p className="full-choice">{field.choices[value]}</p>}
     </div>
+  )
+}
+
+function heading(text: string) {
+  const parts = text.match(
+    /^(判定に必要な情報が|入力の組み合わせを|個別の確認が|再可決の人数要件を|議決権数の要件を)(.+)$/,
+  )
+  return parts ? (
+    <>
+      <span className="word-group">{parts[1]}</span>
+      <span className="word-group">{parts[2]}</span>
+    </>
+  ) : (
+    text
   )
 }
 
@@ -360,7 +385,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                   <em>分</em>不足しています
                 </>
               ) : (
-                data.headline
+                heading(data.headline)
               )}
             </h3>
             <p>
@@ -460,7 +485,17 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               <div className="fields">
                 {Object.entries(rule.fields).map(([k, f]) => (
                   <div key={id + k}>
-                    <FieldEditor name={k} field={f} value={facts[k]} change={(v) => edit(k, v)} />
+                    <FieldEditor
+                      name={k}
+                      field={f}
+                      value={facts[k]}
+                      change={(v) => edit(k, v)}
+                      issue={
+                        data.status === 'invalid' && data.fieldsToCheck?.includes(k)
+                          ? (fieldError(f, facts[k]) ?? data.detail)
+                          : undefined
+                      }
+                    />
                     {isBreak && (k === 'work' || k === 'rest') && (
                       <div className="quick">
                         {(k === 'rest'
@@ -537,7 +572,11 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                   ) : (
                     <div className="waiting">
                       <BookOpenText size={22} />
-                      <p>{data.detail}</p>
+                      <p>
+                        {data.status === 'invalid' || data.status === 'missing'
+                          ? '条件を確認してから判定します。以下は入力がそろったときに参照する条文です。'
+                          : data.detail}
+                      </p>
                       <RefLink id={rule.primary} open={setRef} />
                     </div>
                   )}

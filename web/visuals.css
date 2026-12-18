@@ -343,3 +343,41 @@
     width: 100%;
   }
 }
+
+.judgement .word-group {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+}
+.judgement .complete-figure.wrong-input > div {
+  color: #ffc49d;
+}
+.judgement .complete-figure button svg {
+  flex-shrink: 0;
+}
+.judgement .complete-figure button {
+  min-height: 40px;
+}
+.form-field.needs-edit :is(.numeric, select, input:not(.numeric input)) {
+  border-color: #c2694b;
+  background: #fffaf6;
+}
+.form-field.needs-edit :is(.numeric, select, input):focus-within {
+  outline-color: var(--red);
+}
+.form-field.needs-edit .numeric input {
+  color: #8a2e1a;
+}
+.inline-issue {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 7px;
+  color: #953618;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.inline-issue svg {
+  flex: none;
+  margin-top: 3px;
+}
