@@ -16,7 +16,7 @@ import {
 } from 'lucide-react'
 import { Breakdown, rowLink, Segments, Spotlight, StatusLinks } from './distribution.tsx'
 import { ContourLines } from './ornament.tsx'
-import { statusNames } from '../src/engine.ts'
+import { statusNames, type Status } from '../src/engine.ts'
 import { rules, getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { kindNames } from '../src/examples/types.ts'
@@ -369,32 +369,115 @@ function RuleResults({ focused }: { focused?: string }) {
     </>
   )
 }
-function MutationResults() {
+function RuleFilter({ mode, id }: { mode: 'proofs' | 'mutations'; id: string }) {
+  return (
+    <div className="proof-select">
+      <label htmlFor={mode + '-rule'}>{mode === 'proofs' ? '検証したルール' : '誤りを検出したルール'}</label>
+      <select
+        id={mode + '-rule'}
+        value={id}
+        onChange={(e) => {
+          location.hash = '#results/' + mode + (e.target.value ? '/' + e.target.value : '')
+        }}
+      >
+        <option value="">すべて（{rules.length}ルール）</option>
+        {[...new Set(rules.map((r) => r.area))].map((area) => (
+          <optgroup label={area} key={area}>
+            {rules
+              .filter((r) => r.area === area)
+              .map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.name}
+                </option>
+              ))}
+          </optgroup>
+        ))}
+      </select>
+      {id && (
+        <a href={'#rule/' + id}>
+          判定画面へ <ArrowRight size={14} />
+        </a>
+      )}
+    </div>
+  )
+}
+const detectedRules = new Set(mutations.flatMap((m) => m.differences.map((d) => d.rule)))
+function MutationResults({ id }: { id: string }) {
+  const shown = mutations
+    .map((m) => ({ ...m, differences: m.differences.filter((d) => !id || id === d.rule) }))
+    .filter((m) => !id || m.differences.length > 0)
   return (
     <>
       <h2>誤った変更を検出できるか</h2>
       <p>
-        意図的に条件式などを変更し、事例の期待値がずれることを確認しました。{mutations.length}種類の変更のうち{' '}
-        {mutations.filter((m) => m.caught.length).length}種類を検出しました。
+        判定コードのコピーに誤りを一つずつ入れました。{mutations.length}種類のうち{' '}
+        <b>{mutations.filter((m) => m.caught.length).length}種類</b> を検出。{rules.length}ルールのうち{' '}
+        <b>{detectedRules.size}ルール</b> で、事例の期待値と異なる結果が出ました。
       </p>
-      <MethodNote text="各行で変更前後の式と、誤りを検出した事例を確認できます。この検査で見つけられない不具合もあります。" />
-      {mutations.map((m) => (
-        <details key={m.title} className="mutation-row">
+      <MethodNote text="事例の判定区分か指定した出力値が変わると検出とします。ここで試した変更以外の誤りは見逃す可能性があります。" />
+      <RuleFilter mode="mutations" id={id} />
+      <div className="witness-count">
+        {shown.length}種類の変更　·　差が出た事例{' '}
+        {new Set(shown.flatMap((m) => m.differences.map((d) => d.id))).size}件
+      </div>
+      {shown.map((m, i) => (
+        <details key={id + '-' + m.title} className="mutation-row" open={!!id && i === 0}>
           <summary>
-            {m.title}
-            <span>{m.caught.length}件で検出</span>
+            <ChevronRight size={17} />
+            <strong>{m.title}</strong>
+            <span>{m.differences.length}件で検出</span>
           </summary>
           <div className="row-content">
-            <p>元の記述</p>
-            <code>{m.before}</code>
-            <p>誤った変更</p>
-            <code>{m.after}</code>
-            {m.caught.map((id) => (
-              <a className="text-link" key={id} href={'#case/' + id}>
-                {examples.find((e) => e.id === id)?.title}
-                <ChevronRight size={15} />
-              </a>
-            ))}
+            <div className="witness-list">
+              {m.differences.map((d) => {
+                const vals = d.values.map((v) => ({
+                  label: metricLabel(d.rule, v.key),
+                  expected: metricValue(d.rule, v.key, v.expected),
+                  actual: v.actual === null ? '出力なし' : metricValue(d.rule, v.key, v.actual),
+                }))
+                if (d.status.expected !== d.status.actual)
+                  vals.unshift({
+                    label: '判定区分',
+                    expected: statusNames[d.status.expected as Status],
+                    actual: statusNames[d.status.actual as Status],
+                  })
+                return (
+                  <article key={d.id} className="witness">
+                    <a className="text-link" href={'#case/' + d.id}>
+                      {examples.find((e) => e.id === d.id)?.title}
+                      <ArrowUpRight size={15} />
+                    </a>
+                    <table aria-label={(getRule(d.rule)?.name ?? '') + 'の出力の差'}>
+                      <thead>
+                        <tr>
+                          <th scope="col">項目</th>
+                          <th scope="col">期待値</th>
+                          <th scope="col">変更後</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {vals.map((v) => (
+                          <tr key={v.label}>
+                            <th scope="row">{v.label}</th>
+                            <td>{v.expected}</td>
+                            <td>{v.actual}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </article>
+                )
+              })}
+            </div>
+            <div className="witness-code">
+              <div>
+                元の記述<code>{m.before}</code>
+              </div>
+              <div>
+                誤った変更<code>{m.after}</code>
+              </div>
+            </div>
+            <External href={github('src/rules/' + m.file + '.ts')}>実装を読む</External>
           </div>
         </details>
       ))}
@@ -466,9 +549,12 @@ function RouterResults() {
   )
 }
 const sections = ['組合せ検査', 'Lean 証明', '誤りの検出', '質問の分類']
-export function Results({ focused }: { focused?: string }) {
-  const [tab, setTab] = useState(0)
-  const [proofRule, setProofRule] = useState('')
+const reportPaths = ['#results', '#results/proofs', '#results/mutations', '#results/classifier']
+export function Results({ fragment }: { fragment: string }) {
+  const [, section, id] = fragment.split('/')
+  const focused = section === 'rule' && getRule(id) ? id : undefined
+  const tab = Math.max(0, reportPaths.indexOf('#results/' + section))
+  const filter = id && getRule(id) ? id : ''
   const passed = verifications.filter((v) => v.matches).length
   return (
     <>
@@ -531,14 +617,20 @@ export function Results({ focused }: { focused?: string }) {
       <section className="panel results-panel">
         <div className="tabs" role="group" aria-label="検証の種類">
           {sections.map((s, i) => (
-            <button key={s} aria-pressed={tab === i} onClick={() => setTab(i)}>
+            <button
+              key={s}
+              aria-pressed={tab === i}
+              onClick={() => {
+                location.hash = reportPaths[i]
+              }}
+            >
               {s}
             </button>
           ))}
         </div>
         <div className="report-content">
           {tab === 0 ? (
-            <RuleResults focused={focused} />
+            <RuleResults key={focused} focused={focused} />
           ) : tab === 1 ? (
             <>
               <h2>Lean {proofReport.version} で証明した性質</h2>
@@ -546,33 +638,12 @@ export function Results({ focused }: { focused?: string }) {
                 定理のリンクから、前提と結論を含む証明を読めます。別に、Lean と TypeScript
                 の出力を有限の入力で照合しました。
               </p>
-              <div className="proof-select">
-                <label htmlFor="proof-rule">検証したルール</label>
-                <select id="proof-rule" value={proofRule} onChange={(e) => setProofRule(e.target.value)}>
-                  <option value="">すべて（{rules.length}ルール）</option>
-                  {[...new Set(rules.map((r) => r.area))].map((area) => (
-                    <optgroup label={area} key={area}>
-                      {rules
-                        .filter((r) => r.area === area)
-                        .map((r) => (
-                          <option key={r.id} value={r.id}>
-                            {r.name}
-                          </option>
-                        ))}
-                    </optgroup>
-                  ))}
-                </select>
-                {proofRule && (
-                  <a href={'#rule/' + proofRule}>
-                    判定画面へ <ArrowRight size={14} />
-                  </a>
-                )}
-              </div>
-              <ProofList id={proofRule || undefined} />
+              <RuleFilter mode="proofs" id={filter} />
+              <ProofList id={filter || undefined} />
               <External href={github('proofs/results.json')}>照合結果とハッシュ</External>
             </>
           ) : tab === 2 ? (
-            <MutationResults />
+            <MutationResults id={filter} />
           ) : (
             <RouterResults />
           )}

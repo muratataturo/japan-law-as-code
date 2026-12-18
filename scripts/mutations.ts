@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 import { examples } from '../src/examples/index.ts'
-import { decide } from '../src/registry.ts'
+import { decide, rules } from '../src/registry.ts'
 
 // Deliberately wrong changes in throwaway copies. No engine fingerprint or snapshot is used to kill them.
 const changes = [
@@ -55,14 +55,51 @@ const changes = [
   ['votes', 'Math.ceil(count / 3)', 'Math.floor(count / 3)', '定足数を切り捨てる'],
   ['votes', 'Math.ceil((2 * count) / 3)', 'Math.floor((2 * count) / 3)', '3分の2を切り捨てる'],
   ['votes', 'Math.floor(count / 2) + 1', 'Math.ceil(count / 2)', '過半数に半数ちょうどを含める'],
+  ['tax', 'tax += part * p.count', 'tax += part', '相続税の仮計算で同じ割合の相続人を1人分しか足さない'],
+  ['interest', 'Math.max(0, fee - average)', 'Math.max(0, fee)', '解約料を全額超過として扱う'],
+  [
+    'interest',
+    'return compared(rate, 1460)',
+    'return compared(rate, 1500)',
+    '消費者契約の遅延損害金の上限を年15%とする',
+  ],
+  [
+    'contracts',
+    "if (action === 'purchase')",
+    "if (action === 'allowed')",
+    '未成年者の通常購入と処分を許された財産を取り違える',
+  ],
+  [
+    'contracts',
+    "stage === 'renew' ? 20 : 10",
+    "stage === 'renew' ? 10 : 10",
+    '普通借地の初回更新を2回目と同じ10年にする',
+  ],
+  [
+    'votes',
+    'needed = twoThirds(present)',
+    'needed = twoThirds(seats)',
+    '再可決の分母を出席議員から総議員に変える',
+  ],
+  ['tax', 'Math.floor(n / 1000) * 1000', 'Math.round(n / 1000) * 1000', '課税標準の千円未満を四捨五入する'],
+  [
+    'labor',
+    "request === 'yes' && doctor === 'yes'",
+    "request === 'yes' || doctor === 'yes'",
+    '産後の例外を本人の請求か医師の判断の片方で認める',
+  ],
+  ['calendar', "suffix >= '12-29'", "suffix >= '12-30'", '裁判の期間で12月29日を年末の休日から外す'],
+  ['interest', 'business ? 2000 :', 'business ? 2920 :', '営業貸付にも個人間の小口貸付と同じ遅延上限を使う'],
 ]
 function failures(evaluate: typeof decide) {
-  return examples
-    .filter((e) => {
-      const d = evaluate(e.rule, e.facts)
-      return d.status !== e.status || Object.entries(e.expected).some(([k, v]) => d.values[k] !== v)
-    })
-    .map((e) => e.id)
+  return examples.flatMap((e) => {
+    const d = evaluate(e.rule, e.facts)
+    const values = Object.entries(e.expected)
+      .filter(([k, v]) => d.values[k] !== v)
+      .map(([key, expected]) => ({ key, expected, actual: d.values[key] ?? null }))
+    if (d.status === e.status && !values.length) return []
+    return [{ id: e.id, rule: e.rule, status: { expected: e.status, actual: d.status }, values }]
+  })
 }
 assert.deepEqual(failures(decide), [])
 const output = []
@@ -80,8 +117,9 @@ try {
     assert.equal(source.split(before).length, 2, 'Expected exactly one target: ' + before)
     writeFileSync(ruleFile, source.replace(before, after))
     const changed = await import(pathToFileURL(join(dir, 'src/registry.ts')).href)
-    const caught = failures(changed.decide)
-    output.push({ file, title, before, after, caught })
+    const differences = failures(changed.decide)
+    const caught = differences.map((d) => d.id)
+    output.push({ file, title, before, after, caught, differences })
     console.log(i + 1, title, caught.length, caught[0] ?? 'MISSED')
   }
 } finally {
@@ -91,6 +129,9 @@ assert.ok(
   output.every((x) => x.caught.length > 0),
   'Mutation was not caught',
 )
+const covered = new Set(output.flatMap((m) => m.differences.map((d) => d.rule)))
+assert.deepEqual(covered, new Set(rules.map((r) => r.id)), '検出に使われないルールがあります。')
+console.log('差を検出したルール', covered.size, '/', rules.length)
 const result = JSON.stringify(output, null, 2) + '\n'
 if (process.argv.includes('--update')) writeFileSync('checks/mutations.json', result)
 else assert.equal(readFileSync('checks/mutations.json', 'utf8'), result)

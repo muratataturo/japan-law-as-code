@@ -76,11 +76,16 @@ function App() {
   const [history, setHistory] = useState(loadSaved)
   const [selected, setSelected] = useState('')
   useEffect(() => {
-    function onRoute() {
+    function onRoute(event: HashChangeEvent) {
       const next = route()
-      // Move focus off the departing view before the new view restores its own anchor.
-      window.scrollTo(0, 0)
-      document.querySelector('main')?.focus({ preventScroll: true })
+      const withinReport = [new URL(event.oldURL).hash, location.hash].every((hash) =>
+        /^#results(?:\/(?:proofs|mutations|classifier|rule)(?:\/[^/]+)?)?$/.test(hash),
+      )
+      // Preserve focus and scroll for the report's tab and filter controls.
+      if (!withinReport) {
+        window.scrollTo(0, 0)
+        document.querySelector('main')?.focus({ preventScroll: true })
+      }
       if (next.draft) setDraft(next.draft)
       setPage(next.page)
       setFragment(location.hash)
@@ -263,7 +268,7 @@ function App() {
         ) : page === 'results' && fragment === '#results/audit' ? (
           <LiveAudit />
         ) : page === 'results' ? (
-          <Results key={fragment} focused={fragment.match(/^#results\/rule\/([a-z0-9-]+)$/)?.[1]} />
+          <Results fragment={fragment} />
         ) : page === 'probe' ? (
           <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (

@@ -8,6 +8,83 @@
       "wage-tokyo",
       "wage-okinawa",
       "wage-akita"
+    ],
+    "differences": [
+      {
+        "id": "wage-tokyo",
+        "rule": "wage",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "floor",
+            "expected": 1280,
+            "actual": 1226
+          },
+          {
+            "key": "effective",
+            "expected": "2026-10-01",
+            "actual": "2025-10-03"
+          },
+          {
+            "key": "deficit",
+            "expected": 54,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "wage-okinawa",
+        "rule": "wage",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "floor",
+            "expected": 1086,
+            "actual": 1023
+          },
+          {
+            "key": "effective",
+            "expected": "2026-12-02",
+            "actual": "2025-12-01"
+          },
+          {
+            "key": "deficit",
+            "expected": 63,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "wage-akita",
+        "rule": "wage",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "floor",
+            "expected": 1031,
+            "actual": 951
+          },
+          {
+            "key": "effective",
+            "expected": "2026-03-31",
+            "actual": "2024-10-01"
+          },
+          {
+            "key": "deficit",
+            "expected": 31,
+            "actual": 0
+          }
+        ]
+      }
     ]
   },
   {
@@ -19,6 +96,35 @@
       "wage-tokyo-before",
       "wage-okinawa-before",
       "wage-early"
+    ],
+    "differences": [
+      {
+        "id": "wage-tokyo-before",
+        "rule": "wage",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "wage-okinawa-before",
+        "rule": "wage",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "wage-early",
+        "rule": "wage",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
     ]
   },
   {
@@ -29,6 +135,38 @@
     "caught": [
       "wage-conversion-a",
       "wage-conversion-b"
+    ],
+    "differences": [
+      {
+        "id": "wage-conversion-a",
+        "rule": "wage-conversion",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "hourlyExact",
+            "expected": "1080 円",
+            "actual": "1560 円"
+          }
+        ]
+      },
+      {
+        "id": "wage-conversion-b",
+        "rule": "wage-conversion",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "hourlyExact",
+            "expected": "900 円",
+            "actual": "960 円"
+          }
+        ]
+      }
     ]
   },
   {
@@ -40,6 +178,53 @@
       "wage-commission-c",
       "wage-commission-d",
       "wage-commission-half"
+    ],
+    "differences": [
+      {
+        "id": "wage-commission-c",
+        "rule": "wage-commission",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "hourlyExact",
+            "expected": "840 円",
+            "actual": "988 + 4/17 円"
+          }
+        ]
+      },
+      {
+        "id": "wage-commission-d",
+        "rule": "wage-commission",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "hourlyExact",
+            "expected": "1050 円",
+            "actual": "1094 + 2/17 円"
+          }
+        ]
+      },
+      {
+        "id": "wage-commission-half",
+        "rule": "wage-commission",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "hourlyExact",
+            "expected": "1000 円",
+            "actual": "1000 + 3/34 円"
+          }
+        ]
+      }
     ]
   },
   {
@@ -49,6 +234,17 @@
     "after": "Math.round(numerator / denominator) >= rate",
     "caught": [
       "wage-conversion-below"
+    ],
+    "differences": [
+      {
+        "id": "wage-conversion-below",
+        "rule": "wage-conversion",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
     ]
   },
   {
@@ -58,6 +254,28 @@
     "after": "work >= 480 ? 60",
     "caught": [
       "break-eight"
+    ],
+    "differences": [
+      {
+        "id": "break-eight",
+        "rule": "break",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 45,
+            "actual": 60
+          },
+          {
+            "key": "shortfall",
+            "expected": 0,
+            "actual": 15
+          }
+        ]
+      }
     ]
   },
   {
@@ -67,6 +285,23 @@
     "after": "work >= 360 ? 45",
     "caught": [
       "break-six"
+    ],
+    "differences": [
+      {
+        "id": "break-six",
+        "rule": "break",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 45
+          }
+        ]
+      }
     ]
   },
   {
@@ -80,6 +315,88 @@
       "leave-irregular",
       "leave-217",
       "leave-ehime"
+    ],
+    "differences": [
+      {
+        "id": "leave-four",
+        "rule": "leave",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "grant",
+            "expected": 7,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "leave-full",
+        "rule": "leave",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "grant",
+            "expected": 10,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "leave-irregular",
+        "rule": "leave",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "grant",
+            "expected": 15,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "leave-217",
+        "rule": "leave",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "grant",
+            "expected": 20,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "leave-ehime",
+        "rule": "leave",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "grant",
+            "expected": 5,
+            "actual": 0
+          },
+          {
+            "key": "band",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
     ]
   },
   {
@@ -90,6 +407,38 @@
     "caught": [
       "designation-three",
       "designation-two"
+    ],
+    "differences": [
+      {
+        "id": "designation-three",
+        "rule": "designation",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 2,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "designation-two",
+        "rule": "designation",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      }
     ]
   },
   {
@@ -101,6 +450,53 @@
       "notice-twenty",
       "notice-now",
       "notice-kochi"
+    ],
+    "differences": [
+      {
+        "id": "notice-twenty",
+        "rule": "notice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 10,
+            "actual": 9
+          }
+        ]
+      },
+      {
+        "id": "notice-now",
+        "rule": "notice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "notice-kochi",
+        "rule": "notice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 20,
+            "actual": 19
+          }
+        ]
+      }
     ]
   },
   {
@@ -111,6 +507,38 @@
     "caught": [
       "conversion-five",
       "conversion-first-excluded"
+    ],
+    "differences": [
+      {
+        "id": "conversion-five",
+        "rule": "conversion",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "conversion-first-excluded",
+        "rule": "conversion",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
     ]
   },
   {
@@ -120,6 +548,23 @@
     "after": "if (day >= 42)",
     "caught": [
       "postpartum-week6"
+    ],
+    "differences": [
+      {
+        "id": "postpartum-week6",
+        "rule": "postpartum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "restricted",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
     ]
   },
   {
@@ -131,6 +576,53 @@
       "adult-reform",
       "adult-eve",
       "adult-leap"
+    ],
+    "differences": [
+      {
+        "id": "adult-reform",
+        "rule": "adult",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "adult",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "adult-eve",
+        "rule": "adult",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": "2026-12-05",
+            "actual": "2028-12-05"
+          }
+        ]
+      },
+      {
+        "id": "adult-leap",
+        "rule": "adult",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": "2026-03-01",
+            "actual": "2028-02-29"
+          }
+        ]
+      }
     ]
   },
   {
@@ -140,6 +632,23 @@
     "after": "on > reached",
     "caught": [
       "election-eve"
+    ],
+    "differences": [
+      {
+        "id": "election-eve",
+        "rule": "election",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "met",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
     ]
   },
   {
@@ -151,6 +660,58 @@
       "period-leap",
       "period-week",
       "period-golden"
+    ],
+    "differences": [
+      {
+        "id": "period-leap",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-01-31",
+            "actual": "2024-01-30"
+          }
+        ]
+      },
+      {
+        "id": "period-week",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-08",
+            "actual": "2026-04-07"
+          }
+        ]
+      },
+      {
+        "id": "period-golden",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-05-02",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-05-07",
+            "actual": "2026-05-01"
+          }
+        ]
+      }
     ]
   },
   {
@@ -160,6 +721,23 @@
     "after": "birth ? 15 : 7",
     "caught": [
       "registry-birth"
+    ],
+    "differences": [
+      {
+        "id": "registry-birth",
+        "rule": "registry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-14",
+            "actual": "2026-04-15"
+          }
+        ]
+      }
     ]
   },
   {
@@ -172,6 +750,68 @@
       "appeal-long",
       "suit-normal",
       "suit-long"
+    ],
+    "differences": [
+      {
+        "id": "appeal-short",
+        "rule": "appeal",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-07-02",
+            "actual": "2027-04-01"
+          }
+        ]
+      },
+      {
+        "id": "appeal-long",
+        "rule": "appeal",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-04-01",
+            "actual": "2027-05-01"
+          }
+        ]
+      },
+      {
+        "id": "suit-normal",
+        "rule": "suit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-10-02",
+            "actual": "2027-04-01"
+          }
+        ]
+      },
+      {
+        "id": "suit-long",
+        "rule": "suit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-04-01",
+            "actual": "2027-06-01"
+          }
+        ]
+      }
     ]
   },
   {
@@ -182,6 +822,43 @@
     "caught": [
       "holiday-bridge",
       "court-day-bridge"
+    ],
+    "differences": [
+      {
+        "id": "holiday-bridge",
+        "rule": "holiday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "bridge",
+            "actual": "ordinary"
+          },
+          {
+            "key": "name",
+            "expected": "国民の休日",
+            "actual": "なし"
+          }
+        ]
+      },
+      {
+        "id": "court-day-bridge",
+        "rule": "court-day",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjusted",
+            "expected": "2026-09-24",
+            "actual": "2026-09-22"
+          }
+        ]
+      }
     ]
   },
   {
@@ -192,6 +869,43 @@
     "caught": [
       "inheritance-siblings",
       "inheritance-half"
+    ],
+    "differences": [
+      {
+        "id": "inheritance-siblings",
+        "rule": "inheritance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "full",
+            "expected": "1/8",
+            "actual": "1/4"
+          }
+        ]
+      },
+      {
+        "id": "inheritance-half",
+        "rule": "inheritance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "full",
+            "expected": "1/6",
+            "actual": "1/4"
+          },
+          {
+            "key": "half",
+            "expected": "1/12",
+            "actual": "1/8"
+          }
+        ]
+      }
     ]
   },
   {
@@ -201,6 +915,23 @@
     "after": "rest * branches",
     "caught": [
       "inheritance-grandchildren"
+    ],
+    "differences": [
+      {
+        "id": "inheritance-grandchildren",
+        "rule": "inheritance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "grandchildren",
+            "expected": "1/8",
+            "actual": "1/4"
+          }
+        ]
+      }
     ]
   },
   {
@@ -212,6 +943,53 @@
       "income-nta",
       "income-band",
       "income-over"
+    ],
+    "differences": [
+      {
+        "id": "income-nta",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 974000,
+            "actual": 993500
+          }
+        ]
+      },
+      {
+        "id": "income-band",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 97500,
+            "actual": 117000
+          }
+        ]
+      },
+      {
+        "id": "income-over",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 97600,
+            "actual": 117100
+          }
+        ]
+      }
     ]
   },
   {
@@ -225,6 +1003,103 @@
       "gift-special",
       "gift-fraction",
       "gift-allowance"
+    ],
+    "differences": [
+      {
+        "id": "gift-mixed",
+        "rule": "gift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 494000,
+            "actual": 598000
+          },
+          {
+            "key": "generalTax",
+            "expected": 106000,
+            "actual": 134000
+          },
+          {
+            "key": "preferredTax",
+            "expected": 388000,
+            "actual": 464000
+          }
+        ]
+      },
+      {
+        "id": "gift-general",
+        "rule": "gift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 530000,
+            "actual": 670000
+          }
+        ]
+      },
+      {
+        "id": "gift-special",
+        "rule": "gift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 485000,
+            "actual": 580000
+          }
+        ]
+      },
+      {
+        "id": "gift-fraction",
+        "rule": "gift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 4223333,
+            "actual": 4439999
+          },
+          {
+            "key": "generalTax",
+            "expected": 3003333,
+            "actual": 3153333
+          },
+          {
+            "key": "preferredTax",
+            "expected": 1220000,
+            "actual": 1286666
+          }
+        ]
+      },
+      {
+        "id": "gift-allowance",
+        "rule": "gift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 0,
+            "actual": 50000
+          }
+        ]
+      }
     ]
   },
   {
@@ -235,6 +1110,48 @@
     "caught": [
       "allowance-natural",
       "allowance-adopted"
+    ],
+    "differences": [
+      {
+        "id": "allowance-natural",
+        "rule": "allowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "count",
+            "expected": 2,
+            "actual": 4
+          },
+          {
+            "key": "amount",
+            "expected": 42000000,
+            "actual": 54000000
+          }
+        ]
+      },
+      {
+        "id": "allowance-adopted",
+        "rule": "allowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "count",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "amount",
+            "expected": 42000000,
+            "actual": 48000000
+          }
+        ]
+      }
     ]
   },
   {
@@ -245,6 +1162,38 @@
     "caught": [
       "interest-limit",
       "damages-private"
+    ],
+    "differences": [
+      {
+        "id": "interest-limit",
+        "rule": "interest",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1800,
+            "actual": 2000
+          }
+        ]
+      },
+      {
+        "id": "damages-private",
+        "rule": "damages",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 2628,
+            "actual": 2920
+          }
+        ]
+      }
     ]
   },
   {
@@ -255,6 +1204,48 @@
     "caught": [
       "interest-over",
       "interest-combined"
+    ],
+    "differences": [
+      {
+        "id": "interest-over",
+        "rule": "interest",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1500,
+            "actual": 1800
+          },
+          {
+            "key": "excess",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "interest-combined",
+        "rule": "interest",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1500,
+            "actual": 1800
+          },
+          {
+            "key": "excess",
+            "expected": 300,
+            "actual": 0
+          }
+        ]
+      }
     ]
   },
   {
@@ -269,6 +1260,92 @@
       "cooling-work",
       "cooling-roof-day-eight",
       "cooling-ring"
+    ],
+    "differences": [
+      {
+        "id": "cooling-last",
+        "rule": "cooling",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-06-08",
+            "actual": "2026-06-09"
+          }
+        ]
+      },
+      {
+        "id": "cooling-late",
+        "rule": "cooling",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-06-08",
+            "actual": "2026-06-09"
+          }
+        ]
+      },
+      {
+        "id": "cooling-chain",
+        "rule": "cooling",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-06-20",
+            "actual": "2026-06-21"
+          }
+        ]
+      },
+      {
+        "id": "cooling-work",
+        "rule": "cooling",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "cooling-roof-day-eight",
+        "rule": "cooling",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-30",
+            "actual": "2026-05-01"
+          }
+        ]
+      },
+      {
+        "id": "cooling-ring",
+        "rule": "cooling",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-07-23",
+            "actual": "2026-07-24"
+          }
+        ]
+      }
     ]
   },
   {
@@ -279,6 +1356,38 @@
     "caught": [
       "mail-return-no-terms",
       "mail-return-year"
+    ],
+    "differences": [
+      {
+        "id": "mail-return-no-terms",
+        "rule": "mail-return",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-06-08",
+            "actual": "2026-06-09"
+          }
+        ]
+      },
+      {
+        "id": "mail-return-year",
+        "rule": "mail-return",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-04",
+            "actual": "2027-01-05"
+          }
+        ]
+      }
     ]
   },
   {
@@ -288,6 +1397,23 @@
     "after": "months <= 12 &&",
     "caught": [
       "building-year"
+    ],
+    "differences": [
+      {
+        "id": "building-year",
+        "rule": "building",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "indefinite",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
     ]
   },
   {
@@ -297,6 +1423,23 @@
     "after": "Math.max(first, second) >= 18",
     "caught": [
       "marriage-younger"
+    ],
+    "differences": [
+      {
+        "id": "marriage-younger",
+        "rule": "marriage",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "met",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
     ]
   },
   {
@@ -306,6 +1449,23 @@
     "after": "Math.floor(count / 3)",
     "caught": [
       "quorum-round"
+    ],
+    "differences": [
+      {
+        "id": "quorum-round",
+        "rule": "quorum",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 83,
+            "actual": 82
+          }
+        ]
+      }
     ]
   },
   {
@@ -316,6 +1476,38 @@
     "caught": [
       "amendment-both",
       "amendment-one"
+    ],
+    "differences": [
+      {
+        "id": "amendment-both",
+        "rule": "amendment",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "upperMin",
+            "expected": 166,
+            "actual": 165
+          }
+        ]
+      },
+      {
+        "id": "amendment-one",
+        "rule": "amendment",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "met",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
     ]
   },
   {
@@ -327,6 +1519,455 @@
       "stock-special",
       "stock-ordinary",
       "stock-missing"
+    ],
+    "differences": [
+      {
+        "id": "stock-special",
+        "rule": "stock",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 51,
+            "actual": 50
+          }
+        ]
+      },
+      {
+        "id": "stock-ordinary",
+        "rule": "stock",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "stock-missing",
+        "rule": "stock",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 51,
+            "actual": 50
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "相続税の仮計算で同じ割合の相続人を1人分しか足さない",
+    "before": "tax += part * p.count",
+    "after": "tax += part",
+    "caught": [
+      "estate-nta",
+      "estate-thousand"
+    ],
+    "differences": [
+      {
+        "id": "estate-nta",
+        "rule": "estate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 27000000,
+            "actual": 21400000
+          }
+        ]
+      },
+      {
+        "id": "estate-thousand",
+        "rule": "estate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tax",
+            "expected": 999900,
+            "actual": 333300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "interest",
+    "title": "解約料を全額超過として扱う",
+    "before": "Math.max(0, fee - average)",
+    "after": "Math.max(0, fee)",
+    "caught": [
+      "cancellation-venue",
+      "cancellation-exact",
+      "cancellation-college-bound"
+    ],
+    "differences": [
+      {
+        "id": "cancellation-venue",
+        "rule": "cancellation",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 750000,
+            "actual": 800000
+          }
+        ]
+      },
+      {
+        "id": "cancellation-exact",
+        "rule": "cancellation",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "cancellation-college-bound",
+        "rule": "cancellation",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 7006000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "interest",
+    "title": "消費者契約の遅延損害金の上限を年15%とする",
+    "before": "return compared(rate, 1460)",
+    "after": "return compared(rate, 1500)",
+    "caught": [
+      "consumer-delay-limit",
+      "consumer-delay-beyond",
+      "consumer-delay-support"
+    ],
+    "differences": [
+      {
+        "id": "consumer-delay-limit",
+        "rule": "consumer-delay",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1460,
+            "actual": 1500
+          }
+        ]
+      },
+      {
+        "id": "consumer-delay-beyond",
+        "rule": "consumer-delay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "consumer-delay-support",
+        "rule": "consumer-delay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1460,
+            "actual": 1500
+          },
+          {
+            "key": "excess",
+            "expected": 40,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "未成年者の通常購入と処分を許された財産を取り違える",
+    "before": "if (action === 'purchase')",
+    "after": "if (action === 'allowed')",
+    "caught": [
+      "minor-pocket",
+      "minor-purchase"
+    ],
+    "differences": [
+      {
+        "id": "minor-pocket",
+        "rule": "minor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "consent",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "minor-purchase",
+        "rule": "minor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "consent",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "contracts",
+    "title": "普通借地の初回更新を2回目と同じ10年にする",
+    "before": "stage === 'renew' ? 20 : 10",
+    "after": "stage === 'renew' ? 10 : 10",
+    "caught": [
+      "land-renew"
+    ],
+    "differences": [
+      {
+        "id": "land-renew",
+        "rule": "land",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 20,
+            "actual": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "votes",
+    "title": "再可決の分母を出席議員から総議員に変える",
+    "before": "needed = twoThirds(present)",
+    "after": "needed = twoThirds(seats)",
+    "caught": [
+      "repass-two-thirds",
+      "repass-less"
+    ],
+    "differences": [
+      {
+        "id": "repass-two-thirds",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 300,
+            "actual": 310
+          }
+        ]
+      },
+      {
+        "id": "repass-less",
+        "rule": "repass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 300,
+            "actual": 310
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "課税標準の千円未満を四捨五入する",
+    "before": "Math.floor(n / 1000) * 1000",
+    "after": "Math.round(n / 1000) * 1000",
+    "caught": [
+      "income-under",
+      "income-band"
+    ],
+    "differences": [
+      {
+        "id": "income-under",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "base",
+            "expected": 0,
+            "actual": 1000
+          },
+          {
+            "key": "tax",
+            "expected": 0,
+            "actual": 50
+          }
+        ]
+      },
+      {
+        "id": "income-band",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "base",
+            "expected": 1950000,
+            "actual": 1951000
+          },
+          {
+            "key": "tax",
+            "expected": 97500,
+            "actual": 97600
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "labor",
+    "title": "産後の例外を本人の請求か医師の判断の片方で認める",
+    "before": "request === 'yes' && doctor === 'yes'",
+    "after": "request === 'yes' || doctor === 'yes'",
+    "caught": [
+      "postpartum-week8"
+    ],
+    "differences": [
+      {
+        "id": "postpartum-week8",
+        "rule": "postpartum",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "calendar",
+    "title": "裁判の期間で12月29日を年末の休日から外す",
+    "before": "suffix >= '12-29'",
+    "after": "suffix >= '12-30'",
+    "caught": [
+      "court-day-year"
+    ],
+    "differences": [
+      {
+        "id": "court-day-year",
+        "rule": "court-day",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjusted",
+            "expected": "2027-01-04",
+            "actual": "2026-12-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "interest",
+    "title": "営業貸付にも個人間の小口貸付と同じ遅延上限を使う",
+    "before": "business ? 2000 :",
+    "after": "business ? 2920 :",
+    "caught": [
+      "damages-business"
+    ],
+    "differences": [
+      {
+        "id": "damages-business",
+        "rule": "damages",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 2000,
+            "actual": 2920
+          },
+          {
+            "key": "excess",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
     ]
   }
 ]
