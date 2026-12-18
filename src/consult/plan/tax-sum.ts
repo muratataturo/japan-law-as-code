@@ -132,6 +132,12 @@ export function asksForSum(text: string) {
   )
     return false
   if (isSumFollowUp(s)) return true
+  if (
+    /(?:両方|2つ|二つ)(?:の)?(?:税金|税額)(?:とその|を|の|の参考)?(?:合計|合算|総額)/.test(s) &&
+    /贈与|もらった|貰った|受け取った/.test(s) &&
+    /年収|給与|所得税|住民税|森林環境税/.test(s)
+  )
+    return true
   // Both items must precede the request, in the same clause. 「給与の税金の
   // 合計と、贈与税の対象は？」 does not ask to add the two together.
   const phrase = s.split(/[。?!]/).find((part) => sumLanguage.test(part))

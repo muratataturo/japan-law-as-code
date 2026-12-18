@@ -21,7 +21,7 @@
 | [配偶者と子が2人。遺産の分け方と相続税は？](docs/family.md) | 家族構成から法定相続分、基礎控除、相続税の総額を順に試算 |
 | [休憩時間のつじつまが合わない。時給だけでも確認できる？](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked) | 矛盾した条件の確定を止め、ほかのテーマを続行 |
 
-[複合質問の例と操作手順](docs/compound.md)　·　[240文の判定と21通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[読み取りを直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
+[複合質問の例と操作手順](docs/compound.md)　·　[270文の判定と21通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
 
 ## 休憩時間の境界を確かめる
 
@@ -69,7 +69,7 @@
 | [生成した入力](checks/README.md) | 3,606,194件 | 各ルールの期待値と比較。入力エラー22,660件、欠落124件、個別確認4,558件を含む |
 | [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 42種類中42種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
 | [Lean 4 と TypeScript](proofs/README.md) | 69定理 | [合計590,924行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[57定理・547,046行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
-| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作240文 | テーマ、給与年収71文、[追加40文の入力候補・保留88項目と注意書き26件](docs/compound.md#入力欄と注意書きの検査)を照合 |
+| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作270文 | テーマ、給与年収79文、[追加40文の入力候補・保留88項目と注意書き26件](docs/compound.md#入力欄と注意書きの検査)を照合 |
 | [相談の再現](docs/compound-replay.json) | 21通り | 37テーマを組み合わせ、48件の個別相談を計156問で確認。引き継ぎ・保留・入力エラーを含む |
 | [質問の分類](docs/classifier.md) | 合成186問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 

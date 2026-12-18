@@ -5,6 +5,7 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { contextExamples, type ConsultExample } from '../checks/compound.ts'
+import { everydayExamples } from '../checks/everyday-examples.ts'
 import { fieldExamples } from '../checks/field-examples.ts'
 import { begin, planNotices } from '../src/consult/plan/index.ts'
 
@@ -50,9 +51,13 @@ function inspectFields(reader: Reader, example: ConsultExample) {
   return { topics, fields, missing, match }
 }
 const detailed = process.argv.includes('--fields')
-const commit = detailed
-  ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
-  : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
+const everyday = process.argv.includes('--everyday')
+if (everyday && detailed) throw Error('比較する質問集を1つ指定してください。')
+const commit = everyday
+  ? 'ce495ad63311311398215f7aab771deedbd7b54a'
+  : detailed
+    ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
+    : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
 await mkdir('.local', { recursive: true })
 const root = await mkdtemp('.local/intake-')
 try {
@@ -79,7 +84,7 @@ try {
     assert.equal(report.before, 34)
     assert.equal(report.after, rows.length)
   } else {
-    const rows = contextExamples.map(({ question, expected }) => ({
+    const rows = (everyday ? everydayExamples : contextExamples).map(({ question, expected }) => ({
       question,
       expected,
       before: inspect(previous, question),
@@ -89,7 +94,7 @@ try {
       rows.filter((r) => r[key].topics.toSorted().join() === r.expected.toSorted().join()).length
     const report = { commit, questions: rows.length, before: count('before'), after: count('after'), rows }
     console.log(JSON.stringify(report, null, 2))
-    assert.equal(report.before, 18)
+    assert.equal(report.before, everyday ? 22 : 18)
     assert.equal(report.after, rows.length)
   }
 } finally {

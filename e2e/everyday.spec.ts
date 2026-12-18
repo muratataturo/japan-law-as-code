@@ -1,0 +1,88 @@
+import { test, expect, type Page } from '@playwright/test'
+import { everydayExamples } from '../checks/everyday-examples.ts'
+import { verifyFile } from '../src/check-log.ts'
+import { consultId, engineId } from '../scripts/engine-id.ts'
+import { checkA11y } from './support.ts'
+
+const press = (p: Page, name: string) => p.getByRole('button', { name, exact: true }).click()
+const topic = (p: Page, id: string) => p.locator('[data-topic=' + id + ']').click()
+const summary = (p: Page) => p.locator('.plan-switch').click()
+const ask = async (p: Page, n: number) => {
+  const q = p.locator('#consult-input')
+  await q.fill(everydayExamples[n - 1].question)
+  await q.press('Enter')
+}
+test('友人からの借入れ。通常と遅延時で違う年率を確認し、2つの根拠と結果を再計算する', async ({ page }) => {
+  test.setTimeout(160000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('./#ask')
+  await ask(page, 17)
+  await topic(page, 'interest')
+  await expect(page.locator('[data-fact=principal] b')).toHaveText('100万円')
+  await expect(page.locator('[data-fact=rate] b')).toHaveText('18%')
+  await press(page, '単一の貸付')
+  await press(page, '0円')
+  await press(page, 'この条件で判定する')
+  await expect(page.locator('.ask-result')).toContainText('上限を3ポイント')
+  await summary(page)
+  await topic(page, 'damages')
+  await expect(page.locator('[data-fact=principal] b')).toHaveText('100万円')
+  await expect(page.locator('[data-fact=rate] b')).toHaveText('30%')
+  await press(page, '業として行わない貸付')
+  await press(page, 'この条件で判定する')
+  await expect(page.locator('.ask-result')).toContainText('上限を8.1ポイント')
+  await summary(page)
+  await page.locator('.consult-record>summary').click()
+  await page.locator('.record-json>summary').click()
+  const raw = JSON.parse(await page.locator('.record-json pre').innerText())
+  expect((await verifyFile(raw, engineId, undefined, consultId)).result).toBe('match')
+  expect(raw.topics.find((t: { id: string }) => t.id === 'interest').decision.values).toEqual({
+    cap: 1500,
+    excess: 300,
+  })
+  expect(raw.topics.find((t: { id: string }) => t.id === 'damages').decision.values).toEqual({
+    cap: 2190,
+    excess: 810,
+  })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  await checkA11y(page)
+})
+test('月給と贈与、勤務日数と付与、退会と延滞、契約の満了と裁判、未成年者の同意を分ける', async ({ page }) => {
+  test.setTimeout(155000)
+  await page.setViewportSize({ width: 390, height: 808 })
+  await page.goto('./#ask')
+  const fresh = () => press(page, '新しい相談')
+  const notes = page.locator('.plan-notices')
+  await ask(page, 6)
+  await expect(notes).toContainText('月額を12倍せず')
+  await topic(page, 'salary')
+  await expect(page.locator('[data-fact=gross] b')).toHaveText(/^(回答中|未入力)$/)
+  await expect(page.locator('[data-fact=gross] small')).toHaveCount(0)
+  await summary(page)
+  await topic(page, 'gift')
+  await expect(page.locator('.gift-offer')).toContainText('1,000万円')
+  await fresh()
+  await ask(page, 12)
+  await topic(page, 'leave')
+  await expect(page.locator('[data-fact=months]')).toContainText('6')
+  await expect(page.locator('[data-fact=days] b')).toHaveText(/^(回答中|未入力)$/)
+  await expect(page.locator('[data-fact=days] small')).toHaveCount(0)
+  await fresh()
+  await ask(page, 20)
+  await expect(notes).toContainText('消費者契約')
+  await topic(page, 'consumer-delay')
+  await expect(page.locator('[data-fact=rate] b')).toHaveText(/^(回答中|未入力)$/)
+  await expect(page.locator('[data-fact=rate] small')).toHaveCount(0)
+  await fresh()
+  await ask(page, 24)
+  await topic(page, 'period')
+  await expect(page.locator('[data-fact=amount]')).toContainText('1')
+  await expect(page.locator('[data-fact=event] b')).toHaveText(/^(回答中|未入力)$/)
+  await expect(page.locator('[data-fact=event] small')).toHaveCount(0)
+  await fresh()
+  await ask(page, 30)
+  await expect(notes).toContainText('取消しや返金')
+  await expect(page.locator('[data-topic=minor]')).toBeVisible()
+  await expect(page.locator('[data-topic=cooling]')).toBeVisible()
+  await checkA11y(page)
+})
