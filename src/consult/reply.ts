@@ -1,3 +1,4 @@
+import { entryField } from './fields.ts'
 import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field } from '../engine.ts'
 import { minutes, yen } from '../router/inputs.ts'
 import { dayAfter } from '../rules/dates.ts'
@@ -80,19 +81,9 @@ function matchingChoice(field: Field & { type: 'choice' }, key: string, s: strin
   }
 }
 
-export function inputUnit(rule: Rule, key: string, facts: Facts) {
-  const f = rule.fields[key]
-  if (f.type !== 'integer') return ''
-  if (rule.id === 'period' && key === 'amount' && facts.unit) {
-    const units = rule.fields.unit
-    if (units.type === 'choice' && Object.hasOwn(units.choices, facts.unit)) return units.choices[facts.unit]
-  }
-  return f.unit
-}
-
 // Only a complete, single answer to the current question can be accepted.
 export function readReply(rule: Rule, key: string, facts: Facts, raw: string, today = japanDay()): Reply {
-  const field = rule.fields[key]
+  const field = entryField(rule, key, facts)
   const fail = (message: string): Reply => ({ kind: 'error', message })
   if (raw.length > 120 || !Object.hasOwn(rule.fields, key))
     return fail('この項目の答えを短く一つだけ入力してください。')
@@ -113,7 +104,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     v = calendar(s, today)
     if (!validDate(v)) return fail('西暦の年・月・日をすべて含む実在する日付を入力してください。')
   } else {
-    const unit = inputUnit(rule, key, facts)
+    const unit = field.unit
     s = smallNumbers(s)
     if (rule.id === 'break') {
       s =

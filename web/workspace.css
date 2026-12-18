@@ -780,6 +780,88 @@ main > .compare {
   border-color: #a0c2ad;
   font-weight: 650;
 }
+/* Use the available field width rather than a device breakpoint. */
+.fields > div {
+  min-width: 0;
+  container: fact-row / inline-size;
+}
+.fields .fact-values {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 6px;
+}
+.fields .fact-values button {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 3px;
+  text-align: center;
+  line-height: 1.45;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.fields .fact-values button.selected {
+  color: var(--deep);
+  box-shadow: 0 0 0 0.5px #6ba893 inset;
+}
+.fields .fact-values button span {
+  display: block;
+  text-wrap: balance;
+}
+.fields .fact-values small {
+  display: block;
+  margin-top: 1px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.fields .fact-values.roomy {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@container fact-row (max-width: 337px) {
+  .fields .fact-values button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .fields .fact-values:has(button:nth-child(5)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .fields .fact-values:has(button:nth-child(5)) button {
+    grid-column: span 2;
+  }
+  .fields .fact-values:has(button:nth-child(5)) button:nth-child(n + 4) {
+    grid-column: span 3;
+  }
+}
+@container fact-row (max-width: 305px) {
+  .fields .fact-values:has(button:nth-child(4)):not(:has(button:nth-child(5))) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@container fact-row (max-width: 285px) {
+  .fields .fact-values:has(small) {
+    grid-auto-flow: row;
+    grid-template-columns: 1fr;
+  }
+  .fields .fact-values:has(small) button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .fields .fact-values.roomy {
+    grid-template-columns: 1fr;
+  }
+}
+@media (pointer: coarse), (max-width: 980px) {
+  .fields .fact-values button {
+    min-height: 42px;
+  }
+}
 .tabs {
   min-height: 64px;
   gap: clamp(18px, 2.3vw, 38px);
@@ -1265,6 +1347,7 @@ main > .compare {
   }
   .workspace {
     display: flex;
+    align-items: stretch;
     gap: 16px;
     flex-direction: column;
   }
@@ -1657,9 +1740,6 @@ main > .compare {
   }
   .tabs button {
     font-size: 12px;
-  }
-  .fields .quick button {
-    padding-inline: 7px;
   }
   .case-pane .example-audit {
     margin-left: 0;

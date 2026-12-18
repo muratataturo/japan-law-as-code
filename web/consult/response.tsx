@@ -1,17 +1,18 @@
+import { entryField } from '../../src/consult/fields.ts'
 import { useRef, useState } from 'react'
 import { ArrowRight, CalendarDays, ChevronRight, Check, ChevronDown, CircleAlert, Clock3 } from 'lucide-react'
 import { fieldError, type Scalar } from '../../src/engine.ts'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
-import { readReply, inputUnit } from '../../src/consult/reply.ts'
+import { readReply } from '../../src/consult/reply.ts'
 import { promptFor } from '../../src/consult/prompts.ts'
 
 function hint(session: Dialog, id: string) {
   const { rule, facts } = session
-  const field = rule.fields[id]
+  const field = entryField(rule, id, facts)
   if (field.type === 'choice') return '候補の言葉で回答'
   if (field.type === 'date') return '例　2026年9月22日'
-  const unit = inputUnit(rule, id, facts)
+  const unit = field.unit
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
   if (unit === 'bp') return '例　14.6%'
@@ -42,7 +43,7 @@ export function Response({
   cancel: () => void
 }) {
   const { rule, facts, editing } = session
-  const field = rule.fields[id]
+  const field = entryField(rule, id, facts)
   const [text, setText] = useState('')
   const [error, setError] = useState('')
   const input = useRef<HTMLInputElement>(null)

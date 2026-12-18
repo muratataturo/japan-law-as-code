@@ -1,3 +1,4 @@
+import { entryField } from './fields.ts'
 import { fieldError, validDate, type Field, type Facts, type Rule, type Scalar } from '../engine.ts'
 import { dayAfter } from '../rules/dates.ts'
 import { printPercent } from './percent.ts'
@@ -132,7 +133,7 @@ function examples(rule: Rule, key: string, facts: Facts) {
 }
 
 export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanDay()): Option[] {
-  const f = rule.fields[key]
+  const f = entryField(rule, key, facts)
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {
     const keys =
@@ -143,5 +144,8 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
   }
   return [...new Set(examples(rule, key, facts))]
     .filter((value) => !fieldError(f, value))
-    .map((value) => ({ value, label: formatValue(f, value) }))
+    .map((value) => ({
+      value,
+      label: rule.id === 'break' && key === 'rest' ? value + '分' : formatValue(f, value),
+    }))
 }

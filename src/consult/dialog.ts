@@ -1,3 +1,4 @@
+import { replaceFact } from './fields.ts'
 import { assess, fieldError, type Facts, type Rule, type Scalar } from '../engine.ts'
 import { getRule } from '../registry.ts'
 import { route, suggestions } from '../router/index.ts'
@@ -102,26 +103,13 @@ export function progress(session: Dialog) {
   return { key, stage, decision }
 }
 
-const dependent: Record<string, Record<string, string>> = {
-  leave: { period: 'days' },
-  period: { unit: 'amount' },
-  registry: { event: 'on' },
-}
-
 // Skipping removes a proposed/old value. It never means zero, false or ordinary applicability.
 export function answer(session: Dialog, key: string, value?: Scalar): Dialog {
   const { rule } = session
   if (!Object.hasOwn(rule.fields, key)) throw Error('Unknown field')
   if (value !== undefined && fieldError(rule.fields[key], value)) throw Error('Invalid answer')
-  const facts = { ...session.facts }
-  const discard = new Set([key])
-  const depends = dependent[rule.id]?.[key]
-  if (depends && facts[key] !== value) {
-    discard.add(depends)
-    delete facts[depends]
-  }
-  if (value === undefined) delete facts[key]
-  else facts[key] = value
+  const { facts, reset } = replaceFact(rule, session.facts, key, value)
+  const discard = new Set([key, reset])
   const skipped = session.skipped.filter((k) => !discard.has(k))
   if (value === undefined) skipped.push(key)
   return {
