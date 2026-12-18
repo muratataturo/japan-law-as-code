@@ -1,0 +1,107 @@
+import { fieldError, validDate, type Facts } from '../engine.ts'
+import { getRule } from '../registry.ts'
+
+// Validate the whole decimal group before discarding separators. Smaller parts
+// in a compound number may not overflow into a unit already supplied.
+function yen(raw: string) {
+  const parts = /^(?:([\d,]+)億)?(?:([\d,]+)万)?([\d,]+)?$/.exec(raw)
+  if (!parts || !raw) return
+  let value = 0
+  let larger = false
+  for (const [i, part] of parts.slice(1).entries()) {
+    if (part === undefined) continue
+    if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(part)) return
+    const n = Number(part.replaceAll(',', ''))
+    if (!Number.isSafeInteger(n) || (larger && n >= 10000)) return
+    value += n * [1e8, 1e4, 1][i]
+    larger = true
+  }
+  return Number.isSafeInteger(value) ? value : undefined
+}
+
+function minutes(text: string) {
+  const m = /^(?:(\d{1,4})時間(半)?)?(?:(\d{1,4})分)?$/.exec(text)
+  if (!m || (!m[1] && !m[3]) || (m[2] && m[3]) || (m[1] && Number(m[3]) >= 60)) return
+  return Number(m[1] || 0) * 60 + (m[2] ? 30 : Number(m[3] || 0))
+}
+
+function breakTimes(s: string): Facts {
+  const values: Facts = {}
+  const anchor =
+    /(実働|実労働(?:時間)?|勤務時間|休憩(?:時間)?)(?:が|は|で|:|を)?(\d+時間(?:半|\d+分)?|\d+分|なし|無し)(?![\d.分半秒])/g
+  for (const [, name, amount] of s.matchAll(anchor)) {
+    const key = name.startsWith('休憩') ? 'rest' : 'work'
+    const value = key === 'rest' && /^(なし|無し)$/.test(amount) ? 0 : minutes(amount)
+    if (value === undefined || Object.hasOwn(values, key)) return {}
+    values[key] = value
+  }
+  // An extra duration can qualify or contradict the labelled time.
+  const remainder = s.replace(anchor, '')
+  if (/\d(?:時間|分|秒)/.test(remainder)) return {}
+  if (values.work !== undefined && /実働|実労働|勤務時間/.test(remainder)) return {}
+  if (values.rest !== undefined && /休憩/.test(remainder)) return {}
+  return values
+}
+
+function calendarDate(s: string) {
+  const days = [...s.matchAll(/(?<![\d.,])(\d{4})(年|[/-])(\d{1,2})(月|[/-])(\d{1,2})(日?)(?![\d./-])/g)]
+  if (days.length !== 1) return
+  const [, year, first, month, second, day, unit] = days[0]
+  if (first === '年' ? second !== '月' || !unit : first !== second) return
+  const rest = s.replace(days[0][0], '')
+  if (/\d+(?:年|月|日|[/-]\d)/.test(rest)) return
+  const date = year + '-' + month.padStart(2, '0') + '-' + day.padStart(2, '0')
+  return validDate(date) ? date : undefined
+}
+
+const anchors: Record<string, { key: string; pattern: RegExp }> = {
+  income: {
+    key: 'taxable',
+    pattern: /(?<!非)(?:課税所得|所得控除後(?:の総所得金額)?|課税総所得金額)(?:が|は|の|:)?([\d,億万]+)円/,
+  },
+  wage: { key: 'hourly', pattern: /(?<!最低|希望|想定)時給(?:が|は|の|:)?([\d,億万]+)円/ },
+  interest: { key: 'principal', pattern: /元本(?:が|は|の|:)?([\d,億万]+)円/ },
+  damages: { key: 'principal', pattern: /元本(?:が|は|の|:)?([\d,億万]+)円/ },
+}
+
+// Only propose complete labelled amounts. No automatic defaults for applicability,
+// exception flags, consent, residence or dates with multiple possible readings.
+export function suggestions(id: string, question: string): Facts {
+  const rule = getRule(id)
+  if (!rule || question.length > 300) return {}
+  const normalized = question.normalize('NFKC')
+  if (/\d\s+\d/.test(normalized)) return {}
+  const s = normalized.replace(/\s/g, '')
+  if (
+    /ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
+      s,
+    )
+  )
+    return {}
+  const facts: Facts = {}
+  const put = (key: string, value: unknown) => {
+    const field = rule.fields[key]
+    if (field && (typeof value === 'number' || typeof value === 'string') && !fieldError(field, value))
+      facts[key] = value
+  }
+  if (id === 'break') {
+    const times = breakTimes(s)
+    for (const [key, v] of Object.entries(times)) put(key, v)
+    if (Object.keys(times).length !== Object.keys(facts).length) return {}
+  }
+  if (id === 'holiday' || id === 'wage') put('day', calendarDate(s))
+  if (id === 'notice') {
+    const days = [...s.matchAll(/(?<![\d.,年月日])(\d{1,4})日前/g)]
+    if (days.length === 1 && !/\d+日/.test(s.replace(days[0][0], ''))) put('notice', Number(days[0][1]))
+  }
+  const anchor = anchors[id]
+  if (anchor && s.split('円').length === 2 && !/円(?:[\d半]|と\d+銭)/.test(s)) {
+    const raw = anchor.pattern.exec(s)?.[1]
+    if (raw) put(anchor.key, yen(raw))
+  }
+  if (['interest', 'damages', 'consumer-delay'].includes(id) && s.split('%').length === 2) {
+    const rate = /(?:年利|年率|(?<!\d)年)(?:が|は|の|:)?(\d{1,4})(?:\.(\d{1,2}))?%(?![\d.])/.exec(s)
+    if (rate) put('rate', Number(rate[1] + (rate[2] ?? '').padEnd(2, '0')))
+  }
+  return facts
+}

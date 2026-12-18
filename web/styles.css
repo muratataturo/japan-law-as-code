@@ -255,7 +255,6 @@ textarea {
 .pagination,
 .stat > span,
 .question form,
-.rank,
 .auto,
 .question-examples,
 .filters-top,
@@ -552,17 +551,10 @@ footer {
   font-size: 15px;
   margin-left: 10px;
 }
-.topic-matches p,
-.rank {
+.topic-matches p {
   font-size: 12px;
   color: var(--muted);
   margin-top: 3px;
-}
-.rank {
-  color: var(--brand);
-  font-weight: 600;
-  gap: 5px;
-  flex: none;
 }
 .workspace,
 .log-grid {

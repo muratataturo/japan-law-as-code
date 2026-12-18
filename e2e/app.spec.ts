@@ -54,10 +54,10 @@ test('1分の差、条件の固定、例外の保留、入力訂正、原文の�
 test('質問の数値と適用条件を区別し、範囲外と曖昧な質問で自動判定しない', async ({ page }) => {
   const requests: string[] = []
   await page.goto('./')
-  await page.locator('.question input').waitFor()
+  await page.locator('#question-input').waitFor()
   page.on('request', (request) => requests.push(request.url()))
   const ask = async (q: string) => {
-    await page.locator('.question input').fill(q)
+    await page.locator('#question-input').fill(q)
     await button(page, '論点を探す').click()
   }
   await ask('天気を教えて')
