@@ -9,8 +9,8 @@
     "invalid": 22660,
     "calculated": 562396
   },
-  "examples": 230,
-  "exampleDigest": "37064346818e366f9a33dac0c18e65d09241f5ed0ae28cc08c28db758df35b0a",
+  "examples": 285,
+  "exampleDigest": "6968dc3906d30531066019ec81d85d3255dc112b6c41da22878abaa91ed66993",
   "scenariosHash": "cd6becab53d3d702eac250d809416beead09bd018b3fd06a65f9736f856e9758",
   "results": [
     {

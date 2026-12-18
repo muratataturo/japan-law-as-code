@@ -6,13 +6,24 @@ import { examples } from '../src/examples/index.ts'
 import { cite } from '../src/source.ts'
 import { digest, issue, replay } from '../src/receipt.ts'
 
-test('すべてのルールに正常に評価できる例と出典をたどれる例がある', () => {
+test('すべてのルールに通常の判定・情報不足・入力エラーと、出典をたどれる事例がある', () => {
   for (const rule of rules) {
     const group = examples.filter((e) => e.rule === rule.id)
     assert.ok(
       group.some((e) => ['met', 'unmet', 'calculated'].includes(e.status)),
       rule.id,
     )
+    for (const status of ['missing', 'invalid']) {
+      const cases = group.filter((e) => e.status === status)
+      assert.ok(cases.length, rule.id + ' ' + status)
+      for (const e of cases) {
+        const d = decide(e.rule, e.facts)
+        assert.equal(d.status, status, e.id)
+        assert.deepEqual(d.values, {}, e.id)
+        assert.ok(d.detail.trim(), e.id)
+        assert.ok(d.refs.length, e.id)
+      }
+    }
     assert.ok(
       group.some((e) => e.source?.note && e.source.title && e.source.url),
       rule.id,
