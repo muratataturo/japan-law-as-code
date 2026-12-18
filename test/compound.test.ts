@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { single, complex, challenge, outside } from '../checks/questions.ts'
-import { groups, salaryQuestions } from '../checks/compound.ts'
+import { groups, salaryQuestions, spoken } from '../checks/compound.ts'
 import { rules } from '../src/registry.ts'
 import { progress } from '../src/consult/dialog.ts'
 import { salary } from '../src/consult/salary/model.ts'
@@ -249,4 +249,61 @@ test('引き継ぎは用途を限定する。税込額、法的前提、日付�
   for (const q of ['2025年の年収5000万の税金', '年収5億円の税金', '年収500万円、社保600万円。税金は？']) {
     assert.throws(() => previewSalary(intake(q)), q)
   }
+})
+
+test('口語の複合相談。条件が足りないときも論点ごとに確認し、他の自治体を台東区とみなさない', () => {
+  for (const [q, wanted] of spoken)
+    assert.deepEqual(
+      intake(q)
+        .items.map((p) => p.session.rule.id)
+        .sort(),
+      [...wanted].sort(),
+      q,
+    )
+  for (const q of [
+    '年収5,000万円、横浜市住まいです。税金の内訳が知りたい',
+    '年収800万、札幌市の住民税と所得税は？',
+  ]) {
+    const p = intake(q)
+    assert.ok(
+      p.notices.some((n) => n.includes('ほかの自治体')),
+      q,
+    )
+    assert.throws(() => previewSalary(p))
+  }
+  const limited = intake('年収5000万の税金と社保、手取りとふるさと納税の限度は？')
+  for (const label of ['ふるさと納税', '保険料', '振込額'])
+    assert.ok(limited.notices.some((t) => t.includes(label)))
+  assert.deepEqual(
+    itemFor(intake('月給20万、1日8時間勤務で休憩30分。最低賃金と休憩はどうですか'), 'break').session.facts,
+    { work: 480, rest: 30 },
+  )
+  assert.deepEqual(
+    itemFor(
+      intake('東京のコンビニで時給1200円、8時間バイトして休憩は30分です。違法？有休も取れる？'),
+      'break',
+    ).session.facts,
+    { work: 480, rest: 30 },
+  )
+})
+
+test('元本・通常の利率・延滞時の利率を区別し、他の残高・月利・希望の時給は転記しない', () => {
+  for (const [q, base, delay] of [
+    ['元本100万、利息が20%、返済が遅れたら25%。高すぎる？', 2000, 2500],
+    ['20万円を年利20%で借りた。延滞すると年30%。それぞれ上限超え？', 2000, 3000],
+    ['元本100万円。延滞すると年利18.5%。通常の金利は15%。利息の上限は？', 1500, 1850],
+  ] as const) {
+    const p = intake(q)
+    assert.equal(itemFor(p, 'interest').session.facts.rate, base, q)
+    assert.equal(itemFor(p, 'damages').session.facts.rate, delay, q)
+    if (q.startsWith('元本')) assert.equal(itemFor(p, 'interest').session.facts.principal, 1000000)
+  }
+  for (const topic of ['damages', 'interest']) {
+    const other = intake('他の対象元本30万円、年利18%。貸付の遅延損害金25%の上限は？')
+    assert.equal(itemFor(other, topic).session.facts.principal, undefined)
+    const monthly = intake('元本30万円、通常の利息は月利2%、遅延損害金は3%です')
+    assert.equal(itemFor(monthly, topic).session.facts.rate, undefined)
+  }
+  for (const q of ['希望時給1200円、休憩と有給は？', '求人の時給1200円。休憩と年次有給休暇は？'])
+    assert.ok(!intake(q).items.some((x) => x.session.rule.id === 'wage'))
 })
