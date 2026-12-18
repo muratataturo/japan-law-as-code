@@ -8,6 +8,11 @@ import { topicRule } from './topics.ts'
 
 type Label = [key: string, pattern: RegExp]
 // An amount in one clause must be tied to its own subject. No attribution by order.
+const principal: Label = [
+  'principal',
+  /(?:^|[、。,:;!?])(?:今回の)?(?:(?:借入れ?|貸付け?|ローン|借金)の?)?元本(?:が|は|:)?([\d,億万]+(?:円|万|億))(?=$|[。、,!?でのをと])/g,
+]
+const late = String.raw`(?:遅延損害金|遅延利率|遅延利息|延滞利息|延滞(?:したら|すると|すれば|時|の場合)|(?:返済|支払い?)(?:が|に|を)?遅れ(?:たら|ると|た場合))(?:の(?:年率|利率))?(?:が|は|:)?(?:年利|年率?)?(\d+(?:\.\d{1,2})?%)`
 const anchors: Record<string, Label[]> = {
   income: [
     ['taxable', /(?<!非)(?:課税所得|課税総所得金額|所得控除後の総所得金額)(?:が|は|:)?([\d,億万]+円)/g],
@@ -18,17 +23,13 @@ const anchors: Record<string, Label[]> = {
     ['preferred', /特例贈与(?:財産)?(?:の合計)?(?:が|は|:)?([\d,億万]+円)/g],
   ],
   interest: [
+    principal,
     [
       'rate',
       /(?<!遅延|延滞|損害金の|損害金)(?:通常(?:の)?(?:利率|年率|金利|利息)|年利|利息|借入金利)(?:が|は|:)?(?:年率?|年利)?(\d+(?:\.\d{1,2})?%)/g,
     ],
   ],
-  damages: [
-    [
-      'rate',
-      /(?:遅延損害金|遅延利率|遅延利息|延滞利息)(?:の(?:年率|利率))?(?:が|は|:)?(?:年利|年率?)?(\d+(?:\.\d{1,2})?%)/g,
-    ],
-  ],
+  damages: [principal, ['rate', new RegExp(late, 'g')]],
   designation: [['credited', /(?:本人請求と計画年休で取得済み|本人請求で取得済み)(?:は|が|:)?(\d+日)/g]],
   wage: [['hourly', /(?<!希望|最低|想定|平均)時給(?:は|が|:)?([\d,万]+円)/g]],
 }
@@ -64,10 +65,24 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   const d = start(rule, question)
   if (ids.length <= 1) return d
   const facts = { ...d.facts }
-  const raw = unambiguousText(question.replaceAll('どちらも', '両方とも'))
+  const raw = unambiguousText(
+    question
+      .replaceAll('どちらも', '両方とも')
+      .replace(/(?:上限|限度)(?:を)?超え(?:ていますか|てる|ますか)?(?=[?？。]|$)/g, '上限の確認'),
+  )
   if (!raw) return d
   const s = quantityWords(raw).replaceAll('パーセント', '%')
   if (!unambiguousText(s)) return d
+  if (id === 'break' && !/拘束|含む|含め|週の|勤務予定|希望|予定|毎週|残業|所定|応募|変則/.test(s)) {
+    // Separate a restatement of the topic from the duration of an actual break.
+    const shorter = s
+      .replace(/(\d+時間(?:半|\d+分)?)(?:アルバイト|バイト)し(?:て|た)(?=[、。,!何休]|$)/g, '$1働いて')
+      .replace(
+        /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:は|について)(?:どうですか|大丈夫|教えて)?[?。]?$/,
+        '。',
+      )
+    if (shorter !== s) Object.assign(facts, start(rule, shorter).facts)
+  }
   const multipleLoans = ids.filter((t) => ['interest', 'consumer-delay', 'damages'].includes(t)).length > 1
   if (multipleLoans && ['interest', 'consumer-delay', 'damages'].includes(id)) {
     // An isolated quoted rate is not necessarily both the ordinary rate and the late rate.
@@ -77,13 +92,16 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   }
   if (!/希望|想定|予定|求人|欲しい|見込|別件|別の人|違う人|異なる|訂正|別の契約|他の契約/.test(s)) {
     for (const [key, pattern] of anchors[id] ?? []) {
+      if (key === 'rate' && /月利|日歩|月率|日率|1日あたり|1か月あたり/.test(s)) continue
+      if (
+        key === 'principal' &&
+        ((s.match(/元本/g) ?? []).length !== 1 || /別の借|他の借|複数の借|別の貸|ほかの貸|貸付先が違/.test(s))
+      )
+        continue
       if (key === 'rate' && ids.includes('consumer-delay') && id === 'damages') continue
       if (key === 'rate' && id === 'interest') {
         // A late-payment clause can itself say 年利. Remove it before looking for the ordinary rate.
-        const ordinary = s.replace(
-          /(?:遅延損害金|遅延利息|遅延利率|延滞利息)(?:の(?:年率|利率))?(?:が|は|:)?(?:年利|年率?)?\d+(?:\.\d+)?%/g,
-          '、',
-        )
+        const ordinary = s.replace(new RegExp(late, 'g'), '、')
         capture(rule, facts, key, ordinary, pattern)
       } else capture(rule, facts, key, s, pattern)
     }

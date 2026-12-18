@@ -1,3 +1,4 @@
+import { spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { salary } from '../salary/model.ts'
@@ -80,6 +81,7 @@ export function topicsFor(question: string): Intake {
     if (id === 'election' && /人気投票|投票所|投票用紙/.test(s)) continue
     add(id, hit[0])
   }
+  spokenTopics(s, topics, add, notices)
   if (/相続|遺産|亡くな/.test(s)) {
     const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
     if (split) add('inheritance', split[0])
@@ -103,7 +105,7 @@ export function topicsFor(question: string): Intake {
   if (topics.has('allowance') && /相続税の計算で養子/.test(s) && !/総額|税額/.test(s)) topics.delete('estate')
   if (
     topics.has('designation') &&
-    !/付与|(?:有給|年休|有休)(?:休暇)?の?日数|何日(?:もら|取れ|つく)|(?:有給|有休|年休)(?:休暇)?[とや・、]|(?:取得|義務)(?:と|や|・|、)(?:有給|有休|年休)/.test(
+    !/付与|(?:有給|年休|有休)(?:休暇)?の?日数|何日(?:もら|取れ|つく|[?。])|(?:有給|有休|年休)(?:休暇)?[とや・、]|(?:取得|義務)(?:と|や|・|、)(?:有給|有休|年休)/.test(
       s,
     )
   )
@@ -115,7 +117,10 @@ export function topicsFor(question: string): Intake {
     topics.delete('wage')
   if (topics.has('stock') && !/国会|衆議院|参議院|議院|再可決|再議決/.test(s)) topics.delete('quorum')
   if (topics.has('damages') || topics.has('consumer-delay')) {
-    const loan = /貸金|借金|借入|貸付|利息制限|ローン|元本|年利|返済|利息の上限|利息と/.test(s)
+    const loan =
+      /貸金|借金|借入|[万億円]を?借り|借りた(?:金|お金)|貸付|利息制限|ローン|元本|年利|返済|利息の上限|利息と/.test(
+        s,
+      )
     const retail = /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s)
     if (/消費者(?:契約)?の遅延損害金/.test(s) && !/(?:貸付|貸金|借入|ローン)(?:の)?遅延損害金/.test(s))
       topics.delete('damages')

@@ -5,12 +5,18 @@ import { smallNumbers } from '../numbers.ts'
 const annual = /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額/
 const specific = /住民税|区民税|市県民税|都民税|森林環境税|復興特別所得税/
 const burden =
-  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|確定申告/
+  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告/
 const outside =
   /税務署|納税証明|還付金|納付書|申告書の書き方|ふるさと納税(?:の)?(?:上限|限度)|法人(?:税|の売上)|世帯年収|合算年収/
 export function salaryIntent(question: string) {
   const s = question.normalize('NFKC').replace(/\s/g, '')
-  if (outside.test(s) && !specific.test(s) && !s.includes('所得税')) return false
+  if (
+    outside.test(s) &&
+    !specific.test(s) &&
+    !s.includes('所得税') &&
+    !(annual.test(s) && /税金|手取り/.test(s) && !/世帯年収|合算年収|法人の売上/.test(s))
+  )
+    return false
   if (/住民税(?:の|が|を)?(?:滞納|支払方法|納付方法|納付期限|通知書|納税証明)/.test(s) && !annual.test(s))
     return false
   const context = annual.test(s) || /会社員|サラリーマン|月給|給与(?:明細|所得|額)?|給料/.test(s)
@@ -78,20 +84,35 @@ export function salaryScopeWarnings(text: string) {
     notices.push(
       '給与以外の所得・家族構成・追加の控除などはこの試算に反映できません。条件が異なる場合は個別確認を選んでください。',
     )
+  if (
+    !/台東区/.test(s) &&
+    /(?:[市区町村県府都道]に住|在住|住まい|住所は|居住地|引っ越|[市区町村]の住民税)/.test(s)
+  )
+    notices.push(
+      '地域の税額を試算できるのは東京都台東区の例です。ほかの自治体は「地域の税額は保留する」を選べます。',
+    )
   return notices
 }
 export function salaryWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices = salaryScopeWarnings(text)
+  if (/ふるさと納税/.test(s)) notices.push('ふるさと納税の上限額や寄附による控除額は計算できません。')
+  if (
+    (s.match(new RegExp(labels, 'g')) ?? []).length > 1 ||
+    /[万億]円?(?:と|か|や|から|[-~〜])(?:年収)?[\d一二三四五六七八九十百千]/.test(s)
+  )
+    notices.push(
+      '年収に複数の候補があります。まず一つの年収を選び、結果の「年収を変更」から別の金額も試せます。',
+    )
   if (/月給|月収/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
   if (
-    /社会保険料(?!控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険料|社保(?:料)?(?:は|も|を)?いくら/.test(
+    /社会保険(?:料)?(?!料?控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険料|社保(?:料)?(?:は|も|を)?いくら/.test(
       s,
     )
   )
     notices.push('保険料そのものの算出は対象外です。負担した額を所得控除として入力できます。')
-  if (/手取り|差し引き|税引き?後/.test(s))
+  if (/手取り|差し引き|税引き?後|いくら残る/.test(s))
     notices.push(
       '同じ給与に対応する税額と入力した社会保険料を引いた年間の参考額まで計算できます。月々の振込額は扱いません。',
     )
