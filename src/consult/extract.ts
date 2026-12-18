@@ -1,7 +1,9 @@
 import type { Facts, Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
 import { japanDay } from './options.ts'
-import { readReply, smallNumbers } from './reply.ts'
+import { readReply } from './reply.ts'
+import { smallNumbers } from './numbers.ts'
+import { datedFacts, normalizeDates } from './dates.ts'
 
 function workplace(rule: Rule, s: string) {
   const f = rule.fields.prefecture
@@ -158,7 +160,19 @@ function sale(rule: Rule, facts: Facts, text: string) {
 
 // Initial values remain visible, removable proposals. No assumptions about legal scope.
 export function proposals(rule: Rule, question: string, today = japanDay()): Facts {
-  const s = unambiguousText(question)
+  // In an ISO date followed by a duration, the final digit before から belongs to
+  // the day. Keep ordinary numeric ranges subject to the shared ambiguity guard.
+  if (question.length > 300) return {}
+  const original =
+    rule.id === 'period'
+      ? question
+          .normalize('NFKC')
+          .replace(/(?<![\d./-])(\d{4})([/-])(\d{1,2})\2(\d{1,2})(?=から\d)/g, '$1年$3月$4日')
+      : question
+  const text = unambiguousText(original)
+  if (!text) return {}
+  const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
+  const s = hasDate ? normalizeDates(text) : text
   if (!s) return {}
   const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : s)
   if (rule.id === 'wage') {
@@ -166,6 +180,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
     if (place) facts.prefecture = place
   }
   if (rule.id === 'holiday' || rule.id === 'wage') dateOfDay(rule, facts, s, today)
+  if (hasDate) Object.assign(facts, datedFacts(rule, s, today))
   if (rule.id === 'leave') leave(rule, facts, s, today)
   if (rule.id === 'postpartum' && (smallNumbers(s).match(/\d+日/g) ?? []).length === 1)
     capture(

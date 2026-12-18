@@ -1,0 +1,165 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { asOf } from '../src/source.ts'
+import { rules, getRule } from '../src/registry.ts'
+import type { Facts } from '../src/engine.ts'
+import { calendar } from '../src/consult/dates.ts'
+import { proposals, start, progress } from '../src/consult/dialog.ts'
+import { readReply } from '../src/consult/reply.ts'
+
+const today = '2026-12-18'
+const propose = (id: string, s: string) => proposals(getRule(id)!, s, today)
+
+test('昭和元年の初日から法令基準日まで、毎日を独立の日本暦実装と照合する', () => {
+  const format = new Intl.DateTimeFormat('ja-JP-u-ca-japanese', { dateStyle: 'long', timeZone: 'Asia/Tokyo' })
+  let count = 0
+  for (let t = Date.parse('1926-12-25'); t <= Date.parse(asOf); t += 86400000) {
+    const formatted = format.format(t)
+    assert.equal(calendar(formatted, today), new Date(t).toISOString().slice(0, 10), formatted)
+    count++
+  }
+  assert.ok(count > 36500)
+})
+
+test('初日・末日・閏日・元年、漢数字と全角入力を検査し、改元前後の不正な表記は聞き直す', () => {
+  const holiday = getRule('holiday')!
+  for (const [text, value] of [
+    ['昭和元年12月25日', '1926-12-25'],
+    ['昭和６４年１月７日', '1989-01-07'],
+    ['平成元年1月8日', '1989-01-08'],
+    ['平成31年4月30日', '2019-04-30'],
+    ['令和元年五月一日', '2019-05-01'],
+    ['令和６年２月２９日', '2024-02-29'],
+    ['令和八年九月二十二日', '2026-09-22'],
+    ['令和08年09月22日', '2026-09-22'],
+    ['2026/9/22', '2026-09-22'],
+  ]) {
+    assert.deepEqual(readReply(holiday, 'day', {}, text + 'です。', today), { kind: 'answer', value }, text)
+    assert.deepEqual(propose('holiday', text + 'は祝日？'), { day: value }, text)
+  }
+  for (const s of [
+    '昭和元年12月24日',
+    '昭和64年1月8日',
+    '平成元年1月7日',
+    '平成31年5月1日',
+    '平成32年1月1日',
+    '令和元年4月30日',
+    '令和0年6月1日',
+    '令和100年1月1日',
+    '令和8年2月29日',
+    '令和八年四月三十一日',
+    '令和2026年9月22日',
+    '令和八年九月',
+    '令和九月二十二日',
+    '大正15年1月1日',
+    '昭和六四年1月7日',
+    '令和元年1月1日と令和8年9月22日',
+    '令和8年9月22日か23日',
+    '令和8年9月22日と明日',
+  ]) {
+    assert.equal(readReply(holiday, 'day', {}, s, today).kind, 'error', s)
+    assert.deepEqual(propose('holiday', s + 'は祝日？'), {}, s)
+  }
+})
+
+test('日付のある全11テーマ・16欄で、何の日かが明記された値を取り込む', () => {
+  assert.deepEqual(propose('period', '2026-09-01から2か月の期間計算'), {
+    event: '2026-09-01',
+    amount: 2,
+    unit: 'months',
+  })
+  assert.deepEqual(propose('period', '2026-02-29から2か月の期間計算'), {})
+  assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
+  const checked = new Set<string>()
+  const rows: [string, string, Facts][] = [
+    ['holiday', '令和8年9月22日は国民の休日？', { day: '2026-09-22' }],
+    [
+      'wage',
+      '令和八年十月一日に東京都で時給1,300円で働いた。最低賃金を確認したい',
+      { day: '2026-10-01', hourly: 1300, prefecture: '東京都' },
+    ],
+    ['adult', '平成20年4月1日生まれです。今日の時点で成人ですか？', { born: '2008-04-01', on: today }],
+    [
+      'election',
+      '生年月日が2008年4月1日、選挙期日は令和8年4月1日です。',
+      { born: '2008-04-01', on: '2026-04-01' },
+    ],
+    [
+      'period',
+      '令和8年9月1日から2か月の期間計算をしたい',
+      { event: '2026-09-01', amount: 2, unit: 'months' },
+    ],
+    ['period', '今日から14日間です。民法の期間計算は？', { event: today, amount: 14, unit: 'days' }],
+    ['period', '2026年9月1日から三週間です。', { event: '2026-09-01', amount: 3, unit: 'weeks' }],
+    ['period', '2026年9月1日から1年で満了', { event: '2026-09-01', amount: 1, unit: 'years' }],
+    ['registry', '昨日生まれた子の出生届の期限は？', { event: 'birth', on: '2026-12-17' }],
+    [
+      'registry',
+      '2026年1月5日に死亡したことを知りました。死亡届の期限は？',
+      { event: 'death', on: '2026-01-05' },
+    ],
+    [
+      'appeal',
+      '処分日は令和8年1月1日、処分を知った日は令和8年1月8日。審査請求の期限は？',
+      { made: '2026-01-01', learned: '2026-01-08' },
+    ],
+    [
+      'suit',
+      '処分を知った日は2026/1/8、処分があった日は2026-01-01。取消訴訟はいつまで？',
+      { made: '2026-01-01', learned: '2026-01-08' },
+    ],
+    ['court-day', '調整前の期限は令和8年9月22日。', { end: '2026-09-22' }],
+    [
+      'cooling',
+      '訪問販売です。起算日は2026年10月1日、通知を送った日は2026年10月7日です',
+      { method: 'door', start: '2026-10-01', sent: '2026-10-07' },
+    ],
+    ['mail-return', '通販で昨日商品を受け取った。返品できる？', { received: '2026-12-17' }],
+  ]
+  for (const [id, q, facts] of rows) {
+    const r = getRule(id)!
+    const actual = propose(id, q)
+    assert.deepEqual(actual, facts, q)
+    for (const k of Object.keys(actual)) if (r.fields[k].type === 'date') checked.add(id + '.' + k)
+    const session = start(r, '', actual)
+    assert.notEqual(progress(session).decision.status, 'invalid', q)
+    assert.ok(!('applicability' in actual))
+  }
+  const fields = rules.flatMap((r) =>
+    Object.entries(r.fields)
+      .filter(([, f]) => f.type === 'date')
+      .map(([k]) => r.id + '.' + k),
+  )
+  assert.deepEqual(checked, new Set(fields))
+  assert.equal(checked.size, 16)
+})
+
+test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {
+  for (const [id, q] of [
+    ['adult', '生年月日が2008年4月1日か4月2日です'],
+    ['adult', '生年月日は2008年4月1日、確認日が令和元年1月7日です'],
+    ['adult', '誕生日は昨日でした'],
+    ['adult', '2026年9月22日について'],
+    ['election', '2026年1月1日の期日前投票です'],
+    ['appeal', '処分日は2026-03-01と処分日は2026-03-02'],
+    ['appeal', '2026年3月1日に通知が届きました'],
+    ['appeal', '処分日は2026年3月1日頃です'],
+    ['suit', '処分日は2026年3月1日、2日後に知りました'],
+    ['cooling', '契約をしたのは2026年3月1日です'],
+    ['mail-return', '2026年3月1日に注文した'],
+    ['period', '2026年4月1日から2026年7月1日までの数え方'],
+  ]) {
+    const actual = propose(id, q)
+    if (q.includes('2日後')) assert.equal(actual.learned, undefined, q)
+    else assert.deepEqual(actual, {}, q)
+  }
+  for (const q of ['死亡日が2026年1月5日です。死亡届の期限は？', '死亡届は2026年1月5日に提出した'])
+    assert.deepEqual(propose('registry', q), { event: 'death' }, q)
+  for (const q of [
+    '令和8年4月1日から7日まで',
+    '令和8年4月1日から1年半',
+    '令和8年4月1日から2か月と4日',
+    '令和8年4月1日から2か月か3か月',
+  ])
+    assert.equal(propose('period', q).amount, undefined, q)
+})
