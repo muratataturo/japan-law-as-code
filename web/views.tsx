@@ -500,7 +500,10 @@ export function Results({ focused }: { focused?: string }) {
             {passed}
             <small> / {examples.length} 件</small>
           </b>
-          <p>状態と指定した値が一致</p>
+          <a className="go-audit" href="#results/audit">
+            公開ログを一括照合
+            <ArrowRight size={14} />
+          </a>
         </div>
         <div className="panel stat">
           <span>

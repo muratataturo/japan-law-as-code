@@ -32,6 +32,8 @@ import './report.css'
 import './records.css'
 import './history.css'
 import './laws.css'
+import { LiveAudit } from './audit.tsx'
+import './audit.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
@@ -95,6 +97,10 @@ function App() {
     }
   }, [])
   useEffect(() => {
+    if (fragment === '#results/audit') {
+      document.title = '公開ログの一括照合 | 条文ラボ'
+      return
+    }
     if (fragment.startsWith('#laws/article/')) {
       document.title =
         (provisionIndex().paragraphs.get(fragment.slice('#laws/article/'.length))?.citation.label ??
@@ -254,6 +260,8 @@ function App() {
           />
         ) : page === 'examples' ? (
           <Examples filters={filters} set={setFilters} />
+        ) : page === 'results' && fragment === '#results/audit' ? (
+          <LiveAudit />
         ) : page === 'results' ? (
           <Results key={fragment} focused={fragment.match(/^#results\/rule\/([a-z0-9-]+)$/)?.[1]} />
         ) : page === 'probe' ? (

@@ -16,6 +16,7 @@ import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
 import type { Notes, Review } from './review.tsx'
 import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
+import { AuditLink } from './audit.tsx'
 import { SampleShelf, publicLink } from './published.tsx'
 import { loadRow } from './load-row.ts'
 import { rowLink } from './distribution.tsx'
@@ -552,6 +553,7 @@ export function Logs(props: Props) {
             <Folio />
           </div>
           <SampleShelf />
+          <AuditLink />
         </>
       ) : (
         <SavedHistory {...props} />
