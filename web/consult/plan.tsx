@@ -17,7 +17,8 @@ import {
   type Plan,
 } from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
-import { StatusBadge } from '../ui.tsx'
+import { ceremonialNotice, ceremonialSource } from '../../src/consult/plan/family-transfer.ts'
+import { External, StatusBadge } from '../ui.tsx'
 
 function peek(item: Part, plan: Plan) {
   const { session } = item
@@ -61,13 +62,18 @@ function peek(item: Part, plan: Plan) {
   }
 }
 
-export function Notices({ plan }: { plan: Plan }) {
-  const notices = planNotices(plan)
+export function Notices({ plan, giftOnly = false }: { plan: Plan; giftOnly?: boolean }) {
+  const notices = planNotices(plan).filter((s) => !giftOnly || s === ceremonialNotice)
   if (!notices.length) return null
   return (
     <div className="plan-notices">
       {notices.map((text) => (
-        <p key={text}>{text}</p>
+        <p key={text}>
+          {text}
+          {text === ceremonialNotice && (
+            <External href={ceremonialSource}>国税庁　贈与税がかからない場合</External>
+          )}
+        </p>
       ))}
     </div>
   )

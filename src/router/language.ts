@@ -81,10 +81,21 @@ export function otherTransfer(text: string) {
     text,
   )
 }
+export function inStorePurchase(text: string) {
+  return (
+    /(?:店頭|店舗|実店舗|お店)で(?:商品を)?(?:購入|買った|買い物|注文)/.test(text) &&
+    !/通信販売|通販|ネット(?:で|から)(?:商品を)?(?:購入|注文|買っ)|オンライン(?:で)?(?:購入|注文)/.test(text)
+  )
+}
 export function hintsFor(id: string, text: string) {
   if (id === 'gift' && otherTransfer(text)) return []
   return (hints[id] ?? []).flatMap((pattern) => text.match(pattern)?.slice(0, 1) ?? [])
 }
 export function excluded(id: string, text: string) {
+  if (id === 'marriage' && /結婚(?:の?お?)祝/.test(text) && !/結婚(?!の?お?祝)|婚姻|入籍/.test(text))
+    return true
+  if (id === 'adult' && /成人(?:の?お?)祝/.test(text) && !/成人(?!の?お?祝)|成年年齢|大人/.test(text))
+    return true
+  if (id === 'mail-return' && inStorePurchase(text)) return true
   return !!exclusions[id]?.test(text)
 }

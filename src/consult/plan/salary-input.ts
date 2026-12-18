@@ -1,3 +1,4 @@
+import { familyTransfer } from './family-transfer.ts'
 import { yen } from '../../router/inputs.ts'
 import type { Facts } from '../../engine.ts'
 import { ceiling } from '../salary/tax.ts'
@@ -23,6 +24,20 @@ export function salaryIntent(question: string) {
     return false
   const context = annual.test(s) || /会社員|サラリーマン|月給|給与(?:明細|所得|額)?|給料/.test(s)
   if (specific.test(s)) return true
+  if (
+    annual.test(s) &&
+    /(?:国(?:と|や)(?:自治体|都道府県|市区町村)|(?:自治体|都道府県|市区町村)(?:と|や)国)(?:に|へ)(?:それぞれ|各々)?(?:いくら|どのくらい|どれだけ)(?:払|支払|納め)/.test(
+      s,
+    )
+  )
+    return true
+  if (
+    /(?:バイト|(?<!ア)パート|時給|正社員)/.test(s) &&
+    /(?:税金|所得税|税額|課税額)/.test(s) &&
+    /手取り|手元に/.test(s) &&
+    !/事業所得|売上|フリーランス/.test(s)
+  )
+    return true
   if (/日給・月給の時間換算|月給の換算/.test(s) && !annual.test(s)) return false
   if (!burden.test(s)) return false
   if (/(?:課税所得|所得控除後)(?:が|は|:)?[\d,]+万?円/.test(s) && !specific.test(s) && !annual.test(s))
@@ -117,7 +132,9 @@ export function salaryPair(text: string): [number, number] | undefined {
   const s = original.replace(/\s/g, '')
   if (
     salaryScopeWarnings(s).length ||
-    !/(?:比べ|比較|それぞれ|変わ|差|どれだけ|増え|減る|違い|→|どっち|どちら|vs)/i.test(s)
+    !/(?:比べ|比較|それぞれ|変わ|差|どれだけ|増え|減る|違い|→|どっち|どちら|vs|[万億円]の税負担(?:を|と|は))/i.test(
+      s,
+    )
   )
     return
   if (
@@ -135,12 +152,23 @@ export function salaryPair(text: string): [number, number] | undefined {
   const suffix = s.slice(hit.index + hit[0].length)
   if (
     lead.test(prefix) ||
+    /^を.{0,10}から(?:もら|貰|受け取|贈与)|^の贈与/.test(suffix) ||
     /^(?:[.円半%]|台|強|弱|ずつ|前後|程度|ぐらい|くらいの|から|以外|を除|ではな|でな|じゃな|かも|以内|ごと|\/|毎月|月額)/.test(
       suffix,
     )
   )
     return
-  const rest = (prefix + ' ' + suffix).replace(/2026年|令和(?:8|八)年/g, '')
+  // Only strip an independently labelled transfer. A third unexplained amount
+  // or an overlapping amount ("年収500万と600万を親から…") still blocks the pair.
+  const transfer = familyTransfer(s)
+  if (
+    transfer &&
+    transfer.index < hit.index + hit[0].length &&
+    transfer.index + transfer.text.length > hit.index
+  )
+    return
+  const extra = prefix + ' ' + suffix
+  const rest = (transfer ? extra.replace(transfer.text, '') : extra).replace(/2026年|令和(?:8|八)年/g, '')
   if (/[\d〇零一二三四五六七八九十百千万億]/.test(rest) || new RegExp(labels).test(rest)) return
   const a = yenAmount(hit[1]),
     b = yenAmount(hit[2])
