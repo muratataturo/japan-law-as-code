@@ -11,6 +11,7 @@ export type Dialog = {
   proposed: string[]
   skipped: string[]
   editing?: string
+  last?: string
 }
 
 function hours(text: string) {
@@ -115,7 +116,7 @@ export function answer(session: Dialog, key: string, value?: Scalar): Dialog {
   const facts = { ...session.facts }
   const discard = new Set([key])
   const depends = dependent[rule.id]?.[key]
-  if (depends && Object.hasOwn(facts, key) && facts[key] !== value) {
+  if (depends && facts[key] !== value) {
     discard.add(depends)
     delete facts[depends]
   }
@@ -129,5 +130,6 @@ export function answer(session: Dialog, key: string, value?: Scalar): Dialog {
     proposed: session.proposed.filter((k) => !discard.has(k)),
     skipped,
     editing: undefined,
+    last: key,
   }
 }

@@ -1,16 +1,28 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Search, ChevronRight, MessageCircleQuestion, CornerDownLeft } from 'lucide-react'
-import { route, suggestions } from '../src/router/index.ts'
+import { route } from '../src/router/index.ts'
 import type { Match, Routing } from '../src/router/index.ts'
 import type { Facts } from '../src/engine.ts'
+import { proposals } from '../src/consult/dialog.ts'
 import { getRule } from '../src/registry.ts'
 import { base, External, describe } from './ui.tsx'
 import './questions.css'
-function Choice({ item, question, open }: { item: Match; question: string; open: (facts: Facts) => void }) {
+type Handoff = (id: string, question: string, facts: Facts) => void
+function Choice({
+  item,
+  question,
+  open,
+  consult,
+}: {
+  item: Match
+  question: string
+  open: (facts: Facts) => void
+  consult: Handoff
+}) {
   const [skipped, setSkipped] = useState<string[]>([])
   const { id, terms, direct, score } = item
   const rule = getRule(id)!
-  const raw = suggestions(id, question)
+  const raw = proposals(rule, question)
   const values = Object.fromEntries(Object.entries(raw).filter(([key]) => !skipped.includes(key)))
   const descriptions = describe(id, raw)
   const rows = Object.keys(rule.fields)
@@ -60,6 +72,19 @@ function Choice({ item, question, open }: { item: Match; question: string; open:
       {!rows.length && /\d/.test(question.normalize('NFKC')) && (
         <p className="unparsed">仮入力できる数値や日付を特定できませんでした。条件を直接入力できます。</p>
       )}
+      <a
+        className="ask-query-link"
+        href="#ask"
+        onClick={(e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return
+          e.preventDefault()
+          consult(id, question, values)
+        }}
+      >
+        <MessageCircleQuestion size={16} />
+        相談タブで一問ずつ進める
+        <ChevronRight size={15} />
+      </a>
     </div>
   )
 }
@@ -69,7 +94,13 @@ function subscribe(fn: () => void) {
   narrow.addEventListener('change', fn)
   return () => narrow.removeEventListener('change', fn)
 }
-export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts: Facts) => void }) {
+export function QuestionBox({
+  useCandidate,
+  consult,
+}: {
+  useCandidate: (id: string, facts: Facts) => void
+  consult: Handoff
+}) {
   const small = useSyncExternalStore(subscribe, () => narrow.matches)
   const [q, setQ] = useState('')
   const [answer, setAnswer] = useState<Routing>()
@@ -211,6 +242,12 @@ export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts
                       key={x.id}
                       item={x}
                       question={q}
+                      consult={(id, text, facts) => {
+                        consult(id, text, facts)
+                        setExpanded(false)
+                        setAnswer(undefined)
+                        setQ('')
+                      }}
                       open={(facts) => {
                         useCandidate(x.id, facts)
                         setExpanded(false)

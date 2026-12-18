@@ -1,0 +1,227 @@
+import { useRef, useState } from 'react'
+import { ArrowRight, CalendarDays, ChevronRight, Check, ChevronDown, CircleAlert, Clock3 } from 'lucide-react'
+import { fieldError, type Scalar } from '../../src/engine.ts'
+import type { Dialog } from '../../src/consult/dialog.ts'
+import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
+import { readReply, inputUnit } from '../../src/consult/reply.ts'
+import { promptFor } from '../../src/consult/prompts.ts'
+
+function hint(session: Dialog, id: string) {
+  const { rule, facts } = session
+  const field = rule.fields[id]
+  if (field.type === 'choice') return '候補の言葉で回答'
+  if (field.type === 'date') return '例　2026年9月22日'
+  const unit = inputUnit(rule, id, facts)
+  if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
+  if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
+  if (unit === 'bp') return '例　14.6%'
+  if (unit === 'か月') return '例　18か月、1年半'
+  return '数字で回答' + (unit ? '（' + unit + '）' : '')
+}
+function guidance(session: Dialog, id: string) {
+  const { rule } = session
+  if (rule.id === 'income' && id === 'taxable')
+    return '年収や売上は使いません。所得控除後、千円未満を切り捨てる前の金額です。'
+  if (id === 'rate') return '年率を％で入力してください。小数第2位まで扱えます。'
+  return rule.fields[id].help
+}
+
+export function Response({
+  session,
+  id,
+  problem,
+  reply,
+  edit,
+  cancel,
+}: {
+  session: Dialog
+  id: string
+  problem?: { detail: string; keys: string[] }
+  reply: (v?: Scalar) => void
+  edit: (key: string) => void
+  cancel: () => void
+}) {
+  const { rule, facts, editing } = session
+  const field = rule.fields[id]
+  const [text, setText] = useState('')
+  const [error, setError] = useState('')
+  const input = useRef<HTMLInputElement>(null)
+  const [today] = useState(japanDay)
+  const options = optionsFor(rule, id, facts, today)
+  const help = guidance(session, id)
+  const isChoice = field.type === 'choice'
+  const place = id === 'prefecture' && isChoice
+  const typed = !isChoice || place || ('yes' in field.choices && 'no' in field.choices)
+  const value = facts[id]
+  const selected = value !== undefined
+  const hasCalendar = field.type === 'date'
+  const interpreter = readReply(rule, id, facts, text, today)
+  function send() {
+    if (interpreter.kind === 'error') {
+      setError(interpreter.message)
+      input.current?.focus()
+      return
+    }
+    reply(interpreter.kind === 'skip' ? undefined : interpreter.value)
+  }
+  return (
+    <>
+      {problem && (
+        <div className="ask-problem">
+          <strong>
+            <CircleAlert size={16} />
+            入力の組み合わせを確認してください
+          </strong>
+          <p>{problem.detail}</p>
+          {problem.keys.map((k) => (
+            <button key={k} type="button" aria-pressed={k === id} onClick={() => edit(k)}>
+              {rule.fields[k].label}を変更
+            </button>
+          ))}
+        </div>
+      )}
+      <h2 tabIndex={-1} data-ask-focus>
+        {promptFor(rule, id, facts)}
+      </h2>
+      {help && (
+        <p className="ask-explain" id="ask-hint">
+          {help}
+        </p>
+      )}
+      {selected && (
+        <p className="ask-current">
+          {session.proposed.includes(id) ? '質問から読み取った値' : '現在の回答'}　
+          <b>{formatValue(field, value)}</b>
+        </p>
+      )}
+      {options.length > 0 && (
+        <div
+          className={'ask-options ' + (isChoice && !place ? 'picker-answers' : 'quick-answers')}
+          role="group"
+          aria-label={field.label + 'の選択肢'}
+        >
+          {options.map((o) => (
+            <button
+              type="button"
+              key={o.value}
+              aria-pressed={value === o.value}
+              onClick={() => reply(o.value)}
+            >
+              <span>{o.label}</span>
+              {hasCalendar && <small>{String(o.value).replaceAll('-', '/')}</small>}
+              {isChoice && !place && (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
+            </button>
+          ))}
+        </div>
+      )}
+      {place && (
+        <label className="ask-prefecture">
+          <select
+            aria-label="全国の都道府県から選ぶ"
+            value=""
+            onChange={(e) => {
+              if (e.target.value) reply(e.target.value)
+            }}
+          >
+            <option value="">全国の都道府県から選ぶ</option>
+            {Object.entries(field.choices).map(([k, v]) => (
+              <option key={k} value={k}>
+                {v}
+              </option>
+            ))}
+          </select>
+          <ChevronDown size={17} />
+        </label>
+      )}
+      {typed && (
+        <form
+          className="ask-reply"
+          onSubmit={(e) => {
+            e.preventDefault()
+            send()
+          }}
+        >
+          <div className="ask-reply-row">
+            <input
+              id="consult-reply"
+              type="text"
+              autoComplete="off"
+              spellCheck={false}
+              ref={input}
+              value={text}
+              aria-label={field.label + 'の回答'}
+              aria-describedby={
+                [help && 'ask-hint', error && 'ask-error', field.type === 'integer' && 'ask-unit']
+                  .filter(Boolean)
+                  .join(' ') || undefined
+              }
+              aria-invalid={!!error || undefined}
+              onChange={(e) => {
+                setText(e.target.value)
+                setError('')
+              }}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229))
+                  e.preventDefault()
+              }}
+              placeholder={place ? '例　東京です' : hint(session, id)}
+            />
+            {hasCalendar && (
+              <label className="ask-calendar" title="カレンダーから回答を選ぶ">
+                <CalendarDays size={20} />
+                <input
+                  type="date"
+                  aria-label="カレンダーから回答を選ぶ"
+                  onChange={(e) => {
+                    const date = e.target.value
+                    if (!fieldError(field, date)) {
+                      setText(date)
+                      setError('')
+                    }
+                  }}
+                />
+              </label>
+            )}
+            <button className="button primary" type="submit">
+              回答する
+              <ArrowRight size={16} />
+            </button>
+          </div>
+          {field.type === 'integer' && (
+            <p className="ask-unit" id="ask-unit">
+              {interpreter.kind === 'answer' ? (
+                <>
+                  入力した値　<b>{formatValue(field, interpreter.value)}</b>
+                </>
+              ) : field.unit === '分' ? (
+                '数字だけの回答は分単位です。'
+              ) : field.unit === 'bp' ? (
+                '数字だけの回答は％で扱います。'
+              ) : field.unit === '円' ? (
+                '数字だけの回答は円単位です。'
+              ) : (
+                '例にない値も直接入力できます。'
+              )}
+            </p>
+          )}
+          {error && (
+            <p id="ask-error" role="alert" className="ask-warning">
+              {error}
+            </p>
+          )}
+        </form>
+      )}
+      <div className="ask-answer-tools">
+        {editing && (
+          <button type="button" className="plain" onClick={cancel}>
+            変更をやめる
+          </button>
+        )}
+        <button type="button" className="plain" onClick={() => reply()}>
+          <Clock3 size={15} />
+          {selected ? 'この項目を未入力に戻す' : 'わからないので後で答える'}
+        </button>
+      </div>
+    </>
+  )
+}

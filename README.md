@@ -1,6 +1,8 @@
 # 条文ラボ　Japan Law as Code
 
-[**判定画面を開く**](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+[**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+
+[相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)で「実働8時間1分。休憩は足りる？」と聞くと、足りない条件を一つずつ確認します。選択肢か短い文章で回答して、根拠と再計算できるログを確認できます。
 
 **休憩は45分。実働が8時間から8時間1分になると、どう変わる？**
 

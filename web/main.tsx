@@ -8,6 +8,7 @@ import {
   Files,
   History,
   LibraryBig,
+  MessagesSquare,
   Scale,
 } from 'lucide-react'
 import { examples } from '../src/examples/index.ts'
@@ -38,12 +39,14 @@ import './audit.css'
 import { FieldReview } from './field-review.tsx'
 import { studyFor } from '../checks/readings.ts'
 import './field-review.css'
+import { Consult, fresh, fromFields, type Conversation } from './consult/index.tsx'
 import './print.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
 const pages = [
   { id: 'work', label: '判定する', icon: Scale },
+  { id: 'ask', label: '相談する', icon: MessagesSquare },
   { id: 'examples', label: '事例集', icon: Files },
   { id: 'results', label: '検証レポート', icon: ChartNoAxesCombined },
   { id: 'laws', label: '法令索引', icon: LibraryBig },
@@ -77,6 +80,11 @@ function App() {
   const [draft, setDraft] = useState<Draft>(() => route().draft ?? initial)
   const [fragment, setFragment] = useState(() => location.hash)
   const [filters, setFilters] = useState(emptyFilters)
+  const [consult, setConsult] = useState<Conversation>(fresh)
+  function guide(c: Conversation) {
+    setConsult(c)
+    location.hash = 'ask'
+  }
   const [about, setAbout] = useState(false)
   const [history, setHistory] = useState(loadSaved)
   const [selected, setSelected] = useState('')
@@ -201,7 +209,15 @@ function App() {
               aria-current={page === id || (page === 'probe' && id === 'results') ? 'page' : undefined}
             >
               <Icon size={19} strokeWidth={1.8} />
-              <span>{label}</span>
+              <span>
+                {id === 'results' ? (
+                  <>
+                    検証<span className="rail-long">レポート</span>
+                  </>
+                ) : (
+                  label
+                )}
+              </span>
               {id === 'logs' && history.list.length > 0 && (
                 <span className="save-count">{history.list.length}</span>
               )}
@@ -248,7 +264,17 @@ function App() {
             <img src="./mark.svg" width="31" height="31" alt="" />
             <span>条文ラボ</span>
           </a>
-          <QuestionBox useCandidate={(id, facts) => edit({ id, facts, origin: 'question' })} />
+          {page === 'ask' ? (
+            <span className="ask-header-title">
+              <MessagesSquare size={19} />
+              相談する
+            </span>
+          ) : (
+            <QuestionBox
+              useCandidate={(id, facts) => edit({ id, facts, origin: 'question' })}
+              consult={(id, question, facts) => guide(fromFields(id, facts, question, Object.keys(facts)))}
+            />
+          )}
           <span className="privacy">
             <LockKeyhole size={13} />
             入力はこの端末で処理
@@ -264,9 +290,25 @@ function App() {
         </div>
       </header>
       <main className="container" id="content" tabIndex={-1}>
-        {page === 'work' ? (
+        {page === 'ask' ? (
+          <Consult
+            conversation={consult}
+            set={setConsult}
+            openDetails={(id, facts) => edit({ id, facts: { ...facts }, origin: 'consult' })}
+          />
+        ) : page === 'work' ? (
           <Workbench
             draft={draft}
+            guide={() =>
+              guide(
+                fromFields(
+                  draft.id,
+                  draft.facts,
+                  '',
+                  draft.origin === 'question' ? Object.keys(draft.facts) : [],
+                ),
+              )
+            }
             change={edit}
             load={load}
             save={save}
