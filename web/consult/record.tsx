@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BookOpenCheck, ChevronDown, Download, FileJson } from 'lucide-react'
 import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
+import { confirmedGift } from '../../src/consult/plan/gift.ts'
 import { PayPanel } from './pay-comparison.tsx'
 import { confirmedComparison, type Plan } from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
@@ -21,6 +22,18 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.gift && (
+        <details className="record-part gift-link">
+          <summary>贈与の区分と根拠</summary>
+          <p>{record.gift.calculation.scope}</p>
+          <p>
+            {yen(record.gift.input.amount)}の贈与について、{record.gift.calculation.reason}
+          </p>
+          <External href={record.gift.calculation.source.url}>
+            {record.gift.calculation.source.title}
+          </External>
+        </details>
+      )}
       {record.comparison && (
         <details className="record-part pay-link">
           <summary>2つの年収の比較と根拠</summary>
@@ -138,6 +151,7 @@ function BuildRecord({ plan }: { plan: Plan }) {
       __CONSULT__,
       plan.family,
       confirmedComparison(plan),
+      confirmedGift(plan),
     ).then(
       (data) => {
         if (active) setRecord(data)
@@ -162,7 +176,7 @@ function BuildRecord({ plan }: { plan: Plan }) {
     <>
       <RecordView record={record} />
       <p>
-        確定した金額や日付を含みます。質問の原文と未確定の入力は含みません。保存したファイルは「履歴」で照合できます。
+        確定した金額や日付、選んだ条件を含みます。質問の原文と未確定の入力は含みません。保存したファイルは「履歴」で照合できます。
       </p>
       <button
         type="button"
@@ -193,7 +207,10 @@ export function RecordPanel({ plan }: { plan: Plan }) {
         <ChevronDown size={16} />
       </summary>
       {expanded && (
-        <BuildRecord key={JSON.stringify([entries, plan.family, confirmedComparison(plan)])} plan={plan} />
+        <BuildRecord
+          key={JSON.stringify([entries, plan.family, confirmedComparison(plan), confirmedGift(plan)])}
+          plan={plan}
+        />
       )}
     </details>
   )

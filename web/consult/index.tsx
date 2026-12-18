@@ -16,6 +16,8 @@ import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
+import { GiftSummary, GiftDialog } from './gift.tsx'
+import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.ts'
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
@@ -241,6 +243,7 @@ export function Consult({
   const session = current.kind === 'dialog' ? current.session : part?.session
   const [picker, setPicker] = useState(false)
   const [article, setArticle] = useState('')
+  const [giftOpen, setGiftOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const first = useRef(true)
   const { kind } = current
@@ -294,6 +297,10 @@ export function Consult({
   }
   function edit(key: string) {
     if (!session) return
+    if (plan?.gift && session.rule.id === 'gift') {
+      setGiftOpen(true)
+      return
+    }
     if (plan?.family && isFamily(session.rule.id)) {
       showFamily()
       return
@@ -318,6 +325,13 @@ export function Consult({
   }
   const step = session && progress(session)
   const pair = plan && proposedComparison(plan)
+  const giftCandidate =
+    session?.rule.id === 'gift' &&
+    step?.key === 'general' &&
+    !session.editing &&
+    !session.skipped.length &&
+    !Object.keys(session.facts).length &&
+    canGuideGift(text)
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const previous = past.at(-1)
@@ -609,6 +623,9 @@ export function Consult({
                         相続の3テーマをまとめて変更
                       </button>
                     )}
+                    {plan?.gift && session.rule.id === 'gift' && (
+                      <GiftSummary input={plan.gift} edit={() => setGiftOpen(true)} />
+                    )}
                     {plan?.active === 'salary' && plan.compareGross !== undefined && !shown && (
                       <PairNote gross={plan.compareGross} />
                     )}
@@ -616,6 +633,7 @@ export function Consult({
                       <Response
                         key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
                         session={session}
+                        giftGuide={giftCandidate ? () => setGiftOpen(true) : undefined}
                         offer={
                           plan && pair
                             ? { amounts: pair, start: (mode) => update(startComparison(plan, mode)) }
@@ -720,6 +738,22 @@ export function Consult({
             )
           )}
         </>
+      )}
+      {giftOpen && session?.rule.id === 'gift' && (
+        <GiftDialog
+          question={text}
+          initial={plan?.gift}
+          close={() => setGiftOpen(false)}
+          save={(input) => {
+            const source = plan ?? createPlan(text, ['gift'])
+            update(applyGift(source, input))
+            setGiftOpen(false)
+          }}
+          clear={() => {
+            if (plan) update(clearGift(plan))
+            setGiftOpen(false)
+          }}
+        />
       )}
       {picker && <RulePicker close={() => setPicker(false)} select={choose} extra={salary} />}
       {article && <Article id={article} close={() => setArticle('')} />}

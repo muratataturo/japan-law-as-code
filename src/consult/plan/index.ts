@@ -1,3 +1,4 @@
+import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
@@ -18,6 +19,7 @@ export type Plan = {
   question: string
   items: Part[]
   family?: FamilyInput
+  gift?: GiftInput
   compareGross?: number
   notices: string[]
   active?: string
@@ -152,10 +154,17 @@ export function removeTopic(plan: Plan, id: string): Plan {
   if (plan.items.length <= 1) throw Error('少なくとも1つのテーマが必要です。')
   if (plan.family && isFamily(id)) plan = separateFamily(plan)
   const items = unlink(plan, id).items.filter((p) => idOf(p) !== id)
-  return { ...plan, items, active: undefined, compareGross: id === 'salary' ? undefined : plan.compareGross }
+  return {
+    ...plan,
+    items,
+    active: undefined,
+    gift: id === 'gift' ? undefined : plan.gift,
+    compareGross: id === 'salary' ? undefined : plan.compareGross,
+  }
 }
 
 export function respond(plan: Plan, key: string, value?: Scalar): Plan {
+  if (plan.gift && plan.active === 'gift') throw Error('贈与の区分を決めた条件を変更してください。')
   if (plan.family && isFamily(plan.active)) throw Error('まとめて入力した家族構成を変更してください。')
   const item = itemFor(plan)
   const session = answer(item.session, key, value)
@@ -184,6 +193,7 @@ export function confirm(plan: Plan): Plan {
 }
 
 export function editFact(plan: Plan, key: string): Plan {
+  if (plan.gift && plan.active === 'gift') throw Error('贈与の区分を決めた条件を変更してください。')
   if (plan.family && isFamily(plan.active)) throw Error('まとめて入力した家族構成を変更してください。')
   const item = itemFor(plan)
   if (!Object.hasOwn(item.session.rule.fields, key)) throw Error('未定義の項目です。')
