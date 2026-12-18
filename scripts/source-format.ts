@@ -165,3 +165,33 @@ export function explainCatalogChanges(
     }
   })
 }
+
+// Compare both the newly listed revision and its predecessor when the law already existed.
+export function checkRevisionHistory(
+  value: unknown,
+  expected: {
+    id: string
+    previous: string | null
+    currentAtCheck: string
+    from: string
+    priorStatus: string | null
+  },
+) {
+  object(value)
+  object(value.law_info)
+  assert.equal(value.law_info.law_id, expected.id)
+  assert.ok(Array.isArray(value.revisions))
+  const revisions = value.revisions.map((r: unknown) => {
+    object(r)
+    return r
+  })
+  const current = revisions.filter((r) => r.current_revision_status === 'CurrentEnforced')
+  assert.equal(current.length, 1)
+  assert.equal(current[0].law_revision_id, expected.currentAtCheck)
+  assert.equal(current[0].amendment_enforcement_date, expected.from)
+  if (expected.previous !== null) {
+    const previous = revisions.filter((r) => r.law_revision_id === expected.previous)
+    assert.equal(previous.length, 1)
+    assert.equal(previous[0].current_revision_status, expected.priorStatus)
+  }
+}
