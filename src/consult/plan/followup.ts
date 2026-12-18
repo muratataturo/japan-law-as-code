@@ -1,0 +1,144 @@
+import { otherTransfer } from '../../router/language.ts'
+import type { Dialog } from '../dialog.ts'
+import { begin, createPlan, focusTopic, setComparison, type Plan } from './index.ts'
+import { topicRule, topicsFor } from './topics.ts'
+import { yenAmount } from './salary-input.ts'
+import { comparePay } from './pay-comparison.ts'
+
+export function carryDialog(session: Dialog, confirmed: boolean): Plan {
+  return {
+    question: session.question,
+    items: [{ session, confirmed, origins: {} }],
+    active: session.rule.id,
+    notices: [],
+  }
+}
+
+// Keep each turn in the browser only. In particular do not concatenate them before
+// extraction: 5,000万 in the salary question must not turn into a gift amount.
+export function questionsOf(plan: Plan) {
+  return [...new Set([plan.question, ...plan.items.map((p) => p.session.question)].filter(Boolean))]
+}
+
+export type Suggestion =
+  | {
+      kind: 'compare'
+      gross: number
+      before: number
+      insurance: number
+      locality: boolean
+      replaced?: number
+    }
+  | { kind: 'topics'; next: Plan; added: string[]; existing: string[]; contextual: boolean }
+  | { kind: 'unavailable'; reason: string; possible: string[] }
+
+function unavailable(reason: string, possible: string[] = []): Suggestion {
+  return { kind: 'unavailable', reason, possible }
+}
+
+function compareSuggestion(plan: Plan, text: string): Suggestion | undefined {
+  const salary = plan.items.find((item) => item.session.rule.id === 'salary')
+  if (!salary?.confirmed) return
+  const s = text.normalize('NFKC').trim()
+  if (/\d\s+\d/.test(s)) return
+  // Only a stand-alone change in gross pay is eligible. Do not reuse insurance
+  // or filing assumptions when another amount or circumstance was mentioned.
+  const m =
+    /^(?:(?:では|じゃあ|それなら|もし|ちなみに)[、,]?)?((?:給与|額面)?(?:年収|年俸)(?:は|が|を|で)?)?([\d,〇零一二三四五六七八九十百千万億]+(?:円|万|億))(なら|の場合|だと|にすると|になったら|で比較|と比べると|だとしたら|だったら|では)?(?:の)?(?:税金と手取り|税金|税額|手取り|差額|所得税(?:と住民税)?|住民税)?(?:は|が|って|だと|を)?(?:いくら|どうなる|いくらになる|どれだけ変わる|教えて|比較)?(?:ですか|でしょうか|ますか|の)?[?。!]*$/.exec(
+      s.replace(/\s/g, ''),
+    )
+  if (!m || (!m[1] && !(m[3] && plan.active === 'salary'))) return
+  const gross = yenAmount(m[2])
+  if (gross === undefined) return
+  const facts = salary.session.facts
+  if (facts.gross === gross)
+    return unavailable('いまの計算と同じ年収です。年収の結果を開くと条件を確認できます。', ['salary'])
+  try {
+    const comparison = comparePay(facts, gross)
+    return {
+      kind: 'compare',
+      gross,
+      before: comparison.annual.before,
+      insurance: Number(facts.insurance),
+      locality: facts.locality === 'taito',
+      replaced: plan.compareGross,
+    }
+  } catch (err) {
+    return unavailable(err instanceof Error ? err.message : '年収の条件を確認してください。', ['salary'])
+  }
+}
+
+const idOf = (p: Plan['items'][number]) => p.session.rule.id
+function taxContext(plan: Plan, text: string) {
+  const hasTax = plan.items.some((p) => ['salary', 'income', 'gift', 'estate', 'allowance'].includes(idOf(p)))
+  const s = text.normalize('NFKC').replace(/\s/g, '')
+  return (
+    hasTax &&
+    !otherTransfer(s) &&
+    !/給与|報酬|お年玉以外|お返し|代金|給料|返金|相続時精算|手当/.test(s) &&
+    /(?:親|父|母|祖父|祖母|両親|祖父母|兄弟|姉妹)から(?:現金|お金)?(?:[\d,〇零一二三四五六七八九十百千万億]+円?)?を?(?:貰った|もらった|受け取った|もらう)/.test(
+      s,
+    )
+  )
+}
+export function proposeFollowUp(plan: Plan, text: string): Suggestion {
+  const q = text.trim()
+  if (!q || q.length > 300) return unavailable('追加する質問は1〜300文字で入力してください。')
+  const comparison = compareSuggestion(plan, q)
+  if (comparison) return comparison
+  const { topics, notices } = topicsFor(q)
+  const contextual = taxContext(plan, q) && !topics.some((t) => t.id === 'gift')
+  const ids = topics.map((t) => t.id)
+  if (contextual) ids.push('gift')
+  // The standalone picker also recognizes a relative and an explicit sum.
+  // It is still only a candidate, regardless of the preceding conversation.
+  if (ids.includes('gift') && !q.includes('贈与') && !notices.some((n) => n.includes('贈与の候補')))
+    notices.push('親族から受け取った分を贈与の候補にしました。贈与の有無と課税方法を確認してください。')
+  if (!ids.length) {
+    const result = begin(q)
+    if (result.kind === 'choose')
+      return unavailable(
+        notices.join(' ') ||
+          (result.matches.length
+            ? '意味を一つに絞れませんでした。候補からテーマを選べます。'
+            : '対応するテーマを特定できませんでした。制度の名前や状況を加えてください。'),
+        result.matches.slice(0, 3).map((m) => m.id),
+      )
+    if (result.kind === 'dialog') ids.push(result.session.rule.id)
+  }
+  if (!ids.length) return unavailable('テーマを確認してください。')
+  const present = new Set(plan.items.map(idOf))
+  const next = createPlan(q, ids, notices)
+  return {
+    kind: 'topics',
+    next,
+    contextual,
+    added: ids.filter((id) => !present.has(id)),
+    existing: ids.filter((id) => present.has(id)),
+  }
+}
+
+// Re-evaluate against the latest plan before applying a user's selection.
+export function extendConsult(plan: Plan, text: string, selected: string[]): Plan {
+  const p = proposeFollowUp(plan, text)
+  if (p.kind === 'compare') {
+    if (selected.length) throw Error('年収の比較条件を確認してください。')
+    return setComparison(focusTopic(plan, 'salary'), p.gross)
+  }
+  if (!selected.length || new Set(selected).size !== selected.length)
+    throw Error('追加するテーマを選んでください。')
+  const allowed = p.kind === 'topics' ? p.added : p.possible
+  if (
+    selected.some((id) => !allowed.includes(id) || !topicRule(id) || plan.items.some((t) => idOf(t) === id))
+  )
+    throw Error('追加できるテーマを選んでください。')
+  const source =
+    p.kind === 'topics' ? p.next : createPlan(text.trim(), selected, topicsFor(text.trim()).notices)
+  const additions = source.items.filter((x) => selected.includes(idOf(x)))
+  return {
+    ...focusTopic(plan),
+    items: [...plan.items, ...additions],
+    active: additions.length === 1 ? idOf(additions[0]) : undefined,
+    notices: [...new Set([...plan.notices, ...source.notices])],
+  }
+}

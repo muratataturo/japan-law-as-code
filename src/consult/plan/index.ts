@@ -102,7 +102,12 @@ export function offers(plan: Plan): Offer[] {
   for (const source of plan.items) {
     const from = idOf(source)
     if (from === dest || !source.confirmed) continue
-    if (from === 'leave' && dest === 'designation' && distinctLeavePeriods(plan.question)) continue
+    if (
+      from === 'leave' &&
+      dest === 'designation' &&
+      distinctLeavePeriods(source.session.question + '。' + target.session.question)
+    )
+      continue
     const link = sharing(from, dest)
     if (!link) continue
     const { kind, keys, condition } = link
@@ -226,7 +231,7 @@ export function canPreviewSalary(plan: Plan) {
     !item.session.editing &&
     profile === undefined &&
     locality === undefined &&
-    salaryScopeWarnings(plan.question).length === 0
+    salaryScopeWarnings(item.session.question).length === 0
   )
 }
 export function previewSalary(plan: Plan): Plan {
@@ -243,7 +248,7 @@ export function proposedComparison(plan: Plan) {
   const p = itemFor(plan)
   if (p.confirmed || p.session.editing || p.session.skipped.length || Object.keys(p.session.facts).length)
     return
-  return salaryPair(plan.question)
+  return salaryPair(p.session.question)
 }
 
 export function startComparison(plan: Plan, mode: 'quick' | 'custom'): Plan {

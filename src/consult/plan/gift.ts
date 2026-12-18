@@ -111,11 +111,11 @@ function change(plan: Plan, input?: GiftInput): Plan {
     plan.active !== 'gift' ||
     !current ||
     (!plan.gift && Object.keys(current.session.facts).length) ||
-    !canGuideGift(plan.question)
+    !canGuideGift(current.session.question)
   )
     throw Error('贈与の条件を確認してください。')
   const facts = input ? categorizeGift(input).facts : {}
-  const session = start(current.session.rule, plan.question, facts)
+  const session = start(current.session.rule, current.session.question, facts)
   const items = plan.items.map((item) =>
     item === current ? { session, confirmed: false, origins: {} } : item,
   )

@@ -67,14 +67,19 @@ export function familyEstimate(input: FamilyInput) {
   }
 }
 
+function familyQuestion(plan: Plan) {
+  return plan.items.find((item) => isFamily(item.session.rule.id))?.session.question ?? plan.question
+}
+
 export function canCombineFamily(plan: Plan) {
   if (plan.family) return true
   const family = plan.items.filter((p) => isFamily(p.session.rule.id))
   return (
     family.length >= 2 &&
+    family.every((p) => p.session.question === familyQuestion(plan)) &&
     family.some((p) => p.session.rule.id === 'estate') &&
     !/養子|代襲|放棄|遺言|遺留分|欠格|課税遺産総額|控除後の遺産|孫|子(?:供|ども)?(?:は|が)?(?:なし|いない|0人)/.test(
-      plan.question.normalize('NFKC'),
+      familyQuestion(plan).normalize('NFKC'),
     ) &&
     family.every(
       (p) =>
@@ -100,7 +105,7 @@ export function combineFamily(plan: Plan, input: FamilyInput) {
   if (!canCombineFamily(plan)) throw Error('個別の回答は上書きできません。')
   const { inputs } = familyEstimate(input)
   const parts = familyIds.map((id) => ({
-    session: start(getRule(id)!, plan.question, inputs[id]),
+    session: start(getRule(id)!, familyQuestion(plan), inputs[id]),
     confirmed: true,
     origins: {},
   }))
@@ -112,7 +117,7 @@ export function separateFamily(plan: Plan) {
   return replaceFamily(
     plan,
     familyIds.map((id) => ({
-      session: start(getRule(id)!, plan.question, {}),
+      session: start(getRule(id)!, familyQuestion(plan), {}),
       confirmed: false,
       origins: {},
     })),
