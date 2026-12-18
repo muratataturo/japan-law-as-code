@@ -17,7 +17,7 @@ const selected = ids.length
     })
   : examples
 
-await browseConsult('replay', async ({ page, base, commit, folder, browser, checkSite }) => {
+await browseConsult('replay', async ({ page, base, commit, folder, browserName, browser, checkSite }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(base + '#ask')
   await verifyFooter(page, commit)
@@ -45,6 +45,7 @@ await browseConsult('replay', async ({ page, base, commit, folder, browser, chec
         base,
         commit,
         engine: engineId,
+        browserName,
         browser,
         checkedAt: new Date().toISOString(),
         totals,

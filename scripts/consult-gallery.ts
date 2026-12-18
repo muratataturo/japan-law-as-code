@@ -11,7 +11,7 @@ const widths = [
   1920,
 ]
 const extended = process.argv.includes('--layout')
-await browseConsult('consult', async ({ page, base, commit, folder, browser, checkSite }) => {
+await browseConsult('consult', async ({ page, base, commit, folder, browserName, browser, checkSite }) => {
   const images: { file: string; route: string; width: number; height: number; sha256: string }[] = []
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   async function nextQuestion(text: string) {
@@ -170,6 +170,7 @@ await browseConsult('consult', async ({ page, base, commit, folder, browser, che
   const manifest = {
     base,
     commit,
+    browserName,
     browser,
     capturedAt: new Date().toISOString(),
     images,
