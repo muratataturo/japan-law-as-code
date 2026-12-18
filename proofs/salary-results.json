@@ -1,0 +1,14 @@
+{
+  "theorems": [
+    "earned_le_gross",
+    "no_basic_above_cap",
+    "levy_floor",
+    "more_insurance",
+    "no_local_on_exempt",
+    "example_gross_50m"
+  ],
+  "rows": 32097,
+  "holds": 32,
+  "proofHash": "679291072390f16215e27f23424e8a21c3d6b79900db74361ad085ee1e1dd7e5",
+  "witnessHash": "6a08d55707ec724a53cdd026f73088945181f14bac1c171b0804322ac2697ae2"
+}

@@ -1,0 +1,126 @@
+{
+  "checkedOn": "2026-12-18",
+  "documents": [
+    {
+      "url": "https://www.city.ota.tokyo.jp/seikatsu/zeikin/kaisei/R09_kaisei.html",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23195,
+      "sha256": "1b4f9b6c24dd4445f483fd9ecdda53e25af2ed9eecc46369049a435ab73a7705",
+      "htmlTitle": "大田区ホームページ：令和9年度"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/093722836.html",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 81495,
+      "sha256": "768a8f32ae37adbc9935ae05f62f704c3d3fa882ed165d9a5e93792915bb9dd5",
+      "htmlTitle": "住民税のあらまし3 控除の種類 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/140829784.html",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 39429,
+      "sha256": "6a38f0442495412bae816853b9b61b7bc42dea59b95e3f18274a5d14b685fe97",
+      "htmlTitle": "住民税のあらまし1 住民税の概要 台東区ホームページ"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/060.pdf",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [
+        "#page=47"
+      ],
+      "type": "application/pdf",
+      "bytes": 17178701,
+      "sha256": "c84429f3721c05dea4dc13e9b07fda519735050d6fe4cc45c8c6f230ac4de356"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20169,
+      "sha256": "eb55eb32e48ff54dfb00477e5ad6177162ae07a466defca88e83293c65b63239",
+      "htmlTitle": "No.1130 社会保険料控除｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17932,
+      "sha256": "140b1193b880c852fbb2cdd8414149b8cdaeb7924361c7cae648a2e010c82741",
+      "htmlTitle": "No.1199 基礎控除｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34615,
+      "sha256": "df763b0259059e8810ffe27385cf2a326b0bee008b7a62f2a67b66b9500d9a41",
+      "htmlTitle": "No.1410 給与所得控除｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1411.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16125,
+      "sha256": "67ede54d9ec7de574945e2047364e17448963c024d59c8a593aef7d8793df9b5",
+      "htmlTitle": "No.1411 所得金額調整控除｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17785,
+      "sha256": "68ad70cadf7276e27ac84c26ff4b56e5af0d96513581465d89f2601bd6567ee5",
+      "htmlTitle": "No.1900 給与所得者で確定申告が必要な人｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+      "examples": [],
+      "rules": [
+        "salary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20526,
+      "sha256": "eefcf231ae9e5393dc6c975dcd79a0c482d9ddb0938df09f8eebba017c84a225",
+      "htmlTitle": "No.2260 所得税の税率｜国税庁"
+    }
+  ]
+}
