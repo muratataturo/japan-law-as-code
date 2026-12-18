@@ -101,15 +101,16 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (unit === '円' && s === 'ゼロ') s = '0'
     s = smallNumbers(s)
     if (rule.id === 'break') {
-      s = s.replace(/^(\d+時間)と(\d+分)$/, '$1$2')
       if (key === 'work') {
+        if (/週/.test(s)) return fail('休憩を除いた1日分の実働時間を「8時間」のように入力してください。')
         s = s
           .replace(/^(?:実働|実労働時間)(?:は|が)?/, '')
-          .replace(/(?:働きました|働いた|勤務しました|勤務)$/, '')
+          .replace(/^(?:1日(?:あたり|当たり|につき|に)?|毎日)(?=\d+(?:時間|分))/, '')
+          .replace(/(?:働きました|働いた|働いてい?ます|働きます|の?勤務(?:しました|してい?ます)?)$/, '')
       } else {
         s = s
           .replace(/^(?:休憩時間|休憩|休けい|昼休み)(?:は|を|が)?/, '')
-          .replace(/^(.*(?:分|時間半?))しか(?:取れ|とれ|休め)(?:なかった|ません)$/, '$1')
+          .replace(/^(.*(?:分|時間半?))しか(?:取れ|とれ|休め)(?:なかった|ません|ない)$/, '$1')
           .replace(/(?:取りました|とりました|休みました|休んだ|休めました|取れました)$/, '')
         if (
           /^(?:なし|無し|ゼロ|ありません|(?:全然|全く|まったく|1度も)?(?:取れなかった|とれなかった|取れません|とれません|取ってない|取らなかった|休めなかった|休めません))$/.test(
@@ -118,9 +119,12 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
         )
           s = '0'
       }
+      s = s.replace(/^(\d+時間)と(\d+分)$/, '$1$2')
     }
     if (rule.id === 'leave') {
       if (key === 'months') s = s.replace(/^(?:入社して|勤続|継続勤務)(?:は|が)?/, '')
+      if (key === 'minutes' && /(?:1日|毎日)/.test(s))
+        return fail('契約で決まっている週の合計時間を「週15時間」のように入力してください。')
       if (key === 'minutes' || (key === 'days' && facts.period === 'weekly'))
         s = s.replace(/^(?:週|毎週)(?:に)?/, '')
       if (key === 'days' && facts.period === 'annual') s = s.replace(/^年間(?:で)?/, '')

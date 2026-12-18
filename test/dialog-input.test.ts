@@ -189,3 +189,145 @@ test('追加質問への短い回答を解釈し、希望や単位の取り違�
   ] as const)
     assert.equal(readReply(getRule(id)!, k, facts, s, today).kind, 'error', s)
 })
+
+test('1日あたりの実働を明記したときは聞き直さず、休憩の希望と実績は分ける', () => {
+  let count = 0
+  for (const [duration, work] of [
+    ['６時間', 360],
+    ['七時間半', 450],
+    ['8時間', 480],
+    ['八時間一分', 481],
+    ['9時間', 540],
+  ] as const) {
+    for (const prefix of ['1日', '一日', '１日あたり', '一日当たり', '毎日']) {
+      for (const suffix of ['働きました', '働いています', '勤務しています', 'の勤務です', '労働です']) {
+        const opening = prefix + duration + suffix + '。'
+        for (const [ending, rest] of [
+          ['休憩は四十五分しか取れませんでした。', 45],
+          ['昼休みを30分取りました。', 30],
+          ['休憩なし', 0],
+          ['休憩は何分必要？', undefined],
+          ['１時間の休憩を取りたいです', undefined],
+        ] as const) {
+          const text = opening + ending
+          assert.deepEqual(propose('break', text), rest === undefined ? { work } : { work, rest }, text)
+          count++
+        }
+      }
+    }
+  }
+  assert.equal(count, 625)
+  assert.deepEqual(propose('break', '1日8時間勤務で30分しか休めない。'), { work: 480, rest: 30 })
+  assert.deepEqual(propose('break', '毎日8時間働いて30分しか休めません。'), { work: 480, rest: 30 })
+  assert.deepEqual(readReply(getRule('break')!, 'rest', {}, '30分しか休めない', today), {
+    kind: 'answer',
+    value: 30,
+  })
+  for (const [q, work] of [
+    ['実働は1日8時間です。休憩は何分？', 480],
+    ['勤務時間は1日あたり7時間半、休憩は何分？', 450],
+    ['パートで1日8時間勤務してます。休憩時間は？', 480],
+    ['週3日、1日5時間働きます。休憩って必要？', 300],
+    ['１日に４８０分勤務。休憩は？', 480],
+    ['1日8時間働いてるんですが、休憩は必要？', 480],
+    ['8時間働いた日は休憩が必要ですか', 480],
+  ] as const) {
+    const r = ask(q)
+    assert.equal(r.kind, 'dialog', q)
+    assert.equal(r.session.rule.id, 'break')
+    assert.deepEqual(r.session.facts, { work }, q)
+    assert.equal(progress(r.session).key, 'rest')
+  }
+})
+
+test('日付・週単位・不確かな勤務・複数の時間を実働と誤読しない', () => {
+  for (const q of [
+    '週8時間勤務です。休憩は？',
+    '11日8時間働くと休憩は？',
+    '12月1日8時間勤務。休憩は？',
+    '2026年3月1日8時間勤務。休憩は？',
+    '週1日8時間勤務です。休憩は？',
+    '1日8時間は寝ています。休憩は？',
+    '1日8時間勤務しなかった。休憩は？',
+    '1日8時間働くことは無理です。休憩は？',
+    '1日8時間勤務ってできる？休憩は？',
+    '1日8時間働けますか？休憩は？',
+    '1日8時間働いたことがありません。休憩は？',
+    '1日8時間勤務できません。休憩は？',
+    '1日8時間勤務する予定です。休憩は？',
+    '1日8時間働いていません。休憩は？',
+    '1日8時間働きたい。休憩は？',
+    '1日8時間働く必要はない。休憩は？',
+    '1日8時間勤務ではなく6時間勤務。休憩は？',
+    '1日6時間と8時間の勤務が交互。休憩は？',
+    '1日8時間勤務で残業が1時間、休憩45分。',
+    '1日8時間の勤務。休憩込みです。',
+    '1日7.5時間勤務。休憩は？',
+    '1日8時間か9時間働きます。休憩は？',
+    '1日8時間勤務を希望、休憩は何分？',
+    '勤務時間は1日8時間を希望。休憩は？',
+    '実働は1日8時間の予定です。休憩は何分ですか',
+    '毎日8時間勤務はできない。休憩は？',
+  ])
+    assert.equal(propose('break', q).work, undefined, q)
+})
+
+test('週の所定労働日数と1日の時間を区別し、週の時間を掛け算で補わない', () => {
+  for (const role of ['パート', 'アルバイト', 'バイト']) {
+    for (const daily of ['1日5時間', '一日あたり七時間半', '１日当たり８時間']) {
+      for (const separator of ['、', 'で', '・']) {
+        const q = role + 'を始めて半年。週3日' + separator + daily + 'です。有給は何日？'
+        assert.deepEqual(propose('leave', q), { months: 6, period: 'weekly', days: 3 }, q)
+      }
+    }
+  }
+  assert.deepEqual(propose('leave', 'パートを始めて半年。週3日で週15時間です。有給は何日？'), {
+    months: 6,
+    period: 'weekly',
+    days: 3,
+    minutes: 900,
+  })
+  for (const q of [
+    '週3日か1日5時間の勤務',
+    '週3日と週1日が交互',
+    '週3日または1日',
+    '週3日は休みで1日5時間の勤務',
+    '年間勤務日数151日と週3日で1日5時間',
+  ]) {
+    assert.equal(propose('leave', q).days, undefined, q)
+  }
+  for (const q of [
+    '前職でパートを始めて半年です',
+    'バイトを始めて半年後に辞めました',
+    'パートを始めて半年、別の会社に転職しました',
+    'パートを始めて半年の予定',
+  ]) {
+    assert.equal(propose('leave', q).months, undefined, q)
+  }
+})
+
+test('実働の追加質問にも「一日八時間」と答えられ、週の時間には使わない', () => {
+  for (const s of [
+    '一日八時間',
+    '1日に8時間働いています',
+    '1日あたり８時間の勤務です',
+    '実働は1日8時間です',
+    '毎日8時間勤務してます',
+    '1日8時間と0分',
+  ]) {
+    assert.deepEqual(readReply(getRule('break')!, 'work', {}, s, today), { kind: 'answer', value: 480 }, s)
+    assert.equal(readReply(getRule('leave')!, 'minutes', {}, s, today).kind, 'error', s)
+    assert.equal(readReply(getRule('break')!, 'rest', {}, s, today).kind, 'error', s)
+  }
+  for (const s of [
+    '1日8',
+    '週8時間',
+    '1日8時間働きたい',
+    '1日8時間と1日7時間',
+    '1日8時間働いていません',
+    '一日当たり8時間勤務予定',
+    '11日8時間',
+  ]) {
+    assert.equal(readReply(getRule('break')!, 'work', {}, s, today).kind, 'error', s)
+  }
+})
