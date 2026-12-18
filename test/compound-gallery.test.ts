@@ -55,3 +55,15 @@ test('画面から保存した年収の比較と贈与のログを再計算し�
   assert.match(memo, /贈与税の算出額は485,000円/)
   assert.doesNotMatch(text + memo, /年収5000万のそれぞれ|では6000万なら|親から500万円もらった分も/)
 })
+
+test('年収・追質問・贈与の合計を公開した相談ログと回答メモから再計算する', async () => {
+  const log: WithFamily = JSON.parse(await readFile(dir + 'ask-sum.json', 'utf8'))
+  const note = await readFile(dir + 'ask-sum.txt', 'utf8')
+  assert.equal((await verifyFile(log, engineId, undefined, consultId)).result, 'match')
+  assert.equal(answerMemo(log), note)
+  assert.deepEqual(log.sum?.input, { basis: 'salary', include: ['income', 'surtax', 'residence', 'forest'] })
+  assert.equal(log.inputs.filter((entry) => entry.id === 'gift').length, 1)
+  assert.match(note, /21,635,681円/)
+  assert.match(note, /27,230,181円/)
+  assert.doesNotMatch(JSON.stringify(log), /親から500万円もらった分も|では6000万なら|合わせるといくら/)
+})

@@ -20,6 +20,12 @@ const regions = new Map<string, [string, string, boolean]>([
 
 export function validateReview() {
   assert.match(review.reviewedOn, /^\d{4}-\d\d-\d\d$/)
+  assert.match(review.faq.observedOn, /^\d{4}-\d\d-\d\d$/)
+  assert.ok(review.faq.observedOn > review.reviewedOn)
+  const orders = [review.faq.original, review.faq.reviewed, review.faq.observed]
+  for (const list of orders)
+    assert.deepEqual(list.toSorted(), ['index', 'qakokuhohokenryo', 'qakokuhoshikaku'])
+  assert.equal(new Set(orders.map((o) => o.join(','))).size, 3)
   assert.equal(known.size, review.documents.length)
   assert.deepEqual([...known.keys()].sort(), [...regions.keys()].sort())
   for (const page of review.documents) {
@@ -31,6 +37,13 @@ export function validateReview() {
       assert.equal(page.htmlTitle, original.htmlTitle)
       assert.notEqual(page.full.sha256, original.sha256)
     }
+    if (page.original) {
+      assert.ok(page.faqObservation)
+      assert.equal(page.faqObservation.bytes, page.original.bytes)
+      assert.equal(page.full.bytes, page.original.bytes)
+      assert.match(page.faqObservation.sha256, /^[0-9a-f]{64}$/)
+      assert.equal(new Set([page.original.sha256, page.full.sha256, page.faqObservation.sha256]).size, 3)
+    } else assert.equal(page.faqObservation, undefined)
     assert.ok(page.subject && page.title && page.htmlTitle)
     for (const stamp of [page.section, page.full]) {
       assert.match(stamp.sha256, /^[0-9a-f]{64}$/)

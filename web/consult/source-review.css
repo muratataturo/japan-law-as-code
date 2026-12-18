@@ -77,3 +77,23 @@
   padding: 1px 5px;
   border-radius: 5px;
 }
+
+.consult-review p > strong {
+  display: block;
+  margin: 4px 0;
+  font-size: 14px;
+  color: var(--deep);
+}
+.consult-review .review-sheet {
+  container-type: inline-size;
+}
+@container (max-width: 540px) {
+  .review-versions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review-versions span {
+    display: grid;
+    grid-template-columns: minmax(52px, 5em) max-content;
+  }
+}

@@ -14,6 +14,8 @@
 
 **「では6000万なら？」** と続けて聞くと、同じ条件で比較できます。さらに **「親から500万円もらった分も」** と追加すると、贈与の条件を別に確認します。試算ごとの条件・計算・出典は[回答メモ](docs/screenshots/ask-example.txt)で読めます。[相談ログのJSON](docs/screenshots/ask-example.json)を[ログ画面](https://muratataturo.github.io/japan-law-as-code/#logs)で照合できます。
 
+さらに **「合わせるといくら？」** と聞けば、[年収ごとに贈与税を1回加えた画面](docs/screenshots/ask-sum.png)で金額を比べられます。[5税の回答メモ](docs/screenshots/ask-sum.txt)　·　[同じ計算のJSON](docs/screenshots/ask-sum.json)　·　[画面操作を再現する](docs/compound.md#年収から追質問と合計までを再現する)
+
 | 別の相談を試す | どこを確かめるか |
 | --- | --- |
 | [課税所得850万円、一般贈与100万円、特例贈与400万円。所得税と贈与税の合計は？](docs/compound.md#贈与税とほかの税額を合計する) | 2つの計算を確認してから内訳と参考合計を表示。給与年収から試算した場合は、加える税目を選択 |
@@ -109,11 +111,12 @@ node scripts/matrix.ts --case=income:7001
 | --- | --- |
 | [Lean 4.37.0 を含めて実行](proofs/README.md) | `npm run verify:all` |
 | [ブラウザとアクセシビリティの検査](docs/workbench.md) | `npm run build` の後、ブラウザを用意して `npm run e2e` |
+| [年収・追質問・合計と資料の画面を保存](docs/compound.md#年収から追質問と合計までを再現する) | `npm run replay:example -- --online` |
 | [公開版の複合相談をブラウザで再現](docs/compound.md) | `npm run replay:compound -- --online --compare` |
 | [公開サイトと同じコミットで配信物を照合](docs/published.md) | `npm run site:verify` |
 | [e-Gov の本文、索引、履歴を再取得](data/README.md) | `npm run sources:verify`、`npm run catalog:audit`、`npm run revisions:verify` |
 | [公的な表や資料を再照合](data/README.md) | `npm run wages:verify`、`npm run holidays:verify`、`npm run references:verify -- --content` |
 
-外部サイトの情報は変化します。通常の CI では保存版を検査します。[12月18日の再取得](data/refresh-2026-12-18.md)では判定用の24法令が一致し、検索専用の索引と外部の HTML 2件に差が出ました。[差分とハッシュ](data/observation-2026-12-18.json)を保存しています。追加した給与試算の資料についても、[台東区の2件を再確認した結果](data/consult-reference-review.md)を個別に記録しています。
+外部サイトの情報は変化します。通常の CI では保存版を検査します。[12月18日の再取得](data/refresh-2026-12-18.md)では判定用の24法令が一致し、検索専用の索引と外部の HTML 2件に差が出ました。[差分とハッシュ](data/observation-2026-12-18.json)を保存しています。追加した給与試算の資料についても、[台東区の2件を再確認した結果](data/consult-reference-review.md#台東区の資料で確認した掲載順の差)を記録しました。12月19日取得時の差は、本文外の「よくある質問」3件の掲載順です。
 
 [変更ごとの Pull Request](https://github.com/muratataturo/japan-law-as-code/pulls?q=is%3Apr+is%3Amerged)　·　[検査と公開の設定](.github/workflows/verify.yml)　·　[配信中のコミットとハッシュ](https://muratataturo.github.io/japan-law-as-code/data/version.json)

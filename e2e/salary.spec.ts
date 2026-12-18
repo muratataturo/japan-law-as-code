@@ -57,7 +57,9 @@ test('年収の質問を4税に展開し、円額・控除・計算過程・所�
   const source = page.locator('.salary-result .consult-review')
   await source.getByRole('button', { name: '台東区の資料を再確認した記録' }).click()
   await expect(source.locator('.review-sheet')).toHaveCount(2)
-  await expect(source).toContainText('変更箇所は特定できません')
+  await expect(source).toContainText('試算に使う本文は一致')
+  await expect(source).toContainText('「よくある質問」3件の掲載順')
+  await expect(source).toContainText('HTML全体のSHA-256も3版すべてで一致')
   await expect(source.locator('a[href*="city.taito.lg.jp"]')).toHaveCount(2)
   await expect(source.getByRole('link', { name: '照合方法と注意点' })).toHaveAttribute(
     'href',
@@ -66,8 +68,10 @@ test('年収の質問を4税に展開し、円額・控除・計算過程・所�
   await expect(source.locator('code')).toHaveText([
     '6a38f0442495',
     '206dec9ff6d8',
+    '7f2dbb915f6c',
     '768a8f32ae37',
     '6ce62106ef6c',
+    'a8be422339d3',
   ])
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await checkA11y(page)
