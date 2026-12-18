@@ -1,0 +1,447 @@
+{
+  "format": "jp-law-readings/v1",
+  "observedOn": "2026-12-18",
+  "url": "https://muratataturo.github.io/japan-law-as-code/",
+  "commit": "062573dd6a7922ebdafc890486fabfada29bc3a7",
+  "asOf": "2026-12-17",
+  "engine": "417870aafb67437cc64481b3b364dded905693a844cd85a3eba6b6f311e57d3b",
+  "exampleDigest": "0c689c6a4c6b50e22ac635ca7366759c3a339891398eed637406945a635f35c4",
+  "entries": [
+    {
+      "id": "break-eight",
+      "headline": "最低時間を満たしています",
+      "sha256": "093f19b2ecbb5463ce717ef5f2b5b74a97a32bf66a7f96f041cf2f2bd1612ec1",
+      "category": "境界",
+      "shownCitations": [
+        "労働基準法第34条第1項",
+        "労働基準法第34条第3項"
+      ],
+      "source": null,
+      "facts": {
+        "applicability": "standard",
+        "work": 480,
+        "rest": 45
+      },
+      "status": "met",
+      "values": {
+        "required": 45,
+        "shortfall": 0
+      }
+    },
+    {
+      "id": "break-overtime",
+      "headline": "15分不足しています",
+      "sha256": "834a3c2dd6140f944c4e6f16503b5c081095fcef2450a3a94bcb527bf1be237c",
+      "category": "境界",
+      "shownCitations": [
+        "労働基準法第34条第1項",
+        "労働基準法第34条第3項"
+      ],
+      "source": null,
+      "facts": {
+        "applicability": "standard",
+        "work": 481,
+        "rest": 45
+      },
+      "status": "unmet",
+      "values": {
+        "required": 60,
+        "shortfall": 15
+      }
+    },
+    {
+      "id": "break-nap",
+      "headline": "個別の確認が必要です",
+      "sha256": "b74408aac862d4fccca6e06b8058617656df0d5e9a84a578280c87f041317f39",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "労働基準法第34条第3項",
+        "労働基準法第41条第1項",
+        "労働基準法第41条の2第1項"
+      ],
+      "source": "https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf#page=1",
+      "facts": {
+        "applicability": "review"
+      },
+      "status": "review",
+      "values": {}
+    },
+    {
+      "id": "income-nta",
+      "headline": "所得税の本税は974,000円",
+      "sha256": "70b3e2188b0cb982e62aa3cae4df2c2b0899e78ef89a546aff8957b98327a497",
+      "category": "公的設例",
+      "shownCitations": [
+        "国税通則法第118条第1項",
+        "所得税法第89条第2項",
+        "所得税法第89条第1項"
+      ],
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+      "facts": {
+        "applicability": "standard",
+        "taxable": 7000000
+      },
+      "status": "calculated",
+      "values": {
+        "base": 7000000,
+        "tax": 974000
+      }
+    },
+    {
+      "id": "wage-tokyo-before",
+      "headline": "地域別の基準額以上です",
+      "sha256": "1864dd859ff3d5e4fd1c724836582f4340a3b5b737a38ff04cae3ee9f68d6acf",
+      "category": "公的資料から作成",
+      "shownCitations": [
+        "最低賃金法第9条第1項",
+        "最低賃金法第13条第1項",
+        "最低賃金法第14条第1項",
+        "最低賃金法第14条第2項",
+        "最低賃金法第3条第1項",
+        "最低賃金法第4条第1項",
+        "最低賃金法第4条第3項",
+        "最低賃金法施行規則第1条第1項",
+        "最低賃金法施行規則第1条第2項"
+      ],
+      "source": "https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1",
+      "facts": {
+        "prefecture": "東京都",
+        "day": "2026-09-30",
+        "hourly": 1226,
+        "applicability": "standard"
+      },
+      "status": "met",
+      "values": {
+        "floor": 1226,
+        "effective": "2025-10-03",
+        "deficit": 0
+      }
+    },
+    {
+      "id": "wage-tokyo",
+      "headline": "1時間あたり54円不足します",
+      "sha256": "ea8045b0266215bc6df6431733eff9463d1a413923bf4cfa25a9c44794f161e9",
+      "category": "公的資料から作成",
+      "shownCitations": [
+        "最低賃金法第9条第1項",
+        "最低賃金法第13条第1項",
+        "最低賃金法第14条第1項",
+        "最低賃金法第14条第2項",
+        "最低賃金法第3条第1項",
+        "最低賃金法第4条第1項",
+        "最低賃金法第4条第3項",
+        "最低賃金法施行規則第1条第1項",
+        "最低賃金法施行規則第1条第2項"
+      ],
+      "source": "https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1",
+      "facts": {
+        "prefecture": "東京都",
+        "day": "2026-10-01",
+        "hourly": 1226,
+        "applicability": "standard"
+      },
+      "status": "unmet",
+      "values": {
+        "floor": 1280,
+        "effective": "2026-10-01",
+        "deficit": 54
+      }
+    },
+    {
+      "id": "wage-conversion-a",
+      "headline": "換算後の時間額は基準以上です",
+      "sha256": "d2392e9d4973a1c1dbe68e42e64b1243102fcb076f520e8c1e6727434c00f3ec",
+      "category": "公的設例",
+      "shownCitations": [
+        "最低賃金法第4条第3項",
+        "最低賃金法施行規則第1条第1項",
+        "最低賃金法施行規則第1条第2項",
+        "最低賃金法施行規則第2条第1項",
+        "最低賃金法第4条第1項"
+      ],
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
+      "facts": {
+        "daily": 0,
+        "monthly": 220000,
+        "excluded": 40000,
+        "annualDays": 250,
+        "minutes": 480,
+        "requiredRate": 1000,
+        "applicability": "standard"
+      },
+      "status": "met",
+      "values": {
+        "hourlyExact": "1080 円",
+        "requiredRate": 1000
+      }
+    },
+    {
+      "id": "wage-conversion-below",
+      "headline": "換算後の時間額は基準を下回ります",
+      "sha256": "478314d407155453ab35a1e9c0a966f92afa27b319ad0b4c38449427c5afb827",
+      "category": "境界",
+      "shownCitations": [
+        "最低賃金法第4条第3項",
+        "最低賃金法施行規則第1条第1項",
+        "最低賃金法施行規則第1条第2項",
+        "最低賃金法施行規則第2条第1項",
+        "最低賃金法第4条第1項"
+      ],
+      "source": null,
+      "facts": {
+        "daily": 0,
+        "monthly": 159999,
+        "excluded": 0,
+        "annualDays": 240,
+        "minutes": 480,
+        "requiredRate": 1000,
+        "applicability": "standard"
+      },
+      "status": "unmet",
+      "values": {
+        "hourlyExact": "999 + 159/160 円",
+        "requiredRate": 1000
+      }
+    },
+    {
+      "id": "leave-miyazaki-30",
+      "headline": "6日が新たに付与されます",
+      "sha256": "c2f4a2aa5cb1de74a183d0fc2e30ead0c2d757509325dffb61ffc98d7b988735",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "労働基準法第39条第1項",
+        "労働基準法第39条第2項",
+        "労働基準法第39条第10項",
+        "労働基準法第39条第3項",
+        "労働基準法施行規則第24条の3第1項",
+        "労働基準法施行規則第24条の3第3項",
+        "労働基準法施行規則第24条の3第4項",
+        "労働基準法施行規則第24条の3第5項"
+      ],
+      "source": "https://www.pref.miyazaki.lg.jp/documents/53321/53321_20200811111052-1.pdf#page=1",
+      "facts": {
+        "applicability": "standard",
+        "period": "weekly",
+        "days": 3,
+        "months": 30,
+        "minutes": 1080,
+        "total": 156,
+        "attended": 156
+      },
+      "status": "calculated",
+      "values": {
+        "grant": 6,
+        "band": 3
+      }
+    },
+    {
+      "id": "notice-kochi",
+      "headline": "平均賃金の20日分以上",
+      "sha256": "386cce7bca0598ec6f9a57c3212451a4983b5e79f1e7b19f70cd5cb2909f9110",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "労働基準法第20条第1項",
+        "労働基準法第20条第2項"
+      ],
+      "source": "https://www.pref.kochi.lg.jp/doc/kaikoyokoku/",
+      "facts": {
+        "applicability": "standard",
+        "notice": 10
+      },
+      "status": "calculated",
+      "values": {
+        "days": 20
+      }
+    },
+    {
+      "id": "holiday-bridge",
+      "headline": "国民の休日です",
+      "sha256": "1862f57339c61d4104c030d16f2b1d65fb7ab1dc5a838594c33a803b4ed9c333",
+      "category": "公的資料から作成",
+      "shownCitations": [
+        "国民の祝日に関する法律第2条第1項",
+        "国民の祝日に関する法律第3条第3項"
+      ],
+      "source": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
+      "facts": {
+        "day": "2026-09-22"
+      },
+      "status": "calculated",
+      "values": {
+        "name": "国民の休日",
+        "kind": "bridge"
+      }
+    },
+    {
+      "id": "cooling-drain",
+      "headline": "個別の確認が必要です",
+      "sha256": "ad014fcdce77b2f7c6b229da86ff173f56aad9b94b6bc4f67f12e0b8e29bca05",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "特定商取引に関する法律第9条第1項"
+      ],
+      "source": "https://www.pref.kanagawa.jp/documents/13949/h29kamisoudangaiyou.pdf#page=49",
+      "facts": {
+        "applicability": "review",
+        "method": "door"
+      },
+      "status": "review",
+      "values": {}
+    },
+    {
+      "id": "cancellation-college",
+      "headline": "個別の確認が必要です",
+      "sha256": "cf46b638e5e08e6c70772dcf0144d44bdac25b1549a0027f8f92161c45588180",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "消費者契約法第9条第1項",
+        "消費者契約法第11条第2項"
+      ],
+      "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80038.pdf#page=3",
+      "facts": {
+        "applicability": "review",
+        "fee": 7006000
+      },
+      "status": "review",
+      "values": {}
+    },
+    {
+      "id": "suit-miso",
+      "headline": "個別の確認が必要です",
+      "sha256": "c77da82eabae7a4f4d93b490cfcd142e961442229af8da16cf61c8e534f7f4fb",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "行政事件訴訟法第14条第1項",
+        "行政事件訴訟法第14条第2項",
+        "行政事件訴訟法第14条第3項"
+      ],
+      "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91290.pdf#page=3",
+      "facts": {
+        "made": "2017-12-15",
+        "learned": "2017-12-16",
+        "applicability": "review"
+      },
+      "status": "review",
+      "values": {}
+    },
+    {
+      "id": "suit-miso-calendar",
+      "headline": "先に来る末日は2018年6月16日",
+      "sha256": "7f99bc77150adb15e1e85c189d09f23b12fa5c3be96ac5a2ac09c938656e116d",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "行政事件訴訟法第7条第1項",
+        "民事訴訟法第95条第1項",
+        "民事訴訟法第95条第3項",
+        "行政事件訴訟法第14条第1項",
+        "民法第140条第1項",
+        "民法第143条第2項",
+        "行政事件訴訟法第14条第2項"
+      ],
+      "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91290.pdf#page=3",
+      "facts": {
+        "made": "2017-12-15",
+        "learned": "2017-12-16",
+        "applicability": "standard"
+      },
+      "status": "calculated",
+      "values": {
+        "byKnowledge": "2018-06-16",
+        "byAction": "2018-12-15",
+        "end": "2018-06-16"
+      }
+    },
+    {
+      "id": "repass-piracy",
+      "headline": "再可決の人数要件を満たします",
+      "sha256": "2a0df5877a997450e2698bd6eaa6d7accfb1ea4bd01da96e32bf793b1681c45f",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "日本国憲法第56条第1項",
+        "日本国憲法第59条第2項"
+      ],
+      "source": "https://www.shugiin.go.jp/internet/itdb_kaigirokua.nsf/html/kaigirokua/000117120090619041.htm",
+      "facts": {
+        "seats": 480,
+        "present": 467,
+        "yes": 335
+      },
+      "status": "met",
+      "values": {
+        "minimum": 160,
+        "needed": 312,
+        "met": 1
+      }
+    },
+    {
+      "id": "repass-malformed",
+      "headline": "入力の組み合わせを確認してください",
+      "sha256": "69fee298a2e8d76f68745518d7d23d417603934a8fc3d026b7b4b6b2bf2a5bcc",
+      "category": "異常入力",
+      "shownCitations": [
+        "日本国憲法第59条第2項"
+      ],
+      "source": null,
+      "facts": {
+        "seats": 465,
+        "present": 450,
+        "yes": 451
+      },
+      "status": "invalid",
+      "values": {}
+    },
+    {
+      "id": "repass-unspecified",
+      "headline": "判定に必要な情報が足りません",
+      "sha256": "ab2c33046b3cbe6288d83c0a036c6bbfd6d198c46b12220d42696d3cf54b5af3",
+      "category": "異常入力",
+      "shownCitations": [
+        "日本国憲法第59条第2項"
+      ],
+      "source": null,
+      "facts": {
+        "seats": 465,
+        "present": 460
+      },
+      "status": "missing",
+      "values": {}
+    },
+    {
+      "id": "stock-reported",
+      "headline": "判定に必要な情報が足りません",
+      "sha256": "b1fc847d0910b3a7ed764af0120f09c3eab6c1311ecdd008c5eef31dc82bde09",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "会社法第309条第2項"
+      ],
+      "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-34882.pdf#page=14",
+      "facts": {
+        "kind": "special",
+        "total": 18533,
+        "attending": 17430,
+        "applicability": "standard"
+      },
+      "status": "missing",
+      "values": {}
+    },
+    {
+      "id": "damages-old",
+      "headline": "個別の確認が必要です",
+      "sha256": "3b35379adb104787755145a58560eb4d1e11020a6dacae9c7d0a420bbc1c64ed",
+      "category": "事例を基に再構成",
+      "shownCitations": [
+        "利息制限法第4条第1項",
+        "利息制限法第7条第1項",
+        "利息制限法第7条第2項"
+      ],
+      "source": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84341.pdf#page=2",
+      "facts": {
+        "kind": "review",
+        "principal": 5000000,
+        "rate": 2920
+      },
+      "status": "review",
+      "values": {}
+    }
+  ]
+}

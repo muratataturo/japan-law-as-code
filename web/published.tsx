@@ -41,6 +41,7 @@ import {
   normal,
 } from './ui.tsx'
 import { checkExample, ComparisonTable } from './evidence.tsx'
+import { ReadingNote } from './field-review.tsx'
 import { ContourLines } from './ornament.tsx'
 
 const featured = [
@@ -281,6 +282,7 @@ function Reading({
           ) : (
             <p className="small muted test-origin">公開プロジェクトで作成した設例です。</p>
           )}
+          <ReadingNote id={e.id} />
           <div className="record-scope">
             <h3>適用範囲</h3>
             <p>{r.record.scope}</p>

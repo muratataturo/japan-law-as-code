@@ -42,6 +42,7 @@ import {
   number,
   report,
 } from './ui.tsx'
+import { ReadingLink } from './field-review.tsx'
 import { Scene } from './scene.tsx'
 import { References, checkExample } from './evidence.tsx'
 import { metricLabel, metricValue } from './metrics.tsx'
@@ -158,6 +159,9 @@ export function Examples({
         </div>
       </PageTitle>
       <Comparisons />
+      <a href="#results/readings" className="library-studies text-link">
+        <BookOpenCheck size={16} /> 公表資料と仮定を見比べる <ArrowRight size={16} />
+      </a>
       <section className="filter-zone" aria-label="事例を絞り込む">
         <div className="facet-search">
           <SearchBox value={q} setValue={(q) => update({ q })} placeholder="事例・ルール・法令名で検索" />
@@ -621,6 +625,7 @@ export function Results({ fragment }: { fragment: string }) {
           <p>{lock.paragraphs}項を抜粋して保存</p>
         </div>
       </div>
+      <ReadingLink />
       <section className="panel results-panel">
         <div className="tabs" role="group" aria-label="検証の種類">
           {sections.map((s, i) => (

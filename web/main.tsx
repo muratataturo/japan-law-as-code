@@ -34,6 +34,9 @@ import './history.css'
 import './laws.css'
 import { LiveAudit } from './audit.tsx'
 import './audit.css'
+import { FieldReview } from './field-review.tsx'
+import { studyFor } from '../checks/readings.ts'
+import './field-review.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
@@ -102,6 +105,10 @@ function App() {
     }
   }, [])
   useEffect(() => {
+    if (/^#results\/readings(?:\/|$)/.test(fragment)) {
+      document.title = (studyFor(fragment.split('/')[2])?.topic ?? '事例を読み解く') + ' | 条文ラボ'
+      return
+    }
     if (fragment === '#results/audit') {
       document.title = '公開ログの一括照合 | 条文ラボ'
       return
@@ -265,6 +272,8 @@ function App() {
           />
         ) : page === 'examples' ? (
           <Examples filters={filters} set={setFilters} />
+        ) : page === 'results' && /^#results\/readings(?:\/|$)/.test(fragment) ? (
+          <FieldReview id={fragment.split('/')[2]} />
         ) : page === 'results' && fragment === '#results/audit' ? (
           <LiveAudit />
         ) : page === 'results' ? (
