@@ -173,6 +173,11 @@ export function References() {
           {references.checkedOn} に PDF {pdf}件、HTML {resources.length - pdf}
           件を取得。ページが異なる同じ資料は1件として数えました。ハッシュは取得したファイルの内容についての記録です。
         </p>
+        <p className="recheck-note">
+          12月18日の再照合で高知県の相談例の HTML
+          1件に差がありました。末尾の追加要素を除くと保存版に一致します。{' '}
+          <External href={github('data/recheck-2026-12-18.md')}>再照合結果と差分</External>
+        </p>
         <SearchBox value={query} setValue={setQuery} placeholder="資料名・関連する事例で検索" />
         <div className="section-line">
           <span className="small muted">{subset.length}件</span>

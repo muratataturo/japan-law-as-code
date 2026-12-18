@@ -2,7 +2,7 @@
 
 **出典**　デジタル庁 [e-Gov 法令検索](https://laws.e-gov.go.jp/) の [法令 API Version 2](https://laws.e-gov.go.jp/api/2/swagger-ui/)。2026-12-17（日本時間）の時点を指定して取得し、本プロジェクトが抜粋・整形・索引化したものです。公的機関による認証はありません。
 
-- `catalog.jsonl` は [法令一覧](https://laws.e-gov.go.jp/api/2/laws?asof=2026-12-17&limit=15000&omit_current_revision_info=true&response_format=json) のスナップショット。各行は法令 ID、名称、番号、分類、取得時の版状態、履歴 ID、略称、種別の順です。未施行、廃止、状態不明も含みます。一覧に載るだけでは、適用可能性も実装済みであることも意味しません。
+- `catalog.jsonl` は [法令一覧](https://laws.e-gov.go.jp/api/2/laws?asof=2026-12-17&limit=15000&omit_current_revision_info=true&response_format=json) のスナップショット。各行は法令 ID、名称、番号、分類、取得時の版状態、履歴 ID、略称、種別の順です。未施行、廃止を含み、状態の欄が空のこともあります。一覧に載るだけでは、適用可能性も実装済みであることも意味しません。
 - `provisions.json` は [選択リスト](../scripts/selection.ts) にある本則の条・項です。附則は含みません。条のない本則は `body` とします。ルビの読みと項番号表示を除き、改行と表の区切りを整えました。列結合・インデント等の原レイアウトは保持しません。原文の確認には履歴 ID のリンクを使ってください。
 - 各項の SHA-256 は整形後の文字列を UTF-8 にした値です。ファイル自体は `sources.lock.json` と照合できます。ハッシュは差分検出用であり、署名ではありません。法令全体の改正版の施行日は、個々の条文が変わった日と一致するとは限りません。
 
@@ -30,9 +30,11 @@ node scripts/sources.ts --catalog  # 索引も保存時と完全一致するこ�
 ```sh
 npm run references:check              # 設例・ルールと URL の対応をオフラインで検査
 npm run references:verify             # 直接応答、PDF 本体、HTML タイトル等を比較
+npm run references:verify -- --content # 外部スクリプト1要素の末尾への追加以外の差を検出
 npm run references:verify -- --strict # HTML のバイト列も完全一致を要求
 ```
 
 - リダイレクトで総合案内に移ったページ、取得不能、PDF であるべき URL の HTML への置き換え、タイトルの変化は検査エラーになります。HTML は日付・メニューなどでも内容が動くため、タイトルが同一でも本文に変化があれば通常モードで警告します。
+- `--content` は末尾の外部スクリプト1要素を除いた場合だけ保存時の全バイトと一致する差を区別します。HTML 全体を取得できているときだけ判別します。取得した HTML のスクリプトを実行しません。`--strict` はこの差も失敗として扱います。詳しくは[12月18日の再照合結果](recheck-2026-12-18.md)を参照してください。
 - 変更を検出したら、出典・ページ位置・引用した条件・判定への影響を確認します。出典が使えなくなったときは代替資料と条件を照合するか、実例としての表示を外します。`npm run references:refresh` で取得記録を作り直し、差分もレビューできます。取得成功は設例の解釈の正しさを保証しません。
 - `sources:verify` は判定の条文、`holidays:verify` は祝休日の照合表、`references:verify` は設例・解説資料を扱います。通常の CI ではスナップショットを使い、外部サイトへのリクエストは行いません。
