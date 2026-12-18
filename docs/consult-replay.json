@@ -1,0 +1,5325 @@
+{
+  "format": "jp-law-consult-replay/v1",
+  "base": "https://muratataturo.github.io/japan-law-as-code/",
+  "commit": "d668e6ce6f8999cd65d7c0bfcba712592a2e727f",
+  "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+  "browser": "159.0.8154.112",
+  "checkedAt": "2026-12-18T05:53:50.991Z",
+  "totals": {
+    "receipt": 250,
+    "combination": 10,
+    "input": 25,
+    "choice": 1
+  },
+  "rows": [
+    {
+      "id": "break-overtime",
+      "rule": "break",
+      "status": "unmet",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "15分不足しています",
+      "omitted": [],
+      "sha256": "37c7bfc2e9756798dc6b557accfb4eaa2f1f4c39f9f9b48203f51915e690db52",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-eight",
+      "rule": "break",
+      "status": "met",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "最低時間を満たしています",
+      "omitted": [],
+      "sha256": "74404130b84673ef53bb98faaa2b15fb04613384f1e569bdfaf876cdc3dd401f",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-six",
+      "rule": "break",
+      "status": "met",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "最低時間の指定はありません",
+      "omitted": [],
+      "sha256": "5c17be70c17aaefe45781f3b68e653014d5aa83bb4e9bd3e94adb4f9675c5d67",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-six-plus",
+      "rule": "break",
+      "status": "unmet",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "1分不足しています",
+      "omitted": [],
+      "sha256": "214b4a981ea9c74489e3d1e1537c33b31da178766ed419691cad3448a71970a8",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-standard",
+      "rule": "break",
+      "status": "met",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "最低時間を満たしています",
+      "omitted": [],
+      "sha256": "4ce21169fde2c30f5a1b82620525716f21881984553483eaefd48573646c0790",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-duty",
+      "rule": "break",
+      "status": "review",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d8f451e6f5b5a2d2d4e46e5e7670f471f71abf658d8c0d7f3f0bd8568d9375f1",
+      "refs": [
+        "labor.34.3",
+        "labor.41.1",
+        "labor.41_2.1"
+      ]
+    },
+    {
+      "id": "break-nap",
+      "rule": "break",
+      "status": "review",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d8f451e6f5b5a2d2d4e46e5e7670f471f71abf658d8c0d7f3f0bd8568d9375f1",
+      "refs": [
+        "labor.34.3",
+        "labor.41.1",
+        "labor.41_2.1"
+      ]
+    },
+    {
+      "id": "break-impossible",
+      "rule": "break",
+      "status": "invalid",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "work",
+      "message": "実労働と休憩の合計が1日を超えています。"
+    },
+    {
+      "id": "break-unknown",
+      "rule": "break",
+      "status": "missing",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "d31ef26482eb46f1471b538012a343016d0020a8b9c435a6cff6eec85f0aa001",
+      "refs": [
+        "labor.34.1"
+      ]
+    },
+    {
+      "id": "leave-four",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "7日が新たに付与されます",
+      "omitted": [],
+      "sha256": "2cc888590607436238bd55be18b263f88bd36fa17bcf90de489b3373fdbf5982",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-full",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "10日が新たに付与されます",
+      "omitted": [],
+      "sha256": "cce4fc058e9516ecdcf878871cfb48c1a0bc1492249bfe5b64eae90a3e236c36",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-nearly",
+      "rule": "leave",
+      "status": "unmet",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "今回の法定付与はありません",
+      "omitted": [],
+      "sha256": "2fb5e8fae23ddeb6ca493b932c53954eb17ba8166cd35d63e6e0b92066728c43",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10"
+      ]
+    },
+    {
+      "id": "leave-irregular",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "15日が新たに付与されます",
+      "omitted": [],
+      "sha256": "15a57bd52bb3deb759148d36258e81b115e40c78f36e6f8e883cbab0a083e342",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-217",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "20日が新たに付与されます",
+      "omitted": [],
+      "sha256": "76d5168540c932ced95524b1c088a613de2f93f9abbe9e8d4cf1fb43c9873f48",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-first",
+      "rule": "leave",
+      "status": "unmet",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "初回の基準日前です",
+      "omitted": [],
+      "sha256": "891386b62d5ef5f1a9bfaa0e8aa67d33effc9fbdb3bb6d402f8b19e8a3c8ed56",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2"
+      ]
+    },
+    {
+      "id": "leave-zero",
+      "rule": "leave",
+      "status": "review",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "78d0c04a646c7cfb499e429cd929141ae999a883011f059455fcdd2f83a5bd8c",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2"
+      ]
+    },
+    {
+      "id": "leave-extra",
+      "rule": "leave",
+      "status": "invalid",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "attended",
+      "message": "出勤日数が全労働日を超えています。"
+    },
+    {
+      "id": "designation-three",
+      "rule": "designation",
+      "status": "calculated",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "あと2日の指定が必要です",
+      "omitted": [],
+      "sha256": "cd8647845d265db685fbe1b42fbd5ab1336860f807a39709df6cb4bf3073c745",
+      "refs": [
+        "labor.39.7",
+        "labor.39.8"
+      ]
+    },
+    {
+      "id": "designation-two",
+      "rule": "designation",
+      "status": "calculated",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "あと3日の指定が必要です",
+      "omitted": [],
+      "sha256": "f8be4c2421ec3c3f1c4128c3e368e91b92d2d45f51a491f6e15fbc143674bb4d",
+      "refs": [
+        "labor.39.7",
+        "labor.39.8"
+      ]
+    },
+    {
+      "id": "designation-five",
+      "rule": "designation",
+      "status": "calculated",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "残りの指定日数は0日です",
+      "omitted": [],
+      "sha256": "41d02b6b2d474feb46419ff8475af501f37e23b9d1428ceb3602aa8ac595561f",
+      "refs": [
+        "labor.39.7",
+        "labor.39.8"
+      ]
+    },
+    {
+      "id": "designation-combined",
+      "rule": "designation",
+      "status": "calculated",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "残りの指定日数は0日です",
+      "omitted": [],
+      "sha256": "41d02b6b2d474feb46419ff8475af501f37e23b9d1428ceb3602aa8ac595561f",
+      "refs": [
+        "labor.39.7",
+        "labor.39.8"
+      ]
+    },
+    {
+      "id": "designation-nine",
+      "rule": "designation",
+      "status": "calculated",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "年5日の時季指定の対象外です",
+      "omitted": [],
+      "sha256": "defa6ed0b477126fea80c8edaea9f16d92fbed417f4eccd97edd2d0d92c36fef",
+      "refs": [
+        "labor.39.7"
+      ]
+    },
+    {
+      "id": "designation-half",
+      "rule": "designation",
+      "status": "review",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "def2b94115c2f61cb5d9a05e19c726bfb301fde57d81eea82df57f4cfb8ef04f",
+      "refs": [
+        "labor.39.7"
+      ]
+    },
+    {
+      "id": "notice-twenty",
+      "rule": "notice",
+      "status": "calculated",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "平均賃金の10日分以上",
+      "omitted": [],
+      "sha256": "e57d46572c1c2762bbfaf76ce98449fd27d127dc73d92bfee4aed75afc9bf840",
+      "refs": [
+        "labor.20.1",
+        "labor.20.2"
+      ]
+    },
+    {
+      "id": "notice-thirty",
+      "rule": "notice",
+      "status": "calculated",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "予告日数の不足はありません",
+      "omitted": [],
+      "sha256": "10e388e7b5bedce7591b2ee0671a27490bf8e18648239f4186d6cf91924ac4db",
+      "refs": [
+        "labor.20.1",
+        "labor.20.2"
+      ]
+    },
+    {
+      "id": "notice-now",
+      "rule": "notice",
+      "status": "calculated",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "平均賃金の30日分以上",
+      "omitted": [],
+      "sha256": "538581be74f9ad22b796f71124b22d7167a7ba4ba9900749e48a541375226297",
+      "refs": [
+        "labor.20.1",
+        "labor.20.2"
+      ]
+    },
+    {
+      "id": "notice-probation",
+      "rule": "notice",
+      "status": "review",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "251f37a2b6352cf5691dfb056c2846472ac50491f07daddcc5bc122486e6e731",
+      "refs": [
+        "labor.19.1",
+        "labor.20.3",
+        "labor.21.1"
+      ]
+    },
+    {
+      "id": "conversion-three",
+      "rule": "conversion",
+      "status": "met",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "回数と期間の条件を満たします",
+      "omitted": [],
+      "sha256": "5dc18b13191e2a64a40ac0dbe9836fe59953ff332ffb67b7f2e39441dd85a105",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "conversion-one",
+      "rule": "conversion",
+      "status": "met",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "回数と期間の条件を満たします",
+      "omitted": [],
+      "sha256": "e0396e735ca937ab5e20ea15c6fc8120b6e2147b0eb1198b33102f59b69cac29",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "conversion-five",
+      "rule": "conversion",
+      "status": "unmet",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "回数または期間の条件が未達です",
+      "omitted": [],
+      "sha256": "e4f2b068ca096442f26de21e777706b12d7bb706ac6f0f04f089c2f0aa2b7001",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "conversion-gap",
+      "rule": "conversion",
+      "status": "review",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "b07f044b8f91159fff6d04b7c5d9b7fd556954ac266357a5cc314c5b6dcbd516",
+      "refs": [
+        "contract.18.2"
+      ]
+    },
+    {
+      "id": "postpartum-week6",
+      "rule": "postpartum",
+      "status": "calculated",
+      "questions": [
+        "day",
+        "request",
+        "doctor"
+      ],
+      "reason": "receipt",
+      "headline": "産後の就業制限期間です",
+      "omitted": [],
+      "sha256": "2986f0f988fbd60d99a1959c60828a7733f000ca218ed778d2bae6fbc256543d",
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "postpartum-week7",
+      "rule": "postpartum",
+      "status": "calculated",
+      "questions": [
+        "day",
+        "request",
+        "doctor"
+      ],
+      "reason": "receipt",
+      "headline": "例外の条件を満たします",
+      "omitted": [],
+      "sha256": "575e13752d661a286f86ad42ed1a693e8cd5cf5f9a44f858ee577de4d92d5b50",
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "postpartum-week8",
+      "rule": "postpartum",
+      "status": "review",
+      "questions": [
+        "day",
+        "request",
+        "doctor"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "e399f936afb536f7649ff2a3d91713f3c9a41963112a117ad757ad63263f7aa6",
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "postpartum-after",
+      "rule": "postpartum",
+      "status": "calculated",
+      "questions": [
+        "day",
+        "request",
+        "doctor"
+      ],
+      "reason": "receipt",
+      "headline": "産後8週間を経過しています",
+      "omitted": [],
+      "sha256": "bf0b8247be93e9b0c11f3e188020548d35f63de5aac449bb43c7f4684618ef01",
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "holiday-foundation",
+      "rule": "holiday",
+      "status": "calculated",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "建国記念の日です",
+      "omitted": [],
+      "sha256": "cd47e7c5f3379f5257526978f5cd05cea0bb82cc9aac560b06cda13eb521382a",
+      "refs": [
+        "holiday.2.1",
+        "foundation.body.1",
+        "holiday.3.1"
+      ]
+    },
+    {
+      "id": "holiday-bridge",
+      "rule": "holiday",
+      "status": "calculated",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "国民の休日です",
+      "omitted": [],
+      "sha256": "8c623daad962a9890c6a3c6592699a355ba259172308281198ce8184472e9259",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "holiday-substitute",
+      "rule": "holiday",
+      "status": "calculated",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "振替休日です",
+      "omitted": [],
+      "sha256": "3b9ee303b595a268a1defe8ea8253b93e9368ae4f8d278a31687937788a225a8",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.2"
+      ]
+    },
+    {
+      "id": "holiday-equinox",
+      "rule": "holiday",
+      "status": "calculated",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "春分の日です",
+      "omitted": [],
+      "sha256": "1039959fdfcf084e1fc9554638766c9cb1e4ccde515b2b856795e89be95d3e35",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1"
+      ]
+    },
+    {
+      "id": "holiday-plain",
+      "rule": "holiday",
+      "status": "calculated",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "祝日法上の休日ではありません",
+      "omitted": [],
+      "sha256": "2042caabbba5b8ae236f28684293464d63292907be8e305bcc5672730c6d35ce",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "holiday-outside",
+      "rule": "holiday",
+      "status": "review",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "f5aaec4e19e592d45f485ca6eaf11df5d93f8788a3ceef30ae6ecb9d95a62b58",
+      "refs": [
+        "holiday.2.1"
+      ]
+    },
+    {
+      "id": "holiday-bad",
+      "rule": "holiday",
+      "status": "invalid",
+      "questions": [
+        "day"
+      ],
+      "reason": "input",
+      "key": "day",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "adult-reform",
+      "rule": "adult",
+      "status": "met",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "成年年齢に達しています",
+      "omitted": [],
+      "sha256": "6f55ad01e15805691b669380dd243d69b32cf5c760af582eb3400b90ef072bc0",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.141.1",
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "adult-next",
+      "rule": "adult",
+      "status": "unmet",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "成年年齢に達していません",
+      "omitted": [],
+      "sha256": "5e1f12eb55c4b59f0b8eb7c357280f496496d55b48fc5ac5b6059a06b8c35738",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.141.1",
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "adult-eve",
+      "rule": "adult",
+      "status": "unmet",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "成年年齢に達していません",
+      "omitted": [],
+      "sha256": "06ce0b51898a20764e993a6df64c181f44a3146f679c319d476859fe9b67c0f5",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.141.1",
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "adult-leap",
+      "rule": "adult",
+      "status": "met",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "成年年齢に達しています",
+      "omitted": [],
+      "sha256": "b3f82bb94ffd282802ad3e35525bd616f8d29c7095caa88d6629c83af49ddd9a",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.141.1",
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "adult-prior",
+      "rule": "adult",
+      "status": "review",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "cc62ba66f45f222a49131c0b8555bd8e982dc82f45fef6c0274c109066599782",
+      "refs": [
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "adult-future",
+      "rule": "adult",
+      "status": "invalid",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "combination",
+      "key": "born",
+      "message": "確認日が出生より前です。"
+    },
+    {
+      "id": "election-eve",
+      "rule": "election",
+      "status": "met",
+      "questions": [
+        "born",
+        "on",
+        "post"
+      ],
+      "reason": "receipt",
+      "headline": "年齢要件を満たします",
+      "omitted": [],
+      "sha256": "a3996c7c4e6999c0b4f41f6b4af72eb76c64a882258f9c2d0cc4d70aa293885b",
+      "refs": [
+        "election.9.1",
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2"
+      ]
+    },
+    {
+      "id": "election-two",
+      "rule": "election",
+      "status": "unmet",
+      "questions": [
+        "born",
+        "on",
+        "post"
+      ],
+      "reason": "receipt",
+      "headline": "年齢要件に届きません",
+      "omitted": [],
+      "sha256": "bde25d427b7db16f68f2d0a28e6c6271fabe3858f26c12bf95f79de7fde56e25",
+      "refs": [
+        "election.9.1",
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2"
+      ]
+    },
+    {
+      "id": "election-lower",
+      "rule": "election",
+      "status": "met",
+      "questions": [
+        "born",
+        "on",
+        "post"
+      ],
+      "reason": "receipt",
+      "headline": "年齢要件を満たします",
+      "omitted": [],
+      "sha256": "2bb4337fb83cc407a90aa54e365bf7505bf3e482a77c893850e03a9655dd0587",
+      "refs": [
+        "election.10.1",
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "election.10.2"
+      ]
+    },
+    {
+      "id": "election-upper",
+      "rule": "election",
+      "status": "unmet",
+      "questions": [
+        "born",
+        "on",
+        "post"
+      ],
+      "reason": "receipt",
+      "headline": "年齢要件に届きません",
+      "omitted": [],
+      "sha256": "44e7469c18aa990dcdc2051d7550dd5d8edf014e51088540b2c20280b07febe5",
+      "refs": [
+        "election.10.1",
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "election.10.2"
+      ]
+    },
+    {
+      "id": "period-leap",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2024年2月29日の終了時に満了",
+      "omitted": [],
+      "sha256": "d9d1801d64e8c2858bee13c3672d273701c5ecf8ec657d8cf2690f3e65b332a5",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "period-short",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2025年2月28日の終了時に満了",
+      "omitted": [],
+      "sha256": "01850e00ab26db0b807d4fd3a151426f8e3e9ff497e40f26534770d00ffa90d5",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "period-first",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2026年4月30日の終了時に満了",
+      "omitted": [],
+      "sha256": "f308ffb5f5840fd5cc4699ca7bda71369da92c640e1c8499f4ac0cc8e3a82f05",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "period-week",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2026年4月8日の終了時に満了",
+      "omitted": [],
+      "sha256": "451bfefa0e8b471929d9b0097db548728daecaa2bc4da524c5a3faff051c3e67",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "period-golden",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2026年5月7日の終了時に満了",
+      "omitted": [],
+      "sha256": "4f1c52d19de477e1d2e0696122d753f06dffa5aaeeb4d2b7a2b40ca129855a6b",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "period-custom",
+      "rule": "period",
+      "status": "review",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "2ed66f6b3c0e6f904c60968136aa25b1ee70c23c2e4e4d1ee3770bc5001d83a6",
+      "refs": [
+        "civil.138.1",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "registry-birth",
+      "rule": "registry",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "location",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "調整前の末日は2026年4月14日",
+      "omitted": [],
+      "sha256": "846ed4be920504e4ef0bf47e40c1f9fc8f0d34c80bdc4d816769a714b1bad72f",
+      "refs": [
+        "registry.43.1",
+        "registry.49.1"
+      ]
+    },
+    {
+      "id": "registry-abroad",
+      "rule": "registry",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "location",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "調整前の末日は2026年4月30日",
+      "omitted": [],
+      "sha256": "af2909c1dade484830075087aec3672d95f80fc7173e31decf6e18c3a4b967ba",
+      "refs": [
+        "registry.43.1",
+        "registry.49.1",
+        "civil.143.2"
+      ]
+    },
+    {
+      "id": "registry-death",
+      "rule": "registry",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "location",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "調整前の末日は2026年4月7日",
+      "omitted": [],
+      "sha256": "f32d41a66088f6518c9c9f64345d7d60a3fd2cbd6723dd63841675875a98d563",
+      "refs": [
+        "registry.43.1",
+        "registry.86.1"
+      ]
+    },
+    {
+      "id": "appeal-short",
+      "rule": "appeal",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2026年7月2日",
+      "omitted": [],
+      "sha256": "3c83d2a602e40ec1a95057762d4ea4c7c08ed6fa9e71169e0530f0c76140ed30",
+      "refs": [
+        "appeals.18.1",
+        "civil.140.1",
+        "civil.143.2",
+        "appeals.18.2"
+      ]
+    },
+    {
+      "id": "appeal-long",
+      "rule": "appeal",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2027年4月1日",
+      "omitted": [],
+      "sha256": "ec4bd929c97b79fd342321f5d241de062b8e03cfdfb46686d07f4f5e06aaedc5",
+      "refs": [
+        "appeals.18.1",
+        "civil.140.1",
+        "civil.143.2",
+        "appeals.18.2"
+      ]
+    },
+    {
+      "id": "appeal-invalid",
+      "rule": "appeal",
+      "status": "invalid",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "made",
+      "message": "処分の日より前に処分を知った入力になっています。"
+    },
+    {
+      "id": "suit-normal",
+      "rule": "suit",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2026年10月2日",
+      "omitted": [],
+      "sha256": "f4150a8d5f2f4eb49b17b89bdcb007e349513700a8656aeab9256072bfc3f795",
+      "refs": [
+        "admin.7.1",
+        "procedure.95.1",
+        "procedure.95.3",
+        "admin.14.1",
+        "civil.140.1",
+        "civil.143.2",
+        "admin.14.2"
+      ]
+    },
+    {
+      "id": "suit-prior",
+      "rule": "suit",
+      "status": "review",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "f325b8df0c36ab9f09cb7021803610a3e40cc9d7c46750e687891d83fbca3e44",
+      "refs": [
+        "admin.14.1",
+        "admin.14.2",
+        "admin.14.3"
+      ]
+    },
+    {
+      "id": "suit-long",
+      "rule": "suit",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2027年4月1日",
+      "omitted": [],
+      "sha256": "9bd6a70cdc3510ef5c823c43e2545c6386974d060962d19ad2be3e2f70f40ba4",
+      "refs": [
+        "admin.7.1",
+        "procedure.95.1",
+        "procedure.95.3",
+        "admin.14.1",
+        "civil.140.1",
+        "civil.143.2",
+        "admin.14.2"
+      ]
+    },
+    {
+      "id": "court-day-year",
+      "rule": "court-day",
+      "status": "calculated",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "調整後は2027年1月4日",
+      "omitted": [],
+      "sha256": "76080d15d685e9749ff412be8188d2744cfa462447c0033d831a57c4b5d72281",
+      "refs": [
+        "procedure.95.3",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "court-day-bridge",
+      "rule": "court-day",
+      "status": "calculated",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "調整後は2026年9月24日",
+      "omitted": [],
+      "sha256": "f8f35dc398ac861887ea485cd21c6c3429b0650c73cb960d65aa42ad7cfb2760",
+      "refs": [
+        "procedure.95.3",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "court-day-date",
+      "rule": "court-day",
+      "status": "review",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "e67d65c9d0bbd7e02ecfe44f3d65724a9094bb51c4a1c581603be29f5e490737",
+      "refs": [
+        "procedure.95.3"
+      ]
+    },
+    {
+      "id": "inheritance-two",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 1/2、子（各人） 1/4",
+      "omitted": [],
+      "sha256": "8773c83315c60241057562f768bbdb28c436fde6d2f515c90f88cfcf9f018cc5",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-parents",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 2/3、直系尊属（各人） 1/6",
+      "omitted": [],
+      "sha256": "5f25f46d6f8bc5685564b7b65d4b082a07ca7d2b488007f9b04c7e82f033df37",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-siblings",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 3/4、両親が同じ兄弟姉妹（各人） 1/8",
+      "omitted": [],
+      "sha256": "b185b71b389cd7532e9da98a4a8df40d686d653d8d682f87bf5e285a93170ca4",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-half",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 3/4、両親が同じ兄弟姉妹 1/6、片親が同じ兄弟姉妹 1/12",
+      "omitted": [],
+      "sha256": "69f9d2fb91b7496c4dda21ef97288a667e11c0caaab93b4ee60e3561b6e872c9",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-grandchildren",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 1/2、子 1/4、孫（各人） 1/8",
+      "omitted": [],
+      "sha256": "230bcf5887c4f2810915321078748942a6047421b588576f2a938a8f82791954",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1",
+        "civil.887.2",
+        "civil.901.1"
+      ]
+    },
+    {
+      "id": "inheritance-only",
+      "rule": "inheritance",
+      "status": "calculated",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "配偶者 1",
+      "omitted": [],
+      "sha256": "f8a3af47daa4a6ca207bdc16cf497b38d9314735b19220bb476d1947421300df",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-renounce",
+      "rule": "inheritance",
+      "status": "review",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "b0aa8685c8249064908fe484d7c0e4ca10a5d168ef16137a0e6dcf8f53bc597b",
+      "refs": [
+        "civil.939.1",
+        "civil.887.2",
+        "civil.887.3",
+        "civil.889.2"
+      ]
+    },
+    {
+      "id": "inheritance-none",
+      "rule": "inheritance",
+      "status": "review",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "b164183bd37cd06a0da0f22393f906dd2702ea58ef35db8c97ab7008ea3cd05c",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1"
+      ]
+    },
+    {
+      "id": "allowance-three",
+      "rule": "allowance",
+      "status": "calculated",
+      "questions": [
+        "others",
+        "adopted",
+        "natural",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "基礎控除は48,000,000円",
+      "omitted": [],
+      "sha256": "0b4917ee8fa4b022f0af2f9002970fdfc6c27fbeeca25e644d4a9c472a08fe4f",
+      "refs": [
+        "estate.15.2",
+        "estate.15.3",
+        "estate.15.1"
+      ]
+    },
+    {
+      "id": "allowance-natural",
+      "rule": "allowance",
+      "status": "calculated",
+      "questions": [
+        "others",
+        "adopted",
+        "natural",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "基礎控除は42,000,000円",
+      "omitted": [],
+      "sha256": "47735dc6cbe8851853d14a3f27f5c27bdca108b040c8457eb08037da573a41d5",
+      "refs": [
+        "estate.15.2",
+        "estate.15.3",
+        "estate.15.1"
+      ]
+    },
+    {
+      "id": "allowance-adopted",
+      "rule": "allowance",
+      "status": "calculated",
+      "questions": [
+        "others",
+        "adopted",
+        "natural",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "基礎控除は42,000,000円",
+      "omitted": [],
+      "sha256": "2aa678c7e0e5f2513490aa1fff8ecd4169016e37b2732213922c92f818cd79ec",
+      "refs": [
+        "estate.15.2",
+        "estate.15.3",
+        "estate.15.1"
+      ]
+    },
+    {
+      "id": "allowance-special",
+      "rule": "allowance",
+      "status": "review",
+      "questions": [
+        "others",
+        "adopted",
+        "natural",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "68f39260155ad7bcfd1e03c7c277db39231e4e421b11882cc4e1f743c7665675",
+      "refs": [
+        "estate.15.1",
+        "estate.15.2",
+        "estate.15.3"
+      ]
+    },
+    {
+      "id": "estate-nta",
+      "rule": "estate",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "相続税の総額は27,000,000円",
+      "omitted": [],
+      "sha256": "1b97579b738283bd1358fb650275b0062ba6bba47bfe4a690e70bccb4e3dc59a",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1",
+        "estate.16.1"
+      ]
+    },
+    {
+      "id": "estate-small",
+      "rule": "estate",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "相続税の総額は0円",
+      "omitted": [],
+      "sha256": "d67f56602a4b28adacdba38cc51d8645415fb2fb9cf118eaba3f00bf781f15dc",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.890.1",
+        "civil.900.1",
+        "estate.16.1"
+      ]
+    },
+    {
+      "id": "estate-thousand",
+      "rule": "estate",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "相続税の総額は999,900円",
+      "omitted": [],
+      "sha256": "8a13721a63ecdc647932322fe00d8885ea27027d9d3af9d75b3781a0159e1c72",
+      "refs": [
+        "civil.887.1",
+        "civil.889.1",
+        "civil.900.1",
+        "estate.16.1"
+      ]
+    },
+    {
+      "id": "estate-limit",
+      "rule": "estate",
+      "status": "review",
+      "questions": [
+        "taxable",
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "89724f87baa9141a306370398fdf75193579caf6dc0f30efd42c44ad6f479980",
+      "refs": [
+        "estate.15.2",
+        "estate.15.3",
+        "estate.16.1"
+      ]
+    },
+    {
+      "id": "income-nta",
+      "rule": "income",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "所得税の本税は974,000円",
+      "omitted": [],
+      "sha256": "bd035e3a06dc29818782462ffee0d94e52701d4e30af00c01d56164e9f0267ae",
+      "refs": [
+        "tax.118.1",
+        "income.89.2",
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "income-under",
+      "rule": "income",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "所得税の本税は0円",
+      "omitted": [],
+      "sha256": "8fd1834fe748d44879d812b7ff8988d77e41996290ce072953bea583477b7106",
+      "refs": [
+        "tax.118.1",
+        "income.89.2",
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "income-band",
+      "rule": "income",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "所得税の本税は97,500円",
+      "omitted": [],
+      "sha256": "7e9a5e33a5c9d5d0145b4c6d6dcff235cb6c29e5b7b7178b78a2a1ff72cdfe9e",
+      "refs": [
+        "tax.118.1",
+        "income.89.2",
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "income-over",
+      "rule": "income",
+      "status": "calculated",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "所得税の本税は97,600円",
+      "omitted": [],
+      "sha256": "8cc2977c04087a9abacc77899a195299baeb532ba2346b6d1aea83e5aa207bc1",
+      "refs": [
+        "tax.118.1",
+        "income.89.2",
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "income-high",
+      "rule": "income",
+      "status": "review",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "e8ee9462ecb31a8468e627b582818f218ca255c528c507399947de949c8303d9",
+      "refs": [
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "income-bad",
+      "rule": "income",
+      "status": "invalid",
+      "questions": [
+        "taxable"
+      ],
+      "reason": "input",
+      "key": "taxable",
+      "message": "円単位の金額を一つ入力してください。例「1200円」「300万円」"
+    },
+    {
+      "id": "gift-mixed",
+      "rule": "gift",
+      "status": "calculated",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "贈与税の算出額は494,000円",
+      "omitted": [],
+      "sha256": "95329d9038083077165787e5bd900272c23d6c98daf9cf470e2c91f348b0fd16",
+      "refs": [
+        "estate.21_5.1",
+        "special.70_2_4.1",
+        "tax.118.1",
+        "estate.21_7.1",
+        "special.70_2_5.3",
+        "special.70_2_5.1"
+      ]
+    },
+    {
+      "id": "gift-general",
+      "rule": "gift",
+      "status": "calculated",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "贈与税の算出額は530,000円",
+      "omitted": [],
+      "sha256": "ddac435ee44e35f9673e37c1b07411f50b8485bd51ccb38e93ba71dd57359b44",
+      "refs": [
+        "estate.21_5.1",
+        "special.70_2_4.1",
+        "tax.118.1",
+        "estate.21_7.1"
+      ]
+    },
+    {
+      "id": "gift-special",
+      "rule": "gift",
+      "status": "calculated",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "贈与税の算出額は485,000円",
+      "omitted": [],
+      "sha256": "b499b5cc182306dedfe1c765196407b81997a592a3ba9958f7e047e7a4b2fe58",
+      "refs": [
+        "estate.21_5.1",
+        "special.70_2_4.1",
+        "tax.118.1",
+        "special.70_2_5.1"
+      ]
+    },
+    {
+      "id": "gift-fraction",
+      "rule": "gift",
+      "status": "calculated",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "贈与税の算出額は4,223,333円",
+      "omitted": [],
+      "sha256": "72c9ed008b7c4086e6c1ed9669c3cc67dd5c4fb2d1132bf2ce4ae5d2f76bc7f7",
+      "refs": [
+        "estate.21_5.1",
+        "special.70_2_4.1",
+        "tax.118.1",
+        "estate.21_7.1",
+        "special.70_2_5.3",
+        "special.70_2_5.1"
+      ]
+    },
+    {
+      "id": "gift-allowance",
+      "rule": "gift",
+      "status": "calculated",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "贈与税の算出額は0円",
+      "omitted": [],
+      "sha256": "5db27fd778cc258697f964e4015dbd1ebaf0a0e8918bf63504431cd5ddb0c691",
+      "refs": [
+        "estate.21_5.1",
+        "special.70_2_4.1",
+        "tax.118.1",
+        "estate.21_7.1"
+      ]
+    },
+    {
+      "id": "gift-unconfirmed",
+      "rule": "gift",
+      "status": "review",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "046477ab3103d4c200ce436adda8a91bc68d1984734fbde2326e16b84cc06c76",
+      "refs": [
+        "special.70_2_5.1",
+        "special.70_2_5.2",
+        "special.70_2_5.4"
+      ]
+    },
+    {
+      "id": "interest-limit",
+      "rule": "interest",
+      "status": "met",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "年率は上限の範囲内です",
+      "omitted": [],
+      "sha256": "29d962425ddc6f2ecd4f6d038d4a6d72ba7761141e5ddfad984c5c2de5cd194d",
+      "refs": [
+        "interest.1.1"
+      ]
+    },
+    {
+      "id": "interest-below",
+      "rule": "interest",
+      "status": "met",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "年率は上限の範囲内です",
+      "omitted": [],
+      "sha256": "12a72e8634c9d45c7d989913866fe21156828883a720796cba83bb4fc2bd32f5",
+      "refs": [
+        "interest.1.1"
+      ]
+    },
+    {
+      "id": "interest-over",
+      "rule": "interest",
+      "status": "unmet",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "上限を0.01ポイント超えています",
+      "omitted": [],
+      "sha256": "a84137e2ccccdadea27dc1ac88f69c5ed06392312f5fd034ee4a847ec843d15f",
+      "refs": [
+        "interest.1.1"
+      ]
+    },
+    {
+      "id": "interest-combined",
+      "rule": "interest",
+      "status": "unmet",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "上限を3ポイント超えています",
+      "omitted": [],
+      "sha256": "facca5658fa1aa437c0e6cf621f53965e1a218d2213bad01e13b711b702c02ab",
+      "refs": [
+        "interest.5.1",
+        "interest.1.1"
+      ]
+    },
+    {
+      "id": "interest-fee",
+      "rule": "interest",
+      "status": "review",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "6eff3a2c97f1766fd0c9df8cea3d47ed2a0bfb30ffb6a8c15e1cdf89b35045cd",
+      "refs": [
+        "interest.2.1",
+        "interest.3.1",
+        "interest.5.1",
+        "interest.6.1",
+        "interest.9.1"
+      ]
+    },
+    {
+      "id": "interest-zero",
+      "rule": "interest",
+      "status": "invalid",
+      "questions": [
+        "principal"
+      ],
+      "reason": "input",
+      "key": "principal",
+      "message": "元本は1〜1000000000000円の整数で入力してください。"
+    },
+    {
+      "id": "damages-private",
+      "rule": "damages",
+      "status": "met",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "年率は上限の範囲内です",
+      "omitted": [],
+      "sha256": "9b77cbb368bed597f379e30e70e6c358785dcceb78e3f2167e53fc4c451a12dc",
+      "refs": [
+        "interest.4.1",
+        "interest.1.1",
+        "interest.4.2"
+      ]
+    },
+    {
+      "id": "damages-business",
+      "rule": "damages",
+      "status": "unmet",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "上限を0.01ポイント超えています",
+      "omitted": [],
+      "sha256": "9cafbad9b076213abcf2cc5c9b3d249dd40d908d69d11cb12abdf58bf15fffa1",
+      "refs": [
+        "interest.7.1",
+        "interest.7.2",
+        "interest.4.2"
+      ]
+    },
+    {
+      "id": "damages-unknown",
+      "rule": "damages",
+      "status": "review",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "78c481ac174a4370e6e483fa265582a53b4bb482d8061c28b6d637f7df5794ee",
+      "refs": [
+        "interest.4.1",
+        "interest.7.1",
+        "interest.7.2"
+      ]
+    },
+    {
+      "id": "cancellation-venue",
+      "rule": "cancellation",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "fee",
+        "average"
+      ],
+      "reason": "receipt",
+      "headline": "超過部分は750,000円",
+      "omitted": [],
+      "sha256": "f7fc3e7a9a05282a07f007167bb6200d83f6e9c87df9daa7ebd15df9b3455bf8",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "cancellation-exact",
+      "rule": "cancellation",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "fee",
+        "average"
+      ],
+      "reason": "receipt",
+      "headline": "平均的な損害の範囲内です",
+      "omitted": [],
+      "sha256": "97e70c503782cc63a1ff04373bf36b0e070cd8fa6469261a636a6f3304edc33d",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "cancellation-unknown",
+      "rule": "cancellation",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [
+        "fee",
+        "average"
+      ],
+      "sha256": "72e9157727daec70fb3c68578b7a0c3cd48d4edf6b674199a0aa5888e73acdb7",
+      "refs": [
+        "consumer.9.1",
+        "consumer.11.2"
+      ]
+    },
+    {
+      "id": "consumer-delay-flat",
+      "rule": "consumer-delay",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [
+        "rate"
+      ],
+      "sha256": "74dd3acd386baaa79003d454513cdb8838b73eee85d3be2d7525ffbf0aa53466",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-limit",
+      "rule": "consumer-delay",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "receipt",
+      "headline": "年率は上限の範囲内です",
+      "omitted": [],
+      "sha256": "812d977b5bccc2a86be77e4360b2fe47c7f899b07da98bd018fc6a26c07f12aa",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-beyond",
+      "rule": "consumer-delay",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "receipt",
+      "headline": "上限を0.01ポイント超えています",
+      "omitted": [],
+      "sha256": "03695c41f19d7de6846b07bd03e6a59b58b07dc7e131c0ae81f82624330fab1e",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-special",
+      "rule": "consumer-delay",
+      "status": "review",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "18287c3caa26ad3518bf1ade0d2149ffcc060fe6fb3b84a173b1b6c5ac046414",
+      "refs": [
+        "consumer.11.2"
+      ]
+    },
+    {
+      "id": "cooling-last",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "79d69189f2cc3e61db7e13906bdf336f8ee25bd5de2c1997dae6bfdb2c6a5184",
+      "refs": [
+        "sale.9.1",
+        "sale.9.2"
+      ]
+    },
+    {
+      "id": "cooling-late",
+      "rule": "cooling",
+      "status": "unmet",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間を過ぎています",
+      "omitted": [],
+      "sha256": "b1fe008a2bbfa010ae3946a79c30be17dc7aef7515927d13e5dcae7b89db84af",
+      "refs": [
+        "sale.24.1",
+        "sale.24.2"
+      ]
+    },
+    {
+      "id": "cooling-service",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "fb9aed015ce5cc09c79084ce1262f4f77ce53a7cceb082db79bced41c12a9934",
+      "refs": [
+        "sale.48.1",
+        "sale.48.3"
+      ]
+    },
+    {
+      "id": "cooling-purchase",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "d911ad8f88a29e76d91bd0e39b42bcc66d47cea63929515ff4117504ccead9a1",
+      "refs": [
+        "sale.58_14.1",
+        "sale.58_14.2"
+      ]
+    },
+    {
+      "id": "cooling-chain",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "7518e710244f0d54dd826571355497977719908a6637564fdae3bf86e3bb8494",
+      "refs": [
+        "sale.40.1",
+        "sale.40.2"
+      ]
+    },
+    {
+      "id": "cooling-work",
+      "rule": "cooling",
+      "status": "unmet",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間を過ぎています",
+      "omitted": [],
+      "sha256": "537c7c89a9e38527bfa2521ed5190fd4394cd6c0fee4b16443b9be6b7d1e26cc",
+      "refs": [
+        "sale.58.1",
+        "sale.58.2"
+      ]
+    },
+    {
+      "id": "cooling-online",
+      "rule": "cooling",
+      "status": "review",
+      "questions": [
+        "method"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "9341d9b3fd7e9f2593282fc3a82d0adfe2268b5959448baa2754b6b0061af4d2",
+      "refs": [
+        "sale.15_3.1"
+      ]
+    },
+    {
+      "id": "cooling-incomplete",
+      "rule": "cooling",
+      "status": "review",
+      "questions": [
+        "method",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [
+        "start",
+        "sent"
+      ],
+      "sha256": "d8db89a46b189638ce5d03a24d4f4567e02a086e4dcdcbc0afa35d4006c1e513",
+      "refs": [
+        "sale.9.1"
+      ]
+    },
+    {
+      "id": "mail-return-no-terms",
+      "rule": "mail-return",
+      "status": "calculated",
+      "questions": [
+        "terms",
+        "received"
+      ],
+      "reason": "receipt",
+      "headline": "8日目は2026年6月8日",
+      "omitted": [],
+      "sha256": "ed21be728931700910eb1c6620daafa896346e6b714cce240a2d209df36e5d96",
+      "refs": [
+        "sale.15_3.1",
+        "sale.15_3.2"
+      ]
+    },
+    {
+      "id": "mail-return-terms",
+      "rule": "mail-return",
+      "status": "review",
+      "questions": [
+        "terms"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "ec4ebba69e69b9a1195004798723f36ec6b733724b8d2599f9dbb5e814030aa3",
+      "refs": [
+        "sale.15_3.1"
+      ]
+    },
+    {
+      "id": "mail-return-year",
+      "rule": "mail-return",
+      "status": "calculated",
+      "questions": [
+        "terms",
+        "received"
+      ],
+      "reason": "receipt",
+      "headline": "8日目は2027年1月4日",
+      "omitted": [],
+      "sha256": "b456c3e130cb973a9a46e01318f43cbe51129143e02f208c1339dc858a266e99",
+      "refs": [
+        "sale.15_3.1",
+        "sale.15_3.2"
+      ]
+    },
+    {
+      "id": "minor-pocket",
+      "rule": "minor",
+      "status": "calculated",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "この行為について同意は不要です",
+      "omitted": [],
+      "sha256": "8f5a3237a04bc35b1dfed392451f2d09a8d466b851764354f4b7e440dadd87f0",
+      "refs": [
+        "civil.5.3"
+      ]
+    },
+    {
+      "id": "minor-purchase",
+      "rule": "minor",
+      "status": "calculated",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "原則として同意が必要です",
+      "omitted": [],
+      "sha256": "8ecae02c423d087e5c7292c7c5f92884cfcdbbcfc43c19dce013d6b863850002",
+      "refs": [
+        "civil.5.1",
+        "civil.5.2"
+      ]
+    },
+    {
+      "id": "minor-game",
+      "rule": "minor",
+      "status": "review",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "787a4869ff1572a16f8653497d2f1cfd174326046f598c68ecef2fad10db03a8",
+      "refs": [
+        "civil.21.1",
+        "civil.5.2"
+      ]
+    },
+    {
+      "id": "minor-benefit",
+      "rule": "minor",
+      "status": "calculated",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "この行為について同意は不要です",
+      "omitted": [],
+      "sha256": "46795e1a0c38755a145933ae54996bb992537121ed25f915f3b5aaf838e60759",
+      "refs": [
+        "civil.5.1"
+      ]
+    },
+    {
+      "id": "minor-business",
+      "rule": "minor",
+      "status": "calculated",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "この行為について同意は不要です",
+      "omitted": [],
+      "sha256": "54f3b0cb3259f3b72b093770aedef332de258c58fc94ce810cbc75c34d83b90e",
+      "refs": [
+        "civil.6.1"
+      ]
+    },
+    {
+      "id": "land-new",
+      "rule": "land",
+      "status": "calculated",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "存続期間は30年",
+      "omitted": [],
+      "sha256": "0a12e0724283b5791c56ea7954cf1d6b85c495bd2ccf23b9be0bb3e4a761457c",
+      "refs": [
+        "lease.3.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "id": "land-renew",
+      "rule": "land",
+      "status": "calculated",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "存続期間は20年",
+      "omitted": [],
+      "sha256": "62db847e8315107ca67b5fde05d32a7448c7b67a6187b6f6cbb7f1db32400f11",
+      "refs": [
+        "lease.4.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "id": "land-later",
+      "rule": "land",
+      "status": "calculated",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "存続期間は15年",
+      "omitted": [],
+      "sha256": "0f0f49d4138ef3c246ef00b7721c776a3050081494414df5e5a4964ea217f984",
+      "refs": [
+        "lease.4.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "id": "land-former",
+      "rule": "land",
+      "status": "review",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d8b0a1b4a0bebb24e3f7a7f40265a2b3e563ada3e832c998aff1464d67125694",
+      "refs": [
+        "lease.22.1",
+        "lease.23.1",
+        "lease.25.1"
+      ]
+    },
+    {
+      "id": "building-short",
+      "rule": "building",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "期間の定めがないものとみなします",
+      "omitted": [],
+      "sha256": "498a6de9dccf51773081f793bef4e4e3a89bf9ed7ec9df7908f1e4be487d5eb6",
+      "refs": [
+        "lease.29.1"
+      ]
+    },
+    {
+      "id": "building-fixed",
+      "rule": "building",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "この規定では期間の定めを否定しません",
+      "omitted": [],
+      "sha256": "b95121170c8fa53e1027b262189218fe8b68208def4fdf9902c2d9694966d0e3",
+      "refs": [
+        "lease.29.1",
+        "lease.38.1",
+        "lease.38.2"
+      ]
+    },
+    {
+      "id": "building-year",
+      "rule": "building",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "この規定では期間の定めを否定しません",
+      "omitted": [],
+      "sha256": "35473ffddb89b9054cc94e1209f05eef736b2cd74a9029e749abba74f99ee7f5",
+      "refs": [
+        "lease.29.1"
+      ]
+    },
+    {
+      "id": "building-unclear",
+      "rule": "building",
+      "status": "review",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "9070c362826a6ff0980b83259e74c7e3be307ff6a4e774bf8e4a17d9a2007479",
+      "refs": [
+        "lease.38.3",
+        "lease.38.5",
+        "lease.40.1"
+      ]
+    },
+    {
+      "id": "marriage-both",
+      "rule": "marriage",
+      "status": "met",
+      "questions": [
+        "first",
+        "second"
+      ],
+      "reason": "receipt",
+      "headline": "双方が婚姻適齢に達しています",
+      "omitted": [],
+      "sha256": "9818492562d06727791068dc0bcb6afd5e96a9ba18a2f6587f58744e76d09447",
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "id": "marriage-younger",
+      "rule": "marriage",
+      "status": "unmet",
+      "questions": [
+        "first",
+        "second"
+      ],
+      "reason": "receipt",
+      "headline": "18歳に達していない人がいます",
+      "omitted": [],
+      "sha256": "fc7f4bfdf7763e1acaa13abd60c7a218e37dc5ecd27f18be31e796dea3eac321",
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "id": "marriage-bad",
+      "rule": "marriage",
+      "status": "invalid",
+      "questions": [
+        "first"
+      ],
+      "reason": "input",
+      "key": "first",
+      "message": "「歳」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "quorum-third",
+      "rule": "quorum",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "receipt",
+      "headline": "定足数を満たします",
+      "omitted": [],
+      "sha256": "7312b4c8e5dfebc3c0ceb85a65e78abf1b57cd15145346b06c2662b7c55b9161",
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "id": "quorum-round",
+      "rule": "quorum",
+      "status": "unmet",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "receipt",
+      "headline": "1人不足しています",
+      "omitted": [],
+      "sha256": "1f9eaac73c223bc307acbc598096de0d4b4865a18008830325f062e07026c15b",
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "id": "quorum-extra",
+      "rule": "quorum",
+      "status": "invalid",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "combination",
+      "key": "present",
+      "message": "総議員数を超える出席議員数です。"
+    },
+    {
+      "id": "repass-two-thirds",
+      "rule": "repass",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "再可決の人数要件を満たします",
+      "omitted": [],
+      "sha256": "b86e7a415434b9c8ca24f682a624df70f2ee48adb878a45a7e18948fc2eb77e1",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "repass-less",
+      "rule": "repass",
+      "status": "unmet",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "賛成数が不足しています",
+      "omitted": [],
+      "sha256": "d28efc1a2328ae553ac5dd4ed1f449c31e982eba413d1d6058bf3fde1a7e364c",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "repass-quorum",
+      "rule": "repass",
+      "status": "unmet",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "定足数が不足しています",
+      "omitted": [],
+      "sha256": "68a35fe0f95f59c1c9f8289337a164cc6a2f5eea868f4f83133443639ac8e52e",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "amendment-both",
+      "rule": "amendment",
+      "status": "met",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "receipt",
+      "headline": "両院で人数要件を満たします",
+      "omitted": [],
+      "sha256": "ea2a4a7467e35feeede0c004af957746a14ed6674b391f04ac33220a843967ae",
+      "refs": [
+        "constitution.96.1"
+      ]
+    },
+    {
+      "id": "amendment-one",
+      "rule": "amendment",
+      "status": "unmet",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "receipt",
+      "headline": "両院の人数要件がそろっていません",
+      "omitted": [],
+      "sha256": "36bd0ef89323dcda2d2ca3c525ea9ac63f7e4b588cc2298e93fdca03da8f0cd8",
+      "refs": [
+        "constitution.96.1"
+      ]
+    },
+    {
+      "id": "amendment-impossible",
+      "rule": "amendment",
+      "status": "invalid",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "combination",
+      "key": "lowerYes",
+      "message": "衆議院の賛成数が総議員数を超えています。"
+    },
+    {
+      "id": "stock-special",
+      "rule": "stock",
+      "status": "met",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "議決権数の要件を満たします",
+      "omitted": [],
+      "sha256": "ffe34c47601d6e283e3bb254e410cf582eb57e8ca2baf5f3a2826d717a3333cd",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "stock-ordinary",
+      "rule": "stock",
+      "status": "unmet",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "賛成数に届きません",
+      "omitted": [],
+      "sha256": "dbb13823d1c056c7c844fe1bc6bf03d6243f1e87e21bf40776cacee15034ab25",
+      "refs": [
+        "company.309.1"
+      ]
+    },
+    {
+      "id": "stock-missing",
+      "rule": "stock",
+      "status": "unmet",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "定足数に届きません",
+      "omitted": [],
+      "sha256": "0323f0ea1d0bc05f7eb89b2695ad9187e262a2439c3f63bde3e2798a883e4cae",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "stock-articles",
+      "rule": "stock",
+      "status": "review",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "242871bd64bd183bcac20776a944f0c0c199348e48016b69f22aac19606b3801",
+      "refs": [
+        "company.309.1",
+        "company.309.2",
+        "company.309.3",
+        "company.309.4"
+      ]
+    },
+    {
+      "id": "stock-bad",
+      "rule": "stock",
+      "status": "invalid",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "votes",
+      "message": "賛成した議決権数が出席した議決権数を上回っています。"
+    },
+    {
+      "id": "break-ten-hours",
+      "rule": "break",
+      "status": "unmet",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "60分不足しています",
+      "omitted": [],
+      "sha256": "46512ca80e1a69e74fb7a2ff0020a68445a02430f21a6a1a86dcf5a05dbd3aac",
+      "refs": [
+        "labor.34.1",
+        "labor.34.3"
+      ]
+    },
+    {
+      "id": "break-customer-standby",
+      "rule": "break",
+      "status": "review",
+      "questions": [
+        "work",
+        "rest",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d8f451e6f5b5a2d2d4e46e5e7670f471f71abf658d8c0d7f3f0bd8568d9375f1",
+      "refs": [
+        "labor.34.3",
+        "labor.41.1",
+        "labor.41_2.1"
+      ]
+    },
+    {
+      "id": "leave-saitama",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "5日が新たに付与されます",
+      "omitted": [],
+      "sha256": "a58adb698d48d86b3dfb6dcced9f220610e9b3b3b08b8c4aced7678b16941f3c",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-ehime",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "5日が新たに付与されます",
+      "omitted": [],
+      "sha256": "7df809d644e36f9441c10ccb8d9d2eeaabbad0ff1300ac919b53ba07de993559",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-miyazaki-18",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "6日が新たに付与されます",
+      "omitted": [],
+      "sha256": "49e73751281a20c523e76e39dade18c53ea7adce2386834e8ca641d0c5518534",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "leave-miyazaki-30",
+      "rule": "leave",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "6日が新たに付与されます",
+      "omitted": [],
+      "sha256": "7c2775e955d6b039acae1c7ff293b4861346ded93cc210a90571c164ea94b9e8",
+      "refs": [
+        "labor.39.1",
+        "labor.39.2",
+        "labor.39.10",
+        "labor.39.3",
+        "workrules.24_3.1",
+        "workrules.24_3.3",
+        "workrules.24_3.4",
+        "workrules.24_3.5"
+      ]
+    },
+    {
+      "id": "notice-kochi",
+      "rule": "notice",
+      "status": "calculated",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "平均賃金の20日分以上",
+      "omitted": [],
+      "sha256": "ab3e381525ed94d4f5bd5aa33e7b8549359ac45b9acc7c9f9451f23f9f17f1c7",
+      "refs": [
+        "labor.20.1",
+        "labor.20.2"
+      ]
+    },
+    {
+      "id": "conversion-first-excluded",
+      "rule": "conversion",
+      "status": "unmet",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "回数または期間の条件が未達です",
+      "omitted": [],
+      "sha256": "e4f2b068ca096442f26de21e777706b12d7bb706ac6f0f04f089c2f0aa2b7001",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "conversion-next-renewal",
+      "rule": "conversion",
+      "status": "met",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "回数と期間の条件を満たします",
+      "omitted": [],
+      "sha256": "e0396e735ca937ab5e20ea15c6fc8120b6e2147b0eb1198b33102f59b69cac29",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-support",
+      "rule": "consumer-delay",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "receipt",
+      "headline": "上限を0.4ポイント超えています",
+      "omitted": [],
+      "sha256": "d4279c6dc9202e7996bffa579e54d552b042ae1ef305dbc04e009b51f9e70a09",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-rent",
+      "rule": "consumer-delay",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "74dd3acd386baaa79003d454513cdb8838b73eee85d3be2d7525ffbf0aa53466",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "cancellation-membership",
+      "rule": "cancellation",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "72e9157727daec70fb3c68578b7a0c3cd48d4edf6b674199a0aa5888e73acdb7",
+      "refs": [
+        "consumer.9.1",
+        "consumer.11.2"
+      ]
+    },
+    {
+      "id": "cancellation-college",
+      "rule": "cancellation",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [
+        "fee"
+      ],
+      "sha256": "72e9157727daec70fb3c68578b7a0c3cd48d4edf6b674199a0aa5888e73acdb7",
+      "refs": [
+        "consumer.9.1",
+        "consumer.11.2"
+      ]
+    },
+    {
+      "id": "cancellation-college-bound",
+      "rule": "cancellation",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "fee",
+        "average"
+      ],
+      "reason": "receipt",
+      "headline": "平均的な損害の範囲内です",
+      "omitted": [],
+      "sha256": "8d19cc5d3a4859c46c580885084de0e4778eaf3cee9b6ff5a6c07bda037aaa21",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "cooling-roof-day-eight",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "9fbbc3fd288dfb84b35379f0347dabc24e3073365c02c0a5d93d5a877e9f2f07",
+      "refs": [
+        "sale.9.1",
+        "sale.9.2"
+      ]
+    },
+    {
+      "id": "cooling-drain",
+      "rule": "cooling",
+      "status": "review",
+      "questions": [
+        "method",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d8db89a46b189638ce5d03a24d4f4567e02a086e4dcdcbc0afa35d4006c1e513",
+      "refs": [
+        "sale.9.1"
+      ]
+    },
+    {
+      "id": "cooling-ring",
+      "rule": "cooling",
+      "status": "met",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "通常の期間内の通知です",
+      "omitted": [],
+      "sha256": "e162b8314667eebcd4b2fdb339afa1854fe6b7170ca6b7c2eb1ce12e13ab384c",
+      "refs": [
+        "sale.58_14.1",
+        "sale.58_14.2"
+      ]
+    },
+    {
+      "id": "cooling-jewellery",
+      "rule": "cooling",
+      "status": "review",
+      "questions": [
+        "method",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "2eeeed2736410671bc3ab4893774e7734665bf3c6b95d5d6bee049f1ce55da7a",
+      "refs": [
+        "sale.58_14.1"
+      ]
+    },
+    {
+      "id": "mail-return-notebook",
+      "rule": "mail-return",
+      "status": "review",
+      "questions": [
+        "terms"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "ec4ebba69e69b9a1195004798723f36ec6b733724b8d2599f9dbb5e814030aa3",
+      "refs": [
+        "sale.15_3.1"
+      ]
+    },
+    {
+      "id": "minor-parent-account",
+      "rule": "minor",
+      "status": "review",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "787a4869ff1572a16f8653497d2f1cfd174326046f598c68ecef2fad10db03a8",
+      "refs": [
+        "civil.21.1",
+        "civil.5.2"
+      ]
+    },
+    {
+      "id": "wage-tokyo-before",
+      "rule": "wage",
+      "status": "met",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "地域別の基準額以上です",
+      "omitted": [],
+      "sha256": "179318994cc906b18d65a1781deeb709e2a35d7eb2127d58aec47d8ebb318819",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-tokyo",
+      "rule": "wage",
+      "status": "unmet",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "1時間あたり54円不足します",
+      "omitted": [],
+      "sha256": "a1479376b888726a73b46b56b22ee18a7c8e65889f547f2552cf25a59719a12d",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-okinawa-before",
+      "rule": "wage",
+      "status": "met",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "地域別の基準額以上です",
+      "omitted": [],
+      "sha256": "ad7de8b9b812714e0c165b191970e50975ee2bb758a57b1c2ed75dfb76109e66",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-okinawa",
+      "rule": "wage",
+      "status": "unmet",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "1時間あたり63円不足します",
+      "omitted": [],
+      "sha256": "e483719fa07e44ea8d400f9a92f6c2fec9c0c341208f5f8667e944bd3d22b9f2",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-akita-before",
+      "rule": "wage",
+      "status": "met",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "地域別の基準額以上です",
+      "omitted": [],
+      "sha256": "483243130f199f886a68b06bbd0a55e16ac62c9b8e2fc00082bcb342b6808555",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-akita",
+      "rule": "wage",
+      "status": "unmet",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "1時間あたり31円不足します",
+      "omitted": [],
+      "sha256": "8def2dbc6610eb200ceb598a613871abbdeafbe4299d6825dfc694715e6b716d",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-early",
+      "rule": "wage",
+      "status": "met",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "地域別の基準額以上です",
+      "omitted": [],
+      "sha256": "8ece90a545e1ff2e1941be668ad750845bf81683c20bfc9a3d8716a134afbe7c",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-old",
+      "rule": "wage",
+      "status": "review",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "1e41dba5eb402171913a1c76bb787008e39cefde853f194f0edfd0af5f76a6b2",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2"
+      ]
+    },
+    {
+      "id": "wage-tokyo-1218",
+      "rule": "wage",
+      "status": "unmet",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "1時間あたり54円不足します",
+      "omitted": [],
+      "sha256": "1e5044706de8c433bf8d8ba638aa129c54beb34192953aa1986bf25f3cec58fb",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2",
+        "wage.3.1",
+        "wage.4.1",
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2"
+      ]
+    },
+    {
+      "id": "wage-future",
+      "rule": "wage",
+      "status": "review",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "fff9bebc630b07b574c144fbebe876bdbd412fe53ca3f56698e33ace61ac99b7",
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2"
+      ]
+    },
+    {
+      "id": "wage-industry",
+      "rule": "wage",
+      "status": "review",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "4e1d39539dbefe73f1eb2355536ce308c0e86d70632ff2df5805a3ec73fd6716",
+      "refs": [
+        "wage.2.1",
+        "wage.4.3",
+        "wage.6.1",
+        "wage.7.1",
+        "wage.13.1",
+        "wage.16.1"
+      ]
+    },
+    {
+      "id": "wage-dispatch",
+      "rule": "wage",
+      "status": "review",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "ae9e9b87197d975b4dc0a61d35e38b904947d97a55d65b664e7387a6a19c7181",
+      "refs": [
+        "wage.2.1",
+        "wage.4.3",
+        "wage.6.1",
+        "wage.7.1",
+        "wage.13.1",
+        "wage.16.1"
+      ]
+    },
+    {
+      "id": "wage-no-day",
+      "rule": "wage",
+      "status": "missing",
+      "questions": [
+        "prefecture",
+        "day",
+        "hourly",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "062b8f0f0c5e240a4c6e0fc8a89859e63ef3648e648abe0c214df9abb4f290a9",
+      "refs": [
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-area",
+      "rule": "wage",
+      "status": "invalid",
+      "questions": [
+        "prefecture"
+      ],
+      "reason": "input",
+      "key": "prefecture",
+      "message": "どの選択肢か特定できません。該当するものを選んでください。"
+    },
+    {
+      "id": "wage-conversion-a",
+      "rule": "wage-conversion",
+      "status": "met",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準以上です",
+      "omitted": [],
+      "sha256": "1d794ea255b8e408d72d2ee7cc0be8b6b3baabd5b05fc56b600a683bcb9cafa1",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-b",
+      "rule": "wage-conversion",
+      "status": "unmet",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準を下回ります",
+      "omitted": [],
+      "sha256": "adffb0119c223193aa902fe1ab4dad5304ab736ef498113d30efa4af002f29b0",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-below",
+      "rule": "wage-conversion",
+      "status": "unmet",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準を下回ります",
+      "omitted": [],
+      "sha256": "2fbbb9acad98c55bffe0483135c51c6b6737c527c1322b61591a2c46a711b7bc",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-exact",
+      "rule": "wage-conversion",
+      "status": "met",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準以上です",
+      "omitted": [],
+      "sha256": "54247bb21bffb0ab5b7581809c70e8eca6282105266ee690c3494b6611552405",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-daily",
+      "rule": "wage-conversion",
+      "status": "met",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準以上です",
+      "omitted": [],
+      "sha256": "30c98f7b6931961f7c181ce7e27845798be978de15de94f32673807c0eab9dec",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-overtime",
+      "rule": "wage-conversion",
+      "status": "review",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "a27285c2b09b005810b6ec3be29b9f8fc3fcabf60cc6efaed80ebd64fd854818",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.6.1",
+        "wage.7.1"
+      ]
+    },
+    {
+      "id": "wage-conversion-too-large",
+      "rule": "wage-conversion",
+      "status": "invalid",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "excluded",
+      "message": "除外額が月給部分の合計を超えています。"
+    },
+    {
+      "id": "wage-commission-c",
+      "rule": "wage-commission",
+      "status": "unmet",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準を下回ります",
+      "omitted": [],
+      "sha256": "c7441757bb072a12100d04cf87d6a41cbffe77912703e582d6d50e275360ad70",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-commission-d",
+      "rule": "wage-commission",
+      "status": "met",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準以上です",
+      "omitted": [],
+      "sha256": "e8f46f8f57aeb0e7700d5117a4633a2b43fc201c3e3e78fe214663c709e4733f",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-commission-half",
+      "rule": "wage-commission",
+      "status": "met",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "換算後の時間額は基準以上です",
+      "omitted": [],
+      "sha256": "55dff56a43dc08cf4f4110f24d8828fb5304abdc8ca580dc7cbfd9f5ffb26d37",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.4.1"
+      ]
+    },
+    {
+      "id": "wage-commission-unknown",
+      "rule": "wage-commission",
+      "status": "review",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "52716e4120d6994ba9e448dc770e92f511eb88af4d739f34a6ca1a28f0419ce4",
+      "refs": [
+        "wage.4.3",
+        "wageOrder.1.1",
+        "wageOrder.1.2",
+        "wageOrder.2.1",
+        "wage.6.1",
+        "wage.7.1"
+      ]
+    },
+    {
+      "id": "wage-commission-zero",
+      "rule": "wage-commission",
+      "status": "invalid",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual"
+      ],
+      "reason": "input",
+      "key": "actual",
+      "message": "その月の総労働時間は1〜44640分の整数で入力してください。"
+    },
+    {
+      "id": "quorum-upper-seat",
+      "rule": "quorum",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "receipt",
+      "headline": "定足数を満たします",
+      "omitted": [],
+      "sha256": "7a007d5b1fbb4acd9eb4a8e8c73a55ea2cebb6aa6c6f049e27f881db05407d36",
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "id": "quorum-former-house",
+      "rule": "quorum",
+      "status": "unmet",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "receipt",
+      "headline": "1人不足しています",
+      "omitted": [],
+      "sha256": "b33795cffa3b95f5b1c34066535340fc4d9035e779e9047af3c7a3c09e0856e8",
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "id": "repass-piracy",
+      "rule": "repass",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "再可決の人数要件を満たします",
+      "omitted": [],
+      "sha256": "3d13e19891737f9b49152067ea9e4c892fa0c06615436d78308b6e341f0c04b5",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "repass-tax",
+      "rule": "repass",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "再可決の人数要件を満たします",
+      "omitted": [],
+      "sha256": "546df945ce62a764745523e897863b235a43250dd0b2e58e61aa0f9f3669374b",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "repass-pension",
+      "rule": "repass",
+      "status": "met",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "再可決の人数要件を満たします",
+      "omitted": [],
+      "sha256": "353a3e5927ac1aa05dbb2dafdf4657c4119b1fad39fd36b82a08e5476a4083f7",
+      "refs": [
+        "constitution.56.1",
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "amendment-lower-short",
+      "rule": "amendment",
+      "status": "unmet",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "receipt",
+      "headline": "両院の人数要件がそろっていません",
+      "omitted": [],
+      "sha256": "ad1242714297b1eadf752f133968ffec2e2e1fbaa351446dafa0f14c3c047d96",
+      "refs": [
+        "constitution.96.1"
+      ]
+    },
+    {
+      "id": "amendment-lower-pass",
+      "rule": "amendment",
+      "status": "met",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "receipt",
+      "headline": "両院で人数要件を満たします",
+      "omitted": [],
+      "sha256": "92625d4000afc9294e6eee93bb8b174e7bb53eec55b54365c58f6d4a00f8774d",
+      "refs": [
+        "constitution.96.1"
+      ]
+    },
+    {
+      "id": "stock-reported",
+      "rule": "stock",
+      "status": "missing",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "c1b92559feae70e6675dd97aa2234130c2a67e2fb98014ebfea61683c2335c7c",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "stock-close",
+      "rule": "stock",
+      "status": "unmet",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "賛成数に届きません",
+      "omitted": [],
+      "sha256": "239f0194832739c8b4925d20e29d37c158e12f3929a7039e89b38e881c0f18ee",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "stock-close-pass",
+      "rule": "stock",
+      "status": "met",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "議決権数の要件を満たします",
+      "omitted": [],
+      "sha256": "e83858b8d49d6e0ebfdccd1802f4db0877c590a08ce5cfe85e771b83bb980604",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "stock-listed",
+      "rule": "stock",
+      "status": "met",
+      "questions": [
+        "kind",
+        "total",
+        "attending",
+        "votes",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "議決権数の要件を満たします",
+      "omitted": [],
+      "sha256": "87eba2aafaad5754f9abbe31f01a46a984d3cd896b6b12f06f38012dc454fdd6",
+      "refs": [
+        "company.309.2"
+      ]
+    },
+    {
+      "id": "period-bridge",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2026年9月24日の終了時に満了",
+      "omitted": [],
+      "sha256": "4eea97c6b100a0ba9e3a54389eb8836bd9f9e43f4e4e41350bc8968d1bfcec37",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "period-bridge-open",
+      "rule": "period",
+      "status": "calculated",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "2026年9月22日の終了時に満了",
+      "omitted": [],
+      "sha256": "353d701505447ea8102623845ddae7409e25e7933499f19aae96c50afeab27f2",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.142.1"
+      ]
+    },
+    {
+      "id": "court-day-september",
+      "rule": "court-day",
+      "status": "calculated",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "調整後は2026年9月24日",
+      "omitted": [],
+      "sha256": "b65862af2907e3656a0eaf73489c10f74259f8d39d744efe09323dccb0a4e5bc",
+      "refs": [
+        "procedure.95.3",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "court-day-substitute",
+      "rule": "court-day",
+      "status": "calculated",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "調整後は2026年5月7日",
+      "omitted": [],
+      "sha256": "0ae1d24cb56f46ee16e8fa6ff31fb09afade0c44b4da6805c01b91e2207341a8",
+      "refs": [
+        "procedure.95.3",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "id": "appeal-january",
+      "rule": "appeal",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2026年4月30日",
+      "omitted": [],
+      "sha256": "a5edefcd501855694cb75a20d5305ba3139d2ac639191911f3323eb9dd88ab41",
+      "refs": [
+        "appeals.18.1",
+        "civil.140.1",
+        "civil.143.2",
+        "appeals.18.2"
+      ]
+    },
+    {
+      "id": "appeal-late",
+      "rule": "appeal",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2027年1月30日",
+      "omitted": [],
+      "sha256": "5a8b0d84fdb40cdb9e8f994b62f81bbb5b841b668a0c834ef5e313f059f4dcf8",
+      "refs": [
+        "appeals.18.1",
+        "civil.140.1",
+        "civil.143.2",
+        "appeals.18.2"
+      ]
+    },
+    {
+      "id": "suit-miso",
+      "rule": "suit",
+      "status": "review",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "09046573fc6a8c1b82b24dfd50a98168177806bf828e3dc871d386b2eefbcc83",
+      "refs": [
+        "admin.14.1",
+        "admin.14.2",
+        "admin.14.3"
+      ]
+    },
+    {
+      "id": "suit-miso-calendar",
+      "rule": "suit",
+      "status": "calculated",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "先に来る末日は2018年6月16日",
+      "omitted": [],
+      "sha256": "da524ae74708b5bfb1ad24f33d5afe27911700988267f0394ccd9a2ce6de5bb3",
+      "refs": [
+        "admin.7.1",
+        "procedure.95.1",
+        "procedure.95.3",
+        "admin.14.1",
+        "civil.140.1",
+        "civil.143.2",
+        "admin.14.2"
+      ]
+    },
+    {
+      "id": "damages-old",
+      "rule": "damages",
+      "status": "review",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "6cf11f3b6dd5f68eafceeaa1867a92b31b4a45db4f075ff9f52fb44f4c96b3ac",
+      "refs": [
+        "interest.4.1",
+        "interest.7.1",
+        "interest.7.2"
+      ]
+    },
+    {
+      "id": "damages-today",
+      "rule": "damages",
+      "status": "unmet",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "上限を9.2ポイント超えています",
+      "omitted": [],
+      "sha256": "8b4ac22b1a3714d6f377d03f9fb7c489097e05dce1ff76bbea867e4b4ddad73c",
+      "refs": [
+        "interest.7.1",
+        "interest.7.2",
+        "interest.4.2"
+      ]
+    },
+    {
+      "id": "damages-today-private",
+      "rule": "damages",
+      "status": "unmet",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "上限を7.3ポイント超えています",
+      "omitted": [],
+      "sha256": "4691ba9ea404fa6dfa442f0312ec344189fd88063404e2d6aa9515b991998d01",
+      "refs": [
+        "interest.4.1",
+        "interest.1.1",
+        "interest.4.2"
+      ]
+    },
+    {
+      "id": "land-ordinary",
+      "rule": "land",
+      "status": "calculated",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "存続期間は30年",
+      "omitted": [],
+      "sha256": "50c1fe47e98171b0067ff1fb1b5d134b80952c3ec67428bd19e53f8edad909f7",
+      "refs": [
+        "lease.3.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "id": "land-business",
+      "rule": "land",
+      "status": "review",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "b70673f521207824ad95885f16bca899d15497ed8489ce851482b45def5c9571",
+      "refs": [
+        "lease.22.1",
+        "lease.23.1",
+        "lease.25.1"
+      ]
+    },
+    {
+      "id": "land-longer",
+      "rule": "land",
+      "status": "calculated",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "存続期間は50年",
+      "omitted": [],
+      "sha256": "1f4c6fb2935cf9650d0d0432b2fd25518ce90b03ae2ff69c3fcf5c2769855605",
+      "refs": [
+        "lease.3.1",
+        "lease.9.1"
+      ]
+    },
+    {
+      "id": "building-six",
+      "rule": "building",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "期間の定めがないものとみなします",
+      "omitted": [],
+      "sha256": "d667abf447b029686306ea37618766de516762e45dcea600f8be2fd210b1466e",
+      "refs": [
+        "lease.29.1"
+      ]
+    },
+    {
+      "id": "building-fixed-short",
+      "rule": "building",
+      "status": "calculated",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "この規定では期間の定めを否定しません",
+      "omitted": [],
+      "sha256": "a574b6e887b0074a686c169575c77ba74d4b715e38bda75f524086d320742bf1",
+      "refs": [
+        "lease.29.1",
+        "lease.38.1",
+        "lease.38.2"
+      ]
+    },
+    {
+      "id": "building-six-unclear",
+      "rule": "building",
+      "status": "review",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "24f641e6fbbed77aca229ad02cb3d2b88a62c3764a44626ce293f898eb525717",
+      "refs": [
+        "lease.38.3",
+        "lease.38.5",
+        "lease.40.1"
+      ]
+    },
+    {
+      "id": "marriage-before",
+      "rule": "marriage",
+      "status": "unmet",
+      "questions": [
+        "first",
+        "second"
+      ],
+      "reason": "receipt",
+      "headline": "18歳に達していない人がいます",
+      "omitted": [],
+      "sha256": "b69fd3341e783789249188bafff7d6af9a997476359d288164e41079f46fc89a",
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "id": "marriage-after",
+      "rule": "marriage",
+      "status": "met",
+      "questions": [
+        "first",
+        "second"
+      ],
+      "reason": "receipt",
+      "headline": "双方が婚姻適齢に達しています",
+      "omitted": [],
+      "sha256": "d938e626a99710c7aa6bfa683f4c0d5507cdcc67563a688de51628f73accf8dc",
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "id": "leave-unspecified",
+      "rule": "leave",
+      "status": "missing",
+      "questions": [
+        "months",
+        "total",
+        "attended",
+        "minutes",
+        "period",
+        "days",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "40e31d576c8120c810cf47cb955aa73833d534598a21eb1f74c88d170ba3a8cc",
+      "refs": [
+        "labor.39.1"
+      ]
+    },
+    {
+      "id": "designation-unspecified",
+      "rule": "designation",
+      "status": "missing",
+      "questions": [
+        "grant",
+        "credited",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "9b1bb937a1cb4f6b6668bcba3a67d06e07cd8daf734767c6379a8a8cc62b9041",
+      "refs": [
+        "labor.39.7"
+      ]
+    },
+    {
+      "id": "designation-malformed",
+      "rule": "designation",
+      "status": "invalid",
+      "questions": [
+        "grant"
+      ],
+      "reason": "input",
+      "key": "grant",
+      "message": "今回の法定付与日数は0〜20日の整数で入力してください。"
+    },
+    {
+      "id": "notice-unspecified",
+      "rule": "notice",
+      "status": "missing",
+      "questions": [
+        "notice",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "064eb11a0e0d006072af3c4bbbbe82bc2bb7f2902abbacbc28e5c18dff05cf4b",
+      "refs": [
+        "labor.20.1"
+      ]
+    },
+    {
+      "id": "notice-malformed",
+      "rule": "notice",
+      "status": "invalid",
+      "questions": [
+        "notice"
+      ],
+      "reason": "input",
+      "key": "notice",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "conversion-unspecified",
+      "rule": "conversion",
+      "status": "missing",
+      "questions": [
+        "contracts",
+        "months",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "33a94bc0d8b511f7e9c19ab8c428ae2a1a2e8d07a10fb9c390a0e22233c44e39",
+      "refs": [
+        "contract.18.1"
+      ]
+    },
+    {
+      "id": "conversion-malformed",
+      "rule": "conversion",
+      "status": "invalid",
+      "questions": [
+        "contracts"
+      ],
+      "reason": "input",
+      "key": "contracts",
+      "message": "始期が到来した契約数は1〜1200件の整数で入力してください。"
+    },
+    {
+      "id": "postpartum-unspecified",
+      "rule": "postpartum",
+      "status": "missing",
+      "questions": [
+        "day",
+        "request",
+        "doctor"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "474af214592da8fd5caa361b38986376745f5114c802d171af2ccc41a3be35a1",
+      "refs": [
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "postpartum-malformed",
+      "rule": "postpartum",
+      "status": "invalid",
+      "questions": [
+        "day"
+      ],
+      "reason": "input",
+      "key": "day",
+      "message": "産後の日数は1〜365日の整数で入力してください。"
+    },
+    {
+      "id": "wage-conversion-unspecified",
+      "rule": "wage-conversion",
+      "status": "missing",
+      "questions": [
+        "daily",
+        "monthly",
+        "excluded",
+        "annualDays",
+        "minutes",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "dd33e2dd023e1f9dfca0d892559bcb8674ad7d6ff33e59f4390d8bcb84067f93",
+      "refs": [
+        "wageOrder.2.1"
+      ]
+    },
+    {
+      "id": "wage-commission-unspecified",
+      "rule": "wage-commission",
+      "status": "missing",
+      "questions": [
+        "fixed",
+        "variable",
+        "scheduled",
+        "actual",
+        "requiredRate",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "33e8bce7ccf798ea0e37148446865aed0ec93b7468b3e7947cd858a436319b3a",
+      "refs": [
+        "wageOrder.2.1"
+      ]
+    },
+    {
+      "id": "holiday-unspecified",
+      "rule": "holiday",
+      "status": "missing",
+      "questions": [
+        "day"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "0e6a6f461f455af08886cf79d408e705d0aa4f2aa9c4e2f3272ccb9490c28637",
+      "refs": [
+        "holiday.2.1"
+      ]
+    },
+    {
+      "id": "adult-unspecified",
+      "rule": "adult",
+      "status": "missing",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "364ab45e09d3b9fcbe3f474eccc27b0c95d9631c328f964e3e68ba5fd88d76c5",
+      "refs": [
+        "civil.4.1"
+      ]
+    },
+    {
+      "id": "election-unspecified",
+      "rule": "election",
+      "status": "missing",
+      "questions": [
+        "born",
+        "on",
+        "post"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "42b6321d003e23658c446ed65ff200c7f60281e2d43ac18b9c571f9558f13f3b",
+      "refs": [
+        "election.9.1",
+        "election.10.2"
+      ]
+    },
+    {
+      "id": "election-malformed",
+      "rule": "election",
+      "status": "invalid",
+      "questions": [
+        "born",
+        "on"
+      ],
+      "reason": "input",
+      "key": "on",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "period-unspecified",
+      "rule": "period",
+      "status": "missing",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount",
+        "custom"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "1d62ddac84c19f6f19c7809b626c13ff2db7963678bec20a74c7a5e320f8290f",
+      "refs": [
+        "civil.140.1"
+      ]
+    },
+    {
+      "id": "period-malformed",
+      "rule": "period",
+      "status": "invalid",
+      "questions": [
+        "event",
+        "start",
+        "unit",
+        "amount"
+      ],
+      "reason": "input",
+      "key": "amount",
+      "message": "期間の長さは1〜100か月の整数で入力してください。"
+    },
+    {
+      "id": "registry-unspecified",
+      "rule": "registry",
+      "status": "missing",
+      "questions": [
+        "event",
+        "location",
+        "on"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "ab4827c068af65b1df71aee7ed1901967d6962d5b1c64cf115d941f36e1b9ea8",
+      "refs": [
+        "registry.43.1"
+      ]
+    },
+    {
+      "id": "registry-malformed",
+      "rule": "registry",
+      "status": "invalid",
+      "questions": [
+        "event",
+        "location",
+        "on"
+      ],
+      "reason": "input",
+      "key": "on",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "appeal-unspecified",
+      "rule": "appeal",
+      "status": "missing",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "747b495d7e0184d16a5ceda28d138a1f987c3b17b910963d8f3664d01272c16e",
+      "refs": [
+        "appeals.18.1"
+      ]
+    },
+    {
+      "id": "suit-unspecified",
+      "rule": "suit",
+      "status": "missing",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "0cf00dc2c8f2664696f2c62bb3c9888d883d247325e10ba7a6d388dec77f2cb9",
+      "refs": [
+        "admin.14.1"
+      ]
+    },
+    {
+      "id": "suit-malformed",
+      "rule": "suit",
+      "status": "invalid",
+      "questions": [
+        "made",
+        "learned",
+        "applicability"
+      ],
+      "reason": "combination",
+      "key": "made",
+      "message": "処分の日より前に処分を知った入力になっています。"
+    },
+    {
+      "id": "court-day-unspecified",
+      "rule": "court-day",
+      "status": "missing",
+      "questions": [
+        "end",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "78326c79e5d9058330c7a5b10430af12c9adf55fe6d0a5bae6076a569c99cc8e",
+      "refs": [
+        "procedure.95.3"
+      ]
+    },
+    {
+      "id": "court-day-malformed",
+      "rule": "court-day",
+      "status": "invalid",
+      "questions": [
+        "end"
+      ],
+      "reason": "input",
+      "key": "end",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "inheritance-unspecified",
+      "rule": "inheritance",
+      "status": "missing",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "51becd45aff902e9831d1a8fdd934b3c11f89ee954bc8664fe5932cabab1f6bb",
+      "refs": [
+        "civil.900.1"
+      ]
+    },
+    {
+      "id": "inheritance-malformed",
+      "rule": "inheritance",
+      "status": "invalid",
+      "questions": [
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half"
+      ],
+      "reason": "input",
+      "key": "half",
+      "message": "「人」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "allowance-unspecified",
+      "rule": "allowance",
+      "status": "missing",
+      "questions": [
+        "others",
+        "adopted",
+        "natural",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "1f0d7a9b5fc20c4b8a9888b6ca6ea8739c4f73c0ec9bdb3e269f8834c9c24b56",
+      "refs": [
+        "estate.15.1"
+      ]
+    },
+    {
+      "id": "allowance-malformed",
+      "rule": "allowance",
+      "status": "invalid",
+      "questions": [
+        "others",
+        "adopted"
+      ],
+      "reason": "input",
+      "key": "adopted",
+      "message": "「人」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "estate-unspecified",
+      "rule": "estate",
+      "status": "missing",
+      "questions": [
+        "taxable",
+        "spouse",
+        "children",
+        "grandchildren",
+        "ancestors",
+        "full",
+        "half",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "5425450cd8809ed91cbd2ce4b1a60cb6bd65a8c9514d814b13825455ef0e3776",
+      "refs": [
+        "estate.16.1"
+      ]
+    },
+    {
+      "id": "estate-malformed",
+      "rule": "estate",
+      "status": "invalid",
+      "questions": [
+        "taxable"
+      ],
+      "reason": "input",
+      "key": "taxable",
+      "message": "円単位の金額を一つ入力してください。例「1200円」「300万円」"
+    },
+    {
+      "id": "income-unspecified",
+      "rule": "income",
+      "status": "missing",
+      "questions": [
+        "taxable",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "bedca114952c6007b63234841124fceed94c68fecf7aed70293eae001cc75b2f",
+      "refs": [
+        "income.89.1"
+      ]
+    },
+    {
+      "id": "gift-unspecified",
+      "rule": "gift",
+      "status": "missing",
+      "questions": [
+        "general",
+        "preferred",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "38d052ddba7c739c1ff12a946d4ba9ba19aeca32e5c02e214cb8bee3ee272431",
+      "refs": [
+        "special.70_2_4.1"
+      ]
+    },
+    {
+      "id": "gift-malformed",
+      "rule": "gift",
+      "status": "invalid",
+      "questions": [
+        "general",
+        "preferred"
+      ],
+      "reason": "input",
+      "key": "preferred",
+      "message": "円単位の金額を一つ入力してください。例「1200円」「300万円」"
+    },
+    {
+      "id": "interest-unspecified",
+      "rule": "interest",
+      "status": "missing",
+      "questions": [
+        "principal",
+        "rate",
+        "kind",
+        "balance"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "668c20d85ca5751d4b25671a3e29be5c8d1267f78949be5751ae723a86bb59ef",
+      "refs": [
+        "interest.1.1"
+      ]
+    },
+    {
+      "id": "damages-unspecified",
+      "rule": "damages",
+      "status": "missing",
+      "questions": [
+        "principal",
+        "rate",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "dbda2c8f6edbb2c8710efdbee813e8b35574b0438da1fd4f605c4c213ff2a4ca",
+      "refs": [
+        "interest.4.1"
+      ]
+    },
+    {
+      "id": "damages-malformed",
+      "rule": "damages",
+      "status": "invalid",
+      "questions": [
+        "principal"
+      ],
+      "reason": "input",
+      "key": "principal",
+      "message": "元本は1〜1000000000000円の整数で入力してください。"
+    },
+    {
+      "id": "cancellation-unspecified",
+      "rule": "cancellation",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "fee",
+        "average"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "81f83c4ed49cc86cbba5346f9177b9fdd8ea39b5529a69cf3c017c6761044ccc",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "cancellation-malformed",
+      "rule": "cancellation",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "fee"
+      ],
+      "reason": "input",
+      "key": "fee",
+      "message": "円単位の金額を一つ入力してください。例「1200円」「300万円」"
+    },
+    {
+      "id": "consumer-delay-unspecified",
+      "rule": "consumer-delay",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "cfc6a76461db213e9f8e90e02bbecf6592c9ee4a32891c138a1b897132bb7a22",
+      "refs": [
+        "consumer.9.1"
+      ]
+    },
+    {
+      "id": "consumer-delay-malformed",
+      "rule": "consumer-delay",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "rate"
+      ],
+      "reason": "input",
+      "key": "rate",
+      "message": "年率を 14.6% のように小数第2位までで入力してください。"
+    },
+    {
+      "id": "cooling-unspecified",
+      "rule": "cooling",
+      "status": "missing",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "c315e8411721494995eb1911119a22073c4a1c8c93e58786b4117f08748fe6a2",
+      "refs": [
+        "sale.9.1"
+      ]
+    },
+    {
+      "id": "cooling-malformed",
+      "rule": "cooling",
+      "status": "invalid",
+      "questions": [
+        "method",
+        "applicability",
+        "start",
+        "sent"
+      ],
+      "reason": "input",
+      "key": "sent",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "mail-return-unspecified",
+      "rule": "mail-return",
+      "status": "missing",
+      "questions": [
+        "terms",
+        "received"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "374d228c325fed6f3511f7aa685db07499af52c7f83cff1e170382181a98d615",
+      "refs": [
+        "sale.15_3.1"
+      ]
+    },
+    {
+      "id": "mail-return-malformed",
+      "rule": "mail-return",
+      "status": "invalid",
+      "questions": [
+        "terms",
+        "received"
+      ],
+      "reason": "input",
+      "key": "received",
+      "message": "年・月・日を含む実在する日付を入力してください。西暦または昭和・平成・令和で指定できます。"
+    },
+    {
+      "id": "minor-unspecified",
+      "rule": "minor",
+      "status": "missing",
+      "questions": [
+        "action"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "a8fb7e991bacb16e083ad1e582c086c77ce9086a28a7482b6eaa2db38fc62a12",
+      "refs": [
+        "civil.5.1",
+        "civil.5.3",
+        "civil.6.1",
+        "civil.21.1"
+      ]
+    },
+    {
+      "id": "minor-malformed",
+      "rule": "minor",
+      "status": "invalid",
+      "questions": [
+        "action"
+      ],
+      "reason": "choice",
+      "key": "action",
+      "message": "選択肢にない値"
+    },
+    {
+      "id": "land-unspecified",
+      "rule": "land",
+      "status": "missing",
+      "questions": [
+        "stage",
+        "years",
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "333fcc5057c9598178797d1724598727c1d12f28cb20baf07b3549b49360e893",
+      "refs": [
+        "lease.3.1",
+        "lease.4.1"
+      ]
+    },
+    {
+      "id": "land-malformed",
+      "rule": "land",
+      "status": "invalid",
+      "questions": [
+        "stage",
+        "years"
+      ],
+      "reason": "input",
+      "key": "years",
+      "message": "「年」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "building-unspecified",
+      "rule": "building",
+      "status": "missing",
+      "questions": [
+        "months",
+        "kind"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "59ed65d9b33667e13c75c6d51effff4eddfa2cbde461f9d9762cd767b8219471",
+      "refs": [
+        "lease.29.1"
+      ]
+    },
+    {
+      "id": "building-malformed",
+      "rule": "building",
+      "status": "invalid",
+      "questions": [
+        "months"
+      ],
+      "reason": "input",
+      "key": "months",
+      "message": "合意した契約期間は1〜1200か月の整数で入力してください。"
+    },
+    {
+      "id": "marriage-unspecified",
+      "rule": "marriage",
+      "status": "missing",
+      "questions": [
+        "first",
+        "second"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "a9745863b660f065788557d749c5ed8b86ceb6e89fb3fd2f543592cdb5e6b87d",
+      "refs": [
+        "civil.731.1"
+      ]
+    },
+    {
+      "id": "quorum-unspecified",
+      "rule": "quorum",
+      "status": "missing",
+      "questions": [
+        "seats",
+        "present"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "722274771bbd5f89753b144d269aa1b2e4366576a7c7b77742f9f73e24a77f51",
+      "refs": [
+        "constitution.56.1"
+      ]
+    },
+    {
+      "id": "repass-unspecified",
+      "rule": "repass",
+      "status": "missing",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "9f36115b7fd852106e49ce3ce0c6c973c0da0c52e0e60f3ecba6a2813e89adb4",
+      "refs": [
+        "constitution.59.2"
+      ]
+    },
+    {
+      "id": "repass-malformed",
+      "rule": "repass",
+      "status": "invalid",
+      "questions": [
+        "seats",
+        "present",
+        "yes"
+      ],
+      "reason": "combination",
+      "key": "yes",
+      "message": "賛成451人が出席450人を上回っています。"
+    },
+    {
+      "id": "amendment-unspecified",
+      "rule": "amendment",
+      "status": "missing",
+      "questions": [
+        "lower",
+        "lowerYes",
+        "upper",
+        "upperYes"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "ea8b74429f9c5513caf38bdb6443aafa9d561cbff1fde0f52f9a33707cf72b0e",
+      "refs": [
+        "constitution.96.1"
+      ]
+    }
+  ]
+}

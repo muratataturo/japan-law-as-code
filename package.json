@@ -37,7 +37,8 @@
     "wages:check": "node scripts/wages.ts",
     "wages:verify": "node scripts/wages.ts --online",
     "wages:refresh": "node scripts/wages.ts --refresh",
-    "gallery:consult": "node scripts/consult-gallery.ts"
+    "gallery:consult": "node scripts/consult-gallery.ts",
+    "replay:consult": "node scripts/consult-replay.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
