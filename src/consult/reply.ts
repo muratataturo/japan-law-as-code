@@ -1,0 +1,142 @@
+import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field } from '../engine.ts'
+import { minutes, yen } from '../router/inputs.ts'
+import { dayAfter } from '../rules/dates.ts'
+import { japanDay } from './options.ts'
+import { parsePercent } from './percent.ts'
+
+export type Reply = { kind: 'answer'; value: Scalar } | { kind: 'skip' } | { kind: 'error'; message: string }
+
+function calendar(s: string, today: string) {
+  if (s === '今日' || s === '本日') return today
+  if (s === '昨日') return dayAfter(today, -1)
+  if (s === '一昨日') return dayAfter(today, -2)
+  if (s === '明日') return dayAfter(today)
+  const parts = /^(\d{4})(年|\/|-)(\d{1,2})(月|\/|-)(\d{1,2})(日?)$/.exec(s)
+  if (!parts || (parts[2] === '年' ? parts[4] !== '月' || !parts[6] : parts[2] !== parts[4] || !!parts[6]))
+    return
+  return parts[1] + '-' + parts[3].padStart(2, '0') + '-' + parts[5].padStart(2, '0')
+}
+const digits = '〇一二三四五六七八九'
+// Intentionally small grammar. Never split an unrecognized number into smaller valid fragments.
+export function smallNumbers(s: string) {
+  return s.replace(/[〇零一二三四五六七八九十百千万億\d]+/g, (word) => {
+    const match = /^([一二三四五六七八九]?)十([一二三四五六七八九]?)$/.exec(word)
+    if (match)
+      return String(
+        (match[1] ? digits.indexOf(match[1]) : 1) * 10 + (match[2] ? digits.indexOf(match[2]) : 0),
+      )
+    if (word === '零') return '0'
+    if (word.length === 1 && digits.includes(word)) return String(digits.indexOf(word))
+    return word
+  })
+}
+
+function unsigned(s: string) {
+  if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(s)) return
+  const n = Number(s.replaceAll(',', ''))
+  if (Number.isSafeInteger(n)) return n
+}
+function time(s: string) {
+  const m = /^(\d{1,4})\.(\d{1,2})時間$/.exec(s)
+  if (m) {
+    const hundredths = Number(m[1] + m[2].padEnd(2, '0'))
+    if (hundredths % 5 === 0) return (hundredths * 3) / 5
+    return
+  }
+  return minutes(s)
+}
+
+function numeric(s: string, unit: string) {
+  if (unit === 'bp') {
+    if (/^\d+bp$/i.test(s)) return unsigned(s.slice(0, -2))
+    const rate = parsePercent(s.replace(/^(?:年利|年率|年)/, ''))
+    if (typeof rate === 'number') return rate
+    return
+  }
+  if (unit === '円') return yen(s.replace(/円$/, ''))
+  if (unit === '分') return unsigned(s) ?? time(s)
+  if (unit === 'か月') {
+    if (s === '半年') return 6
+    const n = /^(\d{1,3})年(?:(\d{1,2})(?:か|ヶ|カ|箇)月|(半))?$/.exec(s)
+    if (n && Number(n[2] || 0) < 12) return Number(n[1]) * 12 + (n[3] ? 6 : Number(n[2] || 0))
+    return unsigned(s.replace(/(?:か|ヶ|カ|箇)月$/, ''))
+  }
+  return unsigned(unit && s.endsWith(unit) ? s.slice(0, -unit.length) : s)
+}
+
+function matchingChoice(field: Field & { type: 'choice' }, key: string, s: string) {
+  const choices = Object.entries(field.choices)
+  const match = choices.find(([, v]) => v.normalize('NFKC').replace(/\s/g, '') === s)
+  if (match) return match[0]
+  if (key === 'prefecture') {
+    const name = s
+      .replace(/^(?:勤務先|勤務地)(?:は|が)?/, '')
+      .replace(/で(?:働いています|勤務しています|勤務)$/, '')
+    return choices.find(([, v]) => v === name || v.replace(/[都府県]$/, '') === name)?.[0]
+  }
+  if ('yes' in field.choices && 'no' in field.choices) {
+    if (/^(?:はい|います|あります|あり|いる)$/.test(s)) return 'yes'
+    if (/^(?:いいえ|いません|ありません|なし|いない)$/.test(s)) return 'no'
+  }
+}
+
+export function inputUnit(rule: Rule, key: string, facts: Facts) {
+  const f = rule.fields[key]
+  if (f.type !== 'integer') return ''
+  if (rule.id === 'period' && key === 'amount' && facts.unit) {
+    const units = rule.fields.unit
+    if (units.type === 'choice' && Object.hasOwn(units.choices, facts.unit)) return units.choices[facts.unit]
+  }
+  return f.unit
+}
+
+// Only a complete, single answer to the current question can be accepted.
+export function readReply(rule: Rule, key: string, facts: Facts, raw: string, today = japanDay()): Reply {
+  const field = rule.fields[key]
+  const fail = (message: string): Reply => ({ kind: 'error', message })
+  if (raw.length > 120 || !Object.hasOwn(rule.fields, key))
+    return fail('この項目の答えを短く一つだけ入力してください。')
+  const text = raw.normalize('NFKC').trim()
+  if (/\d\s+\d/.test(text)) return fail('数字の途中の空白を取り除いてください。')
+  let s = text
+    .replace(/\s/g, '')
+    .replace(/[。!！]$/, '')
+    .replace(/(?:です|でした)$/, '')
+  if (!s) return fail('回答を入力するか、候補を選んでください。')
+  if (/^(?:わからない|分からない|わかりません|分かりません|不明|あとで|スキップ)$/.test(s))
+    return { kind: 'skip' }
+  let v: Scalar | undefined
+  if (field.type === 'choice') {
+    v = matchingChoice(field, key, s)
+    if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
+  } else if (field.type === 'date') {
+    v = calendar(s, today)
+    if (!validDate(v)) return fail('西暦の年・月・日をすべて含む実在する日付を入力してください。')
+  } else {
+    const unit = inputUnit(rule, key, facts)
+    s = smallNumbers(s)
+    if (rule.id === 'break') {
+      s =
+        key === 'work'
+          ? s.replace(/^(?:実働|実労働時間)(?:は|が)?/, '').replace(/(?:働きました|勤務)$/, '')
+          : s
+              .replace(/^(?:休憩時間|休憩)(?:は|を|が)?/, '')
+              .replace(/(?:取りました|とりました|休みました)$/, '')
+      if (key === 'rest' && /^(?:なし|無し|ありません|ありませんでした)$/.test(s)) s = '0'
+    }
+    if (rule.id === 'notice' && key === 'notice') s = s === '即日' ? '0' : s.replace(/日前$/, '日')
+    if (rule.id === 'postpartum' && key === 'day') s = s.replace(/日目$/, '日')
+    if (rule.id === 'income' && key === 'taxable') s = s.replace(/^課税所得(?:は|が)?/, '')
+    if (rule.id === 'wage' && key === 'hourly') s = s.replace(/^時給(?:は|が)?/, '')
+    v = numeric(s, unit)
+    if (v === undefined) {
+      if (unit === 'bp') return fail('年率を 14.6% のように小数第2位までで入力してください。')
+      if (unit === '分')
+        return fail('「45分」「1時間半」のように一つの時間を入力してください。数字だけなら分で扱います。')
+      if (unit === '円') return fail('円単位の金額を一つ入力してください。例「1200円」「300万円」')
+      return fail('「' + (unit || '数字') + '」で、一つの整数を入力してください。')
+    }
+  }
+  const problem = fieldError(field, v)
+  return problem ? fail(problem) : { kind: 'answer', value: v }
+}

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { parsePercent, printPercent } from '../web/percent.ts'
+import { parsePercent, printPercent } from '../src/consult/percent.ts'
 test('0から1000%までの全入力値が整数の0.01%単位と往復できる', () => {
   for (let n = 0; n <= 100000; n++) assert.equal(parsePercent(printPercent(n)), n)
   for (const [text, bp] of [
