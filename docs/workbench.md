@@ -9,7 +9,7 @@
 - [遅延損害金の年率](https://muratataturo.github.io/japan-law-as-code/#case/consumer-delay-limit) は「14.6」または「１４．６％」と入力できます。% と bp を切り替えると同じ値が 1460 bp と表示されます。1 bp は 0.01 ポイントです。判定・JSON は常に整数の bp を使います。小数第3位がある百分率は丸めずに入力の訂正を求めます。
 - [再可決の票数](https://muratataturo.github.io/japan-law-as-code/#case/repass-piracy) では出席の分母が総議員数、賛成の分母が出席者数です。白線が必要数です。賛成を311人から312人に動かすと「あと1人」が「必要数ちょうど」に変わります。
 - 見出しのルール名を押すと別の論点に移れます。判定条件の事例名から同じ論点の別事例も選べます。
-- 検索は全ページで使えます。Macでは ⌘K、ほかのキーボードでは Ctrl+K で入力に移動します。Enter で候補を出し、Tab で候補を選べます。Esc で閉じます。
+- 検索は全ページで使えます。Macでは ⌘K、ほかのキーボードでは Ctrl+K で入力に移動します。Enter で候補を出し、Tab で候補を選べます。Safari でボタンやリンクを飛ばす場合は [Option＋Tab](https://support.apple.com/ja-jp/guide/safari/cpsh003/mac) を使います。Esc で閉じます。
 - 質問に明記した数値や日付は、候補ごとに「仮入力する項目を選択」に表示します。チェックを外した項目はフォームに入りません。すべて外すと「空欄で開く」になります。ログには判定時の入力が残るので、数値・単位・適用関係を確認してください。
 - [PCでの表示](screenshots/workspace.png) と [スマホでの表示](screenshots/mobile.png) は公開用の架空の設例です。[表示の変更点](interface.md) も確認できます。
 
@@ -52,7 +52,17 @@ npx playwright install chromium
 npm run e2e
 ```
 
-macOS ではローカルの Google Chrome を、Linux の CI では Playwright 付属の Chromium と日本語フォントを使います。CI は毎回静的サイトをビルドし、テストを通過した成果物を main への push 時だけ公開します。公開中の版と同じコミットでビルドした後、次のコマンドで接続先を変更できます。
+既定では macOS でローカルの Google Chrome を、Linux では Playwright の Chromium を使います。ほかの2つのエンジンでも同じ検査を実行できます。
+
+```sh
+npx playwright install firefox webkit
+E2E_BROWSER=firefox npm run e2e
+E2E_BROWSER=webkit npm run e2e
+```
+
+CI では静的サイトをビルドし、Chromium・Firefox・WebKit の各環境で同じテストを実行します。3環境と判定・証明の検査をすべて通過した場合に、Chromium で検査した配信物を main への push 時だけ公開します。WebKit の検査は iPhone 実機での試験を含みません。
+
+公開中の版と同じコミットでビルドした後、次のコマンドで接続先を変更できます。
 
 ```sh
 APP_URL=https://muratataturo.github.io/japan-law-as-code/ npm run e2e

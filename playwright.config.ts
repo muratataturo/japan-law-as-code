@@ -1,6 +1,10 @@
 import { defineConfig } from '@playwright/test'
 
 const live = process.env.APP_URL
+const browserName = process.env.E2E_BROWSER ?? 'chromium'
+if (browserName !== 'chromium' && browserName !== 'firefox' && browserName !== 'webkit') {
+  throw new Error('E2E_BROWSER must be chromium, firefox or webkit')
+}
 export default defineConfig({
   testDir: './e2e',
   timeout: 60_000,
@@ -9,7 +13,8 @@ export default defineConfig({
   workers: 2,
   use: {
     baseURL: live || 'http://127.0.0.1:4173/',
-    channel: process.platform === 'darwin' ? 'chrome' : undefined,
+    browserName,
+    channel: browserName === 'chromium' && process.platform === 'darwin' ? 'chrome' : undefined,
     locale: 'ja-JP',
     timezoneId: 'Asia/Tokyo',
     viewport: { width: 1340, height: 900 },
