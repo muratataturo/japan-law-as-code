@@ -1,3 +1,4 @@
+import { NoticeSource } from './notice-source.tsx'
 import { JourneyLink } from './journey-menu.tsx'
 import { useRef, useState } from 'react'
 import {
@@ -27,7 +28,15 @@ const size = 8
 const samples = rows.map((row, index) => ({
   row,
   index,
-  search: clean([row.question, names(row.expected), ...row.areas].join(' ')),
+  search: clean(
+    [
+      row.question,
+      names(row.expected),
+      ...row.areas,
+      ...row.fieldChecks.map((f) => f.label),
+      ...row.warningChecks.map((w) => w.fragment),
+    ].join(' '),
+  ),
 }))
 // Interleave domains on the first page. Keep all other examples in source order.
 const first = [
@@ -73,6 +82,36 @@ function Result({
           </>
         )}
       </div>
+      {row.fieldChecks.length > 0 && (
+        <>
+          <h3>入力欄の照合</h3>
+          <dl className="intake-field-checks">
+            {row.fieldChecks.map((f) => (
+              <div key={f.id + '.' + f.key} className={f.match ? '' : 'intake-failed'}>
+                <dt>
+                  <span>{f.topic}</span>
+                  {f.label}
+                </dt>
+                <dd>
+                  {f.match ? (
+                    <>
+                      <Check aria-hidden size={15} />
+                      <span className="sr-only">期待値と一致　</span>
+                      {f.actualText}
+                    </>
+                  ) : (
+                    <>
+                      期待　{f.expectedText}
+                      <br />
+                      実際　{f.actualText}
+                    </>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      )}
       <h3>質問から読み取った内容</h3>
       <ul className="intake-parts">
         {row.parts.map((p) => (
@@ -93,10 +132,27 @@ function Result({
           </li>
         ))}
       </ul>
+      {row.warningChecks.length > 0 && (
+        <>
+          <h3>注意書きに含める言葉</h3>
+          <ul className="intake-warning-checks">
+            {row.warningChecks.map((w) => (
+              <li key={w.fragment} className={w.match ? '' : 'intake-failed'}>
+                {w.match ? <Check aria-hidden size={15} /> : <TriangleAlert aria-hidden size={15} />}
+                <span className="sr-only">{w.match ? '一致' : '不足'}　</span>
+                {w.fragment}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {notices.length > 0 && (
         <div className="intake-notices">
           {notices.map((n) => (
-            <p key={n}>{n}</p>
+            <p key={n}>
+              {n}
+              <NoticeSource text={n} />
+            </p>
           ))}
         </div>
       )}
@@ -117,11 +173,13 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
   const [active, expand] = useState<number>()
   const [article, open] = useState('')
   const [flagged, onlyFailed] = useState(false)
+  const [detailed, onlyDetailed] = useState(false)
   const list = useRef<HTMLHeadingElement>(null)
   const hits = ordered.filter(
     ({ row, search }) =>
       (area === areas[0] || row.areas.includes(area)) &&
       (!flagged || !row.match) &&
+      (!detailed || row.fieldChecks.length > 0 || row.warningChecks.length > 0) &&
       search.includes(clean(text)),
   )
   const start = page * size
@@ -164,8 +222,9 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
       </header>
       <div className="intake-guide">
         <p>
-          検査用に作成した質問例です。{amounts}
-          文は金額を一つに特定できない場合も含め、給与年収の読み取りを照合します。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
+          検査用の質問例です。{amounts}文で給与年収を照合し、{report.checkedQuestions}文ではさらに
+          {report.fields}項目の入力候補と{report.warnings}
+          件の注意書きの文言を確かめます。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
         </p>
         <button
           type="button"
@@ -209,6 +268,16 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
               {a}
             </button>
           ))}
+          <button
+            type="button"
+            aria-pressed={detailed}
+            onClick={() => {
+              onlyDetailed(!detailed)
+              reset()
+            }}
+          >
+            入力欄も照合
+          </button>
           {matched !== rows.length && (
             <button
               type="button"
@@ -237,6 +306,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
               choose(areas[0])
               search('')
               onlyFailed(false)
+              onlyDetailed(false)
               reset()
             }}
           >

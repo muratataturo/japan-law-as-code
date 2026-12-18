@@ -1,3 +1,4 @@
+import { fieldError, type Scalar } from '../src/engine.ts'
 import { incompleteStart } from '../src/consult/plan/calendar.ts'
 import { compoundExamples, type ConsultExample } from './compound.ts'
 import { begin, proposedComparison, planNotices } from '../src/consult/plan/index.ts'
@@ -38,6 +39,34 @@ export function inspectQuestion(example: ConsultExample) {
         }),
       }
     }) ?? []
+  const notices = plan ? planNotices(plan) : []
+  const fieldChecks = Object.entries(example.fields ?? {}).flatMap(([id, fields]) => {
+    const target = plan?.items.find((p) => p.session.rule.id === id)?.session
+    const rule = topicRule(id)
+    return Object.entries(fields).map(([key, expectedValue]) => {
+      const field =
+        rule && Object.hasOwn(rule.fields, key) ? entryField(rule, key, target?.facts ?? {}) : undefined
+      const observed = target?.facts[key] ?? null
+      const render = (value: Scalar | null) =>
+        value === null ? '未入力' : field ? formatValue(field, value) : String(value)
+      const known = !!target && !!field && (expectedValue === null || !fieldError(field, expectedValue))
+      return {
+        id,
+        key,
+        topic: rule?.name ?? id,
+        label: field?.label ?? key,
+        expected: expectedValue,
+        actual: observed,
+        expectedText: render(expectedValue),
+        actualText: target && field ? render(observed) : '欄を確認できません',
+        match: known && observed === expectedValue,
+      }
+    })
+  })
+  const warningChecks = (example.warnings ?? []).map((fragment) => ({
+    fragment,
+    match: !!fragment.trim() && notices.some((n) => n.includes(fragment)),
+  }))
   const detected = plan?.items.find((p) => p.session.rule.id === 'salary')?.session.facts.gross
   const labelMatch =
     !!plan && actual.length === expected.length && expected.every((id) => actual.includes(id))
@@ -47,13 +76,16 @@ export function inspectQuestion(example: ConsultExample) {
     expected,
     actual,
     kind: result.kind,
-    match: labelMatch && amountMatch,
+    match:
+      labelMatch && amountMatch && fieldChecks.every((x) => x.match) && warningChecks.every((x) => x.match),
     labelMatch,
     amountMatch,
     expectedGross: gross,
     detectedGross: detected,
     parts: items,
-    notices: plan ? planNotices(plan) : [],
+    notices,
+    fieldChecks,
+    warningChecks,
     comparison,
     areas: [...new Set(expected.map((id) => topicRule(id)!.area))],
   }
@@ -66,5 +98,8 @@ export function inspectAllQuestions() {
     matched: rows.filter((r) => r.match).length,
     themes: new Set(rows.flatMap((r) => r.expected)).size,
     amounts: rows.filter((r) => r.expectedGross !== undefined).length,
+    checkedQuestions: rows.filter((r) => r.fieldChecks.length || r.warningChecks.length).length,
+    fields: rows.reduce((n, row) => n + row.fieldChecks.length, 0),
+    warnings: rows.reduce((n, row) => n + row.warningChecks.length, 0),
   }
 }

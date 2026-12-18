@@ -1,3 +1,4 @@
+import { NoticeSource } from './notice-source.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, MessageCirclePlus, Pencil } from 'lucide-react'
 import { Dialog } from '../ui.tsx'
@@ -256,6 +257,7 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
                 {proposal.next.notices.map((n, i) => (
                   <p className="follow-note" key={i}>
                     {n}
+                    <NoticeSource text={n} />
                   </p>
                 ))}
                 {proposal.existing.length > 0 && (

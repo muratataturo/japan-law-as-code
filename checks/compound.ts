@@ -1,3 +1,6 @@
+import { fieldExamples } from './field-examples.ts'
+import type { Scalar } from '../src/engine.ts'
+
 // Examples written for regression, not a sample of real users or a hold-out accuracy estimate.
 export const groups: [string, string[]][] = [
   ['時給と休憩と有給は？', ['wage', 'break', 'leave']],
@@ -152,7 +155,13 @@ export const spoken: [string, string[]][] = [
 ]
 
 // Expected labels stay hand-written. They are neither populated nor repaired by the classifier.
-export type ConsultExample = { question: string; expected: string[]; gross?: number | null }
+export type ConsultExample = {
+  question: string
+  expected: string[]
+  gross?: number | null
+  fields?: Record<string, Record<string, Scalar | null>>
+  warnings?: string[]
+}
 
 // Fixed set of 30 phrasings first measured at b45c3f1.
 export const contextExamples: ConsultExample[] = [
@@ -497,4 +506,5 @@ export const compoundExamples: ConsultExample[] = [
     question: '17歳で結婚できる？18歳になったら大人？選挙に行ける年も知りたい',
     expected: ['marriage', 'adult', 'election'],
   },
+  ...fieldExamples,
 ]

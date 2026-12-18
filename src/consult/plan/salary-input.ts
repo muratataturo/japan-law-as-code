@@ -66,8 +66,9 @@ const lead =
 const trail =
   /^(?:[0-9〇零一二三四五六七八九十百千万億.円半%]|[か,、やと]\d|台|強|弱|ずつ|に増|に減|前後|程度|ぐらい|くらいの|くらいで|以上|超|以下|未満|から|以外|を除|ではな|でな|じゃな|[よ]り|にしたい|を目指|と聞|かも|以内|ごと|\/|毎月|月額)/
 function labelled(s: string, label: string, reverse = false) {
+  const join = label === insurance ? glue + '(?:年間|年)?' : glue
   const match = new RegExp(
-    reverse ? '(' + amount + ')(?:の|が)(' + label + ')' : '(' + label + ')' + glue + '(' + amount + ')',
+    reverse ? '(' + amount + ')(?:の|が)(' + label + ')' : '(' + label + ')' + join + '(' + amount + ')',
     'g',
   )
   const hits = [...s.matchAll(match)]
@@ -84,11 +85,18 @@ function labelled(s: string, label: string, reverse = false) {
 
 // These questions name income outside the current salary-only illustration.
 // Keep an unambiguous, labelled salary separate from proceeds and market values.
+export const studentNotice =
+  '学生の場合は、年齢や勤労学生控除などを別に確認してください。この給与の試算には反映できません。'
+export const studentSource = 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1175.htm'
 const investments =
   /ストック[・ー]?オプション|株式報酬|譲渡益|売却益|暗号資産|仮想通貨|投資信託|NISA|株(?:式)?(?:の)?(?:売買|売却|取引|投資|利益|損益|配当)|株(?:式)?で(?:[\d,〇零一二三四五六七八九十百千]+[万円億]|プラス|マイナス|儲|もうけ|損|利益|稼)|配当所得|譲渡所得|RSU(?![A-Za-z])/i
 const rent = /家賃収入|賃貸収入|不動産収入|賃料収入|不動産所得/
 const otherYear =
   /(?:来年|翌年|昨年|前年|去年)(?:度)?(?:に|は|の)?(?:年収)?[\d,〇零一二三四五六七八九十百千]+[万億円]/
+// Do not merge another person's contribution, a monthly alternative or an
+// unrelated year with the selected salary. Who paid it needs confirmation.
+const uncertainInsurance =
+  /(?:夫|妻|父|母|両親|配偶者|家族|親族|子ども|子供|他人|別の人|会社|昨年|去年|前年|来年)(?:が払った|が負担した|の|分の|負担の)(?:年額の?|年間の?)?(?:社保|社会保険料)|(?:社保|社会保険料)[^。、!?]{0,24}(?:[万億円]か月|(?:夫|妻|父|母|両親|配偶者|家族|会社)(?:分|負担))|(?:社保|社会保険料)(?:は|が)?(?:昨年|去年|前年|来年)/
 export function salaryScopeWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices: string[] = []
@@ -111,6 +119,16 @@ export function salaryScopeWarnings(text: string) {
   )
     notices.push(
       '給与以外の所得・家族構成・追加の控除などはこの試算に反映できません。条件が異なる場合は個別確認を選んでください。',
+    )
+  if (
+    /勤労学生|学生(?:の)?(?:アルバイト|バイト)|(?:自分|本人|私)(?:が|は)(?:大学生|高校生|学生)|大学生(?:です|で、|の給与)|高校生(?:です|で、|の給与)/.test(
+      s,
+    )
+  )
+    notices.push(studentNotice)
+  if (uncertainInsurance.test(s))
+    notices.push(
+      '社会保険料の負担者や期間を確認してください。本人がその年に負担した控除対象の合計額を使います。',
     )
   if (investments.test(s))
     notices.push(
@@ -242,6 +260,7 @@ export function salaryFacts(text: string): Facts {
     if (value !== undefined) facts.gross = value
   }
   if (
+    !uncertainInsurance.test(s) &&
     !/毎月|月額|月々|見積|健康保険|介護保険|厚生年金|雇用保険|手取り年収/.test(s) &&
     (s.match(/社会保険料|社保/g) ?? []).length === 1
   ) {

@@ -262,3 +262,16 @@
 .follow-delta strong {
   font-size: 17px;
 }
+
+.follow-note a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  color: var(--brand);
+  font-weight: 600;
+  margin-top: 7px;
+}
+.follow-note a svg {
+  flex: none;
+}

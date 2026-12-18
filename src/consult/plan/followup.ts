@@ -110,7 +110,7 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   if (!ids.length) {
     if (
       plan.items.some((p) => idOf(p) === 'salary') &&
-      /社保|保険|厚生年金|子供|子ども|子が|子は|扶養|配偶者|副業|家賃|株|譲渡益|配当|仮想通貨|暗号資産|ふるさと納税|住宅ローン|医療費控除|住まい|在住/.test(
+      /学生|高校生|社保|保険|厚生年金|子供|子ども|子が|子は|扶養|配偶者|副業|家賃|株|譲渡益|配当|仮想通貨|暗号資産|ふるさと納税|住宅ローン|医療費控除|住まい|在住/.test(
         q,
       )
     ) {

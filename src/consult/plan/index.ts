@@ -10,7 +10,7 @@ import { draft } from './facts.ts'
 import { topicsFor, topicRule } from './topics.ts'
 import { ceiling } from '../salary/tax.ts'
 import { comparePay } from './pay-comparison.ts'
-import { salaryPair, salaryScopeWarnings, salaryWarnings } from './salary-input.ts'
+import { salaryPair, salaryScopeWarnings, salaryWarnings, studentNotice } from './salary-input.ts'
 
 export type Origin = { from: string; kind: 'answer' | 'result' }
 export type Part = {
@@ -34,7 +34,9 @@ export function planNotices(plan: Plan) {
   const pendingGift = plan.items.some((item) => idOf(item) === 'gift' && !isComplete(item))
   const notes = plan.notices.filter(
     (n) =>
-      (n !== giftNotice || pendingGift) && ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
+      (n !== studentNotice || ids.has('salary')) &&
+      (n !== giftNotice || pendingGift) &&
+      ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
   )
   if (ids.has('period') && ids.has('court-day')) notes.push(calendarNotice)
   if (!ids.has('salary') || !ids.has('income')) return notes
