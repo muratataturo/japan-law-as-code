@@ -1,11 +1,12 @@
 import { yen } from '../../router/inputs.ts'
 import type { Facts } from '../../engine.ts'
+import { ceiling } from '../salary/tax.ts'
 import { smallNumbers } from '../numbers.ts'
 
 const annual = /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額/
 const specific = /住民税|区民税|市県民税|都民税|森林環境税|復興特別所得税/
 const burden =
-  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告/
+  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類|差|違い|増減)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告/
 const outside =
   /税務署|納税証明|還付金|納付書|申告書の書き方|ふるさと納税(?:の)?(?:上限|限度)|法人(?:税|の売上)|世帯年収|合算年収/
 export function salaryIntent(question: string) {
@@ -93,17 +94,54 @@ export function salaryScopeWarnings(text: string) {
     )
   return notices
 }
+// A pair is a proposed comparison, never two facts about a single person.
+// Both amounts need their own units. Do not guess ranges, take-home pay, or extra amounts.
+export function salaryPair(text: string): [number, number] | undefined {
+  const original = text.normalize('NFKC')
+  if (original.length > 300 || /\d\s+\d/.test(original)) return
+  const s = original.replace(/\s/g, '')
+  if (
+    salaryScopeWarnings(s).length ||
+    !/(?:比べ|比較|それぞれ|変わ|差|どれだけ|増え|減る|違い|→|どっち|どちら|vs)/i.test(s)
+  )
+    return
+  if (
+    /手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|控除後|賞与|希望|合算|目標|予定|見込|[+~〜−]|-\d|または|ではなく|じゃなく|以下|以上|未満|およそ|約\d|月収|月給|(?:社保|保険料)[^、。?]{0,12}[万億円]/.test(
+      s,
+    )
+  )
+    return
+  const hit = new RegExp(
+    labels + glue + '(' + amount + ')(?:と|vs|から|→)(?:' + labels + glue + ')?(' + amount + ')',
+    'i',
+  ).exec(s)
+  if (!hit || !/[万億円]$/.test(hit[1]) || !/[万億円]$/.test(hit[2])) return
+  const prefix = s.slice(0, hit.index)
+  const suffix = s.slice(hit.index + hit[0].length)
+  if (
+    lead.test(prefix) ||
+    /^(?:[.円半%]|台|強|弱|ずつ|前後|程度|ぐらい|くらいの|から|以外|を除|ではな|でな|じゃな|かも|以内|ごと|\/|毎月|月額)/.test(
+      suffix,
+    )
+  )
+    return
+  const rest = (prefix + ' ' + suffix).replace(/2026年|令和(?:8|八)年/g, '')
+  if (/[\d〇零一二三四五六七八九十百千万億]/.test(rest) || new RegExp(labels).test(rest)) return
+  const a = yenAmount(hit[1]),
+    b = yenAmount(hit[2])
+  if (a === undefined || b === undefined || a === b || Math.max(a, b) > ceiling) return
+  return [a, b]
+}
 export function salaryWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices = salaryScopeWarnings(text)
   if (/ふるさと納税/.test(s)) notices.push('ふるさと納税の上限額や寄附による控除額は計算できません。')
   if (
-    (s.match(new RegExp(labels, 'g')) ?? []).length > 1 ||
-    /[万億]円?(?:と|か|や|から|[-~〜])(?:年収)?[\d一二三四五六七八九十百千]/.test(s)
+    salaryPair(text) === undefined &&
+    ((s.match(new RegExp(labels, 'g')) ?? []).length > 1 ||
+      /[万億]円?(?:と|か|や|から|→|vs|[-~〜])(?:年収)?[\d一二三四五六七八九十百千]/i.test(s))
   )
-    notices.push(
-      '年収に複数の候補があります。まず一つの年収を選び、結果の「年収を変更」から別の金額も試せます。',
-    )
+    notices.push('年収に複数の候補があります。まず一つの年収を選び、結果から別の年収とも比較できます。')
   if (/月給|月収/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
   if (
@@ -128,6 +166,11 @@ export function salaryFacts(text: string): Facts {
     /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|賞与(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
       s,
     )
+  )
+    return {}
+  if (
+    /[万億円](?:から|か|と|や|、|,|→|vs)(?:年収)?[0-9〇零一二三四五六七八九十百千]/i.test(s) ||
+    salaryPair(text)
   )
     return {}
   const facts: Facts = {}

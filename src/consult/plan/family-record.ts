@@ -1,10 +1,13 @@
-import { digest, type replay } from '../../receipt.ts'
+import { comparePay, type PayComparison } from './pay-comparison.ts'
+import { digest, issue, type replay } from '../../receipt.ts'
 import { type ConsultRecord, issueConsult, verifyConsult } from './record.ts'
 import { familyEstimate, familyIds, type FamilyInput } from './family.ts'
 
 const version = 'jp-law-simple-family/v1'
 type Link = { version: string; input: FamilyInput; calculation: ReturnType<typeof familyEstimate> }
-export type WithFamily = ConsultRecord & { family?: Link }
+const payVersion = 'jp-law-pay-comparison/v1'
+type PayLink = { version: string; calculation: PayComparison; income: Awaited<ReturnType<typeof issue>> }
+export type WithFamily = ConsultRecord & { family?: Link; comparison?: PayLink }
 
 // Optional, additive calculation. A consultation without it retains its exact byte format,
 // code identity and verification path, including logs downloaded before this feature existed.
@@ -13,9 +16,28 @@ export async function issueLinked(
   engine: string,
   consult: string,
   family?: FamilyInput,
+  compareGross?: number,
 ): Promise<WithFamily> {
   const record = await issueConsult(inputs, engine, consult)
-  if (family === undefined) return record
+  if (family === undefined && compareGross === undefined) return record
+  const { sha256: _, ...content } = record
+  const merged: Omit<WithFamily, 'sha256'> = { ...content }
+  if (compareGross !== undefined) {
+    const facts = record.inputs.find((p) => p.id === 'salary')?.facts
+    if (!facts) throw Error('比較する給与の試算を先に確定してください。')
+    const calculation = comparePay(facts, compareGross)
+    const income = await issue(
+      'income',
+      { taxable: calculation.second.taxable, applicability: 'standard' },
+      engine,
+    )
+    merged.comparison = { version: payVersion, calculation, income }
+  }
+  if (family !== undefined) merged.family = await familyLink(record, family)
+  return { ...merged, sha256: await digest(merged) }
+}
+
+async function familyLink(record: ConsultRecord, family: FamilyInput): Promise<Link> {
   if (!family || typeof family !== 'object' || Object.keys(family).length !== 3)
     throw Error('家族構成を確認してください。')
   const input = { spouse: family.spouse, children: family.children, net: family.net }
@@ -29,9 +51,7 @@ export async function issueLinked(
     )
       throw Error('家族構成と3つの判定の入力が一致しません。')
   }
-  const { sha256: _, ...content } = record
-  const merged = { ...content, family: { version, input, calculation } }
-  return { ...merged, sha256: await digest(merged) }
+  return { version, input, calculation }
 }
 
 export async function verifyLinked(
@@ -39,15 +59,29 @@ export async function verifyLinked(
   engine: string,
   consult: string,
 ): Promise<Awaited<ReturnType<typeof replay>>> {
-  if (!raw || typeof raw !== 'object' || !('family' in raw)) return verifyConsult(raw, engine, consult)
+  if (!raw || typeof raw !== 'object' || (!('family' in raw) && !('comparison' in raw)))
+    return verifyConsult(raw, engine, consult)
   try {
-    const { sha256, family, ...base } = raw as WithFamily
-    if (!family || !family.input || typeof sha256 !== 'string') return 'invalid'
-    if ((await digest({ ...base, family })) !== sha256) return 'modified'
-    if (family.version !== version) return 'version'
+    const { sha256, ...body } = raw as WithFamily
+    const { family, comparison, ...base } = body
+    if (
+      typeof sha256 !== 'string' ||
+      ('family' in body && !family?.input) ||
+      ('comparison' in body && comparison?.calculation?.annual?.after === undefined)
+    )
+      return 'invalid'
+    if ((await digest(body)) !== sha256) return 'modified'
+    if ((family && family.version !== version) || (comparison && comparison.version !== payVersion))
+      return 'version'
     const status = await verifyConsult({ ...base, sha256: await digest(base) }, engine, consult)
     if (status !== 'match') return status
-    const expected = await issueLinked(base.inputs, engine, consult, family.input)
+    const expected = await issueLinked(
+      base.inputs,
+      engine,
+      consult,
+      family?.input,
+      comparison?.calculation.annual.after,
+    )
     return expected.sha256 === sha256 ? 'match' : 'mismatch'
   } catch {
     return 'invalid'

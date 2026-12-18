@@ -35,6 +35,9 @@ import {
   isComplete,
   itemFor,
   previewSalary,
+  proposedComparison,
+  startComparison,
+  setComparison,
   removeTopic,
   respond,
   reuse,
@@ -43,6 +46,7 @@ import {
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { salary } from '../../src/consult/salary/model.ts'
 import { PlanBoard, PlanLink, Links, Notices } from './plan.tsx'
+import { PairNote, type PairControl } from './pay-comparison.tsx'
 import { SalaryResult, SalaryHelp } from './salary.tsx'
 import './consult.css'
 import './compound.css'
@@ -95,7 +99,9 @@ function Closing({
   open,
   change,
   national,
+  comparison,
 }: {
+  comparison?: PairControl
   session: Dialog
   shown: boolean
   show: () => void
@@ -177,7 +183,9 @@ function Closing({
           </button>
         </>
       )
-    return <SalaryResult session={session} edit={edit} open={open} national={national} />
+    return (
+      <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
+    )
   }
   return (
     <>
@@ -309,6 +317,7 @@ export function Consult({
     else change(updated)
   }
   const step = session && progress(session)
+  const pair = plan && proposedComparison(plan)
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const previous = past.at(-1)
@@ -600,10 +609,18 @@ export function Consult({
                         相続の3テーマをまとめて変更
                       </button>
                     )}
+                    {plan?.active === 'salary' && plan.compareGross !== undefined && !shown && (
+                      <PairNote gross={plan.compareGross} />
+                    )}
                     {step.stage === 'question' ? (
                       <Response
                         key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
                         session={session}
+                        offer={
+                          plan && pair
+                            ? { amounts: pair, start: (mode) => update(startComparison(plan, mode)) }
+                            : undefined
+                        }
                         preview={
                           plan && canPreviewSalary(plan) ? () => update(previewSalary(plan)) : undefined
                         }
@@ -621,6 +638,11 @@ export function Consult({
                       />
                     ) : (
                       <Closing
+                        comparison={
+                          plan?.active === 'salary'
+                            ? { gross: plan.compareGross, set: (gross) => update(setComparison(plan, gross)) }
+                            : undefined
+                        }
                         session={session}
                         shown={shown}
                         edit={edit}

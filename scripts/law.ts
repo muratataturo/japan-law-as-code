@@ -25,6 +25,18 @@ try {
     const example = examples.find((e) => e.id === arg)
     if (!example) throw new Error('設例 ID が見つかりません。')
     output(await issue(example.rule, example.facts, engineId, example.id))
+  } else if (command === 'compare-pay') {
+    const data = load(arg ?? '-')
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !('gross' in data) ||
+      !('compareGross' in data) ||
+      typeof data.compareGross !== 'number'
+    )
+      throw Error('年収と比較する年収を指定してください。')
+    const { compareGross, ...facts } = data
+    output(await issueLinked([{ id: 'salary', facts }], engineId, consultId, undefined, compareGross))
   } else if (command === 'consult') {
     output(await issueLinked(load(arg ?? '-'), engineId, consultId))
   } else if (command === 'family') {
@@ -61,7 +73,7 @@ try {
     if (['missing', 'invalid'].includes(receipt.record.decision.status)) process.exitCode = 2
   } else {
     console.error(
-      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | family <amounts.json|-> | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
+      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | compare-pay <salaries.json|-> | family <amounts.json|-> | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
     )
     process.exitCode = 2
   }

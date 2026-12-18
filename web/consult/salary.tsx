@@ -6,6 +6,8 @@ import { yen } from '../../src/rules/tax.ts'
 import { decide } from '../../src/registry.ts'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { External, github, number } from '../ui.tsx'
+import { comparePay } from '../../src/consult/plan/pay-comparison.ts'
+import { ProposePair, CompareForm, PayPanel, type PairControl, type PairOffer } from './pay-comparison.tsx'
 import { References } from './references.tsx'
 
 function SourceList({ ids }: { ids: SourceKey[] }) {
@@ -30,11 +32,25 @@ export function SalaryHelp({ field }: { field: string }) {
   return <SourceList ids={ids} />
 }
 
-export function SalaryStart({ session, preview }: { session: Dialog; preview?: () => void }) {
+export function SalaryStart({
+  session,
+  preview,
+  offer,
+}: {
+  offer?: PairOffer
+  session: Dialog
+  preview?: () => void
+}) {
   const { insurance } = session.facts
   return (
     <div className="salary-start">
       <p>所得税と復興特別所得税は2026年分、住民税と森林環境税は翌年度分を試算します。</p>
+      {offer && (
+        <>
+          <ProposePair offer={offer} />
+          <p className="pay-alternate">1つの年収で試す場合</p>
+        </>
+      )}
       {preview && (
         <div className="salary-fast">
           <div>
@@ -147,7 +163,9 @@ export function SalaryResult({
   edit,
   open,
   national,
+  comparison,
 }: {
+  comparison?: PairControl
   session: Dialog
   edit: (key: string) => void
   open: (key: string) => void
@@ -155,10 +173,14 @@ export function SalaryResult({
 }) {
   const t = salaryBreakdown(session.facts)
   if (!t) return null
+  const data = comparison?.gross === undefined ? undefined : comparePay(session.facts, comparison.gross)
   const local = t.local
   const decision = decide('income', { taxable: t.taxable, applicability: 'standard' })
   return (
     <div className="salary-result">
+      {data && <PayPanel data={data} control={comparison} edit={edit} />}
+      {comparison && data && <CompareForm facts={session.facts} control={comparison} />}
+      {data && <h3 className="pay-original">最初の年収の内訳</h3>}
       <div className="tax-total">
         <div className="tax-kicker">
           <span>
@@ -167,7 +189,7 @@ export function SalaryResult({
           </span>
           <small>給与年収 {yen(t.gross)}</small>
         </div>
-        <h2 tabIndex={-1} data-ask-focus>
+        <h2 tabIndex={-1} data-ask-focus={!data || undefined}>
           <span className="sr-only">{local ? '4税の合計' : '2税の小計'}</span>
           {number(t.total ?? t.national)}
           <span> 円</span>
@@ -243,6 +265,7 @@ export function SalaryResult({
           )}
         </span>
       </p>
+      {comparison && !data && <CompareForm facts={session.facts} control={comparison} />}
       <InsuranceTable t={t} />
       <details className="tax-fold">
         <summary>

@@ -38,6 +38,12 @@ const samples = [
   },
 ]
 const moreSamples = [
+  {
+    title: '年収による税金の違い',
+    text: '年収500万円と700万円で税金はいくら変わる？',
+    icon: ArrowLeftRight,
+    tone: 'legal',
+  },
   { title: '贈与税と相続税の違い', text: '贈与税と相続税はどう違う？', icon: Gift, tone: 'gift' },
   {
     title: '通販の返品',

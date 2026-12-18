@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { BookOpenCheck, ChevronDown, Download, FileJson } from 'lucide-react'
 import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
-import type { Plan } from '../../src/consult/plan/index.ts'
+import { PayPanel } from './pay-comparison.tsx'
+import { confirmedComparison, type Plan } from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { confirmedInputs } from '../../src/consult/plan/record.ts'
 import { issueLinked, type WithFamily as ConsultRecord } from '../../src/consult/plan/family-record.ts'
@@ -20,6 +21,12 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.comparison && (
+        <details className="record-part pay-link">
+          <summary>2つの年収の比較と根拠</summary>
+          <PayPanel data={record.comparison.calculation} />
+        </details>
+      )}
       {record.family && (
         <details className="record-part family-link">
           <summary>正味の遺産額から3件を計算</summary>
@@ -125,7 +132,13 @@ function BuildRecord({ plan }: { plan: Plan }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let active = true
-    void issueLinked(confirmedInputs(plan), __ENGINE__, __CONSULT__, plan.family).then(
+    void issueLinked(
+      confirmedInputs(plan),
+      __ENGINE__,
+      __CONSULT__,
+      plan.family,
+      confirmedComparison(plan),
+    ).then(
       (data) => {
         if (active) setRecord(data)
       },
@@ -179,7 +192,9 @@ export function RecordPanel({ plan }: { plan: Plan }) {
         </span>
         <ChevronDown size={16} />
       </summary>
-      {expanded && <BuildRecord key={JSON.stringify([entries, plan.family])} plan={plan} />}
+      {expanded && (
+        <BuildRecord key={JSON.stringify([entries, plan.family, confirmedComparison(plan)])} plan={plan} />
+      )}
     </details>
   )
 }
