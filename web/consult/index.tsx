@@ -16,6 +16,8 @@ import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
+import { FollowUp } from './followup.tsx'
+import { carryDialog, questionsOf } from '../../src/consult/plan/followup.ts'
 import { GiftSummary, GiftDialog } from './gift.tsx'
 import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.ts'
 import { FamilyForm } from './family.tsx'
@@ -253,8 +255,9 @@ export function Consult({
       : current.kind === 'choose'
         ? current.question
         : current.kind === 'plan'
-          ? current.plan.question
+          ? (part?.session.question ?? current.plan.question)
           : current.session.question
+  const additional = plan ? questionsOf(plan).filter((q) => q !== plan.question) : []
   function go(next: Screen) {
     set({ current: next, past: [...past.slice(-23), current] })
   }
@@ -499,6 +502,14 @@ export function Consult({
           {plan && !part ? (
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
+              {additional.length > 0 && (
+                <div className="follow-questions">
+                  <b>追加した質問</b>
+                  {additional.map((q) => (
+                    <p key={q}>{q}</p>
+                  ))}
+                </div>
+              )}
               {current.kind === 'plan' && current.familyEdit ? (
                 <FamilyForm
                   initial={plan.family}
@@ -516,6 +527,7 @@ export function Consult({
                     drop={(id) => update(removeTopic(plan, id))}
                     add={() => setPicker(true)}
                   />
+                  <FollowUp plan={plan} update={update} />
                   <RecordPanel plan={plan} />
                   <div className="ask-thread-tools">
                     <button type="button" className="plain" onClick={back}>
@@ -679,6 +691,9 @@ export function Consult({
                       />
                     )}
                   </div>
+                  {(shown || step.stage === 'review') && !session.editing && (
+                    <FollowUp plan={plan ?? carryDialog(session, shown)} update={update} />
+                  )}
                   {plan && plan.items.length === 1 && (shown || step.stage === 'review') && (
                     <RecordPanel plan={plan} />
                   )}

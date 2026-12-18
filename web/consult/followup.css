@@ -1,0 +1,220 @@
+.follow-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #bad3cd;
+  background: #f5faf8;
+  width: 100%;
+  border-radius: 14px;
+  min-height: 51px;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--brand);
+  font-size: 15px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.follow-trigger:hover,
+.follow-existing:hover,
+.follow-examples button:hover {
+  background: #e7f3ee;
+}
+.follow.dialog-content {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.76;
+  overflow-wrap: anywhere;
+}
+.follow p {
+  margin: 0 0 16px;
+}
+.follow form label,
+.follow h3 {
+  display: block;
+  font-size: 15px;
+  margin: 0 0 9px;
+  font-weight: 660;
+}
+.follow textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  resize: vertical;
+  color: var(--ink);
+  background: white;
+}
+.follow textarea:focus {
+  border-color: var(--brand);
+  outline: 3px solid #d8ede7;
+}
+.follow-submit,
+.follow-quote,
+.follow-money,
+.follow-existing,
+.follow-examples button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.follow-submit {
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.follow-submit span,
+.follow .follow-privacy,
+.follow-quote button {
+  color: var(--muted);
+  font-size: 13px;
+}
+.follow-examples {
+  padding-top: 18px;
+  border-top: 1px solid var(--fine);
+  margin-top: 22px;
+}
+.follow-existing,
+.follow-examples button,
+.follow-field {
+  width: 100%;
+  padding: 12px 14px;
+  text-align: left;
+  border-radius: 12px;
+  margin-top: 8px;
+  color: var(--brand);
+  font-weight: 570;
+  font-size: 14px;
+  cursor: pointer;
+  background: #f5f8f6;
+  border: 1px solid transparent;
+  line-height: 1.6;
+}
+.follow-existing svg,
+.follow-examples button svg {
+  flex: none;
+}
+.follow .follow-privacy {
+  margin: 18px 0 0;
+}
+.follow-quote {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+.follow-quote p {
+  margin: 0;
+}
+.follow-quote button {
+  flex: none;
+  gap: 5px;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+}
+.follow-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--ink);
+  background: #fff;
+  border-color: var(--line);
+}
+.follow-field:has(:checked) {
+  background: #f0f8f4;
+  border-color: #a3cbc0;
+}
+.follow-field input {
+  flex: none;
+  margin: 2px 0;
+  accent-color: var(--brand);
+  width: 19px;
+  height: 19px;
+}
+.follow-field small {
+  display: block;
+  font-size: 13px;
+  margin-top: 4px;
+  font-weight: 480;
+  color: var(--muted);
+}
+.follow-money {
+  background: #edf6f0;
+  border-radius: 12px;
+  padding: 18px;
+  justify-content: center;
+  color: var(--brand);
+  font-weight: 570;
+  font-size: clamp(16px, 4.5vw, 22px);
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+  margin: 14px 0;
+}
+.follow .follow-note {
+  border-left: 3px solid #d8b27a;
+  padding: 3px 0 3px 12px;
+  color: #78501e;
+  margin: 12px 0;
+  font-size: 14px;
+}
+.follow .follow-action {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 48px;
+  white-space: normal;
+}
+.follow .follow-cancel {
+  display: flex;
+  margin: 8px auto 0;
+  min-height: 42px;
+}
+.follow-questions {
+  margin: 4px 0 16px;
+  border-left: 2px solid #b7d1c9;
+  padding-left: 15px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.follow-questions b {
+  color: var(--muted);
+  font-size: 13px;
+}
+.follow-questions p {
+  margin: 4px 0 6px;
+  line-height: 1.7;
+}
+@media (max-width: 480px) {
+  .follow-submit .button {
+    padding-inline: 12px;
+  }
+  .follow-quote {
+    flex-direction: column;
+    gap: 1px;
+  }
+  .follow-quote button {
+    align-self: flex-end;
+  }
+  .follow-money {
+    padding: 12px 8px;
+    gap: 4px;
+  }
+  .follow-field,
+  .follow-examples button,
+  .follow-existing {
+    padding: 12px 10px;
+  }
+}
+.follow h3[tabindex='-1']:focus {
+  outline: none;
+  color: var(--brand);
+}
+.follow textarea[aria-invalid='true'] {
+  border-color: #9a402a;
+}
+.follow textarea[aria-invalid='true'] + .follow-submit span,
+.follow [role='alert'] {
+  color: #9a402a;
+}
