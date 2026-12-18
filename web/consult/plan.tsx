@@ -17,7 +17,12 @@ import {
   type Plan,
 } from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
-import { ceremonialNotice, ceremonialSource } from '../../src/consult/plan/family-transfer.ts'
+import {
+  ceremonialNotice,
+  ceremonialSource,
+  loanNotice,
+  loanSource,
+} from '../../src/consult/plan/family-transfer.ts'
 import { External, StatusBadge } from '../ui.tsx'
 
 function peek(item: Part, plan: Plan) {
@@ -63,13 +68,14 @@ function peek(item: Part, plan: Plan) {
 }
 
 export function Notices({ plan, giftOnly = false }: { plan: Plan; giftOnly?: boolean }) {
-  const notices = planNotices(plan).filter((s) => !giftOnly || s === ceremonialNotice)
+  const notices = planNotices(plan).filter((s) => !giftOnly || s === ceremonialNotice || s === loanNotice)
   if (!notices.length) return null
   return (
     <div className="plan-notices">
       {notices.map((text) => (
         <p key={text}>
           {text}
+          {text === loanNotice && <External href={loanSource}>国税庁　親から金銭を借りた場合</External>}
           {text === ceremonialNotice && (
             <External href={ceremonialSource}>国税庁　贈与税がかからない場合</External>
           )}

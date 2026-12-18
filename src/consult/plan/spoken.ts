@@ -1,4 +1,11 @@
-import { ceremonial, ceremonialNotice, familyTransfer } from './family-transfer.ts'
+import {
+  ceremonial,
+  ceremonialNotice,
+  familyTransfer,
+  familyLoan,
+  loanTaxTrigger,
+  loanNotice,
+} from './family-transfer.ts'
 import { inStorePurchase, otherTransfer } from '../../router/language.ts'
 
 export const giftNotice =
@@ -97,6 +104,9 @@ export function spokenTopics(
       match('estate', /相続/)
     }
   }
+  const loanTax = loanTaxTrigger(s)
+  if (loanTax) add('gift', loanTax)
+  if (familyLoan(s) && topics.has('gift')) notices.push(loanNotice)
   // An event named as the reason for a gift is not an eligibility question.
   if (ceremonial.test(s)) {
     if (!/結婚(?!の?お?祝|式|資金)|婚姻(?!届|費用)/.test(s)) topics.delete('marriage')
@@ -173,6 +183,13 @@ export function spokenTopics(
     )
     match('interest', /(?<!遅延|延滞|遅延時の)(?:金利|利子)|通常(?:は|時は)(?:年率?|年利)?\d+(?:\.\d+)?%/)
   }
+  // 無利子だけでは、利息制限法上の上限を尋ねているとは言えない。
+  if (
+    loanTax &&
+    /無利子|無利息/.test(s) &&
+    !/利息制限|上限|限度|年利|金利|利率|(?<!無)利息|(?<!無)利子/.test(s)
+  )
+    topics.delete('interest')
   if (
     /通販|ネットで|買い物|ネット購入|注文|契約(?:を|は|も|が|でき)|(?:自分|一人|ひとり)で契約/.test(s) &&
     /同意|勝手に|取[り]?消|保護者|親に|親の|返品/.test(s)
