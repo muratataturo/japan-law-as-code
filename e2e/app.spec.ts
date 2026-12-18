@@ -602,3 +602,87 @@ test('誤った公開ログや古いファイルを照合済みと表示しな�
   await button(page, '再試行').click()
   await expect(page.locator('.record-check')).toContainText('配信中の JSON')
 })
+
+test('端末履歴で評価根拠を選び、検索・下書き・照合用と閲覧用の出力を区別する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 795 })
+  for (const key of ['break-overtime', 'income-nta']) {
+    await page.goto('./#logs/public/' + key)
+    await button(page, '保存してレビュー').click()
+    await expect(page.locator('#local-review')).toBeFocused()
+  }
+  const choices = page.locator('.saved-list button')
+  const note = page.getByRole('textbox', { name: 'レビューの理由' })
+  await expect(page.locator('.review-target')).toContainText('974,000円')
+  const c = cite('income.89.1')
+  await button(page, c.label + 'の条文を読む').click()
+  await expect(page.getByRole('dialog')).toContainText(c.text)
+  await page.keyboard.press('Escape')
+  const checked = page.getByRole('checkbox', { name: c.label, exact: true })
+  await checked.check()
+  await button(page, '要確認').click()
+  await note.fill('本税の計算例と比較。別途復興特別所得税に注意')
+  await expect(choices.first()).toContainText('未保存')
+  await choices.last().click()
+  await expect(note).toHaveValue('')
+  await choices.first().click()
+  await expect(checked).toBeChecked()
+  await expect(note).toHaveValue(/本税の計算例/)
+  await expect(button(page, '要確認')).toHaveAttribute('aria-pressed', 'true')
+  await button(page, 'レビューを保存').click()
+  await expect(page.locator('.saved-list .review-tag')).toHaveText('要確認')
+  const getFile = async (name: string) => {
+    const download = page.waitForEvent('download')
+    await button(page, name).click()
+    return (await download).path()
+  }
+  const file = await getFile('レビュー付き JSON')
+  const saved = JSON.parse(readFileSync(file, 'utf-8'))
+  expect(saved.review.refs).toEqual([c.key])
+  expect(saved.receipt.record).not.toHaveProperty('review')
+  const verified = JSON.parse(
+    execFileSync(process.execPath, ['scripts/law.ts', 'verify', file], { encoding: 'utf8' }),
+  )
+  expect(verified).toMatchObject({ kind: 'review', result: 'match' })
+  const report = readFileSync(await getFile('保存内容をテキストで出力'), 'utf8')
+  for (const expected of [
+    '974,000円',
+    c.text,
+    c.url,
+    c.revision,
+    '評価で参照した条文　' + c.label,
+    saved.review.note,
+    saved.receipt.sha256,
+  ])
+    expect(report).toContain(expected)
+  await page.reload()
+  await expect(checked).toBeChecked()
+  await expect(page.getByRole('progressbar', { name: 'レビューの進捗' })).toHaveJSProperty('value', 1)
+  await page.getByRole('searchbox', { name: 'ルール・事例・メモで検索' }).fill('別途復興')
+  await expect(choices).toHaveCount(1)
+  await page.getByRole('combobox', { name: '評価で絞り込む' }).selectOption('pending')
+  await expect(page.getByText('該当する履歴はありません')).toBeVisible()
+  await button(page, '絞り込みを解除').click()
+  await expect(choices).toHaveCount(2)
+  await expect(page.locator('.review')).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await checkA11y(page)
+})
+
+test('別タブで評価された記録を古い下書きで上書きしない', async ({ page, context }) => {
+  await page.goto('./#logs/public/income-nta')
+  await button(page, '保存してレビュー').click()
+  await button(page, '要修正').click()
+  const note = page.getByRole('textbox', { name: 'レビューの理由' })
+  await note.fill('このタブで編集中')
+  const peer = await context.newPage()
+  await peer.goto('./#logs')
+  await button(peer, '妥当').click()
+  await peer.getByRole('textbox', { name: 'レビューの理由' }).fill('別タブの新しいレビュー')
+  await button(peer, 'レビューを保存').click()
+  await expect(page.getByRole('alert')).toContainText('別のタブで更新')
+  await expect(button(page, 'レビューを保存')).toBeDisabled()
+  await expect(note).toHaveValue('このタブで編集中')
+  await button(page, '下書きを破棄').click()
+  await expect(note).toHaveValue('別タブの新しいレビュー')
+  await peer.close()
+})

@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   BookOpenCheck,
-  Check,
-  CheckCheck,
   ChevronRight,
   Download,
   History,
@@ -16,6 +14,8 @@ import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
+import type { Notes, Review } from './review.tsx'
+import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
 import { SampleShelf, publicLink } from './published.tsx'
 import { loadRow } from './load-row.ts'
 import { rowLink } from './distribution.tsx'
@@ -34,15 +34,16 @@ import {
   base,
   downloadJson,
   MethodNote,
+  SearchBox,
+  normal,
+  Empty,
 } from './ui.tsx'
 
-const reviewLabels = { agree: '妥当', unsure: '要確認', revise: '要修正' }
-type Rating = keyof typeof reviewLabels
 export type Entry = {
   at: string
   commit: string
   receipt: Receipt
-  review?: { rating: Rating; note: string; at: string }
+  review?: Review
 }
 export const storageKey = 'jp-law-lab/history/v1'
 function isFacts(data: unknown): data is Facts {
@@ -80,7 +81,11 @@ export function readHistory(): Entry[] {
         (!e.review ||
           (typeof e.review.rating === 'string' &&
             Object.hasOwn(reviewLabels, e.review.rating) &&
-            typeof e.review.note === 'string'))
+            typeof e.review.note === 'string' &&
+            typeof e.review.at === 'string' &&
+            Number.isFinite(Date.parse(e.review.at)) &&
+            (e.review.refs === undefined ||
+              (Array.isArray(e.review.refs) && e.review.refs.every((k) => typeof k === 'string')))))
       )
     })
   )
@@ -107,33 +112,34 @@ function LogDetail({
   edit,
   remove,
   update,
+  draft,
+  change,
 }: {
   entry: Entry
   edit: (d: Draft) => void
   remove: () => void
-  update: (e: Entry) => void
+  update: (e: Entry, prior?: string) => void
+  draft?: Notes
+  change: (v?: Notes) => void
 }) {
   const { receipt: r } = entry
   const { decision: d, facts } = r.record
-  const [result, setResult] = useState<CheckResult>()
+  const [verification, setVerification] = useState<{ receipt: Receipt; result: CheckResult }>()
+  const result = verification?.receipt === r ? verification.result : undefined
   const [ref, setRef] = useState('')
   const [confirm, setConfirm] = useState(false)
-  const [rating, setRating] = useState<Rating | ''>(entry.review?.rating ?? '')
-  const [memo, setMemo] = useState(entry.review?.note ?? '')
-  const [message, setMessage] = useState('')
   useEffect(() => {
     let active = true
     replay(r, __ENGINE__).then((s) => {
-      if (active) setResult(s)
+      if (active) setVerification({ receipt: r, result: s })
     })
     return () => {
       active = false
     }
   }, [r])
   const ok = result === 'match' && isFacts(facts)
-  const changed = memo !== (entry.review?.note ?? '') || rating !== (entry.review?.rating ?? '')
   return (
-    <section className="panel log-detail">
+    <section className="panel log-detail" tabIndex={-1} aria-label="保存した判定の詳細">
       <div className="section-line">
         <strong>{time(entry.at)} 保存</strong>
         {ok && <StatusBadge value={d.status} />}
@@ -141,7 +147,21 @@ function LogDetail({
       <Recheck label={result} />
       {ok && (
         <>
-          <h2>{getRule(d.rule)?.name}</h2>
+          <div className="section-line saved-title">
+            <h2>{getRule(d.rule)?.name}</h2>
+            <button
+              className="plain"
+              type="button"
+              onClick={() => {
+                const target = document.getElementById('local-review')
+                target?.scrollIntoView({ block: 'start' })
+                target?.focus({ preventScroll: true })
+              }}
+            >
+              <MessageSquareText size={16} />
+              レビューへ
+            </button>
+          </div>
           {r.record.example && (
             <a className="text-link" href={'#case/' + r.record.example.id}>
               {r.record.example.title}
@@ -156,72 +176,13 @@ function LogDetail({
             <DecisionSteps data={d} open={setRef} />
             <p className="muted small">{r.record.scope}</p>
             <SourceNote example={r.record.example} />
-          </details>
-          <div className="review">
-            <h3>
-              <MessageSquareText size={17} />
-              判定へのレビュー
-            </h3>
-            <div className="chips" aria-label="レビューの評価">
-              {(Object.keys(reviewLabels) as Rating[]).map((k) => (
-                <button
-                  className={'chip ' + (rating === k ? 'active' : '')}
-                  key={k}
-                  onClick={() => {
-                    setRating(k)
-                    setMessage('')
-                  }}
-                  aria-pressed={rating === k}
-                >
-                  {reviewLabels[k]}
-                </button>
-              ))}
-            </div>
-            <textarea
-              aria-label="レビューの理由"
-              maxLength={1200}
-              placeholder="妥当と考えた根拠や、気になる例外を書き留める"
-              rows={3}
-              value={memo}
-              onChange={(e) => {
-                setMemo(e.target.value)
-                setMessage('')
-              }}
-            />
-            <div className="actions">
-              <button
-                className="button primary"
-                disabled={!rating || !changed}
-                onClick={() => {
-                  if (!rating) return
-                  try {
-                    update({ ...entry, review: { rating, note: memo, at: new Date().toISOString() } })
-                    setMessage('レビューを保存しました。')
-                  } catch {
-                    setMessage('保存できませんでした。ほかのタブで変更されていないか確認してください。')
-                  }
-                }}
-              >
-                <Check size={16} />
-                レビューを保存
-              </button>
-              {entry.review && (
-                <button
-                  className="plain"
-                  onClick={() => downloadJson(entry, 'review-' + r.sha256.slice(0, 10))}
-                >
-                  <Download size={16} />
-                  レビュー付き JSON
-                </button>
-              )}
-            </div>
-            {message && (
-              <p role="status" className="small">
-                {message}
-              </p>
+            {r.record.example && (
+              <a className="text-link view-public" href={publicLink(r.record.example.id)}>
+                公開ログと照合 <ChevronRight size={15} />
+              </a>
             )}
-            <p className="muted small">レビューは照合の対象外です。評価とメモはこの端末に保存されます。</p>
-          </div>
+          </details>
+          <ReviewPane entry={entry} update={update} open={setRef} draft={draft} change={change} />
         </>
       )}
       <details>
@@ -251,6 +212,7 @@ function LogDetail({
           <Download size={16} />
           判定 JSON
         </button>
+        {ok && <ReadableDownload entry={entry} />}
         <button className="plain danger" onClick={() => setConfirm(!confirm)}>
           <Trash2 size={16} />
           削除
@@ -384,7 +346,7 @@ type Props = {
   selected: string
   select: (s: string) => void
   edit: (d: Draft) => void
-  update: (e: Entry) => void
+  update: (e: Entry, prior?: string) => void
   remove: (e: Entry) => void
   error: boolean
 }
@@ -422,8 +384,140 @@ function Folio() {
     </svg>
   )
 }
-export function Logs({ entries, selected, select, edit, update, remove, error }: Props) {
-  const active = entries.find((x) => x.receipt.sha256 === selected) ?? entries[0]
+function ReviewTag({ review }: { review: Review }) {
+  const Mark = marks[review.rating]
+  return (
+    <span className={'review-tag ' + review.rating}>
+      <Mark size={14} />
+      {reviewLabels[review.rating]}
+    </span>
+  )
+}
+function SavedHistory({ entries, selected, select, edit, update, remove }: Props) {
+  const [q, setQ] = useState(''),
+    [rating, setRating] = useState('')
+  const [drafts, setDrafts] = useState<Record<string, Notes>>({})
+  const completed = entries.filter((e) => e.review).length
+  const subset = entries.filter((e) => {
+    const data = e.receipt.record
+    return (
+      (!rating || (rating === 'pending' ? !e.review : e.review?.rating === rating)) &&
+      normal(
+        [
+          getRule(data.decision.rule)?.name,
+          data.decision.headline,
+          typeof data.example?.title === 'string' ? data.example.title : '',
+          e.review?.note,
+          e.receipt.sha256,
+        ].join(' '),
+      ).includes(normal(q))
+    )
+  })
+  const active = subset.find((e) => e.receipt.sha256 === selected) ?? subset[0]
+  const sha = active?.receipt.sha256
+  function change(v?: Notes) {
+    setDrafts((values) => {
+      const next = { ...values }
+      if (v) next[sha] = v
+      else delete next[sha]
+      return next
+    })
+  }
+  return (
+    <div className="log-grid">
+      <aside className="panel local-pick" aria-label="履歴の選択">
+        <div className="pick-summary">
+          <div>
+            <h2>保存したログ</h2>
+            <span>
+              評価済み {completed} / {entries.length}
+            </span>
+          </div>
+          <progress max={entries.length} value={completed} aria-label="レビューの進捗" />
+          <SearchBox value={q} setValue={setQ} placeholder="ルール・事例・メモで検索" />
+          <select aria-label="評価で絞り込む" value={rating} onChange={(e) => setRating(e.target.value)}>
+            <option value="">すべての評価</option>
+            <option value="pending">未評価</option>
+            {Object.entries(reviewLabels).map(([v, label]) => (
+              <option key={v} value={v}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="saved-list">
+          {subset.map((entry) => (
+            <button
+              key={entry.receipt.sha256}
+              onClick={() => {
+                select(entry.receipt.sha256)
+                requestAnimationFrame(() => {
+                  const el = document.querySelector<HTMLElement>('.log-detail')
+                  const compact = window.matchMedia('(max-width:760px)').matches
+                  if (compact || (el && el.getBoundingClientRect().top < 0))
+                    el?.scrollIntoView({ block: 'start' })
+                  if (compact) el?.focus({ preventScroll: true })
+                })
+              }}
+              aria-pressed={active === entry}
+            >
+              <div>
+                <span>
+                  {time(entry.at)}
+                  {drafts[entry.receipt.sha256] ? (
+                    <span className="unsaved">未保存</span>
+                  ) : entry.review ? (
+                    <ReviewTag review={entry.review} />
+                  ) : (
+                    <span>未評価</span>
+                  )}
+                </span>
+                <strong>{getRule(entry.receipt.record.decision.rule)?.name ?? '旧版の判定'}</strong>
+                <p>
+                  {typeof entry.receipt.record.example?.title === 'string'
+                    ? entry.receipt.record.example.title
+                    : entry.receipt.record.decision.headline}
+                </p>
+              </div>
+              <ChevronRight size={17} />
+            </button>
+          ))}
+        </div>
+        {(rating || q) && (
+          <button
+            className="plain clear-history"
+            onClick={() => {
+              setRating('')
+              setQ('')
+            }}
+          >
+            絞り込みを解除
+          </button>
+        )}
+      </aside>
+      {active ? (
+        <LogDetail
+          key={sha}
+          entry={active}
+          edit={edit}
+          remove={() => {
+            change()
+            remove(active)
+          }}
+          update={update}
+          draft={drafts[sha]}
+          change={change}
+        />
+      ) : (
+        <div className="panel">
+          <Empty title="該当する履歴はありません" detail="検索語や評価の絞り込みを変えてください。" />
+        </div>
+      )}
+    </div>
+  )
+}
+export function Logs(props: Props) {
+  const { entries, edit, error } = props
   return (
     <>
       <PageTitle title="判定履歴">
@@ -460,43 +554,7 @@ export function Logs({ entries, selected, select, edit, update, remove, error }:
           <SampleShelf />
         </>
       ) : (
-        <div className="log-grid">
-          <div className="panel saved-list">
-            {entries.map((entry) => (
-              <button
-                key={entry.receipt.sha256}
-                onClick={() => select(entry.receipt.sha256)}
-                aria-pressed={active === entry}
-              >
-                <div>
-                  <span>
-                    {time(entry.at)}
-                    {entry.review && (
-                      <span className="review-tag">
-                        <CheckCheck size={14} />
-                        {reviewLabels[entry.review.rating]}
-                      </span>
-                    )}
-                  </span>
-                  <strong>{getRule(entry.receipt.record.decision.rule)?.name ?? '旧版の判定'}</strong>
-                  <p>
-                    {typeof entry.receipt.record.example?.title === 'string'
-                      ? entry.receipt.record.example.title
-                      : entry.receipt.record.decision.headline}
-                  </p>
-                </div>
-                <ChevronRight size={17} />
-              </button>
-            ))}
-          </div>
-          <LogDetail
-            key={active.receipt.sha256}
-            entry={active}
-            edit={edit}
-            remove={() => remove(active)}
-            update={update}
-          />
-        </div>
+        <SavedHistory {...props} />
       )}
     </>
   )
