@@ -3,6 +3,7 @@ import type { Dialog } from '../dialog.ts'
 import { begin, createPlan, focusTopic, setComparison, type Plan } from './index.ts'
 import { topicRule, topicsFor } from './topics.ts'
 import { yenAmount } from './salary-input.ts'
+import { giftNotice } from './spoken.ts'
 import { comparePay } from './pay-comparison.ts'
 
 export function carryDialog(session: Dialog, confirmed: boolean): Plan {
@@ -92,8 +93,7 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   if (contextual) ids.push('gift')
   // The standalone picker also recognizes a relative and an explicit sum.
   // It is still only a candidate, regardless of the preceding conversation.
-  if (ids.includes('gift') && !q.includes('贈与') && !notices.some((n) => n.includes('贈与の候補')))
-    notices.push('親族から受け取った分を贈与の候補にしました。贈与の有無と課税方法を確認してください。')
+  if (ids.includes('gift') && !q.includes('贈与') && !notices.includes(giftNotice)) notices.push(giftNotice)
   if (!ids.length) {
     const result = begin(q)
     if (result.kind === 'choose')

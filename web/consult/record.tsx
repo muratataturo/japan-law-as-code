@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BookOpenCheck, ChevronDown, Download, FileJson } from 'lucide-react'
+import { BookOpenCheck, ChevronDown, Download, FileJson, FileText } from 'lucide-react'
 import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import { confirmedGift } from '../../src/consult/plan/gift.ts'
@@ -9,7 +9,8 @@ import { topicRule } from '../../src/consult/plan/topics.ts'
 import { confirmedInputs } from '../../src/consult/plan/record.ts'
 import { issueLinked, type WithFamily as ConsultRecord } from '../../src/consult/plan/family-record.ts'
 import { yen } from '../../src/rules/tax.ts'
-import { downloadJson, External, StatusBadge } from '../ui.tsx'
+import { downloadFile, downloadJson, External, StatusBadge } from '../ui.tsx'
+import { answerMemo } from '../../src/consult/plan/memo.ts'
 import './record.css'
 
 export function RecordView({ record }: { record: ConsultRecord }) {
@@ -131,6 +132,22 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           </details>
         )
       })}
+      <div className="answer-memo">
+        <span>回答・入力条件・出典をまとめて読み返せます。金額や日付も含まれます。</span>
+        <button
+          type="button"
+          className="button outline"
+          onClick={() =>
+            downloadFile(
+              answerMemo(record),
+              'law-consult-' + record.sha256.slice(0, 10) + '.txt',
+              'text/plain;charset=utf-8',
+            )
+          }
+        >
+          <FileText size={16} /> 回答メモを保存
+        </button>
+      </div>
       <p className="hash">SHA-256　{record.sha256}</p>
       <details className="record-json">
         <summary>JSON の内容を見る</summary>

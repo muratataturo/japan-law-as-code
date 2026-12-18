@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { answerMemo } from '../src/consult/plan/memo.ts'
 import { verifyFile } from '../src/check-log.ts'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { checkA11y } from './support.ts'
@@ -59,6 +61,9 @@ test('年収の試算、短い追質問での比較、贈与の追加、まと�
   await page.locator('.plan-switch').click()
   await expect(page.locator('.follow-questions p')).toHaveText(follow)
   await expect(page.locator('[data-topic=gift]')).toContainText('485,000円')
+  await expect(page.locator('[data-topic=gift]')).toContainText('特例税率')
+  await expect(page.locator('.plan-board')).not.toContainText('贈与の候補')
+  await expect(page.locator('[data-topic=salary]')).toContainText('21,150,681円')
   await expect(page.locator('[data-topic=salary]')).toContainText('5,594,500円')
   await page.locator('.consult-record>summary').click()
   await page.locator('.record-json>summary').click()
@@ -69,6 +74,11 @@ test('年収の試算、短い追質問での比較、贈与の追加、まと�
   expect(file.inputs.map((v: { id: string }) => v.id)).toEqual(['salary', 'gift'])
   expect(file.comparison.calculation.annual.after).toBe(60000000)
   expect(file.gift.input.amount).toBe(5000000)
+  const saving = page.waitForEvent('download')
+  await press(page, '回答メモを保存')
+  const memo = await saving
+  expect(memo.suggestedFilename()).toBe('law-consult-' + file.sha256.slice(0, 10) + '.txt')
+  expect(await readFile(await memo.path(), 'utf8')).toBe(answerMemo(file))
   expect((await verifyFile(file, engineId, undefined, consultId)).result).toBe('match')
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
 })

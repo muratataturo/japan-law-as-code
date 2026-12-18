@@ -685,3 +685,8 @@
     gap: 3px 11px;
   }
 }
+
+.ask-body h2,
+.ask-quote p {
+  text-wrap: pretty;
+}
