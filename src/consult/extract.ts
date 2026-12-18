@@ -2,7 +2,8 @@ import type { Facts, Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
 import { japanDay } from './options.ts'
 import { readReply } from './reply.ts'
-import { smallNumbers } from './numbers.ts'
+import { smallNumbers, quantityWords } from './numbers.ts'
+import { labelledFacts } from './labels.ts'
 import { datedFacts, normalizeDates } from './dates.ts'
 
 function workplace(rule: Rule, s: string) {
@@ -121,6 +122,17 @@ function leave(rule: Rule, facts: Facts, text: string, today: string) {
   if ((s.match(/(?<![\d.])\d+日(?!目|前|後|付|まで)/g) ?? []).length === 1) {
     capture(rule, facts, 'days', s, /(?:毎週|週)(?:に|の所定労働日数は?)?([1-7]日)(?![\d目間前後付])/g, today)
     if (facts.days !== undefined) facts.period = 'weekly'
+    else {
+      capture(
+        rule,
+        facts,
+        'days',
+        s,
+        /(?:年間の?所定労働日数|年間勤務日数)(?:は|が|:)?(\d+日)(?![\d目間前後付])/g,
+        today,
+      )
+      if (facts.days !== undefined) facts.period = 'annual'
+    }
   }
   if ((s.match(/\d+時間/g) ?? []).length === 1 && !/(?:実働|残業|時間外|休憩|実際|今週|先週)/.test(s))
     capture(
@@ -174,13 +186,25 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
   const s = hasDate ? normalizeDates(text) : text
   if (!s) return {}
-  const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : s)
+  const quantities = quantityWords(s)
+  if (!unambiguousText(quantities)) return {}
+  const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : quantities)
+  Object.assign(facts, labelledFacts(rule, quantities, today))
   if (rule.id === 'wage') {
     const place = workplace(rule, s)
     if (place) facts.prefecture = place
   }
   if (rule.id === 'holiday' || rule.id === 'wage') dateOfDay(rule, facts, s, today)
   if (hasDate) Object.assign(facts, datedFacts(rule, s, today))
+  if (rule.id === 'notice' && !('notice' in facts) && (quantities.match(/\d+日/g) ?? []).length === 1)
+    capture(
+      rule,
+      facts,
+      'notice',
+      quantities,
+      /予告から解雇まで(?:は|が|:)?(\d+日)(?![\d目間前後付])/g,
+      today,
+    )
   if (rule.id === 'leave') leave(rule, facts, s, today)
   if (rule.id === 'postpartum' && (smallNumbers(s).match(/\d+日/g) ?? []).length === 1)
     capture(
@@ -188,7 +212,9 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       facts,
       'day',
       smallNumbers(s),
-      /(?:産後|出産(?:してから)?)(?:は|の|:)?(\d+日目)(?![\d半])/g,
+      s.includes('産後の日数')
+        ? /産後の日数(?:は|が|:)?(\d+日)(?![\d半間前後])/g
+        : /(?:産後|出産してから)(?:は|の|:)?(\d+日目)(?![\d半])/g,
       today,
     )
   if (rule.id === 'cooling') sale(rule, facts, s)

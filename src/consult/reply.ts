@@ -26,7 +26,9 @@ function time(s: string) {
 function numeric(s: string, unit: string) {
   if (unit === 'bp') {
     if (/^\d+bp$/i.test(s)) return unsigned(s.slice(0, -2))
-    const rate = parsePercent(s.replace(/^(?:年利|年率|年)(?:は|が)?/, '').replace(/パーセント$/, '%'))
+    const rate = parsePercent(
+      s.replace(/^(?:契約年率|年利|年率|年)(?:は|が)?/, '').replace(/パーセント$/, '%'),
+    )
     if (typeof rate === 'number') return rate
     return
   }
@@ -88,6 +90,15 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       )
   } else {
     const unit = field.unit
+    const label = field.label.normalize('NFKC').replace(/\s/g, '')
+    if (s.startsWith(label)) s = s.slice(label.length).replace(/^(?:は|が|:)/, '')
+    if (unit === '人') {
+      if (/^(?:いません|いない|ゼロ)$/.test(s)) s = '0'
+      if (s === 'ひとり') s = '1'
+      if (s === 'ふたり') s = '2'
+      s = s.replace(/名$/, '人')
+    }
+    if (unit === '円' && s === 'ゼロ') s = '0'
     s = smallNumbers(s)
     if (rule.id === 'break') {
       s = s.replace(/^(\d+時間)と(\d+分)$/, '$1$2')
