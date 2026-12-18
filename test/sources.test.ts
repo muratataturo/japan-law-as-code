@@ -4,6 +4,7 @@ import sources from '../data/provisions.json' with { type: 'json' }
 
 import {
   catalogDifferences,
+  checkRevisionHistory,
   explainCatalogChanges,
   parseListing,
   parseDocument,
@@ -82,4 +83,34 @@ test('索引の照合では状態の欠損を記録し、廃止や履歴 ID の�
   ])
   assert.equal(describe([], [active])[0].change, 'added')
   assert.equal(describe([active], [])[0].change, 'removed')
+})
+
+test('履歴の取り違え、現行の重複、施行日のずれ、旧版の欠落を検出する', () => {
+  const expected = {
+    id: 'law',
+    previous: 'law_earlier',
+    currentAtCheck: 'law_now',
+    from: '2026-12-18',
+    priorStatus: 'PreviousEnforced',
+  }
+  const earlier = { law_revision_id: expected.previous, current_revision_status: expected.priorStatus }
+  const current = {
+    law_revision_id: expected.currentAtCheck,
+    amendment_enforcement_date: expected.from,
+    current_revision_status: 'CurrentEnforced',
+  }
+  const history = (...revisions: unknown[]) => ({ law_info: { law_id: 'law' }, revisions })
+  checkRevisionHistory(history(earlier, current), expected)
+  checkRevisionHistory(history(current), { ...expected, previous: null, priorStatus: null })
+  for (const data of [
+    null,
+    { ...history(earlier, current), law_info: { law_id: 'other' } },
+    history(current),
+    history(earlier),
+    history(earlier, current, current),
+    history(earlier, { ...current, law_revision_id: 'law_wrong' }),
+    history(earlier, { ...current, amendment_enforcement_date: '2026-12-19' }),
+    history({ ...earlier, current_revision_status: null }, current),
+  ])
+    assert.throws(() => checkRevisionHistory(data, expected))
 })

@@ -12,10 +12,14 @@
 npm run sources:check     # オフラインで項、索引、版、ハッシュを検査
 npm run sources:verify    # 同じ基準日を指定し、選択条文を再取得・比較
 npm run catalog:audit     # 索引を再取得し、状態の欠損と実質的な変更を区別
+npm run revisions:check   # 12月18日版から17日版の索引を復元してハッシュを照合
+npm run revisions:verify  # 変わった52件の個別履歴・施行日・直前に保存した履歴を照合
 node scripts/sources.ts --catalog  # 索引も保存時と完全一致することを要求
 ```
 
 同じ日付で一覧を取得しても、版状態（`current_revision_status`）の一部が `null` になる場合があります。2026年12月17日の再照合でも、履歴 ID 等が一致したままこの欄の欠損数が変わりました。`catalog:audit` はファイルの完全一致を `exactMatch` に示し、片方が空欄の場合だけ `statusMissing` または `statusAvailable` として別に報告します。法令の増減、履歴 ID・名称の変更、既知の状態同士の差異などは `changed` に記録して失敗します。`details` には法令名、増減、変更された列の新旧値、履歴の URL と判定用の法令かどうか (`selected`) を出力します。空欄から施行状況を推定せず、ルールの根拠は個別に取得した改正版に固定します。
+
+[12月18日の更新記録](revisions-2026-12-18.json)は旧版からの履歴 ID の差と新規追加を記録しています。`revisions:verify` は確認時に施行中だった履歴を比較するため、次に改正があったときも差が出ます。名称索引を更新するときは、差分の内容に合わせて記録と[復元検査](../scripts/check-revisions.ts)を一緒に更新します。版状態・名称の変更や廃止があれば、今回の履歴 ID だけの復元手順は使えません。
 
 改正を反映するときは `scripts/selection.ts` の基準日を更新し、`npm run sources:refresh -- --catalog` を実行します。現行の条文に対して、経過措置・適用日・特例・新旧のテストを見直し、変更箇所を PR で説明してください。ネットワーク障害で検証が不安定にならないよう、通常の CI は保存した版を検査します。
 
