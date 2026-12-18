@@ -1,6 +1,6 @@
 // e-Gov の Article.Num。枝番は "_"、条のない本則は "body"。
 // 収録は条単位。実際の適用範囲は各ルールの参照項と前提で限定する。
-export const asOf = '2026-12-17'
+export const asOf = '2026-12-18'
 export const selection = {
   constitution: ['321CONSTITUTION', '56 59 96'],
   civil: ['129AC0000000089', '4 5 6 21 138 139 140 141 142 143 731 887 889 890 900 901 939'],

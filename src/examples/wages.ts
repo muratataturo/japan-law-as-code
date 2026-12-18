@@ -1,4 +1,6 @@
 import { example as e } from './types.ts'
+import { dayAfter } from '../rules/dates.ts'
+import data from '../../data/wages.json' with { type: 'json' }
 import { wageSources } from '../rules/wages.ts'
 const table = {
   ...wageSources.table,
@@ -107,10 +109,20 @@ export const wageExamples = [
   e('wage', 'old', '収録開始日より前の時給', 'exception', { ...tokyo, day: '2021-12-31' }, 'review'),
   e(
     'wage',
+    'tokyo-1218',
+    '東京で12月18日に働いた場合、時給1,226円は？',
+    'table',
+    { ...tokyo, day: '2026-12-18' },
+    'unmet',
+    { floor: 1280, effective: '2026-10-01', deficit: 54 },
+    table,
+  ),
+  e(
+    'wage',
     'future',
     '基準日の翌日を過去の金額で評価しない',
     'exception',
-    { ...tokyo, day: '2026-12-18' },
+    { ...tokyo, day: dayAfter(data.lastDay) },
     'review',
   ),
   e(

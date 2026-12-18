@@ -1,15 +1,15 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-17　·　36ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　36ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 285 件のうち、出典付きは 112 件です。公的設例 24 件、公的資料を基に設定した例 56 件、公表事例を再構成した例 32 件に分かれます。残り 173 件は独自に作成しました。出典と補足資料は計 59 点です。
+- 公開事例 286 件のうち、出典付きは 113 件です。公的設例 24 件、公的資料を基に設定した例 57 件、公表事例を再構成した例 32 件に分かれます。残り 173 件は独自に作成しました。出典と補足資料は計 59 点です。
 - 収録した 257 項のうち 139 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 3,606,053 件には、項目の欠落 124 件、入力エラー 22,660 件、個別確認 4,558 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 57 件です。TypeScript との比較は 546,999 行、延べ 707,787 回です。1行で複数のルールを呼ぶ場合があります。
+- [生成した入力](../checks/README.md) 3,606,194 件には、項目の欠落 124 件、入力エラー 22,660 件、個別確認 4,558 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 57 件です。TypeScript との比較は 547,046 行、延べ 707,834 回です。1行で複数のルールを呼ぶ場合があります。
 - 判定コードへの意図的な変更 42 種類中 42 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
@@ -28,7 +28,7 @@
 | [解雇予告手当](https://muratataturo.github.io/japan-law-as-code/#rule/notice) | [労働基準法第20条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.20.1) | [3 / 7](#notice) | [3,660](https://muratataturo.github.io/japan-law-as-code/#results/rule/notice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/notice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/notice) |
 | [無期転換の申込み](https://muratataturo.github.io/japan-law-as-code/#rule/conversion) | [労働契約法第18条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/contract.18.1) | [4 / 8](#conversion) | [14,414](https://muratataturo.github.io/japan-law-as-code/#results/rule/conversion) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/conversion) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/conversion) |
 | [産後の就業制限](https://muratataturo.github.io/japan-law-as-code/#rule/postpartum) | [労働基準法第65条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.65.2) | [2 / 6](#postpartum) | [3,297](https://muratataturo.github.io/japan-law-as-code/#results/rule/postpartum) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/postpartum) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/postpartum) |
-| [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [7 / 13](#wage) | [255,509](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
+| [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [8 / 14](#wage) | [255,650](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
 | [日給・月給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-conversion) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 8](#wage-conversion) | [158,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-conversion) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-conversion) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-conversion) |
 | [歩合給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-commission) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 6](#wage-commission) | [89,310](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-commission) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-commission) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-commission) |
 
@@ -167,19 +167,19 @@
 
 ### wage
 
-**地域別最低賃金**　[実装](../src/rules/wages.ts#L29)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**地域別最低賃金**　[実装](../src/rules/wages.ts#L30)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
-2022年1月1日〜2026年12月17日の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。
+2022年1月1日〜2026年12月18日の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。
 
-- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-no-day)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-area)
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-no-day)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-area)
 - 出典付きの例　[東京で時給1,226円、改定の前日](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[参照資料](https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1)
 - 生成方法　47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較
-- 各区分の件数と先頭の入力　[条件を満たす 170,328](https://muratataturo.github.io/japan-law-as-code/#probe/wage/2)　[条件に届かない 85,164](https://muratataturo.github.io/japan-law-as-code/#probe/wage/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255493)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255494)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255495)
-- Lean 照合 85,164 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[newest_none](../proofs/JapanLaw.lean#L288)　[newest_maximum](../proofs/JapanLaw.lean#L297)　[wage_revision_gap](../proofs/JapanLaw.lean#L320)
+- 各区分の件数と先頭の入力　[条件を満たす 170,422](https://muratataturo.github.io/japan-law-as-code/#probe/wage/2)　[条件に届かない 85,211](https://muratataturo.github.io/japan-law-as-code/#probe/wage/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255634)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255635)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255636)
+- Lean 照合 85,211 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[newest_none](../proofs/JapanLaw.lean#L288)　[newest_maximum](../proofs/JapanLaw.lean#L297)　[wage_revision_gap](../proofs/JapanLaw.lean#L320)
 
 ### wage-conversion
 
-**日給・月給の時間換算**　[実装](../src/rules/wages.ts#L184)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
+**日給・月給の時間換算**　[実装](../src/rules/wages.ts#L188)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
 
 1日の所定時間が一定で、日給と月給の一方または両方がある場合。日給は対象分のみ、月給部分は除外前の金額と除外額を入力します。時間額・週給・出来高払などは含めません。
 
@@ -191,7 +191,7 @@
 
 ### wage-commission
 
-**歩合給の時間換算**　[実装](../src/rules/wages.ts#L252)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
+**歩合給の時間換算**　[実装](../src/rules/wages.ts#L256)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
 
 月単位の歩合給で、その月の総労働時間と算入賃金を確認できる場合。固定月給を併給する場合は、年間の1か月平均所定時間で別に換算します。日給・週給や賃金保障の扱いは別途確認します。
 

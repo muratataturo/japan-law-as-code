@@ -1,0 +1,448 @@
+{
+  "checkedOn": "2026-12-18",
+  "previousCatalog": "01df5d5be4da50ca49805f1535e3095c1c07807aed09fa4ebadc763682b61524",
+  "catalogSha256": "5e4769cc7ea511beb2d46023b002c1991a560f5e00dc7a304fd4a18df8ee948f",
+  "entries": [
+    {
+      "id": "308AC0000000011",
+      "previous": "308AC0000000011_20250601_504AC0000000068",
+      "listedRevision": "308AC0000000011_20261218_508AC0000000098",
+      "currentAtCheck": "308AC0000000011_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/308AC0000000011?response_format=json"
+    },
+    {
+      "id": "322AC0000000141",
+      "previous": "322AC0000000141_20260401_506AC0000000050",
+      "listedRevision": "322AC0000000141_20261218_508AC0000000098",
+      "currentAtCheck": "322AC0000000141_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/322AC0000000141?response_format=json"
+    },
+    {
+      "id": "322AC0000000164",
+      "previous": "322AC0000000164_20261001_507AC0000000087",
+      "listedRevision": "322AC0000000164_20261218_508AC0000000098",
+      "currentAtCheck": "322AC0000000164_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/322AC0000000164?response_format=json"
+    },
+    {
+      "id": "323AC0000000130",
+      "previous": "323AC0000000130_20261001_507AC0000000063",
+      "listedRevision": "323AC0000000130_20261218_508AC0000000098",
+      "currentAtCheck": "323AC0000000130_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/323AC0000000130?response_format=json"
+    },
+    {
+      "id": "324AC0000000187",
+      "previous": "324AC0000000187_20260401_505AC0000000024",
+      "listedRevision": "324AC0000000187_20261218_508AC0000000098",
+      "currentAtCheck": "324AC0000000187_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/324AC0000000187?response_format=json"
+    },
+    {
+      "id": "325AC0000000218",
+      "previous": "325AC0000000218_20260903_508AC0000000027",
+      "listedRevision": "325AC0000000218_20260903_508AC0000000027",
+      "currentAtCheck": null,
+      "from": null,
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/325AC0000000218?response_format=json"
+    },
+    {
+      "id": "326AC0000000183",
+      "previous": "326AC0000000183_20250601_504AC0000000068",
+      "listedRevision": "326AC0000000183_20261218_508AC0000000098",
+      "currentAtCheck": "326AC0000000183_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/326AC0000000183?response_format=json"
+    },
+    {
+      "id": "326AC0000000185",
+      "previous": "326AC0000000185_20260401_508AC0000000002",
+      "listedRevision": "326AC0000000185_20261218_508AC0000000098",
+      "currentAtCheck": "326AC0000000185_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/326AC0000000185?response_format=json"
+    },
+    {
+      "id": "326AC0100000161",
+      "previous": "326AC0100000161_20250601_504AC0000000068",
+      "listedRevision": "326AC0100000161_20261218_508AC0000000098",
+      "currentAtCheck": "326AC0100000161_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/326AC0100000161?response_format=json"
+    },
+    {
+      "id": "326AC1000000166",
+      "previous": "326AC1000000166_20260701_508AC0000000020",
+      "listedRevision": "326AC1000000166_20261218_508AC0000000098",
+      "currentAtCheck": "326AC1000000166_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/326AC1000000166?response_format=json"
+    },
+    {
+      "id": "326CO0000000319",
+      "previous": "326CO0000000319_20261001_508AC0000000032",
+      "listedRevision": "326CO0000000319_20261218_508AC0000000098",
+      "currentAtCheck": "326CO0000000319_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/326CO0000000319?response_format=json"
+    },
+    {
+      "id": "327AC1000000151",
+      "previous": "327AC1000000151_20260521_505AC0000000063",
+      "listedRevision": "327AC1000000151_20261218_508AC0000000098",
+      "currentAtCheck": "327AC1000000151_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/327AC1000000151?response_format=json"
+    },
+    {
+      "id": "334AC0000000160",
+      "previous": "334AC0000000160_20250601_504AC0000000068",
+      "listedRevision": "334AC0000000160_20261218_508AC0000000098",
+      "currentAtCheck": "334AC0000000160_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/334AC0000000160?response_format=json"
+    },
+    {
+      "id": "338AC0000000133",
+      "previous": "338AC0000000133_20260625_508AC0000000051",
+      "listedRevision": "338AC0000000133_20261218_508AC0000000098",
+      "currentAtCheck": "338AC0000000133_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/338AC0000000133?response_format=json"
+    },
+    {
+      "id": "339AC0000000150",
+      "previous": "339AC0000000150_20250601_504AC0000000068",
+      "listedRevision": "339AC0000000150_20261218_508AC0000000098",
+      "currentAtCheck": "339AC0000000150_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/339AC0000000150?response_format=json"
+    },
+    {
+      "id": "342AC0000000110",
+      "previous": "342AC0000000110_20160401_426AC0000000069",
+      "listedRevision": "342AC0000000110_20160401_426AC0000000069",
+      "currentAtCheck": null,
+      "from": null,
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/342AC0000000110?response_format=json"
+    },
+    {
+      "id": "342AC0000000122",
+      "previous": "342AC0000000122_20250601_504AC0000000068",
+      "listedRevision": "342AC0000000122_20261218_508AC0000000098",
+      "currentAtCheck": "342AC0000000122_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/342AC0000000122?response_format=json"
+    },
+    {
+      "id": "348AC0000000113",
+      "previous": "348AC0000000113_20250601_504AC0000000068",
+      "listedRevision": "348AC0000000113_20261218_508AC0000000098",
+      "currentAtCheck": "348AC0000000113_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/348AC0000000113?response_format=json"
+    },
+    {
+      "id": "360AC0000000088",
+      "previous": "360AC0000000088_20261001_507AC0000000063",
+      "listedRevision": "360AC0000000088_20261218_508AC0000000098",
+      "currentAtCheck": "360AC0000000088_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/360AC0000000088?response_format=json"
+    },
+    {
+      "id": "361AC0000000092",
+      "previous": "361AC0000000092_20250601_504AC0000000068",
+      "listedRevision": "361AC0000000092_20261218_508AC0000000098",
+      "currentAtCheck": "361AC0000000092_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/361AC0000000092?response_format=json"
+    },
+    {
+      "id": "363AC0000000108",
+      "previous": "363AC0000000108_20261101_507AC0000000013",
+      "listedRevision": "363AC0000000108_20261218_508AC0000000102",
+      "currentAtCheck": "363AC0000000108_20261218_508AC0000000102",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/363AC0000000108?response_format=json"
+    },
+    {
+      "id": "401AC0000000082",
+      "previous": "401AC0000000082_20250601_504AC0000000068",
+      "listedRevision": "401AC0000000082_20261218_508AC0000000098",
+      "currentAtCheck": "401AC0000000082_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/401AC0000000082?response_format=json"
+    },
+    {
+      "id": "401AC0000000083",
+      "previous": "401AC0000000083_20260521_505AC0000000063",
+      "listedRevision": "401AC0000000083_20261218_508AC0000000098",
+      "currentAtCheck": "401AC0000000083_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/401AC0000000083?response_format=json"
+    },
+    {
+      "id": "403AC0000000048",
+      "previous": "403AC0000000048_20260916_508AC0000000043",
+      "listedRevision": "403AC0000000048_20261218_508AC0000000098",
+      "currentAtCheck": "403AC0000000048_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/403AC0000000048?response_format=json"
+    },
+    {
+      "id": "409AC0000000123",
+      "previous": "409AC0000000123_20261001_507AC0000000087",
+      "listedRevision": "409AC0000000123_20261218_508AC0000000098",
+      "currentAtCheck": "409AC0000000123_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/409AC0000000123?response_format=json"
+    },
+    {
+      "id": "410AC0000000114",
+      "previous": "410AC0000000114_20261001_507AC0000000087",
+      "listedRevision": "410AC0000000114_20261218_508AC0000000098",
+      "currentAtCheck": "410AC0000000114_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/410AC0000000114?response_format=json"
+    },
+    {
+      "id": "410AC1000000126",
+      "previous": "410AC1000000126_20251001_505AC0000000053",
+      "listedRevision": "410AC1000000126_20261218_508AC0000000098",
+      "currentAtCheck": "410AC1000000126_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/410AC1000000126?response_format=json"
+    },
+    {
+      "id": "411AC0000000173",
+      "previous": "411AC0000000173_20260401_507AC0000000080",
+      "listedRevision": "411AC0000000173_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000173_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000173?response_format=json"
+    },
+    {
+      "id": "411AC0000000174",
+      "previous": "411AC0000000174_20260401_507AC0000000080",
+      "listedRevision": "411AC0000000174_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000174_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000174?response_format=json"
+    },
+    {
+      "id": "411AC0000000176",
+      "previous": "411AC0000000176_20260401_507AC0000000080",
+      "listedRevision": "411AC0000000176_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000176_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000176?response_format=json"
+    },
+    {
+      "id": "411AC0000000198",
+      "previous": "411AC0000000198_20250601_504AC0000000068",
+      "listedRevision": "411AC0000000198_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000198_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000198?response_format=json"
+    },
+    {
+      "id": "411AC0000000205",
+      "previous": "411AC0000000205_20250601_504AC0000000068",
+      "listedRevision": "411AC0000000205_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000205_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000205?response_format=json"
+    },
+    {
+      "id": "411AC0000000206",
+      "previous": "411AC0000000206_20250601_504AC0000000068",
+      "listedRevision": "411AC0000000206_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000206_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000206?response_format=json"
+    },
+    {
+      "id": "411AC0000000218",
+      "previous": "411AC0000000218_20250601_504AC0000000068",
+      "listedRevision": "411AC0000000218_20261218_508AC0000000098",
+      "currentAtCheck": "411AC0000000218_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/411AC0000000218?response_format=json"
+    },
+    {
+      "id": "414AC0000000087",
+      "previous": "414AC0000000087_20260619_508AC0000000043",
+      "listedRevision": "414AC0000000087_20261218_508AC0000000098",
+      "currentAtCheck": "414AC0000000087_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000087?response_format=json"
+    },
+    {
+      "id": "414AC0000000136",
+      "previous": "414AC0000000136_20250601_504AC0000000068",
+      "listedRevision": "414AC0000000136_20261218_508AC0000000098",
+      "currentAtCheck": "414AC0000000136_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000136?response_format=json"
+    },
+    {
+      "id": "414AC0000000147",
+      "previous": "414AC0000000147_20261120_508AC0000000029",
+      "listedRevision": "414AC0000000147_20261120_508AC0000000029",
+      "currentAtCheck": null,
+      "from": null,
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000147?response_format=json"
+    },
+    {
+      "id": "417AC0000000101",
+      "previous": "417AC0000000101_20261201_508AC1000000050",
+      "listedRevision": "417AC0000000101_20261218_508AC0000000098",
+      "currentAtCheck": "417AC0000000101_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/417AC0000000101?response_format=json"
+    },
+    {
+      "id": "417AC0000000123",
+      "previous": "417AC0000000123_20261001_507AC0000000087",
+      "listedRevision": "417AC0000000123_20261218_508AC0000000098",
+      "currentAtCheck": "417AC0000000123_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/417AC0000000123?response_format=json"
+    },
+    {
+      "id": "418AC0000000077",
+      "previous": "418AC0000000077_20260401_507AC0000000068",
+      "listedRevision": "418AC0000000077_20261218_508AC0000000098",
+      "currentAtCheck": "418AC0000000077_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/418AC0000000077?response_format=json"
+    },
+    {
+      "id": "423AC0000000108",
+      "previous": "423AC0000000108_20260521_505AC0000000063",
+      "listedRevision": "423AC0000000108_20261218_508AC0000000098",
+      "currentAtCheck": "423AC0000000108_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/423AC0000000108?response_format=json"
+    },
+    {
+      "id": "424AC0000000057",
+      "previous": "424AC0000000057_20260916_508AC0000000043",
+      "listedRevision": "424AC0000000057_20261218_508AC0000000098",
+      "currentAtCheck": "424AC0000000057_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/424AC0000000057?response_format=json"
+    },
+    {
+      "id": "424AC1000000047",
+      "previous": "424AC1000000047_20250601_504AC0000000068",
+      "listedRevision": "424AC1000000047_20261218_508AC0000000098",
+      "currentAtCheck": "424AC1000000047_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/424AC1000000047?response_format=json"
+    },
+    {
+      "id": "428AC0000000089",
+      "previous": "428AC0000000089_20250601_504AC0000000068",
+      "listedRevision": "428AC0000000089_20261218_508AC0000000098",
+      "currentAtCheck": "428AC0000000089_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/428AC0000000089?response_format=json"
+    },
+    {
+      "id": "429AC0000000016",
+      "previous": "429AC0000000016_20260501_507AC0000000037",
+      "listedRevision": "429AC0000000016_20261218_508AC0000000098",
+      "currentAtCheck": "429AC0000000016_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/429AC0000000016?response_format=json"
+    },
+    {
+      "id": "430AC0000000061",
+      "previous": "430AC0000000061_20250626_000000000000000",
+      "listedRevision": "430AC0000000061_20261218_508AC0000000098",
+      "currentAtCheck": "430AC0000000061_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/430AC0000000061?response_format=json"
+    },
+    {
+      "id": "506AC0000000041",
+      "previous": "506AC0000000041_20260916_508AC0000000043",
+      "listedRevision": "506AC0000000041_20260916_508AC0000000043",
+      "currentAtCheck": null,
+      "from": null,
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/506AC0000000041?response_format=json"
+    },
+    {
+      "id": "508AC0000000033",
+      "previous": "508AC0000000033_20260916_508AC0000000043",
+      "listedRevision": "508AC0000000033_20261218_508AC0000000098",
+      "currentAtCheck": "508AC0000000033_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/508AC0000000033?response_format=json"
+    },
+    {
+      "id": "508AC0000000102",
+      "previous": null,
+      "listedRevision": "508AC0000000102_20261218_000000000000000",
+      "currentAtCheck": "508AC0000000102_20261218_000000000000000",
+      "from": "2026-12-18",
+      "priorStatus": null,
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/508AC0000000102?response_format=json"
+    }
+  ]
+}

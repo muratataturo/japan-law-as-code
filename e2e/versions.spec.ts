@@ -15,7 +15,11 @@ test('実際の前版ログと現行版を見比べ、以前の条件だけを�
   await pane.getByRole('button', { name: '現在の版と比較' }).click()
   const diff = pane.getByRole('region', { name: '版の比較' })
   await expect(diff).toContainText('判定区分と出力値は同じです')
-  await expect(diff.locator('.different')).toHaveText(['説明・手順　差あり', '引用条文　差あり'])
+  await expect(diff.locator('.different')).toHaveText([
+    '説明・手順　差あり',
+    '法令基準日　差あり',
+    '引用条文　差あり',
+  ])
   await diff.locator('summary').first().click()
   await expect(diff).toContainText('貸付時点の法令')
   await expect(diff.locator('li')).toHaveCount(4)
@@ -51,7 +55,7 @@ test('版の違う保存記録のメモを読み直せる。編集と上書き�
   await log.getByText('以前のレビュー（照合対象外）').click()
   await expect(log.getByText('当時の法令を確認したい')).toBeVisible()
   await log.getByRole('button', { name: '現在の版と比較' }).click()
-  await expect(log.locator('.release-flags .different')).toHaveCount(2)
+  await expect(log.locator('.release-flags .different')).toHaveCount(3)
   await expect(log.locator('textarea')).toHaveCount(0)
   await expect(log.getByRole('button', { name: '以前のレビュー付き JSON' })).toBeVisible()
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toEqual(entries)

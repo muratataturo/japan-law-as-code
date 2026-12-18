@@ -8,8 +8,31 @@ import { engineId } from '../scripts/engine-id.ts'
 
 const old = () =>
   issue('break', { applicability: 'standard', work: 481, rest: 45 }, '0'.repeat(64), 'break-overtime')
-const stable = { status: false, values: false, wording: false, scope: false, citations: false }
+const stable = { status: false, values: false, wording: false, scope: false, asOf: false, citations: false }
 const renamed = async (r: Receipt) => ({ ...r, sha256: await digest(r.record) })
+
+test('旧版で未収録の勤務日を、同じ入力のまま地域別公表額に照らす', async () => {
+  const raw = JSON.parse(readFileSync('checks/archive/wage-4a63f55.json', 'utf8')) as Receipt
+  assert.equal(raw.sha256, '48648eda2805949215bf98c69e9c62642fcaefb93c0f9a0acd0d9995c6cfe7d5')
+  const delta = await compareVersions(raw, engineId)
+  assert.equal(delta.saved.status, 'review')
+  assert.equal(delta.current.record.decision.status, 'unmet')
+  assert.deepEqual(delta.current.record.facts, raw.record.facts)
+  assert.deepEqual(delta.changes, {
+    status: true,
+    values: true,
+    wording: true,
+    scope: true,
+    asOf: true,
+    citations: true,
+  })
+  assert.deepEqual(delta.current.record.decision.values, {
+    floor: 1280,
+    effective: '2026-10-01',
+    deficit: 54,
+  })
+  assert.equal(await replay(delta.current, engineId), 'match')
+})
 
 test('前版の実ログから出典・説明の変更を取り出す。保存時の判定を照合済みにはしない', async () => {
   const raw = JSON.parse(readFileSync('checks/archive/damages-7b38469.json', 'utf8')) as Receipt
@@ -18,7 +41,7 @@ test('前版の実ログから出典・説明の変更を取り出す。保存�
   assert.equal(await replay(raw, engineId), 'version')
   const delta = await compareVersions(raw, engineId)
   assert.equal(delta.result, 'version')
-  assert.deepEqual(delta.changes, { ...stable, wording: true, citations: true })
+  assert.deepEqual(delta.changes, { ...stable, wording: true, asOf: true, citations: true })
   assert.deepEqual(delta.current.record.facts, raw.record.facts)
   assert.equal(delta.current.record.example, undefined)
   assert.equal(await replay(delta.current, engineId), 'match')
@@ -35,13 +58,26 @@ test('ハッシュに整合する旧記載が実行結果と違う場合、差�
   r.record.scope = '旧テスト範囲'
   r.record.citations = []
   const diff = await compareVersions(await renamed(r), engineId)
-  assert.deepEqual(diff.changes, { status: true, values: true, wording: true, scope: true, citations: true })
+  assert.deepEqual(diff.changes, {
+    status: true,
+    values: true,
+    wording: true,
+    scope: true,
+    asOf: false,
+    citations: true,
+  })
   assert.deepEqual(diff.values, [
     { key: 'extra', before: 2, after: null },
     { key: 'required', before: 45, after: 60 },
     { key: 'shortfall', before: null, after: 15 },
   ])
   assert.equal(diff.current.record.decision.status, 'unmet')
+  const earlier = await old()
+  earlier.record.decision.asOf = '2020-04-01'
+  assert.deepEqual((await compareVersions(await renamed(earlier), engineId)).changes, {
+    ...stable,
+    asOf: true,
+  })
   const ledger = await old()
   ledger.record.engine = engineId
   ledger.record.ledger = 'a'.repeat(64)

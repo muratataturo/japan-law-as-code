@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
   "theorems": 57,
-  "rows": 546999,
+  "rows": 547046,
   "counts": {
     "minor": 5,
     "building": 3600,
@@ -17,7 +17,7 @@
     "dual": 26292,
     "age": 13149,
     "holiday": 2191,
-    "wage": 85164,
+    "wage": 85211,
     "wage-conversion": 39528,
     "wage-commission": 26784,
     "break": 1441,
@@ -72,10 +72,10 @@
     "repass": 3000,
     "stock": 1000,
     "suit": 13146,
-    "wage": 85164,
+    "wage": 85211,
     "wage-commission": 26784,
     "wage-conversion": 39528
   },
   "proofHash": "c679c5b755b552d4b18188c12c61151b49da99b00a17b35c9d1bd56ea86e4f54",
-  "witnessHash": "bfb952a0deb433f65625938ef58310d60bf2ae471ff2fac7336b311778910ecd"
+  "witnessHash": "32bf0bde5fc6ba4849d0ebb238fec9c0f725a5942e074962bd200bffc943021a"
 }

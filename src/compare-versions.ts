@@ -69,7 +69,8 @@ export async function compareVersions(raw: unknown, engine: string) {
       old.detail !== next.detail ||
       (await digest([old.steps, old.issues, old.fieldsToCheck ?? []])) !==
         (await digest([next.steps, next.issues, next.fieldsToCheck ?? []])),
-    scope: scope !== current.record.scope || old.asOf !== next.asOf,
+    scope: scope !== current.record.scope,
+    asOf: old.asOf !== next.asOf,
     citations: (await digest(citations)) !== (await digest(current.record.citations)),
   }
   return {

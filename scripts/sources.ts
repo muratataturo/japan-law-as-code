@@ -4,7 +4,13 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { asOf, selection } from './selection.ts'
 import { parseCatalog } from '../src/catalog.ts'
-import { catalogDifferences, parseDocument, parseListing, parseSnapshot } from './source-format.ts'
+import {
+  catalogDifferences,
+  explainCatalogChanges,
+  parseDocument,
+  parseListing,
+  parseSnapshot,
+} from './source-format.ts'
 import type { Law, Article, Snapshot, ElementNode, LawNode } from './source-format.ts'
 
 const base = 'https://laws.e-gov.go.jp/api/2/'
@@ -103,7 +109,9 @@ const catalogText = recatalog ? await catalog() : read(index)
 const parsed = parseCatalog(catalogText)
 if (process.argv.includes('--audit-catalog')) {
   const remote = await catalog()
-  const diff = catalogDifferences(parsed, parseCatalog(remote))
+  const fetched = parseCatalog(remote)
+  const diff = catalogDifferences(parsed, fetched)
+  const selected = new Set<string>(Object.values(selection).map(([id]) => id))
   console.log(
     JSON.stringify(
       {
@@ -111,6 +119,7 @@ if (process.argv.includes('--audit-catalog')) {
         fetchedSha256: hash(remote),
         exactMatch: catalogText === remote,
         changed: diff.changed,
+        details: explainCatalogChanges(parsed, fetched, diff.changed, selected),
         statusMissing: diff.statusMissing.length,
         statusAvailable: diff.statusAvailable.length,
       },

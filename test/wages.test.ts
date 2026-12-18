@@ -1,9 +1,29 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { decide } from '../src/registry.ts'
+import { dayAfter, displayDate } from '../src/rules/dates.ts'
+import data from '../data/wages.json' with { type: 'json' }
+import { asOf } from '../src/source.ts'
+import { wageExamples } from '../src/examples/wages.ts'
+import { decide, getRule } from '../src/registry.ts'
 import { published } from '../checks/wage-2026.ts'
 import { suggestions } from '../src/router/index.ts'
 import { atLeast } from '../src/rules/wages.ts'
+
+test('収録期間の表示と判定が一致し、前日と翌日は全地域で保留する', () => {
+  assert.equal(data.lastDay, asOf)
+  assert.equal(wageExamples.find((e) => e.id === 'wage-future')!.facts.day, dayAfter(asOf))
+  assert.ok(getRule('wage')!.scope.startsWith(displayDate(data.firstDay) + '〜' + displayDate(data.lastDay)))
+  for (const prefecture of Object.keys(data.regions)) {
+    const base = { prefecture, applicability: 'standard', hourly: 0 }
+    for (const day of [data.firstDay, data.lastDay])
+      assert.equal(decide('wage', { ...base, day }).status, 'unmet')
+    for (const day of [dayAfter(data.firstDay, -1), dayAfter(data.lastDay)]) {
+      const result = decide('wage', { ...base, day })
+      assert.equal(result.status, 'review')
+      assert.deepEqual(result.values, {})
+    }
+  }
+})
 
 test('別資料の令和8年度改定日と前日を47都道府県で検証', () => {
   const prefixes = new Set(['京都', '大阪'])

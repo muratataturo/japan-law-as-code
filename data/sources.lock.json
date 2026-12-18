@@ -1,8 +1,8 @@
 {
-  "asOf": "2026-12-17",
-  "catalogRows": 9591,
-  "catalogSha256": "01df5d5be4da50ca49805f1535e3095c1c07807aed09fa4ebadc763682b61524",
+  "asOf": "2026-12-18",
+  "catalogRows": 9592,
+  "catalogSha256": "5e4769cc7ea511beb2d46023b002c1991a560f5e00dc7a304fd4a18df8ee948f",
   "laws": 24,
   "paragraphs": 257,
-  "provisionsSha256": "9a06856bc50ecb4571b87d6af8e51fa59caccde91be166ff1d56485e2a71d89b"
+  "provisionsSha256": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615"
 }

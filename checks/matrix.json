@@ -1,25 +1,25 @@
 {
-  "engineId": "417870aafb67437cc64481b3b364dded905693a844cd85a3eba6b6f311e57d3b",
-  "overall": 3606053,
+  "engineId": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+  "overall": 3606194,
   "counts": {
-    "unmet": 997600,
-    "met": 2018715,
+    "unmet": 997647,
+    "met": 2018809,
     "review": 4558,
     "missing": 124,
     "invalid": 22660,
     "calculated": 562396
   },
-  "examples": 285,
-  "exampleDigest": "0c689c6a4c6b50e22ac635ca7366759c3a339891398eed637406945a635f35c4",
-  "scenariosHash": "cd6becab53d3d702eac250d809416beead09bd018b3fd06a65f9736f856e9758",
+  "examples": 286,
+  "exampleDigest": "b553850352b13149b968b4cf8c1c898556b340003e9ba33bf55170c26386a8de",
+  "scenariosHash": "fc7659d81c4da0f45756ae5b887da78d40e10143ad0c1ec0eb3a21eb25945a75",
   "results": [
     {
       "rule": "wage",
       "method": "47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較",
-      "rows": 255509,
+      "rows": 255650,
       "counts": {
-        "unmet": 85164,
-        "met": 170328,
+        "unmet": 85211,
+        "met": 170422,
         "review": 1,
         "missing": 4,
         "invalid": 12
@@ -27,11 +27,11 @@
       "firstByStatus": {
         "unmet": 1,
         "met": 2,
-        "review": 255493,
-        "missing": 255494,
-        "invalid": 255495
+        "review": 255634,
+        "missing": 255635,
+        "invalid": 255636
       },
-      "sequenceHash": "ac7befeb37610613d9c32cff7858a6a45ac4baec0a07fcfd66302ffc76181cac",
+      "sequenceHash": "afcd495b3fdab66046cd0a37f5c598f56d609f43d696d4fefc0ee91b519f9802",
       "refs": [
         "wage.13.1",
         "wage.14.1",

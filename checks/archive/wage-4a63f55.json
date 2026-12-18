@@ -1,0 +1,132 @@
+{
+  "record": {
+    "format": "jp-law-receipt/v1",
+    "engine": "417870aafb67437cc64481b3b364dded905693a844cd85a3eba6b6f311e57d3b",
+    "ledger": "9a06856bc50ecb4571b87d6af8e51fa59caccde91be166ff1d56485e2a71d89b",
+    "facts": {
+      "prefecture": "東京都",
+      "day": "2026-12-18",
+      "hourly": 1226,
+      "applicability": "standard"
+    },
+    "example": {
+      "id": "wage-future",
+      "rule": "wage",
+      "title": "基準日の翌日を過去の金額で評価しない",
+      "kind": "exception",
+      "facts": {
+        "prefecture": "東京都",
+        "day": "2026-12-18",
+        "hourly": 1226,
+        "applicability": "standard"
+      },
+      "status": "review",
+      "expected": {}
+    },
+    "decision": {
+      "asOf": "2026-12-17",
+      "rule": "wage",
+      "status": "review",
+      "headline": "個別の確認が必要です",
+      "detail": "2022-01-01 から 2026-12-17 までの勤務日に対応しています。対象日当時の公示を確認してください。",
+      "values": {},
+      "steps": [
+        {
+          "label": "比較する地域と日付",
+          "detail": "東京都での勤務日 2026-12-18 に発効済みの公表額を使います。",
+          "refs": [
+            "wage.9.1",
+            "wage.13.1",
+            "wage.14.1",
+            "wage.14.2"
+          ]
+        }
+      ],
+      "refs": [
+        "wage.9.1",
+        "wage.13.1",
+        "wage.14.1",
+        "wage.14.2"
+      ],
+      "issues": []
+    },
+    "scope": "2022年1月1日〜2026年12月17日の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。",
+    "citations": [
+      {
+        "key": "wage.9.1",
+        "law": "最低賃金法",
+        "lawId": "334AC0000000137",
+        "location": "第9条第1項",
+        "label": "最低賃金法第9条第1項",
+        "caption": "（地域別最低賃金の原則）",
+        "revision": "334AC0000000137_20250601_504AC0000000068",
+        "effectiveFrom": "2025-06-01",
+        "url": "https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068",
+        "api": "https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137_20250601_504AC0000000068?response_format=json",
+        "text": "賃金の低廉な労働者について、賃金の最低額を保障するため、地域別最低賃金（一定の地域ごとの最低賃金をいう。以下同じ。）は、あまねく全国各地域について決定されなければならない。",
+        "sha256": "3d2883a5ed350bb25e4bf4726d94ab45c883fa45f6c630aab3d537c00fc8a424"
+      },
+      {
+        "key": "wage.13.1",
+        "law": "最低賃金法",
+        "lawId": "334AC0000000137",
+        "location": "第13条第1項",
+        "label": "最低賃金法第13条第1項",
+        "caption": "（派遣中の労働者の地域別最低賃金）",
+        "revision": "334AC0000000137_20250601_504AC0000000068",
+        "effectiveFrom": "2025-06-01",
+        "url": "https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068",
+        "api": "https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137_20250601_504AC0000000068?response_format=json",
+        "text": "労働者派遣事業の適正な運営の確保及び派遣労働者の保護等に関する法律（昭和六十年法律第八十八号）第四十四条第一項に規定する派遣中の労働者（第十八条において「派遣中の労働者」という。）については、その派遣先の事業（同項に規定する派遣先の事業をいう。第十八条において同じ。）の事業場の所在地を含む地域について決定された地域別最低賃金において定める最低賃金額により第四条の規定を適用する。",
+        "sha256": "db0074a99e4dc38dac16a9b474ea7294646b7162fee1c1f7e85d3909d79a007d"
+      },
+      {
+        "key": "wage.14.1",
+        "law": "最低賃金法",
+        "lawId": "334AC0000000137",
+        "location": "第14条第1項",
+        "label": "最低賃金法第14条第1項",
+        "caption": "（地域別最低賃金の公示及び発効）",
+        "revision": "334AC0000000137_20250601_504AC0000000068",
+        "effectiveFrom": "2025-06-01",
+        "url": "https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068",
+        "api": "https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137_20250601_504AC0000000068?response_format=json",
+        "text": "厚生労働大臣又は都道府県労働局長は、地域別最低賃金に関する決定をしたときは、厚生労働省令で定めるところにより、決定した事項を公示しなければならない。",
+        "sha256": "54abad45da462cf26c124ae4fc14f1cb55f039a10bbfb75ef91a51d3f7b486f0"
+      },
+      {
+        "key": "wage.14.2",
+        "law": "最低賃金法",
+        "lawId": "334AC0000000137",
+        "location": "第14条第2項",
+        "label": "最低賃金法第14条第2項",
+        "caption": "（地域別最低賃金の公示及び発効）",
+        "revision": "334AC0000000137_20250601_504AC0000000068",
+        "effectiveFrom": "2025-06-01",
+        "url": "https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068",
+        "api": "https://laws.e-gov.go.jp/api/2/law_data/334AC0000000137_20250601_504AC0000000068?response_format=json",
+        "text": "第十条第一項の規定による地域別最低賃金の決定及び第十二条の規定による地域別最低賃金の改正の決定は、前項の規定による公示の日から起算して三十日を経過した日（公示の日から起算して三十日を経過した日後の日であつて当該決定において別に定める日があるときは、その日）から、同条の規定による地域別最低賃金の廃止の決定は、同項の規定による公示の日（公示の日後の日であつて当該決定において別に定める日があるときは、その日）から、その効力を生ずる。",
+        "sha256": "e56727cdf13c511e0e178da8f4c0da935325396d0117282938f0fd3c7962dbd6"
+      }
+    ],
+    "reading": [
+      {
+        "title": "厚生労働省｜令和8年度 地域別最低賃金の全国一覧",
+        "url": "https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1"
+      },
+      {
+        "title": "厚生労働省｜過去の地域別最低賃金と発効日",
+        "url": "https://saiteichingin.mhlw.go.jp/table/page_list_past.html"
+      },
+      {
+        "title": "厚生労働省｜都道府県別の現行額と改定前の額",
+        "url": "https://saiteichingin.mhlw.go.jp/table/page_list_nationallist.html"
+      },
+      {
+        "title": "厚生労働省｜最低賃金額以上かどうかを確認する方法",
+        "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html"
+      }
+    ]
+  },
+  "sha256": "48648eda2805949215bf98c69e9c62642fcaefb93c0f9a0acd0d9995c6cfe7d5"
+}
