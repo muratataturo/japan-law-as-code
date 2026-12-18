@@ -678,3 +678,33 @@ test('別タブで評価された記録を古い下書きで上書きしない',
   await expect(note).toHaveValue('別タブの新しいレビュー')
   await peer.close()
 })
+
+test('検出した誤りを根拠となる事例まで追い、URLで同じ検査を再現できる', async ({ page }) => {
+  await page.goto('./#results/mutations')
+  const select = page.getByLabel('誤りを検出したルール')
+  await select.selectOption('repass')
+  await expect(page).toHaveURL(/#results\/mutations\/repass$/)
+  const changed = page.locator('.mutation-row[open] .witness').first()
+  await expect(changed.getByRole('row', { name: /必要な賛成/ }).getByRole('cell')).toHaveText([
+    '300人',
+    '310人',
+  ])
+  await expect(changed.getByRole('row', { name: /判定区分/ })).toHaveCount(1)
+  await checkA11y(page)
+  await page.reload()
+  await expect(select).toHaveValue('repass')
+  await changed.getByRole('link').click()
+  await expect(page).toHaveURL(/#case\/repass-two-thirds$/)
+  await expect(title(page)).toHaveText('再可決の人数要件を満たします')
+  await page.goBack()
+  await select.selectOption('estate')
+  await expect(changed).toContainText('27,000,000円')
+  await expect(changed).toContainText('21,400,000円')
+  await page.setViewportSize({ width: 320, height: 800 })
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await button(page, 'Lean 証明').click()
+  await page.getByLabel('検証したルール').selectOption('estate')
+  await expect(page).toHaveURL(/#results\/proofs\/estate$/)
+  await page.reload()
+  await expect(page.getByLabel('検証したルール')).toHaveValue('estate')
+})

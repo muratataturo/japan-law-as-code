@@ -944,3 +944,172 @@
     display: none;
   }
 }
+
+/* Expected and observed outcomes of each intentional error */
+.witness-count {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 2px 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+.proof-select select {
+  max-width: 100%;
+}
+.mutation-row summary {
+  align-items: center;
+  padding-inline: 12px 18px;
+  gap: 10px;
+}
+.mutation-row summary svg {
+  flex: none;
+  color: var(--muted);
+}
+.mutation-row[open] summary svg {
+  transform: rotate(90deg);
+}
+.mutation-row summary strong {
+  font-weight: 625;
+  margin-right: auto;
+}
+.witness-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 345px), 1fr));
+  gap: 12px;
+}
+.witness {
+  padding: 13px 17px;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  min-width: 0;
+}
+.witness .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.witness .text-link svg {
+  flex: none;
+}
+.witness table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.witness th {
+  color: var(--muted);
+  font-weight: 550;
+  font-size: 13px;
+}
+.witness th:first-child {
+  text-align: left;
+  width: 31%;
+}
+.witness :is(th, td) {
+  padding: 7px 3px;
+}
+.witness tbody tr {
+  border-top: 1px solid var(--fine);
+}
+.witness td:first-of-type {
+  color: var(--brand);
+  font-weight: 650;
+}
+.witness td:last-child {
+  color: var(--red);
+  font-weight: 650;
+}
+.witness-code {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.witness-code code {
+  margin: 3px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.witness-code div + div code {
+  background: #fff9f5;
+  color: #833a1b;
+}
+.mutation-row .row-content > a {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  margin-top: 11px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .witness-code {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .mutation-row summary {
+    padding: 13px 6px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .mutation-row .row-content {
+    padding: 0 8px 12px;
+  }
+  .witness {
+    padding: 10px;
+  }
+  .witness :is(th, td) {
+    font-size: 12px;
+    padding: 6px 1px;
+  }
+}
+@media (max-width: 450px) {
+  .mutation-row summary {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr);
+    row-gap: 1px;
+  }
+  .mutation-row summary span {
+    grid-column: 2;
+  }
+  .witness tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .witness thead tr {
+    display: grid;
+    grid-template-columns: 0 repeat(2, minmax(0, 1fr));
+  }
+  .witness thead th:first-child {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .witness th:first-child {
+    grid-column: span 2;
+    width: auto;
+  }
+  .witness thead th:first-child {
+    grid-column: span 1;
+  }
+  .witness tbody th:first-child {
+    padding-bottom: 0;
+  }
+  .witness tbody td {
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  .witness td:first-of-type,
+  .witness thead th:nth-child(2) {
+    text-align: left;
+  }
+}
