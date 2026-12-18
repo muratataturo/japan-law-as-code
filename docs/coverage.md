@@ -1,0 +1,529 @@
+# 条文と検証の対応表
+
+法令基準日 2026-12-17　·　36ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+
+判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
+
+## 数え方
+
+- 公開事例 285 件のうち、出典付きは 112 件です。公的設例 24 件、公的資料を基に設定した例 56 件、公表事例を再構成した例 32 件に分かれます。残り 173 件は独自に作成しました。出典と補足資料は計 59 点です。
+- 収録した 257 項のうち 139 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 3,606,053 件には、項目の欠落 124 件、入力エラー 22,660 件、個別確認 4,558 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 57 件です。TypeScript との比較は 546,999 行、延べ 707,787 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 42 種類中 42 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+
+この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
+
+## ルールから探す
+
+ルール名から判定画面、条文から本文、数値から検証の内訳へ移動できます。出典欄は出典付きの件数と公開事例の総数です。
+
+### 労働
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [休憩時間](https://muratataturo.github.io/japan-law-as-code/#rule/break) | [労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1) | [4 / 11](#break) | [1,040,415](https://muratataturo.github.io/japan-law-as-code/#results/rule/break) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/break) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/break) |
+| [年次有給休暇](https://muratataturo.github.io/japan-law-as-code/#rule/leave) | [労働基準法第39条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.39.1) | [8 / 13](#leave) | [84,029](https://muratataturo.github.io/japan-law-as-code/#results/rule/leave) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leave) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leave) |
+| [年休の年5日取得](https://muratataturo.github.io/japan-law-as-code/#rule/designation) | [労働基準法第39条第7項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.39.7) | [4 / 8](#designation) | [875](https://muratataturo.github.io/japan-law-as-code/#results/rule/designation) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/designation) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/designation) |
+| [解雇予告手当](https://muratataturo.github.io/japan-law-as-code/#rule/notice) | [労働基準法第20条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.20.1) | [3 / 7](#notice) | [3,660](https://muratataturo.github.io/japan-law-as-code/#results/rule/notice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/notice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/notice) |
+| [無期転換の申込み](https://muratataturo.github.io/japan-law-as-code/#rule/conversion) | [労働契約法第18条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/contract.18.1) | [4 / 8](#conversion) | [14,414](https://muratataturo.github.io/japan-law-as-code/#results/rule/conversion) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/conversion) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/conversion) |
+| [産後の就業制限](https://muratataturo.github.io/japan-law-as-code/#rule/postpartum) | [労働基準法第65条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.65.2) | [2 / 6](#postpartum) | [3,297](https://muratataturo.github.io/japan-law-as-code/#results/rule/postpartum) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/postpartum) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/postpartum) |
+| [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [7 / 13](#wage) | [255,509](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
+| [日給・月給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-conversion) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 8](#wage-conversion) | [158,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-conversion) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-conversion) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-conversion) |
+| [歩合給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-commission) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 6](#wage-commission) | [89,310](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-commission) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-commission) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-commission) |
+
+### 暮らし
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [祝日と休日](https://muratataturo.github.io/japan-law-as-code/#rule/holiday) | [国民の祝日に関する法律第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/holiday.2.1) | [4 / 8](#holiday) | [2,196](https://muratataturo.github.io/japan-law-as-code/#results/rule/holiday) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/holiday) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/holiday) |
+| [成年年齢](https://muratataturo.github.io/japan-law-as-code/#rule/adult) | [民法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.4.1) | [2 / 7](#adult) | [14,619](https://muratataturo.github.io/japan-law-as-code/#results/rule/adult) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/adult) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/adult) |
+| [民法の期間計算](https://muratataturo.github.io/japan-law-as-code/#rule/period) | [民法第140条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1) | [2 / 10](#period) | [46,771](https://muratataturo.github.io/japan-law-as-code/#results/rule/period) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/period) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/period) |
+| [出生届・死亡届](https://muratataturo.github.io/japan-law-as-code/#rule/registry) | [戸籍法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1) | [1 / 5](#registry) | [2,933](https://muratataturo.github.io/japan-law-as-code/#results/rule/registry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/registry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/registry) |
+| [婚姻適齢](https://muratataturo.github.io/japan-law-as-code/#rule/marriage) | [民法第731条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1) | [2 / 6](#marriage) | [22,812](https://muratataturo.github.io/japan-law-as-code/#results/rule/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/marriage) |
+
+### 公法
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [選挙の年齢要件](https://muratataturo.github.io/japan-law-as-code/#rule/election) | [公職選挙法第10条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/election.10.2) | [1 / 6](#election) | [51,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/election) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/election) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/election) |
+| [審査請求の期間](https://muratataturo.github.io/japan-law-as-code/#rule/appeal) | [行政不服審査法第18条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1) | [2 / 6](#appeal) | [4,548](https://muratataturo.github.io/japan-law-as-code/#results/rule/appeal) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/appeal) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/appeal) |
+| [取消訴訟の出訴期間](https://muratataturo.github.io/japan-law-as-code/#rule/suit) | [行政事件訴訟法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1) | [2 / 7](#suit) | [4,548](https://muratataturo.github.io/japan-law-as-code/#results/rule/suit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/suit) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/suit) |
+| [裁判の期間と休日](https://muratataturo.github.io/japan-law-as-code/#rule/court-day) | [民事訴訟法第95条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3) | [2 / 7](#court-day) | [2,199](https://muratataturo.github.io/japan-law-as-code/#results/rule/court-day) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/court-day) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/court-day) |
+| [国会の定足数](https://muratataturo.github.io/japan-law-as-code/#rule/quorum) | [日本国憲法第56条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.56.1) | [2 / 6](#quorum) | [502,511](https://muratataturo.github.io/japan-law-as-code/#results/rule/quorum) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/quorum) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/quorum) |
+| [衆議院の再可決](https://muratataturo.github.io/japan-law-as-code/#rule/repass) | [日本国憲法第59条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.59.2) | [3 / 8](#repass) | [176,866](https://muratataturo.github.io/japan-law-as-code/#results/rule/repass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/repass) |
+| [憲法改正の発議](https://muratataturo.github.io/japan-law-as-code/#rule/amendment) | [日本国憲法第96条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.96.1) | [2 / 6](#amendment) | [116,055](https://muratataturo.github.io/japan-law-as-code/#results/rule/amendment) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/amendment) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/amendment) |
+
+### 相続
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [法定相続分](https://muratataturo.github.io/japan-law-as-code/#rule/inheritance) | [民法第900条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.900.1) | [3 / 10](#inheritance) | [632](https://muratataturo.github.io/japan-law-as-code/#results/rule/inheritance) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/inheritance) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/inheritance) |
+| [相続税の基礎控除](https://muratataturo.github.io/japan-law-as-code/#rule/allowance) | [相続税法第15条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1) | [3 / 6](#allowance) | [395](https://muratataturo.github.io/japan-law-as-code/#results/rule/allowance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/allowance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/allowance) |
+| [相続税の総額](https://muratataturo.github.io/japan-law-as-code/#rule/estate) | [相続税法第16条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.16.1) | [1 / 6](#estate) | [20,005](https://muratataturo.github.io/japan-law-as-code/#results/rule/estate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estate) |
+
+### 税金
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [所得税の累進税率](https://muratataturo.github.io/japan-law-as-code/#rule/income) | [所得税法第89条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1) | [1 / 7](#income) | [330,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/income) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/income) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/income) |
+| [贈与税の暦年課税](https://muratataturo.github.io/japan-law-as-code/#rule/gift) | [租税特別措置法第70条の2の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1) | [4 / 8](#gift) | [105,017](https://muratataturo.github.io/japan-law-as-code/#results/rule/gift) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/gift) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/gift) |
+
+### 契約
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [貸付利息の上限](https://muratataturo.github.io/japan-law-as-code/#rule/interest) | [利息制限法第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/interest.1.1) | [3 / 7](#interest) | [105,061](https://muratataturo.github.io/japan-law-as-code/#results/rule/interest) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/interest) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/interest) |
+| [貸付の遅延損害金](https://muratataturo.github.io/japan-law-as-code/#rule/damages) | [利息制限法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/interest.4.1) | [3 / 8](#damages) | [18,020](https://muratataturo.github.io/japan-law-as-code/#results/rule/damages) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/damages) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/damages) |
+| [消費者の解約料](https://muratataturo.github.io/japan-law-as-code/#rule/cancellation) | [消費者契約法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1) | [4 / 8](#cancellation) | [7,018](https://muratataturo.github.io/japan-law-as-code/#results/rule/cancellation) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cancellation) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cancellation) |
+| [消費者契約の遅延損害金](https://muratataturo.github.io/japan-law-as-code/#rule/consumer-delay) | [消費者契約法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1) | [2 / 8](#consumer-delay) | [3,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/consumer-delay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/consumer-delay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/consumer-delay) |
+| [クーリング・オフ](https://muratataturo.github.io/japan-law-as-code/#rule/cooling) | [特定商取引に関する法律第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.1) | [11 / 14](#cooling) | [55,281](https://muratataturo.github.io/japan-law-as-code/#results/rule/cooling) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cooling) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cooling) |
+| [通信販売の返品](https://muratataturo.github.io/japan-law-as-code/#rule/mail-return) | [特定商取引に関する法律第15条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.15_3.1) | [3 / 6](#mail-return) | [4,391](https://muratataturo.github.io/japan-law-as-code/#results/rule/mail-return) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/mail-return) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/mail-return) |
+| [未成年者の同意](https://muratataturo.github.io/japan-law-as-code/#rule/minor) | [民法第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.5.1) | [3 / 8](#minor) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/minor) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/minor) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/minor) |
+| [普通借地権の期間](https://muratataturo.github.io/japan-law-as-code/#rule/land) | [借地借家法第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.3.1) | [3 / 9](#land) | [3,012](https://muratataturo.github.io/japan-law-as-code/#results/rule/land) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/land) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/land) |
+| [建物賃貸借の期間](https://muratataturo.github.io/japan-law-as-code/#rule/building) | [借地借家法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.29.1) | [3 / 9](#building) | [3,609](https://muratataturo.github.io/japan-law-as-code/#results/rule/building) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/building) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/building) |
+
+### 会社
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [株主総会の決議](https://muratataturo.github.io/japan-law-as-code/#rule/stock) | [会社法第309条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.1) | [4 / 9](#stock) | [353,722](https://muratataturo.github.io/japan-law-as-code/#results/rule/stock) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stock) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stock) |
+
+## 事例と検査の内訳
+
+「情報不足」「入力エラー」は判定を止めるべき入力です。条件に届かない結果が返るケースも、必要な情報がそろっていれば通常の判定に含めます。
+
+### break
+
+**休憩時間**　[実装](../src/rules/labor.ts#L8)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+一般の労働者について、1日の実労働と途中で自由に使えた休憩の合計を分単位で比較します。一斉付与や労働時間規制全体は別に確認します。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-overtime)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-unknown)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-impossible)
+- 出典付きの例　[アルバイトで朝8時から18時まで休憩なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-ten-hours)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/roudoujikan/q1.html)
+- 生成方法　1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査
+- 各区分の件数と先頭の入力　[条件を満たす 976,291](https://muratataturo.github.io/japan-law-as-code/#probe/break/1)　[条件に届かない 61,230](https://muratataturo.github.io/japan-law-as-code/#probe/break/455582)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/break/1040402)　[入力エラー 2,891](https://muratataturo.github.io/japan-law-as-code/#probe/break/2)
+- Lean 照合 1,441 回　[break_exact](../proofs/JapanLaw.lean#L15)　[break_monotone](../proofs/JapanLaw.lean#L23)　[shortfall_minimal](../proofs/JapanLaw.lean#L30)
+
+### leave
+
+**年次有給休暇**　[実装](../src/rules/labor.ts#L96)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.39.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+通常の基準日に新たに発生する日数です。出勤みなしや除外日を反映した日数を使います。繰越残高、斉一的取扱い、前倒し付与は対象外です。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/leave-four)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/leave-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/leave-extra)
+- 出典付きの例　[週3日・1日5時間のパートの初回年休](https://muratataturo.github.io/japan-law-as-code/#logs/public/leave-saitama)　[参照資料](https://www.pref.saitama.lg.jp/a0816/rodo/912-2007-1207-187.html)
+- 生成方法　全労働日1〜366日の全出勤数を欠勤許容日数で判定。比例付与表は全7列・日数・週30時間の前後を照合
+- 各区分の件数と先頭の入力　[条件に届かない 54,909](https://muratataturo.github.io/japan-law-as-code/#probe/leave/1)　[計算結果 28,722](https://muratataturo.github.io/japan-law-as-code/#probe/leave/2)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/leave/83998)　[入力エラー 391](https://muratataturo.github.io/japan-law-as-code/#probe/leave/3)
+- Lean 照合 67,527 回　[attendance_exact](../proofs/JapanLaw.lean#L46)　[full_time](../proofs/JapanLaw.lean#L56)
+
+### designation
+
+**年休の年5日取得**　[実装](../src/rules/labor.ts#L211)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.39.7)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+通常の基準日から1年のうち、本人の請求と計画年休で既に取得した全日分を控除します。使用者による時季指定前を想定します。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/designation-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/designation-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/designation-malformed)
+- 出典付きの例　[本人の請求で3日取得した](https://muratataturo.github.io/japan-law-as-code/#logs/public/designation-three)　[参照資料](https://www.mhlw.go.jp/content/000350327.pdf#page=1)
+- 生成方法　法定付与0〜20日、請求・計画取得0〜40日を全組合せで比較
+- 各区分の件数と先頭の入力　[計算結果 861](https://muratataturo.github.io/japan-law-as-code/#probe/designation/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/designation/862)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/designation/863)
+- Lean 照合 861 回　[designate_exact](../proofs/JapanLaw.lean#L64)
+
+### notice
+
+**解雇予告手当**　[実装](../src/rules/labor.ts#L255)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.20.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+原則が適用される解雇の予告日数だけを確認します。平均賃金の算定、解雇理由の妥当性や解雇の有効性は判断しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/notice-twenty)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/notice-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/notice-malformed)
+- 出典付きの例　[解雇の20日前に予告した](https://muratataturo.github.io/japan-law-as-code/#logs/public/notice-twenty)　[参照資料](https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002093685.pdf#page=27)
+- 生成方法　予告期間0〜3,650日と、30日に届くまでの最小の追加日数を照合
+- 各区分の件数と先頭の入力　[計算結果 3,651](https://muratataturo.github.io/japan-law-as-code/#probe/notice/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/notice/3652)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/notice/3653)
+- Lean 照合 3,651 回　[notice_exact](../proofs/JapanLaw.lean#L38)
+
+### conversion
+
+**無期転換の申込み**　[実装](../src/rules/labor.ts#L297)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/contract.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/419AC0000000128/20200401_430AC0000000071)　[一覧へ](#ルールから探す)
+
+同じ使用者との、2013年4月以降に始まる連続した有期契約を満月単位で確認します。すでに始まった現契約は満了までの期間を含めます。申込み自体は別途必要です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/conversion-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/conversion-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/conversion-malformed)
+- 出典付きの例　[3年契約を1回更新した](https://muratataturo.github.io/japan-law-as-code/#logs/public/conversion-three)　[参照資料](https://muki.mhlw.go.jp/)
+- 生成方法　契約1〜60件・通算1〜240か月で、月数と契約数の矛盾を含め検査
+- 各区分の件数と先頭の入力　[条件を満たす 10,620](https://muratataturo.github.io/japan-law-as-code/#probe/conversion/301)　[条件に届かない 2,010](https://muratataturo.github.io/japan-law-as-code/#probe/conversion/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/conversion/14401)　[入力エラー 1,781](https://muratataturo.github.io/japan-law-as-code/#probe/conversion/241)
+- Lean 照合 7,260 回　[conversion_boundary](../proofs/JapanLaw.lean#L72)
+
+### postpartum
+
+**産後の就業制限**　[実装](../src/rules/labor.ts#L345)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.65.2)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+出産翌日を1日目として第65条第2項だけを確認します。医学的な就業可否や他の休業制度は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/postpartum-week6)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/postpartum-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/postpartum-malformed)
+- 出典付きの例　[産後42日目に本人が復職を希望](https://muratataturo.github.io/japan-law-as-code/#logs/public/postpartum-week6)　[参照資料](https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html)
+- 生成方法　産後365日 × 本人の請求3区分 × 医師の判断3区分。未確認の分岐を含む
+- 各区分の件数と先頭の入力　[計算結果 3,243](https://muratataturo.github.io/japan-law-as-code/#probe/postpartum/1)　[個別確認 42](https://muratataturo.github.io/japan-law-as-code/#probe/postpartum/381)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/postpartum/3286)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/postpartum/3287)
+- Lean 照合 1,460 回　[protected_six_weeks](../proofs/JapanLaw.lean#L81)
+
+### wage
+
+**地域別最低賃金**　[実装](../src/rules/wages.ts#L29)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000137/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+2022年1月1日〜2026年12月17日の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-no-day)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-area)
+- 出典付きの例　[東京で時給1,226円、改定の前日](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[参照資料](https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1)
+- 生成方法　47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較
+- 各区分の件数と先頭の入力　[条件を満たす 170,328](https://muratataturo.github.io/japan-law-as-code/#probe/wage/2)　[条件に届かない 85,164](https://muratataturo.github.io/japan-law-as-code/#probe/wage/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255493)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255494)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255495)
+- Lean 照合 85,164 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[newest_none](../proofs/JapanLaw.lean#L288)　[newest_maximum](../proofs/JapanLaw.lean#L297)　[wage_revision_gap](../proofs/JapanLaw.lean#L320)
+
+### wage-conversion
+
+**日給・月給の時間換算**　[実装](../src/rules/wages.ts#L184)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
+
+1日の所定時間が一定で、日給と月給の一方または両方がある場合。日給は対象分のみ、月給部分は除外前の金額と除外額を入力します。時間額・週給・出来高払などは含めません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-a)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-too-large)
+- 出典付きの例　[月給22万円から通勤手当と時間外手当を除く](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-a)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html)
+- 生成方法　日給から逆算した必要月額の上下1円。年間1〜366日・日ごとの所定時間・除外賃金を変え、整数で切り上げた必要額と照合
+- 各区分の件数と先頭の入力　[条件を満たす 105,408](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/2)　[条件に届かない 43,188](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/158113)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/158114)　[入力エラー 9,543](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/19)
+- Lean 照合 39,528 回　[rate_without_rounding](../proofs/JapanLaw.lean#L328)　[rate_rescale](../proofs/JapanLaw.lean#L333)　[monthly_threshold](../proofs/JapanLaw.lean#L344)
+
+### wage-commission
+
+**歩合給の時間換算**　[実装](../src/rules/wages.ts#L252)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/334M50002000016/20240331_505M60000100164)　[一覧へ](#ルールから探す)
+
+月単位の歩合給で、その月の総労働時間と算入賃金を確認できる場合。固定月給を併給する場合は、年間の1か月平均所定時間で別に換算します。日給・週給や賃金保障の扱いは別途確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-commission-c)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-commission-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-commission-zero)
+- 出典付きの例　[完全歩合給で、残業した月の時間額を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-commission-c)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html)
+- 生成方法　月間の総労働時間1〜744時間。所定時間・固定給を変え、必要な歩合給を有理数で逆算し境界の1円前後を比較
+- 各区分の件数と先頭の入力　[条件を満たす 59,520](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/2)　[条件に届かない 23,064](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/89281)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/89282)　[入力エラー 6,719](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/7)
+- Lean 照合 26,784 回　[rate_without_rounding](../proofs/JapanLaw.lean#L328)　[rate_rescale](../proofs/JapanLaw.lean#L333)　[commission_threshold](../proofs/JapanLaw.lean#L354)　[pure_commission](../proofs/JapanLaw.lean#L360)　[same_hours](../proofs/JapanLaw.lean#L366)
+
+### holiday
+
+**祝日と休日**　[実装](../src/rules/holidays.ts#L79)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/holiday.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/323AC1000000178/20200101_430AC1000000057)　[一覧へ](#ルールから探す)
+
+2022〜2027年の国民の祝日、振替休日、国民の祝日に挟まれた休日を対象とします。会社の休業日や官公庁の閉庁日は別です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/holiday-foundation)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/holiday-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/holiday-bad)
+- 出典付きの例　[政令で定める建国記念の日](https://muratataturo.github.io/japan-law-as-code/#logs/public/holiday-foundation)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
+- 生成方法　2022〜2027年の毎日を内閣府のCSVで照合。休日の内訳は同府の備考と比較
+- 各区分の件数と先頭の入力　[計算結果 2,191](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/2192)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/2193)
+- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[bridge_exact](../proofs/JapanLaw.lean#L477)
+
+### adult
+
+**成年年齢**　[実装](../src/rules/calendar.ts#L16)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+2022年4月1日以降の日の開始時点で、民法第4条の年齢だけを確認します。過去の成年擬制、契約能力や個別の資格は判定しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/adult-reform)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/adult-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/adult-future)
+- 出典付きの例　[2004年4月1日生まれで施行日を迎えた](https://muratataturo.github.io/japan-law-as-code/#logs/public/adult-reform)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
+- 生成方法　連続8年分の生年月日を18年後の前後5日間で検査。2月29日の年繰上げを含む
+- 各区分の件数と先頭の入力　[条件を満たす 8,766](https://muratataturo.github.io/japan-law-as-code/#probe/adult/3)　[条件に届かない 5,844](https://muratataturo.github.io/japan-law-as-code/#probe/adult/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/adult/14611)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/adult/14612)
+- Lean 照合 4,383 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[age_difference](../proofs/JapanLaw.lean#L401)
+
+### election
+
+**選挙の年齢要件**　[実装](../src/rules/calendar.ts#L58)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/election.10.2)　[e-Gov](https://laws.e-gov.go.jp/law/325AC1000000100/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+
+日本国民の選挙期日当日の年齢だけを扱います。選挙人名簿、住所、欠格事由、地方議員の選挙権要件、期日前投票等は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/election-eve)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/election-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/election-malformed)
+- 出典付きの例　[選挙の翌日が18歳の誕生日](https://muratataturo.github.io/japan-law-as-code/#logs/public/election-eve)　[参照資料](https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html)
+- 生成方法　国政選挙の投票と6種類の被選挙権を年齢の境界5日間で比較
+- 各区分の件数と先頭の入力　[条件を満たす 40,908](https://muratataturo.github.io/japan-law-as-code/#probe/election/2)　[条件に届かない 10,227](https://muratataturo.github.io/japan-law-as-code/#probe/election/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/election/51136)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/election/51137)
+- Lean 照合 13,149 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[age_difference](../proofs/JapanLaw.lean#L401)
+
+### period
+
+**民法の期間計算**　[実装](../src/rules/calendar.ts#L114)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+民法の原則による暦日の計算です。法令や契約に別段の定めがある場合は、その規定を優先します。休日については選択した取引慣習を仮定します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/period-leap)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/period-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/period-malformed)
+- 出典付きの例　[9月18日の日中から4日間、土日祝に取引しない](https://muratataturo.github.io/japan-law-as-code/#logs/public/period-bridge)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
+- 生成方法　初日算入・不算入と、日・週・月・年の末日を暦計算の別式で比較
+- 各区分の件数と先頭の入力　[計算結果 46,752](https://muratataturo.github.io/japan-law-as-code/#probe/period/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/period/46753)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/period/46754)
+- Lean 照合 41,629 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[midnight_boundary](../proofs/JapanLaw.lean#L391)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)
+
+### registry
+
+**出生届・死亡届**　[実装](../src/rules/calendar.ts#L189)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+
+通常の届出期間を計算します。閉庁日の延長、国籍留保、在外公館への到達日などは含みません。届出先に早めに確認してください。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-malformed)
+- 出典付きの例　[国内で4月1日に出生](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[参照資料](https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html)
+- 生成方法　国内の出生と死亡の届出期間を4年分の日付から初日算入で確認
+- 各区分の件数と先頭の入力　[計算結果 2,922](https://muratataturo.github.io/japan-law-as-code/#probe/registry/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2923)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2924)
+- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L278)　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)
+
+### appeal
+
+**審査請求の期間**　[実装](../src/rules/calendar.ts#L233)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/426AC0000000068/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/appeal-short)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/appeal-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/appeal-invalid)
+- 出典付きの例　[1月30日に処分を知り、4月に応当日がない](https://muratataturo.github.io/japan-law-as-code/#logs/public/appeal-january)　[参照資料](https://www.city.shinjuku.lg.jp/kusei/soumu02_002009.html)
+- 生成方法　毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較
+- 各区分の件数と先頭の入力　[計算結果 4,536](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/4537)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/4538)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_windows](../proofs/JapanLaw.lean#L413)　[late_notice](../proofs/JapanLaw.lean#L418)
+
+### suit
+
+**取消訴訟の出訴期間**　[実装](../src/rules/calendar.ts#L233)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000139/20261001_507AC0000000070)　[一覧へ](#ルールから探す)
+
+通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/suit-normal)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/suit-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/suit-malformed)
+- 出典付きの例　[八丁味噌の登録をめぐり組合が審査請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/suit-miso)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91290.pdf#page=3)
+- 生成方法　毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較
+- 各区分の件数と先頭の入力　[計算結果 4,536](https://muratataturo.github.io/japan-law-as-code/#probe/suit/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/suit/4537)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/suit/4538)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_windows](../proofs/JapanLaw.lean#L413)　[late_notice](../proofs/JapanLaw.lean#L418)
+
+### court-day
+
+**裁判の期間と休日**　[実装](../src/rules/calendar.ts#L301)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3)　[e-Gov](https://laws.e-gov.go.jp/law/408AC0000000109/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+民事訴訟法第95条第3項による休日調整だけを扱います。入力前の期間計算、裁判所が定めた期日や特別法の例外は別に確認してください。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/court-day-year)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/court-day-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/court-day-malformed)
+- 出典付きの例　[民事訴訟の期間の末日が9月22日なら](https://muratataturo.github.io/japan-law-as-code/#logs/public/court-day-september)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
+- 生成方法　民事訴訟の休日調整を内閣府データ・土日・年末年始から逆順に計算
+- 各区分の件数と先頭の入力　[計算結果 2,188](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/4)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/2192)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/2193)
+- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)
+
+### inheritance
+
+**法定相続分**　[実装](../src/rules/inheritance.ts#L95)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.900.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+単純な家族構成と、先に亡くなった子1人を孫が代襲する場合を扱います。遺言・協議、特別受益、寄与分、債務、実際の分割額は扱いません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/inheritance-two)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/inheritance-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/inheritance-malformed)
+- 出典付きの例　[配偶者と子2人が相続する](https://muratataturo.github.io/japan-law-as-code/#logs/public/inheritance-two)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm)
+- 生成方法　配偶者の有無と第1〜第3順位の人数を変化。均等な取り分の逆数で確認
+- 各区分の件数と先頭の入力　[計算結果 600](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/1)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/601)　[入力エラー 25](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/602)
+- Lean 照合 40,600 回　[sibling_pool](../proofs/JapanLaw.lean#L148)　[represented_branch](../proofs/JapanLaw.lean#L151)　[represented_all](../proofs/JapanLaw.lean#L541)　[siblings_all](../proofs/JapanLaw.lean#L548)
+
+### allowance
+
+**相続税の基礎控除**　[実装](../src/rules/tax.ts#L212)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+放棄がなかったものとした相続人を数えます。実子扱いの特別養子等は「普通養子以外」に含めます。民法上の相続分や申告要否は別に判断します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/allowance-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/allowance-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/allowance-malformed)
+- 出典付きの例　[法定相続人が3人の場合](https://muratataturo.github.io/japan-law-as-code/#logs/public/allowance-three)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm)
+- 生成方法　養子の算入人数、実子の有無と上限を検査。実子あり・他の相続人0人は保留
+- 各区分の件数と先頭の入力　[計算結果 357](https://muratataturo.github.io/japan-law-as-code/#probe/allowance/2)　[個別確認 21](https://muratataturo.github.io/japan-law-as-code/#probe/allowance/1)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/allowance/379)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/allowance/380)
+- Lean 照合 101 回　[allowance_increment](../proofs/JapanLaw.lean#L158)
+
+### estate
+
+**相続税の総額**　[実装](../src/rules/tax.ts#L274)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.16.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+基礎控除を引いた後の課税遺産総額を入力します。各人への実際の配分、2割加算、配偶者軽減等を反映する前の計算です。放棄や養子の人数制限等がある事案は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/estate-nta)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/estate-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/estate-malformed)
+- 出典付きの例　[課税遺産1億5,200万円、配偶者と子2人](https://muratataturo.github.io/japan-law-as-code/#logs/public/estate-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm)
+- 生成方法　配偶者と子1〜6人の仮定取得額を国税庁の速算表で計算し、総額と比較
+- 各区分の件数と先頭の入力　[計算結果 19,968](https://muratataturo.github.io/japan-law-as-code/#probe/estate/1)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/estate/19969)　[入力エラー 29](https://muratataturo.github.io/japan-law-as-code/#probe/estate/19970)
+- Lean 照合 56,949 回　[estate_equals_quick](../proofs/JapanLaw.lean#L258)
+
+### income
+
+**所得税の累進税率**　[実装](../src/rules/tax.ts#L72)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年分の居住者の総合課税分のみ。給与年収や売上を直接入れないでください。税額控除・特別税・分離課税・源泉徴収額は含めず、最終納付額は計算しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-bad)
+- 出典付きの例　[課税所得700万円の本税](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)
+- 生成方法　0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合
+- 各区分の件数と先頭の入力　[計算結果 330,001](https://muratataturo.github.io/japan-law-as-code/#probe/income/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/income/330002)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/income/330003)
+- Lean 照合 50,001 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[income_equals_quick](../proofs/JapanLaw.lean#L189)　[income_monotone](../proofs/JapanLaw.lean#L194)
+
+### gift
+
+**贈与税の暦年課税**　[実装](../src/rules/tax.ts#L129)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+特例適用の要件を確認した暦年課税の計算明細段階です。配偶者控除、相続時精算課税、外国税額控除等は対象外。納付時の100円未満の端数処理前です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/gift-mixed)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/gift-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/gift-malformed)
+- 出典付きの例　[一般100万円と特例400万円の混合](https://muratataturo.github.io/japan-law-as-code/#logs/public/gift-mixed)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm)
+- 生成方法　控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較
+- 各区分の件数と先頭の入力　[計算結果 105,003](https://muratataturo.github.io/japan-law-as-code/#probe/gift/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/gift/105004)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/gift/105005)
+- Lean 照合 100,002 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[general_equals_quick](../proofs/JapanLaw.lean#L216)　[special_equals_quick](../proofs/JapanLaw.lean#L237)
+
+### interest
+
+**貸付利息の上限**　[実装](../src/rules/interest.ts#L32)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/interest.1.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000100/20100618_418AC0000000115)　[一覧へ](#ルールから探す)
+
+単一または同じ営業貸主からの追加・同時の金銭消費貸借で、新規貸付の固定単利年率だけを比較します。保証料、天引き、手数料等を含む場合は個別確認です。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/interest-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/interest-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/interest-zero)
+- 出典付きの例　[元本10万円、年18%で契約](https://muratataturo.github.io/japan-law-as-code/#logs/public/interest-limit)　[参照資料](https://www.fsa.go.jp/policy/kashikin/04.pdf#page=6)
+- 生成方法　10万・100万円の前後10円を1円刻み、年0〜25%を0.01ポイント刻みで照合
+- 各区分の件数と先頭の入力　[条件を満たす 74,342](https://muratataturo.github.io/japan-law-as-code/#probe/interest/1)　[条件に届かない 30,700](https://muratataturo.github.io/japan-law-as-code/#probe/interest/2002)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/interest/105043)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/interest/105044)
+- Lean 照合 11 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[cap_exact](../proofs/JapanLaw.lean#L89)　[cap_nonincreasing](../proofs/JapanLaw.lean#L97)　[excess_split](../proofs/JapanLaw.lean#L485)
+
+### damages
+
+**貸付の遅延損害金**　[実装](../src/rules/interest.ts#L92)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/interest.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000100/20100618_418AC0000000115)　[一覧へ](#ルールから探す)
+
+利息制限法上の単一の金銭消費貸借で、違約金を含めた予定賠償額の年率だけを比較します。他法令の特則・追加貸付等は対象外です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/damages-private)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/damages-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/damages-malformed)
+- 出典付きの例　[2000年の貸付約定をそのまま評価できるか](https://muratataturo.github.io/japan-law-as-code/#logs/public/damages-old)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84341.pdf#page=2)
+- 生成方法　営業・非営業、元本区分ごとに年0〜30%を0.01ポイント刻みで検査
+- 各区分の件数と先頭の入力　[条件を満たす 13,744](https://muratataturo.github.io/japan-law-as-code/#probe/damages/1)　[条件に届かない 4,262](https://muratataturo.github.io/japan-law-as-code/#probe/damages/2002)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/damages/18007)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/damages/18008)
+- Lean 照合 22 回　[no_rate_rounding](../proofs/JapanLaw.lean#L105)　[excess_split](../proofs/JapanLaw.lean#L485)
+
+### cancellation
+
+**消費者の解約料**　[実装](../src/rules/interest.ts#L133)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+同種契約の解除事由・時期等の区分に応じた平均的な損害が別途確認できている場合の差額に限ります。損害自体の認定はしません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cancellation-venue)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cancellation-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cancellation-malformed)
+- 出典付きの例　[保守契約の残月数と月額料金で計算する中途解約金](https://muratataturo.github.io/japan-law-as-code/#logs/public/cancellation-membership)　[参照資料](https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf#page=41)
+- 生成方法　解約料と確認済みの平均的損害を1円単位の差額から検査
+- 各区分の件数と先頭の入力　[条件を満たす 3,004](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/1)　[条件に届かない 4,000](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/7005)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/7006)
+- Lean 照合 35 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[excess_split](../proofs/JapanLaw.lean#L485)
+
+### consumer-delay
+
+**消費者契約の遅延損害金**　[実装](../src/rules/interest.ts#L179)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+未払額に対する損害賠償予定と違約金の合算単利年率が判明している消費者契約だけを扱います。日数や請求総額は計算しません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/consumer-delay-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/consumer-delay-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/consumer-delay-malformed)
+- 出典付きの例　[保守サービスの会員規約に年15%の延滞利息](https://muratataturo.github.io/japan-law-as-code/#logs/public/consumer-delay-support)　[参照資料](https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf#page=41)
+- 生成方法　単利年率0〜30%で境界と超過分を検査
+- 各区分の件数と先頭の入力　[条件を満たす 1,461](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/1)　[条件に届かない 1,540](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/1462)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/3002)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/3003)
+- Lean 照合 100,011 回　[excess_split](../proofs/JapanLaw.lean#L485)　[consumer_below](../proofs/JapanLaw.lean#L494)　[consumer_hold](../proofs/JapanLaw.lean#L499)
+
+### cooling
+
+**クーリング・オフ**　[実装](../src/rules/contracts.ts#L36)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+対象取引・起算日を確認済みの場合に、通常の8日または20日の暦日を比較します。妨害、書面不備、適用除外や期間経過後の他の救済は別に確認します。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-last)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-malformed)
+- 出典付きの例　[通販で注文した衣類の色を間違えた](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-online)　[参照資料](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html)
+- 生成方法　うるう年366日 × 6類型 × 受領から25日分と通販の保留
+- 各区分の件数と先頭の入力　[条件を満たす 26,352](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/1)　[条件に届かない 28,548](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/9)　[個別確認 366](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/151)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/55267)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/55268)
+- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L278)
+
+### mail-return
+
+**通信販売の返品**　[実装](../src/rules/contracts.ts#L115)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.15_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+広告を見て申し込んだ通常の通信販売の商品が対象です。返品特約、契約不適合、誤認表示、事業用取引等がある場合は別途確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/mail-return-no-terms)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/mail-return-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/mail-return-malformed)
+- 出典付きの例　[返品送料の表示があった通販の事例](https://muratataturo.github.io/japan-law-as-code/#logs/public/mail-return-terms)　[参照資料](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html)
+- 生成方法　4年分の引渡日ごとに、特約なし・表示あり・未確認を比較
+- 各区分の件数と先頭の入力　[計算結果 1,461](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/1)　[個別確認 2,922](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/4384)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/4385)
+- Lean 照合 367 回　[inclusive_window](../proofs/JapanLaw.lean#L278)
+
+### minor
+
+**未成年者の同意**　[実装](../src/rules/contracts.ts#L165)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+2022年4月以降の未成年者の行為類型について、第5条の同意の要否を確認します。取消しの成否、意思能力、追認や返金の可否は判断しません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/minor-pocket)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/minor-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/minor-malformed)
+- 出典付きの例　[自由に使ってよいお小遣いの範囲](https://muratataturo.github.io/japan-law-as-code/#logs/public/minor-pocket)　[参照資料](https://www.moj.go.jp/seinen/chapter_02/commentary.html)
+- 生成方法　有償の契約と例外3類型、事実評価が必要な場合を全件比較
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/minor/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/minor/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/minor/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/minor/7)
+- Lean 照合 5 回　[consent_partition](../proofs/JapanLaw.lean#L512)
+
+### land
+
+**普通借地権の期間**　[実装](../src/rules/contracts.ts#L211)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
+
+借地借家法が適用される建物所有目的の普通借地で、当事者が設定・更新するときの年単位の存続期間です。更新の成否は扱いません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/land-new)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/land-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/land-malformed)
+- 出典付きの例　[当初15年とした普通借地権](https://muratataturo.github.io/japan-law-as-code/#logs/public/land-ordinary)　[参照資料](https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000106.html)
+- 生成方法　設定・初回更新・2回目以降の更新それぞれで合意期間0〜999年を検査
+- 各区分の件数と先頭の入力　[計算結果 3,000](https://muratataturo.github.io/japan-law-as-code/#probe/land/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/land/3001)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/land/3002)
+- Lean 照合 303 回　[land_least](../proofs/JapanLaw.lean#L266)
+
+### building
+
+**建物賃貸借の期間**　[実装](../src/rules/contracts.ts#L258)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
+
+合意した期間について、借地借家法第29条第1項の扱いを確認します。定期借家契約の有効性や、更新・退去の可否は別の問題です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/building-short)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/building-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/building-malformed)
+- 出典付きの例　[6か月だけの普通建物賃貸借](https://muratataturo.github.io/japan-law-as-code/#logs/public/building-six)　[参照資料](https://www.mlit.go.jp/jutakukentiku/house/content/001399558.pdf#page=39)
+- 生成方法　普通借家・定期借家・未確認を1〜1,200か月で比較
+- 各区分の件数と先頭の入力　[計算結果 2,400](https://muratataturo.github.io/japan-law-as-code/#probe/building/1)　[個別確認 1,200](https://muratataturo.github.io/japan-law-as-code/#probe/building/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/building/3601)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/building/3602)
+- Lean 照合 3,600 回　[short_lease](../proofs/JapanLaw.lean#L522)
+
+### marriage
+
+**婚姻適齢**　[実装](../src/rules/contracts.ts#L302)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+現行の年齢要件だけを、確認済みの満年齢で評価します。婚姻の成立や他の要件、年齢引上げ前の経過措置は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/marriage-both)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/marriage-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/marriage-bad)
+- 出典付きの例　[一方が17歳、相手が20歳のとき](https://muratataturo.github.io/japan-law-as-code/#logs/public/marriage-before)　[参照資料](https://www.moj.go.jp/content/001300586.pdf#page=6)
+- 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
+- 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
+- Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L272)
+
+### quorum
+
+**国会の定足数**　[実装](../src/rules/votes.ts#L9)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.56.1)　[e-Gov](https://laws.e-gov.go.jp/law/321CONSTITUTION/19470503_000000000000000)　[一覧へ](#ルールから探す)
+
+各議院で総議員数を確定した後の出席数だけを検査します。欠員の取扱い、議事の内容や可否同数の議決等は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/quorum-third)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/quorum-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/quorum-extra)
+- 出典付きの例　[参院の定数で出席83人を試す](https://muratataturo.github.io/japan-law-as-code/#logs/public/quorum-upper-seat)　[参照資料](https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_kousei.htm)
+- 生成方法　総議員1〜1,000人の全出席数と総数超過の矛盾を確認
+- 各区分の件数と先頭の入力　[条件を満たす 334,333](https://muratataturo.github.io/japan-law-as-code/#probe/quorum/2)　[条件に届かない 167,167](https://muratataturo.github.io/japan-law-as-code/#probe/quorum/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/quorum/502501)　[入力エラー 1,009](https://muratataturo.github.io/japan-law-as-code/#probe/quorum/3)
+- Lean 照合 3,000 回　[quorum_exact](../proofs/JapanLaw.lean#L117)
+
+### repass
+
+**衆議院の再可決**　[実装](../src/rules/votes.ts#L35)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.59.2)　[e-Gov](https://laws.e-gov.go.jp/law/321CONSTITUTION/19470503_000000000000000)　[一覧へ](#ルールから探す)
+
+衆議院可決後に参議院が異なる議決をした法律案を想定します。みなし否決の手続、両院協議会や法律の成立自体は扱いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/repass-two-thirds)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/repass-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/repass-malformed)
+- 出典付きの例　[海賊対処法案の再可決・467票中335票](https://muratataturo.github.io/japan-law-as-code/#logs/public/repass-piracy)　[参照資料](https://www.shugiin.go.jp/internet/itdb_kaigirokua.nsf/html/kaigirokua/000117120090619041.htm)
+- 生成方法　総議員1〜100人で全出席・賛成数を変化させ、分母2種類を照合
+- 各区分の件数と先頭の入力　[条件を満たす 53,351](https://muratataturo.github.io/japan-law-as-code/#probe/repass/3)　[条件に届かない 123,499](https://muratataturo.github.io/japan-law-as-code/#probe/repass/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/repass/176851)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/repass/176852)
+- Lean 照合 3,000 回　[quorum_exact](../proofs/JapanLaw.lean#L117)　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[repeat_two_bases](../proofs/JapanLaw.lean#L535)
+
+### amendment
+
+**憲法改正の発議**　[実装](../src/rules/votes.ts#L66)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/constitution.96.1)　[e-Gov](https://laws.e-gov.go.jp/law/321CONSTITUTION/19470503_000000000000000)　[一覧へ](#ルールから探す)
+
+各議院の総議員数に対する賛成者数だけを検査します。国民投票での承認や改正手続全体の成否は判定しません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/amendment-both)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/amendment-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/amendment-impossible)
+- 出典付きの例　[衆院309人、参院248人が賛成したら](https://muratataturo.github.io/japan-law-as-code/#logs/public/amendment-lower-short)　[参照資料](https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_kousei.htm)
+- 生成方法　衆院465人・参院248人を仮定し、それぞれの全賛成数を独立に比較
+- 各区分の件数と先頭の入力　[条件を満たす 12,948](https://muratataturo.github.io/japan-law-as-code/#probe/amendment/77357)　[条件に届かない 103,086](https://muratataturo.github.io/japan-law-as-code/#probe/amendment/1)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/amendment/116035)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/amendment/116036)
+- Lean 照合 1,000 回　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[amendment_both](../proofs/JapanLaw.lean#L143)
+
+### stock
+
+**株主総会の決議**　[実装](../src/rules/votes.ts#L104)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.1)　[e-Gov](https://laws.e-gov.go.jp/law/417AC0000000086/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+会社法第309条第1項・第2項の原則を、株主数ではなく議決権数で評価します。定款の変更要件、役員選任等の特則、特殊決議や決議の有効性は対象外です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/stock-special)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/stock-reported)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/stock-bad)
+- 出典付きの例　[賛成は約88.7%と記載、正確な個数は不明](https://muratataturo.github.io/japan-law-as-code/#logs/public/stock-reported)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-34882.pdf#page=14)
+- 生成方法　行使可能な議決権1〜100個の全出席・賛成数を普通決議・特別決議の両方で確認
+- 各区分の件数と先頭の入力　[条件を満たす 109,650](https://muratataturo.github.io/japan-law-as-code/#probe/stock/5)　[条件に届かない 244,050](https://muratataturo.github.io/japan-law-as-code/#probe/stock/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/stock/353701)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/stock/353702)
+- Lean 照合 1,000 回　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[majority_exact](../proofs/JapanLaw.lean#L125)　[supermajority_implies_majority](../proofs/JapanLaw.lean#L129)　[stock_special](../proofs/JapanLaw.lean#L136)
+
+---
+[生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。
