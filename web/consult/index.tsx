@@ -630,6 +630,10 @@ export function Consult({
                         ((step.key === 'profile' || step.key === 'gross') && !session.editing)) && (
                         <Notices plan={plan} />
                       )}
+                    {plan &&
+                      plan.items.length > 1 &&
+                      session.rule.id === 'gift' &&
+                      step.key === 'general' && <Notices plan={plan} giftOnly />}
                     {plan?.family && isFamily(session.rule.id) && (
                       <button type="button" className="plain family-back" onClick={showFamily}>
                         <Pencil size={14} />

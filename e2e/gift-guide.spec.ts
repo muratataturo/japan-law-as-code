@@ -87,3 +87,38 @@ test('1件の贈与を選択肢で入力し、無関係な年齢を聞かず、�
   await page.locator('#consult-input').press('Enter')
   await expect(page.locator('.gift-offer')).toHaveCount(0)
 })
+
+test('1文の2つの年収と受け取った金額を分け、祝い金のときは課税額を補わない', async ({ page }) => {
+  test.setTimeout(135000)
+  await page.setViewportSize({ width: 320, height: 748 })
+  await ask(page, '年収1千万と2千万の税負担と、100万円を親からもらったときの税金もお願い')
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await page.locator('[data-topic=salary]').click()
+  await expect(page.locator('.pay-offer strong')).toContainText('1,000万円 と 2,000万円')
+  await button(page, '2つの年収を比較する').click()
+  await expect(page.locator('.pay-banner')).toContainText('2,000万円')
+  await page.locator('.plan-switch').click()
+  await page.locator('[data-topic=gift]').click()
+  await expect(page.locator('.gift-offer')).toContainText('100万円')
+  await button(page, '関係と年齢から入力').click()
+  await expect(page.locator('.gift-amount input')).toHaveValue('100万円')
+  await page.keyboard.press('Escape')
+  await button(page, '新しい相談').click()
+  await page
+    .locator('#consult-input')
+    .fill('年収5000万円の税金、申告が必要かと、親から結婚祝いにもらった300万円に贈与税がかかるか知りたい')
+  await page.locator('#consult-input').press('Enter')
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await expect(page.locator('[data-topic=marriage]')).toHaveCount(0)
+  const source = page.getByRole('link', { name: /贈与税がかからない場合/ })
+  await expect(source).toHaveAttribute(
+    'href',
+    'https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm',
+  )
+  await page.locator('[data-topic=gift]').click()
+  await expect(source).toBeVisible()
+  await expect(page.locator('.gift-offer')).toHaveCount(0)
+  await expect(page.locator('[data-fact=general]')).toHaveAttribute('aria-current', 'step')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await checkA11y(page)
+})

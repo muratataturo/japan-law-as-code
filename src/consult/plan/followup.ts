@@ -1,3 +1,4 @@
+import { familyTransfer } from './family-transfer.ts'
 import { otherTransfer } from '../../router/language.ts'
 import type { Dialog } from '../dialog.ts'
 import { begin, createPlan, focusTopic, setComparison, type Plan } from './index.ts'
@@ -73,6 +74,7 @@ const idOf = (p: Plan['items'][number]) => p.session.rule.id
 function taxContext(plan: Plan, text: string) {
   const hasTax = plan.items.some((p) => ['salary', 'income', 'gift', 'estate', 'allowance'].includes(idOf(p)))
   const s = text.normalize('NFKC').replace(/\s/g, '')
+  if (hasTax && familyTransfer(s) && !/報酬|代わりに|お年玉以外/.test(s)) return true
   return (
     hasTax &&
     !otherTransfer(s) &&

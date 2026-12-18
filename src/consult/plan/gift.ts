@@ -1,6 +1,7 @@
+import { ceremonial, familyTransfer } from './family-transfer.ts'
 import { giftReading } from '../../rules/tax.ts'
 import { otherTransfer } from '../../router/language.ts'
-import { yenAmount } from './salary-input.ts'
+import { salaryPair, yenAmount } from './salary-input.ts'
 import { start } from '../dialog.ts'
 import type { Plan } from './index.ts'
 import refs from '../../../data/references.lock.json' with { type: 'json' }
@@ -19,6 +20,8 @@ export function canGuideGift(question: string) {
   const s = question.normalize('NFKC').replace(/\s/g, '')
   return (
     s.length <= 300 &&
+    !ceremonial.test(s) &&
+    (s.match(/(?:両親|父親?|母親?|祖父母?|祖母|親|友人|兄弟|姉妹|叔父|叔母)から/g)?.length ?? 0) < 2 &&
     !/(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|一昨年|去年|来年|相続時精算|配偶者控除|住宅取得|教育資金|非課税の贈与|結婚(?:・子育て|資金)|法人から|生命保険|みなし贈与|暦年課税ではな|複数の贈与|ほかにも贈与|二人から|2人から/.test(
       s,
     )
@@ -49,11 +52,11 @@ export function suggestedGift(question: string) {
       n +
       ')(?:の|を)贈与)',
   ).exec(s)
-  if (!hit) return
-  const raw = hit[1] || hit[2] || hit[3]
-  if (!/[万億円]$/.test(raw)) return
-  const before = s.slice(0, hit.index),
-    after = s.slice(hit.index + hit[0].length)
+  const found = hit ? { text: hit[0], index: hit.index, raw: hit[1] || hit[2] || hit[3] } : familyTransfer(s)
+  if (!found || !/[万億円]$/.test(found.raw)) return
+  const { raw } = found
+  const before = s.slice(0, found.index),
+    after = s.slice(found.index + found.text.length)
   if (
     /^(?:[0-9%.,円半]|強|弱|台|程度|前後|以上|超|以下|未満|以内|[かやと][0-9]|くらい|ほど|税|でな)/.test(
       after,
@@ -61,7 +64,7 @@ export function suggestedGift(question: string) {
   )
     return
   if (
-    hit[3] &&
+    hit?.[3] &&
     (/[\d.,万円億約]/.test(before.slice(-1)) ||
       /(?:年収|年俸|給与|給与収入|課税所得|所得税|贈与税|控除額|税額|売上|遺産額|借金)(?:は|が|:)?$/.test(
         before,
@@ -72,7 +75,11 @@ export function suggestedGift(question: string) {
     /(?:額面年収|年収|年俸|給与収入|年間の?給与|給与(?:は|が)?年)(?:は|が|:)?[0-9,〇零一二三四五六七八九十百千万億]+円?/g,
     '',
   )
-  if (/[\d〇零一二三四五六七八九十百千][\d,〇零一二三四五六七八九十百千]*[万億円]/.test(rest)) return
+  if (/[\d〇零一二三四五六七八九十百千][\d,〇零一二三四五六七八九十百千]*[万億円]/.test(rest)) {
+    // Two separate salary amounts must form an explicit comparison. Otherwise
+    // another amount could be a second gift and requires manual confirmation.
+    if (familyTransfer(s)?.index !== found.index || !salaryPair(s)) return
+  }
   const value = yenAmount(raw)
   if (value && value <= 1_000_000_000_000) return value
 }

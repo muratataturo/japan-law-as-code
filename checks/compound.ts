@@ -153,6 +153,142 @@ export const spoken: [string, string[]][] = [
 
 // Expected labels stay hand-written. They are neither populated nor repaired by the classifier.
 export type ConsultExample = { question: string; expected: string[]; gross?: number | null }
+
+// Fixed set of 30 phrasings first measured at b45c3f1.
+export const contextExamples: ConsultExample[] = [
+  {
+    question: '年収5000万だと国と自治体にそれぞれいくら払うの？',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '給与年収は5000万円。住民税、所得税、復興税の内訳と確定申告について知りたい',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金、申告が必要かと、親から結婚祝いにもらった300万円に贈与税がかかるか知りたい',
+    expected: ['salary', 'gift'],
+    gross: 50000000,
+  },
+  {
+    question: '正社員で年俸5千万。税金とかいろいろ引かれたら実際いくら残る？',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '5000万の年収で手取りと税の内訳。来年子供が生まれたら違う？',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '年収5,000万円と6,000万円では、所得税・住民税にどれだけ差が出る？',
+    expected: ['salary'],
+    gross: null,
+  },
+  {
+    question: '遺産1億を妻と子供2人で分けたら取り分は？税金は総額いくら？',
+    expected: ['inheritance', 'estate'],
+  },
+  {
+    question: '夫が亡くなり、子供は2人。相続する割合と基礎控除額と相続税が知りたい',
+    expected: ['inheritance', 'allowance', 'estate'],
+  },
+  {
+    question: 'お父さんが亡くなった。死亡届の期限と、遺産はどう分けるの？',
+    expected: ['registry', 'inheritance'],
+  },
+  {
+    question: '母から今年300万、父から200万を贈与された。自分の給与は年収500万で、各税金はいくら？',
+    expected: ['salary', 'gift'],
+    gross: 5000000,
+  },
+  {
+    question: '時給千円で実働9時間、休みは昼の30分しかもらえません。賃金も休憩も違法？',
+    expected: ['wage', 'break'],
+  },
+  {
+    question: '週に3日のパート。半年働くと有休は何日つくの？何日使わないといけない？',
+    expected: ['leave', 'designation'],
+  },
+  {
+    question: 'アルバイトの時給が最低賃金以上かと、休憩を何分もらえるか知りたい',
+    expected: ['wage', 'break'],
+  },
+  {
+    question: 'バイトをいきなりクビと言われた。有給が残ってるけど、解雇予告手当は？',
+    expected: ['leave', 'notice'],
+  },
+  {
+    question: '契約社員5年目です。無期雇用に変えられる？有給は何日？',
+    expected: ['conversion', 'leave'],
+  },
+  {
+    question: '生まれた子の届けはいつまで？出産後何週間で職場に戻れる？',
+    expected: ['registry', 'postpartum'],
+  },
+  {
+    question: '18歳になったら大人？親の許可なく結婚できるし選挙にも行ける？',
+    expected: ['adult', 'marriage', 'election'],
+  },
+  {
+    question: '17歳が親に黙ってネットで服を買った。契約を取り消すか返品はできる？',
+    expected: ['minor', 'mail-return'],
+  },
+  {
+    question: '通販の定期購入をやめたい。解約料と返品条件を教えて',
+    expected: ['cancellation', 'mail-return'],
+  },
+  {
+    question: '消費者契約でキャンセル料と支払いが遅れたときの違約金に上限ある？',
+    expected: ['cancellation', 'consumer-delay'],
+  },
+  {
+    question: '知人に100万貸した。年利20%と、返済が遅れた場合の延滞金の上限をそれぞれ教えて',
+    expected: ['interest', 'damages'],
+  },
+  {
+    question: '土地を借りるときと家を借りるとき、普通の契約期間はどう違いますか',
+    expected: ['land', 'building'],
+  },
+  {
+    question: '行政処分に納得いかない。審査請求と取消訴訟の締め切り日は？',
+    expected: ['appeal', 'suit'],
+  },
+  {
+    question: '処分を争いたい。役所への申立ては何カ月？裁判所に訴えるならいつまで？',
+    expected: ['appeal', 'suit'],
+  },
+  {
+    question: '衆議院で議決するには何人必要？再可決は何人の賛成が必要？',
+    expected: ['quorum', 'repass'],
+  },
+  {
+    question: '年収800万円で贈与税と所得税の両方を計算してほしい',
+    expected: ['salary', 'gift'],
+    gross: 8000000,
+  },
+  {
+    question: '住民税と相続税と贈与税の違いを整理して教えて',
+    expected: ['salary', 'estate', 'gift'],
+    gross: null,
+  },
+  {
+    question: '休憩時間・時給・有給・会社の解雇予告は何日かを一度に聞きたい',
+    expected: ['break', 'wage', 'leave', 'notice'],
+  },
+  {
+    question: 'パートの有給日数、休憩時間、時給と税金・手取りを一覧にして',
+    expected: ['leave', 'break', 'wage', 'salary'],
+    gross: null,
+  },
+  {
+    question: '年収1千万と2千万の税負担と、100万円を親からもらったときの税金もお願い',
+    expected: ['salary', 'gift'],
+    gross: null,
+  },
+]
+
 export const compoundExamples: ConsultExample[] = [
   ...salaryQuestions.map(([question, gross]) => ({ question, gross, expected: ['salary'] })),
   ...[...groups, ...spoken].map(([question, expected]) => ({ question, expected })),
@@ -313,5 +449,52 @@ export const compoundExamples: ConsultExample[] = [
   {
     question: '祖父の不動産を生前贈与と相続で比べたい。税金と法定相続分は？',
     expected: ['estate', 'gift', 'inheritance'],
+  },
+  ...contextExamples,
+  // Additional cases for nearby concepts and conflicting amounts.
+  {
+    question: '年収500万と700万の税金の差と、親から100万円もらった分の税金は？',
+    expected: ['salary', 'gift'],
+    gross: null,
+  },
+  {
+    question: '年収5000万。親から借りた500万円の返済と所得税・住民税の内訳は？',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '年収800万円で、成人祝いとして父から100万円もらった。給与の税金と贈与税は？',
+    expected: ['salary', 'gift'],
+    gross: 8000000,
+  },
+  {
+    question: '贈与税と年収500万円の所得税について。祖父から200万円、父から300万円もらった',
+    expected: ['gift', 'salary'],
+    gross: 5000000,
+  },
+  {
+    question: '年収500万円の住民税と、結婚祝いでもらったお金に贈与税がかかるか知りたい',
+    expected: ['salary', 'gift'],
+    gross: 5000000,
+  },
+  {
+    question: '週3日、半年勤務の有給日数と毎年何日消化しないといけないか教えて',
+    expected: ['leave', 'designation'],
+  },
+  {
+    question: '会社から貰った有休、何日つく？年に何日取得が義務？休憩時間も教えて',
+    expected: ['leave', 'designation', 'break'],
+  },
+  {
+    question: 'ネットで靴を注文したけど返品はできる？解約時の違約金も心配',
+    expected: ['mail-return', 'cancellation'],
+  },
+  {
+    question: '行政処分への不服申立てと裁判所に訴える場合では、期限はどう違う？',
+    expected: ['appeal', 'suit'],
+  },
+  {
+    question: '17歳で結婚できる？18歳になったら大人？選挙に行ける年も知りたい',
+    expected: ['marriage', 'adult', 'election'],
   },
 ]

@@ -1,4 +1,5 @@
-import { otherTransfer } from '../../router/language.ts'
+import { ceremonial, ceremonialNotice, familyTransfer } from './family-transfer.ts'
+import { inStorePurchase, otherTransfer } from '../../router/language.ts'
 
 export const giftNotice =
   '親族から受け取ったお金は贈与の候補にしました。贈与の有無、課税方式と財産の区分を確認してください。'
@@ -55,6 +56,10 @@ export function spokenTopics(
       }
       match(
         'designation',
+        /何日(?:は|を)?(?:取ら|とら|使わ|消化し|取得し|休ま)な(?:いと|きゃ|ければ)|何日(?:の)?取得(?:が|は)?(?:義務|必要)/,
+      )
+      match(
+        'designation',
         /(?:会社|雇用主|使用者)(?:側)?(?:は|が)何日(?:分)?(?:を)?(?:取らせ|とらせ|取得させ|指定す)|(?:年に?|毎年|年間に?)?(?:5|五)日(?:は|を)?(?:取らな|とらな|使わな|取らせ|休まな|取得しな|消化しな)|(?:会社|社長|雇用主|使用者)(?:側)?(?:が|から|に)(?:休みを|日を|時季を|取得日を)?指定/,
       )
       match(
@@ -79,12 +84,9 @@ export function spokenTopics(
   // but never assign general / special treatment from the relationship alone.
   if (!s.includes('贈与') && otherTransfer(s)) topics.delete('gift')
   if (/税|納める/.test(s) && !/相続時精算課税|贈与税の申告書/.test(s)) {
-    const moneyFromFamily =
-      /(?:親|父親?|母親?|両親|祖父母?|祖母|夫|妻|兄弟|姉妹)から(?:現金|お金)?(?:[0-9,一二三四五六七八九十百千万億]+円?)(?:を|の)?(?:もらった|貰った|もらう|受け取|贈与)/.exec(
-        s,
-      )
-    if (moneyFromFamily && !otherTransfer(s)) {
-      add('gift', moneyFromFamily[0])
+    const moneyFromFamily = familyTransfer(s)
+    if (moneyFromFamily) {
+      add('gift', moneyFromFamily.text)
       if (!s.includes('贈与')) notices.push(giftNotice)
     }
     if (
@@ -94,6 +96,18 @@ export function spokenTopics(
       match('gift', /贈与/)
       match('estate', /相続/)
     }
+  }
+  // An event named as the reason for a gift is not an eligibility question.
+  if (ceremonial.test(s)) {
+    if (!/結婚(?!の?お?祝|式|資金)|婚姻(?!届|費用)/.test(s)) topics.delete('marriage')
+    if (!/成人(?!の?お?祝|式|の日)|成年年齢|何歳で大人/.test(s)) topics.delete('adult')
+    if (
+      /贈与税|課税(?:対象|され)|税金/.test(s) &&
+      /(?:もらった|もらう|受け取|いただい|貰った|贈与)/.test(s) &&
+      !otherTransfer(s)
+    )
+      match('gift', ceremonial)
+    if (topics.has('gift')) notices.push(ceremonialNotice)
   }
   if (/相続|遺産|亡くな|死亡届/.test(s)) {
     if (
@@ -112,7 +126,7 @@ export function spokenTopics(
       match('inheritance', /(?:それぞれ|ひとり|一人|各自)(?:が|は)?いくら(?:ずつ)?(?:もら|受け取|相続)/)
     match(
       'inheritance',
-      /誰が(?:法定)?相続|相続人(?:は|って|が)(?:誰|だれ)|誰がいくら(?:もら|受け取)|どう分配|誰と分け|遺産分割の割合|(?:兄弟|きょうだい|姉妹|子供|子ども|相続人)でいくらずつ(?:もら|受け取)/,
+      /誰が(?:法定)?相続|相続人(?:は|って|が)(?:誰|だれ)|誰がいくら(?:もら|受け取)|どう分配|誰と分け|遺産分割の割合|相続(?:する|できる|できた|した)割合|(?:兄弟|きょうだい|姉妹|子供|子ども|相続人)でいくらずつ(?:もら|受け取)/,
     )
     if (/亡くな/.test(s) && topics.has('inheritance') && !/年収|所得税|贈与/.test(s))
       match('estate', /税金(?:は|が|を|も|いくら)|税額(?:は|が|を|も|いくら)/)
@@ -123,7 +137,27 @@ export function spokenTopics(
   }
   if (/普通借家|建物賃貸借|借家契約/.test(s) && !/借地借家法/.test(s))
     match('land', /借地(?:は|が|契約は|の期間は)(?:何|[0-9一二三四五六七八九十]+)年/)
+  if (/土地を借り|借地契約/.test(s) && /期間|何年|違い|違う/.test(s))
+    match('building', /(?:家|建物|住宅|部屋|アパート|マンション)を借り/)
   const loan = loanLanguage(s)
+  if (!loan && /消費者契約|購入代金|商品代金|通販代金|サービス料金/.test(s))
+    match(
+      'consumer-delay',
+      /(?:支払い?|代金|料金)(?:を|が|に)?(?:遅れた|遅れ|延滞).{0,12}(?:違約金|延滞金|利息|遅延損害金)/,
+    )
+  if (
+    /ネット(?:で|購入)|オンラインで/.test(s) &&
+    /買った|購入|注文/.test(s) &&
+    !/店舗で購入|個人間|フリマ/.test(s)
+  )
+    match('mail-return', /返品|返せる/)
+  if (/(?:[0-9一二三四五六七八九十]+歳|成年|成人)/.test(s)) match('adult', /大人(?:に|扱い|なの|です|[?。])/)
+  if (
+    topics.has('marriage') &&
+    /親の(?:許可|同意)|保護者の同意/.test(s) &&
+    !/未成年|契約|通販|購入|注文|買い物|取消|取り消|ローン|借入|買った/.test(s)
+  )
+    topics.delete('minor')
   if (
     !loan &&
     topics.has('consumer-delay') &&
@@ -144,7 +178,20 @@ export function spokenTopics(
     /同意|勝手に|取[り]?消|保護者|親に|親の|返品/.test(s)
   )
     match('minor', /未成年|中学生|小学生|(?<!\d)(?:1[0-7]|[5-9])歳(?!以上|未満|から)/)
+  if (inStorePurchase(s) && /返品/.test(s)) {
+    topics.delete('mail-return')
+    if (topics.size)
+      notices.push('店舗で購入した商品の返品は対象外です。通信販売の返品とは区別してください。')
+  }
   if (/役所|行政処分|不服申し?立て|審査請求/.test(s) && !/民事訴訟|刑事訴訟|弁護士|費用/.test(s)) {
+    if (/処分を争|処分に不服|行政処分|処分の取消/.test(s)) {
+      match('appeal', /(?:役所|行政庁|行政機関)(?:へ|に)の?申し?立て/)
+      match('suit', /裁判所に(?:訴え|提訴)|裁判所へ(?:の)?提訴/)
+      if (topics.has('appeal') && topics.has('suit') && !/審査請求|不服申し?立て/.test(s))
+        notices.push(
+          '行政処分について、審査請求と取消訴訟のどちらに当たるかを確認してください。別の申立てや訴訟の期限には使えません。',
+        )
+    }
     match('suit', /(?<!取消|行政)訴訟(?:と|の|は|を|も|が|に|[、・])|裁判(?:は|の期限|を起こ|で争|に訴)/)
     if (topics.has('suit') && !/訴訟の期間と休日|休日|土日|年末年始|裁判所の休|末日/.test(s))
       topics.delete('court-day')
@@ -161,6 +208,11 @@ export function spokenTopics(
   }
   if (/祝日|休日|土日/.test(s))
     match('court-day', /(?:裁判|訴訟)(?:の|手続の)(?:期間の)?(?:末日|最終日|締切|締め切り|期限)/)
+  if (/国会|衆議院|参議院/.test(s) && /再可決|再議決/.test(s) && !/株主総会/.test(s)) {
+    match('quorum', /(?:院|国会)で(?:議事を開く|議決する)(?:の|に)は何人/)
+    if (topics.has('quorum') && !/出席|定足数/.test(s))
+      notices.push('議事に必要な出席議員の数と、再可決に必要な賛成数を区別します。')
+  }
   if (/再可決|再議決/.test(s)) match('quorum', /何人(?:が|の)?出席|議事を開|出席者(?:は|が)何人/)
   if (/(?:議会|議員)/.test(s) && topics.has('repass') && !/国会|衆議院|参議院/.test(s))
     notices.push('再可決は衆議院での法律案を扱います。地方議会の議決は扱えません。')
