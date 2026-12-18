@@ -365,7 +365,9 @@ export function ProofList({ id }: { id?: string }) {
           <FileCode2 size={20} />
           <div>
             <strong>{p.text}</strong>
-            <External href={github('proofs/JapanLaw.lean#L' + __PROOF_LINES__[p.name])}>{p.name}</External>
+            <External href={github('proofs/JapanLaw.lean#L' + __PROOF_LINES__['JapanLaw.' + p.name])}>
+              {p.name}
+            </External>
           </div>
         </div>
       ))}

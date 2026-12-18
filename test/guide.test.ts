@@ -5,6 +5,8 @@ import test from 'node:test'
 import { examples } from '../src/examples/index.ts'
 import { getRule, rules } from '../src/registry.ts'
 import { studyFor } from '../checks/readings.ts'
+import { consultProofs } from '../checks/consult-proofs.ts'
+import { journeys } from '../checks/compound-journeys.ts'
 import { cite } from '../src/source.ts'
 import matrix from '../checks/matrix.json' with { type: 'json' }
 import proofs from '../proofs/results.json' with { type: 'json' }
@@ -73,7 +75,9 @@ test('案内ページからのファイル、ソース行、公開事例、条�
       }
       if (page === 'results' && second) {
         if (id === 'readings') assert.ok(studyFor(second), hint)
-        if (['proofs', 'mutations', 'rule'].includes(id)) assert.ok(getRule(second), hint)
+        if (id === 'compound') assert.ok(journeys.some((x) => x.id === second), hint)
+        if (id === 'proofs') assert.ok(getRule(second) || consultProofs.some((x) => x.id === second), hint)
+        if (['mutations', 'rule'].includes(id)) assert.ok(getRule(second), hint)
       }
     }
   }
