@@ -18,7 +18,7 @@ import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
 import type { Notes, Review } from './review.tsx'
 import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
-import previousExample from '../checks/archive/damages-7b38469.json' with { type: 'json' }
+import { ArchiveLinks } from './archive.tsx'
 import { PreviousVersion } from './previous-version.tsx'
 import { AuditLink } from './audit.tsx'
 import { SampleShelf, publicLink } from './published.tsx'
@@ -332,18 +332,8 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
           JSON を選ぶ
         </button>
       </div>
-      <button
-        className="plain earlier-sample"
-        onClick={() =>
-          void verify(
-            new File([JSON.stringify(previousExample)], '旧版の設例　貸付の遅延損害金（7b38469）', {
-              type: 'application/json',
-            }),
-          )
-        }
-      >
-        旧版の判定ログで試す <ChevronRight size={14} />
-      </button>
+      <h3 className="archive-label">旧版のログで試す</h3>
+      <ArchiveLinks />
       {name && (
         <button
           className="plain dismiss-file"

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
+import { metricLabel, metricValue } from './metrics.tsx'
 import { ArrowRight, ArrowLeftRight, ChevronDown, FileDown } from 'lucide-react'
 import { compareVersions, type VersionComparison } from '../src/compare-versions.ts'
 import type { Receipt } from '../src/receipt.ts'
@@ -41,15 +42,25 @@ export function PreviousVersion({ record, edit }: { record: Receipt; edit: (d: D
         現在の版と比較
       </button>
     )
+  return <Comparison data={data} edit={edit} />
+}
+
+export function Comparison({
+  data,
+  edit,
+  contextual = false,
+  children,
+}: {
+  data: VersionComparison
+  edit: (draft: Draft) => void
+  contextual?: boolean
+  children?: ReactNode
+}) {
   const { changes, saved, current } = data
   const result = current.record.decision
   const different = changes.status || changes.values
-  return (
-    <section className="release-diff" aria-label="版の比較">
-      <h3>
-        <ArrowLeftRight size={17} />
-        {getRule(data.rule)?.name}
-      </h3>
+  const summary = (
+    <>
       <p className="release-summary" role="status">
         {different ? '判定区分または出力値に差があります' : '判定区分と出力値は同じです'}
       </p>
@@ -60,6 +71,19 @@ export function PreviousVersion({ record, edit }: { record: Receipt; edit: (d: D
           </span>
         ))}
       </div>
+    </>
+  )
+  return (
+    <section className="release-diff" aria-label="版の比較">
+      {!contextual && (
+        <>
+          <h3>
+            <ArrowLeftRight size={17} />
+            {getRule(data.rule)?.name}
+          </h3>
+          {summary}
+        </>
+      )}
       <div className="release-pair">
         {(
           [
@@ -69,7 +93,12 @@ export function PreviousVersion({ record, edit }: { record: Receipt; edit: (d: D
         ).map(([title, d]) => (
           <article key={title}>
             <div>
-              <strong>{title}</strong>
+              <strong>
+                {title}
+                <time dateTime={d.asOf} aria-label={'法令基準日 ' + d.asOf}>
+                  {d.asOf}
+                </time>
+              </strong>
               <StatusBadge value={d.status} />
             </div>
             <b>{d.headline}</b>
@@ -81,18 +110,30 @@ export function PreviousVersion({ record, edit }: { record: Receipt; edit: (d: D
         <dl className="release-values">
           {data.values.map((v) => (
             <div key={v.key}>
-              <dt>{v.key}</dt>
+              <dt>{contextual ? metricLabel(data.rule, v.key) : v.key}</dt>
               <dd>
-                {v.before ?? 'なし'} → {v.after ?? 'なし'}
+                <span>
+                  {v.before === null
+                    ? '出力なし'
+                    : contextual
+                      ? metricValue(data.rule, v.key, v.before)
+                      : v.before}
+                </span>
+                {' → '}
+                <strong>
+                  {v.after === null ? 'なし' : contextual ? metricValue(data.rule, v.key, v.after) : v.after}
+                </strong>
               </dd>
             </div>
           ))}
         </dl>
       )}
+      {children}
       <details>
         <summary>
           版・適用範囲・判定手順・引用条文 <ChevronDown size={15} />
         </summary>
+        {contextual && summary}
         <div className="release-pair">
           {(
             [
