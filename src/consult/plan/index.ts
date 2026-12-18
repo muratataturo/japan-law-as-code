@@ -4,7 +4,15 @@ import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
-import { distinctLeavePeriods, giftNotice } from './spoken.ts'
+import {
+  distinctLeavePeriods,
+  giftNotice,
+  deductionNotice,
+  membershipNotice,
+  minorNotice,
+  debtNotice,
+  annualRateNotice,
+} from './spoken.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
 import { answer, ask, progress, type Dialog } from '../dialog.ts'
 import { draft } from './facts.ts'
@@ -38,6 +46,10 @@ export function planNotices(plan: Plan) {
     (n) =>
       (n !== studentNotice || ids.has('salary')) &&
       (n !== giftNotice || pendingGift) &&
+      (n !== deductionNotice || ids.has('allowance')) &&
+      (n !== minorNotice || ids.has('minor')) &&
+      (n !== membershipNotice || ids.has('cancellation') || ids.has('consumer-delay')) &&
+      ((n !== debtNotice && n !== annualRateNotice) || ids.has('interest') || ids.has('damages')) &&
       ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
   )
   if (ids.has('period') && ids.has('court-day')) notes.push(calendarNotice)

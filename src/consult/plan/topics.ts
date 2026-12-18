@@ -1,5 +1,5 @@
 import { calendarTopics } from './calendar.ts'
-import { loanLanguage, spokenTopics } from './spoken.ts'
+import { loanLanguage, membership, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { salary } from '../salary/model.ts'
@@ -114,7 +114,7 @@ export function topicsFor(question: string): Intake {
   // A tax or calculation named inside another title is not itself an extra request.
   if (
     topics.has('allowance') &&
-    !/課税遺産|相続税の?総額|相続税(?!の?(?:基礎)?控除|法15条)|(?:相続|遺産)[^給収贈]{0,20}(?:税額|税金)/.test(
+    !/課税遺産|相続税の?総額|控除した後の(?:税額|税金)|相続税(?!の?(?:基礎)?控除|法15条)|(?:相続|遺産)[^給収贈]{0,20}(?:税額|税金)/.test(
       s,
     )
   )
@@ -135,7 +135,9 @@ export function topicsFor(question: string): Intake {
   if (topics.has('stock') && !/国会|衆議院|参議院|議院|再可決|再議決/.test(s)) topics.delete('quorum')
   if (topics.has('damages') || topics.has('consumer-delay')) {
     const loan = loanLanguage(s) || /利息制限|利息の上限|利息と/.test(s)
-    const retail = /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s)
+    const retail =
+      /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s) ||
+      (!loan && membership.test(s))
     if (/消費者(?:契約)?の遅延損害金/.test(s) && !/(?:貸付|貸金|借入|ローン)(?:の)?遅延損害金/.test(s))
       topics.delete('damages')
     if (loan && !retail && !s.includes('消費者の遅延')) topics.delete('consumer-delay')

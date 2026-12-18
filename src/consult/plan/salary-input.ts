@@ -5,7 +5,7 @@ import { ceiling } from '../salary/tax.ts'
 import { smallNumbers } from '../numbers.ts'
 
 const annual =
-  /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?(?=[\d一二三四五六七八九十百千])/
+  /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|額面で年間|年間支給額|給与の支払金額|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?(?=[\d一二三四五六七八九十百千])/
 const specific = /住民税|区民税|市県民税|都民税|森林環境税|復興特別所得税/
 const burden =
   /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類|差|違い|増減)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|手元に(?:いくら|どれだけ)|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告|(?:国|自治体|市区町村|都道府県)に(?:納め|支払う)(?:る)?(?:税|額|分|金額)/
@@ -58,7 +58,7 @@ export function yenAmount(input: string) {
 }
 
 const amount = String.raw`(?:[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*)(?:円)?`
-const labels = String.raw`(?:額面年収|給与年収|年収|年俸|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
+const labels = String.raw`(?:額面年収|給与年収|額面で年間|年収|年俸|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
 const insurance = String.raw`(?:(?:年間の?|年額)?(?:社会保険料(?:控除)?|社保(?:料|控除)?)(?:の)?(?:年額|年間|合計額|合計|総額|控除額)?)`
 const glue = String.raw`(?:が|は|:|=|の|で|として)?(?:税込み?|額面|年額)?`
 const lead =
@@ -130,6 +130,8 @@ export function salaryScopeWarnings(text: string) {
     notices.push(
       '社会保険料の負担者や期間を確認してください。本人がその年に負担した控除対象の合計額を使います。',
     )
+  if (/(?:年金|配当|家賃|不動産|事業)(?:収入|所得)?(?:の|は|が)?額面で年間/.test(s))
+    notices.push('給与以外の額面は給与年収には使えません。給与の支払金額を別に確認してください。')
   if (investments.test(s))
     notices.push(
       '株式報酬・資産の売却や運用などの課税は対象外です。これらを含む年収からは試算できません。給与だけの条件で確認してください。',
@@ -211,14 +213,21 @@ function multipleAmounts(text: string) {
   )
 }
 
+// 「年収500万円。年収にかかる税金を…」 repeats the topic, not
+// the amount. Preserve competing values, corrections and third parties.
+function salaryMentions(s: string) {
+  const facts = s.replace(
+    /(^|[。!?、,])年収に(?:かかる|掛かる|対する)(?:税金|所得税|住民税|税額)(?![0-9])/g,
+    '$1税金',
+  )
+  return (facts.match(new RegExp(labels, 'g')) ?? []).length
+}
+
 export function salaryWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices = salaryScopeWarnings(text)
   if (/ふるさと納税/.test(s)) notices.push('ふるさと納税の上限額や寄附による控除額は計算できません。')
-  if (
-    salaryPair(text) === undefined &&
-    ((s.match(new RegExp(labels, 'g')) ?? []).length > 1 || multipleAmounts(s))
-  )
+  if (salaryPair(text) === undefined && (salaryMentions(s) > 1 || multipleAmounts(s)))
     notices.push('年収に複数の候補があります。まず一つの年収を選び、結果から別の年収とも比較できます。')
   if (/月給|月収|毎月[0-9,千百万]|月々[0-9,千百万]|月額[0-9,千百万]/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
@@ -250,8 +259,11 @@ export function salaryFacts(text: string): Facts {
   const facts: Facts = {}
   if (
     !rent.test(s) &&
+    (!s.includes('額面で年間') ||
+      (/給与|給料|会社員|サラリーマン|勤務先|パート|アルバイト/.test(s) &&
+        !/年金|事業|不動産|家賃|配当|株|贈与/.test(s))) &&
     !otherYear.test(s) &&
-    (s.match(new RegExp(labels, 'g')) ?? []).length === 1 &&
+    salaryMentions(s) === 1 &&
     !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|副収入|売上|事業所得|個人事業|フリーランス|非居住者|年金収入|昨年|去年|前年/.test(
       s,
     )

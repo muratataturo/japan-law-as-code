@@ -1,3 +1,4 @@
+import { everydayExamples } from './everyday-examples.ts'
 import { fieldExamples } from './field-examples.ts'
 import type { Scalar } from '../src/engine.ts'
 
@@ -507,4 +508,5 @@ export const compoundExamples: ConsultExample[] = [
     expected: ['marriage', 'adult', 'election'],
   },
   ...fieldExamples,
+  ...everydayExamples,
 ]

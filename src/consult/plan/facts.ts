@@ -1,10 +1,11 @@
-import { comparisonWording, incompleteStart } from './calendar.ts'
+import { comparisonWording, incompleteStart, contractTerm } from './calendar.ts'
 import type { Rule, Facts } from '../../engine.ts'
 import { unambiguousText } from '../../router/inputs.ts'
 import { start, type Dialog } from '../dialog.ts'
 import { readReply } from '../reply.ts'
 import { quantityWords } from '../numbers.ts'
 import { salaryFacts } from './salary-input.ts'
+import { separateDebt, shortLateFee } from './spoken.ts'
 import { topicRule } from './topics.ts'
 
 type Label = [key: string, pattern: RegExp]
@@ -77,9 +78,16 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   if (id === 'period') {
     const missing = incompleteStart(question)
     if (missing) return { ...start(rule, question, missing.facts), proposed: Object.keys(missing.facts) }
+    const duration = contractTerm(question)
+    if (duration) return { ...start(rule, question, duration), proposed: Object.keys(duration) }
     return { ...start(rule, comparisonWording(question)), question }
   }
   const d = start(rule, question)
+  if (
+    ['interest', 'damages'].includes(id) &&
+    separateDebt.test(question.normalize('NFKC').replace(/\s/g, ''))
+  )
+    return start(rule, question, {})
   if (ids.length <= 1) return d
   const facts = { ...d.facts }
   // In a combined question, an annual five-day obligation is not a second
@@ -96,6 +104,10 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
       .normalize('NFKC')
       .replace(/\s/g, '')
       .replace(/休憩(?:時間)?を除く(?=週(?:に)?\d+時間)/g, '')
+      .replace(
+        /((?:バイト|アルバイト|パート|会社|職場)(?:に|、))入って(半年|\d+(?:か|カ|ヶ|箇)月)(?=。|です|、|$)/g,
+        '$1勤続$2',
+      )
       .replace(/(週[1-7]日で)(半年|\d+(?:か|カ|ヶ|箇)月)勤務(?=[、。!?,]|です|$)/g, '$1勤続$2')
     if (ids.includes('designation'))
       context = context.replace(
@@ -111,11 +123,19 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
       .replace(/(?:上限|限度)(?:を)?超え(?:ていますか|てる|ますか)?(?=[?？。]|$)/g, '上限の確認'),
   )
   if (!raw) return d
-  const s = quantityWords(raw).replaceAll('パーセント', '%')
+  let s = quantityWords(raw).replaceAll('パーセント', '%')
   if (!unambiguousText(s)) return d
   if (id === 'break' && !/拘束|含む|含め|週の|勤務予定|希望|予定|毎週|残業|所定|応募|変則/.test(s)) {
     // Separate a restatement of the topic from the duration of an actual break.
     const shorter = s
+      .replace(
+        /(実働[0-9]+時間(?:半|[0-9]+分)?)で休み(?:は|が)([0-9]+分)(?:だけ)?(?=。(?:最賃|最低賃金|時給)(?:と|や)休憩)/,
+        '$1で休憩は$2',
+      )
+      .replace(
+        /[。!?](?:最低賃金|最賃|時給)(?:と|や)休憩(?:時間)?(?:は|も|どっちも|どちらも)(?:アウト|違反|大丈夫|問題ない)(?:ですか)?[?。]?$/,
+        '。',
+      )
       .replace(/(\d+時間(?:半|\d+分)?)(?:アルバイト|バイト)し(?:て|た)(?=[、。,!何休]|$)/g, '$1働いて')
       .replace(
         /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:(?:は|について)(?:どうですか|大丈夫|教えて)?|を確認したい)[?。]?$/,
@@ -131,6 +151,29 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
     }
   }
   const multipleLoans = ids.filter((t) => ['interest', 'consumer-delay', 'damages'].includes(t)).length > 1
+  if (
+    multipleLoans &&
+    ids.includes('damages') &&
+    ids.includes('interest') &&
+    !ids.includes('consumer-delay')
+  ) {
+    // Only expand an abbreviated, explicitly annual overdue rate inside
+    // a loan question. Keep the ordinary and overdue percentages separate.
+    const overdue = shortLateFee(s)
+    if (overdue && overdue.includes('年'))
+      s = s.replace(overdue, '、返済が遅れたら' + overdue.slice(overdue.indexOf('年')))
+    if (
+      !/元本|追加|残高|ほかにも|別に|二つ|2つ|複数|残り|利息込み|年収|他の|別の|(?:貸し|借り)換え|借り増し|以前|過去|返済済|完済/.test(
+        s,
+      ) &&
+      (s.match(/[万億]円?|(?<![万億])円/g)?.length ?? 0) === 1
+    ) {
+      s = s.replace(
+        /(^|[、。,:;!?])(?:友人|知人|親(?:戚)?|父|母|銀行|消費者金融)から([0-9,]+(?:万|億)?円)を?借り(?:ています|ている|た|ました)(?=$|[。、,!?])/g,
+        '$1元本$2',
+      )
+    }
+  }
   if (multipleLoans && ['interest', 'consumer-delay', 'damages'].includes(id)) {
     // An isolated quoted rate is not necessarily both the ordinary rate and the late rate.
     delete facts.rate

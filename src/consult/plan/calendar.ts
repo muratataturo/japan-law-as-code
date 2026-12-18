@@ -9,9 +9,38 @@ const datedLength =
   /(?:\d{1,2}月\d{1,2}日|\d{4}[-/]\d{1,2}[-/]\d{1,2}|今日|本日|昨日|明日)から(?:[0-9]{1,3}|[一二三四五六七八九十百]+)(?:(?:か|ヶ|カ|箇)月|日|週間|年)(?:間)?(?=後|の|です|で|なら|は|が|を|[。、,!?]|$)/
 const deadline =
   /いつ(?:まで|に|です|[?。]|$)|期限|締め?切り?|締め日|末日|何日(?:に|まで|です|[?。]|$)|満了|初日|期間の数え方|提出する期間/
+const writtenTerm =
+  /(?:契約|取引)(?:で指定された|で定めた|上の|の期間は)([0-9]{1,3}|[一二三四五六七八九十百]+)(日|週間|(?:か|ヶ|カ|箇)月|年)(?:間)?の(?:期限|満了|末日)/
+
+function lengthUnit(u: string) {
+  return u === '日' ? 'days' : u === '週間' ? 'weeks' : u === '年' ? 'years' : 'months'
+}
+
+// A single contract term specifies a length, never the date or the hour
+// at which the period starts. A second term requires clarification.
+export function contractTerm(text: string) {
+  const valid = unambiguousText(comparisonWording(text))
+  if (
+    !valid ||
+    specific.test(valid) ||
+    /営業日|希望|予定|別の|他の|前の|昨年|去年|変更|延長|更新|から|半月|半日/.test(valid)
+  )
+    return
+  const s = quantityWords(valid)
+  const m = writtenTerm.exec(s)
+  if (
+    !m ||
+    Number(m[1]) < 1 ||
+    Number(m[1]) > 100 ||
+    /[0-9一二三四五六七八九十百]+(?:日|年|週間|(?:か|ヶ|カ|箇)月)/.test(s.replace(m[0], ''))
+  )
+    return
+  return { amount: Number(m[1]), unit: lengthUnit(m[2]) }
+}
+
 const courtRule = /民事(?:裁判|訴訟)|民訴|裁判所?|訴訟(?:の|手続の)(?:期限|期間|締め?切り?|末日)/
 const specific =
-  /審査請求|不服申立|出訴期間|取消訴訟|行政訴訟|行政処分|出生届|死亡届|解雇|有休|年休|有給|産後|クーリング|通販|借地|借家|労働契約|無期転換|確定申告/
+  /審査請求|不服申立|出訴期間|取消訴訟|行政訴訟|行政処分|出生届|死亡届|解雇|有休|年休|有給|産後|クーリング|通販|借地|借家|雇用契約|労働契約|無期転換|確定申告/
 export const calendarNotice =
   'まず、開始時刻と期間の長さから末日を確認します。民法上の休日の扱いは取引慣習によります。民事訴訟では、休日を繰り延べる前の末日から別に確認してください。'
 
@@ -22,9 +51,9 @@ export function calendarTopics(
 ) {
   const timed = s.match(datedLength)?.[0]
   const court = s.match(courtRule)?.[0]
-  const civil = s.match(
-    /民法の?(?:期間|初日|期限)|(?:契約|取引)の?(?:期間の)?(?:締め?切り?|満了|期限|末日)/,
-  )?.[0]
+  const civil =
+    s.match(writtenTerm)?.[0] ??
+    s.match(/民法の?(?:期間|初日|期限)|(?:契約|取引)の?(?:期間の)?(?:締め?切り?|満了|期限|末日)/)?.[0]
   const compare = /(?:違い|違う|同じ|比べ|比較|両方|それぞれ|も確認)/.test(s)
   const daysOff = /祝日|休日|土日|日曜|土曜|休み|年末年始/.test(s)
   if (civil && (daysOff || compare || timed) && !specific.test(s)) add('period', civil)
@@ -72,7 +101,7 @@ export function incompleteStart(text: string) {
   const [, m, d, n, u] = match
   const suffix = '-' + m.padStart(2, '0') + '-' + d.padStart(2, '0')
   if (!validDate('2000' + suffix) || Number(n) < 1 || Number(n) > 100) return
-  const unit = u === '日' ? 'days' : u === '週間' ? 'weeks' : u === '年' ? 'years' : 'months'
+  const unit = lengthUnit(u)
   return {
     suffix,
     prompt: '期間が始まる' + Number(m) + '月' + Number(d) + '日は何年ですか？',

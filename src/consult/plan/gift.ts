@@ -1,4 +1,4 @@
-import { ceremonial, familyLoan, familyTransfer } from './family-transfer.ts'
+import { ceremonial, familyLoan, familyTransfer, otherRecipient } from './family-transfer.ts'
 import { giftReading } from '../../rules/tax.ts'
 import { otherTransfer } from '../../router/language.ts'
 import { salaryPair, yenAmount } from './salary-input.ts'
@@ -55,6 +55,7 @@ export function suggestedGift(question: string) {
   ).exec(s)
   const found = hit ? { text: hit[0], index: hit.index, raw: hit[1] || hit[2] || hit[3] } : familyTransfer(s)
   if (!found || !/[万億円]$/.test(found.raw)) return
+  if (otherRecipient.test(s.slice(found.index + found.text.length))) return
   const { raw } = found
   const before = s.slice(0, found.index),
     after = s.slice(found.index + found.text.length)
@@ -73,7 +74,7 @@ export function suggestedGift(question: string) {
   )
     return
   const rest = (before + ' ' + after).replace(
-    /(?:額面年収|年収|年俸|給与収入|年間の?給与|給与(?:は|が)?年)(?:は|が|:)?[0-9,〇零一二三四五六七八九十百千万億]+円?/g,
+    /(?:額面年収|年収|年俸|給与収入|年間の?給与|給与(?:は|が)?年|月給|月収)(?:は|が|:)?[0-9,〇零一二三四五六七八九十百千万億]+円?/g,
     '',
   )
   if (/[\d〇零一二三四五六七八九十百千][\d,〇零一二三四五六七八九十百千]*[万億円]/.test(rest)) {
