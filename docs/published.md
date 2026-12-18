@@ -2,7 +2,7 @@
 
 [配信中の版](https://muratataturo.github.io/japan-law-as-code/data/version.json)でコミット、法令基準日、判定コードと法源のハッシュを確認できます。検証する版のリポジトリで Node.js 24 以上を使ってください。配信直後はキャッシュに前の版が残ることがあります。
 
-## ブラウザで200件を再計算する
+## ブラウザで公開事例を全件再計算する
 
 [公開ログの一括照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)から「照合を開始」を押します。版を確認した後、公開事例の JSON（圧縮前合計で約1.2 MB）をダウンロードします。照合の対象は配信された公開事例だけです。個人の履歴・レビューは読み込みません。
 
