@@ -1116,12 +1116,12 @@
 
 .report-resources {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 20px;
 }
 .report-resources .reading-start,
-.trace-gate {
+:is(.trace-gate, .intake-gate) {
   margin-bottom: 0;
   display: flex;
   align-items: center;
@@ -1138,31 +1138,31 @@
   font-size: 0;
   gap: 0;
 }
-.trace-gate {
+:is(.trace-gate, .intake-gate) {
   background: #edf5f0;
   border-color: #d3e4da;
 }
-.trace-gate:hover,
+:is(.trace-gate, .intake-gate):hover,
 .report-resources .reading-start:hover {
   border-color: #79a18b;
   background: #e7f2e9;
 }
-.trace-gate svg {
+:is(.trace-gate, .intake-gate) svg {
   flex: none;
   color: var(--brand);
 }
-.trace-gate svg:first-child {
+:is(.trace-gate, .intake-gate) svg:first-child {
   margin-inline: 9px;
 }
-.trace-gate svg:last-child {
+:is(.trace-gate, .intake-gate) svg:last-child {
   margin-left: auto;
 }
-.trace-gate strong {
+:is(.trace-gate, .intake-gate) strong {
   display: block;
   font-size: 15px;
   font-weight: 650;
 }
-.trace-gate small {
+:is(.trace-gate, .intake-gate) small {
   font-size: 13px;
   color: var(--text);
 }
@@ -1181,21 +1181,21 @@
     grid-template-columns: 1fr;
     margin-bottom: 15px;
   }
-  .trace-gate,
+  :is(.trace-gate, .intake-gate),
   .report-resources .reading-start {
     padding: 10px 12px;
     gap: 10px;
   }
-  .trace-gate {
+  :is(.trace-gate, .intake-gate) {
     min-height: 63px;
   }
   .report-resources .reading-start .folios {
     width: 48px;
   }
-  .trace-gate strong {
+  :is(.trace-gate, .intake-gate) strong {
     font-size: 14px;
   }
-  .trace-gate small {
+  :is(.trace-gate, .intake-gate) small {
     display: none;
   }
   .ask-local .text-link {
@@ -1203,5 +1203,29 @@
     width: fit-content;
     margin: 5px auto 0;
     min-height: 40px;
+  }
+}
+
+.intake-gate {
+  background: #f5f3eb;
+  border-color: #e9e2ce;
+}
+.intake-gate > svg:first-child {
+  color: #91611d;
+}
+.all-consult-examples.text-link {
+  display: flex;
+  width: fit-content;
+  margin: 8px auto 12px;
+  min-height: 40px;
+  font-size: 14px;
+  gap: 5px;
+}
+@media (min-width: 761px) and (max-width: 1230px) {
+  .report-resources {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .report-resources .reading-start {
+    grid-column: span 2;
   }
 }

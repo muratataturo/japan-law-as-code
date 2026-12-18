@@ -628,6 +628,14 @@ export function Results({ fragment }: { fragment: string }) {
       </div>
       <div className="report-resources">
         <ReadingLink />
+        <a className="intake-gate" href="#results/compound">
+          <ArrowLeftRight size={26} />
+          <span>
+            <strong>複合質問の検査</strong>
+            <small>一つの質問から拾ったテーマと最初の聞き返しを確かめます。</small>
+          </span>
+          <ArrowRight size={17} />
+        </a>
         <a className="trace-gate" href="#results/consult">
           <MessagesSquare size={29} />
           <span>

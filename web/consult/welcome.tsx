@@ -202,6 +202,12 @@ export function Welcome({
         {more ? '質問例を折りたたむ' : 'ほかの質問例を見る'}
         <ChevronDown size={15} />
       </button>
+      {more && (
+        <a href="#results/compound" className="all-consult-examples text-link">
+          質問例を分野別に探す
+          <ArrowUpRight size={15} />
+        </a>
+      )}
       <p className="ask-local">
         入力はこのブラウザで処理します。相談文は保存されません。{' '}
         <a className="text-link" href="#results/consult">
