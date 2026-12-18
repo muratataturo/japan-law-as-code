@@ -55,14 +55,12 @@ import { ContourLines } from './ornament.tsx'
 import { RateField } from './rate-field.tsx'
 import { Compare, Metrics } from './metrics.tsx'
 
-export type Draft = {
-  id: string
+type Conditions = {
   facts: Facts
   example?: string
   origin?: 'question' | 'record'
-  compare?: Facts
-  comparisonId?: string
 }
+export type Draft = Conditions & { id: string; compare?: Conditions }
 export function fromExample(e: Example): Draft {
   return { id: e.rule, example: e.id, facts: { ...e.facts } }
 }
@@ -235,6 +233,18 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
   const scenario = examples.find((e) => e.id === draft.example)
   const altered = !!scenario && Object.keys(rule.fields).some((k) => scenario.facts[k] !== facts[k])
   const reference = altered ? undefined : scenario?.id
+  const pinned = draft.compare
+  const currentConditions: Conditions = { facts, example: draft.example, origin: draft.origin }
+  const fixedExample = pinned && examples.find((e) => e.id === pinned.example && e.rule === id)
+  const fixedId =
+    pinned && fixedExample && Object.keys(rule.fields).every((k) => fixedExample.facts[k] === pinned.facts[k])
+      ? fixedExample.id
+      : undefined
+  function showComparison() {
+    const panel = document.getElementById('comparison')
+    panel?.scrollIntoView({ block: 'start' })
+    panel?.focus({ preventScroll: true })
+  }
   const [picker, setPicker] = useState<'' | 'rule' | 'case'>('')
   const [ref, setRef] = useState('')
   const [tab, setTab] = useState('steps')
@@ -343,7 +353,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
             </button>
             <button
               className="button outline file-button"
-              aria-label="JSON"
+              aria-label="JSON をダウンロード"
               title="JSON をダウンロード"
               disabled={!current}
               onClick={() => current && downloadJson(current, 'law-' + id + '-' + current.sha256.slice(0, 8))}
@@ -432,13 +442,18 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
           {note}
         </div>
       )}
-      {draft.compare && (
+      {pinned && (
         <Compare
           facts={facts}
           id={id}
-          other={draft.compare}
-          comparisonId={draft.comparisonId}
-          clear={() => change({ ...draft, compare: undefined, comparisonId: undefined })}
+          other={pinned.facts}
+          comparisonId={fixedId}
+          swap={() => change({ id, ...pinned, compare: currentConditions })}
+          clear={() => {
+            change({ ...draft, compare: undefined })
+            outcome.current?.focus({ preventScroll: true })
+            outcome.current?.scrollIntoView({ block: 'start' })
+          }}
         />
       )}
 
@@ -463,7 +478,6 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                     change({
                       ...fromExample(scenario),
                       compare: draft.compare,
-                      comparisonId: draft.comparisonId,
                     })
                   else change({ id, facts: {}, compare: draft.compare })
                 }}
@@ -530,18 +544,15 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               </div>
               <div className="input-foot">
                 <button
-                  disabled={!canCompare && !draft.compare}
+                  disabled={!canCompare && !pinned}
                   className="button outline full"
-                  onClick={() =>
-                    change({
-                      ...draft,
-                      compare: draft.compare ? undefined : { ...facts },
-                      comparisonId: undefined,
-                    })
-                  }
+                  onClick={() => {
+                    if (pinned) showComparison()
+                    else change({ ...draft, compare: currentConditions })
+                  }}
                 >
                   <ArrowLeftRight size={16} />
-                  {draft.compare ? '比較を解除' : '現在の条件を固定して比較'}
+                  {pinned ? '比較表を見る' : '現在の条件を固定して比較'}
                 </button>
                 <span className="auto">
                   <i />

@@ -1,8 +1,8 @@
 import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
-import { ArrowRight, ArrowDown, ArrowUp } from 'lucide-react'
+import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
 import { figureFor } from './visuals.tsx'
-import { decide } from '../src/registry.ts'
+import { decide, getRule } from '../src/registry.ts'
 
 const labels: Record<string, string> = {
   floor: '地域別最低賃金',
@@ -57,6 +57,7 @@ export function metricLabel(rule: string, key: string) {
   if (rule === 'notice' && key === 'days') return '平均賃金'
   return labels[key] ?? key
 }
+const binaryKeys = new Set(['adult', 'eligible', 'restricted', 'met', 'consent', 'indefinite'])
 export function metricValue(rule: string, key: string, val: unknown): string {
   if (typeof val !== 'number') {
     const s = String(val)
@@ -75,8 +76,7 @@ export function metricValue(rule: string, key: string, val: unknown): string {
     return s
   }
   if (key === 'band') return val === 5 ? '通常付与' : '週' + val + '日相当'
-  if (['adult', 'eligible', 'restricted', 'met', 'consent', 'indefinite'].includes(key))
-    return val ? 'はい' : 'いいえ'
+  if (binaryKeys.has(key)) return val ? 'はい' : 'いいえ'
   if (key === 'minimum')
     return (
       number(val) + (rule === 'land' ? '年' : rule === 'election' ? '歳' : rule === 'stock' ? '個' : '人')
@@ -195,79 +195,151 @@ export function Metrics({ decision: d, facts }: { decision: Decision; facts: Fac
     </div>
   )
 }
+function ReadableFact({ value }: { value: string }) {
+  const parts = value.match(/^([\d,]+分)（(\d+時間(?:\d+分)?)）$/)
+  return parts ? (
+    <>
+      <span>{parts[1]}</span>
+      <small>{parts[2]}</small>
+    </>
+  ) : (
+    value
+  )
+}
+
 export function Compare({
   facts,
   id,
   other,
   comparisonId,
+  swap,
   clear,
 }: {
   facts: Facts
   id: string
   other: Facts
   comparisonId?: string
+  swap: () => void
   clear: () => void
 }) {
-  const before = decide(id, other),
-    after = decide(id, facts)
-  const prior = describe(id, other),
-    now = describe(id, facts)
-  const keys = [...new Set([...Object.keys(before.values), ...Object.keys(after.values)])]
-  const changes = now.map(([name, value], i) => [name, prior[i][1], value]).filter(([, a, b]) => a !== b)
+  const before = decide(id, other)
+  const after = decide(id, facts)
+  const fields = Object.entries(getRule(id)!.fields)
+  const prior = describe(id, other)
+  const now = describe(id, facts)
+  function displayInput(i: number, source: Facts, formatted: string) {
+    const [key, field] = fields[i]
+    const input = source[key]
+    if (field.type === 'integer' && typeof input === 'string' && input !== '')
+      return '文字列 ' + JSON.stringify(input)
+    return formatted
+  }
+  const changes = now.flatMap(([name, value], i) => {
+    const key = fields[i][0]
+    if (facts[key] === other[key]) return []
+    return [{ key, name, a: displayInput(i, other, prior[i][1]), b: displayInput(i, facts, value) }]
+  })
+  const outputs = [...new Set([...Object.keys(before.values), ...Object.keys(after.values)])].filter(
+    (k) => before.values[k] !== after.values[k],
+  )
+  const sameConclusion =
+    before.headline === after.headline &&
+    before.status === after.status &&
+    before.detail === after.detail &&
+    outputs.length === 0
   return (
-    <section className="panel compare">
+    <section id="comparison" className="panel compare" tabIndex={-1} aria-labelledby="compare-heading">
       <div className="section-line">
-        <h3>固定した条件との比較</h3>
-        <button className="plain" onClick={clear}>
-          比較を解除
-        </button>
+        <h3 id="compare-heading">条件を比較</h3>
+        <div className="compare-tools">
+          {changes.length > 0 && (
+            <button
+              className="plain"
+              type="button"
+              onClick={swap}
+              aria-label="入れ替え（固定した条件と現在の条件）"
+            >
+              <ArrowLeftRight size={15} />
+              入れ替え
+            </button>
+          )}
+          <button type="button" className="plain" onClick={clear} aria-label="比較を解除">
+            <X size={15} />
+            解除
+          </button>
+        </div>
       </div>
       {!changes.length ? (
         <p className="muted">条件を固定しました。入力を変えると、結果の違いがここに表示されます。</p>
       ) : (
-        <>
-          <div className="change comparison-caption">
-            <strong>変更点</strong>
-            <span>
-              {comparisonId ? <a href={'#case/' + comparisonId}>元の事例を開く</a> : '固定した条件'}
-            </span>
-            <span />
-            <span>現在の条件</span>
-          </div>
-          {changes.map(([name, a, b]) => (
-            <div className="change" key={name}>
-              <strong>{name}</strong>
-              <span>{a}</span>
-              <ArrowRight size={14} />
-              <span>{b}</span>
-            </div>
-          ))}
-          <div className="change conclusions">
-            <strong>判定</strong>
-            <span>{before.headline}</span>
-            <ArrowRight size={14} />
-            <span>{after.headline}</span>
-          </div>
-          {keys
-            .filter((k) => before.values[k] !== after.values[k])
-            .map((k) => {
-              const a = before.values[k],
-                b = after.values[k]
+        <table className="facts-table">
+          <caption className="sr-only">変わった入力、判定、差のある出力</caption>
+          <thead>
+            <tr className="comparison-caption">
+              <th scope="col">項目</th>
+              <th scope="col">
+                {comparisonId ? (
+                  <a href={'#case/' + comparisonId} aria-label="固定した条件の事例を開く">
+                    固定した条件
+                    <ChevronRight size={13} />
+                  </a>
+                ) : (
+                  '固定した条件'
+                )}
+              </th>
+              <th scope="col">現在の条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            {changes.map(({ key, name, a, b }) => (
+              <tr key={key} className="changed-input">
+                <th scope="row">{name}</th>
+                <td>
+                  <ReadableFact value={a} />
+                </td>
+                <td>
+                  <ReadableFact value={b} />
+                </td>
+              </tr>
+            ))}
+            <tr className="conclusions">
+              <th scope="row">判定</th>
+              <td>{before.headline}</td>
+              <td>
+                {sameConclusion ? (
+                  <>
+                    <span className="same-outcome">同じ判定</span>
+                    <span className="sr-only">{after.headline}</span>
+                  </>
+                ) : (
+                  after.headline
+                )}
+              </td>
+            </tr>
+            {outputs.map((key) => {
+              const a = before.values[key],
+                b = after.values[key]
               return (
-                <div className="change" key={k}>
-                  <strong>{metricLabel(id, k)}</strong>
-                  <span>{a === undefined ? '—' : metricValue(id, k, a)}</span>
-                  <ArrowRight size={14} />
-                  <span>
-                    {b === undefined ? '—' : metricValue(id, k, b)}
-                    {typeof a === 'number' &&
+                <tr key={'result-' + key}>
+                  <th scope="row">{metricLabel(id, key)}</th>
+                  <td>{a === undefined ? '出力なし' : metricValue(id, key, a)}</td>
+                  <td>
+                    {b === undefined ? '出力なし' : metricValue(id, key, b)}
+                    {!binaryKeys.has(key) &&
+                      key !== 'band' &&
+                      typeof a === 'number' &&
                       typeof b === 'number' &&
-                      (a < b ? <ArrowUp size={14} /> : <ArrowDown size={14} />)}
-                  </span>
-                </div>
+                      (a < b ? (
+                        <ArrowUp size={14} aria-label="増加" role="img" />
+                      ) : (
+                        <ArrowDown size={14} aria-label="減少" role="img" />
+                      ))}
+                  </td>
+                </tr>
               )
             })}
-        </>
+          </tbody>
+        </table>
       )}
     </section>
   )

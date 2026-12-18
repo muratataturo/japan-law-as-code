@@ -523,6 +523,7 @@ textarea,
 }
 .judgement .headline p,
 .judgement .muted {
+  text-wrap: balance;
   margin-top: 8px;
   font-size: 14px;
   line-height: 1.75;
@@ -1732,5 +1733,142 @@ main > .compare {
   .judgement .headline h3,
   .judgement .headline h3 b {
     font-size: 22px;
+  }
+}
+
+main > .compare {
+  scroll-margin-top: 92px;
+}
+.compare-tools,
+.compare-tools button,
+.facts-table .comparison-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.compare-tools {
+  gap: 14px;
+}
+.compare-tools button {
+  padding: 4px 0;
+  color: var(--brand);
+  font-size: 13px;
+  min-height: 36px;
+}
+.compare-tools button:last-child {
+  color: var(--text);
+}
+.facts-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 10px;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  text-align: left;
+}
+.facts-table :is(td, th) {
+  font-weight: 520;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+  text-align: left;
+  vertical-align: middle;
+  border-top: 1px solid #d3e2d9;
+}
+.facts-table th {
+  font-size: 13px;
+  font-weight: 630;
+}
+.facts-table th:first-child {
+  width: 24%;
+  padding-left: 4px;
+}
+.facts-table thead th {
+  font-size: 12px;
+  color: #506460;
+  letter-spacing: 0.02em;
+}
+.facts-table :is(td, th):last-child {
+  color: var(--deep);
+  font-weight: 675;
+}
+.facts-table td svg {
+  vertical-align: -2px;
+  margin-left: 3px;
+}
+.facts-table td small {
+  font-size: 12px;
+  font-weight: 500;
+  color: #48645a;
+  margin-left: 8px;
+  white-space: nowrap;
+}
+.facts-table .conclusions {
+  background: #e0eee5;
+}
+.facts-table .comparison-caption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--brand);
+}
+.facts-table .same-outcome {
+  color: #305e50;
+}
+@media (max-width: 760px) {
+  main > .compare {
+    padding: 12px 14px;
+    scroll-margin-top: 76px;
+  }
+  .compare-tools {
+    gap: 12px;
+  }
+  .compare-tools button {
+    min-height: 38px;
+  }
+  .facts-table {
+    font-size: 13px;
+    margin-top: 6px;
+  }
+  .facts-table :is(td, th) {
+    padding: 9px 6px;
+  }
+  .facts-table th:first-child {
+    width: 25%;
+    padding-left: 2px;
+  }
+  .facts-table th {
+    font-size: 12px;
+  }
+  .facts-table .comparison-caption a {
+    gap: 0;
+  }
+  .facts-table td small {
+    display: block;
+    margin: 1px 0 0;
+  }
+  .facts-table td svg {
+    margin-left: 0;
+  }
+  .facts-table .conclusions td {
+    text-wrap: balance;
+  }
+}
+@media (max-width: 364px) {
+  main > .compare {
+    padding: 10px;
+  }
+  .facts-table :is(td, th) {
+    padding: 8px 4px;
+  }
+  .facts-table :is(th, td) {
+    font-size: 12px;
+  }
+  .facts-table .comparison-caption a svg {
+    display: none;
+  }
+  .compare-tools button {
+    font-size: 12px;
   }
 }

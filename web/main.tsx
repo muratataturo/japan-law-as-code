@@ -55,7 +55,7 @@ function route() {
     const a = examples.find((e) => e.id === key)
     const b = examples.find((e) => e.id === peer)
     if (a && b && a.rule === b.rule && a !== b)
-      return { page: 'work', draft: { ...fromExample(b), compare: a.facts, comparisonId: a.id } }
+      return { page: 'work', draft: { ...fromExample(b), compare: { facts: a.facts, example: a.id } } }
   }
   if (name === 'case') {
     const e = examples.find((x) => x.id === key)
