@@ -4,6 +4,8 @@ import { Dialog } from '../ui.tsx'
 import { focusTopic, type Plan, type Part } from '../../src/consult/plan/index.ts'
 import { extendConsult, proposeFollowUp, type Suggestion } from '../../src/consult/plan/followup.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
+import { yen } from '../../src/rules/tax.ts'
+import type { Revision } from '../../src/consult/plan/insurance-change.ts'
 import { salary } from '../../src/consult/salary/model.ts'
 import { suggestedGift } from '../../src/consult/plan/gift.ts'
 import { formatValue } from '../../src/consult/options.ts'
@@ -46,7 +48,15 @@ function samples(plan: Plan) {
   for (const [target, q, context] of alternatives) {
     if (!known.has(target) && (!context || context.some((k) => known.has(k)))) options.push(q)
   }
-  return options.slice(0, 2)
+  const examples = options.slice(0, 2)
+  if (
+    pay?.confirmed &&
+    pay.session.facts.insurance === 0 &&
+    Number(pay.session.facts.gross) >= 1_500_000 &&
+    (plan.compareGross ?? Infinity) >= 1_500_000
+  )
+    examples.push('社会保険料控除が年150万円なら？')
+  return examples
 }
 
 function preview({ session }: Part) {
@@ -60,6 +70,49 @@ function preview({ session }: Part) {
     if (candidate) return '贈与の候補 ' + money(candidate) + '・区分は未確認'
   }
   return fields.length ? '入力候補　' + fields.join('、') : '必要な条件を順に確認します'
+}
+
+function RevisionLine({ label, amount }: { label: string; amount: Revision['rows'][number]['tax'] }) {
+  const { after, delta } = amount
+  return (
+    <div>
+      <dt>{label}</dt>
+      <dd>
+        <strong>{yen(after)}</strong>
+        <span>{delta === 0 ? '変化なし' : yen(Math.abs(delta)) + (delta > 0 ? '増' : '減')}</span>
+      </dd>
+    </div>
+  )
+}
+
+function InsuranceChange({ proposal, submit }: { proposal: Revision; submit: () => void }) {
+  return (
+    <>
+      <div className="follow-money">
+        <span>{money(proposal.before)}</span>
+        <ArrowRight aria-hidden size={18} />
+        <b>{money(proposal.amount)}</b>
+      </div>
+      <p>
+        2026年に本人が負担した年額として扱います。保険料そのものは計算しません。
+        {proposal.rows.length === 2 ? '両方の年収に同じ控除額を使います。' : null}
+      </p>
+      {proposal.rows.map(({ gross, tax, balance }) => (
+        <section className="follow-delta" key={gross} aria-label={'変更後の試算　年収' + money(gross)}>
+          <h4>
+            年収{money(gross)} <span>{balance ? '台東区の例' : '地域の税額は保留'}</span>
+          </h4>
+          <dl>
+            <RevisionLine label={balance ? '4税の合計' : '所得税と復興特別所得税の小計'} amount={tax} />
+            {balance && <RevisionLine label="年間差引額" amount={balance} />}
+          </dl>
+        </section>
+      ))}
+      <button type="button" className="button primary follow-action" onClick={submit}>
+        この控除額で再計算する <ArrowRight size={16} />
+      </button>
+    </>
+  )
 }
 
 function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) => void; close: () => void }) {
@@ -95,7 +148,11 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
       <div className="dialog-content follow">
         {!proposal ? (
           <>
-            <p>これまでの回答を残して、別のテーマを追加できます。追加する前に内容を確認します。</p>
+            <p>
+              {plan.items.some((p) => p.session.rule.id === 'salary' && p.confirmed)
+                ? '年収の比較や控除額の変更、別のテーマの追加ができます。反映する前に内容を確認します。'
+                : 'これまでの回答を残して、別のテーマを追加できます。追加する前に内容を確認します。'}
+            </p>
             <form
               onSubmit={(e) => {
                 e.preventDefault()
@@ -163,13 +220,15 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
               </button>
             </div>
             <h3 tabIndex={-1} ref={title}>
-              {proposal.kind === 'compare'
-                ? '年収だけを変えて比較しますか？'
-                : proposal.kind === 'topics'
-                  ? proposal.added.length
-                    ? '追加するテーマ'
-                    : 'すでに相談にあるテーマ'
-                  : '質問の内容を確認してください'}
+              {proposal.kind === 'insurance'
+                ? '年間の社会保険料控除を変更しますか？'
+                : proposal.kind === 'compare'
+                  ? '年収だけを変えて比較しますか？'
+                  : proposal.kind === 'topics'
+                    ? proposal.added.length
+                      ? '追加するテーマ'
+                      : 'すでに相談にあるテーマ'
+                    : '質問の内容を確認してください'}
             </h3>
             {proposal.kind === 'compare' ? (
               <>
@@ -190,6 +249,8 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
                   この条件で比較する <ArrowRight size={16} />
                 </button>
               </>
+            ) : proposal.kind === 'insurance' ? (
+              <InsuranceChange proposal={proposal} submit={() => submit([])} />
             ) : proposal.kind === 'topics' ? (
               <>
                 {proposal.next.notices.map((n, i) => (
