@@ -1,0 +1,160 @@
+import { rules, getRule } from '../../registry.ts'
+import { route } from '../../router/index.ts'
+import { salary } from '../salary/model.ts'
+import { salaryIntent, salaryWarnings } from './salary-input.ts'
+
+export const topicRule = (id: string) => (id === 'salary' ? salary : getRule(id))
+export type Topic = { id: string; trigger: string }
+export type Intake = { topics: Topic[]; notices: string[] }
+
+const supplements: Record<string, RegExp> = {
+  break: /休憩(?!所|室|場|スペース)/,
+  wage: /時給(?=(?:の?(?:最低|下限)|(?:や|と|も|・|、)(?:有給|有休|年休|休憩|休けい)))|(?:有休|有給|年休|有給休暇|休憩|休憩時間)(?:と|や|・|、)時給(?!計算|換算)/,
+  designation:
+    /年(?:間)?(?:に)?(?:5|五)日(?:の)?(?:有給|有休|取得|消化|義務)|(?:5|五)日(?:取得|消化)(?:の)?義務/,
+  adult: /(?<!未)成人(?!の日|式)|(?<!未)成年(?:になる|と|や|、|・|は|って|いつ)/,
+  marriage: /婚姻(?!届|費用)/,
+  election: /選挙(?:は|や|と|に|で|も|の投票|、|・|$)/,
+  appeal: /不服申し?立て/,
+  suit: /行政訴訟/,
+  inheritance: /取り分|遺産の分け|相続の分け|法定の相続割合/,
+  allowance: /基礎控除|非課税枠/,
+  estate: /相続税|遺産にかかる税/,
+  interest: /利息|借入(?:れ)?(?:の)?金利|貸付(?:け)?(?:の)?利率|通常(?:の)?(?:金利|利率|年率)/,
+  damages: /遅延(?:利息|利率|損害金)|延滞利息/,
+  cancellation: /解約(?:時の)?違約金|キャンセル(?:時の)?違約金/,
+  'mail-return': /通信販売|ネット(?:通販|ショッピング)/,
+  minor: /未成年(?:者)?(?:の|が|でも)?(?:契約|購入|同意)|親(?:の)?同意/,
+  quorum: /定足数/,
+  repass: /再可決|再議決/,
+  amendment: /改憲/,
+}
+const noticePatterns: [RegExp, string][] = [
+  [
+    /残業(?:代|手当)|割増賃金|深夜割増|休日出勤手当/,
+    '残業代・割増賃金の金額は計算できません。休憩や最低賃金の結果とは別に確認してください。',
+  ],
+  [/退職金|失業(?:保険|手当)|離職票/, '退職金や雇用保険の給付は対象外です。'],
+  [/不当解雇|解雇の(?:有効|正当)|解雇(?:できる|していい)/, '解雇自体の有効性は判定できません。'],
+  [/雇止め|雇い止め/, '雇止めの可否は判定できません。無期転換の申込要件とは別に確認してください。'],
+  [/遺留分|相続放棄の期限|遺言(?:の効力|書の書き方)/, '遺留分・相続放棄の期限・遺言の効力は対象外です。'],
+  [
+    /消費税|固定資産税|自動車税|法人税|事業税|印紙税/,
+    '消費税や資産・事業に関する税はこの試算に含まれません。',
+  ],
+  [/養育費|財産分与|親権/, '養育費・財産分与・親権の判断は扱えません。'],
+  [/天気|天候|明日の気温/, '天気や気温は確認できません。'],
+]
+
+// Independent requested topics are different from alternative meanings of the same phrase.
+// Keep the default top-three search unchanged for the regular picker and for ambiguous queries.
+export function topicsFor(question: string): Intake {
+  if (!question.trim() || question.length > 300) return { topics: [], notices: [] }
+  const s = question.normalize('NFKC').replace(/\s/g, '')
+  const exact = rules.find((r) => r.name === s)
+  if (exact) return { topics: [{ id: exact.id, trigger: s }], notices: [] }
+  const pay = salaryIntent(question)
+  const topics = new Map<string, string>()
+  const notices = noticePatterns.filter(([pattern]) => pattern.test(s)).map(([, n]) => n)
+  function add(id: string, trigger: string) {
+    const current = topics.get(id)
+    if (
+      !current ||
+      (s.indexOf(trigger) >= 0 && (s.indexOf(current) < 0 || s.indexOf(trigger) < s.indexOf(current)))
+    )
+      topics.set(id, trigger)
+  }
+  // Search the whole question and independent sentences. This also prevents a negative
+  // keyword in a different sentence from suppressing a clearly requested topic.
+  for (const line of new Set([s, ...s.split(/[。！？!?\n；;]/).filter(Boolean)])) {
+    for (const m of route(line, true, rules.length).matches) if (m.direct) add(m.id, m.terms[0])
+  }
+  for (const [id, re] of Object.entries(supplements)) {
+    const hit = s.match(re)
+    if (!hit) continue
+    if (id === 'allowance' && !/(?:遺産|相続|亡くな)/.test(s)) continue
+    if (id === 'inheritance' && !/遺産|亡くな|相続|法定の/.test(s)) continue
+    if (id === 'break' && /休憩は(?:いい|結構)|休憩(?:所|室|場|スペース)/.test(s)) continue
+    if (id === 'wage' && /希望時給|求人|時給(?:換算|計算)|時給の希望|平均時給/.test(s)) continue
+    if (id === 'marriage' && /離婚|婚姻届|結婚式/.test(s)) continue
+    if (id === 'election' && /人気投票|投票所|投票用紙/.test(s)) continue
+    add(id, hit[0])
+  }
+  if (/相続|遺産|亡くな/.test(s)) {
+    const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
+    if (split) add('inheritance', split[0])
+    const tax = s.match(/(?:相続|遺産).{0,18}?(?:税金|税額)/)
+    if (tax && !/課税所得|給与|年収|贈与税/.test(tax[0])) add('estate', tax[0])
+  }
+  if (pay) {
+    if (!/(?:課税所得|課税総所得|所得控除後)(?:金額)?(?:が|は|:)?[0-9千百十万一二三四五六七八九]/.test(s))
+      topics.delete('income')
+    add('salary', s.match(/年収|給与|年俸|住民税|税金|手取り|森林環境税/)?.[0] ?? '給与の税金')
+    notices.push(...salaryWarnings(s))
+  }
+  // A tax or calculation named inside another title is not itself an extra request.
+  if (
+    topics.has('allowance') &&
+    !/課税遺産|相続税の?総額|相続税(?!の?(?:基礎)?控除|法15条)|(?:相続|遺産)[^給収贈]{0,20}(?:税額|税金)/.test(
+      s,
+    )
+  )
+    topics.delete('estate')
+  if (topics.has('allowance') && /相続税の計算で養子/.test(s) && !/総額|税額/.test(s)) topics.delete('estate')
+  if (
+    topics.has('designation') &&
+    !/付与|(?:有給|年休|有休)(?:休暇)?の?日数|何日(?:もら|取れ|つく)|(?:有給|有休|年休)(?:休暇)?[とや・、]|(?:取得|義務)(?:と|や|・|、)(?:有給|有休|年休)/.test(
+      s,
+    )
+  )
+    topics.delete('leave')
+  if (
+    (topics.has('wage-conversion') || topics.has('wage-commission')) &&
+    !/地域別|都道府県|かつ時給|時給[がは]?\d/.test(s)
+  )
+    topics.delete('wage')
+  if (topics.has('stock') && !/国会|衆議院|参議院|議院|再可決|再議決/.test(s)) topics.delete('quorum')
+  if (topics.has('damages') || topics.has('consumer-delay')) {
+    const loan = /貸金|借金|借入|貸付|利息制限|ローン|元本|年利|返済|利息の上限|利息と/.test(s)
+    const retail = /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s)
+    if (/消費者(?:契約)?の遅延損害金/.test(s) && !/(?:貸付|貸金|借入|ローン)(?:の)?遅延損害金/.test(s))
+      topics.delete('damages')
+    if (loan && !retail && !s.includes('消費者の遅延')) topics.delete('consumer-delay')
+    else if (retail && !loan) topics.delete('damages')
+    else if (!loan && !retail && topics.size === 2 && topics.has('damages') && topics.has('consumer-delay'))
+      return { topics: [], notices }
+    if (
+      !/通常|借入(?:れ)?金利|利息制限法1条|利息の上限|年利(?!息)|金利|(?<!遅延|延滞)利息(?!制限法(?:第)?[47]条)/.test(
+        s,
+      )
+    )
+      topics.delete('interest')
+  }
+  if (
+    /(?:相続|遺産).*(?:贈与税|生前贈与)/.test(s) &&
+    !/(?:遺産の取り分|法定相続分|相続割合|どう分け|分割)/.test(s) &&
+    topics.get('inheritance') === '法定相続'
+  )
+    topics.delete('inheritance')
+  for (const rule of [...rules, salary]) {
+    const i = s.indexOf(rule.name)
+    if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
+  }
+  for (const [id, label] of topics) {
+    const end = s.indexOf(label)
+    if (
+      end >= 0 &&
+      /^(?:の?こと)?(?:は|を|に)?(?:不要|いいです|結構|以外|除いて|除く|抜き|聞いていない|関係ない|いらない|ではなく|じゃなく)/.test(
+        s.slice(end + label.length),
+      )
+    )
+      topics.delete(id)
+  }
+  const at = (label: string) => (s.includes(label) ? s.indexOf(label) : s.length)
+  return {
+    topics: [...topics]
+      .map(([id, trigger]) => ({ id, trigger }))
+      .sort((a, b) => at(a.trigger) - at(b.trigger)),
+    notices,
+  }
+}
