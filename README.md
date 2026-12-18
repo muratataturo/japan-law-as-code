@@ -41,7 +41,7 @@
 
 ## どこまで判定できるか
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社の7分野で、24法令から257項を抜粋し、条件を限定した36ルールを実装しています。[9,592件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社の7分野で、24法令から257項を抜粋し、条件を限定した36ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 

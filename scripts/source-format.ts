@@ -175,6 +175,7 @@ export function checkRevisionHistory(
     currentAtCheck: string
     from: string
     priorStatus: string | null
+    previousAbsent?: boolean
   },
 ) {
   object(value)
@@ -191,6 +192,11 @@ export function checkRevisionHistory(
   assert.equal(current[0].amendment_enforcement_date, expected.from)
   if (expected.previous !== null) {
     const previous = revisions.filter((r) => r.law_revision_id === expected.previous)
+    if (expected.previousAbsent) {
+      assert.equal(expected.priorStatus, null)
+      assert.equal(previous.length, 0, '記録時には掲載のなかった履歴 ID です。')
+      return
+    }
     assert.equal(previous.length, 1)
     assert.equal(previous[0].current_revision_status, expected.priorStatus)
   }

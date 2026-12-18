@@ -1,0 +1,477 @@
+{
+  "asOf": "2026-12-18",
+  "downloadedAt": "2026-12-18T16:15:49.220Z",
+  "verifiedAt": "2026-12-18T16:17:31.960Z",
+  "source": "https://laws.e-gov.go.jp/api/2/laws?asof=2026-12-18&limit=15000&omit_current_revision_info=true&response_format=json",
+  "previousCatalog": "f72f0b29d1430bd0550931dc9ba3c2a74b91e6c47d864eae39d418bfb75ccb5b",
+  "catalogSha256": "ab650a5074c61c179d88f433d20e640465fc8ee9dba8eec37f8d2f6dc3422d88",
+  "checks": [
+    {
+      "checkedAt": "2026-12-18T16:22:13.682Z",
+      "rows": 9593,
+      "changed": 0,
+      "statusMissing": 563,
+      "sha256": "55fab872edc413863279d277689af4105d1cf1c3de72833123f9e5d23e933837"
+    },
+    {
+      "checkedAt": "2026-12-18T16:22:23.022Z",
+      "rows": 9593,
+      "changed": 0,
+      "statusMissing": 1981,
+      "sha256": "79b737ee9dbe7063205266c9a99dd0ba238054c798cdbfc9888a57d6e2234208"
+    },
+    {
+      "checkedAt": "2026-12-18T16:22:32.787Z",
+      "rows": 9593,
+      "changed": 0,
+      "statusMissing": 0,
+      "sha256": "ab650a5074c61c179d88f433d20e640465fc8ee9dba8eec37f8d2f6dc3422d88"
+    }
+  ],
+  "entries": [
+    {
+      "id": "141AC0000000053",
+      "title": "公証人法",
+      "previous": "141AC0000000053_20260624_508AC0000000046",
+      "currentAtCheck": "141AC0000000053_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/141AC0000000053?response_format=json"
+    },
+    {
+      "id": "323AC0000000122",
+      "title": "風俗営業等の規制及び業務の適正化等に関する法律",
+      "previous": "323AC0000000122_20251128_507AC0000000045",
+      "currentAtCheck": "323AC0000000122_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "previousAlias": "風営適正化法,風適法,風営法",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/323AC0000000122?response_format=json"
+    },
+    {
+      "id": "323AC0000000158",
+      "title": "競馬法",
+      "previous": "323AC0000000158_20250601_504AC0000000068",
+      "currentAtCheck": "323AC0000000158_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/323AC0000000158?response_format=json"
+    },
+    {
+      "id": "323AC1000000186",
+      "title": "消防法",
+      "previous": "323AC1000000186_20250601_504AC0000000068",
+      "currentAtCheck": "323AC1000000186_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/323AC1000000186?response_format=json"
+    },
+    {
+      "id": "323AC1000000209",
+      "title": "自転車競技法",
+      "previous": "323AC1000000209_20250601_504AC0000000068",
+      "currentAtCheck": "323AC1000000209_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/323AC1000000209?response_format=json"
+    },
+    {
+      "id": "324AC0000000100",
+      "title": "建設業法",
+      "previous": "324AC0000000100_20251212_506AC0000000049",
+      "currentAtCheck": "324AC0000000100_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/324AC0000000100?response_format=json"
+    },
+    {
+      "id": "325AC1000000208",
+      "title": "小型自動車競走法",
+      "previous": "325AC1000000208_20250601_504AC0000000068",
+      "currentAtCheck": "325AC1000000208_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/325AC1000000208?response_format=json"
+    },
+    {
+      "id": "327AC1000000176",
+      "title": "宅地建物取引業法",
+      "previous": "327AC1000000176_20260401_507AC0000000068",
+      "currentAtCheck": "327AC1000000176_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/327AC1000000176?response_format=json"
+    },
+    {
+      "id": "327CO0000000149",
+      "title": "日本国とアメリカ合衆国との間の相互協力及び安全保障条約第六条に基づく施設及び区域並びに日本国における合衆国軍隊の地位に関する協定の実施に伴う土地等の使用等に関する特別措置法施行令",
+      "previous": "327CO0000000149_20070901_419CO0000000270",
+      "currentAtCheck": "327CO0000000149_20070901_419CO0000000270",
+      "from": "2007-09-01",
+      "priorStatus": "CurrentEnforced",
+      "previousAlias": "駐留軍用地特別措置法施行令,米軍用地特措法施行令",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/327CO0000000149?response_format=json"
+    },
+    {
+      "id": "329AC0000000205",
+      "title": "日本中央競馬会法",
+      "previous": "329AC0000000205_20260910_508AC0000000011",
+      "currentAtCheck": "329AC0000000205_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/329AC0000000205?response_format=json"
+    },
+    {
+      "id": "333AC0000000128",
+      "title": "国家公務員共済組合法",
+      "previous": "333AC0000000128_20261118_508AC0000000082",
+      "currentAtCheck": "333AC0000000128_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/333AC0000000128?response_format=json"
+    },
+    {
+      "id": "335AC0000000105",
+      "title": "道路交通法",
+      "previous": "335AC0000000105_20260721_508AC0000000052",
+      "currentAtCheck": "335AC0000000105_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/335AC0000000105?response_format=json"
+    },
+    {
+      "id": "336AC0000000223",
+      "title": "災害対策基本法",
+      "previous": "336AC0000000223_20261102_508AC0000000062",
+      "currentAtCheck": "336AC0000000223_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/336AC0000000223?response_format=json"
+    },
+    {
+      "id": "340AC0000000124",
+      "title": "地方住宅供給公社法",
+      "previous": "340AC0000000124_20260903_508AC0000000027",
+      "currentAtCheck": "340AC0000000124_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/340AC0000000124?response_format=json"
+    },
+    {
+      "id": "340AC0000000144",
+      "title": "財産及び請求権に関する問題の解決並びに経済協力に関する日本国と大韓民国との間の協定第二条の実施に伴う大韓民国等の財産権に対する措置に関する法律",
+      "previous": "340AC0000000144_19651217_000000000000000",
+      "currentAtCheck": "340AC0000000144_19651218_000000000000000",
+      "from": "1965-12-18",
+      "priorStatus": null,
+      "previousAbsent": true,
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/340AC0000000144?response_format=json"
+    },
+    {
+      "id": "341AC1000000133",
+      "title": "日本勤労者住宅協会法",
+      "previous": "341AC1000000133_20220401_502AC0000000062",
+      "currentAtCheck": "341AC1000000133_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/341AC1000000133?response_format=json"
+    },
+    {
+      "id": "345AC0000000082",
+      "title": "地方道路公社法",
+      "previous": "345AC0000000082_20260903_508AC0000000027",
+      "currentAtCheck": "345AC0000000082_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/345AC0000000082?response_format=json"
+    },
+    {
+      "id": "345AC0000000137",
+      "title": "廃棄物の処理及び清掃に関する法律",
+      "previous": "345AC0000000137_20260916_508AC0000000043",
+      "currentAtCheck": "345AC0000000137_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/345AC0000000137?response_format=json"
+    },
+    {
+      "id": "346AC0000000111",
+      "title": "積立式宅地建物販売業法",
+      "previous": "346AC0000000111_20250601_504AC0000000068",
+      "currentAtCheck": "346AC0000000111_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/346AC0000000111?response_format=json"
+    },
+    {
+      "id": "347AC0000000041",
+      "title": "日本下水道事業団法",
+      "previous": "347AC0000000041_20250701_507AC0000000051",
+      "currentAtCheck": "347AC0000000041_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/347AC0000000041?response_format=json"
+    },
+    {
+      "id": "347AC0000000117",
+      "title": "警備業法",
+      "previous": "347AC0000000117_20250601_504AC0000000068",
+      "currentAtCheck": "347AC0000000117_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/347AC0000000117?response_format=json"
+    },
+    {
+      "id": "358AC1000000043",
+      "title": "浄化槽法",
+      "previous": "358AC1000000043_20260701_508AC0000000022",
+      "currentAtCheck": "358AC1000000043_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/358AC1000000043?response_format=json"
+    },
+    {
+      "id": "403AC0000000077",
+      "title": "暴力団員による不当な行為の防止等に関する法律",
+      "previous": "403AC0000000077_20260521_505AC0000000063",
+      "currentAtCheck": "403AC0000000077_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/403AC0000000077?response_format=json"
+    },
+    {
+      "id": "406AC0000000077",
+      "title": "不動産特定共同事業法",
+      "previous": "406AC0000000077_20260812_508AC0000000064",
+      "currentAtCheck": "406AC0000000077_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/406AC0000000077?response_format=json"
+    },
+    {
+      "id": "412AC0000000104",
+      "title": "建設工事に係る資材の再資源化等に関する法律",
+      "previous": "412AC0000000104_20250601_504AC0000000068",
+      "currentAtCheck": "412AC0000000104_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/412AC0000000104?response_format=json"
+    },
+    {
+      "id": "413AC0000000057",
+      "title": "自動車運転代行業の業務の適正化に関する法律",
+      "previous": "413AC0000000057_20250601_504AC0000000068",
+      "currentAtCheck": "413AC0000000057_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/413AC0000000057?response_format=json"
+    },
+    {
+      "id": "414AC0000000161",
+      "title": "国立研究開発法人宇宙航空研究開発機構法",
+      "previous": "414AC0000000161_20250601_504AC0000000068",
+      "currentAtCheck": "414AC0000000161_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000161?response_format=json"
+    },
+    {
+      "id": "414AC0000000162",
+      "title": "独立行政法人日本スポーツ振興センター法",
+      "previous": "414AC0000000162_20250601_504AC0000000068",
+      "currentAtCheck": "414AC0000000162_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000162?response_format=json"
+    },
+    {
+      "id": "414AC0000000171",
+      "title": "独立行政法人労働者健康安全機構法",
+      "previous": "414AC0000000171_20250601_504AC0000000068",
+      "currentAtCheck": "414AC0000000171_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000171?response_format=json"
+    },
+    {
+      "id": "414AC0000000180",
+      "title": "独立行政法人鉄道建設・運輸施設整備支援機構法",
+      "previous": "414AC0000000180_20261101_508AC0000000021",
+      "currentAtCheck": "414AC0000000180_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000180?response_format=json"
+    },
+    {
+      "id": "414AC0000000182",
+      "title": "独立行政法人水資源機構法",
+      "previous": "414AC0000000182_20250401_507AC0000000014",
+      "currentAtCheck": "414AC0000000182_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000182?response_format=json"
+    },
+    {
+      "id": "414AC0000000191",
+      "title": "独立行政法人国立病院機構法",
+      "previous": "414AC0000000191_20250601_504AC0000000068",
+      "currentAtCheck": "414AC0000000191_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000191?response_format=json"
+    },
+    {
+      "id": "414AC0000000192",
+      "title": "独立行政法人医薬品医療機器総合機構法",
+      "previous": "414AC0000000192_20260501_507AC0000000037",
+      "currentAtCheck": "414AC0000000192_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/414AC0000000192?response_format=json"
+    },
+    {
+      "id": "415AC0000000043",
+      "title": "独立行政法人環境再生保全機構法",
+      "previous": "415AC0000000043_20250601_504AC0000000068",
+      "currentAtCheck": "415AC0000000043_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/415AC0000000043?response_format=json"
+    },
+    {
+      "id": "415AC0000000095",
+      "title": "国立研究開発法人海洋研究開発機構法",
+      "previous": "415AC0000000095_20250601_504AC0000000068",
+      "currentAtCheck": "415AC0000000095_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/415AC0000000095?response_format=json"
+    },
+    {
+      "id": "415AC0000000100",
+      "title": "独立行政法人都市再生機構法",
+      "previous": "415AC0000000100_20260401_507AC0000000047",
+      "currentAtCheck": "415AC0000000100_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/415AC0000000100?response_format=json"
+    },
+    {
+      "id": "416AC0000000100",
+      "title": "独立行政法人日本高速道路保有・債務返済機構法",
+      "previous": "416AC0000000100_20230906_505AC0000000043",
+      "currentAtCheck": "416AC0000000100_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/416AC0000000100?response_format=json"
+    },
+    {
+      "id": "416AC0000000105",
+      "title": "年金積立金管理運用独立行政法人法",
+      "previous": "416AC0000000105_20250601_504AC0000000068",
+      "currentAtCheck": "416AC0000000105_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/416AC0000000105?response_format=json"
+    },
+    {
+      "id": "416AC0000000135",
+      "title": "国立研究開発法人医薬基盤・健康・栄養研究所法",
+      "previous": "416AC0000000135_20251120_507AC0000000037",
+      "currentAtCheck": "416AC0000000135_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/416AC0000000135?response_format=json"
+    },
+    {
+      "id": "416AC0000000155",
+      "title": "国立研究開発法人日本原子力研究開発機構法",
+      "previous": "416AC0000000155_20250601_504AC0000000068",
+      "currentAtCheck": "416AC0000000155_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/416AC0000000155?response_format=json"
+    },
+    {
+      "id": "417AC0000000071",
+      "title": "独立行政法人地域医療機能推進機構法",
+      "previous": "417AC0000000071_20250601_504AC0000000068",
+      "currentAtCheck": "417AC0000000071_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/417AC0000000071?response_format=json"
+    },
+    {
+      "id": "419AC0000000022",
+      "title": "犯罪による収益の移転防止に関する法律",
+      "previous": "419AC0000000022_20260812_508AC0000000064",
+      "currentAtCheck": "419AC0000000022_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/419AC0000000022?response_format=json"
+    },
+    {
+      "id": "420AC0000000093",
+      "title": "高度専門医療に関する研究等を行う国立研究開発法人に関する法律",
+      "previous": "420AC0000000093_20250601_504AC0000000068",
+      "currentAtCheck": "420AC0000000093_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/420AC0000000093?response_format=json"
+    },
+    {
+      "id": "424AC0000000065",
+      "title": "子ども・子育て支援法",
+      "previous": "424AC0000000065_20261001_507AC0000000087",
+      "currentAtCheck": "424AC0000000065_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/424AC0000000065?response_format=json"
+    },
+    {
+      "id": "425AC0000000085",
+      "title": "再生医療等の安全性の確保等に関する法律",
+      "previous": "425AC0000000085_20250601_504AC0000000068",
+      "currentAtCheck": "425AC0000000085_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/425AC0000000085?response_format=json"
+    },
+    {
+      "id": "426AC0000000049",
+      "title": "国立研究開発法人日本医療研究開発機構法",
+      "previous": "426AC0000000049_20250601_504AC0000000068",
+      "currentAtCheck": "426AC0000000049_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/426AC0000000049?response_format=json"
+    },
+    {
+      "id": "503AC0000000060",
+      "title": "プラスチックに係る資源循環の促進等に関する法律",
+      "previous": "503AC0000000060_20260916_508AC0000000043",
+      "currentAtCheck": "503AC0000000060_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/503AC0000000060?response_format=json"
+    },
+    {
+      "id": "503AC0000000084",
+      "title": "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律",
+      "previous": "503AC0000000084_20250601_504AC0000000068",
+      "currentAtCheck": "503AC0000000084_20261218_508AC0000000098",
+      "from": "2026-12-18",
+      "priorStatus": "PreviousEnforced",
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/503AC0000000084?response_format=json"
+    },
+    {
+      "id": "508AC0000000097",
+      "title": "法人等の実質的支配者に係る情報の把握等に関する法律",
+      "previous": null,
+      "currentAtCheck": "508AC0000000097_20261218_000000000000000",
+      "from": "2026-12-18",
+      "priorStatus": null,
+      "history": "https://laws.e-gov.go.jp/api/2/law_revisions/508AC0000000097?response_format=json"
+    }
+  ]
+}
