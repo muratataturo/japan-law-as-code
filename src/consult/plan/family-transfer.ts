@@ -3,8 +3,8 @@ import { otherTransfer } from '../../router/language.ts'
 const kin = String.raw`(?:親|父親?|母親?|両親|祖父母?|祖母|夫|妻|兄弟|姉妹)`
 const amount = String.raw`[0-9〇零一二三四五六七八九十百千万億][0-9,〇零一二三四五六七八九十百千万億]*円?`
 export const otherRecipient = /^(?:人|方|子|友人|知人|弟|妹|兄|姉|会社|家族|のではない|わけでは)/
-const receive = String.raw`(?:もらった|貰った|もらう|受け取った|受け取る|贈与された)`
-const relativeFirst = new RegExp(kin + '(?:から|に)(?:現金|お金)?(' + amount + ')(?:を|の)?' + receive)
+const receive = String.raw`(?:もらった|貰った|もらいました|貰いました|もらう|受け取った|受け取りました|受け取る|贈与された)`
+const relativeFirst = new RegExp(kin + '(?:から|に)(?:現金|お金)?(' + amount + ')(?:を|の|も)?' + receive)
 const amountFirst = new RegExp('(' + amount + ')を' + kin + 'から' + receive)
 export const ceremonial = /(?:結婚|出産|新築|入学|卒業|就職|成人)(?:の|お|のお)?祝|祝儀|香典|見舞金/
 export const ceremonialNotice =

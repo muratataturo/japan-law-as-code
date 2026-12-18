@@ -1,3 +1,4 @@
+import { differentRecipient } from './shared.ts'
 import { ceremonial, familyLoan, familyTransfer, otherRecipient } from './family-transfer.ts'
 import { giftReading } from '../../rules/tax.ts'
 import { otherTransfer } from '../../router/language.ts'
@@ -36,6 +37,8 @@ export function suggestedGift(question: string) {
   const s = text.replace(/\s/g, '')
   if (
     !canGuideGift(text) ||
+    differentRecipient(s) ||
+    /非課税|不課税|贈与ではない|贈与を?受け(?:ていない|なかった)/.test(s) ||
     /\d\s+\d/.test(text) ||
     otherTransfer(s) ||
     /贈与税額|相続税|一般贈与|特例贈与|贈与額以外|希望|予定|たぶん|約\d|追加|ずつ|ではなく|じゃなく|年間合計|合算|毎月|毎年|生活費|養育費|手取り|控除後|[~〜+\-−]/.test(
@@ -74,7 +77,7 @@ export function suggestedGift(question: string) {
   )
     return
   const rest = (before + ' ' + after).replace(
-    /(?:額面年収|年収|年俸|給与収入|年間の?給与|給与(?:は|が)?年|月給|月収)(?:は|が|:)?[0-9,〇零一二三四五六七八九十百千万億]+円?/g,
+    /(?:額面年収|年収|年俸|給与収入|年間の?給与|給与(?:は|が)?年|月給|月収|(?<!非)課税所得)(?:は|が|:)?[0-9,〇零一二三四五六七八九十百千万億]+円?/g,
     '',
   )
   if (/[\d〇零一二三四五六七八九十百千][\d,〇零一二三四五六七八九十百千]*[万億円]/.test(rest)) {

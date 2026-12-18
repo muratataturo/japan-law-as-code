@@ -1,3 +1,4 @@
+import { grantLanguage } from './shared.ts'
 import { calendarTopics } from './calendar.ts'
 import { loanLanguage, membership, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
@@ -91,7 +92,7 @@ export function topicsFor(question: string): Intake {
     add(id, hit[0])
   }
   spokenTopics(s, topics, add, notices)
-  calendarTopics(s, topics, add)
+  calendarTopics(s, topics, add, notices)
   if (/相続|遺産|亡くな/.test(s)) {
     const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
     if (split) add('inheritance', split[0])
@@ -122,6 +123,7 @@ export function topicsFor(question: string): Intake {
   if (topics.has('allowance') && /相続税の計算で養子/.test(s) && !/総額|税額/.test(s)) topics.delete('estate')
   if (
     topics.has('designation') &&
+    !grantLanguage.test(s) &&
     !/付与|(?:有給|年休|有休)(?:休暇)?(?:が|の)?(?:付く|つく|もらえる)?日数|何日(?:もら|取れ|つく|[?。])|(?:有給|有休|年休)(?:休暇)?[とや・、]|(?:取得|義務)(?:と|や|・|、)(?:有給|有休|年休)/.test(
       s,
     )
@@ -134,7 +136,7 @@ export function topicsFor(question: string): Intake {
     topics.delete('wage')
   if (topics.has('stock') && !/国会|衆議院|参議院|議院|再可決|再議決/.test(s)) topics.delete('quorum')
   if (topics.has('damages') || topics.has('consumer-delay')) {
-    const loan = loanLanguage(s) || /利息制限|利息の上限|利息と/.test(s)
+    const loan = loanLanguage(s) || /利息制限/.test(s) || (!membership.test(s) && /利息の上限|利息と/.test(s))
     const retail =
       /消費者契約|購入代金|商品代金|買い物|消費者の遅延|通販代金|サービス料金/.test(s) ||
       (!loan && membership.test(s))

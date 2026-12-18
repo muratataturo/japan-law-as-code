@@ -48,14 +48,26 @@ export function calendarTopics(
   s: string,
   topics: Map<string, string>,
   add: (id: string, token: string) => void,
+  notices: string[],
 ) {
   const timed = s.match(datedLength)?.[0]
   const court = s.match(courtRule)?.[0]
   const civil =
     s.match(writtenTerm)?.[0] ??
-    s.match(/民法の?(?:期間|初日|期限)|(?:契約|取引)の?(?:期間の)?(?:締め?切り?|満了|期限|末日)/)?.[0]
+    s.match(/民法の?(?:期間|初日|期限)|(?:契約|取引)(?:上)?の?(?:期間の)?(?:締め?切り?|満了|期限|末日)/)?.[0]
+  const statedDay = s.match(/(?:契約|取引)(?:上)?の期日/)?.[0]
   const compare = /(?:違い|違う|同じ|比べ|比較|両方|それぞれ|も確認)/.test(s)
   const daysOff = /祝日|休日|土日|日曜|土曜|休み|年末年始/.test(s)
+  if (
+    statedDay &&
+    court &&
+    daysOff &&
+    !specific.test(s) &&
+    /訴訟の期限|民事(?:訴訟|裁判)の(?:書類)?提出期限/.test(s)
+  ) {
+    add('period', statedDay)
+    notices.push('契約の期日は期間の末日か確認してください。日付だけを指定した契約の扱いは判断できません。')
+  }
   if (civil && (daysOff || compare || timed) && !specific.test(s)) add('period', civil)
   if (
     timed &&
@@ -66,6 +78,7 @@ export function calendarTopics(
     add('period', timed)
   if (
     court &&
+    !/(?:裁判|訴訟|弁論|調停)の?期日|出廷日/.test(s) &&
     topics.has('period') &&
     (daysOff || compare || (timed && deadline.test(s))) &&
     !/刑事|訴訟費用|印紙|行政処分|不服申立|取消訴訟|出訴期間|審査請求/.test(s)
