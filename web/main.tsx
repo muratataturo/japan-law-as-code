@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpenText,
@@ -43,6 +43,22 @@ import { Consult, fresh, fromFields, type Conversation } from './consult/index.t
 import './print.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
+
+const ConsultInspector = lazy(() =>
+  import('./consult/inspection.tsx').catch(() => ({
+    default: () => (
+      <section className="panel empty" role="alert">
+        <h1>相談の検査記録を読み込めませんでした</h1>
+        <button className="button outline" onClick={() => location.reload()}>
+          再読み込み
+        </button>
+        <a className="text-link" href="#results">
+          検証レポートに戻る
+        </a>
+      </section>
+    ),
+  })),
+)
 
 const pages = [
   { id: 'work', label: '判定する', icon: Scale },
@@ -95,7 +111,10 @@ function App() {
         /^#results(?:\/(?:proofs|mutations|classifier|rule)(?:\/[^/]+)?)?$/.test(hash),
       )
       // Preserve focus and scroll for the report's tab and filter controls.
-      if (!withinReport) {
+      const withinConsult = [new URL(event.oldURL).hash, location.hash].every((hash) =>
+        /^#results\/consult(?:\/|$)/.test(hash),
+      )
+      if (!withinReport && !withinConsult) {
         window.scrollTo(0, 0)
         document.querySelector('main')?.focus({ preventScroll: true })
       }
@@ -121,6 +140,10 @@ function App() {
     }
     if (fragment.startsWith('#logs/compare/')) {
       document.title = '旧版と比べる | 条文ラボ'
+      return
+    }
+    if (/^#results\/consult(?:\/|$)/.test(fragment)) {
+      document.title = '相談の検査記録 | 条文ラボ'
       return
     }
     if (fragment === '#results/audit') {
@@ -322,6 +345,10 @@ function App() {
           <Examples filters={filters} set={setFilters} />
         ) : page === 'results' && /^#results\/readings(?:\/|$)/.test(fragment) ? (
           <FieldReview id={fragment.split('/')[2]} />
+        ) : page === 'results' && /^#results\/consult(?:\/|$)/.test(fragment) ? (
+          <Suspense fallback={<p role="status">相談の検査記録を読み込み中…</p>}>
+            <ConsultInspector id={fragment.split('/')[2]} />
+          </Suspense>
         ) : page === 'results' && fragment === '#results/audit' ? (
           <LiveAudit />
         ) : page === 'results' ? (

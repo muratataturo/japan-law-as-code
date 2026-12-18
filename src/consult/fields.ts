@@ -20,6 +20,10 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
   return field
 }
 
+export function acceptsText(field: Field, key: string) {
+  return field.type !== 'choice' || key === 'prefecture' || ('yes' in field.choices && 'no' in field.choices)
+}
+
 export function entryFields(rule: Rule, facts: Facts): [string, Field][] {
   const keys = Object.keys(rule.fields)
   if (rule.id === 'period') {

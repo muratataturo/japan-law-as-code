@@ -1,5 +1,5 @@
 import { References } from './references.tsx'
-import { entryField } from '../../src/consult/fields.ts'
+import { acceptsText, entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowRight,
@@ -75,7 +75,7 @@ export function Response({
   const help = guidance(session, id)
   const isChoice = field.type === 'choice'
   const place = id === 'prefecture' && isChoice
-  const typed = !isChoice || place || ('yes' in field.choices && 'no' in field.choices)
+  const typed = acceptsText(field, id)
   const value = facts[id]
   const selected = value !== undefined
   const hasCalendar = field.type === 'date'

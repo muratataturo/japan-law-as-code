@@ -8,6 +8,7 @@ import {
   ChevronRight,
   CodeXml,
   FileCheck2,
+  MessagesSquare,
   ArrowLeftRight,
   ArrowUpRight,
   RotateCcw,
@@ -625,7 +626,17 @@ export function Results({ fragment }: { fragment: string }) {
           <p>{lock.paragraphs}項を抜粋して保存</p>
         </div>
       </div>
-      <ReadingLink />
+      <div className="report-resources">
+        <ReadingLink />
+        <a className="trace-gate" href="#results/consult">
+          <MessagesSquare size={29} />
+          <span>
+            <strong>相談の検査記録</strong>
+            <small>質問の順番と回答、保留や入力エラーの理由を確認します。</small>
+          </span>
+          <ArrowRight size={17} />
+        </a>
+      </div>
       <section className="panel results-panel">
         <div className="tabs" role="group" aria-label="検証の種類">
           {sections.map((s, i) => (
