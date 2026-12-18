@@ -49,6 +49,18 @@ npm run replay:consult -- --online --compare
 - [検査記録のテスト](../test/inspection.test.ts)は全件の照合に加え、質問の順番や拒否理由、根拠、ハッシュを変えた記録を検出します。[検査画面の操作テスト](../e2e/inspection.spec.ts)は絞り込み、条文、JSON、スマートフォン幅での表示を確認します。
 - [CIの操作テスト](../e2e/consult-replay.spec.ts)では7件を選び、各回Chromium・Firefox・WebKitで同じ処理を通します。
 
+### 対象ブラウザを切り替える
+
+`E2E_BROWSER` に `chromium`（既定）、`firefox`、`webkit` を指定できます。各ブラウザの出力ファイルは分かれており、`browserName` にエンジン名、`browser` にブラウザの版を記録します。過去に収録したChromeの記録には `browserName` がありません。
+
+```sh
+npx playwright install firefox webkit
+E2E_BROWSER=firefox npm run replay:consult -- --online --compare
+E2E_BROWSER=webkit npm run replay:consult -- --online --compare
+```
+
+`npm run gallery:consult -- --online --layout` も同じ環境変数を受け付けます。[全入力候補を選んでログと照合する操作テスト](workbench.md#候補の表示と判定ログを照合する)は、テーマ名から始まる一連の相談とは別に実行できます。
+
 ### 記録の読み方
 
 `questions` は画面が尋ねた項目の順番、`status` は事例の期待区分です。`reason` が `receipt` の行では、`omitted` に事例に値があっても尋ねなかった項目、`refs` に根拠のID、`sha256` に相談から作成したログのハッシュを記録しました。`input`・`combination` では修正対象と画面のメッセージを収録しました。`choice` の説明は検査側で付けています。
