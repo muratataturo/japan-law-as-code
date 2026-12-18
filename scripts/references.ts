@@ -7,7 +7,10 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
 
-const file = 'data/references.lock.json'
+import { sources as salarySources } from '../src/consult/salary/sources.ts'
+
+const salary = process.argv.includes('--salary')
+const file = salary ? 'data/salary-sources.lock.json' : 'data/references.lock.json'
 const extend = process.argv.includes('--extend')
 const update = extend || process.argv.includes('--update')
 const online = update || process.argv.includes('--online')
@@ -34,8 +37,12 @@ function add(href: string, kind: 'rules' | 'examples', id: string) {
   item[kind].add(id)
   links.set(key, item)
 }
-for (const e of examples) if (e.source) add(e.source.url, 'examples', e.id)
-for (const rule of rules) for (const reading of rule.reading ?? []) add(reading.url, 'rules', rule.id)
+if (salary) {
+  for (const source of Object.values(salarySources)) add(source.url, 'rules', 'salary')
+} else {
+  for (const e of examples) if (e.source) add(e.source.url, 'examples', e.id)
+  for (const rule of rules) for (const reading of rule.reading ?? []) add(reading.url, 'rules', rule.id)
+}
 const refs = [...links.keys()].sort().map((url) => {
   const r = links.get(url)!
   return {
@@ -209,5 +216,5 @@ console.log({
   documents: refs.length,
   pdf,
   html: refs.length - pdf,
-  withSource: examples.filter((e) => e.source).length,
+  withSource: salary ? 0 : examples.filter((e) => e.source).length,
 })

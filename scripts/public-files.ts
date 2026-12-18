@@ -24,11 +24,13 @@ export function bundleFiles() {
     'data/wages.json',
     'data/sources.lock.json',
     'data/references.lock.json',
+    'data/salary-sources.lock.json',
     'data/provisions.json',
     'checks/matrix.json',
     'checks/mutations.json',
     'checks/classifier.json',
     'proofs/results.json',
+    'proofs/salary-results.json',
   ])
     output.set('data/' + path.split('/').at(-1), readFileSync(path))
   output.set('data/examples.json', jsonBytes(examples))

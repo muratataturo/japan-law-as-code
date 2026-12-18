@@ -11,6 +11,7 @@ import { decide as evaluate, getRule, rules } from '../src/registry.ts'
 import { leaveBand } from '../src/rules/labor.ts'
 import { defaultCap, interestCap } from '../src/rules/interest.ts'
 import { twoThirds, third, majority } from '../src/rules/votes.ts'
+import { checkSalaryProof, salaryProof, salaryNames } from './salary-proof.ts'
 import { thousand } from '../src/rules/tax.ts'
 
 const read = (file: string) => readFileSync(file, 'utf8')
@@ -308,21 +309,21 @@ try {
   const versionText = lean('--version')
   assert.ok(versionText.includes('version ' + version + ','), versionText)
   lean('-R', 'proofs', '-o', join(home, 'JapanLaw.olean'), theoremFile)
+  lean('-R', 'proofs', '-o', join(home, 'Salary.olean'), salaryProof)
+  const audited = [...names.map((n) => 'JapanLaw.' + n), ...salaryNames.map((n) => 'Salary.' + n)]
   const audit = join(home, 'Audit.lean')
-  writeFileSync(
-    audit,
-    'import JapanLaw\n' + names.map((name) => '#print axioms JapanLaw.' + name).join('\n') + '\n',
-  )
+  writeFileSync(audit, 'import Salary\n' + audited.map((name) => '#print axioms ' + name).join('\n') + '\n')
   const output = lean(audit)
   const lines = output.trim().split('\n')
-  assert.equal(lines.length, names.length, output)
+  assert.equal(lines.length, audited.length, output)
   for (const [i, line] of lines.entries()) {
-    assert.ok(line.startsWith("'JapanLaw." + names[i] + "' "), line)
+    assert.ok(line.startsWith("'" + audited[i] + "' "), line)
     if (line.endsWith('does not depend on any axioms')) continue
     const axioms = line.match(/depends on axioms: \[(.*)\]/)?.[1].split(', ')
     assert.ok(axioms && axioms.every((x) => ['propext', 'Classical.choice', 'Quot.sound'].includes(x)), line)
   }
   console.log(output)
+  checkSalaryProof(lean('--run', 'proofs/Salary.lean'))
   const path = join(home, 'effective-days.txt')
   const firstDay = ordinal(wages.firstDay)
   const lastDay = ordinal(wages.lastDay)
