@@ -18,7 +18,8 @@ echo '{"work":480,"rest":45,"applicability":"standard"}' | node scripts/law.ts b
 - `met` と `unmet` は表示中の条件だけの充足・未達、`calculated` は数値等の計算結果です。法令全体への適合を表しません。
 - `review` では例外や事実評価が残ります。`missing` は入力不足、`invalid` は型・値・整合性の誤りです。情報不足・不正入力時の CLI 終了コードは 2 です。
 - `fieldsToCheck` は不足や矛盾のある入力に関連する欄の ID です。画面では「確認する項目」か「未入力の項目」から、該当欄に直接移動できます。該当する欄を特定できない未知のキーや形式不正では省きます。例として [出席数を超える賛成](https://muratataturo.github.io/japan-law-as-code/#case/repass-malformed) と [賛成数が未集計](https://muratataturo.github.io/japan-law-as-code/#case/repass-unspecified) を比較できます。
-- 入力の段階で止めたときの条文は、条件がそろったときに参照する規定です。保留理由には実装の期間制限や資料の収録範囲も含みます。いずれも法令上の要件を満たさないという判定とは区別します。
+- 入力の段階で止めたときは、論点に関連する参考条文を示します。取引や議決の種類によって根拠が変わるときは、検査を通過した欄だけで候補を絞ります。例えば [決議の種類が未指定](https://muratataturo.github.io/japan-law-as-code/#rule/stock) なら第309条第1項・第2項、[特別決議と分かっている例](https://muratataturo.github.io/japan-law-as-code/#logs/public/stock-reported) なら同条第2項です。ここでは賛否の判定はしていません。
+- 個別確認の理由には実装の期間制限や資料の収録範囲も含みます。情報不足・入力エラー・個別確認は、要件を満たさないという判定とは区別します。
 - `steps` は評価順の説明と項への参照、`citations` は整形した項本文・版・出典です。`scope` に適用範囲を残します。入力の順序や時計はハッシュに影響しません。
 - `verify` は保存時の SHA-256 を確認し、同じ入力を現在のコードで実行して判定・出典を含めて比較します。不一致は終了コード 1。コードまたは法源の版が違う場合は保存時の Git コミットで検証します。ソース本文の指紋は `scripts/engine-id.ts` で生成します。
 - ハッシュは改変の検知を補助します。電子署名でも第三者による事実の認証でもありません。入力を書き換えて再計算すれば新しい記録が作れます。

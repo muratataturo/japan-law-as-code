@@ -54,6 +54,12 @@ export const cooling = rule({
       '不備・妨害・適用除外・起算日に疑問がある',
     ),
   },
+  inputRefs: ({ method }) =>
+    method === 'online'
+      ? ['sale.15_3.1']
+      : method
+        ? ['sale.' + coolingArticles[method] + '.1']
+        : ['sale.15_3.1', ...Object.values(coolingArticles).map((no) => 'sale.' + no + '.1')],
   incompleteReview({ method, applicability }) {
     if (method === 'online')
       return {
@@ -179,6 +185,11 @@ export const minority = rule({
       review: '年齢の申告・許可の範囲等に争いがある',
     }),
   },
+  inputRefs({ action }) {
+    if (!action) return ['civil.5.1', 'civil.5.3', 'civil.6.1', 'civil.21.1']
+    if (action === 'review') return ['civil.21.1', 'civil.5.2']
+    return [action === 'allowed' ? 'civil.5.3' : action === 'business' ? 'civil.6.1' : 'civil.5.1']
+  },
   run({ action }, step) {
     if (action === 'review') {
       step('個別事情を確認', '詐術に当たるかどうか等は事実関係によります。', 'civil.21.1', 'civil.5.2')
@@ -224,6 +235,8 @@ export const land = rule({
       '定期借地・一時使用・旧法適用等を確認したい',
     ),
   },
+  inputRefs: ({ stage }) =>
+    stage ? [stage === 'first' ? 'lease.3.1' : 'lease.4.1'] : ['lease.3.1', 'lease.4.1'],
   run({ stage, years, applicability }, step) {
     if (applicability === 'review') {
       step(

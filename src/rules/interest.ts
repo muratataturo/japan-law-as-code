@@ -105,6 +105,12 @@ export const damages = rule({
       review: '他の法令の適用・貸付形態が不明',
     }),
   },
+  inputRefs: ({ kind }) =>
+    kind === 'business'
+      ? ['interest.7.1']
+      : kind === 'private'
+        ? ['interest.4.1']
+        : ['interest.4.1', 'interest.7.1'],
   run({ kind, principal, rate }, step) {
     if (kind === 'review') {
       step(

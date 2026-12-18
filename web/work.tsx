@@ -238,6 +238,11 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
   const [picker, setPicker] = useState<'' | 'rule' | 'case'>('')
   const [ref, setRef] = useState('')
   const [tab, setTab] = useState('steps')
+  function focusBasis() {
+    const target = document.getElementById('basis-panel')
+    target?.scrollIntoView({ block: 'start' })
+    target?.focus({ preventScroll: true })
+  }
   const [receipt, setReceipt] = useState<Receipt>()
   const [error, setError] = useState('')
   const [note, setNote] = useState('')
@@ -387,7 +392,20 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                 : data.detail}
             </p>
             <div className="outcome-citation">
-              <RefLink id={data.refs.includes(rule.primary) ? rule.primary : data.refs[0]} open={setRef} />
+              {data.steps.length === 0 && data.refs.length > 1 ? (
+                <button
+                  className="ref-link context-jump"
+                  onClick={() => {
+                    setTab('source')
+                    focusBasis()
+                  }}
+                >
+                  <BookOpenText size={15} />
+                  参考条文の候補 {data.refs.length}件 <ChevronRight size={14} />
+                </button>
+              ) : (
+                <RefLink id={data.refs.includes(rule.primary) ? rule.primary : data.refs[0]} open={setRef} />
+              )}
               <span className="asof">{baseline} 時点</span>
             </div>
           </div>
@@ -425,14 +443,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
       )}
 
       <div className="mobile-shortcut">
-        <button
-          type="button"
-          onClick={() => {
-            const target = document.getElementById('basis-panel')
-            target?.scrollIntoView({ block: 'start' })
-            target?.focus({ preventScroll: true })
-          }}
-        >
+        <button type="button" onClick={focusBasis}>
           <BookOpenText size={14} />
           判定の根拠を見る <ChevronRight size={15} />
         </button>
@@ -567,10 +578,14 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
                       <BookOpenText size={22} />
                       <p>
                         {data.status === 'invalid' || data.status === 'missing'
-                          ? '条件を確認してから判定します。以下は入力がそろったときに参照する条文です。'
+                          ? '入力の確認で停止しました。以下はこの論点の参考条文です。'
                           : data.detail}
                       </p>
-                      <RefLink id={rule.primary} open={setRef} />
+                      <div className="ref-list">
+                        {data.refs.map((key) => (
+                          <RefLink key={key} id={key} open={setRef} />
+                        ))}
+                      </div>
                     </div>
                   )}
                   {altered && scenario?.source && (

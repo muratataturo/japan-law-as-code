@@ -239,7 +239,7 @@
 
 ### period
 
-**民法の期間計算**　[実装](../src/rules/calendar.ts#L114)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+**民法の期間計算**　[実装](../src/rules/calendar.ts#L116)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
 
 民法の原則による暦日の計算です。法令や契約に別段の定めがある場合は、その規定を優先します。休日については選択した取引慣習を仮定します。
 
@@ -251,7 +251,7 @@
 
 ### registry
 
-**出生届・死亡届**　[実装](../src/rules/calendar.ts#L189)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+**出生届・死亡届**　[実装](../src/rules/calendar.ts#L191)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
 
 通常の届出期間を計算します。閉庁日の延長、国籍留保、在外公館への到達日などは含みません。届出先に早めに確認してください。
 
@@ -263,7 +263,7 @@
 
 ### appeal
 
-**審査請求の期間**　[実装](../src/rules/calendar.ts#L233)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/426AC0000000068/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**審査請求の期間**　[実装](../src/rules/calendar.ts#L235)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/426AC0000000068/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
 
@@ -275,7 +275,7 @@
 
 ### suit
 
-**取消訴訟の出訴期間**　[実装](../src/rules/calendar.ts#L233)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000139/20261001_507AC0000000070)　[一覧へ](#ルールから探す)
+**取消訴訟の出訴期間**　[実装](../src/rules/calendar.ts#L235)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000139/20261001_507AC0000000070)　[一覧へ](#ルールから探す)
 
 通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
 
@@ -287,7 +287,7 @@
 
 ### court-day
 
-**裁判の期間と休日**　[実装](../src/rules/calendar.ts#L301)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3)　[e-Gov](https://laws.e-gov.go.jp/law/408AC0000000109/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**裁判の期間と休日**　[実装](../src/rules/calendar.ts#L303)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3)　[e-Gov](https://laws.e-gov.go.jp/law/408AC0000000109/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 民事訴訟法第95条第3項による休日調整だけを扱います。入力前の期間計算、裁判所が定めた期日や特別法の例外は別に確認してください。
 
@@ -383,7 +383,7 @@
 
 ### cancellation
 
-**消費者の解約料**　[実装](../src/rules/interest.ts#L133)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**消費者の解約料**　[実装](../src/rules/interest.ts#L139)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 同種契約の解除事由・時期等の区分に応じた平均的な損害が別途確認できている場合の差額に限ります。損害自体の認定はしません。
 
@@ -395,7 +395,7 @@
 
 ### consumer-delay
 
-**消費者契約の遅延損害金**　[実装](../src/rules/interest.ts#L179)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**消費者契約の遅延損害金**　[実装](../src/rules/interest.ts#L185)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/consumer.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 未払額に対する損害賠償予定と違約金の合算単利年率が判明している消費者契約だけを扱います。日数や請求総額は計算しません。
 
@@ -419,7 +419,7 @@
 
 ### mail-return
 
-**通信販売の返品**　[実装](../src/rules/contracts.ts#L115)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.15_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+**通信販売の返品**　[実装](../src/rules/contracts.ts#L121)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.15_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
 
 広告を見て申し込んだ通常の通信販売の商品が対象です。返品特約、契約不適合、誤認表示、事業用取引等がある場合は別途確認します。
 
@@ -431,7 +431,7 @@
 
 ### minor
 
-**未成年者の同意**　[実装](../src/rules/contracts.ts#L165)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+**未成年者の同意**　[実装](../src/rules/contracts.ts#L171)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
 
 2022年4月以降の未成年者の行為類型について、第5条の同意の要否を確認します。取消しの成否、意思能力、追認や返金の可否は判断しません。
 
@@ -443,7 +443,7 @@
 
 ### land
 
-**普通借地権の期間**　[実装](../src/rules/contracts.ts#L211)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
+**普通借地権の期間**　[実装](../src/rules/contracts.ts#L222)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
 
 借地借家法が適用される建物所有目的の普通借地で、当事者が設定・更新するときの年単位の存続期間です。更新の成否は扱いません。
 
@@ -455,7 +455,7 @@
 
 ### building
 
-**建物賃貸借の期間**　[実装](../src/rules/contracts.ts#L258)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
+**建物賃貸借の期間**　[実装](../src/rules/contracts.ts#L271)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048)　[一覧へ](#ルールから探す)
 
 合意した期間について、借地借家法第29条第1項の扱いを確認します。定期借家契約の有効性や、更新・退去の可否は別の問題です。
 
@@ -467,7 +467,7 @@
 
 ### marriage
 
-**婚姻適齢**　[実装](../src/rules/contracts.ts#L302)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+**婚姻適齢**　[実装](../src/rules/contracts.ts#L315)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
 
 現行の年齢要件だけを、確認済みの満年齢で評価します。婚姻の成立や他の要件、年齢引上げ前の経過措置は対象外です。
 

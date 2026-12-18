@@ -62,20 +62,25 @@ type RuleSpec<F extends Fields> = {
   primary: string
   reading?: { title: string; url: string }[]
   fields: F
+  // When no step has run, let validated fields narrow the reference list.
+  // This hook cannot fill gaps or decide a substantive outcome.
+  inputRefs?: (facts: Readonly<Partial<Input<F>>>) => [string, ...string[]]
   // Incomplete input may only produce a documented hold, never a substantive outcome.
   incompleteReview?: (facts: Partial<Input<F>>) => Hold | undefined
   run: (facts: Input<F>, step: StepFn) => Outcome
 }
 type Hold = { detail: string; reason: string; refs: [string, ...string[]] }
-export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview'> & {
+export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview' | 'inputRefs'> & {
+  inputRefs?: (facts: Facts) => [string, ...string[]]
   run: (facts: Facts, step: StepFn) => Outcome
   incompleteReview?: (facts: Facts) => Hold | undefined
 }
 export function rule<const F extends Fields>(spec: RuleSpec<F>): Rule {
   cite(spec.primary)
-  const { incompleteReview, ...rest } = spec
+  const { incompleteReview, inputRefs, ...rest } = spec
   return {
     ...rest,
+    ...(inputRefs ? { inputRefs: (facts: Facts) => inputRefs(facts as Partial<Input<F>>) } : {}),
     ...(incompleteReview
       ? { incompleteReview: (facts: Facts) => incompleteReview(facts as Partial<Input<F>>) }
       : {}),
@@ -112,12 +117,14 @@ export function fieldError(field: Field, value: unknown): string | undefined {
   }
 }
 export function assess(rule: Rule | undefined, raw: unknown): Decision {
+  const facts: Facts = {}
+  const context = (r: Rule): [string, ...string[]] => r.inputRefs?.(facts) ?? [r.primary]
   const steps: Step[] = []
   const step: StepFn = (label, detail, ...refs) => {
     steps.push({ label, detail, refs })
   }
   function finish(out: Outcome, issues: string[] = []): Decision {
-    const refs = rule ? [...new Set(steps.length ? steps.flatMap((s) => s.refs) : [rule.primary])] : []
+    const refs = rule ? [...new Set(steps.length ? steps.flatMap((s) => s.refs) : context(rule))] : []
     return { asOf, rule: rule?.id ?? '', ...out, steps, refs, issues }
   }
   if (!rule) return finish(result('unsupported', '未収録のルールです', '収録一覧から論点を選んでください。'))
@@ -129,7 +136,6 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
   )
     return finish(result('invalid', '入力形式を確認してください', '項目名と値の組を一つ入力してください。'))
   const input = raw as Record<string, unknown>
-  const facts: Facts = {}
   const missing: string[] = []
   const absentKeys: string[] = []
   const wrongKeys: string[] = []
@@ -173,6 +179,6 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
   }
   const outcome = rule.run(facts, step)
   if (outcome.status === 'review' && !steps.length)
-    step('この実装で判定を保留した理由', outcome.detail, rule.primary)
+    step('この実装で判定を保留した理由', outcome.detail, ...context(rule))
   return finish(outcome)
 }
