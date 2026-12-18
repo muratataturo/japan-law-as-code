@@ -73,6 +73,10 @@ export const ceiling = 330_000_000
 export type TaxStep = { label: string; detail: string; sources: SourceKey[] }
 export type Locality = 'taito' | 'defer'
 
+type RegionalAmounts =
+  | { local: NonNullable<ReturnType<typeof taito>>; total: number; remainder: number; pending?: never }
+  | { local?: never; total?: never; remainder?: never; pending: string }
+
 export function estimate(gross: number, insurance: number, locality: Locality) {
   if (
     !Number.isSafeInteger(gross) ||
@@ -213,8 +217,11 @@ export function estimate(gross: number, insurance: number, locality: Locality) {
     filingThreshold,
     steps,
   }
-  if (!local) return { ...common, pending }
+  function includeRegional(amounts: RegionalAmounts) {
+    return { ...common, ...amounts }
+  }
+  if (!local) return includeRegional({ pending })
   const total = national + local.residence + local.forest
-  return { ...common, local, total, remainder: gross - total - insurance }
+  return includeRegional({ local, total, remainder: gross - total - insurance })
 }
 export type Estimate = ReturnType<typeof estimate>
