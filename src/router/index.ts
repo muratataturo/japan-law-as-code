@@ -1,8 +1,7 @@
 import { excluded, hintsFor } from './language.ts'
 import { vocabulary } from './vocabulary.ts'
 import { rules } from '../registry.ts'
-import { validDate } from '../engine.ts'
-import type { Facts } from '../engine.ts'
+export { suggestions } from './inputs.ts'
 
 export type Match = { id: string; score: number; terms: string[]; direct: boolean }
 export type Routing = { state: 'candidate' | 'ambiguous' | 'outside'; matches: Match[] }
@@ -96,73 +95,4 @@ export function route(question: string, contextual = true): Routing {
         top.direct &&
         !top.terms.some((a) => matches[1].terms.some((b) => a.includes(b)))))
   return { state: multiple || !top.direct ? 'ambiguous' : 'candidate', matches }
-}
-
-function amount(s: string) {
-  const x = s.match(/^(\d{1,12})(万|億)?$/)
-  if (!x) return undefined
-  const value = Number(x[1]) * (x[2] === '億' ? 1e8 : x[2] === '万' ? 1e4 : 1)
-  return Number.isSafeInteger(value) ? value : undefined
-}
-function duration(text: string) {
-  const m = text.match(/^(?:(\d{1,4})時間(半)?)?(?:(\d{1,4})分)?$/)
-  if (!m || (!m[1] && !m[3]) || (m[2] && m[3]) || (m[1] && Number(m[3]) >= 60)) return
-  return Number(m[1] || 0) * 60 + (m[2] ? 30 : Number(m[3] || 0))
-}
-// Only extract explicit anchors. Never supply defaults for applicability, exceptions or consent.
-export function suggestions(id: string, question: string): Facts {
-  const s = question
-    .slice(0, 300)
-    .normalize('NFKC')
-    .replace(/(?<=\d),(?=\d{3}(?:\D|$|,))/g, '')
-    .replace(/\s/g, '')
-  const facts: Facts = {}
-  if (question.length > 300 || /時間半\d|ないか|実働.{0,10}実働|休憩.{0,10}休憩|(?<!\d)[−-]\d/.test(s))
-    return facts
-  if (
-    /(?:ではなく|じゃなく|ではない|違う|不明|仮に|または|もしくは|かもしれ|未確認|〜|~|[0-9]から[0-9])/.test(
-      s,
-    )
-  )
-    return facts
-  if (id === 'break') {
-    const durations = [...s.matchAll(/(?:\d+(?:\.\d+)?時間(?:半|\d+分)?|\d+分)/g)]
-    if (durations.length <= 2) {
-      const work = s.match(
-        /(?:実働|実労働(?:時間)?|勤務時間)(?:が|は|で|:)?(\d+時間(?:半|\d+分)?|\d+分)/,
-      )?.[1]
-      const rest = s.match(/休憩(?:時間)?(?:が|は|で|:|を)?(\d+時間(?:半|\d+分)?|\d+分)/)?.[1]
-      if (work && duration(work) !== undefined) facts.work = duration(work)!
-      if (rest && duration(rest) !== undefined) facts.rest = duration(rest)!
-      if (/休憩(?:は)?(?:なし|無し)/.test(s) && !rest) facts.rest = 0
-    }
-  }
-  if (id === 'holiday' || id === 'wage') {
-    const dates = [...s.matchAll(/(\d{4})[年/-](\d{1,2})[月/-](\d{1,2})日?/g)]
-    if (dates.length === 1) {
-      const d = dates[0]
-        .slice(1)
-        .map((v) => v.padStart(2, '0'))
-        .join('-')
-      if (validDate(d)) facts.day = d
-    }
-  }
-  if (id === 'notice') {
-    const matches = [...s.matchAll(/(\d{1,4})日前/g)]
-    if (matches.length === 1) facts.notice = Number(matches[0][1])
-  }
-  const money = [...s.matchAll(/(\d+(?:万|億)?)円/g)]
-  if (money.length === 1 && !/[.\-−]/.test(s.slice(0, money[0].index)) && amount(money[0][1]) !== undefined) {
-    const value = amount(money[0][1])!
-    if (id === 'income' && /(?:課税所得|所得控除後|課税総所得金額)(?:が|は|の)?\d/.test(s))
-      facts.taxable = value
-    if (id === 'wage' && /時給(?:が|は|の)?\d/.test(s) && !/最低時給|希望時給/.test(s)) facts.hourly = value
-    if (id === 'interest' && /元本(?:が|は|の)?\d/.test(s)) facts.principal = value
-  }
-  if (['interest', 'damages', 'consumer-delay'].includes(id)) {
-    const rates = [...s.matchAll(/(?:年利|年率|年)(\d{1,3})(?:\.(\d{1,2}))?%/g)]
-    if (rates.length === 1)
-      facts.rate = Number(rates[0][1]) * 100 + Number((rates[0][2] ?? '').padEnd(2, '0'))
-  }
-  return facts
 }

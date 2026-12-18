@@ -1,10 +1,69 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { Search, ChevronRight, MessageCircleQuestion, CornerDownLeft } from 'lucide-react'
 import { route, suggestions } from '../src/router/index.ts'
-import type { Routing } from '../src/router/index.ts'
+import type { Match, Routing } from '../src/router/index.ts'
 import type { Facts } from '../src/engine.ts'
 import { getRule } from '../src/registry.ts'
-import { base, External } from './ui.tsx'
+import { base, External, describe } from './ui.tsx'
+import './questions.css'
+function Choice({ item, question, open }: { item: Match; question: string; open: (facts: Facts) => void }) {
+  const [skipped, setSkipped] = useState<string[]>([])
+  const { id, terms, direct, score } = item
+  const rule = getRule(id)!
+  const raw = suggestions(id, question)
+  const values = Object.fromEntries(Object.entries(raw).filter(([key]) => !skipped.includes(key)))
+  const descriptions = describe(id, raw)
+  const rows = Object.keys(rule.fields)
+    .map((key, index) => ({ key, pair: descriptions[index] }))
+    .filter(({ key }) => Object.hasOwn(raw, key))
+  const selected = Object.keys(values).length
+  return (
+    <div className="query-option">
+      <button
+        type="button"
+        onClick={() => open(values)}
+        aria-describedby={rows.length ? 'suggest-' + id : undefined}
+      >
+        <span className="query-label">
+          <span>
+            <span className="tag tag-public">{rule.area}</span>
+            <strong>{rule.name}</strong>
+          </span>
+          <span className="query-metric">
+            {direct ? '一致語' : '近い表現'}　{[...new Set(terms)].join('、')}
+            <span>スコア {score}</span>
+          </span>
+        </span>
+        <span className="query-open">
+          {selected ? selected + '項目を入れて開く' : '空欄で開く'}
+          <ChevronRight size={16} />
+        </span>
+      </button>
+      {rows.length > 0 && (
+        <fieldset className="suggested" id={'suggest-' + id}>
+          <legend>仮入力する項目を選択</legend>
+          {rows.map(({ key, pair: [label, human] }) => (
+            <label key={key}>
+              <input
+                type="checkbox"
+                checked={!skipped.includes(key)}
+                onChange={(event) =>
+                  setSkipped(event.target.checked ? skipped.filter((k) => k !== key) : [...skipped, key])
+                }
+              />
+              <span>{label}</span>
+              <b>{human}</b>
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {!rows.length && /\d/.test(question.normalize('NFKC')) && (
+        <p className="unparsed">仮入力できる数値や日付を特定できませんでした。条件を直接入力できます。</p>
+      )}
+    </div>
+  )
+}
+
 const narrow = window.matchMedia('(max-width: 620px)')
 function subscribe(fn: () => void) {
   narrow.addEventListener('change', fn)
@@ -135,7 +194,7 @@ export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts
                     ? '対応するルールを特定できませんでした'
                     : answer.state === 'ambiguous'
                       ? 'どの論点を確認しますか？'
-                      : '関連するルールを選んでください'}
+                      : '関連するルール'}
                 </strong>
                 <button className="plain" onClick={() => setExpanded(false)}>
                   閉じる
@@ -148,32 +207,22 @@ export function QuestionBox({ useCandidate }: { useCandidate: (id: string, facts
               ) : (
                 <div className="topic-matches">
                   {answer.matches.map((x) => (
-                    <button
+                    <Choice
                       key={x.id}
-                      onClick={() => {
-                        useCandidate(x.id, suggestions(x.id, q))
+                      item={x}
+                      question={q}
+                      open={(facts) => {
+                        useCandidate(x.id, facts)
                         setExpanded(false)
                         setAnswer(undefined)
                         setQ('')
                       }}
-                    >
-                      <div>
-                        <span className="tag tag-public">{getRule(x.id)!.area}</span>
-                        <strong>{getRule(x.id)!.name}</strong>
-                        <p>
-                          {x.direct ? '一致語' : '近い表現'}　{[...new Set(x.terms)].join('、')}
-                        </p>
-                      </div>
-                      <span className="rank">
-                        候補スコア {x.score}
-                        <ChevronRight size={16} />
-                      </span>
-                    </button>
+                    />
                   ))}
                 </div>
               )}
               <p className="small muted">
-                スコアは言葉の近さを表します。候補を選んだ後、数値と適用条件を確認してください。
+                スコアは言葉の近さです。判定画面で数値と適用条件を確認してください。
                 <External href={base + '/blob/' + __COMMIT__ + '/docs/classifier.md'}>分類方法</External>
               </p>
             </div>
