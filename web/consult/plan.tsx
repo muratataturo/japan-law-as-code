@@ -1,0 +1,180 @@
+import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
+import { progress } from '../../src/consult/dialog.ts'
+import { entryField } from '../../src/consult/fields.ts'
+import { formatValue } from '../../src/consult/options.ts'
+import { isComplete, itemFor, offers, type Part, type Plan } from '../../src/consult/plan/index.ts'
+import { topicRule } from '../../src/consult/plan/topics.ts'
+import { StatusBadge } from '../ui.tsx'
+
+function peek(item: Part) {
+  const { session } = item
+  const { stage, decision } = progress(session)
+  if (isComplete(item)) return { title: decision.headline, text: decision.detail, action: '結果と根拠' }
+  if (stage === 'ready')
+    return { title: '条件を確認', text: '内容を確認すると、結果を表示します。', action: '条件を見る' }
+  if (decision.status === 'invalid') return { title: '入力の確認', text: decision.detail, action: '修正する' }
+  const left = decision.fieldsToCheck ?? []
+  const labels = left.slice(0, 2).map((key) => entryField(session.rule, key, session.facts).label)
+  return {
+    title: stage === 'paused' ? 'あとで回答' : 'あと' + left.length + '項目',
+    text:
+      labels.join('、') + (left.length > 2 ? ' ほか' + (left.length - 2) + '項目' : '') + 'を確認します。',
+    action: '続きを回答',
+  }
+}
+
+export function Notices({ plan }: { plan: Plan }) {
+  if (!plan.notices.length) return null
+  return (
+    <div className="plan-notices">
+      {plan.notices.map((text) => (
+        <p key={text}>{text}</p>
+      ))}
+    </div>
+  )
+}
+
+export function PlanBoard({
+  plan,
+  choose,
+  drop,
+  add,
+}: {
+  plan: Plan
+  choose: (id: string) => void
+  drop: (id: string) => void
+  add: () => void
+}) {
+  const done = plan.items.filter(isComplete).length
+  const first = plan.items.find((i) => !isComplete(i))
+  const started = done > 0 || plan.items.some((p) => p.session.last || p.session.skipped.length)
+  const total = plan.items.length
+  return (
+    <div className="ask-body plan-board">
+      <div className="plan-kicker">
+        <Layers size={18} />
+        {total}つのテーマ
+        <span>
+          {done} / {total} 確認済み
+        </span>
+      </div>
+      <h2 tabIndex={-1} data-ask-focus>
+        {started ? '相談のまとめ' : 'どのテーマから確認しますか？'}
+      </h2>
+      <p className="ask-explain">
+        {started
+          ? '各テーマを開くと、回答を見直せます。'
+          : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
+      </p>
+      <Notices plan={plan} />
+      <div className="ask-options plan-list">
+        {plan.items.map((item, i) => {
+          const { rule } = item.session
+          const { title, text, action } = peek(item)
+          const complete = isComplete(item)
+          const { decision } = progress(item.session)
+          return (
+            <div key={rule.id} className={'plan-row' + (complete ? ' checked' : '')}>
+              <button
+                type="button"
+                className="plan-open"
+                onClick={() => choose(rule.id)}
+                data-topic={rule.id}
+              >
+                <span aria-hidden className="plan-no">
+                  {complete ? <Check size={16} /> : i + 1}
+                </span>
+                <span className="plan-copy">
+                  <span className="plan-label">
+                    <strong>{rule.name}</strong>
+                    {complete ? <StatusBadge value={decision.status} /> : <small>{title}</small>}
+                  </span>
+                  {complete && <b>{title}</b>}
+                  <span className="plan-desc">{complete || started ? text : rule.question}</span>
+                </span>
+                <span className="plan-arrow">
+                  <span>{started ? action : '確認する'}</span>
+                  <ChevronRight size={16} />
+                </span>
+              </button>
+            </div>
+          )
+        })}
+      </div>
+      {first && (
+        <button
+          type="button"
+          className="button primary plan-start"
+          onClick={() => choose(first.session.rule.id)}
+        >
+          {started ? '未確認のテーマに進む' : '上から順に確認する'}
+          <ArrowRight size={17} />
+        </button>
+      )}
+      <div className="plan-management">
+        <button type="button" className="plain" onClick={add}>
+          <Plus size={16} />
+          テーマを追加
+        </button>
+        {total > 1 && (
+          <details>
+            <summary>テーマを外す</summary>
+            <p>操作を取り消すには「一つ戻る」を選んでください。</p>
+            {plan.items.map(({ session: { rule } }) => (
+              <button type="button" className="plain" key={rule.id} onClick={() => drop(rule.id)}>
+                {rule.name}を外す
+                <X size={15} />
+              </button>
+            ))}
+          </details>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function PlanLink({ plan, board }: { plan: Plan; board: () => void }) {
+  if (plan.items.length <= 1) return null
+  const count = plan.items.filter(isComplete).length
+  return (
+    <button type="button" className="plan-switch" onClick={board}>
+      <Layers size={16} />
+      相談のまとめ
+      <span>
+        {count} / {plan.items.length} 確認済み
+      </span>
+      <ChevronRight size={15} />
+    </button>
+  )
+}
+
+export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void }) {
+  const item = itemFor(plan)
+  return (
+    <>
+      {offers(plan).map((offer) => (
+        <div key={offer.from} className="plan-offer">
+          <strong>
+            <Lightbulb size={17} />
+            {topicRule(offer.from)!.name}の{offer.kind === 'result' ? '計算結果' : '回答'}を使えます
+          </strong>
+          <p>{offer.condition}に選んでください。</p>
+          <ul>
+            {Object.entries(offer.facts).map(([k, v]) => {
+              const field = entryField(item.session.rule, k, item.session.facts)
+              return (
+                <li key={k}>
+                  {field.label} <b>{formatValue(field, v)}</b>
+                </li>
+              )
+            })}
+          </ul>
+          <button type="button" className="button soft" onClick={() => apply(offer.from)}>
+            この{Object.keys(offer.facts).length}項目を使う
+            <ChevronsRight size={17} />
+          </button>
+        </div>
+      ))}
+    </>
+  )
+}

@@ -1,0 +1,687 @@
+/* The compact list gives a whole-question view even when individual rulings need more facts. */
+.ask-samples button.sample-teal {
+  --spot: #def1eb;
+  --pen: #0c6953;
+}
+.ask-samples button.sample-clay,
+.ask-samples button.sample-loan {
+  --spot: #f9eddb;
+  --pen: #925318;
+}
+.ask-samples button.sample-pine,
+.ask-samples button.sample-legal {
+  --spot: #e9f0f8;
+  --pen: #3f6484;
+}
+.ask .more-samples {
+  display: flex;
+  margin: 10px auto 0;
+  align-items: center;
+  font-size: 13px;
+}
+.more-samples[aria-expanded='true'] svg,
+.tax-fold[open] > summary svg {
+  transform: rotate(180deg);
+}
+.ask-home .ask-local {
+  margin-top: 6px;
+}
+.plan-kicker,
+.plan-switch,
+.plan-no,
+.plan-label,
+.plan-arrow,
+.plan-offer strong,
+.plan-management,
+.salary-fast,
+.salary-fast strong,
+.tax-kicker,
+.tax-keys,
+.tax-balance > div,
+.tax-notice,
+.tax-fold summary,
+.tax-series h3,
+.tax-assumptions > div,
+.tax-flow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-kicker,
+.plan-switch {
+  font-size: 14px;
+  color: var(--brand);
+  font-weight: 650;
+}
+.plan-kicker span,
+.plan-switch span {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 550;
+}
+.plan-switch {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  width: 100%;
+  padding: 10px 14px;
+  margin: 0 0 16px;
+  min-height: 44px;
+}
+.plan-switch:hover {
+  border-color: #98b8a9;
+}
+.plan-board .plan-list {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.plan-row .plan-open {
+  width: 100%;
+  padding: 17px 18px;
+  text-align: left;
+  align-items: flex-start;
+  gap: 14px;
+  color: var(--ink);
+}
+.plan-no {
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  background: #eff3f1;
+  color: #435e53;
+  font-size: 13px;
+  font-weight: 660;
+  border-radius: 50%;
+  flex: none;
+}
+.checked .plan-no {
+  background: #def3e9;
+  color: #096049;
+}
+.plan-copy {
+  flex: 1;
+  min-width: 0;
+}
+.plan-label {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  min-height: 29px;
+}
+.plan-label strong {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 670;
+}
+.plan-list .plan-label small {
+  font-size: 12px;
+  color: #50665d;
+  padding: 2px 8px;
+  background: #f0f4f0;
+  border-radius: 6px;
+}
+.plan-desc {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.plan-copy > b {
+  display: block;
+  margin-top: 6px;
+  font-size: 16px;
+}
+.plan-arrow {
+  margin-left: auto;
+  color: var(--brand);
+  font-size: 13px;
+  align-self: center;
+  gap: 3px;
+}
+.plan-start,
+.plan-finish {
+  margin-top: 18px;
+  min-height: 46px;
+}
+.plan-management {
+  margin-top: 14px;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 13px;
+}
+.plan-management summary {
+  padding: 8px 0;
+  min-height: 40px;
+  color: var(--muted);
+}
+.plan-management details[open] {
+  flex: 1 0 100%;
+}
+.plan-management details[open] p {
+  color: var(--muted);
+  margin: 5px 0;
+}
+.plan-management details button.plain {
+  color: var(--red);
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-block: 9px;
+}
+.plan-offer,
+.salary-fast,
+.plan-notices,
+.tax-alert {
+  background: #eff6f1;
+  border: 1px solid #d4e8dc;
+  border-radius: 13px;
+  padding: 15px 17px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text);
+}
+.plan-notices,
+.tax-alert {
+  background: #fff8ec;
+  color: #764516;
+  border-color: #f2dfc4;
+}
+.plan-notices p + p {
+  margin-top: 6px;
+}
+.plan-offer strong,
+.salary-fast strong {
+  font-size: 15px;
+  font-weight: 660;
+  color: var(--deep);
+  margin-bottom: 5px;
+}
+.plan-offer ul {
+  list-style: none;
+  margin: 10px 0;
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.plan-offer li {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: white;
+  color: var(--text);
+  font-size: 12px;
+}
+.plan-offer .button {
+  background: #fff;
+  border: 1px solid #bad4c6;
+}
+.salary-start {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.salary-fast {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 18px;
+}
+.salary-fast > div {
+  flex: 1 1 238px;
+}
+.salary-fast .button {
+  font-size: 14px;
+  min-height: 46px;
+  justify-content: center;
+  border-radius: 10px;
+}
+.tax-sources {
+  display: grid;
+  gap: 6px;
+  align-items: start;
+  margin: 9px 0;
+}
+.tax-sources a.external {
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  border-bottom: 1px solid var(--fine);
+  padding: 6px 0;
+  line-height: 1.65;
+  white-space: normal;
+}
+.tax-sources svg {
+  flex: none;
+}
+.tax-total {
+  border-radius: 16px;
+  background: linear-gradient(118deg, #103d35, #125847);
+  color: #fff;
+  padding: 22px 24px 19px;
+  margin-top: 16px;
+}
+.tax-kicker {
+  font-size: 14px;
+  font-weight: 640;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 3px 15px;
+}
+.tax-kicker small {
+  font-size: 12px;
+  color: #d9eee5;
+  font-weight: 500;
+}
+.ask-body .tax-total h2 {
+  color: #fff;
+  font-size: clamp(30px, 2.8vw, 42px);
+  line-height: 1.38;
+  font-weight: 720;
+  letter-spacing: 0;
+  margin: 7px 0 4px;
+}
+.tax-total h2 span:last-child {
+  font-size: 17px;
+}
+.tax-share {
+  --tax: #8ee2c2;
+  --insurance: #f5c890;
+  --left: #e7eee9;
+  margin-top: 15px;
+}
+.tax-line {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.tax-keys {
+  flex-wrap: wrap;
+  gap: 4px 17px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #fff;
+}
+.tax-keys span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.tax-keys span::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+}
+.tax-keys span:first-child::before,
+.tax-line i:first-child {
+  background: var(--tax);
+}
+.tax-keys span:nth-child(2)::before,
+.tax-line i:nth-child(2) {
+  background: var(--insurance);
+}
+.tax-keys span:last-child::before,
+.tax-line i:last-child {
+  background: var(--left);
+}
+.tax-assumptions {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 2px 0;
+}
+.tax-assumptions > div {
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  margin-top: 2px;
+}
+.tax-assumptions button.plain,
+.tax-series button.plain {
+  font-size: 13px;
+  gap: 6px;
+}
+.tax-series h3 {
+  font-size: 14px;
+  background: #f2f5f0;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-top: 11px;
+  color: #244a3f;
+  font-weight: 650;
+  flex-wrap: wrap;
+}
+.tax-series h3 span {
+  font-size: 12px;
+  font-weight: 540;
+}
+.tax-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  align-items: center;
+  padding: 12px 9px;
+  border-bottom: 1px solid var(--fine);
+}
+.tax-entry dt {
+  font-size: 15px;
+  font-weight: 620;
+}
+.tax-entry dd:nth-child(2) {
+  font-size: 18px;
+  font-weight: 700;
+  text-align: right;
+}
+.tax-entry dd:nth-child(2) span {
+  font-size: 14px;
+  color: var(--warn);
+}
+.tax-entry dd:last-child {
+  grid-column: 1/-1;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tax-series .plain {
+  margin: 3px 9px;
+}
+.tax-balance {
+  background: #eaf4ef;
+  color: var(--deep);
+  padding: 16px 18px;
+  border-radius: 12px;
+  margin-top: 8px;
+}
+.tax-balance > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.tax-balance b {
+  font-size: 14px;
+}
+.tax-balance strong {
+  font-size: 21px;
+}
+.tax-balance p {
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.9;
+  color: #3e6055;
+}
+.tax-notice {
+  margin: 14px 0 18px;
+  font-size: 13px;
+  color: var(--muted);
+  align-items: flex-start;
+  line-height: 1.85;
+}
+.tax-notice svg {
+  flex: none;
+  margin-top: 4px;
+}
+.tax-notice .external {
+  display: inline;
+  text-decoration: underline;
+  white-space: normal;
+  font-size: inherit;
+}
+.tax-notice a svg {
+  margin-top: 0;
+  vertical-align: text-bottom;
+}
+.tax-fold {
+  border-top: 1px solid var(--line);
+  padding: 0 3px;
+}
+.tax-fold summary {
+  list-style: none;
+  justify-content: space-between;
+  min-height: 51px;
+  font-size: 14px;
+  color: var(--brand);
+  font-weight: 640;
+  padding-block: 9px;
+}
+.tax-fold summary::-webkit-details-marker {
+  display: none;
+}
+.tax-fold p {
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.tax-fold table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+  margin: 12px 0 20px;
+}
+.tax-fold :is(th, td) {
+  padding: 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+.tax-fold th:first-child {
+  text-align: left;
+}
+.tax-fold table .current {
+  color: var(--deep);
+  background: var(--wash);
+  font-weight: 700;
+}
+.tax-fold table small {
+  font-size: 11px;
+  margin-right: 5px;
+}
+.tax-flow {
+  list-style: none;
+}
+.tax-flow li {
+  align-items: flex-start;
+  gap: 12px;
+  margin: 14px 0 20px;
+}
+.tax-flow li > span {
+  display: grid;
+  place-items: center;
+  font-weight: 640;
+  flex: none;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  color: var(--brand);
+  background: var(--wash);
+  font-size: 13px;
+}
+.tax-flow li div {
+  min-width: 0;
+  flex: 1;
+}
+.tax-flow li h4 {
+  font-size: 15px;
+  margin: 0 0 4px;
+}
+.tax-fold .button {
+  margin: 12px 0;
+  font-size: 14px;
+  min-height: 44px;
+}
+.tax-fold > .external {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .plan-switch {
+    margin-bottom: 12px;
+  }
+  .plan-finish,
+  .plan-start {
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .plan-start {
+    margin-top: 14px;
+  }
+  .plan-arrow span {
+    display: none;
+  }
+  .plan-label strong {
+    font-size: 15px;
+  }
+  .plan-row .plan-open {
+    padding: 12px;
+    gap: 9px;
+  }
+  .plan-no {
+    width: 25px;
+    height: 25px;
+  }
+  .plan-desc {
+    font-size: 12px;
+  }
+  .plan-label {
+    gap: 4px 7px;
+    min-height: 25px;
+  }
+  .plan-list .plan-label small {
+    font-size: 11px;
+    padding: 2px 5px;
+  }
+  .plan-copy > b {
+    font-size: 15px;
+  }
+  .plan-board .plan-list {
+    margin-top: 15px;
+  }
+  .salary-start {
+    font-size: 13px;
+  }
+  .plan-offer,
+  .salary-fast,
+  .plan-notices,
+  .tax-alert {
+    padding: 12px 13px;
+  }
+  .salary-fast .button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .tax-total {
+    padding: 16px;
+    margin-top: 12px;
+    border-radius: 13px;
+  }
+  .tax-kicker {
+    font-size: 13px;
+  }
+  .tax-keys {
+    font-size: 11px;
+    gap: 6px 12px;
+  }
+  .tax-series h3 {
+    font-size: 13px;
+    margin-top: 7px;
+    padding: 7px 9px;
+  }
+  .tax-entry {
+    padding: 10px 6px;
+  }
+  .tax-entry dt {
+    font-size: 14px;
+  }
+  .tax-entry dd:nth-child(2) {
+    font-size: 16px;
+  }
+  .tax-entry dd:last-child {
+    font-size: 12px;
+  }
+  .tax-balance {
+    padding: 13px;
+  }
+  .tax-balance strong {
+    font-size: 19px;
+  }
+  .tax-fold table {
+    font-size: 13px;
+  }
+  .tax-assumptions {
+    font-size: 12px;
+  }
+}
+@media (max-width: 420px) {
+  .plan-kicker {
+    font-size: 13px;
+  }
+  .plan-row .plan-open {
+    padding: 11px 9px;
+    gap: 8px;
+  }
+  .plan-label {
+    align-items: start;
+  }
+  .plan-no {
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+  .tax-series h3 span {
+    font-size: 11px;
+  }
+  .tax-keys {
+    gap: 4px 9px;
+  }
+  .tax-keys span::before {
+    width: 7px;
+    height: 7px;
+  }
+  .tax-flow li {
+    gap: 8px;
+  }
+  .tax-keys span:last-child {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 359px) {
+  .plan-switch {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px;
+  }
+  .tax-fold :is(th, td) {
+    padding: 8px 3px;
+  }
+  .tax-kicker small {
+    width: 100%;
+  }
+  .tax-total {
+    padding: 12px;
+  }
+  .ask-body .tax-total h2 {
+    font-size: 27px;
+  }
+  .tax-entry {
+    gap: 3px 6px;
+  }
+  .tax-entry dt {
+    font-size: 13px;
+  }
+  .tax-entry dd:nth-child(2) {
+    font-size: 15px;
+  }
+  .tax-series h3 {
+    font-size: 12px;
+  }
+  .tax-assumptions > div {
+    gap: 3px 11px;
+  }
+}

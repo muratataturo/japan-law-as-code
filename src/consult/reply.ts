@@ -4,6 +4,7 @@ import { minutes, yen } from '../router/inputs.ts'
 import { calendar } from './dates.ts'
 import { smallNumbers } from './numbers.ts'
 import { japanDay } from './options.ts'
+import { yenAmount } from './plan/salary-input.ts'
 import { parsePercent } from './percent.ts'
 
 export type Reply = { kind: 'answer'; value: Scalar } | { kind: 'skip' } | { kind: 'error'; message: string }
@@ -133,7 +134,13 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (rule.id === 'postpartum' && key === 'day') s = s.replace(/^産後/, '').replace(/日目$/, '日')
     if (rule.id === 'income' && key === 'taxable') s = s.replace(/^課税所得(?:は|が)?/, '')
     if (rule.id === 'wage' && key === 'hourly') s = s.replace(/^時給(?:は|が)?/, '')
-    v = numeric(s, unit)
+    if (rule.id === 'salary' && unit === '円') {
+      const clean =
+        key === 'gross'
+          ? s.replace(/^(?:年収|年俸|給与収入)(?:は|が|:)?/, '')
+          : s.replace(/^(?:社会保険料|社保)(?:は|が|:)?/, '')
+      v = yenAmount(clean)
+    } else v = numeric(s, unit)
     if (v === undefined) {
       if (unit === 'bp') return fail('年率を 14.6% のように小数第2位までで入力してください。')
       if (unit === '分')

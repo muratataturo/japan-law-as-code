@@ -1,3 +1,5 @@
+import { SalaryStart, SalaryHelp } from './salary.tsx'
+import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
 import { acceptsText, entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
@@ -47,6 +49,7 @@ export function Response({
   reply,
   edit,
   cancel,
+  preview,
 }: {
   session: Dialog
   id: string
@@ -56,6 +59,7 @@ export function Response({
   reply: (v?: Scalar) => void
   edit: (key: string) => void
   cancel: () => void
+  preview?: () => void
 }) {
   const { rule, facts, editing } = session
   const field = entryField(rule, id, facts)
@@ -68,7 +72,15 @@ export function Response({
   }, [reading])
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
-  const options = optionsFor(rule, id, facts, today)
+  const pay = rule.id === 'salary'
+  const profile = pay && id === 'profile'
+  const options = optionsFor(rule, id, facts, today).filter(
+    (o) =>
+      !profile ||
+      (o.value === 'standard'
+        ? salaryScopeWarnings(session.question).length === 0
+        : o.value !== 'example' || !preview),
+  )
   const shortRow =
     options.length === 3 &&
     ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
@@ -113,6 +125,7 @@ export function Response({
           {help}
         </p>
       )}
+      {profile && <SalaryStart session={session} preview={preview} />}
       {selected && (
         <p className="ask-current">
           {session.proposed.includes(id) ? '質問から読み取った値' : '現在の回答'}　
@@ -265,7 +278,7 @@ export function Response({
             aria-controls="ask-input-refs"
           >
             <BookOpenText size={15} />
-            参考条文 <ChevronDown size={13} />
+            {pay ? '参考資料' : '参考条文'} <ChevronDown size={13} />
           </button>
         )}
         {editing && (
@@ -279,7 +292,8 @@ export function Response({
         </button>
       </div>
       <div id="ask-input-refs" hidden={!reading} ref={sources}>
-        {reading && <References ids={references} mode="question" open={open} />}
+        {reading &&
+          (pay ? <SalaryHelp field={id} /> : <References ids={references} mode="question" open={open} />)}
       </div>
     </>
   )

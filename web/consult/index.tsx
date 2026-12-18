@@ -19,10 +19,32 @@ import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
 import { References } from './references.tsx'
+import {
+  begin,
+  canPreviewSalary,
+  confirm,
+  createPlan,
+  editFact,
+  focusTopic,
+  includeTopic,
+  isComplete,
+  itemFor,
+  previewSalary,
+  removeTopic,
+  respond,
+  reuse,
+  type Plan,
+} from '../../src/consult/plan/index.ts'
+import { topicRule } from '../../src/consult/plan/topics.ts'
+import { salary } from '../../src/consult/salary/model.ts'
+import { PlanBoard, PlanLink, Links, Notices } from './plan.tsx'
+import { SalaryResult, SalaryHelp } from './salary.tsx'
 import './consult.css'
+import './compound.css'
 
 type Screen =
   | { kind: 'entry'; text: string }
+  | { kind: 'plan'; plan: Plan }
   | Extract<ReturnType<typeof ask>, { kind: 'choose' }>
   | { kind: 'dialog'; session: Dialog; shown?: boolean }
 export type Conversation = { current: Screen; past: Screen[] }
@@ -67,6 +89,7 @@ function Closing({
   details,
   open,
   change,
+  national,
 }: {
   session: Dialog
   shown: boolean
@@ -75,6 +98,7 @@ function Closing({
   details: () => void
   open: (key: string) => void
   change: (id: string) => void
+  national: (amount: number) => void
 }) {
   const { decision, stage } = progress(session)
   const { rule } = session
@@ -93,10 +117,12 @@ function Closing({
             </button>
           ))}
         </div>
-        <button className="plain ask-follow" onClick={details}>
-          未入力のまま判定画面で確認
-          <ArrowRight size={15} />
-        </button>
+        {rule.id !== 'salary' && (
+          <button className="plain ask-follow" onClick={details}>
+            未入力のまま判定画面で確認
+            <ArrowRight size={15} />
+          </button>
+        )}
       </>
     )
   if (!shown && stage === 'ready')
@@ -111,13 +137,43 @@ function Closing({
         <div className="ask-submit-block">
           <button className="button primary" onClick={show}>
             <Scale size={18} />
-            この条件で判定する
+            {rule.id === 'salary' ? 'この条件で試算する' : 'この条件で判定する'}
             <ArrowRight size={17} />
           </button>
           <span>判定条件は自動保存されません。</span>
         </div>
       </>
     )
+  if (rule.id === 'salary') {
+    if (stage === 'review')
+      return (
+        <>
+          <div className="ask-result tone-amber">
+            <StatusBadge value="review" />
+            <h2 data-ask-focus tabIndex={-1}>
+              条件の個別確認が必要です
+            </h2>
+            <p>{decision.detail}</p>
+          </div>
+          <SalaryHelp field="profile" />
+          <button
+            type="button"
+            className="button soft ask-follow"
+            onClick={() =>
+              edit(
+                typeof session.facts.gross === 'number' && session.facts.gross > 330000000
+                  ? 'gross'
+                  : 'profile',
+              )
+            }
+          >
+            前提を変更する
+            <Pencil size={14} />
+          </button>
+        </>
+      )
+    return <SalaryResult session={session} edit={edit} open={open} national={national} />
+  }
   return (
     <>
       <div className={'ask-result tone-' + statusTone(decision.status)}>
@@ -167,7 +223,9 @@ export function Consult({
   openDetails: (id: string, facts: Facts) => void
 }) {
   const { current, past } = conversation
-  const session = current.kind === 'dialog' ? current.session : undefined
+  const plan = current.kind === 'plan' ? current.plan : undefined
+  const part = plan?.active ? itemFor(plan) : undefined
+  const session = current.kind === 'dialog' ? current.session : part?.session
   const [picker, setPicker] = useState(false)
   const [article, setArticle] = useState('')
   const root = useRef<HTMLDivElement>(null)
@@ -178,7 +236,9 @@ export function Consult({
       ? current.text
       : current.kind === 'choose'
         ? current.question
-        : current.session.question
+        : current.kind === 'plan'
+          ? current.plan.question
+          : current.session.question
   function go(next: Screen) {
     set({ current: next, past: [...past.slice(-23), current] })
   }
@@ -186,7 +246,23 @@ export function Consult({
     if (past.length) set({ current: past[past.length - 1], past: past.slice(0, -1) })
     else set(fresh)
   }
+  function update(plan: Plan, replace = false) {
+    const next = { kind: 'plan' as const, plan }
+    if (replace) set({ current: next, past })
+    else go(next)
+  }
   function choose(id: string) {
+    if (plan) {
+      if (id !== plan.active) update(includeTopic(plan, id))
+      return
+    }
+    if (id === 'salary') {
+      const selected = begin(text)
+      if (selected.kind === 'plan' && selected.plan.items.some((x) => x.session.rule.id === 'salary'))
+        update(focusTopic(selected.plan, id))
+      else update(createPlan(text, [id]))
+      return
+    }
     if (session?.rule.id === id) return
     const topics =
       current.kind === 'choose'
@@ -202,28 +278,53 @@ export function Consult({
   }
   function edit(key: string) {
     if (!session) return
+    if (plan) {
+      update(editFact(plan, key), !!session.editing)
+      return
+    }
     if (session.editing)
       set({ ...conversation, current: { kind: 'dialog', session: { ...session, editing: key } } })
     else change({ ...session, editing: key })
   }
   function reply(value?: Scalar) {
     if (!session || !step?.key) return
+    if (plan) {
+      update(respond(plan, step.key, value), !!session.editing)
+      return
+    }
     const updated = answer(session, step.key, value)
     if (session.editing) set({ current: { kind: 'dialog', session: updated }, past })
     else change(updated)
   }
   const step = session && progress(session)
-  const shown = current.kind === 'dialog' && !!current.shown
+  const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const previous = past.at(-1)
   const fromResult =
-    previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id
+    (previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id) ||
+    (previous?.kind === 'plan' &&
+      previous.plan.active &&
+      previous.plan.active !== session?.rule.id &&
+      isComplete(itemFor(previous.plan)))
   const otherTopics =
     shown || step?.stage === 'review'
-      ? session?.otherTopics?.filter(
-          (id) =>
-            !(session.rule.id === 'cooling' && session.facts.method === 'online' && id === 'mail-return'),
-        )
+      ? plan
+        ? plan.items
+            .filter(
+              (p) =>
+                p !== part &&
+                !isComplete(p) &&
+                !(
+                  session?.rule.id === 'cooling' &&
+                  session.facts.method === 'online' &&
+                  p.session.rule.id === 'mail-return'
+                ),
+            )
+            .map((p) => p.session.rule.id)
+        : session?.otherTopics?.filter(
+            (id) =>
+              !(session.rule.id === 'cooling' && session.facts.method === 'online' && id === 'mail-return'),
+          )
       : undefined
   const last = session?.last
   const recent =
@@ -240,6 +341,24 @@ export function Consult({
     target?.focus({ preventScroll: true })
     if (kind === 'entry') {
       window.scrollTo(0, 0)
+      return
+    }
+    const tax = main.querySelector('.salary-result')
+    if (tax) {
+      window.scrollTo(0, 0)
+      if (target && target.getBoundingClientRect().bottom > innerHeight - 140)
+        tax.scrollIntoView({ block: 'start' })
+      return
+    }
+    if (main.querySelector('.plan-board,.salary-start,.plan-offer')) {
+      window.scrollTo(0, 0)
+      const action = main.querySelector('.salary-fast button, .plan-offer button')
+      const room = (document.querySelector('.rail')?.getBoundingClientRect().top || innerHeight) - 12
+      if (target && action && action.getBoundingClientRect().bottom > room) {
+        const start = main.querySelector('.ask-body')!.getBoundingClientRect().top - 8
+        window.scrollTo(0, Math.max(0, Math.min(start, action.getBoundingClientRect().bottom - room + 16)))
+      } else if (target && target.getBoundingClientRect().top > innerHeight - 190)
+        target.scrollIntoView({ block: 'center' })
       return
     }
     const nextTopic = main.querySelector('.ask-next button')
@@ -315,7 +434,7 @@ export function Consult({
           <Welcome
             question={current.text}
             edit={(text) => set({ ...conversation, current: { kind: 'entry', text } })}
-            submit={(s) => go(ask(s))}
+            submit={(s) => go(begin(s))}
             pick={() => setPicker(true)}
           />
         </>
@@ -342,7 +461,29 @@ export function Consult({
               新しい相談
             </button>
           </div>
-          {current.kind === 'choose' ? (
+          {plan && !part ? (
+            <div className="ask-topic-list">
+              {text && <QuestionQuote text={text} edit={rewrite} />}
+              <PlanBoard
+                plan={plan}
+                choose={choose}
+                drop={(id) => update(removeTopic(plan, id))}
+                add={() => setPicker(true)}
+              />
+              <div className="ask-thread-tools">
+                <button type="button" className="plain" onClick={back}>
+                  <ArrowLeft size={15} />
+                  一つ戻る
+                </button>
+                {text && (
+                  <button type="button" className="plain" onClick={rewrite}>
+                    質問を書き直す
+                    <Pencil size={14} />
+                  </button>
+                )}
+              </div>
+            </div>
+          ) : current.kind === 'choose' ? (
             <div className="ask-topic-list">
               <QuestionQuote text={current.question} edit={rewrite} />
               <div className="ask-body">
@@ -374,7 +515,7 @@ export function Consult({
                 <div className="ask-footer-links">
                   <button className="plain" onClick={() => setPicker(true)}>
                     <ListFilter size={16} />
-                    {rules.length}のテーマから選ぶ
+                    {rules.length + 1}のテーマから選ぶ
                   </button>
                   {!current.matches.length && (
                     <a className="plain" href="#laws">
@@ -394,6 +535,7 @@ export function Consult({
             step && (
               <div className={'ask-split stage-' + step.stage + (shown ? ' result-visible' : '')}>
                 <div className="ask-thread">
+                  {plan && <PlanLink plan={plan} board={() => update(focusTopic(plan))} />}
                   {session.question && <QuestionQuote text={session.question} edit={rewrite} />}
                   <div className="ask-body">
                     <div className="ask-byline">
@@ -411,10 +553,21 @@ export function Consult({
                     {step.stage === 'question' && !session.editing && (
                       <Readback session={session} recent={recent} edit={edit} />
                     )}
+                    {plan && step.stage === 'question' && (
+                      <Links plan={plan} apply={(id) => update(reuse(plan, id))} />
+                    )}
+                    {plan &&
+                      plan.items.length === 1 &&
+                      (session.rule.id !== 'salary' || (step.key === 'profile' && !session.editing)) && (
+                        <Notices plan={plan} />
+                      )}
                     {step.stage === 'question' ? (
                       <Response
                         key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
                         session={session}
+                        preview={
+                          plan && canPreviewSalary(plan) ? () => update(previewSalary(plan)) : undefined
+                        }
                         id={step.key}
                         references={step.decision.refs}
                         open={setArticle}
@@ -433,8 +586,15 @@ export function Consult({
                         shown={shown}
                         edit={edit}
                         open={setArticle}
-                        show={() => go({ kind: 'dialog', session, shown: true })}
-                        change={(id) => go({ kind: 'dialog', session: start(getRule(id)!) })}
+                        show={() =>
+                          plan ? update(confirm(plan)) : go({ kind: 'dialog', session, shown: true })
+                        }
+                        national={(amount) =>
+                          openDetails('income', { taxable: amount, applicability: 'standard' })
+                        }
+                        change={(id) =>
+                          plan ? choose(id) : go({ kind: 'dialog', session: start(getRule(id)!) })
+                        }
                         details={() => openDetails(session.rule.id, session.facts)}
                       />
                     )}
@@ -445,13 +605,25 @@ export function Consult({
                       <div className="ask-options picker-answers">
                         {otherTopics.map((id) => (
                           <button type="button" key={id} onClick={() => choose(id)}>
-                            <span>{getRule(id)!.name}</span>
+                            <span>{topicRule(id)!.name}</span>
                             <ArrowRight size={17} />
                           </button>
                         ))}
                       </div>
                     </section>
                   )}
+                  {plan &&
+                    plan.items.length > 1 &&
+                    (shown || step.stage === 'paused' || step.stage === 'review') && (
+                      <button
+                        type="button"
+                        className="button soft plan-finish"
+                        onClick={() => update(focusTopic(plan))}
+                      >
+                        相談のまとめを見る
+                        <ArrowRight size={16} />
+                      </button>
+                    )}
                   <div className="ask-thread-tools">
                     {!session.editing && (
                       <button type="button" className="plain" onClick={back}>
@@ -473,13 +645,19 @@ export function Consult({
                     </button>
                   </div>
                 </div>
-                <Summary session={session} active={step.key} edit={edit} held={step.stage === 'review'} />
+                <Summary
+                  origins={part?.origins}
+                  session={session}
+                  active={step.key}
+                  edit={edit}
+                  held={step.stage === 'review'}
+                />
               </div>
             )
           )}
         </>
       )}
-      {picker && <RulePicker close={() => setPicker(false)} select={choose} />}
+      {picker && <RulePicker close={() => setPicker(false)} select={choose} extra={salary} />}
       {article && <Article id={article} close={() => setArticle('')} />}
     </div>
   )

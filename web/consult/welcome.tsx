@@ -2,6 +2,12 @@ import {
   ArrowUp,
   ArrowUpRight,
   CalendarDays,
+  Calculator,
+  BriefcaseBusiness,
+  Scale,
+  ArrowLeftRight,
+  Banknote,
+  ChevronDown,
   Clock3,
   Landmark,
   ListFilter,
@@ -13,15 +19,49 @@ import { rules } from '../../src/registry.ts'
 import { ConversationArt } from './art.tsx'
 
 const samples = [
+  { title: '年収と税金の内訳', text: '年収5,000万円。税金をそれぞれ教えて', icon: Calculator, tone: 'teal' },
+  {
+    title: '時給・休憩・有給',
+    text: '時給と休憩、有給をまとめて確認したい',
+    icon: BriefcaseBusiness,
+    tone: 'clay',
+  },
   { title: '休憩時間', text: '実働8時間1分。休憩は足りる？', icon: Clock3, tone: 'pine' },
-  { title: '最低賃金', text: '東京で時給1,200円。最低賃金を満たす？', icon: Wallet, tone: 'umber' },
-  { title: '所得税', text: '課税所得が500万円。所得税はいくら？', icon: Landmark, tone: 'blue' },
+
   {
     title: 'クーリング・オフ',
     text: '訪問販売でクーリングオフできる？',
     icon: CalendarDays,
     tone: 'berry',
   },
+]
+const moreSamples = [
+  {
+    title: '相続分・基礎控除・相続税',
+    text: '遺産の分け方と基礎控除、相続税の総額は？',
+    icon: Scale,
+    tone: 'inherit',
+  },
+  {
+    title: '利息と遅延損害金',
+    text: '元本50万円、年利18%、遅延損害金は年26%。上限は？',
+    icon: Banknote,
+    tone: 'loan',
+  },
+  {
+    title: '審査請求と取消訴訟',
+    text: '審査請求と取消訴訟の期限を比べたい',
+    icon: ArrowLeftRight,
+    tone: 'legal',
+  },
+  {
+    title: '有給と年5日の取得義務',
+    text: '有給の付与日数と年5日取得の義務は？',
+    icon: CalendarDays,
+    tone: 'paid',
+  },
+  { title: '最低賃金', text: '東京で時給1,200円。最低賃金を満たす？', icon: Wallet, tone: 'umber' },
+  { title: '所得税', text: '課税所得が500万円。所得税はいくら？', icon: Landmark, tone: 'blue' },
 ]
 export function Welcome({
   question,
@@ -36,6 +76,7 @@ export function Welcome({
 }) {
   const ref = useRef<HTMLTextAreaElement>(null)
   const [error, setError] = useState(false)
+  const [more, setMore] = useState(false)
   const ready = question.trim().length > 0 && question.length <= 300
   function send() {
     if (!ready) {
@@ -52,7 +93,7 @@ export function Welcome({
         どんなことが<span>気になりますか？</span>
       </h1>
       <p className="ask-welcome">
-        わかる範囲で書いてください。<span>足りない条件は一つずつお聞きします。</span>
+        いくつかのことをまとめて聞けます。<span>足りない条件は一つずつお聞きします。</span>
       </p>
       <form
         className="ask-compose"
@@ -71,7 +112,7 @@ export function Welcome({
           aria-label="相談したいこと"
           aria-invalid={error || undefined}
           aria-describedby="ask-privacy"
-          placeholder="例　8時間働いて休憩45分。足りる？"
+          placeholder="例　年収5,000万円の所得税と住民税は？"
           onChange={(e) => {
             setError(false)
             edit(e.target.value)
@@ -119,11 +160,11 @@ export function Welcome({
           }}
         >
           <ListFilter size={16} />
-          {rules.length}のテーマから選ぶ
+          {rules.length + 1}のテーマから選ぶ
         </button>
       </div>
-      <div className="ask-samples">
-        {samples.map(({ icon: Icon, title, text, tone }) => (
+      <div className="ask-samples" id="ask-samples">
+        {(more ? [...samples, ...moreSamples] : samples).map(({ icon: Icon, title, text, tone }) => (
           <button key={title} onClick={() => submit(text)} className={'sample-' + tone}>
             <i>
               <Icon size={19} />
@@ -136,6 +177,16 @@ export function Welcome({
           </button>
         ))}
       </div>
+      <button
+        className="plain more-samples"
+        aria-controls="ask-samples"
+        aria-expanded={more}
+        type="button"
+        onClick={() => setMore(!more)}
+      >
+        {more ? '質問例を折りたたむ' : 'ほかの質問例を見る'}
+        <ChevronDown size={15} />
+      </button>
       <p className="ask-local">
         入力はこのブラウザで処理します。相談文は保存されません。{' '}
         <a className="text-link" href="#results/consult">
