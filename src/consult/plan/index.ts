@@ -1,4 +1,4 @@
-import { ceremonialNotice } from './family-transfer.ts'
+import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
@@ -32,7 +32,8 @@ export function planNotices(plan: Plan) {
   const ids = new Set(plan.items.map(idOf))
   const pendingGift = plan.items.some((item) => idOf(item) === 'gift' && !isComplete(item))
   const notes = plan.notices.filter(
-    (n) => (n !== giftNotice || pendingGift) && (n !== ceremonialNotice || ids.has('gift')),
+    (n) =>
+      (n !== giftNotice || pendingGift) && ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
   )
   if (!ids.has('salary') || !ids.has('income')) return notes
   return [

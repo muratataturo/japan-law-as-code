@@ -1,4 +1,4 @@
-import { ceremonial, familyTransfer } from './family-transfer.ts'
+import { ceremonial, familyLoan, familyTransfer } from './family-transfer.ts'
 import { giftReading } from '../../rules/tax.ts'
 import { otherTransfer } from '../../router/language.ts'
 import { salaryPair, yenAmount } from './salary-input.ts'
@@ -21,6 +21,7 @@ export function canGuideGift(question: string) {
   return (
     s.length <= 300 &&
     !ceremonial.test(s) &&
+    !familyLoan(s) &&
     (s.match(/(?:両親|父親?|母親?|祖父母?|祖母|親|友人|兄弟|姉妹|叔父|叔母)から/g)?.length ?? 0) < 2 &&
     !/(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|一昨年|去年|来年|相続時精算|配偶者控除|住宅取得|教育資金|非課税の贈与|結婚(?:・子育て|資金)|法人から|生命保険|みなし贈与|暦年課税ではな|複数の贈与|ほかにも贈与|二人から|2人から/.test(
       s,

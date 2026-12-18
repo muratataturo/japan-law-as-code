@@ -122,3 +122,21 @@ test('1文の2つの年収と受け取った金額を分け、祝い金のとき
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   await checkA11y(page)
 })
+
+test('親から借りたお金と給与の複合相談では、贈与税の前に原典に案内し借入額を贈与欄に入れない', async ({
+  page,
+}) => {
+  test.setTimeout(95000)
+  await page.setViewportSize({ width: 320, height: 748 })
+  await ask(page, '父から500万借りた。給与年収700万円の所得税と家族から借りたお金の贈与税が気になります。')
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  const link = page.getByRole('link', { name: /親から金銭を借りた場合/ })
+  await expect(link).toHaveAttribute('href', 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4420.htm')
+  await expect(page.locator('.plan-notices')).toContainText('利息相当の利益')
+  await page.locator('[data-topic=gift]').click()
+  await expect(link).toBeVisible()
+  await expect(page.locator('.gift-offer')).toHaveCount(0)
+  await expect(page.locator('[data-fact=general]')).toHaveAttribute('aria-current', 'step')
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await checkA11y(page)
+})

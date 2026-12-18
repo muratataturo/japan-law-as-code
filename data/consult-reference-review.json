@@ -50,6 +50,20 @@
         "bytes": 7085,
         "sha256": "d335f28962e9ea7932ded4f8d832cf653e54f3c969601265ef7ffcecc694e428"
       }
+    },
+    {
+      "title": "国税庁 No.4420｜親から金銭を借りた場合",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4420.htm",
+      "subject": "親族間の貸し借りの実態、無利子の場合の利益、名目上の借入金に対する贈与税の扱い",
+      "htmlTitle": "No.4420 親から金銭を借りた場合｜国税庁",
+      "full": {
+        "bytes": 12594,
+        "sha256": "3d8d6e7ae8cc8fb655399c103acf92d2223aac07e43d0d3753ec7e932de6a16e"
+      },
+      "section": {
+        "bytes": 1685,
+        "sha256": "fa3d517a097190cc619d4fc4e4d0beb53994494f50f594623f9e7d64be80beea"
+      }
     }
   ]
 }

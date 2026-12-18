@@ -1,4 +1,4 @@
-import { familyTransfer } from './family-transfer.ts'
+import { familyTransfer, familyLoan, loanNotice } from './family-transfer.ts'
 import { otherTransfer } from '../../router/language.ts'
 import type { Dialog } from '../dialog.ts'
 import { begin, confirm, createPlan, focusTopic, respond, setComparison, type Plan } from './index.ts'
@@ -76,6 +76,7 @@ const idOf = (p: Plan['items'][number]) => p.session.rule.id
 function taxContext(plan: Plan, text: string) {
   const hasTax = plan.items.some((p) => ['salary', 'income', 'gift', 'estate', 'allowance'].includes(idOf(p)))
   const s = text.normalize('NFKC').replace(/\s/g, '')
+  if (familyLoan(s)) return false
   if (hasTax && familyTransfer(s) && !/報酬|代わりに|お年玉以外/.test(s)) return true
   return (
     hasTax &&
@@ -99,7 +100,13 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   if (contextual) ids.push('gift')
   // The standalone picker also recognizes a relative and an explicit sum.
   // It is still only a candidate, regardless of the preceding conversation.
-  if (ids.includes('gift') && !q.includes('贈与') && !notices.includes(giftNotice)) notices.push(giftNotice)
+  if (
+    ids.includes('gift') &&
+    !q.includes('贈与') &&
+    !notices.includes(loanNotice) &&
+    !notices.includes(giftNotice)
+  )
+    notices.push(giftNotice)
   if (!ids.length) {
     if (
       plan.items.some((p) => idOf(p) === 'salary') &&
