@@ -1,0 +1,169 @@
+import { useEffect, useState } from 'react'
+import { BookOpenCheck, ChevronDown, Download, FileJson } from 'lucide-react'
+import { entryField } from '../../src/consult/fields.ts'
+import { formatValue } from '../../src/consult/options.ts'
+import type { Plan } from '../../src/consult/plan/index.ts'
+import { topicRule } from '../../src/consult/plan/topics.ts'
+import { confirmedInputs, issueConsult, type ConsultRecord } from '../../src/consult/plan/record.ts'
+import { downloadJson, External, StatusBadge } from '../ui.tsx'
+import './record.css'
+
+export function RecordView({ record }: { record: ConsultRecord }) {
+  return (
+    <div className="record-view">
+      <div className="record-head">
+        <strong>相談ログ</strong>
+        <span>
+          {record.topics.filter((t) => t.decision).length}件の結果 ・ 未確定
+          {record.topics.filter((t) => !t.decision).length}件
+        </span>
+      </div>
+      {record.topics.map((topic, i) => {
+        const input = record.inputs[i]
+        const rule = topicRule(input.id)!
+        const { facts, origins } = input
+        if (!facts || !topic.decision)
+          return (
+            <p className="record-pending" key={topic.id}>
+              {topic.name}　未確定のため入力を除外
+            </p>
+          )
+        const tax = 'references' in topic ? topic : undefined
+        const estimate = tax?.estimate
+        const receipt = topic.receipt ?? topic.income
+        const decision = topic.decision
+        return (
+          <details key={topic.id} className="record-part">
+            <summary>
+              <span>
+                <b>{rule.name}</b>
+                <StatusBadge value={decision.status} />
+              </span>
+              <span>{decision.headline}</span>
+            </summary>
+            <p>{decision.detail}</p>
+            <dl>
+              {Object.entries(rule.fields).map(([key]) => {
+                if (!Object.hasOwn(facts, key)) return null
+                const field = entryField(rule, key, facts)
+                const origin = origins?.[key]
+                return (
+                  <div key={key}>
+                    <dt>{field.label}</dt>
+                    <dd>
+                      {formatValue(field, facts[key])}
+                      {origin && (
+                        <small>
+                          {topicRule(origin.from)!.name}の{origin.kind === 'result' ? '計算結果' : '回答'}
+                          から引き継ぎ
+                        </small>
+                      )}
+                    </dd>
+                  </div>
+                )
+              })}
+            </dl>
+            <p className="record-scope">{rule.scope}</p>
+            <ol>
+              {estimate?.steps.map((step) => (
+                <li key={step.label}>
+                  <b>{step.label}</b>
+                  <p>{step.detail}</p>
+                  {step.sources.map((key) => {
+                    const src = tax!.references.sources[key]
+                    return (
+                      <External key={key} href={src.url}>
+                        {src.title}
+                      </External>
+                    )
+                  })}
+                </li>
+              ))}
+              {!estimate &&
+                decision.steps.map((step, i) => (
+                  <li key={i}>
+                    <b>{step.label}</b>
+                    <p>{step.detail}</p>
+                  </li>
+                ))}
+            </ol>
+            {receipt?.record.citations.map((c) => (
+              <External key={c.key} href={c.url}>
+                {c.label}
+              </External>
+            ))}
+          </details>
+        )
+      })}
+      <p className="hash">SHA-256　{record.sha256}</p>
+      <details className="record-json">
+        <summary>JSON の内容を見る</summary>
+        <pre tabIndex={0}>{JSON.stringify(record, null, 2)}</pre>
+      </details>
+    </div>
+  )
+}
+
+function BuildRecord({ plan }: { plan: Plan }) {
+  const [record, setRecord] = useState<ConsultRecord>()
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let active = true
+    void issueConsult(confirmedInputs(plan), __ENGINE__, __CONSULT__).then(
+      (data) => {
+        if (active) setRecord(data)
+      },
+      () => {
+        if (active) setFailed(true)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [plan])
+  if (!record)
+    return (
+      <p role="status">
+        {failed
+          ? 'ログを作れませんでした。利用環境と判定条件を確認してください。'
+          : '判定と根拠を照合できる形にしています…'}
+      </p>
+    )
+  return (
+    <>
+      <RecordView record={record} />
+      <p>
+        確定した金額や日付を含みます。質問の原文と未確定の入力は含みません。保存したファイルは「履歴」で照合できます。
+      </p>
+      <button
+        type="button"
+        className="button soft"
+        onClick={() => downloadJson(record, 'law-consult-' + record.sha256.slice(0, 10))}
+      >
+        <Download size={16} />
+        相談ログを保存
+      </button>
+    </>
+  )
+}
+export function RecordPanel({ plan }: { plan: Plan }) {
+  const [expanded, setExpanded] = useState(false)
+  const entries = confirmedInputs(plan)
+  if (!entries.some((x) => x.facts)) return null
+  return (
+    <details
+      className="consult-record"
+      onToggle={(event) => {
+        if (event.target === event.currentTarget) setExpanded(event.currentTarget.open)
+      }}
+    >
+      <summary>
+        <span>
+          {plan.items.length > 1 ? <BookOpenCheck size={17} /> : <FileJson size={17} />}相談ログの確認・保存
+        </span>
+        <ChevronDown size={16} />
+      </summary>
+      {expanded && <BuildRecord key={JSON.stringify(entries)} plan={plan} />}
+    </details>
+  )
+}

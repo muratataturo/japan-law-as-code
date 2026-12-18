@@ -12,6 +12,8 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react'
+import type { ConsultRecord } from '../src/consult/plan/record.ts'
+import { RecordView } from './consult/record.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
@@ -271,6 +273,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const [receipt, setReceipt] = useState<Receipt>()
   const [older, setOlder] = useState<Receipt>()
   const [check, setCheck] = useState<CheckLog>()
+  const [consult, setConsult] = useState<ConsultRecord>()
   const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
   const request = useRef(0)
@@ -280,6 +283,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     setOlder(undefined)
     setGenerated(false)
     setCheck(undefined)
+    setConsult(undefined)
     setResult(undefined)
     setName(name)
   }
@@ -289,10 +293,14 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     try {
       if (f.size > 1000000) throw Error()
       const json = JSON.parse(await f.text())
-      const { kind, result } = await verifyFile(json, __ENGINE__, loadRow)
+      const { kind, result } = await verifyFile(json, __ENGINE__, loadRow, __CONSULT__)
       if (seq !== request.current) return
       setGenerated(kind === 'check')
       setResult(result)
+      if (kind === 'consult') {
+        if (result === 'match') setConsult(json)
+        return
+      }
       if (result === 'version' && kind !== 'check') setOlder(kind === 'receipt' ? json : json.receipt)
       if (result === 'match') {
         setReceipt(kind === 'receipt' ? json : json.receipt)
@@ -313,7 +321,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            判定・検査ログの JSON（1 MB 以内）を端末内で照合します。レビュー本文は照合対象外です。
+            判定・検査・相談ログの JSON（1 MB 以内）を端末内で照合します。レビュー本文は照合対象外です。
           </p>
         </div>
         <input
@@ -350,6 +358,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
         <div className="import-result">
           <strong>{name}</strong>
           <Recheck label={result} check={generated} />
+          {consult && <RecordView record={consult} />}
           {older && <PreviousVersion key={older.sha256} record={older} edit={edit} />}
           {check && (
             <p className="verified-probe">

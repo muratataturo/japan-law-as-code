@@ -15,6 +15,7 @@ import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
+import { RecordPanel } from './record.tsx'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
@@ -470,6 +471,7 @@ export function Consult({
                 drop={(id) => update(removeTopic(plan, id))}
                 add={() => setPicker(true)}
               />
+              <RecordPanel plan={plan} />
               <div className="ask-thread-tools">
                 <button type="button" className="plain" onClick={back}>
                   <ArrowLeft size={15} />
@@ -599,6 +601,9 @@ export function Consult({
                       />
                     )}
                   </div>
+                  {plan && plan.items.length === 1 && (shown || step.stage === 'review') && (
+                    <RecordPanel plan={plan} />
+                  )}
                   {!!otherTopics?.length && (
                     <section className="ask-next" aria-labelledby="ask-next-title">
                       <h3 id="ask-next-title">同じ質問で続ける</h3>

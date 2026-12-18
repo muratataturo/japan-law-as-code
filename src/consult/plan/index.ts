@@ -1,3 +1,4 @@
+import { sharing } from './share.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
 import { answer, ask, progress, type Dialog } from '../dialog.ts'
 import { draft } from './facts.ts'
@@ -75,21 +76,6 @@ export function includeTopic(plan: Plan, id: string): Plan {
   }
 }
 
-// Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
-// taxable, kind, period, months, rate, ...) never means the same thing.
-const shared: [string, string, string[], string][] = [
-  ['appeal', 'suit', ['made', 'learned'], '同じ処分について確認する場合'],
-  [
-    'inheritance',
-    'estate',
-    ['spouse', 'children', 'grandchildren', 'ancestors', 'full', 'half'],
-    '相続人の範囲と人数が同じ場合',
-  ],
-  ['interest', 'damages', ['principal'], '同じ貸付の元本を比べる場合'],
-  ['adult', 'election', ['born'], '同じ人について確認する場合'],
-  ['quorum', 'repass', ['seats', 'present'], '同じ衆議院の会議について確認する場合'],
-]
-
 export type Offer = Origin & { facts: Facts; condition: string }
 
 export function offers(plan: Plan): Offer[] {
@@ -100,11 +86,10 @@ export function offers(plan: Plan): Offer[] {
   for (const source of plan.items) {
     const from = idOf(source)
     if (from === dest || !source.confirmed) continue
-    const grant = from === 'leave' && dest === 'designation'
-    const mapping = shared.find(([a, b]) => (a === from && b === dest) || (b === from && a === dest))
-    if (!mapping && !grant) continue
-    const record = grant ? progress(source.session).decision.values : source.session.facts
-    const keys = grant ? ['grant'] : mapping![2]
+    const link = sharing(from, dest)
+    if (!link) continue
+    const { kind, keys, condition } = link
+    const record = kind === 'result' ? progress(source.session).decision.values : source.session.facts
     const current = target.session.facts
     if (keys.some((k) => k in current && record[k] !== current[k])) continue
     const facts: Facts = {}
@@ -114,13 +99,7 @@ export function offers(plan: Plan): Offer[] {
         continue
       if (!fieldError(target.session.rule.fields[k], value)) facts[k] = value
     }
-    if (Object.keys(facts).length)
-      eligible.push({
-        from,
-        kind: grant ? 'result' : 'answer',
-        facts,
-        condition: grant ? '同じ基準日に新たに付与された日数を使う場合' : mapping![3],
-      })
+    if (Object.keys(facts).length) eligible.push({ from, kind, facts, condition })
   }
   return eligible
 }

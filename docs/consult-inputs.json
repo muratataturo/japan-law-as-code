@@ -1,0 +1,19 @@
+[
+  {
+    "id": "salary",
+    "facts": { "profile": "example", "gross": 50000000, "insurance": 1500000, "locality": "taito" }
+  },
+  {
+    "id": "appeal",
+    "facts": { "made": "2026-03-01", "learned": "2026-03-03", "applicability": "standard" }
+  },
+  {
+    "id": "suit",
+    "facts": { "made": "2026-03-01", "learned": "2026-03-03", "applicability": "standard" },
+    "origins": {
+      "made": { "from": "appeal", "kind": "answer" },
+      "learned": { "from": "appeal", "kind": "answer" }
+    }
+  },
+  { "id": "gift" }
+]

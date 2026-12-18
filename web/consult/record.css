@@ -1,0 +1,155 @@
+.consult-record {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-top: 16px;
+  padding: 0 clamp(16px, 2.4vw, 24px);
+  min-width: 0;
+}
+.consult-record[open] {
+  padding-bottom: 20px;
+}
+.consult-record > summary,
+.record-view summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 14px 0;
+  line-height: 1.6;
+}
+.consult-record > summary,
+.consult-record > summary span,
+.record-head,
+.record-part > summary > span:first-of-type {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.consult-record > summary {
+  justify-content: space-between;
+  list-style: none;
+  min-height: 62px;
+}
+.consult-record > summary::-webkit-details-marker {
+  display: none;
+}
+.consult-record[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.consult-record > p,
+.record-view p {
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 10px 0;
+  color: var(--muted);
+}
+.record-view {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record-head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  background: var(--wash);
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 12px;
+}
+.record-part,
+.record-json {
+  border-bottom: 1px solid var(--line);
+}
+.record-part > summary > span:first-of-type {
+  display: inline-flex;
+  flex-wrap: wrap;
+  vertical-align: middle;
+  max-width: calc(100% - 24px);
+}
+.record-part > summary > span:nth-of-type(2) {
+  display: block;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 6px 0 0 18px;
+}
+.record-part dl {
+  margin: 14px 0;
+}
+.record-part dl > div {
+  display: flex;
+  gap: 4px 20px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  border-bottom: 1px solid var(--fine);
+  font-size: 13px;
+  padding: 10px 0;
+}
+.record-part dd {
+  margin-left: auto;
+  text-align: right;
+  font-weight: 640;
+}
+.record-part dd small {
+  display: block;
+  font-weight: 480;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.record-part ol {
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.record-part li {
+  margin-bottom: 14px;
+}
+.record-part li p {
+  margin: 3px 0;
+}
+.record-part a.external {
+  white-space: normal;
+  display: flex;
+  align-items: start;
+  gap: 6px;
+  width: fit-content;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 6px 0;
+}
+.record-part a.external svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+.record-part[open] {
+  padding-bottom: 14px;
+}
+.record-view .hash {
+  margin-bottom: 0;
+  word-break: break-all;
+  font-size: 12px;
+}
+.record-json pre {
+  max-width: 100%;
+  margin: 0 0 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.record-pending {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.import-result .record-view {
+  margin-top: 16px;
+}
+@media (max-width: 480px) {
+  .consult-record > button {
+    width: 100%;
+  }
+  .record-part > summary > span:nth-of-type(2) {
+    margin-left: 0;
+  }
+}

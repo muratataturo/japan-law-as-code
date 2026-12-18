@@ -2,3 +2,4 @@
 declare const __ENGINE__: string
 declare const __COMMIT__: string
 declare const __PROOF_LINES__: Record<string, number>
+declare const __CONSULT__: string

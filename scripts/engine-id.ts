@@ -18,3 +18,19 @@ for (const path of paths.sort())
     .update('\0')
 hash.update('data/wages.json\0').update(readFileSync('data/wages.json')).update('\0')
 export const engineId = hash.digest('hex')
+
+// Version composed calculations separately so archives for a single rule keep their identity.
+const consult = createHash('sha256')
+for (const path of [
+  'src/consult/plan/record.ts',
+  'src/consult/plan/share.ts',
+  'src/consult/salary/model.ts',
+  'src/consult/salary/tax.ts',
+  'src/consult/salary/sources.ts',
+  'data/salary-sources.lock.json',
+])
+  consult
+    .update(path + '\0')
+    .update(readFileSync(path))
+    .update('\0')
+export const consultId = consult.digest('hex')
