@@ -1,0 +1,28 @@
+{
+  "file": "break-cases-2026-12-18.pdf",
+  "sha256": "a7e2e7a5a58191eb6095b6baa71d797fbd5c83ce98d39d0c0485d95fbfc908d2",
+  "commit": "00d5c03d4588b8ad69fea044cfdc948fa3a1ae9f",
+  "asOf": "2026-12-18",
+  "pages": [
+    {
+      "id": "break-overtime",
+      "sha256": "dc1f5b802f8decd92f641bc708edffc00d17b48fdcfc609588d1606251173268"
+    },
+    {
+      "id": "break-eight",
+      "sha256": "0f3d7a899ac263fe03d145d0b723f03c1fcb33b62f301db4619daefc3aefa7e1"
+    },
+    {
+      "id": "break-unknown",
+      "sha256": "7c4f043c354e57f757b69cb3753d74544bc2d3b0aea48fe079509a72896d6daf"
+    },
+    {
+      "id": "break-impossible",
+      "sha256": "8aa642e680a3e06135940e7b965e288c2f8825e7042f44b80f46768802e0f289"
+    },
+    {
+      "id": "break-nap",
+      "sha256": "555bb1bfe40f903c7f362f8bb38a6115a9b05f2041c061936b94e39a55c5b5b4"
+    }
+  ]
+}

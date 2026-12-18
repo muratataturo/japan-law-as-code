@@ -6,12 +6,14 @@ import {
   BookOpenText,
   ChevronLeft,
   ChevronRight,
+  Download,
   FileSearch,
   FileText,
   NotepadText,
   RotateCcw,
   SlidersHorizontal,
 } from 'lucide-react'
+import handout from '../checks/break-handout.json' with { type: 'json' }
 import { studies, studyFor, studyCount, studyLink } from '../checks/readings.ts'
 import { examples } from '../src/examples/index.ts'
 import { decide } from '../src/registry.ts'
@@ -233,6 +235,12 @@ export function FieldReview({ id }: { id?: string }) {
                 {second ? '条件を並べて比較' : '判定条件を変更'}
                 <ArrowRight size={16} />
               </a>
+              {handout.pages.some((p) => p.id === first.e.id) && (
+                <a className="button outline" href={'./' + handout.file} download={handout.file}>
+                  <Download size={16} />
+                  休憩の5例をPDFで保存
+                </a>
+              )}
               <a className="text-link" href={studyLink(next ?? studies[0])}>
                 {next ? (
                   <>

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
+import handout from '../checks/break-handout.json' with { type: 'json' }
 import { version, bundleFiles } from './public-files.ts'
 import { checkAll, receiptPath } from '../src/audit-public.ts'
 
@@ -27,7 +28,11 @@ async function get(path: string) {
   }
 }
 const files = []
-for (const [path, expected] of bundleFiles()) {
+const expectedFiles = bundleFiles()
+const pdf = await readFile('public/' + handout.file)
+if (hash(pdf) !== handout.sha256) throw Error('読み合わせ用 PDF のハッシュが検査記録と一致しません。')
+expectedFiles.set(handout.file, pdf)
+for (const [path, expected] of expectedFiles) {
   const sha256 = hash(expected)
   try {
     const actual = await get(path)
