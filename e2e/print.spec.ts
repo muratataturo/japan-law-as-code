@@ -92,3 +92,35 @@ test('比較を印刷すると現在と固定のログを分け、編集した�
   await expect(sheets.locator('.sheet-source')).toHaveCount(0)
   await expect(sheets.locator('table')).toContainText('7,100,000円')
 })
+
+test('同じルールの全組で、両側のログとA4印刷の寸法を検査する', async ({ page }) => {
+  test.setTimeout(300_000)
+  // A4 at 96 CSS pixels per inch, slightly inside 15 mm margins on all sides.
+  await page.setViewportSize({ width: 678, height: 1007 })
+  await page.emulateMedia({ media: 'print' })
+  const sheets = page.locator('.print-sheet')
+  const rows = await Promise.all(
+    examples.map(async (e) => ({
+      id: e.id,
+      rule: e.rule,
+      hash: (await issue(e.rule, e.facts, engineId, e.id)).sha256,
+    })),
+  )
+  await page.goto('./#case/' + rows[0].id)
+  await sheets.waitFor()
+  await page.evaluate(() => document.fonts.ready)
+  for (const [i, fixed] of rows.entries()) {
+    for (const current of rows.slice(i + 1)) {
+      if (current.rule !== fixed.rule) continue
+      const route = './#pair/' + fixed.id + '/' + current.id
+      await page.goto(route)
+      await expect(sheets.locator('code'), route).toHaveText([current.hash, fixed.hash])
+      const size = await sheets.evaluateAll((els) => ({
+        width: document.documentElement.scrollWidth,
+        height: Math.ceil(Math.max(...els.map((el) => el.getBoundingClientRect().height))),
+      }))
+      expect(size.width, route).toBeLessThanOrEqual(678)
+      expect(size.height, route).toBeLessThanOrEqual(1007)
+    }
+  }
+})
