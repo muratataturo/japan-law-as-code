@@ -1,3 +1,4 @@
+import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
@@ -50,7 +51,9 @@ export function Response({
   edit,
   cancel,
   preview,
+  offer,
 }: {
+  offer?: PairOffer
   session: Dialog
   id: string
   problem?: { detail: string; keys: string[] }
@@ -79,7 +82,7 @@ export function Response({
       !profile ||
       (o.value === 'standard'
         ? salaryScopeWarnings(session.question).length === 0
-        : o.value !== 'example' || !preview),
+        : o.value !== 'example' || (!preview && !offer)),
   )
   const shortRow =
     options.length === 3 &&
@@ -118,14 +121,14 @@ export function Response({
         </div>
       )}
       <h2 tabIndex={-1} data-ask-focus>
-        {promptFor(rule, id, facts)}
+        {offer ? '2つの年収を比べますか？' : promptFor(rule, id, facts)}
       </h2>
-      {help && (
+      {help && !offer && (
         <p className="ask-explain" id="ask-hint">
           {help}
         </p>
       )}
-      {profile && <SalaryStart session={session} preview={preview} />}
+      {profile && <SalaryStart offer={offer} session={session} preview={preview} />}
       {selected && (
         <p className="ask-current">
           {session.proposed.includes(id) ? '質問から読み取った値' : '現在の回答'}　

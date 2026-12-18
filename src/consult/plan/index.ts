@@ -5,7 +5,8 @@ import { answer, ask, progress, type Dialog } from '../dialog.ts'
 import { draft } from './facts.ts'
 import { topicsFor, topicRule } from './topics.ts'
 import { ceiling } from '../salary/tax.ts'
-import { salaryScopeWarnings, salaryWarnings } from './salary-input.ts'
+import { comparePay } from './pay-comparison.ts'
+import { salaryPair, salaryScopeWarnings, salaryWarnings } from './salary-input.ts'
 
 export type Origin = { from: string; kind: 'answer' | 'result' }
 export type Part = {
@@ -17,6 +18,7 @@ export type Plan = {
   question: string
   items: Part[]
   family?: FamilyInput
+  compareGross?: number
   notices: string[]
   active?: string
 }
@@ -150,7 +152,7 @@ export function removeTopic(plan: Plan, id: string): Plan {
   if (plan.items.length <= 1) throw Error('少なくとも1つのテーマが必要です。')
   if (plan.family && isFamily(id)) plan = separateFamily(plan)
   const items = unlink(plan, id).items.filter((p) => idOf(p) !== id)
-  return { ...plan, items, active: undefined }
+  return { ...plan, items, active: undefined, compareGross: id === 'salary' ? undefined : plan.compareGross }
 }
 
 export function respond(plan: Plan, key: string, value?: Scalar): Plan {
@@ -160,6 +162,18 @@ export function respond(plan: Plan, key: string, value?: Scalar): Plan {
   const origins = { ...item.origins }
   delete origins[key]
   const changed = replace(plan, { session, origins, confirmed: false })
+  if (idOf(item) === 'salary' && changed.compareGross !== undefined) {
+    if (key === 'gross' || key === 'profile') delete changed.compareGross
+    else if (key === 'insurance' && typeof value === 'number' && value > changed.compareGross) {
+      delete changed.compareGross
+      changed.notices = [
+        ...new Set([
+          ...changed.notices,
+          '社会保険料控除が比較先の年収を超えたため、年収の比較を解除しました。',
+        ]),
+      ]
+    }
+  }
   return unlink(changed, idOf(item))
 }
 
@@ -201,4 +215,31 @@ export function previewSalary(plan: Plan): Plan {
   if (insurance === undefined) p = respond(p, 'insurance', 0)
   p = respond(p, 'locality', 'taito')
   return confirm(p)
+}
+
+export function proposedComparison(plan: Plan) {
+  if (plan.active !== 'salary') return
+  const p = itemFor(plan)
+  if (p.confirmed || p.session.editing || p.session.skipped.length || Object.keys(p.session.facts).length)
+    return
+  return salaryPair(plan.question)
+}
+
+export function startComparison(plan: Plan, mode: 'quick' | 'custom'): Plan {
+  const pair = proposedComparison(plan)
+  if (!pair) throw Error('比較する年収を2つ確認してください。')
+  const withGross = respond(plan, 'gross', pair[0])
+  const next = mode === 'quick' ? previewSalary(withGross) : respond(withGross, 'profile', 'example')
+  return { ...next, compareGross: pair[1] }
+}
+
+export function setComparison(plan: Plan, gross?: number): Plan {
+  const item = itemFor(plan)
+  if (plan.active !== 'salary' || !item.confirmed) throw Error('給与の試算を先に確定してください。')
+  if (gross !== undefined) comparePay(item.session.facts, gross)
+  return { ...plan, compareGross: gross }
+}
+
+export function confirmedComparison(plan: Plan) {
+  return plan.items.some((item) => idOf(item) === 'salary' && item.confirmed) ? plan.compareGross : undefined
 }

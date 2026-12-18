@@ -2,6 +2,8 @@ import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightb
 import { Overview } from './overview.tsx'
 import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
 import { FamilyPanel } from './family.tsx'
+import { comparePay } from '../../src/consult/plan/pay-comparison.ts'
+import { yen } from '../../src/rules/tax.ts'
 import { isFamily } from '../../src/consult/plan/family.ts'
 import { progress } from '../../src/consult/dialog.ts'
 import { entryField } from '../../src/consult/fields.ts'
@@ -10,9 +12,19 @@ import { isComplete, itemFor, offers, type Part, type Plan } from '../../src/con
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { StatusBadge } from '../ui.tsx'
 
-function peek(item: Part) {
+function peek(item: Part, other?: number) {
   const { session } = item
   const { stage, decision } = progress(session)
+  if (item.confirmed && session.rule.id === 'salary' && other !== undefined) {
+    const { annual, tax } = comparePay(session.facts, other)
+    const money = (n: number) => formatValue(session.rule.fields.gross, n)
+    const result = tax.delta > 0 ? '＋' + yen(tax.delta) : yen(tax.delta)
+    return {
+      title: money(annual.before) + ' → ' + money(annual.after),
+      text: tax.label + 'の変化　' + result,
+      action: '比較と根拠',
+    }
+  }
   if (isComplete(item)) return { title: decision.headline, text: decision.detail, action: '結果と根拠' }
   if (stage === 'ready')
     return { title: '条件を確認', text: '内容を確認すると、結果を表示します。', action: '条件を見る' }
@@ -85,7 +97,7 @@ export function PlanBoard({
       <div className="ask-options plan-list">
         {plan.items.map((item, i) => {
           const { rule } = item.session
-          const { title, text, action } = peek(item)
+          const { title, text, action } = peek(item, plan.compareGross)
           const complete = isComplete(item)
           const { decision } = progress(item.session)
           return (

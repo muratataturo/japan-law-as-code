@@ -27,6 +27,21 @@
 
 年間の差引額は2026年の給与に対応する税額から見た参考値です。実際の給与明細で同じ年に引かれる額とは時期がずれます。[給与の年間収入が2,000万円を超える場合の申告](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm)も確認してください。2,000万円以下でも申告が必要になる場合があります。
 
+## 年収を変えて比べる
+
+[相談する](https://muratataturo.github.io/japan-law-as-code/#ask) で「年収5000万円と6000万円、税金と手取りはどれだけ変わる？」と入力すると、2つの額面での比較を選べます。1つの年収から始める場合も、結果の「別の年収と比べる」から比較先を追加できます。
+
+「控除と地域を指定して比較」で上と同じ150万円と台東区を選ぶと、4税の合計は21,150,681円から26,745,181円に変わります。増収分1,000万円のうち、4税の増加分は5,594,500円、年間差引額の増加分は4,405,500円です。社会保険料は両方で同じ額に固定します。昇給に伴う実際の保険料の変化や月々の振込額は試算しません。
+
+どちらかの地域の税額が保留なら、所得税と復興特別所得税だけを比較します。「500万か600万」のような候補の列挙、単位が不明な金額などは、年収を1つずつ指定できます。
+
+~~~sh
+echo '{"profile":"example","gross":50000000,"compareGross":60000000,"insurance":1500000,"locality":"taito"}' | node scripts/law.ts compare-pay - | node scripts/law.ts verify -
+node --test test/pay-comparison.test.ts
+~~~
+
+[相談ログ](consult-log.md) の `comparison` には、比較先の計算手順・所得税の判定ログ・各税の増減を収録します。照合時に[差額の計算](../src/consult/plan/pay-comparison.ts)もやり直します。比較先の年収は試算の確定後のみ記録します。
+
 ## 根拠と計算順
 
 1. [国税庁 No.1410](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm)と[大田区の令和9年度の給与所得の金額表](https://www.city.ota.tokyo.jp/seikatsu/zeikin/kaisei/R09_kaisei.html)に基づきます。220万円未満の特例、220万円以上660万円未満の4,000円刻み、850万円以上の上限を別々に扱います。

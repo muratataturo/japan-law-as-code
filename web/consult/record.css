@@ -73,10 +73,10 @@
   color: var(--ink);
   margin: 6px 0 0 18px;
 }
-.record-part dl {
+.record-part > dl {
   margin: 14px 0;
 }
-.record-part dl > div {
+.record-part > dl > div {
   display: flex;
   gap: 4px 20px;
   justify-content: space-between;
@@ -86,7 +86,7 @@
   font-size: 13px;
   padding: 10px 0;
 }
-.record-part dd {
+.record-part > dl dd {
   margin-left: auto;
   text-align: right;
   font-weight: 640;
