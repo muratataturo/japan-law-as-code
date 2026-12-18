@@ -1,18 +1,48 @@
 # 画面でたどる条文ラボ
 
-[判定](https://muratataturo.github.io/japan-law-as-code/)　·　[比較](https://muratataturo.github.io/japan-law-as-code/#pair/break-eight/break-overtime)　·　[検証](https://muratataturo.github.io/japan-law-as-code/#results)　·　[ログ](https://muratataturo.github.io/japan-law-as-code/#logs)
+[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定](https://muratataturo.github.io/japan-law-as-code/)　·　[比較](https://muratataturo.github.io/japan-law-as-code/#pair/break-eight/break-overtime)　·　[検証](https://muratataturo.github.io/japan-law-as-code/#results)　·　[ログ](https://muratataturo.github.io/japan-law-as-code/#logs)
 
-同じ[実働8時間1分・休憩45分の例](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime)を開いて比較しました。変更後の画像は[公開版 21fc08b](https://github.com/muratataturo/japan-law-as-code/tree/21fc08b6b68cfa6f00468f9a5ab4f6a1d325eb94)をChromeで撮影したものです。
+## 相談する
 
-## PC
+[「相談する」を開く](https://muratataturo.github.io/japan-law-as-code/#ask)と、質問を入力するか、例を選んですぐに試せます。PCでは左のメニュー、スマートフォンでは下のメニューの左から2番目です。氏名や連絡先などの個人情報は入力しないでください。
 
-最初に不足時間を表示し、その下に変更できる条件と計算の手順を並べています。時計は取得分と不足分の割合を表します。数値と判定も併記しています。画像を押すと拡大できます。
+[![相談タブの入力欄と、休憩時間・最低賃金・所得税・クーリングオフの質問例](screenshots/consult.png)](https://muratataturo.github.io/japan-law-as-code/#ask)
+
+### 「実働8時間1分。休憩は足りる？」と聞いてみる
+
+1. 読み取れた「8時間1分」が表示され、実際に休めた時間を聞かれます。「45分」を選ぶか「四十五分でした」と入力します。未確認なら「わからないので後で答える」で保留できます。空欄と0分で結果がどう変わるかも試してみてください。
+2. この設例では「通常の労働者・休憩の特例なし」を選びます。自動で読み取った値には「質問から」と付きます。修正したい条件を押すと、その回答をやり直せます。
+3. 「この条件で判定する」を押すと、判定と根拠条文が表示されます。「判定の詳細・ログを見る」から計算手順と JSON を開けます。実働を「8時間」に変え、[2つの判定を比較](https://muratataturo.github.io/japan-law-as-code/#pair/break-eight/break-overtime)してみてください。
+
+| 1　残りの条件に答える | 2　条件を見直す | 3　根拠とログを開く |
+| --- | --- | --- |
+| [![休憩時間の質問と0分・30分・45分・60分の候補](screenshots/consult-reply.png)](screenshots/consult-reply.png) | [![実働8時間1分、休憩45分、適用関係の3項目を確認](screenshots/consult-review.png)](screenshots/consult-review.png) | [![不足時間と判断に使った条文、詳細とログへのボタン](screenshots/consult-result.png)](screenshots/consult-result.png) |
+
+### まとめて伝えた条件を修正する
+
+- **有給休暇**　「勤続6か月、週3日・週20時間です。有給は何日もらえる？」なら、勤続期間、週の所定労働時間、日数の単位、所定労働日数の4項目を確認し、全労働日数を聞き返します。
+- **[地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage)**　「東京でバイトしていて、時給は1,200円です。大丈夫？」なら、働いた日を聞き返します。和暦を入力すると、回答を確定する前に西暦で日付を確認できます。
+- **[所得税の計算](https://muratataturo.github.io/japan-law-as-code/#case/income-nta)**　通常の判定画面でも「700万円」などの候補を押すと入力欄に反映され、金額は手入力でも変更できます。候補は入力しやすいように用意した例です。利用者の回答は集計していません。
+
+| 有給休暇の4項目 | 勤務日を和暦で入力 | 金額を選んで再計算 |
+| --- | --- | --- |
+| [![質問から取り出した4項目と全労働日数の候補](screenshots/consult-leave.png)](screenshots/consult-leave.png) | [![令和八年九月二十二日を2026年9月22日と表示](screenshots/consult-wage.png)](screenshots/consult-wage.png) | [![判定画面で700万円を選択した入力欄](screenshots/consult-options.png)](screenshots/consult-options.png) |
+
+通常の判定画面で途中まで入力した場合は「不足項目を一問ずつ入力」を押すと、入力済みの条件を引き継いで相談に移れます。[読み取れる表現と限界](classifier.md)も参照してください。
+
+## 条件を変えて判定する
+
+[実働8時間1分・休憩45分の例](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime)を開いて比較しました。画像を押すと拡大できます。
+
+### PC
+
+最初に不足時間を表示し、その下に変更できる条件と計算の手順を並べています。時計は取得分と不足分の割合を表します。数値と判定も併記しています。
 
 | 変更前 | 変更後 |
 | --- | --- |
 | [![変更前のPC版](screenshots/previous.png)](screenshots/previous.png) | [![変更後のPC版](screenshots/workspace.png)](screenshots/workspace.png) |
 
-## スマートフォン
+### スマートフォン
 
 判定の下の「判定の根拠を見る」から計算手順へ移動できます。入力欄で条件を固定して値を変えると、「比較表を見る」から差を確認できます。「入れ替え」で両側の入力を交換できます。
 
@@ -20,9 +50,9 @@
 | --- | --- | --- |
 | [![変更前のスマホ版](screenshots/previous-mobile.png)](screenshots/previous-mobile.png) | [![変更後のスマホ版](screenshots/mobile.png)](screenshots/mobile.png) | [![実働480分と481分を比較](screenshots/pair.png)](screenshots/pair.png) |
 
-## 質問から条件を選ぶ
+## 検索欄から条件を選ぶ
 
-[相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)では不足した条件を一つずつ確認できます。判定画面などの上部の検索欄に「実働8時間1分、休憩45分で足りる？」と入力できます。候補の数値を見直し、採用する欄だけを選んでください。適用関係は判定画面で確認します。[分類の方法と失敗例](classifier.md)も公開しています。
+判定画面などの上部の検索欄に「実働8時間1分、休憩45分で足りる？」と入力できます。候補の数値を見直し、採用する欄だけを選んでください。適用関係は判定画面で確認します。[分類の方法と失敗例](classifier.md)も公開しています。
 
 [![入力候補は実労働時間481分と休憩45分。個別にチェックを外せます。](screenshots/question.png)](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime)
 
@@ -41,5 +71,29 @@
 | 以前の判定と現在の再計算 | 配信しているログを全件照合 |
 | --- | --- |
 | [![同じ入力を使い、前の版と現在の判定を比較](screenshots/versions.png)](screenshots/versions.png) | [![判定ログの照合を終え、各事例に移動できる状態](screenshots/audit.png)](screenshots/audit.png) |
+
+## 同じ操作で検証する
+
+相談タブ、金額の選択、PCとスマートフォンの変更後の判定画面の計9枚は、[公開版 d668e6c](https://github.com/muratataturo/japan-law-as-code/tree/d668e6ce6f8999cd65d7c0bfcba712592a2e727f)の画面です。[撮影記録](screenshots/consult.json)にはブラウザ、画像の寸法、SHA-256、確認した画面幅と場面を記載しています。比較表・検索・検証レポート・ログの画像は[以前の公開版 21fc08b](https://github.com/muratataturo/japan-law-as-code/tree/21fc08b6b68cfa6f00468f9a5ab4f6a1d325eb94)で撮影しました。
+
+Node.js 24以上でリポジトリのルートから実行します。macOSではインストール済みのGoogle Chromeを使います。ほかのOSでは `npm ci` の後に `npx playwright install chromium` を実行してください。日本語のフォントが必要です。
+
+```sh
+npm ci
+node --test test/consult-gallery.test.ts
+npm run gallery:consult -- --online --layout
+```
+
+- [画像の照合](../test/consult-gallery.test.ts)はここに掲載した9枚を撮影記録と照合します。
+- [操作の再実行](../scripts/consult-gallery.ts)は現在の公開画面を開き、判定結果と表示中の版を確認します。新たな画像と `manifest.json`、幅320〜1920pxの21種類で10場面ずつ点検した `layout.json` が `.local/consult-…/` に入ります。画像だけを撮影する場合は `--layout` を省略します。
+- 端末の幅を変えて横方向のはみ出しを調べます。幅760px以下では質問の見出し・回答欄・判定ボタンと下部メニューの位置も確認します。これはブラウザの表示領域を変えた検査です。実機のソフトウェアキーボードやすべての文字サイズは再現しません。版・日付・フォント・環境で画像の見た目やハッシュは変わります。
+- 手元の版を撮影するには `npm run build` の後に `npm run preview -- --port 4173 --strictPort` を起動し、別の端末で `npm run gallery:consult -- --layout` を実行します。
+
+回答の訂正、タブをまたいだ操作、選択肢による再計算は次の[ブラウザ検査](../e2e/consult-touch.spec.ts)でも確認できます。判定ログを全件照合するには[公開データの検証手順](published.md)を参照してください。
+
+```sh
+npm run build
+npm run e2e -- e2e/consultation.spec.ts e2e/consult-touch.spec.ts e2e/fact-options.spec.ts
+```
 
 [使い方とキー操作](workbench.md)　·　[法令の版と出典](../data/README.md)　·　[書体とライセンス](../public/type/README.md)
