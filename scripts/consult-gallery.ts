@@ -1,11 +1,9 @@
 import { createHash } from 'node:crypto'
-import { mkdir, mkdtemp, writeFile } from 'node:fs/promises'
+import { writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { chromium, expect } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { browseConsult, verifyFooter } from './consult-browser.ts'
 
-const base = process.argv.includes('--online')
-  ? 'https://muratataturo.github.io/japan-law-as-code/'
-  : 'http://127.0.0.1:4173/'
 const desktop = { width: 1440, height: 960 }
 const phone = { width: 390, height: 844 }
 const widths = [
@@ -13,33 +11,7 @@ const widths = [
   1920,
 ]
 const extended = process.argv.includes('--layout')
-const browser = await chromium.launch({ channel: process.platform === 'darwin' ? 'chrome' : undefined })
-
-try {
-  const page = await browser.newPage({
-    locale: 'ja-JP',
-    timezoneId: 'Asia/Tokyo',
-    reducedMotion: 'reduce',
-    viewport: desktop,
-    deviceScaleFactor: 1,
-  })
-  page.setDefaultTimeout(24_000)
-  page.setDefaultNavigationTimeout(90_000)
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  async function readCommit(): Promise<string> {
-    const response = await page.request.get(base + 'data/version.json', {
-      headers: { 'cache-control': 'no-cache' },
-    })
-    expect(response.ok()).toBe(true)
-    const { format, commit } = await response.json()
-    expect(format).toBe('jp-law-site/v1')
-    expect(commit).toMatch(/^[0-9a-f]{40}$/)
-    return commit
-  }
-  const commit = await readCommit()
-  await mkdir('.local', { recursive: true })
-  const folder = await mkdtemp('.local/consult-' + commit.slice(0, 7) + '-')
+await browseConsult('consult', async ({ page, base, commit, folder, browser, checkSite }) => {
   const images: { file: string; route: string; width: number; height: number; sha256: string }[] = []
   const button = (name: string) => page.getByRole('button', { name, exact: true })
   async function nextQuestion(text: string) {
@@ -50,10 +22,7 @@ try {
     await page.locator('.ask-body h2').waitFor()
   }
   async function capture(file: string) {
-    await expect(page.locator('.footer-meta a')).toHaveAttribute(
-      'href',
-      'https://github.com/muratataturo/japan-law-as-code/tree/' + commit,
-    )
+    await verifyFooter(page, commit)
     await page.mouse.move(2, 2)
     await page.evaluate(async () => {
       await document.fonts.ready
@@ -197,18 +166,15 @@ try {
     expect(rows).toHaveLength(widths.length * 10)
     expect(flagged).toEqual([])
   }
-  expect(await readCommit()).toBe(commit)
-  expect(errors).toEqual([])
+  await checkSite()
   const manifest = {
     base,
     commit,
-    browser: browser.version(),
+    browser,
     capturedAt: new Date().toISOString(),
     images,
     layout,
   }
   await writeFile(join(folder, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n')
   console.log(images.length + ' images and manifest.json in ' + folder)
-} finally {
-  await browser.close()
-}
+})
