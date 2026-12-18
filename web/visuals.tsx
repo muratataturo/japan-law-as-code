@@ -258,14 +258,20 @@ function Calendar({ target, rows }: CalendarData) {
 
 function ToComplete({ decision: d }: Props) {
   const r = getRule(d.rule)
-  if (!r || !d.issues.length) return null
-  const keys = Object.entries(r.fields).filter(([, field]) => d.issues.includes(field.label))
+  if (!r || !d.fieldsToCheck?.length) return null
+  const keys = d.fieldsToCheck
+    .filter((key) => Object.hasOwn(r.fields, key))
+    .map((key) => [key, r.fields[key]] as const)
+  const correction = d.status === 'invalid'
   if (!keys.length) return null
   return (
-    <aside className="complete-figure">
+    <aside
+      className={'complete-figure' + (correction ? ' wrong-input' : '')}
+      aria-label={correction ? '入力の訂正' : '不足している情報'}
+    >
       <div>
         <CircleAlert size={16} />
-        未入力の項目 <strong>{keys.length} 件</strong>
+        {correction ? '確認する項目' : '未入力の項目'} <strong>{keys.length} 件</strong>
       </div>
       {keys.slice(0, 3).map(([key, field]) => (
         <button
@@ -311,7 +317,7 @@ function Tally({
 export function figureFor(props: Props) {
   const { decision: d, facts: f } = props
   const v = d.values
-  if (d.status === 'missing') return <ToComplete {...props} />
+  if (d.status === 'missing' || d.status === 'invalid') return <ToComplete {...props} />
   if (!Object.keys(v).length || !['calculated', 'met', 'unmet'].includes(d.status)) return
   const calendar = calendarData(props)
   if (calendar) return <Calendar {...calendar} />

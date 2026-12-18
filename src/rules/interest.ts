@@ -106,7 +106,16 @@ export const damages = rule({
     }),
   },
   run({ kind, principal, rate }, step) {
-    if (kind === 'review') return review('営業的な貸付かどうか、他の特則が適用されるかを確認してください。')
+    if (kind === 'review') {
+      step(
+        'どの上限を使うか',
+        '貸付の時期や形態が確定しない場合は、一般の上限と営業的貸付の特則のどちらも当てはめません。',
+        'interest.4.1',
+        'interest.7.1',
+        'interest.7.2',
+      )
+      return review('貸付時点の法令、営業としての貸付かどうか、特則の有無を確認してください。')
+    }
     const cap = defaultCap(principal, kind === 'business')
     step(
       '賠償額の上限',

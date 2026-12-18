@@ -38,7 +38,13 @@ export const statusNames: Record<Status, string> = {
   unsupported: '収録対象外',
 }
 export type Step = { label: string; detail: string; refs: string[] }
-export type Outcome = { status: Status; headline: string; detail: string; values: Facts }
+export type Outcome = {
+  status: Status
+  headline: string
+  detail: string
+  values: Facts
+  fieldsToCheck?: string[]
+}
 export type Decision = Outcome & {
   asOf: string
   rule: string
@@ -80,13 +86,18 @@ export function result(status: Status, headline: string, detail: string, values:
   return { status, headline, detail, values }
 }
 export const review = (detail: string) => result('review', '個別の確認が必要です', detail)
-export const invalid = (detail: string) => result('invalid', '入力の組み合わせを確認してください', detail)
+export function invalid(detail: string, first: string, ...other: string[]): Outcome {
+  return {
+    ...result('invalid', '入力の組み合わせを確認してください', detail),
+    fieldsToCheck: [first, ...other],
+  }
+}
 export function validDate(value: unknown): value is string {
   if (typeof value !== 'string' || !/^[1-9][0-9]{3}-[0-9]{2}-[0-9]{2}$/.test(value)) return false
   const dt = new Date(value + 'T00:00:00Z')
   return Number.isFinite(dt.getTime()) && dt.toISOString().slice(0, 10) === value
 }
-function check(field: Field, value: unknown): string | undefined {
+export function fieldError(field: Field, value: unknown): string | undefined {
   switch (field.type) {
     case 'integer':
       if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < field.min || value > field.max)
@@ -120,20 +131,32 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
   const input = raw as Record<string, unknown>
   const facts: Facts = {}
   const missing: string[] = []
+  const absentKeys: string[] = []
+  const wrongKeys: string[] = []
   const errors: string[] = []
   for (const key of Object.keys(input))
     if (!Object.hasOwn(rule.fields, key)) errors.push('未定義の項目があります。')
   for (const [key, field] of Object.entries(rule.fields)) {
     const value = input[key]
-    if (!Object.hasOwn(input, key) || value === undefined || value === null || value === '')
+    if (!Object.hasOwn(input, key) || value === undefined || value === null || value === '') {
       missing.push(field.label)
-    else {
-      const message = check(field, value)
-      if (message) errors.push(message)
-      else facts[key] = value as Scalar
+      absentKeys.push(key)
+    } else {
+      const message = fieldError(field, value)
+      if (message) {
+        errors.push(message)
+        wrongKeys.push(key)
+      } else facts[key] = value as Scalar
     }
   }
-  if (errors.length) return finish(result('invalid', '入力を確認してください', errors.join(' ')), errors)
+  if (errors.length)
+    return finish(
+      {
+        ...result('invalid', '入力を確認してください', errors.join(' ')),
+        ...(wrongKeys.length ? { fieldsToCheck: wrongKeys } : {}),
+      },
+      errors,
+    )
   if (missing.length) {
     const hold = rule.incompleteReview?.(facts)
     if (hold) {
@@ -141,10 +164,15 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
       return finish(review(hold.detail), missing)
     }
     return finish(
-      result('missing', '判定に必要な情報が足りません', missing.join('、') + 'を入力してください。'),
+      {
+        ...result('missing', '判定に必要な情報が足りません', missing.join('、') + 'を入力してください。'),
+        fieldsToCheck: absentKeys,
+      },
       missing,
     )
   }
   const outcome = rule.run(facts, step)
+  if (outcome.status === 'review' && !steps.length)
+    step('この実装で判定を保留した理由', outcome.detail, rule.primary)
   return finish(outcome)
 }

@@ -23,7 +23,7 @@ export const adulthood = rule({
   fields: { born: date('生年月日'), on: date('確認する日', '日本時間の午前0時時点です。') },
   reading: [adultReading],
   run({ born, on }, step) {
-    if (born > on) return invalid('確認日が出生より前です。')
+    if (born > on) return invalid('確認日が出生より前です。', 'born', 'on')
     if (!civilRange(born) || !civilRange(on)) return review(rangeMessage)
     if (on < '2022-04-01') return review('成年年齢の引下げ前の取扱いは収録していません。')
     const end = lastDay(born, 18 * 12)
@@ -77,7 +77,7 @@ export const electionAge = rule({
   },
   reading: [electionReading],
   run({ born, on, post }, step) {
-    if (born > on) return invalid('選挙期日が出生より前です。')
+    if (born > on) return invalid('選挙期日が出生より前です。', 'born', 'on')
     if (!civilRange(born) || !civilRange(on)) return review(rangeMessage)
     if (on < '2022-01-01') return review('この検証では2022年以降の選挙期日を扱います。')
     const minimum = ages[post]
@@ -251,7 +251,8 @@ function administrative(mode: 'appeal' | 'suit') {
       ),
     },
     run({ made, learned, applicability }, step) {
-      if (made > learned) return invalid('処分の日より前に処分を知った入力になっています。')
+      if (made > learned)
+        return invalid('処分の日より前に処分を知った入力になっています。', 'made', 'learned')
       if (!civilRange(made) || !civilRange(learned)) return review(rangeMessage)
       if (applicability === 'review') {
         step(

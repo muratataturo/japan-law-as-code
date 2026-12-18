@@ -19,6 +19,8 @@ test('すべてのルールに通常の判定・情報不足・入力エラー�
       for (const e of cases) {
         const d = decide(e.rule, e.facts)
         assert.equal(d.status, status, e.id)
+        assert.ok(d.fieldsToCheck?.length, e.id)
+        for (const key of d.fieldsToCheck) assert.ok(Object.hasOwn(rule.fields, key), e.id + ' ' + key)
         assert.deepEqual(d.values, {}, e.id)
         assert.ok(d.detail.trim(), e.id)
         assert.ok(d.refs.length, e.id)
@@ -40,6 +42,11 @@ test('全設例は一意で、期待値・判定・条文が整合する', () =>
     const d = decide(e.rule, e.facts)
     assert.equal(d.status, e.status, e.id + ' ' + d.detail)
     for (const [k, value] of Object.entries(e.expected)) assert.equal(d.values[k], value, e.id + ' ' + k)
+    if (d.status === 'review') {
+      assert.ok(d.steps.length, e.id)
+      for (const step of d.steps) assert.ok(step.detail && step.refs.length > 0, e.id)
+      assert.deepEqual(d.values, {}, e.id)
+    }
     if (!['invalid', 'missing', 'review'].includes(d.status)) {
       assert.ok(d.steps.length > 0, e.id)
       assert.ok(Object.keys(e.expected).length, e.id)

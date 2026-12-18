@@ -15,7 +15,7 @@ const quorum = rule({
     '各議院で総議員数を確定した後の出席数だけを検査します。欠員の取扱い、議事の内容や可否同数の議決等は対象外です。',
   fields: { seats, present },
   run({ seats, present }, step) {
-    if (present > seats) return invalid('総議員数を超える出席議員数です。')
+    if (present > seats) return invalid('総議員数を超える出席議員数です。', 'present', 'seats')
     const needed = third(seats),
       met = present >= needed
     step(
@@ -41,8 +41,10 @@ const repass = rule({
     '衆議院可決後に参議院が異なる議決をした法律案を想定します。みなし否決の手続、両院協議会や法律の成立自体は扱いません。',
   fields: { seats, present, yes: integer('再議決の賛成数', '人', 0, 10000) },
   run({ seats, present, yes }, step) {
-    if (yes > present || present > seats)
-      return invalid('賛成数 ≤ 出席議員数 ≤ 総議員数となるよう確認してください。')
+    if (yes > present)
+      return invalid('賛成' + yes + '人が出席' + present + '人を上回っています。', 'yes', 'present')
+    if (present > seats)
+      return invalid('出席' + present + '人が総議員' + seats + '人を上回っています。', 'present', 'seats')
     const minimum = third(seats),
       needed = twoThirds(present)
     const met = present >= minimum && yes >= needed
@@ -75,7 +77,8 @@ const amendment = rule({
     upperYes: integer('参議院の賛成数', '人', 0, 10000),
   },
   run({ lower, lowerYes, upper, upperYes }, step) {
-    if (lowerYes > lower || upperYes > upper) return invalid('賛成数が総議員数を超えています。')
+    if (lowerYes > lower) return invalid('衆議院の賛成数が総議員数を超えています。', 'lowerYes', 'lower')
+    if (upperYes > upper) return invalid('参議院の賛成数が総議員数を超えています。', 'upperYes', 'upper')
     const lowerMin = twoThirds(lower),
       upperMin = twoThirds(upper)
     const met = lowerYes >= lowerMin && upperYes >= upperMin
@@ -113,8 +116,10 @@ const stock = rule({
     applicability: scope('定款・決議の前提', '定款の別段の定め・特則なし', '定款や議案に特則・不明点がある'),
   },
   run({ kind, total, attending, votes, applicability }, step) {
-    if (attending > total || votes > attending)
-      return invalid('賛成 ≤ 出席 ≤ 行使可能な議決権総数の順になります。')
+    if (attending > total)
+      return invalid('出席した議決権数が行使可能な総数を上回っています。', 'attending', 'total')
+    if (votes > attending)
+      return invalid('賛成した議決権数が出席した議決権数を上回っています。', 'votes', 'attending')
     if (applicability === 'review') {
       step(
         '要件の特則',

@@ -212,7 +212,7 @@ const converted = rule({
   },
   incompleteReview: hold,
   run({ daily, monthly, excluded, annualDays, minutes, requiredRate, applicability }, step) {
-    if (excluded > monthly) return invalid('除外額が月給部分の合計を超えています。')
+    if (excluded > monthly) return invalid('除外額が月給部分の合計を超えています。', 'excluded', 'monthly')
     if (applicability === 'review') return conversionReview(step)
     const eligible = monthly - excluded
     step(

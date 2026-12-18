@@ -215,6 +215,16 @@ test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を�
     expect(decision.status, e.id).toBe(e.status)
     expect(decision.values, e.id).toMatchObject(e.expected)
     await expect(title(page), e.id).toHaveText(decision.headline)
+    if (decision.status === 'invalid' || decision.status === 'missing') {
+      const labels = rules.find((r) => r.id === e.rule)!.fields
+      const keys = decision.fieldsToCheck!
+      await expect(page.locator('.complete-figure button'), e.id).toHaveText(
+        keys.slice(0, 3).map((k) => labels[k].label),
+      )
+      if (decision.status === 'invalid') {
+        for (const key of keys) await expect(fact(page, key), e.id).toHaveAttribute('aria-invalid', 'true')
+      }
+    }
     const figure = await page.locator('.judgement').evaluate((el) => ({
       text: el.textContent,
       clipped: el.scrollWidth > el.clientWidth + 1,
@@ -732,4 +742,30 @@ test('検出した誤りを根拠となる事例まで追い、URLで同じ検�
   await expect(page).toHaveURL(/#results\/proofs\/estate$/)
   await page.reload()
   await expect(page.getByLabel('検証したルール')).toHaveValue('estate')
+})
+
+test('入力ミスの欄に移動して両方の矛盾表示を解消し、情報不足や保留と区別する', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await page.goto('./#case/repass-malformed')
+  const messages = page.locator('.inline-issue')
+  await expect(messages).toHaveCount(2)
+  const wrong = page.getByRole('complementary', { name: '入力の訂正' })
+  await wrong.getByRole('button', { name: '再議決の賛成数' }).click()
+  await expect(fact(page, 'yes')).toBeFocused()
+  await expect(fact(page, 'yes')).toHaveAccessibleDescription(/451人.*450人/)
+  await expect(fact(page, 'present')).toHaveAttribute('aria-invalid', 'true')
+  await checkA11y(page)
+  await fact(page, 'yes').fill('300')
+  await expect(title(page)).toHaveText('再可決の人数要件を満たします')
+  await expect(messages).toHaveCount(0)
+  await expect(page.locator('[aria-invalid=true]')).toHaveCount(0)
+  await fact(page, 'yes').fill('')
+  await expect(wrong).toHaveCount(0)
+  await expect(page.getByRole('complementary', { name: '不足している情報' })).toContainText('再議決の賛成数')
+  await page.goto('./#case/holiday-bad')
+  await expect(fact(page, 'day')).toHaveAccessibleDescription(/実在する日付/)
+  await page.goto('./#case/damages-old')
+  await expect(wrong).toHaveCount(0)
+  await expect(page.locator('.steps')).toContainText('どの上限を使うか')
+  await expect(page.locator('.steps .ref-link')).toHaveCount(3)
 })
