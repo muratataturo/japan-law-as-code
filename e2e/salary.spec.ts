@@ -54,6 +54,21 @@ test('年収の質問を4税に展開し、円額・控除・計算過程・所�
   await expect(page.locator('.tax-flow li').first()).toContainText('48,050,000円')
   await expect(page.locator('.tax-flow li:not(:has(a))')).toHaveCount(0)
   await expect(page.locator('.tax-flow a[href*="city.taito.lg.jp"]').first()).toBeVisible()
+  const source = page.locator('.salary-result .consult-review')
+  await source.getByRole('button', { name: '台東区の資料を再確認した記録' }).click()
+  await expect(source.locator('.review-sheet')).toHaveCount(2)
+  await expect(source).toContainText('変更箇所は特定できません')
+  await expect(source.locator('a[href*="city.taito.lg.jp"]')).toHaveCount(2)
+  await expect(source.getByRole('link', { name: '照合方法と注意点' })).toHaveAttribute(
+    'href',
+    /\/data\/consult-reference-review\.md$/,
+  )
+  await expect(source.locator('code')).toHaveText([
+    '6a38f0442495',
+    '206dec9ff6d8',
+    '768a8f32ae37',
+    '6ce62106ef6c',
+  ])
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await checkA11y(page)
   await click(page, '所得税の税率別計算とログ')
@@ -71,6 +86,7 @@ test('標準の聞き取りは地域の保留・対象外の扶養・非課税�
   await click(page, 'この条件で試算する')
   await expect(page.locator('.tax-total')).toContainText('小計')
   await expect(page.locator('.tax-total')).toContainText('16,490,681')
+  await expect(page.locator('.salary-result .consult-review')).toHaveCount(0)
   await expect(page.locator('.tax-entry dd span')).toHaveText(['保留', '保留'])
   await expect(page.locator('.tax-balance')).toHaveCount(0)
   await click(page, '新しい相談')

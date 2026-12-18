@@ -7,6 +7,10 @@ import { proofLines } from './scripts/proof-lines.ts'
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 export default defineConfig({
   base: './',
+  // Local proof builds, browser profiles and generated replay logs can be very large.
+  server: {
+    watch: { ignored: ['**/.local/**', '**/.lake/**', '**/test-results/**', '**/playwright-report/**'] },
+  },
   build: {
     rolldownOptions: {
       output: {

@@ -1,0 +1,79 @@
+.consult-review {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 clamp(11px, 2vw, 16px);
+  margin: 14px 0;
+  background: #f6f9f6;
+  overflow-wrap: anywhere;
+}
+.consult-review > button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  background: transparent;
+  text-align: left;
+  padding: 11px 0;
+  font-size: 14px;
+  line-height: 1.65;
+  font-weight: 650;
+  color: var(--brand);
+}
+.consult-review svg {
+  flex-shrink: 0;
+}
+.consult-review > button span {
+  flex: 1;
+}
+.consult-review > button[aria-expanded='true'] svg:last-child {
+  transform: rotate(180deg);
+}
+.consult-review > div {
+  padding: 2px 0 12px;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.consult-review > div p {
+  margin: 0 0 12px;
+  font-size: inherit;
+  color: var(--text);
+}
+.consult-review time {
+  font-weight: 650;
+  margin-right: 0.2em;
+}
+.consult-review .review-sheet {
+  border-top: 1px solid var(--line);
+  padding: 9px 0 13px;
+}
+.consult-review .review-sheet p {
+  margin: 3px 0 7px;
+}
+.consult-review a.external {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  white-space: normal;
+  padding: 5px 0;
+}
+.review-versions,
+.review-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  color: var(--muted);
+}
+.review-versions span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+}
+.review-versions code {
+  background: #e8f1eb;
+  color: var(--deep);
+  padding: 1px 5px;
+  border-radius: 5px;
+}

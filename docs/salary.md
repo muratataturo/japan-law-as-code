@@ -48,6 +48,8 @@ node --test test/pay-comparison.test.ts
 2. [国税庁 No.1199](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm)の令和8年分から本人の合計所得に応じて基礎控除を引き、保険料控除を反映します。控除後の金額だけを既存の所得税判定器へ渡します。[国税庁 No.2260](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)と[復興特別所得税の端数処理の記載例](https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/060.pdf#page=47)を参照してください。令和9年分以降の所得税には適用しません。
 3. [台東区の控除の種類](https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/093722836.html)と[住民税の概要](https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/140829784.html)に基づき、住民税用の課税標準を別に求めます。調整控除はこの例の人的控除差に従います。区民税と都民税は個別に100円未満を切り捨てます。合計所得45万円以下は非課税です。境界付近で別の所得割調整措置に関係する可能性があるときは、地域の税の確定を保留します。
 
+台東区の資料2件は、再取得時にHTML全体のハッシュが変わりました。[確認した項目、初回の版と再確認版の照合方法](../data/consult-reference-review.md)を記録しました。試算の「計算手順と根拠を確認」や、保存した相談ログを「履歴」で開いた画面からも確認できます。
+
 ## 追試
 
 [TypeScriptの試算](../src/consult/salary/tax.ts)と[Leanの算術モデル](../proofs/Salary.lean)を別に実装し、[照合スクリプト](../scripts/salary-proof.ts)で比較します。Leanの対象は金額計算の性質です。事実認定・税法の解釈や自然文の理解は対象外です。36テーマの判定器とこの追加試算は件数を分けています。
