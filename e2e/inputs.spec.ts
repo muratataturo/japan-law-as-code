@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { checkA11y } from './support.ts'
+import { checkA11y, tabThrough } from './support.ts'
 test('質問の数値を個別に外せる。質問と外した値を送信・保存しない', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 845 })
   await page.goto('./#results', { waitUntil: 'networkidle' })
@@ -63,8 +63,7 @@ test('質問の金利は百分率とbpを示し、チェックを切り替えて
   await expect(focus).not.toBeChecked()
   await page.keyboard.press('Space')
   await expect(focus).toBeChecked()
-  await page.keyboard.press('Shift+Tab')
-  await page.keyboard.press('Shift+Tab')
+  await tabThrough(page, -2)
   await expect(list.getByRole('button')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('#fact-rate')).toHaveValue('15.01')

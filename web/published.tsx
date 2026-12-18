@@ -1,3 +1,4 @@
+import { readPublished } from './public-data.ts'
 import { useEffect, useState } from 'react'
 import {
   ArrowLeft,
@@ -123,9 +124,12 @@ async function fetchSample(e: Example, signal: AbortSignal): Promise<Result> {
     // Vite dev does not run the static-site exporter.
     raw = await issue(e.rule, e.facts, __ENGINE__, e.id)
   } else {
-    const response = await fetch(sourceFile(e.id), { signal, cache: 'no-cache' })
-    if (!response.ok) throw Error('unavailable')
-    raw = await response.json()
+    try {
+      raw = await readPublished(receiptPath(e.id), signal)
+    } catch (error) {
+      if (error instanceof SyntaxError) return { ok: false, message: publicMessages.invalid }
+      throw error
+    }
   }
   const { result } = await checkPublication(e, raw, __ENGINE__)
   if (result !== 'match') return { ok: false, message: publicMessages[result] }

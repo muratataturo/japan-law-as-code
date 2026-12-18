@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { checkA11y } from './support.ts'
+import { checkA11y, tabThrough } from './support.ts'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { examples } from '../src/examples/index.ts'
@@ -372,9 +372,7 @@ test('キーボードで法令索引から質問検索と結果に移動でき�
   await expect(page.locator('.suggestion-box')).not.toBeVisible()
   await page.keyboard.press('ControlOrMeta+k')
   await box.press('Enter')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
+  await tabThrough(page, 3)
   await expect(page.locator('.topic-matches button').first()).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#work$/)
@@ -603,6 +601,7 @@ test('誤った公開ログや古いファイルを照合済みと表示しな�
     if (mode === 0) return route.fulfill({ contentType: 'application/json', body: other })
     if (mode === 1) return route.fulfill({ json: altered })
     if (mode === 2) return route.fulfill({ status: 404 })
+    if (mode === 3) return route.fulfill({ contentType: 'application/json', body: '{' })
     return route.continue()
   })
   await page.goto('./#logs/public/income-nta')
@@ -617,6 +616,11 @@ test('誤った公開ログや古いファイルを照合済みと表示しな�
   await button(page, '再試行').click()
   await expect(alert).toContainText('取得できません')
   mode = 3
+  await button(page, '再試行').click()
+  await expect(alert).toContainText(replayLabels.invalid)
+  await expect(page.locator('.record-check')).toHaveCount(0)
+  await expect(button(page, '保存してレビュー')).toHaveCount(0)
+  mode = 4
   await button(page, '再試行').click()
   await expect(page.locator('.record-check')).toContainText('配信中の JSON')
 })

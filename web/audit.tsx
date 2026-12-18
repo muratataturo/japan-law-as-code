@@ -1,3 +1,4 @@
+import { readPublished } from './public-data.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -64,15 +65,6 @@ function isVersion(v: unknown) {
     Object.entries(expectedVersion).every(([k, val]) => (v as Record<string, unknown>)[k] === val)
   )
 }
-async function read(path: string, c: AbortController) {
-  const response = await fetch('./' + path, {
-    signal: AbortSignal.any([c.signal, AbortSignal.timeout(30000)]),
-    cache: 'no-cache',
-    redirect: 'error',
-  })
-  if (!response.ok) throw Error('missing')
-  return response.json() as Promise<unknown>
-}
 export function AuditLink() {
   return (
     <a className="batch-link" href="#results/audit">
@@ -135,7 +127,7 @@ export function LiveAudit() {
     const updates: LogCheck[] = []
     let last = 0
     try {
-      const version = await read('data/version.json', c)
+      const version = await readPublished('data/version.json', c.signal)
       c.signal.throwIfAborted()
       if (!isVersion(version)) {
         setPhase('version')
@@ -145,7 +137,7 @@ export function LiveAudit() {
       const result = await checkAll({
         engine: __ENGINE__,
         signal: c.signal,
-        read: (e) => read(receiptPath(e.id), c),
+        read: (e) => readPublished(receiptPath(e.id), c.signal),
         onResult: (r) => {
           updates.push(r)
           const now = performance.now()
