@@ -1,4 +1,6 @@
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
+import { FamilyPanel } from './family.tsx'
+import { isFamily } from '../../src/consult/plan/family.ts'
 import { progress } from '../../src/consult/dialog.ts'
 import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
@@ -38,13 +40,16 @@ export function PlanBoard({
   plan,
   choose,
   drop,
+  family,
   add,
 }: {
   plan: Plan
   choose: (id: string) => void
   drop: (id: string) => void
+  family: () => void
   add: () => void
 }) {
+  const removable = plan.items.filter((p) => !plan.family || !isFamily(p.session.rule.id))
   const done = plan.items.filter(isComplete).length
   const first = plan.items.find((i) => !isComplete(i))
   const started = done > 0 || plan.items.some((p) => p.session.last || p.session.skipped.length)
@@ -67,6 +72,7 @@ export function PlanBoard({
           : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
       </p>
       <Notices plan={plan} />
+      <FamilyPanel plan={plan} edit={family} />
       <div className="ask-options plan-list">
         {plan.items.map((item, i) => {
           const { rule } = item.session
@@ -116,11 +122,11 @@ export function PlanBoard({
           <Plus size={16} />
           テーマを追加
         </button>
-        {total > 1 && (
+        {total > 1 && removable.length > 0 && (
           <details>
             <summary>テーマを外す</summary>
             <p>操作を取り消すには「一つ戻る」を選んでください。</p>
-            {plan.items.map(({ session: { rule } }) => (
+            {removable.map(({ session: { rule } }) => (
               <button type="button" className="plain" key={rule.id} onClick={() => drop(rule.id)}>
                 {rule.name}を外す
                 <X size={15} />

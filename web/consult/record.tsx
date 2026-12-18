@@ -4,7 +4,9 @@ import { entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import type { Plan } from '../../src/consult/plan/index.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
-import { confirmedInputs, issueConsult, type ConsultRecord } from '../../src/consult/plan/record.ts'
+import { confirmedInputs } from '../../src/consult/plan/record.ts'
+import { issueLinked, type WithFamily as ConsultRecord } from '../../src/consult/plan/family-record.ts'
+import { yen } from '../../src/rules/tax.ts'
 import { downloadJson, External, StatusBadge } from '../ui.tsx'
 import './record.css'
 
@@ -18,6 +20,20 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.family && (
+        <details className="record-part family-link">
+          <summary>正味の遺産額から3件を計算</summary>
+          <p>{record.family.calculation.scope}</p>
+          <p>
+            課税価格の合計額 {yen(record.family.input.net)} から基礎控除{' '}
+            {yen(record.family.calculation.amount)} を差し引き、課税遺産総額{' '}
+            {yen(record.family.calculation.taxable)} として計算しました。
+          </p>
+          <External href={record.family.calculation.source.url}>
+            {record.family.calculation.source.title}
+          </External>
+        </details>
+      )}
       {record.topics.map((topic, i) => {
         const input = record.inputs[i]
         const rule = topicRule(input.id)!
@@ -109,7 +125,7 @@ function BuildRecord({ plan }: { plan: Plan }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let active = true
-    void issueConsult(confirmedInputs(plan), __ENGINE__, __CONSULT__).then(
+    void issueLinked(confirmedInputs(plan), __ENGINE__, __CONSULT__, plan.family).then(
       (data) => {
         if (active) setRecord(data)
       },
@@ -163,7 +179,7 @@ export function RecordPanel({ plan }: { plan: Plan }) {
         </span>
         <ChevronDown size={16} />
       </summary>
-      {expanded && <BuildRecord key={JSON.stringify(entries)} plan={plan} />}
+      {expanded && <BuildRecord key={JSON.stringify([entries, plan.family])} plan={plan} />}
     </details>
   )
 }

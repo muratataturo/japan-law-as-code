@@ -1,0 +1,15 @@
+{
+  "theorems": [
+    "zero_at_or_below",
+    "no_double_deduction",
+    "extra_heir",
+    "base_monotone",
+    "below_exemption",
+    "nta_4155"
+  ],
+  "rows": 11781,
+  "families": 198,
+  "zero": 1111,
+  "proofHash": "13826b6a53e464dadb69fd138eed387144dee65e985b76d1cf339740b624f1cf",
+  "witnessHash": "e0a866ee60848cea655547b8c7f65995f511ae7745afa6395ed71ce9c67d03fc"
+}

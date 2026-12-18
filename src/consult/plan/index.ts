@@ -1,3 +1,4 @@
+import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
 import { answer, ask, progress, type Dialog } from '../dialog.ts'
@@ -15,6 +16,7 @@ export type Part = {
 export type Plan = {
   question: string
   items: Part[]
+  family?: FamilyInput
   notices: string[]
   active?: string
 }
@@ -146,11 +148,13 @@ function unlink(plan: Plan, from: string): Plan {
 export function removeTopic(plan: Plan, id: string): Plan {
   itemFor(plan, id)
   if (plan.items.length <= 1) throw Error('少なくとも1つのテーマが必要です。')
+  if (plan.family && isFamily(id)) plan = separateFamily(plan)
   const items = unlink(plan, id).items.filter((p) => idOf(p) !== id)
   return { ...plan, items, active: undefined }
 }
 
 export function respond(plan: Plan, key: string, value?: Scalar): Plan {
+  if (plan.family && isFamily(plan.active)) throw Error('まとめて入力した家族構成を変更してください。')
   const item = itemFor(plan)
   const session = answer(item.session, key, value)
   const origins = { ...item.origins }
@@ -166,6 +170,7 @@ export function confirm(plan: Plan): Plan {
 }
 
 export function editFact(plan: Plan, key: string): Plan {
+  if (plan.family && isFamily(plan.active)) throw Error('まとめて入力した家族構成を変更してください。')
   const item = itemFor(plan)
   if (!Object.hasOwn(item.session.rule.fields, key)) throw Error('未定義の項目です。')
   return replace(plan, { ...item, session: { ...item.session, editing: key } })
