@@ -1,0 +1,73 @@
+import { test, expect } from '@playwright/test'
+import { checkA11y } from './support.ts'
+import { verifyFile } from '../src/check-log.ts'
+import { consultId, engineId } from '../scripts/engine-id.ts'
+
+test('遺産総額から課税遺産総額を推測せず、家族の回答を一度確認して3つの計算とログを同時に直す', async ({
+  page,
+}) => {
+  test.setTimeout(150_000)
+  await page.setViewportSize({ width: 320, height: 718 })
+  const click = (name: string) => page.getByRole('button', { name, exact: true }).click()
+  const ask = async (q: string) => {
+    await page.locator('#consult-input').fill(q)
+    await click('質問する')
+  }
+  const narrow = async () =>
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+      0,
+    )
+  const net = page.getByLabel('正味の遺産額を入力')
+  const summary = page.locator('.family-results')
+  const agree = page.locator('.family-agree input')
+  await page.goto('./#ask')
+  await ask('遺産1億円、配偶者と子2人。分け方と税金は？')
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await click('3つまとめて試す')
+  await expect(net).toHaveValue('')
+  await expect(agree).not.toBeChecked()
+  await expect(page.locator('.family-form h2')).toBeFocused()
+  await narrow()
+  await checkA11y(page)
+  await click('いる')
+  await click('2人')
+  await click('1億円')
+  await click('3つの結果を確認する')
+  await expect(page.getByRole('alert')).toContainText('前提')
+  await net.fill('1円')
+  await expect(page.getByRole('alert')).toContainText('千円単位')
+  await net.fill('一億円')
+  await agree.check()
+  await click('3つの結果を確認する')
+  await expect(page.locator('.plan-kicker')).toContainText('3 / 3')
+  await expect(summary).toContainText('48,000,000円')
+  await expect(summary).toContainText('52,000,000円')
+  await expect(summary).toContainText('6,300,000円')
+  await expect(page.locator('[data-topic="inheritance"]')).toContainText('1/4')
+  await narrow()
+  await checkA11y(page)
+  await page.locator('.consult-record>summary').click()
+  await page.locator('.family-link>summary').click()
+  await expect(page.locator('.family-link')).toContainText('正味')
+  const raw = JSON.parse((await page.locator('.record-json pre').textContent()) ?? 'null')
+  expect(raw.family.input).toEqual({ spouse: 'yes', children: 2, net: 100000000 })
+  expect(await verifyFile(raw, engineId, undefined, consultId)).toEqual({ kind: 'consult', result: 'match' })
+  await page.locator('[data-topic=estate]').click()
+  await page.locator('[data-fact=children]').click()
+  await expect(agree).not.toBeChecked()
+  await expect(net).toHaveValue('100,000,000円')
+  await net.fill('4800万円')
+  await agree.check()
+  await click('3つの結果を確認する')
+  await expect(summary.locator('.family-sum strong')).toHaveText('0円')
+  await expect(page.locator('[data-topic=estate]')).toContainText('総額は0円')
+  await expect(page.locator('main')).not.toContainText('6,300,000円')
+  await click('まとめて変更')
+  await click('3つの試算を解除し、個別に回答する')
+  await expect(page.locator('.plan-kicker')).toContainText('0 / 3')
+  await expect(page.locator('.family-results')).toHaveCount(0)
+  await click('新しい相談')
+  await ask('養子がいます。法定相続分と相続税の基礎控除と相続税の総額を教えて')
+  await expect(page.locator('.plan-open')).toHaveCount(3)
+  await expect(page.locator('.family-offer')).toHaveCount(0)
+})

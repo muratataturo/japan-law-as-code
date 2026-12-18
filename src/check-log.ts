@@ -1,5 +1,5 @@
 import matrix from '../checks/matrix.json' with { type: 'json' }
-import { verifyConsult } from './consult/plan/record.ts'
+import { verifyLinked } from './consult/plan/family-record.ts'
 import { digest, issue, replay } from './receipt.ts'
 import type { Generated } from '../checks/generate.ts'
 import { shapeFor } from './shape.ts'
@@ -79,7 +79,7 @@ export async function verifyFile(
 ): Promise<{ kind: 'receipt' | 'check' | 'review' | 'consult'; result: ReplayResult }> {
   if (raw !== null && typeof raw === 'object' && !Array.isArray(raw)) {
     if ('format' in raw && raw.format === 'jp-law-consult/v1')
-      return { kind: 'consult', result: consult ? await verifyConsult(raw, engine, consult) : 'invalid' }
+      return { kind: 'consult', result: consult ? await verifyLinked(raw, engine, consult) : 'invalid' }
     if ('format' in raw || 'probe' in raw)
       return { kind: 'check' as const, result: await verifyCheck(raw, engine, load) }
     if ('receipt' in raw) {

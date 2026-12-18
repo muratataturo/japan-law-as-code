@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { issueConsult } from '../src/consult/plan/record.ts'
+import { issueLinked } from '../src/consult/plan/family-record.ts'
+import { familyEstimate, familyIds, type FamilyInput } from '../src/consult/plan/family.ts'
 import { engineId, consultId } from './engine-id.ts'
 import { getRule, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -25,7 +26,18 @@ try {
     if (!example) throw new Error('設例 ID が見つかりません。')
     output(await issue(example.rule, example.facts, engineId, example.id))
   } else if (command === 'consult') {
-    output(await issueConsult(load(arg ?? '-'), engineId, consultId))
+    output(await issueLinked(load(arg ?? '-'), engineId, consultId))
+  } else if (command === 'family') {
+    const family = load(arg ?? '-') as FamilyInput
+    const { inputs } = familyEstimate(family)
+    output(
+      await issueLinked(
+        familyIds.map((id) => ({ id, facts: inputs[id] })),
+        engineId,
+        consultId,
+        family,
+      ),
+    )
   } else if (command === 'compare') {
     const raw = load(arg)
     const { kind, result } = await verifyFile(raw, engineId, undefined, consultId)
@@ -49,7 +61,7 @@ try {
     if (['missing', 'invalid'].includes(receipt.record.decision.status)) process.exitCode = 2
   } else {
     console.error(
-      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
+      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | family <amounts.json|-> | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
     )
     process.exitCode = 2
   }

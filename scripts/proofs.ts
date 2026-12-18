@@ -11,6 +11,7 @@ import { decide as evaluate, getRule, rules } from '../src/registry.ts'
 import { leaveBand } from '../src/rules/labor.ts'
 import { defaultCap, interestCap } from '../src/rules/interest.ts'
 import { twoThirds, third, majority } from '../src/rules/votes.ts'
+import { checkFamilyProof, familyNames, familyProof } from './family-proof.ts'
 import { checkSalaryProof, salaryProof, salaryNames } from './salary-proof.ts'
 import { thousand } from '../src/rules/tax.ts'
 
@@ -310,9 +311,17 @@ try {
   assert.ok(versionText.includes('version ' + version + ','), versionText)
   lean('-R', 'proofs', '-o', join(home, 'JapanLaw.olean'), theoremFile)
   lean('-R', 'proofs', '-o', join(home, 'Salary.olean'), salaryProof)
-  const audited = [...names.map((n) => 'JapanLaw.' + n), ...salaryNames.map((n) => 'Salary.' + n)]
+  lean('-R', 'proofs', '-o', join(home, 'Family.olean'), familyProof)
+  const audited = [
+    ...names.map((n) => 'JapanLaw.' + n),
+    ...salaryNames.map((n) => 'Salary.' + n),
+    ...familyNames.map((n) => 'Family.' + n),
+  ]
   const audit = join(home, 'Audit.lean')
-  writeFileSync(audit, 'import Salary\n' + audited.map((name) => '#print axioms ' + name).join('\n') + '\n')
+  writeFileSync(
+    audit,
+    'import Salary\nimport Family\n' + audited.map((name) => '#print axioms ' + name).join('\n') + '\n',
+  )
   const output = lean(audit)
   const lines = output.trim().split('\n')
   assert.equal(lines.length, audited.length, output)
@@ -324,6 +333,9 @@ try {
   }
   console.log(output)
   checkSalaryProof(lean('--run', 'proofs/Salary.lean'))
+  const family = join(home, 'FamilyCompare.lean')
+  writeFileSync(family, 'import Family\ndef main : IO Unit := Family.samples\n')
+  checkFamilyProof(lean('--run', family))
   const path = join(home, 'effective-days.txt')
   const firstDay = ordinal(wages.firstDay)
   const lastDay = ordinal(wages.lastDay)

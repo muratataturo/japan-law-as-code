@@ -16,6 +16,8 @@ import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
+import { FamilyForm } from './family.tsx'
+import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
@@ -45,7 +47,7 @@ import './compound.css'
 
 type Screen =
   | { kind: 'entry'; text: string }
-  | { kind: 'plan'; plan: Plan }
+  | { kind: 'plan'; plan: Plan; familyEdit?: boolean }
   | Extract<ReturnType<typeof ask>, { kind: 'choose' }>
   | { kind: 'dialog'; session: Dialog; shown?: boolean }
 export type Conversation = { current: Screen; past: Screen[] }
@@ -277,8 +279,15 @@ export function Consult({
   function change(next: Dialog) {
     go({ kind: 'dialog', session: next })
   }
+  function showFamily() {
+    if (plan) go({ kind: 'plan', plan: focusTopic(plan), familyEdit: true })
+  }
   function edit(key: string) {
     if (!session) return
+    if (plan?.family && isFamily(session.rule.id)) {
+      showFamily()
+      return
+    }
     if (plan) {
       update(editFact(plan, key), !!session.editing)
       return
@@ -465,25 +474,37 @@ export function Consult({
           {plan && !part ? (
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
-              <PlanBoard
-                plan={plan}
-                choose={choose}
-                drop={(id) => update(removeTopic(plan, id))}
-                add={() => setPicker(true)}
-              />
-              <RecordPanel plan={plan} />
-              <div className="ask-thread-tools">
-                <button type="button" className="plain" onClick={back}>
-                  <ArrowLeft size={15} />
-                  一つ戻る
-                </button>
-                {text && (
-                  <button type="button" className="plain" onClick={rewrite}>
-                    質問を書き直す
-                    <Pencil size={14} />
-                  </button>
-                )}
-              </div>
+              {current.kind === 'plan' && current.familyEdit ? (
+                <FamilyForm
+                  initial={plan.family}
+                  save={(values) => update(combineFamily(plan, values), true)}
+                  close={back}
+                  reset={() => update(separateFamily(plan), true)}
+                />
+              ) : (
+                <>
+                  <PlanBoard
+                    plan={plan}
+                    family={showFamily}
+                    choose={choose}
+                    drop={(id) => update(removeTopic(plan, id))}
+                    add={() => setPicker(true)}
+                  />
+                  <RecordPanel plan={plan} />
+                  <div className="ask-thread-tools">
+                    <button type="button" className="plain" onClick={back}>
+                      <ArrowLeft size={15} />
+                      一つ戻る
+                    </button>
+                    {text && (
+                      <button type="button" className="plain" onClick={rewrite}>
+                        質問を書き直す
+                        <Pencil size={14} />
+                      </button>
+                    )}
+                  </div>
+                </>
+              )}
             </div>
           ) : current.kind === 'choose' ? (
             <div className="ask-topic-list">
@@ -563,6 +584,12 @@ export function Consult({
                       (session.rule.id !== 'salary' || (step.key === 'profile' && !session.editing)) && (
                         <Notices plan={plan} />
                       )}
+                    {plan?.family && isFamily(session.rule.id) && (
+                      <button type="button" className="plain family-back" onClick={showFamily}>
+                        <Pencil size={14} />
+                        相続の3テーマをまとめて変更
+                      </button>
+                    )}
                     {step.stage === 'question' ? (
                       <Response
                         key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}

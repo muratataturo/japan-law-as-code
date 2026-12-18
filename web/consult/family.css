@@ -1,0 +1,236 @@
+.family-offer,
+.family-results {
+  border: 1px solid #c8ded4;
+  border-radius: 15px;
+  background: #f0f7f3;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+.family-offer,
+.family-actions,
+.family-choices,
+.family-results-head,
+.family-sum,
+.family-results dl > div,
+.family-choices label,
+.family-agree,
+.family-offer h3,
+.family-results h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.family-offer,
+.family-results-head,
+.family-sum,
+.family-results dl > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.family-offer > div {
+  flex: 1 0 min(270px, 100%);
+}
+.family-offer h3,
+.family-results h3 {
+  font-size: 16px;
+  color: var(--deep);
+  font-weight: 680;
+  gap: 8px;
+}
+.family-results-head button,
+.family-back,
+.family-reset {
+  font-size: 13px;
+}
+.family-offer p,
+.family-results p,
+.family-form fieldset p,
+.family-agree {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text);
+  margin: 6px 0;
+}
+.family-results a.external,
+.family-form fieldset a.external {
+  margin: 4px 0;
+  font-size: 13px;
+  display: inline-flex;
+  white-space: normal;
+  gap: 4px;
+  align-items: center;
+}
+.family-offer .button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.family-results dl {
+  margin: 16px 0 10px;
+  border-top: 1px solid #d0e3d9;
+}
+.family-results dl > div {
+  border-bottom: 1px solid #d0e3d9;
+  padding: 10px 0;
+  font-size: 14px;
+}
+.family-results dd,
+.family-sum strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 680;
+  margin-left: auto;
+  overflow-wrap: anywhere;
+}
+.family-results dd {
+  font-size: 16px;
+}
+.family-sum {
+  margin-top: 14px;
+  background: #103f36;
+  color: #fff;
+  border-radius: 11px;
+  padding: 14px 16px;
+  gap: 4px 12px;
+}
+.family-sum b {
+  font-size: 14px;
+}
+.family-sum strong {
+  font-size: clamp(21px, 3vw, 28px);
+}
+.family-form fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 20px 0 0;
+}
+.family-form legend {
+  padding: 0;
+  font-size: 15px;
+  font-weight: 680;
+  line-height: 1.5;
+}
+.family-choices {
+  flex-wrap: wrap;
+  margin: 8px 0;
+  gap: 8px;
+}
+.family-choices button,
+.family-form fieldset input {
+  background: #fff;
+  border: 1px solid #aecabf;
+  border-radius: 9px;
+  color: var(--deep);
+  padding: 10px 16px;
+  min-height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.family-choices button:hover {
+  background: var(--wash);
+}
+.family-choices button[aria-pressed='true'] {
+  color: #fff;
+  border-color: var(--brand);
+  background: var(--brand);
+}
+.family-choices label {
+  gap: 6px;
+  color: var(--text);
+  font-size: 14px;
+}
+.family-choices label input {
+  width: 70px;
+  text-align: center;
+}
+.family-form fieldset > input {
+  width: 100%;
+  display: block;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 16px;
+}
+.family-agree {
+  align-items: flex-start;
+  color: var(--ink);
+  cursor: pointer;
+  background: var(--wash);
+  border-radius: 11px;
+  padding: 14px;
+  margin: 18px 0;
+}
+.family-agree input {
+  margin-top: 2px;
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  accent-color: var(--brand);
+}
+.family-actions {
+  gap: 20px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.family-actions .plain {
+  font-size: 14px;
+}
+.family-reset,
+.family-back {
+  margin-top: 12px;
+}
+.family-form .ask-warning {
+  font-size: 13px;
+}
+@media (max-width: 550px) {
+  .family-offer,
+  .family-results {
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .family-offer .button,
+  .family-actions .button {
+    width: 100%;
+  }
+  .family-choices button {
+    flex: 1;
+    white-space: nowrap;
+    padding: 9px 7px;
+    font-size: 13px;
+  }
+  .family-choices label input {
+    padding: 8px;
+    width: 55px;
+    font-size: 16px;
+  }
+  .family-actions {
+    gap: 10px;
+  }
+  .family-actions .plain {
+    margin: auto;
+  }
+  .family-results dd {
+    font-size: 14px;
+  }
+  .family-results dl > div {
+    font-size: 13px;
+    gap: 4px 8px;
+  }
+  .family-results h3,
+  .family-offer h3 {
+    font-size: 15px;
+  }
+  .family-sum {
+    padding: 12px;
+  }
+  .family-choices {
+    gap: 6px;
+  }
+}
+@media (max-width: 355px) {
+  .family-choices button {
+    font-size: 12px;
+    padding-inline: 4px;
+  }
+  .family-results h3 {
+    font-size: 14px;
+  }
+}
