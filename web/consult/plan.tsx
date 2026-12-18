@@ -212,8 +212,24 @@ export function PlanLink({ plan, board }: { plan: Plan; board: () => void }) {
 
 export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void }) {
   const item = itemFor(plan)
+  const prior = plan.items.find((p) => p.session.rule.id === 'period' && p.confirmed)
+  const end =
+    prior && plan.active === 'court-day' && progress(item.session).key === 'end'
+      ? progress(prior.session).decision.values.end
+      : undefined
   return (
     <>
+      {typeof end === 'string' && (
+        <div className="plan-offer before-holiday">
+          <strong>
+            <Lightbulb size={17} />
+            民法の計算で休日を調整する前の末日
+          </strong>
+          <p>
+            <b>{end}</b> でした。裁判の期間が同じかを確認し、対象となる末日を入力してください。
+          </p>
+        </div>
+      )}
       {offers(plan).map((offer) => (
         <div key={offer.from} className="plan-offer">
           <strong>

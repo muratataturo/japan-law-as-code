@@ -1,3 +1,4 @@
+import { incompleteStart } from '../src/consult/plan/calendar.ts'
 import { compoundExamples, type ConsultExample } from './compound.ts'
 import { begin, proposedComparison, planNotices } from '../src/consult/plan/index.ts'
 import { topicsFor, topicRule } from '../src/consult/plan/topics.ts'
@@ -28,7 +29,8 @@ export function inspectQuestion(example: ConsultExample) {
           comparison && rule.id === 'salary'
             ? '2つの年収を比べますか？'
             : key
-              ? promptFor(rule, key, facts)
+              ? ((rule.id === 'period' && key === 'event' ? incompleteStart(question)?.prompt : undefined) ??
+                promptFor(rule, key, facts))
               : undefined,
         proposed: Object.keys(facts).map((k) => {
           const field = entryField(rule, k, facts)

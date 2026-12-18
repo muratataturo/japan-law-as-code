@@ -68,6 +68,7 @@ const notes: Record<string, Overview> = {
     '日・週・月・年で定めた期間は、原則として最初の日を数えずに計算します。午前0時から始まる場合や別の定めがある場合には扱いが変わります。',
     'civil.138.1',
     'civil.140.1',
+    'civil.142.1',
     'civil.143.1',
   ],
   registry: [
@@ -229,6 +230,11 @@ const comparisons: [string, string, string][] = [
     'cancellation',
     'consumer-delay',
     '解約料は同じ種類の契約での平均的な損害、支払遅延は未払額と期間が基準です。',
+  ],
+  [
+    'period',
+    'court-day',
+    '民法では休日に取引をしない慣習を確認します。民事訴訟の期間の末日には、土日や年末年始などの特別な規定があります。',
   ],
   ['quorum', 'repass', '国会の定足数は総議員数、衆議院の再可決は出席議員数を基準にします。'],
   [
