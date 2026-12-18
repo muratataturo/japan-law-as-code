@@ -127,6 +127,10 @@ export function ExampleAudit({ example: e, altered }: { example: Example; altere
                 <Download size={16} />
                 元の事例の JSON
               </button>
+              <a className="text-link" href={'#logs/public/' + e.id} onClick={() => setShow(false)}>
+                公開ログを照合
+                <ChevronRight size={15} />
+              </a>
               <CopyButton value={url.href} label="この事例のリンクをコピー" />
             </div>
           </div>

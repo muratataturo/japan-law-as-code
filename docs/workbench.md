@@ -56,3 +56,11 @@ APP_URL=https://muratataturo.github.io/japan-law-as-code/ npm run e2e
 3. 「検査ログ JSON」で保存し、履歴にある「ログを照合」または [CLI](../checks/README.md) で再計算します。「この行のリンクをコピー」にはルール、行番号、入力と期待値の生成順を識別するハッシュの先頭16桁が含まれます。版が変わって同じ番号が別の内容を指す場合には警告が出ます。
 
 行番号は各ルール内で1から始まります。全件を端末にダウンロードせず、選択した行を Web Worker で再生成します。検査の入力を判定画面に移して編集しても、元の検査行やその期待値は変わりません。
+
+## 公開されたログを照合する
+
+[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta) では、配信された JSON を開いてその事例の入力で再計算します。「照合済」は、事例 ID、出典、入力、判定、根拠とハッシュの一致を確認できたときに表示されます。裁判の結論や法令の解釈に対する認証ではありません。
+
+「公開ログを選ぶ」から、[書面に不備のある相談例](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-drain)や[休憩時間の境界例](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-overtime)などを検索できます。公開ログのリンクには事例 ID だけが入り、端末に保存した評価は含まれません。「保存してレビュー」を押した場合だけローカル履歴に追加します。
+
+開発用サーバーでは手元の設例からログを生成します。配信ファイルを含めた検証には `npm run build` 後の `npm run preview` または公開サイトを使います。

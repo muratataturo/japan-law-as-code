@@ -30,6 +30,7 @@ import {
 import {
   Article,
   CopyButton,
+  DecisionSteps,
   ExamplePicker,
   External,
   FactList,
@@ -532,22 +533,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               {tab === 'steps' && (
                 <>
                   {data.steps.length ? (
-                    <ol className="steps">
-                      {data.steps.map((s, i) => (
-                        <li key={i}>
-                          <span className="step-num">{i + 1}</span>
-                          <div className="step-copy">
-                            <h4>{s.label}</h4>
-                            <p>{s.detail}</p>
-                            <div className="ref-list">
-                              {s.refs.map((ref) => (
-                                <RefLink id={ref} key={ref} open={setRef} />
-                              ))}
-                            </div>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
+                    <DecisionSteps data={data} open={setRef} depth={4} />
                   ) : (
                     <div className="waiting">
                       <BookOpenText size={22} />

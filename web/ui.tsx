@@ -21,7 +21,7 @@ import {
   NotebookText,
 } from 'lucide-react'
 import { statusNames } from '../src/engine.ts'
-import type { Status, Facts } from '../src/engine.ts'
+import type { Status, Facts, Decision } from '../src/engine.ts'
 import { rules, getRule } from '../src/registry.ts'
 import { cite, asOf } from '../src/source.ts'
 import { examples } from '../src/examples/index.ts'
@@ -266,6 +266,45 @@ export function RefLink({
     </button>
   )
 }
+export function DecisionSteps({
+  data,
+  open,
+  depth = 3,
+}: {
+  data: Decision
+  open: (id: string) => void
+  depth?: 3 | 4
+}) {
+  const Title = depth === 4 ? 'h4' : 'h3'
+  return data.steps.length ? (
+    <ol className="steps">
+      {data.steps.map((step, i) => (
+        <li key={i}>
+          <span className="step-num">{i + 1}</span>
+          <div className="step-copy">
+            <Title>{step.label}</Title>
+            <p>{step.detail}</p>
+            <div className="ref-list">
+              {step.refs.map((key) => (
+                <RefLink key={key} id={key} open={open} />
+              ))}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <div className="validation-stop">
+      <p>入力の確認で停止しました。関連する条文を参照できます。</p>
+      <div className="ref-list">
+        {data.refs.map((key) => (
+          <RefLink key={key} id={key} open={open} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 export function MethodNote({ text }: { text: string }) {
   return (
     <div className="note">
