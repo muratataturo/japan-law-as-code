@@ -1448,7 +1448,8 @@
     "before": "Math.ceil(count / 3)",
     "after": "Math.floor(count / 3)",
     "caught": [
-      "quorum-round"
+      "quorum-round",
+      "quorum-upper-seat"
     ],
     "differences": [
       {
@@ -1456,6 +1457,21 @@
         "rule": "quorum",
         "status": {
           "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 83,
+            "actual": 82
+          }
+        ]
+      },
+      {
+        "id": "quorum-upper-seat",
+        "rule": "quorum",
+        "status": {
+          "expected": "met",
           "actual": "met"
         },
         "values": [
@@ -1475,7 +1491,13 @@
     "after": "Math.floor((2 * count) / 3)",
     "caught": [
       "amendment-both",
-      "amendment-one"
+      "amendment-one",
+      "repass-piracy",
+      "repass-tax",
+      "repass-pension",
+      "amendment-lower-short",
+      "amendment-lower-pass",
+      "stock-listed"
     ],
     "differences": [
       {
@@ -1507,6 +1529,96 @@
             "actual": 1
           }
         ]
+      },
+      {
+        "id": "repass-piracy",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 312,
+            "actual": 311
+          }
+        ]
+      },
+      {
+        "id": "repass-tax",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 311,
+            "actual": 310
+          }
+        ]
+      },
+      {
+        "id": "repass-pension",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 310,
+            "actual": 309
+          }
+        ]
+      },
+      {
+        "id": "amendment-lower-short",
+        "rule": "amendment",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "upperMin",
+            "expected": 166,
+            "actual": 165
+          }
+        ]
+      },
+      {
+        "id": "amendment-lower-pass",
+        "rule": "amendment",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "upperMin",
+            "expected": 166,
+            "actual": 165
+          }
+        ]
+      },
+      {
+        "id": "stock-listed",
+        "rule": "stock",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 495,
+            "actual": 494
+          }
+        ]
       }
     ]
   },
@@ -1518,7 +1630,8 @@
     "caught": [
       "stock-special",
       "stock-ordinary",
-      "stock-missing"
+      "stock-missing",
+      "stock-listed"
     ],
     "differences": [
       {
@@ -1563,6 +1676,21 @@
             "key": "minimum",
             "expected": 51,
             "actual": 50
+          }
+        ]
+      },
+      {
+        "id": "stock-listed",
+        "rule": "stock",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 601,
+            "actual": 600
           }
         ]
       }
@@ -1806,7 +1934,10 @@
     "after": "needed = twoThirds(seats)",
     "caught": [
       "repass-two-thirds",
-      "repass-less"
+      "repass-less",
+      "repass-piracy",
+      "repass-tax",
+      "repass-pension"
     ],
     "differences": [
       {
@@ -1836,6 +1967,51 @@
             "key": "needed",
             "expected": 300,
             "actual": 310
+          }
+        ]
+      },
+      {
+        "id": "repass-piracy",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 312,
+            "actual": 320
+          }
+        ]
+      },
+      {
+        "id": "repass-tax",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 311,
+            "actual": 320
+          }
+        ]
+      },
+      {
+        "id": "repass-pension",
+        "rule": "repass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "needed",
+            "expected": 310,
+            "actual": 320
           }
         ]
       }

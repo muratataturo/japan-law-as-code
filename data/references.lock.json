@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-17",
+  "checkedOn": "2026-12-18",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -12,6 +12,19 @@
       "bytes": 7761,
       "sha256": "1e24ca9c73914ba833c07901fcd0d1a82709ca4c85bf317ff714d4016db8b48a",
       "htmlTitle": "暦要項 - 国立天文台暦計算室"
+    },
+    {
+      "url": "https://houmukyoku.moj.go.jp/okayama/content/001199749.pdf",
+      "examples": [
+        "stock-listed"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 369987,
+      "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
       "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002093685.pdf",
@@ -187,6 +200,21 @@
       "bytes": 13003,
       "sha256": "54ab3b2275044e7016df7ccf4e0cdbe9c90bc1bb912c9223043e88ded4b46bb2",
       "htmlTitle": "家賃債務保証サービスを提供する全保連株式会社に対し、家賃滞納時に「保証事務手数料」の名目で支払い義務を課す条項の差止めを求め、差止請求訴訟を起こしました。 | 差止請求訴訟 | ［COJ］消費者機構日本"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-34882.pdf",
+      "examples": [
+        "stock-close",
+        "stock-close-pass",
+        "stock-reported"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=14"
+      ],
+      "type": "application/pdf",
+      "bytes": 141949,
+      "sha256": "799391ccd9662c3fce3ec976dddedc108cab5df10039908163f9fd152970259e"
     },
     {
       "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-80038.pdf",
@@ -648,6 +676,47 @@
       "bytes": 27061,
       "sha256": "620764957d086061f34314e950dcffb702f0db33236b56668e1d8dc33691ff28",
       "htmlTitle": "パートタイム労働者の年次有給休暇について - 埼玉県"
+    },
+    {
+      "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_kousei.htm",
+      "examples": [
+        "amendment-lower-pass",
+        "amendment-lower-short",
+        "quorum-upper-seat"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 10318,
+      "sha256": "360bf460a846eda0e97823f4031e5cefbbd012a69bd02d92af08db9072ce6589",
+      "htmlTitle": "国会の構成"
+    },
+    {
+      "url": "https://www.shugiin.go.jp/internet/itdb_kaigirokua.nsf/html/kaigirokua/000117120090619041.htm",
+      "examples": [
+        "repass-pension",
+        "repass-piracy",
+        "repass-tax"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 82937,
+      "sha256": "548bb4fd230fd98ff19f187e589474f931b310a7ad3ca94398401b659a1221a4",
+      "htmlTitle": "第171回国会 本会議 第41号（平成21年6月19日（金曜日））"
+    },
+    {
+      "url": "https://www.shugiin.go.jp/internet/itdb_rchome.nsf/html/rchome/Shiryo/2016ron13.pdf/%24File/2016ron13.pdf",
+      "examples": [
+        "quorum-former-house"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=241"
+      ],
+      "type": "application/pdf",
+      "bytes": 5022145,
+      "sha256": "39a53d2d94f24b3db1345d0081bc8d53484e9d15d0cd7bf5f42fc7b02af2a3de"
     },
     {
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",

@@ -8,7 +8,8 @@ import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
 
 const file = 'data/references.lock.json'
-const update = process.argv.includes('--update')
+const extend = process.argv.includes('--extend')
+const update = extend || process.argv.includes('--update')
 const online = update || process.argv.includes('--online')
 const strict = process.argv.includes('--strict')
 const content = process.argv.includes('--content')
@@ -134,7 +135,25 @@ async function scan() {
 const matches = online ? await scan() : []
 if (update) {
   const checkedOn = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date())
-  const fresh = { checkedOn, documents: matches }
+  let documents = matches
+  if (extend) {
+    const prior: Row[] = JSON.parse(readFileSync(file, 'utf8')).documents
+    const retained = new Map(prior.map((row) => [row.url, row]))
+    for (const r of prior) assert.ok(links.has(r.url), '削除された出典 ' + r.url)
+    documents = matches.map((row) => {
+      const base = retained.get(row.url)
+      if (!base) return row
+      assert.equal(row.type, base.type, row.url)
+      assert.equal(row.htmlTitle, base.htmlTitle, row.url)
+      const result = compareDownload(base, row, variants.get(row.url))
+      assert.ok(
+        result === 'identical' || (!strict && result === 'trailing-script'),
+        '既存の出典の変更は個別に確認してください ' + row.url,
+      )
+      return { ...row, bytes: base.bytes, sha256: base.sha256 }
+    })
+  }
+  const fresh = { checkedOn, documents }
   checkLock(fresh)
   writeFileSync(file, JSON.stringify(fresh, null, 2) + '\n')
 }

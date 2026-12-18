@@ -142,7 +142,17 @@ test('法令・事例・検証レポートの検索と相互参照', async ({ pa
   await expect(title(page)).toHaveText('15分不足しています')
   await page.getByRole('link', { name: '事例集', exact: true }).click()
   await page.getByRole('combobox', { name: '事例の種類' }).selectOption('case')
-  await expect(page.locator('.sample-card')).toHaveCount(examples.filter((x) => x.kind === 'case').length)
+  const records = examples.filter((x) => x.kind === 'case').map((x) => '#case/' + x.id)
+  const cards = page.locator('.sample-card')
+  for (let start = 0; start < records.length; start += 24) {
+    if (start) await button(page, '次の24件').click()
+    const chunk = records.slice(start, start + 24)
+    await expect(cards).toHaveCount(chunk.length)
+    await expect
+      .poll(() => cards.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href'))))
+      .toEqual(chunk)
+  }
+  if (records.length > 24) await expect(button(page, '次の24件')).toBeDisabled()
   await button(page, '労働').click()
   await page.locator('.sample-card').first().click()
   await expect(page.locator('.source-note')).toContainText('大星ビル管理事件')
@@ -684,7 +694,18 @@ test('検出した誤りを根拠となる事例まで追い、URLで同じ検�
   const select = page.getByLabel('誤りを検出したルール')
   await select.selectOption('repass')
   await expect(page).toHaveURL(/#results\/mutations\/repass$/)
-  const changed = page.locator('.mutation-row[open] .witness').first()
+  const original = page.locator('.mutation-row[open] .witness').filter({ hasText: '海賊対処法案' })
+  await expect(original.getByRole('row', { name: /必要な賛成/ }).getByRole('cell')).toHaveText([
+    '312人',
+    '311人',
+  ])
+  const wrongBase = page
+    .locator('.mutation-row')
+    .filter({ hasText: '再可決の分母を出席議員から総議員に変える' })
+  await wrongBase.locator('summary').click()
+  const changed = wrongBase
+    .locator('.witness')
+    .filter({ has: page.locator('a[href="#case/repass-two-thirds"]') })
   await expect(changed.getByRole('row', { name: /必要な賛成/ }).getByRole('cell')).toHaveText([
     '300人',
     '310人',
@@ -693,13 +714,17 @@ test('検出した誤りを根拠となる事例まで追い、URLで同じ検�
   await checkA11y(page)
   await page.reload()
   await expect(select).toHaveValue('repass')
+  await wrongBase.locator('summary').click()
   await changed.getByRole('link').click()
   await expect(page).toHaveURL(/#case\/repass-two-thirds$/)
   await expect(title(page)).toHaveText('再可決の人数要件を満たします')
   await page.goBack()
   await select.selectOption('estate')
-  await expect(changed).toContainText('27,000,000円')
-  await expect(changed).toContainText('21,400,000円')
+  const tax = page
+    .locator('.mutation-row[open] .witness')
+    .filter({ has: page.locator('a[href="#case/estate-nta"]') })
+  await expect(tax).toContainText('27,000,000円')
+  await expect(tax).toContainText('21,400,000円')
   await page.setViewportSize({ width: 320, height: 800 })
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
   await button(page, 'Lean 証明').click()
