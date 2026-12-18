@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Minus, Plus, CircleAlert } from 'lucide-react'
-import { parsePercent, printPercent } from './percent.ts'
+import { parsePercent, printPercent } from '../src/consult/percent.ts'
 import type { Field } from '../src/engine.ts'
 
 type Value = number | string

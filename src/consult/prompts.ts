@@ -1,0 +1,189 @@
+import type { Facts, Rule } from '../engine.ts'
+
+const family = {
+  spouse: '法律上の配偶者はいますか？',
+  children: '相続するお子さんは何人ですか？',
+  grandchildren: '先に亡くなったお子さんに代わって相続するお孫さんは何人ですか？',
+  ancestors: '親等が最も近い、父母や祖父母は何人ですか？',
+  full: '父母が両方とも同じ兄弟姉妹は何人ですか？',
+  half: '父母の一方だけが同じ兄弟姉妹は何人ですか？',
+  applicability: '相続人の範囲は確認できていますか？',
+}
+const lawsuit = {
+  made: '処分があった日はいつですか？',
+  learned: '処分があったことを知ったのはいつですか？',
+  applicability: '手続きや例外について、どちらに当てはまりますか？',
+}
+const member = {
+  seats: '議院の総議員数は何人ですか？',
+  present: '出席した議員は何人ですか？',
+}
+const loan = {
+  principal: '借り入れの元本はいくらですか？',
+  rate: '契約で決めた年率は何％ですか？',
+}
+const pay = {
+  requiredRate: '比較に使う最低賃金の時間額はいくらですか？',
+  applicability: '対象の賃金や時間、比較する金額は確認できていますか？',
+}
+
+// Wording only. The engine determines which fields are missing and whether to stop.
+const prompts: Record<string, Record<string, string>> = {
+  break: {
+    work: '休憩を除いて、何時間働きましたか？',
+    rest: '勤務の途中で、自由に休めた時間はどれくらいですか？',
+    applicability: '休憩の取り方や働き方に、特別な事情はありますか？',
+  },
+  leave: {
+    months: '今回の基準日まで、何か月続けて勤務しましたか？',
+    total: '対象の期間に、働くことになっていた日は全部で何日ですか？',
+    attended: 'そのうち、出勤として扱う日は何日ですか？',
+    minutes: '契約で決まっている週の労働時間はどれくらいですか？',
+    period: '勤務日数は週単位で決まっていますか？',
+    days: '契約で決まっている労働日数は何日ですか？',
+    applicability: '基準日と出勤扱いの日数は確認できていますか？',
+  },
+  designation: {
+    grant: '今回、新たに付与された法定の年休は何日ですか？',
+    credited: '自分で請求した年休と計画年休で、何日取得しましたか？',
+    applicability: '付与や取得の方法について、どちらに当てはまりますか？',
+  },
+  notice: {
+    notice: '解雇を何日前に予告されましたか？',
+    applicability: '解雇の制限や適用除外に関係する事情はありますか？',
+  },
+  conversion: {
+    contracts: 'これまでに始まった有期契約は、合わせて何件ですか？',
+    months: '今の契約が終わるまでを含めて、契約期間は合計何か月ですか？',
+    applicability: '同じ勤務先で契約は続いていますか？',
+  },
+  postpartum: {
+    day: '出産の翌日から数えて何日目ですか？',
+    request: '本人から仕事を再開したいという申し出はありますか？',
+    doctor: '医師が、その仕事をしても支障がないと認めましたか？',
+  },
+  wage: {
+    prefecture: '勤務先はどの都道府県ですか？',
+    day: '実際に働いた日はいつですか？',
+    hourly: '比較の対象になる時給はいくらですか？',
+    applicability: '対象となる賃金と適用する地域は確認できていますか？',
+  },
+  'wage-conversion': {
+    daily: '対象となる日給はいくらですか？',
+    monthly: '月給部分の合計はいくらですか？',
+    excluded: '月給のうち、比較から除く額はいくらですか？',
+    annualDays: '年間の所定労働日数は何日ですか？',
+    minutes: '1日の所定労働時間はどれくらいですか？',
+    ...pay,
+  },
+  'wage-commission': {
+    fixed: '比較に含める固定月給はいくらですか？',
+    variable: 'その月に比較に含める歩合給はいくらですか？',
+    scheduled: '1か月あたりの平均所定労働時間はどれくらいですか？',
+    actual: 'その月に実際に働いた時間は合計どれくらいですか？',
+    ...pay,
+  },
+  holiday: { day: '休日かどうかを調べたいのはいつですか？' },
+  adult: { born: '生年月日はいつですか？', on: 'いつの時点での年齢を確認しますか？' },
+  election: {
+    born: '生年月日はいつですか？',
+    on: '選挙期日はいつですか？',
+    post: 'どの年齢要件を確認しますか？',
+  },
+  period: {
+    event: '期間が始まった日はいつですか？',
+    start: 'その日の何時から始まりましたか？',
+    unit: '期間はどの単位で決まっていますか？',
+    amount: '期間の長さを数字で教えてください。',
+    custom: '休日に取引をしない慣習はありますか？',
+  },
+  registry: {
+    event: 'どちらの届出について確認しますか？',
+    location: '出生または死亡の場所はどちらですか？',
+    on: '出生の日か、死亡を知った日を教えてください。',
+  },
+  appeal: lawsuit,
+  suit: lawsuit,
+  'court-day': {
+    end: '休日を考慮する前の期限はいつですか？',
+    applicability: '確認したいのは、どちらの期間ですか？',
+  },
+  inheritance: family,
+  allowance: {
+    others: '人数制限の対象となる普通養子を除くと、相続人は何人ですか？',
+    adopted: '人数制限を受ける普通養子は何人ですか？',
+    natural: '実子、または実子として扱う人はいますか？',
+    applicability: '相続人の数え方は確認できていますか？',
+  },
+  estate: { taxable: '基礎控除を引いた後の課税遺産総額はいくらですか？', ...family },
+  income: {
+    taxable: '所得控除を引いた後の金額はいくらですか？',
+    applicability: '所得の種類や特例について、どちらに当てはまりますか？',
+  },
+  gift: {
+    general: '一般贈与財産の合計はいくらですか？',
+    preferred: '特例贈与財産の合計はいくらですか？',
+    applicability: '贈与の区分や控除について、どちらに当てはまりますか？',
+  },
+  interest: {
+    ...loan,
+    kind: '今回の借り入れはどの形に当てはまりますか？',
+    balance: '同じ貸主からの、ほかの対象元本はいくらですか？',
+  },
+  damages: { ...loan, kind: '貸主は業として貸し付けていますか？' },
+  cancellation: {
+    fee: '違約金と予定された損害賠償額の合計はいくらですか？',
+    average: '確認できた平均的な損害はいくらですか？',
+    applicability: '比較の前提は確認できていますか？',
+  },
+  'consumer-delay': {
+    rate: '支払いが遅れたときの年率は何％ですか？',
+    applicability: 'どのような契約ですか？',
+  },
+  cooling: {
+    method: 'どのような取引をしましたか？',
+    start: '期間を数え始める日はいつですか？',
+    sent: '通知を出した日はいつですか？',
+    applicability: '取引の条件や数え始める日は確認できていますか？',
+  },
+  'mail-return': {
+    received: '商品を受け取った日はいつですか？',
+    terms: '返品についての特約が表示されていましたか？',
+  },
+  minor: { action: 'どのような行為について確認しますか？' },
+  land: {
+    stage: '新しい契約ですか、それとも更新ですか？',
+    years: '契約で決めた期間は何年ですか？',
+    applicability: 'どの種類の借地ですか？',
+  },
+  building: { months: '契約で決めた期間は何か月ですか？', kind: '建物の賃貸借契約の種類はどれですか？' },
+  marriage: { first: '1人目の方は満何歳ですか？', second: 'もう1人の方は満何歳ですか？' },
+  quorum: member,
+  repass: { ...member, yes: '再議決に賛成したのは何人ですか？' },
+  amendment: {
+    lower: '衆議院の総議員数は何人ですか？',
+    lowerYes: '衆議院で賛成したのは何人ですか？',
+    upper: '参議院の総議員数は何人ですか？',
+    upperYes: '参議院で賛成したのは何人ですか？',
+  },
+  stock: {
+    kind: '確認したい決議の種類はどちらですか？',
+    total: '行使できる議決権は全部で何個ですか？',
+    attending: '出席した株主の議決権は何個ですか？',
+    votes: '賛成の議決権は何個ですか？',
+    applicability: '定款や議案に特別な決まりはありますか？',
+  },
+}
+
+export function promptFor(rule: Rule, key: string, facts: Facts) {
+  if (rule.id === 'leave' && key === 'days' && facts.period)
+    return (facts.period === 'annual' ? '年間' : '週') + 'の所定労働日数は何日ですか？'
+  if (rule.id === 'period' && key === 'amount' && facts.unit) {
+    const unit = rule.fields.unit
+    if (unit.type === 'choice' && Object.hasOwn(unit.choices, facts.unit))
+      return '何' + unit.choices[facts.unit] + 'の期間ですか？'
+  }
+  if (rule.id === 'registry' && key === 'on' && facts.event)
+    return facts.event === 'death' ? '死亡の事実を知った日はいつですか？' : '生まれた日はいつですか？'
+  return prompts[rule.id]?.[key] ?? rule.fields[key].label + 'を教えてください。'
+}

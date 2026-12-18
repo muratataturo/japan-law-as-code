@@ -3,7 +3,7 @@ import { getRule } from '../registry.ts'
 
 // Validate the whole decimal group before discarding separators. Smaller parts
 // in a compound number may not overflow into a unit already supplied.
-function yen(raw: string) {
+export function yen(raw: string) {
   const parts = /^(?:([\d,]+)億)?(?:([\d,]+)万)?([\d,]+)?$/.exec(raw)
   if (!parts || !raw) return
   let value = 0
@@ -11,15 +11,16 @@ function yen(raw: string) {
   for (const [i, part] of parts.slice(1).entries()) {
     if (part === undefined) continue
     if (!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(part)) return
-    const n = Number(part.replaceAll(',', ''))
-    if (!Number.isSafeInteger(n) || (larger && n >= 10000)) return
+    const digits = part.replaceAll(',', '')
+    const n = Number(digits)
+    if (!Number.isSafeInteger(n) || (larger && digits.length > 4)) return
     value += n * [1e8, 1e4, 1][i]
     larger = true
   }
   return Number.isSafeInteger(value) ? value : undefined
 }
 
-function minutes(text: string) {
+export function minutes(text: string) {
   const m = /^(?:(\d{1,4})時間(半)?)?(?:(\d{1,4})分)?$/.exec(text)
   if (!m || (!m[1] && !m[3]) || (m[2] && m[3]) || (m[1] && Number(m[3]) >= 60)) return
   return Number(m[1] || 0) * 60 + (m[2] ? 30 : Number(m[3] || 0))
@@ -66,18 +67,24 @@ const anchors: Record<string, { key: string; pattern: RegExp }> = {
 
 // Only propose complete labelled amounts. No automatic defaults for applicability,
 // exception flags, consent, residence or dates with multiple possible readings.
-export function suggestions(id: string, question: string): Facts {
-  const rule = getRule(id)
-  if (!rule || question.length > 300) return {}
+export function unambiguousText(question: string) {
+  if (question.length > 300) return
   const normalized = question.normalize('NFKC')
-  if (/\d\s+\d/.test(normalized)) return {}
+  if (/\d\s+\d/.test(normalized)) return
   const s = normalized.replace(/\s/g, '')
   if (
     /ないか|ではなく|じゃなく|ではない|じゃない|でなく|違う|を除く|含まれる|を除いて|不明|仮に|または|又は|もしくは|かもしれ|未確認|どちら|約\d|およそ|だいたい|程度|くらい|ぐらい|前後|以上|以下|未満|以内|超え|を含|込み|〜|~|(?:\d|円|分|時間|%)から\d|(?<!\d)[+−-]\d/.test(
       s,
     )
   )
-    return {}
+    return
+  return s
+}
+
+export function suggestions(id: string, question: string): Facts {
+  const rule = getRule(id)
+  const s = unambiguousText(question)
+  if (!rule || !s) return {}
   const facts: Facts = {}
   const put = (key: string, value: unknown) => {
     const field = rule.fields[key]

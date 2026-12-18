@@ -1,0 +1,147 @@
+import { fieldError, validDate, type Field, type Facts, type Rule, type Scalar } from '../engine.ts'
+import { dayAfter } from '../rules/dates.ts'
+import { printPercent } from './percent.ts'
+
+const relatives = {
+  children: [0, 1, 2, 3],
+  grandchildren: [0, 1, 2],
+  ancestors: [0, 1, 2],
+  full: [0, 1, 2],
+  half: [0, 1, 2],
+}
+const members = { seats: [100, 300, 465], present: [100, 200, 300] }
+const loans = { principal: [100000, 500000, 1000000], rate: [1500, 1800, 2000] }
+const requiredRate = [1000, 1200, 1300]
+const gifts = [0, 1000000, 3000000, 5000000]
+const fees = [0, 10000, 30000, 50000]
+// Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
+const values: Record<string, Record<string, number[]>> = {
+  break: { work: [360, 480, 481, 540], rest: [0, 30, 45, 60] },
+  leave: {
+    months: [6, 18, 30, 42],
+    total: [100, 120, 240],
+    attended: [80, 100, 120],
+    minutes: [1200, 1800, 2400],
+    days: [3, 4, 5],
+  },
+  designation: { grant: [5, 10, 15, 20], credited: [0, 3, 5] },
+  notice: { notice: [0, 7, 14, 30] },
+  conversion: { contracts: [1, 3, 5, 6], months: [12, 36, 60, 72] },
+  postpartum: { day: [28, 42, 43, 56] },
+  wage: { hourly: [1100, 1200, 1300, 1500] },
+  'wage-conversion': {
+    daily: [0, 8000, 10000],
+    monthly: [0, 200000, 250000],
+    excluded: [0, 5000, 10000],
+    annualDays: [220, 240, 250],
+    minutes: [420, 450, 480],
+    requiredRate,
+  },
+  'wage-commission': {
+    fixed: [0, 100000, 200000],
+    variable: [50000, 100000, 200000],
+    scheduled: [9600, 10200, 10800],
+    actual: [9600, 10800, 12000],
+    requiredRate,
+  },
+  period: { amount: [1, 2, 3, 6] },
+  inheritance: relatives,
+  allowance: { others: [1, 2, 3], adopted: [0, 1, 2, 3] },
+  estate: { taxable: [10000000, 30000000, 50000000, 100000000], ...relatives },
+  income: { taxable: [2000000, 3000000, 5000000, 7000000] },
+  gift: { general: gifts, preferred: gifts },
+  interest: { ...loans, balance: [0, 100000, 500000] },
+  damages: { ...loans, rate: [1460, 2000, 2400] },
+  cancellation: { fee: fees, average: fees },
+  'consumer-delay': { rate: [1000, 1460, 1500] },
+  land: { years: [0, 10, 20, 30] },
+  building: { months: [6, 12, 24, 36] },
+  marriage: { first: [17, 18, 20], second: [17, 18, 20] },
+  quorum: members,
+  repass: { ...members, yes: [100, 150, 200] },
+  amendment: {
+    lower: [300, 400, 465],
+    lowerYes: [200, 300, 310],
+    upper: [150, 200, 248],
+    upperYes: [100, 150, 166],
+  },
+  stock: { total: [100, 1000, 10000], attending: [60, 600, 6000], votes: [40, 400, 4000] },
+}
+
+export type Option = { value: Scalar; label: string }
+export function japanDay(now = new Date()) {
+  return new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10)
+}
+
+function dates(key: string, facts: Facts, today: string): Option[] {
+  if (key === 'born') return []
+  const ref = key === 'learned' ? facts.made : key === 'sent' ? facts.start : undefined
+  const days: Option[] = []
+  if (validDate(ref)) days.push({ value: ref, label: key === 'learned' ? '処分と同じ日' : '起算日と同じ日' })
+  for (const [label, offset] of [
+    ['今日', 0],
+    ['昨日', -1],
+    ['一昨日', -2],
+  ] as const) {
+    const d = dayAfter(today, offset)
+    if (!days.some((x) => x.value === d)) days.push({ value: d, label })
+  }
+  return days.slice(0, 3)
+}
+
+export function formatValue(field: Field, value: Scalar) {
+  if (field.type === 'choice')
+    return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
+  if (field.type === 'date' || typeof value !== 'number') return String(value)
+  if (field.unit === 'bp') return printPercent(value) + '%'
+  if (field.unit === '分' && value >= 60)
+    return Math.trunc(value / 60) + '時間' + (value % 60 ? (value % 60) + '分' : '')
+  if (field.unit === '円' && value >= 10000 && value % 10000 === 0)
+    return value % 1e8 === 0
+      ? (value / 1e8).toLocaleString('ja-JP') + '億円'
+      : (value / 1e4).toLocaleString('ja-JP') + '万円'
+  return value.toLocaleString('ja-JP') + field.unit
+}
+
+function examples(rule: Rule, key: string, facts: Facts) {
+  const id = rule.id
+  const all = values[id]?.[key] ?? []
+  if (id === 'leave') {
+    if (key === 'days' && facts.period === 'annual') return [100, 150, 200, 240]
+    if (key === 'total' && facts.months === 6) return [60, 100, 120]
+    if (key === 'attended' && typeof facts.total === 'number')
+      return [0, ...all.filter((v) => v < Number(facts.total)), facts.total].slice(-4)
+  }
+  if (id === 'interest' && key === 'balance' && facts.kind === 'single') return [0]
+  if (id === 'period' && key === 'amount' && facts.unit === 'days') return [7, 14, 30]
+  const bound: Record<string, string> = {
+    present: 'seats',
+    yes: 'present',
+    upperYes: 'upper',
+    lowerYes: 'lower',
+    attending: 'total',
+    votes: 'attending',
+    excluded: 'monthly',
+  }
+  const n = bound[key] ? facts[bound[key]] : undefined
+  if (typeof n === 'number' && Number.isSafeInteger(n) && n >= 0) {
+    if (key === 'excluded') return all.filter((x) => x <= n)
+    return [Math.floor(n * 0.5), Math.floor(n * 0.6), Math.ceil(n * 0.8), n]
+  }
+  return all
+}
+
+export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanDay()): Option[] {
+  const f = rule.fields[key]
+  if (f.type === 'date') return dates(key, facts, today)
+  if (f.type === 'choice') {
+    const keys =
+      key === 'prefecture' ? ['東京都', '神奈川県', '大阪府', '愛知県', '福岡県'] : Object.keys(f.choices)
+    return keys
+      .filter((v) => Object.hasOwn(f.choices, v))
+      .map((value) => ({ value, label: f.choices[value] }))
+  }
+  return [...new Set(examples(rule, key, facts))]
+    .filter((value) => !fieldError(f, value))
+    .map((value) => ({ value, label: formatValue(f, value) }))
+}
