@@ -69,7 +69,12 @@ export function FamilyPanel({ plan, edit }: { plan: Plan; edit: () => void }) {
         <strong>{yen(f.tax)}</strong>
       </div>
       <p>各人の納付額や配偶者の税額軽減を計算する前の総額です。</p>
-      <External href={familySource.url}>{familySource.title}</External>
+      <div className="actions">
+        <External href={familySource.url}>{familySource.title}</External>
+        <a className="text-link" href="#results/proofs/family">
+          相続の計算をLeanで確認 <ArrowRight size={14} />
+        </a>
+      </div>
     </section>
   )
 }

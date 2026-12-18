@@ -290,7 +290,12 @@ export function SalaryResult({
           所得税の税率別計算とログ
           <ArrowRight size={15} />
         </button>
-        <External href={github('docs/salary.md')}>給与試算の範囲と再現手順</External>
+        <div className="actions">
+          <a className="text-link" href="#results/proofs/salary">
+            給与の計算をLeanで確認 <ArrowRight size={14} />
+          </a>
+          <External href={github('docs/salary.md')}>給与試算の範囲と再現手順</External>
+        </div>
       </details>
     </div>
   )

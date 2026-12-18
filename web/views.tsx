@@ -44,6 +44,8 @@ import {
   report,
 } from './ui.tsx'
 import { ReadingLink } from './field-review.tsx'
+import { ConsultProofs } from './consult/proofs.tsx'
+import { consultProofs, proofTotals } from '../checks/consult-proofs.ts'
 import { Scene } from './scene.tsx'
 import { References, checkExample } from './evidence.tsx'
 import { metricLabel, metricValue } from './metrics.tsx'
@@ -392,7 +394,18 @@ function RuleFilter({ mode, id }: { mode: 'proofs' | 'mutations'; id: string }) 
           location.hash = '#results/' + mode + (e.target.value ? '/' + e.target.value : '')
         }}
       >
-        <option value="">すべて（{rules.length}ルール）</option>
+        <option value="">
+          すべて（{rules.length}ルール{mode === 'proofs' ? '＋相談の計算' : ''}）
+        </option>
+        {mode === 'proofs' && (
+          <optgroup label="相談で組み合わせた計算">
+            {consultProofs.map((g) => (
+              <option value={g.id} key={g.id}>
+                {g.name}
+              </option>
+            ))}
+          </optgroup>
+        )}
         {[...new Set(rules.map((r) => r.area))].map((area) => (
           <optgroup label={area} key={area}>
             {rules
@@ -405,7 +418,7 @@ function RuleFilter({ mode, id }: { mode: 'proofs' | 'mutations'; id: string }) 
           </optgroup>
         ))}
       </select>
-      {id && (
+      {id && getRule(id) && (
         <a href={'#rule/' + id}>
           判定画面へ <ArrowRight size={14} />
         </a>
@@ -566,7 +579,8 @@ export function Results({ fragment }: { fragment: string }) {
   const [, section, id] = fragment.split('/')
   const focused = section === 'rule' && getRule(id) ? id : undefined
   const tab = Math.max(0, reportPaths.indexOf('#results/' + section))
-  const filter = id && getRule(id) ? id : ''
+  const group = tab === 1 && consultProofs.some((g) => g.id === id)
+  const filter = id && (group || getRule(id)) ? id : ''
   const passed = verifications.filter((v) => v.matches).length
   return (
     <>
@@ -609,10 +623,10 @@ export function Results({ fragment }: { fragment: string }) {
             Lean での証明
           </span>
           <b>
-            {proofReport.theorems}
+            {proofTotals.theorems}
             <small>定理</small>
           </b>
-          <p>{number(proofReport.rows)}件の実装照合</p>
+          <p>{number(proofTotals.rows)}行の実装照合</p>
         </div>
         <div className="panel stat">
           <span>
@@ -670,8 +684,18 @@ export function Results({ fragment }: { fragment: string }) {
                 の出力を有限の入力で照合しました。
               </p>
               <RuleFilter mode="proofs" id={filter} />
-              <ProofList id={filter || undefined} />
-              <External href={github('proofs/results.json')}>照合結果とハッシュ</External>
+              <ConsultProofs filter={filter} />
+              {!group && (
+                <>
+                  {!filter && (
+                    <h3>
+                      個別ルールの計算（{proofReport.theorems}定理・{number(proofReport.rows)}行を照合）
+                    </h3>
+                  )}
+                  <ProofList id={filter || undefined} />
+                  <External href={github('proofs/results.json')}>個別ルールの照合結果とハッシュ</External>
+                </>
+              )}
             </>
           ) : tab === 2 ? (
             <MutationResults id={filter} />
