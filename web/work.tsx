@@ -52,6 +52,7 @@ import {
 } from './ui.tsx'
 import { ExampleAudit } from './evidence.tsx'
 import { ContourLines } from './ornament.tsx'
+import { RateField } from './rate-field.tsx'
 import { Compare, Metrics } from './metrics.tsx'
 
 export type Draft = {
@@ -88,16 +89,15 @@ function FieldEditor({
   }
   const [help, setHelp] = useState(false)
   const hours = field.type === 'integer' && field.unit === '分' && typeof value === 'number' && value >= 60
-  const bp = field.type === 'integer' && field.unit === 'bp' && typeof value === 'number'
+  if (field.type === 'integer' && field.unit === 'bp')
+    return <RateField id={id} field={field} value={value} change={change} issue={issue} />
   const caption = issue
     ? ''
     : hours
       ? Math.floor(Number(value) / 60) + '時間' + (Number(value) % 60 ? (Number(value) % 60) + '分' : '')
-      : bp
-        ? '年' + Number(value) / 100 + '%'
-        : field.type === 'integer' && field.unit === '円' && typeof value === 'number' && value >= 1000
-          ? number(value) + '円'
-          : ''
+      : field.type === 'integer' && field.unit === '円' && typeof value === 'number' && value >= 1000
+        ? number(value) + '円'
+        : ''
   return (
     <div className={'form-field' + (issue ? ' needs-edit' : '')}>
       <div className="field-label">
@@ -188,14 +188,7 @@ function FieldEditor({
         </p>
       )}
       {field.help && (
-        <p
-          id={id + '-help'}
-          className={
-            help || bp || (field.type === 'integer' && field.unit === 'bp') || value === undefined
-              ? 'hint'
-              : 'sr-only'
-          }
-        >
+        <p id={id + '-help'} className={help || value === undefined ? 'hint' : 'sr-only'}>
           {field.help}
         </p>
       )}
