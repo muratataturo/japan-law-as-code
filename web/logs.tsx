@@ -7,6 +7,8 @@ import {
   MessageSquareText,
   RotateCcw,
   ShieldCheck,
+  ShieldAlert,
+  X,
   Trash2,
   Upload,
 } from 'lucide-react'
@@ -16,6 +18,8 @@ import type { CheckLog } from '../src/check-log.ts'
 import { verifyFile, checkMessages } from '../src/check-log.ts'
 import type { Notes, Review } from './review.tsx'
 import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
+import previousExample from '../checks/archive/damages-7b38469.json' with { type: 'json' }
+import { PreviousVersion } from './previous-version.tsx'
 import { AuditLink } from './audit.tsx'
 import { SampleShelf, publicLink } from './published.tsx'
 import { loadRow } from './load-row.ts'
@@ -100,7 +104,13 @@ type CheckResult = keyof typeof replayLabels
 function Recheck({ label, check = false }: { label: CheckResult | undefined; check?: boolean }) {
   return (
     <div className={'recheck ' + (label === 'match' ? 'green' : label ? 'amber' : '')} role="status">
-      <ShieldCheck size={18} />
+      {label === 'match' ? (
+        <ShieldCheck size={18} />
+      ) : label ? (
+        <ShieldAlert size={18} />
+      ) : (
+        <History size={18} />
+      )}
       {label ? (check ? checkMessages : replayLabels)[label] : 'この版で再計算しています…'}
     </div>
   )
@@ -146,6 +156,15 @@ function LogDetail({
         {ok && <StatusBadge value={d.status} />}
       </div>
       <Recheck label={result} />
+      {result === 'version' && <PreviousVersion key={r.sha256} record={r} edit={edit} />}
+      {result === 'version' && entry.review && (
+        <details className="old-review">
+          <summary>以前のレビュー（照合対象外）</summary>
+          <strong>{reviewLabels[entry.review.rating]}</strong>
+          <p>{entry.review.note || 'メモなし'}</p>
+          <p className="small muted">{entry.review.refs?.join('、')}</p>
+        </details>
+      )}
       {ok && (
         <>
           <div className="section-line saved-title">
@@ -214,6 +233,14 @@ function LogDetail({
           判定 JSON
         </button>
         {ok && <ReadableDownload entry={entry} />}
+        {result === 'version' && entry.review && (
+          <button
+            className="button outline"
+            onClick={() => downloadJson(entry, 'review-' + r.sha256.slice(0, 10))}
+          >
+            以前のレビュー付き JSON
+          </button>
+        )}
         <button className="plain danger" onClick={() => setConfirm(!confirm)}>
           <Trash2 size={16} />
           削除
@@ -239,19 +266,26 @@ function LogDetail({
 
 function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const file = useRef<HTMLInputElement>(null)
+  const choose = useRef<HTMLButtonElement>(null)
   const [result, setResult] = useState<CheckResult>()
   const [receipt, setReceipt] = useState<Receipt>()
+  const [older, setOlder] = useState<Receipt>()
   const [check, setCheck] = useState<CheckLog>()
   const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
   const request = useRef(0)
-  async function verify(f: File) {
-    const seq = ++request.current
+  function reset(name = '') {
+    ++request.current
     setReceipt(undefined)
+    setOlder(undefined)
     setGenerated(false)
     setCheck(undefined)
     setResult(undefined)
-    setName(f.name)
+    setName(name)
+  }
+  async function verify(f: File) {
+    reset(f.name)
+    const seq = request.current
     try {
       if (f.size > 1000000) throw Error()
       const json = JSON.parse(await f.text())
@@ -259,6 +293,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       if (seq !== request.current) return
       setGenerated(kind === 'check')
       setResult(result)
+      if (result === 'version' && kind !== 'check') setOlder(kind === 'receipt' ? json : json.receipt)
       if (result === 'match') {
         setReceipt(kind === 'receipt' ? json : json.receipt)
         if (kind === 'check') setCheck(json)
@@ -292,15 +327,40 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             e.target.value = ''
           }}
         />
-        <button className="button outline" onClick={() => file.current?.click()}>
+        <button ref={choose} className="button outline" onClick={() => file.current?.click()}>
           <Upload size={16} />
           JSON を選ぶ
         </button>
       </div>
+      <button
+        className="plain earlier-sample"
+        onClick={() =>
+          void verify(
+            new File([JSON.stringify(previousExample)], '旧版の設例　貸付の遅延損害金（7b38469）', {
+              type: 'application/json',
+            }),
+          )
+        }
+      >
+        旧版の判定ログで試す <ChevronRight size={14} />
+      </button>
+      {name && (
+        <button
+          className="plain dismiss-file"
+          onClick={() => {
+            reset()
+            choose.current?.focus()
+          }}
+        >
+          <X size={14} />
+          照合結果を閉じる
+        </button>
+      )}
       {name && (
         <div className="import-result">
           <strong>{name}</strong>
           <Recheck label={result} check={generated} />
+          {older && <PreviousVersion key={older.sha256} record={older} edit={edit} />}
           {check && (
             <p className="verified-probe">
               組合せ検査　{check.probe.rule}　{check.probe.index.toLocaleString('ja-JP')} 行目

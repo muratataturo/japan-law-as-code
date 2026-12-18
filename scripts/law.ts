@@ -3,6 +3,7 @@ import { engineId } from './engine-id.ts'
 import { getRule, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { issue, replayLabels } from '../src/receipt.ts'
+import { compareVersions } from '../src/compare-versions.ts'
 import { checkMessages, verifyFile } from '../src/check-log.ts'
 
 const [command, arg] = process.argv.slice(2)
@@ -22,6 +23,13 @@ try {
     const example = examples.find((e) => e.id === arg)
     if (!example) throw new Error('設例 ID が見つかりません。')
     output(await issue(example.rule, example.facts, engineId, example.id))
+  } else if (command === 'compare') {
+    const raw = load(arg)
+    const { kind, result } = await verifyFile(raw, engineId)
+    if (result !== 'version' || kind === 'check')
+      throw Error('異なる版の判定ログまたはレビュー付き判定ログを指定してください。')
+    const receipt = kind === 'receipt' ? raw : (raw as { receipt: unknown }).receipt
+    output(await compareVersions(receipt, engineId))
   } else if (command === 'verify') {
     const raw = load(arg)
     const { kind, result } = await verifyFile(raw, engineId)
@@ -38,7 +46,7 @@ try {
     if (['missing', 'invalid'].includes(receipt.record.decision.status)) process.exitCode = 2
   } else {
     console.error(
-      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | verify <receipt.json|->',
+      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | verify <receipt.json|-> | compare <old-receipt.json|->',
     )
     process.exitCode = 2
   }
