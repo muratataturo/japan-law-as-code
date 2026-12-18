@@ -1,3 +1,4 @@
+import { QuestionVariants } from './question-variants.tsx'
 import { NoticeSource } from './notice-source.tsx'
 import { JourneyLink } from './journey-menu.tsx'
 import { useRef, useState } from 'react'
@@ -157,6 +158,7 @@ function Result({
         </div>
       )}
       {actual.length > 0 && <Overview ids={actual} expanded={false} open={open} />}
+      <QuestionVariants question={row.question} ask={ask} />
       <button type="button" className="button primary" onClick={() => ask(row.question)}>
         <MessagesSquare size={16} />
         この質問で相談する
@@ -224,7 +226,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
         <p>
           検査用の質問例です。{amounts}文で給与年収を照合し、{report.checkedQuestions}文ではさらに
           {report.fields}項目の入力候補と{report.warnings}
-          件の注意書きの文言を確かめます。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
+          件の注意書きの文言を確かめます。各質問で表記を変えた場合も照合できます。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
         </p>
         <button
           type="button"

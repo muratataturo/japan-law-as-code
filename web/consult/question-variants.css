@@ -1,0 +1,120 @@
+.question-variants {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 12px 0 16px;
+  color: var(--deep);
+  font-size: 14px;
+}
+.question-variants > summary,
+.variant-stat,
+.variant-check button.plain,
+.variant-options,
+.variant-options button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.question-variants > summary {
+  cursor: pointer;
+  padding: 12px 15px;
+  font-weight: 620;
+  list-style: none;
+  min-height: 46px;
+}
+.question-variants > summary::-webkit-details-marker {
+  display: none;
+}
+.question-variants > summary svg {
+  flex: none;
+}
+.question-variants > summary svg:last-of-type {
+  margin-left: auto;
+}
+.question-variants[open] > summary svg:last-of-type {
+  transform: rotate(180deg);
+}
+.variant-check {
+  padding: 0 15px 14px;
+}
+.variant-check > p,
+.variant-example span,
+.variant-example strong {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.72;
+  margin: 0;
+}
+.variant-stat {
+  margin: 7px 0;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+}
+.variant-check button.plain {
+  padding: 4px 0;
+  color: var(--brand);
+  font-size: 13px;
+  min-height: 39px;
+  font-weight: 630;
+}
+.variant-options {
+  flex-wrap: wrap;
+}
+.variant-options button {
+  border: 1px solid #bdcdc5;
+  border-radius: 9px;
+  padding: 7px 10px;
+  min-height: 39px;
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--deep);
+  background: white;
+}
+.variant-options button[aria-pressed='true'] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: white;
+}
+.variant-example {
+  border-radius: 10px;
+  background: #eff6f2;
+  padding: 12px 15px 6px;
+  margin: 12px 0;
+}
+.variant-example p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.75;
+  margin: 5px 0;
+}
+.variant-example button.plain {
+  margin-left: auto;
+}
+.variant-check .variant-diff {
+  color: var(--red);
+}
+.variant-options button.variant-diff[aria-pressed='true'] {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+@media (max-width: 540px) {
+  .variant-check {
+    padding-inline: 12px;
+  }
+  .variant-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 142px), 1fr));
+  }
+  .variant-options button {
+    gap: 4px;
+    min-height: 44px;
+    padding-inline: 7px;
+    justify-content: flex-start;
+  }
+  .variant-example {
+    padding-inline: 11px;
+  }
+}

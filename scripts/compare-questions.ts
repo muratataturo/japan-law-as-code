@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { contextExamples, type ConsultExample } from '../checks/compound.ts'
+import { checkVariants, type VariantReader } from '../checks/compound-variants.ts'
+import { compoundExamples, contextExamples, type ConsultExample } from '../checks/compound.ts'
 import { everydayExamples } from '../checks/everyday-examples.ts'
 import { fieldExamples } from '../checks/field-examples.ts'
 import { begin, planNotices } from '../src/consult/plan/index.ts'
@@ -52,12 +53,16 @@ function inspectFields(reader: Reader, example: ConsultExample) {
 }
 const detailed = process.argv.includes('--fields')
 const everyday = process.argv.includes('--everyday')
-if (everyday && detailed) throw Error('比較する質問集を1つ指定してください。')
-const commit = everyday
-  ? 'ce495ad63311311398215f7aab771deedbd7b54a'
-  : detailed
-    ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
-    : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
+const variants = process.argv.includes('--variants')
+if ([everyday, detailed, variants].filter(Boolean).length > 1)
+  throw Error('比較する質問集を1つ指定してください。')
+const commit = variants
+  ? 'cfb936e4c43ca77d381fc21a83e054915a56f235'
+  : everyday
+    ? 'ce495ad63311311398215f7aab771deedbd7b54a'
+    : detailed
+      ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
+      : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
 await mkdir('.local', { recursive: true })
 const root = await mkdtemp('.local/intake-')
 try {
@@ -66,7 +71,33 @@ try {
   execFileSync('tar', ['-xf', file, '-C', root])
   const prior: Reader = await import(pathToFileURL(resolve(root, 'src/consult/plan/index.ts')).href)
   const previous = prior.begin
-  if (detailed) {
+  if (variants) {
+    const moduleAt = (file: string) =>
+      import(pathToFileURL(resolve(root, 'src/consult/' + file + '.ts')).href)
+    const reader: VariantReader = {
+      begin: previous,
+      planNotices: prior.planNotices,
+      proposedComparison: (await moduleAt('plan/index')).proposedComparison,
+      progress: (await moduleAt('dialog')).progress,
+      suggestedGift: (await moduleAt('plan/gift')).suggestedGift,
+      asksForSum: (await moduleAt('plan/tax-sum')).asksForSum,
+    }
+    const tally = (read?: VariantReader) => {
+      const rows = compoundExamples.flatMap(({ question }) => {
+        const sample = checkVariants(question, read)
+        return sample.rows.map((variation) => ({ question, original: sample.original, ...variation }))
+      })
+      const failures = rows.filter((r) => !r.match)
+      return { count: rows.length, matched: rows.length - failures.length, failures }
+    }
+    const before = tally(reader)
+    const after = tally()
+    console.log(JSON.stringify({ commit, questions: compoundExamples.length, before, after }, null, 2))
+    assert.equal(before.matched, 1344)
+    assert.equal(before.count, 1347)
+    assert.equal(after.count, before.count)
+    assert.equal(after.matched, after.count)
+  } else if (detailed) {
     const rows = fieldExamples.map((e) => ({
       question: e.question,
       expected: e.expected,

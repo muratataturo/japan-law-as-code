@@ -127,18 +127,24 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   if (!unambiguousText(s)) return d
   if (id === 'break' && !/拘束|含む|含め|週の|勤務予定|希望|予定|毎週|残業|所定|応募|変則/.test(s)) {
     // Separate a restatement of the topic from the duration of an actual break.
+    // A greeting following a complete question does not turn the final
+    // mention of 休憩 into a second duration. Keep corrections and conditions.
     const shorter = s
+      .replace(
+        /(?<=[。!?]|を確認したい|どうですか|教えて)(?:どうぞ|何卒)?よろしく(?:お願いします|お願いいたします|お願い致します|おねがいします)?[。!?]*$/,
+        '',
+      )
       .replace(
         /(実働[0-9]+時間(?:半|[0-9]+分)?)で休み(?:は|が)([0-9]+分)(?:だけ)?(?=。(?:最賃|最低賃金|時給)(?:と|や)休憩)/,
         '$1で休憩は$2',
       )
       .replace(
-        /[。!?](?:最低賃金|最賃|時給)(?:と|や)休憩(?:時間)?(?:は|も|どっちも|どちらも)(?:アウト|違反|大丈夫|問題ない)(?:ですか)?[?。]?$/,
+        /[。!?](?:最低賃金|最賃|時給)(?:と|や)休憩(?:時間)?(?:は|も|どっちも|どちらも)(?:アウト|違反|大丈夫|問題ない)(?:ですか)?[?!。]*$/,
         '。',
       )
       .replace(/(\d+時間(?:半|\d+分)?)(?:アルバイト|バイト)し(?:て|た)(?=[、。,!何休]|$)/g, '$1働いて')
       .replace(
-        /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:(?:は|について)(?:どうですか|大丈夫|教えて)?|を確認したい)[?。]?$/,
+        /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:(?:は|について)(?:どうですか|大丈夫|教えて)?|を確認したい)[?!。]*$/,
         '。',
       )
     if (shorter !== s) Object.assign(facts, start(rule, shorter).facts)
