@@ -4,6 +4,7 @@ import type { Fingerprint } from './download-diff.ts'
 import salaryLock from '../data/salary-sources.lock.json' with { type: 'json' }
 import review from '../data/consult-reference-review.json' with { type: 'json' }
 import { sources } from '../src/consult/salary/sources.ts'
+import { studentSource } from '../src/consult/plan/salary-input.ts'
 import { ceremonialSource, loanSource } from '../src/consult/plan/family-transfer.ts'
 
 const known = new Map(review.documents.map((r) => [r.url, r]))
@@ -14,6 +15,7 @@ const regions = new Map<string, [string, string, boolean]>([
   [sources.credits.url, ['<main id="main">', '</main>', true]],
   [ceremonialSource, ['<h1>', '<div class="contents-feedback">', false]],
   [loanSource, ['<h1>', '<div class="contents-feedback">', false]],
+  [studentSource, ['<h1>', '<div class="contents-feedback">', false]],
 ])
 
 export function validateReview() {
@@ -22,7 +24,8 @@ export function validateReview() {
   assert.deepEqual([...known.keys()].sort(), [...regions.keys()].sort())
   for (const page of review.documents) {
     const original = salaryLock.documents.find((r) => r.url === page.url)
-    if (page.url === ceremonialSource || page.url === loanSource) assert.equal(page.original, undefined)
+    if (page.url === ceremonialSource || page.url === loanSource || page.url === studentSource)
+      assert.equal(page.original, undefined)
     else {
       assert.ok(original && page.original && same(original, page.original), page.url)
       assert.equal(page.htmlTitle, original.htmlTitle)

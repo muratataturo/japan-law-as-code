@@ -18,7 +18,7 @@ const anchors: Record<string, Label[]> = {
   income: [
     [
       'taxable',
-      /(?<!非)(?:課税所得|課税総所得金額|所得控除後の総所得金額)(?:が|は|:)?([\d,億万]+(?:円|万|億))(?![\d億万千百十円]|,\d)/g,
+      /(?<!非)(?:課税所得|課税総所得金額|所得控除後の総所得金額)(?:が|は|:)?(?:別に)?([\d,億万]+(?:円|万|億))(?![\d億万千百十円]|,\d)/g,
     ],
   ],
   estate: [
@@ -82,6 +82,29 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   const d = start(rule, question)
   if (ids.length <= 1) return d
   const facts = { ...d.facts }
+  // In a combined question, an annual five-day obligation is not a second
+  // work schedule. Keep other durations and possible contradictions intact.
+  if (
+    id === 'leave' &&
+    /週(?:に)?[1-7一二三四五六七]日(?:か|または|又は|と|や|もしくは)週(?:に)?[1-7一二三四五六七]日/.test(
+      question.normalize('NFKC').replace(/\s/g, ''),
+    )
+  )
+    return start(rule, question, {})
+  if (id === 'leave' && !/前職|予定|希望|実働|今週|残業|取れな|変則/.test(question)) {
+    let context = question
+      .normalize('NFKC')
+      .replace(/\s/g, '')
+      .replace(/休憩(?:時間)?を除く(?=週(?:に)?\d+時間)/g, '')
+      .replace(/(週[1-7]日で)(半年|\d+(?:か|カ|ヶ|箇)月)勤務(?=[、。!?,]|です|$)/g, '$1勤続$2')
+    if (ids.includes('designation'))
+      context = context.replace(
+        /(?:年に?|毎年)(?:5|五)日(?=(?:取る|消化する|取得する|取らせる)(?:必要|義務))/g,
+        '年の取得',
+      )
+    if (context !== question && !/\d\s+\d/.test(question.normalize('NFKC')))
+      return { ...start(rule, context), question }
+  }
   const raw = unambiguousText(
     question
       .replaceAll('どちらも', '両方とも')
@@ -95,10 +118,17 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
     const shorter = s
       .replace(/(\d+時間(?:半|\d+分)?)(?:アルバイト|バイト)し(?:て|た)(?=[、。,!何休]|$)/g, '$1働いて')
       .replace(
-        /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:は|について)(?:どうですか|大丈夫|教えて)?[?。]?$/,
+        /[。!?](?:最低賃金|最賃|時給|有休|有給)(?:と|や|、)休憩(?:時間)?(?:(?:は|について)(?:どうですか|大丈夫|教えて)?|を確認したい)[?。]?$/,
         '。',
       )
     if (shorter !== s) Object.assign(facts, start(rule, shorter).facts)
+    // “1日8時間半” may include the break. Ask for actual work and only
+    // propose the independently labelled break in a separate clause.
+    const withoutShift = shorter.replace(/(?:^|で|[、。,])1日\d+時間(?:半|\d+分)?(?=[、。,]休憩)/, '、')
+    if (withoutShift !== shorter && !/休憩を含|休憩込|実働|勤務時間/.test(shorter)) {
+      const { rest } = start(rule, withoutShift).facts
+      if (rest !== undefined) facts.rest = rest
+    }
   }
   const multipleLoans = ids.filter((t) => ['interest', 'consumer-delay', 'damages'].includes(t)).length > 1
   if (multipleLoans && ['interest', 'consumer-delay', 'damages'].includes(id)) {

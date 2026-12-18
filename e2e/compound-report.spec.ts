@@ -60,3 +60,41 @@ test('複合質問の検査から要点と根拠、相談の再実行、期待�
   await page.getByRole('link', { name: '質問例を分野別に探す' }).click()
   await expect(page.locator('h1')).toHaveText('複合質問の検査')
 })
+
+test('検査画面から入力候補と未入力、注意書き、出典、実際の聞き返しを追う', async ({ page }) => {
+  test.setTimeout(120000)
+  await page.setViewportSize({ width: 320, height: 750 })
+  await page.goto('./#results/compound')
+  const button = (name: string) => page.getByRole('button', { name, exact: true })
+  const detailed = button('入力欄も照合')
+  await detailed.click()
+  await expect(detailed).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.intake-hits')).toContainText('40件中')
+  const search = page.getByRole('searchbox', { name: '質問やテーマで検索' })
+  await search.fill('利息相当の利益')
+  await page.locator('.intake-open').filter({ hasText: '給与年収700万円' }).click()
+  await expect(page.locator('.intake-field-checks dd')).toHaveCount(2)
+  await expect(page.locator('.intake-field-checks dd').first()).toContainText('未入力')
+  await expect(page.locator('.intake-warning-checks')).toContainText('利息相当の利益')
+  await expect(page.locator('.intake-notices a')).toHaveAttribute(
+    'href',
+    'https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4420.htm',
+  )
+  await checkA11y(page)
+  await search.fill('勤労学生控除')
+  await page.locator('.intake-open').click()
+  await expect(page.locator('.intake-field-checks')).toContainText('6か月')
+  await expect(page.locator('.intake-notices a')).toHaveAttribute(
+    'href',
+    'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1175.htm',
+  )
+  await search.fill('4月1日から3か月後って')
+  await page.locator('.intake-open').click()
+  await expect(page.locator('.intake-field-checks')).toContainText('3か月')
+  await expect(page.locator('.intake-parts')).toContainText('期間が始まる4月1日は何年ですか？')
+  await expect(page.locator('.intake-failed')).toHaveCount(0)
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320)
+  await button('この質問で相談する').click()
+  await page.locator('[data-topic=period]').click()
+  await expect(page.getByRole('heading', { name: '期間が始まる4月1日は何年ですか？' })).toBeVisible()
+})

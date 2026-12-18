@@ -64,6 +64,20 @@
         "bytes": 1685,
         "sha256": "fa3d517a097190cc619d4fc4e4d0beb53994494f50f594623f9e7d64be80beea"
       }
+    },
+    {
+      "title": "国税庁 No.1175｜勤労学生控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1175.htm",
+      "subject": "学生が給与を得た場合に確認する所得控除。適用条件の判断と控除額の計算は対象外",
+      "htmlTitle": "No.1175 勤労学生控除｜国税庁",
+      "full": {
+        "bytes": 18842,
+        "sha256": "fbf07a1c42e16c6838937b883baddc9e1514fa7387305cd559dd640550553447"
+      },
+      "section": {
+        "bytes": 7978,
+        "sha256": "d9da9ef053aad8effceca71383e65ba25a06a8ed26e2025221db27f0458963a2"
+      }
     }
   ]
 }

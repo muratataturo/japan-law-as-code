@@ -5,6 +5,7 @@ import { reviewStatus, sectionFingerprint, validateReview } from '../scripts/rev
 import review from '../data/consult-reference-review.json' with { type: 'json' }
 import salary from '../data/salary-sources.lock.json' with { type: 'json' }
 import { sources } from '../src/consult/salary/sources.ts'
+import { studentSource } from '../src/consult/plan/salary-input.ts'
 import { ceremonialSource, loanSource } from '../src/consult/plan/family-transfer.ts'
 
 const stamp = (text: string) => ({
@@ -15,7 +16,7 @@ test('再確認したHTMLのURL・初回・再確認時の全体と本文を個�
   validateReview()
   assert.deepEqual(
     review.documents.map((x) => x.url),
-    [sources.local.url, sources.credits.url, ceremonialSource, loanSource],
+    [sources.local.url, sources.credits.url, ceremonialSource, loanSource, studentSource],
   )
   for (const doc of review.documents) {
     const { url, full, section, original } = doc
@@ -62,6 +63,7 @@ test('台東区のmain領域と国税庁の本文を元のバイト列で抽出�
   const end = '<div class="contents-feedback">'
   assert.deepEqual(run('前' + paragraph + end + '後', ceremonialSource), stamp(paragraph))
   assert.deepEqual(run('前' + paragraph + end + '後', loanSource), stamp(paragraph))
+  assert.deepEqual(run('前' + paragraph + end + '後', studentSource), stamp(paragraph))
   assert.equal(run(paragraph, ceremonialSource), undefined)
   assert.equal(run(paragraph + paragraph + end, ceremonialSource), undefined)
 })

@@ -99,7 +99,11 @@ export function topicsFor(question: string): Intake {
     if (tax && !/課税所得|給与|年収|贈与税/.test(tax[0])) add('estate', tax[0])
   }
   if (pay) {
-    if (!/(?:課税所得|課税総所得|所得控除後)(?:金額)?(?:が|は|:)?[0-9千百十万一二三四五六七八九]/.test(s))
+    if (
+      !/(?<!非)(?:課税所得|課税総所得|所得控除後)(?:金額)?(?:が|は|:)?(?:別に)?[0-9千百十万一二三四五六七八九]/.test(
+        s,
+      )
+    )
       topics.delete('income')
     add(
       'salary',

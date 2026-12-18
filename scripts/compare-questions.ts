@@ -4,8 +4,9 @@ import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { contextExamples } from '../checks/compound.ts'
-import { begin } from '../src/consult/plan/index.ts'
+import { contextExamples, type ConsultExample } from '../checks/compound.ts'
+import { fieldExamples } from '../checks/field-examples.ts'
+import { begin, planNotices } from '../src/consult/plan/index.ts'
 
 type Start = typeof begin
 function inspect(start: Start, text: string) {
@@ -18,28 +19,79 @@ function inspect(start: Start, text: string) {
         : []
   return { mode: result.kind, topics }
 }
-const commit = 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
+type Reader = { begin: Start; planNotices: typeof planNotices }
+// Use the same hand-written expectations for each version. Compare the raw
+// inputs and notices independently of any text formatting in the dashboard.
+function inspectFields(reader: Reader, example: ConsultExample) {
+  const result = reader.begin(example.question)
+  const plan = result.kind === 'plan' ? result.plan : undefined
+  const topics = plan?.items.map((p) => p.session.rule.id) ?? []
+  const notices = plan ? reader.planNotices(plan) : []
+  const expected = { ...example.fields }
+  if (example.gross !== undefined) expected.salary = { ...expected.salary, gross: example.gross }
+  const fields = Object.entries(expected).flatMap(([id, expectedFields]) => {
+    const s = plan?.items.find((p) => p.session.rule.id === id)?.session
+    return Object.entries(expectedFields).map(([key, value]) => {
+      const actual = s?.facts[key] ?? null
+      return {
+        id,
+        key,
+        expected: value,
+        actual,
+        match: !!s && Object.hasOwn(s.rule.fields, key) && actual === value,
+      }
+    })
+  })
+  const missing = (example.warnings ?? []).filter((w) => !notices.some((n) => n.includes(w)))
+  const match =
+    topics.toSorted().join() === example.expected.toSorted().join() &&
+    fields.every((f) => f.match) &&
+    !missing.length
+  return { topics, fields, missing, match }
+}
+const detailed = process.argv.includes('--fields')
+const commit = detailed
+  ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
+  : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
 await mkdir('.local', { recursive: true })
 const root = await mkdtemp('.local/intake-')
 try {
   const file = resolve(root, 'previous.tar')
   execFileSync('git', ['archive', '--format=tar', '-o', file, commit, 'src', 'data'])
   execFileSync('tar', ['-xf', file, '-C', root])
-  const { begin: previous }: { begin: Start } = await import(
-    pathToFileURL(resolve(root, 'src/consult/plan/index.ts')).href
-  )
-  const rows = contextExamples.map(({ question, expected }) => ({
-    question,
-    expected,
-    before: inspect(previous, question),
-    after: inspect(begin, question),
-  }))
-  const count = (key: 'before' | 'after') =>
-    rows.filter((r) => r[key].topics.toSorted().join() === r.expected.toSorted().join()).length
-  const report = { commit, questions: rows.length, before: count('before'), after: count('after'), rows }
-  console.log(JSON.stringify(report, null, 2))
-  assert.equal(report.before, 18)
-  assert.equal(report.after, rows.length)
+  const prior: Reader = await import(pathToFileURL(resolve(root, 'src/consult/plan/index.ts')).href)
+  const previous = prior.begin
+  if (detailed) {
+    const rows = fieldExamples.map((e) => ({
+      question: e.question,
+      expected: e.expected,
+      before: inspectFields(prior, e),
+      after: inspectFields({ begin, planNotices }, e),
+    }))
+    const report = {
+      commit,
+      questions: rows.length,
+      before: rows.filter((r) => r.before.match).length,
+      after: rows.filter((r) => r.after.match).length,
+      rows,
+    }
+    console.log(JSON.stringify(report, null, 2))
+    assert.equal(report.before, 34)
+    assert.equal(report.after, rows.length)
+  } else {
+    const rows = contextExamples.map(({ question, expected }) => ({
+      question,
+      expected,
+      before: inspect(previous, question),
+      after: inspect(begin, question),
+    }))
+    const count = (key: 'before' | 'after') =>
+      rows.filter((r) => r[key].topics.toSorted().join() === r.expected.toSorted().join()).length
+    const report = { commit, questions: rows.length, before: count('before'), after: count('after'), rows }
+    console.log(JSON.stringify(report, null, 2))
+    assert.equal(report.before, 18)
+    assert.equal(report.after, rows.length)
+  }
 } finally {
   await rm(root, { recursive: true, force: true })
 }
