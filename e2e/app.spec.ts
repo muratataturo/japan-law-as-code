@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
-import { AxeBuilder } from '@axe-core/playwright'
+import { checkA11y } from './support.ts'
 import { readFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { examples } from '../src/examples/index.ts'
@@ -14,14 +14,6 @@ import manifest from '../proofs/manifest.json' with { type: 'json' }
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
 const title = (p: Page) => p.locator('.headline h3')
 const fact = (p: Page, k: string) => p.locator('#fact-' + k)
-async function checkA11y(page: Page) {
-  const audit = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'])
-    .analyze()
-  expect(
-    audit.violations.map((x) => [x.id, x.nodes.slice(0, 3).map((n) => [n.target, n.failureSummary])]),
-  ).toEqual([])
-}
 
 test('1分の差、条件の固定、例外の保留、入力訂正、原文の版と証明', async ({ page }) => {
   await page.goto('./#case/break-overtime')
