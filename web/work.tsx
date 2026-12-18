@@ -54,6 +54,7 @@ import { ExampleAudit } from './evidence.tsx'
 import { ContourLines } from './ornament.tsx'
 import { RateField } from './rate-field.tsx'
 import { Compare, Metrics } from './metrics.tsx'
+import { PrintRecord } from './print.tsx'
 
 type Conditions = {
   facts: Facts
@@ -226,6 +227,35 @@ type Props = {
   openLog: (sha: string) => void
   saved: string[]
 }
+function useReceipt(id: string, facts?: Facts, reference?: string) {
+  const [receipt, setReceipt] = useState<Receipt>()
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let active = true
+    setReceipt(undefined)
+    setError('')
+    if (!facts) return
+    issue(id, facts, __ENGINE__, reference)
+      .then((x) => {
+        if (active) setReceipt(x)
+      })
+      .catch(() => {
+        if (active) setError('ログは HTTPS または localhost で利用できます。')
+      })
+    return () => {
+      active = false
+    }
+  }, [id, facts, reference])
+  const current =
+    receipt &&
+    receipt.record.facts === facts &&
+    receipt.record.decision.rule === id &&
+    receipt.record.example?.id === reference
+      ? receipt
+      : undefined
+  return { current, error, setError }
+}
+
 export function Workbench({ draft, change, load, save, openLog, saved }: Props) {
   const { id, facts } = draft
   const rule = getRule(id)!
@@ -253,8 +283,6 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     target?.scrollIntoView({ block: 'start' })
     target?.focus({ preventScroll: true })
   }
-  const [receipt, setReceipt] = useState<Receipt>()
-  const [error, setError] = useState('')
   const [note, setNote] = useState('')
   const [showDetails, setShowDetails] = useState(false)
   const outcome = useRef<HTMLElement>(null)
@@ -270,32 +298,13 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     observer.observe(outcome.current!)
     return () => observer.disconnect()
   }, [])
-  useEffect(() => {
-    let active = true
-    setReceipt(undefined)
-    setError('')
-    setNote('')
-    issue(id, facts, __ENGINE__, reference)
-      .then((x) => {
-        if (active) setReceipt(x)
-      })
-      .catch(() => {
-        if (active) setError('ログは HTTPS または localhost で利用できます。')
-      })
-    return () => {
-      active = false
-    }
-  }, [id, facts, reference])
+  const { current, error, setError } = useReceipt(id, facts, reference)
+  const { current: fixed, error: fixedError } = useReceipt(id, pinned?.facts, fixedId)
+  useEffect(() => setNote(''), [id, facts, reference])
   useEffect(() => {
     setTab('steps')
     setShowDetails(false)
   }, [id, draft.example])
-  const current =
-    receipt?.record.facts === facts &&
-    receipt.record.decision.rule === id &&
-    receipt.record.example?.id === reference
-      ? receipt
-      : undefined
   const isSaved = current && saved.includes(current.sha256)
   function edit(key: string, value: string | number) {
     const next = { ...facts }
@@ -366,6 +375,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
             aria-label="判定を印刷"
             title="判定を印刷"
             className="icon-button"
+            disabled={!current || (!!pinned && !fixed)}
             onClick={() => window.print()}
           >
             <Printer size={18} />
@@ -431,9 +441,9 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
         </div>
         <Metrics decision={data} facts={facts} />
       </section>
-      {error && (
+      {(error || fixedError) && (
         <div role="alert" className="red-text small">
-          {error}
+          {error || fixedError}
         </div>
       )}
       {note && (
@@ -689,21 +699,16 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
           </span>
         </button>
       )}
-      <div className="print-only">
-        <h2>{rule.name}</h2>
-        <FactList id={id} facts={facts} />
-        {data.refs.map((k) => (
-          <p key={k}>
-            {cite(k).label}　{cite(k).url}
-          </p>
-        ))}
-        {current?.record.example?.source && (
-          <p>
-            設例の出典　{current.record.example.source.title}　{current.record.example.source.url}
-          </p>
-        )}
-        <p>{current?.sha256}</p>
-      </div>
+      {current && (!pinned || fixed) && (
+        <PrintRecord
+          current={{ receipt: current, facts, suggested: draft.origin === 'question' }}
+          pinned={
+            fixed && pinned
+              ? { receipt: fixed, facts: pinned.facts, suggested: pinned.origin === 'question' }
+              : undefined
+          }
+        />
+      )}
       {picker === 'rule' && <RulePicker close={() => setPicker('')} select={newRule} />}
       {picker === 'case' && <ExamplePicker id={id} close={() => setPicker('')} select={load} />}
       {ref && <Article id={ref} close={() => setRef('')} />}

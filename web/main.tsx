@@ -38,6 +38,7 @@ import './audit.css'
 import { FieldReview } from './field-review.tsx'
 import { studyFor } from '../checks/readings.ts'
 import './field-review.css'
+import './print.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 

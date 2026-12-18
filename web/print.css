@@ -1,0 +1,141 @@
+.print-document {
+  display: none;
+}
+@media print {
+  #root:has(.print-document) {
+    display: block;
+    min-height: 0;
+  }
+  #root:has(.print-document) > :not(main),
+  main:has(> .print-document) > :not(.print-document) {
+    display: none !important;
+  }
+  main.container:has(> .print-document) {
+    display: block;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    min-height: 0;
+    max-width: none;
+  }
+  .print-document {
+    display: block;
+    color: #172b27;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    padding-inline: 2mm;
+    overflow-wrap: anywhere;
+  }
+  .print-sheet + .print-sheet {
+    break-before: page;
+  }
+  .print-sheet :is(h3, .sheet-title, .sheet-meta, .sheet-case) {
+    break-after: avoid;
+  }
+  .print-sheet :is(.sheet-outcome, .sheet-verify, p, tr, li) {
+    break-inside: avoid;
+  }
+  .sheet-meta,
+  .sheet-title,
+  .sheet-values {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 3pt 12pt;
+  }
+  .sheet-meta {
+    justify-content: space-between;
+    border-bottom: 1.5pt solid #185142;
+    padding-bottom: 5pt;
+    font-size: 9pt;
+  }
+  .sheet-meta b {
+    font-family: var(--display);
+    font-size: 11pt;
+  }
+  .sheet-title {
+    margin: 9pt 0 5pt;
+  }
+  .sheet-title h2 {
+    font: 700 20pt/1.35 var(--display);
+  }
+  .sheet-title span {
+    margin-left: auto;
+    padding: 1pt 7pt;
+    border: 0.7pt solid;
+    border-radius: 2pt;
+    font-weight: 700;
+  }
+  .sheet-outcome {
+    border-left: 3pt solid #185142;
+    margin-bottom: 9pt;
+    padding: 2pt 10pt;
+  }
+  .sheet-outcome strong {
+    font-size: 15pt;
+  }
+  .sheet-values {
+    margin-top: 3pt;
+  }
+  .sheet-values span {
+    max-width: 100%;
+  }
+  .print-sheet h3 {
+    font: 750 11pt/1.5 var(--display);
+    border-bottom: 0.7pt solid #72928b;
+    padding-bottom: 2pt;
+    margin: 11pt 0 5pt;
+  }
+  .print-sheet table {
+    margin-top: 3pt;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+  .print-sheet :is(td, th) {
+    border-bottom: 0.5pt solid #aebfb9;
+    padding: 3pt 4pt;
+    vertical-align: top;
+    text-align: left;
+  }
+  .print-sheet th:first-child {
+    width: 32%;
+  }
+  .print-sheet .sheet-change {
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 2pt;
+  }
+  .print-sheet ol {
+    padding-left: 16pt;
+  }
+  .print-sheet li + li {
+    margin-top: 3pt;
+  }
+  .print-sheet li span {
+    font-size: 8.5pt;
+    font-weight: 700;
+  }
+  .sheet-law,
+  .sheet-source {
+    margin-top: 4pt;
+  }
+  .print-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .print-sheet p a {
+    display: block;
+    font-size: 8.5pt;
+  }
+  .sheet-verify {
+    border-top: 1pt solid #185142;
+    padding-top: 4pt;
+    margin-top: 10pt;
+    font-size: 8.5pt;
+  }
+  .sheet-verify code {
+    font-size: 8pt;
+  }
+}
