@@ -20,6 +20,7 @@ import type { Draft } from './work.tsx'
 import { Laws } from './laws.tsx'
 import { provisionIndex } from '../src/provision-index.ts'
 import { Examples, Results, emptyFilters } from './views.tsx'
+import { Archive } from './archive.tsx'
 import { Logs, createEntry, readHistory, storageKey } from './logs.tsx'
 import type { Entry } from './logs.tsx'
 import { Parliament } from './ornament.tsx'
@@ -107,6 +108,10 @@ function App() {
   useEffect(() => {
     if (/^#results\/readings(?:\/|$)/.test(fragment)) {
       document.title = (studyFor(fragment.split('/')[2])?.topic ?? '事例を読み解く') + ' | 条文ラボ'
+      return
+    }
+    if (fragment.startsWith('#logs/compare/')) {
+      document.title = '旧版と比べる | 条文ラボ'
       return
     }
     if (fragment === '#results/audit') {
@@ -282,6 +287,8 @@ function App() {
           <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (
           <Laws fragment={fragment} />
+        ) : page === 'logs' && fragment.startsWith('#logs/compare/') ? (
+          <Archive id={fragment.slice('#logs/compare/'.length)} edit={edit} />
         ) : page === 'logs' && fragment.startsWith('#logs/public/') ? (
           <PublicLog
             key={fragment}

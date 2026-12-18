@@ -9,11 +9,8 @@ const key = 'jp-law-lab/history/v1'
 test('実際の前版ログと現行版を見比べ、以前の条件だけを取り込む', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 800 })
   await page.goto('./#logs')
-  await page.getByRole('button', { name: '旧版の判定ログで試す' }).click()
-  const pane = page.locator('.import-result')
-  await expect(pane.locator('.recheck')).toContainText('版が異なります')
-  await pane.getByRole('button', { name: '現在の版と比較' }).click()
-  const diff = pane.getByRole('region', { name: '版の比較' })
+  await page.getByRole('link', { name: /貸付の遅延損害金.*根拠が増える/ }).click()
+  const diff = page.getByRole('region', { name: '版の比較' })
   await expect(diff).toContainText('判定区分と出力値は同じです')
   await expect(diff.locator('.different')).toHaveText([
     '説明・手順　差あり',
@@ -36,6 +33,49 @@ test('実際の前版ログと現行版を見比べ、以前の条件だけを�
   await expect(page.locator('#fact-principal')).toHaveValue('5000000')
   await expect(page.locator('#fact-rate')).toHaveValue('29.2')
   await expect(page.locator('.headline h3')).toContainText('個別の確認')
+  expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull()
+})
+test('収録日の延長で保留から計算に変わる。旧版の事実・差・出典・追加の項を区別する', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./#logs/compare/wage')
+  const pane = page.getByRole('region', { name: '版の比較' })
+  const cards = pane.locator(':scope > .release-pair > article')
+  await expect(cards).toHaveCount(2)
+  await expect(cards.first()).toContainText('個別の確認が必要')
+  await expect(cards.first().locator('time')).toHaveText('2026-12-17')
+  await expect(cards.last()).toContainText('1時間あたり54円不足')
+  await expect(cards.last().locator('b')).toBeInViewport()
+  await expect(pane.locator('.release-values > div')).toHaveCount(3)
+  await expect(pane.locator('.release-values')).toContainText('1,280円')
+  await expect(pane.locator('.archive-added a')).toHaveCount(5)
+  await expect(pane.getByRole('link', { name: /厚生労働省/ })).toHaveAttribute(
+    'href',
+    /001753406\.pdf#page=1$/,
+  )
+  await expect(pane.getByRole('link', { name: /同じ入力/ })).toHaveAttribute(
+    'href',
+    '#logs/public/wage-tokyo-1218',
+  )
+  await pane.locator('summary').first().click()
+  await expect(pane.locator('.release-flags .different')).toHaveCount(6)
+  await expect(pane).toContainText('発効日の照合')
+  await checkA11y(page)
+  const request = page.waitForEvent('download')
+  await page.getByRole('button', { name: '旧版の判定 JSON' }).click()
+  const raw = JSON.parse(readFileSync(await (await request).path(), 'utf8'))
+  expect(await replay(raw, engineId)).toBe('version')
+  expect(raw.record.facts.day).toBe('2026-12-18')
+  expect(raw.sha256).toBe('48648eda2805949215bf98c69e9c62642fcaefb93c0f9a0acd0d9995c6cfe7d5')
+  await page.getByRole('link', { name: /貸付の遅延損害金.*根拠が増える/ }).click()
+  await expect(pane.locator('.archive-added a')).toHaveCount(2)
+  await expect(pane.locator('.release-values')).toHaveCount(0)
+  await page.goBack()
+  await expect(cards.last()).toContainText('54円')
+  await pane.getByRole('link', { name: '最低賃金法第4条第1項' }).click()
+  await expect(page).toHaveURL(/#laws\/article\/wage\.4\.1$/)
+  await page.goto('./#logs/compare/no-example')
+  await expect(page.getByText(/比較するログが見つかりません/)).toBeVisible()
+  await expect(pane).toHaveCount(0)
   expect(await page.evaluate((k) => localStorage.getItem(k), key)).toBeNull()
 })
 test('版の違う保存記録のメモを読み直せる。編集と上書きは行わない', async ({ page }) => {

@@ -506,20 +506,6 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.file-check .earlier-sample {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 0;
-  min-height: 30px;
-  font-size: 13px;
-  margin: 4px 0 -6px;
-  color: var(--brand);
-  font-weight: 580;
-}
-.file-check .earlier-sample:hover {
-  text-decoration: underline;
-}
 .file-check .dismiss-file {
   display: inline-flex;
   gap: 5px;

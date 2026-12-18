@@ -44,9 +44,14 @@ echo '{"work":480,"rest":45,"applicability":"standard"}' | node scripts/law.ts b
 
 全件を比較する手順と、収録期間が延びて判定が変わった実例は[12月18日版への更新](../data/refresh-2026-12-18.md)にまとめました。
 
-[履歴](https://muratataturo.github.io/japan-law-as-code/#logs) で「旧版の判定ログで試す」→「現在の版と比較」を選びます。自分のファイルは「JSON を選ぶ」で開けます。端末に保存したログも詳細画面で同じ操作ができます。
+[履歴](https://muratataturo.github.io/japan-law-as-code/#logs) の「旧版のログで試す」で事例を選びます。過去の版と現在の版の判定、数値、理由、引用が同じ画面に出ます。追加された項を選ぶと、本文を確認できます。
 
-サンプルは [7b38469 のコード](https://github.com/muratataturo/japan-law-as-code/tree/7b384695116cd0c48fb28dd430886bb82e289cce) で実行した `damages-old` です。貸付当時の法令などを個別に確認するという判定は同じで、[後の改訂](https://github.com/muratataturo/japan-law-as-code/pull/34) で説明と参照条文を補いました。ステップを開くと、どの規定を追加したかが分かります。
+- [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage) では、勤務日が収録期間に入り、保留だった時給を比較できるようになりました。画面下部から保存時と再計算後の JSON を別々にダウンロードできます。
+- [貸付の遅延損害金](https://muratataturo.github.io/japan-law-as-code/#logs/compare/damages) では、個別確認という結論を維持しつつ照合先を補っています。
+
+自分のファイルは「JSON を選ぶ」で開けます。以前の版のログを選び「現在の版と比較」を押してください。端末に保存したログも詳細画面で同じ操作ができます。
+
+貸付の例は [7b38469 のコード](https://github.com/muratataturo/japan-law-as-code/tree/7b384695116cd0c48fb28dd430886bb82e289cce) で実行した `damages-old` です。貸付当時の法令などを個別に確認するという判定は同じで、[後の改訂](https://github.com/muratataturo/japan-law-as-code/pull/34) で説明と参照条文を補いました。ステップを開くと、どの規定を追加したかが分かります。
 
 ```sh
 node scripts/law.ts verify checks/archive/damages-7b38469.json  # version で終了コード 1
