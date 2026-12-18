@@ -54,9 +54,15 @@ const verifications = examples.map((e) => {
     .map(([k, v]) => metricLabel(e.rule, k) + ' ' + metricValue(e.rule, k, v))
     .join('、')
   const text = normal(
-    [e.title, e.id, rule.name, cite(rule.primary).label, e.source?.title, kindNames[e.kind], d.headline].join(
-      ' ',
-    ),
+    [
+      e.title,
+      e.id,
+      rule.name,
+      ...d.refs.map((k) => cite(k).label),
+      e.source?.title,
+      kindNames[e.kind],
+      d.headline,
+    ].join(' '),
   )
   return { e, rule, d, matches, text, expected }
 })

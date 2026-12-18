@@ -76,6 +76,8 @@ export const electionAge = rule({
     }),
   },
   reading: [electionReading],
+  inputRefs: ({ post }) =>
+    post === 'voter' ? ['election.9.1'] : post ? ['election.10.2'] : ['election.9.1', 'election.10.2'],
   run({ born, on, post }, step) {
     if (born > on) return invalid('選挙期日が出生より前です。', 'born', 'on')
     if (!civilRange(born) || !civilRange(on)) return review(rangeMessage)

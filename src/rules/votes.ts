@@ -115,6 +115,8 @@ const stock = rule({
     votes: integer('賛成の議決権数', '個', 0, 1e12),
     applicability: scope('定款・決議の前提', '定款の別段の定め・特則なし', '定款や議案に特則・不明点がある'),
   },
+  inputRefs: ({ kind }) =>
+    kind ? [kind === 'special' ? 'company.309.2' : 'company.309.1'] : ['company.309.1', 'company.309.2'],
   run({ kind, total, attending, votes, applicability }, step) {
     if (attending > total)
       return invalid('出席した議決権数が行使可能な総数を上回っています。', 'attending', 'total')

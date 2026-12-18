@@ -232,7 +232,9 @@ test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を�
     }))
     expect(figure.text, e.id).not.toMatch(/undefined|NaN|Infinity/)
     expect(figure.clipped || figure.invalid, e.id).toBe(false)
-    const refs = await page.locator('.outcome-citation button,.tab-body .ref-link').allTextContents()
+    const refs = await page
+      .locator('.outcome-citation button:not(.context-jump),.tab-body .ref-link')
+      .allTextContents()
     expect(
       refs.every((label) => decision.refs.map((k) => cite(k).label).includes(label)),
       e.id,
@@ -825,4 +827,27 @@ test('再可決の出席と賛成で分母を区別し、必要票を示す位�
   await fact(page, 'present').fill('0')
   await expect(bars.last()).toContainText('出席なし')
   await expect(title(page)).toContainText('定足数が不足')
+})
+
+test('入力途中の参考条文を選択肢で切り替え、判定画面も公開ログも同じ項を開く', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  await page.goto('./#case/stock-reported')
+  const headline = page.locator('.outcome-citation')
+  await expect(headline).toContainText('会社法第309条第2項')
+  await expect(page.locator('.waiting .ref-link')).toHaveText('会社法第309条第2項')
+  await fact(page, 'kind').selectOption('ordinary')
+  await expect(headline).toContainText('会社法第309条第1項')
+  await page.goto('./#logs/public/stock-reported')
+  await expect(page.locator('.public-log .ref-link')).toHaveText('会社法第309条第2項')
+  await page.goto('./#rule/cooling')
+  await expect(headline).toContainText('参考条文の候補 7件')
+  await headline.locator('.context-jump').click()
+  await expect(page.locator('#basis-panel')).toBeFocused()
+  await expect(page.locator('.preview-ref')).toHaveCount(7)
+  await expect(page.locator('.preview-ref .ref-link').filter({ hasText: '第24条第1項' })).toHaveCount(1)
+  await fact(page, 'method').selectOption('phone')
+  await expect(headline).toContainText('第24条第1項')
+  await expect(page.locator('.tab-body .ref-link')).toHaveCount(1)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await checkA11y(page)
 })

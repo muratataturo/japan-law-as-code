@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { decide } from '../src/registry.ts'
+import { examples } from '../src/examples/index.ts'
+import { cite } from '../src/source.ts'
+import { issue } from '../src/receipt.ts'
+import { engineId } from '../scripts/engine-id.ts'
+
+test('欠落・不正な欄から分岐を推測せず、正常な入力で使った項を候補に残す', () => {
+  let count = 0
+  for (const e of examples) {
+    if (!['met', 'unmet', 'calculated'].includes(e.status)) continue
+    const full = decide(e.rule, e.facts)
+    for (const key of Object.keys(e.facts))
+      for (const mode of ['missing', 'invalid']) {
+        const facts: Record<string, unknown> = { ...e.facts }
+        if (mode === 'missing') delete facts[key]
+        else facts[key] = false
+        const partial = decide(e.rule, facts)
+        const label = [e.id, key, mode].join(' ')
+        assert.equal(partial.status, mode, label)
+        assert.equal(partial.steps.length, 0, label)
+        assert.deepEqual(partial.values, {}, label)
+        assert.ok(
+          partial.refs.some((k) => full.refs.includes(k)),
+          label,
+        )
+        assert.equal(new Set(partial.refs).size, partial.refs.length, label)
+        for (const k of partial.refs) assert.ok(cite(k).text, label)
+        count++
+      }
+  }
+  assert.ok(count >= 1206)
+})
+
+test('既知の取引・議案・行為・投票区分だけで参照先を絞り込み、JSONにも記録する', async () => {
+  const cases = [
+    ['stock', { kind: 'special' }, 'company.309.2'],
+    ['stock', { kind: 'ordinary', total: -1 }, 'company.309.1'],
+    ['election', { post: 'voter', born: '2000-02-30' }, 'election.9.1'],
+    ['land', { stage: 'later' }, 'lease.4.1'],
+    ['land', { stage: 'renew' }, 'lease.4.1'],
+    ['minor', { action: 'business', extra: 'wrong' }, 'civil.6.1'],
+    ['minor', { action: 'allowed', extra: 'wrong' }, 'civil.5.3'],
+    ['damages', { kind: 'business' }, 'interest.7.1'],
+    ['damages', { kind: 'private' }, 'interest.4.1'],
+    ['cooling', { method: 'phone' }, 'sale.24.1'],
+    ['cooling', { method: 'service' }, 'sale.48.1'],
+    ['cooling', { method: 'online', sent: 'bad' }, 'sale.15_3.1'],
+    ['cooling', { method: 'work' }, 'sale.58.1'],
+    ['cooling', { method: 'chain' }, 'sale.40.1'],
+    ['cooling', { method: 'purchase' }, 'sale.58_14.1'],
+  ] as const
+  for (const [id, facts, key] of cases) {
+    const { record } = await issue(id, facts, engineId)
+    assert.deepEqual(record.decision.refs, [key], id)
+    assert.deepEqual(record.citations, [cite(key)], id)
+    assert.ok(['invalid', 'missing'].includes(record.decision.status))
+  }
+  for (const kind of [undefined, 'special-not-valid', -1, []]) {
+    assert.deepEqual(decide('stock', { kind }).refs, ['company.309.1', 'company.309.2'])
+  }
+})
