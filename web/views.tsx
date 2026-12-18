@@ -363,6 +363,7 @@ function RuleResults({ focused }: { focused?: string }) {
       )}
       {ref && <Article id={ref} close={() => setRef('')} />}
       <div className="foot-line">
+        <External href={github('docs/coverage.md')}>条文・実装・証明の対応表</External>
         <External href={github('checks/README.md')}>検査の方法と限界</External>
         <External href={github('checks/matrix.json')}>全件の集計 JSON</External>
       </div>
