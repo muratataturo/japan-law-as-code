@@ -2,7 +2,7 @@
 
 [画面で15の論点を読む](https://muratataturo.github.io/japan-law-as-code/#results/readings)　·　[記録した入力、結果、リンク、ハッシュ](../checks/readings-2026-12-18.json)　·　[対象コード](https://github.com/muratataturo/japan-law-as-code/tree/062573dd6a7922ebdafc890486fabfada29bc3a7)
 
-2026年12月18日に、公開サイトをChromeで開き、出典付き15件と自作5件を確認しました。法令基準日は2026年12月17日です。検討したのは、出典の事実と補った前提を分けて読めるか、境界で数値が変わる理由を説明できるか、判断材料のない場面で計算を止められるかの3点です。
+2026年12月18日に、公開サイトをChromeで開き、出典付き15件と自作5件を確認しました。当時の法令基準日は2026年12月17日です。後の[12月18日版への更新](../data/refresh-2026-12-18.md)でも、以下20件の入力・主な判定・出力値・引用先を[照合](../test/readings.test.ts)しています。検討したのは、出典の事実と補った前提を分けて読めるか、境界で数値が変わる理由を説明できるか、判断材料のない場面で計算を止められるかの3点です。
 
 **読み直しで、参考条文の取り違えを発見しました。** [株主総会の事例](https://muratataturo.github.io/japan-law-as-code/#results/readings/stock-reported)は特別決議を選択済みで、賛成数が空欄です。[当初の版](https://github.com/muratataturo/japan-law-as-code/tree/27c844594777e82a4764f0dcece86755e5c79711)では情報不足で停止したとき、一律に代表条文の会社法第309条第1項を示していました。[修正 #38](https://github.com/muratataturo/japan-law-as-code/pull/38)で[第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.2)を示すようにしました。種類が未指定なら両方を候補に残します。
 

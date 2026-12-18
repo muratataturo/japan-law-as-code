@@ -129,3 +129,39 @@ export function catalogDifferences(
   }
   return { changed, statusMissing, statusAvailable }
 }
+
+// Annotate material differences. A missing status alone stays in the separate counters.
+export function explainCatalogChanges(
+  saved: ReturnType<typeof parseListing>,
+  fetched: ReturnType<typeof parseListing>,
+  ids: readonly string[],
+  selected: ReadonlySet<string>,
+) {
+  const previous = new Map(saved.map((row) => [row[0], row]))
+  const current = new Map(fetched.map((row) => [row[0], row]))
+  const labels = ['id', 'title', 'number', 'category', 'status', 'revision', 'alias', 'type']
+  return ids.map((id) => {
+    const a = previous.get(id)
+    const b = current.get(id)
+    const fields = labels.flatMap((field, i) =>
+      a?.[i] === b?.[i]
+        ? []
+        : [
+            {
+              field,
+              before: a?.[i] ?? null,
+              after: b?.[i] ?? null,
+            },
+          ],
+    )
+    return {
+      id,
+      title: b?.[1] ?? a?.[1],
+      selected: selected.has(id),
+      change: !a ? 'added' : !b ? 'removed' : 'changed',
+      fields,
+      history:
+        'https://laws.e-gov.go.jp/api/2/law_revisions/' + encodeURIComponent(id) + '?response_format=json',
+    }
+  })
+}

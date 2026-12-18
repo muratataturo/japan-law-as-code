@@ -2,7 +2,13 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import sources from '../data/provisions.json' with { type: 'json' }
 
-import { catalogDifferences, parseListing, parseDocument, parseSnapshot } from '../scripts/source-format.ts'
+import {
+  catalogDifferences,
+  explainCatalogChanges,
+  parseListing,
+  parseDocument,
+  parseSnapshot,
+} from '../scripts/source-format.ts'
 import { parseCatalog, parseCatalogRow } from '../src/catalog.ts'
 const data = parseSnapshot(sources)
 const text = (act: keyof typeof sources.laws, num: string | number, p = 1) =>
@@ -63,4 +69,17 @@ test('索引の照合では状態の欠損を記録し、廃止や履歴 ID の�
   assert.deepEqual(catalogDifferences([active], [row('Repeal')]).changed, ['law'])
   assert.deepEqual(catalogDifferences([active], [row(null, 'law_2')]).changed, ['law'])
   assert.deepEqual(catalogDifferences([active], []).changed, ['law'])
+  const next = row('PreviousEnforced', 'law_2')
+  const describe = (a: (typeof active)[], b: (typeof active)[]) =>
+    explainCatalogChanges(a, b, catalogDifferences(a, b).changed, new Set(['law']))
+  assert.deepEqual(describe([active], [row(null)]), [])
+  const [change] = describe([active], [next])
+  assert.equal(change.selected, true)
+  assert.equal(change.change, 'changed')
+  assert.deepEqual(change.fields, [
+    { field: 'status', before: 'CurrentEnforced', after: 'PreviousEnforced' },
+    { field: 'revision', before: 'law_1', after: 'law_2' },
+  ])
+  assert.equal(describe([], [active])[0].change, 'added')
+  assert.equal(describe([active], [])[0].change, 'removed')
 })

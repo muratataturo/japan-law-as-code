@@ -11,6 +11,7 @@ const names = {
   values: '出力値',
   wording: '説明・手順',
   scope: '適用範囲',
+  asOf: '法令基準日',
   citations: '引用条文',
 }
 export function PreviousVersion({ record, edit }: { record: Receipt; edit: (d: Draft) => void }) {

@@ -9,6 +9,8 @@ import { cite } from '../src/source.ts'
 import { issue, replay, replayLabels } from '../src/receipt.ts'
 import { engineId } from '../scripts/engine-id.ts'
 import lock from '../data/sources.lock.json' with { type: 'json' }
+import proofs from '../proofs/results.json' with { type: 'json' }
+import matrix from '../checks/matrix.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
 
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
@@ -172,7 +174,9 @@ test('法令・事例・検証レポートの検索と相互参照', async ({ pa
   await expect(page.locator('.proof-row')).toHaveCount(
     manifest.filter((row) => row[1].includes('wage')).length,
   )
-  await expect(page.locator('.proof-coverage')).toContainText('85,164回')
+  await expect(page.locator('.proof-coverage')).toContainText(
+    proofs.counts.wage.toLocaleString('ja-JP') + '回',
+  )
   await filter.selectOption('minor')
   await expect(page.locator('.proof-row')).toContainText(['consent_partition'])
   await expect(page.locator('.proof-coverage')).toContainText('5回')
@@ -475,7 +479,7 @@ test('CLI の検査ログをブラウザで再生成し、判定を変えずに�
 test('レポートから任意の検査行へ移動し、CLI と同じログ、判定過程、根拠を確認できる', async ({ page }) => {
   await page.goto('./#results')
   const distribution = page.locator('.distribution')
-  await expect(distribution).toContainText('3,606,053')
+  await expect(distribution).toContainText(matrix.overall.toLocaleString('ja-JP'))
   const filter = page.getByRole('searchbox', { name: 'ルール名・法令名で絞り込む' })
   await filter.fill('休憩時間')
   await expect(page.locator('.test-row')).toHaveCount(1)

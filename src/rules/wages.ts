@@ -1,4 +1,5 @@
 import { choice, date, integer, invalid, result, review, rule, scope, type StepFn } from '../engine.ts'
+import { displayDate } from './dates.ts'
 import data from '../../data/wages.json' with { type: 'json' }
 
 const area = '労働'
@@ -32,7 +33,10 @@ const wage = rule({
   question: '働いた日の時給は、その地域の最低賃金に届く？',
   primary: 'wage.4.1',
   scope:
-    '2022年1月1日〜2026年12月17日の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。',
+    displayDate(data.firstDay) +
+    '〜' +
+    displayDate(data.lastDay) +
+    'の地域別公表額と、算入する賃金が時給だけの場合の比較です。対象日当時の全法令の復元、業種別の特定最低賃金・減額・未払総額の判定は含みません。',
   reading: [wageSources.table, wageSources.history, wageSources.current, wageSources.calculation],
   fields: {
     prefecture: choice(

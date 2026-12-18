@@ -1,0 +1,58 @@
+{
+  "previous": {
+    "commit": "4a63f55bc35580126d2767c184bc5cb39e0ddb15",
+    "asOf": "2026-12-17",
+    "engine": "417870aafb67437cc64481b3b364dded905693a844cd85a3eba6b6f311e57d3b",
+    "ledger": "9a06856bc50ecb4571b87d6af8e51fa59caccde91be166ff1d56485e2a71d89b",
+    "exampleDigest": "0c689c6a4c6b50e22ac635ca7366759c3a339891398eed637406945a635f35c4"
+  },
+  "current": {
+    "asOf": "2026-12-18",
+    "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+    "ledger": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615"
+  },
+  "compared": 285,
+  "changed": {
+    "status": 1,
+    "values": 1,
+    "wording": 2,
+    "scope": 13,
+    "asOf": 285,
+    "citations": 1
+  },
+  "outcomes": [
+    {
+      "id": "wage-future",
+      "matchingInputs": [
+        "wage-tokyo-1218"
+      ],
+      "savedHash": "48648eda2805949215bf98c69e9c62642fcaefb93c0f9a0acd0d9995c6cfe7d5",
+      "before": "review",
+      "after": "unmet",
+      "values": [
+        {
+          "key": "deficit",
+          "before": null,
+          "after": 54
+        },
+        {
+          "key": "effective",
+          "before": null,
+          "after": "2026-10-01"
+        },
+        {
+          "key": "floor",
+          "before": null,
+          "after": 1280
+        }
+      ]
+    }
+  ],
+  "changedInputs": [
+    "wage-future"
+  ],
+  "removed": [],
+  "added": [
+    "wage-tokyo-1218"
+  ]
+}
