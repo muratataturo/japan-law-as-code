@@ -3,10 +3,11 @@ import type { Facts } from '../../engine.ts'
 import { ceiling } from '../salary/tax.ts'
 import { smallNumbers } from '../numbers.ts'
 
-const annual = /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額/
+const annual =
+  /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?(?=[\d一二三四五六七八九十百千])/
 const specific = /住民税|区民税|市県民税|都民税|森林環境税|復興特別所得税/
 const burden =
-  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類|差|違い|増減)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告/
+  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類|差|違い|増減)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|手元に(?:いくら|どれだけ)|引かれる税|いくら引かれ|いくら残る|税(?:と|や|も)(?:社保|社会保険)|確定申告|(?:国|自治体|市区町村|都道府県)に(?:納め|支払う)(?:る)?(?:税|額|分|金額)/
 const outside =
   /税務署|納税証明|還付金|納付書|申告書の書き方|ふるさと納税(?:の)?(?:上限|限度)|法人(?:税|の売上)|世帯年収|合算年収/
 export function salaryIntent(question: string) {
@@ -42,7 +43,7 @@ export function yenAmount(input: string) {
 }
 
 const amount = String.raw`(?:[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*)(?:円)?`
-const labels = String.raw`(?:額面年収|給与年収|年収|年俸|(?:給料|給与)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
+const labels = String.raw`(?:額面年収|給与年収|年収|年俸|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
 const insurance = String.raw`(?:(?:年間の?|年額)?(?:社会保険料(?:控除)?|社保(?:料|控除)?)(?:の)?(?:年額|年間|合計額|合計|総額|控除額)?)`
 const glue = String.raw`(?:が|は|:|=|の|で|として)?(?:税込み?|額面|年額)?`
 const lead =
@@ -66,11 +67,18 @@ function labelled(s: string, label: string, reverse = false) {
   if (n !== undefined && n <= 1_000_000_000_000) return n
 }
 
+// These questions name income outside the current salary-only illustration.
+// Keep an unambiguous, labelled salary separate from proceeds and market values.
+const investments =
+  /ストック[・ー]?オプション|株式報酬|譲渡益|売却益|暗号資産|仮想通貨|投資信託|NISA|株(?:式)?(?:の)?(?:売買|利益|配当)|配当所得|譲渡所得|RSU(?![A-Za-z])/i
+const rent = /家賃収入|賃貸収入|不動産収入|賃料収入|不動産所得/
+const otherYear =
+  /(?:来年|翌年|昨年|前年|去年)(?:度)?(?:に|は|の)?(?:年収)?[\d,〇零一二三四五六七八九十百千]+[万億円]/
 export function salaryScopeWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices: string[] = []
   if (
-    /(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|去年|来年|前年|前年度/.test(
+    /(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|去年|来年|翌年|前年|前年度/.test(
       s,
     )
   )
@@ -78,13 +86,20 @@ export function salaryScopeWarnings(text: string) {
       '年の指定を確認してください。選べるのは2026年の給与と、それに対応する2027年度の地域の税です。',
     )
   if (
-    /個人事業|事業所得|フリーランス|副業|副収入|不動産所得|複数の収入|配当|株の利益|年金収入|退職金|海外居住|非居住者|売上|世帯|夫婦|扶養(?!なし|は?いな)|配偶者(?!なし|は?いな)|住宅ローン|ふるさと納税|医療費控除|生命保険料控除/.test(
+    /個人事業|事業所得|フリーランス|副業|副収入|複数の収入|配当(?!所得)|年金収入|退職金|海外居住|非居住者|売上|世帯|夫婦|扶養(?!親族?(?:は|が)?(?:なし|無し|いな)|(?:は|が)?(?:なし|無し|いな))|配偶者(?!(?:は|が)?(?:なし|無し|いな))|住宅ローン|ふるさと納税|医療費控除|生命保険料控除/.test(
       s,
     )
   )
     notices.push(
       '給与以外の所得・家族構成・追加の控除などはこの試算に反映できません。条件が異なる場合は個別確認を選んでください。',
     )
+  if (investments.test(s))
+    notices.push(
+      '株式報酬・資産の売却や運用などの課税は対象外です。これらを含む年収からは試算できません。給与だけの条件で確認してください。',
+    )
+  if (rent.test(s)) notices.push('家賃収入や不動産所得は計算に含められません。給与だけの試算に限ります。')
+  if (/(?:賞与|ボーナス)(?:が|は|分|を)?[0-9一二三四五六七八九十百千]|[万億]円?の?(?:賞与|ボーナス)/.test(s))
+    notices.push('給与年収と賞与は自動で合算しません。賞与を含んだ年額を確認してください。')
   if (
     !/台東区/.test(s) &&
     /(?:[市区町村県府都道]に住|在住|住まい|住所は|居住地|引っ越|[市区町村]の住民税)/.test(s)
@@ -132,17 +147,28 @@ export function salaryPair(text: string): [number, number] | undefined {
   if (a === undefined || b === undefined || a === b || Math.max(a, b) > ceiling) return
   return [a, b]
 }
+function multipleAmounts(text: string) {
+  // A different, explicitly labelled amount may precede the salary, including
+  // when the comma is entered as a western comma on a Japanese keyboard.
+  const s = text.replace(
+    /(?:課税所得|課税遺産総額|一般贈与|特例贈与|社会保険料(?:控除)?)(?:は|が|:)?[\d,億万]+(?:円|億|万)(?=[、,と]年収)/g,
+    '別項目',
+  )
+  return /[万億円](?:から|か|と|や|、|,|→|vs|[-~〜])(?:年収)?(?!一般)[0-9〇零一二三四五六七八九十百千]/i.test(
+    s,
+  )
+}
+
 export function salaryWarnings(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   const notices = salaryScopeWarnings(text)
   if (/ふるさと納税/.test(s)) notices.push('ふるさと納税の上限額や寄附による控除額は計算できません。')
   if (
     salaryPair(text) === undefined &&
-    ((s.match(new RegExp(labels, 'g')) ?? []).length > 1 ||
-      /[万億]円?(?:と|か|や|から|→|vs|[-~〜])(?:年収)?[\d一二三四五六七八九十百千]/i.test(s))
+    ((s.match(new RegExp(labels, 'g')) ?? []).length > 1 || multipleAmounts(s))
   )
     notices.push('年収に複数の候補があります。まず一つの年収を選び、結果から別の年収とも比較できます。')
-  if (/月給|月収/.test(s) && !annual.test(s))
+  if (/月給|月収|毎月[0-9,千百万]|月々[0-9,千百万]|月額[0-9,千百万]/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
   if (
     /社会保険(?:料)?(?!料?控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険料|社保(?:料)?(?:は|も|を)?いくら/.test(
@@ -150,7 +176,7 @@ export function salaryWarnings(text: string) {
     )
   )
     notices.push('保険料そのものの算出は対象外です。負担した額を所得控除として入力できます。')
-  if (/手取り|差し引き|税引き?後|いくら残る/.test(s))
+  if (/手取り|差し引き|税引き?後|いくら残る|手元に(?:いくら|どれだけ)/.test(s))
     notices.push(
       '同じ給与に対応する税額と入力した社会保険料を引いた年間の参考額まで計算できます。月々の振込額は扱いません。',
     )
@@ -163,18 +189,16 @@ export function salaryFacts(text: string): Facts {
   if (/\d\s+\d/.test(normalized)) return {}
   const s = normalized.replace(/\s/g, '')
   if (
-    /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|賞与(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
+    /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|(?:賞与|ボーナス)(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
       s,
     )
   )
     return {}
-  if (
-    /[万億円](?:から|か|と|や|、|,|→|vs)(?:年収)?[0-9〇零一二三四五六七八九十百千]/i.test(s) ||
-    salaryPair(text)
-  )
-    return {}
+  if (multipleAmounts(s) || salaryPair(text)) return {}
   const facts: Facts = {}
   if (
+    !rent.test(s) &&
+    !otherYear.test(s) &&
     (s.match(new RegExp(labels, 'g')) ?? []).length === 1 &&
     !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|副収入|売上|事業所得|個人事業|フリーランス|非居住者|年金収入|昨年|去年|前年/.test(
       s,

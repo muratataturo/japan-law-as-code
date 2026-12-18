@@ -152,8 +152,166 @@ export const spoken: [string, string[]][] = [
 ]
 
 // Expected labels stay hand-written. They are neither populated nor repaired by the classifier.
-export type ConsultExample = { question: string; expected: string[]; gross?: number }
+export type ConsultExample = { question: string; expected: string[]; gross?: number | null }
 export const compoundExamples: ConsultExample[] = [
   ...salaryQuestions.map(([question, gross]) => ({ question, gross, expected: ['salary'] })),
   ...[...groups, ...spoken].map(([question, expected]) => ({ question, expected })),
+  // Realistic variations. null means the amount must stay unanswered.
+  {
+    question: '会社員で年収が5千万円、手元にいくら残る？税の内訳もお願い',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '給与は年5,000万円。国に納める分と自治体に納める分を知りたい',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '額面が年5000万円なら、所得税、住民税と社保を引くといくら？',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万で所得税と住民税、あと社会保険料も年いくらか教えて',
+    expected: ['salary'],
+    gross: 50000000,
+  },
+  { question: '年収854万円。所得税と住民税、ふるさと納税の上限は？', expected: ['salary'], gross: 8540000 },
+  {
+    question: '給与収入850万円、配偶者・子ども2人。税金と手取りをそれぞれ教えて',
+    expected: ['salary'],
+    gross: 8500000,
+  },
+  {
+    question: '年収5000万円、賞与500万、ストックオプションもある。所得税に住民税、手取りは？',
+    expected: ['salary'],
+    gross: null,
+  },
+  { question: '年収600万円と800万円で毎月の手取りは何円違いますか', expected: ['salary'], gross: null },
+  { question: '年収500万、来年700万になったら税金はいくら増える？', expected: ['salary'], gross: null },
+  {
+    question: '月給40万とボーナス120万。所得税と住民税と手取りが知りたい',
+    expected: ['salary'],
+    gross: null,
+  },
+  { question: '毎月50万円もらっています。所得税と住民税はいくら？', expected: ['salary'], gross: null },
+  {
+    question: '年収850万円だけど、NISAで300万円利益。どんな税金がかかる？',
+    expected: ['salary'],
+    gross: 8500000,
+  },
+  {
+    question: '年収1000万円に加えて副業の売上500万円。所得税、住民税、消費税をまとめて',
+    expected: ['salary'],
+    gross: null,
+  },
+  {
+    question: '都内で年収750万の会社員です。親から生前贈与も300万。税額と手取りを計算して',
+    expected: ['salary', 'gift'],
+    gross: 7500000,
+  },
+  {
+    question: '年収1000万で配偶者無し、子無し、他に控除無し、社会保険料130万。手取りや税金が知りたい',
+    expected: ['salary'],
+    gross: 10000000,
+  },
+  {
+    question: '年収5000万、一般贈与500万の2つ。税額とそれぞれの内訳は？',
+    expected: ['salary', 'gift'],
+    gross: 50000000,
+  },
+  {
+    question: '給与年収1200万、課税所得800万で所得税と住民税を比較して',
+    expected: ['salary', 'income'],
+    gross: 12000000,
+  },
+  {
+    question: '年収800万の会社員が親からマンションを生前贈与された場合、税金いくら？',
+    expected: ['salary', 'gift'],
+    gross: 8000000,
+  },
+  {
+    question: '東京でパートです。1日7時間、休憩30分、時給1200円。有休は何日つく？これって合法？',
+    expected: ['wage', 'break', 'leave'],
+  },
+  {
+    question: '週3日、1日6時間、勤続半年です。有給何日？休憩は何分必要ですか？',
+    expected: ['leave', 'break'],
+  },
+  {
+    question: '有給が10日付いて、すでに3日取った。会社からあと何日と言われる？来年は何日？',
+    expected: ['leave', 'designation'],
+  },
+  {
+    question: '妊娠・出産したらいつまで休むの？出生届はいつまでにどこに出す？',
+    expected: ['postpartum', 'registry'],
+  },
+  {
+    question: '会社で契約更新されないと言われた。解雇予告手当と無期雇用への切替はできる？',
+    expected: ['notice', 'conversion'],
+  },
+  {
+    question: 'アルバイトで6時間超えてるのに休憩なし。残業代と最低賃金違反も知りたい',
+    expected: ['break', 'wage'],
+  },
+  {
+    question: '父が先月他界。母と私と妹の3人です。取り分、相続税と相続放棄の期限は？',
+    expected: ['inheritance', 'estate'],
+  },
+  {
+    question: '子ども2人と配偶者です。遺産1億について基礎控除と相続税とそれぞれいくらもらえるか',
+    expected: ['inheritance', 'estate', 'allowance'],
+  },
+  {
+    question: '遺産1億円。妻と子2人なら、それぞれの取り分と払う相続税を教えて',
+    expected: ['inheritance', 'estate'],
+  },
+  { question: '父の土地を相続するのと生前贈与でもらうのはどっちが得？', expected: ['gift', 'estate'] },
+  {
+    question: '貸した10万円、利子の上限と返されなかったときの遅延損害金の上限',
+    expected: ['interest', 'damages'],
+  },
+  {
+    question: '100万円借りて年利18%で、返済遅れると年率25%。どっちも違法？',
+    expected: ['interest', 'damages'],
+  },
+  {
+    question: '息子が17歳で勝手にネットで買ったものは返品か解約できる？',
+    expected: ['minor', 'mail-return'],
+  },
+  {
+    question: '通販で注文した商品の返品、送料とキャンセル料は？クーリングオフもできる？',
+    expected: ['mail-return', 'cancellation', 'cooling'],
+  },
+  {
+    question: '2026年12月18日に行政処分を知りました。審査請求と取消訴訟はいつまでですか？',
+    expected: ['appeal', 'suit'],
+  },
+  {
+    question: '17歳です。結婚できる？次の選挙で投票できる？親に言わず契約もしたい',
+    expected: ['marriage', 'election', 'minor'],
+  },
+  {
+    question: '18歳になったら一人で契約したり結婚や投票したりできますか？',
+    expected: ['adult', 'election', 'marriage'],
+  },
+  {
+    question: '今年はいつが祝日？その日に裁判や役所の提出期限が重なったら？',
+    expected: ['holiday', 'court-day'],
+  },
+  {
+    question: '給与年収は520万です。確定申告と、家賃収入の税金を一緒に知りたい',
+    expected: ['salary'],
+    gross: null,
+  },
+  { question: '会社員で額面年収500万〜600万、税金は合わせていくら？', expected: ['salary'], gross: null },
+  {
+    question: '通販での返品とキャンセル料、商品代金の支払遅延の上限も知りたい',
+    expected: ['mail-return', 'cancellation', 'consumer-delay'],
+  },
+  {
+    question: '祖父の不動産を生前贈与と相続で比べたい。税金と法定相続分は？',
+    expected: ['estate', 'gift', 'inheritance'],
+  },
 ]

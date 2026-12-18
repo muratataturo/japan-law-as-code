@@ -1,6 +1,7 @@
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
+import { distinctLeavePeriods } from './spoken.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
 import { answer, ask, progress, type Dialog } from '../dialog.ts'
 import { draft } from './facts.ts'
@@ -26,6 +27,15 @@ export type Plan = {
 }
 export const isComplete = (p: Part) => p.confirmed || progress(p.session).stage === 'review'
 const idOf = (p: Part) => p.session.rule.id
+export function planNotices(plan: Plan) {
+  const ids = new Set(plan.items.map(idOf))
+  if (!ids.has('salary') || !ids.has('income')) return plan.notices
+  return [
+    ...plan.notices,
+    '年収からの試算にも所得税を含みます。課税所得から計算した所得税と二重に足さないでください。',
+  ]
+}
+
 export function itemFor(plan: Plan, id = plan.active) {
   const p = plan.items.find((item) => idOf(item) === id)
   if (!p) throw Error('この相談に含まれていないテーマです。')
@@ -92,6 +102,7 @@ export function offers(plan: Plan): Offer[] {
   for (const source of plan.items) {
     const from = idOf(source)
     if (from === dest || !source.confirmed) continue
+    if (from === 'leave' && dest === 'designation' && distinctLeavePeriods(plan.question)) continue
     const link = sharing(from, dest)
     if (!link) continue
     const { kind, keys, condition } = link

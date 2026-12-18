@@ -1,5 +1,5 @@
 import { compoundExamples, type ConsultExample } from './compound.ts'
-import { begin, proposedComparison } from '../src/consult/plan/index.ts'
+import { begin, proposedComparison, planNotices } from '../src/consult/plan/index.ts'
 import { topicsFor, topicRule } from '../src/consult/plan/topics.ts'
 import { progress } from '../src/consult/dialog.ts'
 import { promptFor } from '../src/consult/prompts.ts'
@@ -39,7 +39,7 @@ export function inspectQuestion(example: ConsultExample) {
   const detected = plan?.items.find((p) => p.session.rule.id === 'salary')?.session.facts.gross
   const labelMatch =
     !!plan && actual.length === expected.length && expected.every((id) => actual.includes(id))
-  const amountMatch = gross === undefined || detected === gross
+  const amountMatch = gross === undefined || (gross === null ? detected === undefined : detected === gross)
   return {
     question,
     expected,
@@ -51,7 +51,7 @@ export function inspectQuestion(example: ConsultExample) {
     expectedGross: gross,
     detectedGross: detected,
     parts: items,
-    notices: plan?.notices ?? [],
+    notices: plan ? planNotices(plan) : [],
     comparison,
     areas: [...new Set(expected.map((id) => topicRule(id)!.area))],
   }
