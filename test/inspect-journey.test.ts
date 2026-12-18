@@ -1,0 +1,54 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { engineId, consultId } from '../scripts/engine-id.ts'
+import { capture, inspectJourney } from '../checks/inspect-journey.ts'
+import { journeys } from '../checks/compound-journeys.ts'
+
+test('公開版で実行した複合相談の記録と、現在のコードの全件再生を照合する', async () => {
+  assert.equal(capture.format, 'jp-law-compound-replay/v1')
+  assert.equal(capture.base, 'https://muratataturo.github.io/japan-law-as-code/')
+  assert.match(capture.commit, /^[a-f0-9]{40}$/)
+  assert.deepEqual(
+    capture.rows.map((r) => r.id),
+    journeys.map((j) => j.id),
+  )
+  const entries = capture.rows.flatMap((r) => r.turns)
+  assert.deepEqual(capture.summary, {
+    questions: journeys.length,
+    topics: new Set(entries.map((t) => t.rule)).size,
+    parts: entries.length,
+    turns: entries.reduce((n, t) => n + t.questions.length, 0),
+    links: entries.filter((t) => t.from).length,
+    review: entries.filter((t) => t.status === 'review').length,
+    blocked: entries.filter((t) => t.status === 'invalid').length,
+  })
+  for (const row of capture.rows) {
+    const r = await inspectJourney(row, engineId, consultId)
+    assert.equal(r.record.sha256, row.sha256)
+    assert.equal(r.segment.length, row.order.length)
+    for (const theme of r.segment) {
+      assert.equal(theme.questionCount, theme.steps.filter((step) => !step.via).length)
+      for (const step of theme.steps) {
+        assert.ok(step.label.length > 0)
+        assert.ok(step.value.length > 0)
+        assert.doesNotMatch(step.value, /undefined|NaN/)
+      }
+    }
+  }
+})
+
+test('内容・質問順・ハッシュ・版が異なるときは一致と表示できない', async () => {
+  const ref = capture.rows[0]
+  const edited = structuredClone(ref)
+  edited.turns[0].questions.reverse()
+  for (const bad of [
+    edited,
+    { ...ref, order: ref.order.slice(1) },
+    { ...ref, scenario: '0'.repeat(64) },
+    { ...ref, sha256: '0'.repeat(64) },
+    { ...ref, id: 'unknown' },
+  ])
+    await assert.rejects(inspectJourney(bad, engineId, consultId))
+  await assert.rejects(inspectJourney(ref, 'old', consultId))
+  await assert.rejects(inspectJourney(ref, engineId, 'new'))
+})

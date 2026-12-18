@@ -1,3 +1,4 @@
+import { digest } from '../src/receipt.ts'
 import type { Facts } from '../src/engine.ts'
 import { examples } from '../src/examples/index.ts'
 import type { Example } from '../src/examples/types.ts'
@@ -132,5 +133,14 @@ export function parts(j: Journey): Case[] {
     const item = id === pay.id ? pay : examples.find((e) => e.id === id)
     if (!item) throw Error('事例が見つかりません。' + id)
     return item
+  })
+}
+
+export function scenarioDigest(j: Journey) {
+  return digest({
+    id: j.id,
+    question: j.question,
+    reuse: j.reuse ?? {},
+    cases: parts(j).map(({ id, rule, facts, status, expected }) => ({ id, rule, facts, status, expected })),
   })
 }

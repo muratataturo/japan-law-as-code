@@ -1,0 +1,401 @@
+.journey {
+  max-width: 940px;
+  margin: auto;
+  overflow-wrap: anywhere;
+}
+.journey-link,
+.journey .reading-nav,
+.journey-head,
+.journey-question,
+.journey-question span,
+.journey-status,
+.journey-status span,
+.journey-number,
+.journey-title,
+.journey-refs,
+.journey footer > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.intake .reading-nav a.journey-link {
+  gap: 8px;
+  background: #e6f1ea;
+  border-radius: 10px;
+  padding: 9px 15px;
+  color: var(--brand);
+  font-weight: 620;
+  min-height: 43px;
+}
+.journey-link small {
+  font-size: 12px;
+  font-weight: 540;
+}
+.intake .reading-nav .journey-link:hover {
+  background: #d8e9df;
+}
+.journey .reading-nav,
+.journey-question,
+.journey-status {
+  justify-content: space-between;
+}
+.journey .reading-nav {
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+.journey .reading-nav a {
+  min-height: 36px;
+}
+.journey-head {
+  gap: 8px 20px;
+}
+.journey-head span {
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 610;
+}
+.journey-picker {
+  margin: 18px 0;
+  display: grid;
+  grid-template-columns: 46px 1fr 46px;
+  gap: 9px;
+}
+.journey-picker select,
+.journey-picker .icon-button {
+  min-width: 0;
+  width: 100%;
+  height: 46px;
+  border-radius: 11px;
+  background-color: white;
+  border: 1px solid #cfdad3;
+  color: var(--deep);
+}
+.journey-picker select {
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 10px;
+  text-overflow: ellipsis;
+}
+.journey-picker .icon-button:hover {
+  background: #e6f1ea;
+}
+.journey-question {
+  background: #154a40;
+  color: white;
+  padding: 23px 25px;
+  gap: 16px 22px;
+  border-radius: 17px;
+}
+.journey-question > div {
+  flex: 1 1 320px;
+}
+.journey-question span {
+  font-size: 13px;
+  color: #cce7db;
+  font-weight: 580;
+  gap: 6px;
+}
+.journey-question p {
+  font-size: 20px;
+  font-weight: 610;
+  letter-spacing: 0.01em;
+  line-height: 1.65;
+  color: white;
+  margin: 7px 0 0;
+}
+.journey-question .button.soft {
+  min-height: 45px;
+  background: white;
+  color: var(--deep);
+  justify-content: center;
+  font-weight: 650;
+  font-size: 14px;
+}
+.journey-question .button.soft:hover {
+  background: #f0f7f2;
+}
+.journey-topics {
+  margin: 25px 0;
+}
+.journey-status h2 {
+  font-size: 20px;
+  font-weight: 620;
+  color: var(--ink);
+}
+.journey-status span {
+  color: var(--brand);
+  font-weight: 630;
+  font-size: 13px;
+  gap: 6px;
+}
+.journey-topics > p,
+.journey-conversation > p,
+.journey footer p,
+.journey-record > p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 8px 0 15px;
+}
+.journey-topic {
+  margin-bottom: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.journey-topic[open] {
+  border-color: #aac9b7;
+  box-shadow: 0 4px 16px #12392d0d;
+}
+.journey-topic > summary {
+  list-style: none;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 34px 1fr 20px;
+  gap: 6px 15px;
+  align-items: center;
+  padding: 18px 21px;
+  border-radius: 16px;
+}
+.journey-topic > summary::-webkit-details-marker {
+  display: none;
+}
+.journey-topic > summary:hover {
+  background: #f3f8f4;
+}
+.journey-number {
+  grid-area: 1/1/3/2;
+  justify-content: center;
+  background: #e9f4ec;
+  color: var(--brand);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 650;
+}
+.journey-title {
+  gap: 4px 10px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.journey-title strong {
+  font-weight: 570;
+}
+.journey-topic > summary > b {
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.55;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.journey-topic > summary > svg {
+  grid-area: 1/3/3/4;
+  color: var(--brand);
+}
+.journey-topic[open] > summary > svg {
+  transform: rotate(180deg);
+}
+.journey-conversation {
+  padding: 0 22px 18px;
+  margin-left: 49px;
+  color: var(--text);
+}
+.journey-conversation h3 {
+  font-size: 15px;
+  margin: 14px 0 7px;
+  color: var(--ink);
+}
+.journey-conversation dl {
+  font-size: 14px;
+  line-height: 1.72;
+  margin: 0 0 12px;
+}
+.journey-conversation dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  border-bottom: 1px solid var(--fine);
+  padding: 12px 0;
+}
+.journey-conversation dt {
+  flex: 1 1 260px;
+}
+.journey-conversation dt small {
+  display: block;
+  color: var(--brand);
+  font-size: 12px;
+  font-weight: 620;
+}
+.journey-conversation dd {
+  color: var(--deep);
+  font-weight: 590;
+  background: #eaf3ed;
+  border-radius: 10px;
+  padding: 7px 12px;
+  margin: 0;
+  text-align: right;
+  max-width: 55%;
+}
+.journey-conversation .tax-alert {
+  color: #764516;
+}
+.journey-conversation a {
+  min-height: 40px;
+  font-size: 14px;
+}
+.journey-refs {
+  gap: 6px;
+  margin: 12px 0 8px;
+}
+.journey-refs .ref-link {
+  font-size: 13px;
+  white-space: normal;
+  max-width: 100%;
+  text-align: left;
+}
+.journey-refs .ref-link svg {
+  flex: none;
+}
+.journey-record {
+  border-radius: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  padding: 21px;
+}
+.journey-record > button {
+  margin-top: 16px;
+  min-height: 44px;
+}
+.journey-record > p {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+.journey-record p a {
+  margin: 0 5px;
+}
+.journey footer {
+  margin: 20px 0 0;
+}
+.journey footer p {
+  font-size: 13px;
+}
+.journey footer > div {
+  gap: 10px 20px;
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .intake .reading-nav .journey-link {
+    order: 2;
+    flex: 1 1 100%;
+    justify-content: center;
+    margin: 5px 0 4px;
+  }
+  .journey-picker {
+    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    gap: 6px;
+    margin: 15px 0;
+  }
+  .journey-picker select {
+    padding: 0 6px;
+    font-weight: 540;
+  }
+  .journey .reading-nav {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  .journey-question {
+    padding: 16px;
+    gap: 14px;
+  }
+  .journey-question p {
+    font-size: 17px;
+    margin-top: 5px;
+  }
+  .journey-question .button.soft {
+    width: 100%;
+    min-height: 43px;
+  }
+  .journey-topics {
+    margin: 20px 0;
+  }
+  .journey-status h2 {
+    font-size: 17px;
+  }
+  .journey-status span {
+    font-size: 12px;
+  }
+  .journey-topics > p {
+    font-size: 13px;
+  }
+  .journey-topic > summary {
+    padding: 14px;
+    grid-template-columns: 26px 1fr 18px;
+    gap: 8px;
+  }
+  .journey-number {
+    grid-area: 1/1;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .journey-topic > summary > b {
+    grid-area: 2/1/3/4;
+    font-size: 16px;
+  }
+  .journey-topic > summary > svg {
+    grid-area: 1/3;
+  }
+  .journey-title {
+    gap: 4px 7px;
+    font-size: 13px;
+  }
+  .journey-conversation {
+    margin: 0;
+    padding: 0 14px 12px;
+  }
+  .journey-conversation > p {
+    font-size: 13px;
+  }
+  .journey-conversation dl > div {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .journey-conversation dt {
+    flex: auto;
+  }
+  .journey-conversation dd {
+    max-width: 95%;
+    align-self: flex-end;
+    text-align: left;
+  }
+  .journey-record {
+    padding: 14px;
+  }
+  .journey-record > button {
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+  }
+}
+.journey-conditions {
+  grid-column: 2;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 530;
+  line-height: 1.6;
+}
+@media (max-width: 760px) {
+  .journey-conditions {
+    grid-area: 3/1/4/4;
+    font-size: 12px;
+  }
+  .journey-topic > summary {
+    gap: 5px 8px;
+  }
+}

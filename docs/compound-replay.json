@@ -1,0 +1,755 @@
+{
+  "format": "jp-law-compound-replay/v1",
+  "commit": "46ce1543478d1d2d19956e99f296319b23d7f8bb",
+  "base": "https://muratataturo.github.io/japan-law-as-code/",
+  "checkedAt": "2026-12-18T11:10:21.095Z",
+  "browserName": "chromium",
+  "browser": "159.0.8154.112",
+  "engineId": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+  "consultId": "7a29bd431b771c82438c0cb2d9a81649126ffbaf77ff0be93603ea87ec26df18",
+  "summary": {
+    "questions": 21,
+    "topics": 37,
+    "parts": 48,
+    "turns": 156,
+    "links": 5,
+    "review": 1,
+    "blocked": 1
+  },
+  "rows": [
+    {
+      "id": "shift",
+      "scenario": "fe37a40908cfcebd2d3b8baac5bc54d78916f6324c6ce12e76a6e03f09989d69",
+      "order": [
+        "wage",
+        "break",
+        "leave"
+      ],
+      "turns": [
+        {
+          "example": "wage-tokyo-before",
+          "rule": "wage",
+          "questions": [
+            "prefecture",
+            "day",
+            "hourly",
+            "applicability"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "break-overtime",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "leave-four",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "ad8d06c1e532bff3ad8d401ae8a452a5d93e0c7d3f75d4e63f8f7f5046a17eaf"
+    },
+    {
+      "id": "paid-days",
+      "scenario": "52d6d958a495c92ecd577e2afc2cbdfdcefa93573a998b826300eae8c6477af7",
+      "order": [
+        "leave",
+        "designation"
+      ],
+      "turns": [
+        {
+          "example": "leave-full",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "designation-three",
+          "rule": "designation",
+          "questions": [
+            "credited",
+            "applicability"
+          ],
+          "status": "calculated",
+          "from": "leave"
+        }
+      ],
+      "sha256": "6e63e4df125740e94947fc916b39bca7717c649e806513b88ff401d37dfdad46"
+    },
+    {
+      "id": "contract",
+      "scenario": "686539133635b6a2f4e851344e4e429aea73c49f21b92139eb503cd61913e144",
+      "order": [
+        "notice",
+        "conversion"
+      ],
+      "turns": [
+        {
+          "example": "conversion-three",
+          "rule": "conversion",
+          "questions": [
+            "contracts",
+            "months",
+            "applicability"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "notice-twenty",
+          "rule": "notice",
+          "questions": [
+            "notice",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "7e1e68770c97454fa36f8ad948f317059a0f815fcd14103b31408b9c2fa4643b"
+    },
+    {
+      "id": "birth",
+      "scenario": "4f423eca64ace5bc11bdffa6a55f803add021963f9f7b07653481995f8622af6",
+      "order": [
+        "registry",
+        "postpartum"
+      ],
+      "turns": [
+        {
+          "example": "registry-birth",
+          "rule": "registry",
+          "questions": [
+            "location",
+            "on"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "postpartum-week6",
+          "rule": "postpartum",
+          "questions": [
+            "day",
+            "request",
+            "doctor"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "953736a427421413f89906a24614953bd30642c00b3bada321946206bb991ee7"
+    },
+    {
+      "id": "wages",
+      "scenario": "02a12f7dcb07a6af34c2437cf096938110eaaa36e61eb86c9bcc762c0f9c29bc",
+      "order": [
+        "wage-conversion",
+        "break"
+      ],
+      "turns": [
+        {
+          "example": "wage-conversion-a",
+          "rule": "wage-conversion",
+          "questions": [
+            "daily",
+            "monthly",
+            "excluded",
+            "annualDays",
+            "minutes",
+            "requiredRate",
+            "applicability"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "break-overtime",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "30e434e8b6232ea66377719c1f5eb14277972f3b361cc185ed29de6b4966b361"
+    },
+    {
+      "id": "commission",
+      "scenario": "dfd23b013a42c60b974834435f4fde5519f8a090dd49680277e659f1e7ba40bc",
+      "order": [
+        "wage-commission",
+        "leave"
+      ],
+      "turns": [
+        {
+          "example": "wage-commission-c",
+          "rule": "wage-commission",
+          "questions": [
+            "fixed",
+            "variable",
+            "scheduled",
+            "actual",
+            "requiredRate",
+            "applicability"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "leave-four",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "2c22abcce663a2bbba18b11a6bc4026703d94400082ad88442a24f30bfbae9dd"
+    },
+    {
+      "id": "vote",
+      "scenario": "08269a538cf32394c96be8ccc8c772974565f70921558ae0ca0bed1ae735d155",
+      "order": [
+        "adult",
+        "election"
+      ],
+      "turns": [
+        {
+          "example": "adult-eve",
+          "rule": "adult",
+          "questions": [
+            "born",
+            "on"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "election-eve",
+          "rule": "election",
+          "questions": [
+            "on",
+            "post"
+          ],
+          "status": "met",
+          "from": "adult"
+        }
+      ],
+      "sha256": "946e17906d1a3cec20dc3680481e00dd03cb501cce6097a5b46e2efb5e402522"
+    },
+    {
+      "id": "marriage",
+      "scenario": "b143569bbead0c49af22b6f90f935a83a6ebb392ef2c2fe7cf7269f6c04ce875",
+      "order": [
+        "adult",
+        "marriage"
+      ],
+      "turns": [
+        {
+          "example": "marriage-both",
+          "rule": "marriage",
+          "questions": [
+            "first",
+            "second"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "adult-reform",
+          "rule": "adult",
+          "questions": [
+            "born",
+            "on"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "a158d9965083fd04c24141cc90e88ddb077dd89354f821ddea069b42e4a88b65"
+    },
+    {
+      "id": "calendar",
+      "scenario": "beff021af107813516a6adfbb38705bcb13ac34b7a8c5552d1a4f7a2b4946553",
+      "order": [
+        "holiday",
+        "period"
+      ],
+      "turns": [
+        {
+          "example": "holiday-foundation",
+          "rule": "holiday",
+          "questions": [
+            "day"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "period-leap",
+          "rule": "period",
+          "questions": [
+            "event",
+            "start",
+            "unit",
+            "amount",
+            "custom"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "58ea54c265829d4f3cd6685d1f0491153b0e6f03b1adfdd3661da910a54e965c"
+    },
+    {
+      "id": "appeal",
+      "scenario": "9b3c272bb137893e18affe209d09884a08bcf2de805722407dfee94effdcae3a",
+      "order": [
+        "appeal",
+        "suit"
+      ],
+      "turns": [
+        {
+          "example": "appeal-short",
+          "rule": "appeal",
+          "questions": [
+            "made",
+            "learned",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "suit-normal",
+          "rule": "suit",
+          "questions": [
+            "applicability"
+          ],
+          "status": "calculated",
+          "from": "appeal"
+        }
+      ],
+      "sha256": "ad1714b5fa2af58782a8a67e7e107e64e9644351ad2ab58d2e60c57ea0d28dd0"
+    },
+    {
+      "id": "courts",
+      "scenario": "9c4595e82216e11813f5b2ed43ff9e2b0f85745e9985f225e5fd5150e45bc7b6",
+      "order": [
+        "court-day",
+        "holiday"
+      ],
+      "turns": [
+        {
+          "example": "court-day-september",
+          "rule": "court-day",
+          "questions": [
+            "end",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "holiday-bridge",
+          "rule": "holiday",
+          "questions": [
+            "day"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "149eef1b44a8f3a2dc135edb55f65c298db1c7a99aaa5d9520e98558d99ff9ee"
+    },
+    {
+      "id": "family",
+      "scenario": "1ed8baf406bcccaea50d60811f79d73b1b4ae0abc6a5d50d31ada983b7a6fcba",
+      "order": [
+        "allowance",
+        "inheritance",
+        "estate"
+      ],
+      "turns": [
+        {
+          "example": "allowance-three",
+          "rule": "allowance",
+          "questions": [
+            "others",
+            "adopted",
+            "natural",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "inheritance-two",
+          "rule": "inheritance",
+          "questions": [
+            "spouse",
+            "children",
+            "grandchildren",
+            "ancestors",
+            "full",
+            "half",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "estate-nta",
+          "rule": "estate",
+          "questions": [
+            "taxable",
+            "applicability"
+          ],
+          "status": "calculated",
+          "from": "inheritance"
+        }
+      ],
+      "sha256": "7d80f1b02882d5dc454e92368d86c71ae3b46432fe84ea590b346e8c0b632e0c"
+    },
+    {
+      "id": "pay-gift",
+      "scenario": "152f7320bda1b858d7ffd5687a8917b8a6099d20894f0e4cafd6dff53f78ed01",
+      "order": [
+        "salary",
+        "gift"
+      ],
+      "turns": [
+        {
+          "example": "salary-50m",
+          "rule": "salary",
+          "questions": [
+            "profile",
+            "insurance",
+            "locality"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "gift-mixed",
+          "rule": "gift",
+          "questions": [
+            "general",
+            "preferred",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "448bf407658cae2778970fdc4e751b452e3afcb1ddf99e0c16d4d7498f0bd7ae"
+    },
+    {
+      "id": "taxes",
+      "scenario": "9859218013940b59ffc7cc25377a6c46cfc764f23c57f78a5e05a971509ef164",
+      "order": [
+        "income",
+        "gift",
+        "allowance",
+        "estate"
+      ],
+      "turns": [
+        {
+          "example": "income-nta",
+          "rule": "income",
+          "questions": [
+            "taxable",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "gift-mixed",
+          "rule": "gift",
+          "questions": [
+            "general",
+            "preferred",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "allowance-three",
+          "rule": "allowance",
+          "questions": [
+            "others",
+            "adopted",
+            "natural",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "estate-nta",
+          "rule": "estate",
+          "questions": [
+            "taxable",
+            "spouse",
+            "children",
+            "grandchildren",
+            "ancestors",
+            "full",
+            "half",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "c2faae4c173c67e309a1540f26b9e17d430f520fc1fd807ed3f9e2491581d7be"
+    },
+    {
+      "id": "loan",
+      "scenario": "1535fe078cd016e08e87b3f831ab472251024e2fbe2ff6bb9808a47922d3f8d7",
+      "order": [
+        "interest",
+        "damages"
+      ],
+      "turns": [
+        {
+          "example": "interest-limit",
+          "rule": "interest",
+          "questions": [
+            "principal",
+            "rate",
+            "kind",
+            "balance"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "damages-private",
+          "rule": "damages",
+          "questions": [
+            "rate",
+            "kind"
+          ],
+          "status": "met",
+          "from": "interest"
+        }
+      ],
+      "sha256": "977a8efeaec3784a2c40712e76892ff47f9a66f9638233f1577514eaf82ababe"
+    },
+    {
+      "id": "shop",
+      "scenario": "3e609ede73d7a22e1f5055d6691f901a56081f45305a8d288479cfada52916b9",
+      "order": [
+        "cancellation",
+        "consumer-delay"
+      ],
+      "turns": [
+        {
+          "example": "cancellation-venue",
+          "rule": "cancellation",
+          "questions": [
+            "applicability",
+            "fee",
+            "average"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "consumer-delay-limit",
+          "rule": "consumer-delay",
+          "questions": [
+            "applicability",
+            "rate"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "e552206b9b1775df91f28600feb28233e917f6f498f3543f86775afbc05a0ed0"
+    },
+    {
+      "id": "online",
+      "scenario": "3ad9a06e7e09782faff6cf0754d6c26741bce3a433e058c6aa9f42eafbfa26ce",
+      "order": [
+        "minor",
+        "mail-return",
+        "cooling"
+      ],
+      "turns": [
+        {
+          "example": "minor-purchase",
+          "rule": "minor",
+          "questions": [
+            "action"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "cooling-online",
+          "rule": "cooling",
+          "questions": [
+            "method"
+          ],
+          "status": "review"
+        },
+        {
+          "example": "mail-return-no-terms",
+          "rule": "mail-return",
+          "questions": [
+            "terms",
+            "received"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "7e664a8f397377ad85c9639919a5c4c02a11acc739084471c73c2eb9329afa27"
+    },
+    {
+      "id": "housing",
+      "scenario": "fd6d97a3b99515faa61ff5c4a541b05b82a5e57e0aea028ea8a753e541da8c31",
+      "order": [
+        "land",
+        "building"
+      ],
+      "turns": [
+        {
+          "example": "building-short",
+          "rule": "building",
+          "questions": [
+            "months",
+            "kind"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "land-new",
+          "rule": "land",
+          "questions": [
+            "stage",
+            "years",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "13a1a1f1928b6f1522c979ff09a3cd8ef6bca41e902b15edd9ac94813d87257e"
+    },
+    {
+      "id": "assembly",
+      "scenario": "231151f03b5a54613c14ffad6fe7cb5d014c4a0feb197a53b08a76c7aee963a9",
+      "order": [
+        "quorum",
+        "repass",
+        "amendment"
+      ],
+      "turns": [
+        {
+          "example": "quorum-third",
+          "rule": "quorum",
+          "questions": [
+            "seats",
+            "present"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "repass-two-thirds",
+          "rule": "repass",
+          "questions": [
+            "seats",
+            "present",
+            "yes"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "amendment-both",
+          "rule": "amendment",
+          "questions": [
+            "lower",
+            "lowerYes",
+            "upper",
+            "upperYes"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "06629c6ecfdb32460b441490a1ef66bed95755e13afdf97702c23c04d97af709"
+    },
+    {
+      "id": "votes",
+      "scenario": "d1468e346e205eaa54d663e91b9e3ac32c882da93f9647eb92a4a431d4b5be78",
+      "order": [
+        "stock",
+        "quorum"
+      ],
+      "turns": [
+        {
+          "example": "stock-special",
+          "rule": "stock",
+          "questions": [
+            "kind",
+            "total",
+            "attending",
+            "votes",
+            "applicability"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "quorum-third",
+          "rule": "quorum",
+          "questions": [
+            "seats",
+            "present"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "278578095d29922431bad811b560bb82ddc72424f4cae48c8e86da987f75cb4f"
+    },
+    {
+      "id": "blocked",
+      "scenario": "bffebef3dcdfafdc1ca22a5abef8bc95bdc4dd92ee6fa913009ddffad42c4b65",
+      "order": [
+        "break",
+        "wage"
+      ],
+      "turns": [
+        {
+          "example": "break-impossible",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "invalid"
+        },
+        {
+          "example": "wage-tokyo-before",
+          "rule": "wage",
+          "questions": [
+            "prefecture",
+            "day",
+            "hourly",
+            "applicability"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "c22a74abf436aa2b09d48ab678814351ca1d284cd4563718f92921e833bfbbb5"
+    }
+  ]
+}
