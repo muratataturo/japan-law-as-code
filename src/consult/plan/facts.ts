@@ -1,0 +1,112 @@
+import type { Rule, Facts } from '../../engine.ts'
+import { unambiguousText } from '../../router/inputs.ts'
+import { start, type Dialog } from '../dialog.ts'
+import { readReply } from '../reply.ts'
+import { quantityWords } from '../numbers.ts'
+import { salaryFacts } from './salary-input.ts'
+import { topicRule } from './topics.ts'
+
+type Label = [key: string, pattern: RegExp]
+// An amount in one clause must be tied to its own subject. No attribution by order.
+const anchors: Record<string, Label[]> = {
+  income: [
+    ['taxable', /(?<!非)(?:課税所得|課税総所得金額|所得控除後の総所得金額)(?:が|は|:)?([\d,億万]+円)/g],
+  ],
+  estate: [['taxable', /(?:課税遺産総額|基礎控除後の遺産額)(?:が|は|:)?([\d,億万]+円)/g]],
+  gift: [
+    ['general', /一般贈与(?:財産)?(?:の合計)?(?:が|は|:)?([\d,億万]+円)/g],
+    ['preferred', /特例贈与(?:財産)?(?:の合計)?(?:が|は|:)?([\d,億万]+円)/g],
+  ],
+  interest: [
+    [
+      'rate',
+      /(?<!遅延|延滞|損害金の|損害金)(?:通常(?:の)?(?:利率|年率|金利|利息)|年利|利息|借入金利)(?:が|は|:)?(?:年率?|年利)?(\d+(?:\.\d{1,2})?%)/g,
+    ],
+  ],
+  damages: [
+    [
+      'rate',
+      /(?:遅延損害金|遅延利率|遅延利息|延滞利息)(?:の(?:年率|利率))?(?:が|は|:)?(?:年利|年率?)?(\d+(?:\.\d{1,2})?%)/g,
+    ],
+  ],
+  designation: [['credited', /(?:本人請求と計画年休で取得済み|本人請求で取得済み)(?:は|が|:)?(\d+日)/g]],
+  wage: [['hourly', /(?<!希望|最低|想定|平均)時給(?:は|が|:)?([\d,万]+円)/g]],
+}
+
+function capture(rule: Rule, facts: Facts, key: string, s: string, pattern: RegExp) {
+  const matches = [...s.matchAll(pattern)]
+  if (matches.length !== 1) return
+  const m = matches[0]
+  const before = s.slice(0, m.index)
+  const after = s.slice(m.index! + m[0].length)
+  if (
+    /(?:最低|平均|希望|予定|想定|以前の|他の|別の|ではない|非|ほかの|不明な|前の|[他別])$/.test(before) ||
+    /^(?:[\d.半%]|から|分の|超|強|弱|未満|以外|では|ずつ|と\d|か\d|欲し|増|減|予定|希望)/.test(after)
+  )
+    return
+  if (
+    key === 'rate' &&
+    rule.id === 'interest' &&
+    /(?:遅延|延滞|損害金|返済が遅).{0,8}$/.test(before.split(/[、。;!?]/).at(-1)!)
+  )
+    return
+  const reply = readReply(rule, key, facts, m[1])
+  if (reply.kind === 'answer') facts[key] = reply.value
+}
+
+export function draft(id: string, question: string, ids: string[]): Dialog {
+  const rule = topicRule(id)
+  if (!rule) throw Error('未収録のテーマです。')
+  if (id === 'salary') {
+    const facts = salaryFacts(question)
+    return { ...start(rule, question, facts), proposed: Object.keys(facts) }
+  }
+  const d = start(rule, question)
+  if (ids.length <= 1) return d
+  const facts = { ...d.facts }
+  const raw = unambiguousText(question.replaceAll('どちらも', '両方とも'))
+  if (!raw) return d
+  const s = quantityWords(raw).replaceAll('パーセント', '%')
+  if (!unambiguousText(s)) return d
+  const multipleLoans = ids.filter((t) => ['interest', 'consumer-delay', 'damages'].includes(t)).length > 1
+  if (multipleLoans && ['interest', 'consumer-delay', 'damages'].includes(id)) {
+    // An isolated quoted rate is not necessarily both the ordinary rate and the late rate.
+    delete facts.rate
+    if ((s.match(/元本/g) ?? []).length > 1 || /別の借|他の借|複数の借|別の貸|ほかの貸|貸付先が違/.test(s))
+      delete facts.principal
+  }
+  if (!/希望|想定|予定|求人|欲しい|見込|別件|別の人|違う人|異なる|訂正|別の契約|他の契約/.test(s)) {
+    for (const [key, pattern] of anchors[id] ?? []) {
+      if (key === 'rate' && ids.includes('consumer-delay') && id === 'damages') continue
+      if (key === 'rate' && id === 'interest') {
+        // A late-payment clause can itself say 年利. Remove it before looking for the ordinary rate.
+        const ordinary = s.replace(
+          /(?:遅延損害金|遅延利息|遅延利率|延滞利息)(?:の(?:年率|利率))?(?:が|は|:)?(?:年利|年率?)?\d+(?:\.\d+)?%/g,
+          '、',
+        )
+        capture(rule, facts, key, ordinary, pattern)
+      } else capture(rule, facts, key, s, pattern)
+    }
+  }
+  // The date for a different procedure, a birthday, etc. does not identify a work day or holiday.
+  if (
+    (id === 'holiday' || id === 'wage') &&
+    ids.some(
+      (key) => key !== id && Object.values(topicRule(key)!.fields).some((field) => field.type === 'date'),
+    )
+  ) {
+    if (id === 'wage' && !/勤務日|働いた日|勤務し|働いた|出勤し/.test(s)) delete facts.day
+    if (
+      id === 'holiday' &&
+      !/(?:\d日|今日|昨日|明日|\d{4}[-/]\d+[-/]\d+)(?:って|は|が|も|の)?(?:国民の)?(?:祝日|休日)|(?:祝日|休日)か(?:どうか)?(?:知りたい|調べたい)日/.test(
+        s,
+      )
+    )
+      delete facts.day
+  }
+  if (ids.includes('land') && ids.includes('building') && /契約期間/.test(s)) {
+    if (id === 'land') delete facts.years
+    if (id === 'building') delete facts.months
+  }
+  return { ...d, facts, proposed: Object.keys(facts) }
+}

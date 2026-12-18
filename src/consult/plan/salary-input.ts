@@ -1,0 +1,130 @@
+import { yen } from '../../router/inputs.ts'
+import type { Facts } from '../../engine.ts'
+import { smallNumbers } from '../numbers.ts'
+
+const annual = /年収|年俸|給与収入|給与年額|年間の?給与|額面年収|年間支給額|給与の支払金額/
+const specific = /住民税|区民税|市県民税|都民税|森林環境税|復興特別所得税/
+const burden =
+  /所得税|諸税|税金|諸々の税|各税|課税額|税負担|税額|税の(?:内訳|合計|種類)|課税所得|何税|何の税|税(?:は|が|って)?いくら|何が引かれ|何を引かれ|税別の内訳|税率|税引き?後|手取り|引かれる税|いくら引かれ|確定申告/
+const outside =
+  /税務署|納税証明|還付金|納付書|申告書の書き方|ふるさと納税(?:の)?(?:上限|限度)|法人(?:税|の売上)|世帯年収|合算年収/
+export function salaryIntent(question: string) {
+  const s = question.normalize('NFKC').replace(/\s/g, '')
+  if (outside.test(s) && !specific.test(s) && !s.includes('所得税')) return false
+  if (/住民税(?:の|が|を)?(?:滞納|支払方法|納付方法|納付期限|通知書|納税証明)/.test(s) && !annual.test(s))
+    return false
+  const context = annual.test(s) || /会社員|サラリーマン|月給|給与(?:明細|所得|額)?|給料/.test(s)
+  if (specific.test(s)) return true
+  if (/日給・月給の時間換算|月給の換算/.test(s) && !annual.test(s)) return false
+  if (!burden.test(s)) return false
+  if (/(?:課税所得|所得控除後)(?:が|は|:)?[\d,]+万?円/.test(s) && !specific.test(s) && !annual.test(s))
+    return false
+  if (context) return true
+  return (
+    /(?:億|万)円?(?:の|で|なら|だったら|の場合の?)(?:それぞれの|各種の|各)?税金/.test(s) &&
+    !/(?:所得|遺産|相続|贈与|不動産|売上|利益|退職|投資)/.test(s)
+  )
+}
+
+// Explicit units in original prose. Bare yen are allowed only in a dedicated reply.
+export function yenAmount(input: string) {
+  const s = input.normalize('NFKC').trim().replace(/円$/, '')
+  const m = /^([1-9])([千百十])万$/.exec(s)
+  if (m) return Number(m[1]) * ({ 千: 10000000, 百: 1000000, 十: 100000 } as Record<string, number>)[m[2]]
+  return yen(smallNumbers(s))
+}
+
+const amount = String.raw`(?:[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*)(?:円)?`
+const labels = String.raw`(?:額面年収|給与年収|年収|年俸|(?:給料|給与)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
+const insurance = String.raw`(?:(?:年間の?|年額)?(?:社会保険料(?:控除)?|社保(?:料|控除)?)(?:の)?(?:年額|年間|合計額|合計|総額|控除額)?)`
+const glue = String.raw`(?:が|は|:|=|の|で|として)?(?:税込み?|額面|年額)?`
+const lead =
+  /(?:前の|以前の|仮の|去年の|希望|平均|世帯|合算|前年の|昨年の|手取り|月の|毎月の|月額の|別の|事業の|経費後の|控除後の|税引き?後の|除く|目標|年間ではなく|非)$/
+const trail =
+  /^(?:[0-9〇零一二三四五六七八九十百千万億.円半%]|[か,、やと]\d|台|強|弱|ずつ|に増|に減|前後|程度|ぐらい|くらいの|くらいで|以上|超|以下|未満|から|以外|を除|ではな|でな|じゃな|[よ]り|にしたい|を目指|と聞|かも|以内|ごと|\/|毎月|月額)/
+function labelled(s: string, label: string, reverse = false) {
+  const match = new RegExp(
+    reverse ? '(' + amount + ')(?:の|が)(' + label + ')' : '(' + label + ')' + glue + '(' + amount + ')',
+    'g',
+  )
+  const hits = [...s.matchAll(match)]
+  if (hits.length !== 1) return
+  const m = hits[0]
+  const before = s.slice(0, m.index)
+  const after = s.slice(m.index! + m[0].length)
+  const raw = m[reverse ? 1 : 2]
+  if (!/[万億円]$/.test(raw) || lead.test(before) || trail.test(after)) return
+  if (reverse && /[\d.,\-+−〇零一二三四五六七八九十百千万億]/.test(before.slice(-1))) return
+  const n = yenAmount(raw)
+  if (n !== undefined && n <= 1_000_000_000_000) return n
+}
+
+export function salaryScopeWarnings(text: string) {
+  const s = text.normalize('NFKC').replace(/\s/g, '')
+  const notices: string[] = []
+  if (
+    /(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|去年|来年|前年|前年度/.test(
+      s,
+    )
+  )
+    notices.push(
+      '年の指定を確認してください。選べるのは2026年の給与と、それに対応する2027年度の地域の税です。',
+    )
+  if (
+    /個人事業|事業所得|フリーランス|副業|不動産所得|複数の収入|配当|株の利益|年金収入|退職金|海外居住|非居住者|売上|世帯|夫婦|扶養(?!なし|は?いな)|配偶者(?!なし|は?いな)|住宅ローン|ふるさと納税|医療費控除|生命保険料控除/.test(
+      s,
+    )
+  )
+    notices.push(
+      '給与以外の所得・家族構成・追加の控除などはこの試算に反映できません。条件が異なる場合は個別確認を選んでください。',
+    )
+  return notices
+}
+export function salaryWarnings(text: string) {
+  const s = text.normalize('NFKC').replace(/\s/g, '')
+  const notices = salaryScopeWarnings(text)
+  if (/月給|月収/.test(s) && !annual.test(s))
+    notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
+  if (
+    /社会保険料(?!控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険料|社保(?:料)?(?:は|も|を)?いくら/.test(
+      s,
+    )
+  )
+    notices.push('保険料そのものの算出は対象外です。負担した額を所得控除として入力できます。')
+  if (/手取り|差し引き|税引き?後/.test(s))
+    notices.push(
+      '同じ給与に対応する税額と入力した社会保険料を引いた年間の参考額まで計算できます。月々の振込額は扱いません。',
+    )
+  return notices
+}
+
+export function salaryFacts(text: string): Facts {
+  if (text.length > 300) return {}
+  const normalized = text.normalize('NFKC')
+  if (/\d\s+\d/.test(normalized)) return {}
+  const s = normalized.replace(/\s/g, '')
+  if (
+    /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|賞与(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
+      s,
+    )
+  )
+    return {}
+  const facts: Facts = {}
+  if (
+    (s.match(new RegExp(labels, 'g')) ?? []).length === 1 &&
+    !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|売上|事業所得|個人事業|フリーランス|非居住者|年金収入|昨年|去年|前年/.test(
+      s,
+    )
+  ) {
+    const value = labelled(s, labels) ?? labelled(s, labels, true)
+    if (value !== undefined) facts.gross = value
+  }
+  if (
+    !/毎月|月額|月々|見積|健康保険|介護保険|厚生年金|手取り年収/.test(s) &&
+    (s.match(/社会保険料|社保/g) ?? []).length === 1
+  ) {
+    const value = labelled(s, insurance)
+    if (value !== undefined && value <= 330_000_000) facts.insurance = value
+  }
+  return facts
+}

@@ -50,7 +50,7 @@ const corpus = prototypes.map(({ id, phrases }) => ({
 }))
 // Deterministic character n-gram retrieval. A ranking score is not a probability.
 // Exact matching provides an explanation for short inputs, cosine handles minor wording changes.
-export function route(question: string, contextual = true): Routing {
+export function route(question: string, contextual = true, limit = 3): Routing {
   const text = strip(question.slice(0, 300))
   if (text.length < 2) return { state: 'outside', matches: [] }
   const q = vector(text)
@@ -85,7 +85,7 @@ export function route(question: string, contextual = true): Routing {
     })
     .filter((x) => (!contextual || !excluded(x.id, text)) && (x.direct || x.score >= 38))
     .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1))
-    .slice(0, 3)
+    .slice(0, limit)
   if (!matches.length) return { state: 'outside', matches: [] }
   const top = matches[0]
   const multiple =
