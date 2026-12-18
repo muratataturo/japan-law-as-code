@@ -1,5 +1,5 @@
 import { entryFields } from '../../src/consult/fields.ts'
-import { Check, ChevronRight, BookOpenText, Pencil, Clock3 } from 'lucide-react'
+import { Check, CheckCheck, ChevronRight, BookOpenText, Pencil, Clock3 } from 'lucide-react'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import { fieldError } from '../../src/engine.ts'
@@ -79,6 +79,45 @@ export function Summary({
         </h2>
         <p>{rule.scope}</p>
       </div>
+    </div>
+  )
+}
+
+const shortLabels: Record<string, Record<string, string>> = {
+  leave: { months: '勤続期間', minutes: '週所定労働時間', days: '所定労働日数', period: '日数の単位' },
+  wage: { prefecture: '勤務先', hourly: '時給' },
+  break: { work: '実労働時間', rest: '休憩時間' },
+}
+
+export function Readback({
+  session,
+  recent,
+  edit,
+}: {
+  session: Dialog
+  recent?: string
+  edit: (key: string) => void
+}) {
+  const { rule, facts, skipped, proposed } = session
+  const items = entryFields(rule, facts).filter(([key]) => (recent ? recent === key : proposed.includes(key)))
+  if (!items.length) return null
+  const many = items.length > 2
+  return (
+    <div className={'ask-read' + (many ? ' many' : '')}>
+      <span>
+        <CheckCheck size={15} />
+        {recent ? '前の回答' : many ? '質問から' + items.length + '項目を仮入力' : '質問から'}
+      </span>
+      {items.map(([key, field]) => (
+        <button key={key} type="button" onClick={() => edit(key)}>
+          <span className="read-content">
+            <span>{shortLabels[rule.id]?.[key] ?? field.label}</span>
+            <b>{skipped.includes(key) ? 'あとで回答' : formatValue(field, facts[key])}</b>
+          </span>
+          <span className="sr-only">を変更</span>
+          <Pencil size={12} />
+        </button>
+      ))}
     </div>
   )
 }
