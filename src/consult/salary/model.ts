@@ -13,7 +13,7 @@ export const scope =
 // Extra steps cite the separate official guidance ledger, not an unrelated statutory paragraph.
 export const salary = rule({
   id: 'salary',
-  name: '給与年収と税金の内訳',
+  name: '年収と税金の内訳',
   area: '税金',
   primary: 'income.89.1',
   question: '給与収入から所得税・復興特別所得税・住民税・森林環境税を試算すると？',
@@ -24,10 +24,10 @@ export const salary = rule({
       '収入と控除の前提',
       {
         standard: '給与のみ・扶養やほかの控除なし',
-        example: '同じ条件で試算例を見る',
+        example: '2026年・給与のみの仮定で試す',
         review: '別の年・事業所得・扶養などがある',
       },
-      '2026年に日本に住む成人で、配偶者・扶養親族はなく、給与のほかに所得がない場合です。基礎控除と社会保険料控除を反映します。',
+      '2026年に日本に住む成人で、給与のみ、配偶者・扶養親族なしのケースです。',
     ),
     gross: integer(
       '給与年収',

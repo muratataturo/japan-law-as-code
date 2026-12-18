@@ -29,6 +29,12 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  salary: {
+    profile: 'どの条件で試算しますか？',
+    gross: '2026年の給与年収はいくらですか？',
+    insurance: '年間の社会保険料控除はいくらですか？',
+    locality: '翌年度の住民税と森林環境税も含めますか？',
+  },
   break: {
     work: '休憩を除いて、何時間働きましたか？',
     rest: '勤務の途中で、自由に休めた時間はどれくらいですか？',

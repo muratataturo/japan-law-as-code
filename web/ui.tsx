@@ -21,7 +21,7 @@ import {
   NotebookText,
 } from 'lucide-react'
 import { statusNames } from '../src/engine.ts'
-import type { Status, Facts, Decision } from '../src/engine.ts'
+import type { Status, Facts, Decision, Rule } from '../src/engine.ts'
 import { rules, getRule } from '../src/registry.ts'
 import { articleLink } from '../src/provision-index.ts'
 import { cite, asOf } from '../src/source.ts'
@@ -390,16 +390,29 @@ export function AreaChips({ area, onChange }: { area: string; onChange: (s: stri
     </div>
   )
 }
-export function RulePicker({ close, select }: { close: () => void; select: (id: string) => void }) {
+export function RulePicker({
+  close,
+  select,
+  extra,
+}: {
+  close: () => void
+  select: (id: string) => void
+  extra?: Rule
+}) {
   const [q, setQ] = useState(''),
     [area, setArea] = useState('')
-  const selected = rules.filter(
+  const selected = (extra ? [extra, ...rules] : rules).filter(
     (r) =>
       (!area || r.area === area) &&
       normal([r.name, r.question, cite(r.primary).label, r.area, r.id].join(' ')).includes(normal(q)),
   )
   return (
-    <Dialog wide title="ルールを選ぶ" eyebrow={rules.length + 'ルールを収録'} close={close}>
+    <Dialog
+      wide
+      title="ルールを選ぶ"
+      eyebrow={rules.length + 'ルールを収録' + (extra ? '・給与試算にも対応' : '')}
+      close={close}
+    >
       <div className="dialog-content">
         <SearchBox value={q} setValue={setQ} placeholder="ルール名・法令名で探す" />
         <AreaChips area={area} onChange={setArea} />
@@ -414,7 +427,7 @@ export function RulePicker({ close, select }: { close: () => void; select: (id: 
             >
               <div>
                 <span className="meta">
-                  {r.area}　{cite(r.primary).label}
+                  {r.area}　{extra?.id === r.id ? '2026年分の給与試算' : cite(r.primary).label}
                 </span>
                 <strong>{r.name}</strong>
                 <span>{r.question}</span>

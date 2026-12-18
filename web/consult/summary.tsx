@@ -9,11 +9,13 @@ export function Summary({
   active,
   edit,
   held,
+  origins,
 }: {
   session: Dialog
   active?: string
   edit: (key: string) => void
   held: boolean
+  origins?: Record<string, { from: string }>
 }) {
   const { rule, proposed, facts, skipped } = session
   const fields = entryFields(rule, facts)
@@ -53,6 +55,7 @@ export function Summary({
                   <span className="ask-list-key">
                     {field.label}
                     {proposed.includes(key) && <small>質問から</small>}
+                    {origins?.[key] && <small>引き継ぎ</small>}
                   </span>
                   <b>
                     {has

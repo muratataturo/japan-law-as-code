@@ -17,6 +17,10 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  salary: {
+    gross: [3000000, 5000000, 10000000, 50000000],
+    insurance: [0, 500000, 1000000, 1500000, 2000000],
+  },
   break: { work: [360, 480, 481, 540], rest: [0, 30, 45, 60] },
   leave: {
     months: [6, 18, 30, 42],
@@ -112,6 +116,11 @@ function examples(rule: Rule, key: string, facts: Facts) {
     if (key === 'total' && facts.months === 6) return [60, 100, 120]
     if (key === 'attended' && typeof facts.total === 'number')
       return [0, ...all.filter((v) => v < Number(facts.total)), facts.total].slice(-4)
+  }
+  if (id === 'salary' && key === 'insurance' && typeof facts.gross === 'number') {
+    const limit = facts.gross
+    const amounts = limit < 5000000 ? [0, 100000, 200000, 300000, 500000] : all
+    return amounts.filter((amount) => amount <= limit)
   }
   if (id === 'interest' && key === 'balance' && facts.kind === 'single') return [0]
   if (id === 'period' && key === 'amount' && facts.unit === 'days') return [7, 14, 30]
