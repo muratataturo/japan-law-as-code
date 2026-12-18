@@ -190,6 +190,19 @@
       "htmlTitle": "選挙クイズ 新潟市"
     },
     {
+      "url": "https://www.city.shinjuku.lg.jp/kusei/soumu02_002009.html",
+      "examples": [
+        "appeal-january",
+        "appeal-late"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 73980,
+      "sha256": "5c8c2fed685b94de2fe5123638ba0e3c25b06a4895c733390a7f46229009c4bf",
+      "htmlTitle": "審査請求（不服申立て）について：新宿区"
+    },
+    {
       "url": "https://www.coj.gr.jp/injunction/topic_250807_02.html",
       "examples": [
         "consumer-delay-rent"
@@ -229,6 +242,35 @@
       "type": "application/pdf",
       "bytes": 15863,
       "sha256": "e18c0d4a350a24e9ca195d2783b6f17ae32099d601c51c7e6ed9d092287a06d8"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84341.pdf",
+      "examples": [
+        "damages-old",
+        "damages-today",
+        "damages-today-private"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 148386,
+      "sha256": "733c1c811f50608c062685b2558312c90d995561efc80de302692a86e7b4bdd1"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91290.pdf",
+      "examples": [
+        "suit-miso",
+        "suit-miso-calendar"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=3"
+      ],
+      "type": "application/pdf",
+      "bytes": 318344,
+      "sha256": "43498e4590455d4bc3560c47c83f03ad687bf383a620071141cea2f333c085d9"
     },
     {
       "url": "https://www.fsa.go.jp/policy/kashikin/04.pdf",
@@ -393,6 +435,47 @@
       "htmlTitle": "最低賃金額以上かどうかを確認する方法｜厚生労働省"
     },
     {
+      "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001399558.pdf",
+      "examples": [
+        "building-six",
+        "building-six-unclear"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=39"
+      ],
+      "type": "application/pdf",
+      "bytes": 3016471,
+      "sha256": "4cffd5151bbf82ab8c5b06e59678424168910384ac886c26d8f899dde7accd9c"
+    },
+    {
+      "url": "https://www.mlit.go.jp/report/press/content/001487604.pdf",
+      "examples": [
+        "building-fixed-short"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=26"
+      ],
+      "type": "application/pdf",
+      "bytes": 5786748,
+      "sha256": "5e8f39ef4a142d485f4b1eb97196cbf29230fc7a6471407b6d9f7be9965c99a0"
+    },
+    {
+      "url": "https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000106.html",
+      "examples": [
+        "land-business",
+        "land-longer",
+        "land-ordinary"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 24697,
+      "sha256": "bf201d39a22fcc7736dc76ea7445fc0f1ec895a231cf9b99a5516c17b768224e",
+      "htmlTitle": "建設産業・不動産業：定期借地権の解説 - 国土交通省"
+    },
+    {
       "url": "https://www.mofa.go.jp/mofaj/toko/todoke/koseki/",
       "examples": [],
       "rules": [
@@ -432,6 +515,20 @@
       "bytes": 29883,
       "sha256": "dfe5f0f0fdaa256571399f53d00b22414564fd6723cc93f892c5b94d47646084",
       "htmlTitle": "法務省：出生届"
+    },
+    {
+      "url": "https://www.moj.go.jp/content/001300586.pdf",
+      "examples": [
+        "marriage-after",
+        "marriage-before"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=6"
+      ],
+      "type": "application/pdf",
+      "bytes": 3893130,
+      "sha256": "dc70d72d70e46aa572eb883d526dc10b7d259ac4fa26af66bc6ea8bc41690263"
     },
     {
       "url": "https://www.moj.go.jp/seinen/chapter_02/commentary.html",
@@ -721,10 +818,14 @@
     {
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",
       "examples": [
+        "court-day-september",
+        "court-day-substitute",
         "holiday-bridge",
         "holiday-equinox",
         "holiday-foundation",
-        "holiday-substitute"
+        "holiday-substitute",
+        "period-bridge",
+        "period-bridge-open"
       ],
       "rules": [
         "holiday"

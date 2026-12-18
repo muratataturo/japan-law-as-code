@@ -6,6 +6,20 @@ import { examples } from '../src/examples/index.ts'
 import { cite } from '../src/source.ts'
 import { digest, issue, replay } from '../src/receipt.ts'
 
+test('すべてのルールに正常に評価できる例と出典をたどれる例がある', () => {
+  for (const rule of rules) {
+    const group = examples.filter((e) => e.rule === rule.id)
+    assert.ok(
+      group.some((e) => ['met', 'unmet', 'calculated'].includes(e.status)),
+      rule.id,
+    )
+    assert.ok(
+      group.some((e) => e.source?.note && e.source.title && e.source.url),
+      rule.id,
+    )
+  }
+})
+
 test('全設例は一意で、期待値・判定・条文が整合する', () => {
   assert.equal(new Set(examples.map((e) => e.id)).size, examples.length)
   for (const e of examples) {
