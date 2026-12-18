@@ -659,7 +659,9 @@
     "caught": [
       "period-leap",
       "period-week",
-      "period-golden"
+      "period-golden",
+      "period-bridge",
+      "period-bridge-open"
     ],
     "differences": [
       {
@@ -711,6 +713,51 @@
             "actual": "2026-05-01"
           }
         ]
+      },
+      {
+        "id": "period-bridge",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-09-19",
+            "actual": "2026-09-18"
+          },
+          {
+            "key": "end",
+            "expected": "2026-09-22",
+            "actual": "2026-09-21"
+          }
+        ]
+      },
+      {
+        "id": "period-bridge-open",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-09-19",
+            "actual": "2026-09-18"
+          },
+          {
+            "key": "end",
+            "expected": "2026-09-22",
+            "actual": "2026-09-21"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-09-22",
+            "actual": "2026-09-21"
+          }
+        ]
       }
     ]
   },
@@ -749,7 +796,10 @@
       "appeal-short",
       "appeal-long",
       "suit-normal",
-      "suit-long"
+      "suit-long",
+      "appeal-january",
+      "appeal-late",
+      "suit-miso-calendar"
     ],
     "differences": [
       {
@@ -811,6 +861,51 @@
             "actual": "2027-06-01"
           }
         ]
+      },
+      {
+        "id": "appeal-january",
+        "rule": "appeal",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-30",
+            "actual": "2027-01-30"
+          }
+        ]
+      },
+      {
+        "id": "appeal-late",
+        "rule": "appeal",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-30",
+            "actual": "2027-02-28"
+          }
+        ]
+      },
+      {
+        "id": "suit-miso-calendar",
+        "rule": "suit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2018-06-16",
+            "actual": "2018-12-15"
+          }
+        ]
       }
     ]
   },
@@ -821,7 +916,9 @@
     "after": "national.get(dayAfter(current, 3))",
     "caught": [
       "holiday-bridge",
-      "court-day-bridge"
+      "court-day-bridge",
+      "period-bridge",
+      "court-day-september"
     ],
     "differences": [
       {
@@ -846,6 +943,36 @@
       },
       {
         "id": "court-day-bridge",
+        "rule": "court-day",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjusted",
+            "expected": "2026-09-24",
+            "actual": "2026-09-22"
+          }
+        ]
+      },
+      {
+        "id": "period-bridge",
+        "rule": "period",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjusted",
+            "expected": "2026-09-24",
+            "actual": "2026-09-22"
+          }
+        ]
+      },
+      {
+        "id": "court-day-september",
         "rule": "court-day",
         "status": {
           "expected": "calculated",
@@ -1422,11 +1549,27 @@
     "before": "Math.min(first, second) >= 18",
     "after": "Math.max(first, second) >= 18",
     "caught": [
-      "marriage-younger"
+      "marriage-younger",
+      "marriage-before"
     ],
     "differences": [
       {
         "id": "marriage-younger",
+        "rule": "marriage",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "met",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "marriage-before",
         "rule": "marriage",
         "status": {
           "expected": "unmet",
@@ -2121,7 +2264,8 @@
     "before": "business ? 2000 :",
     "after": "business ? 2920 :",
     "caught": [
-      "damages-business"
+      "damages-business",
+      "damages-today"
     ],
     "differences": [
       {
@@ -2140,6 +2284,26 @@
           {
             "key": "excess",
             "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "damages-today",
+        "rule": "damages",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 2000,
+            "actual": 2920
+          },
+          {
+            "key": "excess",
+            "expected": 920,
             "actual": 0
           }
         ]
