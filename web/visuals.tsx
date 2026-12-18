@@ -27,14 +27,16 @@ function Meter({
   value,
   reference,
   rows,
+  total,
   alert = false,
 }: {
   value: number
   reference: number
+  total?: number
   rows: Pair[]
   alert?: boolean
 }) {
-  const span = Math.max(value, reference, 1)
+  const span = Math.max(total ?? 0, value, reference, 1)
   return (
     <div className={'meter-figure' + (alert ? ' flagged' : '')}>
       <Legend rows={rows.slice(0, 1)} />
@@ -296,19 +298,32 @@ function Tally({
   two,
   unit = '人',
 }: {
-  one: [string, number, number]
-  two: [string, number, number]
+  one: [string, number, number, number]
+  two: [string, number, number, number]
   unit?: string
 }) {
   return (
     <div className="tallies">
-      {[one, two].map(([name, n, threshold]) => (
+      {[one, two].map(([name, n, threshold, total]) => (
         <Meter
           key={name}
           alert={n < threshold}
           value={n}
           reference={threshold}
-          rows={[[name, number(n) + unit + ' / 必要 ' + number(threshold) + unit]]}
+          total={total}
+          rows={[
+            [name, number(n) + unit + ' / ' + number(total) + unit],
+            [
+              '必要数 ' + number(threshold) + unit,
+              total === 0
+                ? '出席なし'
+                : n < threshold
+                  ? 'あと' + number(threshold - n) + unit
+                  : n === threshold
+                    ? '必要数ちょうど'
+                    : '必要数を' + number(n - threshold) + unit + '上回る',
+            ],
+          ]}
         />
       ))}
     </div>
@@ -405,6 +420,7 @@ export function figureFor(props: Props) {
       return (
         <Meter
           value={Number(f.present)}
+          total={Number(f.seats)}
           reference={Number(v.needed)}
           alert={d.status === 'unmet'}
           rows={[
@@ -417,23 +433,23 @@ export function figureFor(props: Props) {
     case 'repass':
       return (
         <Tally
-          one={['出席', Number(f.present), Number(v.minimum)]}
-          two={['賛成', Number(f.yes), Number(v.needed)]}
+          one={['出席', Number(f.present), Number(v.minimum), Number(f.seats)]}
+          two={['賛成', Number(f.yes), Number(v.needed), Number(f.present)]}
         />
       )
     case 'amendment':
       return (
         <Tally
-          one={['衆議院の賛成', Number(f.lowerYes), Number(v.lowerMin)]}
-          two={['参議院の賛成', Number(f.upperYes), Number(v.upperMin)]}
+          one={['衆議院の賛成', Number(f.lowerYes), Number(v.lowerMin), Number(f.lower)]}
+          two={['参議院の賛成', Number(f.upperYes), Number(v.upperMin), Number(f.upper)]}
         />
       )
     case 'stock':
       return (
         <Tally
           unit="個"
-          one={['出席', Number(f.attending), Number(v.minimum)]}
-          two={['賛成', Number(f.votes), Number(v.needed)]}
+          one={['出席', Number(f.attending), Number(v.minimum), Number(f.total)]}
+          two={['賛成', Number(f.votes), Number(v.needed), Number(f.attending)]}
         />
       )
   }

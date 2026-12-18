@@ -381,3 +381,66 @@
   flex: none;
   margin-top: 3px;
 }
+
+.tallies .meter-figure > dl:last-child > div {
+  padding: 0 0 2px 0;
+  font-size: 13px;
+}
+.tallies .meter-figure > dl:last-child dd {
+  font-weight: 550;
+  font-size: 13px;
+  color: #c2f2dd;
+}
+.tallies .meter-figure.flagged > dl:last-child dd {
+  color: var(--peach);
+}
+.tallies .meter-figure > dl:first-child > div {
+  padding: 3px 0 8px;
+}
+.tallies .meter-track {
+  margin-bottom: 8px;
+}
+.tallies .meter-figure + .meter-figure {
+  padding-top: 12px;
+  border-top: 1px solid #d1fce530;
+}
+
+.rate-field .field-label {
+  justify-content: space-between;
+}
+.rate-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: #edf1ed;
+  align-items: stretch;
+}
+.rate-toggle button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 45px;
+  min-height: 28px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+.rate-toggle button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.rate-toggle button:disabled {
+  opacity: 0.6;
+}
+.rate-field .rate-help {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+.rate-help b {
+  color: var(--brand);
+  font-weight: 650;
+}
