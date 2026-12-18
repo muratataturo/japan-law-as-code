@@ -23,6 +23,7 @@ import {
 import { statusNames } from '../src/engine.ts'
 import type { Status, Facts, Decision } from '../src/engine.ts'
 import { rules, getRule } from '../src/registry.ts'
+import { articleLink } from '../src/provision-index.ts'
 import { cite, asOf } from '../src/source.ts'
 import { examples } from '../src/examples/index.ts'
 import { kindNames } from '../src/examples/types.ts'
@@ -241,6 +242,7 @@ export function Article({ id, close }: { id: string; close: () => void }) {
             <ExternalLink size={16} />
             e-Gov で原文を開く
           </External>
+          <External href={articleLink(c.key)}>この項の参照事例を開く</External>
           <External href={c.api}>同じ版の API</External>
           <CopyButton value={c.text} label="条文をコピー" />
         </div>

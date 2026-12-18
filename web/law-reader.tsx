@@ -1,0 +1,284 @@
+import { useState } from 'react'
+import {
+  ArrowRight,
+  ChevronRight,
+  ChevronLeft,
+  Files,
+  BookOpen,
+  BookText,
+  ChevronDown,
+  Scale,
+  ShieldCheck,
+} from 'lucide-react'
+import { getRule } from '../src/registry.ts'
+import { examples } from '../src/examples/index.ts'
+import { actLink, articleLink, provisionIndex } from '../src/provision-index.ts'
+import type { IndexedParagraph } from '../src/provision-index.ts'
+import { baseline, CopyButton, Empty, External, github, Kind } from './ui.tsx'
+import { publicLink } from './published.tsx'
+function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
+  const { key, label } = entry.citation
+  const cells = lines.map((s) => s.split(' ｜ '))
+  const multiple = key === 'workrules.24_3.3'
+  const leave = key === 'labor.39.2'
+  const rates = ['income.89.1', 'estate.16.1', 'estate.21_7.1', 'special.70_2_5.1']
+  if (!multiple && !leave && key !== 'holiday.2.1' && !rates.includes(key)) return <p>{lines.join('\n')}</p>
+  const headers =
+    multiple || leave ? cells[0] : key === 'holiday.2.1' ? ['名称', '日', '趣旨'] : ['金額の区分', '税率']
+  const data = cells.slice(multiple ? 2 : leave ? 1 : 0)
+  if (data.some((row) => row.length !== (multiple ? 9 : headers.length))) return <p>{lines.join('\n')}</p>
+  return (
+    <>
+      {(multiple || key === 'holiday.2.1') && <p className="table-guide">表は左右にスクロールできます。</p>}
+      <div
+        className={'statute-grid' + (multiple ? ' leave-grid' : key === 'holiday.2.1' ? ' dates-grid' : '')}
+        tabIndex={0}
+        role="region"
+        aria-label={label + 'の表'}
+      >
+        <table>
+          <thead>
+            <tr>
+              {headers.map((h, i) => (
+                <th
+                  key={i}
+                  scope={multiple && i === 2 ? 'colgroup' : 'col'}
+                  rowSpan={multiple && i < 2 ? 2 : 1}
+                  colSpan={multiple && i === 2 ? 7 : 1}
+                >
+                  {h}
+                </th>
+              ))}
+            </tr>
+            {multiple && (
+              <tr>
+                {cells[1].map((h, i) => (
+                  <th key={i} scope="col">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            )}
+          </thead>
+          <tbody>
+            {data.map((row, i) => (
+              <tr key={i}>
+                <th scope="row">{row[0]}</th>
+                {row.slice(1).map((cell, j) => (
+                  <td key={j}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {!multiple && !leave && <p className="editorial">表の列見出しは読みやすさのために補いました。</p>}
+    </>
+  )
+}
+function StatuteText({ entry }: { entry: IndexedParagraph }) {
+  const lines = entry.citation.text.split('\n')
+  const nodes = []
+  const number =
+    /^(?:[一二三四五六七八九十百]+(?:の[一二三四五六七八九十]+)*|[イロハニホヘトチリヌルヲワカヨタレソツネナラ]|（[一二三四五六七八九十]+）)$/
+  for (let i = 0; i < lines.length; i++) {
+    if (lines[i].includes(' ｜ ')) {
+      const start = i
+      while (lines[i + 1]?.includes(' ｜ ')) i++
+      nodes.push(<StatuteTable key={start} lines={lines.slice(start, i + 1)} entry={entry} />)
+    } else if (
+      number.test(lines[i]) &&
+      lines[i + 1] &&
+      !number.test(lines[i + 1]) &&
+      !lines[i + 1].includes(' ｜ ')
+    ) {
+      nodes.push(
+        <p className="enum-line" key={i}>
+          <span>{lines[i]}</span>
+          {lines[i + 1]}
+        </p>,
+      )
+      i++
+    } else nodes.push(<p key={i}>{lines[i]}</p>)
+  }
+  return <div className="statute-text">{nodes}</div>
+}
+
+export function NotHere() {
+  return (
+    <div className="panel">
+      <Empty title="この項は収録していません" detail="法令名や条番号から、台帳に収録した項を探せます。" />
+      <div className="empty-action">
+        <a className="button soft" href="#laws/articles">
+          条文を探す
+        </a>
+      </div>
+    </div>
+  )
+}
+export function Reader({ entry, back }: { entry: IndexedParagraph; back: string }) {
+  const { citation: c, examples: links, rules: used } = entry
+  const act = provisionIndex().laws.get(c.lawId)!
+  const index = act.paragraphs.indexOf(entry)
+  const prior = act.paragraphs[index - 1],
+    next = act.paragraphs[index + 1]
+  const [wide, setWide] = useState(false)
+  const [large, setLarge] = useState(false)
+  const url = new URL(articleLink(c.key), location.href)
+  url.search = ''
+  return (
+    <>
+      <div className="reading-nav">
+        <a className="text-link back-to-index" href={back}>
+          <ChevronLeft size={16} />
+          索引に戻る
+        </a>
+        <CopyButton value={url.href} label="この項のリンクをコピー" />
+      </div>
+      <div className="reading-layout">
+        <div>
+          <article className={'panel law-page' + (large ? ' bigger' : '')}>
+            <div className="page-binding" aria-hidden="true">
+              <span />
+            </div>
+            <a className="act-name" href={actLink(act)}>
+              <BookOpen size={18} />
+              {c.law}
+              <ChevronRight size={15} />
+            </a>
+            <div className="page-number">
+              <h1>{c.location}</h1>
+              {c.caption && <p>{c.caption.replace(/[（）]/g, '')}</p>}
+            </div>
+            <div className="page-type">
+              <span>法令基準日　{baseline}</span>
+              <button className="plain" aria-pressed={large} onClick={() => setLarge(!large)}>
+                <span>あ</span>
+                {large ? '標準に戻す' : '文字を拡大'}
+              </button>
+            </div>
+            <StatuteText entry={entry} />
+            <div className="page-citation">
+              <p>
+                デジタル庁「e-Gov
+                法令検索」より抜粋。項番号、ルビ、表などを整えています。前後の条項と附則は原文で確認してください。
+              </p>
+              <div className="actions">
+                <External className="button primary" href={c.url}>
+                  e-Gov で原文を開く
+                </External>
+                <CopyButton label="抜粋をコピー" value={c.text} />
+              </div>
+            </div>
+            <details className="page-seal">
+              <summary>
+                <ShieldCheck size={16} />
+                改正履歴と照合情報
+              </summary>
+              <dl className="metadata">
+                <dt>施行日</dt>
+                <dd>{c.effectiveFrom}</dd>
+                <dt>改正履歴 ID</dt>
+                <dd className="mono">{c.revision}</dd>
+                <dt>項の SHA-256</dt>
+                <dd className="mono">{c.sha256}</dd>
+              </dl>
+              <div className="actions">
+                <External href={c.api}>同じ版の API</External>
+                <External href={github('data/provisions.json')}>収録データ</External>
+              </div>
+            </details>
+          </article>
+          <nav className="turn-pages" aria-label="同じ法令の収録項">
+            {prior ? (
+              <a href={articleLink(prior.citation.key)}>
+                <ChevronLeft size={16} />
+                <span>
+                  前の収録項<b>{prior.citation.location}</b>
+                </span>
+              </a>
+            ) : (
+              <span />
+            )}
+            <a className="center-page" href={actLink(act)}>
+              <BookText size={16} />
+              {index + 1} / {act.paragraphs.length} 項
+            </a>
+            {next ? (
+              <a href={articleLink(next.citation.key)}>
+                <span>
+                  次の収録項<b>{next.citation.location}</b>
+                </span>
+                <ChevronRight size={16} />
+              </a>
+            ) : (
+              <span />
+            )}
+          </nav>
+        </div>
+        <div className="reader-notes">
+          <section className="panel reverse-links">
+            <h2>
+              <Scale size={18} />
+              この項を参照するルール
+            </h2>
+            {used.length > 0 ? (
+              <>
+                {used.map((k) => (
+                  <div className="rule-origin" key={k}>
+                    <a
+                      href={
+                        '#case/' + (links.find((e) => e.rule === k) ?? examples.find((e) => e.rule === k))!.id
+                      }
+                    >
+                      {getRule(k)!.name}
+                      <ChevronRight size={16} />
+                    </a>
+                    <a className="text-link" href={'#results/rule/' + k}>
+                      検証結果 <ArrowRight size={14} />
+                    </a>
+                  </div>
+                ))}
+                <p className="reverse-help">
+                  公開事例と組合せ検査の参照先を集計しています。条項の一部や例外の確認だけに使う場合もあります。
+                </p>
+              </>
+            ) : (
+              <p className="reverse-help">
+                この項は比較用に収録しています。公開事例と組合せ検査の判定ログからの参照はありません。
+              </p>
+            )}
+          </section>
+          {links.length > 0 && (
+            <section className="panel reverse-cases">
+              <h2>
+                <Files size={18} />
+                参照した公開ログ<span>{links.length}件</span>
+              </h2>
+              {(wide ? links : links.slice(0, 5)).map((e) => (
+                <a href={publicLink(e.id)} key={e.id}>
+                  <div>
+                    <Kind e={e} />
+                    <strong>{e.title}</strong>
+                  </div>
+                  <ChevronRight size={16} />
+                </a>
+              ))}
+              {links.length > 5 && (
+                <button className="plain" aria-expanded={wide} onClick={() => setWide(!wide)}>
+                  {wide ? '折りたたむ' : '残り ' + (links.length - 5) + ' 件を見る'}
+                  <ChevronDown size={16} />
+                </button>
+              )}
+            </section>
+          )}
+          <a className="all-in-act panel" href={actLink(act)}>
+            <BookText size={18} />
+            この法令の収録 {act.paragraphs.length} 項を開く
+            <ChevronRight size={15} />
+          </a>
+        </div>
+      </div>
+    </>
+  )
+}

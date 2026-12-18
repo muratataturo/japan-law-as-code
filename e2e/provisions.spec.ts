@@ -1,0 +1,128 @@
+import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
+import { parseCatalog } from '../src/catalog.ts'
+import { checkA11y } from './support.ts'
+import { provisionIndex, articleLink } from '../src/provision-index.ts'
+import { cite } from '../src/source.ts'
+
+test('収録したすべての項で本文・原文リンク・版・公開ログを照合し、320pxで読める', async ({ page }) => {
+  test.setTimeout(180000)
+  await page.setViewportSize({ width: 320, height: 720 })
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const { paragraphs } = provisionIndex()
+  for (const [key, p] of paragraphs) {
+    const c = cite(key)
+    await page.goto('./' + articleLink(key))
+    await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+    if (p.examples.length > 5) await page.locator('.reverse-cases>button').click()
+    const actual = await page.locator('.law-page').evaluate((el) => {
+      const article = el.querySelector('.statute-text')!.cloneNode(true) as HTMLElement
+      article.querySelector('.table-guide')?.remove()
+      if (article.querySelector('.editorial')) {
+        article.querySelector('thead')?.remove()
+        article.querySelector('.editorial')?.remove()
+      }
+      return {
+        text: article.textContent?.replace(/\s/g, ''),
+        clipped: document.documentElement.scrollWidth > innerWidth || el.scrollWidth > el.clientWidth + 1,
+        original: el.querySelector('.page-citation a')?.getAttribute('href'),
+        details: el.querySelector('.page-seal')?.textContent,
+        links: [...document.querySelectorAll('.reverse-cases>a')].map((a) => a.getAttribute('href')),
+      }
+    })
+    expect(actual.text, key).toBe(c.text.replaceAll(' ｜ ', '').replace(/\s/g, ''))
+    expect(actual.clipped, key).toBe(false)
+    expect(actual.original, key).toBe(c.url)
+    expect(actual.details, key).toContain(c.sha256)
+    expect(actual.details, key).toContain(c.revision)
+    expect(actual.links, key).toEqual(p.examples.map((e) => '#logs/public/' + e.id))
+  }
+  expect(errors).toEqual([])
+})
+
+test('法令名・略称・本文・使用状況を切り替え、根拠条文から判定と公表例を逆引きする', async ({ page }) => {
+  await page.goto('./#laws')
+  const field = page.getByRole('searchbox', { name: /法令名・略称/ })
+  await field.fill('労基法第三十四条第一項')
+  await page.locator('.law-also a').click()
+  await expect(page.locator('.law-page h1')).toHaveText('第34条第1項')
+  await page.getByRole('button', { name: /文字を拡大/ }).click()
+  await expect(page.locator('.statute-text')).toHaveCSS('font-size', '21px')
+  await page.getByText('改正履歴と照合情報').click()
+  await expect(page.locator('.page-seal')).toContainText(cite('labor.34.1').sha256)
+  await checkA11y(page)
+  await page.getByRole('link', { name: '索引に戻る' }).click()
+  await expect(field).toHaveValue('労基法第三十四条第一項')
+  await page.getByRole('link', { name: /条文を読む/ }).click()
+  const search = page.getByRole('searchbox', { name: '法令名・条番号・本文で検索' })
+  await search.fill('休憩時間 四十五分')
+  await expect(page.locator('.paragraph-list mark').first()).toBeVisible()
+  await search.fill('労基法 第３４条')
+  await expect(page.locator('.paragraph-list>a')).toHaveCount(3)
+  const usage = page.getByRole('combobox', { name: '条文の参照状況' })
+  await usage.selectOption('other')
+  await expect(page.locator('.paragraph-list>a')).toHaveCount(1)
+  await page.locator('.paragraph-list>a').click()
+  await expect(page.locator('.reverse-help')).toContainText('参照はありません')
+  await page.getByRole('link', { name: /前の収録項/ }).click()
+  await expect(page.locator('.law-page h1')).toHaveText('第34条第1項')
+  await page.getByRole('button', { name: /残り 3 件を見る/ }).click()
+  await expect(page.locator('.reverse-cases>a')).toHaveCount(8)
+  await page.locator('.reverse-cases>a').first().click()
+  await expect(page.locator('.record-headline')).toContainText('15分不足')
+  await page.goto('./#laws/article/labor.41.1')
+  await page.locator('a[href="#logs/public/break-nap"]').click()
+  await expect(page.locator('.record-headline')).toContainText('個別の確認')
+  await page.goto('./#case/break-overtime')
+  await page.locator('.outcome-citation button').click()
+  await expect(page.getByRole('link', { name: 'この項の参照事例を開く' })).toHaveAttribute(
+    'href',
+    '#laws/article/labor.34.1',
+  )
+})
+
+test('枝番号・多段の表・通信できない索引・未収録項をスマホで区別する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 795 })
+  await page.route('**/data/catalog.jsonl', (r) => r.fulfill({ status: 404 }))
+  await page.goto('./#laws/articles')
+  await expect(page.getByRole('alert')).toContainText('略称')
+  const field = page.getByRole('searchbox', { name: /条番号・本文/ })
+  await field.fill('労働基準法 第四十一条の二第五項')
+  await expect(page.locator('.paragraph-list>a')).toHaveAttribute('href', '#laws/article/labor.41_2.5')
+  await page.unroute('**/data/catalog.jsonl')
+  await page.getByRole('button', { name: '再読み込み' }).click()
+  await field.fill('労基法施行規則 24条の3 第3項')
+  await expect(page.locator('.paragraph-list>a')).toHaveCount(1)
+  await checkA11y(page)
+  await page.locator('.paragraph-list>a').click()
+  await expect(page.locator('.statute-grid thead th[colspan="7"]')).toContainText('継続勤務期間')
+  await expect(page.locator('.statute-grid tbody tr').first().locator('td')).toHaveCount(8)
+  await checkA11y(page)
+  await page.goto('./#laws/article/income.89.1')
+  await expect(page.locator('.statute-grid tbody tr')).toHaveCount(7)
+  await expect(page.locator('.statute-grid tbody tr').nth(3)).toContainText('百分の二十三')
+  await checkA11y(page)
+  await page.goto('./#laws/article/labor.999.1')
+  await expect(page.getByText('この項は収録していません')).toBeVisible()
+  await expect(page.locator('.law-page')).toHaveCount(0)
+})
+
+test('全件索引は末尾まで移動でき、状態情報のない行も絞り込める', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 760 })
+  await page.goto('./#laws')
+  const scope = page.getByRole('combobox', { name: '法令の対象' })
+  await scope.selectOption('all')
+  const pager = page.getByRole('combobox', { name: '表示するページ' })
+  const rows = parseCatalog(readFileSync('data/catalog.jsonl', 'utf8'))
+  const count = Math.ceil(rows.length / 20)
+  await expect(pager.locator('option')).toHaveCount(count)
+  await pager.selectOption({ value: String(count) })
+  await expect(page.getByRole('button', { name: '次へ', exact: true })).toBeDisabled()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await scope.selectOption('unknown')
+  const missing = rows.filter((row) => row[4] === null)
+  await expect(page.locator('.list-heading strong')).toHaveText(missing.length.toLocaleString('ja-JP') + '件')
+  if (missing.length) await expect(page.locator('.law-meta').first()).toContainText('状態未記載')
+  if (missing.length > 20) await expect(pager).toHaveValue('1')
+})

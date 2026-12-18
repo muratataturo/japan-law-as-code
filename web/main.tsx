@@ -17,7 +17,9 @@ import type { Example } from '../src/examples/types.ts'
 import { About, External, base, baseline } from './ui.tsx'
 import { Workbench, fromExample, initial } from './work.tsx'
 import type { Draft } from './work.tsx'
-import { Examples, Results, Laws, emptyFilters } from './views.tsx'
+import { Laws } from './laws.tsx'
+import { provisionIndex } from '../src/provision-index.ts'
+import { Examples, Results, emptyFilters } from './views.tsx'
 import { Logs, createEntry, readHistory, storageKey } from './logs.tsx'
 import type { Entry } from './logs.tsx'
 import { Parliament } from './ornament.tsx'
@@ -29,6 +31,7 @@ import './library.css'
 import './report.css'
 import './records.css'
 import './history.css'
+import './laws.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
@@ -92,6 +95,12 @@ function App() {
     }
   }, [])
   useEffect(() => {
+    if (fragment.startsWith('#laws/article/')) {
+      document.title =
+        (provisionIndex().paragraphs.get(fragment.slice('#laws/article/'.length))?.citation.label ??
+          '条文が見つかりません') + ' | 条文ラボ'
+      return
+    }
     document.title =
       (fragment.startsWith('#logs/public/')
         ? '公開ログ'
@@ -250,7 +259,7 @@ function App() {
         ) : page === 'probe' ? (
           <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (
-          <Laws />
+          <Laws fragment={fragment} />
         ) : page === 'logs' && fragment.startsWith('#logs/public/') ? (
           <PublicLog
             key={fragment}
