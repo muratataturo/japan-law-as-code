@@ -1,3 +1,4 @@
+import { calendarNotice } from './calendar.ts'
 import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
@@ -35,6 +36,7 @@ export function planNotices(plan: Plan) {
     (n) =>
       (n !== giftNotice || pendingGift) && ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
   )
+  if (ids.has('period') && ids.has('court-day')) notes.push(calendarNotice)
   if (!ids.has('salary') || !ids.has('income')) return notes
   return [
     ...notes,
@@ -68,6 +70,8 @@ export function begin(question: string) {
   if (ids.length > 1 || ids.includes('salary') || (notices.length && ids.length)) {
     return { kind: 'plan' as const, plan: createPlan(text, ids, notices) }
   }
+  if (ids.length === 1 && ids[0] === 'period')
+    return { kind: 'dialog' as const, session: draft('period', text, ids) }
   const one = ask(text)
   if (ids.length === 1 && one.kind === 'choose' && one.matches.filter((m) => m.direct).length > 1) {
     return { kind: 'dialog' as const, session: draft(ids[0], text, ids) }

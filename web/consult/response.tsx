@@ -1,3 +1,4 @@
+import { incompleteStart, yearOptions, yearReply } from '../../src/consult/plan/calendar.ts'
 import { GiftOffer } from './gift.tsx'
 import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
@@ -80,13 +81,17 @@ export function Response({
   const [today] = useState(japanDay)
   const pay = rule.id === 'salary'
   const profile = pay && id === 'profile'
-  const options = optionsFor(rule, id, facts, today).filter(
-    (o) =>
-      !profile ||
-      (o.value === 'standard'
-        ? salaryScopeWarnings(session.question).length === 0
-        : o.value !== 'example' || (!preview && !offer)),
-  )
+  const year =
+    rule.id === 'period' && id === 'event' && !editing ? incompleteStart(session.question) : undefined
+  const options = year
+    ? yearOptions(year.suffix, today)
+    : optionsFor(rule, id, facts, today).filter(
+        (o) =>
+          !profile ||
+          (o.value === 'standard'
+            ? salaryScopeWarnings(session.question).length === 0
+            : o.value !== 'example' || (!preview && !offer)),
+      )
   const shortRow =
     options.length === 3 &&
     ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
@@ -98,7 +103,7 @@ export function Response({
   const value = facts[id]
   const selected = value !== undefined
   const hasCalendar = field.type === 'date'
-  const interpreter = readReply(rule, id, facts, text, today)
+  const interpreter = readReply(rule, id, facts, year ? yearReply(year.suffix, text) : text, today)
   function send() {
     if (interpreter.kind === 'error') {
       setError(interpreter.message)
@@ -124,7 +129,7 @@ export function Response({
         </div>
       )}
       <h2 tabIndex={-1} data-ask-focus>
-        {offer ? '2つの年収を比べますか？' : promptFor(rule, id, facts)}
+        {offer ? '2つの年収を比べますか？' : (year?.prompt ?? promptFor(rule, id, facts))}
       </h2>
       {help && !offer && (
         <p className="ask-explain" id="ask-hint">
@@ -217,7 +222,7 @@ export function Response({
                 if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229))
                   e.preventDefault()
               }}
-              placeholder={place ? '例　東京です' : hint(session, id)}
+              placeholder={year ? '例　2026年' : place ? '例　東京です' : hint(session, id)}
             />
             {hasCalendar && (
               <label className="ask-calendar" title="カレンダーから回答を選ぶ">
@@ -246,6 +251,8 @@ export function Response({
                 <>
                   入力した日付　<b>{String(interpreter.value)}</b>
                 </>
+              ) : year ? (
+                '西暦4桁で答えられます。別の日付なら年月日を入力してください。'
               ) : (
                 '西暦または和暦で入力できます。例　令和8年9月22日'
               )}

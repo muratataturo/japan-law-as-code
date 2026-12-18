@@ -1,3 +1,4 @@
+import { calendarTopics } from './calendar.ts'
 import { loanLanguage, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
@@ -90,6 +91,7 @@ export function topicsFor(question: string): Intake {
     add(id, hit[0])
   }
   spokenTopics(s, topics, add, notices)
+  calendarTopics(s, topics, add)
   if (/相続|遺産|亡くな/.test(s)) {
     const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
     if (split) add('inheritance', split[0])

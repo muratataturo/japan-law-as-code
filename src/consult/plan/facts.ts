@@ -1,3 +1,4 @@
+import { comparisonWording, incompleteStart } from './calendar.ts'
 import type { Rule, Facts } from '../../engine.ts'
 import { unambiguousText } from '../../router/inputs.ts'
 import { start, type Dialog } from '../dialog.ts'
@@ -72,6 +73,11 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
   if (id === 'salary') {
     const facts = salaryFacts(question)
     return { ...start(rule, question, facts), proposed: Object.keys(facts) }
+  }
+  if (id === 'period') {
+    const missing = incompleteStart(question)
+    if (missing) return { ...start(rule, question, missing.facts), proposed: Object.keys(missing.facts) }
+    return { ...start(rule, comparisonWording(question)), question }
   }
   const d = start(rule, question)
   if (ids.length <= 1) return d
