@@ -22,6 +22,7 @@ import {
   FlaskConical,
   History,
   Minus,
+  MessagesSquare,
   Plus,
   Printer,
   RotateCcw,
@@ -59,7 +60,7 @@ import { PrintRecord } from './print.tsx'
 type Conditions = {
   facts: Facts
   example?: string
-  origin?: 'question' | 'record'
+  origin?: 'question' | 'record' | 'consult'
 }
 export type Draft = Conditions & { id: string; compare?: Conditions }
 export function fromExample(e: Example): Draft {
@@ -221,6 +222,7 @@ const tabs = [
 ]
 type Props = {
   draft: Draft
+  guide: () => void
   change: (d: Draft) => void
   load: (e: Example) => void
   save: (receipt: Receipt) => void
@@ -256,7 +258,7 @@ function useReceipt(id: string, facts?: Facts, reference?: string) {
   return { current, error, setError }
 }
 
-export function Workbench({ draft, change, load, save, openLog, saved }: Props) {
+export function Workbench({ draft, change, load, save, openLog, saved, guide }: Props) {
   const { id, facts } = draft
   const rule = getRule(id)!
   const data = decide(id, facts)
@@ -310,7 +312,7 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
     const next = { ...facts }
     if (value === '') delete next[key]
     else next[key] = value
-    change({ ...draft, facts: next })
+    change({ ...draft, facts: next, origin: draft.origin === 'consult' ? undefined : draft.origin })
   }
   function newRule(next: string, provided?: Facts) {
     change({ id: next, facts: provided ?? {}, origin: provided ? 'question' : undefined })
@@ -509,6 +511,21 @@ export function Workbench({ draft, change, load, save, openLog, saved }: Props) 
               </div>
               {draft.origin === 'question' && (
                 <MethodNote text="質問から読み取れた数字は仮入力です。未入力の条件を補い、数値と単位を確認してください。" />
+              )}
+              {draft.origin === 'consult' ? (
+                <a className="guided-start" href="#ask">
+                  <MessagesSquare size={16} />
+                  相談に戻る
+                  <ChevronRight size={15} />
+                </a>
+              ) : (
+                data.status === 'missing' && (
+                  <button type="button" className="guided-start" onClick={guide}>
+                    <MessagesSquare size={16} />
+                    不足項目を一問ずつ入力
+                    <ChevronRight size={15} />
+                  </button>
+                )
               )}
               <div className="fields">
                 {Object.entries(rule.fields).map(([k, f]) => (
