@@ -1,3 +1,4 @@
+import { sharedExamples } from './shared-examples.ts'
 import { everydayExamples } from './everyday-examples.ts'
 import { fieldExamples } from './field-examples.ts'
 import type { Scalar } from '../src/engine.ts'
@@ -299,7 +300,8 @@ export const contextExamples: ConsultExample[] = [
   },
 ]
 
-export const compoundExamples: ConsultExample[] = [
+// Preserve the 270 original texts for the first spelling comparison.
+export const spellingBaseline: ConsultExample[] = [
   ...salaryQuestions.map(([question, gross]) => ({ question, gross, expected: ['salary'] })),
   ...[...groups, ...spoken].map(([question, expected]) => ({ question, expected })),
   // Realistic variations. null means the amount must stay unanswered.
@@ -510,3 +512,4 @@ export const compoundExamples: ConsultExample[] = [
   ...fieldExamples,
   ...everydayExamples,
 ]
+export const compoundExamples = [...spellingBaseline, ...sharedExamples]

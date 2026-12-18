@@ -1,3 +1,4 @@
+import { differentRecipient, sharedTaxTotal } from './shared.ts'
 import { assess, type Facts } from '../../engine.ts'
 import { getRule } from '../../registry.ts'
 import { salaryBreakdown } from '../salary/model.ts'
@@ -131,7 +132,8 @@ export function asksForSum(text: string) {
     )
   )
     return false
-  if (isSumFollowUp(s)) return true
+  if (differentRecipient(s)) return false
+  if (isSumFollowUp(s) || sharedTaxTotal(s)) return true
   if (
     /(?:両方|2つ|二つ)(?:の)?(?:税金|税額)(?:とその|を|の|の参考)?(?:合計|合算|総額)/.test(s) &&
     /贈与|もらった|貰った|受け取った/.test(s) &&
@@ -149,7 +151,13 @@ export function asksForSum(text: string) {
 // Infer a subtotal only for an explicit request with a single unambiguous
 // pair. Multiple income bases, inheritance, exclusions etc. require selection.
 export function automaticChoice(plan: Plan, text: string) {
-  if (!asksForSum(text)) return
+  if (
+    !asksForSum(text) ||
+    plan.items.some(({ session }) =>
+      differentRecipient(session.question.normalize('NFKC').replace(/\s/g, '')),
+    )
+  )
+    return
   const ids = plan.items.map((p) => p.session.rule.id)
   if (!ids.includes('gift') || ids.length !== 2 || !ids.some((id) => id === 'salary' || id === 'income'))
     return

@@ -6,6 +6,7 @@ import {
   loanTaxTrigger,
   loanNotice,
 } from './family-transfer.ts'
+import { differentRecipient, differentRecipientNotice, giftWithIncome, grantLanguage } from './shared.ts'
 import { inStorePurchase, otherTransfer } from '../../router/language.ts'
 
 export const deductionNotice =
@@ -73,6 +74,7 @@ export function spokenTopics(
     if (/月給|日給/.test(s) && /休憩/.test(s) && !/年休|有給|有休|休暇|休み|休ん|付与/.test(s))
       topics.delete('leave')
     if (/有休|有給|年休/.test(s)) {
+      match('leave', grantLanguage)
       // A stated five-day schedule or a personal plan to take leave is not
       // the employer's annual obligation. Require words that express a duty.
       match(
@@ -125,7 +127,12 @@ export function spokenTopics(
   // but never assign general / special treatment from the relationship alone.
   if (!s.includes('贈与') && (otherTransfer(s) || /返金|立替分|立て替えた分|貸してた分/.test(s)))
     topics.delete('gift')
-  if (/税|納める/.test(s) && !/相続時精算課税|贈与税の申告書/.test(s)) {
+  if (
+    (/税|納める/.test(s) || (/手取り/.test(s) && /年収|給与|年俸/.test(s))) &&
+    !/相続時精算課税|贈与税の申告書/.test(s)
+  ) {
+    const explicit = giftWithIncome(s)
+    if (explicit) add('gift', explicit)
     const moneyFromFamily = familyTransfer(s)
     if (moneyFromFamily) {
       add('gift', moneyFromFamily.text)
@@ -139,6 +146,7 @@ export function spokenTopics(
       match('estate', /相続/)
     }
   }
+  if (topics.has('gift') && differentRecipient(s)) notices.push(differentRecipientNotice)
   const loanTax = loanTaxTrigger(s)
   if (loanTax) add('gift', loanTax)
   if (familyLoan(s) && topics.has('gift')) notices.push(loanNotice)
@@ -168,6 +176,7 @@ export function spokenTopics(
       )
     }
     if (/遺産|相続人|相続分/.test(s) && !/贈与|保険金|遺族年金|相続放棄|所得税|給与|売上/.test(s)) {
+      match('inheritance', /(?:いくら|どのくらい|どれくらい)(?:ずつ)?(?:を)?相続(?:でき|する|します|になる)/)
       match('inheritance', /(?:誰|だれ)がいくら(?=で[、,]|[?、。]|ずつ|の取り分|になる)/)
       if (
         !/配偶者(?:の)?控除|障害者控除|未成年者控除|外国税額控除|債務控除|税額控除|寄附金控除/.test(s) &&
@@ -205,6 +214,24 @@ export function spokenTopics(
       'consumer-delay',
       /(?:支払い?|代金|料金|会費)(?:を|が|に|の)?(?:遅れ|遅延|延滞)[^。!?、]{0,9}(?:違約金|延滞金|利息|損害金|賠償)/,
     )
+    // "退会します。違約金と会費の延滞金…" continues the same transaction.
+    // Do not use a loan's interest cap for overdue membership fees.
+    if (!/家賃|税金|公共料金|携帯料金|別の|他の|別件|ローン|遅刻|予約/.test(s)) {
+      match(
+        'cancellation',
+        /(?:退会|解約|中途解除|キャンセル)(?:し(?:ます|たい|ました)|する|を希望)?[。!?、,](?:その(?:際の|時の)?)?(?:違約金|解約料|キャンセル料)/,
+      )
+      if (topics.has('cancellation')) {
+        const fee = s.match(
+          /(?:会費|月謝|料金|代金)(?:の)?(?:滞納|延滞)金|(?:違約金|解約料|キャンセル料)(?:と|や|、)(?:会費の)?(?:滞納|延滞)(?:時|した場合)?の(?:利息|延滞金|損害金)/,
+        )?.[0]
+        if (fee) {
+          add('consumer-delay', fee)
+          if (fee.includes('利息') && !/利息|利子|利率|金利/.test(s.replace(fee, '')))
+            topics.delete('interest')
+        }
+      }
+    }
     if (topics.has('consumer-delay') || topics.has('cancellation')) notices.push(membershipNotice)
   }
   if (!loan && /消費者契約|購入代金|商品代金|通販代金|サービス料金/.test(s))
@@ -252,14 +279,21 @@ export function spokenTopics(
   )
     topics.delete('interest')
   if (
-    /通販|ネットで|買い物|ネット購入|注文|契約(?:を|は|も|が|でき)|(?:自分|一人|ひとり)で契約/.test(s) &&
+    /通販|ネットで|買い物|ネット購入|注文|契約(?:を|は|も|が|でき|した|しました|して)|(?:自分|一人|ひとり)で契約/.test(
+      s,
+    ) &&
     /同意|勝手に|取[り]?消|保護者|親に|親の|返品/.test(s)
   )
     match('minor', /未成年|中学生|小学生|(?<!\d)(?:1[0-7]|[5-9])歳(?!以上|未満|から)/)
   if (/契約|訪問販売|購入|通販|申込/.test(s) && /未成年(?:者)?(?:の|による)?取(?:り)?消/.test(s)) {
     match('minor', /未成年(?:者)?(?:の|による)?取(?:り)?消/)
-    notices.push(minorNotice)
   }
+  if (
+    /未成年者?(?:ではな|じゃな|でな)/.test(s) &&
+    !/(?<!\d)(?:1[0-7]|[5-9])歳|中学生|小学生|(?:親|保護者)の(?:許可|同意)/.test(s)
+  )
+    topics.delete('minor')
+  if (topics.has('minor') && /取(?:り)?消|取消し/.test(s)) notices.push(minorNotice)
   if (inStorePurchase(s) && /返品/.test(s)) {
     topics.delete('mail-return')
     if (topics.size)

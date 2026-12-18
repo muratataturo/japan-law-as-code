@@ -1,3 +1,4 @@
+import { differentRecipientNotice } from './shared.ts'
 import type { TaxChoice } from './tax-sum.ts'
 import { calendarNotice } from './calendar.ts'
 import { ceremonialNotice, loanNotice } from './family-transfer.ts'
@@ -50,7 +51,7 @@ export function planNotices(plan: Plan) {
       (n !== minorNotice || ids.has('minor')) &&
       (n !== membershipNotice || ids.has('cancellation') || ids.has('consumer-delay')) &&
       ((n !== debtNotice && n !== annualRateNotice) || ids.has('interest') || ids.has('damages')) &&
-      ((n !== ceremonialNotice && n !== loanNotice) || ids.has('gift')),
+      ((n !== ceremonialNotice && n !== loanNotice && n !== differentRecipientNotice) || ids.has('gift')),
   )
   if (ids.has('period') && ids.has('court-day')) notes.push(calendarNotice)
   if (!ids.has('salary') || !ids.has('income')) return notes

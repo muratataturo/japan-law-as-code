@@ -5,7 +5,8 @@ import { mkdir, mkdtemp, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { checkVariants, type VariantReader } from '../checks/compound-variants.ts'
-import { compoundExamples, contextExamples, type ConsultExample } from '../checks/compound.ts'
+import { sharedExamples } from '../checks/shared-examples.ts'
+import { spellingBaseline, contextExamples, type ConsultExample } from '../checks/compound.ts'
 import { everydayExamples } from '../checks/everyday-examples.ts'
 import { fieldExamples } from '../checks/field-examples.ts'
 import { begin, planNotices } from '../src/consult/plan/index.ts'
@@ -54,15 +55,18 @@ function inspectFields(reader: Reader, example: ConsultExample) {
 const detailed = process.argv.includes('--fields')
 const everyday = process.argv.includes('--everyday')
 const variants = process.argv.includes('--variants')
-if ([everyday, detailed, variants].filter(Boolean).length > 1)
+const shared = process.argv.includes('--shared')
+if ([everyday, detailed, variants, shared].filter(Boolean).length > 1)
   throw Error('比較する質問集を1つ指定してください。')
-const commit = variants
-  ? 'cfb936e4c43ca77d381fc21a83e054915a56f235'
-  : everyday
-    ? 'ce495ad63311311398215f7aab771deedbd7b54a'
-    : detailed
-      ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
-      : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
+const commit = shared
+  ? 'b189d47cdbbc9c264b91ff4c742e78206cb7d665'
+  : variants
+    ? 'cfb936e4c43ca77d381fc21a83e054915a56f235'
+    : everyday
+      ? 'ce495ad63311311398215f7aab771deedbd7b54a'
+      : detailed
+        ? '360c81a546d6d6f28841d2baf4d5b68f35ce0bfc'
+        : 'b45c3f13f5e134ba5eb2db85db8bc8b092dd5754'
 await mkdir('.local', { recursive: true })
 const root = await mkdtemp('.local/intake-')
 try {
@@ -83,7 +87,7 @@ try {
       asksForSum: (await moduleAt('plan/tax-sum')).asksForSum,
     }
     const tally = (read?: VariantReader) => {
-      const rows = compoundExamples.flatMap(({ question }) => {
+      const rows = spellingBaseline.flatMap(({ question }) => {
         const sample = checkVariants(question, read)
         return sample.rows.map((variation) => ({ question, original: sample.original, ...variation }))
       })
@@ -92,7 +96,7 @@ try {
     }
     const before = tally(reader)
     const after = tally()
-    console.log(JSON.stringify({ commit, questions: compoundExamples.length, before, after }, null, 2))
+    console.log(JSON.stringify({ commit, questions: spellingBaseline.length, before, after }, null, 2))
     assert.equal(before.matched, 1344)
     assert.equal(before.count, 1347)
     assert.equal(after.count, before.count)
@@ -115,17 +119,19 @@ try {
     assert.equal(report.before, 34)
     assert.equal(report.after, rows.length)
   } else {
-    const rows = (everyday ? everydayExamples : contextExamples).map(({ question, expected }) => ({
-      question,
-      expected,
-      before: inspect(previous, question),
-      after: inspect(begin, question),
-    }))
+    const rows = (shared ? sharedExamples : everyday ? everydayExamples : contextExamples).map(
+      ({ question, expected }) => ({
+        question,
+        expected,
+        before: inspect(previous, question),
+        after: inspect(begin, question),
+      }),
+    )
     const count = (key: 'before' | 'after') =>
       rows.filter((r) => r[key].topics.toSorted().join() === r.expected.toSorted().join()).length
     const report = { commit, questions: rows.length, before: count('before'), after: count('after'), rows }
     console.log(JSON.stringify(report, null, 2))
-    assert.equal(report.before, everyday ? 22 : 18)
+    assert.equal(report.before, shared ? 17 : everyday ? 22 : 18)
     assert.equal(report.after, rows.length)
   }
 } finally {

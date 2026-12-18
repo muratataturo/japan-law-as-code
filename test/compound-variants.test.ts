@@ -9,7 +9,7 @@ import { asksForSum } from '../src/consult/plan/tax-sum.ts'
 import { inspectQuestion } from '../checks/compound-report.ts'
 
 const original = '実働8時間1分、途中の休憩45分、時給1,300円。最低賃金と休憩を確認したい'
-test('複合質問270文の表記違い。テーマ、全入力候補、確認項目と注意書きが変わらず、手書きの期待値とも一致', () => {
+test('複合質問300文の表記違い。テーマ、全入力候補、確認項目と注意書きが変わらず、手書きの期待値とも一致', () => {
   const unique = new Set<string>()
   let checked = 0
   const ranges = new Map<string, number>()
@@ -30,9 +30,9 @@ test('複合質問270文の表記違い。テーマ、全入力候補、確認�
   }
   assert.deepEqual(
     [...ranges.values()].sort((x, y) => x - y),
-    [168, 177, 231, 231, 270, 270],
+    [192, 197, 256, 256, 300, 300],
   )
-  assert.equal(checked, 1347)
+  assert.equal(checked, 1501)
   assert.equal(checked, unique.size)
 })
 test('挨拶を後置しても分と時を保つ。追加の希望・訂正は読み飛ばさない', () => {
