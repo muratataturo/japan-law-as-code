@@ -1,3 +1,5 @@
+import { TaxSumView } from './tax-sum.tsx'
+import { automaticChoice } from '../../src/consult/plan/tax-sum.ts'
 import { NoticeSource } from './notice-source.tsx'
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, MessageCirclePlus, Pencil } from 'lucide-react'
@@ -49,6 +51,7 @@ function samples(plan: Plan) {
   for (const [target, q, context] of alternatives) {
     if (!known.has(target) && (!context || context.some((k) => known.has(k)))) options.push(q)
   }
+  if (automaticChoice(plan, '合わせるといくら？')) options.unshift('合わせるといくら？')
   const examples = options.slice(0, 2)
   if (
     pay?.confirmed &&
@@ -221,17 +224,26 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
               </button>
             </div>
             <h3 tabIndex={-1} ref={title}>
-              {proposal.kind === 'insurance'
-                ? '年間の社会保険料控除を変更しますか？'
-                : proposal.kind === 'compare'
-                  ? '年収だけを変えて比較しますか？'
-                  : proposal.kind === 'topics'
-                    ? proposal.added.length
-                      ? '追加するテーマ'
-                      : 'すでに相談にあるテーマ'
-                    : '質問の内容を確認してください'}
+              {proposal.kind === 'sum'
+                ? 'この内訳をまとめに表示しますか？'
+                : proposal.kind === 'insurance'
+                  ? '年間の社会保険料控除を変更しますか？'
+                  : proposal.kind === 'compare'
+                    ? '年収だけを変えて比較しますか？'
+                    : proposal.kind === 'topics'
+                      ? proposal.added.length
+                        ? '追加するテーマ'
+                        : 'すでに相談にあるテーマ'
+                      : '質問の内容を確認してください'}
             </h3>
-            {proposal.kind === 'compare' ? (
+            {proposal.kind === 'sum' ? (
+              <>
+                <TaxSumView sum={proposal.sum} />
+                <button className="button primary follow-action" type="button" onClick={() => submit([])}>
+                  この合計を表示する <ArrowRight size={16} />
+                </button>
+              </>
+            ) : proposal.kind === 'compare' ? (
               <>
                 <div className="follow-money">
                   <span>{money(proposal.before)}</span>

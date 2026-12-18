@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs'
+import type { TaxChoice } from '../src/consult/plan/tax-sum.ts'
 import { issueLinked } from '../src/consult/plan/family-record.ts'
 import { familyEstimate, familyIds, type FamilyInput } from '../src/consult/plan/family.ts'
 import { engineId, consultId } from './engine-id.ts'
@@ -37,6 +38,21 @@ try {
       throw Error('年収と比較する年収を指定してください。')
     const { compareGross, ...facts } = data
     output(await issueLinked([{ id: 'salary', facts }], engineId, consultId, undefined, compareGross))
+  } else if (command === 'sum-taxes') {
+    const data = load(arg ?? '-')
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !('inputs' in data) ||
+      !('sum' in data) ||
+      Object.keys(data).some((k) => !['inputs', 'sum', 'compareGross'].includes(k))
+    )
+      throw Error('計算の入力と集計対象を指定してください。')
+    const other = 'compareGross' in data ? data.compareGross : undefined
+    if (other !== undefined && typeof other !== 'number') throw Error('比較する年収は円で指定してください。')
+    output(
+      await issueLinked(data.inputs, engineId, consultId, undefined, other, undefined, data.sum as TaxChoice),
+    )
   } else if (command === 'consult') {
     output(await issueLinked(load(arg ?? '-'), engineId, consultId))
   } else if (command === 'family') {
@@ -73,7 +89,7 @@ try {
     if (['missing', 'invalid'].includes(receipt.record.decision.status)) process.exitCode = 2
   } else {
     console.error(
-      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | compare-pay <salaries.json|-> | family <amounts.json|-> | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
+      'node scripts/law.ts list | show <rule> | examples [rule] | example <id> | <rule> [input.json|-] | compare-pay <salaries.json|-> | family <amounts.json|-> | sum-taxes <taxes.json|-> | consult <inputs.json|-> | verify <receipt.json|-> | compare <old-receipt.json|->',
     )
     process.exitCode = 2
   }

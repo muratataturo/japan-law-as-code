@@ -521,6 +521,7 @@ export function Consult({
                 <>
                   <PlanBoard
                     plan={plan}
+                    update={update}
                     family={showFamily}
                     open={setArticle}
                     choose={choose}

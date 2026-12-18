@@ -1,3 +1,5 @@
+import { automaticChoice, sourcesFor, chooseSum, isSumFollowUp, taxSum, type TaxSum } from './tax-sum.ts'
+import { confirmedInputs } from './record.ts'
 import { familyTransfer, familyLoan, loanNotice } from './family-transfer.ts'
 import { otherTransfer } from '../../router/language.ts'
 import type { Dialog } from '../dialog.ts'
@@ -24,6 +26,7 @@ export function questionsOf(plan: Plan) {
 }
 
 export type Suggestion =
+  | { kind: 'sum'; sum: TaxSum }
   | Revision
   | {
       kind: 'compare'
@@ -90,6 +93,35 @@ function taxContext(plan: Plan, text: string) {
 export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   const q = text.trim()
   if (!q || q.length > 300) return unavailable('追加する質問は1〜300文字で入力してください。')
+  const s = q.normalize('NFKC').replace(/\s/g, '')
+  const hasGifts = plan.items.some((p) => idOf(p) === 'gift')
+  if (isSumFollowUp(s) && (!s.includes('贈与税') || hasGifts)) {
+    const taxIds = plan.items.filter((p) =>
+      ['gift', 'income', 'salary', 'estate', 'allowance'].includes(idOf(p)),
+    )
+    if (taxIds.length) {
+      const wanted = automaticChoice(plan, q)
+      if (wanted) return { kind: 'sum', sum: taxSum(confirmedInputs(plan), plan.compareGross, wanted) }
+      if (taxIds.length === 1 && idOf(taxIds[0]) === 'salary')
+        return unavailable('給与にかかる税金の合計や小計は、年収の試算で確認できます。', ['salary'])
+      const sources = sourcesFor(plan)
+      if (sources.length)
+        return unavailable(
+          sources.length > 1
+            ? '給与の試算と課税所得の計算で所得税が重なるため、相談のまとめで使う方を選んでください。'
+            : 'すべては合計できません。相談のまとめで、確認済みの税目を指定できます。相続税の総額や保留分は含められません。',
+          taxIds.map(idOf),
+        )
+      const pair = hasGifts && taxIds.some((p) => ['salary', 'income'].includes(idOf(p)))
+      const todo = taxIds.filter((p) => !p.confirmed && ['salary', 'income', 'gift'].includes(idOf(p)))
+      return unavailable(
+        pair
+          ? '先に贈与税と、給与の税額または所得税の条件を確認してください。個別確認が必要な税額は合計できません。'
+          : '贈与税と、給与の税額または所得税を組み合わせると参考合計を出せます。相続税の総額や基礎控除は含めません。',
+        (pair && todo.length ? todo : taxIds).map(idOf),
+      )
+    }
+  }
   const revision = proposeInsurance(plan, q)
   if (revision) return revision
   const comparison = compareSuggestion(plan, q)
@@ -147,6 +179,10 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
 // Re-evaluate against the latest plan before applying a user's selection.
 export function extendConsult(plan: Plan, text: string, selected: string[]): Plan {
   const p = proposeFollowUp(plan, text)
+  if (p.kind === 'sum') {
+    if (selected.length) throw Error('合計の対象を確認してください。')
+    return chooseSum(plan, p.sum.input)
+  }
   if (p.kind === 'compare') {
     if (selected.length) throw Error('年収の比較条件を確認してください。')
     return setComparison(focusTopic(plan, 'salary'), p.gross)

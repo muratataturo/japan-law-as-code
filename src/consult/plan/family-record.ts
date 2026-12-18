@@ -1,3 +1,4 @@
+import { taxSum, sumVersion, type TaxChoice, type TaxSum } from './tax-sum.ts'
 import { giftVersion, categorizeGift, type GiftInput } from './gift.ts'
 import { comparePay, type PayComparison } from './pay-comparison.ts'
 import { digest, issue, type replay } from '../../receipt.ts'
@@ -9,7 +10,12 @@ type Link = { version: string; input: FamilyInput; calculation: ReturnType<typeo
 const payVersion = 'jp-law-pay-comparison/v1'
 type PayLink = { version: string; calculation: PayComparison; income: Awaited<ReturnType<typeof issue>> }
 type GiftLink = { version: string; input: GiftInput; calculation: ReturnType<typeof categorizeGift> }
-export type WithFamily = ConsultRecord & { family?: Link; comparison?: PayLink; gift?: GiftLink }
+export type WithFamily = ConsultRecord & {
+  family?: Link
+  comparison?: PayLink
+  gift?: GiftLink
+  sum?: TaxSum
+}
 
 // Optional, additive calculation. A consultation without it retains its exact byte format,
 // code identity and verification path, including logs downloaded before this feature existed.
@@ -20,9 +26,11 @@ export async function issueLinked(
   family?: FamilyInput,
   compareGross?: number,
   gift?: GiftInput,
+  sum?: TaxChoice,
 ): Promise<WithFamily> {
   const record = await issueConsult(inputs, engine, consult)
-  if (family === undefined && compareGross === undefined && gift === undefined) return record
+  if (family === undefined && compareGross === undefined && gift === undefined && sum === undefined)
+    return record
   const { sha256: _, ...content } = record
   const merged: Omit<WithFamily, 'sha256'> = { ...content }
   if (compareGross !== undefined) {
@@ -44,6 +52,7 @@ export async function issueLinked(
       throw Error('贈与の区分と税額計算の入力が一致しません。')
     merged.gift = { version: giftVersion, input, calculation }
   }
+  if (sum !== undefined) merged.sum = taxSum(record.inputs, compareGross, sum)
   if (family !== undefined) merged.family = await familyLink(record, family)
   return { ...merged, sha256: await digest(merged) }
 }
@@ -70,13 +79,18 @@ export async function verifyLinked(
   engine: string,
   consult: string,
 ): Promise<Awaited<ReturnType<typeof replay>>> {
-  if (!raw || typeof raw !== 'object' || (!('family' in raw) && !('comparison' in raw) && !('gift' in raw)))
+  if (
+    !raw ||
+    typeof raw !== 'object' ||
+    (!('family' in raw) && !('comparison' in raw) && !('gift' in raw) && !('sum' in raw))
+  )
     return verifyConsult(raw, engine, consult)
   try {
     const { sha256, ...body } = raw as WithFamily
-    const { family, comparison, gift, ...base } = body
+    const { family, comparison, gift, sum, ...base } = body
     if (
       typeof sha256 !== 'string' ||
+      ('sum' in body && !sum?.input) ||
       ('family' in body && !family?.input) ||
       ('gift' in body && !gift?.input) ||
       ('comparison' in body && comparison?.calculation?.annual?.after === undefined)
@@ -84,6 +98,7 @@ export async function verifyLinked(
       return 'invalid'
     if ((await digest(body)) !== sha256) return 'modified'
     if (
+      (sum && sum.version !== sumVersion) ||
       (family && family.version !== version) ||
       (comparison && comparison.version !== payVersion) ||
       (gift && gift.version !== giftVersion)
@@ -98,6 +113,7 @@ export async function verifyLinked(
       family?.input,
       comparison?.calculation.annual.after,
       gift?.input,
+      sum?.input,
     )
     return expected.sha256 === sha256 ? 'match' : 'mismatch'
   } catch {

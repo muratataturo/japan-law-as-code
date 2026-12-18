@@ -1,3 +1,4 @@
+import type { TaxChoice } from './tax-sum.ts'
 import { calendarNotice } from './calendar.ts'
 import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
@@ -24,6 +25,7 @@ export type Plan = {
   family?: FamilyInput
   gift?: GiftInput
   compareGross?: number
+  taxChoice?: TaxChoice | null
   notices: string[]
   active?: string
 }
@@ -188,6 +190,7 @@ export function removeTopic(plan: Plan, id: string): Plan {
     active: undefined,
     gift: id === 'gift' ? undefined : plan.gift,
     compareGross: id === 'salary' ? undefined : plan.compareGross,
+    taxChoice: id === 'gift' || plan.taxChoice?.basis === id ? null : plan.taxChoice,
   }
 }
 
