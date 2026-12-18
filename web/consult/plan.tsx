@@ -19,8 +19,9 @@ import {
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { StatusBadge } from '../ui.tsx'
 
-function peek(item: Part, other?: number) {
+function peek(item: Part, plan: Plan) {
   const { session } = item
+  const other = plan.compareGross
   const { stage, decision } = progress(session)
   if (item.confirmed && session.rule.id === 'salary' && other !== undefined) {
     const { annual, tax } = comparePay(session.facts, other)
@@ -28,8 +29,22 @@ function peek(item: Part, other?: number) {
     const result = tax.delta > 0 ? '＋' + yen(tax.delta) : yen(tax.delta)
     return {
       title: money(annual.before) + ' → ' + money(annual.after),
-      text: tax.label + 'の変化　' + result,
+      text: tax.label + '　' + yen(tax.before) + ' → ' + yen(tax.after) + '（' + result + '）',
       action: '比較と根拠',
+    }
+  }
+  if (item.confirmed && session.rule.id === 'gift' && plan.gift) {
+    const { amount, donor, age } = plan.gift
+    const scope =
+      donor === 'other'
+        ? '直系尊属以外・一般税率'
+        : age === 'adult'
+          ? '直系尊属・年初18歳以上・特例税率'
+          : '直系尊属・年初18歳未満・一般税率'
+    return {
+      title: decision.headline,
+      text: '贈与額' + formatValue(session.rule.fields.general, amount) + '。' + scope + '。',
+      action: '結果と根拠',
     }
   }
   if (isComplete(item)) return { title: decision.headline, text: decision.detail, action: '結果と根拠' }
@@ -105,7 +120,7 @@ export function PlanBoard({
       <div className="ask-options plan-list">
         {plan.items.map((item, i) => {
           const { rule } = item.session
-          const { title, text, action } = peek(item, plan.compareGross)
+          const { title, text, action } = peek(item, plan)
           const complete = isComplete(item)
           const { decision } = progress(item.session)
           return (

@@ -1,7 +1,7 @@
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
 import { sharing } from './share.ts'
-import { distinctLeavePeriods } from './spoken.ts'
+import { distinctLeavePeriods, giftNotice } from './spoken.ts'
 import { fieldError, type Facts, type Scalar } from '../../engine.ts'
 import { answer, ask, progress, type Dialog } from '../dialog.ts'
 import { draft } from './facts.ts'
@@ -29,9 +29,11 @@ export const isComplete = (p: Part) => p.confirmed || progress(p.session).stage 
 const idOf = (p: Part) => p.session.rule.id
 export function planNotices(plan: Plan) {
   const ids = new Set(plan.items.map(idOf))
-  if (!ids.has('salary') || !ids.has('income')) return plan.notices
+  const pendingGift = plan.items.some((item) => idOf(item) === 'gift' && !isComplete(item))
+  const notes = pendingGift ? plan.notices : plan.notices.filter((n) => n !== giftNotice)
+  if (!ids.has('salary') || !ids.has('income')) return notes
   return [
-    ...plan.notices,
+    ...notes,
     '年収からの試算にも所得税を含みます。課税所得から計算した所得税と二重に足さないでください。',
   ]
 }

@@ -1,5 +1,8 @@
 import { otherTransfer } from '../../router/language.ts'
 
+export const giftNotice =
+  '親族から受け取ったお金は贈与の候補にしました。贈与の有無、課税方式と財産の区分を確認してください。'
+
 export function loanLanguage(s: string) {
   return /借金|借入|元本|貸付|貸金|年利|[万億円]を?(?:借り|貸した)|(?:借りた|貸した)(?:金|お金|[0-9]+[万億円])|ローン|返済/.test(
     s,
@@ -82,10 +85,7 @@ export function spokenTopics(
       )
     if (moneyFromFamily && !otherTransfer(s)) {
       add('gift', moneyFromFamily[0])
-      if (!s.includes('贈与'))
-        notices.push(
-          '親族から受け取ったお金は贈与の候補にしました。贈与の有無、課税方式と財産の区分を確認してください。',
-        )
+      if (!s.includes('贈与')) notices.push(giftNotice)
     }
     if (
       (s.includes('贈与') || topics.has('gift')) &&

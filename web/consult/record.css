@@ -153,3 +153,27 @@
     margin-left: 0;
   }
 }
+
+.record-view .answer-memo {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.answer-memo span {
+  flex: 1 1 210px;
+}
+.answer-memo button {
+  min-height: 44px;
+  font-size: 14px;
+}
+@media (max-width: 560px) {
+  .answer-memo button {
+    width: 100%;
+  }
+}
