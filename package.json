@@ -40,6 +40,7 @@
     "gallery:consult": "node scripts/consult-gallery.ts",
     "gallery:compound": "node scripts/compound-gallery.ts",
     "replay:consult": "node scripts/consult-replay.ts",
+    "replay:example": "node scripts/consult-example.ts",
     "replay:compound": "node scripts/compound-replay.ts"
   },
   "devDependencies": {

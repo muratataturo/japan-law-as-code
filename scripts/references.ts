@@ -8,6 +8,7 @@ import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
 import { sources as salarySources } from '../src/consult/salary/sources.ts'
 import review from '../data/consult-reference-review.json' with { type: 'json' }
+import { verifiedFaqOrder } from './taito-faq.ts'
 import { reviewStatus, sectionFingerprint, validateReview } from './reviewed.ts'
 
 const reviewOnly = process.argv.includes('--review')
@@ -23,6 +24,8 @@ if (reviewOnly)
 if (reviewOnly || (salary && !update)) validateReview()
 const sections = new Map<string, Fingerprint>()
 const reviewed: string[] = []
+const verifiedOrders = new Map<string, string[]>()
+const reordered: string[] = []
 const variants = new Map<string, Fingerprint>()
 const wageTemplates = new Map<string, Fingerprint>()
 const formatting: string[] = []
@@ -121,6 +124,10 @@ async function inspect(ref: Ref): Promise<Row> {
   if (sample.length === bytes) {
     const section = sectionFingerprint(ref.url, sample)
     if (section) sections.set(ref.url, section)
+    if ((salary || reviewOnly) && !update) {
+      const order = verifiedFaqOrder(ref.url, sample, section)
+      if (order) verifiedOrders.set(ref.url, order)
+    }
     const candidate = withoutTrailingScript(sample)
     if (candidate) variants.set(ref.url, candidate)
     const original = restoreWageTemplate(ref.url, sample)
@@ -197,6 +204,18 @@ if (online) {
     assert.equal(other.htmlTitle, ref.htmlTitle, ref.url)
     const result = compareDownload(ref, other, variants.get(ref.url), wageTemplates.get(ref.url))
     const status = reviewStatus(ref.url, other, sections.get(ref.url), salary ? ref : undefined)
+    const order = verifiedOrders.get(ref.url)
+    if ((salary || reviewOnly) && status === 'different-wrapper' && result !== 'identical' && order) {
+      reordered.push(ref.url)
+      console.warn(
+        '台東区の「よくある質問」3行のみ順序が異なります。本文と、各版の順序で復元したHTML全体のSHA-256が3版すべて一致',
+        ref.url,
+        other.sha256,
+        order,
+      )
+      if (strict) changed.push(ref.url)
+      continue
+    }
     if (reviewOnly && status !== 'reviewed') {
       different.push(ref.url)
       changed.push(ref.url)
@@ -243,7 +262,14 @@ console.log({
   ...(online
     ? {
         mode: strict ? 'strict' : content ? 'content' : 'default',
-        identical: refs.length - explained.length - formatting.length - different.length - reviewed.length,
+        identical:
+          refs.length -
+          explained.length -
+          formatting.length -
+          different.length -
+          reviewed.length -
+          reordered.length,
+        ...(salary || reviewOnly ? { faqOrder: reordered } : {}),
         ...(salary ? { reviewed } : {}),
         ...(reviewOnly ? { sections: sections.size } : {}),
         wageTemplate: formatting,

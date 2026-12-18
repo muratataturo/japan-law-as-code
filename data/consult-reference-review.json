@@ -17,6 +17,10 @@
       "section": {
         "bytes": 24365,
         "sha256": "5f5cab04652c2859859ef3b779d045121a84bd95777d788ca73f202d3d377d77"
+      },
+      "faqObservation": {
+        "bytes": 39429,
+        "sha256": "7f2dbb915f6c7b2ff49c2504388721ddb80efd36d36451bf1f44ead03ae64ac1"
       }
     },
     {
@@ -35,6 +39,10 @@
       "section": {
         "bytes": 66440,
         "sha256": "8b6b654deb9c758f5f9649eb63f22aa16374ac2d98b87ad4ec444a36ec487f74"
+      },
+      "faqObservation": {
+        "bytes": 81495,
+        "sha256": "a8be422339d36f30a4a1511daa8d041698c62349341ba879651fa91367c9f3ca"
       }
     },
     {
@@ -79,5 +87,23 @@
         "sha256": "d9da9ef053aad8effceca71383e65ba25a06a8ed26e2025221db27f0458963a2"
       }
     }
-  ]
+  ],
+  "faq": {
+    "observedOn": "2026-12-19",
+    "original": [
+      "qakokuhoshikaku",
+      "index",
+      "qakokuhohokenryo"
+    ],
+    "reviewed": [
+      "index",
+      "qakokuhoshikaku",
+      "qakokuhohokenryo"
+    ],
+    "observed": [
+      "index",
+      "qakokuhohokenryo",
+      "qakokuhoshikaku"
+    ]
+  }
 }

@@ -16,13 +16,14 @@ export function SourceReview() {
       </button>
       <div id={id} hidden={!open}>
         <p>
-          <time dateTime={review.reviewedOn}>{review.reviewedOn.replaceAll('-', '.')}</time>
-          に再取得した2ページは、初回とファイル全体のハッシュが異なりました。
-          再取得した資料で、試算に使う次の項目を確認しました。
+          <strong>住民税の資料2件で、試算に使う本文は一致しました。</strong>
+          <time dateTime={review.faq.observedOn}>{review.faq.observedOn.replaceAll('-', '.')}</time>
+          に確認した差は、本文の外にある「よくある質問」3件の掲載順です。
         </p>
         {review.documents.map(
-          ({ url, title, subject, original, full }) =>
-            original && (
+          ({ url, title, subject, original, full, faqObservation }) =>
+            original &&
+            faqObservation && (
               <div className="review-sheet" key={url}>
                 <External href={url}>{title}</External>
                 <p>{subject}</p>
@@ -31,14 +32,17 @@ export function SourceReview() {
                     初回 <code>{original.sha256.slice(0, 12)}</code>
                   </span>
                   <span>
-                    再確認 <code>{full.sha256.slice(0, 12)}</code>
+                    12月18日 <code>{full.sha256.slice(0, 12)}</code>
+                  </span>
+                  <span>
+                    12月19日 <code>{faqObservation.sha256.slice(0, 12)}</code>
                   </span>
                 </div>
               </div>
             ),
         )}
         <p>
-          表示はHTMLのSHA-256の先頭12文字です。相談ログに収録した資料のハッシュは初回のものです。初回の原文は保存していないため、変更箇所は特定できません。
+          3件のリンクを各版の順に戻すと、HTML全体のSHA-256も3版すべてで一致します。上は先頭12文字です。相談ログには初回の値を記録しています。
         </p>
         <div className="review-links">
           <External href={github('data/consult-reference-review.json')}>ハッシュの全文</External>

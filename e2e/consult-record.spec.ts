@@ -54,7 +54,8 @@ test('相談のまとめに確定分だけを残し、保存したログを履�
   const review = result.locator('.consult-review')
   await review.getByRole('button', { name: '台東区の資料を再確認した記録' }).click()
   await expect(review.locator('.review-sheet').first()).toContainText('所得割')
-  await expect(review.locator('.review-versions code')).toHaveCount(4)
+  await expect(review.locator('.review-versions code')).toHaveCount(6)
+  await expect(review).toContainText('「よくある質問」3件の掲載順')
   await expect(review.getByRole('link', { name: 'ハッシュの全文' })).toHaveAttribute(
     'href',
     /\/data\/consult-reference-review\.json$/,
