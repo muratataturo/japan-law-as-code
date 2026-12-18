@@ -280,22 +280,6 @@
   padding: 14px 20px;
   margin: 0;
 }
-.change.comparison-caption {
-  font-size: 12px;
-  color: var(--muted);
-  padding: 10px 0 6px;
-}
-.comparison-caption a {
-  color: var(--brand);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-main > .compare .change {
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr) 16px minmax(0, 1.2fr);
-}
-main > .compare .conclusions {
-  background: #e5f0e8;
-}
 @media (max-width: 1179px) {
   .pair-grid {
     gap: 12px;
@@ -478,13 +462,6 @@ main > .compare .conclusions {
     height: 1px;
     width: 1px;
     overflow: hidden;
-  }
-  .change.comparison-caption {
-    font-size: 11px;
-  }
-  main > .compare .change {
-    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.2fr) 14px minmax(0, 1.2fr);
-    gap: 5px;
   }
 }
 @media (max-width: 379px) {

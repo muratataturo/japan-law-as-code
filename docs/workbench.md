@@ -13,6 +13,14 @@
 - 質問に明記した数値や日付は、候補ごとに「仮入力する項目を選択」に表示します。チェックを外した項目はフォームに入りません。すべて外すと「空欄で開く」になります。ログには判定時の入力が残るので、数値・単位・適用関係を確認してください。
 - [PCでの表示](screenshots/workspace.png) と [スマホでの表示](screenshots/mobile.png) は公開用の架空の設例です。[表示の変更点](interface.md) も確認できます。
 
+## 条件を入れ替えて比べる
+
+[休憩の1分差](https://muratataturo.github.io/japan-law-as-code/#pair/break-eight/break-overtime)、[時給の改定日](https://muratataturo.github.io/japan-law-as-code/#pair/wage-tokyo-before/wage-tokyo)、[建物の契約期間](https://muratataturo.github.io/japan-law-as-code/#pair/building-short/building-year)を開くと、変わった入力、両方の判定、差がある出力を並べて確認できます。「入れ替え」を押すと左の条件が編集対象に移り、右の条件は固定されます。
+
+- 入力を変えた後は、入力欄の下の「比較表を見る」から表に戻れます。「解除」は現在の入力を維持し、比較だけを閉じます。
+- ログ保存と JSON の対象は「現在の条件」だけです。公開事例を編集した値には、その事例 ID と出典を付けません。固定した入力が公開事例と一致するときだけ、元の事例へのリンクを表示します。
+- 同じ入力で新旧の判定コードを比較するには[履歴の旧版比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)を使います。
+
 ## 最初の3分
 
 1. [休憩の事例](https://muratataturo.github.io/japan-law-as-code/#case/break-overtime) で「現在の条件を固定して比較」を選び、実労働時間を「8時間」にします。1分の変更で最低休憩と不足がどう変わるかを読みます。適用関係も切り替え、待機時間等の判断を保留する動作を試します。
