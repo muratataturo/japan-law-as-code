@@ -763,6 +763,24 @@
   font-size: 12px;
   color: var(--muted);
 }
+.ask-next {
+  margin: 12px 0 2px;
+}
+.ask-next h3 {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 2px;
+}
+.ask-next .ask-options {
+  margin-top: 6px;
+}
+.ask-next .ask-options button {
+  padding-block: 10px;
+}
+.ask-next svg {
+  flex-shrink: 0;
+}
 .ask-follow {
   margin-top: 18px;
 }

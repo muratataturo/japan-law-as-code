@@ -18,6 +18,8 @@
 | --- | --- | --- |
 | [![休憩時間の質問と0分・30分・45分・60分の候補](screenshots/consult-reply.png)](screenshots/consult-reply.png) | [![実働8時間1分、休憩45分、適用関係の3項目を確認](screenshots/consult-review.png)](screenshots/consult-review.png) | [![不足時間と判断に使った条文、詳細とログへのボタン](screenshots/consult-result.png)](screenshots/consult-result.png) |
 
+二つのテーマが含まれるときは、結果の下の「同じ質問で続ける」から次のテーマに進めます。[休憩と時給を一度に聞く例](workbench.md#一度に二つのテーマを聞く)では、条件とログがテーマごとに分かれます。
+
 ### まとめて伝えた条件を修正する
 
 - **有給休暇**　「勤続6か月、週3日・週20時間です。有給は何日もらえる？」なら、勤続期間、週の所定労働時間、日数の単位、所定労働日数の4項目を確認し、全労働日数を聞き返します。
@@ -93,7 +95,7 @@ npm run gallery:consult -- --online --layout
 
 ```sh
 npm run build
-npm run e2e -- e2e/consultation.spec.ts e2e/consult-touch.spec.ts e2e/fact-options.spec.ts e2e/consult-replay.spec.ts
+npm run e2e -- e2e/consultation.spec.ts e2e/consult-touch.spec.ts e2e/fact-options.spec.ts e2e/consult-replay.spec.ts e2e/consult-topics.spec.ts
 ```
 
 [使い方とキー操作](workbench.md)　·　[法令の版と出典](../data/README.md)　·　[書体とライセンス](../public/type/README.md)

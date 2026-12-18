@@ -9,6 +9,7 @@ export { proposals } from './extract.ts'
 export type Dialog = {
   rule: Rule
   question: string
+  otherTopics?: string[]
   facts: Facts
   proposed: string[]
   skipped: string[]
@@ -26,6 +27,17 @@ export function ask(question: string) {
   const { state, matches } = route(text)
   if (state === 'candidate') return { kind: 'dialog' as const, session: start(getRule(matches[0].id)!, text) }
   return { kind: 'choose' as const, question: text, matches }
+}
+
+// Each explicitly matched topic starts from the original question. Never carry over answers,
+// especially fields with the same key but a different meaning in another rule.
+export function selectTopic(id: string, question: string, topics: string[] = []): Dialog {
+  const rule = getRule(id)
+  if (!rule) throw Error('Unknown topic')
+  const session = start(rule, question)
+  if (!topics.includes(id)) return session
+  const remaining = [...new Set(topics)].filter((key) => key !== id && getRule(key))
+  return remaining.length ? { ...session, otherTopics: remaining } : session
 }
 
 // Ask for the unit before the amount. A documented early hold must not solicit more personal data.
