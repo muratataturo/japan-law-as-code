@@ -96,8 +96,64 @@ export const spoken: [string, string[]][] = [
   ['裁判の末日が休日だったら？祝日かどうかも', ['court-day', 'holiday']],
   ['議会で何人が出席して、何人が賛成すれば再可決？', ['quorum', 'repass']],
   ['株主総会と国会の定足数と、再可決の違いが気になります', ['stock', 'quorum', 'repass']],
+  // Questions with implied second topics, ambiguous terms and uncovered requests.
+  ['年収500万円と700万円で税金はいくら変わる？', ['salary']],
+  ['給与年収が5000万で親から300万円もらった。住民税と贈与税、それぞれ計算できる？', ['salary', 'gift']],
+  ['年収は1200万円。所得税と住民税、相続税は別々に知りたい', ['salary', 'estate']],
+  ['年収は850万で副業もある。社会保険料と住民税、贈与税も一緒に確認したい', ['salary', 'gift']],
+  [
+    '父が亡くなりました。死亡届はいつまで？相続人と遺産の分け方、相続税も教えて',
+    ['registry', 'inheritance', 'estate'],
+  ],
+  ['赤ちゃんが生まれた。出生届をいつまでに出す？仕事は産後いつから復帰できる？', ['registry', 'postpartum']],
+  ['子どもが産まれた。産後休業と出生届は何日以内？', ['postpartum', 'registry']],
+  ['17歳です。いつから選挙で投票できる？結婚は何歳から？', ['election', 'marriage']],
+  ['月給18万円で1日9時間、休憩30分。最低賃金クリアしてる？', ['wage-conversion', 'break']],
+  [
+    '契約社員で6年目。有給、無期雇用への切り替え、解雇予告のルールが知りたい',
+    ['leave', 'conversion', 'notice'],
+  ],
+  ['歩合制なんだけど、最低賃金を下回ってないかと休憩時間が気になる', ['wage-commission', 'break']],
+  ['パートの時給は1,200円。休憩なしで7時間働いた。有休は何日？', ['wage', 'break', 'leave']],
+  ['スマホでネット注文した商品を返品したい。クーリングオフもできますか？', ['mail-return', 'cooling']],
+  ['50万円を借りた。金利の上限と返済が遅れたときの利率は？', ['interest', 'damages']],
+  ['行政の処分を取り消したい。審査請求と裁判はいつまでにすればいい？', ['appeal', 'suit']],
+  ['国会で法律案を再可決するときの定足数と、憲法改正の条件を比べたい', ['repass', 'quorum', 'amendment']],
+  ['年収1000万円、所得税と住民税の内訳を教えて。ふるさと納税はいくらまで？', ['salary']],
+  [
+    '給与が年800万円、親から300万円の贈与、相続もある。それぞれ何税がいくらかかる？',
+    ['salary', 'gift', 'estate'],
+  ],
+  ['年収5000万の税金と、親から500万もらった分の税金について教えて', ['salary', 'gift']],
+  ['手取りと税金、年収が900万から1000万になるとどれだけ増える？', ['salary']],
+  ['時給1100円です。最低賃金はクリアしてる？7時間ぶっ通しで休ませてもらえないのは？', ['wage', 'break']],
+  ['月給25万で最低賃金は超えてるか、休み時間が足りるか知りたい', ['wage-conversion', 'break']],
+  ['有給を何日もらえて、会社は何日取らせる必要があるの？', ['leave', 'designation']],
+  ['バイトを今日クビになった。解雇予告や、残っている有給はどうなる？', ['notice', 'leave']],
+  ['パートで週3日、勤続半年。有休が付く日数と、5日消化しないといけないか知りたい', ['leave', 'designation']],
+  ['親が亡くなり遺産は8000万円。妻と子供2人で、取り分と税額は？', ['inheritance', 'estate']],
+  ['母からの生前贈与と相続、税金が安いのはどっち？', ['gift', 'estate']],
+  ['父が亡くなって、兄弟でいくらずつもらう？税金はどれだけかかる？', ['inheritance', 'estate']],
+  ['ネットで買った商品、キャンセルか返品か、クーリングオフかどれが使える？', ['cooling', 'mail-return']],
+  ['契約のキャンセル料と代金の支払いが遅れた場合の利息を教えて', ['cancellation', 'consumer-delay']],
+  [
+    '18歳の誕生日の前日に選挙がある。投票や結婚ができるかと成人扱いか教えて',
+    ['election', 'marriage', 'adult'],
+  ],
+  ['子供が生まれたときの届け出と産休明けに働き始められる日を知りたい', ['registry', 'postpartum']],
+  ['年収800万で給与以外の副収入50万。確定申告は？会社の休みも年5日取る必要ある？', ['salary', 'designation']],
+  ['父が亡くなった。死亡届と相続放棄の期限、相続税の控除額も知りたい', ['registry', 'allowance']],
+  ['売上5000万円の所得税と消費税、全部でいくら？', ['income']],
+  ['年収500万と700万の税負担と家に残るお金を比較したい', ['salary']],
   [
     '勤務先は東京、時給1200円。最低賃金・年次有給休暇・無期転換・解雇予告・年休5日義務を知りたい',
     ['wage', 'leave', 'conversion', 'notice', 'designation'],
   ],
+]
+
+// Expected labels stay hand-written. They are neither populated nor repaired by the classifier.
+export type ConsultExample = { question: string; expected: string[]; gross?: number }
+export const compoundExamples: ConsultExample[] = [
+  ...salaryQuestions.map(([question, gross]) => ({ question, gross, expected: ['salary'] })),
+  ...[...groups, ...spoken].map(([question, expected]) => ({ question, expected })),
 ]

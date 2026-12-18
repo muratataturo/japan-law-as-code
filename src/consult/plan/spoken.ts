@@ -1,3 +1,5 @@
+import { otherTransfer } from '../../router/language.ts'
+
 // Treat a second everyday expression as a request only in a matching context.
 // "5日" alone is neither the leave obligation nor the date of an administrative act.
 export function spokenTopics(
@@ -24,29 +26,62 @@ export function spokenTopics(
     if (/有休|有給|年休/.test(s)) {
       match(
         'designation',
-        /(?:年に?|毎年|年間に?)?(?:5|五)日(?:は|を)?(?:取らな|とらな|使わな|取らせ|休まな|取得しな|消化しな)|(?:会社|社長|雇用主|使用者)(?:側)?(?:が|から|に)(?:休みを|日を|時季を|取得日を)?指定/,
+        /(?:会社|雇用主|使用者)(?:側)?(?:は|が)何日(?:分)?(?:を)?(?:取らせ|とらせ|取得させ|指定す)|(?:年に?|毎年|年間に?)?(?:5|五)日(?:は|を)?(?:取らな|とらな|使わな|取らせ|休まな|取得しな|消化しな)|(?:会社|社長|雇用主|使用者)(?:側)?(?:が|から|に)(?:休みを|日を|時季を|取得日を)?指定/,
       )
       match(
         'leave',
-        /(?:有給|年休|有休)(?:休暇)?(?:は|が|って|を)?何日(?:もらえ|取れ|付く|つく|[?。])|何日(?:の|分の)(?:有給|年休|有休)/,
+        /(?:有給|年休|有休)(?:休暇)?(?:が|の)?(?:付く|つく|もらえる)日数|(?:有給|年休|有休)(?:休暇)?(?:は|が|って|を)?何日(?:もらえ|取れ|付く|つく|[?。])|何日(?:の|分の)(?:有給|年休|有休)/,
       )
     }
     if (/勤務|働|バイト|労働|シフト|時給/.test(s))
       match('break', /休けい|休み時間|昼休み(?:は|が|って|なし|\d)/)
   }
+  // A transfer from family can be a gift, loan or inheritance. Offer the topic,
+  // but never assign general / special treatment from the relationship alone.
+  if (!s.includes('贈与') && otherTransfer(s)) topics.delete('gift')
+  if (/税|納める/.test(s) && !/相続時精算課税|贈与税の申告書/.test(s)) {
+    const moneyFromFamily =
+      /(?:親|父親?|母親?|両親|祖父母?|祖母|夫|妻|兄弟|姉妹)から(?:現金|お金)?(?:[0-9,一二三四五六七八九十百千万億]+円?)(?:を|の)?(?:もらった|貰った|もらう|受け取|贈与)/.exec(
+        s,
+      )
+    if (moneyFromFamily && !otherTransfer(s)) {
+      add('gift', moneyFromFamily[0])
+      if (!s.includes('贈与'))
+        notices.push(
+          '親族から受け取ったお金は贈与の候補にしました。贈与の有無、課税方式と財産の区分を確認してください。',
+        )
+    }
+    if (
+      (s.includes('贈与') || topics.has('gift')) &&
+      /相続もある|(?:生前)?贈与と相続(?:、|の|で|が|を)|相続と贈与/.test(s)
+    ) {
+      match('gift', /贈与/)
+      match('estate', /相続/)
+    }
+  }
   if (/相続|遺産|亡くな|死亡届/.test(s)) {
     match(
       'inheritance',
-      /誰が(?:法定)?相続|相続人(?:は|って|が)(?:誰|だれ)|誰がいくら(?:もら|受け取)|どう分配|誰と分け|遺産分割の割合/,
+      /誰が(?:法定)?相続|相続人(?:は|って|が)(?:誰|だれ)|誰がいくら(?:もら|受け取)|どう分配|誰と分け|遺産分割の割合|(?:兄弟|きょうだい|姉妹|子供|子ども|相続人)でいくらずつ(?:もら|受け取)/,
     )
+    if (/亡くな/.test(s) && topics.has('inheritance') && !/年収|所得税|贈与/.test(s))
+      match('estate', /税金(?:は|が|を|も|いくら)|税額(?:は|が|を|も|いくら)/)
     if (/贈与税/.test(s))
       match('estate', /相続(?:する|した|の)場合との?(?:違い|差|比較)|相続したら(?:税金|いくら)/)
     if (/遺産/.test(s) && !/会社|年収|所得税|給与|贈与|売上/.test(s))
-      match('estate', /税金(?:って|は|が|を|も|に|いくら|[?。])|税額はいくら/)
+      match('estate', /税金(?:って|は|が|を|も|に|いくら|[?。])|税額(?:は|が|を|も|いくら|[?。])/)
   }
   if (/普通借家|建物賃貸借|借家契約/.test(s) && !/借地借家法/.test(s))
     match('land', /借地(?:は|が|契約は|の期間は)(?:何|[0-9一二三四五六七八九十]+)年/)
   const loan = /借金|借入|元本|貸付|貸金|年利|[万億円]を?借り|借りた(?:金|お金)|ローン|返済/.test(s)
+  if (
+    !loan &&
+    topics.has('consumer-delay') &&
+    /(?:代金|料金|買い物|消費者契約)/.test(s) &&
+    /(?:遅れ|遅延|延滞).{0,10}利息/.test(s)
+  ) {
+    topics.delete('interest')
+  }
   if (loan) {
     match(
       'damages',

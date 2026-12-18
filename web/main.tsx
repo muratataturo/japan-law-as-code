@@ -39,11 +39,24 @@ import './audit.css'
 import { FieldReview } from './field-review.tsx'
 import { studyFor } from '../checks/readings.ts'
 import './field-review.css'
+import { begin } from '../src/consult/plan/index.ts'
 import { Consult, fresh, fromFields, type Conversation } from './consult/index.tsx'
 import './print.css'
 import { PublicLog } from './published.tsx'
 import { Probe } from './probe.tsx'
 
+const CompoundReport = lazy(() =>
+  import('./consult/compound-report.tsx').catch(() => ({
+    default: () => (
+      <section className="panel empty" role="alert">
+        <h1>複合質問の検査を読み込めませんでした</h1>
+        <button type="button" className="button soft" onClick={() => location.reload()}>
+          再読み込み
+        </button>
+      </section>
+    ),
+  })),
+)
 const ConsultInspector = lazy(() =>
   import('./consult/inspection.tsx').catch(() => ({
     default: () => (
@@ -136,6 +149,10 @@ function App() {
   useEffect(() => {
     if (/^#results\/readings(?:\/|$)/.test(fragment)) {
       document.title = (studyFor(fragment.split('/')[2])?.topic ?? '事例を読み解く') + ' | 条文ラボ'
+      return
+    }
+    if (fragment === '#results/compound') {
+      document.title = '複合質問の検査 | 条文ラボ'
       return
     }
     if (fragment.startsWith('#logs/compare/')) {
@@ -348,6 +365,14 @@ function App() {
         ) : page === 'results' && /^#results\/consult(?:\/|$)/.test(fragment) ? (
           <Suspense fallback={<p role="status">相談の検査記録を読み込み中…</p>}>
             <ConsultInspector id={fragment.split('/')[2]} />
+          </Suspense>
+        ) : page === 'results' && fragment === '#results/compound' ? (
+          <Suspense fallback={<p role="status">複合質問の検査を読み込み中…</p>}>
+            <CompoundReport
+              ask={(s: string) =>
+                guide({ current: begin(s), past: [...consult.past.slice(-23), consult.current] })
+              }
+            />
           </Suspense>
         ) : page === 'results' && fragment === '#results/audit' ? (
           <LiveAudit />

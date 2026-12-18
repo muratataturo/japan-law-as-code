@@ -250,7 +250,13 @@ export default function ConsultInspector({ id }: { id?: string }) {
           {names.size}テーマ　{items.length}事例　{turns}問
         </span>
       </header>
-      <p className="trace-intro">公開事例の質問順と結果を、この端末で照合します。</p>
+      <p className="trace-intro">
+        公開事例の質問順と結果を、この端末で照合します。　
+        <a className="text-link" href="#results/compound">
+          複合質問の検査
+          <ArrowRight size={15} />
+        </a>
+      </p>
       <div className="trace-tabs" role="group" aria-label="検査結果で絞り込む">
         {filters.map(({ label, count }, i) => (
           <button

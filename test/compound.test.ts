@@ -307,3 +307,30 @@ test('元本・通常の利率・延滞時の利率を区別し、他の残高�
   for (const q of ['希望時給1200円、休憩と有給は？', '求人の時給1200円。休憩と年次有給休暇は？'])
     assert.ok(!intake(q).items.some((x) => x.session.rule.id === 'wage'))
 })
+
+test('受取金と年収が別のテーマでも、返済、相続、贈与の区分や課税額を推測しない', () => {
+  for (const q of [
+    '年収5000万円の税金。親から300万円を返してもらった',
+    '年収500万円の税金と親から受け取る生活費',
+    '親から300万もらったが、実際は借金の返済。年収800万の所得税は？',
+    '父から500万円借りた。年収750万円の所得税は？',
+  ])
+    assert.deepEqual(
+      intake(q).items.map((x) => x.session.rule.id),
+      ['salary'],
+      q,
+    )
+  const r = begin('親から500万もらったのは相続です。相続税は？')
+  assert.equal(r.kind, 'dialog')
+  assert.equal(r.session.rule.id, 'estate')
+  const t = intake('年収5000万の税金と、親から500万もらった分の税金について教えて')
+  assert.deepEqual(itemFor(t, 'salary').session.facts, { gross: 50000000 })
+  assert.deepEqual(itemFor(t, 'gift').session.facts, {})
+  assert.match(t.notices.join(''), /贈与の候補/)
+  const business = intake('売上5000万円の所得税と消費税、全部でいくら？')
+  assert.deepEqual(itemFor(business, 'income').session.facts, {})
+  assert.match(business.notices.join(''), /事業の売上/)
+  const other = intake('給与以外の副収入がある。年収800万の所得税、贈与税は？')
+  assert.deepEqual(itemFor(other, 'salary').session.facts, {})
+  assert.throws(() => previewSalary(focusTopic(other, 'salary')))
+})

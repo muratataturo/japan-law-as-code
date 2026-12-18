@@ -1,13 +1,6 @@
 import { test, expect } from '@playwright/test'
-import { groups, salaryQuestions, spoken } from '../checks/compound.ts'
-import { salary } from '../src/consult/salary/model.ts'
-
-type Request = [string, string[], number?]
-const corpus: Request[] = [
-  ...groups,
-  ...spoken,
-  ...salaryQuestions.map(([q, gross]): Request => [q, ['salary'], gross]),
-]
+import { compoundExamples } from '../checks/compound.ts'
+import { topicRule } from '../src/consult/plan/topics.ts'
 
 test('生活場面の複合相談を自然文から入力し、過不足のないテーマ一覧と額面を検査する', async ({ page }) => {
   test.setTimeout(180_000)
@@ -17,12 +10,12 @@ test('生活場面の複合相談を自然文から入力し、過不足のな�
   await page.goto('./#ask')
   const input = page.locator('#consult-input')
   const reset = page.getByRole('button', { name: '新しい相談', exact: true })
-  for (const [q, expected, gross] of corpus) {
+  for (const { question: q, expected, gross } of compoundExamples) {
     await input.fill(q)
     await input.press('Enter')
     await expect(page.locator('.ask-quote p'), q).toHaveText(q)
     if (expected.length === 1) {
-      await expect(page.locator('.ask-topic'), q).toHaveText(salary.name)
+      await expect(page.locator('.ask-topic'), q).toHaveText(topicRule(expected[0])!.name)
       if (gross !== undefined) {
         const expectedAmount =
           gross % 10000 === 0
@@ -43,5 +36,5 @@ test('生活場面の複合相談を自然文から入力し、過不足のな�
     await reset.click()
   }
   expect(errors).toEqual([])
-  expect(new Set(corpus.map(([q]) => q)).size).toBe(corpus.length)
+  expect(new Set(compoundExamples.map(({ question }) => question)).size).toBe(compoundExamples.length)
 })

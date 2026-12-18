@@ -74,7 +74,15 @@ const exclusions: Record<string, RegExp> = {
   postpartum: /体調|食事|体重|うつ|授乳/,
   cooling: /代筆|文例|ひな形|書き方/,
 }
+// Only infer gifts from the prose when a repayment or inheritance hasn't been identified.
+// Explicit references to the gift-tax rules remain independently searchable.
+export function otherTransfer(text: string) {
+  return /返して|返し[てた]|返済|払い戻|精算して|立て?替|借り|借金|貸付|遺産|亡くな|仕送り|生活費|相続(?:です|した|財産|によ|として|した分)|相続で(?:もら|受け)/.test(
+    text,
+  )
+}
 export function hintsFor(id: string, text: string) {
+  if (id === 'gift' && otherTransfer(text)) return []
   return (hints[id] ?? []).flatMap((pattern) => text.match(pattern)?.slice(0, 1) ?? [])
 }
 export function excluded(id: string, text: string) {
