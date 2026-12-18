@@ -10,6 +10,8 @@ import {
   ChevronDown,
   Clock3,
   Landmark,
+  Gift,
+  PackageOpen,
   ListFilter,
   LockKeyhole,
   Wallet,
@@ -36,6 +38,13 @@ const samples = [
   },
 ]
 const moreSamples = [
+  { title: '贈与税と相続税の違い', text: '贈与税と相続税はどう違う？', icon: Gift, tone: 'gift' },
+  {
+    title: '通販の返品',
+    text: 'クーリングオフと返品はどう違う？通販でも使える？',
+    icon: PackageOpen,
+    tone: 'returns',
+  },
   {
     title: '相続分・基礎控除・相続税',
     text: '遺産の分け方と基礎控除、相続税の総額は？',

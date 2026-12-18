@@ -1,4 +1,6 @@
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
+import { Overview } from './overview.tsx'
+import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
 import { FamilyPanel } from './family.tsx'
 import { isFamily } from '../../src/consult/plan/family.ts'
 import { progress } from '../../src/consult/dialog.ts'
@@ -41,11 +43,13 @@ export function PlanBoard({
   choose,
   drop,
   family,
+  open,
   add,
 }: {
   plan: Plan
   choose: (id: string) => void
   drop: (id: string) => void
+  open: (key: string) => void
   family: () => void
   add: () => void
 }) {
@@ -54,6 +58,8 @@ export function PlanBoard({
   const first = plan.items.find((i) => !isComplete(i))
   const started = done > 0 || plan.items.some((p) => p.session.last || p.session.skipped.length)
   const total = plan.items.length
+  const ids = plan.items.map((p) => p.session.rule.id)
+  const explain = !started && wantsExplanation(plan.question)
   return (
     <div className="ask-body plan-board">
       <div className="plan-kicker">
@@ -64,14 +70,17 @@ export function PlanBoard({
         </span>
       </div>
       <h2 tabIndex={-1} data-ask-focus>
-        {started ? '相談のまとめ' : 'どのテーマから確認しますか？'}
+        {started ? '相談のまとめ' : explain ? '制度の違いと確認方法' : 'どのテーマから確認しますか？'}
       </h2>
       <p className="ask-explain">
         {started
           ? '各テーマを開くと、回答を見直せます。'
-          : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
+          : explain
+            ? (comparison(ids) ?? '要点を比べたあと、必要なテーマを選ぶとご自身の条件を確認できます。')
+            : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
       </p>
       <Notices plan={plan} />
+      <Overview ids={ids} open={open} expanded={explain} />
       <FamilyPanel plan={plan} edit={family} />
       <div className="ask-options plan-list">
         {plan.items.map((item, i) => {

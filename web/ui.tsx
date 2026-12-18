@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
   ArrowUpRight,
@@ -154,14 +154,18 @@ export function Dialog({
   wide?: boolean
 }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current!
     const previous = document.body.style.overflow
+    const trigger = document.activeElement
     el.showModal()
     document.body.style.overflow = 'hidden'
     return () => {
       el.close()
       document.body.style.overflow = previous
+      // Close before React detaches the dialog so focus can return to the invoking control.
+      if (trigger instanceof HTMLElement && trigger.isConnected && document.activeElement === document.body)
+        trigger.focus({ preventScroll: true })
     }
   }, [])
   return (
