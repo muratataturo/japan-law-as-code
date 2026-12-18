@@ -1,0 +1,136 @@
+import type { Facts } from '../src/engine.ts'
+import { examples } from '../src/examples/index.ts'
+import type { Example } from '../src/examples/types.ts'
+
+// Each row composes existing examples as independent hypotheticals unless a specific
+// reuse is requested. The answer order can differ from the mention order.
+export type Journey = {
+  id: string
+  question: string
+  cases: string[]
+  reuse?: Record<string, string>
+}
+
+export const journeys: Journey[] = [
+  {
+    id: 'shift',
+    question: '時給と休憩と有給は？',
+    cases: ['wage-tokyo-before', 'break-overtime', 'leave-four'],
+  },
+  {
+    id: 'paid-days',
+    question: 'パートで半年経った、年休は何日？年に5日取らないとだめ？',
+    cases: ['leave-full', 'designation-three'],
+    reuse: { designation: 'leave' },
+  },
+  { id: 'contract', question: '解雇予告と無期転換について', cases: ['conversion-three', 'notice-twenty'] },
+  {
+    id: 'birth',
+    question: '赤ちゃんが生まれた。出生届をいつまでに出す？仕事は産後いつから復帰できる？',
+    cases: ['registry-birth', 'postpartum-week6'],
+  },
+  {
+    id: 'wages',
+    question: '月給制の最低賃金と休憩はどうなる？',
+    cases: ['wage-conversion-a', 'break-overtime'],
+  },
+  {
+    id: 'commission',
+    question: '歩合制の最低賃金と年次有給休暇について',
+    cases: ['wage-commission-c', 'leave-four'],
+  },
+  {
+    id: 'vote',
+    question: '何歳で成人して、選挙に行けますか？',
+    cases: ['adult-eve', 'election-eve'],
+    reuse: { election: 'adult' },
+  },
+  { id: 'marriage', question: '成年と結婚の年齢をそれぞれ教えて', cases: ['marriage-both', 'adult-reform'] },
+  {
+    id: 'calendar',
+    question: '祝日と民法の初日不算入の関係は？',
+    cases: ['holiday-foundation', 'period-leap'],
+  },
+  {
+    id: 'appeal',
+    question: '役所の処分に不服。訴訟と審査請求はいつまで？',
+    cases: ['appeal-short', 'suit-normal'],
+    reuse: { suit: 'appeal' },
+  },
+  {
+    id: 'courts',
+    question: '裁判の末日が休日だったら？祝日かどうかも',
+    cases: ['court-day-september', 'holiday-bridge'],
+  },
+  {
+    id: 'family',
+    question: '母が亡くなった。相続分と基礎控除と相続税の総額は？',
+    cases: ['allowance-three', 'inheritance-two', 'estate-nta'],
+    reuse: { estate: 'inheritance' },
+  },
+  {
+    id: 'pay-gift',
+    question: '年収5,000万円で、所得税と住民税と贈与税は？',
+    cases: ['salary-50m', 'gift-mixed'],
+  },
+  {
+    id: 'taxes',
+    question: '所得税と贈与税、相続税と相続税の基礎控除。それぞれ教えて',
+    cases: ['income-nta', 'gift-mixed', 'allowance-three', 'estate-nta'],
+  },
+  {
+    id: 'loan',
+    question: '借金の利息と、返済が遅れたらどうなる？',
+    cases: ['interest-limit', 'damages-private'],
+    reuse: { damages: 'interest' },
+  },
+  {
+    id: 'shop',
+    question: '契約のキャンセル料と代金の支払いが遅れた場合の利息を教えて',
+    cases: ['cancellation-venue', 'consumer-delay-limit'],
+  },
+  {
+    id: 'online',
+    question: '未成年の通販。親の同意がなく、クーリングオフか返品できる？',
+    cases: ['minor-purchase', 'cooling-online', 'mail-return-no-terms'],
+  },
+  { id: 'housing', question: '普通借地と普通借家の期間を比較したい', cases: ['building-short', 'land-new'] },
+  {
+    id: 'assembly',
+    question: '国会の定足数と参議院否決後の再可決、憲法改正の発議について別々の会議の例で確認したい',
+    cases: ['quorum-third', 'repass-two-thirds', 'amendment-both'],
+  },
+  {
+    id: 'votes',
+    question: '株主総会の特別決議と国会の定足数はどう違う？',
+    cases: ['stock-special', 'quorum-third'],
+  },
+  {
+    id: 'blocked',
+    question: '休憩と最低賃金について教えて',
+    cases: ['break-impossible', 'wage-tokyo-before'],
+  },
+]
+
+type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>
+const pay: Case = {
+  id: 'salary-50m',
+  rule: 'salary',
+  facts: { gross: 50000000, profile: 'standard', insurance: 1500000, locality: 'taito' },
+  status: 'calculated',
+  expected: {
+    income: 16151500,
+    surtax: 339181,
+    residence: 4659000,
+    forest: 1000,
+    total: 21150681,
+    remainder: 27349319,
+  } satisfies Facts,
+}
+export function parts(j: Journey): Case[] {
+  return j.cases.map((id) => {
+    const item = id === pay.id ? pay : examples.find((e) => e.id === id)
+    if (!item) throw Error('事例が見つかりません。' + id)
+    return item
+  })
+}
