@@ -30,6 +30,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "npm run typecheck && vite build && node scripts/ship.ts && npm run site:check",
     "site:check": "node scripts/check-site.ts",
+    "handout:verify": "node scripts/check-handout.ts",
     "site:verify": "node scripts/check-site.ts --online",
     "preview": "vite preview --host 127.0.0.1",
     "e2e": "playwright test",

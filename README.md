@@ -24,6 +24,8 @@
 | [1日で実働と休憩が合計25時間](https://muratataturo.github.io/japan-law-as-code/#case/break-impossible) | 入力エラー | 各値と組合せの両方を検査するか |
 | [仮眠中に警報への対応義務がある](https://muratataturo.github.io/japan-law-as-code/#logs/public/break-nap) | 個別確認 | [事例の争点](https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf#page=1)を時間数に置き換えず保留できるか |
 
+[休憩の5事例をPDFで読む](https://muratataturo.github.io/japan-law-as-code/break-cases-2026-12-18.pdf)　·　[添付JSONと紙面の照合方法](docs/handout.md)
+
 **学習・検証用です。** 法令全体の適用、当事者の事実認定、経過措置や個別事情は扱い切れません。実際の案件では原典・適用日・例外を確認し、必要に応じて専門家にご相談ください。
 
 ## 根拠から検証する
