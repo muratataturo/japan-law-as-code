@@ -1,3 +1,4 @@
+import { GiftOffer } from './gift.tsx'
 import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
@@ -52,7 +53,9 @@ export function Response({
   cancel,
   preview,
   offer,
+  giftGuide,
 }: {
+  giftGuide?: () => void
   offer?: PairOffer
   session: Dialog
   id: string
@@ -128,6 +131,7 @@ export function Response({
           {help}
         </p>
       )}
+      {giftGuide && <GiftOffer question={session.question} open={giftGuide} />}
       {profile && <SalaryStart offer={offer} session={session} preview={preview} />}
       {selected && (
         <p className="ask-current">
