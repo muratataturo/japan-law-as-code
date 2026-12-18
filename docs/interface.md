@@ -6,6 +6,55 @@
 
 [「相談する」を開く](https://muratataturo.github.io/japan-law-as-code/#ask)と、質問を入力するか、例を選んですぐに試せます。PCでは左のメニュー、スマートフォンでは下のメニューの左から2番目です。氏名や連絡先などの個人情報は入力しないでください。
 
+[![入力欄の下から、年収や相続などの質問例も選べる](screenshots/ask-welcome.png)](https://muratataturo.github.io/japan-law-as-code/#ask)
+
+### 年収5,000万円にかかる税金を確かめる
+
+1. 「年収5000万のそれぞれの税金について教えて」と送ります。「質問から」と付いた金額を見直します。
+2. この例では「給与のみ・扶養やほかの控除なし」を選び、年間の社会保険料控除を仮に「150万円」とします。給与から保険料を推定する機能はありません。
+3. 「東京都台東区を例に含める」から「この条件で試算する」を押します。2026年の所得税・復興特別所得税と、翌年度の住民税・森林環境税を分けて表示します。住所を仮定しない場合は「地域の税額は保留する」を選べます。
+
+| 収入の種類 | 保険料の候補と入力欄 | 年税額の内訳 |
+| --- | --- | --- |
+| [![入力から読み取った年収と計算の前提](screenshots/ask-profile.png)](screenshots/ask-profile.png) | [![社会保険料控除を選ぶ](screenshots/ask-premium.png)](screenshots/ask-premium.png) | [![所得税から森林環境税まで4税を内訳で読む](screenshots/ask-taxes.png)](screenshots/ask-taxes.png) |
+
+パソコンでは右端の条件から金額などを変更できます。社会保険料と税金を区別し、差し引いた後の年間の額も表示します。[対象範囲と計算の根拠](salary.md)を確認してください。
+
+[![4税の試算結果と、右側の判定条件](screenshots/ask-calculation.png)](screenshots/ask-calculation.png)
+
+### 給与を比較し、贈与税も続けて聞く
+
+「続けて質問する」から「では6000万なら？」と送ると、同じ控除額と地域で比べられます。「親から500万円もらった分も」と続けると、給与とは別のテーマとして追加できます。「関係と年齢から入力」で[贈与の条件](compound.md#給与と一緒に贈与の区分も確かめる)を確認します。
+
+| 続けて質問する | 比較した税額と差引額 | 贈与に関する確認 |
+| --- | --- | --- |
+| [![追加の質問を入力する画面](screenshots/ask-continue.png)](screenshots/ask-continue.png) | [![年収だけを変えて4税と差引額の増減を見る](screenshots/ask-difference.png)](screenshots/ask-difference.png) | [![贈与の候補額と区分を確認する入口](screenshots/ask-gift.png)](screenshots/ask-gift.png) |
+
+「相談のまとめ」から結果ごとに戻れます。ここでは、2026年1月1日時点で18歳以上、父母からの贈与500万円の1件のみ、暦年課税で特例税率の要件を満たす例を扱いました。「相談ログの確認・保存」から[回答メモ](screenshots/ask-example.txt)と[再計算用のJSON](screenshots/ask-example.json)を保存しました。[履歴](https://muratataturo.github.io/japan-law-as-code/#logs)で照合する方法は[相談ログの説明](consult-log.md)を参照してください。
+
+| 確定した結果を見直す | 計算の根拠と保存 |
+| --- | --- |
+| [![年収の比較と贈与税、二つの結果](screenshots/ask-summary.png)](screenshots/ask-summary.png) | [![給与・贈与の計算根拠と回答メモの保存ボタン](screenshots/ask-receipts.png)](screenshots/ask-receipts.png) |
+
+### 有給休暇の質問と回答を再現する
+
+[付与と取得の相談例](https://muratataturo.github.io/japan-law-as-code/#results/compound/paid-days)を開くと、実際にどの順で聞き返したかを読めます。2つ目のテーマを開き、直前に計算した10日の引き継ぎと、すでに取得した3日を確認します。ご自身で入力する場合は、同じ付与分かを確認してから引き継いでください。
+
+| 一連の回答 | 日数の出所をチェック |
+| --- | --- |
+| [![年休の付与日数と取得を確認する再現例](screenshots/ask-leave.png)](screenshots/ask-leave.png) | [![付与日数をどこから引き継いだかと回答の一覧](screenshots/ask-transfer.png)](screenshots/ask-transfer.png) |
+
+ここまでの12枚は[公開版 b45c3f1](https://github.com/muratataturo/japan-law-as-code/tree/b45c3f13f5e134ba5eb2db85db8bc8b092dd5754)をChromeで操作した[撮影記録](screenshots/ask-gallery.json)です。[撮影スクリプト](../scripts/compound-gallery.ts)が320〜1,920pxの21種類の幅で、ページと開いているダイアログが横にはみ出さないことを確認します。保存したファイルは架空の例です。個人の金額や家族構成を含むファイルの共有にはご注意ください。
+
+~~~sh
+npm run gallery:compound -- --online --layout
+node scripts/law.ts verify docs/screenshots/ask-example.json
+~~~
+
+## 休憩時間の質問を一つずつ進める
+
+以下は単独のテーマを扱う以前の画面です。相談の入口や質問例は現在と異なります。
+
 [![相談タブの入力欄と、休憩時間・最低賃金・所得税・クーリングオフの質問例](screenshots/consult.png)](https://muratataturo.github.io/japan-law-as-code/#ask)
 
 ### 「実働8時間1分。休憩は足りる？」と聞いてみる
@@ -90,7 +139,7 @@
 
 ## 同じ操作で検証する
 
-相談タブ、金額の選択、PCとスマートフォンの変更後の判定画面の計9枚は、[公開版 d668e6c](https://github.com/muratataturo/japan-law-as-code/tree/d668e6ce6f8999cd65d7c0bfcba712592a2e727f)の画面です。[撮影記録](screenshots/consult.json)にはブラウザ、画像の寸法、SHA-256、確認した画面幅と場面を記載しています。比較表・検索・検証レポート・ログの画像は[以前の公開版 21fc08b](https://github.com/muratataturo/japan-law-as-code/tree/21fc08b6b68cfa6f00468f9a5ab4f6a1d325eb94)で撮影しました。
+休憩時間の相談タブ、金額の選択、PCとスマートフォンの変更後の判定画面の計9枚は、[公開版 d668e6c](https://github.com/muratataturo/japan-law-as-code/tree/d668e6ce6f8999cd65d7c0bfcba712592a2e727f)の画面です。[撮影記録](screenshots/consult.json)にはブラウザ、画像の寸法、SHA-256、確認した画面幅と場面を記載しています。比較表・検索・検証レポート・ログの画像は[以前の公開版 21fc08b](https://github.com/muratataturo/japan-law-as-code/tree/21fc08b6b68cfa6f00468f9a5ab4f6a1d325eb94)で撮影しました。
 
 Node.js 24以上でリポジトリのルートから実行します。macOSではインストール済みのGoogle Chromeを使います。ほかのOSでは `npm ci` の後に `npx playwright install chromium` を実行してください。日本語のフォントが必要です。
 

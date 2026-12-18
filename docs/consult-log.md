@@ -2,7 +2,11 @@
 
 [相談する](https://muratataturo.github.io/japan-law-as-code/#ask) で複数のテーマを確認したら「相談のまとめ」を開きます。「相談ログの確認・保存」で、結果ごとの条件、引き継ぎ元、判断の手順、根拠のリンクと JSON を読めます。単独の給与試算でも結果の下に同じ操作があります。単独の法令ルールでは「判定の詳細・ログを見る」から判定ログを保存できます。
 
-## 相談メモを読む
+## 回答メモを読む
+
+[画面で追う](interface.md#相談する)　·　[年収比較と贈与の回答メモ](screenshots/ask-example.txt)　·　[同じ相談を再計算するJSON](screenshots/ask-example.json)
+
+年収5,000万円から6,000万円への比較に加え、同じ年に親から贈与を受けた場合を別に判定した例です。2つのファイルは[同じ操作](screenshots/ask-gallery.json)でダウンロードしています。`node scripts/law.ts verify docs/screenshots/ask-example.json` で検算できます。
 
 「相談ログの確認・保存」を開くと、2種類のファイルを保存できます。相談例の[再現画面](https://muratataturo.github.io/japan-law-as-code/#results/compound/pay-gift)でも同じメモを試せます。
 

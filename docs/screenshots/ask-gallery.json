@@ -1,0 +1,134 @@
+{
+  "base": "https://muratataturo.github.io/japan-law-as-code/",
+  "commit": "b45c3f13f5e134ba5eb2db85db8bc8b092dd5754",
+  "browser": "159.0.8154.112",
+  "browserName": "chromium",
+  "capturedAt": "2026-12-18T12:16:10.563Z",
+  "images": [
+    {
+      "file": "ask-welcome.png",
+      "route": "#ask",
+      "width": 1440,
+      "height": 960,
+      "sha256": "95e108164176c569e6673146311040c4a0a05398eb98ac8d554246de6dab94b6"
+    },
+    {
+      "file": "ask-profile.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "e8a3f6684e93d809f84cf60a614a7e8c628b771d5d41c582c21deece1ea7257b"
+    },
+    {
+      "file": "ask-premium.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "16054e4ff6aba4b5bebba490c68c727b0a1a508547e3cd49e188bb88011837b1"
+    },
+    {
+      "file": "ask-taxes.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "fc6ad56b72eb3e205ffef786b19db755a0c3c36843a93eb2ae556a357fb18b3b"
+    },
+    {
+      "file": "ask-calculation.png",
+      "route": "#ask",
+      "width": 1440,
+      "height": 960,
+      "sha256": "194ec58806a2553c43ec7b6e018b697cc7971de89275bbd2da947b07d7f80ec6"
+    },
+    {
+      "file": "ask-continue.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "2bc35eab7a65a4539978e5f063a6c826879d9638a673837eb6277bffd5f50344"
+    },
+    {
+      "file": "ask-difference.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "d847d7453a9fbe9a6af98836c94403f7b480b62ae11f7c4c71b165b49efa9ff3"
+    },
+    {
+      "file": "ask-gift.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "0c1840775dcca973c1434da2f8ac6d8eef3007e232e6032b7694e72393b01c66"
+    },
+    {
+      "file": "ask-summary.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "80854a21d140157c11ab5f2c6b2a3f765dfff1988a020fcd5b761e9ebc1c6845"
+    },
+    {
+      "file": "ask-receipts.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 920,
+      "sha256": "6edca9d16d22a64b5c6e7078164b021fc2b72d815980b859866e48007e3c8aa0"
+    },
+    {
+      "file": "ask-leave.png",
+      "route": "#results/compound/paid-days",
+      "width": 390,
+      "height": 920,
+      "sha256": "3a26bc0f309265b76b01e3c79a7a4a902dc681ff66df61aff2879394f898b908"
+    },
+    {
+      "file": "ask-transfer.png",
+      "route": "#results/compound/paid-days",
+      "width": 390,
+      "height": 920,
+      "sha256": "d7ee7d31552cf2c3e77608276d18d350d097ab47e961d1d69a384b0b27e9e19f"
+    }
+  ],
+  "example": "0a58c7c998a12f8fef0a25affa25908b7999d0b9cd59c0470ddaea4e96a8a6b2",
+  "layout": {
+    "views": [
+      "welcome",
+      "profile",
+      "premium",
+      "taxes",
+      "calculation",
+      "continue",
+      "difference",
+      "gift",
+      "summary",
+      "receipts",
+      "leave",
+      "transfer"
+    ],
+    "widths": [
+      320,
+      359,
+      360,
+      375,
+      390,
+      412,
+      430,
+      600,
+      760,
+      761,
+      768,
+      820,
+      900,
+      980,
+      981,
+      1024,
+      1179,
+      1180,
+      1280,
+      1440,
+      1920
+    ],
+    "checked": 252
+  }
+}
