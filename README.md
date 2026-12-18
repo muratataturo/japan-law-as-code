@@ -2,6 +2,28 @@
 
 [**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
+## 年収5,000万円の税金を聞いてみる
+
+[相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)で **「年収5000万のそれぞれの税金について教えて」** と入力します。金額を読み取ったら、収入の種類と控除、地域について聞き返します。候補を押すか自分で入力し、最後に条件を確認します。
+
+| 1　収入と控除を確認 | 2　社会保険料控除を選択 | 3　税目別の内訳 |
+| --- | --- | --- |
+| [![収入や扶養に関する確認](docs/screenshots/ask-profile.png)](docs/screenshots/ask-profile.png) | [![社会保険料控除の金額の候補と入力欄](docs/screenshots/ask-premium.png)](docs/screenshots/ask-premium.png) | [![年収5,000万円の4税と年間の差引額](docs/screenshots/ask-taxes.png)](docs/screenshots/ask-taxes.png) |
+
+この例は2026年の給与のみ、配偶者・扶養親族なし、社会保険料控除は仮に150万円とし、翌年度は台東区を想定しています。[試算条件と計算式](docs/salary.md)を確認できます。地域を保留すると、所得税と復興特別所得税の小計までを表示します。
+
+**「では6000万なら？」** と続けて聞くと、同じ条件で比較できます。さらに **「親から500万円もらった分も」** と追加すると、贈与の条件を別に確認します。試算ごとの条件・計算・出典は[回答メモ](docs/screenshots/ask-example.txt)で読めます。[相談ログのJSON](docs/screenshots/ask-example.json)を[ログ画面](https://muratataturo.github.io/japan-law-as-code/#logs)で照合できます。
+
+| 別の相談を試す | どこを確かめるか |
+| --- | --- |
+| [有給は何日？　うち何日取る必要がある？](https://muratataturo.github.io/japan-law-as-code/#results/compound/paid-days) | 付与日数を次の質問に引き継ぎ、取得済みの日数を反映 |
+| [配偶者と子が2人。遺産の分け方と相続税は？](docs/family.md) | 家族構成から法定相続分、基礎控除、相続税の総額を順に試算 |
+| [休憩時間のつじつまが合わない。時給だけでも確認できる？](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked) | 矛盾した条件の確定を止め、ほかのテーマを続行 |
+
+[複合質問の例と操作手順](docs/compound.md)　·　[160文の判定と21通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
+
+## 休憩時間の境界を確かめる
+
 [相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)で「実働8時間1分。休憩は足りる？」と聞くと、足りない条件を一つずつ確認します。「45分」を選んでも、「四十五分でした」と答えても、同じ条件で判定できます。[スマホで質問から根拠条文までたどる](docs/interface.md#相談する)と、操作の流れがわかります。
 
 [通常の判定画面](https://muratataturo.github.io/japan-law-as-code/#rule/wage)でも、時給・働いた日・勤務地などは候補を選ぶか、自分で入力できます。途中で迷ったら「不足項目を一問ずつ入力」で相談に切り替えられます。[休憩と時給を一度に質問する](docs/workbench.md#一度に二つのテーマを聞く)こともできます。
@@ -45,7 +67,9 @@
 | [公開事例](docs/coverage.md) | 286件 | 公的設例24件、公的資料に基づく57件、公表事例を再構成した32件、自作173件 |
 | [生成した入力](checks/README.md) | 3,606,194件 | 各ルールの期待値と比較。入力エラー22,660件、欠落124件、個別確認4,558件を含む |
 | [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 42種類中42種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
-| [Lean 4](proofs/README.md) | 57定理 | 明示した定義の境界、最小性、単調性などを証明。[実行結果](proofs/results.json)を TypeScript と547,046行で比較 |
+| [Lean 4 と TypeScript](proofs/README.md) | 69定理 | [合計590,924行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[57定理・547,046行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
+| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作160文 | 期待するテーマの過不足と、一部の質問で年収を読み取る場合・保留する場合を照合 |
+| [相談の再現](docs/compound-replay.json) | 21通り | 37テーマを組み合わせ、48件の個別相談を計156問で確認。引き継ぎ・保留・入力エラーを含む |
 | [質問の分類](docs/classifier.md) | 合成186問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 
 件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
@@ -53,9 +77,10 @@
 ## 実行の仕組み
 
 1. [質問の分類](src/router)では、日本語の文字の並びを使う TF-IDF と語の組合せから候補を提示します。候補の数値は項目ごとに外せます。
-2. [判定](src/rules)は、選択したルールと明示した事実を使う TypeScript の関数です。同じ入力と同じ版からは同じ結果が得られます。
-3. [判定ログ](docs/decisions.md)には、入力、判定手順、出典、版と SHA-256 を収録します。ハッシュは変更の検出に使います。作成者を認証する署名は含みません。
-4. 質問の分類と判定はブラウザ内で動きます。質問文は保存しません。明示的に保存した入力とレビューはそのブラウザに残ります。個人情報の入力を避け、共有前に JSON の内容を確認してください。
+2. [複合質問の処理](src/consult/plan)は、明示されたテーマを分けます。金額や日付は用途を確かめ、対応する条件だけを利用者の選択で引き継ぎます。
+3. [判定](src/rules)は、選択したルールと明示した事実を使う TypeScript の関数です。同じ入力と同じ版からは同じ結果が得られます。
+4. [判定ログ](docs/decisions.md)には、入力、判定手順、出典、版と SHA-256 を収録します。ハッシュは変更の検出に使います。作成者を認証する署名は含みません。
+5. 質問の分類と判定はブラウザ内で動きます。質問文は保存しません。明示的に保存した入力とレビューはそのブラウザに残ります。個人情報の入力を避け、共有前に JSON の内容を確認してください。
 
 ## 手元で再現する
 
@@ -73,6 +98,7 @@ npm run dev
 
 ```sh
 node scripts/law.ts example break-overtime | node scripts/law.ts verify -
+node scripts/law.ts verify docs/screenshots/ask-example.json
 node scripts/law.ts compare checks/archive/wage-4a63f55.json
 node scripts/matrix.ts --case=income:7001
 ```
@@ -81,6 +107,7 @@ node scripts/matrix.ts --case=income:7001
 | --- | --- |
 | [Lean 4.37.0 を含めて実行](proofs/README.md) | `npm run verify:all` |
 | [ブラウザとアクセシビリティの検査](docs/workbench.md) | `npm run build` の後、ブラウザを用意して `npm run e2e` |
+| [公開版の複合相談をブラウザで再現](docs/compound.md) | `npm run replay:compound -- --online --compare` |
 | [公開サイトと同じコミットで配信物を照合](docs/published.md) | `npm run site:verify` |
 | [e-Gov の本文、索引、履歴を再取得](data/README.md) | `npm run sources:verify`、`npm run catalog:audit`、`npm run revisions:verify` |
 | [公的な表や資料を再照合](data/README.md) | `npm run wages:verify`、`npm run holidays:verify`、`npm run references:verify -- --content` |

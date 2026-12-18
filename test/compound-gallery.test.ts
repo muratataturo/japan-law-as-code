@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
+import test from 'node:test'
+import { verifyFile } from '../src/check-log.ts'
+import type { WithFamily } from '../src/consult/plan/family-record.ts'
+import { answerMemo } from '../src/consult/plan/memo.ts'
+import { engineId, consultId } from '../scripts/engine-id.ts'
+import published from '../docs/screenshots/ask-gallery.json' with { type: 'json' }
+
+const dir = 'docs/screenshots/'
+test('複合相談の公開画面を12場面と21種類の幅で記録し、ガイドと画像の内容を照合する', async () => {
+  assert.equal(published.base, 'https://muratataturo.github.io/japan-law-as-code/')
+  assert.match(published.commit, /^[0-9a-f]{40}$/)
+  const guide = await readFile('docs/interface.md', 'utf8')
+  assert.ok(guide.includes('/tree/' + published.commit))
+  const { views, widths, checked } = published.layout
+  assert.equal(new Set(views).size, 12)
+  assert.equal(new Set(widths).size, 21)
+  assert.equal(Math.min(...widths), 320)
+  assert.equal(Math.max(...widths), 1920)
+  assert.equal(checked, 252)
+  assert.equal(checked, views.length * widths.length)
+  assert.deepEqual(
+    published.images.map((img) => img.file),
+    views.map((view) => 'ask-' + view + '.png'),
+  )
+  for (const { file, width, height, sha256, route } of published.images) {
+    assert.match(file, /^ask-[a-z-]+\.png$/)
+    assert.equal(route, /ask-(leave|transfer)\./.test(file) ? '#results/compound/paid-days' : '#ask')
+    assert.ok(guide.includes('(screenshots/' + file + ')'), file)
+    const bytes = await readFile(dir + file)
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a')
+    assert.equal(bytes.readUInt32BE(16), width, file)
+    assert.equal(bytes.readUInt32BE(20), height, file)
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, file)
+  }
+})
+
+test('画面から保存した年収の比較と贈与のログを再計算し、回答メモの全文と照合する', async () => {
+  const text = await readFile(dir + 'ask-example.json', 'utf8')
+  const record: WithFamily = JSON.parse(text)
+  assert.equal((await verifyFile(record, engineId, undefined, consultId)).result, 'match')
+  assert.equal(record.sha256, published.example)
+  assert.deepEqual(
+    record.inputs.map((x) => x.id),
+    ['salary', 'gift'],
+  )
+  assert.equal(record.comparison?.calculation.annual.before, 50_000_000)
+  assert.equal(record.comparison?.calculation.annual.after, 60_000_000)
+  assert.equal(record.comparison?.calculation.tax.delta, 5_594_500)
+  assert.equal(record.gift?.input.amount, 5_000_000)
+  const memo = await readFile(dir + 'ask-example.txt', 'utf8')
+  assert.equal(memo, answerMemo(record))
+  assert.match(memo, /贈与税の算出額は485,000円/)
+  assert.doesNotMatch(text + memo, /年収5000万のそれぞれ|では6000万なら|親から500万円もらった分も/)
+})

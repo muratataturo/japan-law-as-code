@@ -38,6 +38,7 @@
     "wages:verify": "node scripts/wages.ts --online",
     "wages:refresh": "node scripts/wages.ts --refresh",
     "gallery:consult": "node scripts/consult-gallery.ts",
+    "gallery:compound": "node scripts/compound-gallery.ts",
     "replay:consult": "node scripts/consult-replay.ts",
     "replay:compound": "node scripts/compound-replay.ts"
   },

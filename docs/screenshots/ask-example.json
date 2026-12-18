@@ -1,0 +1,860 @@
+{
+  "format": "jp-law-consult/v1",
+  "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+  "consult": "7a29bd431b771c82438c0cb2d9a81649126ffbaf77ff0be93603ea87ec26df18",
+  "ledger": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615",
+  "inputs": [
+    {
+      "id": "salary",
+      "facts": {
+        "gross": 50000000,
+        "profile": "standard",
+        "insurance": 1500000,
+        "locality": "taito"
+      }
+    },
+    {
+      "id": "gift",
+      "facts": {
+        "general": 0,
+        "preferred": 5000000,
+        "applicability": "standard"
+      }
+    }
+  ],
+  "topics": [
+    {
+      "id": "salary",
+      "name": "年収と税金の内訳",
+      "decision": {
+        "asOf": "2026-12-18",
+        "rule": "salary",
+        "status": "calculated",
+        "headline": "4つの税金の合計は21,150,681円",
+        "detail": "2026年分の所得税・復興特別所得税と、東京都台東区の例で計算した2027年度の住民税・森林環境税です。",
+        "values": {
+          "earned": 48050000,
+          "basic": 0,
+          "taxable": 46550000,
+          "base": 46550000,
+          "income": 16151500,
+          "surtax": 339181,
+          "national": 16490681,
+          "residence": 4659000,
+          "forest": 1000,
+          "total": 21150681,
+          "remainder": 27349319
+        },
+        "steps": [],
+        "refs": [
+          "income.89.1"
+        ],
+        "issues": []
+      },
+      "scope": "2026年分の日本の居住者で、独立して生計を立てる成人の給与だけを扱います。配偶者・扶養親族なし。基礎控除・社会保険料控除と住民税の調整控除以外の控除、所得金額調整控除、非課税の特例は含めません。地域の税は2027年1月1日に東京都台東区に住所がある例です。源泉徴収との精算前の試算です。",
+      "references": {
+        "checkedOn": "2026-12-18",
+        "sources": {
+          "pay": {
+            "title": "国税庁 No.1410｜給与所得控除",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+            "sha256": "df763b0259059e8810ffe27385cf2a326b0bee008b7a62f2a67b66b9500d9a41"
+          },
+          "exception": {
+            "title": "国税庁 No.1411｜所得金額調整控除",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1411.htm",
+            "sha256": "67ede54d9ec7de574945e2047364e17448963c024d59c8a593aef7d8793df9b5"
+          },
+          "basic": {
+            "title": "国税庁 No.1199｜基礎控除",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+            "sha256": "140b1193b880c852fbb2cdd8414149b8cdaeb7924361c7cae648a2e010c82741"
+          },
+          "insurance": {
+            "title": "国税庁 No.1130｜社会保険料控除",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+            "sha256": "eb55eb32e48ff54dfb00477e5ad6177162ae07a466defca88e83293c65b63239"
+          },
+          "income": {
+            "title": "国税庁 No.2260｜所得税の税率",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
+            "sha256": "eefcf231ae9e5393dc6c975dcd79a0c482d9ddb0938df09f8eebba017c84a225"
+          },
+          "surtax": {
+            "title": "国税庁｜復興特別所得税の端数処理（令和7年分手引き p.47）",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/060.pdf#page=47",
+            "sha256": "c84429f3721c05dea4dc13e9b07fda519735050d6fe4cc45c8c6f230ac4de356"
+          },
+          "filing": {
+            "title": "国税庁 No.1900｜給与所得者で確定申告が必要な人",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+            "sha256": "68ad70cadf7276e27ac84c26ff4b56e5af0d96513581465d89f2601bd6567ee5"
+          },
+          "table": {
+            "title": "大田区｜令和9年度の給与所得金額の表",
+            "url": "https://www.city.ota.tokyo.jp/seikatsu/zeikin/kaisei/R09_kaisei.html",
+            "sha256": "1b4f9b6c24dd4445f483fd9ecdda53e25af2ed9eecc46369049a435ab73a7705"
+          },
+          "local": {
+            "title": "台東区｜住民税・森林環境税の税率と計算",
+            "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/140829784.html",
+            "sha256": "6a38f0442495412bae816853b9b61b7bc42dea59b95e3f18274a5d14b685fe97"
+          },
+          "credits": {
+            "title": "台東区｜住民税の所得控除・調整控除",
+            "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/093722836.html",
+            "sha256": "768a8f32ae37adbc9935ae05f62f704c3d3fa882ed165d9a5e93792915bb9dd5"
+          }
+        }
+      },
+      "estimate": {
+        "gross": 50000000,
+        "earned": 48050000,
+        "basic": 0,
+        "insurance": 1500000,
+        "taxable": 46550000,
+        "base": 46550000,
+        "income": 16151500,
+        "surtax": 339181,
+        "national": 16490681,
+        "payDifference": 1950000,
+        "filingThreshold": true,
+        "steps": [
+          {
+            "label": "給与収入から給与所得へ",
+            "detail": "50,000,000円 − 1,950,000円 ＝ 48,050,000円。給与所得控除を反映しました。",
+            "sources": [
+              "pay",
+              "table",
+              "exception"
+            ]
+          },
+          {
+            "label": "所得税の課税所得",
+            "detail": "給与所得48,050,000円から基礎控除0円、社会保険料控除1,500,000円を引き、0円を下限に千円未満を切り捨てます。課税所得は46,550,000円です。",
+            "sources": [
+              "basic",
+              "insurance",
+              "income"
+            ]
+          },
+          {
+            "label": "所得税の本税",
+            "detail": "課税所得を税率ごとに分けて積み上げると16,151,500円です。",
+            "sources": [
+              "income"
+            ]
+          },
+          {
+            "label": "復興特別所得税",
+            "detail": "16,151,500円 × 2.1% → 339,181円（1円未満切り捨て）",
+            "sources": [
+              "income",
+              "surtax"
+            ]
+          },
+          {
+            "label": "住民税の課税標準",
+            "detail": "給与所得48,050,000円から住民税の基礎控除0円、社会保険料控除1,500,000円を引き、千円未満を切り捨てて46,550,000円です。",
+            "sources": [
+              "table",
+              "credits",
+              "local"
+            ]
+          },
+          {
+            "label": "調整控除",
+            "detail": "合計所得金額が2,500万円を超えるため適用しません。",
+            "sources": [
+              "credits"
+            ]
+          },
+          {
+            "label": "特別区民税",
+            "detail": "46,550,000円 × 6% − 0円 ＋ 均等割3,000円 → 2,796,000円（100円未満切り捨て）",
+            "sources": [
+              "local",
+              "credits"
+            ]
+          },
+          {
+            "label": "都民税",
+            "detail": "46,550,000円 × 4% − 0円 ＋ 均等割1,000円 → 1,863,000円（100円未満切り捨て）",
+            "sources": [
+              "local",
+              "credits"
+            ]
+          },
+          {
+            "label": "森林環境税",
+            "detail": "住民税と一緒に徴収される国税です。年額1,000円を1回だけ加えます。",
+            "sources": [
+              "local"
+            ]
+          },
+          {
+            "label": "確定申告の確認",
+            "detail": "給与の年間収入が2,000万円を超えています。国税庁が確定申告を必要とする条件の一つです。",
+            "sources": [
+              "filing"
+            ]
+          }
+        ],
+        "local": {
+          "basic": 0,
+          "base": 46550000,
+          "exempt": false,
+          "wardCredit": 0,
+          "metroCredit": 0,
+          "wardShare": 2793000,
+          "metroShare": 1862000,
+          "wardFixed": 3000,
+          "metroFixed": 1000,
+          "ward": 2796000,
+          "metro": 1863000,
+          "residence": 4659000,
+          "forest": 1000
+        },
+        "total": 21150681,
+        "remainder": 27349319
+      },
+      "income": {
+        "record": {
+          "format": "jp-law-receipt/v1",
+          "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+          "ledger": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615",
+          "facts": {
+            "taxable": 46550000,
+            "applicability": "standard"
+          },
+          "decision": {
+            "asOf": "2026-12-18",
+            "rule": "income",
+            "status": "calculated",
+            "headline": "所得税の本税は16,151,500円",
+            "detail": "所得控除後の金額を区分に分けて積み上げました。特別税・税額控除等は反映していません。",
+            "values": {
+              "base": 46550000,
+              "tax": 16151500
+            },
+            "steps": [
+              {
+                "label": "千円未満を切り捨て",
+                "detail": "46,550,000円 → 46,550,000円",
+                "refs": [
+                  "tax.118.1",
+                  "income.89.2"
+                ]
+              },
+              {
+                "label": "5%の区分",
+                "detail": "1,950,000円 × 5% ＝ 97,500円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "10%の区分",
+                "detail": "1,350,000円 × 10% ＝ 135,000円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "20%の区分",
+                "detail": "3,650,000円 × 20% ＝ 730,000円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "23%の区分",
+                "detail": "2,050,000円 × 23% ＝ 471,500円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "33%の区分",
+                "detail": "9,000,000円 × 33% ＝ 2,970,000円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "40%の区分",
+                "detail": "22,000,000円 × 40% ＝ 8,800,000円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "45%の区分",
+                "detail": "6,550,000円 × 45% ＝ 2,947,500円",
+                "refs": [
+                  "income.89.1"
+                ]
+              },
+              {
+                "label": "各区分を合計",
+                "detail": "所得税額は16,151,500円です。",
+                "refs": [
+                  "income.89.1"
+                ]
+              }
+            ],
+            "refs": [
+              "tax.118.1",
+              "income.89.2",
+              "income.89.1"
+            ],
+            "issues": []
+          },
+          "scope": "2026年分の居住者の総合課税分のみ。給与年収や売上を直接入れないでください。税額控除・特別税・分離課税・源泉徴収額は含めず、最終納付額は計算しません。",
+          "citations": [
+            {
+              "key": "tax.118.1",
+              "law": "国税通則法",
+              "lawId": "337AC0000000066",
+              "location": "第118条第1項",
+              "label": "国税通則法第118条第1項",
+              "caption": "（国税の課税標準の端数計算等）",
+              "revision": "337AC0000000066_20261101_507AC0000000013",
+              "effectiveFrom": "2026-11-01",
+              "url": "https://laws.e-gov.go.jp/law/337AC0000000066/20261101_507AC0000000013",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/337AC0000000066_20261101_507AC0000000013?response_format=json",
+              "text": "国税（印紙税及び附帯税を除く。以下この条において同じ。）の課税標準（その税率の適用上課税標準から控除する金額があるときは、これを控除した金額。以下この条において同じ。）を計算する場合において、その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。",
+              "sha256": "3cbdf0db51054da8126847f484425c80f0d8a4eedb2e1266bec8a4a7b8446861"
+            },
+            {
+              "key": "income.89.2",
+              "law": "所得税法",
+              "lawId": "340AC0000000033",
+              "location": "第89条第2項",
+              "label": "所得税法第89条第2項",
+              "caption": "（税率）",
+              "revision": "340AC0000000033_20261201_508AC0000000012",
+              "effectiveFrom": "2026-12-01",
+              "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/340AC0000000033_20261201_508AC0000000012?response_format=json",
+              "text": "課税総所得金額、課税退職所得金額又は課税山林所得金額は、それぞれ、総所得金額、退職所得金額又は山林所得金額から前章第四節（所得控除）の規定による控除をした残額とする。",
+              "sha256": "050f57c9ce268a7afbc7c48f3af4f13ebc42cf5c646d6ce39d45113995bb4e7d"
+            },
+            {
+              "key": "income.89.1",
+              "law": "所得税法",
+              "lawId": "340AC0000000033",
+              "location": "第89条第1項",
+              "label": "所得税法第89条第1項",
+              "caption": "（税率）",
+              "revision": "340AC0000000033_20261201_508AC0000000012",
+              "effectiveFrom": "2026-12-01",
+              "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/340AC0000000033_20261201_508AC0000000012?response_format=json",
+              "text": "居住者に対して課する所得税の額は、その年分の課税総所得金額又は課税退職所得金額をそれぞれ次の表の上欄に掲げる金額に区分してそれぞれの金額に同表の下欄に掲げる税率を乗じて計算した金額を合計した金額と、その年分の課税山林所得金額の五分の一に相当する金額を同表の上欄に掲げる金額に区分してそれぞれの金額に同表の下欄に掲げる税率を乗じて計算した金額を合計した金額に五を乗じて計算した金額との合計額とする。\n百九十五万円以下の金額 ｜ 百分の五\n百九十五万円を超え三百三十万円以下の金額 ｜ 百分の十\n三百三十万円を超え六百九十五万円以下の金額 ｜ 百分の二十\n六百九十五万円を超え九百万円以下の金額 ｜ 百分の二十三\n九百万円を超え千八百万円以下の金額 ｜ 百分の三十三\n千八百万円を超え四千万円以下の金額 ｜ 百分の四十\n四千万円を超える金額 ｜ 百分の四十五",
+              "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607"
+            }
+          ],
+          "reading": [
+            {
+              "title": "国税庁 No.2260｜所得税の税率",
+              "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+            }
+          ]
+        },
+        "sha256": "fc84782ead095f2bd6462d051d6fd7edf9dcfe5e3ea82211fced3bd4fe6b2c80"
+      }
+    },
+    {
+      "id": "gift",
+      "name": "贈与税の暦年課税",
+      "decision": {
+        "asOf": "2026-12-18",
+        "rule": "gift",
+        "status": "calculated",
+        "headline": "贈与税の算出額は485,000円",
+        "detail": "一般分0円と特例分485,000円の合計です。",
+        "values": {
+          "base": 3900000,
+          "generalTax": 0,
+          "preferredTax": 485000,
+          "tax": 485000
+        },
+        "steps": [
+          {
+            "label": "暦年の基礎控除",
+            "detail": "合計5,000,000円から特例の110万円を控除し、千円未満を切り捨て → 3,900,000円",
+            "refs": [
+              "estate.21_5.1",
+              "special.70_2_4.1",
+              "tax.118.1"
+            ]
+          },
+          {
+            "label": "特例税率の計算",
+            "detail": "3,900,000円に段階税率を適用 → 485,000円",
+            "refs": [
+              "special.70_2_5.1"
+            ]
+          }
+        ],
+        "refs": [
+          "estate.21_5.1",
+          "special.70_2_4.1",
+          "tax.118.1",
+          "special.70_2_5.1"
+        ],
+        "issues": []
+      },
+      "receipt": {
+        "record": {
+          "format": "jp-law-receipt/v1",
+          "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+          "ledger": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615",
+          "facts": {
+            "general": 0,
+            "preferred": 5000000,
+            "applicability": "standard"
+          },
+          "decision": {
+            "asOf": "2026-12-18",
+            "rule": "gift",
+            "status": "calculated",
+            "headline": "贈与税の算出額は485,000円",
+            "detail": "一般分0円と特例分485,000円の合計です。",
+            "values": {
+              "base": 3900000,
+              "generalTax": 0,
+              "preferredTax": 485000,
+              "tax": 485000
+            },
+            "steps": [
+              {
+                "label": "暦年の基礎控除",
+                "detail": "合計5,000,000円から特例の110万円を控除し、千円未満を切り捨て → 3,900,000円",
+                "refs": [
+                  "estate.21_5.1",
+                  "special.70_2_4.1",
+                  "tax.118.1"
+                ]
+              },
+              {
+                "label": "特例税率の計算",
+                "detail": "3,900,000円に段階税率を適用 → 485,000円",
+                "refs": [
+                  "special.70_2_5.1"
+                ]
+              }
+            ],
+            "refs": [
+              "estate.21_5.1",
+              "special.70_2_4.1",
+              "tax.118.1",
+              "special.70_2_5.1"
+            ],
+            "issues": []
+          },
+          "scope": "特例適用の要件を確認した暦年課税の計算明細段階です。配偶者控除、相続時精算課税、外国税額控除等は対象外。納付時の100円未満の端数処理前です。",
+          "citations": [
+            {
+              "key": "estate.21_5.1",
+              "law": "相続税法",
+              "lawId": "325AC0000000073",
+              "location": "第21条の5第1項",
+              "label": "相続税法第21条の5第1項",
+              "caption": "（贈与税の基礎控除）",
+              "revision": "325AC0000000073_20260401_506AC0000000008",
+              "effectiveFrom": "2026-04-01",
+              "url": "https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000073_20260401_506AC0000000008?response_format=json",
+              "text": "贈与税については、課税価格から六十万円を控除する。",
+              "sha256": "94bb53347979dd08f140d5fe7015de2d5e97139af3bdfc24887e87381e61b3b5"
+            },
+            {
+              "key": "special.70_2_4.1",
+              "law": "租税特別措置法",
+              "lawId": "332AC0000000026",
+              "location": "第70条の2の4第1項",
+              "label": "租税特別措置法第70条の2の4第1項",
+              "caption": "（贈与税の基礎控除の特例）",
+              "revision": "332AC0000000026_20261201_508AC0000000012",
+              "effectiveFrom": "2026-12-01",
+              "url": "https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/332AC0000000026_20261201_508AC0000000012?response_format=json",
+              "text": "平成十三年一月一日以後に贈与により財産を取得した者に係る贈与税については、相続税法第二十一条の五の規定にかかわらず、課税価格から百十万円を控除する。この場合において、同法第二十一条の十一の規定の適用については、同条中「第二十一条の七まで」とあるのは、「第二十一条の七まで及び租税特別措置法第七十条の二の四（贈与税の基礎控除の特例）」とする。",
+              "sha256": "ba632ecdf8104b3e23f7ef1f70349f109b59be61c9f45b57910887c7fcbb1720"
+            },
+            {
+              "key": "tax.118.1",
+              "law": "国税通則法",
+              "lawId": "337AC0000000066",
+              "location": "第118条第1項",
+              "label": "国税通則法第118条第1項",
+              "caption": "（国税の課税標準の端数計算等）",
+              "revision": "337AC0000000066_20261101_507AC0000000013",
+              "effectiveFrom": "2026-11-01",
+              "url": "https://laws.e-gov.go.jp/law/337AC0000000066/20261101_507AC0000000013",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/337AC0000000066_20261101_507AC0000000013?response_format=json",
+              "text": "国税（印紙税及び附帯税を除く。以下この条において同じ。）の課税標準（その税率の適用上課税標準から控除する金額があるときは、これを控除した金額。以下この条において同じ。）を計算する場合において、その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。",
+              "sha256": "3cbdf0db51054da8126847f484425c80f0d8a4eedb2e1266bec8a4a7b8446861"
+            },
+            {
+              "key": "special.70_2_5.1",
+              "law": "租税特別措置法",
+              "lawId": "332AC0000000026",
+              "location": "第70条の2の5第1項",
+              "label": "租税特別措置法第70条の2の5第1項",
+              "caption": "（直系尊属から贈与を受けた場合の贈与税の税率の特例）",
+              "revision": "332AC0000000026_20261201_508AC0000000012",
+              "effectiveFrom": "2026-12-01",
+              "url": "https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012",
+              "api": "https://laws.e-gov.go.jp/api/2/law_data/332AC0000000026_20261201_508AC0000000012?response_format=json",
+              "text": "平成二十七年一月一日以後に直系尊属からの贈与により財産を取得した者（その年一月一日において十八歳以上の者に限る。）のその年中の当該財産に係る贈与税の額は、相続税法第二十一条の七の規定にかかわらず、前条の規定による控除後の課税価格を次の表の上欄に掲げる金額に区分してそれぞれの金額に同表の下欄に掲げる税率を乗じて計算した金額を合計した金額とする。\n二百万円以下の金額 ｜ 百分の十\n二百万円を超え四百万円以下の金額 ｜ 百分の十五\n四百万円を超え六百万円以下の金額 ｜ 百分の二十\n六百万円を超え千万円以下の金額 ｜ 百分の三十\n千万円を超え千五百万円以下の金額 ｜ 百分の四十\n千五百万円を超え三千万円以下の金額 ｜ 百分の四十五\n三千万円を超え四千五百万円以下の金額 ｜ 百分の五十\n四千五百万円を超える金額 ｜ 百分の五十五",
+              "sha256": "976ab0d232ff8283d3aa61d4ba8708f3b0bc5788ab9a2a90c350b74025a6be0c"
+            }
+          ],
+          "reading": [
+            {
+              "title": "国税庁 No.4408｜贈与税の計算と税率",
+              "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm"
+            },
+            {
+              "title": "国税庁｜暦年課税の税額の計算明細",
+              "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/yoshiki2024/pdf/003.pdf#page=1"
+            }
+          ]
+        },
+        "sha256": "b499b5cc182306dedfe1c765196407b81997a592a3ba9958f7e047e7a4b2fe58"
+      }
+    }
+  ],
+  "comparison": {
+    "version": "jp-law-pay-comparison/v1",
+    "calculation": {
+      "annual": {
+        "label": "給与年収",
+        "before": 50000000,
+        "after": 60000000,
+        "delta": 10000000
+      },
+      "rows": [
+        {
+          "label": "所得税",
+          "before": 16151500,
+          "after": 20651500,
+          "delta": 4500000
+        },
+        {
+          "label": "復興特別所得税",
+          "before": 339181,
+          "after": 433681,
+          "delta": 94500
+        },
+        {
+          "label": "住民税",
+          "before": 4659000,
+          "after": 5659000,
+          "delta": 1000000
+        },
+        {
+          "label": "森林環境税",
+          "before": 1000,
+          "after": 1000,
+          "delta": 0
+        }
+      ],
+      "tax": {
+        "label": "4税の合計",
+        "before": 21150681,
+        "after": 26745181,
+        "delta": 5594500
+      },
+      "balance": {
+        "label": "年間の差引額",
+        "before": 27349319,
+        "after": 31754819,
+        "delta": 4405500
+      },
+      "second": {
+        "gross": 60000000,
+        "earned": 58050000,
+        "basic": 0,
+        "insurance": 1500000,
+        "taxable": 56550000,
+        "base": 56550000,
+        "income": 20651500,
+        "surtax": 433681,
+        "national": 21085181,
+        "payDifference": 1950000,
+        "filingThreshold": true,
+        "steps": [
+          {
+            "label": "給与収入から給与所得へ",
+            "detail": "60,000,000円 − 1,950,000円 ＝ 58,050,000円。給与所得控除を反映しました。",
+            "sources": [
+              "pay",
+              "table",
+              "exception"
+            ]
+          },
+          {
+            "label": "所得税の課税所得",
+            "detail": "給与所得58,050,000円から基礎控除0円、社会保険料控除1,500,000円を引き、0円を下限に千円未満を切り捨てます。課税所得は56,550,000円です。",
+            "sources": [
+              "basic",
+              "insurance",
+              "income"
+            ]
+          },
+          {
+            "label": "所得税の本税",
+            "detail": "課税所得を税率ごとに分けて積み上げると20,651,500円です。",
+            "sources": [
+              "income"
+            ]
+          },
+          {
+            "label": "復興特別所得税",
+            "detail": "20,651,500円 × 2.1% → 433,681円（1円未満切り捨て）",
+            "sources": [
+              "income",
+              "surtax"
+            ]
+          },
+          {
+            "label": "住民税の課税標準",
+            "detail": "給与所得58,050,000円から住民税の基礎控除0円、社会保険料控除1,500,000円を引き、千円未満を切り捨てて56,550,000円です。",
+            "sources": [
+              "table",
+              "credits",
+              "local"
+            ]
+          },
+          {
+            "label": "調整控除",
+            "detail": "合計所得金額が2,500万円を超えるため適用しません。",
+            "sources": [
+              "credits"
+            ]
+          },
+          {
+            "label": "特別区民税",
+            "detail": "56,550,000円 × 6% − 0円 ＋ 均等割3,000円 → 3,396,000円（100円未満切り捨て）",
+            "sources": [
+              "local",
+              "credits"
+            ]
+          },
+          {
+            "label": "都民税",
+            "detail": "56,550,000円 × 4% − 0円 ＋ 均等割1,000円 → 2,263,000円（100円未満切り捨て）",
+            "sources": [
+              "local",
+              "credits"
+            ]
+          },
+          {
+            "label": "森林環境税",
+            "detail": "住民税と一緒に徴収される国税です。年額1,000円を1回だけ加えます。",
+            "sources": [
+              "local"
+            ]
+          },
+          {
+            "label": "確定申告の確認",
+            "detail": "給与の年間収入が2,000万円を超えています。国税庁が確定申告を必要とする条件の一つです。",
+            "sources": [
+              "filing"
+            ]
+          }
+        ],
+        "local": {
+          "basic": 0,
+          "base": 56550000,
+          "exempt": false,
+          "wardCredit": 0,
+          "metroCredit": 0,
+          "wardShare": 3393000,
+          "metroShare": 2262000,
+          "wardFixed": 3000,
+          "metroFixed": 1000,
+          "ward": 3396000,
+          "metro": 2263000,
+          "residence": 5659000,
+          "forest": 1000
+        },
+        "total": 26745181,
+        "remainder": 31754819
+      }
+    },
+    "income": {
+      "record": {
+        "format": "jp-law-receipt/v1",
+        "engine": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+        "ledger": "2c575a4dd4eeeab29e40722ef78d8abe49181dfa2c907f84dabfa208ea553615",
+        "facts": {
+          "taxable": 56550000,
+          "applicability": "standard"
+        },
+        "decision": {
+          "asOf": "2026-12-18",
+          "rule": "income",
+          "status": "calculated",
+          "headline": "所得税の本税は20,651,500円",
+          "detail": "所得控除後の金額を区分に分けて積み上げました。特別税・税額控除等は反映していません。",
+          "values": {
+            "base": 56550000,
+            "tax": 20651500
+          },
+          "steps": [
+            {
+              "label": "千円未満を切り捨て",
+              "detail": "56,550,000円 → 56,550,000円",
+              "refs": [
+                "tax.118.1",
+                "income.89.2"
+              ]
+            },
+            {
+              "label": "5%の区分",
+              "detail": "1,950,000円 × 5% ＝ 97,500円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "10%の区分",
+              "detail": "1,350,000円 × 10% ＝ 135,000円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "20%の区分",
+              "detail": "3,650,000円 × 20% ＝ 730,000円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "23%の区分",
+              "detail": "2,050,000円 × 23% ＝ 471,500円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "33%の区分",
+              "detail": "9,000,000円 × 33% ＝ 2,970,000円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "40%の区分",
+              "detail": "22,000,000円 × 40% ＝ 8,800,000円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "45%の区分",
+              "detail": "16,550,000円 × 45% ＝ 7,447,500円",
+              "refs": [
+                "income.89.1"
+              ]
+            },
+            {
+              "label": "各区分を合計",
+              "detail": "所得税額は20,651,500円です。",
+              "refs": [
+                "income.89.1"
+              ]
+            }
+          ],
+          "refs": [
+            "tax.118.1",
+            "income.89.2",
+            "income.89.1"
+          ],
+          "issues": []
+        },
+        "scope": "2026年分の居住者の総合課税分のみ。給与年収や売上を直接入れないでください。税額控除・特別税・分離課税・源泉徴収額は含めず、最終納付額は計算しません。",
+        "citations": [
+          {
+            "key": "tax.118.1",
+            "law": "国税通則法",
+            "lawId": "337AC0000000066",
+            "location": "第118条第1項",
+            "label": "国税通則法第118条第1項",
+            "caption": "（国税の課税標準の端数計算等）",
+            "revision": "337AC0000000066_20261101_507AC0000000013",
+            "effectiveFrom": "2026-11-01",
+            "url": "https://laws.e-gov.go.jp/law/337AC0000000066/20261101_507AC0000000013",
+            "api": "https://laws.e-gov.go.jp/api/2/law_data/337AC0000000066_20261101_507AC0000000013?response_format=json",
+            "text": "国税（印紙税及び附帯税を除く。以下この条において同じ。）の課税標準（その税率の適用上課税標準から控除する金額があるときは、これを控除した金額。以下この条において同じ。）を計算する場合において、その額に千円未満の端数があるとき、又はその全額が千円未満であるときは、その端数金額又はその全額を切り捨てる。",
+            "sha256": "3cbdf0db51054da8126847f484425c80f0d8a4eedb2e1266bec8a4a7b8446861"
+          },
+          {
+            "key": "income.89.2",
+            "law": "所得税法",
+            "lawId": "340AC0000000033",
+            "location": "第89条第2項",
+            "label": "所得税法第89条第2項",
+            "caption": "（税率）",
+            "revision": "340AC0000000033_20261201_508AC0000000012",
+            "effectiveFrom": "2026-12-01",
+            "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+            "api": "https://laws.e-gov.go.jp/api/2/law_data/340AC0000000033_20261201_508AC0000000012?response_format=json",
+            "text": "課税総所得金額、課税退職所得金額又は課税山林所得金額は、それぞれ、総所得金額、退職所得金額又は山林所得金額から前章第四節（所得控除）の規定による控除をした残額とする。",
+            "sha256": "050f57c9ce268a7afbc7c48f3af4f13ebc42cf5c646d6ce39d45113995bb4e7d"
+          },
+          {
+            "key": "income.89.1",
+            "law": "所得税法",
+            "lawId": "340AC0000000033",
+            "location": "第89条第1項",
+            "label": "所得税法第89条第1項",
+            "caption": "（税率）",
+            "revision": "340AC0000000033_20261201_508AC0000000012",
+            "effectiveFrom": "2026-12-01",
+            "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+            "api": "https://laws.e-gov.go.jp/api/2/law_data/340AC0000000033_20261201_508AC0000000012?response_format=json",
+            "text": "居住者に対して課する所得税の額は、その年分の課税総所得金額又は課税退職所得金額をそれぞれ次の表の上欄に掲げる金額に区分してそれぞれの金額に同表の下欄に掲げる税率を乗じて計算した金額を合計した金額と、その年分の課税山林所得金額の五分の一に相当する金額を同表の上欄に掲げる金額に区分してそれぞれの金額に同表の下欄に掲げる税率を乗じて計算した金額を合計した金額に五を乗じて計算した金額との合計額とする。\n百九十五万円以下の金額 ｜ 百分の五\n百九十五万円を超え三百三十万円以下の金額 ｜ 百分の十\n三百三十万円を超え六百九十五万円以下の金額 ｜ 百分の二十\n六百九十五万円を超え九百万円以下の金額 ｜ 百分の二十三\n九百万円を超え千八百万円以下の金額 ｜ 百分の三十三\n千八百万円を超え四千万円以下の金額 ｜ 百分の四十\n四千万円を超える金額 ｜ 百分の四十五",
+            "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607"
+          }
+        ],
+        "reading": [
+          {
+            "title": "国税庁 No.2260｜所得税の税率",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm"
+          }
+        ]
+      },
+      "sha256": "48b564e58bb0d6c280dc4cfa633d27a5f8aeb169c9bb61a60213464c304a3d2f"
+    }
+  },
+  "gift": {
+    "version": "jp-law-gift-category/v1",
+    "input": {
+      "donor": "ascendant",
+      "age": "adult",
+      "amount": 5000000
+    },
+    "calculation": {
+      "facts": {
+        "general": 0,
+        "preferred": 5000000,
+        "applicability": "standard"
+      },
+      "reason": "本人の直系尊属からの贈与で、受け取った年の1月1日に18歳以上のため、特例贈与として扱います。",
+      "scope": "2026年中に受けた課税対象の贈与はこの1件だけで、暦年課税を用いる場合です。非課税財産、配偶者控除や相続時精算課税などは対象外です。",
+      "source": {
+        "title": "国税庁 No.4408｜贈与税の計算と税率",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm",
+        "sha256": "c937178b94e85b87f3227a6ab7f01e41495b14a14ed83ad0a73d9a86b5eaf85f"
+      }
+    }
+  },
+  "sha256": "0a58c7c998a12f8fef0a25affa25908b7999d0b9cd59c0470ddaea4e96a8a6b2"
+}

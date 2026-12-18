@@ -5,7 +5,9 @@ import test from 'node:test'
 import { examples } from '../src/examples/index.ts'
 import { getRule, rules } from '../src/registry.ts'
 import { studyFor } from '../checks/readings.ts'
-import { consultProofs } from '../checks/consult-proofs.ts'
+import { consultProofs, proofTotals } from '../checks/consult-proofs.ts'
+import { compoundExamples } from '../checks/compound.ts'
+import archive from '../docs/compound-replay.json' with { type: 'json' }
 import { journeys } from '../checks/compound-journeys.ts'
 import { cite } from '../src/source.ts'
 import matrix from '../checks/matrix.json' with { type: 'json' }
@@ -28,6 +30,13 @@ test('入口に表示する現在の基準日、実装と検査の規模を集�
     matrix.examples + '件',
     proofs.theorems + '定理',
     formatted(proofs.rows) + '行',
+    proofTotals.theorems + '定理',
+    formatted(proofTotals.rows) + '行',
+    compoundExamples.length + '文',
+    journeys.length + '通り',
+    archive.summary.topics + 'テーマ',
+    archive.summary.parts + '件の個別相談',
+    archive.summary.turns + '問',
   ]) {
     assert.ok(guide.includes(expected), expected)
   }
@@ -75,7 +84,11 @@ test('案内ページからのファイル、ソース行、公開事例、条�
       }
       if (page === 'results' && second) {
         if (id === 'readings') assert.ok(studyFor(second), hint)
-        if (id === 'compound') assert.ok(journeys.some((x) => x.id === second), hint)
+        if (id === 'compound')
+          assert.ok(
+            journeys.some((x) => x.id === second),
+            hint,
+          )
         if (id === 'proofs') assert.ok(getRule(second) || consultProofs.some((x) => x.id === second), hint)
         if (['mutations', 'rule'].includes(id)) assert.ok(getRule(second), hint)
       }
