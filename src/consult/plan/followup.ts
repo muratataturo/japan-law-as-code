@@ -1,9 +1,10 @@
 import { familyTransfer } from './family-transfer.ts'
 import { otherTransfer } from '../../router/language.ts'
 import type { Dialog } from '../dialog.ts'
-import { begin, createPlan, focusTopic, setComparison, type Plan } from './index.ts'
+import { begin, confirm, createPlan, focusTopic, respond, setComparison, type Plan } from './index.ts'
 import { topicRule, topicsFor } from './topics.ts'
-import { yenAmount } from './salary-input.ts'
+import { proposeInsurance, type Revision } from './insurance-change.ts'
+import { salaryWarnings, yenAmount } from './salary-input.ts'
 import { giftNotice } from './spoken.ts'
 import { comparePay } from './pay-comparison.ts'
 
@@ -23,6 +24,7 @@ export function questionsOf(plan: Plan) {
 }
 
 export type Suggestion =
+  | Revision
   | {
       kind: 'compare'
       gross: number
@@ -87,6 +89,8 @@ function taxContext(plan: Plan, text: string) {
 export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   const q = text.trim()
   if (!q || q.length > 300) return unavailable('追加する質問は1〜300文字で入力してください。')
+  const revision = proposeInsurance(plan, q)
+  if (revision) return revision
   const comparison = compareSuggestion(plan, q)
   if (comparison) return comparison
   const { topics, notices } = topicsFor(q)
@@ -97,6 +101,19 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   // It is still only a candidate, regardless of the preceding conversation.
   if (ids.includes('gift') && !q.includes('贈与') && !notices.includes(giftNotice)) notices.push(giftNotice)
   if (!ids.length) {
+    if (
+      plan.items.some((p) => idOf(p) === 'salary') &&
+      /社保|保険|厚生年金|子供|子ども|子が|子は|扶養|配偶者|副業|家賃|株|譲渡益|配当|仮想通貨|暗号資産|ふるさと納税|住宅ローン|医療費控除|住まい|在住/.test(
+        q,
+      )
+    ) {
+      const warnings = salaryWarnings(q)
+      if (/社保|社会保険料/.test(q))
+        warnings.push(
+          '年間の控除額を変更する場合は「社会保険料控除は年150万円」のように、年額だけを伝えてください。',
+        )
+      if (warnings.length) return unavailable(warnings.join(' '), ['salary'])
+    }
     const result = begin(q)
     if (result.kind === 'choose')
       return unavailable(
@@ -126,6 +143,10 @@ export function extendConsult(plan: Plan, text: string, selected: string[]): Pla
   if (p.kind === 'compare') {
     if (selected.length) throw Error('年収の比較条件を確認してください。')
     return setComparison(focusTopic(plan, 'salary'), p.gross)
+  }
+  if (p.kind === 'insurance') {
+    if (selected.length) throw Error('社会保険料控除だけを変更できます。')
+    return confirm(respond(focusTopic(plan, 'salary'), 'insurance', p.amount))
   }
   if (!selected.length || new Set(selected).size !== selected.length)
     throw Error('追加するテーマを選んでください。')
