@@ -1697,8 +1697,7 @@ main > .compare {
   main.container {
     padding-top: 0;
   }
-  .workspace,
-  .print-only {
+  .workspace {
     display: block;
   }
   .judgement {

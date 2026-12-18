@@ -224,9 +224,6 @@ textarea {
   padding: 10px 20px;
   background: white;
 }
-.print-only {
-  display: none;
-}
 .footer-meta,
 .privacy,
 .section-line,
@@ -1996,8 +1993,7 @@ details > summary:hover {
   }
   .workspace,
   .right-col,
-  .left-col,
-  .print-only {
+  .left-col {
     display: block;
   }
   .container {
@@ -2009,10 +2005,6 @@ details > summary:hover {
   .outcome {
     box-shadow: none;
     break-inside: avoid;
-  }
-  .print-only p {
-    font-size: 12px;
-    overflow-wrap: anywhere;
   }
   .fact-list > div {
     break-inside: avoid;
