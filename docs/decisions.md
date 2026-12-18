@@ -38,3 +38,27 @@ echo '{"work":480,"rest":45,"applicability":"standard"}' | node scripts/law.ts b
 公開設例から作成したログの `record.example` には設例 ID、種類、元の入力、期待する状態と値、出典がある場合は URL と補った前提を含めます。元の入力のままなら、同じ判定となる別々の設例も出典ごとに区別できます。編集した条件ではこの項目を付けません。照合時には現在の設例から根拠ごと組み立て直します。
 
 `node scripts/law.ts verify` はレビュー付き JSON も照合できます。レビュー、保存日時、保存時の Git コミットを判定の一部として検証することはありません。旧版の記録を残す場合は、同じ版で再実行できるよう保存時のコミットも残してください。
+
+## 以前の判定ログと現在の結果を比較する
+
+[履歴](https://muratataturo.github.io/japan-law-as-code/#logs) で「旧版の判定ログで試す」→「現在の版と比較」を選びます。自分のファイルは「JSON を選ぶ」で開けます。端末に保存したログも詳細画面で同じ操作ができます。
+
+サンプルは [7b38469 のコード](https://github.com/muratataturo/japan-law-as-code/tree/7b384695116cd0c48fb28dd430886bb82e289cce) で実行した `damages-old` です。貸付当時の法令などを個別に確認するという判定は同じで、[後の改訂](https://github.com/muratataturo/japan-law-as-code/pull/34) で説明と参照条文を補いました。ステップを開くと、どの規定を追加したかが分かります。
+
+```sh
+node scripts/law.ts verify checks/archive/damages-7b38469.json  # version で終了コード 1
+node scripts/law.ts compare checks/archive/damages-7b38469.json
+```
+
+`compare` は旧記録のハッシュが内容と整合し、判定コードか条文台帳の版が違う場合に使えます。ルール ID と項目名が対応する入力だけを現在の版に渡します。出力値の追加・削除・変更を列挙し、判定区分、説明や手順、対象範囲と法令基準日、引用情報全体の差も示します。旧版の外部リンクは実行しません。新しいログへの事例 ID やレビューの引継ぎ、自動保存は行いません。組合せ検査の行は生成方法と期待値にも依存するため、判定ログの版比較から除きます。
+
+比較結果は `version` のままです。元の判定を検証するには保存時の版が必要です。ハッシュから作成者や出所を確認することはできません。キーが同じでも単位や意味が変更された場合は、比較前に当時の定義を確認してください。出典資料やレビュー本文は差分の対象外です。
+
+元の版で設例を再現する場合は Git の履歴を取得してから次の手順を使えます。作業中のファイルは書き換えません。
+
+```sh
+old=$(mktemp -d)
+git archive 7b384695116cd0c48fb28dd430886bb82e289cce | tar -x -C "$old"
+(cd "$old" && node scripts/law.ts example damages-old) | cmp - checks/archive/damages-7b38469.json
+(cd "$old" && node scripts/law.ts verify -) < checks/archive/damages-7b38469.json
+```

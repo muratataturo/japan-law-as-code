@@ -1,0 +1,62 @@
+{
+  "record": {
+    "format": "jp-law-receipt/v1",
+    "engine": "d90d7d189d1b7087b08710c1526006e416d777fb90eb99afe2347b76d4d39a64",
+    "ledger": "9a06856bc50ecb4571b87d6af8e51fa59caccde91be166ff1d56485e2a71d89b",
+    "facts": {
+      "kind": "review",
+      "principal": 5000000,
+      "rate": 2920
+    },
+    "example": {
+      "id": "damages-old",
+      "rule": "damages",
+      "title": "2000年の貸付約定をそのまま評価できるか",
+      "kind": "case",
+      "facts": {
+        "kind": "review",
+        "principal": 5000000,
+        "rate": 2920
+      },
+      "status": "review",
+      "expected": {},
+      "source": {
+        "title": "最高裁判所｜平成25年（受）第78号・不当利得返還請求（PDF 1〜2頁）",
+        "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84341.pdf#page=2",
+        "note": "判決に記載された元本500万円と遅延損害金の年率29.20%を使用。旧法、適用時期、期限の利益の喪失などの確認を要するため判定を保留します。"
+      }
+    },
+    "decision": {
+      "asOf": "2026-12-17",
+      "rule": "damages",
+      "status": "review",
+      "headline": "個別の確認が必要です",
+      "detail": "営業的な貸付かどうか、他の特則が適用されるかを確認してください。",
+      "values": {},
+      "steps": [],
+      "refs": [
+        "interest.4.1"
+      ],
+      "issues": []
+    },
+    "scope": "利息制限法上の単一の金銭消費貸借で、違約金を含めた予定賠償額の年率だけを比較します。他法令の特則・追加貸付等は対象外です。",
+    "citations": [
+      {
+        "key": "interest.4.1",
+        "law": "利息制限法",
+        "lawId": "329AC0000000100",
+        "location": "第4条第1項",
+        "label": "利息制限法第4条第1項",
+        "caption": "（賠償額の予定の制限）",
+        "revision": "329AC0000000100_20100618_418AC0000000115",
+        "effectiveFrom": "2010-06-18",
+        "url": "https://laws.e-gov.go.jp/law/329AC0000000100/20100618_418AC0000000115",
+        "api": "https://laws.e-gov.go.jp/api/2/law_data/329AC0000000100_20100618_418AC0000000115?response_format=json",
+        "text": "金銭を目的とする消費貸借上の債務の不履行による賠償額の予定は、その賠償額の元本に対する割合が第一条に規定する率の一・四六倍を超えるときは、その超過部分について、無効とする。",
+        "sha256": "7370125d120b71e5e0d34cc7b632abc0fca1f643b1e846b676d040cfab82a610"
+      }
+    ],
+    "reading": []
+  },
+  "sha256": "44ecc3182b5f233a30a25fcf9b5b17f3b4a64dfe3afda363e02b5d9404239df8"
+}
