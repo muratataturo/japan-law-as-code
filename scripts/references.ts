@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { compareDownload, withoutTrailingScript } from './download-diff.ts'
+import { compareDownload, withoutTrailingScript, restoreWageTemplate } from './download-diff.ts'
 import type { Fingerprint } from './download-diff.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -14,6 +14,8 @@ const online = update || process.argv.includes('--online')
 const strict = process.argv.includes('--strict')
 const content = process.argv.includes('--content')
 const variants = new Map<string, Fingerprint>()
+const wageTemplates = new Map<string, Fingerprint>()
+const formatting: string[] = []
 const explained: string[] = []
 const different: string[] = []
 const links = new Map<string, { examples: Set<string>; rules: Set<string>; fragments: Set<string> }>()
@@ -103,6 +105,8 @@ async function inspect(ref: Ref): Promise<Row> {
   if (sample.length === bytes) {
     const candidate = withoutTrailingScript(sample)
     if (candidate) variants.set(ref.url, candidate)
+    const original = restoreWageTemplate(ref.url, sample)
+    if (original) wageTemplates.set(ref.url, original)
   }
   return { ...ref, type, bytes, sha256, htmlTitle }
 }
@@ -145,9 +149,9 @@ if (update) {
       if (!base) return row
       assert.equal(row.type, base.type, row.url)
       assert.equal(row.htmlTitle, base.htmlTitle, row.url)
-      const result = compareDownload(base, row, variants.get(row.url))
+      const result = compareDownload(base, row, variants.get(row.url), wageTemplates.get(row.url))
       assert.ok(
-        result === 'identical' || (!strict && result === 'trailing-script'),
+        result === 'identical' || (!strict && (result === 'trailing-script' || result === 'wage-template')),
         '既存の出典の変更は個別に確認してください ' + row.url,
       )
       return { ...row, bytes: base.bytes, sha256: base.sha256 }
@@ -165,12 +169,19 @@ if (online) {
     const other = matches[i]
     assert.equal(other.type, ref.type, ref.url)
     assert.equal(other.htmlTitle, ref.htmlTitle, ref.url)
-    const result = compareDownload(ref, other, variants.get(ref.url))
+    const result = compareDownload(ref, other, variants.get(ref.url), wageTemplates.get(ref.url))
     if (result === 'identical') continue
     if (result === 'trailing-script') {
       explained.push(ref.url)
       console.warn(
         'HTML全体に差分。末尾に追加された外部スクリプト要素1個を除いたバイト列は保存版と一致',
+        ref.url,
+        other.sha256,
+      )
+    } else if (result === 'wage-template') {
+      formatting.push(ref.url)
+      console.warn(
+        '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
         ref.url,
         other.sha256,
       )
@@ -189,7 +200,8 @@ console.log({
   ...(online
     ? {
         mode: strict ? 'strict' : content ? 'content' : 'default',
-        identical: refs.length - explained.length - different.length,
+        identical: refs.length - explained.length - formatting.length - different.length,
+        wageTemplate: formatting,
         trailingScript: explained,
         changed: different,
       }
