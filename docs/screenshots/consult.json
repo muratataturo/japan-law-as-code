@@ -1,0 +1,110 @@
+{
+  "base": "https://muratataturo.github.io/japan-law-as-code/",
+  "commit": "d668e6ce6f8999cd65d7c0bfcba712592a2e727f",
+  "browser": "159.0.8154.112",
+  "capturedAt": "2026-12-18T05:47:11.271Z",
+  "images": [
+    {
+      "file": "consult.png",
+      "route": "#ask",
+      "width": 1440,
+      "height": 960,
+      "sha256": "a3aa07a8af8409e7003eeb59a4eb00edeedae4f5fbebeb909948f59f9de688cd"
+    },
+    {
+      "file": "consult-reply.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 844,
+      "sha256": "594d96abb22c8818634e92aa929c9e64ebec850cbdc4701c45d878e77326d853"
+    },
+    {
+      "file": "consult-review.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 844,
+      "sha256": "9fa812517af45e9299c21cfb7267e40adcc7e732f96f1d183530bca1a2d7d95e"
+    },
+    {
+      "file": "consult-result.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 844,
+      "sha256": "c575bf1dede0ec5d14268a95f5e3be0f1b598bb20a763ea886f7f9f1d250b46b"
+    },
+    {
+      "file": "consult-leave.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 844,
+      "sha256": "b7097c3cac9094c3e96e4e0558b2619ea7d64ba4355c6a39a9b2e91bf5a69a97"
+    },
+    {
+      "file": "consult-wage.png",
+      "route": "#ask",
+      "width": 390,
+      "height": 844,
+      "sha256": "fda3cf4e31c36ba88c353f53a393da6feb4725e155f129dc2a6fdaa64b1048b4"
+    },
+    {
+      "file": "consult-options.png",
+      "route": "#case/income-nta",
+      "width": 390,
+      "height": 844,
+      "sha256": "e7886d8f9cfa62768d0b334d841637b4a6f545c0bfa44611507540bbcf86a4e7"
+    },
+    {
+      "file": "mobile.png",
+      "route": "#case/break-overtime",
+      "width": 390,
+      "height": 844,
+      "sha256": "cbe108f839b0227f0e70a0ce23fc6be08c38b959c367eecbef4403354236d44c"
+    },
+    {
+      "file": "workspace.png",
+      "route": "#case/break-overtime",
+      "width": 1440,
+      "height": 960,
+      "sha256": "766be4ccd708a783bac2e78a93bac3be00be5907678ae7e74250b0f90c616972"
+    }
+  ],
+  "layout": {
+    "widths": [
+      320,
+      359,
+      360,
+      375,
+      390,
+      412,
+      430,
+      600,
+      760,
+      761,
+      768,
+      820,
+      900,
+      980,
+      981,
+      1024,
+      1179,
+      1180,
+      1280,
+      1440,
+      1920
+    ],
+    "views": [
+      "consult",
+      "consult-reply",
+      "consult-scope",
+      "consult-review",
+      "consult-result",
+      "consult-leave",
+      "consult-wage",
+      "consult-gift",
+      "consult-topics",
+      "consult-outside"
+    ],
+    "checked": 210,
+    "flagged": 0
+  }
+}

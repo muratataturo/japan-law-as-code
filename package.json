@@ -36,7 +36,8 @@
     "e2e": "playwright test",
     "wages:check": "node scripts/wages.ts",
     "wages:verify": "node scripts/wages.ts --online",
-    "wages:refresh": "node scripts/wages.ts --refresh"
+    "wages:refresh": "node scripts/wages.ts --refresh",
+    "gallery:consult": "node scripts/consult-gallery.ts"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",

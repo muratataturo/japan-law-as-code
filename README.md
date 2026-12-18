@@ -2,7 +2,9 @@
 
 [**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
-[相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)で「実働8時間1分。休憩は足りる？」と聞くと、足りない条件を一つずつ確認します。選択肢か短い文章で回答して、根拠と再計算できるログを確認できます。
+[相談タブ](https://muratataturo.github.io/japan-law-as-code/#ask)で「実働8時間1分。休憩は足りる？」と聞くと、足りない条件を一つずつ確認します。「45分」を選んでも、「四十五分でした」と答えても、同じ条件で判定できます。[スマホで質問から根拠条文までたどる](docs/interface.md#相談する)と、操作の流れがわかります。
+
+[通常の判定画面](https://muratataturo.github.io/japan-law-as-code/#rule/wage)でも、時給・働いた日・勤務地などは候補を選ぶか、自分で入力できます。途中で迷ったら「不足項目を一問ずつ入力」で相談に切り替えられます。
 
 **休憩は45分。実働が8時間から8時間1分になると、どう変わる？**
 
