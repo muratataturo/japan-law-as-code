@@ -1,0 +1,55 @@
+{
+  "reviewedOn": "2026-12-18",
+  "documents": [
+    {
+      "title": "台東区｜住民税・森林環境税の税率と計算",
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/140829784.html",
+      "subject": "所得割の区民税6％と都民税4％、均等割の年3,000円と1,000円、森林環境税の年1,000円、扶養親族がいない例の合計所得45万円以下の非課税基準",
+      "htmlTitle": "住民税のあらまし1 住民税の概要 台東区ホームページ",
+      "original": {
+        "bytes": 39429,
+        "sha256": "6a38f0442495412bae816853b9b61b7bc42dea59b95e3f18274a5d14b685fe97"
+      },
+      "full": {
+        "bytes": 39429,
+        "sha256": "206dec9ff6d87c83781c9d75114ebb229aef8f4ba081cabc9eee5e69cb237df9"
+      },
+      "section": {
+        "bytes": 24365,
+        "sha256": "5f5cab04652c2859859ef3b779d045121a84bd95777d788ca73f202d3d377d77"
+      }
+    },
+    {
+      "title": "台東区｜住民税の所得控除・調整控除",
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/zeikin/shurui/093722836.html",
+      "subject": "合計所得に応じた住民税の基礎控除43万円・29万円・15万円・0円と、調整控除の割合および適用上限",
+      "htmlTitle": "住民税のあらまし3 控除の種類 台東区ホームページ",
+      "original": {
+        "bytes": 81495,
+        "sha256": "768a8f32ae37adbc9935ae05f62f704c3d3fa882ed165d9a5e93792915bb9dd5"
+      },
+      "full": {
+        "bytes": 81495,
+        "sha256": "6ce62106ef6c7a78ccf9e03050803f696619fcc69409dd4b7645bb0f0376b714"
+      },
+      "section": {
+        "bytes": 66440,
+        "sha256": "8b6b654deb9c758f5f9649eb63f22aa16374ac2d98b87ad4ec444a36ec487f74"
+      }
+    },
+    {
+      "title": "国税庁 No.4405｜贈与税がかからない場合",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm",
+      "subject": "個人からの祝い金などで、社会通念上相当と認められる場合の扱い",
+      "htmlTitle": "No.4405 贈与税がかからない場合｜国税庁",
+      "full": {
+        "bytes": 17994,
+        "sha256": "72f31837193f6a8c652c1b021b5e3741a6e633ca45fdc01986b4d29ab4a9b033"
+      },
+      "section": {
+        "bytes": 7085,
+        "sha256": "d335f28962e9ea7932ded4f8d832cf653e54f3c969601265ef7ffcecc694e428"
+      }
+    }
+  ]
+}

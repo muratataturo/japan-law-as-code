@@ -6,9 +6,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
 import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
-
 import { sources as salarySources } from '../src/consult/salary/sources.ts'
+import review from '../data/consult-reference-review.json' with { type: 'json' }
+import { reviewStatus, sectionFingerprint, validateReview } from './reviewed.ts'
 
+const reviewOnly = process.argv.includes('--review')
 const salary = process.argv.includes('--salary')
 const file = salary ? 'data/salary-sources.lock.json' : 'data/references.lock.json'
 const extend = process.argv.includes('--extend')
@@ -16,6 +18,11 @@ const update = extend || process.argv.includes('--update')
 const online = update || process.argv.includes('--online')
 const strict = process.argv.includes('--strict')
 const content = process.argv.includes('--content')
+if (reviewOnly)
+  assert.ok(!salary && !update, '--review は照合専用です。--salary や --update と併用できません。')
+if (reviewOnly || (salary && !update)) validateReview()
+const sections = new Map<string, Fingerprint>()
+const reviewed: string[] = []
 const variants = new Map<string, Fingerprint>()
 const wageTemplates = new Map<string, Fingerprint>()
 const formatting: string[] = []
@@ -37,7 +44,9 @@ function add(href: string, kind: 'rules' | 'examples', id: string) {
   item[kind].add(id)
   links.set(key, item)
 }
-if (salary) {
+if (reviewOnly) {
+  for (const source of review.documents) add(source.url, 'rules', source.original ? 'salary' : 'gift')
+} else if (salary) {
   for (const source of Object.values(salarySources)) add(source.url, 'rules', 'salary')
 } else {
   for (const e of examples) if (e.source) add(e.source.url, 'examples', e.id)
@@ -110,6 +119,8 @@ async function inspect(ref: Ref): Promise<Row> {
     ref.url,
   )
   if (sample.length === bytes) {
+    const section = sectionFingerprint(ref.url, sample)
+    if (section) sections.set(ref.url, section)
     const candidate = withoutTrailingScript(sample)
     if (candidate) variants.set(ref.url, candidate)
     const original = restoreWageTemplate(ref.url, sample)
@@ -168,7 +179,15 @@ if (update) {
   checkLock(fresh)
   writeFileSync(file, JSON.stringify(fresh, null, 2) + '\n')
 }
-const stored: unknown = JSON.parse(readFileSync(file, 'utf8'))
+const stored: unknown = reviewOnly
+  ? {
+      checkedOn: review.reviewedOn,
+      documents: refs.map((ref) => {
+        const row = review.documents.find((x) => x.url === ref.url)!
+        return { ...ref, ...row.full, htmlTitle: row.htmlTitle, type: 'text/html' }
+      }),
+    }
+  : JSON.parse(readFileSync(file, 'utf8'))
 checkLock(stored)
 if (online) {
   const changed: string[] = []
@@ -177,8 +196,24 @@ if (online) {
     assert.equal(other.type, ref.type, ref.url)
     assert.equal(other.htmlTitle, ref.htmlTitle, ref.url)
     const result = compareDownload(ref, other, variants.get(ref.url), wageTemplates.get(ref.url))
+    const status = reviewStatus(ref.url, other, sections.get(ref.url), salary ? ref : undefined)
+    if (reviewOnly && status !== 'reviewed') {
+      different.push(ref.url)
+      changed.push(ref.url)
+      console.warn('再確認版との不一致', status, ref.url, other.sha256, sections.get(ref.url))
+      continue
+    }
     if (result === 'identical') continue
-    if (result === 'trailing-script') {
+    const accepted = salary && status === 'reviewed'
+    if (accepted) {
+      reviewed.push(ref.url)
+      console.warn(
+        '保存版とは異なります。再確認版のHTML全体と本文の両方が一致',
+        review.reviewedOn,
+        ref.url,
+        other.sha256,
+      )
+    } else if (result === 'trailing-script') {
       explained.push(ref.url)
       console.warn(
         'HTML全体に差分。末尾に追加された外部スクリプト要素1個を除いたバイト列は保存版と一致',
@@ -196,7 +231,8 @@ if (online) {
       different.push(ref.url)
       console.warn('保存時から内容が変わりました。要確認', ref.url, other.sha256)
     }
-    if (strict || ref.type === 'application/pdf' || (content && result === 'changed')) changed.push(ref.url)
+    if (strict || ref.type === 'application/pdf' || (content && result === 'changed' && !accepted))
+      changed.push(ref.url)
   }
   assert.deepEqual(changed, [], '出典の内容が保存時から変わりました。')
 }
@@ -207,7 +243,9 @@ console.log({
   ...(online
     ? {
         mode: strict ? 'strict' : content ? 'content' : 'default',
-        identical: refs.length - explained.length - formatting.length - different.length,
+        identical: refs.length - explained.length - formatting.length - different.length - reviewed.length,
+        ...(salary ? { reviewed } : {}),
+        ...(reviewOnly ? { sections: sections.size } : {}),
         wageTemplate: formatting,
         trailingScript: explained,
         changed: different,
@@ -216,5 +254,5 @@ console.log({
   documents: refs.length,
   pdf,
   html: refs.length - pdf,
-  withSource: salary ? 0 : examples.filter((e) => e.source).length,
+  withSource: salary || reviewOnly ? 0 : examples.filter((e) => e.source).length,
 })

@@ -51,6 +51,14 @@ test('相談のまとめに確定分だけを残し、保存したログを履�
   await expect(result).toContainText('ハッシュが一致')
   await result.locator('.record-part summary').click()
   await expect(result.locator('dl')).toContainText('5,000万円')
+  const review = result.locator('.consult-review')
+  await review.getByRole('button', { name: '台東区の資料を再確認した記録' }).click()
+  await expect(review.locator('.review-sheet').first()).toContainText('所得割')
+  await expect(review.locator('.review-versions code')).toHaveCount(4)
+  await expect(review.getByRole('link', { name: 'ハッシュの全文' })).toHaveAttribute(
+    'href',
+    /\/data\/consult-reference-review\.json$/,
+  )
   await expect(result.locator('.record-view')).toContainText('21,989,856円')
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
   await checkA11y(page)

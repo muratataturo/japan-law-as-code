@@ -1,3 +1,4 @@
+import { SourceReview } from './source-review.tsx'
 import { ArrowRight, ChevronDown, Calculator, Info, Pencil, Scale } from 'lucide-react'
 import { salaryBreakdown } from '../../src/consult/salary/model.ts'
 import { sources, type SourceKey } from '../../src/consult/salary/sources.ts'
@@ -284,6 +285,7 @@ export function SalaryResult({
             </li>
           ))}
         </ol>
+        {t.local && <SourceReview />}
         <References ids={decision.refs} mode="result" open={open} />
         <button type="button" className="button soft" onClick={() => national(t.taxable)}>
           <Scale size={16} />

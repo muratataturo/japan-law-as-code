@@ -112,6 +112,6 @@ node scripts/matrix.ts --case=income:7001
 | [e-Gov の本文、索引、履歴を再取得](data/README.md) | `npm run sources:verify`、`npm run catalog:audit`、`npm run revisions:verify` |
 | [公的な表や資料を再照合](data/README.md) | `npm run wages:verify`、`npm run holidays:verify`、`npm run references:verify -- --content` |
 
-外部サイトの情報は変化します。通常の CI では保存版を検査します。[12月18日の再取得](data/refresh-2026-12-18.md)では判定用の24法令が一致し、検索専用の索引と外部の HTML 2件に差が出ました。[差分とハッシュ](data/observation-2026-12-18.json)を保存しています。
+外部サイトの情報は変化します。通常の CI では保存版を検査します。[12月18日の再取得](data/refresh-2026-12-18.md)では判定用の24法令が一致し、検索専用の索引と外部の HTML 2件に差が出ました。[差分とハッシュ](data/observation-2026-12-18.json)を保存しています。追加した給与試算の資料についても、[台東区の2件を再確認した結果](data/consult-reference-review.md)を個別に記録しています。
 
 [変更ごとの Pull Request](https://github.com/muratataturo/japan-law-as-code/pulls?q=is%3Apr+is%3Amerged)　·　[検査と公開の設定](.github/workflows/verify.yml)　·　[配信中のコミットとハッシュ](https://muratataturo.github.io/japan-law-as-code/data/version.json)

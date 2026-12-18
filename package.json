@@ -8,8 +8,8 @@
   },
   "scripts": {
     "sources:check": "node scripts/sources.ts",
-    "references:check": "node scripts/references.ts && node scripts/references.ts --salary",
-    "references:verify": "node scripts/references.ts --online && node scripts/references.ts --salary --online",
+    "references:check": "node scripts/check-references.ts",
+    "references:verify": "node scripts/check-references.ts --online",
     "references:refresh": "node scripts/references.ts --update",
     "revisions:check": "node scripts/check-revisions.ts",
     "revisions:verify": "node scripts/check-revisions.ts --online",

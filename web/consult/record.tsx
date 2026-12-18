@@ -1,3 +1,4 @@
+import { SourceReview } from './source-review.tsx'
 import { useEffect, useState } from 'react'
 import { BookOpenCheck, ChevronDown, Download, FileJson, FileText } from 'lucide-react'
 import { entryField } from '../../src/consult/fields.ts'
@@ -124,6 +125,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
                   </li>
                 ))}
             </ol>
+            {estimate?.local && <SourceReview />}
             {receipt?.record.citations.map((c) => (
               <External key={c.key} href={c.url}>
                 {c.label}
