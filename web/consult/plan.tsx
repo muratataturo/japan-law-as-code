@@ -1,4 +1,5 @@
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
+import { TaxSumPanel } from './tax-sum.tsx'
 import { Overview } from './overview.tsx'
 import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
 import { FamilyPanel } from './family.tsx'
@@ -80,6 +81,7 @@ export function Notices({ plan, giftOnly = false }: { plan: Plan; giftOnly?: boo
 
 export function PlanBoard({
   plan,
+  update,
   choose,
   drop,
   family,
@@ -87,6 +89,7 @@ export function PlanBoard({
   add,
 }: {
   plan: Plan
+  update: (plan: Plan) => void
   choose: (id: string) => void
   drop: (id: string) => void
   open: (key: string) => void
@@ -119,6 +122,7 @@ export function PlanBoard({
             ? (comparison(ids) ?? '要点を比べたあと、必要なテーマを選ぶとご自身の条件を確認できます。')
             : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
       </p>
+      <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
       <Overview ids={ids} open={open} expanded={explain} />
       <FamilyPanel plan={plan} edit={family} />

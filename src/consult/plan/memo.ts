@@ -1,3 +1,4 @@
+import { names as sumNames } from './tax-sum.ts'
 import { statusNames } from '../../engine.ts'
 import { asOf, cite as article } from '../../source.ts'
 import { yen } from '../../rules/tax.ts'
@@ -31,6 +32,16 @@ export function answerMemo(record: WithFamily): string {
       i + 1 + '. ' + t.name,
       '   ' + (d ? statusNames[d.status] + '　' + d.headline : '未確定のため入力を除外'),
     )
+  }
+  if (record.sum) {
+    out.push('', '【選んだ税額の参考合計】')
+    for (const row of record.sum.rows) {
+      if (row.gross !== undefined) out.push('給与年収　' + yen(row.gross))
+      out.push(
+        row.lines.map((l) => sumNames[l.key] + ' ' + yen(l.amount)).join(' ＋ ') + ' ＝ ' + yen(row.total),
+      )
+    }
+    out.push(record.sum.detail)
   }
   if (comparison) {
     const { annual, rows, tax, balance, pending } = comparison.calculation

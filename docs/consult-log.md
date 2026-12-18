@@ -45,3 +45,18 @@ node scripts/law.ts verify consult.json
 [年収の比較](salary.md)を確定した場合は `comparison`、[家族構成からの試算](family.md)は `family`、[贈与の区分を選択肢で確認した場合](compound.md)は `gift` に追試に使う条件と結果を含めます。該当しない場合はその項目を作りません。
 
 贈与では金額、直系尊属かどうか、判定に使った場合は年初に18歳以上かどうかの区分が含まれます。この入力補助は氏名や生年月日を求めません。ほかのテーマのログに生年月日などが含まれる場合があります。ファイルを共有する前に内容を確認してください。
+
+## 税目を指定した参考合計
+
+[贈与税とほかの税額の合計](compound.md#贈与税とほかの税額を合計する)を表示した場合だけ、`sum`（`jp-law-tax-sum/v1`）に計算元、選択した税目、金額の内訳、参考合計、集計範囲を保存します。項目のないログは従来の形式で照合できます。質問の文章と未確定の金額は記録しません。
+
+[サンプル入力](tax-sum.json)から再現できます。リポジトリのルートで実行してください。
+
+```sh
+node scripts/law.ts sum-taxes docs/tax-sum.json > tax-sum-log.json
+node scripts/law.ts verify tax-sum-log.json
+```
+
+`inputs` はテーマごとの入力です。贈与税は必ず1回加えます。`sum.basis` は課税所得から計算する `income` か、給与年収から試算する `salary` のどちらか1つです。`sum.include` には本税 `income` を指定できます。給与では復興特別所得税 `surtax` と、台東区の例を選んだ場合の住民税 `residence`・森林環境税 `forest` も指定できます。0件・重複・計算できない税目は受け付けません。
+
+別の年収も試すときは `inputs` に給与の条件を含め、同階層に `compareGross` を円単位で指定します。給与からの集計では年収別の明細が2件になります。[再計算処理](../src/consult/plan/family-record.ts)は、ハッシュを確認してから保存した入力で各制度を再計算し、[税目の選択と加算](../src/consult/plan/tax-sum.ts)もやり直します。参考合計の足し算はTypeScriptのテストと画面操作で検証しています。

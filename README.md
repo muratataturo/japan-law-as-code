@@ -16,6 +16,7 @@
 
 | 別の相談を試す | どこを確かめるか |
 | --- | --- |
+| [課税所得850万円、一般贈与100万円、特例贈与400万円。所得税と贈与税の合計は？](docs/compound.md#贈与税とほかの税額を合計する) | 2つの計算を確認してから内訳と参考合計を表示。給与年収から試算した場合は、加える税目を選択 |
 | [有給は何日？　うち何日取る必要がある？](https://muratataturo.github.io/japan-law-as-code/#results/compound/paid-days) | 付与日数を次の質問に引き継ぎ、取得済みの日数を反映 |
 | [配偶者と子が2人。遺産の分け方と相続税は？](docs/family.md) | 家族構成から法定相続分、基礎控除、相続税の総額を順に試算 |
 | [休憩時間のつじつまが合わない。時給だけでも確認できる？](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked) | 矛盾した条件の確定を止め、ほかのテーマを続行 |

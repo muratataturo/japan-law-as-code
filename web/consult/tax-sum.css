@@ -1,0 +1,158 @@
+.sum-panel,
+.sum-pending {
+  margin: 12px 0 15px;
+  color: var(--deep);
+  font-size: 14px;
+  line-height: 1.7;
+  font-variant-numeric: tabular-nums;
+}
+.tax-sum {
+  padding: clamp(14px, 2.4vw, 22px);
+  background: linear-gradient(120deg, #eaf5ee, #f4f8f5);
+  border: 1px solid #d1e6d8;
+  border-radius: 16px;
+  color: var(--deep);
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+.sum-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+  gap: 14px 28px;
+}
+.sum-heading,
+.sum-tools,
+.sum-tools button.plain,
+.sum-pending,
+.sum-choose label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.sum-heading {
+  font-size: 14px;
+  font-weight: 670;
+  margin-bottom: 6px;
+}
+.sum-amounts > span {
+  font-size: 13px;
+  font-weight: 570;
+}
+.tax-sum .sum-total {
+  display: block;
+  font-size: clamp(23px, 2.8vw, 31px);
+  color: var(--deep);
+  letter-spacing: -0.015em;
+  margin: 2px 0 9px;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.sum-amounts dl {
+  display: block;
+  margin: 0;
+  padding: 8px 0;
+  border-block: 1px solid #c9e0d3;
+}
+.sum-amounts dl > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 10px;
+  padding: 3px 0;
+  font-size: 14px;
+}
+.sum-amounts dt {
+  font-weight: 550;
+}
+.sum-amounts dd {
+  margin: 0 0 0 auto;
+  font-weight: 670;
+}
+.tax-sum > p,
+.sum-choose > p,
+.sum-pending p {
+  font-size: 13px;
+  color: #405d53;
+  margin: 10px 0 0;
+  line-height: 1.8;
+}
+.sum-tools {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.sum-tools button.plain {
+  font-size: 13px;
+  color: var(--brand);
+  font-weight: 640;
+  padding: 6px 4px;
+  min-height: 40px;
+}
+.sum-choose,
+.sum-pending {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #f7faf8;
+  padding: 10px 15px 15px;
+}
+.sum-choose {
+  margin-top: 10px;
+}
+.sum-choose fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 5px 0;
+}
+.sum-choose legend {
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.sum-choose label {
+  cursor: pointer;
+  flex-wrap: wrap;
+  min-height: 43px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 580;
+  padding: 6px 0;
+}
+.sum-choose label span {
+  margin-left: auto;
+}
+.sum-choose input {
+  width: 18px;
+  height: 18px;
+  margin: 0 3px;
+  accent-color: var(--brand);
+}
+.sum-choose button.button {
+  margin-top: 14px;
+}
+.sum-pending {
+  padding-block: 10px;
+  gap: 10px;
+}
+.sum-pending svg {
+  flex: none;
+}
+.sum-pending p {
+  margin: 0;
+}
+@media (max-width: 550px) {
+  .sum-amounts dl > div,
+  .sum-choose label {
+    font-size: 13px;
+  }
+  .sum-choose button.button {
+    width: 100%;
+    justify-content: center;
+    font-size: 14px;
+  }
+}
+.sum-choose {
+  scroll-margin-block: 80px 100px;
+}
+.sum-choose input {
+  scroll-margin-block: 90px 110px;
+}

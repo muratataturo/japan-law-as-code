@@ -1,0 +1,23 @@
+{
+  "inputs": [
+    {
+      "id": "income",
+      "facts": {
+        "taxable": 8500000,
+        "applicability": "standard"
+      }
+    },
+    {
+      "id": "gift",
+      "facts": {
+        "general": 1000000,
+        "preferred": 4000000,
+        "applicability": "standard"
+      }
+    }
+  ],
+  "sum": {
+    "basis": "income",
+    "include": ["income"]
+  }
+}

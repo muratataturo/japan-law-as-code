@@ -1,3 +1,5 @@
+import { TaxSumView } from './tax-sum.tsx'
+import { selectedSum } from '../../src/consult/plan/tax-sum.ts'
 import { SourceReview } from './source-review.tsx'
 import { useEffect, useState } from 'react'
 import { BookOpenCheck, ChevronDown, Download, FileJson, FileText } from 'lucide-react'
@@ -24,6 +26,12 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.sum && (
+        <details className="record-part sum-link">
+          <summary>参考合計と内訳</summary>
+          <TaxSumView sum={record.sum} />
+        </details>
+      )}
       {record.gift && (
         <details className="record-part gift-link">
           <summary>贈与の区分と根拠</summary>
@@ -171,6 +179,7 @@ function BuildRecord({ plan }: { plan: Plan }) {
       plan.family,
       confirmedComparison(plan),
       confirmedGift(plan),
+      selectedSum(plan)?.input,
     ).then(
       (data) => {
         if (active) setRecord(data)
@@ -227,7 +236,13 @@ export function RecordPanel({ plan }: { plan: Plan }) {
       </summary>
       {expanded && (
         <BuildRecord
-          key={JSON.stringify([entries, plan.family, confirmedComparison(plan), confirmedGift(plan)])}
+          key={JSON.stringify([
+            entries,
+            plan.family,
+            confirmedComparison(plan),
+            confirmedGift(plan),
+            selectedSum(plan)?.input,
+          ])}
           plan={plan}
         />
       )}
