@@ -248,3 +248,68 @@ test('未回答をゼロで埋めず、保留・組み合わせの修正・単�
     assert.equal(answer(t, k).facts[dependent], undefined)
   }
 })
+
+test('入力例は決め打ちせず、期間・出席数・金額の上限を使い分ける', () => {
+  const picks = (id: string, key: string, facts: Facts) => optionsFor(spec(id), key, facts, today)
+  const values = (id: string, key: string, facts: Facts) => picks(id, key, facts).map((o) => o.value)
+  assert.deepEqual(values('break', 'rest', {}), [0, 30, 45, 60])
+  assert.deepEqual(
+    picks('break', 'rest', {}).map((o) => o.label),
+    ['0分', '30分', '45分', '60分'],
+  )
+  assert.deepEqual(values('interest', 'balance', { kind: 'single' }), [0])
+  assert.deepEqual(values('wage-conversion', 'excluded', { monthly: 6000 }), [0, 5000])
+  assert.deepEqual(values('leave', 'days', { period: 'weekly' }), [3, 4, 5])
+  assert.deepEqual(values('leave', 'days', { period: 'annual' }), [100, 150, 200, 240])
+  assert.deepEqual(values('leave', 'attended', { total: 0 }), [0])
+  assert.deepEqual(values('leave', 'attended', { total: 92 }), [0, 80, 92])
+  assert.deepEqual(values('leave', 'total', { months: 6 }), [60, 100, 120])
+  assert.deepEqual(values('period', 'amount', { unit: 'days' }), [7, 14, 30])
+  for (const unit of ['weeks', 'months', 'years', 'days']) {
+    for (const { value, label } of picks('period', 'amount', { unit })) {
+      assert.ok(/(?:週間|か月|年|日)$/.test(label))
+      assert.deepEqual(read('period', 'amount', label, { unit }), { kind: 'answer', value })
+    }
+  }
+  for (const [id, key, limit] of [
+    ['quorum', 'present', 'seats'],
+    ['repass', 'yes', 'present'],
+    ['amendment', 'upperYes', 'upper'],
+    ['amendment', 'lowerYes', 'lower'],
+    ['stock', 'attending', 'total'],
+    ['stock', 'votes', 'attending'],
+    ['wage-conversion', 'excluded', 'monthly'],
+    ['leave', 'attended', 'total'],
+  ] as const) {
+    for (const bound of [0, 1, 2, 3, 4, 5, 10, 100, 120, 365]) {
+      const got = values(id, key, { [limit]: bound })
+      assert.ok(
+        got.every((x) => typeof x === 'number' && x <= bound),
+        id + '.' + key,
+      )
+      assert.equal(got.length, new Set(got).size)
+    }
+  }
+})
+
+test('日付候補は日本日付を基準に重複を除き、生年月日を推測しない', () => {
+  const get = (id: string, key: string, facts: Facts) => optionsFor(spec(id), key, facts, '2024-03-01')
+  assert.deepEqual(get('election', 'born', {}), [])
+  assert.deepEqual(
+    get('wage', 'day', {}).map((o) => o.value),
+    ['2024-03-01', '2024-02-29', '2024-02-28'],
+  )
+  assert.deepEqual(get('appeal', 'learned', { made: '2024-03-01' })[0], {
+    value: '2024-03-01',
+    label: '処分と同じ日',
+  })
+  assert.deepEqual(
+    get('suit', 'learned', { made: '2024-02-29' }).map((o) => o.value),
+    ['2024-02-29', '2024-03-01', '2024-02-28'],
+  )
+  assert.deepEqual(get('cooling', 'sent', { start: '2024-02-12' })[0], {
+    value: '2024-02-12',
+    label: '起算日と同じ日',
+  })
+  assert.deepEqual(get('cooling', 'sent', { start: '2024-02-31' }), get('cooling', 'sent', {}))
+})

@@ -1,3 +1,4 @@
+import { entryFields } from '../../src/consult/fields.ts'
 import { Check, ChevronRight, BookOpenText, Pencil, Clock3 } from 'lucide-react'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { formatValue } from '../../src/consult/options.ts'
@@ -15,7 +16,7 @@ export function Summary({
   held: boolean
 }) {
   const { rule, proposed, facts, skipped } = session
-  const fields = Object.entries(rule.fields)
+  const fields = entryFields(rule, facts)
   const count = fields.filter(([key, f]) => facts[key] !== undefined && !fieldError(f, facts[key])).length
   return (
     <div className="ask-overview">

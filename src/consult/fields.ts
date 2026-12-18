@@ -1,0 +1,45 @@
+import type { Facts, Rule, Field, Scalar } from '../engine.ts'
+
+// The declared fields and the stored record stay unchanged. Only display the active unit in the editor.
+export function entryField(rule: Rule, key: string, facts: Facts): Field {
+  const field = rule.fields[key]
+  if (rule.id === 'period' && key === 'amount' && field.type === 'integer' && facts.unit) {
+    const units = rule.fields.unit
+    if (units.type === 'choice' && Object.hasOwn(units.choices, facts.unit))
+      return { ...field, unit: units.choices[facts.unit] }
+  }
+  if (rule.id === 'leave' && key === 'days') {
+    if (facts.period === 'annual') return { ...field, label: '年間の所定労働日数' }
+    if (facts.period === 'weekly') return { ...field, label: '週の所定労働日数' }
+  }
+  if (rule.id === 'registry' && key === 'on') {
+    if (facts.event === 'birth') return { ...field, label: '出生の日' }
+    if (facts.event === 'death') return { ...field, label: '死亡を知った日' }
+  }
+  return field
+}
+
+export function entryFields(rule: Rule, facts: Facts): [string, Field][] {
+  const keys = Object.keys(rule.fields)
+  if (rule.id === 'period') {
+    keys.splice(keys.indexOf('unit'), 1)
+    keys.splice(keys.indexOf('amount'), 0, 'unit')
+  }
+  return keys.map((key) => [key, entryField(rule, key, facts)])
+}
+
+const dependent: Record<string, Record<string, string>> = {
+  leave: { period: 'days' },
+  period: { unit: 'amount' },
+  registry: { event: 'on' },
+}
+
+// A different unit or event changes the meaning of a previous answer.
+export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Scalar) {
+  const facts = { ...previous }
+  const reset = previous[key] !== value ? dependent[rule.id]?.[key] : undefined
+  if (reset) delete facts[reset]
+  if (value === undefined) delete facts[key]
+  else facts[key] = value
+  return { facts, reset }
+}

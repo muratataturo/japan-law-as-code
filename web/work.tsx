@@ -1,6 +1,8 @@
+import { entryField, entryFields, replaceFact } from '../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
 import { fieldError, validDate } from '../src/engine.ts'
-import type { Facts, Field } from '../src/engine.ts'
+import { optionsFor } from '../src/consult/options.ts'
+import type { Facts, Field, Rule, Scalar } from '../src/engine.ts'
 import { getRule, decide } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import type { Example } from '../src/examples/types.ts'
@@ -129,6 +131,13 @@ function FieldEditor({
               </option>
             ))}
           </select>
+          <span className="select-caption" aria-hidden="true">
+            {value === undefined
+              ? '選択してください'
+              : Object.hasOwn(field.choices, value)
+                ? field.choices[value]
+                : '不明な値（' + value + '）'}
+          </span>
           <ChevronDown size={16} />
         </div>
       ) : field.type === 'date' ? (
@@ -192,10 +201,50 @@ function FieldEditor({
           {field.help}
         </p>
       )}
-      {field.type === 'choice' &&
-        typeof value === 'string' &&
-        Object.hasOwn(field.choices, value) &&
-        field.choices[value].length > 15 && <p className="full-choice">{field.choices[value]}</p>}
+    </div>
+  )
+}
+
+function QuickValues({
+  rule,
+  name,
+  facts,
+  choose,
+}: {
+  rule: Rule
+  name: string
+  facts: Facts
+  choose: (value: Scalar) => void
+}) {
+  const field = entryField(rule, name, facts)
+  // Short enumerations already have a selector. Keep arbitrary input available beside every example.
+  if (field.type === 'choice' && name !== 'prefecture') return null
+  const options = optionsFor(rule, name, facts)
+  if (!options.length) return null
+  const roomy = options.some((o) => o.label.length > 8)
+  return (
+    <div
+      className={'quick fact-values' + (roomy ? ' roomy' : '')}
+      role="group"
+      aria-label={field.label + 'の入力例'}
+      data-picks={name}
+    >
+      {options.map(({ value, label }) => {
+        const selected = facts[name] === value
+        return (
+          <button
+            type="button"
+            className={selected ? 'selected' : ''}
+            key={value}
+            aria-pressed={selected}
+            aria-controls={inputId(name)}
+            onClick={() => choose(value)}
+          >
+            <span>{label}</span>
+            {field.type === 'date' && <small>{String(value).replaceAll('-', '/')}</small>}
+          </button>
+        )
+      })}
     </div>
   )
 }
@@ -286,6 +335,7 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
     target?.focus({ preventScroll: true })
   }
   const [note, setNote] = useState('')
+  const [resetField, setResetField] = useState<{ key: string; facts: Facts }>()
   const [showDetails, setShowDetails] = useState(false)
   const outcome = useRef<HTMLElement>(null)
   const [showJump, setShowJump] = useState(false)
@@ -309,9 +359,8 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
   }, [id, draft.example])
   const isSaved = current && saved.includes(current.sha256)
   function edit(key: string, value: string | number) {
-    const next = { ...facts }
-    if (value === '') delete next[key]
-    else next[key] = value
+    const { facts: next, reset } = replaceFact(rule, facts, key, value === '' ? undefined : value)
+    setResetField(reset && facts[reset] !== undefined ? { key: reset, facts: next } : undefined)
     change({ ...draft, facts: next, origin: draft.origin === 'consult' ? undefined : draft.origin })
   }
   function newRule(next: string, provided?: Facts) {
@@ -510,7 +559,7 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
                 {scenario && <ExampleAudit example={scenario} altered={altered} />}
               </div>
               {draft.origin === 'question' && (
-                <MethodNote text="質問から読み取れた数字は仮入力です。未入力の条件を補い、数値と単位を確認してください。" />
+                <MethodNote text="質問から読み取れた条件は仮入力です。未入力の項目を補い、数値や単位、地域を確認してください。" />
               )}
               {draft.origin === 'consult' ? (
                 <a className="guided-start" href="#ask">
@@ -528,7 +577,7 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
                 )
               )}
               <div className="fields">
-                {Object.entries(rule.fields).map(([k, f]) => (
+                {entryFields(rule, facts).map(([k, f]) => (
                   <div key={id + k}>
                     <FieldEditor
                       name={k}
@@ -541,31 +590,12 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
                           : undefined
                       }
                     />
-                    {isBreak && (k === 'work' || k === 'rest') && (
-                      <div className="quick">
-                        {(k === 'rest'
-                          ? [
-                              [30, '30分'],
-                              [45, '45分'],
-                              [60, '60分'],
-                            ]
-                          : [
-                              [360, '6時間'],
-                              [480, '8時間'],
-                              [481, '8時間1分'],
-                            ]
-                        ).map(([v, label]) => (
-                          <button
-                            className={facts[k] === v ? 'selected' : ''}
-                            key={v}
-                            aria-pressed={facts[k] === v}
-                            onClick={() => edit(k, v)}
-                          >
-                            {label}
-                          </button>
-                        ))}
-                      </div>
+                    {resetField?.facts === facts && resetField.key === k && (
+                      <p className="hint" role="status">
+                        条件が変わりました。「{f.label}」をもう一度入力してください。
+                      </p>
                     )}
+                    <QuickValues rule={rule} name={k} facts={facts} choose={(v) => edit(k, v)} />
                   </div>
                 ))}
               </div>

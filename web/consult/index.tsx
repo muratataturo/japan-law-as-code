@@ -1,3 +1,4 @@
+import { entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
@@ -398,7 +399,10 @@ export function Consult({
                                 <b>
                                   {session.skipped.includes(key)
                                     ? 'あとで回答'
-                                    : formatValue(session.rule.fields[key], session.facts[key])}
+                                    : formatValue(
+                                        entryField(session.rule, key, session.facts),
+                                        session.facts[key],
+                                      )}
                                 </b>
                               </span>
                               <span className="sr-only">を変更</span>
