@@ -38,6 +38,7 @@
     "external:second": "node scripts/sample-second.ts",
     "external:second:replay": "node scripts/replay-second.ts",
     "external:replay": "node scripts/replay-external.ts",
+    "external:third:replay": "node scripts/replay-third.ts",
     "external:third": "node scripts/sample-third.ts",
     "external:known": "node scripts/replay-known.ts",
     "external:regression": "node scripts/regression-external.ts",
