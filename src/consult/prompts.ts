@@ -29,6 +29,57 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  renounce: {
+    known: 'ご自身に相続が始まったと知ったのはいつですか？',
+    applicability: '財産の処分や期間の伸長など、特別な事情はありますか？',
+  },
+  legitime: {
+    opened: '相続が始まったのはいつですか？',
+    discovered: '相続の開始と、遺留分を侵害する贈与・遺贈の両方を知ったのはいつですか？',
+    applicability: 'まだ権利を行使していない通常の場合ですか？',
+  },
+  lastreturn: {
+    known: 'ご自身に相続が始まったと知ったのはいつですか？',
+    applicability: '国内で申告が必要で、出国や災害による特別な期限はありませんか？',
+  },
+  estatefile: {
+    known: 'ご自身に相続が始まったと知ったのはいつですか？',
+    applicability: '国内で申告が必要で、出国や災害による特別な期限はありませんか？',
+  },
+  giftfile: {
+    givenYear: '贈与を受けたのは何年ですか？',
+    applicability: '国内で申告が必要で、出国や災害による特別な期限はありませんか？',
+  },
+  landheir: {
+    known: 'ご自身に相続が始まったと知ったのはいつですか？',
+    acquired: 'その不動産の所有権を取得したと知ったのはいつですか？',
+    applicability: 'もう登記や申出をしましたか？',
+  },
+  landdivide: {
+    divided: '遺産分割が成立したのはいつですか？',
+    applicability: '分割前にした手続きと、今回の取得内容を教えてください。',
+  },
+  landname: {
+    changed: '住所や氏名が変わったのはいつですか？',
+    applicability: '不動産の名義と変更登記はどの状況ですか？',
+  },
+  movein: {
+    occurred: '新しい市区町村に住み始めたのはいつですか？',
+    applicability: '国内で市区町村が変わる通常の転入ですか？',
+  },
+  movewithin: {
+    occurred: '新しい住所に住み始めたのはいつですか？',
+    applicability: '同じ市区町村の中での引っ越しですか？',
+  },
+  moveout: {
+    leaving: '元の住所を離れるのはいつですか？',
+    submitted: '転出届を出すのはいつですか？',
+    applicability: '国内の別の市区町村に移りますか？',
+  },
+  household: {
+    occurred: '世帯や世帯主が変わったのはいつですか？',
+    applicability: '住所は変わらず、世帯変更届が必要なケースですか？',
+  },
   standardpay: {
     remuneration: '算定した健康保険の報酬月額はいくらですか？',
     applicability: '健康保険の報酬月額として確認した金額ですか？',

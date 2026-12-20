@@ -1,3 +1,4 @@
+import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
 import { insuranceTopics } from './insurance.ts'
 import { workTopics } from './workplace.ts'
@@ -53,14 +54,14 @@ const noticePatterns: [RegExp, string][] = [
   ],
   [/不当解雇|解雇の(?:有効|正当)|解雇(?:できる|していい)/, '解雇自体の有効性は判定できません。'],
   [/雇止め|雇い止め/, '雇止めの可否は判定できません。無期転換の申込要件とは別に確認してください。'],
-  [/遺留分|相続放棄の期限|遺言(?:の効力|書の書き方)/, '遺留分・相続放棄の期限・遺言の効力は対象外です。'],
+  [/遺言(?:の効力|書の書き方)/, '遺言の効力や書き方は対象外です。'],
   [
     /消費税|固定資産税|自動車税|法人税|事業税|印紙税/,
     '消費税や資産・事業に関する税はこの試算に含まれません。',
   ],
   [/養育費|財産分与|親権/, '養育費・財産分与・親権の判断は扱えません。'],
   [
-    /^(?=.*(?:相続|贈与))(?=.*(?:土地|不動産|マンション|自宅))/,
+    /^(?=.*(?:相続|贈与))(?=.*(?:土地|不動産|マンション|自宅))(?=.*(?:税|価額|評価|いくら|金額|得[?。]|得です))/,
     '不動産の評価額や特例の適用は判断できません。税務上の価額を確認してから入力してください。',
   ],
   [/天気|天候|明日の気温/, '天気や気温は確認できません。'],
@@ -201,6 +202,7 @@ export function topicsFor(question: string): Intake {
   workTopics(s, topics, notices, withheld)
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
+  successionTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id)
     if (reason) {

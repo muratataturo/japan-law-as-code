@@ -93,6 +93,13 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
     return start(rule, question, {})
   if (ids.length <= 1) return d
   const facts = { ...d.facts }
+  if (
+    id === 'registry' &&
+    ids.includes('renounce') &&
+    ids.includes('estatefile') &&
+    !/出生|出産/.test(question)
+  )
+    facts.event = 'death'
   // In a combined question, an annual five-day obligation is not a second
   // work schedule. Keep other durations and possible contradictions intact.
   if (

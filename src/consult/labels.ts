@@ -13,6 +13,7 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  giftfile: { givenYear: ['贈与を受けた年', '贈与年', '贈与された年'] },
   standardpay: { remuneration: ['算定済みの報酬月額', '健康保険の報酬月額'] },
   sick: { absent: ['連続休業日数', '労務不能日数'], average: ['標準報酬月額の平均', '平均標準報酬月額'] },
   maternity: { average: ['標準報酬月額の平均', '平均標準報酬月額'] },

@@ -112,6 +112,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     }
     if (unit === '円' && s === 'ゼロ') s = '0'
     s = smallNumbers(s)
+    if (rule.id === 'giftfile' && key === 'givenYear')
+      s = s.replace(/^令和([1-9]\d?)年$/, (_, year) => String(Number(year) + 2018) + '年')
     if (rule.id === 'jobcover' && key === 'weekly')
       s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
     if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')

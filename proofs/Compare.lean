@@ -113,6 +113,18 @@ def compareHolidays (path : String) : IO Unit := do
       emit "pensionpay" [firstOfMonth m,nominal,nominal-adjustment]
     if 0 < due then
       emit "pensiondue" [firstOfMonth m,limit,due]
+  -- Use the same dates as court closures for ordinary domestic tax filings.
+  -- The independent enumeration is limited to consecutive, verified calendar years.
+  for yr in [2021:2027] do
+    let due := firstOfMonth (taxWindowLastMonth yr) + 14
+    emit "giftfile" [yr,firstOfMonth (taxWindowStart yr),due,(firstOpen closed due (stop-due)).getD 0]
+  for m in [2021*12:2028*12] do
+    for d in [1:monthSize m+1] do
+      let event := firstOfMonth m + d - 1
+      for n in [4,10] do
+        let due := excludeInitial m d n
+        let next := if due < start then 0 else (firstOpen closed due (stop-due)).getD 0
+        emit (if n = 4 then "lastreturn" else "estatefile") [event,due,next]
   for endDay in [start:stop] do
     let court := (firstOpen closed endDay (stop-endDay)).getD 0
     let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
@@ -316,10 +328,36 @@ def compareMedical : IO Unit := do
         let add := if crossed && !early then 2 else 1
         emit "childrequest" [event,event+n,bit early,firstOfMonth (m+add)]
 
+def compareSuccession : IO Unit := do
+  let april := firstOfMonth (2024 * 12 + 3)
+  let address := firstOfMonth (2026 * 12 + 3)
+  for m in [2022*12:2028*12] do
+    for d in [1:monthSize m+1] do
+      let event := firstOfMonth m + d - 1
+      let nextM := followingMonthIndex m d (monthSize m)
+      let nextD := if nextM = m then d+1 else 1
+      emit "renounce" [event,advanceMonths nextM nextD 3]
+      let absEnd := excludeInitial m d 120
+      for offset in [0, 107, 108, 109, 120] do
+        let lateDay := min d (monthSize (m+offset))
+        let learned := firstOfMonth (m+offset) + lateDay - 1
+        let shortEnd := excludeInitial (m+offset) lateDay 12
+        emit "legitime" [event,learned,shortEnd,absEnd,firstClaimLimit shortEnd absEnd]
+      let titleEnd := if event < april then firstOfMonth (2027*12+3)-1 else excludeInitial m d 36
+      for earlier in [event-1, event-90, event] do
+        emit "landheir" [earlier,event,propertyFirst april earlier event,titleEnd]
+      emit "landdivide" [event,registrationFirst april event,titleEnd]
+      let changeEnd := if event < address then firstOfMonth (2028*12+3)-1 else excludeInitial m d 24
+      emit "landname" [event,registrationFirst address event,changeEnd]
+      emit "residents" [event,residenceWindow event]
+      for filed in [event-1,event,event+1] do
+        emit "moveout" [event,filed,earlierNotice event filed]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareSuccession
   compareMedical
   compareInsurance
   compareContracts

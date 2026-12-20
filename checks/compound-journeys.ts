@@ -248,6 +248,37 @@ export const journeys: Journey[] = [
     question: '児童手当は何歳までもらえる？第3子の加算と月額は？',
     cases: ['childage-second', 'childamount-siblings'],
   },
+  {
+    id: 'estate-steps',
+    question: '父が亡くなりました。何をいつまでにする？',
+    cases: ['registry-jan', 'renounce-jan', 'lastreturn-jan', 'estatefile-nta', 'landheir-later'],
+    reuse: { lastreturn: 'renounce', estatefile: 'renounce', landheir: 'renounce' },
+  },
+  {
+    id: 'estate-claim',
+    question: '相続放棄と遺留分侵害額請求の時効、それぞれの期限は？',
+    cases: ['renounce-jan', 'legitime-short'],
+  },
+  {
+    id: 'estate-filing',
+    question: '相続税と贈与税の申告期限は？',
+    cases: ['estatefile-month', 'giftfile-sun'],
+  },
+  {
+    id: 'estate-title',
+    question: '遺産分割前の相続登記と遺産分割後の登記の期限を教えて',
+    cases: ['landheir-prior', 'landdivide-more'],
+  },
+  {
+    id: 'moving-time',
+    question: '市外へ引越し。転出届、転入届、住所変更登記の期限は？',
+    cases: ['moveout-early', 'movein-apr', 'landname-start'],
+  },
+  {
+    id: 'address-days',
+    question: '転入届・転居届・世帯変更届の期限を比べたい',
+    cases: ['movein-apr', 'movewithin-leap', 'household-dec'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

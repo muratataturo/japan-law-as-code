@@ -217,6 +217,28 @@ const changes = [
   ],
   ['medical', 'applied <= fifteenth', 'applied < fifteenth', '児童手当の15日特例の最終日を除外'],
   ['medical', '% 2 === 1 ? 1 : 2', '% 2 === 1 ? 2 : 1', '児童手当の定期払いを奇数月に変更'],
+  ['succession', 'lastDay(first, 3)', 'lastDay(first, 4)', '相続放棄の熟慮期間を4か月に変更'],
+  ['succession', 'shortEnd < longEnd', 'shortEnd > longEnd', '遺留分の2つの期間の遅い方を採る'],
+  ['succession', 'income ? 4 : 10', 'income ? 3 : 10', '準確定申告の期間を1か月短縮'],
+  ['succession', 'income ? 4 : 10', 'income ? 4 : 12', '相続税の申告を1年に変更'],
+  ['succession', "next + '-03-15'", "next + '-03-14'", '贈与税の申告期限を1日早める'],
+  ['succession', "md >= '12-29'", "md >= '12-30'", '12月29日を国税の繰延べから除外'],
+  [
+    'succession',
+    'known > acquired ? known : acquired',
+    'known < acquired ? known : acquired',
+    '取得の認識と相続の認識の早い方を使う',
+  ],
+  ['succession', 'day < effective', 'day <= effective', '施行日の日中の変更も施行時起算に含める'],
+  [
+    'succession',
+    "reported && divided < '2024-04-01'",
+    "false && divided < '2024-04-01'",
+    '相続人申告登記の施行前に分割があった入力を通す',
+  ],
+  ['succession', 'address ? 2 : 3', 'address ? 3 : 3', '住所等変更登記に相続登記の期間を適用'],
+  ['succession', 'dayAfter(first, 13)', 'dayAfter(first, 14)', '転入・転居・世帯変更の届出期間を15日に延長'],
+  ['succession', 'submitted < leaving', 'submitted > leaving', '転出後の日付を事前の届出とする'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

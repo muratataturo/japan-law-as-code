@@ -361,10 +361,17 @@ export function outsidePurpose(text: string, id: string) {
     text = text.replace(/国民年金(?:の?保険料)?(?:の)?納付(?:期限|方法|先)/g, '国民年金')
   if (id === 'postpartum' || id === 'prenatal')
     text = text.replace(/出産手当金(?:の?(?:支給額|申請期限|金額))?/g, '')
+  if (
+    (id === 'gift' || id === 'estate') &&
+    /(?:相続|贈与)税(?:額|の総額|の税額)|税額|いくら|何円/.test(text) &&
+    !/猶予期限|期限後申告/.test(text)
+  ) {
+    text = text.replace(/(?:申告|納付)(?:期限|期間)/g, '提出の時期')
+  }
   const guard = limits[id]
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
   const separate = text.split(
-    /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|税率|金額|いつまで|手取り|差引額|税金|日数|の計算|の試算))(?:と|や|、|も)/,
+    /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|の計算|の試算))(?:と|や|、|も)/,
   )
   const remove = !separate.some((x) => guard.purpose.test(x) && !guard.elsewhere.test(x))
   return { remove, message: guard.message }

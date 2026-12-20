@@ -100,8 +100,13 @@ export function paragraphMatcher(query: string, catalog: CatalogRow[] = []) {
   )
   return ({ citation: c }: IndexedParagraph) => {
     if (!raw) return true
-    const names = [c.law, ...(aliases.get(c.lawId) ?? [])]
-    const location = articleNumbers(c.location)
+    // 本則第5条と改正附則第5条を区別する。附則の指定があるときだけ
+    // 法令名に附則の改正番号を含めた表記と省略表記を受け付ける。
+    const appendix = normal(c.location).match(/^附則\([^)]+\)/)?.[0]
+    const names = [c.law, ...(aliases.get(c.lawId) ?? [])].flatMap((name) =>
+      appendix ? [name, name + '附則', name + appendix] : [name],
+    )
+    const location = articleNumbers(normal(c.location).slice(appendix?.length ?? 0))
     const searchable = articleNumbers(
       normal([c.key, c.label, c.caption, c.text, ...names.map((n) => n + location)].join(' ')),
     )
@@ -111,6 +116,7 @@ export function paragraphMatcher(query: string, catalog: CatalogRow[] = []) {
       const match = term.match(/^(.*?)(\d+条(?:の\d+)*|本則)?(?:第?(\d+項))?$/)
       if (!match || (!match[2] && !match[3])) return searchable.includes(term)
       const [, name, article, paragraph] = match
+      if (appendix && article && !raw.includes('附則')) return false
       const [, actual, number] = location.match(/^(.*?)第(\d+項)$/)!
       return (
         (!name || names.some((n) => articleNumbers(normal(n)).includes(name))) &&

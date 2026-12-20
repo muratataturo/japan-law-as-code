@@ -295,6 +295,38 @@
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html",
+      "examples": [
+        "moveout-early"
+      ],
+      "rules": [
+        "moveout"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48123,
+      "sha256": "e86cd72ea814cb3d5fb0efecb76dcfa059d6026699bff031e561ded243c196ad",
+      "htmlTitle": "転入・転出届を事前に出してもいいですか。(FAQID-2247～2249・2252）｜広島市公式ウェブサイト"
+    },
+    {
+      "url": "https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html",
+      "examples": [
+        "household-apr",
+        "movein-apr",
+        "movewithin-apr"
+      ],
+      "rules": [
+        "household",
+        "movein",
+        "movewithin"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50050,
+      "sha256": "4de8abff419c09e25cbdefc6aac052ac678a7f74f97efdede284915558084187",
+      "htmlTitle": "住所変更（転入・転居・転出・世帯変更）などの届け出が遅れるとどうなるのですか(FAQID-2247～2249・2252）｜広島市公式ウェブサイト"
+    },
+    {
       "url": "https://www.city.inzai.lg.jp/0000019939.html",
       "examples": [
         "copay-first"
@@ -309,6 +341,20 @@
       "htmlTitle": "一部負担金の自己負担割合について | 印西市ホームページ"
     },
     {
+      "url": "https://www.city.muroran.lg.jp/life/?content=9541",
+      "examples": [
+        "landname-prior"
+      ],
+      "rules": [
+        "landname"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27548,
+      "sha256": "28b5212b7dfb334887e4b2a539d3cefed153ee12647bb967d44870e477efd7f1",
+      "htmlTitle": "住所等変更登記が義務化されています｜固定資産税｜室蘭市"
+    },
+    {
       "url": "https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html",
       "examples": [
         "election-eve"
@@ -321,6 +367,46 @@
       "bytes": 27316,
       "sha256": "2f9262ad56f9555b8a7eed9edb8393ccbddc740a4c5076e97c75c520800a74c4",
       "htmlTitle": "選挙クイズ 新潟市"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/shimin/page/0000369826.html",
+      "examples": [],
+      "rules": [
+        "movewithin"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31413,
+      "sha256": "9f56f22bc3b1ff85194f842164503cc5a051d4b7af1dfe674afeb5d4fc315243",
+      "htmlTitle": "大阪市：転居届（同一区内で引越ししたとき） （…&gt;引越し&gt;戸籍、住民基本台帳などに関する手続き）"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/shimin/page/0000369828.html",
+      "examples": [],
+      "rules": [
+        "household"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36074,
+      "sha256": "ffed2ab18b404d256186a1ea3e576fbbd7ec877c21cb0b4d61c37e05962798b2",
+      "htmlTitle": "大阪市：世帯変更届（世帯主が変わったときや、世帯を分けたとき） （…&gt;引越し&gt;戸籍、住民基本台帳などに関する手続き）"
+    },
+    {
+      "url": "https://www.city.osaka.lg.jp/zaisei/page/0000621703.html",
+      "examples": [
+        "landdivide-more",
+        "landheir-prior"
+      ],
+      "rules": [
+        "landdivide",
+        "landheir"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 38225,
+      "sha256": "fd0c9baa0248c5357f7f07a1a487f564ebd509368a91193a2f4dcc33a2dfb8b1",
+      "htmlTitle": "大阪市：令和6年4月1日から相続登記の申請が義務化されました （…&gt;固定資産税&gt;土地）"
     },
     {
       "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html",
@@ -392,6 +478,32 @@
       "htmlTitle": "会社を退職して（又は被扶養者ではなくなったので）国民健康保険に加入したいのですが。 横浜市"
     },
     {
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/todokede-touroku/jyumin/tennyuu_shigai/mado.html",
+      "examples": [],
+      "rules": [
+        "movein"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52998,
+      "sha256": "ba68dcda6819100bd70f8a87d7ade2022317e855506a61d8cc09c64524249b29",
+      "htmlTitle": "窓口での転入届（市外からの引越し） 横浜市"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/todokede-touroku/koseki/shiboutodoke.html",
+      "examples": [
+        "registry-jan"
+      ],
+      "rules": [
+        "registry"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50939,
+      "sha256": "79ccd742a93d8c2194c3e1410b36b29a57ed3a6a5109c2313e57db6c0a9a5731",
+      "htmlTitle": "死亡届 横浜市"
+    },
+    {
       "url": "https://www.coj.gr.jp/injunction/topic_250807_02.html",
       "examples": [
         "consumer-delay-rent"
@@ -460,6 +572,46 @@
       "type": "application/pdf",
       "bytes": 318344,
       "sha256": "43498e4590455d4bc3560c47c83f03ad687bf383a620071141cea2f333c085d9"
+    },
+    {
+      "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html",
+      "examples": [
+        "renounce-jan"
+      ],
+      "rules": [
+        "renounce"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 70198,
+      "sha256": "d714bfdb2b4bc66532a646bef947c2166cc2b141550d68fb90969c0491260116",
+      "htmlTitle": "相続の放棄の申述 | 裁判所"
+    },
+    {
+      "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_25/index.html",
+      "examples": [],
+      "rules": [
+        "renounce"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 62391,
+      "sha256": "70661584d65b81fc73c9c3cf0dee23cf4077c359b85df2ebbec917ab1ccbc679",
+      "htmlTitle": "相続の承認又は放棄の期間の伸長 | 裁判所"
+    },
+    {
+      "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html",
+      "examples": [
+        "legitime-short"
+      ],
+      "rules": [
+        "legitime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 65706,
+      "sha256": "2d93a79d4c482ad283ce9939f963eabf5e0c020ff41e25ae89c72b09a70eead4",
+      "htmlTitle": "遺留分侵害額の請求調停 | 裁判所"
     },
     {
       "url": "https://www.fsa.go.jp/policy/kashikin/04.pdf",
@@ -1270,6 +1422,35 @@
       "htmlTitle": "自転車の新しい制度｜自転車ポータルサイト"
     },
     {
+      "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",
+      "examples": [],
+      "rules": [
+        "estatefile",
+        "giftfile",
+        "lastreturn"
+      ],
+      "fragments": [
+        "#page=20"
+      ],
+      "type": "application/pdf",
+      "bytes": 7988325,
+      "sha256": "7242549fdb26e2ef698097dffe043a842778ddc41bb95ded27f43f83ccd65ae1"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "examples": [
+        "lastreturn-apr"
+      ],
+      "rules": [
+        "lastreturn"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19011,
+      "sha256": "1bb82145d2a371a7122e5ab3137ef12ea9a38a516341dc2fccbd421ad1ddfa00",
+      "htmlTitle": "No.2022 納税者が死亡したときの確定申告(準確定申告)｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
       "examples": [
         "income-nta"
@@ -1356,6 +1537,20 @@
       "htmlTitle": "No.4170 相続人の中に養子がいるとき｜国税庁"
     },
     {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "examples": [
+        "estatefile-nta"
+      ],
+      "rules": [
+        "estatefile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22836,
+      "sha256": "9c0b734a81ab1d05e0674f80b3c6b842ce8119fc7359c8b8416ac8a404e94a73",
+      "htmlTitle": "No.4205 相続税の申告と納税｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm",
       "examples": [
         "gift-general",
@@ -1370,6 +1565,20 @@
       "bytes": 22167,
       "sha256": "c937178b94e85b87f3227a6ab7f01e41495b14a14ed83ad0a73d9a86b5eaf85f",
       "htmlTitle": "No.4408 贈与税の計算と税率（暦年課税）｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4429.htm",
+      "examples": [
+        "giftfile-current"
+      ],
+      "rules": [
+        "giftfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21392,
+      "sha256": "60867368915f18f3c36d2642644080a33a70dcc73393b9a093594510ecf5662c",
+      "htmlTitle": "No.4429 贈与税の申告と納税｜国税庁"
     },
     {
       "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/yoshiki2024/pdf/003.pdf",

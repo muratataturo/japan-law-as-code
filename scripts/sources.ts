@@ -5,6 +5,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { checkSelectedRevisions } from './selected-revisions.ts'
 import followup from '../data/catalog-followup-2026-12-18.json' with { type: 'json' }
 import { asOf, selection } from './selection.ts'
+import { supplement } from '../src/source.ts'
 import { parseCatalog } from '../src/catalog.ts'
 import {
   catalogDifferences,
@@ -75,7 +76,15 @@ function extract(raw: unknown, id: string, numbers: string): Law {
   assert.ok(main && !extra.length)
   const articles: Law['articles'] = {}
   for (const num of numbers.split(' ')) {
-    const matches = num === 'body' ? [main] : [...find(main, 'Article')].filter((a) => a.attr.Num === num)
+    const appendix = supplement(num)
+    const roots = appendix
+      ? [...find(tree, 'SupplProvision')].filter((s) => s.attr.AmendLawNum === appendix.descriptor)
+      : [main]
+    assert.equal(roots.length, 1, rev.law_title + ' ' + num + ' 本則・改正附則')
+    const matches =
+      num === 'body'
+        ? [main]
+        : [...find(roots[0], 'Article')].filter((a) => a.attr.Num === (appendix?.article ?? num))
     assert.equal(matches.length, 1, rev.law_title + ' ' + num)
     const article = matches[0]
     assert.ok(!['true'].includes(article.attr.Delete) && article.attr.Hide !== 'true')
@@ -143,7 +152,11 @@ for (const [name, [id, numbers]] of Object.entries(selection)) {
   if (online || refresh) {
     // 健康保険法は基準日を指定しても 404004 の場合がある。索引に固定した同じ日の改正IDで取得する。
     const ref = name === 'health' ? row[5] + '?' : id + '?asof=' + asOf + '&'
-    const url = 'law_data/' + ref + 'response_format=json&omit_amendment_suppl_provision=true'
+    const url =
+      'law_data/' +
+      ref +
+      'response_format=json&omit_amendment_suppl_provision=' +
+      !numbers.split(' ').some(supplement)
     const fetched = extract(await get(url), id, numbers)
     if (refresh) data.laws[name] = fetched
     else assert.deepEqual(fetched, data.laws[name], name + ' changed, review before refreshing')
@@ -167,7 +180,10 @@ for (const row of checkSelectedRevisions(followup.entries, data)) {
   const pinned = data.laws[row.name]
   for (const revision of [row.previous, row.revision]) {
     const raw = await get(
-      'law_data/' + revision + '?response_format=json&omit_amendment_suppl_provision=true',
+      'law_data/' +
+        revision +
+        '?response_format=json&omit_amendment_suppl_provision=' +
+        !row.articles.some(supplement),
     )
     const version = extract(raw, pinned.id, row.articles.join(' '))
     assert.equal(version.revision, revision)

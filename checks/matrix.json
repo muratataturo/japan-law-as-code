@@ -1,17 +1,17 @@
 {
-  "engineId": "4651d94e043e8660e615c21d6ba8b46a6dc7c5c6e12df8ecd594b9d26f4d9d64",
-  "overall": 5108556,
+  "engineId": "b5059389925fa76326279236a3ffe4746e470ebc9db23219905fde6608ed0fb8",
+  "overall": 5321689,
   "counts": {
-    "unmet": 1382613,
-    "met": 2602602,
-    "review": 101578,
-    "missing": 258,
-    "invalid": 83660,
-    "calculated": 937845
+    "unmet": 1437408,
+    "met": 2657397,
+    "review": 108540,
+    "missing": 285,
+    "invalid": 89315,
+    "calculated": 1028744
   },
-  "examples": 647,
-  "exampleDigest": "6f261ce239f70038aa9aa05fffab982c7426a61cba27fb1b36cd1b4d705ab025",
-  "scenariosHash": "f5e6ef884a052e2abb2cd414d22d1857f7c6a4f7682f22c1b98c1c33f993966e",
+  "examples": 722,
+  "exampleDigest": "6f2a77cc207f631648cbbaa6bead16c2a295251dd8d9ab75ff71fe4153e3f3b4",
+  "scenariosHash": "0fb83d47dc0f6b5f85051de6ce6d1edb52619256e237563aff70fb0e24d6d5b2",
   "results": [
     {
       "rule": "wage",
@@ -2337,6 +2337,338 @@
       "sequenceHash": "e3075802e1f9e5ba0254a88f3247609dd3faf9083c144459d39efc7472c4aea7",
       "refs": [
         "childPay.8.4"
+      ]
+    },
+    {
+      "rule": "renounce",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の全ての日に知った場合の3か月。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。",
+      "rows": 3846,
+      "counts": {
+        "calculated": 3837,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3838,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "49c820cf623e95ada0446bd908f7891d16e1b8bdf7d5fbc599f24961ef4ef9e1",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.915.1",
+        "civil.916.1",
+        "civil.917.1",
+        "civil.921.1",
+        "civil.938.1"
+      ]
+    },
+    {
+      "rule": "legitime",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の開始日ごとに、前日から10年後までの認識日を抽出。1年と10年の先後と一致を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。",
+      "rows": 38384,
+      "counts": {
+        "invalid": 3846,
+        "calculated": 34533,
+        "review": 2,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 2,
+        "review": 38371,
+        "missing": 38373
+      },
+      "sequenceHash": "c714cc63680c9ec5415734821a97463ada00aef971081b954d9664867128a883",
+      "refs": [
+        "civil.1048.1",
+        "civil.140.1",
+        "civil.143.1",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "lastreturn",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。",
+      "rows": 3846,
+      "counts": {
+        "review": 1650,
+        "calculated": 2188,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 794,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "87e0286bcc5e52aa892981a97f5a078e15db47398a4e9d1121a89b16efc7bae4",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "income.124.1",
+        "income.125.1",
+        "income.129.1",
+        "tax.10.1",
+        "tax.10.2",
+        "taxOrder.2.1",
+        "taxOrder.2.2"
+      ]
+    },
+    {
+      "rule": "estatefile",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。",
+      "rows": 3846,
+      "counts": {
+        "review": 1648,
+        "calculated": 2190,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 610,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "31a33b3f879cc73d3af09936931e1d683e05f22805793da495fa2f92d4265340",
+      "refs": [
+        "estate.27.1",
+        "estate.33.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "tax.10.1",
+        "tax.10.2",
+        "taxOrder.2.1",
+        "taxOrder.2.2"
+      ]
+    },
+    {
+      "rule": "giftfile",
+      "source": "checks/succession.ts",
+      "method": "2021〜2026年の全対象年。翌年2月1日の始期、3月15日の期限と週末の繰延べを照合。",
+      "rows": 16,
+      "counts": {
+        "calculated": 6,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "79674b19b28d30bd35e2093aba354b67f3217920f7fd53cb52c92f1c4c87e5fb",
+      "refs": [
+        "estate.28.1",
+        "estate.33.1",
+        "tax.10.2",
+        "taxOrder.2.2"
+      ]
+    },
+    {
+      "rule": "landheir",
+      "source": "checks/succession.ts",
+      "method": "義務化・経過措置と2つの認識日の先後を照合。2019年7月〜2029年末の各日とその前後から抽出。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。",
+      "rows": 26872,
+      "counts": {
+        "calculated": 26859,
+        "review": 1,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 26860,
+        "missing": 26861,
+        "invalid": 26862
+      },
+      "sequenceHash": "f5dad02abe2c816e3f7406d2b011361e9c998b67a80f19f247c7ffb10bc82777",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "property.76_2.1",
+        "property.76_2.3",
+        "property.76_3.1",
+        "property.76_3.2",
+        "property.r3n24_1.1",
+        "property.r3n24_5.6"
+      ]
+    },
+    {
+      "rule": "landdivide",
+      "source": "checks/succession.ts",
+      "method": "法定相続分による登記と相続人申告登記の各場合について、2019年7月〜2029年末の分割日と施行日を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。",
+      "rows": 7683,
+      "counts": {
+        "calculated": 5938,
+        "invalid": 1742,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 7675,
+        "missing": 7676
+      },
+      "sequenceHash": "ceb81a2e55ffdea769f828b240b4de783ed078825ba765bd60b4bcc289e88bdd",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "property.76_2.2",
+        "property.76_2.3",
+        "property.76_3.4",
+        "property.76_3.5",
+        "property.r3n24_1.1",
+        "property.r3n24_5.6"
+      ]
+    },
+    {
+      "rule": "landname",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の変更日について施行日前の経過措置と2年の期間を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。",
+      "rows": 3846,
+      "counts": {
+        "calculated": 3837,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3838,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "bf6548227c15f9239cbebfd051036e17de41e6b9e43a668fd01241165ec28f39",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "property.76_5.1",
+        "property.r3n24_1.1",
+        "property.r3n24_5.7"
+      ]
+    },
+    {
+      "rule": "movein",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。",
+      "rows": 3846,
+      "counts": {
+        "calculated": 3837,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3838,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "3d25ca1c7661f737b72494780e50028608395f676d764cf4e39d686a7d88fc2a",
+      "refs": [
+        "civil.138.1",
+        "civil.140.1",
+        "civil.141.1",
+        "resident.22.1"
+      ]
+    },
+    {
+      "rule": "movewithin",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。",
+      "rows": 3846,
+      "counts": {
+        "calculated": 3837,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3838,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "3d25ca1c7661f737b72494780e50028608395f676d764cf4e39d686a7d88fc2a",
+      "refs": [
+        "civil.138.1",
+        "civil.140.1",
+        "civil.141.1",
+        "resident.23.1"
+      ]
+    },
+    {
+      "rule": "household",
+      "source": "checks/succession.ts",
+      "method": "2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。",
+      "rows": 3846,
+      "counts": {
+        "calculated": 3837,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3838,
+        "missing": 3839,
+        "invalid": 3840
+      },
+      "sequenceHash": "3d25ca1c7661f737b72494780e50028608395f676d764cf4e39d686a7d88fc2a",
+      "refs": [
+        "civil.138.1",
+        "civil.140.1",
+        "civil.141.1",
+        "resident.25.1"
+      ]
+    },
+    {
+      "rule": "moveout",
+      "source": "checks/succession.ts",
+      "method": "2020〜2029年の全転出日で前後15日の届出と比較。当日なら時刻を確認するまで保留。",
+      "rows": 113256,
+      "counts": {
+        "met": 54795,
+        "review": 3654,
+        "unmet": 54795,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 16,
+        "unmet": 17,
+        "missing": 113245,
+        "invalid": 113246
+      },
+      "sequenceHash": "41bbadaf7d930f25cede72732baf8d21aff27316290d50f3f7ea02af582ef6f5",
+      "refs": [
+        "resident.24.1"
       ]
     }
   ]

@@ -1,0 +1,63 @@
+import { test, expect, type Page } from '@playwright/test'
+import { checkA11y } from './support.ts'
+
+async function ask(page: Page, q: string) {
+  await page.goto('./#ask')
+  const field = page.locator('#consult-input')
+  await field.fill(q)
+  await field.press('Enter')
+}
+async function fits(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1)
+}
+test('相続の5つの期限と起算日が1画面に並び、日付を推測せずに入力欄へ進む', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('./#ask')
+  await page.getByRole('button', { name: 'ほかの質問例を見る' }).click()
+  await page.locator('.ask-samples button').filter({ hasText: '相続と手続きの期限' }).click()
+  const nav = page.getByRole('navigation', { name: '手続きごとの原則の期間' })
+  await expect(nav.locator('strong')).toHaveText(['7日', '3か月', '4か月', '10か月', '3年'])
+  await expect(nav.locator('li:last-child button')).toBeInViewport({ ratio: 1 })
+  await expect(nav.locator('[data-deadline=registry]')).toContainText('死亡を知った日を含めて')
+  await expect(nav.locator('[data-deadline=lastreturn]')).toContainText('翌日から')
+  await expect(nav.locator('[data-deadline=landheir]')).toContainText('所有権取得')
+  await fits(page)
+  await checkA11y(page)
+  await nav.locator('[data-deadline=landheir]').focus()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.ask-topic')).toHaveText('相続登記の申請期限')
+  await expect(page.locator('[data-fact=known]')).toHaveAttribute('aria-current', 'step')
+  await page.locator('.ask-options button').filter({ hasText: '今日' }).first().click()
+  await expect(page.locator('[data-fact=acquired]')).toHaveAttribute('aria-current', 'step')
+  await expect(page.locator('.ask-options button').filter({ hasText: '相続を知った日と同じ' })).toBeVisible()
+  await expect(page.locator('.ask-result')).toHaveCount(0)
+  await fits(page)
+})
+test('転出と転入と登記を区別し、改正附則の本文まで確認する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 690 })
+  await ask(page, '市外へ引っ越し。転出届、転入届、住所変更登記の期限は？')
+  await expect(page.locator('.deadline-index strong')).toHaveText(['事前', '14日', '2年'])
+  await fits(page)
+  const topic = page.locator('[data-overview=landname]')
+  await topic.locator('.note-sources summary').click()
+  await topic.locator('.topic-links button').filter({ hasText: '第5条第7項' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('附則（令和3年法律第24号）第5条第7項')
+  await expect(dialog).toContainText('いずれか遅い日')
+  await fits(page)
+})
+test('申告期限が特例の背景に出るだけなら計算を開かない', async ({ page }) => {
+  await ask(page, '相続税の申告期限までに建替えた場合は小規模宅地の特例を受けられますか？')
+  await expect(page.locator('.ask-quote p')).toContainText('建替え')
+  await expect(page.locator('.ask-result,.plan-answers,#consult-reply,.deadline-index')).toHaveCount(0)
+})
+test('相続税の申告期限と総額を同時に聞いたら税額側に日付を入れない', async ({ page }) => {
+  await ask(page, '相続を知った日は2026年1月6日。相続税の申告期限と総額はいくら？')
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await expect(page.locator('[data-overview=estatefile]')).toContainText('2026年1月6日')
+  await expect(page.locator('[data-overview=estate] .plan-candidates')).toHaveCount(0)
+  await page.locator('.plan-open[data-topic=estatefile]').click()
+  await page.locator('.ask-options button').filter({ hasText: '国内で申告が必要' }).click()
+  await page.getByRole('button', { name: 'この条件で判定する' }).click()
+  await expect(page.locator('.ask-result')).toContainText('2026年11月6日')
+})

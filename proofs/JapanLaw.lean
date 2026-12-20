@@ -1030,4 +1030,78 @@ theorem child_payment_adjacent (m : Nat) (hm : 0 < m) :
   unfold paymentMonth
   omega
 
+-- 民法915・1048条、所得税法124・125条、相続税法27・28条など。
+-- 暦上の期間、期限の繰延べ、請求権自体の有無を区別する。
+def followingMonthIndex (index day length : Nat) :=
+  if day = length then index + 1 else index
+
+theorem successive_windows (m d n : Nat) :
+    let first := followingMonthIndex m d n
+    m ≤ first ∧ first ≤ m + 1 ∧ first + 3 < first + 4 ∧ first + 4 < first + 10 := by
+  dsimp [followingMonthIndex]
+  split <;> omega
+
+def firstClaimLimit (learnedEnd absoluteEnd : Nat) := min learnedEnd absoluteEnd
+
+theorem both_claim_limits (a b t : Nat) :
+    t ≤ firstClaimLimit a b ↔ t ≤ a ∧ t ≤ b := by
+  unfold firstClaimLimit
+  omega
+
+theorem fixed_claim_ceiling (a b c : Nat) (h : b ≤ a) :
+    firstClaimLimit (a + c) b = b := by
+  unfold firstClaimLimit
+  omega
+
+def taxWindowStart (y : Nat) := (y + 1) * 12 + 1
+def taxWindowLastMonth (y : Nat) := (y + 1) * 12 + 2
+
+theorem gift_window (y : Nat) :
+    taxWindowStart y / 12 = y + 1 ∧ taxWindowStart y % 12 = 1 ∧
+    taxWindowLastMonth y = taxWindowStart y + 1 ∧ taxWindowLastMonth y % 12 = 2 := by
+  unfold taxWindowStart taxWindowLastMonth
+  omega
+
+-- 施行より前の変更は施行時、当日以後の日中の変更はその翌日に起算。
+def registrationFirst (enforced event : Nat) := max enforced (event + 1)
+def propertyFirst (enforced inherited acquired : Nat) :=
+  registrationFirst enforced (max inherited acquired)
+
+theorem registration_transition (e d : Nat) :
+    (registrationFirst e d = e ↔ d < e) ∧ (e ≤ d → registrationFirst e d = d + 1) := by
+  unfold registrationFirst
+  omega
+
+theorem registration_monotone (e d d' : Nat) (h : d ≤ d') :
+    registrationFirst e d ≤ registrationFirst e d' := by
+  unfold registrationFirst
+  omega
+
+theorem both_dates_required (e a b t : Nat) :
+    propertyFirst e a b ≤ t ↔ e ≤ t ∧ a < t ∧ b < t := by
+  unfold propertyFirst registrationFirst
+  omega
+
+theorem registration_knowledge_order (e a b : Nat) :
+    propertyFirst e a b = propertyFirst e b a := by
+  unfold propertyFirst registrationFirst
+  omega
+
+def residenceWindow (event : Nat) := inclusiveEnd (event + 1) 14
+
+theorem residence_days (event d : Nat) :
+    event < d ∧ d ≤ residenceWindow event ↔ 1 ≤ d - event ∧ d - event ≤ 14 := by
+  unfold residenceWindow inclusiveEnd
+  omega
+
+def earlierNotice (move filed : Nat) :=
+  if filed < move then 1 else if filed = move then 2 else 0
+
+theorem same_day_is_open (m f : Nat) :
+    (earlierNotice m f = 1 ↔ f < m) ∧ (earlierNotice m f = 2 ↔ f = m) ∧
+    (earlierNotice m f = 0 ↔ m < f) := by
+  unfold earlierNotice
+  repeat' split
+  all_goals omega
+
 end JapanLaw

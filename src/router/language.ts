@@ -1,6 +1,20 @@
 // Co-occurrence rules supplement lexical retrieval. Matched spans are shown for review.
 // Do not feed a score or a class into the legal decision as if it were a fact.
 const hints: Record<string, RegExp[]> = {
+  renounce: [/(?:相続.{0,5}放棄|相続.{0,6}熟慮期間|遺産を放棄).{0,15}(?:いつ|何|期間|期限|伸長|間に合)/],
+  legitime: [/遺留分.{0,20}(?:時効|期限|いつまで|何年|期間|何か月)/],
+  lastreturn: [/(?:亡くなった|死亡した|故人).{0,11}(?:確定申告|所得税の申告)|準確定(?:の)?申告/],
+  estatefile: [/相続税.{0,10}(?:申告|納税|納付|払|いつまで|期限|何か月)/],
+  giftfile: [/贈与税.{0,10}(?:申告|納税|納付|払|いつまで|期限|何か月)/],
+  landheir: [/相続登記|(?:相続した|相続する)(?:土地|家|マンション|不動産).{0,8}(?:名義変更|登記)/],
+  landdivide: [/遺産分割.{0,14}(?:登記|名義変更)|(?:相続人申告登記|法定相続分で登記).{0,14}分割/],
+  landname: [/(?:住所|氏名|名義人).{0,6}変更の?登記|登記(?:名義人|簿).{0,9}(?:改姓|住所変更|住所の変更)/],
+  movein: [/(?:転入届|転入の届[け出]|市外から.{0,6}転入)/],
+  movewithin: [
+    /(?:転居届|転居の届[け出]|同じ市(?:内|区町村)|同一区内).{0,18}(?:転居|住所変更|引っ?越し|期限|届け出|何日)/,
+  ],
+  moveout: [/転出届|転出の届[け出]/],
+  household: [/世帯(?:主)?(?:の)?(?:変更|分離|合併).{0,5}(?:届|いつ|期限|何日)/],
   standardpay: [
     /(?:健康保険|健保)(?:の)?(?:等級表|何等級|報酬月額.{0,14}等級)|(?:標準報酬月額|報酬月額).{0,18}(?:何等級|健保の等級|健康保険の等級)|(?:何等級|等級表).{0,8}健康保険/,
   ],
@@ -250,6 +264,33 @@ export function hintsFor(id: string, text: string) {
   return (hints[id] ?? []).flatMap((pattern) => text.match(pattern)?.slice(0, 1) ?? [])
 }
 export function excluded(id: string, text: string) {
+  if (
+    [
+      'estatefile',
+      'giftfile',
+      'lastreturn',
+      'renounce',
+      'legitime',
+      'landheir',
+      'landname',
+      'landdivide',
+      'household',
+      'movein',
+      'movewithin',
+      'moveout',
+    ].includes(id) &&
+    /申告書|申請書|どこ|郵送|郵便|提出先|窓口|手数料|費用|書き方|必要な?書類|代理人|期限後申告|マイナンバー|記入|様式|ダウンロード/.test(
+      text,
+    ) &&
+    !/申告期限|納付期限|いつまで|何日以内|何[ヶか]月以内|期限(?:は|を|の|も|と)/.test(text)
+  )
+    return true
+  if (
+    id === 'inheritance' &&
+    /法定相続分で登記/.test(text) &&
+    !/取り分|割合|相続分(?:の|は|を)計算/.test(text)
+  )
+    return true
   if (
     (id === 'sick' || id === 'maternity' || id === 'baby') &&
     /時効|申請期限|請求期限|いつまでに(?:請求|申請)|(?:申請|請求)はいつまで/.test(text) &&

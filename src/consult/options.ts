@@ -17,6 +17,7 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  giftfile: { givenYear: [2026, 2025, 2024] },
   standardpay: { remuneration: [200000, 290000, 300000, 500000] },
   sick: { absent: [3, 4, 10, 30], average: [170000, 200000, 300000, 400000] },
   maternity: { average: [170000, 200000, 300000, 400000] },
@@ -134,9 +135,16 @@ function dates(key: string, facts: Facts, today: string): Option[] {
       return { value, label: value.slice(0, 4) + '年' + Number(value.slice(5, 7)) + '月分' }
     })
   }
-  const ref = key === 'learned' ? facts.made : key === 'sent' ? facts.start : undefined
+  const pair: Record<string, [Scalar, string]> = {
+    learned: [facts.made, '処分と同じ日'],
+    sent: [facts.start, '起算日と同じ日'],
+    acquired: [facts.known, '相続を知った日と同じ'],
+    discovered: [facts.opened, '相続開始と同じ日'],
+    submitted: [facts.leaving, '転出と同じ日'],
+  }
   const days: Option[] = []
-  if (validDate(ref)) days.push({ value: ref, label: key === 'learned' ? '処分と同じ日' : '起算日と同じ日' })
+  const ref = pair[key]
+  if (ref && validDate(ref[0])) days.push({ value: ref[0], label: ref[1] })
   for (const [label, offset] of [
     ['今日', 0],
     ['昨日', -1],
@@ -152,6 +160,7 @@ export function formatValue(field: Field, value: Scalar) {
   if (field.type === 'choice')
     return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
   if (field.type === 'date' || typeof value !== 'number') return String(value)
+  if (field.unit === '年') return String(value) + '年'
   if (field.unit === 'cm') return (value / 100).toFixed(2).replace(/\.?0+$/, '') + 'm'
   if (field.unit === 'bp') return printPercent(value) + '%'
   if (field.unit === '分' && value >= 60)
