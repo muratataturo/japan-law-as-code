@@ -1,0 +1,145 @@
+.ask-cases {
+  max-width: 1112px;
+  margin: 0 auto 23px;
+  padding: 18px 20px;
+  border: 1px solid #d3e2da;
+  border-radius: var(--radius);
+  background: #eef5f0;
+}
+.ask-cases-head,
+.ask-cases-head strong,
+.ask-cases-head button,
+.case-state {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ask-cases-head {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--deep);
+  font-size: 16px;
+}
+.ask-cases-head .text-link {
+  font-size: 13px;
+}
+.ask-cases p {
+  font-size: 13px;
+  margin: 5px 0 12px;
+  color: var(--text);
+}
+.ask-cases [role='group'] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  max-height: 222px;
+  overflow: auto;
+  padding: 3px;
+}
+.ask-cases [role='group'] button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  background: white;
+  padding: 12px;
+  line-height: 1.5;
+  border: 1px solid #d9e4dc;
+  border-radius: 10px;
+  text-align: left;
+  transition: none;
+}
+.case-number {
+  display: grid;
+  place-items: center;
+  color: var(--deep);
+  background: var(--wash);
+  border-radius: 50%;
+  height: 27px;
+  min-width: 27px;
+  font-weight: 720;
+  font-size: 14px;
+}
+.case-label b,
+.case-label > span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.case-label b {
+  font-size: 14px;
+}
+.case-label > span,
+.case-state {
+  font-size: 12px;
+  margin-top: 3px;
+  color: var(--muted);
+}
+.case-state {
+  font-weight: 640;
+  margin: 0;
+  color: var(--deep);
+  gap: 4px;
+}
+.ask-cases [role='group'] button:hover {
+  border-color: var(--brand);
+}
+.ask-cases [role='group'] button[aria-pressed='true'] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: white;
+}
+.ask-cases [aria-pressed='true'] .case-number {
+  background: #d9f6e4;
+}
+.ask-cases [aria-pressed='true'] .case-label > span,
+.ask-cases [aria-pressed='true'] .case-state {
+  color: #d9f6e4;
+}
+.case-current {
+  min-width: 0;
+}
+@media (max-width: 1050px) {
+  .ask-cases [role='group'] {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .ask-cases {
+    margin: 0 auto 16px;
+    padding: 11px 10px;
+  }
+  .ask-cases-head,
+  .ask-cases-head strong {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .ask-cases-head .text-link {
+    font-size: 12px;
+  }
+  .ask-cases p {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+  .ask-cases [role='group'] {
+    gap: 6px;
+    max-height: 181px;
+  }
+  .ask-cases [role='group'] button {
+    padding: 8px 7px;
+    gap: 7px;
+  }
+  .case-label b {
+    font-size: 13px;
+  }
+  .case-label > span,
+  .case-state {
+    font-size: 11px;
+  }
+  .case-number {
+    min-width: 22px;
+    height: 22px;
+    font-size: 12px;
+  }
+}

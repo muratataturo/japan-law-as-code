@@ -169,6 +169,20 @@ export function Entries({
                   {r.extra.length > 0 && <p className="faq-error">余分　{names(r.extra)}</p>}
                   {r.suggestions.length > 0 && <p>候補　{names(r.suggestions)}</p>}
                   {r.article && <p>条文を探す画面に進みました。条文が質問の解決に役立ったかは未評価です。</p>}
+                  {r.parts && (
+                    <div>
+                      <p>別件ごとの自動選択</p>
+                      {r.parts.map((p, i) => (
+                        <p key={i}>
+                          {i + 1}　{names(p.selected)}
+                          {p.suggestions.length > 0 && '（候補　' + names(p.suggestions) + '）'}
+                        </p>
+                      ))}
+                      <p>
+                        採点は各件のテーマを合わせ、同じテーマは1回だけ数えます。どの件に割り当てたかは別に確認してください。
+                      </p>
+                    </div>
+                  )}
                   {details?.(r)}
                   {r.expected.length + r.selected.length > 0 && (
                     <div className="faq-links">

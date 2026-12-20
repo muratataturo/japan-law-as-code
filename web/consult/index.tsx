@@ -58,12 +58,14 @@ import { PairNote, type PairControl } from './pay-comparison.tsx'
 import { SalaryResult, SalaryHelp } from './salary.tsx'
 import './consult.css'
 import './compound.css'
+import { GroupView, addIndependent, openQuestions, type Group } from './requests.tsx'
 
-type Screen =
+type SingleScreen =
   | { kind: 'entry'; text: string }
   | { kind: 'plan'; plan: Plan; familyEdit?: boolean }
   | (Extract<ReturnType<typeof ask>, { kind: 'choose' }> & { notices?: string[] })
   | { kind: 'dialog'; session: Dialog; shown?: boolean }
+export type Screen = SingleScreen | Group
 export type Conversation = { current: Screen; past: Screen[] }
 export const fresh: Conversation = { current: { kind: 'entry', text: '' }, past: [] }
 
@@ -252,15 +254,26 @@ function Closing({
   )
 }
 
-export function Consult({
-  conversation,
-  set,
-  openDetails,
-}: {
+type ConsultProps = {
   conversation: Conversation
   set: (c: Conversation) => void
   openDetails: (id: string, facts: Facts) => void
-}) {
+}
+export function Consult({ conversation, set, openDetails }: ConsultProps) {
+  const { current, past } = conversation
+  if (current.kind === 'requests')
+    return (
+      <GroupView group={current} past={past} set={set}>
+        {(part, update) => <Consult conversation={part} set={update} openDetails={openDetails} />}
+      </GroupView>
+    )
+  return <Single conversation={{ current, past }} set={set} openDetails={openDetails} />
+}
+function Single({
+  conversation,
+  set,
+  openDetails,
+}: Omit<ConsultProps, 'conversation'> & { conversation: { current: SingleScreen; past: Screen[] } }) {
   const { current, past } = conversation
   const plan = current.kind === 'plan' ? current.plan : undefined
   const part = plan?.active ? itemFor(plan) : undefined
@@ -507,7 +520,7 @@ export function Consult({
           <Welcome
             question={current.text}
             edit={(text) => set({ ...conversation, current: { kind: 'entry', text } })}
-            submit={(s) => go(begin(s))}
+            submit={(s) => go(openQuestions(s))}
             pick={() => setPicker(true)}
           />
         </>
@@ -564,7 +577,11 @@ export function Consult({
                     drop={(id) => update(removeTopic(plan, id))}
                     add={() => setPicker(true)}
                   />
-                  <FollowUp plan={plan} update={update} />
+                  <FollowUp
+                    independent={(text) => go(addIndependent(conversation, text))}
+                    plan={plan}
+                    update={update}
+                  />
                   <RecordPanel plan={plan} />
                   <div className="ask-thread-tools">
                     <button type="button" className="plain" onClick={back}>
@@ -759,7 +776,11 @@ export function Consult({
                     )}
                   </div>
                   {(shown || step.stage === 'review') && !session.editing && (
-                    <FollowUp plan={plan ?? carryDialog(session, shown)} update={update} />
+                    <FollowUp
+                      independent={(text) => go(addIndependent(conversation, text))}
+                      plan={plan ?? carryDialog(session, shown)}
+                      update={update}
+                    />
                   )}
                   {plan && plan.items.length === 1 && (shown || step.stage === 'review') && (
                     <RecordPanel plan={plan} />

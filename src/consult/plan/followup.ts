@@ -4,6 +4,7 @@ import { familyTransfer, familyLoan, loanNotice } from './family-transfer.ts'
 import { otherTransfer } from '../../router/language.ts'
 import type { Dialog } from '../dialog.ts'
 import { begin, confirm, createPlan, focusTopic, respond, setComparison, type Plan } from './index.ts'
+import { separateFollowUp } from './requests.ts'
 import { topicRule, topicsFor } from './topics.ts'
 import { proposeInsurance, type Revision } from './insurance-change.ts'
 import { salaryWarnings, yenAmount } from './salary-input.ts'
@@ -94,6 +95,8 @@ export function proposeFollowUp(plan: Plan, text: string): Suggestion {
   const q = text.trim()
   if (!q || q.length > 300) return unavailable('追加する質問は1〜300文字で入力してください。')
   const s = q.normalize('NFKC').replace(/\s/g, '')
+  if (separateFollowUp(q))
+    return unavailable('別件は新しい条件で確認します。今の相談からの引き継ぎや合算はしません。')
   const hasGifts = plan.items.some((p) => idOf(p) === 'gift')
   if (isSumFollowUp(s) && (!s.includes('贈与税') || hasGifts)) {
     const taxIds = plan.items.filter((p) =>
