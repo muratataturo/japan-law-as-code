@@ -1,0 +1,1270 @@
+{
+  "format": "jp-law-ask-regression/v1",
+  "after": "a58e3c19cb53ddd542c77d6307eed693cb38bbcd",
+  "initialSha256": "d17c3fd47ca5fe4bd8cd8eac31ba3ae5768c3f48b88bff2a58ef47cfa0fe648d",
+  "sha256": "eb55b0b152c7547b19f6f6e721344c5b53f80c92a47b44e81fdef64ab79d84e8",
+  "advice": {
+    "overtime-form": {
+      "title": "36協定届の確認欄",
+      "answer": "厚生労働省の一般的な記載例では、時間外労働と休日労働の合計が単月100時間未満で、2〜6か月の各平均で月80時間以内となることを確認し、チェックを入れます。",
+      "limit": "対象業務の特例、協定の内容や他のチェック欄は該当する届出様式で確認してください。",
+      "refs": [
+        "labor.36.6"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「36協定届の記載例」",
+          "url": "https://www.mhlw.go.jp/content/001202904.pdf#page=2"
+        }
+      ]
+    },
+    "leave-hours": {
+      "title": "年休を時間単位・半日単位で取るには",
+      "answer": "時間単位の年休は、書面で労使協定を結んだ事業場で対象となる労働者が請求する仕組みです。上限は年5日分です。半日単位は、本人が希望し会社が同意して、1日単位の取得を妨げない場合に認められます。",
+      "limit": "労使協定の対象、使える時間数や申請手順は勤務先で確認してください。",
+      "refs": [
+        "labor.39.4"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「時間単位年休の要件」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q3.html"
+        },
+        {
+          "title": "厚生労働省「時間単位・半日単位の年休」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q3.html"
+        }
+      ]
+    },
+    "tax-liability": {
+      "title": "相続で引ける債務は死亡時に存在し、確実なものです",
+      "answer": "被相続人が亡くなったときに残っていた借入金や未払金などを確認します。金額だけでなく、実際に債務を負担する人が誰かも必要です。",
+      "limit": "非課税財産に関する債務などは例外です。放棄や遺贈を含む場合や、どの財産から控除できるかは個別に確認します。",
+      "refs": [
+        "estate.13.1",
+        "estate.14.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4126 相続財産から控除できる債務」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4126.htm"
+        }
+      ]
+    },
+    "inheritance-pending": {
+      "title": "相続した不動産が未登記の場合",
+      "answer": "原則として、自分のために相続が始まったことと所有権を得たことの両方を知った日から3年以内に申請します。義務化前からの未登記も対象になり得ます。遺産分割がまとまらないときは相続人申告登記という手続もあります。",
+      "limit": "申告登記で所有権の移転登記が完了するわけではありません。既に過ぎた期限や分割後の手続は法務局で確認してください。",
+      "refs": [
+        "property.76_2.1",
+        "property.76_3"
+      ],
+      "sources": [
+        {
+          "title": "法務省「相続登記の申請義務化」",
+          "url": "https://www.moj.go.jp/MINJI/minji05_00599"
+        }
+      ]
+    },
+    "estate-will": {
+      "title": "遺言と異なる分割がすべて贈与になるわけではありません",
+      "answer": "国税庁の例では、特定の相続人に全遺産を与える遺言があり、相続人全員で別の内容の分割をしました。この例は遺贈を事実上放棄して分割したものと扱い、他の相続人に贈与税は課しません。",
+      "limit": "いったん確定した分割のやり直しや、相続人以外への遺贈は別に検討します。遺言の効力をここで判定するものではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.4176 遺言書の内容と異なる遺産分割をした場合の相続税と贈与税」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm"
+        }
+      ]
+    },
+    "adopted-grandchild": {
+      "title": "孫を養子にした場合も、代襲の有無を確認します",
+      "answer": "被相続人から財産を取得した孫は、被相続人の養子になっていても原則として相続税額の2割加算の対象です。子が先に亡くなったり相続権を失ったりして、その孫が代襲相続人になった場合は加算しません。",
+      "limit": "親子関係と代襲の有無を確認してください。相続時精算課税による贈与の後で身分関係が変わった場合などは個別確認が必要です。",
+      "refs": [
+        "estate.18.1",
+        "estate.18.2"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4157 相続税額の2割加算」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm"
+        }
+      ]
+    },
+    "gift-number": {
+      "title": "贈与税申告書には2016年分から個人番号を記載します",
+      "answer": "平成28年分以降の申告書が対象です。申告の都度、マイナンバーを記載します。対象となる贈与の年と、翌年に申告書を出す日を区別してください。",
+      "limit": "本人確認の方法は提出方法によって異なります。ここに個人番号や本人確認書類を入力しないでください。",
+      "refs": [
+        "estate.28.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「令和8年分 贈与税の申告のしかた マイナンバーの記載等について」",
+          "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/pdf/004.pdf#page=1"
+        },
+        {
+          "title": "国税庁「平成27年分 贈与税の申告のしかた 番号制度の導入について」",
+          "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2015/pdf/01.pdf#page=2"
+        }
+      ]
+    },
+    "pension-survivors": {
+      "title": "家族を亡くしたときに確認する年金",
+      "answer": "亡くなった方の加入歴・納付状況と、生計を維持されていた遺族の続柄や年齢によって、遺族基礎年金と遺族厚生年金を別々に確認します。遺族基礎年金は要件を満たす子がいる配偶者または子が対象です。",
+      "limit": "遺族厚生年金では子のいない配偶者も該当し得ます。死亡日、亡くなった方の年金記録、遺族の構成を年金事務所で確認してください。受給の可否・額はここでは確定しません。",
+      "refs": [
+        "pension.37",
+        "pension.37_2",
+        "employeePension.58",
+        "employeePension.59"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「遺族年金」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html"
+        }
+      ]
+    },
+    "religion": {
+      "title": "礼拝用の物は日ごろの使い方を確認します",
+      "answer": "墓地・墓石や仏壇・仏具、神を祭る道具など、日常の礼拝に使う物は相続税の非課税財産にあたります。投資の対象として保有する物や商品は含まれません。",
+      "limit": "用途や敷地の範囲など、個別の設備や土地まで該当するかはこの情報だけでは判断できません。",
+      "refs": [
+        "estate.12.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4108 相続税がかからない財産」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm"
+        }
+      ]
+    },
+    "tax-site": {
+      "title": "自宅の敷地の特例は、誰が引き継ぐかで要件が変わります",
+      "answer": "特定居住用宅地等の要件を満たす場合、限度面積は330㎡、評価額の減額割合は80％です。例えば同居親族が取得する場合は、申告期限までの保有や居住の継続も確認します。",
+      "limit": "配偶者や別居親族、施設入所、敷地の併用などで取扱いが変わります。申告書に必要な書類も確認してください。税額自体を80％引く制度ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.4124 相続した事業の用や居住の用の宅地等の価額の特例」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm"
+        }
+      ]
+    },
+    "farewell-money": {
+      "title": "弔慰金は支払った人と実際の支給理由で分けます",
+      "answer": "個人から受ける社会通念上相当な香典は贈与税の対象外です。勤務先などからの弔慰金は実質的な退職手当部分を先に区別します。残りも業務上の死亡なら普通給与3年分、それ以外なら半年分を超える部分は退職手当金等として相続税の対象です。",
+      "limit": "勤務先の退職給与規程や支給の内訳を確認してください。すべての法人からの支払いに同じ基準を当てはめることはできません。",
+      "refs": [
+        "estate.3.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4120 弔慰金を受け取ったときの取扱い」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4120.htm"
+        },
+        {
+          "title": "国税庁「No.4405 贈与税がかからない場合」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm"
+        }
+      ]
+    },
+    "taito-person": {
+      "title": "台東区の例では、配偶者や扶養親族がいない人の所得基準は年45万円以下です",
+      "answer": "前年の合計所得金額を使います。給与をそのまま比べず、給与所得控除を引いた後の所得を確認します。同一生計配偶者や扶養親族がいる人の基準は人数により変わります。",
+      "limit": "これは台東区で個人に適用する基準の一例です。生活扶助や未成年者、ひとり親などの要件もあります。世帯全体や給付の対象になるかは自治体の案内で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "台東区「課税の基準に関する質問」",
+          "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230110162105324.html"
+        }
+      ]
+    },
+    "tax-visitor": {
+      "title": "外国籍や留学生というだけでは所得税の扱いは決まりません",
+      "answer": "所得税法上の居住者は国内に住所がある人、または引き続き1年以上国内に居所がある人です。非居住者への支払いは、所得の種類や租税条約によって源泉徴収の扱いが変わります。",
+      "limit": "生活の本拠、滞在期間、仕事をした場所、相手国との条約や届出を確認します。個別に免税となるかは判断していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.2875 居住者と非居住者の区分」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm"
+        },
+        {
+          "title": "国税庁「No.2884 非居住者等に対する源泉徴収・源泉徴収の税率」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm"
+        }
+      ]
+    },
+    "untaxed-income": {
+      "title": "非課税所得は、所得税を課さないと決められた所得です",
+      "answer": "たとえば一定の遺族年金や、限度額内で支給された通勤手当が該当します。負担する所得税が控除の結果として0円になる場合とは区別します。",
+      "limit": "個別の給付は支給の根拠と名目を確認します。住民税の非課税世帯や、他の制度の収入要件への該当は判定していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.2011 課税される所得と非課税所得」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2011.htm"
+        }
+      ]
+    },
+    "tax-year-local": {
+      "title": "住民税の計算には前年の所得を使います",
+      "answer": "例えば2026年度の個人住民税は2025年1月から12月の所得を基に計算します。退職して今の収入がなくても、前年の所得によっては課税されます。",
+      "limit": "給付や学費の支援などで使う課税年度、基準日、世帯の範囲は制度ごとに違います。案内書に書かれた年度と自治体の課税証明書を照合してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "台東区「課税の内容に関する質問」",
+          "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html"
+        }
+      ]
+    },
+    "move-online": {
+      "title": "引越し手続でオンラインにできること",
+      "answer": "マイナポータルの引越し手続では、転出届の提出と、転入届・転居届のための来庁予定の連絡ができます。来庁予定の連絡だけでは転入届や転居届の提出は完了しません。",
+      "limit": "サービスの利用条件と窓口での持ち物は提出先で確認してください。",
+      "refs": [
+        "resident.22.1",
+        "resident.23.1",
+        "resident.24"
+      ],
+      "sources": [
+        {
+          "title": "デジタル庁「オンラインの引越し手続」",
+          "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01"
+        }
+      ]
+    },
+    "mortgage-employer": {
+      "title": "勤務先からの無利子の借入れは住宅ローン控除の対象外です",
+      "answer": "従業員として勤務先などから借りた住宅資金は、無利子や年0.2％未満の利率だと控除の対象になりません。勤務先の利子補給で実際の利率がこの水準を下回る場合も確認してください。",
+      "limit": "2017年以降に住み始めた場合の借入先と金利の条件です。利息制限法の上限や控除額の計算とは別です。返済期間などほかの要件もあります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.1225 住宅借入金等特別控除の対象となる住宅ローン等」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1225.htm"
+        }
+      ]
+    },
+    "pension-employed": {
+      "title": "厚生年金に入ったら国民年金も別に払う？",
+      "answer": "厚生年金の加入者は原則、国民年金の第2号にもなります。その期間に国民年金保険料を別に納める必要はありません。",
+      "limit": "65歳以上で老齢・退職年金の受給権がある場合は第2号から外れます。入社前に空白があれば、その期間の区分も確認してください。",
+      "refs": [
+        "pension.7.1"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「第2号被保険者」",
+          "url": "https://www.nenkin.go.jp/service/yougo/tagyo/dai2hihokensha.html"
+        },
+        {
+          "title": "日本年金機構「退職時の国民年金の手続き」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+        }
+      ]
+    },
+    "pension-spouse": {
+      "title": "結婚・扶養で国民年金の支払いは変わる？",
+      "answer": "結婚だけでは区分は決まりません。国内で20歳以上60歳未満の人が自分では厚生年金に入らず、第2号の被扶養配偶者と認められた場合は第3号です。国民年金保険料を自分で納める必要はありません。",
+      "limit": "第3号の届出は配偶者の勤務先を通します。扶養の認定と、自分の勤務先での社会保険の適用を先に確認してください。",
+      "refs": [
+        "pension.7",
+        "pension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「被扶養配偶者になった場合の保険料」",
+          "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-02.html"
+        }
+      ]
+    },
+    "pension-widowed": {
+      "title": "遺族年金を受けながら国民年金に加入するとき",
+      "answer": "厚生年金の遺族年金を受けるようになっても、国内で20歳以上60歳未満なら原則として国民年金の加入が必要です。",
+      "limit": "自分の勤務先での厚生年金の加入状況と、扶養から外れた日を確認します。遺族年金の受給資格は別に確認してください。",
+      "refs": [
+        "pension.7"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「遺族年金と国民年金の加入」",
+          "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/jukyusha/20120306-04.html"
+        },
+        {
+          "title": "日本年金機構「退職時の国民年金の手続き」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+        }
+      ]
+    },
+    "pension-special": {
+      "title": "65歳前の特別支給は生年月日と加入歴を確認",
+      "answer": "特別支給の老齢厚生年金には、生年月日、受給資格期間10年以上、厚生年金保険等への加入1年以上、支給開始年齢への到達などの条件があります。",
+      "limit": "共済や長期加入者の特例もあるため、年齢だけで受給開始を決められません。通常の支給要件は下の条文、特別支給の対象と年齢は機構の表で確かめてください。",
+      "refs": [
+        "employeePension.42"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「特別支給の老齢厚生年金」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-02.html"
+        }
+      ]
+    },
+    "pension-voluntary": {
+      "title": "60歳を過ぎてからの国民年金の任意加入",
+      "answer": "国内の60歳以上65歳未満で、老齢基礎年金を繰上げ受給せず、20歳以上60歳未満の納付月数が480月未満で、厚生年金・共済等に未加入なら、任意加入できる場合があります。",
+      "limit": "原則、申出をした月からで、さかのぼれません。65歳以上の特例、海外在住者、在留資格による除外は年金事務所で確認します。下の条文は通常の加入と受給の規定です。任意加入の要件は機構の資料をご覧ください。",
+      "refs": [
+        "pension.7.1",
+        "pension.26"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「国民年金の任意加入」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-03.html"
+        }
+      ]
+    },
+    "pension-old": {
+      "title": "60歳未満で老齢・退職年金を受けているとき",
+      "answer": "厚生年金の老齢年金や共済の退職年金を受けている場合は、60歳未満でも国民年金の第1号に加入する必要はありません。",
+      "limit": "給付の種類を年金証書などで確認してください。遺族年金や障害年金には同じ扱いを当てはめられません。",
+      "refs": [
+        "pension.7.1"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「退職者と老齢年金を受ける人の国民年金加入」",
+          "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20120629.html"
+        }
+      ]
+    },
+    "pension-stop": {
+      "title": "老齢基礎年金と老齢厚生年金は別々に支給停止を申し出られます",
+      "answer": "受給権者が自ら受給しないことを希望するときは、年金ごとに全額の支給停止を申し出られます。撤回もできます。いずれも原則、申出をした月の翌月分からです。",
+      "limit": "当初の申出にさかのぼって取り消すことはできません。仕事の収入による調整や、ほかの法令により全額停止されている場合は別です。",
+      "refs": [
+        "pension.20_2",
+        "employeePension.38_2"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「本人の申出による年金の支給停止と撤回」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140421.html"
+        }
+      ]
+    },
+    "pension-extension": {
+      "title": "70歳以降の厚生年金は受給資格に届かない場合の特例",
+      "answer": "通常の厚生年金の加入は70歳未満までです。70歳以降も働き、老齢年金の受給資格期間が足りない人は、期間を満たすまでの高齢任意加入を検討できます。増額だけを目的とする制度ではありません。",
+      "limit": "適用事業所での勤務や加入記録を年金事務所へ伝え、申出の要件を確認してください。下の条文は通常の加入年齢の規定です。",
+      "refs": [
+        "employeePension.9"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「70歳以上の高齢任意加入」",
+          "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/koureininni.html"
+        }
+      ]
+    },
+    "pension-notification": {
+      "title": "加入のお知らせは文書名と対象期間を確認",
+      "answer": "例えば「届出はお済みですか」という加入案内は、退職などで国民年金の切替が必要になり、届出を確認できない場合に送られます。",
+      "limit": "お知らせの種類によって理由は違います。文書名、対象期間、手続をした日を確認し、行き違いがあれば記載の窓口に照会してください。",
+      "refs": [
+        "pension.7",
+        "pension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「退職後等の国民年金加入のご案内」",
+          "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20220330.html"
+        }
+      ]
+    },
+    "pension-leaving": {
+      "title": "出国後の脱退一時金は将来の加入期間にも影響します",
+      "answer": "日本国籍がなく、公的年金の資格を失って日本に住所がない人は、納付済期間等の要件を満たし老齢年金の受給資格期間が足りない場合などに脱退一時金を請求できることがあります。",
+      "limit": "受け取ると請求前のすべての期間が日本の年金加入期間から外れます。資格喪失日や住所を失った日からの2年の期限、年金の受給権、社会保障協定による通算を先に確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "日本年金機構「脱退一時金の制度」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html"
+        },
+        {
+          "title": "日本年金機構「脱退一時金を受け取るときの注意点」",
+          "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/sonota-kyufu/dattai-ichiji/2020042808.html"
+        }
+      ]
+    },
+    "fiscal-rate": {
+      "title": "財政融資資金の貸付金利は国債の利回りを基に決まります",
+      "answer": "財投債による調達金利は国債金利と同じです。貸付金利は、国債の流通利回りを基準に、貸付期間や返済方法、元金を据え置く期間を反映して財務大臣が定めます。",
+      "limit": "個人の借入れの上限金利や、特定の時点の適用金利を求める案内ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "財務省「財政融資資金の調達金利と貸付金利」",
+          "url": "https://www.mof.go.jp/faq/filp/05ac.htm"
+        }
+      ]
+    },
+    "patent-suit": {
+      "title": "審決取消訴訟は謄本の送達から原則30日です",
+      "answer": "特許の審決に対する訴えの期間は、審決の謄本の送達が基準です。審判長が附加期間を定める場合があります。特許庁の例では、在外の共有者に期間が加わり、その期間内に国内企業と共同で提訴できました。",
+      "limit": "共有者ごとに、送達日や附加期間の記載、共同で訴える必要性を確認してください。具体的な出訴期限は個別に確認が必要です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "e-Gov「特許法」",
+          "url": "https://laws.e-gov.go.jp/law/334AC0000000121",
+          "locator": "第48条の3・第155条・第178条（2026年12月18日時点）"
+        },
+        {
+          "title": "特許庁「審判便覧」",
+          "url": "https://www.jpo.go.jp/system/trial_appeal/document/sinpan-binran/51-21.pdf#page=1",
+          "locator": "51-21 審決取消訴訟 1ページ"
+        },
+        {
+          "title": "特許庁「審判に関するよくある質問」",
+          "url": "https://www.jpo.go.jp/faq/yokuaru/shinpan/document/index/01.pdf#page=8",
+          "locator": "在外者と国内企業の共同出訴 8ページ"
+        }
+      ]
+    },
+    "patent-withdraw": {
+      "title": "特許の審判請求を取り下げるときは、答弁書の提出も確認します",
+      "answer": "審判請求は審決の確定まで取り下げられます。特許法134条1項の答弁書が出た後に取り下げるには相手方の承諾が必要です。",
+      "limit": "審判請求の取下げと訴訟の取下げは区別します。係属中の訴訟への影響や、書類の到達時点で効力が生じたかは判断していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "e-Gov「特許法」",
+          "url": "https://laws.e-gov.go.jp/law/334AC0000000121",
+          "locator": "第48条の3・第155条・第178条（2026年12月18日時点）"
+        }
+      ]
+    },
+    "building-stamp": {
+      "title": "建物を賃貸するだけの契約書は印紙税の課税対象外です",
+      "answer": "建物の所在地や利用できる範囲を示すために敷地面積が記載されていても、建物を賃貸するための契約書であれば同じです。",
+      "limit": "敷金の受領などを別に証明する内容や、土地の賃借権に関する契約は、個々の書面の内容を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.7106 建物の賃貸借契約書」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7106.htm"
+        }
+      ]
+    },
+    "dismissal-exception": {
+      "title": "解雇予告の例外を確認するとき",
+      "answer": "やむを得ない事由で事業を続けられなくなった場合や、労働者の責めに帰すべき事由を理由とする場合には、監督署の除外認定が関わります。雇用の形態・期間による適用除外は労働基準法21条に別の定めがあります。",
+      "limit": "解雇自体の有効性と予告義務は別です。個別の認定については所轄の労働基準監督署で確認してください。",
+      "refs": [
+        "labor.20",
+        "labor.21"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「解雇予告・予告手当の除外」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q2.html"
+        }
+      ]
+    },
+    "work-rules": {
+      "title": "就業規則を作る・変更するときの意見聴取",
+      "answer": "事業場で労働者の過半数を組織する労働組合があればその組合、なければ過半数代表者に意見を聴きます。届出の際には意見を記した書面を添え、所轄の労働基準監督署長に届け出ます。",
+      "limit": "個別の変更の有効性や、特定の雇用形態について追加で必要な手続までは判定しません。",
+      "refs": [
+        "labor.89",
+        "labor.90"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「就業規則の作成手続」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q3.html"
+        }
+      ]
+    },
+    "hours-limits": {
+      "title": "時間外と法定休日の労働は合計して比べます",
+      "answer": "一般の上限規制では、月の時間外80時間と休日労働20時間で計100時間になると「100時間未満」を満たしません。合計が前月90時間、今月70時間なら2か月平均は80時間で上限以内です。今月が71時間なら平均80.5時間で超えます。",
+      "limit": "第6項2号・3号の例です。2〜6か月のすべての平均、協定の限度、業務別の特則も確認します。第1号の有害業務の制限や刑罰の判断は含みません。",
+      "refs": [
+        "labor.36.6"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「時間外労働の上限規制・労基法36条6項違反となる場合」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q6.html"
+        }
+      ]
+    },
+    "leave-bonus": {
+      "title": "年休取得と賞与・昇給の査定",
+      "answer": "厚生労働省は、年休を取ったことで金額や支給基準に差をつけ、取得を事実上抑える不利益な取扱いをしないよう説明しています。",
+      "limit": "具体的な査定や規程の効力は個別の確認が必要です。年休の付与基準は下記の条文、査定の考え方は厚生労働省の案内で確認できます。",
+      "refs": [
+        "labor.39.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「年休取得と賞与等の査定」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html"
+        }
+      ]
+    },
+    "policy-holder": {
+      "title": "保険契約の名義と保険料の負担者を区別します",
+      "answer": "保険料を負担していない人が満期や解約などで保険金を受け取ると、一般に保険料を負担した人からの贈与として扱われます。けがや病気による給付などは扱いが異なります。",
+      "limit": "これは受取時の説明です。名義変更時の扱いはここでは決められません。保険料の負担履歴、契約内容、保険金を受け取った事情を税務署などで確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.4417 贈与税の対象になる生命保険金」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4417.htm"
+        },
+        {
+          "title": "国税庁「No.1755 生命保険契約に係る満期保険金等を受け取ったとき」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1755.htm"
+        }
+      ]
+    },
+    "estate-people": {
+      "title": "相続税の計算で使う人数と割合",
+      "answer": "相続放棄がなかったものとして法定相続人を数えます。税額の総額を求める際は、その人たちが法定相続分どおりに取得したと仮定します。例えば配偶者と子2人なら、配偶者が2分の1、子が各4分の1です。",
+      "limit": "普通養子の数には算入制限があり、例外もあります。実際に遺産を分けた割合や各人の納税額を決める計算ではありません。",
+      "refs": [
+        "estate.15.2",
+        "estate.15.3",
+        "estate.16.1",
+        "civil.900.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4152 相続税の計算」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm"
+        },
+        {
+          "title": "国税庁「No.4170 相続人の中に養子がいるとき」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm"
+        },
+        {
+          "title": "国税庁「No.4132 相続人の範囲と法定相続分」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm"
+        }
+      ]
+    },
+    "real-loss": {
+      "title": "土地や建物の売却損は、原則として給与から引けません",
+      "answer": "個人の土地や建物の譲渡損失は、他の土地や建物の譲渡所得から控除します。そこで残った損失を給与所得などと通算することは原則できません。",
+      "limit": "長期譲渡のマイホームでは要件により通算・繰越控除の特例があります。譲渡年と所有期間、住宅ローンや買替えの条件も確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.3203 不動産を譲渡して譲渡損失が生じた場合」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3203.htm"
+        }
+      ]
+    },
+    "alcohol-shop": {
+      "title": "お酒の通信販売の免許は、販売場を管轄する税務署に相談します",
+      "answer": "通信販売酒類小売業免許の申請書は販売場の所在地を管轄する税務署に提出します。予定する販売地域、酒類の品目、事業計画を整理し、その税務署の担当の酒類指導官に確認してください。",
+      "limit": "販売方法ごとに必要な免許や扱える酒類が異なります。個別に要件を満たすかは判定していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「通信販売酒類小売業免許申請の手引」",
+          "url": "https://www.nta.go.jp/taxes/sake/menkyo/tebiki/8285.pdf#page=4"
+        }
+      ]
+    },
+    "land-value": {
+      "title": "普通借地権の相続税評価では自用地の価額と借地権割合を使います",
+      "answer": "一般的には、その土地を自分で使うとしたときの価額に、路線価図や評価倍率表などで確認した借地権割合を掛けます。",
+      "limit": "どこまでを一つの土地として評価するかは契約と利用状況などで変わります。定期借地権等の評価や取引慣行がない地域は別に確認します。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.4611 借地権の評価」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4611.htm"
+        }
+      ]
+    },
+    "patent-fast": {
+      "title": "日本の特許出願では、審査請求と早期審査を同時に申請できます",
+      "answer": "特許庁は、同時に申し込むときは事情説明書の「その他」に審査請求済みと記すことを勧めています。審査請求料の納付を繰り延べている場合、早期審査の申請時までに手続補正書で納付します。",
+      "limit": "早期審査の対象要件はほかにもあります。手数料や個別の申請方法は特許庁の資料で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "特許庁「早期審査の手続」",
+          "url": "https://www.jpo.go.jp/system/laws/rule/guideline/document/syutugan_tetuzuki/02_13-1.pdf#page=1",
+          "locator": "第十三節 I 1(1) 1ページ"
+        },
+        {
+          "title": "特許庁「早期審査・早期審理（特許出願）についてのQ&A」",
+          "url": "https://www.jpo.go.jp/faq/yokuaru/patent/soukishinri_shinsa.html",
+          "locator": "問7・問78"
+        }
+      ]
+    },
+    "appeal-report": {
+      "title": "答申書の写しは審査請求人と参加人に届きます",
+      "answer": "国の行政不服審査会は、答申したときに写しを審査請求人と参加人に送り、答申の内容も公表します。",
+      "limit": "審査会の答申と審査庁の裁決は別の段階です。情報公開や他の制度の審査会には、それぞれの手続があります。",
+      "refs": [
+        "appeals.79.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「行政不服審査法」",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1"
+        }
+      ]
+    },
+    "land-stamp": {
+      "title": "借地権の譲渡契約書は、契約の内容で印紙税を確認します",
+      "answer": "国税庁の例は土地の賃借権の譲渡と債権譲渡を一緒に定めた文書で、第1号の2文書に分類され、借地権を譲渡する当事者が納税義務者となりました。",
+      "limit": "契約の名称だけでなく、記載内容、契約金額、作成者を確認します。個々の書面の印紙税額は計算していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「借地権譲渡契約書」",
+          "url": "https://www.nta.go.jp/law/shitsugi/inshi/09/04.htm"
+        }
+      ]
+    },
+    "appeal-documents": {
+      "title": "主張書面の提出と、資料を読むための請求",
+      "answer": "国の行政不服審査会には、請求人・参加人・諮問した審査庁が主張書面や資料を提出できます。期間が指定された場合はその期間内に提出します。相手方の提出資料の閲覧や写しも請求できます。",
+      "limit": "第三者の利益を害するおそれなどで閲覧できない場合があります。自動で届くか、メールやFAXで出せるかは個別に事務局に確かめてください。",
+      "refs": [
+        "appeals.74.1",
+        "appeals.76.1",
+        "appeals.78.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「行政不服審査法」",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1"
+        }
+      ]
+    },
+    "land-rights": {
+      "title": "土地を貸して受け取る権利金は、金額などで所得の種類が変わります",
+      "answer": "個人が建物所有目的で土地を貸す際の権利金は原則として不動産所得です。借地権設定の対価が土地の時価の2分の1を超える場合などは、分離課税の譲渡所得に当たります。",
+      "limit": "転貸や地下・空間の権利設定などで条件が異なります。法人や借りた側の取得費は別の扱いです。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.3111 土地を貸し付けて権利金などをもらったとき」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3111.htm"
+        }
+      ]
+    },
+    "claim-recheck": {
+      "title": "レセプトの再審査で、委託の範囲を確認します",
+      "answer": "健保組合が審査支払機関に業務を委託し、利用目的を達成するのに必要な範囲でデータを渡す場合、その委託先は第三者に当たりません。この提供にあたり本人の同意は不要です。",
+      "limit": "委託の範囲外への提供には同じ結論を使えません。安全管理と委託先の監督は別に必要です。患者本人の診療記録を公開する手続ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会「健保組合からのレセプト再審査請求と本人の同意（問304）」",
+          "url": "https://www.ppc.go.jp/all_faq_index/faq4-q304/"
+        }
+      ]
+    },
+    "pension-appeal": {
+      "title": "年金の決定への不服は社会保険審査官に申し立てます",
+      "answer": "年金の決定を知った日の翌日から原則3か月以内に、地方厚生局の社会保険審査官へ文書または口頭で審査請求できます。さらに不服があれば、決定書の謄本が送付された日の翌日から原則2か月以内に社会保険審査会へ再審査請求します。",
+      "limit": "決定通知の教示を確認してください。年金記録の訂正や、訴えを起こす場合の要件は別に確認します。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "日本年金機構「年金の決定に不服があるとき（審査請求）」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/fufuku/20140709.html"
+        }
+      ]
+    },
+    "appeal-consult": {
+      "title": "行政不服審査会への諮問には例外があります",
+      "answer": "所定の大臣等が審査庁となる場合、原則として審理員意見書を受けた段階で諮問します。不適法で却下する場合や、請求人が諮問を希望せず参加人もそれに反対していない場合などは例外です。",
+      "limit": "省庁に審査請求したことだけで諮問の有無は決まりません。審査庁の種類と43条1項各号の条件を確認します。",
+      "refs": [
+        "appeals.43.1",
+        "appeals.43.3"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「行政不服審査法」",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1"
+        }
+      ]
+    },
+    "public-hospital-data": {
+      "title": "自治体の病院などは設置者と決定した機関を確認します",
+      "answer": "自治体の病院等で開示を求めるときは、事務の委任や公営企業の管理者の有無を確認します。開示等の決定に対する審査請求は、特例がなければ決定した自治体の機関か地方独立行政法人に行います。",
+      "limit": "保有個人情報の開示等についての案内です。一般の行政文書の公開は条例等を確認してください。",
+      "refs": [
+        "appeals.4.1"
+      ],
+      "sources": [
+        {
+          "title": "個人情報保護委員会「地方公共団体の病院等への開示請求と審査請求」",
+          "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-9/"
+        }
+      ]
+    },
+    "pension-disabled": {
+      "title": "障害年金を受けている人の加入と免除",
+      "answer": "国内で20歳以上60歳未満なら、障害年金を受けていても原則として国民年金に加入します。第1号で障害基礎年金や2級以上の障害厚生年金を受けている場合は、保険料の法定免除を確認してください。",
+      "limit": "加入と免除は別の手続です。年金の種類・等級と対象期間を確かめ、市区町村に免除事由の届出をしてください。",
+      "refs": [
+        "pension.7",
+        "pension.89"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「国民年金保険料の法定免除」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20140710.html"
+        },
+        {
+          "title": "日本年金機構「退職時の国民年金の手続き」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+        }
+      ]
+    },
+    "pension-workplace": {
+      "title": "肩書だけでは厚生年金の加入は決まりません",
+      "answer": "勤務先が適用事業所か、そこでどのように働き報酬を得ているか、常用の従業員か、短時間勤務の要件を満たすかなどを確認します。",
+      "limit": "職名と年齢だけで判断せず、法人や事業所の種類、契約、勤務実態、報酬を年金事務所で確認してください。",
+      "refs": [
+        "employeePension.6",
+        "employeePension.9",
+        "employeePension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+          "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+        }
+      ]
+    },
+    "pension-slip": {
+      "title": "納付書の対象月と厚生年金の加入日を確認",
+      "answer": "納付書の「何月分」かを確認してください。厚生年金に加入して第2号になった期間は、国民年金保険料を別に払う必要はありません。入社前の第1号の期間は別です。",
+      "limit": "届いた理由や納付済みの月はここでは分かりません。勤務先で資格取得日を確認し、重複が疑われる月は納付書を手元に年金事務所へ照会してください。",
+      "refs": [
+        "pension.7.1"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「第2号被保険者」",
+          "url": "https://www.nenkin.go.jp/service/yougo/tagyo/dai2hihokensha.html"
+        },
+        {
+          "title": "日本年金機構「国民年金保険料の納付書」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/nofusho.html"
+        }
+      ]
+    },
+    "sick-pay-change": {
+      "title": "傷病手当金の基準と、休業中に受ける給与",
+      "answer": "日額は原則、支給開始日の月までの直近12か月の標準報酬月額の平均から求めます。休業日に対応する報酬を受けられる場合は、その額と手当金の日額を比べ、報酬が少なければ差額が支給されます。",
+      "limit": "再雇用時の給与だけでは決まりません。支給開始日、被保険者期間、資格の継続、休業中の給与の内訳を加入先で確認してください。加入が12か月未満の場合は計算が異なります。",
+      "refs": [
+        "health.99.2",
+        "health.108.1"
+      ],
+      "sources": [
+        {
+          "title": "協会けんぽ福岡支部「傷病手当金の支給額」（8ページ）",
+          "url": "https://www.kyoukaikenpo.or.jp/shibu/fukuoka/assets/kouensiryou2.pdf#page=8"
+        }
+      ]
+    },
+    "maternity-credit": {
+      "title": "医療費控除で出産手当金を引く必要はありません",
+      "answer": "健康保険の出産手当金は休業中の収入を補う給付で、医療費控除の計算で医療費から差し引きません。出産育児一時金は、その給付の対象になった出産費用から差し引きます。",
+      "limit": "明細で給付名と対象の費用を確認してください。医療費控除の額や個別の申告内容は計算していません。",
+      "refs": [
+        "income.73.1",
+        "health.102.1",
+        "health.101"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「医療費控除の対象となる出産費用の具体例」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1124.htm"
+        }
+      ]
+    },
+    "pension-transition": {
+      "title": "退職から次の就職までの空白",
+      "answer": "国内で20歳以上60歳未満の人が退職で厚生年金を外れ、次の加入まで間が空くときは原則、第1号に切り替えます。第2号の配偶者の扶養に入る場合は第3号を確認します。",
+      "limit": "前職の資格喪失日と再就職先での資格取得日を確認してください。同じ月に入退社がある場合の保険料や、個別の扶養認定は別に確認が必要です。",
+      "refs": [
+        "pension.7",
+        "pension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「退職時の国民年金の手続き」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+        }
+      ]
+    },
+    "postnatal-care": {
+      "title": "産後に相談できる支援",
+      "answer": "乳児家庭全戸訪問事業（こんにちは赤ちゃん事業）では、保健師などに育児の不安や必要な支援について相談できます。厚生労働省の案内から産後ケア事業の施設も探せます。",
+      "limit": "家事・育児の援助の有無や利用条件はお住まいの市区町村で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "厚生労働省「産後に使える制度・サービス」",
+          "url": "https://birth-navi.mhlw.go.jp/support/postnatal"
+        }
+      ]
+    },
+    "child-deposit": {
+      "title": "児童手当の入金が確認できないとき",
+      "answer": "対象月と支払月を確認してください。通常は偶数月に前月までの分が支払われます。予定を過ぎても確認できない場合は、認定・届出の状況を申請先の市区町村や勤務先に照会してください。",
+      "limit": "口座や個別の受給状況をここで照会することはできません。口座番号を入力しないでください。",
+      "refs": [
+        "childPay.8.4"
+      ],
+      "sources": [
+        {
+          "title": "こども家庭庁「児童手当制度のご案内」",
+          "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai"
+        }
+      ]
+    },
+    "child-delay": {
+      "title": "児童手当の申請が遅れたら",
+      "answer": "原則は申請した月の翌月分からで、遅れた月分を受け取れないことがあります。月末近くの出生や転入では15日以内の特例が関わるため、早めに申請先へ確認してください。",
+      "limit": "出生・転入の時期、受理日や、やむを得ない事情の有無によって扱いが変わります。",
+      "refs": [
+        "childPay.8.2",
+        "childPay.8.3"
+      ],
+      "sources": [
+        {
+          "title": "こども家庭庁「児童手当制度のご案内」",
+          "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai"
+        }
+      ]
+    },
+    "birth-reporter": {
+      "title": "出生届の届出人",
+      "answer": "戸籍法52条の「嫡出子」は父または母が届け出ます。出生前に父母が離婚した場合と「嫡出でない子」の場合は母が届け出ます。届出義務者が届け出られないときには、同居者や出産の立会人などに関する別の定めがあります。",
+      "limit": "届出人と窓口に書類を持参する人は区別してください。代理での持参は提出先へ確認してください。",
+      "refs": [
+        "registry.52"
+      ],
+      "sources": [
+        {
+          "title": "法務省「出生届」",
+          "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"
+        }
+      ]
+    },
+    "birth-office": {
+      "title": "出生届を出せる場所",
+      "answer": "国内の通常の届出では、子の出生地、本籍地、届出人の所在地のいずれかの市区町村に提出できます。",
+      "limit": "受付時間、夜間・休日の預かりや後日の確認方法は、提出先の自治体に確認してください。",
+      "refs": [
+        "registry.25.1",
+        "registry.51.1"
+      ],
+      "sources": [
+        {
+          "title": "法務省「出生届」",
+          "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"
+        }
+      ]
+    },
+    "birth-papers": {
+      "title": "出生届の書類",
+      "answer": "医師や助産師などが出産に立ち会ったときは、原則として出生証明書を添えます。法務省の届書用紙は出生証明書と一体です。",
+      "limit": "やむを得ない事情がある場合や当日の持ち物は、提出先の自治体に確認してください。",
+      "refs": [
+        "registry.49.3"
+      ],
+      "sources": [
+        {
+          "title": "法務省「出生届」",
+          "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"
+        }
+      ]
+    }
+  },
+  "scores": {
+    "audit": {
+      "after": {
+        "size": 503,
+        "inScopeExact": {
+          "n": 10,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 3,
+          "total": 3
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 493
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 493
+        },
+        "noCandidate": {
+          "n": 493,
+          "total": 493
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 10
+        },
+        "coverage": {
+          "n": 10,
+          "total": 503
+        },
+        "exactWhenOpened": {
+          "n": 10,
+          "total": 10
+        },
+        "topicPrecision": {
+          "n": 13,
+          "total": 13
+        },
+        "topicRecall": {
+          "n": 13,
+          "total": 13
+        },
+        "topicF1": {
+          "n": 26,
+          "total": 26
+        }
+      },
+      "recovered": 5,
+      "stopped": 38,
+      "regressed": 0,
+      "unresolved": 0,
+      "parts": {
+        "n": 0,
+        "total": 0
+      },
+      "guided": 44,
+      "lookup": 36,
+      "outside": {
+        "total": 493,
+        "opened": 0,
+        "guide": 40,
+        "article": 36,
+        "neither": 417,
+        "suggestionsOnly": 0
+      }
+    },
+    "focus": {
+      "after": {
+        "size": 224,
+        "inScopeExact": {
+          "n": 16,
+          "total": 16
+        },
+        "multiExact": {
+          "n": 2,
+          "total": 2
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 208
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 208
+        },
+        "noCandidate": {
+          "n": 208,
+          "total": 208
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 16
+        },
+        "recoverable": {
+          "n": 16,
+          "total": 16
+        },
+        "coverage": {
+          "n": 16,
+          "total": 224
+        },
+        "exactWhenOpened": {
+          "n": 16,
+          "total": 16
+        },
+        "topicPrecision": {
+          "n": 18,
+          "total": 18
+        },
+        "topicRecall": {
+          "n": 18,
+          "total": 18
+        },
+        "topicF1": {
+          "n": 36,
+          "total": 36
+        }
+      },
+      "recovered": 8,
+      "stopped": 60,
+      "regressed": 0,
+      "unresolved": 0,
+      "parts": {
+        "n": 0,
+        "total": 0
+      },
+      "guided": 50,
+      "lookup": 30,
+      "outside": {
+        "total": 208,
+        "opened": 0,
+        "guide": 44,
+        "article": 30,
+        "neither": 134,
+        "suggestionsOnly": 0
+      }
+    },
+    "municipal": {
+      "after": {
+        "size": 644,
+        "inScopeExact": {
+          "n": 14,
+          "total": 14
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 630
+        },
+        "outOfScopeChoice": {
+          "n": 2,
+          "total": 630
+        },
+        "noCandidate": {
+          "n": 628,
+          "total": 630
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 14
+        },
+        "recoverable": {
+          "n": 14,
+          "total": 14
+        },
+        "coverage": {
+          "n": 14,
+          "total": 644
+        },
+        "exactWhenOpened": {
+          "n": 14,
+          "total": 14
+        },
+        "topicPrecision": {
+          "n": 14,
+          "total": 14
+        },
+        "topicRecall": {
+          "n": 14,
+          "total": 14
+        },
+        "topicF1": {
+          "n": 28,
+          "total": 28
+        }
+      },
+      "recovered": 5,
+      "stopped": 11,
+      "regressed": 0,
+      "unresolved": 0,
+      "parts": {
+        "n": 0,
+        "total": 0
+      },
+      "guided": 11,
+      "lookup": 0,
+      "outside": {
+        "total": 630,
+        "opened": 0,
+        "guide": 7,
+        "article": 0,
+        "neither": 623,
+        "suggestionsOnly": 2
+      }
+    },
+    "two": {
+      "after": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 10,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 10,
+          "total": 10
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 10
+        },
+        "coverage": {
+          "n": 10,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 10,
+          "total": 10
+        },
+        "topicPrecision": {
+          "n": 20,
+          "total": 20
+        },
+        "topicRecall": {
+          "n": 20,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 40,
+          "total": 40
+        }
+      },
+      "recovered": 6,
+      "stopped": 0,
+      "regressed": 0,
+      "unresolved": 0,
+      "parts": {
+        "n": 10,
+        "total": 10
+      },
+      "guided": 5,
+      "lookup": 0,
+      "outside": {
+        "total": 0,
+        "opened": 0,
+        "guide": 0,
+        "article": 0,
+        "neither": 0,
+        "suggestionsOnly": 0
+      }
+    },
+    "mixed": {
+      "after": {
+        "size": 20,
+        "inScopeExact": {
+          "n": 20,
+          "total": 20
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 20
+        },
+        "recoverable": {
+          "n": 20,
+          "total": 20
+        },
+        "coverage": {
+          "n": 20,
+          "total": 20
+        },
+        "exactWhenOpened": {
+          "n": 20,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 20,
+          "total": 20
+        },
+        "topicRecall": {
+          "n": 20,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 40,
+          "total": 40
+        }
+      },
+      "recovered": 11,
+      "stopped": 0,
+      "regressed": 0,
+      "unresolved": 0,
+      "parts": {
+        "n": 20,
+        "total": 20
+      },
+      "guided": 5,
+      "lookup": 1,
+      "outside": {
+        "total": 0,
+        "opened": 0,
+        "guide": 0,
+        "article": 0,
+        "neither": 0,
+        "suggestionsOnly": 0
+      }
+    }
+  }
+}
