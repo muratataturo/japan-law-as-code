@@ -397,5 +397,97 @@
     "sha256": "b1a54ae99bab0a2ff6f4bd67fb4cbe7e31055639d13350e23127dbbd06f3802d",
     "bytes": 12764,
     "checked": "2026-12-20"
+  },
+  "reviewArticle": {
+    "title": "厚生労働省「行政不服審査法」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1",
+    "sha256": "abf1b577180acd01f1d5a36aa892715e93e335bdf0654687503e03d0175893aa",
+    "bytes": 145310,
+    "checked": "2026-12-20"
+  },
+  "reviewPension": {
+    "title": "日本年金機構「年金の決定に不服があるとき（審査請求）」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/fufuku/20140709.html",
+    "sha256": "17db64ccd3d5f5f1f5b3b2bdbe7b1fd0429d9166e6343797b3ad2099850c0d1b",
+    "bytes": 25508,
+    "checked": "2026-12-20"
+  },
+  "reviewRevenue": {
+    "title": "国税庁「No.7200 税務署長等の処分に不服があるときの不服申立手続」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/fufuku/7200.htm",
+    "sha256": "7e1e3bce3d26ad30d73502c1a4f4d90ff68d4a55e687dcfd60adffa28140a585",
+    "bytes": 16074,
+    "checked": "2026-12-20"
+  },
+  "reviewHospital": {
+    "title": "個人情報保護委員会「地方公共団体の病院等への開示請求と審査請求」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-9/",
+    "sha256": "d941a69ae22d3910b3b2ad63da4c16d1eae3e92b96362e6c9e957d95e148533b",
+    "bytes": 43208,
+    "checked": "2026-12-20"
+  },
+  "billing": {
+    "title": "個人情報保護委員会「健保組合からのレセプト再審査請求と本人の同意（問304）」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq4-q304/",
+    "sha256": "6a31ab9491281c33d10c318d1bf087bc59c204c0f006d5118ae9d88ff9399283",
+    "bytes": 42678,
+    "checked": "2026-12-20"
+  },
+  "rentValue": {
+    "title": "国税庁「No.4611 借地権の評価」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4611.htm",
+    "sha256": "ed2e2526785bc15d5bd3d5e1d73a7072f01af738f5dc867b7231f169e40d70f9",
+    "bytes": 17443,
+    "checked": "2026-12-20"
+  },
+  "rentTransfer": {
+    "title": "国税庁「借地権譲渡契約書」",
+    "url": "https://www.nta.go.jp/law/shitsugi/inshi/09/04.htm",
+    "sha256": "7ad67bf95aecf33f2f5423b4014c9e2122ff747f3b23f2aba34c0e6b9abb366a",
+    "bytes": 4643,
+    "checked": "2026-12-20"
+  },
+  "rentRights": {
+    "title": "国税庁「No.3111 土地を貸し付けて権利金などをもらったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3111.htm",
+    "sha256": "98beebf08188b7724e8eda46dc83d1df56ec2e1c0542e0b2db936f98d118f8f4",
+    "bytes": 16229,
+    "checked": "2026-12-20"
+  },
+  "rentStamp": {
+    "title": "国税庁「No.7106 建物の賃貸借契約書」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7106.htm",
+    "sha256": "d7a427bc3ae5b11425693078381a278583a433be1b277d29ff800e55c8a784f1",
+    "bytes": 12833,
+    "checked": "2026-12-20"
+  },
+  "restoreRent": {
+    "title": "国土交通省「原状回復をめぐるトラブルとガイドライン Q&A」",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html",
+    "sha256": "391cbec3211e60a5d5d6a2b48a1c5bedd39938df8e6696408f659c9e34d67f20",
+    "bytes": 39343,
+    "checked": "2026-12-20"
+  },
+  "fiscalRate": {
+    "title": "財務省「財政融資資金の調達金利と貸付金利」",
+    "url": "https://www.mof.go.jp/faq/filp/05ac.htm",
+    "sha256": "e415644743234669d97c9cbde2149efd7f88decef601a08bdd4522224c3bb95e",
+    "bodySha256": "e415644743234669d97c9cbde2149efd7f88decef601a08bdd4522224c3bb95e",
+    "bytes": 20864,
+    "checked": "2026-12-20"
+  },
+  "homeLoan": {
+    "title": "国税庁「No.1225 住宅借入金等特別控除の対象となる住宅ローン等」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1225.htm",
+    "sha256": "eaccd2403a9afd1f45a1471b68fc9da7412a12150c6507e4a7583fcde02fbcfa",
+    "bytes": 35914,
+    "checked": "2026-12-20"
+  },
+  "alcoholShop": {
+    "title": "国税庁「通信販売酒類小売業免許申請の手引」",
+    "url": "https://www.nta.go.jp/taxes/sake/menkyo/tebiki/8285.pdf#page=4",
+    "sha256": "bd97f8d4b88cbf23f7f96d7f6c3fbb45b939488f3c242637d82629f60811587a",
+    "bytes": 6797782,
+    "checked": "2026-12-20"
   }
 }

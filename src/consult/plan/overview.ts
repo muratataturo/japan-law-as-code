@@ -840,6 +840,7 @@ export function overview(id: string) {
 export function showPrinciple(text: string, id: string) {
   if (wantsExplanation(text)) return true
   if (id === 'salary') return false
+  if ((id === 'appeal' || id === 'suit') && /期限|期間|締[め切]/.test(text)) return true
   if (id === 'income' && /計算方法|どう計算|復興特別所得税/.test(text)) return true
   return /いくら|幾ら|何円|何日|何時間|何月|何割|何号|何等級|何級|待期は|支払月|振込月|何人|何か月|何ヶ月|何年|何回|何%|何パーセント|何分|何週間|いつ(?:まで|から|頃|ごろ|ですか|[?？])|上限|下限|期間は|期限は|対象者|原則|条件|適用範囲|要件|教えて|とは$|って何/.test(
     text.normalize('NFKC'),

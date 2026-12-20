@@ -8,10 +8,31 @@ import { verifyArticle } from '../src/article-record.ts'
 import { parseVolume, volumePath, type VolumeEntry } from '../src/law-volume.ts'
 import { observe } from '../checks/external/score.ts'
 import { begin } from '../src/consult/plan/index.ts'
+import { procedureGuides } from '../src/consult/procedure-guides.ts'
 import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'appeal-address': '行政処分の審査請求書はどこに提出すればいいですか',
+  'appeal-consult': '国の省庁で審査請求すると必ず審査会に諮問されますか',
+  'appeal-report': '行政不服審査会の答申書は見られますか',
+  'appeal-documents': '審査請求人は審査会に主張書面をメールで出せる？',
+  'pension-appeal': '年金の決定に不服です。審査請求の期限は？',
+  'tax-appeal': '税務署の課税処分に不服の場合、審査請求の期間は？',
+  'claim-recheck': '健保組合がレセプトの再審査請求をすると本人の同意が必要？',
+  'public-hospital-data': '市立病院の個人情報開示請求と審査請求はどこにすればいい？',
+  'patent-exam': '特許の出願審査請求の期限は何年以内ですか',
+  'patent-fast': '特許の出願審査請求と早期審査を同時に申し込めますか',
+  'patent-suit': '特許の審決取消訴訟の出訴期間は何日ですか',
+  'patent-withdraw': '特許無効審判の取下げには承諾が必要？',
+  'mortgage-employer': '勤務先から無利子で借りたら住宅ローン控除の対象？',
+  'fiscal-rate': '財政融資資金の金利はどう決まりますか',
+  'alcohol-shop': '通信販売酒類小売業免許の申請はどこに出すの',
+  'land-value': '借地権の評価はどのようにしますか',
+  'land-rights': '土地を貸して権利金を受け取った場合の所得は？',
+  'land-stamp': '借地権の譲渡契約書の印紙税を教えてください',
+  'building-stamp': '建物の賃貸借契約書に印紙は必要？',
+  'rent-restore': 'アパートの退去時の原状回復と敷金の返還について教えて',
   'taito-person': '住民税非課税世帯の基準は？',
   'policy-holder': '生命保険の契約者を変更したら贈与税がかかりますか',
   'gift-threshold': '現金500万の贈与は贈与税の課税対象ですか',
@@ -120,6 +141,7 @@ test('案内や資料、参照位置や法令本文、余分な個人情報を�
   const changed = copy()
   changed.guidance.answer = '誰でも可能'
   const version = copy()
+  assert.ok('sha256' in version.sources[0])
   version.sources[0].sha256 = 'f'.repeat(64)
   for (const bad of [
     null,
@@ -186,27 +208,15 @@ test('制度名が同じでも、様式・支払状況・職場の運用だけ�
     assert.deepEqual(observe(q).selected, [], q)
 })
 
-test('税務の案内と別の計算を前後に組み合わせ、質問順にかかわらずテーマ・事実・案内を保つ', () => {
-  function facts(q: string) {
-    const r = begin(q)
-    return r.kind === 'plan'
-      ? r.plan.items.map((e) => e.session.facts)
-      : r.kind === 'dialog'
-        ? [r.session.facts]
-        : []
-  }
-  const calculations = {
-    income: '課税所得700万円の所得税と復興特別所得税はいくら',
-    gift: '親からの現金の贈与税は何円ですか',
-    estate: '相続税の総額を計算してください',
-    salary: '給与年収5000万の税金と手取りは？',
-    childseat: 'チャイルドシートは何歳まで？',
-    break: '休憩時間は何分必要？',
-    allowance: '遺産の基礎控除はいくら？',
-    inheritance: '相続人の法定相続分の割合は？',
-  }
-  const info = taxGuides.filter((g) => g.id !== 'estate-threshold')
-  assert.ok(info.length >= 20)
+function facts(q: string) {
+  const r = begin(q)
+  return r.kind === 'plan'
+    ? r.plan.items.map((e) => e.session.facts)
+    : r.kind === 'dialog'
+      ? [r.session.facts]
+      : []
+}
+function testCombinations(info: typeof guides, calculations: Record<string, string>) {
   for (const guide of info) {
     const a = examples[guide.id]
     for (const [rule, b] of Object.entries(calculations)) {
@@ -220,6 +230,39 @@ test('税務の案内と別の計算を前後に組み合わせ、質問順に�
       }
     }
   }
+}
+test('国税や特許などの手続と別の計算をどちらの順で聞いても、単独と同じ確認項目を使える', () => {
+  const calculations = {
+    appeal: '一般の行政処分への審査請求は何か月以内？',
+    suit: '役所の処分に対する取消訴訟の期限は？',
+    interest: '貸付の元本50万円。年利の上限はいくら？',
+    building: '普通借家の契約期間が11ヶ月ならどうなる？',
+    land: '普通借地の契約の期間は何年ですか？',
+    'mail-return': 'ネット通販の商品は何日以内に返品できますか？',
+    salary: '給与年収5000万円の税金を計算して',
+    break: '8時間働きました。休憩は何分必要ですか？',
+  }
+  assert.ok(procedureGuides.length >= 20)
+  testCombinations(procedureGuides, calculations)
+  assert.deepEqual(facts(calculations.building), [{ months: 11 }])
+  for (const q of ['契約期間が11ヶ月以内の普通借家', '求人に契約期間が11ヶ月とある普通借家']) {
+    for (const f of facts(q)) assert.ok(!('months' in f), q)
+  }
+})
+test('税務の案内と別の計算を前後に組み合わせ、質問順にかかわらずテーマ・事実・案内を保つ', () => {
+  const calculations = {
+    income: '課税所得700万円の所得税と復興特別所得税はいくら',
+    gift: '親からの現金の贈与税は何円ですか',
+    estate: '相続税の総額を計算してください',
+    salary: '給与年収5000万の税金と手取りは？',
+    childseat: 'チャイルドシートは何歳まで？',
+    break: '休憩時間は何分必要？',
+    allowance: '遺産の基礎控除はいくら？',
+    inheritance: '相続人の法定相続分の割合は？',
+  }
+  const info = taxGuides.filter((g) => g.id !== 'estate-threshold')
+  assert.ok(info.length >= 20)
+  testCombinations(info, calculations)
   assert.deepEqual(facts(calculations.salary), [{ gross: 50000000 }])
   for (const q of [
     '世帯年収5000万円',
@@ -288,4 +331,72 @@ test('手続や用語が似ていても違う制度を案内しない', () => {
     '所得税の税率と、法人への寄付の手続を知りたい',
   ])
     assert.deepEqual(guidesFor(q), [], q)
+})
+test('提出先・手続と処分への期間は別々に扱い、分野をまたぐときも一般の期限を流用しない', () => {
+  for (const [q, id] of [
+    ['年金が不支給になりました。審査請求はいつまで？', 'pension-appeal'],
+    ['特許の手続中です。審査請求の期限は何年？', 'patent-exam'],
+    ['特許出願から3年経過後に審査請求できる？', 'patent-exam'],
+    ['税務署長の処分通知が来ました。審査請求はいつまでにすれば良い？', 'tax-appeal'],
+    ['課税処分取消の出訴期間は？', 'tax-appeal'],
+    ['所得税の更正処分に不服。審査請求をしたい', 'tax-appeal'],
+    ['相続税の課税処分の取消訴訟の期間', 'tax-appeal'],
+    ['贈与税の課税処分取消の出訴期間は？', 'tax-appeal'],
+    ['行政処分の審査請求で主張書面を提出する期限は？', 'appeal-documents'],
+  ]) {
+    assert.deepEqual(observe(q).selected, [], q)
+    assert.deepEqual(
+      guidesFor(q).map((g) => g.id),
+      [id],
+      q,
+    )
+  }
+  for (const q of [
+    '情報公開の答申は見られる？',
+    '審査会の答申へ意見書を出す期限は？',
+    '住民税の課税処分に対する審査請求の期限は？',
+    '特許の審査請求料の繰り延べ期間は？',
+    '外国の商標出願の審査請求はいつまで？',
+    '入管の処分の取消訴訟の期間は？',
+    '健康保険の手続が却下されました。審査請求はいつまで？',
+  ]) {
+    assert.deepEqual(observe(q).selected, [], q)
+    assert.deepEqual(guidesFor(q), [], q)
+  }
+  for (const [q, id] of [
+    ['行政処分への審査請求書の提出期限と提出先は？', 'appeal-address'],
+    ['審査請求の期限も主張書面の提出先も聞きたい', 'appeal-documents'],
+  ]) {
+    assert.deepEqual(observe(q).selected, ['appeal'], q)
+    assert.deepEqual(
+      guidesFor(q).map((g) => g.id),
+      [id],
+      q,
+    )
+  }
+  assert.deepEqual(
+    observe('国民年金は何歳まで？ 役所の処分への審査請求の期限と取消訴訟の期間も教えて').selected.sort(),
+    ['appeal', 'national', 'suit'],
+  )
+  assert.deepEqual(observe('特許出願の審査請求と、一般の行政処分の審査請求の期間を比べたい。').selected, [
+    'appeal',
+  ])
+})
+test('掲載箇所だけを確認した資料にハッシュを加えたり出典をすり替えたりした記録を拒む', async () => {
+  const row = await guideRecord('patent-fast', read)
+  for (const ref of row.sources) {
+    assert.ok('locator' in ref)
+    assert.equal(ref.verification, 'location')
+    assert.ok(!('sha256' in ref))
+  }
+  for (const change of [
+    { locator: '問100' },
+    { url: 'https://example.org/api' },
+    { verification: 'checked' },
+    { sha256: 'a'.repeat(64) },
+  ]) {
+    const value = structuredClone(row)
+    Object.assign(value.sources[0], change)
+    assert.equal(await verifyGuide(value, read), false)
+  }
 })

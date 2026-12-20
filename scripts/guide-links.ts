@@ -1,14 +1,23 @@
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
+import { fiscalText, fiscalRatePage } from './download-diff.ts'
+import locations from '../data/guide-locations.json' with { type: 'json' }
 import links from '../data/guide-links.json' with { type: 'json' }
 
 const target = 'data/guide-links.lock.json'
 const online = process.argv.includes('--online')
 const update = process.argv.includes('--update')
 const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date())
-type Link = { title: string; url: string; sha256: string; bytes: number; checked: string }
-const saved: Record<string, Link> = update ? {} : JSON.parse(readFileSync(target, 'utf8'))
+type Link = {
+  title: string
+  url: string
+  sha256: string
+  bodySha256?: string
+  bytes: number
+  checked: string
+}
+const saved: Record<string, Link> = JSON.parse(readFileSync(target, 'utf8'))
 function isPublisher(u: URL) {
   return (
     u.protocol === 'https:' &&
@@ -19,9 +28,21 @@ function isPublisher(u: URL) {
   )
 }
 const urls = new Set<string>()
+// Location-only sources are intentionally kept out of the hash comparison.
+for (const [key, source] of Object.entries(locations)) {
+  const u = new URL(source.url)
+  assert.ok(!Object.hasOwn(links, key) && source.verification === 'location')
+  assert.ok(isPublisher(u) && !u.username && !u.password && !u.search)
+  assert.ok(['www.jpo.go.jp', 'laws.e-gov.go.jp'].includes(u.hostname))
+  assert.ok(source.title.trim() && source.locator.trim() && !urls.has(u.href))
+  assert.deepEqual(Object.keys(source).sort(), ['checked', 'locator', 'title', 'url', 'verification'])
+  assert.match(source.checked, /^\d{4}-\d\d-\d\d$/)
+  urls.add(u.href)
+}
 for (const [k, l] of Object.entries(links)) {
   const u = new URL(l.url)
-  assert.ok(isPublisher(u) && !u.username && !u.password && !u.search)
+  const lawText = u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1'
+  assert.ok(isPublisher(u) && !u.username && !u.password && (!u.search || lawText))
   assert.ok(l.title.trim() && !urls.has(u.href), k)
   urls.add(u.href)
   if (!update) {
@@ -29,32 +50,58 @@ for (const [k, l] of Object.entries(links)) {
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
+    if (l.url === fiscalRatePage) assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
+    else assert.equal(row.bodySha256, undefined)
     assert.ok(row.bytes > 1000)
     assert.match(row.checked, /^\d{4}-\d\d-\d\d$/)
   }
 }
+async function download(key: string, url: string, retry = true): Promise<Buffer> {
+  try {
+    const req = await fetch(new URL(url), {
+      signal: AbortSignal.timeout(30000),
+      headers: { 'accept-language': 'ja' },
+    })
+    assert.ok(req.ok, 'HTTP ' + req.status)
+    assert.ok(isPublisher(new URL(req.url)))
+    const bytes = Buffer.from(await req.arrayBuffer())
+    assert.ok(bytes.length > 1000 && /html|pdf/i.test(req.headers.get('content-type') || ''))
+    return bytes
+  } catch (cause) {
+    if (
+      retry &&
+      cause instanceof Error &&
+      (cause.name === 'TimeoutError' || cause.message === 'fetch failed')
+    ) {
+      console.warn(key + ' の取得に失敗したため、もう一度接続します。')
+      return download(key, url, false)
+    }
+    throw new Error(key + ' の配信元を確認できません。 ' + url, { cause })
+  }
+}
+
 if (online || update) {
   const result: Record<string, Link> = {}
   const rows = Object.entries(links)
   for (let start = 0; start < rows.length; start += 3) {
     await Promise.all(
       rows.slice(start, start + 3).map(async ([k, l]) => {
-        const req = await fetch(new URL(l.url), {
-          signal: AbortSignal.timeout(30000),
-          headers: { 'accept-language': 'ja' },
-        })
-        assert.ok(req.ok, k + ' HTTP ' + req.status)
-        const u = new URL(req.url)
-        assert.ok(isPublisher(u))
-        const data = Buffer.from(await req.arrayBuffer())
-        assert.ok(data.length > 1000 && /html|pdf/i.test(req.headers.get('content-type') || ''))
+        const data = await download(k, l.url)
         result[k] = {
           ...l,
           sha256: createHash('sha256').update(data).digest('hex'),
+          ...(l.url === fiscalRatePage ? { bodySha256: fiscalText(data) } : {}),
           bytes: data.length,
           checked: stamp,
         }
-        if (!update && result[k].sha256 !== saved[k].sha256) {
+        const previous = saved[k]
+        const raw = previous?.sha256 === result[k].sha256 && previous.bytes === data.length
+        const sameBody = l.url === fiscalRatePage && previous?.bodySha256 === result[k].bodySha256
+        if (sameBody && !raw)
+          console.log(l.title + '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。')
+        const same = (raw && previous?.bodySha256 === result[k].bodySha256) || (!raw && sameBody)
+        if (same && previous.url === l.url && previous.title === l.title) result[k] = previous
+        if (!update && !same) {
           console.error(l.title + '　配信内容の差分を確認してください。')
           process.exitCode = 1
         }
@@ -73,6 +120,13 @@ console.log(
     (update
       ? 'のファイル指紋を記録しました。'
       : online
-        ? 'を配信元と照合しました。'
+        ? process.exitCode
+          ? 'に配信元との差分があります。'
+          : 'を配信元と照合しました。'
         : 'とファイル指紋の対応を確認しました。'),
+)
+console.log(
+  '掲載箇所の記録 ' +
+    Object.keys(locations).length +
+    '件はURL・位置・記録日を検査し、配信ファイルの照合件数には含めません。',
 )

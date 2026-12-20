@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { getRule, decide } from '../src/registry.ts'
 import { begin } from '../src/consult/plan/index.ts'
+import { topicsFor } from '../src/consult/plan/topics.ts'
+import { guidesFor } from '../src/consult/guides.ts'
 import { optionsFor } from '../src/consult/options.ts'
 import { progress, proposals, answer, start } from '../src/consult/dialog.ts'
 import { readReply } from '../src/consult/reply.ts'
@@ -16,8 +18,23 @@ function selection(q: string) {
       : []
 }
 
-test('単独相談は候補順位にかかわらず、誤ったテーマを加えずに判定を開始する', () => {
-  for (const { question, id } of single) assert.deepEqual(selection(question), [id], question)
+test('単独相談で追加のテーマを選ばない。課税処分は訴訟分野を検出しても一般の計算を始めない', () => {
+  // Keep the classifier corpus and its labels intact. One question about
+  // revocation belongs to the litigation topic, but depends on tax procedure.
+  const guided = []
+  for (const { question, id } of single) {
+    if (id === 'suit' && /課税処分/.test(question)) {
+      assert.ok(topicsFor(question).withheld?.includes(id), question)
+      assert.deepEqual(selection(question), [], question)
+      assert.deepEqual(
+        guidesFor(question).map((g) => g.id),
+        ['tax-appeal'],
+        question,
+      )
+      guided.push(question)
+    } else assert.deepEqual(selection(question), [id], question)
+  }
+  assert.deepEqual(guided, ['課税処分取消の出訴期間は？'])
 })
 
 test('労働の制度の名前が同じでも、計算や比較で答えられない手続は自動選択しない', () => {
