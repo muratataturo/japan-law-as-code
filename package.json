@@ -37,6 +37,7 @@
     "site:verify": "node scripts/check-site.ts --online",
     "preview": "vite preview --host 127.0.0.1",
     "e2e": "playwright test",
+    "e2e:check": "node scripts/browser-set.ts",
     "wages:check": "node scripts/wages.ts",
     "wages:verify": "node scripts/wages.ts --online",
     "wages:refresh": "node scripts/wages.ts --refresh",
