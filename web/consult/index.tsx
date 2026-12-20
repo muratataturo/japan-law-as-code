@@ -306,8 +306,14 @@ function Single({
     (!guides.length || guides.some((g) => g.id === 'shift-change'))
       ? clarify(text)
       : undefined
+  const weatherOnly = /天気|天候|明日の気温/.test(text) && !/法|規定|規制|条文|責任|手当|義務/.test(text)
   const canSearch =
-    current.kind === 'choose' && !context && !lookup && !current.matches.length && !guides.length
+    current.kind === 'choose' &&
+    !context &&
+    !lookup &&
+    !current.matches.length &&
+    !guides.length &&
+    !weatherOnly
   const missing = canSearch ? missingDetails(text) : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
   const linkedText = lookup && !lookup.lookup && (
@@ -670,7 +676,9 @@ function Single({
                           ? 'この質問は個別の確認が必要です'
                           : canSearch && /条文|条項|法律|法令|規定|根拠/.test(text)
                             ? '質問文から条文を探せます'
-                            : 'この質問はまだ自動で判定できません')}
+                            : canSearch
+                              ? 'この質問はまだ自動で判定できません'
+                              : '対応するテーマを特定できませんでした')}
                 </h2>
                 {context && (
                   <>
@@ -715,7 +723,9 @@ function Single({
                           ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
                           : current.notices?.length
                             ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
-                            : '近い表現がある条文を最大5件、出典と一緒に表示します。')}
+                            : canSearch
+                              ? '近い表現がある条文を最大5件、出典と一緒に表示します。'
+                              : '言葉を変えて質問するか、収録済みのテーマを選んでください。')}
                   </p>
                 )}
                 {missing ? (
