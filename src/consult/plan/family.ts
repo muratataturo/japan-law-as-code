@@ -1,5 +1,6 @@
 import { decide, getRule } from '../../registry.ts'
 import { type Facts } from '../../engine.ts'
+import { unlink } from './share.ts'
 import { start } from '../dialog.ts'
 import type { Part, Plan } from './index.ts'
 import refs from '../../../data/references.lock.json' with { type: 'json' }
@@ -93,6 +94,7 @@ export function canCombineFamily(plan: Plan) {
 }
 
 function replaceFamily(plan: Plan, next: Part[], family?: FamilyInput): Plan {
+  for (const id of familyIds) plan = unlink(plan, id)
   const first = plan.items.findIndex((x) => isFamily(x.session.rule.id))
   const items = [
     ...plan.items.slice(0, first),

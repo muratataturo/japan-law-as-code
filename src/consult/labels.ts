@@ -13,6 +13,28 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  estateprice: {
+    count: ['税法上の法定相続人数', '法定相続人の数', '法定相続人', '法定相続人数'],
+    net: ['課税価格の合計額', '課税価格の合計', '課税価格合計'],
+  },
+  lifeallowance: {
+    count: ['税法上の法定相続人数', '法定相続人の数', '法定相続人', '法定相続人数'],
+    received: ['死亡保険金の合計', '死亡保険金合計', '死亡保険金'],
+  },
+  deathpay: {
+    count: ['税法上の法定相続人数', '法定相続人の数', '法定相続人', '法定相続人数'],
+    received: ['死亡退職金の合計', '死亡退職金合計', '死亡退職金'],
+  },
+  minorcredit: { age: ['相続時の満年齢', '財産を取得したときの年齢', '相続開始時の年齢'] },
+  disabilitycredit: { age: ['相続時の満年齢', '財産を取得したときの年齢', '相続開始時の年齢'] },
+  spousecap: {
+    net: ['課税価格の合計額', '課税価格の合計', '課税価格合計'],
+    acquired: ['配偶者が取得した課税価格'],
+  },
+  giftadd: {
+    recent: ['直近3年の対象贈与', '相続開始前3年以内の贈与額'],
+    earlier: ['3年より前の対象贈与', '3年より前の加算対象額'],
+  },
   giftfile: { givenYear: ['贈与を受けた年', '贈与年', '贈与された年'] },
   standardpay: { remuneration: ['算定済みの報酬月額', '健康保険の報酬月額'] },
   sick: { absent: ['連続休業日数', '労務不能日数'], average: ['標準報酬月額の平均', '平均標準報酬月額'] },

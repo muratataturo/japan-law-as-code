@@ -47,13 +47,15 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// Only these two pages use this rendering. All other bytes must reproduce the pinned file.
+// Only these three pages use this rendering. All other bytes must reproduce the pinned file.
+export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
 export const seniorPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html'
 export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
   const senior = url === seniorPage
-  if (url !== breakPage && !senior) return
+  const nhi = url === nhiPage
+  if (url !== breakPage && !senior && !nhi) return
   const text = bytes.toString('latin1')
   const header =
     '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->'
@@ -64,12 +66,13 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||
-    (senior && text.split('&nbsp;').length !== 12)
+    (senior && text.split('&nbsp;').length !== 12) ||
+    (nhi && text.split('&nbsp;').length !== 2)
   )
     return
   const gap = '<!--\r\n\r\n-->'
   const raw = Buffer.from(
-    (senior ? text.replaceAll('&nbsp;', '&#160;') : text)
+    (senior || nhi ? text.replaceAll('&nbsp;', '&#160;') : text)
       .replace(header, gap)
       .replaceAll(mobile, gap)
       .replaceAll(br, '<!---->'),

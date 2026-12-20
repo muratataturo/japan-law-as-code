@@ -1,3 +1,5 @@
+import type { Plan } from './index.ts'
+
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
@@ -10,6 +12,8 @@ const shared: [string, string, string[], string][] = [
     ['spouse', 'children', 'grandchildren', 'ancestors', 'full', 'half'],
     '相続人の範囲と人数が同じ場合',
   ],
+  ['minorcredit', 'disabilitycredit', ['age'], '同じ相続で、同じ人が財産を取得したときの満年齢を使う場合'],
+  ['estateprice', 'spousecap', ['net'], '同じ相続で、全員の課税価格の合計額が同じ場合'],
   ['interest', 'damages', ['principal'], '同じ貸付の元本を比べる場合'],
   ['pensionbase', 'pensionwork', ['age', 'qualified'], '同じ人の同じ年金記録で、受給資格期間が共通する場合'],
   ['adult', 'election', ['born'], '同じ人について確認する場合'],
@@ -17,6 +21,26 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string) {
+  const counted = ['estateprice', 'lifeallowance', 'deathpay']
+  if (counted.includes(dest) && from !== dest && (from === 'allowance' || counted.includes(from)))
+    return {
+      kind: from === 'allowance' ? ('result' as const) : ('answer' as const),
+      keys: ['count'],
+      condition: '同じ相続で、放棄・養子の扱いを反映した税法上の人数が共通の場合',
+    }
+  if (from === 'estateprice' && dest === 'estate')
+    return {
+      kind: 'result' as const,
+      keys: ['taxable'],
+      condition: '同じ相続で、基礎控除を引いた後の金額を税額の計算に使う場合',
+    }
+  const opened = ['legitime', 'giftperiod', 'giftadd']
+  if (from !== dest && opened.includes(from) && opened.includes(dest))
+    return {
+      kind: 'answer' as const,
+      keys: ['opened'],
+      condition: '同じ人が亡くなった日を相続開始日とする場合',
+    }
   const deathDates = ['renounce', 'lastreturn', 'estatefile', 'landheir']
   if (from !== dest && deathDates.includes(from) && deathDates.includes(dest))
     return {
@@ -33,4 +57,30 @@ export function sharing(from: string, dest: string) {
   }
   const mapping = shared.find(([a, b]) => (a === from && b === dest) || (b === from && a === dest))
   if (mapping) return { kind: 'answer' as const, keys: mapping[2], condition: mapping[3] }
+}
+
+export function unlink(plan: Plan, from: string): Plan {
+  // A result can depend on an imported answer with a different name. Find
+  // all dependent topics before removing any edges, regardless of their order.
+  const affected = new Set([from])
+  for (const id of affected) {
+    for (const item of plan.items)
+      if (Object.values(item.origins).some((link) => link.from === id)) affected.add(item.session.rule.id)
+  }
+  const items = plan.items.map((item) => {
+    const paths = Object.entries(item.origins).filter(([, link]) => affected.has(link.from))
+    if (!paths.length) return item
+    const facts = { ...item.session.facts }
+    const origins = { ...item.origins }
+    for (const [key] of paths) {
+      delete facts[key]
+      delete origins[key]
+    }
+    return {
+      session: { ...item.session, facts, last: undefined, editing: undefined },
+      origins,
+      confirmed: false,
+    }
+  })
+  return { ...plan, items }
 }

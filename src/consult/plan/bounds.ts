@@ -355,7 +355,16 @@ const limits: Record<string, Boundary> = {
   },
 }
 // When two independent requests appear together, keep the one we can resolve.
-export function outsidePurpose(text: string, id: string) {
+export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<string, string>) {
+  if (topics && (id === 'salary' || id === 'estate' || id === 'gift')) {
+    // Only remove the explicitly named relief already handled as its own question.
+    if (topics.has('spousecap')) text = text.replace(/(?:配偶者|妻|夫)の?(?:税額)?軽減/g, '配偶者分')
+    if (topics.has('lifeallowance') || topics.has('deathpay'))
+      text = text.replace(
+        /(?:死亡保険金|死亡退職金|生命保険金)(?:[とや・](?:死亡保険金|死亡退職金|生命保険金))?の?非課税(?:の|枠|限度額)?/g,
+        '死亡給付分',
+      )
+  }
   // Do not turn the due date of a separately named pension payment into a tax filing question.
   if (['salary', 'income', 'gift', 'estate', 'allowance'].includes(id))
     text = text.replace(/国民年金(?:の?保険料)?(?:の)?納付(?:期限|方法|先)/g, '国民年金')

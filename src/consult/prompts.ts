@@ -29,6 +29,60 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  estateprice: {
+    net: '基礎控除を引く前に、各人の課税価格を合計するといくらですか？',
+    count: '放棄がなかったとして、養子の上限を反映した法定相続人は何人ですか？',
+    applicability: '非課税や債務、贈与の加算と相続人の数え方は確認済みですか？',
+  },
+  lifeallowance: {
+    count: '放棄がなかったとして、養子の上限を反映した法定相続人は何人ですか？',
+    recipients: 'どの受取人の分を合計しましたか？',
+    received: '選んだ方々の死亡保険金のうち、被相続人の保険料負担分は合計いくらですか？',
+    applicability: '保険料の負担者・受取人と法定相続人の数は確認済みですか？',
+  },
+  deathpay: {
+    count: '放棄がなかったとして、養子の上限を反映した法定相続人は何人ですか？',
+    recipients: 'どの受取人の分を合計しましたか？',
+    received: '選んだ方々の死亡退職金は合計いくらですか？',
+    applicability: '死亡後3年以内に支給が確定し、受取人と人数も確認済みですか？',
+  },
+  minorcredit: {
+    age: '相続や遺贈で財産を取得したとき、満何歳でしたか？',
+    applicability: '法定相続人で、国内居住と未成年者控除の利用歴は確認済みですか？',
+  },
+  disabilitycredit: {
+    age: '相続や遺贈で財産を取得したとき、満何歳でしたか？',
+    kind: '取得した時点の障害区分はどちらですか？',
+    applicability: '法定相続人で、国内居住と障害者控除の利用歴は確認済みですか？',
+  },
+  spousecap: {
+    net: '基礎控除を引く前に、各人の課税価格を合計するといくらですか？',
+    family: '相続放棄がなかったとすると、配偶者と一緒に相続する方は誰ですか？',
+    acquired: 'そのうち、配偶者が実際に取得した分の課税価格はいくらですか？',
+    applicability: '法律上の配偶者で、申告期限までに全ての分割が済んでいますか？',
+  },
+  surcharge: {
+    relation: '亡くなった方から見て、財産を取得した方の続柄はどれですか？',
+    applicability: '代襲や養子縁組の有無がはっきりし、相続時精算課税等はありませんか？',
+  },
+  funeral: {
+    expense: '何のために支払った費用ですか？',
+    applicability: '負担した方の資格と費用の内訳は確認済みですか？',
+  },
+  ritualasset: {
+    use: '引き継いだ墓石や仏具などは、どんな用途で使っていましたか？',
+    applicability: '相続前から所有していた物で、用途ははっきりしていますか？',
+  },
+  giftperiod: {
+    opened: '贈与した方が亡くなった日はいつですか？',
+    applicability: 'その人の財産を相続などでも取得し、特例のない暦年贈与を確認していますか？',
+  },
+  giftadd: {
+    opened: '贈与した方が亡くなった日はいつですか？',
+    recent: '相続開始前3年以内の対象贈与は、贈与時の価額でいくらですか？',
+    earlier: '対象期間中で3年より前の贈与は合計いくらですか？ 該当がなければ0円です。',
+    applicability: 'その人の財産を相続などでも取得し、特例のない暦年贈与を確認していますか？',
+  },
   renounce: {
     known: 'ご自身に相続が始まったと知ったのはいつですか？',
     applicability: '財産の処分や期間の伸長など、特別な事情はありますか？',

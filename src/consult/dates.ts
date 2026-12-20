@@ -82,15 +82,18 @@ const known = {
 const moved = {
   after: /^(?:に)?(?:新しい住所|新住所|新居)に住み始め/,
 }
+const opened = {
+  before: /(?:相続開始日|死亡日|亡くなった日)(?:は|が|:)?$/,
+  after: /^(?:に)?(?:相続が始まった|相続開始|亡くなっ|死亡(?!を知った|の事実))/,
+}
 const roles: Record<string, Record<string, Clue>> = {
   renounce: { known },
   lastreturn: { known },
   estatefile: { known },
+  giftperiod: { opened },
+  giftadd: { opened },
   legitime: {
-    opened: {
-      before: /(?:相続開始日|死亡日|亡くなった日)(?:は|が|:)?$/,
-      after: /^(?:に)?(?:相続が始まった|相続開始|亡くなっ|死亡(?!を知った|の事実))/,
-    },
+    opened,
     discovered: {
       before: /(?:侵害を知った日|侵害を認識した日)(?:は|が|:)?$/,
       after: /^(?:に)?(?:遺留分の?)?侵害を知(?:った|りまし)/,

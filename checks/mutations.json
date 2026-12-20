@@ -5321,5 +5321,668 @@
         ]
       }
     ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "基礎控除後にマイナスを許す",
+    "before": "Math.max(0, net - amount)",
+    "after": "net - amount",
+    "caught": [
+      "estateprice-lower"
+    ],
+    "differences": [
+      {
+        "id": "estateprice-lower",
+        "rule": "estateprice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "taxable",
+            "expected": 0,
+            "actual": -16000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "死亡保険金の枠を1人600万円に変える",
+    "before": "5_000_000 * count",
+    "after": "6_000_000 * count",
+    "caught": [
+      "lifeallowance-over",
+      "deathpay-ab",
+      "lifeallowance-limit",
+      "lifeallowance-plus",
+      "lifeallowance-below",
+      "deathpay-limit",
+      "deathpay-plus",
+      "deathpay-below"
+    ],
+    "differences": [
+      {
+        "id": "lifeallowance-over",
+        "rule": "lifeallowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "exempt",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "included",
+            "expected": 5000000,
+            "actual": 2000000
+          }
+        ]
+      },
+      {
+        "id": "deathpay-ab",
+        "rule": "deathpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "exempt",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "included",
+            "expected": 15000000,
+            "actual": 12000000
+          }
+        ]
+      },
+      {
+        "id": "lifeallowance-limit",
+        "rule": "lifeallowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          }
+        ]
+      },
+      {
+        "id": "lifeallowance-plus",
+        "rule": "lifeallowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "exempt",
+            "expected": 15000000,
+            "actual": 15000001
+          },
+          {
+            "key": "included",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lifeallowance-below",
+        "rule": "lifeallowance",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 10000000,
+            "actual": 12000000
+          }
+        ]
+      },
+      {
+        "id": "deathpay-limit",
+        "rule": "deathpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          }
+        ]
+      },
+      {
+        "id": "deathpay-plus",
+        "rule": "deathpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 15000000,
+            "actual": 18000000
+          },
+          {
+            "key": "exempt",
+            "expected": 15000000,
+            "actual": 15000001
+          },
+          {
+            "key": "included",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "deathpay-below",
+        "rule": "deathpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 10000000,
+            "actual": 12000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "放棄した人の死亡退職金にも枠を付ける",
+    "before": "eligible ? 5_000_000",
+    "after": "(eligible || !life) ? 5_000_000",
+    "caught": [
+      "deathpay-c"
+    ],
+    "differences": [
+      {
+        "id": "deathpay-c",
+        "rule": "deathpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 0,
+            "actual": 15000000
+          },
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 5000000
+          },
+          {
+            "key": "included",
+            "expected": 5000000,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "未成年者控除を20歳までとする",
+    "before": "ageRelief(age, 18",
+    "after": "ageRelief(age, 20",
+    "caught": [
+      "minorcredit-fifteen",
+      "minorcredit-last",
+      "minorcredit-adult",
+      "minorcredit-infant"
+    ],
+    "differences": [
+      {
+        "id": "minorcredit-fifteen",
+        "rule": "minorcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          },
+          {
+            "key": "credit",
+            "expected": 300000,
+            "actual": 500000
+          }
+        ]
+      },
+      {
+        "id": "minorcredit-last",
+        "rule": "minorcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 1,
+            "actual": 3
+          },
+          {
+            "key": "credit",
+            "expected": 100000,
+            "actual": 300000
+          }
+        ]
+      },
+      {
+        "id": "minorcredit-adult",
+        "rule": "minorcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 0,
+            "actual": 2
+          },
+          {
+            "key": "credit",
+            "expected": 0,
+            "actual": 200000
+          }
+        ]
+      },
+      {
+        "id": "minorcredit-infant",
+        "rule": "minorcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 18,
+            "actual": 20
+          },
+          {
+            "key": "credit",
+            "expected": 1800000,
+            "actual": 2000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "特別障害者の年額を半減",
+    "before": "kind === 'special' ? 200_000",
+    "after": "kind === 'special' ? 100_000",
+    "caught": [
+      "disabilitycredit-special",
+      "disabilitycredit-young"
+    ],
+    "differences": [
+      {
+        "id": "disabilitycredit-special",
+        "rule": "disabilitycredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "annual",
+            "expected": 200000,
+            "actual": 100000
+          },
+          {
+            "key": "credit",
+            "expected": 4000000,
+            "actual": 2000000
+          }
+        ]
+      },
+      {
+        "id": "disabilitycredit-young",
+        "rule": "disabilitycredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "annual",
+            "expected": 200000,
+            "actual": 100000
+          },
+          {
+            "key": "credit",
+            "expected": 14000000,
+            "actual": 7000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "配偶者軽減の基準額を小さい方に変更",
+    "before": "Math.max(160_000_000 * d",
+    "after": "Math.min(160_000_000 * d",
+    "caught": [
+      "spousecap-floor",
+      "spousecap-plus",
+      "spousecap-parents",
+      "spousecap-siblings",
+      "spousecap-alone"
+    ],
+    "differences": [
+      {
+        "id": "spousecap-floor",
+        "rule": "spousecap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 160000000,
+            "actual": 100000000
+          },
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "spousecap-plus",
+        "rule": "spousecap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 160000000,
+            "actual": 100000000
+          }
+        ]
+      },
+      {
+        "id": "spousecap-parents",
+        "rule": "spousecap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 266666000,
+            "actual": 160000000
+          }
+        ]
+      },
+      {
+        "id": "spousecap-siblings",
+        "rule": "spousecap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 300000000,
+            "actual": 160000000
+          },
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "spousecap-alone",
+        "rule": "spousecap",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 300000000,
+            "actual": 160000000
+          },
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "代襲した孫と代襲のない孫養子を逆転",
+    "before": "['spouse', 'direct', 'represent']",
+    "after": "['spouse', 'direct', 'adopted']",
+    "caught": [
+      "surcharge-adopted",
+      "surcharge-represent"
+    ],
+    "differences": [
+      {
+        "id": "surcharge-adopted",
+        "rule": "surcharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rate",
+            "expected": 20,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "surcharge-represent",
+        "rule": "surcharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rate",
+            "expected": 0,
+            "actual": 20
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "香典返しを葬式費用に含める",
+    "before": "'wake', 'religious'].includes(expense)",
+    "after": "'wake', 'religious', 'return'].includes(expense)",
+    "caught": [
+      "funeral-return"
+    ],
+    "differences": [
+      {
+        "id": "funeral-return",
+        "rule": "funeral",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deductible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "投資目的の仏具も非課税とする",
+    "before": "use === 'worship'",
+    "after": "use !== 'stock'",
+    "caught": [
+      "ritualasset-investment"
+    ],
+    "differences": [
+      {
+        "id": "ritualasset-investment",
+        "rule": "ritualasset",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "相続開始前3年の経過措置の最終年を1年短縮",
+    "before": "year <= 2026 ? recentStart",
+    "after": "year < 2026 ? recentStart",
+    "caught": [
+      "giftperiod-three"
+    ],
+    "differences": [
+      {
+        "id": "giftperiod-three",
+        "rule": "giftperiod",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2023-12-31",
+            "actual": "2024-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "inheritanceTax",
+    "title": "生前贈与の加算時の100万円を贈与税の基礎控除と混同",
+    "before": "Math.min(earlier, 1_000_000)",
+    "after": "Math.min(earlier, 1_100_000)",
+    "caught": [
+      "giftadd-extended",
+      "giftadd-first"
+    ],
+    "differences": [
+      {
+        "id": "giftadd-extended",
+        "rule": "giftadd",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1000000,
+            "actual": 1100000
+          },
+          {
+            "key": "added",
+            "expected": 1100000,
+            "actual": 1000000
+          }
+        ]
+      },
+      {
+        "id": "giftadd-first",
+        "rule": "giftadd",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1000000,
+            "actual": 1000001
+          },
+          {
+            "key": "added",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

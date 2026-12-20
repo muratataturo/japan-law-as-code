@@ -1479,6 +1479,63 @@
       "htmlTitle": "No.4102 相続税がかかる場合｜国税庁"
     },
     {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm",
+      "examples": [
+        "ritualasset-worship"
+      ],
+      "rules": [
+        "ritualasset"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16305,
+      "sha256": "720ad35cf56662d8412e8bf77c74edb106495f05923c677da6ce714eaf21ae77",
+      "htmlTitle": "No.4108 相続税がかからない財産｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4114.htm",
+      "examples": [
+        "lifeallowance-over"
+      ],
+      "rules": [
+        "lifeallowance"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15382,
+      "sha256": "b83e3a13967396b8e23f190e9610d53a32bcc093cea0c3e18b334aef647a6b0b",
+      "htmlTitle": "No.4114 相続税の課税対象になる死亡保険金｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4117.htm",
+      "examples": [
+        "deathpay-ab",
+        "deathpay-c"
+      ],
+      "rules": [
+        "deathpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18564,
+      "sha256": "d5e2dc786562d244916ee4ba1d76859385c24437e7949dd9e3471753366247e7",
+      "htmlTitle": "No.4117 相続税の課税対象になる死亡退職金｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm",
+      "examples": [
+        "funeral-wake"
+      ],
+      "rules": [
+        "funeral"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14555,
+      "sha256": "00fc18be86e702802a040a8bcc943cbe6ffd7f5b9a806411d1fbe652e38ad7f1",
+      "htmlTitle": "No.4129 相続財産から控除できる葬式費用｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
       "examples": [
         "inheritance-parents",
@@ -1496,9 +1553,14 @@
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
-      "examples": [],
+      "examples": [
+        "estateprice-family"
+      ],
       "rules": [
-        "estate"
+        "estate",
+        "estateprice",
+        "spousecap",
+        "surcharge"
       ],
       "fragments": [],
       "type": "text/html",
@@ -1522,13 +1584,88 @@
       "htmlTitle": "No.4155 相続税の税率｜国税庁"
     },
     {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+      "examples": [
+        "surcharge-adopted"
+      ],
+      "rules": [
+        "surcharge"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14616,
+      "sha256": "b94d803b5888a6061e065053097fa09f86c130d621e67348ef5e3667b48cd264",
+      "htmlTitle": "No.4157 相続税額の2割加算｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4158.htm",
+      "examples": [
+        "spousecap-floor"
+      ],
+      "rules": [
+        "spousecap"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14670,
+      "sha256": "384055913b5375e2b4aead503c1db0efc111364abab775c69612415351142689",
+      "htmlTitle": "No.4158 配偶者の税額の軽減｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm",
+      "examples": [
+        "giftadd-extended",
+        "giftperiod-three"
+      ],
+      "rules": [
+        "giftadd",
+        "giftperiod"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 25831,
+      "sha256": "3656597c84630eb2439ca9bfd48fa4ce6e8b2fd6c4669874551a8c40b7909cd4",
+      "htmlTitle": "No.4161 贈与財産の加算と税額控除（暦年課税）｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4164.htm",
+      "examples": [
+        "minorcredit-fifteen"
+      ],
+      "rules": [
+        "minorcredit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15424,
+      "sha256": "210e1d2a424f7597f90e086e15e93270b96b62bf30f6870241450bbdd2a2004c",
+      "htmlTitle": "No.4164 未成年者の税額控除｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4167.htm",
+      "examples": [
+        "disabilitycredit-standard"
+      ],
+      "rules": [
+        "disabilitycredit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14263,
+      "sha256": "f8ea7333bee151b1d07f5aed5b77c440fa1403b6ef6e1233bc0f8b83921ab438",
+      "htmlTitle": "No.4167 障害者の税額控除｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm",
       "examples": [
         "allowance-adopted",
         "allowance-natural"
       ],
       "rules": [
-        "allowance"
+        "allowance",
+        "deathpay",
+        "estateprice",
+        "lifeallowance"
       ],
       "fragments": [],
       "type": "text/html",

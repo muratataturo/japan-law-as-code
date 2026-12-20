@@ -38,7 +38,7 @@ export function successionTopics(
     if (!notices.includes(text)) notices.push(text)
   }
   const timeQuestion = time.test(s)
-  const forms = paperwork.test(s)
+  const forms = paperwork.test(s.replace(/葬[式儀祭]費用/g, '葬式'))
   const death = inheritanceStart.exec(s) ?? /相続(?:の|に伴う)手続/.exec(s)
   const general =
     death &&
