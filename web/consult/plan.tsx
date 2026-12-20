@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { LeaveDates, TopUp } from './parent-benefits.tsx'
 import { SchoolCalendar } from './school-calendar.tsx'
 import { asOf } from '../../src/source.ts'
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
@@ -183,8 +184,18 @@ export function PlanBoard({
         <SchoolCalendar key={'school-' + plan.question} plan={plan} update={update} open={open} />
       )}
       {(focus || started) && (
-        <BenefitComparison key={plan.question} plan={plan} update={update} choose={choose} open={open} />
+        <BenefitComparison
+          key={'death-' + plan.question}
+          plan={plan}
+          update={update}
+          choose={choose}
+          open={open}
+        />
       )}
+      {(focus || started) && (
+        <LeaveDates key={'leave-' + plan.question} plan={plan} update={update} open={open} />
+      )}
+      {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
       {started && <Overview ids={ids} open={open} expanded={false} />}

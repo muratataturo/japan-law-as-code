@@ -23,7 +23,6 @@ test('単独相談は候補順位にかかわらず、誤ったテーマを加�
 test('労働の制度の名前が同じでも、計算や比較で答えられない手続は自動選択しない', () => {
   for (const q of [
     '産後パパ育休の申請書はどこでもらえますか',
-    '育児休業給付は何日分？',
     '介護休業は申請に何が必要？',
     '介護休業給付金はいつ振り込まれますか',
     '育児時間の給与は有給ですか',
@@ -40,6 +39,7 @@ test('労働の制度の名前が同じでも、計算や比較で答えられ�
     assert.deepEqual(selection(q), [], q)
   assert.deepEqual(selection('休業手当の課税と法定休日の日数？'), ['dayoff'])
   assert.deepEqual(selection('法定休日に働いたら何割増し？'), ['premium'])
+  assert.deepEqual(selection('育児休業給付は何日分？'), ['benefitdays'])
   assert.deepEqual(selection('産後パパ育休は何日？'), ['papaleave'])
   assert.deepEqual(selection('介護休業給付金と休憩は何分？'), ['break'])
   assert.deepEqual(selection('子の看護休暇は何日？介護休業給付金は？'), ['childcare'])

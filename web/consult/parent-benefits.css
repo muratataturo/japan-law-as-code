@@ -1,0 +1,246 @@
+.parent-pair {
+  --ink: #123d34;
+  --main: #105c4c;
+  --stroke: #c1dad1;
+  margin: 16px 0;
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.55;
+  background: white;
+  overflow: hidden;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.parent-pair > header {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 16px;
+  background: #e9f4ef;
+  color: var(--main);
+  font-size: 15px;
+}
+.parent-pair p {
+  color: #4b615b;
+  margin: 0;
+  padding: 0 16px 14px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.parent-pair p[role='alert'] {
+  color: #923e20;
+  font-weight: 600;
+}
+.parent-measures {
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  font-weight: 600;
+}
+.parent-measures label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.parent-measures input {
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  min-height: 40px;
+  border: 1px solid #adc9c1;
+  border-radius: 9px;
+  color: var(--ink);
+  padding: 7px 9px;
+  max-width: 100%;
+  min-width: 0;
+  background: white;
+}
+.parent-measures input[type='date'] {
+  min-width: 154px;
+}
+.parent-numeric {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.parent-numeric input {
+  width: 102px;
+  text-align: right;
+}
+.parent-options {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.parent-options button {
+  background: white;
+  border: 1px solid #afccc2;
+  color: var(--main);
+  border-radius: 9px;
+  min-height: 38px;
+  padding: 6px 11px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.parent-options button[aria-pressed='true'] {
+  background: #dbf1e8;
+  border-color: var(--main);
+  color: var(--ink);
+}
+.parent-amount {
+  display: grid;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e3eee9;
+}
+.parent-pair button {
+  cursor: pointer;
+}
+.parent-pair button[type='submit'] {
+  transition: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 0 16px 16px;
+  width: calc(100% - 32px);
+  border: 0;
+  border-radius: 11px;
+  min-height: 46px;
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  background: var(--main);
+}
+.parent-pair button[type='submit']:disabled {
+  background: #f0f3f2;
+  color: #536861;
+  cursor: default;
+}
+.parent-time,
+.parent-stack {
+  padding: 7px 15px 12px;
+}
+.parent-time button,
+.parent-stack button {
+  border: 0;
+  background: white;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 0;
+  text-align: left;
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 13px;
+}
+.parent-time button:hover,
+.parent-stack button:hover,
+.parent-options button:hover {
+  background: #f4f9f8;
+}
+.parent-time button + button,
+.parent-stack button + button {
+  border-top: 1px solid #d9e6e2;
+}
+.parent-time time {
+  display: block;
+  font-size: clamp(16px, 4.8vw, 21px);
+  font-weight: 700;
+}
+.parent-time svg {
+  margin-left: auto;
+  color: var(--main);
+}
+.parent-tile {
+  border-radius: 10px;
+  background: #e1f2eb;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  width: 49px;
+  height: 54px;
+  padding: 5px 2px;
+  flex-shrink: 0;
+}
+.parent-tile b {
+  font-size: 22px;
+}
+.parent-time button + button .parent-tile {
+  background: #f7eadb;
+  color: #78461b;
+}
+.parent-stack > strong {
+  display: block;
+  font-size: 30px;
+  margin: 5px 0;
+  letter-spacing: -0.025em;
+}
+.parent-stack > div {
+  display: flex;
+  height: 9px;
+  border-radius: 5px;
+  overflow: hidden;
+  background: #b56837;
+  margin: 8px 0 5px;
+}
+.parent-stack > div span {
+  background: #216c58;
+}
+.parent-stack button {
+  gap: 7px;
+}
+.parent-stack button b {
+  margin-left: auto;
+  white-space: nowrap;
+  font-size: 15px;
+}
+.parent-stack button::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #216c58;
+  flex-shrink: 0;
+}
+.parent-stack button + button::before {
+  background: #b56837;
+}
+.parent-stack button svg {
+  flex-shrink: 0;
+}
+@media (max-width: 360px) {
+  .parent-measures {
+    padding: 12px;
+  }
+  .parent-options button {
+    padding: 5px 8px;
+  }
+  .parent-pair p {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .parent-stack button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .parent-stack button b {
+    font-size: 13px;
+  }
+  .parent-time button {
+    gap: 8px;
+  }
+  .parent-tile {
+    width: 43px;
+  }
+}

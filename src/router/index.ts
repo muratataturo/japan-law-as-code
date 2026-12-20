@@ -1,3 +1,4 @@
+import { parentBenefitIds, parentBenefitPurposes } from './parent-benefits.ts'
 import { excluded, hintsFor } from './language.ts'
 import { vocabulary } from './vocabulary.ts'
 import { rules } from '../registry.ts'
@@ -20,6 +21,7 @@ function grams(text: string) {
   return features
 }
 type Vector = { weights: Map<string, number>; norm: number }
+const ruleTitles = new Map(rules.map((r) => [r.id, strip(r.name)]))
 const prototypes = rules.map((r) => {
   if (!vocabulary[r.id]) throw new Error('Missing prototypes for ' + r.id)
   const phrases = [...new Set([...vocabulary[r.id], r.name])].map(strip)
@@ -54,6 +56,9 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const text = strip(question.slice(0, 300))
   if (text.length < 2) return { state: 'outside', matches: [] }
   const q = vector(text)
+  const benefits = contextual
+    ? parentBenefitPurposes(question.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
+    : undefined
   const matches = corpus
     .map(({ id, examples }) => {
       const terms = examples
@@ -69,7 +74,9 @@ export function route(question: string, contextual = true, limit = 3): Routing {
           nearest = p
         }
       }
-      const spans = contextual ? hintsFor(id, text) : []
+      const requested = benefits?.get(id)
+      const spans = requested ? [requested] : contextual ? hintsFor(id, text) : []
+      if (benefits && parentBenefitIds.has(id) && !requested && ruleTitles.get(id) !== text) terms.length = 0
       terms.unshift(...spans)
       const direct = terms.length > 0
       const strength = direct
@@ -83,7 +90,25 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         direct,
       }
     })
-    .filter((x) => (!contextual || !excluded(x.id, text)) && (x.direct || x.score >= 38))
+    .filter((x) => {
+      if (benefits?.size && ['papaleave', 'careleave'].includes(x.id)) {
+        if (
+          x.id === 'papaleave' &&
+          !/(?:パパ育休|出生時の?育児休業)(?:は|を|の)?(?:何日|何回|分割|取得|期間|日数|いつから|いつまで)/.test(
+            text,
+          )
+        )
+          return false
+        if (
+          x.id === 'careleave' &&
+          !/介護休業と介護休暇|介護休暇と介護休業|介護休業(?:は|を|の)?(?:何日|何回|分割|取得|期間|日数|いつから|いつまで)/.test(
+            text,
+          )
+        )
+          return false
+      }
+      return (!contextual || !excluded(x.id, text)) && (x.direct || x.score >= 38)
+    })
     .sort((a, b) => b.score - a.score || (a.id < b.id ? -1 : 1))
     .slice(0, limit)
   if (!matches.length) return { state: 'outside', matches: [] }

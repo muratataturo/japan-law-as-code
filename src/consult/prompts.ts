@@ -29,6 +29,102 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  benefitqual: {
+    scheme: 'どの休業の給付について調べますか？',
+    insuredMonths: '休業開始前2年間のみなし被保険者期間は通算何か月ですか？',
+    applicability: '対象の月数は原則の方法で確認できましたか？',
+  },
+  benefitend: {
+    born: 'お子さんの生年月日を教えてください。',
+    stage: 'どの年齢まで給付を受けるケースですか？',
+    applicability: '給付の対象期間を確定できていますか？',
+  },
+  benefitdays: {
+    fromDay: '支給単位期間の初日はいつですか？',
+    throughDay: '同じ支給単位期間の末日はいつですか？',
+    unitKind: 'この期間の後も休業が続きますか？',
+    applicability: '育休か介護休業で、今回の支給単位期間は確定していますか？',
+  },
+  childwork: {
+    workDays: 'その期間に働いたのは何日ですか？',
+    workMinutes: 'その期間に働いた時間は合計何分ですか？',
+    applicability: '通常の育休がまだ続く期間の、一時的な勤務ですか？',
+  },
+  birthwork: {
+    birthDays: '給付対象になる産後パパ育休は合計何日ですか？',
+    workDays: 'その期間に働いたのは何日ですか？',
+    workMinutes: 'その期間に働いた時間は合計何分ですか？',
+    applicability: '分割しない1回の産後パパ育休で、勤務の扱いを確認しましたか？',
+  },
+  carework: {
+    calendarDays: '今回の支給単位は暦の上で何日間ですか？',
+    workDays: 'その期間に働いたのは何日ですか？',
+    applicability: '介護休業のこの期間中も雇用が続きましたか？',
+  },
+  leavepay: {
+    wageDay: '休業開始時の賃金日額はいくらですか？',
+    paidDays: '今回の給付は何日分ですか？',
+    priorDays: '産後パパ育休も含め、前回までに給付の対象になったのは通算何日ですか？',
+    unitPay: 'その休業期間に対応して支払われた賃金はいくらですか？',
+    applicability: 'この期間に適用される基準と、通算180日の区切りを確認できていますか？',
+  },
+  birthpay: {
+    wageDay: '休業開始時の賃金日額はいくらですか？',
+    birthDays: '給付対象になる産後パパ育休は合計何日ですか？',
+    unitPay: 'その休業期間に対応して支払われた賃金はいくらですか？',
+    applicability: '2026年8月改定額が適用され、受給要件と賃金を確認済みですか？',
+  },
+  supportpay: {
+    wageDay: '休業開始時の賃金日額はいくらですか？',
+    supportDays: 'ご自身には対象期間内に何日分の育休給付が出ますか？',
+    partner: '配偶者の育休か、例外の扱いはどれに当たりますか？',
+    applicability: '今回の支援給付で使える対象日数と基準を確認しましたか？',
+  },
+  carepay: {
+    wageDay: '休業開始時の賃金日額はいくらですか？',
+    paidDays: '今回の給付は何日分ですか？',
+    unitPay: 'その休業期間に対応して支払われた賃金はいくらですか？',
+    applicability: '2026年8月改定額が適用され、受給要件と賃金を確認済みですか？',
+  },
+  shortpay: {
+    baseMonth: '通知書に記載の育児時短就業開始時賃金月額はいくらですか？',
+    shortWage: '時短勤務の対象月に支払われた賃金はいくらですか？',
+    applicability: '2026年8月改定額が適用され、受給要件と賃金を確認済みですか？',
+  },
+  benefitfree: {
+    kind: 'どの給付を受けましたか？',
+    benefit: '対象の給付金をいくら受け取りましたか？',
+    applicability: '会社の手当や給与を含まず、雇用保険からの給付だけですか？',
+  },
+  leavefile: {
+    fromDay: '最初の支給単位期間が始まった日はいつですか？',
+    applicability: '通常の育児休業給付金の初回の申請ですか？',
+  },
+  carefile: {
+    endDay: '今回の介護休業が終わった日はいつですか？',
+    applicability: '今回の介護休業の最終日以降も雇用が続きますか？',
+  },
+  leavepremium: {
+    fromDay: '育休の初日はいつですか？',
+    throughDay: '育休の最終日はいつですか？',
+    applicability: '分割や就業がない1回の育休として、会社から保険料免除を申し出ますか？',
+  },
+  leavebonus: {
+    fromDay: '育休の初日はいつですか？',
+    throughDay: '育休の最終日はいつですか？',
+    applicability: '分割や就業がない1回の育休として、会社から保険料免除を申し出ますか？',
+    bonusDay: '賞与が支払われた日はいつですか？',
+  },
+  motherpremium: {
+    fromDay: '対象の産前産後休業の初日はいつですか？',
+    throughDay: '対象の産前産後休業の最終日はいつですか？',
+    applicability: '会社員として産休を取り、事業主から免除を申し出ますか？',
+  },
+  carepension: {
+    born: 'お子さんの生年月日を教えてください。',
+    applied: '養育期間の特例を申し出たのはいつですか？',
+    applicability: '出生から養育と厚生年金の加入が続き、ほかに特例の終了事由はありませんか？',
+  },
   schoolstart: { born: 'お子さんはいつ生まれましたか？' },
   nurseage: { born: 'お子さんはいつ生まれましたか？' },
   nursecause: { cause: 'お休みを取りたい理由を教えてください。' },

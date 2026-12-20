@@ -29,6 +29,7 @@ type Unit =
   | '分類'
   | '等級'
   | '付与'
+  | '百分率'
   | '年率'
   | '超過率'
   | '十分の一円'
@@ -151,6 +152,60 @@ const amounts: Record<string, Row> = {
     birthday: ['40歳到達日の翌日', '日付'],
     nextEnd: ['個人別の期間の末日', '日付'],
   },
+  benefitqual: { minimum: ['必要な通算期間', 'か月'], shortfall: ['不足', 'か月'] },
+  benefitend: { reaches: ['年齢到達日', '日付'], end: ['給付対象の最終日', '日付'] },
+  benefitdays: { calendarDays: ['実際の暦日数', '日'], paidDays: ['給付日数', '日分'] },
+  childwork: {
+    dayLimit: ['日数の上限', '日'],
+    timeLimit: ['時間の上限', '分'],
+    byDays: ['日数の条件を満たす', '条件'],
+  },
+  birthwork: {
+    counted: ['端数処理後の就業', '分'],
+    dayLimit: ['日数の上限', '日'],
+    timeLimit: ['時間の上限', '分'],
+    byDays: ['日数の条件を満たす', '条件'],
+  },
+  carework: { rest: ['全日休業日', '日'], dayLimit: ['就業上限', '日'] },
+  leavepay: {
+    daily: ['適用賃金日額', '円'],
+    high: ['67％の対象', '日分'],
+    low: ['50％の対象', '日分'],
+    before: ['賃金調整前', '円'],
+    ceiling: ['賃金との合計の目安上限', '円'],
+    benefit: ['給付額', '円'],
+  },
+  birthpay: {
+    daily: ['適用賃金日額', '円'],
+    high: ['67％の対象', '日分'],
+    low: ['50％の対象', '日分'],
+    before: ['賃金調整前', '円'],
+    ceiling: ['賃金との合計の目安上限', '円'],
+    benefit: ['給付額', '円'],
+  },
+  carepay: {
+    daily: ['適用賃金日額', '円'],
+    high: ['67％の対象', '日分'],
+    low: ['50％の対象', '日分'],
+    before: ['賃金調整前', '円'],
+    ceiling: ['賃金との合計の目安上限', '円'],
+    benefit: ['給付額', '円'],
+  },
+  supportpay: { daily: ['適用賃金日額', '円'], days: ['対象期間', '日分'], benefit: ['上乗せ額', '円'] },
+  shortpay: {
+    pct: ['賃金率', '百分率'],
+    rate: ['支給率', '百分率'],
+    before: ['限度額の適用前', '円'],
+    limited: ['上限適用後', '円'],
+    benefit: ['給付額', '円'],
+  },
+  benefitfree: { excluded: ['非課税の給付', '円'], included: ['合計所得への算入額', '円'] },
+  leavefile: { nominal: ['繰越前の期限', '日付'], deadline: ['通常の申請期限', '日付'] },
+  carefile: { nominal: ['繰越前の期限', '日付'], deadline: ['通常の申請期限', '日付'] },
+  leavepremium: { count: ['免除対象', 'か月'], calendarDays: ['休業期間', '日'] },
+  motherpremium: { count: ['免除対象', 'か月'], calendarDays: ['休業期間', '日'] },
+  leavebonus: { oneMonth: ['1か月の末日', '日付'], end: ['賞与月の末日', '日付'] },
+  carepension: { reached: ['3歳到達日', '日付'], count: ['申出前の対象月の上限', 'か月'] },
   estateprice: { amount: ['基礎控除', '円'], taxable: ['課税遺産総額', '円'] },
   lifeallowance: {
     limit: ['非課税限度額', '円'],
@@ -318,6 +373,7 @@ export function metricValue(rule: string, key: string, val: unknown): string {
       return '第' + val + '級'
     case '付与':
       return val === 5 ? '通常付与' : '週' + val + '日相当'
+    case '百分率':
     case '年率':
       return format(val / 100) + '%'
     case '超過率':

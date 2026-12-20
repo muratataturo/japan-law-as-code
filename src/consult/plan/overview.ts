@@ -5,6 +5,93 @@ import { topicRule } from './topics.ts'
 // Explanations only. No thresholds or amounts in this file are used to compute a decision.
 type Overview = [summary: string, ...paragraphs: string[]]
 const notes: Record<string, Overview> = {
+  benefitqual: [
+    '原則は休業前2年間のみなし被保険者期間が12か月以上。通算した月数を確認します。',
+    'employment.61_7.1',
+    'employment.61_4.1',
+    'employment.61_8.1',
+  ],
+  benefitend: [
+    '通常の育休給付は、原則として1歳に達する日の前日まで。育休の終了日と1日違います。',
+    'employment.61_7.1',
+    'employmentRules.101_22.1',
+  ],
+  benefitdays: [
+    '支給日数は原則30日です。休業の最終期間は終了日までの実日数に変わります。',
+    'employment.61_7.6',
+    'employment.61_4.4',
+  ],
+  childwork: [
+    '継続中の通常の育休では、就業が10日以下か、10日を超えても80時間以内かを見ます。',
+    'employmentRules.101_22.1',
+  ],
+  birthwork: [
+    '出生時の給付では28日間なら就業10日か80時間が目安。休業が短いと上限も変わります。',
+    'employmentRules.101_31.1',
+  ],
+  carework: [
+    '介護休業給付の就業は1支給単位につき10日以内で、全日休業日も必要です。',
+    'employmentRules.101_16.1',
+  ],
+  leavepay: [
+    '通算180日までは原則67％、その後は50％です。休業中に賃金が出ると給付が減る場合があります。',
+    'employment.61_7.6',
+    'employment.61_7.7',
+  ],
+  birthpay: [
+    '出生時の給付は最長28日分、原則67％です。休業中の賃金による調整があります。',
+    'employment.61_8.4',
+    'employment.61_8.5',
+  ],
+  supportpay: [
+    '本人が対象期間に14日以上取得し、配偶者の条件も満たせば最長28日分の13％が加算されます。',
+    'employment.61_10.1',
+    'employment.61_10.6',
+  ],
+  carepay: [
+    '介護休業給付は原則67％です。休業中の賃金額と給付額の合計にも限度があります。',
+    'employment.61_4.4',
+    'employment.61_4.5',
+  ],
+  shortpay: [
+    '時短中の賃金が開始時の90％以下なら原則10％を給付。90％を超えると給付率が下がります。',
+    'employment.61_12.6',
+    'employmentRules.101_47.1',
+  ],
+  benefitfree: [
+    '雇用保険の育児・介護休業等の給付は非課税。会社からの賃金は区別してください。',
+    'employment.12.1',
+    'employment.61_6.5',
+  ],
+  leavefile: [
+    '初回の申請期限は最初の支給単位の初日から4か月が経過する月の末日が原則です。',
+    'employmentRules.101_30.1',
+    'adminHoliday.2.1',
+  ],
+  carefile: [
+    '介護休業の終了日の翌日から2か月が経過する月の末日が原則の申請期限です。',
+    'employmentRules.101_19.1',
+    'adminHoliday.2.1',
+  ],
+  leavepremium: [
+    '開始から終了の翌日までが同月なら、14日以上の育休でも月額保険料の免除を受けられます。',
+    'health.159.1',
+    'employeePension.81_2.1',
+  ],
+  leavebonus: [
+    '育休中の賞与保険料は、賞与月の末日を含む連続1か月超の休業が必要です。',
+    'health.159.1',
+    'employeePension.81_2.1',
+  ],
+  motherpremium: [
+    '産休開始月から、終了日の翌日が属する月の前月までが免除の対象です。',
+    'health.159_3.1',
+    'employeePension.81_2_2.1',
+  ],
+  carepension: [
+    '3歳未満の子の養育で従前より標準報酬月額が低下した月が対象。申出月より前は最大2年までです。',
+    'employeePension.26.1',
+  ],
   schoolstart: [
     '標準の就学は満6歳到達日の翌日以後、最初の4月1日から。4月1日生まれは3月31日生まれと同じ学年です。',
     'school.17.1',

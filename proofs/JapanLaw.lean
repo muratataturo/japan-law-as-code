@@ -1341,4 +1341,144 @@ theorem employer_period_contains (month yearStart : Nat) (h : yearStart ≤ mont
   unfold employerStart
   omega
 
+-- Family-leave benefits. Calendar proofs take the already determined anniversary
+-- and administrative closing dates as inputs. All yen are nonnegative integers.
+def insuredGap (n : Nat) := 12 - n
+theorem insured_gap_exact (n : Nat) :
+    (insuredGap n = 0 ↔ 12 ≤ n) ∧ (n < 12 → n + insuredGap n = 12) := by
+  unfold insuredGap
+  omega
+
+def childBenefitEnd (reached : Nat) := reached - 1
+theorem last_payment_day (reached : Nat) (h : 0 < reached) :
+    childBenefitEnd reached + 1 = reached ∧ childBenefitEnd reached < reached := by
+  unfold childBenefitEnd
+  omega
+
+def unitDays (finalPeriod : Bool) (actual : Nat) := if finalPeriod then actual else 30
+theorem final_units (actual : Nat) :
+    unitDays true actual = actual ∧ unitDays false actual = 30 ∧
+    (unitDays true actual = unitDays false actual ↔ actual = 30) := by
+  simp [unitDays]
+
+def withinWork (days minutes : Nat) := decide (days ≤ 10 ∨ minutes ≤ 4800)
+theorem work_fails_both (d m : Nat) :
+    withinWork d m = false ↔ 10 < d ∧ 4800 < m := by
+  simp [withinWork]
+
+def birthLimit (n : Nat) := (10 * n + 27) / 28
+def birthAllowed (n d m : Nat) :=
+  decide (d ≤ birthLimit n ∨ (m / 60) * 28 ≤ 80 * n)
+theorem birth_limit_ceil (n : Nat) :
+    10 * n ≤ birthLimit n * 28 ∧ birthLimit n * 28 < 10 * n + 28 := by
+  unfold birthLimit
+  omega
+theorem birth_minute_cutoff (n d m : Nat) (h : birthLimit n < d) :
+    birthAllowed n d m = true ↔ m < 60 * (80 * n / 28 + 1) := by
+  simp [birthAllowed]
+  omega
+
+def careAllowed (n d : Nat) := decide (d ≤ 10 ∧ 1 ≤ n - d)
+theorem care_needs_rest (n d : Nat) :
+    careAllowed n d = true ↔ d < n ∧ d ≤ 10 := by
+  simp [careAllowed]
+  omega
+
+def highDays (used days : Nat) := min days (180 - used)
+theorem rate_day_partition (used days : Nat) :
+    highDays used days + (days - highDays used days) = days ∧
+    (highDays used days = days ↔ used + days ≤ 180 ∨ days = 0) ∧
+    (highDays used days = 0 ↔ 180 ≤ used ∨ days = 0) := by
+  unfold highDays
+  omega
+
+def wageWithLimits (care : Bool) (w : Nat) := max 3203 (min w (if care then 18220 else 16540))
+def netBenefit (base cap wage : Nat) := min base (cap - wage)
+def leaveBenefit (daily days high pay : Nat) :=
+  netBenefit ((daily * high * 67 + daily * (days - high) * 50) / 100)
+    (daily * days * 4 / 5) pay
+theorem payment_ceiling (base cap wage : Nat) :
+    netBenefit base cap wage ≤ base ∧
+    (wage ≤ cap → netBenefit base cap wage + wage ≤ cap) ∧
+    (netBenefit base cap wage = 0 ↔ base = 0 ∨ cap ≤ wage) := by
+  unfold netBenefit
+  omega
+theorem adjusted_nonincreasing (base cap a b : Nat) (h : a ≤ b) :
+    netBenefit base cap b ≤ netBenefit base cap a := by
+  unfold netBenefit
+  omega
+theorem care_wage_cap (w : Nat) :
+    3203 ≤ wageWithLimits false w ∧
+    wageWithLimits false w ≤ wageWithLimits true w ∧
+    wageWithLimits false w ≤ 16540 ∧ wageWithLimits true w ≤ 18220 := by
+  simp [wageWithLimits]
+  omega
+
+def supportedDays (partner : Bool) (n : Nat) :=
+  if partner ∧ 14 ≤ n then min 28 n else 0
+theorem support_day_range (partner : Bool) (n : Nat) :
+    (0 < supportedDays partner n ↔ partner ∧ 14 ≤ n) ∧
+    supportedDays partner n ≤ 28 ∧ supportedDays partner n ≤ n := by
+  cases partner
+  · simp [supportedDays]
+  · simp [supportedDays]
+    split <;> omega
+
+def halfUp (n d : Nat) := (2 * n + d) / (2 * d)
+def shortRate (w base : Nat) :=
+  let pct := halfUp (w * 10000) base
+  if w ≥ base then 0 else if w * 10 ≤ base * 9 then 1000
+  else halfUp 90000000 pct - 9000
+def shortDue (raw w : Nat) :=
+  let due := netBenefit raw 484121 w
+  if 2562 < due then due else 0
+theorem short_amount_bounds (raw w : Nat) :
+    (0 < shortDue raw w ↔ 2562 < raw ∧ w + 2562 < 484121) ∧
+    (0 < shortDue raw w → shortDue raw w + w ≤ 484121) := by
+  unfold shortDue netBenefit
+  dsimp only
+  split <;> omega
+theorem short_worked_examples :
+    shortRate 280000 300000 = 643 ∧
+    shortDue (280000 * shortRate 280000 300000 / 10000) 280000 = 18004 ∧
+    shortDue (450000 * shortRate 450000 496200 / 10000) 450000 = 34121 ∧
+    shortDue 45000 450000 ≠ 31121 := by decide
+
+def taxWithoutBenefit (earned benefit : Nat) := earned + benefit - benefit
+theorem benefit_income_excluded (earned a b : Nat) :
+    taxWithoutBenefit earned a = earned ∧
+    taxWithoutBenefit earned a = taxWithoutBenefit earned b := by
+  unfold taxWithoutBenefit
+  omega
+
+def filingMonth (startMonth day duration : Nat) :=
+  startMonth + duration - (if day = 1 then 1 else 0)
+theorem filing_first_day (m d n : Nat) (hn : n > 0) (hd : 1 < d) :
+    filingMonth m 1 n + 1 = filingMonth m d n ∧ filingMonth m d n = m + n := by
+  simp [filingMonth, Nat.ne_of_gt hd]
+  omega
+
+def premiumMonths (mother : Bool) (ends days : Nat) :=
+  if ends = 0 ∧ mother = false ∧ 14 ≤ days then 1 else ends
+theorem premium_exception (ends days : Nat) :
+    premiumMonths true ends days = ends ∧
+    (premiumMonths true ends days < premiumMonths false ends days ↔ ends = 0 ∧ 14 ≤ days) := by
+  simp [premiumMonths]
+  split <;> omega
+
+def bonusExempt (first last oneMonth bonusEnd : Nat) :=
+  decide (first ≤ bonusEnd ∧ bonusEnd ≤ last ∧ oneMonth < last)
+theorem bonus_exact_month (first last oneMonth b : Nat) (h : last ≤ oneMonth) :
+    bonusExempt first last oneMonth b = false := by
+  simp [bonusExempt]
+  omega
+def pensionBack (start stop applied : Nat) :=
+  min stop applied - max start (applied - 24)
+theorem pension_month_cap (start stop applied : Nat) :
+    pensionBack start stop applied ≤ 24 ∧
+    pensionBack start stop applied ≤ stop - start ∧
+    (stop + 24 ≤ applied → pensionBack start stop applied = 0) := by
+  unfold pensionBack
+  omega
+
 end JapanLaw

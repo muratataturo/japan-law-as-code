@@ -53,6 +53,100 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'benefitqual':
+      equal(decide(kind, { applicability, insuredMonths: x, scheme: 'child' }).values.shortfall, y)
+      break
+    case 'benefitend': {
+      const r = decide(kind, {
+        applicability,
+        born: iso(x),
+        stage: ['ordinary', 'first', 'second'][y],
+      }).values
+      equal(r.reaches, iso(z))
+      equal(r.end, iso(u))
+      break
+    }
+    case 'benefitdays':
+      equal(
+        decide(kind, {
+          applicability,
+          fromDay: day(0),
+          throughDay: day(y - 1),
+          unitKind: x ? 'final' : 'regular',
+        }).values.paidDays,
+        z,
+      )
+      break
+    case 'childwork':
+      equal(decide(kind, { applicability, workDays: x, workMinutes: y }).status, z ? 'met' : 'unmet')
+      break
+    case 'birthwork': {
+      const r = decide(kind, { applicability, birthDays: x, workDays: y, workMinutes: z })
+      equal(r.values.dayLimit, u)
+      equal(r.status, v ? 'met' : 'unmet')
+      break
+    }
+    case 'carework':
+      equal(decide(kind, { applicability, calendarDays: x, workDays: y }).status, z ? 'met' : 'unmet')
+      break
+    case 'leavepay':
+      equal(
+        decide(kind, { applicability, wageDay: x, paidDays: y, priorDays: u, unitPay: z }).values.benefit,
+        v,
+      )
+      break
+    case 'birthpay':
+      equal(decide(kind, { applicability, wageDay: x, birthDays: y, unitPay: z }).values.benefit, u)
+      break
+    case 'carepay':
+      equal(decide(kind, { applicability, wageDay: x, paidDays: y, unitPay: z }).values.benefit, u)
+      break
+    case 'supportpay': {
+      const r = decide(kind, {
+        applicability,
+        wageDay: x,
+        supportDays: y,
+        partner: z ? 'enough' : 'short',
+      }).values
+      equal(r.days, u)
+      equal(r.benefit, v)
+      break
+    }
+    case 'shortpay': {
+      const r = decide(kind, { applicability, baseMonth: x, shortWage: y }).values
+      equal(r.rate, z)
+      equal(r.benefit, u)
+      break
+    }
+    case 'benefitfree':
+      equal(decide(kind, { applicability, kind: 'short', benefit: x }).values.included, y)
+      break
+    case 'leavefile':
+    case 'carefile': {
+      const r = decide(kind, {
+        applicability,
+        ...(kind === 'leavefile' ? { fromDay: iso(x) } : { endDay: iso(x - 1) }),
+      })
+      if (z === 0) equal(r.status, 'review')
+      else {
+        equal(r.values.nominal, iso(y))
+        equal(r.values.deadline, iso(z))
+      }
+      break
+    }
+    case 'leavepremium':
+    case 'motherpremium':
+      equal(decide(kind, { applicability, fromDay: iso(x), throughDay: iso(y) }).values.count, z)
+      break
+    case 'leavebonus': {
+      const r = decide(kind, { applicability, fromDay: iso(x), throughDay: iso(y), bonusDay: iso(z) })
+      equal(r.status, v ? 'met' : 'unmet')
+      equal(r.values.oneMonth, iso(u))
+      break
+    }
+    case 'carepension':
+      equal(decide(kind, { applicability, born: iso(x), applied: iso(y) }).values.count, z)
+      break
     case 'schoolstart': {
       const r = decide(kind, { born: iso(x) }).values
       equal(r.elementary, iso(y))
@@ -920,6 +1014,16 @@ try {
   assert.equal(counts.parentpublish, 1001)
   assert.equal(counts.careoptions, 605)
   assert.equal(counts.careinfo, 17532)
+  for (const id of ['leavefile', 'carefile']) assert.equal(counts[id], 2191)
+  for (const id of ['leavepremium', 'motherpremium']) assert.equal(counts[id], 14610)
+  assert.equal(counts.leavebonus, 29220)
+  assert.equal(counts.carepension, 1461 * 9)
+  assert.equal(counts.benefitend, 1461 * 3)
+  assert.equal(counts.leavepay, 9 * 30 * 4 * 9)
+  assert.equal(counts.carepay, 9 * 30 * 4)
+  assert.equal(counts.birthpay, 9 * 28 * 4)
+  assert.equal(counts.shortpay, 3 * Math.ceil(500001 / 109))
+  assert.equal(counts.supportpay, 9 * 61 * 2)
   assert.equal(counts.giftfile, 6)
   assert.equal(counts.estateprice, 103 * 5)
   assert.equal(counts.deathBenefit, 103 * 10 - 2)

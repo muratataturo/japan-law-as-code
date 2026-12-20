@@ -1,17 +1,17 @@
 {
-  "engineId": "32a57f070fc780b59f31ba07013549fc58ada8b18eab3ba8a4341e16f4813d94",
-  "overall": 6412535,
+  "engineId": "759c1e9a74e5ddda59622d08a73998ddc4228a30ee0dbe295df323e1a5c39e79",
+  "overall": 6762930,
   "counts": {
-    "unmet": 1591688,
-    "met": 2824793,
-    "review": 116887,
-    "missing": 362,
-    "invalid": 117806,
-    "calculated": 1760999
+    "unmet": 1663831,
+    "met": 2854707,
+    "review": 117437,
+    "missing": 422,
+    "invalid": 169771,
+    "calculated": 1956762
   },
-  "examples": 927,
-  "exampleDigest": "c6974be754576baa984eb2c2b1c9655c9f0aadc6c8d7c3cc31047637b3867b8d",
-  "scenariosHash": "d8e1fde571bf254012f4d8871f444ded78448c84931e726c906226608a169b72",
+  "examples": 1057,
+  "exampleDigest": "fd502f26a7c9834875a9af9c40c59e44ce6de2f77f6387fd0ce646af6938c997",
+  "scenariosHash": "0218251665343a0544c317d540ec54027a08ac64e338d18e3c44826cbc466926",
   "results": [
     {
       "rule": "wage",
@@ -3445,6 +3445,519 @@
         "civil.143.1",
         "civil.143.2",
         "familycare.21.5"
+      ]
+    },
+    {
+      "rule": "benefitqual",
+      "source": "checks/parentBenefits.ts",
+      "method": "3種類の給付に対し0〜24か月を全て比較し、12か月の両側と期間外を検査。",
+      "rows": 94,
+      "counts": {
+        "invalid": 15,
+        "unmet": 36,
+        "met": 39,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 2,
+        "met": 14,
+        "review": 82,
+        "missing": 83
+      },
+      "sequenceHash": "0e2342ca073eeb5242d6293ea8ddcf0e307f72d36e13d971b417882d50ffc4f5",
+      "refs": [
+        "employment.14.1",
+        "employment.14.3",
+        "employment.61_10.5",
+        "employment.61_12.1",
+        "employment.61_4.1",
+        "employment.61_4.2",
+        "employment.61_7.1",
+        "employment.61_7.3",
+        "employment.61_7.4",
+        "employment.61_8.1",
+        "employment.61_8.3"
+      ]
+    },
+    {
+      "rule": "benefitend",
+      "source": "checks/parentBenefits.ts",
+      "method": "2000〜2031年に生まれる全日と3段階の年齢を、応当日の繰り上がりを用いて再計算。",
+      "rows": 35076,
+      "counts": {
+        "calculated": 35064,
+        "review": 1,
+        "missing": 3,
+        "invalid": 8
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 35065,
+        "missing": 35066,
+        "invalid": 35067
+      },
+      "sequenceHash": "014665ccc59250d92370daaab4bcd1ed05a0501e991fc1ff356cdf33d2b3d4a6",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "employment.61_7.1",
+        "employmentRules.101_22.1",
+        "employmentRules.101_25.1",
+        "employmentRules.101_26.1",
+        "employmentRules.101_27.1"
+      ]
+    },
+    {
+      "rule": "benefitdays",
+      "source": "checks/parentBenefits.ts",
+      "method": "2024年の全開始日で0〜32日間、最終期間と継続中の期間を比較。",
+      "rows": 24172,
+      "counts": {
+        "invalid": 11357,
+        "calculated": 12810,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 29,
+        "review": 24157,
+        "missing": 24158
+      },
+      "sequenceHash": "11f30d3fc0ce69b04b518731959a648637c26a9b0b21fd7afa673b625873b145",
+      "refs": [
+        "employment.61_4.3",
+        "employment.61_4.4",
+        "employment.61_7.5",
+        "employment.61_7.6"
+      ]
+    },
+    {
+      "rule": "childwork",
+      "source": "checks/parentBenefits.ts",
+      "method": "就業日数0〜31日。時間境界の前後と分単位の端数、1日24時間を超す入力、出生時の全28通り。",
+      "rows": 425,
+      "counts": {
+        "met": 157,
+        "invalid": 159,
+        "unmet": 105,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 143,
+        "review": 411,
+        "missing": 412
+      },
+      "sequenceHash": "808c38f014b92740941f70a1cf98d5927ab8401607b96432b4c1d38801666276",
+      "refs": [
+        "employment.61_7.1",
+        "employmentRules.101_22.1"
+      ]
+    },
+    {
+      "rule": "birthwork",
+      "source": "checks/parentBenefits.ts",
+      "method": "就業日数0〜31日。時間境界の前後と分単位の端数、1日24時間を超す入力、出生時の全28通り。",
+      "rows": 11496,
+      "counts": {
+        "met": 2727,
+        "invalid": 8020,
+        "unmet": 744,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 436,
+        "review": 11477,
+        "missing": 11478
+      },
+      "sequenceHash": "11d2347fa9b930fc547af57de81ded224074735275468aac0c54f89f66273665",
+      "refs": [
+        "employment.61_8.1",
+        "employment.61_8.2",
+        "employmentRules.101_31.1",
+        "familycare.9_5.4"
+      ]
+    },
+    {
+      "rule": "carework",
+      "source": "checks/parentBenefits.ts",
+      "method": "0〜32日を就業日数と暦日数の双方で組み合わせ、全日勤務と10日上限を検査。",
+      "rows": 1104,
+      "counts": {
+        "invalid": 573,
+        "met": 286,
+        "unmet": 241,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "met": 2,
+        "unmet": 35,
+        "review": 1090,
+        "missing": 1091
+      },
+      "sequenceHash": "5eac78a1b867430040ceac400526fb6035e7547166a22c42b49410879ce76954",
+      "refs": [
+        "employment.61_4.1",
+        "employment.61_4.3",
+        "employmentRules.101_16.1"
+      ]
+    },
+    {
+      "rule": "leavepay",
+      "source": "checks/parentBenefits.ts",
+      "method": "上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。",
+      "rows": 42793,
+      "counts": {
+        "invalid": 18235,
+        "calculated": 24288,
+        "review": 265,
+        "missing": 5
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 3938,
+        "review": 30866,
+        "missing": 42770
+      },
+      "sequenceHash": "6aef862d731de5222b6fabbf7375815eb380b3de4762430bdd8002a37ae0236d",
+      "refs": [
+        "employment.17.1",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.61_7.6",
+        "employment.61_7.7",
+        "employment.61_8.4",
+        "publicRound.2.1"
+      ]
+    },
+    {
+      "rule": "birthpay",
+      "source": "checks/parentBenefits.ts",
+      "method": "上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。",
+      "rows": 3254,
+      "counts": {
+        "invalid": 1233,
+        "calculated": 2016,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 300,
+        "review": 3235,
+        "missing": 3236
+      },
+      "sequenceHash": "a80b726c972d13aadd265497e05e4e7356e44269ff6cc2c8f530f073135729d5",
+      "refs": [
+        "employment.17.1",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.61_8.4",
+        "employment.61_8.5",
+        "publicRound.2.1"
+      ]
+    },
+    {
+      "rule": "carepay",
+      "source": "checks/parentBenefits.ts",
+      "method": "上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。",
+      "rows": 3584,
+      "counts": {
+        "invalid": 1347,
+        "calculated": 2208,
+        "review": 25,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 330,
+        "review": 2574,
+        "missing": 3566
+      },
+      "sequenceHash": "a7ed5b136eaf7162dc0cb2d82c63268e246732bb2a03ff5303ec2999c4708e16",
+      "refs": [
+        "employment.17.1",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.61_4.4",
+        "employment.61_4.5",
+        "publicRound.2.1"
+      ]
+    },
+    {
+      "rule": "supportpay",
+      "source": "checks/parentBenefits.ts",
+      "method": "配偶者の3区分に本人0〜180日と賃金の上下限の前後を組み合わせる。",
+      "rows": 4410,
+      "counts": {
+        "invalid": 61,
+        "calculated": 4344,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 9,
+        "review": 4393,
+        "missing": 4394
+      },
+      "sequenceHash": "f252f62f32fcdabef7cacc0c27e6fc1b43dbcb29ab1d077e3a7cb9ac40dc1a0b",
+      "refs": [
+        "employment.17.1",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.61_10.1",
+        "employment.61_10.2",
+        "employment.61_10.6",
+        "employment.61_10.7",
+        "employmentRules.101_34.1",
+        "employmentRules.101_37.1",
+        "employmentRules.101_38.1",
+        "publicRound.2.1"
+      ]
+    },
+    {
+      "rule": "shortpay",
+      "source": "checks/parentBenefits.ts",
+      "method": "賃金率と支給率を剰余を使って独立に丸める。90％、100％、最低限度・上限の付近では1円刻みでも照合。",
+      "rows": 48190,
+      "counts": {
+        "invalid": 9057,
+        "calculated": 39129,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 4389,
+        "review": 48176,
+        "missing": 48177
+      },
+      "sequenceHash": "9a9fc4f877d396178fcf6948e8c240fd99804ed9d3f34dfed950e66de5aba668",
+      "refs": [
+        "employment.17.4",
+        "employment.18.1",
+        "employment.61_12.1",
+        "employment.61_12.2",
+        "employment.61_12.6",
+        "employment.61_12.8",
+        "employment.61_12.9",
+        "employmentRules.101_47.1",
+        "publicRound.2.1"
+      ]
+    },
+    {
+      "rule": "benefitfree",
+      "source": "checks/parentBenefits.ts",
+      "method": "5種類で0円から検査上限までの給付と範囲外、対象外手当の混在を検査。",
+      "rows": 53,
+      "counts": {
+        "invalid": 19,
+        "calculated": 30,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 2,
+        "review": 41,
+        "missing": 42
+      },
+      "sequenceHash": "057c0e0403bc24c82f8b407abf86b243afdf6a56d12f04dca86aab3f0ae86f1d",
+      "refs": [
+        "employment.10.1",
+        "employment.10.6",
+        "employment.12.1",
+        "employment.61_6.1",
+        "employment.61_6.2",
+        "employment.61_6.3",
+        "employment.61_6.4",
+        "employment.61_6.5"
+      ]
+    },
+    {
+      "rule": "leavefile",
+      "source": "checks/parentBenefits.ts",
+      "method": "2022〜2027年の開始または終了日を毎日走査。内閣府の休日データと年末年始、土日を使って別経路で検算。",
+      "rows": 2200,
+      "counts": {
+        "calculated": 2039,
+        "review": 153,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2040,
+        "missing": 2193,
+        "invalid": 2194
+      },
+      "sequenceHash": "e48620569080f97a5bdc01e8a38be8b0d97c2d4e68299a8dc72a0a72b98f5a60",
+      "refs": [
+        "adminHoliday.1.1",
+        "adminHoliday.2.1",
+        "civil.143.1",
+        "civil.143.2",
+        "employment.74.1",
+        "employmentRules.101_19.1",
+        "employmentRules.101_30.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "rule": "carefile",
+      "source": "checks/parentBenefits.ts",
+      "method": "2022〜2027年の開始または終了日を毎日走査。内閣府の休日データと年末年始、土日を使って別経路で検算。",
+      "rows": 2200,
+      "counts": {
+        "calculated": 2099,
+        "review": 93,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2100,
+        "missing": 2193,
+        "invalid": 2194
+      },
+      "sequenceHash": "e7ede2e683ef0938a2d384677d673dcd7924a13052352cede3852c07f8eab558",
+      "refs": [
+        "adminHoliday.1.1",
+        "adminHoliday.2.1",
+        "civil.143.1",
+        "civil.143.2",
+        "employment.74.1",
+        "employmentRules.101_19.1",
+        "employmentRules.101_30.1",
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "rule": "leavepremium",
+      "source": "checks/parentBenefits.ts",
+      "method": "うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。",
+      "rows": 24901,
+      "counts": {
+        "invalid": 375,
+        "calculated": 24522,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 2,
+        "review": 24889,
+        "missing": 24890
+      },
+      "sequenceHash": "3eccfd45bd7b1c2d5fcded6538af38510fde7b897bb274efaabbaf24ca053a45",
+      "refs": [
+        "employeePension.81_2.1",
+        "employeePension.81_2.3",
+        "employeeRules.25_2.5",
+        "employeeRules.25_2.6",
+        "health.159.1",
+        "health.159.2",
+        "healthRules.135.4",
+        "healthRules.135.5"
+      ]
+    },
+    {
+      "rule": "leavebonus",
+      "source": "checks/parentBenefits.ts",
+      "method": "うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。",
+      "rows": 98837,
+      "counts": {
+        "invalid": 1110,
+        "unmet": 71017,
+        "met": 26705,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 4,
+        "met": 128,
+        "review": 98821,
+        "missing": 98822
+      },
+      "sequenceHash": "4bbeeb08be57deda394e2b003d28558cf7e2e0e5e996a619a095fb7a9da34b92",
+      "refs": [
+        "civil.143.1",
+        "civil.143.2",
+        "employeePension.81_2.1",
+        "employeePension.81_2.3",
+        "employeeRules.25_2.6",
+        "health.159.1",
+        "health.159.2",
+        "healthRules.135.5"
+      ]
+    },
+    {
+      "rule": "motherpremium",
+      "source": "checks/parentBenefits.ts",
+      "method": "うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。",
+      "rows": 24901,
+      "counts": {
+        "invalid": 375,
+        "calculated": 24522,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 2,
+        "review": 24889,
+        "missing": 24890
+      },
+      "sequenceHash": "e3ad87a843618d24adbb7b54dd003fcca50014b75e3ae868d17bd52b48615fb5",
+      "refs": [
+        "employeePension.81_2_2.1",
+        "health.159_3.1"
+      ]
+    },
+    {
+      "rule": "carepension",
+      "source": "checks/parentBenefits.ts",
+      "method": "うるう年の全誕生日、申出月まで0〜61か月。直近24か月の各月を条件に当てて数える。",
+      "rows": 22705,
+      "counts": {
+        "calculated": 22692,
+        "review": 1,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 22693,
+        "missing": 22694,
+        "invalid": 22695
+      },
+      "sequenceHash": "2653f5382130ce182dd921e2a7b947cca8c636f71bf2bff88a28fcf6bc101afd",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "employeePension.26.1"
       ]
     }
   ]

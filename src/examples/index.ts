@@ -1,3 +1,4 @@
+import { parentBenefitsExamples } from './parentBenefits.ts'
 import { parentingExamples } from './parenting.ts'
 import { inheritanceTaxExamples } from './inheritanceTax.ts'
 import { successionExamples } from './succession.ts'
@@ -31,4 +32,5 @@ export const examples = [
   ...successionExamples,
   ...inheritanceTaxExamples,
   ...parentingExamples,
+  ...parentBenefitsExamples,
 ]

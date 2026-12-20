@@ -1,3 +1,4 @@
+import { parentBenefitIds } from '../../router/parent-benefits.ts'
 import { nursingPurposes } from '../../router/nursing.ts'
 
 const familyIds = ['familyhours', 'familyexempt', 'familynight']
@@ -8,7 +9,7 @@ const nursingIds = ['nurseage', 'nursecause', 'childcare']
 export function parentingTopics(
   s: string,
   topics: Map<string, string>,
-  notices: string[],
+  _notices: string[],
   withheld: string[],
 ) {
   const remove = (...ids: string[]) => {
@@ -19,9 +20,38 @@ export function parentingTopics(
     if (trigger) topics.set(id, trigger)
     else remove(id)
   }
-  const warn = (text: string) => {
-    if (!notices.includes(text)) notices.push(text)
+  const hasPayment = [...topics.keys()].some((id) => parentBenefitIds.has(id))
+  if (hasPayment || /(?:育児休業|育休|介護休業)(?:中)?の?(?:給付|手当|保険料)/.test(s)) {
+    if (
+      !/(?:パパ育休|出生時の?育児休業)(?:は|を|の)?(?:何日(?:休め|取れ|とれ|まで|間)|何回|分割|休める|取得できる|期間|いつから|いつまで)/.test(
+        s,
+      )
+    )
+      remove('papaleave')
+    if (
+      !/介護休業と介護休暇|介護休暇と介護休業|介護休業(?:は|を|の)?(?:何日(?:休め|取れ|とれ|まで|間)|何回|分割|休める|取得できる|期間|いつから|いつまで)/.test(
+        s,
+      )
+    )
+      remove('careleave')
+    if (!/産前(?:は|の)?(?:何|いつ)|産休(?:は|の)?(?:期間|いつから|何日|何週)|出産予定日/.test(s))
+      remove('prenatal')
+    if (!/産後(?:は|の|に)?(?:何|いつ|働|職場)|産後休業(?:は|の)?(?:期間|いつまで|何日|何週)/.test(s))
+      remove('postpartum')
+    if (!/会社都合|使用者の責|労基法|休業手当の最低額/.test(s)) remove('suspension')
+    if (!/雇用保険(?:に|の)?加入(?:でき|義務|条件)/.test(s)) remove('jobcover')
+    if (!/失業|離職|基本手当/.test(s)) remove('jobqual')
+    if (topics.has('benefitfree') && !/課税所得|給与所得|年収|別に所得税/.test(s)) remove('income', 'salary')
   }
+  if (/介護休暇の?(?:給付|手当)/.test(s) && !/介護休暇(?:は|の)?(?:何日|対象|日数|いつ使)/.test(s))
+    remove('carebreak')
+  if (/産前産後(?:期間|の)?(?:免除|保険料)|国民年金の?産前産後/.test(s) && !/何週|何日休|いつ働/.test(s))
+    remove('postpartum', 'prenatal')
+  if (/育(?:休|児休業)の?(?:給付|手当).{0,10}住民税の?納付/.test(s) && !/年収|年俸|給与収入/.test(s))
+    remove('income', 'salary')
+  if (/(?:パパ育休|出生時育児休業).{0,24}(?:合意書|労使協定|届出書)/.test(s) && !/何日休め|何回|分割/.test(s))
+    remove('papaleave')
+  if (/取得率|統計/.test(s) && !/加入すべき|入る義務/.test(s)) remove('jobcover')
   const school =
     /就学義務|(?:小学校|中学校|小中学校)(?:には?|の)?(?:何年に|入学(?:の)?(?:年度?|時期|はいつ|いつ|する年)|いつ(?:から)?(?:入学|通)|就学|はいつから)|いつから小学生|何年に小学生|入学年度/.exec(
       s,
@@ -58,7 +88,11 @@ export function parentingTopics(
   )
   const leave = /(?:育休|育児休業)(?!給付|の?手当|の?給付|の?保険料|の?申請書)/.test(ordinary)
   const plus = /育休プラス|両親.{0,8}育休の?特例|1歳2(?:か|ヶ)月.{0,7}育休/
-  use('parentplus', plus, !/給付|保険料|申請書|手続き|書類/.test(s) || /いつまで|何日まで|最終日/.test(s))
+  use(
+    'parentplus',
+    plus,
+    !/給付|保険料|申請書|手続き|書類/.test(s) || /育休プラス(?:の|は)?(?:いつまで|何日まで|最終日)/.test(s),
+  )
   if (leave) {
     const notice =
       /申し?出(?:る)?(?:日|時期|期限|はいつ)|申請(?:の)?(?:時期|期限)|何日前|いつまでに.{0,9}申|いつ申|いつ会社|何週間前|何か月前|申出が遅|申し?出は何/
@@ -115,8 +149,6 @@ export function parentingTopics(
       )
     )
       topics.set('parentend', '延長')
-    if (/給付|保険料の?免除|給料|手当金/.test(ordinary) && !/出産手当金|児童手当/.test(s))
-      warn('通常の育児休業の期間と雇用保険の給付・保険料は別です。給付と保険料はここでは判定していません。')
   } else remove(...leaveIds.filter((id) => id !== 'parentplus'))
   if (
     (topics.has('parentend') || topics.has('parentnotice') || topics.has('parentplus')) &&
@@ -125,6 +157,12 @@ export function parentingTopics(
     remove('postpartum', 'prenatal')
   if (leaveIds.some((x) => topics.has(x)) && !/有休|年休|年次有給|年次休暇|有給休暇/.test(s))
     remove('leave', 'designation')
+  if (
+    hasPayment &&
+    /(?:育休|育児休業)(?:の)?(?:終了日|最終日)(?:は|が|:)?\d/.test(s) &&
+    !/(?:いつまで|何歳|最終日はいつ|終了日はいつ|最終日と)/.test(s)
+  )
+    remove('parentend')
   const flexible = /柔軟な働き方|選択.{0,7}措置|育児の措置|就学前の働き方/.test(s)
   const child = /育児|子育て|子ども|子供|就学前|3歳|三歳|柔軟な働き方|保育/.test(s)
   const family = /介護/.test(s)
@@ -145,7 +183,7 @@ export function parentingTopics(
   if (
     shift.test(s) &&
     (!/給付|給料|給金|保険料|賃金|手当|求人|助成|有給|就業規則|規程|届出/.test(s) ||
-      /何時間|何年|何回/.test(s))
+      /何時間|何回|時短.{0,3}何年/.test(s))
   ) {
     use('careoptions', /介護.{0,9}(?:短時間勤務|時短)|(?:短時間勤務|時短).{0,5}介護/, family)
     use(
