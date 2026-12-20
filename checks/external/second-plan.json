@@ -1,0 +1,38 @@
+{
+  "format": "jp-law-second/v1",
+  "baseline": "1c22e7ef8bfeb25942ff86de1d192257ed53accb",
+  "candidate": "a58e3c19cb53ddd542c77d6307eed693cb38bbcd",
+  "sections": [
+    "reserve",
+    "work",
+    "bicycle"
+  ],
+  "paired": [
+    "two",
+    "mixed"
+  ],
+  "grading": "Codex",
+  "primary": [
+    "inScopeExact",
+    "outOfScopeOpened",
+    "exactWhenOpened"
+  ],
+  "secondary": [
+    "missed",
+    "extra",
+    "partial",
+    "recoverable",
+    "partExact",
+    "guideRecall",
+    "guidePrecision"
+  ],
+  "guidePolicy": "質問文から明示された依頼の少なくとも一つについて直接答えを含む案内のIDを、ルーティングに先立って記録する。分野が同じでも周辺情報しか載らない場合は含めない。",
+  "maxLength": 300,
+  "publishQuestion": false,
+  "terms": {
+    "work": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/link_chosakuken_menseki.html",
+    "labour": "https://www.check-roudou.mhlw.go.jp/qa/index.html",
+    "bike": "https://www.npa.go.jp/rules/",
+    "chiba": "https://www.police.pref.chiba.jp/kohoka/help_point01.html"
+  }
+}

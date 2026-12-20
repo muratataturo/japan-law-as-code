@@ -1,0 +1,118 @@
+{
+  "version": "jp-law-second-sample/v1",
+  "files": [
+    {
+      "key": "work1",
+      "total": 3,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 3,
+      "sha256": "dd8edaf5646759bda9898ff6ebce90fbf9f15961dd568feca5b016335e46628e"
+    },
+    {
+      "key": "work2",
+      "total": 3,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 3,
+      "sha256": "6a55bf8b39e4102480a220c9ca62c5489b6925a3bcab61497553a45ad486fa2f"
+    },
+    {
+      "key": "work3",
+      "total": 2,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 2,
+      "sha256": "76f040d74e611e07b734a541f2ba47639e9c351b17baf6322678e1dc97dc05e2"
+    },
+    {
+      "key": "work4",
+      "total": 5,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 5,
+      "sha256": "ea3e8238d7563cb302757696cdf99093b810fb51a7f142d4956bf1ee41724e6f"
+    },
+    {
+      "key": "work5",
+      "total": 3,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 3,
+      "sha256": "cf5d693dcfe57231fbf935f99585b67a04938b293a7e0c22893f482b87dd4e03"
+    },
+    {
+      "key": "work6",
+      "total": 1,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 1,
+      "sha256": "94e08ae385809de24ea6e18cee6069377ac19520ed2f76df85b2c5188a4aeb0b"
+    },
+    {
+      "key": "work7",
+      "total": 1,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 1,
+      "sha256": "9323f5110f856ade006833d8140b5782ca9a158be9909fe4b88e9ccfd3c3b20b"
+    },
+    {
+      "key": "work8",
+      "total": 2,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 2,
+      "sha256": "1f0a8d0169fd94bb6570c8e4239a8642527047c17adc8d617b86d57de55a09bc"
+    },
+    {
+      "key": "work9",
+      "total": 3,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 3,
+      "sha256": "5e49e02f98c29a486811ddd3cfe0edec46504fa896d347ebbd07446139747934"
+    },
+    {
+      "key": "labour",
+      "total": 81,
+      "priorPage": 27,
+      "similar": 0,
+      "selected": 54,
+      "sha256": "b83d1c6942ac476dc92865829050b2277e1c5b3a66a97c1ec36939b415b4b963"
+    },
+    {
+      "key": "bike",
+      "total": 17,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 17,
+      "sha256": "656344496127e46bb8882229461fcbbbe8a6a8e668523a469e500e5ec28955fb"
+    },
+    {
+      "key": "chiba",
+      "total": 3,
+      "priorPage": 0,
+      "similar": 0,
+      "selected": 3,
+      "sha256": "87b54875ed1dfe40bc73a9df7f8da36ebaa0e5c9e8153f55970267b3e7870b84"
+    }
+  ],
+  "groups": [
+    {
+      "section": "reserve",
+      "size": 491,
+      "sha256": "d9e8d169e246ee34a03e6b1fb081818909f57730923e327119969abf0a96da8a"
+    },
+    {
+      "section": "work",
+      "size": 77,
+      "sha256": "f60eedfb87b7248130024cbc621e73b1aaf2476c50b9c51f2caa22e1cd43b5e4"
+    },
+    {
+      "section": "bicycle",
+      "size": 20,
+      "sha256": "83eb9e1e59cdb34113ec5b6b052efb82810c344b46f0c644586cc0637e520f72"
+    }
+  ]
+}
