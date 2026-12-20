@@ -1,0 +1,36 @@
+{
+  "format": "jp-law-ask-expected/v1",
+  "baseline": "61be20fe868a11ec5252e133c3ef9298748f5e3a",
+  "candidate": "1c22e7ef8bfeb25942ff86de1d192257ed53accb",
+  "by": "Codex",
+  "definitions": {
+    "other": "対象の制度・行為を扱うテーマがない",
+    "task": "同じ分野だが依頼された手続や書類・窓口を扱わない",
+    "issue": "制度に関連しているが問われた要件・金額・効果を判定できない",
+    "scope": "特例・対象者・対象時点・地域が明示的に範囲外",
+    "context": "テーマ名に関係する語は背景に登場するだけ",
+    "vague": "省略・多義・テーマが特定できない包括的な質問",
+    "in": "対応する条件の確認を開始する",
+    "mixed": "質問の一部だけを扱えるため対応分を指定する"
+  },
+  "datasets": {
+    "audit": {
+      "questions": 503,
+      "some": 10,
+      "mixed": 3,
+      "multi": 3
+    },
+    "focus": {
+      "questions": 224,
+      "some": 16,
+      "mixed": 9,
+      "multi": 2
+    },
+    "municipal": {
+      "questions": 644,
+      "some": 14,
+      "mixed": 7,
+      "multi": 0
+    }
+  }
+}
