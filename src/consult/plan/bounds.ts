@@ -529,6 +529,26 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
   ) {
     return { remove: false, message: procedure }
   }
+  // A question about age and one about how to pay often share the same
+  // sentence. Match the subject of the age question in either word order.
+  // The age of a child or a parent paying on behalf of a rider is not enough.
+  if (
+    id === 'blueticket' &&
+    /(?:青(?:切符|きっぷ|キップ)|交通反則通告制度|反則金)(?:は|の|って|が|の対象は|の対象になるのは|が対象となるのは|対象の)?(?:対象年齢|年齢条件|何[歳才](?:以上)?から|何[歳才]で対象)|(?:何[歳才](?:以上)?から|年齢条件|対象年齢).{0,10}(?:青(?:切符|きっぷ|キップ)|交通反則通告制度|反則金)/.test(
+      text,
+    )
+  )
+    return { remove: false, message: guard.message }
+  if (
+    id === 'blueticket' &&
+    /(?:青(?:切符|きっぷ|キップ)|反則金)(?:は|の|を)?(?:支払|払|納付|いつ払|どこで|いくら|金額|何円|その場|現金|手続)/.test(
+      text,
+    ) &&
+    !/(?:青(?:切符|きっぷ|キップ)|反則金)(?:は|の|って)?(?:年齢|年齢制限|何歳)|(?:青(?:切符|きっぷ|キップ)|反則金).{0,11}(?:対象|切られ|なるのは).{0,6}(?:何歳|年齢)/.test(
+      text,
+    )
+  )
+    return { remove: true, message: guard.message }
   const separate = text.split(
     /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|基礎控除|非課税枠|の計算|の試算))(?:と|や|、|も)/,
   )

@@ -121,3 +121,16 @@
     font-size: 12px;
   }
 }
+
+.guide-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--deep);
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.guide-overview .text-link {
+  min-height: 36px;
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { BookOpenText, ChevronDown, Download, Check } from 'lucide-react'
 import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
 import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
@@ -64,11 +64,33 @@ function Basis({ topic }: { topic: Guide }) {
   )
 }
 export function GuideList({ items, expanded = false }: { items: Guide[]; expanded?: boolean }) {
+  const list = useRef<HTMLDivElement>(null)
+  const [allShown, setAllShown] = useState(false)
   if (!items.length) return null
+  const overview = items.length > 1 && items.every((g) => 'road' in g)
+  const panels = () => Array.from(list.current?.querySelectorAll<HTMLDetailsElement>('details.guide') ?? [])
+  const update = () => setAllShown(panels().every((d) => d.open))
+  function toggleAll() {
+    for (const panel of panels()) panel.open = !allShown
+    update()
+  }
   return (
-    <div className="guide-list">
+    <div ref={list} className="guide-list">
+      {overview && (
+        <div className="guide-overview">
+          <strong>{items.length}件の要点</strong>
+          <button type="button" className="text-link" onClick={toggleAll}>
+            {allShown ? 'すべて閉じる' : 'すべて開く'}
+          </button>
+        </div>
+      )}
       {items.map((g) => (
-        <details className="guide" key={g.id} open={expanded || undefined}>
+        <details
+          className="guide"
+          key={g.id}
+          open={overview ? g.id === 'road-accident' || g.id === 'road-damage' : expanded || undefined}
+          onToggle={overview ? update : undefined}
+        >
           <summary>
             <BookOpenText size={17} />
             <span>{g.title}</span>

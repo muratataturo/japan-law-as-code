@@ -1,0 +1,199 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { observe } from '../checks/external/score.ts'
+import { clarify } from '../src/consult/clarify.ts'
+import { guidesFor } from '../src/consult/guides.ts'
+import { roadAdvice } from '../src/consult/road-guides.ts'
+import { roadFacts } from '../src/consult/road.ts'
+
+const advice = (text: string) => guidesFor(text).map((g) => g.id)
+const selected = (text: string) => observe(text).selected
+test('運転する人、同乗者、歩行者を区別し、ページの見出しがないときは選ぶまで決めない', () => {
+  const ask = '子供も歩道を通れますか？'
+  const options = clarify(ask)!.options
+  assert.deepEqual(
+    options.map((x) => x.label),
+    ['自転車', '徒歩'],
+  )
+  assert.deepEqual(advice(ask), [])
+  assert.deepEqual(selected(ask), [])
+  assert.deepEqual(selected(options[0].question), ['sidewalk'])
+  assert.deepEqual(advice(options[1].question), ['road-walk'])
+  assert.deepEqual(selected(options[1].question), [])
+  for (const [q, id] of [
+    ['指導警告を2回受けた後の処分は？', 'bike-warning'],
+    ['運転中のイヤホンは取り締まられますか', 'bike-audio'],
+    ['ハンドルにバッグを掛けたまま走行してもいい？', 'bike-load'],
+    ['指導取締りはいつ行われる？', 'bike-area'],
+    ['免許証がなく取締りを受けたら本人確認はどうする？', 'bike-identity'],
+    ['なぜ右側通行は危険なんですか', 'bike-reverse'],
+  ]) {
+    const first = clarify(q)!.options[0]
+    assert.equal(first.label, '自転車')
+    assert.ok(first.question.endsWith(q))
+    assert.equal(clarify(first.question), undefined)
+    assert.deepEqual(advice(q), [], q)
+    assert.deepEqual(advice(first.question), [id], q)
+  }
+  for (const q of [
+    '原付の右側通行は？',
+    '車を運転中のイヤホンは？',
+    '歩行者は歩道を通れる？',
+    'キックボードは歩道を走れますか',
+    '自転車で通る話です',
+    '運転中のイヤホン' + 'あ'.repeat(290),
+  ])
+    assert.equal(clarify(q), undefined, q)
+  for (const q of [
+    '5歳の子を自転車に乗せる。歩道を走っていい？',
+    '母が12歳の娘を乗せて自転車で歩道を通れる？',
+    '同乗者が8歳の自転車です',
+  ])
+    assert.deepEqual(roadFacts('sidewalk', q), {}, q)
+})
+test('運転中の行為を別々に案内し、学校・買い物などの背景や別の車両に広げない', () => {
+  const examples: Record<string, string> = {
+    'イヤホンをしていい？': 'bike-audio',
+    '傘を固定して走行できますか？': 'bike-umbrella',
+    'ハンドルにかばんを掛けても大丈夫？': 'bike-load',
+    'スマホのナビを見ていいの？': 'bike-phone',
+    '右折の方法は？': 'bike-turn',
+    '止まれの標識を守る必要はありますか？': 'bike-stop',
+    '路側帯を通れますか？': 'bike-strip',
+    逆走が危険な理由を知りたい: 'bike-reverse',
+  }
+  for (const bike of ['自転車', '普通自転車', 'ママチャリ', 'ロードバイク']) {
+    for (const [action, id] of Object.entries(examples)) {
+      const q = bike + 'で' + action
+      assert.deepEqual(advice(q), [id], q)
+      assert.deepEqual(selected(q), [], q)
+    }
+  }
+  for (const first of [
+    '自転車で通勤します。',
+    'ロードバイクを買った。',
+    'チャリを持っている。',
+    '子供は自転車で通学中。',
+  ]) {
+    for (const rest of [
+      '勤務先でイヤホンをしていい？',
+      '学校でスマホを使っていい？',
+      '職場に傘を置いていい？',
+      'スマホを落としたら？',
+      'イヤホンを買える場所は？',
+      '休憩時間にスマホを見るのは違反ですか？',
+    ]) {
+      assert.deepEqual(advice(first + rest), [], first + rest)
+    }
+  }
+  for (const q of [
+    '自転車でスマホのナビを見ながらイヤホンをしてもいい？',
+    '自転車を運転中にスマートフォンで地図とイヤホンは大丈夫？',
+  ])
+    assert.deepEqual(advice(q), ['bike-phone', 'bike-audio'])
+  assert.deepEqual(advice('自転車で歩道のどこを走る？徐行とは？'), ['bike-walk'])
+  assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
+})
+test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
+  assert.equal(Object.keys(roadAdvice).length, 24)
+  for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
+    assert.deepEqual(advice(q), ['bike-capacity'])
+  for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])
+    assert.deepEqual(advice(start + '子供を何人まで自転車に乗せられるの？'), ['bike-passenger'])
+  for (const q of ['自転車の指導警告が2回で免停？', '自転車の青切符は免許証にも影響するの？'])
+    assert.ok(advice(q).includes('bike-points'))
+  assert.deepEqual(advice('自転車で指導警告が続いたら？'), ['bike-warning'])
+  assert.deepEqual(advice('自転車の危険行為を繰り返すと講習の対象？'), ['bike-course'])
+  assert.deepEqual(advice('自転車の走行中、警察に身分証を求められたら？'), ['bike-identity'])
+})
+test('車道の原則、歩道の例外、青切符の対象年齢と支払方法の併記・逆順', () => {
+  for (const vehicle of ['自転車', 'ママチャリ', 'ロードバイク']) {
+    for (const question of [
+      'は車道しか走れないの？',
+      'はいつも車道を走るべき？',
+      'は道路のどこを走ればよい？',
+      'は必ず車道ですか',
+      'は車道を通らなければいけませんか？',
+    ]) {
+      const q = vehicle + question
+      assert.deepEqual(selected(q), ['sidewalk'], q)
+      assert.deepEqual(advice(q), ['bike-lane'], q)
+    }
+  }
+  for (const q of [
+    '自転車は車道を走らないといけない？青切符は何歳からで、反則金はその場で払うの？',
+    '自転車の青切符は何歳から？反則金の支払いと、歩道を通れる条件も知りたい',
+  ]) {
+    assert.deepEqual(selected(q).sort(), ['blueticket', 'sidewalk'])
+    assert.ok(advice(q).includes('road-payment'))
+  }
+  for (const q of [
+    '自転車の青切符は何歳からで、反則金はいつ払う？',
+    '自転車の反則金の支払い期限と青切符の対象年齢は？',
+  ]) {
+    assert.deepEqual(selected(q), ['blueticket'], q)
+    assert.deepEqual(advice(q), ['road-payment'], q)
+  }
+  assert.deepEqual(selected('自転車で歩道を走れる年齢、青切符の支払い方と、ヘルメットの義務を教えて'), [
+    'sidewalk',
+    'helmet',
+  ])
+  assert.deepEqual(selected('自転車の反則金の支払い期限と残業の割増率を教えて'), ['premium'])
+  assert.deepEqual(advice('自転車の反則金の支払い期限と残業の割増率を教えて'), ['road-payment'])
+  for (const q of [
+    '自転車の青切符の支払いと歩道通行について',
+    '歩道通行と自転車の反則金の納付方法を知りたい',
+  ]) {
+    assert.deepEqual(selected(q), ['sidewalk'], q)
+    assert.deepEqual(advice(q), ['road-payment'], q)
+  }
+  for (const q of [
+    '自転車の歩道通行違反に対する反則金の納付はいつ？',
+    '自転車で歩道に乗り上げたら、青切符を切られました。納付方法は？',
+  ]) {
+    assert.deepEqual(selected(q), [], q)
+    assert.deepEqual(advice(q), ['road-payment'], q)
+  }
+})
+
+test('横断歩道前での停車・交通事故・道路の異状・相談窓口を混ぜない', () => {
+  for (const q of [
+    '駐車場はありますか',
+    '会場で駐車できる時間帯は？',
+    '展望台に一番近い駐車場を教えて',
+    '駅で自転車を借りたい',
+    '歩道に放置された自転車の通報先',
+    '自転車で歩道橋を渡れる？',
+    '道路にできた穴で転んだ場合の損害賠償は？',
+    '自転車の逆走で事故を起こしたときの過失割合について',
+    '海外で自転車の右側通行は可能？',
+    '2026年3月に自転車の青切符をもらったらいつ払う？',
+  ]) {
+    assert.deepEqual(advice(q), [], q)
+    assert.deepEqual(selected(q), [], q)
+  }
+  assert.deepEqual(advice('横断歩道から2mのところに車を駐車してもいい？'), [])
+  assert.deepEqual(selected('横断歩道から2mのところに車を駐車してもいい？'), ['nostop'])
+  assert.deepEqual(advice('横断歩道で一時停止するのはどんな場合？'), ['road-crossing'])
+  assert.deepEqual(advice('道路の穴を通報する電話番号が知りたい'), ['road-damage'])
+  for (const text of [
+    '自動車事故で健保組合が勤務先に照会しても連絡がない',
+    '交通事故のレセプトを送るとき、誰に連絡？',
+    '交通事故で示談の連絡方法は？',
+    '交通事故で過失割合を保険会社に報告するには？',
+  ])
+    assert.deepEqual(advice(text), [], text)
+  for (const text of [
+    '交通事故に遭いました！',
+    '車で事故を起こした。保険会社と警察に連絡、どっちが先？',
+    '自転車で事故を起こした。労災の前に119番？',
+  ])
+    assert.deepEqual(advice(text), ['road-accident'], text)
+  assert.deepEqual(advice('道路の交通安全対策をどこに相談すればいい？'), ['road-office'])
+  assert.deepEqual(advice('道路が陥没して事故を起こしました。警察への報告は？'), [
+    'road-accident',
+    'road-damage',
+  ])
+  assert.deepEqual(advice('道路交通法で自転車の横を通過するにはどれくらい距離が必要？'), ['bike-passing'])
+  assert.deepEqual(advice('2025年の自転車の側方通過とは？'), [])
+})

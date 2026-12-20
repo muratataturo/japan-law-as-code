@@ -1,0 +1,44 @@
+import { roadScope } from './plan/road-context.ts'
+
+export type ContextOption = { label: string; hint: string; question: string }
+export type Clarification = { prompt: string; detail: string; options: ContextOption[] }
+
+// A short copied question often loses the section heading. Never infer
+// its subject from a source, a previous question or a neighbouring case.
+export function clarify(text: string): Clarification | undefined {
+  const q = text.trim().normalize('NFKC').replace(/\s/g, '')
+  if (!q || text.length > 280) return
+  const context = roadScope(q)
+  if (
+    context.riding ||
+    context.earlier ||
+    /キック|原付|オートバイ|自動二輪|バイク|電動車|自動車|クルマ|トラック|軽車両|乗用車|二輪|普通車|徒歩|歩いて|歩行者|歩く|車いす|車椅子|車(?:を運転|で|の運転)|海外|外国の|事故|過失|違反金額|工事|通行止め|補助|駐車|自転車|踏切|高速道路|罰金額|電車|鉄道/.test(
+      q,
+    )
+  )
+    return
+  const path = context.path && /通れ|通行|通って|走れ|走って|走行|歩道は|歩道を/.test(q)
+  const riding =
+    /指導警告|指導取締|逆走|右側通行|二段階右折|路側帯|取[り]?締.{0,26}(?:身分証|本人確認)|(?:身分証|本人確認).{0,26}取[り]?締/.test(
+      q,
+    )
+  const device =
+    /運転|走行|運転中|違反|取[り]?締/.test(q) &&
+    /イヤホン|イヤフォン|ヘッドホン|骨伝導|ハンドル.{0,10}(?:荷物|バッグ|袋)|傘差し|スマホ|スマートフォン/.test(
+      q,
+    )
+  if (!path && !riding && !device) return
+  const bike = {
+    label: '自転車',
+    hint: '自転車に乗って通行する場合',
+    question: '自転車の運転について。' + text,
+  }
+  const walk = { label: '徒歩', hint: '歩行者として通る場合', question: '徒歩での通行について。' + text }
+  return {
+    prompt: path ? 'どのように通る場合ですか？' : '自転車についての質問ですか？',
+    detail: path
+      ? '歩く場合と乗って走る場合で、確認する規定が変わります。'
+      : '乗り物によってルールが変わります。別の乗り物なら質問に車種を加えてください。',
+    options: path ? [bike, walk] : [bike],
+  }
+}
