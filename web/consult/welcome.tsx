@@ -43,6 +43,18 @@ const samples = [
 ]
 const moreSamples = [
   {
+    title: '相続と手続きの期限',
+    text: '父が亡くなりました。何をいつまでにする？',
+    icon: Scale,
+    tone: 'pine',
+  },
+  {
+    title: '引っ越しと登記',
+    text: '市外へ引っ越し。転出届、転入届、住所変更登記の期限は？',
+    icon: CalendarDays,
+    tone: 'teal',
+  },
+  {
     title: '出生届と児童手当',
     text: '子どもが生まれました。出生届と児童手当の申請期限を教えて',
     icon: CalendarDays,

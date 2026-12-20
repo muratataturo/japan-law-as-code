@@ -16,6 +16,19 @@ export type Citation = {
   sha256: string
   text: string
 }
+// The 2021 amendment is archived under 不動産登記法 in the e-Gov ledger.
+// Keep the supplement's article namespace separate from articles in the main body.
+export function supplement(num: string) {
+  const match = num.match(/^r3n24_(\d+)$/)
+  return match
+    ? {
+        article: match[1],
+        descriptor: '令和三年四月二八日法律第二四号',
+        prefix: '附則（令和3年法律第24号）',
+      }
+    : undefined
+}
+
 // Only resolve references present in the pinned ledger. Do not fall back to the latest version.
 export function cite(key: string): Citation {
   const [act, num, paragraph, ...rest] = key.split('.')
@@ -23,8 +36,10 @@ export function cite(key: string): Citation {
   const article = law && (law.articles as Record<string, Article>)[num]
   const p = article?.paragraphs?.[paragraph]
   if (rest.length || !p?.sha256) throw new Error('Unknown provision ' + key)
-  const [n, ...branches] = num.split('_')
+  const appendix = supplement(num)
+  const [n, ...branches] = (appendix?.article ?? num).split('_')
   const label =
+    (appendix?.prefix ?? '') +
     (num === 'body' ? '本則' : '第' + n + '条' + branches.map((x) => 'の' + x).join('')) +
     '第' +
     paragraph +

@@ -4629,5 +4629,697 @@
         ]
       }
     ]
+  },
+  {
+    "file": "succession",
+    "title": "相続放棄の熟慮期間を4か月に変更",
+    "before": "lastDay(first, 3)",
+    "after": "lastDay(first, 4)",
+    "caught": [
+      "renounce-jan",
+      "renounce-leap",
+      "renounce-month"
+    ],
+    "differences": [
+      {
+        "id": "renounce-jan",
+        "rule": "renounce",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-06",
+            "actual": "2026-05-06"
+          }
+        ]
+      },
+      {
+        "id": "renounce-leap",
+        "rule": "renounce",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2024-02-29",
+            "actual": "2024-03-29"
+          }
+        ]
+      },
+      {
+        "id": "renounce-month",
+        "rule": "renounce",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-05-31",
+            "actual": "2026-06-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "遺留分の2つの期間の遅い方を採る",
+    "before": "shortEnd < longEnd",
+    "after": "shortEnd > longEnd",
+    "caught": [
+      "legitime-short",
+      "legitime-long"
+    ],
+    "differences": [
+      {
+        "id": "legitime-short",
+        "rule": "legitime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-06",
+            "actual": "2035-02-02"
+          }
+        ]
+      },
+      {
+        "id": "legitime-long",
+        "rule": "legitime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2029-07-01",
+            "actual": "2029-09-18"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "準確定申告の期間を1か月短縮",
+    "before": "income ? 4 : 10",
+    "after": "income ? 3 : 10",
+    "caught": [
+      "lastreturn-jan",
+      "lastreturn-apr",
+      "lastreturn-closed"
+    ],
+    "differences": [
+      {
+        "id": "lastreturn-jan",
+        "rule": "lastreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-05-06",
+            "actual": "2026-04-06"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-05-07",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "lastreturn-apr",
+        "rule": "lastreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-08-03",
+            "actual": "2026-07-03"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-08-03",
+            "actual": "2026-07-03"
+          }
+        ]
+      },
+      {
+        "id": "lastreturn-closed",
+        "rule": "lastreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2025-12-29",
+            "actual": "2025-11-29"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-01-05",
+            "actual": "2025-12-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "相続税の申告を1年に変更",
+    "before": "income ? 4 : 10",
+    "after": "income ? 4 : 12",
+    "caught": [
+      "estatefile-nta",
+      "estatefile-month"
+    ],
+    "differences": [
+      {
+        "id": "estatefile-nta",
+        "rule": "estatefile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-11-06",
+            "actual": "2027-01-06"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2026-11-06",
+            "actual": "2027-01-06"
+          }
+        ]
+      },
+      {
+        "id": "estatefile-month",
+        "rule": "estatefile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-02-28",
+            "actual": "2027-04-30"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2027-03-01",
+            "actual": "2027-04-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "贈与税の申告期限を1日早める",
+    "before": "next + '-03-15'",
+    "after": "next + '-03-14'",
+    "caught": [
+      "giftfile-current",
+      "giftfile-sun",
+      "giftfile-sat"
+    ],
+    "differences": [
+      {
+        "id": "giftfile-current",
+        "rule": "giftfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-03-15",
+            "actual": "2027-03-14"
+          }
+        ]
+      },
+      {
+        "id": "giftfile-sun",
+        "rule": "giftfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-03-15",
+            "actual": "2026-03-14"
+          }
+        ]
+      },
+      {
+        "id": "giftfile-sat",
+        "rule": "giftfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2025-03-15",
+            "actual": "2025-03-14"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2025-03-17",
+            "actual": "2025-03-14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "12月29日を国税の繰延べから除外",
+    "before": "md >= '12-29'",
+    "after": "md >= '12-30'",
+    "caught": [
+      "lastreturn-closed"
+    ],
+    "differences": [
+      {
+        "id": "lastreturn-closed",
+        "rule": "lastreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjusted",
+            "expected": "2026-01-05",
+            "actual": "2025-12-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "取得の認識と相続の認識の早い方を使う",
+    "before": "known > acquired ? known : acquired",
+    "after": "known < acquired ? known : acquired",
+    "caught": [
+      "landheir-later",
+      "landheir-start"
+    ],
+    "differences": [
+      {
+        "id": "landheir-later",
+        "rule": "landheir",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-02-12",
+            "actual": "2026-01-07"
+          },
+          {
+            "key": "end",
+            "expected": "2029-02-11",
+            "actual": "2029-01-06"
+          }
+        ]
+      },
+      {
+        "id": "landheir-start",
+        "rule": "landheir",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-04-02",
+            "actual": "2024-04-01"
+          },
+          {
+            "key": "end",
+            "expected": "2027-04-01",
+            "actual": "2027-03-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "施行日の日中の変更も施行時起算に含める",
+    "before": "day < effective",
+    "after": "day <= effective",
+    "caught": [
+      "landheir-start",
+      "landname-start"
+    ],
+    "differences": [
+      {
+        "id": "landheir-start",
+        "rule": "landheir",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-04-02",
+            "actual": "2024-04-01"
+          },
+          {
+            "key": "end",
+            "expected": "2027-04-01",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "landname-start",
+        "rule": "landname",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "end",
+            "expected": "2028-04-01",
+            "actual": "2028-03-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "相続人申告登記の施行前に分割があった入力を通す",
+    "before": "reported && divided < '2024-04-01'",
+    "after": "false && divided < '2024-04-01'",
+    "caught": [
+      "landdivide-order"
+    ],
+    "differences": [
+      {
+        "id": "landdivide-order",
+        "rule": "landdivide",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "住所等変更登記に相続登記の期間を適用",
+    "before": "address ? 2 : 3",
+    "after": "address ? 3 : 3",
+    "caught": [
+      "landname-prior",
+      "landname-start",
+      "landname-ordinary"
+    ],
+    "differences": [
+      {
+        "id": "landname-prior",
+        "rule": "landname",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-03-31",
+            "actual": "2029-03-31"
+          }
+        ]
+      },
+      {
+        "id": "landname-start",
+        "rule": "landname",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-04-01",
+            "actual": "2029-04-01"
+          }
+        ]
+      },
+      {
+        "id": "landname-ordinary",
+        "rule": "landname",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-10-10",
+            "actual": "2029-10-10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "転入・転居・世帯変更の届出期間を15日に延長",
+    "before": "dayAfter(first, 13)",
+    "after": "dayAfter(first, 14)",
+    "caught": [
+      "movein-apr",
+      "movein-leap",
+      "movein-dec",
+      "movewithin-apr",
+      "movewithin-leap",
+      "movewithin-dec",
+      "household-apr",
+      "household-leap",
+      "household-dec"
+    ],
+    "differences": [
+      {
+        "id": "movein-apr",
+        "rule": "movein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-15",
+            "actual": "2026-04-16"
+          }
+        ]
+      },
+      {
+        "id": "movein-leap",
+        "rule": "movein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "movein-dec",
+        "rule": "movein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-14",
+            "actual": "2027-01-15"
+          }
+        ]
+      },
+      {
+        "id": "movewithin-apr",
+        "rule": "movewithin",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-15",
+            "actual": "2026-04-16"
+          }
+        ]
+      },
+      {
+        "id": "movewithin-leap",
+        "rule": "movewithin",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "movewithin-dec",
+        "rule": "movewithin",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-14",
+            "actual": "2027-01-15"
+          }
+        ]
+      },
+      {
+        "id": "household-apr",
+        "rule": "household",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-15",
+            "actual": "2026-04-16"
+          }
+        ]
+      },
+      {
+        "id": "household-leap",
+        "rule": "household",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "household-dec",
+        "rule": "household",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-14",
+            "actual": "2027-01-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "succession",
+    "title": "転出後の日付を事前の届出とする",
+    "before": "submitted < leaving",
+    "after": "submitted > leaving",
+    "caught": [
+      "moveout-early",
+      "moveout-late"
+    ],
+    "differences": [
+      {
+        "id": "moveout-early",
+        "rule": "moveout",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "advance",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "moveout-late",
+        "rule": "moveout",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "advance",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

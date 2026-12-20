@@ -72,7 +72,77 @@ const retired = {
   before: /(?:退職日|退職した日)(?:は|が|:)?$/,
   after: /^(?:付(?:け)?で|に)?(?:会社を)?退職(?!日から|金|後)/,
 }
+// The date of death is not automatically a date of knowledge. A tax or
+// probate question can involve several people and a later discovery.
+const known = {
+  before: /(?:自分に)?相続(?:の開始|が始まったこと)?を知った(?:日|の)(?:は|が|:)?$/,
+  after:
+    /^(?:に)?(?:自分が)?(?:相続(?:の開始|が始まったこと)?を|相続人になった(?:ことを|と))知(?:った|りまし)/,
+}
+const moved = {
+  after: /^(?:に)?(?:新しい住所|新住所|新居)に住み始め/,
+}
 const roles: Record<string, Record<string, Clue>> = {
+  renounce: { known },
+  lastreturn: { known },
+  estatefile: { known },
+  legitime: {
+    opened: {
+      before: /(?:相続開始日|死亡日|亡くなった日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:相続が始まった|相続開始|亡くなっ|死亡(?!を知った|の事実))/,
+    },
+    discovered: {
+      before: /(?:侵害を知った日|侵害を認識した日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:遺留分の?)?侵害を知(?:った|りまし)/,
+    },
+  },
+  landheir: {
+    known,
+    acquired: {
+      before: /(?:土地|不動産|家|建物)の(?:所有権の)?取得を知った日(?:は|が|:)?$/,
+      after: /^(?:に)?(?:土地|家|不動産|建物)の(?:所有権の)?取得を知(?:った|りまし)/,
+    },
+  },
+  landdivide: {
+    divided: {
+      before: /遺産分割(?:の)?(?:成立日|が成立した日)(?:は|が|:)?$/,
+      after: /^(?:に)?遺産分割が成立/,
+    },
+  },
+  landname: {
+    changed: {
+      before: /(?:住所|氏名|名称)(?:の)?変更日(?:は|が|:)?$/,
+      after: /^(?:に)?(?:住所|氏名)が変わっ/,
+    },
+  },
+  movein: {
+    occurred: {
+      before: /(?:転入日|新住所に住み始めた日|引っ?越し(?:た日|日))(?:は|が|:)?$/,
+      after: moved.after,
+    },
+  },
+  movewithin: {
+    occurred: {
+      before: /(?:転居日|新住所に住み始めた日|引っ?越し(?:た日|日))(?:は|が|:)?$/,
+      after: moved.after,
+    },
+  },
+  moveout: {
+    leaving: {
+      before: /(?:転出日|旧住所を離れる日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:転出(?:した|します|する)(?!日)|旧住所を離れ)/,
+    },
+    submitted: {
+      before: /転出届(?:を出す|を出した|の届出|の提出)日(?:は|が|:)?$/,
+      after: /^(?:に)?転出届を(?:出す|出しま|出した|提出)/,
+    },
+  },
+  household: {
+    occurred: {
+      before: /世帯(?:主)?(?:の)?変更日(?:は|が|:)?$/,
+      after: /^(?:に)?世帯(?:主)?を(?:変更|分離|合併)/,
+    },
+  },
   childage: { born },
   copay: {
     born,

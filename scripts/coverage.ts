@@ -21,7 +21,13 @@ const sources = readdirSync('src/rules')
   .filter((f) => f.endsWith('.ts'))
   .map((file) => ({ file, lines: readFileSync('src/rules/' + file, 'utf8').split('\n') }))
 function implementation(id: string) {
-  const needle = id === 'appeal' || id === 'suit' ? 'function administrative(' : "id: '" + id + "'"
+  const generators = [
+    { ids: ['appeal', 'suit'], name: 'administrative' },
+    { ids: ['lastreturn', 'estatefile'], name: 'deathReturn' },
+    { ids: ['movein', 'movewithin', 'household'], name: 'residentDeadline' },
+  ]
+  const shared = generators.find(({ ids }) => ids.includes(id))
+  const needle = shared ? 'function ' + shared.name + '(' : "id: '" + id + "'"
   const matches = sources.flatMap(({ file, lines }) =>
     lines.flatMap((v, i) => (v.includes(needle) ? ['../src/rules/' + file + '#L' + (i + 1)] : [])),
   )

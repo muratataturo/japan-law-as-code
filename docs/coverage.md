@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　93ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　105ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 647 件のうち、出典付きは 173 件です。公的設例 24 件、公的資料を基に設定した例 117 件、公表事例を再構成した例 32 件に分かれます。残り 474 件は独自に作成しました。出典と補足資料は計 111 点です。
-- 収録した 588 項のうち 295 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 5,108,556 件には、項目の欠落 258 件、入力エラー 83,660 件、個別確認 101,578 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 119 件です。TypeScript との比較は 1,054,378 行、延べ 1,245,893 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 105 種類中 105 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 722 件のうち、出典付きは 186 件です。公的設例 24 件、公的資料を基に設定した例 130 件、公表事例を再構成した例 32 件に分かれます。残り 536 件は独自に作成しました。出典と補足資料は計 126 点です。
+- 収録した 641 項のうち 326 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 5,321,689 件には、項目の欠落 285 件、入力エラー 89,315 件、個別確認 108,540 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 129 件です。TypeScript との比較は 1,092,361 行、延べ 1,296,201 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 117 種類中 117 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -55,10 +55,15 @@
 | [祝日と休日](https://muratataturo.github.io/japan-law-as-code/#rule/holiday) | [国民の祝日に関する法律第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/holiday.2.1) | [4 / 8](#holiday) | [2,196](https://muratataturo.github.io/japan-law-as-code/#results/rule/holiday) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/holiday) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/holiday) |
 | [成年年齢](https://muratataturo.github.io/japan-law-as-code/#rule/adult) | [民法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.4.1) | [2 / 7](#adult) | [14,619](https://muratataturo.github.io/japan-law-as-code/#results/rule/adult) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/adult) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/adult) |
 | [民法の期間計算](https://muratataturo.github.io/japan-law-as-code/#rule/period) | [民法第140条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1) | [2 / 10](#period) | [46,771](https://muratataturo.github.io/japan-law-as-code/#results/rule/period) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/period) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/period) |
-| [出生届・死亡届](https://muratataturo.github.io/japan-law-as-code/#rule/registry) | [戸籍法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1) | [1 / 5](#registry) | [2,933](https://muratataturo.github.io/japan-law-as-code/#results/rule/registry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/registry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/registry) |
+| [出生届・死亡届](https://muratataturo.github.io/japan-law-as-code/#rule/registry) | [戸籍法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1) | [2 / 6](#registry) | [2,933](https://muratataturo.github.io/japan-law-as-code/#results/rule/registry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/registry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/registry) |
 | [婚姻適齢](https://muratataturo.github.io/japan-law-as-code/#rule/marriage) | [民法第731条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1) | [2 / 6](#marriage) | [22,812](https://muratataturo.github.io/japan-law-as-code/#results/rule/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/marriage) |
 | [飲酒の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/alcohol) | [二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/drinking.1.1) | [1 / 4](#alcohol) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/alcohol) |
 | [喫煙の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/tobacco) | [二十歳未満ノ者ノ喫煙ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/smoking.1.1) | [1 / 4](#tobacco) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/tobacco) |
+| [住所・氏名の変更登記](https://muratataturo.github.io/japan-law-as-code/#rule/landname) | [不動産登記法第76条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_5.1) | [1 / 6](#landname) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/landname) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landname) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landname) |
+| [転入届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/movein) | [住民基本台帳法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.22.1) | [1 / 6](#movein) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/movein) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/movein) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/movein) |
+| [転居届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/movewithin) | [住民基本台帳法第23条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.23.1) | [1 / 6](#movewithin) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/movewithin) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/movewithin) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/movewithin) |
+| [転出届の事前届出](https://muratataturo.github.io/japan-law-as-code/#rule/moveout) | [住民基本台帳法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.24.1) | [1 / 6](#moveout) | [113,256](https://muratataturo.github.io/japan-law-as-code/#results/rule/moveout) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/moveout) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/moveout) |
+| [世帯変更届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/household) | [住民基本台帳法第25条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.25.1) | [1 / 6](#household) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/household) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/household) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/household) |
 
 ### 公法
 
@@ -79,6 +84,10 @@
 | [法定相続分](https://muratataturo.github.io/japan-law-as-code/#rule/inheritance) | [民法第900条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.900.1) | [3 / 10](#inheritance) | [632](https://muratataturo.github.io/japan-law-as-code/#results/rule/inheritance) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/inheritance) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/inheritance) |
 | [相続税の基礎控除](https://muratataturo.github.io/japan-law-as-code/#rule/allowance) | [相続税法第15条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1) | [3 / 6](#allowance) | [395](https://muratataturo.github.io/japan-law-as-code/#results/rule/allowance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/allowance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/allowance) |
 | [相続税の総額](https://muratataturo.github.io/japan-law-as-code/#rule/estate) | [相続税法第16条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.16.1) | [1 / 6](#estate) | [20,005](https://muratataturo.github.io/japan-law-as-code/#results/rule/estate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estate) |
+| [相続放棄の熟慮期間](https://muratataturo.github.io/japan-law-as-code/#rule/renounce) | [民法第915条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.915.1) | [1 / 6](#renounce) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/renounce) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renounce) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renounce) |
+| [遺留分侵害額請求の期間](https://muratataturo.github.io/japan-law-as-code/#rule/legitime) | [民法第1048条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.1048.1) | [1 / 7](#legitime) | [38,384](https://muratataturo.github.io/japan-law-as-code/#results/rule/legitime) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/legitime) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/legitime) |
+| [相続登記の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/landheir) | [不動産登記法第76条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.1) | [1 / 6](#landheir) | [26,872](https://muratataturo.github.io/japan-law-as-code/#results/rule/landheir) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landheir) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landheir) |
+| [遺産分割後の追加登記](https://muratataturo.github.io/japan-law-as-code/#rule/landdivide) | [不動産登記法第76条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.2) | [1 / 7](#landdivide) | [7,683](https://muratataturo.github.io/japan-law-as-code/#results/rule/landdivide) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landdivide) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landdivide) |
 
 ### 税金
 
@@ -86,6 +95,9 @@
 | --- | --- | ---: | ---: | ---: | ---: |
 | [所得税の累進税率](https://muratataturo.github.io/japan-law-as-code/#rule/income) | [所得税法第89条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1) | [1 / 7](#income) | [330,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/income) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/income) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/income) |
 | [贈与税の暦年課税](https://muratataturo.github.io/japan-law-as-code/#rule/gift) | [租税特別措置法第70条の2の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1) | [4 / 8](#gift) | [105,017](https://muratataturo.github.io/japan-law-as-code/#results/rule/gift) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/gift) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/gift) |
+| [準確定申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/lastreturn) | [所得税法第125条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.125.1) | [1 / 6](#lastreturn) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/lastreturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lastreturn) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lastreturn) |
+| [相続税の申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/estatefile) | [相続税法第27条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.27.1) | [1 / 6](#estatefile) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/estatefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estatefile) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estatefile) |
+| [贈与税の申告期間](https://muratataturo.github.io/japan-law-as-code/#rule/giftfile) | [相続税法第28条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.28.1) | [1 / 6](#giftfile) | [16](https://muratataturo.github.io/japan-law-as-code/#results/rule/giftfile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/giftfile) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/giftfile) |
 
 ### 契約
 
@@ -302,7 +314,7 @@
 
 ### adult
 
-**成年年齢**　[実装](../src/rules/calendar.ts#L16)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+**成年年齢**　[実装](../src/rules/calendar.ts#L17)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
 
 2022年4月1日以降の日の開始時点で、民法第4条の年齢だけを確認します。過去の成年擬制、契約能力や個別の資格は判定しません。
 
@@ -314,7 +326,7 @@
 
 ### election
 
-**選挙の年齢要件**　[実装](../src/rules/calendar.ts#L58)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/election.10.2)　[e-Gov](https://laws.e-gov.go.jp/law/325AC1000000100/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+**選挙の年齢要件**　[実装](../src/rules/calendar.ts#L59)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/election.10.2)　[e-Gov](https://laws.e-gov.go.jp/law/325AC1000000100/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
 
 日本国民の選挙期日当日の年齢だけを扱います。選挙人名簿、住所、欠格事由、地方議員の選挙権要件、期日前投票等は対象外です。
 
@@ -326,7 +338,7 @@
 
 ### period
 
-**民法の期間計算**　[実装](../src/rules/calendar.ts#L116)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+**民法の期間計算**　[実装](../src/rules/calendar.ts#L117)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
 
 民法の原則による暦日の計算です。法令や契約に別段の定めがある場合は、その規定を優先します。休日については選択した取引慣習を仮定します。
 
@@ -338,11 +350,11 @@
 
 ### registry
 
-**出生届・死亡届**　[実装](../src/rules/calendar.ts#L191)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+**出生届・死亡届**　[実装](../src/rules/calendar.ts#L192)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
 
 通常の届出期間を計算します。閉庁日の延長、国籍留保、在外公館への到達日などは含みません。届出先に早めに確認してください。
 
-- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-malformed)
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-malformed)
 - 出典付きの例　[国内で4月1日に出生](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[参照資料](https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html)
 - 生成方法　国内の出生と死亡の届出期間を4年分の日付から初日算入で確認
 - 各区分の件数と先頭の入力　[計算結果 2,922](https://muratataturo.github.io/japan-law-as-code/#probe/registry/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2923)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2924)
@@ -350,7 +362,7 @@
 
 ### appeal
 
-**審査請求の期間**　[実装](../src/rules/calendar.ts#L235)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/426AC0000000068/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**審査請求の期間**　[実装](../src/rules/calendar.ts#L237)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/appeals.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/426AC0000000068/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
 
@@ -362,7 +374,7 @@
 
 ### suit
 
-**取消訴訟の出訴期間**　[実装](../src/rules/calendar.ts#L235)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000139/20261001_507AC0000000070)　[一覧へ](#ルールから探す)
+**取消訴訟の出訴期間**　[実装](../src/rules/calendar.ts#L237)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/admin.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000139/20261001_507AC0000000070)　[一覧へ](#ルールから探す)
 
 通常の処分について休日等の調整前の期間を比較します。実際の期限や提出の可否は判断しません。例外、送付方法、閉庁日、特別法などは窓口や専門家にご確認ください。
 
@@ -374,7 +386,7 @@
 
 ### court-day
 
-**裁判の期間と休日**　[実装](../src/rules/calendar.ts#L303)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3)　[e-Gov](https://laws.e-gov.go.jp/law/408AC0000000109/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+**裁判の期間と休日**　[実装](../src/rules/calendar.ts#L305)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/procedure.95.3)　[e-Gov](https://laws.e-gov.go.jp/law/408AC0000000109/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
 
 民事訴訟法第95条第3項による休日調整だけを扱います。入力前の期間計算、裁判所が定めた期日や特別法の例外は別に確認してください。
 
@@ -1295,6 +1307,150 @@
 - 生成方法　2024年10月から2200年12月までの全月。偶数月の支払いから逆算した2か月の範囲で照合。
 - 各区分の件数と先頭の入力　[計算結果 2,115](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2116)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2117)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2118)
 - Lean 照合 303 回　[child_payment_adjacent](../proofs/JapanLaw.lean#L1028)
+
+### renounce
+
+**相続放棄の熟慮期間**　[実装](../src/rules/succession.ts#L88)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.915.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+成年の相続人の通常の3か月。放棄が受理されるかや単純承認の成否は判断しません。現行制度の通常の期間を計算します。制度改正前、起算時刻が午前0時、特別な延長などは別に確認してください。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/renounce-jan)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/renounce-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/renounce-invalid)
+- 出典付きの例　[年明けに自分が相続人だと知る](https://muratataturo.github.io/japan-law-as-code/#logs/public/renounce-jan)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html)
+- 生成方法　2019年7月〜2029年末の全ての日に知った場合の3か月。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
+- 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3840)
+- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+
+### legitime
+
+**遺留分侵害額請求の期間**　[実装](../src/rules/succession.ts#L141)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.1048.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+2019年7月1日以後に開始した相続の期間の比較。請求権や時効消滅の成否、侵害額は判定しません。現行制度の通常の期間を計算します。制度改正前、起算時刻が午前0時、特別な延長などは別に確認してください。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/legitime-short)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/legitime-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/legitime-order)
+- 出典付きの例　[相続の翌年に侵害を知る](https://muratataturo.github.io/japan-law-as-code/#logs/public/legitime-short)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html)
+- 生成方法　2019年7月〜2029年末の開始日ごとに、前日から10年後までの認識日を抽出。1年と10年の先後と一致を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
+- 各区分の件数と先頭の入力　[計算結果 34,533](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/2)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/38371)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/38373)　[入力エラー 3,846](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/1)
+- Lean 照合 10,955 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_claim_limits](../proofs/JapanLaw.lean#L1046)　[fixed_claim_ceiling](../proofs/JapanLaw.lean#L1051)
+
+### lastreturn
+
+**準確定申告期限**　[実装](../src/rules/succession.ts#L227)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.125.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+居住者の死亡年分と、前年分の申告期限までに未申告で死亡した場合の前年分。国内の通常の申告・納付期限。申告が必要かは別途確認してください。特別な延長、出国・住所移転に伴う期限、還付申告は扱いません。休日表は2022〜2027年。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lastreturn-jan)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lastreturn-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lastreturn-invalid)
+- 出典付きの例　[年の中途に亡くなった居住者](https://muratataturo.github.io/japan-law-as-code/#logs/public/lastreturn-apr)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm)
+- 生成方法　2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。
+- 各区分の件数と先頭の入力　[計算結果 2,188](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/794)　[個別確認 1,650](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/3840)
+- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+
+### estatefile
+
+**相続税の申告期限**　[実装](../src/rules/succession.ts#L227)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.27.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+相続人本人が相続で取得した場合。国内の通常の申告・納付期限。申告が必要かは別途確認してください。特別な延長、出国・住所移転に伴う期限、還付申告は扱いません。休日表は2022〜2027年。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/estatefile-nta)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/estatefile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/estatefile-invalid)
+- 出典付きの例　[国税庁の例に沿って1月6日に知った場合](https://muratataturo.github.io/japan-law-as-code/#logs/public/estatefile-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm)
+- 生成方法　2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。
+- 各区分の件数と先頭の入力　[計算結果 2,190](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/610)　[個別確認 1,648](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/3840)
+- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+
+### giftfile
+
+**贈与税の申告期間**　[実装](../src/rules/succession.ts#L279)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.28.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+2021〜2026年に贈与を受けた人。国内の通常の申告・納付期限。申告が必要かは別途確認してください。特別な延長、出国・住所移転に伴う期限、還付申告は扱いません。休日表は2022〜2027年。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftfile-current)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftfile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftfile-invalid)
+- 出典付きの例　[2026年中の贈与の申告期間](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftfile-current)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4429.htm)
+- 生成方法　2021〜2026年の全対象年。翌年2月1日の始期、3月15日の期限と週末の繰延べを照合。
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/7)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/8)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/9)
+- Lean 照合 6 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[gift_window](../proofs/JapanLaw.lean#L1059)
+
+### landheir
+
+**相続登記の申請期限**　[実装](../src/rules/succession.ts#L354)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/416AC0000000123/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+相続により所有権を取得した相続人の基本の申請義務。義務化前の取得にも対応します。午前0時の取得・特例や過料の判断を除きます。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/landheir-later)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/landheir-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/landheir-invalid)
+- 出典付きの例　[義務化前から知っていた未登記の家](https://muratataturo.github.io/japan-law-as-code/#logs/public/landheir-prior)　[参照資料](https://www.city.osaka.lg.jp/zaisei/page/0000621703.html)
+- 生成方法　義務化・経過措置と2つの認識日の先後を照合。2019年7月〜2029年末の各日とその前後から抽出。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
+- 各区分の件数と先頭の入力　[計算結果 26,859](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26860)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26861)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26862)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)　[both_dates_required](../proofs/JapanLaw.lean#L1080)　[registration_knowledge_order](../proofs/JapanLaw.lean#L1085)
+
+### landdivide
+
+**遺産分割後の追加登記**　[実装](../src/rules/succession.ts#L401)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.2)　[e-Gov](https://laws.e-gov.go.jp/law/416AC0000000123/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+法定相続分で登記した後にその持分を超えて取得、または相続人申告登記の申出の後に取得した場合の追加義務。通常の日中に成立した分割に限ります。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/landdivide-more)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/landdivide-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/landdivide-order)
+- 出典付きの例　[法定相続分を超える所有権を取得](https://muratataturo.github.io/japan-law-as-code/#logs/public/landdivide-more)　[参照資料](https://www.city.osaka.lg.jp/zaisei/page/0000621703.html)
+- 生成方法　法定相続分による登記と相続人申告登記の各場合について、2019年7月〜2029年末の分割日と施行日を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
+- 各区分の件数と先頭の入力　[計算結果 5,938](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/7675)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/7676)　[入力エラー 1,742](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/2)
+- Lean 照合 3,561 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)
+
+### landname
+
+**住所・氏名の変更登記**　[実装](../src/rules/succession.ts#L451)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_5.1)　[e-Gov](https://laws.e-gov.go.jp/law/416AC0000000123/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+所有権の登記名義人の住所・氏名等の変更登記。義務化前の変更も含みます。午前0時の変更・特例や過料の判断を除きます。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/landname-prior)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/landname-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/landname-invalid)
+- 出典付きの例　[住所等変更登記が義務化される前の変更](https://muratataturo.github.io/japan-law-as-code/#logs/public/landname-prior)　[参照資料](https://www.city.muroran.lg.jp/life/?content=9541)
+- 生成方法　2019年7月〜2029年末の変更日について施行日前の経過措置と2年の期間を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
+- 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/landname/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3840)
+- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)
+
+### movein
+
+**転入届の期限**　[実装](../src/rules/succession.ts#L501)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+国内の別の市区町村から転入・通常の届出の場合。現在の制度で日中に生じた変更に限ります。閉庁日・転入の特例・過料は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/movein-apr)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/movein-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/movein-invalid)
+- 出典付きの例　[別の自治体からの転入の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/movein-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
+- 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
+- 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/movein/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3840)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+
+### movewithin
+
+**転居届の期限**　[実装](../src/rules/succession.ts#L501)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.23.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+同じ市区町村内で転居・通常の届出の場合。現在の制度で日中に生じた変更に限ります。閉庁日・転入の特例・過料は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/movewithin-apr)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/movewithin-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/movewithin-invalid)
+- 出典付きの例　[同じ市内での転居の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/movewithin-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
+- 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
+- 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3840)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+
+### moveout
+
+**転出届の事前届出**　[実装](../src/rules/succession.ts#L545)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.24.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+国内の市区町村間での転出日と届出日の前後関係。窓口の受付開始日や実際の受理の可否は含みません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/moveout-early)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/moveout-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/moveout-invalid)
+- 出典付きの例　[引っ越しの前に届け出る](https://muratataturo.github.io/japan-law-as-code/#logs/public/moveout-early)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html)
+- 生成方法　2020〜2029年の全転出日で前後15日の届出と比較。当日なら時刻を確認するまで保留。
+- 各区分の件数と先頭の入力　[条件を満たす 54,795](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/1)　[条件に届かない 54,795](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/17)　[個別確認 3,654](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/16)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/113245)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/113246)
+- Lean 照合 6,573 回　[same_day_is_open](../proofs/JapanLaw.lean#L1100)
+
+### household
+
+**世帯変更届の期限**　[実装](../src/rules/succession.ts#L501)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.25.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+住所は同じ・届出が必要な世帯や世帯主の変更の場合。現在の制度で日中に生じた変更に限ります。閉庁日・転入の特例・過料は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/household-apr)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/household-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/household-invalid)
+- 出典付きの例　[世帯の分離の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/household-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
+- 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
+- 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/household/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/household/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/household/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/household/3840)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

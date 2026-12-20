@@ -1,3 +1,4 @@
+import { successionExamples } from './succession.ts'
 import { medicalExamples } from './medical.ts'
 import { insuranceExamples } from './insurance.ts'
 import { workplaceExamples } from './workplace.ts'
@@ -25,4 +26,5 @@ export const examples = [
   ...workplaceExamples,
   ...insuranceExamples,
   ...medicalExamples,
+  ...successionExamples,
 ]

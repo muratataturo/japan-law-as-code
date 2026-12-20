@@ -1,5 +1,6 @@
 import { choice, date, integer, invalid, result, review, rule, scope } from '../engine.ts'
 import { civilRange, dayAfter, displayDate, lastDay, weekday } from './dates.ts'
+import { successionGuides } from './succession.ts'
 import { holiday, holidayOn } from './holidays.ts'
 
 const area = '暮らし'
@@ -202,6 +203,7 @@ export const registration = rule({
   },
   reading: [
     registryReading,
+    successionGuides.dead,
     { title: '外務省｜戸籍・国籍関係届', url: 'https://www.mofa.go.jp/mofaj/toko/todoke/koseki/' },
   ],
   run({ event, location, on }, step) {

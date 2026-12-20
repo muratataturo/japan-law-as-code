@@ -53,6 +53,75 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'renounce': {
+      const r = decide(kind, { applicability, known: iso(x) })
+      equal(r.values.first, iso(x + 1))
+      equal(r.values.end, iso(y))
+      break
+    }
+    case 'legitime': {
+      const r = decide(kind, { applicability, opened: iso(x), discovered: iso(y) })
+      equal(r.values.shortEnd, iso(z))
+      equal(r.values.longEnd, iso(u))
+      equal(r.values.end, iso(v))
+      break
+    }
+    case 'lastreturn':
+    case 'estatefile': {
+      const r = decide(kind, { applicability, known: iso(x) })
+      if (!z) equal(r.status, 'review')
+      else {
+        equal(r.values.first, iso(x + 1))
+        equal(r.values.end, iso(y))
+        equal(r.values.adjusted, iso(z))
+      }
+      break
+    }
+    case 'giftfile': {
+      const r = decide(kind, { applicability, givenYear: x })
+      equal(r.values.first, iso(y))
+      equal(r.values.end, iso(z))
+      equal(r.values.adjusted, iso(u))
+      break
+    }
+    case 'landheir': {
+      for (const [a, b] of [
+        [x, y],
+        [y, x],
+      ]) {
+        const r = decide(kind, { applicability, known: iso(a), acquired: iso(b) })
+        equal(r.values.first, iso(z))
+        equal(r.values.end, iso(u))
+      }
+      break
+    }
+    case 'landdivide':
+    case 'landname': {
+      const r = decide(
+        kind,
+        kind === 'landname'
+          ? { applicability, changed: iso(x) }
+          : { applicability: 'share', divided: iso(x) },
+      )
+      equal(r.values.first, iso(y))
+      equal(r.values.end, iso(z))
+      if (kind === 'landdivide' && iso(x) >= '2024-04-01')
+        equal(decide(kind, { applicability: 'notice', divided: iso(x) }).values.end, iso(z))
+      break
+    }
+    case 'residents':
+      for (const id of ['movein', 'movewithin', 'household']) {
+        const r = decide(id, { applicability, occurred: iso(x) })
+        equal(r.values.first, iso(x + 1))
+        equal(r.values.end, iso(y))
+      }
+      break
+    case 'moveout':
+      equal(
+        decide(kind, { applicability, leaving: iso(x), submitted: iso(y) }).status,
+        ['unmet', 'met', 'review'][z],
+      )
+      break
     case 'standardpay':
       equal(decide(kind, { applicability, remuneration: x }).values.grade, y)
       break
@@ -635,6 +704,12 @@ try {
     counts[key] = (counts[key] ?? 0) + 1
   }
   assert.deepEqual(Object.keys(byRule).sort(), ruleNames, 'Missing TypeScript differential check')
+  for (const s of ['renounce', 'landname', 'landdivide', 'residents']) assert.equal(counts[s], 2191)
+  for (const s of ['lastreturn', 'estatefile']) assert.equal(counts[s], 2556)
+  assert.equal(counts.legitime, 2191 * 5)
+  assert.equal(counts.landheir, 2191 * 3)
+  assert.equal(counts.moveout, 2191 * 3)
+  assert.equal(counts.giftfile, 6)
   assert.equal(counts.standardpay, 49 * 3)
   assert.equal(counts.sick, 26641)
   assert.equal(counts.absence, 365)

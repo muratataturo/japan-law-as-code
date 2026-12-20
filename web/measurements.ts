@@ -69,7 +69,25 @@ const grant: Row = {
 const coRate: Row = { percent: ['窓口負担率', '%'] }
 const entitlement: Row = { met: ['要件充足', '条件'] }
 const income: Row = { base: ['端数処理後', '円'], tax: ['算出額', '円'] }
+const periodBeforeAdjustment: Row = { first: ['起算日', '日付'], end: ['休日調整前の末日', '日付'] }
+const filingPeriod: Row = { ...periodBeforeAdjustment, adjusted: ['申告・納付期限', '日付'] }
 const amounts: Record<string, Row> = {
+  renounce: periodBeforeAdjustment,
+  legitime: {
+    shortEnd: ['認識から1年', '日付'],
+    longEnd: ['相続開始から10年', '日付'],
+    end: ['先に来る日', '日付'],
+  },
+  lastreturn: filingPeriod,
+  estatefile: filingPeriod,
+  giftfile: { ...filingPeriod, first: ['申告開始日', '日付'] },
+  landheir: periodBeforeAdjustment,
+  landdivide: periodBeforeAdjustment,
+  landname: periodBeforeAdjustment,
+  movein: periodBeforeAdjustment,
+  movewithin: periodBeforeAdjustment,
+  household: periodBeforeAdjustment,
+  moveout: { advance: ['転出前の届出', '条件'] },
   break: { required: ['必要な休憩', '分'], shortfall: ['不足時間', '分'] },
   leave: { grant: ['付与日数', '日'], band: ['付与区分', '付与'] },
   designation: { remaining: ['残りの指定', '日'] },

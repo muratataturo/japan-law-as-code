@@ -1,4 +1,5 @@
 import type { Facts, Status } from '../src/engine.ts'
+import { successionSuites } from './succession.ts'
 import { medicalSuites } from './medical.ts'
 import { quick } from './quick.ts'
 import wages from '../data/wages.json' with { type: 'json' }
@@ -878,5 +879,6 @@ const suites: Suite[] = [
     p({ applicability: 'review' }, 'review')
   }),
   ...medicalSuites.map((s) => ({ ...s, source: 'checks/medical.ts' })),
+  ...successionSuites.map((s) => ({ ...s, source: 'checks/succession.ts' })),
 ]
 export { suites }

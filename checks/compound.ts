@@ -147,7 +147,7 @@ export const spoken: [string, string[]][] = [
   ],
   ['子供が生まれたときの届け出と産休明けに働き始められる日を知りたい', ['registry', 'postpartum']],
   ['年収800万で給与以外の副収入50万。確定申告は？会社の休みも年5日取る必要ある？', ['salary', 'designation']],
-  ['父が亡くなった。死亡届と相続放棄の期限、相続税の控除額も知りたい', ['registry', 'allowance']],
+  ['父が亡くなった。死亡届と相続放棄の期限、相続税の控除額も知りたい', ['registry', 'renounce', 'allowance']],
   ['売上5000万円の所得税と消費税、全部でいくら？', ['income']],
   ['年収500万と700万の税負担と家に残るお金を比較したい', ['salary']],
   [
@@ -405,7 +405,7 @@ export const spellingBaseline: ConsultExample[] = [
   },
   {
     question: '父が先月他界。母と私と妹の3人です。取り分、相続税と相続放棄の期限は？',
-    expected: ['inheritance', 'estate'],
+    expected: ['inheritance', 'estate', 'renounce'],
   },
   {
     question: '子ども2人と配偶者です。遺産1億について基礎控除と相続税とそれぞれいくらもらえるか',
@@ -983,11 +983,119 @@ export const medicalExamples: ConsultExample[] = [
     warnings: ['児童手当の書類'],
   },
 ]
+export const successionExamples: ConsultExample[] = [
+  {
+    question: '父が亡くなりました。何をいつまでにする？',
+    expected: ['registry', 'renounce', 'lastreturn', 'estatefile', 'landheir'],
+    fields: {
+      registry: { event: 'death', on: null },
+      renounce: { known: null },
+      landheir: { acquired: null },
+    },
+  },
+  {
+    question: '親が亡くなりました。必要な手続きと期限を一覧で',
+    expected: ['registry', 'renounce', 'lastreturn', 'estatefile', 'landheir'],
+  },
+  {
+    question: '父が亡くなった。死亡届、相続放棄、準確定申告、相続税、相続登記の期限をまとめて',
+    expected: ['registry', 'renounce', 'lastreturn', 'estatefile', 'landheir'],
+  },
+  { question: '死亡届と相続放棄の期限は？', expected: ['registry', 'renounce'] },
+  { question: '相続税の申告期限と税額はいくら？', expected: ['estatefile', 'estate'] },
+  { question: '相続税の総額と申告期限は？', expected: ['estate', 'estatefile'] },
+  { question: '贈与税はいくらで、いつまでに申告？', expected: ['gift', 'giftfile'] },
+  { question: '相続税と贈与税の申告期限は？', expected: ['estatefile', 'giftfile'] },
+  { question: '遺産分割前の相続登記と遺産分割後の登記の期限を教えて', expected: ['landheir', 'landdivide'] },
+  {
+    question: '相続の手続きはいつまでにやる？',
+    expected: ['registry', 'renounce', 'lastreturn', 'estatefile', 'landheir'],
+  },
+  { question: '別の市へ引っ越すとき何をいつまでに出す？', expected: ['moveout', 'movein'] },
+  {
+    question: '市外へ引越し。転出届、転入届、住所変更登記の期限は？',
+    expected: ['moveout', 'movein', 'landname'],
+  },
+  { question: '同じ市内で引っ越し。転居届と住所変更登記は何日以内？', expected: ['movewithin', 'landname'] },
+  { question: '父が亡くなって家を相続。相続税と登記の期限は？', expected: ['estatefile', 'landheir'] },
+  {
+    question: '転入届と児童手当の申請期限は？',
+    expected: ['movein', 'childrequest'],
+    fields: { movein: { occurred: null }, childrequest: { eventDay: null } },
+  },
+  { question: '相続登記はいつまで？相続税は何円？', expected: ['landheir', 'estate'] },
+  { question: '相続税額を計算して申告期限も教えて', expected: ['estate', 'estatefile'] },
+  { question: '死亡届、準確定申告と相続税はいつまで？', expected: ['registry', 'lastreturn', 'estatefile'] },
+  { question: '法定相続分と相続税の申告期限を教えて', expected: ['inheritance', 'estatefile'] },
+  { question: '相続税と準確定申告の期限は？', expected: ['estatefile', 'lastreturn'] },
+  { question: '旧住所の転出と新住所の転入はいつまで？', expected: ['moveout', 'movein'] },
+  {
+    question: '家族が亡くなった。相続の手続きと期限が分からない',
+    expected: ['registry', 'renounce', 'lastreturn', 'estatefile', 'landheir'],
+  },
+  { question: '相続放棄と遺留分侵害額請求の時効、それぞれの期限は？', expected: ['renounce', 'legitime'] },
+  { question: '転入届・転居届・世帯変更届の期限を比べたい', expected: ['movein', 'movewithin', 'household'] },
+  {
+    question: '父が2026年1月6日に死亡。相続放棄の期限と相続税の申告期限は？',
+    expected: ['renounce', 'estatefile'],
+    fields: { renounce: { known: null }, estatefile: { known: null } },
+  },
+  {
+    question: '相続を知った日は2026年1月6日。相続放棄と準確定申告、相続税の申告期限は？',
+    expected: ['renounce', 'lastreturn', 'estatefile'],
+    fields: {
+      renounce: { known: '2026-01-06' },
+      lastreturn: { known: '2026-01-06' },
+      estatefile: { known: '2026-01-06' },
+    },
+  },
+  {
+    question: '令和7年に贈与された。贈与税と相続税の申告期限は？',
+    expected: ['giftfile', 'estatefile'],
+    fields: { giftfile: { givenYear: 2025 }, estatefile: { known: null } },
+  },
+  {
+    question: '不動産の相続登記と住所変更登記、いつから義務化されて期限はいつまで？',
+    expected: ['landheir', 'landname'],
+  },
+  {
+    question: '転入日は2026年4月1日、転入届と児童手当の申請期限は？',
+    expected: ['movein', 'childrequest'],
+    fields: { movein: { occurred: '2026-04-01' }, childrequest: { eventDay: null, applied: null } },
+  },
+  {
+    question: '相続を知った日は2026年1月6日。相続登記と相続税の申告期限は？',
+    expected: ['landheir', 'estatefile'],
+    fields: { landheir: { known: '2026-01-06', acquired: null }, estatefile: { known: '2026-01-06' } },
+  },
+  {
+    question: '相続税の基礎控除と申告期限、相続放棄の期限をまとめて教えて',
+    expected: ['allowance', 'estatefile', 'renounce'],
+  },
+  { question: '転居届の期限と世帯主変更届の期限は？', expected: ['movewithin', 'household'] },
+  { question: '相続放棄の必要書類と期限、死亡届はいつまで？', expected: ['renounce', 'registry'] },
+  {
+    question: '相続放棄の期限はいつまで？遺言書の書き方と相続登記の期限も知りたい',
+    expected: ['renounce', 'landheir'],
+    warnings: ['遺言'],
+  },
+  {
+    question: '2026年に贈与を受けた。贈与税の税率と申告期限を教えて',
+    expected: ['gift', 'giftfile'],
+    fields: { giftfile: { givenYear: 2026 } },
+  },
+  {
+    question: '転出届、転入届の期限。転出予定日は2026年4月1日',
+    expected: ['moveout', 'movein'],
+    fields: { moveout: { leaving: null, submitted: null }, movein: { occurred: null } },
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...successionExamples,
   ...medicalExamples,
   ...insuranceExamples,
 ]

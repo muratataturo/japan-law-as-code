@@ -54,6 +54,9 @@ test('条番号・枝番号・2桁の項・略称と本文を区別する', () =
   ]) {
     assert.deepEqual(keys(s), ['labor.34.1'], s)
   }
+  assert.deepEqual(keys('不動産登記法 附則 第五条 第六項'), ['property.r3n24_5.6'])
+  assert.deepEqual(keys('不動産登記法第5条第6項'), [])
+  assert.deepEqual(keys('不動産登記法附則（令和3年法律第24号）第5条第7項'), ['property.r3n24_5.7'])
   assert.deepEqual(keys('労基法41条'), ['labor.41.1'])
   assert.deepEqual(keys('労基法第四十一条の二第五項'), ['labor.41_2.5'])
   assert.deepEqual(keys('特定商取引法 第26条第10項'), ['sale.26.10'])

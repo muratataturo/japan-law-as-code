@@ -17,6 +17,13 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string) {
+  const deathDates = ['renounce', 'lastreturn', 'estatefile', 'landheir']
+  if (from !== dest && deathDates.includes(from) && deathDates.includes(dest))
+    return {
+      kind: 'answer' as const,
+      keys: ['known'],
+      condition: '同じ相続で、同じ相続人が自分に相続が始まったと知った日を使う場合',
+    }
   if (from === 'leave' && dest === 'designation') {
     return {
       kind: 'result' as const,

@@ -1,4 +1,4 @@
-import type { Facts, Rule } from '../engine.ts'
+import { fieldError, type Facts, type Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
 import { medicalFacts, childLabels } from './medical.ts'
 import { insuranceFacts } from './insurance.ts'
@@ -236,6 +236,22 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (!unambiguousText(quantities)) return {}
   const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : quantities)
   Object.assign(facts, labelledFacts(rule, quantities, today))
+  if (rule.id === 'giftfile') {
+    const years = [...quantities.matchAll(/(?<![\d,])(?:令和([1-9]\d?)|(\d{4}))年(?!度)/g)]
+    if (years.length === 1 && !/希望|仮定|かもしれ|(?:年|に)贈与する予定|かどうか|または/.test(quantities)) {
+      const [year, era, y] = years[0]
+      const rest = quantities.split(year)[1]
+      if (
+        /^(?:中|の間|分)?(?:に受けた|にもらった|に|の)?(?:現金を)?(?:贈与(?:を受け|された|してもら|があった)|[0-9万億,]+円を贈与され)/.test(
+          rest,
+        ) &&
+        !/^の?贈与税/.test(rest)
+      ) {
+        const v = era ? 2018 + Number(era) : Number(y)
+        if (!fieldError(rule.fields.givenYear, v)) facts.givenYear = v
+      }
+    } else delete facts.givenYear
+  }
   workplaceFacts(rule, quantities, facts, today)
   insuranceFacts(rule, quantities, facts, today)
   medicalFacts(rule, quantities, facts, today)

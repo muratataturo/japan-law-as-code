@@ -1,4 +1,10 @@
 export const titles: Record<string, string> = {
+  'estate-steps': '親が亡くなった後の5つの手続き',
+  'estate-claim': '放棄・遺留分を考える期間',
+  'estate-filing': '相続と贈与の申告・納付期限',
+  'estate-title': '相続と遺産分割後の登記',
+  'moving-time': '市外への転出・転入と住所変更登記',
+  'address-days': '住民登録の3つの届出期間',
   'health-grade': '健保の報酬等級と休業中の給付',
   'health-time': '療養中の給付と申請期限',
   'childbirth-pay': '出産の一時金と産休中の日額',
