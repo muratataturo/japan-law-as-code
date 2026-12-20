@@ -163,7 +163,13 @@ export function employmentIntents(s: string, topics: Map<string, string>, remove
     !unrelatedStop.test(s)
   )
     offer('suspension', /休業|休ま|休み|自宅待機|休んだ|休め|休店|シフト/)
-  if (extraPay.test(s) && premiumGoal.test(s) && !premiumOutside.test(s) && !annualPremium(s))
+  // A question about the yearly pay arrangement alone gets its legal
+  // explanation. A request about hours worked also needs the rate bands.
+  const worked =
+    /(?:何|何十|\d{1,3})時間(?:以上|も|の|を超えて|を超える)?(?:残業|時間外)|(?:残業|時間外労働).{0,10}(?:何|\d{1,3})時間|法定休日|深夜労働/.test(
+      s,
+    )
+  if (extraPay.test(s) && premiumGoal.test(s) && !premiumOutside.test(s) && (!annualPremium(s) || worked))
     offer('premium', extraPay)
   if (
     (minimumAmount.test(s) ||

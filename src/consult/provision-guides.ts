@@ -25,7 +25,8 @@ export const provisionGuides: Guide[] = [
     id: 'adopted-grandchild',
     topic: /孫|子の子/,
     goal: increaseTax,
-    exclude: differentAdditions,
+    exclude: /相続時精算課税|相続[をの]?放棄/,
+    excludeClause: differentAdditions,
     title: '孫を養子にした場合も、代襲の有無を確認します',
     answer:
       '被相続人から財産を取得した孫は、被相続人の養子になっていても原則として相続税額の2割加算の対象です。子が先に亡くなったり相続権を失ったりして、その孫が代襲相続人になった場合は加算しません。',

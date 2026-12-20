@@ -13,6 +13,25 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'income-nonresident': '非居住者です。年収5000万円の税金は？',
+  'retirement-bill': '一部を手形で支払う退職金の源泉徴収はいつ？',
+  'employment-transition': '継続雇用制度の経過措置の対象年齢に男女差はあった？',
+  'surcharge-waiver': '代襲する孫が相続放棄して遺贈を受けたら相続税額の加算がある？',
+  'birth-income': '健康保険の出産手当金は控除対象配偶者の合計所得金額に含めますか',
+  'spouse-year': '年の中途で納税者が死亡したとき、配偶者控除と年末の扶養控除は両方可能？',
+  'surcharge-deferred': '相続時精算課税の適用で相続税額の加算はどうなりますか',
+  'surcharge-branch': '甥や姪が代襲すると相続税額の2割加算の対象？',
+  'income-residence': '海外勤務の予定が変わりました。帰国したとき所得税の納税義務者の区分は？',
+  'income-history': '所得税の歴史を教えて',
+  'officer-pay': '制度廃止で在職中の役員に支給する役員退職慰労金は給与所得？',
+  'minor-bonds': '子どもでも個人向け国債は買えますか',
+  'joint-disclosure': '親権者による個人情報の開示請求に父母の連名は必要？',
+  'child-data': '子どもの個人情報に親の同意は何歳まで必要？',
+  'alcohol-seller': '酒販店の20歳未満への販売と年齢確認のルールは？',
+  'practice-expense': '社会保険診療報酬の特例で返らない手付金は必要経費になる？',
+  'company-housing': '役員の社宅で家主に払う管理費込みの家賃はどう扱いますか',
+  'building-acquired': '完成前に売買契約したマンションの取得日はいつ？',
+  'employment-adjustment': '雇用保険に入っていないスタッフの雇用調整助成金の要件は？',
   'pension-household': '妻が退職して厚生年金を出たら、夫の国民年金の届出が必要？',
   'pension-coverage': 'どんな人が国民年金に入るの？',
   'pension-expat': '海外在住でも国民年金に加入できますか',
@@ -152,6 +171,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'surcharge-branch': ['surcharge'],
       'pension-household': ['national'],
       'pension-coverage': ['national'],
       'road-walk': ['walkedge'],

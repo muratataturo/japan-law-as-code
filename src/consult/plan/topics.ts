@@ -2,6 +2,7 @@ import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
 import { pensionQuestions } from './pension-context.ts'
+import { distinguishGoals } from './context-goals.ts'
 import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
 import { workTopics } from './workplace.ts'
@@ -218,6 +219,7 @@ export function topicsFor(question: string): Intake {
   inheritanceTaxTopics(s, topics, notices, withheld)
   pensionQuestions(s, topics, notices, withheld)
   reviewContext(s, topics, notices, withheld)
+  distinguishGoals(s, topics, withheld, notices)
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {
     if (!topics.has(id)) continue

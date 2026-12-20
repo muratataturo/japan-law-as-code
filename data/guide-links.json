@@ -422,5 +422,81 @@
   "npsLost": {
     "title": "日本年金機構「扶養から外れたときの年金の届出」",
     "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/syuunyuuzouka.html"
+  },
+  "officerPay": {
+    "title": "国税庁「制度廃止に伴い在職中の役員に支払う退職慰労金」",
+    "url": "https://www.nta.go.jp/law/shitsugi/shotoku/02/17.htm"
+  },
+  "deferredIncrease": {
+    "title": "国税庁「相続時精算課税適用者に係る相続税額の加算」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/16a/12.htm"
+  },
+  "indirectHeir": {
+    "title": "国税庁「相続税額の加算と一親等の血族の範囲」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/07/02.htm"
+  },
+  "spouseIncome": {
+    "title": "国税庁「配偶者控除の質疑応答（年の中途の死亡・出産給付）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm"
+  },
+  "foreignYear": {
+    "title": "国税庁「海外勤務の予定期間が変わった場合の居住者判定」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/02.htm"
+  },
+  "taxResidence": {
+    "title": "国税庁「No.2010 納税義務者となる個人」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm"
+  },
+  "taxHistory": {
+    "title": "税務大学校「所得税の歴史」",
+    "url": "https://www.nta.go.jp/about/organization/ntc/sozei/tokubetsu/h18shiryoukan/01.htm"
+  },
+  "personalBonds": {
+    "title": "財務省「個人向け国債を買う・未成年者の購入」",
+    "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/how_to_buy/"
+  },
+  "parentsTogether": {
+    "title": "個人情報保護委員会「行政機関等編 Q5-3-5 父母の連名と開示請求」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq7-q5-3-5_/"
+  },
+  "dataConsent": {
+    "title": "個人情報保護委員会「Q1-62 子どもの同意と年齢」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq1-q1-62/"
+  },
+  "alcoholSales": {
+    "title": "国税庁「20歳未満の飲酒防止のための酒販店への指導」",
+    "url": "https://www.nta.go.jp/taxes/sake/qa/13/54.htm"
+  },
+  "medicalCosts": {
+    "title": "国税庁「社会保険診療報酬の所得計算の特例と解約した手付金」",
+    "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/02.htm"
+  },
+  "executiveRent": {
+    "title": "国税庁「社宅の賃貸料と管理費」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/03/29.htm"
+  },
+  "completion": {
+    "title": "国税庁「建築完了前の売買契約とマンションの取得時期」",
+    "url": "https://www.nta.go.jp/law/shitsugi/joto/05/09.htm"
+  },
+  "jobAdjust": {
+    "title": "厚生労働省「雇用調整助成金のご案内・主な支給要件」1頁",
+    "url": "https://www.mhlw.go.jp/content/001672064.pdf#page=1"
+  },
+  "payBill": {
+    "title": "国税庁「退職金を手形で支払う場合の源泉徴収時期」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm"
+  },
+  "renouncedHeir": {
+    "title": "国税庁「相続放棄した代襲相続人の遺贈と相続税額の加算」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/07/01.htm"
+  },
+  "ageTransition": {
+    "title": "岡山労働局掲載「高年齢者雇用安定法Q&A」Q3-3（PDF13枚目）",
+    "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/library/okayama-roudoukyoku/syokugyoutaisaku/250401kaiseikoureihou-QA.pdf#page=13"
+  },
+  "transitionEnd": {
+    "title": "厚生労働省「高年齢者雇用確保措置の経過措置の終了」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/tp120903-1.html"
   }
 }
