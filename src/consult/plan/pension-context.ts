@@ -1,3 +1,5 @@
+import { pensionClauses, pensionPurposes } from './pension-purposes.ts'
+
 // A present or past insurance affiliation is often given to explain who is
 // claiming a benefit. Keep its tense and subject separate from the question.
 const askEntry =
@@ -16,14 +18,17 @@ function asks(text: string, subject: RegExp) {
   })
 }
 
-export function pensionContext(q: string) {
+function pensionSegment(q: string) {
   // Bind one shared predicate to the named schemes, in either order.
   const group =
     q.match(
       /(?<!遺族|障害|老齢)((?:(?:国民年金|雇用保険|厚生年金(?:保険)?|健康保険|健保)(?:[、,とやも・]|及び)){1,3}(?:国民年金|雇用保険|厚生年金(?:保険)?|健康保険|健保))(?:って|は|の)?(?:両方|どっち|どちら|それぞれ|全部)?(?:も|に|に[もは]|は|の)?(?:適用(?:され|条件|対象)|加入(?:条件|要件|対象|でき|義務|しな|する必要|するの)|入る(?:の|必要|か|[?。!]|$)|入れ[るま]|入らな|何歳(?:まで|から))/,
     )?.[1] ?? ''
-  const askNational = group.includes('国民年金') || asks(q, national)
-  const askEmployee = group.includes('厚生年金') || asks(q, employment)
+  const goals = pensionPurposes(q)
+  const askNational =
+    goals.household || goals.nationalPeople || group.includes('国民年金') || asks(q, national)
+  const askEmployee =
+    goals.employeePeople || goals.employeeDuty || group.includes('厚生年金') || asks(q, employment)
   const change = /離職|退職|辞め|退社|やめ|失職|脱退(?!一時金)|再就職|切替|切り替|退いた/.test(q)
   const active =
     /(?<!老齢|遺族|障害)厚生年金(?:保険)?(?:に[はも]?|は|へ)?(?:加入(?:して(?:いる|います|る)|中|しました|した(?:後|ら))|入って(?:いる|います|る)|被保険者)/.test(
@@ -95,31 +100,62 @@ export function pensionContext(q: string) {
       /年金/.test(q) &&
       /保険料|払い戻|返[還金]|一時金/.test(q))
   const tags = {
+    'pension-household': goals.household,
+    'pension-coverage': goals.nationalPeople && !goals.overseas,
+    'pension-expat': goals.overseas,
+    'pension-payment': goals.payment,
+    'pension-revision': goals.revision,
+    'pension-division': goals.division,
     'pension-employed': separate && !filingSlip,
     'pension-slip': filingSlip,
     'pension-transition':
-      (leavingJob || (change && first)) && !changeSpouse && !disability && !survivor && !agePension && !sixty,
-    'pension-spouse': changeSpouse,
+      (leavingJob || (change && first)) &&
+      !changeSpouse &&
+      !goals.household &&
+      !disability &&
+      !survivor &&
+      !agePension &&
+      !sixty,
+    'pension-spouse': changeSpouse && !goals.household,
     'pension-disabled': first && disability,
     'pension-widowed': first && survivor,
     'pension-old':
       first && agePension && /受けて|受け取って|受給中|受給して|もらって|貰って/.test(q) && !sixty,
     'pension-survivors': claim,
     'pension-stop': stop,
-    'pension-voluntary': sixty,
+    'pension-voluntary': sixty && !goals.overseas,
     'pension-extension': seventy,
     'pension-special': special,
     'pension-notification':
       /国民年金(?:の)?加入(?:の)?(?:お知らせ|ご案内|通知)|届出はお済みですか.{0,15}国民年金/.test(q),
     'pension-leaving': abroad,
     'pension-workplace':
-      /厚生年金/.test(q) &&
-      /短時間労働者|パート|アルバイト|牧師|住職|僧侶|聖職者|宗教法人|家族従業員|代表取締役/.test(q) &&
-      (askEmployee || /雇用保険.{0,12}厚生年金.{0,10}(?:加入|適用|入れ)/.test(q)),
+      goals.shortHours ||
+      goals.employeeDuty ||
+      goals.employeePeople ||
+      (/厚生年金/.test(q) &&
+        /短時間労働者|(?<!ア)パート|アルバイト|牧師|住職|僧侶|聖職者|宗教法人|家族従業員|代表取締役/.test(
+          q,
+        ) &&
+        (askEmployee || /雇用保険.{0,12}厚生年金.{0,10}(?:加入|適用|入れ)/.test(q))),
   }
-  return { askNational, askEmployee, future, active, group, tags }
+  return { askNational, askEmployee, future, active, group, tags, goals }
 }
-export type PensionGuideKey = keyof ReturnType<typeof pensionContext>['tags']
+export type PensionGuideKey = keyof ReturnType<typeof pensionSegment>['tags']
+
+// Keep an explicit topic break between e.g. a first spouse's benefit and the
+// speaker's new enrolment. Do not let one benefit suppress the other guide.
+export function pensionContext(q: string) {
+  const context = pensionSegment(q)
+  const parts = pensionClauses(q)
+  if (parts.length > 1) {
+    const local = parts.map(pensionSegment)
+    for (const key of Object.keys(context.tags) as PensionGuideKey[]) {
+      context.tags[key] = local.some((x) => x.tags[key])
+    }
+  }
+  return context
+}
 
 export function pensionQuestions(
   q: string,
@@ -128,7 +164,7 @@ export function pensionQuestions(
   withheld: string[],
 ) {
   if (!/年金/.test(q)) return
-  const { askNational, askEmployee, active, future, group, tags } = pensionContext(q)
+  const { askNational, askEmployee, active, future, group, tags, goals } = pensionContext(q)
   const drop = (...ids: string[]) => {
     for (const id of ids) if (topics.delete(id) && !withheld.includes(id)) withheld.push(id)
   }
@@ -159,10 +195,16 @@ export function pensionQuestions(
     !/厚生年金の?(?:加入年齢|対象年齢|加入条件)/.test(q)
   )
     drop('kosei')
-  if (askNational) keep('national', '国民年金')
+  if (askNational) keep('national', /国民年金/.test(q) ? '国民年金' : '年金')
   if (askEmployee) keep('kosei', '厚生年金')
   const received = /(?:何歳|いつ)から.{0,6}(?:受給|もら|受け|貰)|受給資格|いつもら|受給の?条件/.test(q)
   if (received && !askNational && /国民年金に(?:加入(?:中|して(?:いる|います|いた))|入って)/.test(q))
+    drop('national')
+  if (
+    !askNational &&
+    /国民年金(?:に|には)加入してい(?:な|ま)/.test(q) &&
+    (received || /もらえ|貰え|受け取れ|受給でき/.test(q))
+  )
     drop('national')
   if (received && !askEmployee && active) drop('kosei')
   if (
@@ -206,8 +248,14 @@ export function pensionQuestions(
   if ((tags['pension-workplace'] && !/パート|アルバイト/.test(q)) || tags['pension-extension']) {
     const ordinary =
       /常用|フルタイム|正社員|通常の従業員/.test(q) && !/増や|増額|任意|不足|満た[さし]/.test(q)
-    if (!ordinary && !/強制加入|加入年齢|何歳まで/.test(q)) drop('kosei')
+    if (!ordinary && !goals.employeeDuty && !goals.employeePeople && !/強制加入|加入年齢|何歳まで/.test(q))
+      drop('kosei')
   }
+  // A calculation for a regular employee cannot resolve part-time coverage.
+  if (goals.shortHours && !goals.normalHours && !/通常の加入年齢|加入年齢|何歳まで/.test(q)) drop('kosei')
+  if (goals.overseas && !/国内.{0,8}(?:強制加入|第1号|何歳|加入年齢)/.test(q)) drop('national')
+  if ((goals.payment || goals.revision) && !goals.hasAmount) drop('pensionfee')
+  if (goals.division && !goals.ownBenefit) drop('pensionwork')
   if (tags['pension-disabled'] || tags['pension-widowed']) {
     if (!askEmployee) drop('kosei')
     if (!/第1号の?通常の?保険料/.test(q)) drop('pensionfee')

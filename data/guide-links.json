@@ -382,5 +382,45 @@
   "partShift": {
     "title": "厚生労働省「会社都合の休業・1労働日の一部を休業した場合」",
     "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q6.html"
+  },
+  "npsRetired": {
+    "title": "日本年金機構「配偶者が退職したときの国民年金の届出」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/20120306-11.html"
+  },
+  "npsJob": {
+    "title": "日本年金機構「配偶者が転職・退職したときの手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20120712.html"
+  },
+  "npsCoverage": {
+    "title": "日本年金機構「国民年金に加入する人」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/seidosetsumei/20140116.html"
+  },
+  "npsParttime": {
+    "title": "日本年金機構「2026年10月の短時間労働者の賃金要件撤廃」",
+    "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html"
+  },
+  "npsAbroad": {
+    "title": "日本年金機構「海外居住と国民年金の任意加入手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html"
+  },
+  "npsPay": {
+    "title": "日本年金機構「国民年金保険料の納付方法」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-01.html"
+  },
+  "npsAmount": {
+    "title": "日本年金機構「国民年金保険料の変遷と改定率」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryogaku.html"
+  },
+  "npsSplit": {
+    "title": "日本年金機構「合意分割と老齢厚生年金の受給資格期間」",
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/kyotsu/rikonbunkatsu/20140421-05.html"
+  },
+  "npsShorttime": {
+    "title": "日本年金機構「短時間労働者の加入要件と4分の3基準」",
+    "url": "https://www.nenkin.go.jp/section/faq/kounen/tekiyoukakudai/tanjikan/shutokuyouken.html"
+  },
+  "npsLost": {
+    "title": "日本年金機構「扶養から外れたときの年金の届出」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/syuunyuuzouka.html"
   }
 }

@@ -809,6 +809,7 @@ function Single({
                     </div>
                     <GuideList
                       items={separate}
+                      preview={session.rule.id === 'salary' || separate.some((g) => 'pension' in g)}
                       expanded={
                         !last &&
                         !shown &&

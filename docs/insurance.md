@@ -2,6 +2,19 @@
 
 [相談画面](https://muratataturo.github.io/japan-law-as-code/#ask)で例文を入力し、最初にどの条件が選ばれたか、何を聞き返すかを確認できます。試算は2026年12月18日の法令に基づきます。行政機関の決定や将来の制度を保証するものではありません。
 
+## 加入者、支払い方法、金額を分けて聞く
+
+| 相談例 | 確かめること |
+| --- | --- |
+| 妻が転職したら夫の私も国民年金の届出が必要？ | [第3号の継続と資格の空白、共済組合等への転職](https://www.nenkin.go.jp/service/kokunen/kanyu/20120712.html)を区別。配偶者の年齢を本人の欄に転記しません。[第1号への切替え](https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/20120306-11.html)には本人の勤務・年齢・扶養状況などを確認します。 |
+| 週22時間のパート。厚生年金と雇用保険は？ | [短時間勤務の4分の3基準と適用拡大](https://www.nenkin.go.jp/section/faq/kounen/tekiyoukakudai/tanjikan/shutokuyouken.html)、[2026年10月の賃金要件撤廃と例外](https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html)を案内し、雇用保険は別に確認します。 |
+| 海外に移住した後も国民年金に入れる？ | [海外在住者の任意加入](https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html)を案内。国内の第1号の判定は始めません。 |
+| 年収5000万のそれぞれの税金と国民年金保険料の納め方を教えて | [納め方](https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-01.html)を確認した上で給与の試算に進みます。保険料を聞いただけで支払い済みの控除額を仮定しません。「注意点と根拠」を開くと、案内と資料情報を保存できます。 |
+| 国民年金の保険料はどう決まる？ 月額と納付期限は？ | [年度ごとの改定の仕組み](https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryogaku.html)に加えて、月額と期限を別々に確認します。 |
+| 年金分割で老齢厚生年金の受給資格期間を満たせる？ | [分割の効果と本人の受給資格](https://www.nenkin.go.jp/section/faq/jukyu/seido/kyotsu/rikonbunkatsu/20140421-05.html)を案内。標準報酬の記録と受給資格期間を区別します。 |
+
+[言い換えと誤作動の検査](../test/pension-purpose.test.ts)と[表示・根拠保存の検査](../e2e/pension-purpose.spec.ts)があります。公開FAQを読んでから加えた検査を、初見の成績には含めていません。
+
 ## 年金の月額・振込・納付は別々に確認する
 
 | 試す質問と記録 | 見るポイント |

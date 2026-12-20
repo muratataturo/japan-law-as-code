@@ -5,7 +5,7 @@ import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
 import './guides.css'
-function Basis({ topic }: { topic: Guide }) {
+function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) {
   const [state, status] = useState<'waiting' | 'done' | 'failed'>()
   async function save() {
     status('waiting')
@@ -19,7 +19,7 @@ function Basis({ topic }: { topic: Guide }) {
   }
   return (
     <div className="guide-basis">
-      <p>{topic.answer}</p>
+      {!preview && <p>{topic.answer}</p>}
       <p className="guide-limit">{topic.limit}</p>
       <div className="guide-links">
         {topic.refs.map((ref) => {
@@ -63,10 +63,46 @@ function Basis({ topic }: { topic: Guide }) {
     </div>
   )
 }
-export function GuideList({ items, expanded = false }: { items: Guide[]; expanded?: boolean }) {
+// In a mixed question the answer stays readable while the next input
+// and its choices remain in reach. Keep every link and the receipt here.
+function GuidePreview({ topic }: { topic: Guide }) {
+  return (
+    <article className="guide guide-brief">
+      <strong>
+        <BookOpenText size={16} />
+        {topic.title}
+      </strong>
+      <p>{topic.answer}</p>
+      <details>
+        <summary>
+          <span>注意点と根拠</span>
+          <small>{topic.refs.length + topic.sources.length}件</small>
+          <ChevronDown size={16} />
+        </summary>
+        <Basis topic={topic} preview />
+      </details>
+    </article>
+  )
+}
+
+export function GuideList({
+  items,
+  expanded = false,
+  preview = false,
+}: {
+  items: Guide[]
+  expanded?: boolean
+  preview?: boolean
+}) {
   const list = useRef<HTMLDivElement>(null)
   const [allShown, setAllShown] = useState(false)
   if (!items.length) return null
+  if (preview && expanded && items.length === 1)
+    return (
+      <div className="guide-list">
+        <GuidePreview key={items[0].id} topic={items[0]} />
+      </div>
+    )
   const overview =
     items.length > 1 && items.every((g) => 'road' in g || 'employment' in g || g.id === 'hours-limits')
   const panels = () => Array.from(list.current?.querySelectorAll<HTMLDetailsElement>('details.guide') ?? [])
