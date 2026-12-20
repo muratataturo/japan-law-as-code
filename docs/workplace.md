@@ -1,0 +1,55 @@
+# 労働・育児・介護の質問を確かめる
+
+[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[16テーマの判定式](../src/rules/workplace.ts)　·　[94件の公開例](../src/examples/workplace.ts)　·　[根拠と証明の一覧](coverage.md)
+
+法令基準日は2026年12月18日です。一般の民間事業場を想定しています。質問から読み取った数字は仮入力として表示します。適用除外や例外が未確認の場合には、わかっていない数字を補わずに個別確認へ進みます。
+
+## 似た条件を切り分ける
+
+「[介護休暇と介護休業はどう違う？](https://muratataturo.github.io/japan-law-as-code/#results/compound/care)」と聞くと、回答を入力する前に2つの制度の要点と根拠を読めます。例えば、今年度の介護休暇を2日使い、父についての介護休業が今回を含めて3回・通算93日の場合を考えます。
+
+| 制度 | 何を数えるか | 結果を確かめる |
+| --- | --- | --- |
+| [介護休暇](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/) | 要介護状態の対象家族の人数と年度内の利用日数。1人なら5労働日、2人以上なら合計10労働日 | [1人で2日使うと残り3日](https://muratataturo.github.io/japan-law-as-code/#case/carebreak-one) |
+| [介護休業](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html) | 同じ対象家族1人についての通算暦日と回数。93日・3回まで | [両方の上限に一致](https://muratataturo.github.io/japan-law-as-code/#case/careleave-max)　[80日でも4回は超過](https://muratataturo.github.io/japan-law-as-code/#case/careleave-four) |
+| [子の看護等休暇](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/) | 小学校3年生修了までの子を何人養育しているか。労働日単位なら年度内の利用日数も確認 | [子2人の枠で3日取得すると残り7日](https://muratataturo.github.io/japan-law-as-code/#case/childcare-two) |
+| [産後パパ育休](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/paternity/) | 原則として出生後8週間以内で同じ子について通算28日・2回。分割の場合はまとめて申し出る | [2回に分けて計28日](https://muratataturo.github.io/japan-law-as-code/#case/papaleave-max) |
+
+年度開始日は別段の定めがなければ4月1日です。家族の範囲、要介護状態、取得事由、契約期間と労使協定、時間単位の利用、予定日と出生日のずれ等の個別認定は行いません。給付額、申請書や事業主の独自制度は勤務先や管轄機関に確認してください。
+
+## 働いた時間を比べる
+
+[残業の上限と割増率を一緒に確認](https://muratataturo.github.io/japan-law-as-code/#results/compound/overtime)すると、何を足すかが異なる基準を別々の設問で確認できます。
+
+| 確認する条件 | 数え方 | 境界の例 |
+| --- | --- | --- |
+| [法定労働時間](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html) | 通常は1日8時間・週40時間。休憩を除く。日と週で重なる超過を足さない | [1日だけ1分超過](https://muratataturo.github.io/japan-law-as-code/#case/hours-day) |
+| [休日の最低日数](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html) | 毎週1日、または起算日を定めて4週間に4日。年休は別枠 | [指定した4週で4日](https://muratataturo.github.io/japan-law-as-code/#case/dayoff-four) |
+| [36協定の原則限度](https://www.startup-roudou.mhlw.go.jp/36_pact.html) | 法定休日労働を除く時間外労働。原則月45時間・年360時間。1年単位の変形制で対象期間が3か月を超える場合は月42時間・年320時間 | [年360時間を1分超過](https://muratataturo.github.io/japan-law-as-code/#case/overtime-year) |
+| [休日労働を含む上限](https://www.startup-roudou.mhlw.go.jp/36_pact.html) | 一般には単月100時間未満、連続する2〜6か月の各平均は月80時間以内 | [単月100時間](https://muratataturo.github.io/japan-law-as-code/#case/workload-hundred)　[2か月平均80時間](https://muratataturo.github.io/japan-law-as-code/#case/workload-eighty) |
+| [割増率](https://www.check-roudou.mhlw.go.jp/pdf/shakaijinmukeshiryou_2_1.pdf#page=9) | 法定時間外は25％、月60時間を超える部分は50％、法定休日は35％が最低の割増率。深夜が重なると25ポイント加算 | [法定休日の深夜は合計60％増し](https://muratataturo.github.io/japan-law-as-code/#case/premium-holiday)　[月60時間を超えた時間外の深夜は75％増し](https://muratataturo.github.io/japan-law-as-code/#case/premium-night) |
+
+ここで比較するのは選んだ一つの対象期間・区間です。単月だけの結果で全期間の上限を判断することはできません。一般の制度に該当するかを先に確かめます。特別条項・業種別の特則、実際の協定の上限、時間帯の認定や割増賃金額は別途確認が必要です。
+
+## 事業場の手続・休業・退職
+
+- [就業規則](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q1.html)は事業場ごとにパート等を含めた常時使用人数で判定します。[ちょうど10人](https://muratataturo.github.io/japan-law-as-code/#case/regulations-ten)では作成・届出の義務と意見聴取の条項を確認できます。
+- [解雇制限](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q2.html)は業務上の傷病による療養休業中と法定の産前産後休業中、各終了後の30日間が原則です。[期間と予告手当](https://muratataturo.github.io/japan-law-as-code/#results/compound/dismissal)は別の確認です。解雇全体の有効性は判断しません。
+- [休業手当](https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html)は使用者の責に帰すべき事由で終日休業した場合に、法定の平均賃金と手当を比較します。[6割に1円未満の差](https://muratataturo.github.io/japan-law-as-code/#case/suspension-fraction)でも端数処理前の違いを残します。
+- [退職後の賃金支払・金品返還](https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html)は請求が基準です。[請求後7日目](https://muratataturo.github.io/japan-law-as-code/#case/finalpay-seven)と8日目を分けます。退職金や争いのある部分は別に確認します。
+- [産前休業](https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html)の週数は単胎と多胎で異なります。[産後の就業制限と出生時育児休業](https://muratataturo.github.io/japan-law-as-code/#results/compound/pregnancy)もそれぞれの条件で確認します。
+- [育児時間](https://www.bosei-navi.mhlw.go.jp/glossary/returntowork01.html)は法定の休憩と別に扱います。[子が11か月の場合](https://muratataturo.github.io/japan-law-as-code/#case/feeding-eleven)を試せます。短時間勤務などは個別確認にしています。
+- [定年と雇用確保措置](https://www.kourei-koyou.mhlw.go.jp/businessowner.html)は定年の下限と65歳までの措置の要否を別々に表示します。[定年60歳の例](https://muratataturo.github.io/japan-law-as-code/#case/retirement-sixty)を確認できます。
+
+## 追試
+
+今回の追加前の[350件の比較](../checks/versions-work-2026-12-20.json)では、判定区分、値、表示文、適用範囲、基準日、引用に差がありません。新規の公的資料に基づく16例では、資料が示す基準や表を使い、数値等の仮定を補っています。公表された判決をそのまま採点した件数ではありません。
+
+[Lean](../proofs/JapanLaw.lean)で18の性質を追加し、[比較データの生成](../proofs/Compare.lean)と[TypeScriptでの照合](../scripts/proofs.ts)で220,262行を加えました。各項の解釈や、質問文や証拠からの事実認定は証明に含みません。
+
+```sh
+node --test test/workplace.test.ts test/compound-journeys.test.ts
+npm run matrix
+npm run mutations
+npm run prove
+```

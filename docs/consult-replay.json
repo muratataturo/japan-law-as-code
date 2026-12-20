@@ -1,16 +1,16 @@
 {
   "format": "jp-law-consult-replay/v1",
   "base": "http://127.0.0.1:4173/",
-  "commit": "4bbf88a17353b216a75dd2759242de6c9380df73",
-  "engine": "7d509c85b64272228d548e37b315afcde871f1f63bc9fd5f2f2506ff19d33105",
+  "commit": "55203b1ddabb092c102176209361334ceb25b887",
+  "engine": "5f9616bd08fe99101d425580f10a0fd4d0b796f66e2a0d04b837137e5690cab7",
   "browserName": "chromium",
   "browser": "159.0.8154.112",
-  "checkedAt": "2026-12-20T04:43:46.796Z",
+  "checkedAt": "2026-12-20T05:21:37.513Z",
   "totals": {
-    "receipt": 302,
-    "combination": 10,
-    "input": 35,
-    "choice": 3
+    "receipt": 377,
+    "combination": 13,
+    "input": 50,
+    "choice": 4
   },
   "rows": [
     {
@@ -25,7 +25,7 @@
       "reason": "receipt",
       "headline": "15分不足しています",
       "omitted": [],
-      "sha256": "9d8db923714703cd7653596f2eeb446357399686c23dbc66d916560bf284cf44",
+      "sha256": "c0d75ecf727ae0e459598150bc6f9a22d72ebfd8783e7eab93b7615a0e9e34f8",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -43,7 +43,7 @@
       "reason": "receipt",
       "headline": "最低時間を満たしています",
       "omitted": [],
-      "sha256": "834e4bbce7895b614c0e21fd548e8a099ecdf1951420bc7babdc891ab8ce1e20",
+      "sha256": "16362edd3a14ab15c3c2f005310006db8484cab4a4c561c31cfb204db46ccffd",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -61,7 +61,7 @@
       "reason": "receipt",
       "headline": "最低時間の指定はありません",
       "omitted": [],
-      "sha256": "13599062a5a99ecb0b47cfe904b8829c0dba3f71afe00e17502561a561b2dc0b",
+      "sha256": "9d8c492fd47231fa145131718968ed10115c7c30d5c6745699bc712d24880523",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -79,7 +79,7 @@
       "reason": "receipt",
       "headline": "1分不足しています",
       "omitted": [],
-      "sha256": "264883a176b41d40b6cbad9dc0ee6c70011688727c449f4641bfda08ce8c7e00",
+      "sha256": "4de8ed0a2bad2cd7e23cc8821320ee2a5916653470560cb3a04fe511c880429f",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -97,7 +97,7 @@
       "reason": "receipt",
       "headline": "最低時間を満たしています",
       "omitted": [],
-      "sha256": "871f3dd194a16f3058df95a0f0526ab2b8255da0adbe985a942de97496e397e8",
+      "sha256": "bdfa6614f016d238c96fd9e33b3f41b5754f05ff828c316d1e6c68c4db82b000",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -115,7 +115,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f9e3a6c395429ed185b10ed4bd3bdbe77a095144236647324fd67f5b20c84746",
+      "sha256": "7c18daa0da560bd4899eb98a6385d63c547569992d12c51d96fe5c96f50e1a05",
       "refs": [
         "labor.34.3",
         "labor.41.1",
@@ -134,7 +134,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f9e3a6c395429ed185b10ed4bd3bdbe77a095144236647324fd67f5b20c84746",
+      "sha256": "7c18daa0da560bd4899eb98a6385d63c547569992d12c51d96fe5c96f50e1a05",
       "refs": [
         "labor.34.3",
         "labor.41.1",
@@ -166,7 +166,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "a97fb13e131bfc1bb4cf853740d17166274f758ab1b72ff63084d86d46743f2e",
+      "sha256": "cab11d327bb64af2d80f22fff5d956cb815944a9819d7b80a7a7e83fce020077",
       "refs": [
         "labor.34.1"
       ]
@@ -187,7 +187,7 @@
       "reason": "receipt",
       "headline": "7日が新たに付与されます",
       "omitted": [],
-      "sha256": "b1e9926947c71f54e2ad4485103af87af5909b3cca199fd01609c9752e7a3fac",
+      "sha256": "40de81256d04e86a4aeb748aff78e7f7b9c183db087fc78839ee609cc3432e92",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -215,7 +215,7 @@
       "reason": "receipt",
       "headline": "10日が新たに付与されます",
       "omitted": [],
-      "sha256": "539147fac04676488543cf3aba6d9f63878a981f3d5594eedbbadd8c6d3fa7e0",
+      "sha256": "bdcf2cdfc43dc7cdc4a21b8c6694eaa39e224917ac3f43b3cf7f8b38317c840e",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -243,7 +243,7 @@
       "reason": "receipt",
       "headline": "今回の法定付与はありません",
       "omitted": [],
-      "sha256": "a4914bdf7b50b20ed41462f759c3c861ef0ce06dd91bc5632c120a19d92f070a",
+      "sha256": "e32999d08d4f03f2474125141d3ab1e04a8158bbf4dced7d22f78f10d3594061",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -266,7 +266,7 @@
       "reason": "receipt",
       "headline": "15日が新たに付与されます",
       "omitted": [],
-      "sha256": "2e1b6fd185e38dd27844cba95165ba4000c65fdc273ce136b1ccd1820dd11d0b",
+      "sha256": "5e43a2308bd0f046801444f9aadf328b61cd0474d52a51870c587053eef478f0",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -294,7 +294,7 @@
       "reason": "receipt",
       "headline": "20日が新たに付与されます",
       "omitted": [],
-      "sha256": "a9c3008d8590fcfaf84686d75dbb4f04b3704b52bfb1f8e11cdd2d1203b14b80",
+      "sha256": "54edd0ae6b780c9b4262ae91cf32b5a4fe804c7a842a7d151b43c8949dcd0c54",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -322,7 +322,7 @@
       "reason": "receipt",
       "headline": "初回の基準日前です",
       "omitted": [],
-      "sha256": "1c2cf76342fdb7ee6fb667bfba5165a7789b0d65a6245ebc5b9ea80986fdca91",
+      "sha256": "a9e2eb8fd4ed69412127e97ef7765c18df708f19f0c63dd1a9a219c1a5a50299",
       "refs": [
         "labor.39.1",
         "labor.39.2"
@@ -344,7 +344,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "6515a3605ecdd91a3a989defc0128b6e9cff5e8e4cc2382b264b635461d510c4",
+      "sha256": "f43c0ff26d1b3571b1581bb583f751cd30b09f4cd7214c6fed828bbe4a91411a",
       "refs": [
         "labor.39.1",
         "labor.39.2"
@@ -379,7 +379,7 @@
       "reason": "receipt",
       "headline": "あと2日の指定が必要です",
       "omitted": [],
-      "sha256": "e3998036b002840bf4bf73e3b3dc72a08bee9e4148d70cc307c9aee004e8189a",
+      "sha256": "7154322a74a5de101dd7bef23777dc5f2ed7b24d615bfb72c46516bf040a0517",
       "refs": [
         "labor.39.7",
         "labor.39.8"
@@ -397,7 +397,7 @@
       "reason": "receipt",
       "headline": "あと3日の指定が必要です",
       "omitted": [],
-      "sha256": "1594d4e76acfe90812f5d5f093d79ec0d42b1c9283c4d03c207979ea11a56fb5",
+      "sha256": "3fc04c0c45e26738838b6410332c2ae7342ab02ec8ba6770c398f32f6290b43e",
       "refs": [
         "labor.39.7",
         "labor.39.8"
@@ -415,7 +415,7 @@
       "reason": "receipt",
       "headline": "残りの指定日数は0日です",
       "omitted": [],
-      "sha256": "c2178a0abcfa4cdf7728648b8f41151b542a6b1c36d89fc46923dfd01a2adf72",
+      "sha256": "4c2c2995c6f1bc587b55fde6cc692d26f5c8ec63145729fca298c3ef21d5f653",
       "refs": [
         "labor.39.7",
         "labor.39.8"
@@ -433,7 +433,7 @@
       "reason": "receipt",
       "headline": "残りの指定日数は0日です",
       "omitted": [],
-      "sha256": "c2178a0abcfa4cdf7728648b8f41151b542a6b1c36d89fc46923dfd01a2adf72",
+      "sha256": "4c2c2995c6f1bc587b55fde6cc692d26f5c8ec63145729fca298c3ef21d5f653",
       "refs": [
         "labor.39.7",
         "labor.39.8"
@@ -451,7 +451,7 @@
       "reason": "receipt",
       "headline": "年5日の時季指定の対象外です",
       "omitted": [],
-      "sha256": "4c76c3fd5d87ff9100d500e349951b0147a4c0749f620b1aaf4fb712abd18de3",
+      "sha256": "2810c60b46adb5313dadce1fa22926670a0fcb18c18c6c0a99ed88a62c3e800f",
       "refs": [
         "labor.39.7"
       ]
@@ -468,7 +468,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "dd91ab3de98f64c758adf2d372fe8754ece08a7d0a3c23858903efccf6646d14",
+      "sha256": "e604fc4afaa62ebfa373a4d827750d3977fd8b2dab3b42a14ee7baeaa210e215",
       "refs": [
         "labor.39.7"
       ]
@@ -484,7 +484,7 @@
       "reason": "receipt",
       "headline": "平均賃金の10日分以上",
       "omitted": [],
-      "sha256": "e25d414212c4e7b71eafca5dbe630ecf485ee04c1bc4a319c91365ccf7d728e1",
+      "sha256": "08a1dfa19404e0a59b155ab73c803d8d9c451e37f67dbe7b171ca9eae5549a65",
       "refs": [
         "labor.20.1",
         "labor.20.2"
@@ -501,7 +501,7 @@
       "reason": "receipt",
       "headline": "予告日数の不足はありません",
       "omitted": [],
-      "sha256": "de2122a5b59095d49093133ea363fb908e6767303501ed7228fee262d97f7932",
+      "sha256": "542ce2bc49166bc7c7ab0d373a1b8d518deefc6d54126c18bcac84c2c8753112",
       "refs": [
         "labor.20.1",
         "labor.20.2"
@@ -518,7 +518,7 @@
       "reason": "receipt",
       "headline": "平均賃金の30日分以上",
       "omitted": [],
-      "sha256": "e0e023ebff14f184b8303f62e590f9c81ffd0409c6532f07855bdcfa52b3e8d1",
+      "sha256": "6c31d04ae1d27fc6c432a7d00d13f35e40ededd2ba327f225170160f0b4da6bf",
       "refs": [
         "labor.20.1",
         "labor.20.2"
@@ -535,7 +535,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "1c6ceee70ed66ed1e3e8e7c1fc325aca9f47c2f31c061ad5c278493df11fde5f",
+      "sha256": "e4613326bd7e32fb88e1c8a31dd1fbdbd029e56aed2878a2fe5aaa63349d1161",
       "refs": [
         "labor.19.1",
         "labor.20.3",
@@ -554,7 +554,7 @@
       "reason": "receipt",
       "headline": "回数と期間の条件を満たします",
       "omitted": [],
-      "sha256": "0fe60153bb354f63c284af3b724aefceb3fc2a317492f65ff32bae3608441ea0",
+      "sha256": "7f1438b0376d8a797ee1b45aeec8247cbc7872b392013dfd85fc55863aa0d9ba",
       "refs": [
         "contract.18.1"
       ]
@@ -571,7 +571,7 @@
       "reason": "receipt",
       "headline": "回数と期間の条件を満たします",
       "omitted": [],
-      "sha256": "262fb060988775161ed4ff6524dfc0a24e02c9b7679a554c33ce1822343ff734",
+      "sha256": "0a95b2b5a5e0ef4427e2bd512d4595050d7ef67552cf538f61d147520bfb04d6",
       "refs": [
         "contract.18.1"
       ]
@@ -588,7 +588,7 @@
       "reason": "receipt",
       "headline": "回数または期間の条件が未達です",
       "omitted": [],
-      "sha256": "d53c38ad7515a1fd3cc288ef65abed0d98662d6aad25adfe97e48f0fd6a8d7ec",
+      "sha256": "15bd4048f083ad16c7326cc0ab4c5ccaf567f7b3ae451b3fe5756bdbcda57e7f",
       "refs": [
         "contract.18.1"
       ]
@@ -605,7 +605,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "394d47096891201595cd2d9a493bf736948f4cf1b8e9dadb9d8dd5e42106d229",
+      "sha256": "c99b7d106039b9a8ba29972547fe01884c0dc2ae40de236b2c4962bcacb47c1a",
       "refs": [
         "contract.18.2"
       ]
@@ -622,7 +622,7 @@
       "reason": "receipt",
       "headline": "産後の就業制限期間です",
       "omitted": [],
-      "sha256": "01096241243accff9b69cf8d080fa3a9f47956fcd03c40f9a06172b7493b473f",
+      "sha256": "6c225266fb662bfc82e4a53f79010b87e113c1411be553d14b8d14182c6965ff",
       "refs": [
         "labor.65.2"
       ]
@@ -639,7 +639,7 @@
       "reason": "receipt",
       "headline": "例外の条件を満たします",
       "omitted": [],
-      "sha256": "7f4b3999fcb5d0ded51faf46f5a2f5cf1983b3ad2f7ee0aa3438a56a805acd22",
+      "sha256": "e32c714d81e0a05657ecf719819113eae0776c3e0d724bbe479a57617dc1ac3f",
       "refs": [
         "labor.65.2"
       ]
@@ -656,7 +656,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "3deae26f3ed6c64e47b0d70c01030efe2497bc2ea4f433ed4c731872749ea067",
+      "sha256": "0faf71d386f20d5207fe70a16c554c3fcce4c13b8a583321f3709e07cc2e6d4e",
       "refs": [
         "labor.65.2"
       ]
@@ -673,7 +673,7 @@
       "reason": "receipt",
       "headline": "産後8週間を経過しています",
       "omitted": [],
-      "sha256": "257339c80ab3695033edbbe05d26fbf02c4388602adc5ecb062b32861e6a4d90",
+      "sha256": "19291ba1d7a9f0bf34ca2308c6b2af74e6e55b55ef1e673dd4cccde06b883690",
       "refs": [
         "labor.65.2"
       ]
@@ -688,7 +688,7 @@
       "reason": "receipt",
       "headline": "建国記念の日です",
       "omitted": [],
-      "sha256": "b9c4a93061420d5995061a47280b9989c37e8e53ad501506b0287d9f4bae9b32",
+      "sha256": "18835fa9774533a5e1b81a8bd7d4978371df2e859fb6ad098de6acc7cbe560db",
       "refs": [
         "holiday.2.1",
         "foundation.body.1",
@@ -705,7 +705,7 @@
       "reason": "receipt",
       "headline": "国民の休日です",
       "omitted": [],
-      "sha256": "37713efb8fd37f08fac7ce768918d642a242e4056f424491f49dc4a2ed519a72",
+      "sha256": "7f636c76c17afb26782c5b8e00e0879add1079bd09ca42b3ca142bd4cad4bdde",
       "refs": [
         "holiday.2.1",
         "holiday.3.3"
@@ -721,7 +721,7 @@
       "reason": "receipt",
       "headline": "振替休日です",
       "omitted": [],
-      "sha256": "a32587a511b126970e0c6aa8f7491f3bf830b16623004d1190f9dc61d7fe27e3",
+      "sha256": "4e1efa0d54c348667d7d074008e62fb3a80f9a62ad31c23ac0eaf7be5751372c",
       "refs": [
         "holiday.2.1",
         "holiday.3.2"
@@ -737,7 +737,7 @@
       "reason": "receipt",
       "headline": "春分の日です",
       "omitted": [],
-      "sha256": "35f355a3aae8bd3e7a5347081acc23f7bcb737700bb56501a3db817503464ba7",
+      "sha256": "aa12adf18d327bb9a2a26929d2724812cc0a43866e36e9eb30e51a7b91235a80",
       "refs": [
         "holiday.2.1",
         "holiday.3.1"
@@ -753,7 +753,7 @@
       "reason": "receipt",
       "headline": "祝日法上の休日ではありません",
       "omitted": [],
-      "sha256": "441c9e8b8bbd86b3d1032c3c8c40864439cfe9fcc88cc71c050dcc11e8b697f8",
+      "sha256": "7102caf1645af6db94d275efd178c979a0feb714db3a8f92f652867065d093b4",
       "refs": [
         "holiday.2.1",
         "holiday.3.2",
@@ -770,7 +770,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "a9826be11017735929de00e5f3ff263515c9069d0747cd3f13dac3a4a295eb73",
+      "sha256": "30c41a9e8f147e0c17cbf905af0a089fa486a8738e2fba51eff37b75e7a669a4",
       "refs": [
         "holiday.2.1"
       ]
@@ -797,7 +797,7 @@
       "reason": "receipt",
       "headline": "成年年齢に達しています",
       "omitted": [],
-      "sha256": "370187838173c7c006b5d60d9ada2335fb60844c7d18b24d9e165e7c56b8b587",
+      "sha256": "e821461c0d7b1e8301a987a57494fab8c76e5971152cb48723fd9331e57310ce",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -818,7 +818,7 @@
       "reason": "receipt",
       "headline": "成年年齢に達していません",
       "omitted": [],
-      "sha256": "c482bec584042850c2d3793ae511ae41b14067f2b25ceb979a51347b2fcd20a7",
+      "sha256": "40144eb93de0bdaef08065147c7af8c6753bb3a22a5c574950872740aec96f11",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -839,7 +839,7 @@
       "reason": "receipt",
       "headline": "成年年齢に達していません",
       "omitted": [],
-      "sha256": "a735481f31df60e8069aa841b32f874d7d340eacc3bda0ee72f923b0afa2e2ac",
+      "sha256": "ddacf7a81803a9af0b63757e2f437917f15692266b10459874192871c81c980c",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -860,7 +860,7 @@
       "reason": "receipt",
       "headline": "成年年齢に達しています",
       "omitted": [],
-      "sha256": "bf368245789b77e81af33e324f957e8bafebd91aa1172d983b0c1dee0c061372",
+      "sha256": "f7c9a038f32db2644ef51d20c85c6eb20b5694310abb7e6f1d4aab377cb8f6b3",
       "refs": [
         "age.body.1",
         "age.body.2",
@@ -881,7 +881,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "ed98f81c55d2a9fe728c632596e689fbf4a414b60941978063c2b9820309ea3e",
+      "sha256": "8717894dab9648526def0ef0fdc06f70f138d8f3283dfbd3838946987b603e43",
       "refs": [
         "civil.4.1"
       ]
@@ -910,7 +910,7 @@
       "reason": "receipt",
       "headline": "年齢要件を満たします",
       "omitted": [],
-      "sha256": "76146b42de47d2b86f60cddd99b887f05e5cd07391493b48a0480d30d626fda7",
+      "sha256": "e9e48251749689225466d210c2457dbe4a2bc58d238cba577f9160b41dd208ca",
       "refs": [
         "election.9.1",
         "age.body.1",
@@ -930,7 +930,7 @@
       "reason": "receipt",
       "headline": "年齢要件に届きません",
       "omitted": [],
-      "sha256": "ea25d3f2e3473a44bc904d777555a2d459ccd95664e75578201dfa8926aa3875",
+      "sha256": "e964e7c81d7d16e3f300e330243d4da4513f7aca914206c3f310a8fb61f49b2e",
       "refs": [
         "election.9.1",
         "age.body.1",
@@ -950,7 +950,7 @@
       "reason": "receipt",
       "headline": "年齢要件を満たします",
       "omitted": [],
-      "sha256": "493384fbc5cc964a02c804e743b8a5a45f5c4beabdae100ed90f634406defbec",
+      "sha256": "b2d4263d54e902c998de56bb79cd34924c7fcb2469a9241f6ba2a97d1ff962ec",
       "refs": [
         "election.10.1",
         "age.body.1",
@@ -971,7 +971,7 @@
       "reason": "receipt",
       "headline": "年齢要件に届きません",
       "omitted": [],
-      "sha256": "041dac2b838298aede3b637b3a2699c1adb846f4260bc7b45769253ce0654e04",
+      "sha256": "6b4728c7261b35bed9cea745d75a27260b7900b4773e4f7437ea27af6d34e94e",
       "refs": [
         "election.10.1",
         "age.body.1",
@@ -994,7 +994,7 @@
       "reason": "receipt",
       "headline": "2024年2月29日の終了時に満了",
       "omitted": [],
-      "sha256": "1e7f3b9cb23fccce6bfade0068f7634ada037ccc69ae55d04adb029118582410",
+      "sha256": "4e8903ae16f57cb62a0007634bf6fa17b0e90de182fc23ce369356a511efdbc2",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -1017,7 +1017,7 @@
       "reason": "receipt",
       "headline": "2025年2月28日の終了時に満了",
       "omitted": [],
-      "sha256": "4f6edbe1120d1d50c9c3e40183b8dd00cb2de8e9b26be9034bf43396678a8045",
+      "sha256": "f37b288bb049b6e4e9b065ed0e206796d3d63128fda3bdffeaeab23cdd3c084f",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -1040,7 +1040,7 @@
       "reason": "receipt",
       "headline": "2026年4月30日の終了時に満了",
       "omitted": [],
-      "sha256": "59a385a55f9f6042fe4f52444272bdc33ef60b179d59349ccebfa480d69fcfb5",
+      "sha256": "0a946540a03eddf15e26c9bbc83086373efd70f901ec4ca8b612c6eb493399cf",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -1063,7 +1063,7 @@
       "reason": "receipt",
       "headline": "2026年4月8日の終了時に満了",
       "omitted": [],
-      "sha256": "b2bff65a1d9f08534f5e9317eae6d797226e4db2e797706db13d1fe9f02b217a",
+      "sha256": "3b968615d7839810a23b525c46e1458e7cd62bf26bebe7f7949b374b36ca4e1e",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -1086,7 +1086,7 @@
       "reason": "receipt",
       "headline": "2026年5月7日の終了時に満了",
       "omitted": [],
-      "sha256": "bf6832786559f43a87926fe795547ea9e22892ecb85f1a1854df69f20770e779",
+      "sha256": "89b400506d13ccbcfe411709c6886cb1602b4fcd53dc98501d9dc7c6ad2bee78",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -1113,7 +1113,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "be63a828fed2b3b40a21eb8721a33e51e99d7de5a226f1c732cf9b6c2e329bb7",
+      "sha256": "80c61ebbb6a24f09abe3352c1b885f175d780b28ee0bac0c4323a9ee2211e729",
       "refs": [
         "civil.138.1",
         "civil.142.1"
@@ -1131,7 +1131,7 @@
       "reason": "receipt",
       "headline": "調整前の末日は2026年4月14日",
       "omitted": [],
-      "sha256": "d1b94d1bd60f8d06e56d2eed0dbe4f5d836755d88ba548062be03d516927f31e",
+      "sha256": "5aa79cf2a7c62be4cd5ef3c28518877814dfeab1930f2e8ce5748067536bf063",
       "refs": [
         "registry.43.1",
         "registry.49.1"
@@ -1149,7 +1149,7 @@
       "reason": "receipt",
       "headline": "調整前の末日は2026年4月30日",
       "omitted": [],
-      "sha256": "c1c7182c0620863af32d50fb00cbfea59ba6e08ef071d0d3893bc65fee1e4237",
+      "sha256": "500729362356f76cf4c08dcc5a3d14d0ce8f5dee307a1a0f9da2135e2e949cc4",
       "refs": [
         "registry.43.1",
         "registry.49.1",
@@ -1168,7 +1168,7 @@
       "reason": "receipt",
       "headline": "調整前の末日は2026年4月7日",
       "omitted": [],
-      "sha256": "99fdcdcde68a38db5947b3056082a154628f7352b322019aede9595d3271d758",
+      "sha256": "c986bb2ac425258b4ba388353a7b1c1b6c4adf49c349c9908090043e0116f856",
       "refs": [
         "registry.43.1",
         "registry.86.1"
@@ -1186,7 +1186,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2026年7月2日",
       "omitted": [],
-      "sha256": "dbdbddda77cd14346aa065625541094e4c04f68b698fc2aa051c3c09bb3286f7",
+      "sha256": "28f854009cbf6bccd8887cfcaec716d2614b98e6616a46dc792025f642639c6c",
       "refs": [
         "appeals.18.1",
         "civil.140.1",
@@ -1206,7 +1206,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2027年4月1日",
       "omitted": [],
-      "sha256": "5115dc843b1e87b39583f54378497c0844d5894a19ae9c56aaf4f1d24f200e1a",
+      "sha256": "74620cc2785b7f904f447c961a8e4f794e4231f8e497639f3dcbf7226b4ba5f7",
       "refs": [
         "appeals.18.1",
         "civil.140.1",
@@ -1239,7 +1239,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2026年10月2日",
       "omitted": [],
-      "sha256": "42520ecec16e13f670f98bedafc8a6d2affdd5f139d971c6b6a0b57d1f5d77c2",
+      "sha256": "aba54e2be1118f6994168f504862fcc867fef25c9583f42974d7f88007391ce3",
       "refs": [
         "admin.7.1",
         "procedure.95.1",
@@ -1262,7 +1262,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "b4432a641ef6b6acecb36db8bb1e1ea3bb03a5b182ee96b84f16473dcb922c9e",
+      "sha256": "7353c6f369817adbbbb63db34ce648d57d03015ec026b6f4c4d5712c36dfb703",
       "refs": [
         "admin.14.1",
         "admin.14.2",
@@ -1281,7 +1281,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2027年4月1日",
       "omitted": [],
-      "sha256": "1149750c3639405e7b1a1bf7921a6bf0fafa5752c0bc7a01f0b409058025922b",
+      "sha256": "13d43db298e32dd998b9ab87c70c7d4a63137423ba6dcb97ea03a55d1988a5ac",
       "refs": [
         "admin.7.1",
         "procedure.95.1",
@@ -1303,7 +1303,7 @@
       "reason": "receipt",
       "headline": "調整後は2027年1月4日",
       "omitted": [],
-      "sha256": "43c90f39ba1c80bbb8d23743770c4223bf8fcb2317437267da8c6d3429c650ad",
+      "sha256": "5adc00c6f1fae88596bdd831bbb6b0074ee9c55f270b4e3afe38785e7547e05e",
       "refs": [
         "procedure.95.3",
         "holiday.2.1",
@@ -1323,7 +1323,7 @@
       "reason": "receipt",
       "headline": "調整後は2026年9月24日",
       "omitted": [],
-      "sha256": "2c8eb762fbbf5192a3caf1cbe7bc6b1109d694a6d2a9cf06773298f4da8fc6e8",
+      "sha256": "5910b74a66b1726660e3d908a346fca0b6c43109434bdc1aa408323244f45cb0",
       "refs": [
         "procedure.95.3",
         "holiday.2.1",
@@ -1343,7 +1343,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "36037fb7edd2ea948c2f03065ad9e9b83ff8b4e8e81b7d35bb8bfd1d44a7785a",
+      "sha256": "2d94a35f3a57f47b0509f1d8f78bb939ca224182981c53ef39219f923b4a7cef",
       "refs": [
         "procedure.95.3"
       ]
@@ -1364,7 +1364,7 @@
       "reason": "receipt",
       "headline": "配偶者 1/2、子（各人） 1/4",
       "omitted": [],
-      "sha256": "016455e58e435d7fff63221a9f22de1446e36d8de58fcd8767dfa1cbd92b8d0b",
+      "sha256": "906b400e6a43e905b4a31484dd5a7699d68eab35ed9e85608de5c67c59f9ec32",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1388,7 +1388,7 @@
       "reason": "receipt",
       "headline": "配偶者 2/3、直系尊属（各人） 1/6",
       "omitted": [],
-      "sha256": "db2e3dbd9d9190a9f43f08c7517d31dd653133fc0ae33599619a5d7687ba724c",
+      "sha256": "fab630cb82c31262f811bb029f1e8e8e194dbcf1dc0235a42ecca366d710fc36",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1412,7 +1412,7 @@
       "reason": "receipt",
       "headline": "配偶者 3/4、両親が同じ兄弟姉妹（各人） 1/8",
       "omitted": [],
-      "sha256": "fa2dfcaa0b27329afe3d3baea7e80779dce7013a57628ed4e22506d1c07a774f",
+      "sha256": "357f787c0508658ec7bcdf00e196de44bf81b0317682e6f5ae91ed21a1d5e453",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1436,7 +1436,7 @@
       "reason": "receipt",
       "headline": "配偶者 3/4、両親が同じ兄弟姉妹 1/6、片親が同じ兄弟姉妹 1/12",
       "omitted": [],
-      "sha256": "56c0a0f1d293b23dbb0e077e6e877e0fcea7773585a5fbe857418246b502ea39",
+      "sha256": "8b1f919c6a4f8b6af51366597972dcf029699f43b8df1df4bd1ef31ce19fd01e",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1460,7 +1460,7 @@
       "reason": "receipt",
       "headline": "配偶者 1/2、子 1/4、孫（各人） 1/8",
       "omitted": [],
-      "sha256": "bfef0923a0054790f1bd6035edde1451dae46fa4838661cd0b094cd418ccdfcf",
+      "sha256": "ca399dddcde8e4a2118ce2a8096177d93dfc50806ec383d6b195af4c66c228ab",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1486,7 +1486,7 @@
       "reason": "receipt",
       "headline": "配偶者 1",
       "omitted": [],
-      "sha256": "55dcfe5bf999f570f2668e103884ab827624a64961bc35511f6254bce3ba533d",
+      "sha256": "9b59f0a51917365cfcc8f561089201824c83b788e09f3ed32fb4733ad336c708",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1510,7 +1510,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f8c0d3c4ac4f39308851c75201d5c526657daa1d091e3d4867814211fb0bec90",
+      "sha256": "8237efcbc1fd59ea80af2b33d3cb869e898be726aeb17e50d83ad1e3bfd1b2ef",
       "refs": [
         "civil.939.1",
         "civil.887.2",
@@ -1534,7 +1534,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "29d8c0bd2ca9ad9d1b2b6e2e827b77df87e2d934afa970aa67e8bb1b7d7944fa",
+      "sha256": "3032050dd165e2fcd1791258e1173413ae83c59a8c7b6a23e9cf2bd4cdd1d094",
       "refs": [
         "civil.887.1",
         "civil.889.1"
@@ -1553,7 +1553,7 @@
       "reason": "receipt",
       "headline": "基礎控除は48,000,000円",
       "omitted": [],
-      "sha256": "6383458ae8f9e88045e5553fb3774669f213d7541365f99cf1f1241195b6ba63",
+      "sha256": "76f7637ca22c2bca518febe461d47d7ecbbbaff3b73f1c90297009e034d427f7",
       "refs": [
         "estate.15.2",
         "estate.15.3",
@@ -1573,7 +1573,7 @@
       "reason": "receipt",
       "headline": "基礎控除は42,000,000円",
       "omitted": [],
-      "sha256": "7fbbb7774deb773e7e93351448efc0bc7b9e6c84ab8d2c6297b0a38c51c7b552",
+      "sha256": "0936a9a49576a5031e00169ee17e0dc7a17f4e8205a21794edabd8acb2f98137",
       "refs": [
         "estate.15.2",
         "estate.15.3",
@@ -1593,7 +1593,7 @@
       "reason": "receipt",
       "headline": "基礎控除は42,000,000円",
       "omitted": [],
-      "sha256": "cc0d75c13771e51946049919b9f268d931b87eb1a46214d4a32400b2ba4cff13",
+      "sha256": "c8066b4d7cf3170f8c52f2e61ec9bd81dde6365a55fb346935acd732310ac283",
       "refs": [
         "estate.15.2",
         "estate.15.3",
@@ -1613,7 +1613,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "75abb1b0f252acf81c1d86870e5241f7a406869b8625999d5c10352789de3986",
+      "sha256": "cd2db5998f83576744b10fe0a738002336ec9e4f2e3d4d21ede76c69ca3d2e06",
       "refs": [
         "estate.15.1",
         "estate.15.2",
@@ -1637,7 +1637,7 @@
       "reason": "receipt",
       "headline": "相続税の総額は27,000,000円",
       "omitted": [],
-      "sha256": "a653e872eff903a587d74d375b9cf72035dcc1c8471faca928288b413fb0d5ee",
+      "sha256": "cf5993809c982ffa005395e547f276d1e226cabbaf49238dc1df464d51bf9ece",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1663,7 +1663,7 @@
       "reason": "receipt",
       "headline": "相続税の総額は0円",
       "omitted": [],
-      "sha256": "f7c31b48f5c2cd79a037c609445a199a656556a462c996e701eb60e6f5809142",
+      "sha256": "a9a47c18d31560db26eacb408cebc51cfac9260af3f7a8da30effe33d6077edb",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1689,7 +1689,7 @@
       "reason": "receipt",
       "headline": "相続税の総額は999,900円",
       "omitted": [],
-      "sha256": "33e7cbb9147b3f6d63015ecbb76ee980ac6907350af5031c4c9066e76b844017",
+      "sha256": "d958405cc1389497021c481e9f101b92e2001457823d931cf2142e3829023745",
       "refs": [
         "civil.887.1",
         "civil.889.1",
@@ -1714,7 +1714,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "b2bc28e6728e10b69abd4f56d7443fc251205166a33571bb8ecffe4c0d81a8f5",
+      "sha256": "ed838f57388370e6390868efc28c06d312f6a4f271bdea2895497bfe938d9582",
       "refs": [
         "estate.15.2",
         "estate.15.3",
@@ -1732,7 +1732,7 @@
       "reason": "receipt",
       "headline": "所得税の本税は974,000円",
       "omitted": [],
-      "sha256": "ffa58438a4a54dae24516cbe0dead44b80af119e443c8f3371c0263ed245ec58",
+      "sha256": "85f9c64d7c8e242b7e4922149964b13c932f4ce5bc369efe1b948a8333ef0af8",
       "refs": [
         "tax.118.1",
         "income.89.2",
@@ -1750,7 +1750,7 @@
       "reason": "receipt",
       "headline": "所得税の本税は0円",
       "omitted": [],
-      "sha256": "b0b247cdca3b023bb51d512c32801a23652c41d4b27c76414be6863736ee8575",
+      "sha256": "8e0279928e4fbdf9494a53568549434716911bb309b16e063841ee50cae8fb9e",
       "refs": [
         "tax.118.1",
         "income.89.2",
@@ -1768,7 +1768,7 @@
       "reason": "receipt",
       "headline": "所得税の本税は97,500円",
       "omitted": [],
-      "sha256": "63bab28591a5900b9c687ec73acfdbf0ec64728578838ebacd80922349ee0a0f",
+      "sha256": "1250c25c728723a97082769046517879ff9ddae4abf298224bd58aae98bc2a90",
       "refs": [
         "tax.118.1",
         "income.89.2",
@@ -1786,7 +1786,7 @@
       "reason": "receipt",
       "headline": "所得税の本税は97,600円",
       "omitted": [],
-      "sha256": "8bdf14ffb579ea7c08056cd8fcdb46bb2d9ad02e6186bbd67b17d46cc960bb32",
+      "sha256": "099ceea2ece5a3afb6974bd2370134afd62044c1da6dc28231efcd7d855f29f9",
       "refs": [
         "tax.118.1",
         "income.89.2",
@@ -1804,7 +1804,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "5d9a8f66e552e9b1b24e4c70bafb324c8c26b8258120d4b376ca25ae132dc52a",
+      "sha256": "23b071f32ac1e0e9f674b19921dcee938d2619e3557b98342f8f6ff559e4815d",
       "refs": [
         "income.89.1"
       ]
@@ -1832,7 +1832,7 @@
       "reason": "receipt",
       "headline": "贈与税の算出額は494,000円",
       "omitted": [],
-      "sha256": "7c8bb021277b2f6e89320bbd40cd591b2d8a0fd2512e1ad29d90f6d04118ec86",
+      "sha256": "ac62e43850cf8e265dcdf3f28cd8f0697d70e055b5bc0b0e9267f9db84310105",
       "refs": [
         "estate.21_5.1",
         "special.70_2_4.1",
@@ -1854,7 +1854,7 @@
       "reason": "receipt",
       "headline": "贈与税の算出額は530,000円",
       "omitted": [],
-      "sha256": "9cbc481df853db088c365d9bfe89e72a6272ff313400188673c0a9b496371566",
+      "sha256": "7cce258464b5785a23f901a67b254593cbfd7a57ba6c55abac953d62894ef3ee",
       "refs": [
         "estate.21_5.1",
         "special.70_2_4.1",
@@ -1874,7 +1874,7 @@
       "reason": "receipt",
       "headline": "贈与税の算出額は485,000円",
       "omitted": [],
-      "sha256": "7d32fde7749a60646cbd36a0564619e8adde28a05b18a2330b23a1091da74497",
+      "sha256": "3699b538c7c599d737699fd38d6e949c4fbdc7d4883d67b2615a14cda1b4108c",
       "refs": [
         "estate.21_5.1",
         "special.70_2_4.1",
@@ -1894,7 +1894,7 @@
       "reason": "receipt",
       "headline": "贈与税の算出額は4,223,333円",
       "omitted": [],
-      "sha256": "752c4d4291d4086115c0cfc9fe9b1f36f534f334842df9e6e14ce6a741364ae8",
+      "sha256": "7d18c0747f9c3b157121e369064e93cbb2384768ef38da303b0706f63a9516ac",
       "refs": [
         "estate.21_5.1",
         "special.70_2_4.1",
@@ -1916,7 +1916,7 @@
       "reason": "receipt",
       "headline": "贈与税の算出額は0円",
       "omitted": [],
-      "sha256": "dd3d8c4eedab18495b7ebe5f3e04bcb60e40b35864e0cc48528dcc5c9ff5092e",
+      "sha256": "c0cd29755ae35b666aae6ec8fac69cad8c4e63c765f1a60255f62a87ad5aa696",
       "refs": [
         "estate.21_5.1",
         "special.70_2_4.1",
@@ -1936,7 +1936,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "29eb1ff08cc67a3b6866f4b3421aabc01141cd9ae803a60253663d1216b5745f",
+      "sha256": "d8e9ebfcf127db2e51c1afd7f291ee1ff4520287a7e6b238f704c6fab87cb582",
       "refs": [
         "special.70_2_5.1",
         "special.70_2_5.2",
@@ -1956,7 +1956,7 @@
       "reason": "receipt",
       "headline": "年率は上限の範囲内です",
       "omitted": [],
-      "sha256": "87caef1d8d4c378b9066cb6929b7e81052b56b51b463f1e163b5f2162a7daed8",
+      "sha256": "d64310675a6656c0845a13a12f6b95ebe58ed0b76fef732f5d2a8ee8331fecf2",
       "refs": [
         "interest.1.1"
       ]
@@ -1974,7 +1974,7 @@
       "reason": "receipt",
       "headline": "年率は上限の範囲内です",
       "omitted": [],
-      "sha256": "dd2167e2752decb04e22c24757c3425554ddb3985fc575a7b5d6d4308674076b",
+      "sha256": "a4515e9824c05995c2d074c83badf01ade6eab7a7c70be4cb3838a031b8bdccb",
       "refs": [
         "interest.1.1"
       ]
@@ -1992,7 +1992,7 @@
       "reason": "receipt",
       "headline": "上限を0.01ポイント超えています",
       "omitted": [],
-      "sha256": "b44b918484a82a79c3d9a62aff1602a67136c4afe0f191cb74a994f04990e27a",
+      "sha256": "f1515b5b5e853538f2d4c4eaf15a9cca136934c32c689e9056090b47bf9ba806",
       "refs": [
         "interest.1.1"
       ]
@@ -2010,7 +2010,7 @@
       "reason": "receipt",
       "headline": "上限を3ポイント超えています",
       "omitted": [],
-      "sha256": "f86b7828401b8e8a84b276f5883b0335660ff58e26aba085fd46dfce9055c69a",
+      "sha256": "8404576401b850022fd15360877c11d01aa44cefb8c5a85a69f5658b68d844b5",
       "refs": [
         "interest.5.1",
         "interest.1.1"
@@ -2029,7 +2029,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "b5cd6d5f0705282279a82df3974dbbe9acffa77b61e26a02c7d1134bdcf13050",
+      "sha256": "bdc82dff00bb760320e4d0c099cf750d0d7e193b1334a83033caea8535822ae2",
       "refs": [
         "interest.2.1",
         "interest.3.1",
@@ -2061,7 +2061,7 @@
       "reason": "receipt",
       "headline": "年率は上限の範囲内です",
       "omitted": [],
-      "sha256": "d2f195bf41b2953715434f7028b68cbd1ce361af9adb378a7fbad96f2017567a",
+      "sha256": "ebb36377c4405553183c09f39b4503e31b09b1684c10a7df1ecbf76e8f2e3321",
       "refs": [
         "interest.4.1",
         "interest.1.1",
@@ -2080,7 +2080,7 @@
       "reason": "receipt",
       "headline": "上限を0.01ポイント超えています",
       "omitted": [],
-      "sha256": "99f9a530cbeb1cf5fceec8ab83e7413e6faf3624bd4c79735083bc071dcae637",
+      "sha256": "a5cbefb4fdfbc5b574618aec0b8ea3b4d860f18c2b6da4f1846b30bc3e02f445",
       "refs": [
         "interest.7.1",
         "interest.7.2",
@@ -2099,7 +2099,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "e97ec30eb76b8f1121c56d01a40fcee46f5a322f5095374d44bf0879c9625671",
+      "sha256": "c9bd4999b714ce52930660b6b93c6ec19d10cbf53bbc4bba58c46f36fa710cc9",
       "refs": [
         "interest.4.1",
         "interest.7.1",
@@ -2118,7 +2118,7 @@
       "reason": "receipt",
       "headline": "超過部分は750,000円",
       "omitted": [],
-      "sha256": "b668046e5260912edae41ad5edc58ded7754ea4eec6e5552a42ab983392e2a52",
+      "sha256": "e5a25433b16c99a3574e9dad5f80b53e22d779bba816910eaa2e82fb873359c4",
       "refs": [
         "consumer.9.1"
       ]
@@ -2135,7 +2135,7 @@
       "reason": "receipt",
       "headline": "平均的な損害の範囲内です",
       "omitted": [],
-      "sha256": "8fb9847e5afc6e0d66af22cb3a57bf58078f914699d81d56ee431562c11e3007",
+      "sha256": "036225c7b6502437590bbea3c70de4e9dca71de2bb2ccd4a9b39dab42c4b79cd",
       "refs": [
         "consumer.9.1"
       ]
@@ -2153,7 +2153,7 @@
         "fee",
         "average"
       ],
-      "sha256": "c093928a3de8c1c97c2f76c911a9eb9764eef8a0e9621f5328e66507859b01b3",
+      "sha256": "c17d4b951c3d21b4793425378ae5bbe10072180d31564b6d0b84610e705a1b93",
       "refs": [
         "consumer.9.1",
         "consumer.11.2"
@@ -2171,7 +2171,7 @@
       "omitted": [
         "rate"
       ],
-      "sha256": "ae8b075129cd7ed2adf636b414ee34a9701e2d4c49a4858b31d9315d17f57ab8",
+      "sha256": "b277974ad478d9fbf05d8a10484dd144403de4fe13af4d3ec654e3861034e13f",
       "refs": [
         "consumer.9.1"
       ]
@@ -2187,7 +2187,7 @@
       "reason": "receipt",
       "headline": "年率は上限の範囲内です",
       "omitted": [],
-      "sha256": "966229b11c70038fedb22990eb23193badcb19ed43b4512e2880cd7a1f2fdd19",
+      "sha256": "fbccf32a3691ff85b1f3ce9b00a312e35b723844dd6903ab35b6dedd9071d6c5",
       "refs": [
         "consumer.9.1"
       ]
@@ -2203,7 +2203,7 @@
       "reason": "receipt",
       "headline": "上限を0.01ポイント超えています",
       "omitted": [],
-      "sha256": "c86c77cd44cc0e9aa094cc3ff7a31b2dfdf1b66e9e1bd072cc901120cb62c967",
+      "sha256": "9fac73f2b88539af06fe00b58dfc28ade331f53a1cdf7803728ca12640e31c5d",
       "refs": [
         "consumer.9.1"
       ]
@@ -2219,7 +2219,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "a930281b2da4d11534576be5a9c540bff4e125dfa34616b57ecda54268c2bb04",
+      "sha256": "6c67bfed6e633c561d26131a83399c262b38f8e1eb3a9dbcebd4f9616282c66a",
       "refs": [
         "consumer.11.2"
       ]
@@ -2237,7 +2237,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "97d1599d0e63afd86059699d3db31bcb1903a1b1bea63feea622b5364dcc4548",
+      "sha256": "41f4a242850b988246bcbc7c8ecfe3c3be878f4b0ef6619ecc14cebb49a10a98",
       "refs": [
         "sale.9.1",
         "sale.9.2"
@@ -2256,7 +2256,7 @@
       "reason": "receipt",
       "headline": "通常の期間を過ぎています",
       "omitted": [],
-      "sha256": "ab2e52fc8cf3f23ede91e56f0f057a5e9ad1b8c6ebefcdd5f39de92b7de1e4bf",
+      "sha256": "1eb06e59149dab049fa8bea56506d6d2d0f770eb2236d80af5712e247c123bbe",
       "refs": [
         "sale.24.1",
         "sale.24.2"
@@ -2275,7 +2275,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "40c1e1bcd863dfd9ef1a113660750de3c7873e70d1cfb53101df6e275028774d",
+      "sha256": "2aec33d0e372589bfe0b35a1890ffe4be0be09c0b95f3c6609c57828a9635cd5",
       "refs": [
         "sale.48.1",
         "sale.48.3"
@@ -2294,7 +2294,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "393b6b603cf255381dbd7dc24b5f8de9bb17964f7dadf9fff7ca73fef3b54779",
+      "sha256": "38b6b09bc150f9d2e259ed9a302f4ff6237b9dad74ae2a7fd3c9408c274efa4a",
       "refs": [
         "sale.58_14.1",
         "sale.58_14.2"
@@ -2313,7 +2313,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "3c13c9dc0c2aeabc45e2d4216d17fb3f277997c7323a98f00a673ef5f069be63",
+      "sha256": "9e6feb30a4e8103d7ae63fd808bc23e284a568975ea34561b4c363445dca9bde",
       "refs": [
         "sale.40.1",
         "sale.40.2"
@@ -2332,7 +2332,7 @@
       "reason": "receipt",
       "headline": "通常の期間を過ぎています",
       "omitted": [],
-      "sha256": "fc8bdf715bbf55b7a1f3f39688eb26cbb6c70629c375704c5543a025f50f4392",
+      "sha256": "c3ae5a3466c52a85cefc4100a8e17ac12b7fcd2fcfc7cdd4fbd9016cf1caf9e2",
       "refs": [
         "sale.58.1",
         "sale.58.2"
@@ -2348,7 +2348,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "3977d393de0559abfe5d22c49e0d1239e7ff7ebcf72bd4a4363d6af583ae8202",
+      "sha256": "265f6954a255b552f1b865772d88e9127fb3b195f2afdfe48d580f354671dfec",
       "refs": [
         "sale.15_3.1"
       ]
@@ -2367,7 +2367,7 @@
         "start",
         "sent"
       ],
-      "sha256": "f1423fe4318b1872ba5f50e7b2d006d6ad6f0af6bff0c6a1f87e4ce0ca4bcbdf",
+      "sha256": "625795e74b3d2b5a78a26598dde3479cf27a3047238e57dc5a4fcb10d179ff9a",
       "refs": [
         "sale.9.1"
       ]
@@ -2383,7 +2383,7 @@
       "reason": "receipt",
       "headline": "8日目は2026年6月8日",
       "omitted": [],
-      "sha256": "542f4260a18eeff5c817850820bbcff6231cae40e89cf5745b5c2f163fb880a3",
+      "sha256": "d80ea8c766adad906a7afa029152799f5949260a8f22c0af147d496ff4d81d85",
       "refs": [
         "sale.15_3.1",
         "sale.15_3.2"
@@ -2399,7 +2399,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "5154ffa8e3cce1581b576899c6b7f4e79d410fb7edb952239f2f867e6837032e",
+      "sha256": "a242862edfbd50ee3656753ad29567308c35a875a1c541fb00cb0252652ed858",
       "refs": [
         "sale.15_3.1"
       ]
@@ -2415,7 +2415,7 @@
       "reason": "receipt",
       "headline": "8日目は2027年1月4日",
       "omitted": [],
-      "sha256": "aec3848ba3961a24f13b9b70be91c94b8f83299167ab9cdf8754daf85a130842",
+      "sha256": "47e46a3c97e97a200d02e4f7227b089bc3d3a83f432bbc2229bd18843492d2e7",
       "refs": [
         "sale.15_3.1",
         "sale.15_3.2"
@@ -2431,7 +2431,7 @@
       "reason": "receipt",
       "headline": "この行為について同意は不要です",
       "omitted": [],
-      "sha256": "012fd1f653c07f2d4612458228137c5c28686a24e9cac77fe5e3b4f8f26f6cf9",
+      "sha256": "f6cf6f00b5c436a6e9f693c690c004b8cfe09ad311626d112fa4a9c1394791a1",
       "refs": [
         "civil.5.3"
       ]
@@ -2446,7 +2446,7 @@
       "reason": "receipt",
       "headline": "原則として同意が必要です",
       "omitted": [],
-      "sha256": "50569fdbf7e9ba7537802e23a5ded55f7d564965abcc1e12c9616c69566cc0d6",
+      "sha256": "e1a759e64daa17e003a511d27f5c384801b10f2afb1721dc84d3b7c3dfd802fd",
       "refs": [
         "civil.5.1",
         "civil.5.2"
@@ -2462,7 +2462,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "4299008dfc6f78c0656ce9083d08b8110448753f2915c2f92de1f62f43a2c2de",
+      "sha256": "7b633d682721b0da463b3bf5e49d735bf2cc50c5a53b2e502de89564d3e02af4",
       "refs": [
         "civil.21.1",
         "civil.5.2"
@@ -2478,7 +2478,7 @@
       "reason": "receipt",
       "headline": "この行為について同意は不要です",
       "omitted": [],
-      "sha256": "5f0fa64a7fc4e7cf28557a88a730d499d1babb3a6232f6badee4390957cee5ae",
+      "sha256": "d9661ff0ed66a01b4cef434e5a8d0359548d513e3ecd0bb8af735c18707e0d0d",
       "refs": [
         "civil.5.1"
       ]
@@ -2493,7 +2493,7 @@
       "reason": "receipt",
       "headline": "この行為について同意は不要です",
       "omitted": [],
-      "sha256": "9de55760c67ee661117440a5dab80d35e875ab09fe8daf21bdfdad679df7d24c",
+      "sha256": "b5f3145845bf7886a6385d4b88ce2a874dd32e61848f5268ee0409f4a962c8b2",
       "refs": [
         "civil.6.1"
       ]
@@ -2510,7 +2510,7 @@
       "reason": "receipt",
       "headline": "存続期間は30年",
       "omitted": [],
-      "sha256": "d05ea89e03e4e0a27910b616497e1e1c4377b4d8647ba644b4f9b834b5942efb",
+      "sha256": "99f02b854142863ecea582d5217c98cc0d2b871fbd5d88d0c0c67c967f3ab9fc",
       "refs": [
         "lease.3.1",
         "lease.9.1"
@@ -2528,7 +2528,7 @@
       "reason": "receipt",
       "headline": "存続期間は20年",
       "omitted": [],
-      "sha256": "33e45e4a807cb4ad35b47d852fdcc350d607090a33b5b8a534f7d16885d9c97a",
+      "sha256": "bdc393113781a4a66aaf20d1f81cf3d40b7d20068bb15b3484c1db2e17507eea",
       "refs": [
         "lease.4.1",
         "lease.9.1"
@@ -2546,7 +2546,7 @@
       "reason": "receipt",
       "headline": "存続期間は15年",
       "omitted": [],
-      "sha256": "3a09339077395c04002763ea1e698a7b5e0bf1b631c25296c9aac4676a2b2809",
+      "sha256": "e677235df45b239ff5702bb859f9e26f59acaa3242a4ff3dc6f8a53c423ac6d6",
       "refs": [
         "lease.4.1",
         "lease.9.1"
@@ -2564,7 +2564,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "6662de896f5d2d6f35713614a36495f79e94ab66d91c8336d88fa351188d5651",
+      "sha256": "75d48dbfab6cbf1409b5f9b8d9f6fc9587bbeec634b586c2559f98d1ab3d3272",
       "refs": [
         "lease.22.1",
         "lease.23.1",
@@ -2582,7 +2582,7 @@
       "reason": "receipt",
       "headline": "期間の定めがないものとみなします",
       "omitted": [],
-      "sha256": "85331ae9930af3cde2968dab84fd427373aeb670bfa441dae8e31b41bd331e8b",
+      "sha256": "e61dfc577ba355588e3509f0e3e93f89e7d0f8031b44a7908364c6aba15220fb",
       "refs": [
         "lease.29.1"
       ]
@@ -2598,7 +2598,7 @@
       "reason": "receipt",
       "headline": "この規定では期間の定めを否定しません",
       "omitted": [],
-      "sha256": "94312ad3ce871c125a85769166386e7f9755748d88692b81bbde526f6cfb1980",
+      "sha256": "d369eb3abe8b6690927f25aa194b7d523cd3052c49650043f337bdbf54eaf56a",
       "refs": [
         "lease.29.1",
         "lease.38.1",
@@ -2616,7 +2616,7 @@
       "reason": "receipt",
       "headline": "この規定では期間の定めを否定しません",
       "omitted": [],
-      "sha256": "5cb635ae71bf36f027b3a39fd0c30a6acc4901aa06dc8c1a4a2d00a5d5b16d86",
+      "sha256": "85b7568e791e683a0175ff270fcecb3d6ef767edfb6e33e8e4baab1cfe892dfd",
       "refs": [
         "lease.29.1"
       ]
@@ -2632,7 +2632,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "838a376db86a62e5678342e106fae3210e5dd0301f05f567ea4c18b5d634b233",
+      "sha256": "506c2891b39f6f3167ed1e814435b63903edb98d3873a011674aa36298d8f591",
       "refs": [
         "lease.38.3",
         "lease.38.5",
@@ -2650,7 +2650,7 @@
       "reason": "receipt",
       "headline": "双方が婚姻適齢に達しています",
       "omitted": [],
-      "sha256": "db3b51e1b0c5e4ae051145abe89495bfcc56be7bdf457fd118fc3c4895814554",
+      "sha256": "256758622a8508b08945b4bae2b694bc322f100596a1db5658670025a6f305fb",
       "refs": [
         "civil.731.1"
       ]
@@ -2666,7 +2666,7 @@
       "reason": "receipt",
       "headline": "18歳に達していない人がいます",
       "omitted": [],
-      "sha256": "6e2f33712e9640fcd2a6c8c142e11f1b1c3b9d438e8563dbd6a98d737644817f",
+      "sha256": "a47d9d595e7ec746b7badde761045ba85c8e551e8b4c44001516e5d722ef1df9",
       "refs": [
         "civil.731.1"
       ]
@@ -2693,7 +2693,7 @@
       "reason": "receipt",
       "headline": "定足数を満たします",
       "omitted": [],
-      "sha256": "9a46fee5a90c41279abbd3da6014f06c534a5733291e41be810b4cd6d56f4466",
+      "sha256": "80795f0e2e5348f114e03dfd3d7d3b18082885d10cd60e5fc8d101401b53b632",
       "refs": [
         "constitution.56.1"
       ]
@@ -2709,7 +2709,7 @@
       "reason": "receipt",
       "headline": "1人不足しています",
       "omitted": [],
-      "sha256": "02094bdddca1ad63d6c359a2a5edc0a9850e0f0bb8943503d15a6a914e2a5d4f",
+      "sha256": "1cec585cb5393db4a9aacd54614580b367a2898ba42dc470665a0f075d98c6fc",
       "refs": [
         "constitution.56.1"
       ]
@@ -2738,7 +2738,7 @@
       "reason": "receipt",
       "headline": "再可決の人数要件を満たします",
       "omitted": [],
-      "sha256": "bba48c7751349cf494b6d498a32ba518ba60d6888fb6936d334693ff6945d30e",
+      "sha256": "fb51aa8eda457abbad829edd61cfafa0b75d03450a88653bbf4dd8fbfee5fa87",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -2756,7 +2756,7 @@
       "reason": "receipt",
       "headline": "賛成数が不足しています",
       "omitted": [],
-      "sha256": "4a148a61fca3afdb1275e4a7b99924ddeff84b27757b33c900cfe9dd4a1e9e4e",
+      "sha256": "39b49b98eb349ea4df18bb8c0c24c3aba02c727ac9a877aeb77089fe273ddf3f",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -2774,7 +2774,7 @@
       "reason": "receipt",
       "headline": "定足数が不足しています",
       "omitted": [],
-      "sha256": "ee14b5e44ea682dce1f2a1d3dcc0d70082ea5bac301e03eea57ce9c647ab89c5",
+      "sha256": "e6a109a954944d9bd1457cb233f274cf656a0f7759a61614cb690df1104e9147",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -2793,7 +2793,7 @@
       "reason": "receipt",
       "headline": "両院で人数要件を満たします",
       "omitted": [],
-      "sha256": "48d78417f79f27ab16775ee635f54cd62fc3fe6dde636ea01d2da89ac13bda65",
+      "sha256": "0a5e9e5c6df7b2e9eed1e66e907dee93963bd7b690d55db4c040331559b6ef7b",
       "refs": [
         "constitution.96.1"
       ]
@@ -2811,7 +2811,7 @@
       "reason": "receipt",
       "headline": "両院の人数要件がそろっていません",
       "omitted": [],
-      "sha256": "24e5bf0b17fba70d2e85422b9d04514222cf362d7e4e1c857194d372ab4c1c91",
+      "sha256": "778fc2fc1f35a9799060376d03df1b74f0421db747a36a6e3d91408ec9ce4477",
       "refs": [
         "constitution.96.1"
       ]
@@ -2844,7 +2844,7 @@
       "reason": "receipt",
       "headline": "議決権数の要件を満たします",
       "omitted": [],
-      "sha256": "5051bd326a28c0acb1eeadb0c9ff717b1438a15386bee4d35d69d3e09d7e8826",
+      "sha256": "1ab4726812657edd3b47167c91579cacf48b4914a54d2a1094e84658d43c34db",
       "refs": [
         "company.309.2"
       ]
@@ -2863,7 +2863,7 @@
       "reason": "receipt",
       "headline": "賛成数に届きません",
       "omitted": [],
-      "sha256": "e89c92e4924776cecf1912d8819e0c7044a290efd2b0b5f4af074830e4544c18",
+      "sha256": "2994b311c9d0212e4c9ed32be555cde0b366762837287372ad1aaf38ab094060",
       "refs": [
         "company.309.1"
       ]
@@ -2882,7 +2882,7 @@
       "reason": "receipt",
       "headline": "定足数に届きません",
       "omitted": [],
-      "sha256": "d3dbeb78f83741695524b60ac630b6168dd4479e346334a34b4302a9ef04f203",
+      "sha256": "3803fa902a5e65f33b7779783660eff0186294b6ae9c4a6ec6a64440781dc682",
       "refs": [
         "company.309.2"
       ]
@@ -2901,7 +2901,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "32ee40254a934898ccba63d640afd3a9b9434609e6279c38534c8a12bb4ea555",
+      "sha256": "9eb8904ee49771dde2a0ad033eb98d3ca5aa05f9a5d2b6727004e111ade09316",
       "refs": [
         "company.309.1",
         "company.309.2",
@@ -2936,7 +2936,7 @@
       "reason": "receipt",
       "headline": "60分不足しています",
       "omitted": [],
-      "sha256": "ba2889d644d3260aa5173e4875650a8d3c03273f25abea124000e6df6033224a",
+      "sha256": "80e552c585173d24cd79a36e81e3db7ea9e39600ace926d34c14c032f9de96a7",
       "refs": [
         "labor.34.1",
         "labor.34.3"
@@ -2954,7 +2954,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f9e3a6c395429ed185b10ed4bd3bdbe77a095144236647324fd67f5b20c84746",
+      "sha256": "7c18daa0da560bd4899eb98a6385d63c547569992d12c51d96fe5c96f50e1a05",
       "refs": [
         "labor.34.3",
         "labor.41.1",
@@ -2977,7 +2977,7 @@
       "reason": "receipt",
       "headline": "5日が新たに付与されます",
       "omitted": [],
-      "sha256": "0ca1e055b117ea6e47ac0889f4dceaf26dba5c9b243ea11844124d4c05e608d0",
+      "sha256": "a04425206d8e1cf4ac438559d78c8a53c93527b5f649be9273c5a43dc259d004",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -3005,7 +3005,7 @@
       "reason": "receipt",
       "headline": "5日が新たに付与されます",
       "omitted": [],
-      "sha256": "ce36cb26e07fcad3a88ff6dfbec1d9d9a8b51b89cdf4fdc8c60edd4d3c22edc0",
+      "sha256": "d7ce828cbe8a61a87016bb4c7fd52eda539a527e08d991c46971fa0f36cd26c0",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -3033,7 +3033,7 @@
       "reason": "receipt",
       "headline": "6日が新たに付与されます",
       "omitted": [],
-      "sha256": "049cb83641b8c074fe138ade48e49aec9fe70b57411e2b4c41984094bc958888",
+      "sha256": "34b998fcb1bfe134be5c188fe316232e42fc86ea46167d8142122255e87ff028",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -3061,7 +3061,7 @@
       "reason": "receipt",
       "headline": "6日が新たに付与されます",
       "omitted": [],
-      "sha256": "720b02ca3f82ce13f9013dcffa5ede9f5744547ea2fc637dc41b1663e47fd248",
+      "sha256": "e54e11378cbb0f2ee09222f88014b38ab6d67c04e3fa29ceff94a77609b786b9",
       "refs": [
         "labor.39.1",
         "labor.39.2",
@@ -3084,7 +3084,7 @@
       "reason": "receipt",
       "headline": "平均賃金の20日分以上",
       "omitted": [],
-      "sha256": "f6757fd82a45299b7a00f99c4f3de186a89a473520327d182c918be3928bcb02",
+      "sha256": "fb94216c88436832a9443573b2d4f673f36795f5c7dd6bc7e5ac7e19374167a4",
       "refs": [
         "labor.20.1",
         "labor.20.2"
@@ -3102,7 +3102,7 @@
       "reason": "receipt",
       "headline": "回数または期間の条件が未達です",
       "omitted": [],
-      "sha256": "d53c38ad7515a1fd3cc288ef65abed0d98662d6aad25adfe97e48f0fd6a8d7ec",
+      "sha256": "15bd4048f083ad16c7326cc0ab4c5ccaf567f7b3ae451b3fe5756bdbcda57e7f",
       "refs": [
         "contract.18.1"
       ]
@@ -3119,7 +3119,7 @@
       "reason": "receipt",
       "headline": "回数と期間の条件を満たします",
       "omitted": [],
-      "sha256": "262fb060988775161ed4ff6524dfc0a24e02c9b7679a554c33ce1822343ff734",
+      "sha256": "0a95b2b5a5e0ef4427e2bd512d4595050d7ef67552cf538f61d147520bfb04d6",
       "refs": [
         "contract.18.1"
       ]
@@ -3135,7 +3135,7 @@
       "reason": "receipt",
       "headline": "上限を0.4ポイント超えています",
       "omitted": [],
-      "sha256": "e5def3c67e860d37ba4a88ae13d8521c910b941b64b063ee145712f7120a3ba7",
+      "sha256": "e3306f4319835fa8dd894247304ea3e72db9d7ddc9ff514a5d8c73e82022160b",
       "refs": [
         "consumer.9.1"
       ]
@@ -3150,7 +3150,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "ae8b075129cd7ed2adf636b414ee34a9701e2d4c49a4858b31d9315d17f57ab8",
+      "sha256": "b277974ad478d9fbf05d8a10484dd144403de4fe13af4d3ec654e3861034e13f",
       "refs": [
         "consumer.9.1"
       ]
@@ -3165,7 +3165,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "c093928a3de8c1c97c2f76c911a9eb9764eef8a0e9621f5328e66507859b01b3",
+      "sha256": "c17d4b951c3d21b4793425378ae5bbe10072180d31564b6d0b84610e705a1b93",
       "refs": [
         "consumer.9.1",
         "consumer.11.2"
@@ -3183,7 +3183,7 @@
       "omitted": [
         "fee"
       ],
-      "sha256": "c093928a3de8c1c97c2f76c911a9eb9764eef8a0e9621f5328e66507859b01b3",
+      "sha256": "c17d4b951c3d21b4793425378ae5bbe10072180d31564b6d0b84610e705a1b93",
       "refs": [
         "consumer.9.1",
         "consumer.11.2"
@@ -3201,7 +3201,7 @@
       "reason": "receipt",
       "headline": "平均的な損害の範囲内です",
       "omitted": [],
-      "sha256": "d7f83c2c76a47b288c27dcb3a23de3d403c2d46a27d0b7e706ca5e85beb57968",
+      "sha256": "a4d5d2b934e738720a71e90f4444e4741ebfe42a006f02b1407fc3260ae46f53",
       "refs": [
         "consumer.9.1"
       ]
@@ -3219,7 +3219,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "84bdf81df57b392a49460f6c8ab43ccc91f2422b391560cbdabfb94fda6e305c",
+      "sha256": "41516a5262639de1609c2d8e244c66f0dbd188f339efca5b8fbbba3a83ab5cfc",
       "refs": [
         "sale.9.1",
         "sale.9.2"
@@ -3236,7 +3236,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f1423fe4318b1872ba5f50e7b2d006d6ad6f0af6bff0c6a1f87e4ce0ca4bcbdf",
+      "sha256": "625795e74b3d2b5a78a26598dde3479cf27a3047238e57dc5a4fcb10d179ff9a",
       "refs": [
         "sale.9.1"
       ]
@@ -3254,7 +3254,7 @@
       "reason": "receipt",
       "headline": "通常の期間内の通知です",
       "omitted": [],
-      "sha256": "8af3415e75561d78e1ff821bee900f9aa75964c1ce5b5224bae9a4f890219fdf",
+      "sha256": "2f8b2ec1c1608f98548c13eb92433a3752ff981306af67d8e14b0d5826b36448",
       "refs": [
         "sale.58_14.1",
         "sale.58_14.2"
@@ -3271,7 +3271,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "387cc8fc844ce74f6b2b10111b20dd6b31c358646ad80c3cd2d8c49d2fddbd35",
+      "sha256": "c91a1b16e52c9b54a5f61d15c8a754a16e432e91a40939a637dbcca138117e20",
       "refs": [
         "sale.58_14.1"
       ]
@@ -3286,7 +3286,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "5154ffa8e3cce1581b576899c6b7f4e79d410fb7edb952239f2f867e6837032e",
+      "sha256": "a242862edfbd50ee3656753ad29567308c35a875a1c541fb00cb0252652ed858",
       "refs": [
         "sale.15_3.1"
       ]
@@ -3301,7 +3301,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "4299008dfc6f78c0656ce9083d08b8110448753f2915c2f92de1f62f43a2c2de",
+      "sha256": "7b633d682721b0da463b3bf5e49d735bf2cc50c5a53b2e502de89564d3e02af4",
       "refs": [
         "civil.21.1",
         "civil.5.2"
@@ -3320,7 +3320,7 @@
       "reason": "receipt",
       "headline": "地域別の基準額以上です",
       "omitted": [],
-      "sha256": "f5d19a787751b90428074f528c5a82f4b5dad8df175f36e85cd64f91eb52ddf9",
+      "sha256": "643810a60ebe1f6e1f533c73e0d670dfcc390775765befee76e9ed1e5de47bde",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3346,7 +3346,7 @@
       "reason": "receipt",
       "headline": "1時間あたり54円不足します",
       "omitted": [],
-      "sha256": "db6a075627ea383b00a04cd9bccdd40a2f9d85fe0907851799ffcaee2240aaea",
+      "sha256": "45624bc19842e3dbc365ac646cdca8f845191f74ead2e0cca9860fb121c6d5e1",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3372,7 +3372,7 @@
       "reason": "receipt",
       "headline": "地域別の基準額以上です",
       "omitted": [],
-      "sha256": "5e1a308a8b2bcdb9af8c8bbdd416b01f83e10eb22e27b374e2e58d2d13090e02",
+      "sha256": "3e960033453f66a80ac8b5e2422c0de8dc17d1d0522761db7aacc3a9edb6faab",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3398,7 +3398,7 @@
       "reason": "receipt",
       "headline": "1時間あたり63円不足します",
       "omitted": [],
-      "sha256": "15f631f076b95b1580e359a01e92b013306b3ed14f8bd18b2602fab266346592",
+      "sha256": "5eb3b3ece997c2fb4ebcbb98b50b5c6d250f20fa11c8e83ab16c14d06804c041",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3424,7 +3424,7 @@
       "reason": "receipt",
       "headline": "地域別の基準額以上です",
       "omitted": [],
-      "sha256": "b932939ad90363d0b01c72147829449f254cca79dcf212ad94f9e8d0e953c699",
+      "sha256": "b9f4de17f99ad73b4239de4f7dd3941291abae601095f61801cc1610fe2382ea",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3450,7 +3450,7 @@
       "reason": "receipt",
       "headline": "1時間あたり31円不足します",
       "omitted": [],
-      "sha256": "51b0603db592b7a911361325749efc271ebe800574f76ec78ab8b6d949832b38",
+      "sha256": "8f7dc9eec0f3c8928cce4d6a5a6ab30ffea679a20821378061cb97a3365e7296",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3476,7 +3476,7 @@
       "reason": "receipt",
       "headline": "地域別の基準額以上です",
       "omitted": [],
-      "sha256": "175f701a29957774f53502928a88ebb93c9e157f39ffce9397089a12c9edb2d1",
+      "sha256": "e4c3a146c7df3a0e8e569dc0cd1554dc9eb6d3235ba2e903b64374f862ba46db",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3502,7 +3502,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "be73a049247c2454b52ebde4e61b33a2e0aba0068f3e3acd1ad121730ee1525b",
+      "sha256": "205722e10b6649b48ecd656845a6128581d53611ecd13fd7741207a8a38b42cb",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3523,7 +3523,7 @@
       "reason": "receipt",
       "headline": "1時間あたり54円不足します",
       "omitted": [],
-      "sha256": "573f48f29b18287c8448ed26132a00f8309fd6c34e49aecd048a71f9da455dd2",
+      "sha256": "d74e0a988039d525875c17f7732797fbdffe60b5fa7aa0b8841b00ba2db09c51",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3549,7 +3549,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "8a10b4b00dfd06ee5afebd8ec020c437595fea3662900d9b2c973d44812844c8",
+      "sha256": "38a3d9e564d1e95ce19a762baa33acf56c648c1749ebb1b6b17e38bd7b359e61",
       "refs": [
         "wage.9.1",
         "wage.13.1",
@@ -3570,7 +3570,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "b59a5355aff8e30768beaf3bc43db72f14c55274867d2e78ed855c6ab90ab0dd",
+      "sha256": "72a14496ea347021832d9d32478564d79d480dba9700fd9297f66f56b1d6f287",
       "refs": [
         "wage.2.1",
         "wage.4.3",
@@ -3593,7 +3593,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "fe8918e4865a186b4897120e406af58b115fba3b7b402ad15e63464eae8f24b0",
+      "sha256": "9c5b6a0146d007278083c15ba2d60560d93d9937ac55f78e4d38418d1d3a0389",
       "refs": [
         "wage.2.1",
         "wage.4.3",
@@ -3616,7 +3616,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "9e3ef9acff8008d1b092bf07dad835d72010ab16b0f6022b8d06f749f987e6c2",
+      "sha256": "e1bb27207be6e5f05135cf312d1306d80836e9bf51463eca975396d816c5241d",
       "refs": [
         "wage.4.1"
       ]
@@ -3648,7 +3648,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準以上です",
       "omitted": [],
-      "sha256": "2386a4a9d85c0e2adbbc43156e80bc832a373e4e3f82721a2e9e6cdaed452d4b",
+      "sha256": "e0f4a5b143010203bdb280e1816635f3866967d9a14ebb91281e6d50599cdf41",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3673,7 +3673,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準を下回ります",
       "omitted": [],
-      "sha256": "cc7460b9cf7ae5893929806ae2a505703ea3e95ca70b170ed5ee86bff05f7a10",
+      "sha256": "9e1d376da7cdf8a4ba8cc76935ad95dd320a4c9c8fa668c92ea4b60e169078a0",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3698,7 +3698,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準を下回ります",
       "omitted": [],
-      "sha256": "215e3a050fed2cc46399a54f83cecf8978ac5ab46ab7ae7f516bc1dd3c3fe36c",
+      "sha256": "15b54a7adb3775b6f1d9ef583b2da52926bd6c4dbb5296fd1a3c6527972d57b1",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3723,7 +3723,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準以上です",
       "omitted": [],
-      "sha256": "1fcfe2434649505c3c24d68386beb892cd1f906c78cb357728e017c1834e3891",
+      "sha256": "07db7a40e712889c12cb29b2e36d898021b78a67680758e23d75b722882827ec",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3748,7 +3748,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準以上です",
       "omitted": [],
-      "sha256": "365128d83245b49046a4a071c1cc963c68f7079ea946475e4f4b75bf51281ac7",
+      "sha256": "5026adebd5fb0801aad639cd64802583e43f29c5e9a86890863164bc2c424ace",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3773,7 +3773,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "37be78ca0c678f82844aed81c22336292227a0fa4bd68ac16cc27858b6288216",
+      "sha256": "9ec69c8f0c4ecb417518283eaed6b1dad167d7b277b8f28314d20fe39881ba3e",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3815,7 +3815,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準を下回ります",
       "omitted": [],
-      "sha256": "ec7b40ca139c943e4218e289770d623d92a3803c92765c70fa2165c18288a0fc",
+      "sha256": "f0e3b400cf46a2db8d614a79e46daab6e7887ef3e5e87324bd767810727cec86",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3839,7 +3839,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準以上です",
       "omitted": [],
-      "sha256": "a7476fb7d6303e0b36c0b374a2248ff632be2431d9390d6fe5c2a41100457741",
+      "sha256": "0b1645bcdee45f963c98733cd42fa9e49e5cb38848eba571461ec2183f1e1b43",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3863,7 +3863,7 @@
       "reason": "receipt",
       "headline": "換算後の時間額は基準以上です",
       "omitted": [],
-      "sha256": "ed73d4cf00374c3ce51a6eed9be6cacefaefbde5df9beb18b9dd77537945b315",
+      "sha256": "650832d146c3b6b8bc2126b9c5cb02f60a532becdee0064e7bd1baa34467f3c3",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3887,7 +3887,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "53e36513487e1d1caea1cac5c576a4c882d6204e82698cafddfc2c58bf34acca",
+      "sha256": "00842f42ab334716e80bb77c9d66ce0ee496027c77b354a89ae4b0afaf139a7d",
       "refs": [
         "wage.4.3",
         "wageOrder.1.1",
@@ -3922,7 +3922,7 @@
       "reason": "receipt",
       "headline": "定足数を満たします",
       "omitted": [],
-      "sha256": "72801eb9a9e782d1af3ad80e8d4dd93a5bef762f7f4ad215f1040c9e7dd6d9be",
+      "sha256": "9c664c25d229177a375ec337a9d2c4d31884289506534171719b21aefeeb96d0",
       "refs": [
         "constitution.56.1"
       ]
@@ -3938,7 +3938,7 @@
       "reason": "receipt",
       "headline": "1人不足しています",
       "omitted": [],
-      "sha256": "d041aa89825344ca555fb828186e793e9a60ce56ca487467adf446ac22eeb004",
+      "sha256": "cfb37b3eda1a4101ea4fd8376d17da5ddf0f04455e6e22f22bce921f1b931a54",
       "refs": [
         "constitution.56.1"
       ]
@@ -3955,7 +3955,7 @@
       "reason": "receipt",
       "headline": "再可決の人数要件を満たします",
       "omitted": [],
-      "sha256": "860c6e40f884b63f204628d03da7e92c7c914e09543878f500f9222b4f39988d",
+      "sha256": "e63b3f1af58575d91b2b2d11896aaf05683b1380f2b931fa92c0edde32ff769f",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -3973,7 +3973,7 @@
       "reason": "receipt",
       "headline": "再可決の人数要件を満たします",
       "omitted": [],
-      "sha256": "b1331459105394ed7106b4c151f951dc6738508f441e7991da60eaf7de9bf1d6",
+      "sha256": "28e6c73e6105e281c8b5b0a8bebba31fa84b2fef3654eb393efe0f6db3e00b6b",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -3991,7 +3991,7 @@
       "reason": "receipt",
       "headline": "再可決の人数要件を満たします",
       "omitted": [],
-      "sha256": "d0e32d10be01f5f5df770c8cc0e22fa7bac94b5cb64df3010c97bb5aebdae102",
+      "sha256": "ff538f7a5eae7049907a488e865f44ace5f5a33f4eabd5d5904c323d722cac73",
       "refs": [
         "constitution.56.1",
         "constitution.59.2"
@@ -4010,7 +4010,7 @@
       "reason": "receipt",
       "headline": "両院の人数要件がそろっていません",
       "omitted": [],
-      "sha256": "c3c8f839f82ce06aa44a58f17beb4b1c8ad6e0c9a0da904008aec1066319d0bf",
+      "sha256": "14e60d49b022616ddb41a50797497d0953fc973ac8c2b4e7b9df431e6f25ad3b",
       "refs": [
         "constitution.96.1"
       ]
@@ -4028,7 +4028,7 @@
       "reason": "receipt",
       "headline": "両院で人数要件を満たします",
       "omitted": [],
-      "sha256": "0ce1f82ff06f92a59fdb5a7f0346c08a07f7b940b20b2f1b6e794b762fa5f5df",
+      "sha256": "fad98cbd6bda76d188dc3037bd10c15815e2ec630b85490556595422ca54f238",
       "refs": [
         "constitution.96.1"
       ]
@@ -4047,7 +4047,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "42d4153564c8a90229b6073f980ec8c4ea2072d1ba0b3f9a1d1cdc6e0cea3400",
+      "sha256": "8e79e60d52879699b3972624e211a49edf145b7af596f07bb797e73c3d6ef8b4",
       "refs": [
         "company.309.2"
       ]
@@ -4066,7 +4066,7 @@
       "reason": "receipt",
       "headline": "賛成数に届きません",
       "omitted": [],
-      "sha256": "6ffd5523deca64ecb5903bea1ce3c2568df6bf856b7718fb62d91c68fa25b5d5",
+      "sha256": "88f8f5d124758534b96c80311b6db63361665ffdef997f3daedb4dc531f80337",
       "refs": [
         "company.309.2"
       ]
@@ -4085,7 +4085,7 @@
       "reason": "receipt",
       "headline": "議決権数の要件を満たします",
       "omitted": [],
-      "sha256": "ba8f40f83f14b4d986b7506f5f7af5cd7017e9453235c527f7f26391e7f23567",
+      "sha256": "d285a609a5b03c4571ba1d2125f765d37658d2531f02509bbc022b733c16f9c2",
       "refs": [
         "company.309.2"
       ]
@@ -4104,7 +4104,7 @@
       "reason": "receipt",
       "headline": "議決権数の要件を満たします",
       "omitted": [],
-      "sha256": "cd30d1aab70d6cfc96898a13bc304490d93fd66fac1da0b310c4b7de9816e20e",
+      "sha256": "2f34bf0c8919ae0ef431cc6cda2102924ad3e3aa44ed60151b74565714000a02",
       "refs": [
         "company.309.2"
       ]
@@ -4123,7 +4123,7 @@
       "reason": "receipt",
       "headline": "2026年9月24日の終了時に満了",
       "omitted": [],
-      "sha256": "0dc3d7ad6c3614e959a545dc37ca82ef75e7999d32ce24548b73273a5f379fd8",
+      "sha256": "df233b9cb326e86eac4e7912a74fc2289f8502be02a18ff990c43ee6440547bf",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -4150,7 +4150,7 @@
       "reason": "receipt",
       "headline": "2026年9月22日の終了時に満了",
       "omitted": [],
-      "sha256": "69ed924d4c766a04f57e0db009f7ee45b5a4339efc350cbef2ad18b542460196",
+      "sha256": "297cb4bbf1314043c4f76385eddc0205f6073432d17a94999735ef196805f139",
       "refs": [
         "civil.140.1",
         "civil.141.1",
@@ -4170,7 +4170,7 @@
       "reason": "receipt",
       "headline": "調整後は2026年9月24日",
       "omitted": [],
-      "sha256": "b0f389c6f690811741e4c11b001b898658bb6c7dcee4e005b5594c1e147227c5",
+      "sha256": "f27cf7ce9cf5997eb6382f942be3cbe8590aec110eec21538d2e67b05d0dadd1",
       "refs": [
         "procedure.95.3",
         "holiday.2.1",
@@ -4190,7 +4190,7 @@
       "reason": "receipt",
       "headline": "調整後は2026年5月7日",
       "omitted": [],
-      "sha256": "10072995005d5bce831b564ed383c4dba6e7e534471d8a1f01e864762047f020",
+      "sha256": "53955b1a0898fa46860ce8ea014bed49711c0ac3833eb12686c2b4aa882d19c3",
       "refs": [
         "procedure.95.3",
         "holiday.2.1",
@@ -4211,7 +4211,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2026年4月30日",
       "omitted": [],
-      "sha256": "39c846acc519f1b087b75b81c201a7438fc6c4afbcd1368444e12c7f9bc5ea38",
+      "sha256": "07ec7de780cd6d959fff37bffba476b920afd6f2392514e7577da0109717f736",
       "refs": [
         "appeals.18.1",
         "civil.140.1",
@@ -4231,7 +4231,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2027年1月30日",
       "omitted": [],
-      "sha256": "785d94663505b045981396dc7ff3cff9edd4ba04137665162297c1b839a3268f",
+      "sha256": "2055ff2a7e37e9461ffb277e46ec3eaef28a1f79ce4e1dce4278e3039f19ac6e",
       "refs": [
         "appeals.18.1",
         "civil.140.1",
@@ -4251,7 +4251,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "f73095662965396bff906e615ddc1338a3a70b1b979fc4353937013f88464e42",
+      "sha256": "fcd5dea7e2e402809f901577977e6bafb314e6ca4a067408754143e22d42ee3e",
       "refs": [
         "admin.14.1",
         "admin.14.2",
@@ -4270,7 +4270,7 @@
       "reason": "receipt",
       "headline": "先に来る末日は2018年6月16日",
       "omitted": [],
-      "sha256": "6a2c9ba3671e9cac1939b77a074794fadd6c8a8bdeae7d5440360508bc0faeee",
+      "sha256": "ef9826a91c431f134e4058e9c14992b647840b84bf735a1cdd76ce8700821a1e",
       "refs": [
         "admin.7.1",
         "procedure.95.1",
@@ -4293,7 +4293,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "d1fa432a05dfe37934e8fd15fd3e332b591b0b323262fc711daef24077c95749",
+      "sha256": "27a0b3eb1acdc7ec12d5517c5d422fa3fa771c43926c7c7eb15b9997da4eea20",
       "refs": [
         "interest.4.1",
         "interest.7.1",
@@ -4312,7 +4312,7 @@
       "reason": "receipt",
       "headline": "上限を9.2ポイント超えています",
       "omitted": [],
-      "sha256": "ce9feaedd244fb70332356cd0382210bb6fb08e56a5486e67fc15d5cb0f00238",
+      "sha256": "a32732f2d704396763c641f397378495d5a4a0008178bf3dc1accbd610a99072",
       "refs": [
         "interest.7.1",
         "interest.7.2",
@@ -4331,7 +4331,7 @@
       "reason": "receipt",
       "headline": "上限を7.3ポイント超えています",
       "omitted": [],
-      "sha256": "e66ce2047aa5b3945391a50fb828c2478da2f3eda09c1796abf581540f23a9cc",
+      "sha256": "41d48125a98fd5745c1392682b537b9bf19c3f988056ec536c8e8ccdd9199c44",
       "refs": [
         "interest.4.1",
         "interest.1.1",
@@ -4350,7 +4350,7 @@
       "reason": "receipt",
       "headline": "存続期間は30年",
       "omitted": [],
-      "sha256": "5edee2c8761855aef331f7174b9329a24d363f3acc05c340d88e30c58c7c0667",
+      "sha256": "edbd2760b76746959766c76f133cd1eb66338dde09eba7c8623f6c301a4523d0",
       "refs": [
         "lease.3.1",
         "lease.9.1"
@@ -4368,7 +4368,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "accda5a7e524d882c57bb13db904bda7ac92a71cae25d11ca15c188e6e44885d",
+      "sha256": "1c61da944027a3fcd93382be8bd4fa90e02aba4dfb04e3b85f0da1bc2d1e51a2",
       "refs": [
         "lease.22.1",
         "lease.23.1",
@@ -4387,7 +4387,7 @@
       "reason": "receipt",
       "headline": "存続期間は50年",
       "omitted": [],
-      "sha256": "0343c56aa9bcddff2054b07c69d33fc33bf09445cba5fb87559ee22fa6cdc968",
+      "sha256": "b10828334c0647a27d9662d21a6364273a74691f129681f11c507fd578a96c0e",
       "refs": [
         "lease.3.1",
         "lease.9.1"
@@ -4404,7 +4404,7 @@
       "reason": "receipt",
       "headline": "期間の定めがないものとみなします",
       "omitted": [],
-      "sha256": "a941572202a600fb045a27d3ea5ab09595c4866b8ec0058a1f21976f8ec2d870",
+      "sha256": "781be583775fb6696841be25836a5d5f95c090b6b9deb085f3d9c84ab8d5a90c",
       "refs": [
         "lease.29.1"
       ]
@@ -4420,7 +4420,7 @@
       "reason": "receipt",
       "headline": "この規定では期間の定めを否定しません",
       "omitted": [],
-      "sha256": "d876a5604b72312acfb39ff5f83f6b88bba1f75ae97e91a6ffdb6ffebd6baa19",
+      "sha256": "a3ae8c547e0185ae42214a835295da16506673d502a4f1e486b37f3a5b895fa3",
       "refs": [
         "lease.29.1",
         "lease.38.1",
@@ -4438,7 +4438,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "c199b0ae4145f28adcd8d537e13eeb06a671e3b1a8c290625be4077d1f6a4821",
+      "sha256": "5a4c19a4d81dff684b0d089f09cefc78140b8c1683d9061124d5c86003a3ee15",
       "refs": [
         "lease.38.3",
         "lease.38.5",
@@ -4456,7 +4456,7 @@
       "reason": "receipt",
       "headline": "18歳に達していない人がいます",
       "omitted": [],
-      "sha256": "22cb3aa1c00bd593e59db45538afc1784a2d249cc1cf7d0c3a131af68f0219f7",
+      "sha256": "08a1152c72c1aa8813b19a1410227031722382205ee653d17685bcb823511c31",
       "refs": [
         "civil.731.1"
       ]
@@ -4472,7 +4472,7 @@
       "reason": "receipt",
       "headline": "双方が婚姻適齢に達しています",
       "omitted": [],
-      "sha256": "718ef98f36f9e1f8e24f3ad48712899e70a286d20b0dc18be7f5d393461c026c",
+      "sha256": "4e04a064ce480f49a4db525ab5d1f54c90b2fe6dbbfe7fcf92909e59e16cec5a",
       "refs": [
         "civil.731.1"
       ]
@@ -4493,7 +4493,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "b086a82491498dfcc7db57597d3ef40edd5287885a575c47a7b0bf8eaeb649e9",
+      "sha256": "bdd12993a67e1ae84ede65af17a3256885050f4d92caed928a059092542619c8",
       "refs": [
         "labor.39.1"
       ]
@@ -4510,7 +4510,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "6d6e362a58c50abe3a6daea7a7dd89696b88de8adf364321bb31fb7b7977266d",
+      "sha256": "84e1ad9f6004b66b928b1f30600a7dd0d30792758a5dac5212c934c55ce3b2ed",
       "refs": [
         "labor.39.7"
       ]
@@ -4537,7 +4537,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "bb12933cff5fe3a873b5f85932ffd926e3006a4c4e2dde5701c160e181eb7cf0",
+      "sha256": "bbe9b4b2f63a7d70c7c80b3ba0d10e3bad5e5c83a17fd468146c5fa9fc566524",
       "refs": [
         "labor.20.1"
       ]
@@ -4565,7 +4565,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "816555778766facab834aa1ee622e8857e22bc4fbc3c14076f156532f0834225",
+      "sha256": "99df3999b9723b8359e39f4c016359732e9cc083c2217fabae8af5ed70192857",
       "refs": [
         "contract.18.1"
       ]
@@ -4593,7 +4593,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "5aeb7e8fc8cfb2ec89f665f17a6c01744a32e0b9c9987386a5231c0a4f400229",
+      "sha256": "b115ed2182d03428df24a532aacae31477dbe2ac4acdd75ebcafd6ef4a032b2b",
       "refs": [
         "labor.65.2"
       ]
@@ -4625,7 +4625,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "03b59074e98dbbe718647181e61a107c39272e03206f5b4290475c37bcee85bd",
+      "sha256": "859efc0350a5c36de124a422002120472c19f5733a6ec20e7f88372502645fa8",
       "refs": [
         "wageOrder.2.1"
       ]
@@ -4645,7 +4645,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "2cc37dee43938f817c80c60947fc6df06347478e63c29ce354df0736ac28427a",
+      "sha256": "047264e34fbcc63b429fa401f41b5f96698d4c404bf4d98553af5127f8b04da4",
       "refs": [
         "wageOrder.2.1"
       ]
@@ -4660,7 +4660,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "2a3bf475d38891e7ed1f5d77431751e7734efda9b586716e97a36b40ebf694d6",
+      "sha256": "cfa770bb9facfc7aa26ad3dedd6558ac36682ae743960d15acc63a5b4f21e8d6",
       "refs": [
         "holiday.2.1"
       ]
@@ -4676,7 +4676,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "69ec23037d037e048bcdafe7c3f4426f279c3e1b52de04f8ec4d9eb135b8ab95",
+      "sha256": "a75eb67e29984c74daa438216221561243e0c4aca36a73f9e39a8cad56b61962",
       "refs": [
         "civil.4.1"
       ]
@@ -4693,7 +4693,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "99e1076a2f2dcf86cc71ea6830570a8a9ef437fcd210a61524e7d85f33bd245d",
+      "sha256": "f0c3460ccd39de2185461064112a257beb33f33bd4d778da932c9106ec5dbe7a",
       "refs": [
         "election.9.1",
         "election.10.2"
@@ -4725,7 +4725,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "d825b9048de466e7bbf267cfc117b9d5f613f9df45eccac3a67905ee91c3a1c8",
+      "sha256": "c10ed80597631f75cdb1dd8ca937627cf27ad43e9207a626d4121b794c964b13",
       "refs": [
         "civil.140.1"
       ]
@@ -4756,7 +4756,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "a2c3176ec2f820dec3a45262572f005f4bde4a3bf86844e9612d686b1ba156c2",
+      "sha256": "3aaeacd27e46ac5311abde6e9b2f9520ec3d740dac458468f46662333b58f6ef",
       "refs": [
         "registry.43.1"
       ]
@@ -4786,7 +4786,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "d3eb31d98e2d23ee6d5290fa5bc7118ca6b388863de8d30378f75b9f2e8b8837",
+      "sha256": "90b476331e03ee739d505194e0dee3bdb0ac564ba3420c6c0eaf80ac5b69944a",
       "refs": [
         "appeals.18.1"
       ]
@@ -4803,7 +4803,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "bd9e6cadf27d286221983f62458dc43fb9bd5122dbca768df66b22d7471489e0",
+      "sha256": "10fdce9e844532a8ee6a68684144ee34cd421fe9039a2c5b9b2117c08f99beea",
       "refs": [
         "admin.14.1"
       ]
@@ -4832,7 +4832,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "118498893859a999661d672db2ea00e71f10ca730edea153b06edb54de0fe605",
+      "sha256": "23f2c470b4f56bee2dd1c7d9a7681f998aa5a7e125a25feb310a05afbfad6c7f",
       "refs": [
         "procedure.95.3"
       ]
@@ -4864,7 +4864,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "284b903f677d73921395bbc6a4cc2bfc5d5132d2db3fa338a7410222d51fa35f",
+      "sha256": "27fcce4f05b7bbd331744e7a4caa150d3dec89e110793ddea107e866659b4ce5",
       "refs": [
         "civil.900.1"
       ]
@@ -4898,7 +4898,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "7c5c6cbb3b14ba96fd2411f00d28b9f58859c9fa61669a805a0e274d4915d622",
+      "sha256": "e1325f71945b94643ed70df288781646712d1cf0169212043a254bda7904ccc9",
       "refs": [
         "estate.15.1"
       ]
@@ -4932,7 +4932,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "d5e191a268795bf8d47110af6ed2bc55eb33b3740397687c06e5a9f7d422548e",
+      "sha256": "7c72f9cd6f1e2cde9e52a551d1e9adcd9d00c6a5588a54ff07ee176c4d04eaee",
       "refs": [
         "estate.16.1"
       ]
@@ -4959,7 +4959,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "cd5d22fac34ae1b258e4421fea5c17dc0feeacbc33e1c1a879cf70db8213e645",
+      "sha256": "3a68ad1680d15f66befd245aaf450b19d0265fc2a449b85651a864e0af1c603c",
       "refs": [
         "income.89.1"
       ]
@@ -4976,7 +4976,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "d03b0a7c02287b9590dab4b22a445b9db57ec18f960a5f0be23c48c0d8cdeee3",
+      "sha256": "5a4e5f355502c880dfe256f1935befd511d494a177b2106707556dfcec691146",
       "refs": [
         "special.70_2_4.1"
       ]
@@ -5006,7 +5006,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "b497f213f381218d9a1309b33ad84cc060e593f8a83a22e580d0effacde63752",
+      "sha256": "0dbd6f3e33c9744ac90252284530f253c9024280c9c589fd67753b709505c263",
       "refs": [
         "interest.1.1"
       ]
@@ -5023,7 +5023,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "dab2659e0dbfd5e7c6375a8f1af2720bc6f76afae0d93934973bf0fc225c3480",
+      "sha256": "f50bf062427836b98a50ee2feb445e1f4799eaf23f175c2a6527a22c6c362581",
       "refs": [
         "interest.4.1"
       ]
@@ -5051,7 +5051,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "8e1be74fe620b8442f1cb9daed6093a80193a1d437628f15e9bb30473f18fbb9",
+      "sha256": "a650874636011e9f2fe42bfd043e98fe5b04b224b003c8e8e39a7fa353d24bfa",
       "refs": [
         "consumer.9.1"
       ]
@@ -5079,7 +5079,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "6773a99d6f88c3df31ec291e6d58d9b3ac09586775154108a29dc9fbadfc6bef",
+      "sha256": "d38fa3ba2a2c96c8d1d7b3fce11e668cb9acea0b0e68d51f6deb24d5c1fafe1c",
       "refs": [
         "consumer.9.1"
       ]
@@ -5109,7 +5109,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "51e0fe165335472eb02871ced87a81f8327546780188ecf9ac9dccdf0246c773",
+      "sha256": "3236a9cc6d3af06214f0b03793311e3a59e8c6fc30c8476bf02b9891f61c639d",
       "refs": [
         "sale.9.1"
       ]
@@ -5139,7 +5139,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "16d398752d753254523030e8e7b10be5ada0b626ae2f130057247f0b5ed73e4b",
+      "sha256": "6c20c0037ace5a46728823fd9ecf3908f35a4ed1e02470302ea0c162512a4967",
       "refs": [
         "sale.15_3.1"
       ]
@@ -5166,7 +5166,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "5ce798d91a4b1abc924086ae0effeb28c9e3b9e64b17287b3481070dddd13d9a",
+      "sha256": "3924904c3f39e9aed2e179ed4552557fca1d822146a30120efe5d47947d8675c",
       "refs": [
         "civil.5.1",
         "civil.5.3",
@@ -5197,7 +5197,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "87a9990e13a4cbe37cf74e96ad1407f7c87adedf58e9a6d1fa746bcbd9b18f3d",
+      "sha256": "fab047ef5e0d1199468265486c086e3ce2739ef79d569340380185b332474f16",
       "refs": [
         "lease.3.1",
         "lease.4.1"
@@ -5226,7 +5226,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "016550474e0886d7cf55690b98ec017fbe9ddf611a45886c29e20eeb4d84e092",
+      "sha256": "49fc72575eb8428cf165616bbe6e122aba8839d0347e79402fcbf2c9dc145c5a",
       "refs": [
         "lease.29.1"
       ]
@@ -5253,7 +5253,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "69a61ea68bcc16c8530f29b679c3c9181405153108002c35d873889b6e56ace4",
+      "sha256": "ac98cc82e93debaf07c4aaac05f7c3b220bbea90617c145cf35d96da2b101b31",
       "refs": [
         "civil.731.1"
       ]
@@ -5269,7 +5269,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "40bc243583c66acddda2592da15663bb1978820031a4e3b5328b85b5037ee2d9",
+      "sha256": "187ed1f879211d3b5731ea77153f7453b798d5a7439c6326a431c3dc3442bef3",
       "refs": [
         "constitution.56.1"
       ]
@@ -5286,7 +5286,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "a696d0f0ade179939296b2d827b6350e036ca218b893fc1f5f9f025ee5b0f135",
+      "sha256": "27bde1242561f67aeceda63290f2b737f5a55e3b98366b30d815c6305ac1fc9d",
       "refs": [
         "constitution.59.2"
       ]
@@ -5317,7 +5317,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "9da0e0ccfb1d36b54d7009d166d5dfc22d12f1bdace193dd2f3a97228e943c94",
+      "sha256": "dad6aaeb75e83e1e4bb8d2a8cba261708f43ff1758b256fe82973974bb25c86c",
       "refs": [
         "constitution.96.1"
       ]
@@ -5333,7 +5333,7 @@
       "reason": "receipt",
       "headline": "運転者はチャイルドシートを使わせる義務があります",
       "omitted": [],
-      "sha256": "c934826847fdd7be692ee359ecd5456f30ec55abc20de6e13105e62d0d2a97d6",
+      "sha256": "68313a1bd92f4a17ba899c4a6876800688d041fc157c7db6650154df615957e5",
       "refs": [
         "traffic.14.3",
         "traffic.71_3.3",
@@ -5351,7 +5351,7 @@
       "reason": "receipt",
       "headline": "幼児を対象とする使用義務の年齢外です",
       "omitted": [],
-      "sha256": "3263ad8715e143f8d3e4de04650b9da332b22cc05158e9f5d61ccc5f0643292d",
+      "sha256": "0f07a806d4a7c524a321df72441f161d9d2b99b06a0a4d7f63a99bbb828cecb3",
       "refs": [
         "traffic.14.3",
         "traffic.71_3.3"
@@ -5368,7 +5368,7 @@
       "reason": "receipt",
       "headline": "一般旅客の例外に当たります",
       "omitted": [],
-      "sha256": "72b5fee87eb1146efad99e8f8f1580d1a5fd403c989da09683137ea42e0f8558",
+      "sha256": "32a1a1eb2704edea6ec5e30f1b5db7a3fafee00d1af9760969948d91a34ebd5b",
       "refs": [
         "traffic.14.3",
         "traffic.71_3.3",
@@ -5386,7 +5386,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "0681915e9b0b7a9ffa4aefa7378d1256b436f06bd5148d2f4b6b83bad55cedbd",
+      "sha256": "2729c7d57f2c60e28befbf495c56787a54e282ef69a467f4e5fc913cc0ebb73f",
       "refs": [
         "traffic.14.3",
         "traffic.71_3.3",
@@ -5404,7 +5404,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "11e8275ead1fae173338acf4ba7033f3e1a7cd821614f25361cfd1b6b1b53203",
+      "sha256": "16ec4b51127f368152bec5d4d2304655da2d18f37512257b275bff7175bc462b",
       "refs": [
         "traffic.71_3.3",
         "traffic.14.3",
@@ -5434,7 +5434,7 @@
       "reason": "receipt",
       "headline": "普通自転車で歩道を通れる条件に当たります",
       "omitted": [],
-      "sha256": "24661311ce9346e0e88527567eba023916432a29ef95186665931460bf191be4",
+      "sha256": "2fbb4cfed1bbc6a0898e765160386567e52abb74e5f78dae0868c9ea42bec679",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5457,7 +5457,7 @@
       "reason": "receipt",
       "headline": "乗ったまま歩道を通れる条件に当たりません",
       "omitted": [],
-      "sha256": "f7c4bbfac4c4fa4ec66af3da8558baee6c0fe77dc3b4d9d31b41608f2ea4114f",
+      "sha256": "5d12e55d6f21d2b015f73be75dedd49932aa3a71fea4126544d317e3cfb323e0",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5479,7 +5479,7 @@
       "reason": "receipt",
       "headline": "普通自転車で歩道を通れる条件に当たります",
       "omitted": [],
-      "sha256": "17c5acda687252c0bf1d0e1ae17dc17c665bd374aa67a3aeb82fae3346b8faa1",
+      "sha256": "38c817a0a87b792f1123a7ed82f4d98311e3b6fe63ddc6b3aa6f1cc55478888d",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5502,7 +5502,7 @@
       "reason": "receipt",
       "headline": "指示により、この歩道は通れません",
       "omitted": [],
-      "sha256": "4ad7f0188493178a336533eb77c3630ff67c4786ca4d8f68421845a8a13d2ff8",
+      "sha256": "09b7735db4d25a3fff6cc72a27b2620a2b1ef3b487beb1a651c1eeeebffd7989",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5521,7 +5521,7 @@
       "reason": "receipt",
       "headline": "普通自転車で歩道を通れる条件に当たります",
       "omitted": [],
-      "sha256": "4a44f075174eabc093a87b9fa975ea5fe4844c436aa23b1ec692105a4e9b2ba0",
+      "sha256": "d8c8b0cd069317e7b8a3a6ec782b6b8c498bc5aa1413a2f80ec6397575fdc61d",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5544,7 +5544,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "cbbd13d52f1e1736355a02cc3e5aa00865ee848b8e9ec5c368345ff802c814e1",
+      "sha256": "f936a6aa296577423c550b5a3ac8a7f21ec6e9cc4331e9c5b2e10684f151ae25",
       "refs": [
         "traffic.63_3.1",
         "trafficRules.9_2_2.1",
@@ -5563,7 +5563,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "fc89a8ccb102383f238faca61a9d6f05e145f2c8c831d4d5387729ab62aa9990",
+      "sha256": "9fcc40425bd21e6bc82e7becf2ca82c90fe2f7e058e6a76975308a50f19216d0",
       "refs": [
         "traffic.63_4.1",
         "trafficOrder.26.1",
@@ -5592,7 +5592,7 @@
       "reason": "receipt",
       "headline": "自転車の乗車用ヘルメットは努力義務です",
       "omitted": [],
-      "sha256": "c42875e24df0818886d0725b8b89252fcbada127f1c2798c510d0756f49d7934",
+      "sha256": "f291d6e242468acbe7ced08297652c2336628ea97fe96fcb94ad1d3bee62c893",
       "refs": [
         "traffic.63_11.1"
       ]
@@ -5607,7 +5607,7 @@
       "reason": "receipt",
       "headline": "自転車の乗車用ヘルメットは努力義務です",
       "omitted": [],
-      "sha256": "1b5616013e9a1c9beabb3b77f1da644de4e2a1ae8fbafa78f987e7e60b422134",
+      "sha256": "ae6381fc264c4005c920252bf443eba51b1deed400137889e62dcb683f70f023",
       "refs": [
         "traffic.63_11.2",
         "traffic.63_11.1"
@@ -5623,7 +5623,7 @@
       "reason": "receipt",
       "headline": "自転車の乗車用ヘルメットは努力義務です",
       "omitted": [],
-      "sha256": "009746bb16b3c54d0f936952b727b88fe1ac33ad08d2e7cc1ea7316a67177ae7",
+      "sha256": "e8be31601914c4a40673e93ef2c8411a6616c1cd33d2b2f08d599860ee65ff6d",
       "refs": [
         "traffic.63_11.3",
         "traffic.14.3"
@@ -5639,7 +5639,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "36acdf3c396928ce73ef7fb5d55b9a7858d1255422d85e1f14bdfee9b77a5ea5",
+      "sha256": "146bcdce22bb68c284b59b1b9445d6e5b71fdfb7246679ede7ce3880d2f9110d",
       "refs": [
         "traffic.63_11.1",
         "traffic.63_11.2",
@@ -5668,7 +5668,7 @@
       "reason": "receipt",
       "headline": "青切符の対象になり得る年齢です",
       "omitted": [],
-      "sha256": "6e063001ee361299f8309544c52292474db2386a1feaf30111881e5d81ba196c",
+      "sha256": "18527fd2f360f9e03114509ba632912060e9b00a19cededc240b18cc2a752ae2",
       "refs": [
         "traffic.125.2",
         "traffic.125.1",
@@ -5685,7 +5685,7 @@
       "reason": "receipt",
       "headline": "16歳未満のため、青切符の対象年齢外です",
       "omitted": [],
-      "sha256": "b4f44447a490e52fa5443173900ae0ceecce446c41aa88bf553ed11130eddb45",
+      "sha256": "06d8b4c0caf66c0ddc99991045b342e481fd437e9ce9cda2f18ee36263c2044b",
       "refs": [
         "traffic.125.2",
         "traffic.125.1",
@@ -5702,7 +5702,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "394e05c64f36da58eaa02ef7009e5eb10f7e3fe714020126739c23a00aaa7551",
+      "sha256": "bf471c009d0d1858119e786f9e98730293665ceff6743f3c6537c2aa90e530ff",
       "refs": [
         "traffic.125.2"
       ]
@@ -5729,7 +5729,7 @@
       "reason": "receipt",
       "headline": "受験の年齢には達しています。取得は18歳からです",
       "omitted": [],
-      "sha256": "427895e995d91cdeb06e7e6631f1135e5aad3c907e8d00ea647ca452e26040f3",
+      "sha256": "9e1d5a4ac8b6fa3a073282452f469ef51815c3d06ecf10205ae6f8d3d1db9b28",
       "refs": [
         "traffic.96.1",
         "traffic.88.1"
@@ -5746,7 +5746,7 @@
       "reason": "receipt",
       "headline": "受験は17歳6か月、取得は18歳からです",
       "omitted": [],
-      "sha256": "089fd5513220942ba08220fe4d07fa816a3f665beb773c49c0cfd793b8e0254f",
+      "sha256": "c8c1c5bbf24ba0b3b7e3ca23ed429a1553a5c32c02f3515c925121f3e175d677",
       "refs": [
         "traffic.96.1",
         "traffic.88.1"
@@ -5763,7 +5763,7 @@
       "reason": "receipt",
       "headline": "受験と取得の年齢条件に達しています",
       "omitted": [],
-      "sha256": "e6883d2cf10d2653add320af79cfdea9fa799618cde6a63d30ff968fa1d530c2",
+      "sha256": "a554e8061d35accf0aac1da2d59b92d9a2ce17313e1005c8867519d49eab2491",
       "refs": [
         "traffic.96.1",
         "traffic.88.1"
@@ -5780,7 +5780,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "a59b96bd23ae3e47906b6cfce880b2d393777a1dd45572d3d2b33af9a783242e",
+      "sha256": "3086a683a737e97ba6bdae6351a0cb809dd089550624664982f4350b624e6bf8",
       "refs": [
         "traffic.96.1",
         "traffic.88.1"
@@ -5809,7 +5809,7 @@
       "reason": "receipt",
       "headline": "停車に当たります",
       "omitted": [],
-      "sha256": "36f47e44c4d69230a2e038db0b27a9305cc9f3587934896bea10ebbecb30e736",
+      "sha256": "7466840296bf4c48b04f02acbb9fdf6fda669598de03f4e697d8f9444585a16d",
       "refs": [
         "traffic.2.1",
         "traffic.44.1"
@@ -5826,7 +5826,7 @@
       "reason": "receipt",
       "headline": "駐車に当たります",
       "omitted": [],
-      "sha256": "22e767ff32669369591b87c39f315a101cf876626c7fa05eb2efb0bf15556727",
+      "sha256": "20df362102191980759de3c3e1679fc9e4df30dab2bfa234724424764d3f36e6",
       "refs": [
         "traffic.2.1",
         "traffic.44.1"
@@ -5843,7 +5843,7 @@
       "reason": "receipt",
       "headline": "駐車に当たります",
       "omitted": [],
-      "sha256": "f99771c84b64e9607189355f7d2416a4173b57a8dbc77ff1f3eb9f9807fa717e",
+      "sha256": "8a5caf4d41d06da5b713906fdf03a13b235faee8cce5cdef3ac4cd5bfbd35624",
       "refs": [
         "traffic.2.1",
         "traffic.44.1"
@@ -5860,7 +5860,7 @@
       "reason": "receipt",
       "headline": "駐車に当たります",
       "omitted": [],
-      "sha256": "5eefd6d740389b6f6fe2c272ffcd60fbe08b952140de4c4da4386f8a17d08039",
+      "sha256": "7eb8674ff9ed3a0e235cbbeed089d1305b97831408e7e2591dab0d86b5193a48",
       "refs": [
         "traffic.2.1",
         "traffic.44.1"
@@ -5877,7 +5877,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "0ca39468234e731b88b6dafb5363e2fa0256c7e743b3844e6bcc9c5d76e691a3",
+      "sha256": "af46b56a11c3762b3506775a21aa999c3c9a276a950d0cb82613783c7cea7ac9",
       "refs": [
         "traffic.2.1"
       ]
@@ -5893,7 +5893,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "e2c2ecb7e75c8e26c89910addea40b7d129589c299920da6b211098c7cd454bc",
+      "sha256": "a2a9277a3faa196128ee1984438bff90bb8e47c2e6cdc1328d6152a2e0eee8fb",
       "refs": [
         "traffic.2.1"
       ]
@@ -5922,7 +5922,7 @@
       "reason": "receipt",
       "headline": "駐車も停車も禁止される距離です",
       "omitted": [],
-      "sha256": "d5b2b87ae62dcde376f7b4091f3a08b7e5acb60af82dbfc5b48d0be16f96d8dc",
+      "sha256": "5884945f6d26d00c60c7de0108f6de68281d45e6290a64a85de4a4e4b9a667bd",
       "refs": [
         "traffic.44.1"
       ]
@@ -5939,7 +5939,7 @@
       "reason": "receipt",
       "headline": "指定した位置からの駐停車禁止の距離を超えています",
       "omitted": [],
-      "sha256": "b70c1be2ce592623bfe55c9ed2e6ec94890c3ff1cac8e669ae3a8395fe06ac0c",
+      "sha256": "d5fb22bb75deb5543332cfb3c90c22ea3334c84eddafd77fc0c466a8002cb58b",
       "refs": [
         "traffic.44.1"
       ]
@@ -5956,7 +5956,7 @@
       "reason": "receipt",
       "headline": "駐車も停車も禁止される距離です",
       "omitted": [],
-      "sha256": "5a7ce815b5e9adef7e6d4864cf540bcbfdd1263ad188022681f63214e27794e6",
+      "sha256": "f70b0ce01482f9dfdc5d40edc43b4a021a0c820c540f3342131fa5cfeeabda0c",
       "refs": [
         "traffic.44.1"
       ]
@@ -5973,7 +5973,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "55d19baa7fc53ccac59094d6b28c06578b8fb99919fcbb5013aa6834366ebc0c",
+      "sha256": "2dc0e20a0c84c1ad4dfacb60f06a7a3bd56d83d0e0c2a57b6126d6a4a7b0c7ec",
       "refs": [
         "traffic.44.1",
         "traffic.44.2",
@@ -5992,7 +5992,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "8e857239cdccf82ee2d779b809597a31908a045cc34e789cd0e1f2943adbe8f6",
+      "sha256": "43795e893e3db4c4c28ce5f7da732450a957901e1e8840de4974acd6f8b2d7c7",
       "refs": [
         "traffic.44.1"
       ]
@@ -6021,7 +6021,7 @@
       "reason": "receipt",
       "headline": "駐車が禁止される距離です",
       "omitted": [],
-      "sha256": "c3dccb8ab2e741879acc1d2c6d51905731545ee05947f89bc035dd3ed790d11c",
+      "sha256": "6af4f0db402b00d29e3afb7bdf6c871c8716066aa4277c6cf94b8361cefd39c4",
       "refs": [
         "traffic.45.1"
       ]
@@ -6038,7 +6038,7 @@
       "reason": "receipt",
       "headline": "指定した位置からの駐車禁止の距離を超えています",
       "omitted": [],
-      "sha256": "96dabf90717d794e33b7bc3fa2780f498920c7023c79b753f31f362954361385",
+      "sha256": "02cedf1c50c46fdc0c27ee3f98ff18bb0fb9a83d20a2a5be8750d524b5d22637",
       "refs": [
         "traffic.45.1"
       ]
@@ -6055,7 +6055,7 @@
       "reason": "receipt",
       "headline": "駐車が禁止される距離です",
       "omitted": [],
-      "sha256": "29b9e0b420203ebf90109ea94b2e380843f6932eb0a567b88c5bed39516a9c95",
+      "sha256": "1e4f1335e696d73c4ff261dcb52d0c5288f87379ad4b842ba3f2023c1e4d113e",
       "refs": [
         "traffic.45.1"
       ]
@@ -6072,7 +6072,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "c10d33ff2703b62782bb7fe538cce2cc2ca3adb17049031e3dfac5aca8a30f23",
+      "sha256": "e835f880f73f17ce27669b363578c145bedf37d67f5ea0c878adfb9965c0898e",
       "refs": [
         "traffic.45.1",
         "traffic.2.1",
@@ -6091,7 +6091,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "73e9856e02a883f0841a13acebc2222ee24a158582d688673c75a3a2b24b7e72",
+      "sha256": "be0f5d69608bd835752863075cd3244ab727123cb33dad29c5eebf61ed2ffad5",
       "refs": [
         "traffic.45.1"
       ]
@@ -6119,7 +6119,7 @@
       "reason": "receipt",
       "headline": "原則の3.5m以上を確保しています",
       "omitted": [],
-      "sha256": "e9a9106dbbcbc9b87f5afe746847cc87bf96605f316b0a75abc94082c2dacf99",
+      "sha256": "fa141a4a33f947e4285ee97747aecd3b8ba18d0c9366c5fef647cb5152e19b8b",
       "refs": [
         "traffic.45.2",
         "traffic.45.3",
@@ -6138,7 +6138,7 @@
       "reason": "receipt",
       "headline": "右側の余地が3.5m未満なので駐車禁止です",
       "omitted": [],
-      "sha256": "478b258c22319dd60fc731db16a32d41872207aa7832a181ff7f566ee53da21e",
+      "sha256": "1f468f1f123aa5fa0d9aab1f9a31d2d44a6523e575b5884d03af2e56f598e475",
       "refs": [
         "traffic.45.2",
         "traffic.45.3",
@@ -6157,7 +6157,7 @@
       "reason": "receipt",
       "headline": "個別の確認が必要です",
       "omitted": [],
-      "sha256": "85f50f0bceaaee819f87970617692c6a28f8910b80b9a1389ed878d6f9408021",
+      "sha256": "4a716f78408620d87639f69d72c28efa05bf04e49bacd4940b38e077be23fc7a",
       "refs": [
         "traffic.45.2",
         "traffic.45.3",
@@ -6176,7 +6176,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "3c0c6af7692eff9a3b4f77caa658fb207ebf522d030692e96ee6f1bc526f8943",
+      "sha256": "476c63c4a2fb23916e0485c27e39af9f4444dfc2733564c79635cd497fc63891",
       "refs": [
         "traffic.45.2"
       ]
@@ -6202,7 +6202,7 @@
       "reason": "receipt",
       "headline": "20歳未満の飲酒は禁止されています",
       "omitted": [],
-      "sha256": "9590b483fc6d18452c55598657cbf4e7da2e206ed9bd8e97def6c9a3fe415ad5",
+      "sha256": "5a9f40ac4362422f474a6e99d0ebeb314e342494b1a9df4b6d21ba355bc85dcc",
       "refs": [
         "drinking.1.1",
         "civil.4.1"
@@ -6218,7 +6218,7 @@
       "reason": "receipt",
       "headline": "20歳未満の飲酒禁止の対象外です",
       "omitted": [],
-      "sha256": "23ac74e931c08461614a93d93311bd30f0e0b4b63482a1f29bbe34b85524479e",
+      "sha256": "f7b3e5cf2134245cdb2caa6f6adb48d84bb090d3d41d1f10356f826968fee62d",
       "refs": [
         "drinking.1.1",
         "civil.4.1"
@@ -6234,7 +6234,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "e721cb6145019850242cc61118eca0c76cacd6455aa2e4da9b2daa64b01862b6",
+      "sha256": "70cbddfbeddbec5a39cbed85758a3e5ac8313a6ea340329f13a883a83fbf688d",
       "refs": [
         "drinking.1.1"
       ]
@@ -6260,7 +6260,7 @@
       "reason": "receipt",
       "headline": "20歳未満の喫煙は禁止されています",
       "omitted": [],
-      "sha256": "d51e174c914baa690b16b044cad5a73a0cc3ac7ce9ea7e7fa5786ee27ba2bd87",
+      "sha256": "4bc82f991e6cb385c76607ea0005198b9ec401aa20e7637a46443c5734511890",
       "refs": [
         "smoking.1.1",
         "civil.4.1"
@@ -6276,7 +6276,7 @@
       "reason": "receipt",
       "headline": "20歳未満の喫煙禁止の対象外です",
       "omitted": [],
-      "sha256": "c39bac80a114c04788847eb65e259e1afb9a59a303a7d2b035de0422e4e39681",
+      "sha256": "1ca5403e9a2d98a89274c943491e5542d08b58b447d2a84b8545e2631785f259",
       "refs": [
         "smoking.1.1",
         "civil.4.1"
@@ -6292,7 +6292,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "d2a63cd079d821052403bd8b37997c288e473f270e7db3f9d3078e29e998f4fa",
+      "sha256": "33919470cb04a50846d956005842b376645828f8ea4e3984b7c6ed99ad35f4cf",
       "refs": [
         "smoking.1.1"
       ]
@@ -6318,7 +6318,7 @@
       "reason": "receipt",
       "headline": "14歳未満の行為は、刑法41条により罰しません",
       "omitted": [],
-      "sha256": "7628ba65aa800f016a6dc8a31ecb1f3927e8d86b2b2a8f671c99485da251be73",
+      "sha256": "9a00b7bdab67590dafefa9ff5923e065ffe32d2751ffbd202c07be525ddf7d19",
       "refs": [
         "penal.41.1"
       ]
@@ -6333,7 +6333,7 @@
       "reason": "receipt",
       "headline": "刑法41条の年齢による除外には当たりません",
       "omitted": [],
-      "sha256": "ef1245df231f4bbaee698786a01b3efd488fb917f2c75319c84ac803329c9b2d",
+      "sha256": "42ff9c240b419e6faf6c823a55fc005bb7da1189ba3eacd40d1cc75f9a3d7204",
       "refs": [
         "penal.41.1"
       ]
@@ -6348,7 +6348,7 @@
       "reason": "receipt",
       "headline": "判定に必要な情報が足りません",
       "omitted": [],
-      "sha256": "4257bb1aac88f701ee058d1d0558c60d732954168da474d6d73bae41310c7c82",
+      "sha256": "ca68e50dc88a761588341158a5e47ffba65ef3380672de220825b4cbb3f5b09f",
       "refs": [
         "penal.41.1"
       ]
@@ -6363,6 +6363,1530 @@
       "reason": "input",
       "key": "age",
       "message": "「歳」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "regulations-ten",
+      "rule": "regulations",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "workers"
+      ],
+      "reason": "receipt",
+      "headline": "就業規則の作成・届出が必要です",
+      "omitted": [],
+      "sha256": "61cc58a3da5de8904cee525ad1334f63595225d63220d6081b9d60c264a324d6",
+      "refs": [
+        "labor.89.1",
+        "labor.90.1",
+        "labor.90.2"
+      ]
+    },
+    {
+      "id": "regulations-nine",
+      "rule": "regulations",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "workers"
+      ],
+      "reason": "receipt",
+      "headline": "89条の人数による作成・届出義務はありません",
+      "omitted": [],
+      "sha256": "b85eefcb6d1bae417e8e62f116cd00425a56f3643e2b605460fbeb7c507dadd3",
+      "refs": [
+        "labor.89.1"
+      ]
+    },
+    {
+      "id": "regulations-company",
+      "rule": "regulations",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "e582de4c418860496edc6ffb4ced54d7f507f44c9379c5673a98e79b91ee6616",
+      "refs": [
+        "labor.89.1"
+      ]
+    },
+    {
+      "id": "regulations-missing",
+      "rule": "regulations",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "workers"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "1666322f86af1b055d27502096d4cd8476a490e70c13d64e057313a7753a8433",
+      "refs": [
+        "labor.89.1"
+      ]
+    },
+    {
+      "id": "regulations-invalid",
+      "rule": "regulations",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "workers"
+      ],
+      "reason": "input",
+      "key": "workers",
+      "message": "事業場で常時使用する労働者は1〜10000000人の整数で入力してください。"
+    },
+    {
+      "id": "protection-end",
+      "rule": "protection",
+      "status": "calculated",
+      "questions": [
+        "reason",
+        "applicability",
+        "elapsed"
+      ],
+      "reason": "receipt",
+      "headline": "19条の解雇制限期間に当たります",
+      "omitted": [],
+      "sha256": "1cc3debb90d2e6f22c65599f751f6ae48f21fc436d561ebb0e2588ff34baae96",
+      "refs": [
+        "labor.19.1"
+      ]
+    },
+    {
+      "id": "protection-next",
+      "rule": "protection",
+      "status": "calculated",
+      "questions": [
+        "reason",
+        "applicability",
+        "elapsed"
+      ],
+      "reason": "receipt",
+      "headline": "19条のこの休業による制限期間を過ぎています",
+      "omitted": [],
+      "sha256": "91c022b6a11aff5a948865227f86e8be4640f994d7933b16d02b7d607befee76",
+      "refs": [
+        "labor.19.1",
+        "labor.65.1",
+        "labor.65.2"
+      ]
+    },
+    {
+      "id": "protection-during",
+      "rule": "protection",
+      "status": "calculated",
+      "questions": [
+        "reason",
+        "applicability",
+        "elapsed"
+      ],
+      "reason": "receipt",
+      "headline": "19条の解雇制限期間に当たります",
+      "omitted": [],
+      "sha256": "9afce89bdd60ed163750d035d3cdb02a5ab9e0fef70993b398ea07bc309193bc",
+      "refs": [
+        "labor.19.1"
+      ]
+    },
+    {
+      "id": "protection-private",
+      "rule": "protection",
+      "status": "review",
+      "questions": [
+        "reason"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "7a0fe4bf055c79842fb1bb4fccdeb045b0c4211085f3e367dfaca08e6457d116",
+      "refs": [
+        "labor.19.1",
+        "labor.19.2",
+        "labor.81.1"
+      ]
+    },
+    {
+      "id": "protection-missing",
+      "rule": "protection",
+      "status": "missing",
+      "questions": [
+        "reason",
+        "applicability",
+        "elapsed"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "30888c50ca9484b9eb2b9d3e1c87b28eec8d4ed8c46cc2c6be7bd843c278f430",
+      "refs": [
+        "labor.19.1"
+      ]
+    },
+    {
+      "id": "protection-invalid",
+      "rule": "protection",
+      "status": "invalid",
+      "questions": [
+        "reason",
+        "applicability",
+        "elapsed"
+      ],
+      "reason": "input",
+      "key": "elapsed",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "hours-exact",
+      "rule": "hours",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "receipt",
+      "headline": "1日8時間・週40時間の枠内です",
+      "omitted": [],
+      "sha256": "05e44676c23f59296b864525779ab84d99656453592c2c6aab8f50284cd00333",
+      "refs": [
+        "labor.32.2",
+        "labor.32.1"
+      ]
+    },
+    {
+      "id": "hours-day",
+      "rule": "hours",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "receipt",
+      "headline": "1日8時間の枠を超えています",
+      "omitted": [],
+      "sha256": "8e5336feac4dea29a16c9a12a7fa9fc45c255ff2bd79378a790eeff2f4164af7",
+      "refs": [
+        "labor.32.2",
+        "labor.32.1"
+      ]
+    },
+    {
+      "id": "hours-week",
+      "rule": "hours",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "receipt",
+      "headline": "週40時間の枠を超えています",
+      "omitted": [],
+      "sha256": "01f0d70dc00d2eeafb8865f3ce1d532a2cccbf316d2158c614533c2257663e9e",
+      "refs": [
+        "labor.32.2",
+        "labor.32.1"
+      ]
+    },
+    {
+      "id": "hours-special",
+      "rule": "hours",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "175ecc46c6e4319ce2c655cca99a9ba5324cc3877590b09f12d3869d62069bc9",
+      "refs": [
+        "labor.32.1",
+        "labor.32.2",
+        "labor.40.1",
+        "workrules.25_2.1",
+        "labor.41.1",
+        "labor.41_2.1"
+      ]
+    },
+    {
+      "id": "hours-impossible",
+      "rule": "hours",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "combination",
+      "key": "longest",
+      "message": "週の合計は最長の1日以上、その7倍以下です。"
+    },
+    {
+      "id": "hours-missing",
+      "rule": "hours",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "05bec75160f083a421f3474effd71ba508b88b12d1f414ec0d9f4ea817af84df",
+      "refs": [
+        "labor.32.1"
+      ]
+    },
+    {
+      "id": "hours-invalid",
+      "rule": "hours",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "longest",
+        "weekly"
+      ],
+      "reason": "input",
+      "key": "weekly",
+      "message": "週の実労働合計は0〜10080分の整数で入力してください。"
+    },
+    {
+      "id": "dayoff-one",
+      "rule": "dayoff",
+      "status": "met",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "receipt",
+      "headline": "必要な休日数に達しています",
+      "omitted": [],
+      "sha256": "858e2e3fc55450ada209e18e402011d6dd6a55312fc4ff5a14fc880363e932a7",
+      "refs": [
+        "labor.35.1"
+      ]
+    },
+    {
+      "id": "dayoff-zero",
+      "rule": "dayoff",
+      "status": "unmet",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "receipt",
+      "headline": "必要な休日が1日不足します",
+      "omitted": [],
+      "sha256": "a1b10ba94f563f9813460ddfaf8a859b93fb671a63c3671a6accfba9f3e1be0a",
+      "refs": [
+        "labor.35.1"
+      ]
+    },
+    {
+      "id": "dayoff-four",
+      "rule": "dayoff",
+      "status": "met",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "receipt",
+      "headline": "必要な休日数に達しています",
+      "omitted": [],
+      "sha256": "d4ad9aaf6ab261792db1f5d23466b7d5eece583a7ed0adc6b8521c6fdc35c5c5",
+      "refs": [
+        "workrules.12_2.2",
+        "labor.35.2"
+      ]
+    },
+    {
+      "id": "dayoff-unknown",
+      "rule": "dayoff",
+      "status": "review",
+      "questions": [
+        "cycle"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "f92e8a29b52357d2105d32193963b4b62c31b668db5ab8de92084a4cb40e4310",
+      "refs": [
+        "labor.35.1",
+        "labor.35.2",
+        "workrules.12_2.2"
+      ]
+    },
+    {
+      "id": "dayoff-eight",
+      "rule": "dayoff",
+      "status": "invalid",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "combination",
+      "key": "cycle",
+      "message": "毎週1日制では1週間の休日数を7日以内で指定してください。"
+    },
+    {
+      "id": "dayoff-missing",
+      "rule": "dayoff",
+      "status": "missing",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "3b0f36cd5c176bc8ce6e1ad1d8856bbe7665b2412560ea6b2658b8e6b8d1c645",
+      "refs": [
+        "labor.35.1"
+      ]
+    },
+    {
+      "id": "dayoff-invalid",
+      "rule": "dayoff",
+      "status": "invalid",
+      "questions": [
+        "cycle",
+        "daysOff"
+      ],
+      "reason": "input",
+      "key": "daysOff",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "overtime-month",
+      "rule": "overtime",
+      "status": "met",
+      "questions": [
+        "regime",
+        "window",
+        "extended"
+      ],
+      "reason": "receipt",
+      "headline": "原則の45時間以内です",
+      "omitted": [],
+      "sha256": "42af0a5f9c0732f6b3fc42a0b7313811f5cbc563341411e03b8db55fc263eb78",
+      "refs": [
+        "labor.36.3",
+        "labor.36.4"
+      ]
+    },
+    {
+      "id": "overtime-year",
+      "rule": "overtime",
+      "status": "unmet",
+      "questions": [
+        "regime",
+        "window",
+        "extended"
+      ],
+      "reason": "receipt",
+      "headline": "原則の限度を1分超えています",
+      "omitted": [],
+      "sha256": "80f14ab820630e6aa4dac724f446003d6e44720d065b3e12331aa1c6eb48f19e",
+      "refs": [
+        "labor.36.3",
+        "labor.36.4"
+      ]
+    },
+    {
+      "id": "overtime-variable",
+      "rule": "overtime",
+      "status": "unmet",
+      "questions": [
+        "regime",
+        "window",
+        "extended"
+      ],
+      "reason": "receipt",
+      "headline": "原則の限度を1分超えています",
+      "omitted": [],
+      "sha256": "ada4b04103ec1633eecb71693176d241e1f14d424e2a351262d056aa5e22041b",
+      "refs": [
+        "labor.36.3",
+        "labor.36.4"
+      ]
+    },
+    {
+      "id": "overtime-special",
+      "rule": "overtime",
+      "status": "review",
+      "questions": [
+        "regime"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "1956ac652a44e4ec00b9eeb3274e33ab884445e65df0ee715b88756629ccd774",
+      "refs": [
+        "labor.36.4",
+        "labor.36.5",
+        "labor.36.6",
+        "labor.36.11"
+      ]
+    },
+    {
+      "id": "overtime-missing",
+      "rule": "overtime",
+      "status": "missing",
+      "questions": [
+        "regime",
+        "window",
+        "extended"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "161eb4be19fce13635e8cb3dc7864fe64a1b8359a7a89e5f68a1da444fa87dae",
+      "refs": [
+        "labor.36.4"
+      ]
+    },
+    {
+      "id": "overtime-invalid",
+      "rule": "overtime",
+      "status": "invalid",
+      "questions": [
+        "regime",
+        "window",
+        "extended"
+      ],
+      "reason": "input",
+      "key": "extended",
+      "message": "「45分」「1時間半」のように一つの時間を入力してください。数字だけなら分で扱います。"
+    },
+    {
+      "id": "workload-hundred",
+      "rule": "workload",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "span",
+        "combined"
+      ],
+      "reason": "receipt",
+      "headline": "単月100時間未満の条件を満たしません",
+      "omitted": [],
+      "sha256": "206bdf39d756801508126653192411f0b5309c9d1b6d4f42926bc24c2ecdcff6",
+      "refs": [
+        "labor.36.6"
+      ]
+    },
+    {
+      "id": "workload-before",
+      "rule": "workload",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "span",
+        "combined"
+      ],
+      "reason": "receipt",
+      "headline": "単月100時間未満の条件を満たします",
+      "omitted": [],
+      "sha256": "1c415ee9a91f80423c18761e682c03c408b2af66a3a0e23d6eaff8b46e2e0ab8",
+      "refs": [
+        "labor.36.6"
+      ]
+    },
+    {
+      "id": "workload-eighty",
+      "rule": "workload",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "span",
+        "combined"
+      ],
+      "reason": "receipt",
+      "headline": "2か月平均80時間以内の条件を満たします",
+      "omitted": [],
+      "sha256": "bc59be2de246a3cd923656dbb32c415e0c06170691da1c335699ef9bb21bd83b",
+      "refs": [
+        "labor.36.6"
+      ]
+    },
+    {
+      "id": "workload-over",
+      "rule": "workload",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "span",
+        "combined"
+      ],
+      "reason": "receipt",
+      "headline": "6か月平均80時間以内の条件を満たしません",
+      "omitted": [],
+      "sha256": "088bb76ef380e01851c00e85ec23c5901278dda4d355749de4ff372445166147",
+      "refs": [
+        "labor.36.6"
+      ]
+    },
+    {
+      "id": "workload-special",
+      "rule": "workload",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "3b2dd70c217968477ee56abcc0ff626c634a6ebe0962eb052bd259bae3d0f843",
+      "refs": [
+        "labor.36.6",
+        "labor.36.11"
+      ]
+    },
+    {
+      "id": "workload-missing",
+      "rule": "workload",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "span",
+        "combined"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "2d08aa68032e3795bc7705af7d307cc3e0c3e35082ed02dd3d3797a6bfc66d34",
+      "refs": [
+        "labor.36.6"
+      ]
+    },
+    {
+      "id": "workload-invalid",
+      "rule": "workload",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "span"
+      ],
+      "reason": "input",
+      "key": "span",
+      "message": "確認する連続月数は1〜6か月の整数で入力してください。"
+    },
+    {
+      "id": "premium-night",
+      "rule": "premium",
+      "status": "calculated",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "receipt",
+      "headline": "割増率は最低75％です",
+      "omitted": [],
+      "sha256": "efd4de163d9cc1609eda2e2c441fc803f0cf52041c77927b270e3aba45368b78",
+      "refs": [
+        "labor.37.1",
+        "premium.body.1",
+        "labor.37.4",
+        "workrules.20.1"
+      ]
+    },
+    {
+      "id": "premium-holiday",
+      "rule": "premium",
+      "status": "calculated",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "receipt",
+      "headline": "割増率は最低60％です",
+      "omitted": [],
+      "sha256": "5e8e004d72654cbda779bbe7180346933b31179c85545eeaf7fc7c2c389d7d4f",
+      "refs": [
+        "labor.37.1",
+        "premium.body.1",
+        "labor.37.4",
+        "workrules.20.2"
+      ]
+    },
+    {
+      "id": "premium-sixty",
+      "rule": "premium",
+      "status": "calculated",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "receipt",
+      "headline": "割増率は最低25％です",
+      "omitted": [],
+      "sha256": "8c1a10c713787e0ddc184d21923514603590d70556f3668dd71af28a3c7f0ec8",
+      "refs": [
+        "labor.37.1",
+        "premium.body.1",
+        "labor.37.4"
+      ]
+    },
+    {
+      "id": "premium-regular",
+      "rule": "premium",
+      "status": "calculated",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "receipt",
+      "headline": "割増率は最低25％です",
+      "omitted": [],
+      "sha256": "6220485010f1c3d0a6b2f160e7e8f839ce61f3dec0671f98bdd6849b4aef2a08",
+      "refs": [
+        "labor.37.1",
+        "premium.body.1",
+        "labor.37.4"
+      ]
+    },
+    {
+      "id": "premium-unknown",
+      "rule": "premium",
+      "status": "review",
+      "questions": [
+        "band"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d995dd69081a29006f771e7ce4967cd4495b1deaebc799cd9fb3df2c6a3cb187",
+      "refs": [
+        "labor.37.1",
+        "labor.37.3",
+        "labor.37.4"
+      ]
+    },
+    {
+      "id": "premium-missing",
+      "rule": "premium",
+      "status": "missing",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "5df9071cb7a5fd74a8575e9928437c9705d2c1fee61a88cd2a3e23267e862c66",
+      "refs": [
+        "labor.37.1"
+      ]
+    },
+    {
+      "id": "premium-invalid",
+      "rule": "premium",
+      "status": "invalid",
+      "questions": [
+        "band",
+        "night"
+      ],
+      "reason": "input",
+      "key": "night",
+      "message": "どの選択肢か特定できません。該当するものを選んでください。"
+    },
+    {
+      "id": "suspension-minimum",
+      "rule": "suspension",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "averagePay",
+        "paid"
+      ],
+      "reason": "receipt",
+      "headline": "手当は平均賃金の60％以上です",
+      "omitted": [],
+      "sha256": "be9e7c8d8a176e5684bc19e00cfe2665dafe806ad8e37d49c2f5aea7026e9918",
+      "refs": [
+        "labor.12.1",
+        "labor.26.1"
+      ]
+    },
+    {
+      "id": "suspension-fraction",
+      "rule": "suspension",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "averagePay",
+        "paid"
+      ],
+      "reason": "receipt",
+      "headline": "手当は平均賃金の60％未満です",
+      "omitted": [],
+      "sha256": "d982ff50550fa19087b541f044312a39d39aa9be3772bcbd8929743c93ac12ad",
+      "refs": [
+        "labor.12.1",
+        "labor.26.1"
+      ]
+    },
+    {
+      "id": "suspension-unknown",
+      "rule": "suspension",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "986644ad35d40785fac078e201c421666e1524fa907e20cbe21219b78b767024",
+      "refs": [
+        "labor.26.1",
+        "labor.12.1"
+      ]
+    },
+    {
+      "id": "suspension-missing",
+      "rule": "suspension",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "averagePay",
+        "paid"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "efbdf2e8560e2fe47dfc5d44b68875e0d215f050c68b00a13c7ae265bc780309",
+      "refs": [
+        "labor.26.1"
+      ]
+    },
+    {
+      "id": "suspension-invalid",
+      "rule": "suspension",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "averagePay"
+      ],
+      "reason": "input",
+      "key": "averagePay",
+      "message": "確定した1日の平均賃金は1〜100000000円の整数で入力してください。"
+    },
+    {
+      "id": "finalpay-seven",
+      "rule": "finalpay",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "afterRequest"
+      ],
+      "reason": "receipt",
+      "headline": "請求後7日以内です",
+      "omitted": [],
+      "sha256": "d7be4dc951a8799e39530e04a041d160321dfac7e008f893248cf428c255ef22",
+      "refs": [
+        "labor.23.1",
+        "labor.23.2"
+      ]
+    },
+    {
+      "id": "finalpay-eight",
+      "rule": "finalpay",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "afterRequest"
+      ],
+      "reason": "receipt",
+      "headline": "請求後7日を超えています",
+      "omitted": [],
+      "sha256": "b17357b2dd5a0c927269ba514eb83a53f54af37332210d7512bd8028aadc1617",
+      "refs": [
+        "labor.23.1",
+        "labor.23.2"
+      ]
+    },
+    {
+      "id": "finalpay-disputed",
+      "rule": "finalpay",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "738f171e8c28610046c6947cb73d4b349db088d9ec0272850b39410690196f0b",
+      "refs": [
+        "labor.23.1",
+        "labor.23.2"
+      ]
+    },
+    {
+      "id": "finalpay-missing",
+      "rule": "finalpay",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "afterRequest"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "92b7a2b823c3de65b592a5849113e44149e231857e5b9f64ebbdd593d10fdbcb",
+      "refs": [
+        "labor.23.1"
+      ]
+    },
+    {
+      "id": "finalpay-invalid",
+      "rule": "finalpay",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "afterRequest"
+      ],
+      "reason": "input",
+      "key": "afterRequest",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "prenatal-single",
+      "rule": "prenatal",
+      "status": "calculated",
+      "questions": [
+        "pregnancy"
+      ],
+      "reason": "receipt",
+      "headline": "産前6週間（42日間）が基準です",
+      "omitted": [],
+      "sha256": "be5089f39bcfaafb6f64d585f402367ece8dec0216cdcffcfc1652830b0f92ae",
+      "refs": [
+        "labor.65.1"
+      ]
+    },
+    {
+      "id": "prenatal-twins",
+      "rule": "prenatal",
+      "status": "calculated",
+      "questions": [
+        "pregnancy"
+      ],
+      "reason": "receipt",
+      "headline": "産前14週間（98日間）が基準です",
+      "omitted": [],
+      "sha256": "1e205f97f37221a278b4cf1f07f7659980f77befbc4941e994caaf58ecbbcefd",
+      "refs": [
+        "labor.65.1"
+      ]
+    },
+    {
+      "id": "prenatal-missing",
+      "rule": "prenatal",
+      "status": "missing",
+      "questions": [
+        "pregnancy"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "cf80bea1c1bc90beda7eadcb4da2b95f8d58a1f112a7c445753ac6af9d3d107c",
+      "refs": [
+        "labor.65.1"
+      ]
+    },
+    {
+      "id": "prenatal-invalid",
+      "rule": "prenatal",
+      "status": "invalid",
+      "questions": [
+        "pregnancy"
+      ],
+      "reason": "choice",
+      "key": "pregnancy",
+      "message": "選択肢にない値"
+    },
+    {
+      "id": "feeding-eleven",
+      "rule": "feeding",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "infantMonths"
+      ],
+      "reason": "receipt",
+      "headline": "1日2回、各30分以上を請求できます",
+      "omitted": [],
+      "sha256": "0645f999c79f4f9a6e69cde004958e010386d0eebf67e11fd69adb3cf2dc8bf7",
+      "refs": [
+        "labor.67.1",
+        "labor.67.2",
+        "labor.34.1"
+      ]
+    },
+    {
+      "id": "feeding-year",
+      "rule": "feeding",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "infantMonths"
+      ],
+      "reason": "receipt",
+      "headline": "この子は67条の年齢要件の対象外です",
+      "omitted": [],
+      "sha256": "9350669e0e4bf5da74c8046ee0d98cffb98ef996e2d56f57d88342de3daf1993",
+      "refs": [
+        "labor.67.1"
+      ]
+    },
+    {
+      "id": "feeding-short",
+      "rule": "feeding",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d13add75747f26ff2ab5f72dc5c4a0354e7d0e2cacd2749ea969c68f88c3f230",
+      "refs": [
+        "labor.67.1"
+      ]
+    },
+    {
+      "id": "feeding-missing",
+      "rule": "feeding",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "infantMonths"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "7372aa4bb5c8aa55a93fcefa5d1746cd7b62aef018824c91ab48a79da6f636bc",
+      "refs": [
+        "labor.67.1"
+      ]
+    },
+    {
+      "id": "feeding-invalid",
+      "rule": "feeding",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "infantMonths"
+      ],
+      "reason": "input",
+      "key": "infantMonths",
+      "message": "「か月」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "retirement-sixty",
+      "rule": "retirement",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "retirementAge"
+      ],
+      "reason": "receipt",
+      "headline": "下限を満たし、65歳までの雇用確保措置が必要です",
+      "omitted": [],
+      "sha256": "2d7cf47ded244d5fb9c10b1ef47cdae314d58cf47ef17d21e7063e5c954c9e44",
+      "refs": [
+        "elder.8.1",
+        "elder.9.1",
+        "elder.10_2.1"
+      ]
+    },
+    {
+      "id": "retirement-sixtyfive",
+      "rule": "retirement",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "retirementAge"
+      ],
+      "reason": "receipt",
+      "headline": "定年が65歳以上です",
+      "omitted": [],
+      "sha256": "bb5357508b08dc0fffca3b95da126dfb54986c3b29036aced98be0b2131b542c",
+      "refs": [
+        "elder.8.1",
+        "elder.9.1",
+        "elder.10_2.1"
+      ]
+    },
+    {
+      "id": "retirement-below",
+      "rule": "retirement",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "retirementAge"
+      ],
+      "reason": "receipt",
+      "headline": "定年年齢が原則の60歳を下回ります",
+      "omitted": [],
+      "sha256": "b1999e59c14f2de0de17575873f11f088025a93f46861a3cb706bc71ae0775b9",
+      "refs": [
+        "elder.8.1",
+        "elder.9.1",
+        "elder.10_2.1"
+      ]
+    },
+    {
+      "id": "retirement-special",
+      "rule": "retirement",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "a8ee8bb5c3609d1bcd401ea427f79c61f20021b755d56e7691b67673f0d346fc",
+      "refs": [
+        "elder.8.1",
+        "elder.9.1"
+      ]
+    },
+    {
+      "id": "retirement-missing",
+      "rule": "retirement",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "retirementAge"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "8bbe68773045692e668a679826b873aaff93146a346be91b5d7ec16203c4b1d6",
+      "refs": [
+        "elder.8.1"
+      ]
+    },
+    {
+      "id": "retirement-invalid",
+      "rule": "retirement",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "retirementAge"
+      ],
+      "reason": "input",
+      "key": "retirementAge",
+      "message": "勤務先の定年年齢は1〜125歳の整数で入力してください。"
+    },
+    {
+      "id": "childcare-two",
+      "rule": "childcare",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "childrenCount",
+        "childUsed"
+      ],
+      "reason": "receipt",
+      "headline": "子の看護等休暇の法定枠はあと7日です",
+      "omitted": [],
+      "sha256": "e0c15c7ac775a300ee00ed0fa03ffb2acb40ed912e23463647534517cfde3c9f",
+      "refs": [
+        "familycare.16_2.1",
+        "familycare.16_2.4"
+      ]
+    },
+    {
+      "id": "childcare-one",
+      "rule": "childcare",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "childrenCount",
+        "childUsed"
+      ],
+      "reason": "receipt",
+      "headline": "子の看護等休暇の法定枠はあと0日です",
+      "omitted": [],
+      "sha256": "3e0a0c832c9234111d95de37c7d3001fa535b76b97a8a67f424c1ca132e887b6",
+      "refs": [
+        "familycare.16_2.1",
+        "familycare.16_2.4"
+      ]
+    },
+    {
+      "id": "childcare-over",
+      "rule": "childcare",
+      "status": "review",
+      "questions": [
+        "applicability",
+        "childrenCount",
+        "childUsed"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "274a75c2f755c2cbb326e48e1f94ee63f2bdc4424f66a44daa9fc15d76c6848c",
+      "refs": [
+        "familycare.16_2.1",
+        "familycare.16_2.4"
+      ]
+    },
+    {
+      "id": "childcare-hourly",
+      "rule": "childcare",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "d4982a2020fbfee755bd387a3cb4f70578729943a0003dfec0ed747a9cce620c",
+      "refs": [
+        "familycare.16_2.1",
+        "familycare.16_2.2",
+        "familycare.16_3.2"
+      ]
+    },
+    {
+      "id": "childcare-missing",
+      "rule": "childcare",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "childrenCount",
+        "childUsed"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "36d8c67446ab89c9d855bb3296dc0c5630329dbfc7fb293fad2c166b9f0771fc",
+      "refs": [
+        "familycare.16_2.1"
+      ]
+    },
+    {
+      "id": "childcare-invalid",
+      "rule": "childcare",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "childrenCount"
+      ],
+      "reason": "input",
+      "key": "childrenCount",
+      "message": "「人」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "carebreak-one",
+      "rule": "carebreak",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "familyCount",
+        "careUsed"
+      ],
+      "reason": "receipt",
+      "headline": "介護休暇の法定枠はあと3日です",
+      "omitted": [],
+      "sha256": "bf737832ede762a199aad41adb9002e9866116bedd6320c321675dd2d9ec5f1a",
+      "refs": [
+        "familycare.16_5.1",
+        "familycare.2.1",
+        "familycare.16_5.4"
+      ]
+    },
+    {
+      "id": "carebreak-three",
+      "rule": "carebreak",
+      "status": "calculated",
+      "questions": [
+        "applicability",
+        "familyCount",
+        "careUsed"
+      ],
+      "reason": "receipt",
+      "headline": "介護休暇の法定枠はあと10日です",
+      "omitted": [],
+      "sha256": "3f54553fdc15935974153bad3bc250697768a732a78e15308be8575a1ee03227",
+      "refs": [
+        "familycare.16_5.1",
+        "familycare.2.1",
+        "familycare.16_5.4"
+      ]
+    },
+    {
+      "id": "carebreak-uncertain",
+      "rule": "carebreak",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "a48f7e962dcf221c94c9723443e12b4322ae04421b12c770e2d7b246352d13b3",
+      "refs": [
+        "familycare.2.1",
+        "familycare.16_5.1",
+        "familycare.16_6.2"
+      ]
+    },
+    {
+      "id": "carebreak-missing",
+      "rule": "carebreak",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "familyCount",
+        "careUsed"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "b8fec442a2b2e45ec4ae97126ac5e9cef148b47786d093377a741b704124c35a",
+      "refs": [
+        "familycare.16_5.1"
+      ]
+    },
+    {
+      "id": "carebreak-invalid",
+      "rule": "carebreak",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "familyCount",
+        "careUsed"
+      ],
+      "reason": "input",
+      "key": "careUsed",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "careleave-max",
+      "rule": "careleave",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "careDays",
+        "careTimes"
+      ],
+      "reason": "receipt",
+      "headline": "通算93日・3回の枠内です",
+      "omitted": [],
+      "sha256": "fd1d7a9161b87a6f9b6596c702f28d36989f10f7390bd0ce2b000cb3f4644833",
+      "refs": [
+        "familycare.11.2",
+        "familycare.15.1"
+      ]
+    },
+    {
+      "id": "careleave-four",
+      "rule": "careleave",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "careDays",
+        "careTimes"
+      ],
+      "reason": "receipt",
+      "headline": "回数が上限を超えています",
+      "omitted": [],
+      "sha256": "3f3f5492072eb21b21526a2cdc1346741eb20b64512ffcb85bc04bb619a68e92",
+      "refs": [
+        "familycare.11.2",
+        "familycare.15.1"
+      ]
+    },
+    {
+      "id": "careleave-long",
+      "rule": "careleave",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "careDays",
+        "careTimes"
+      ],
+      "reason": "receipt",
+      "headline": "日数が上限を超えています",
+      "omitted": [],
+      "sha256": "b4e692b07861e7862b07d3d4532dade2d96e63bbdafe2c47a44ade6b342ec5b0",
+      "refs": [
+        "familycare.11.2",
+        "familycare.15.1"
+      ]
+    },
+    {
+      "id": "careleave-uncertain",
+      "rule": "careleave",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "a4156bcfbd644b9b87c3f9f80dc71c013f0d059d6e5d716cf1141b522ba4be83",
+      "refs": [
+        "familycare.11.1",
+        "familycare.11.2",
+        "familycare.12.2"
+      ]
+    },
+    {
+      "id": "careleave-mismatch",
+      "rule": "careleave",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "careDays",
+        "careTimes"
+      ],
+      "reason": "combination",
+      "key": "careDays",
+      "message": "休業は1回につき1日以上で数えます。"
+    },
+    {
+      "id": "careleave-missing",
+      "rule": "careleave",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "careDays",
+        "careTimes"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "a22f52bb59d050802b205a5894a8e668f1c8b71c38c45c3fb1ce8a7a1b03d9a1",
+      "refs": [
+        "familycare.11.2"
+      ]
+    },
+    {
+      "id": "careleave-invalid",
+      "rule": "careleave",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "careDays"
+      ],
+      "reason": "input",
+      "key": "careDays",
+      "message": "「日」で、一つの整数を入力してください。"
+    },
+    {
+      "id": "papaleave-max",
+      "rule": "papaleave",
+      "status": "met",
+      "questions": [
+        "applicability",
+        "birthDays",
+        "birthTimes"
+      ],
+      "reason": "receipt",
+      "headline": "通算28日・2回の枠内です",
+      "omitted": [],
+      "sha256": "811d58e48a0a143e05c0854c356693371c1aa3dff1edbb8743b816ba53489424",
+      "refs": [
+        "familycare.9_2.2",
+        "familycare.9_5.6"
+      ]
+    },
+    {
+      "id": "papaleave-long",
+      "rule": "papaleave",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "birthDays",
+        "birthTimes"
+      ],
+      "reason": "receipt",
+      "headline": "日数が上限を超えています",
+      "omitted": [],
+      "sha256": "928385a99c23c6bf3de0c56b589820e48a66548671efe817c7598f838593dfb6",
+      "refs": [
+        "familycare.9_2.2",
+        "familycare.9_5.6"
+      ]
+    },
+    {
+      "id": "papaleave-three",
+      "rule": "papaleave",
+      "status": "unmet",
+      "questions": [
+        "applicability",
+        "birthDays",
+        "birthTimes"
+      ],
+      "reason": "receipt",
+      "headline": "回数が上限を超えています",
+      "omitted": [],
+      "sha256": "234bd0b55379714103eafd57d00c6982c23b8be6a7e6cef852dfd9835c01cf67",
+      "refs": [
+        "familycare.9_2.2",
+        "familycare.9_5.6"
+      ]
+    },
+    {
+      "id": "papaleave-uncertain",
+      "rule": "papaleave",
+      "status": "review",
+      "questions": [
+        "applicability"
+      ],
+      "reason": "receipt",
+      "headline": "個別の確認が必要です",
+      "omitted": [],
+      "sha256": "fbc99d72c9db7d7c04c747306e383a8a991f7969fb5d5ef581069e3e5cdc445e",
+      "refs": [
+        "familycare.9_2.1",
+        "familycare.9_2.4",
+        "familycare.9_3.1",
+        "familycare.9_5.6"
+      ]
+    },
+    {
+      "id": "papaleave-missing",
+      "rule": "papaleave",
+      "status": "missing",
+      "questions": [
+        "applicability",
+        "birthDays",
+        "birthTimes"
+      ],
+      "reason": "receipt",
+      "headline": "判定に必要な情報が足りません",
+      "omitted": [],
+      "sha256": "0305eb92665adbd0f44bce21426845b3af17bfbab51230e678c8a46720aeba7d",
+      "refs": [
+        "familycare.9_2.2"
+      ]
+    },
+    {
+      "id": "papaleave-invalid",
+      "rule": "papaleave",
+      "status": "invalid",
+      "questions": [
+        "applicability",
+        "birthDays",
+        "birthTimes"
+      ],
+      "reason": "input",
+      "key": "birthTimes",
+      "message": "出生時育児休業の回数は1〜365回の整数で入力してください。"
     }
   ]
 }
