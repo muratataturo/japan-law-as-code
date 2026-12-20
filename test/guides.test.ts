@@ -13,6 +13,12 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'road-maintenance': '県道の草刈りの担当は誰ですか',
+  'road-signal': '近所の交差点に信号機を設置してほしい',
+  'road-occupation': '道路占用許可の申請に必要な図面は？',
+  'road-construction': '車庫に入る際の歩道の切り下げの費用を知りたい',
+  'road-use': '商店街の道路に屋台を出すには許可が必要？',
+  'road-info': '高速道路の渋滞情報を調べるには？',
   'income-nonresident': '非居住者です。年収5000万円の税金は？',
   'retirement-bill': '一部を手形で支払う退職金の源泉徴収はいつ？',
   'employment-transition': '継続雇用制度の経過措置の対象年齢に男女差はあった？',

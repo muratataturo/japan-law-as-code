@@ -19,6 +19,7 @@
     "test": "node --test test/*.test.ts",
     "guide:verify": "node scripts/read-article.ts",
     "guides:check": "node scripts/guide-links.ts",
+    "guides:extend": "node scripts/guide-links.ts --extend",
     "guides:verify": "node scripts/guide-links.ts --online",
     "article:verify": "node scripts/read-article.ts",
     "articles:check": "node scripts/articles.ts",

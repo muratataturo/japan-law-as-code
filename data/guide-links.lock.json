@@ -874,5 +874,89 @@
     "sha256": "5fa57c667ac9cf3e79924e2fef2a2f59f97f48dca57363a024fc36aad21d8c55",
     "bytes": 55107,
     "checked": "2026-12-21"
+  },
+  "roadSign": {
+    "title": "国土交通省　道の相談室・案内標識の設置要望",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_04a_06.html",
+    "sha256": "c10d5648ac2dbd8be687a47fd910c5834ce6056b8eadc802aaad7ca1c02d3133",
+    "bytes": 7131,
+    "checked": "2026-12-21"
+  },
+  "roadRules": {
+    "title": "国土交通省　道の相談室・信号機と規制標識の相談",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_04b_02.html",
+    "sha256": "0fd54fe1dbc2812541ff6e2a0306d6c7a04ad16013c4fdac2f7a52526d52506c",
+    "bytes": 7030,
+    "checked": "2026-12-21"
+  },
+  "roadCare": {
+    "title": "国土交通省　道の相談室・草刈りと落下物処理",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_05.html",
+    "sha256": "d7a210123670ab4969a466f23c2be15ff44712d930c48a935aa8f4835fd78f6e",
+    "bytes": 7031,
+    "checked": "2026-12-21"
+  },
+  "roadNoise": {
+    "title": "国土交通省　道の相談室・振動、騒音、剪定、街路灯",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_06.html",
+    "sha256": "ddae7d5284ed9baf5baa2b431b5138e2bccb7ace58db49a1d9e62e2e6c564f06",
+    "bytes": 7521,
+    "checked": "2026-12-21"
+  },
+  "roadWorks": {
+    "title": "国土交通省　道の相談室・乗り入れに伴う工事の申請と費用",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_07.html",
+    "sha256": "3150036051d3fbb9815923db2e8ccfca77a141f6bae7d95bc5010d4c475fe9b3",
+    "bytes": 7602,
+    "checked": "2026-12-21"
+  },
+  "roadMirror": {
+    "title": "国土交通省　道の相談室・カーブミラーの設置",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_18.html",
+    "sha256": "7ed94ad3c92532341d57126951a5bd2d9313bfe6c8a1a74d28811ea783aea04d",
+    "bytes": 7153,
+    "checked": "2026-12-21"
+  },
+  "roadOccupy": {
+    "title": "国土交通省　道の相談室・道路占用の許可申請",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_09_01.html",
+    "sha256": "6937adf58a8b7ed6a9cbe29e75951b5044b751216bb29f08a0ed9963541f2c8d",
+    "bytes": 9214,
+    "checked": "2026-12-21"
+  },
+  "roadInfo": {
+    "title": "国土交通省　道の相談室・渋滞と規制の情報",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_10d_02.html",
+    "sha256": "25a0af6be79eee06e33ce18790925ffe94a9e118d4048cd67f0f6804bcd24723",
+    "bytes": 7526,
+    "checked": "2026-12-21"
+  },
+  "roadSignal": {
+    "title": "警察庁　信号機BOX",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/shinngoukibox/shingou/index.html",
+    "sha256": "d3299d8a96a5db1eacbfe67117eb73253ec3bfa3a55ec857a4001d8fe09a7266",
+    "bytes": 4007,
+    "checked": "2026-12-21"
+  },
+  "roadSignRules": {
+    "title": "警察庁　標識BOX",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/hyoushikibox/hyousiki/index.html",
+    "sha256": "3556c7253c0dab8f945720f377cd78af1c66df17e653fe75ae565062762eefee",
+    "bytes": 4165,
+    "checked": "2026-12-21"
+  },
+  "roadEvent": {
+    "title": "警視庁　道路使用許可の概要と対象",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html",
+    "sha256": "34c9b42bc3efc835ce6a9e666d59dc319b1e4a06f0a422c1c384de93f5dc15b7",
+    "bytes": 27066,
+    "checked": "2026-12-21"
+  },
+  "roadUse": {
+    "title": "国土交通省　道路占用制度の概要",
+    "url": "https://www.mlit.go.jp/road/senyo/01.html",
+    "sha256": "531e5db057c7c91f07e4d99ad7dd34a90a63084ced38f6c3cc6e60fc4a83d3ad",
+    "bytes": 19453,
+    "checked": "2026-12-21"
   }
 }

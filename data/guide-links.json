@@ -498,5 +498,53 @@
   "transitionEnd": {
     "title": "厚生労働省「高年齢者雇用確保措置の経過措置の終了」",
     "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/tp120903-1.html"
+  },
+  "roadSign": {
+    "title": "国土交通省　道の相談室・案内標識の設置要望",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_04a_06.html"
+  },
+  "roadRules": {
+    "title": "国土交通省　道の相談室・信号機と規制標識の相談",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_04b_02.html"
+  },
+  "roadCare": {
+    "title": "国土交通省　道の相談室・草刈りと落下物処理",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_05.html"
+  },
+  "roadNoise": {
+    "title": "国土交通省　道の相談室・振動、騒音、剪定、街路灯",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_06.html"
+  },
+  "roadWorks": {
+    "title": "国土交通省　道の相談室・乗り入れに伴う工事の申請と費用",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_07.html"
+  },
+  "roadMirror": {
+    "title": "国土交通省　道の相談室・カーブミラーの設置",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_18.html"
+  },
+  "roadOccupy": {
+    "title": "国土交通省　道の相談室・道路占用の許可申請",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_09_01.html"
+  },
+  "roadInfo": {
+    "title": "国土交通省　道の相談室・渋滞と規制の情報",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_10d_02.html"
+  },
+  "roadSignal": {
+    "title": "警察庁　信号機BOX",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/shinngoukibox/shingou/index.html"
+  },
+  "roadSignRules": {
+    "title": "警察庁　標識BOX",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/hyoushikibox/hyousiki/index.html"
+  },
+  "roadEvent": {
+    "title": "警視庁　道路使用許可の概要と対象",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html"
+  },
+  "roadUse": {
+    "title": "国土交通省　道路占用制度の概要",
+    "url": "https://www.mlit.go.jp/road/senyo/01.html"
   }
 }
