@@ -1871,7 +1871,7 @@
 
 ### benefitend
 
-**育児休業給付の年齢による最終日**　[実装](../src/rules/parentBenefits.ts#L181)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**育児休業給付の年齢による最終日**　[実装](../src/rules/parentBenefits.ts#L187)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 通常の育児休業給付の年齢上限です。受給資格や延長の可否、支払日とは別に確認します。本人がそれより早く復職する場合等は対象外です。
 
@@ -1883,7 +1883,7 @@
 
 ### benefitdays
 
-**育児・介護休業給付の支給日数**　[実装](../src/rules/parentBenefits.ts#L238)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**育児・介護休業給付の支給日数**　[実装](../src/rules/parentBenefits.ts#L244)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 支給単位期間の開始日と終了日が確定した場合。雇用保険で扱う給付日数です。出生時育児休業給付や通算の休業可能日数とは異なります。
 
@@ -1895,7 +1895,7 @@
 
 ### childwork
 
-**育休給付と休業中の就業時間**　[実装](../src/rules/parentBenefits.ts#L317)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_22.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+**育休給付と休業中の就業時間**　[実装](../src/rules/parentBenefits.ts#L323)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_22.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
 
 通常の育休が次の支給単位にも続く1期間での就業量だけを比較。突発的な就業を対象とし、恒常的な勤務・離職・終了を含む期間や賃金の審査を除きます。
 
@@ -1907,7 +1907,7 @@
 
 ### birthwork
 
-**出生時育児休業給付の就業上限**　[実装](../src/rules/parentBenefits.ts#L369)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_31.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+**出生時育児休業給付の就業上限**　[実装](../src/rules/parentBenefits.ts#L375)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_31.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
 
 分割のない1回の出生時育児休業で給付の条件を確認。分割時は期間ごとに端数処理が必要です。就業を可能にする労使協定や個別合意の適法性、賃金の減額は別です。
 
@@ -1919,7 +1919,7 @@
 
 ### carework
 
-**介護休業給付の就業日数**　[実装](../src/rules/parentBenefits.ts#L428)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_16.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+**介護休業給付の就業日数**　[実装](../src/rules/parentBenefits.ts#L434)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_16.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
 
 1つの支給単位期間の日数を比較。最後の短い期間には全日休業日が1日以上必要です。資格・賃金等は別です。
 
@@ -1931,7 +1931,7 @@
 
 ### leavepay
 
-**育児休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L561)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**育児休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L567)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 2026年8月から2027年7月の同一の基準で計算できる期間。通常の育休の1支給単位。180日をまたぐ場合は各率を適用する実日数と支給日数が一致する場合に限ります。出生後の上乗せは含みません。
 
@@ -1943,7 +1943,7 @@
 
 ### birthpay
 
-**出生時育児休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L605)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_8.4)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**出生時育児休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L611)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_8.4)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 2026年8月から2027年7月の同一の基準で計算できる期間。同じ子についての出生時育児休業給付。対象の休業を合算し最大28日。出生後休業支援給付金は別に計算します。
 
@@ -1955,7 +1955,7 @@
 
 ### supportpay
 
-**出生後休業支援給付金の上乗せ**　[実装](../src/rules/parentBenefits.ts#L636)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_10.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**出生後休業支援給付金の上乗せ**　[実装](../src/rules/parentBenefits.ts#L642)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_10.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 2026年8月から2027年7月の同一の基準で計算できる期間。同じ子の対象期間中の支給対象日を合算します。配偶者の要件は確認済みの区分を選びます。手取りの保障ではありません。
 
@@ -1967,7 +1967,7 @@
 
 ### carepay
 
-**介護休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L702)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_4.4)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**介護休業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L708)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_4.4)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 2026年8月から2027年7月の同一の基準で計算できる期間。対象家族の介護で休業した1支給単位の概算。介護休暇の賃金や介護サービス費は含めません。
 
@@ -1979,7 +1979,7 @@
 
 ### shortpay
 
-**育児時短就業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L737)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_12.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**育児時短就業給付金の金額**　[実装](../src/rules/parentBenefits.ts#L743)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_12.6)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 2026年8月から2027年7月の同一の基準で計算できる期間。2歳未満の子を養育するための時短就業。受給資格の確認後、支給対象月ごとに計算します。
 
@@ -1991,7 +1991,7 @@
 
 ### benefitfree
 
-**育児・介護休業給付の非課税**　[実装](../src/rules/parentBenefits.ts#L827)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+**育児・介護休業給付の非課税**　[実装](../src/rules/parentBenefits.ts#L833)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
 
 雇用保険からの対象給付だけを確認します。給与・他の所得や、健康保険の扶養、住民税の納付は別に確認します。
 
@@ -2003,7 +2003,7 @@
 
 ### leavefile
 
-**初回の育児休業給付の申請期限**　[実装](../src/rules/parentBenefits.ts#L923)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_30.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+**初回の育児休業給付の申請期限**　[実装](../src/rules/parentBenefits.ts#L929)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_30.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
 
 通常の育児休業給付金の初回支給申請。事業主への休業の申出、2回目以降の指定期間や出生時の給付を除きます。
 
@@ -2015,7 +2015,7 @@
 
 ### carefile
 
-**介護休業給付の申請期限**　[実装](../src/rules/parentBenefits.ts#L942)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_19.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+**介護休業給付の申請期限**　[実装](../src/rules/parentBenefits.ts#L948)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_19.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
 
 介護休業給付金の1回の休業ごとの支給申請。勤務先への介護休業の申出は別です。
 
@@ -2027,7 +2027,7 @@
 
 ### leavepremium
 
-**育休中の月額保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1033)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**育休中の月額保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1039)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 2022年10月以降開始の育児休業等で、健康保険と厚生年金の被保険者。事業主が申出をする場合。国保や雇用保険は含みません。標準報酬月額の保険料だけを確認します。
 
@@ -2039,7 +2039,7 @@
 
 ### leavebonus
 
-**育休中の賞与保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1048)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.81_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
+**育休中の賞与保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1054)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.81_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
 
 2022年10月以降開始の育児休業等で、健康保険と厚生年金の被保険者。事業主が申出をする場合。国保や雇用保険は含みません。賞与を支払う月ごとに確認します。
 
@@ -2051,7 +2051,7 @@
 
 ### motherpremium
 
-**産休中の保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1093)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**産休中の保険料の免除**　[実装](../src/rules/parentBenefits.ts#L1099)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 会社員の産前産後休業。保険の対象期間として届出する初日と最終日で計算します。国民年金の産前産後免除は別制度です。
 
@@ -2063,7 +2063,7 @@
 
 ### carepension
 
-**養育期間の年金特例を遡れる月**　[実装](../src/rules/parentBenefits.ts#L1122)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.26.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
+**養育期間の年金特例を遡れる月**　[実装](../src/rules/parentBenefits.ts#L1128)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.26.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
 
 出生月から継続して養育。申出月より前の対象になり得る月だけを確認します。標準報酬月額が従前を下回る月の年金額計算に使う特例です。保険料の還付はありません。
 

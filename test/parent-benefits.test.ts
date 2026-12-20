@@ -161,3 +161,17 @@ test('日額、月額、休業中の賃金を区別し、曖昧な金額を採�
   ])
     assert.deepEqual(amount('shortpay', q), {}, q)
 })
+test('加入期間の聞き取り中も指定した給付に対応する根拠だけを使う', () => {
+  for (const [scheme, key] of Object.entries({
+    child: 'employment.61_7.1',
+    birth: 'employment.61_8.1',
+    care: 'employment.61_4.1',
+  }))
+    assert.deepEqual(decide('benefitqual', { scheme }).refs, [key])
+  for (const facts of [{}, { scheme: 'x' }])
+    assert.deepEqual(decide('benefitqual', facts).refs, [
+      'employment.61_7.1',
+      'employment.61_8.1',
+      'employment.61_4.1',
+    ])
+})

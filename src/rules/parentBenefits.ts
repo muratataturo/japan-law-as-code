@@ -122,6 +122,12 @@ const benefitqual = rule({
   name: '育児・介護休業給付の加入月数',
   question: '育休や介護休業の給付で、雇用保険の加入期間は足りる？',
   primary: 'employment.61_7.1',
+  inputRefs({ scheme }) {
+    if (scheme === 'child') return ['employment.61_7.1']
+    if (scheme === 'birth') return ['employment.61_8.1']
+    if (scheme === 'care') return ['employment.61_4.1']
+    return ['employment.61_7.1', 'employment.61_8.1', 'employment.61_4.1']
+  },
   reading: [g.faq, g.care],
   scope:
     '初回の育児休業・出生時育児休業・介護休業で、みなし被保険者期間だけを確認。勤務した月数や在籍月数をそのまま使えません。',
