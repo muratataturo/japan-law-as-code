@@ -24,7 +24,7 @@ import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
-import { wantsExplanation } from '../../src/consult/plan/overview.ts'
+import { showPrinciple } from '../../src/consult/plan/overview.ts'
 import { NoticeSource } from './notice-source.tsx'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
@@ -442,7 +442,9 @@ export function Consult({
           main.querySelector('.ask-top'),
           main.querySelector('.ask-quote'),
           main.querySelector('.ask-body'),
-          nextTopic ? main.querySelector('.ask-result') : target,
+          nextTopic
+            ? main.querySelector('.ask-result')
+            : (main.querySelector('.topic-overview[open]') ?? target),
         ]
         const starts = blocks.flatMap((el) => (el ? [el.getBoundingClientRect().top + scrollY - 8] : []))
         const offset = need <= 0 ? 0 : (starts.find((y) => y >= need) ?? starts.at(-1) ?? 0)
@@ -651,7 +653,7 @@ export function Consult({
                       step.stage === 'question' &&
                       !session.last &&
                       !session.editing &&
-                      wantsExplanation(session.question) && (
+                      showPrinciple(session.question, session.rule.id) && (
                         <Overview ids={[session.rule.id]} expanded open={setArticle} />
                       )}
                     {step.stage === 'question' && !session.editing && (

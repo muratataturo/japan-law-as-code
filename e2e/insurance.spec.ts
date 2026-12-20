@@ -4,10 +4,7 @@ async function sample(page: Page, title: string) {
   await page.goto('./#ask')
   await page.getByRole('button', { name: 'ほかの質問例を見る' }).click()
   await page.locator('.ask-samples button').filter({ hasText: title }).click()
-  const notes = page.locator('.topic-overview')
-  await expect(notes).toBeVisible()
-  if (!(await notes.evaluate((e) => (e as HTMLDetailsElement).open)))
-    await notes.locator('summary').first().click()
+  await expect(page.locator('.plan-answers')).toBeVisible()
 }
 const fit = async (p: Page) =>
   expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)

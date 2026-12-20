@@ -14,10 +14,10 @@ test('ひとつの相談で休憩と時給を順に確認し、入力やログ�
   await page.goto('./#ask')
   await input.fill(text)
   await button('質問する').tap()
-  await expect(page.locator('.ask-options button')).toHaveCount(2)
+  await expect(page.locator('.plan-answers .plan-open')).toHaveCount(2)
   await page
-    .locator('.ask-options')
-    .getByRole('button', { name: /^休憩時間/ })
+    .locator('.plan-answers')
+    .getByRole('button', { name: /条件を確認する.*休憩時間/ })
     .tap()
   await expect(fact('work')).toContainText('8時間')
   await expect(fact('rest')).toContainText('45分')

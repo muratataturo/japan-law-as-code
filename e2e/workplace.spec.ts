@@ -5,7 +5,7 @@ async function compare(p: Page, title: string) {
   await p.goto('./#ask')
   await p.getByRole('button', { name: 'ほかの質問例を見る' }).click()
   await p.locator('.ask-samples button').filter({ hasText: title }).click()
-  await expect(p.locator('.topic-overview')).toBeVisible()
+  await expect(p.locator('.plan-answers')).toBeVisible()
 }
 async function fit(p: Page) {
   expect(await p.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)

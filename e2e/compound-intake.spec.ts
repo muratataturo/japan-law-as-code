@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { compoundExamples } from '../checks/compound.ts'
+import { overview } from '../src/consult/plan/overview.ts'
 import { topicRule } from '../src/consult/plan/topics.ts'
 
 test('生活場面の複合相談を自然文から入力し、過不足のないテーマ一覧と額面を検査する', async ({ page }) => {
@@ -20,6 +21,27 @@ test('生活場面の複合相談を自然文から入力し、過不足のな�
       const ids = await page
         .locator('.plan-open')
         .evaluateAll((list) => list.map((x) => x.getAttribute('data-topic')))
+      const notes = await page.locator('.plan-answers [data-overview]').evaluateAll((els) =>
+        els.map((e) => ({
+          id: e.getAttribute('data-overview'),
+          summary: e.querySelector('p')!.textContent,
+          overflow: e.scrollWidth > e.clientWidth + 1,
+          split: [...e.querySelectorAll('p strong')].some((s) => s.getClientRects().length !== 1),
+          sources: e.querySelectorAll('.topic-links button, .topic-links a').length,
+        })),
+      )
+      expect(notes, q).toEqual(
+        ids.map((id) => {
+          const info = overview(id!)
+          return {
+            id,
+            summary: info.summary,
+            overflow: false,
+            split: false,
+            sources: info.refs.length + info.guides.length,
+          }
+        }),
+      )
       expect(ids.sort(), q).toEqual([...expected].sort())
     }
     if (gross !== undefined) {

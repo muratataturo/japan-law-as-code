@@ -14,6 +14,19 @@ test('複合質問の検査から要点と根拠、相談の再実行、期待�
   await page.setViewportSize({ width: 320, height: 715 })
   await page.goto('./#results')
   await page.locator('.intake-gate').click()
+  const filter = page.getByRole('group', { name: '分野で絞り込む' })
+  await expect(filter.locator('button')).toHaveText([
+    'すべて',
+    ...new Set(checks.rows.flatMap((r) => r.areas)),
+    '入力欄も照合',
+  ])
+  for (const area of ['道路交通', '刑事']) {
+    await button(area).click()
+    await expect(button(area)).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('.intake-card').first()).toBeVisible()
+    await fits()
+  }
+  await button('すべて').click()
   await expect(page.locator('.intake-stat')).toContainText(checks.matched + ' / ' + checks.rows.length + '文')
   await expect(page.locator('.intake-mark.has-error')).toHaveCount(0)
   await fits()

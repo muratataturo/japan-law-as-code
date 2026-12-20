@@ -1,3 +1,4 @@
+import { sources } from '../salary/sources.ts'
 import { cite } from '../../source.ts'
 import { topicRule } from './topics.ts'
 
@@ -41,7 +42,7 @@ const notes: Record<string, Overview> = {
     'pension.91.1',
   ],
   pensionfee: [
-    '第1号の通常の月額は令和8年度が17,920円、令和9年度が18,290円です。付加保険料を納める人は月400円を加えます。',
+    '第1号の通常の月額は令和8年度が17,920円、令和9年度が18,290円です。年度は4月始まりです。付加保険料を納める人は月400円を加えます。',
     'pension.87.3',
     'pensionRate.2.1',
     'pensionRate.2.2',
@@ -418,7 +419,18 @@ export function overview(id: string) {
   const rule = topicRule(id)
   if (!rule || !Object.hasOwn(notes, id)) throw Error('相談の概要が見つかりません。')
   const [summary, ...refs] = notes[id]
-  return { id, name: rule.name, summary, refs: refs.map(cite) }
+  const guides = id === 'salary' ? [sources.pay, sources.local] : (rule.reading ?? [])
+  return { id, name: rule.name, summary, refs: refs.map(cite), guides }
+}
+
+// General questions can be answered without asking for personal facts. Keep a
+// concrete salary calculation on the fast path to the transparent estimate.
+export function showPrinciple(text: string, id: string) {
+  if (wantsExplanation(text)) return true
+  if (id === 'salary') return false
+  return /いくら|幾ら|何円|何日|何時間|何割|何人|何か月|何ヶ月|何年|何回|何%|何パーセント|何分|何週間|いつ(?:まで|から|頃|ごろ|ですか|[?？])|上限|下限|期間は|期限は|対象者|原則|条件|適用範囲|要件|教えて|とは$|って何/.test(
+    text.normalize('NFKC'),
+  )
 }
 
 export function wantsExplanation(text: string) {
@@ -444,7 +456,7 @@ const comparisons: [string, string, string][] = [
     'pensionpay',
     '最初に支給の対象となる月と、実際に振り込まれる日は異なります。最初の入金時期は請求・審査の後に確認してください。',
   ],
-  ['pensionfee', 'pensiondue', '対象の年度で保険料を出し、何月分かを確認して納付期限を計算します。'],
+  ['pensionfee', 'pensiondue', '保険料は4月から翌年3月までの年度で決まり、納付期限は月ごとに変わります。'],
   [
     'jobqual',
     'jobdays',
