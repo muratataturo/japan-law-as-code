@@ -22,9 +22,16 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
   const multiple = key === 'workrules.24_3.3'
   const leave = key === 'labor.39.2'
   const rates = ['income.89.1', 'estate.16.1', 'estate.21_7.1', 'special.70_2_5.1']
-  if (!multiple && !leave && key !== 'holiday.2.1' && !rates.includes(key)) return <p>{lines.join('\n')}</p>
   const headers =
-    multiple || leave ? cells[0] : key === 'holiday.2.1' ? ['名称', '日', '趣旨'] : ['金額の区分', '税率']
+    multiple || leave
+      ? cells[0]
+      : key === 'holiday.2.1'
+        ? ['名称', '日', '趣旨']
+        : key === 'pension.87.3'
+          ? ['対象月', '改定率を掛ける前の額']
+          : rates.includes(key)
+            ? ['金額の区分', '税率']
+            : cells[0].map((_, i) => '第' + (i + 1) + '列')
   const data = cells.slice(multiple ? 2 : leave ? 1 : 0)
   if (data.some((row) => row.length !== (multiple ? 9 : headers.length))) return <p>{lines.join('\n')}</p>
   return (
