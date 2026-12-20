@@ -1,3 +1,4 @@
+import { employmentIntents, noticeTiming, unlimitedWork } from './work-questions.ts'
 import { workloadArticle, workloadGoal } from '../provision-questions.ts'
 
 // Keep the subject of a duration or a percentage attached to the right question.
@@ -25,6 +26,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
   const remove = (id: string) => {
     if (topics.delete(id)) withheld.push(id)
   }
+  employmentIntents(s, topics, remove)
   if (/(?:産前産後|産前と産後|産前・産後)(?:の)?(?:休暇|休業|働|制限|期間|の違い|何日)/.test(s)) {
     topics.set('prenatal', '産前')
     topics.set('postpartum', '産後')
@@ -50,7 +52,8 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
       remove('prenatal')
     }
   }
-  if (topics.has('protection') && !/解雇(?:の)?予告|予告手当|何日前/.test(s)) remove('notice')
+  if (topics.has('protection') && !noticeTiming(s) && !/解雇(?:の)?予告|予告手当|何日前/.test(s))
+    remove('notice')
   if (topics.has('prenatal') && !/産後(?!パパ)|出産後|復職|復帰|産休|産んだ後/.test(s)) remove('postpartum')
   if (
     topics.has('feeding') &&
@@ -60,6 +63,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
     remove('break')
   if (
     (topics.has('workload') || topics.has('premium')) &&
+    !unlimitedWork(s) &&
     !/(?:36|三六|サブロク)協定の?(?:原則|限度|上限)|残業(?:時間)?の?上限|時間外労働の?(?:原則|限度|上限)|月45時間|年360時間|(?:月|年)何時間まで/.test(
       s,
     )

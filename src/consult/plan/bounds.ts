@@ -1,3 +1,10 @@
+import {
+  rulesThreshold,
+  daysRequired,
+  noticeTiming,
+  arbitraryDismissal,
+  unlimitedWork,
+} from './work-questions.ts'
 import { familyLoan } from './family-transfer.ts'
 
 // A topic word can describe context rather than the user's request. Only start
@@ -529,6 +536,14 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
   ) {
     return { remove: false, message: procedure }
   }
+  if (
+    (id === 'regulations' && rulesThreshold.test(text)) ||
+    (id === 'dayoff' && daysRequired.test(text)) ||
+    (id === 'notice' && noticeTiming(text)) ||
+    (id === 'protection' && arbitraryDismissal(text)) ||
+    (id === 'overtime' && unlimitedWork(text))
+  )
+    return { remove: false, message: guard.message }
   // A question about age and one about how to pay often share the same
   // sentence. Match the subject of the age question in either word order.
   // The age of a child or a parent paying on behalf of a rider is not enough.

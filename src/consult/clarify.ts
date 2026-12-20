@@ -1,13 +1,42 @@
+import { changedShift } from './plan/work-questions.ts'
 import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
-export type Clarification = { prompt: string; detail: string; options: ContextOption[] }
+export type Clarification = {
+  subject: 'road' | 'shift'
+  prompt: string
+  detail: string
+  options: ContextOption[]
+}
 
 // A short copied question often loses the section heading. Never infer
 // its subject from a source, a previous question or a neighbouring case.
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (changedShift(q) === 'ask')
+    return {
+      subject: 'shift',
+      prompt: 'どんなシフト変更でしたか？',
+      detail: '勤務が確定していたかと、休みになった時間を確認します。会社の責任については別に伺います。',
+      options: [
+        {
+          label: '確定後に丸1日休み',
+          hint: '休業手当の条件を確認する',
+          question: '確定済みの勤務日が丸1日休み。' + text,
+        },
+        {
+          label: '確定後に一部だけ短縮',
+          hint: '部分休業の確認事項を見る',
+          question: '確定後に一部の時間だけ休み。' + text,
+        },
+        {
+          label: '確定する前・わからない',
+          hint: '契約とシフトの確認事項を見る',
+          question: '勤務日は確定前または確定か不明。' + text,
+        },
+      ],
+    }
   const context = roadScope(q)
   if (
     context.riding ||
@@ -35,6 +64,7 @@ export function clarify(text: string): Clarification | undefined {
   }
   const walk = { label: '徒歩', hint: '歩行者として通る場合', question: '徒歩での通行について。' + text }
   return {
+    subject: 'road',
     prompt: path ? 'どのように通る場合ですか？' : '自転車についての質問ですか？',
     detail: path
       ? '歩く場合と乗って走る場合で、確認する規定が変わります。'
