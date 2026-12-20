@@ -208,6 +208,46 @@ export const journeys: Journey[] = [
     question: '高年齢求職者給付金の日数と老齢基礎年金の受給資格は？',
     cases: ['jobsenior-cap', 'pensionbase-ten'],
   },
+  {
+    id: 'health-grade',
+    question: '健康保険の標準報酬月額は何等級？傷病手当金の計算方法は？',
+    cases: ['standardpay-nenkin', 'sick-daily'],
+  },
+  {
+    id: 'health-time',
+    question: '傷病手当金は何日分で、いつまでに申請するの？',
+    cases: ['sick-four', 'benefitlimit-rest'],
+  },
+  {
+    id: 'childbirth-pay',
+    question: '出産育児一時金と出産手当金の違いとそれぞれの金額を知りたい',
+    cases: ['baby-one', 'maternity-late'],
+  },
+  {
+    id: 'health-options',
+    question: '退職後に任意継続する期限と国保へ切り替える期限の違いは？',
+    cases: ['voluntary-two', 'nhi-lost'],
+  },
+  {
+    id: 'medical-age',
+    question: '国保の窓口負担は何割？後期高齢者医療の自己負担割合も教えて',
+    cases: ['copay-school', 'seniorrate-middle'],
+  },
+  {
+    id: 'care-age',
+    question: '介護保険と後期高齢者医療はそれぞれ何歳から加入するの？',
+    cases: ['carecover-sixtyfive', 'seniorcover-below'],
+  },
+  {
+    id: 'child-claim',
+    question: '児童手当の申請期限と振込月は？',
+    cases: ['childrequest-fifteen', 'childmonth-even'],
+  },
+  {
+    id: 'child-siblings',
+    question: '児童手当は何歳までもらえる？第3子の加算と月額は？',
+    cases: ['childage-second', 'childamount-siblings'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

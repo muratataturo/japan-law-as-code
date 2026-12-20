@@ -38,7 +38,7 @@ export function insuranceFacts(rule: Rule, s: string, facts: Facts, today: strin
   }
   if (
     (id === 'pensiondue' || id === 'pensionpay') &&
-    !/生まれ|生年月日|加入日|退職日|離職日|支給開始|納付した/.test(s)
+    !/生まれ|生年月日|加入日|退職日|離職日|支給開始|納付した|児童手当/.test(s)
   ) {
     fill('coveredDay', /(?<!\d)((?:\d{4}|令和\d{1,2})年\d{1,2}月)分/g)
   }

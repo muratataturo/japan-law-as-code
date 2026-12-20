@@ -39,4 +39,11 @@ export const selection = {
   pensionRate: ['417CO0000000092', '2'],
   employeePension: ['329AC0000000115', '9 12 42'],
   employment: ['349AC0000000116', '4 5 6 13 14 21 22 23 37_2 37_3 37_4'],
+  health: ['211AC0000000070', '3 36 37 38 40 74 99 101 102 103 104 108 110 114 193'],
+  healthOrder: ['215IO0000000243', '36'],
+  nationalHealth: ['333AC0000000192', '5 6 7 8 9 42'],
+  nationalHealthRules: ['333M50000100053', '2 3 13'],
+  seniorHealth: ['357AC0000000080', '50 51 52 67'],
+  nursingInsurance: ['409AC0000000123', '9'],
+  childPay: ['346AC0000000073', '3 4 6 7 8 9'],
 } as const satisfies Record<string, readonly [lawId: string, articles: string]>

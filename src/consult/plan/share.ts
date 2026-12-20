@@ -1,6 +1,8 @@
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  ['voluntary', 'nhi', ['retired'], '同じ人の同じ退職日で、退職後の選択肢を別々に検討する場合'],
+  ['seniorcover', 'carecover', ['age'], '同じ人の同じ時点の年齢を確認する場合'],
   ['appeal', 'suit', ['made', 'learned'], '同じ処分について確認する場合'],
   [
     'inheritance',

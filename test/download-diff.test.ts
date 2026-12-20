@@ -2,9 +2,15 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
+  deliveryDigest,
+  deliveryOnly,
   compareDownload,
+  seniorPage,
+  breakPage,
+  restoreBreakTemplate,
   withoutTrailingScript,
   conversionPage,
+  hoursPage,
   restoreWageTemplate,
 } from '../scripts/download-diff.ts'
 
@@ -56,4 +62,75 @@ test('賃金換算の2つのHTMLで既知のコメントと空白の表記だけ
   assert.equal(check(alt + '<!---->'), 'changed')
   assert.equal(check(alt.replace('&#160;', ' ')), 'changed')
   assert.equal(check(alt + extra), 'changed')
+  const hoursAlt = alt.replace('&#160;', '')
+  assert.deepEqual(
+    restoreWageTemplate(hoursPage, Buffer.from(hoursAlt)),
+    fingerprint(Buffer.from(ref.replace('&nbsp;', ''))),
+  )
+  assert.equal(restoreWageTemplate(hoursPage, Buffer.from(alt)), undefined)
+  assert.equal(restoreWageTemplate(conversionPage, Buffer.from(hoursAlt)), undefined)
+})
+
+test('昼当番のFAQは既知の11か所のコメント以外に違いがない場合だけ識別する', () => {
+  const base = '<!--\r\n\r\n-->'.repeat(6) + '<!---->'.repeat(5) + '<p>休憩時間</p>'
+  const alt =
+    '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->' +
+    '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->'.repeat(5) +
+    '<!--\r\n<?ra break?>\r\n-->'.repeat(5) +
+    '<p>休憩時間</p>'
+  const check = (html: string, url = breakPage) => {
+    const b = Buffer.from(html)
+    return compareDownload(
+      fingerprint(Buffer.from(base)),
+      fingerprint(b),
+      withoutTrailingScript(b),
+      restoreWageTemplate(url, b),
+      restoreBreakTemplate(url, b),
+    )
+  }
+  assert.equal(check(base), 'identical')
+  assert.equal(check(alt), 'break-template')
+  for (const changed of [
+    alt.replace('休憩', '勤務'),
+    alt.replace('時間', '時間 '),
+    alt.replace('break', 'other'),
+    alt.replace('\r\n', '\n'),
+    alt + extra,
+  ])
+    assert.equal(check(changed), 'changed')
+  assert.equal(check(alt, conversionPage), 'changed')
+  const senior =
+    alt.replace('<!--\r\n<?ra g="!MB" line="*"?>\r\n-->', '').replace('<!--\r\n<?ra break?>\r\n-->', '') +
+    '&nbsp;'.repeat(11)
+  const expected = '<!--\r\n\r\n-->'.repeat(5) + '<!---->'.repeat(4) + '<p>休憩時間</p>' + '&#160;'.repeat(11)
+  assert.deepEqual(restoreBreakTemplate(seniorPage, Buffer.from(senior)), fingerprint(Buffer.from(expected)))
+  assert.equal(restoreBreakTemplate(seniorPage, Buffer.from(senior + '&nbsp;')), undefined)
+})
+
+test('協会けんぽは末尾の配信識別値だけを区別し、金額や他の属性の変更を検出する', () => {
+  const origin = 'https://www.kyoukaikenpo.or.jp/benefit/'
+  const a = 'aaaa1111bbbb2222',
+    b = 'cccc3333dddd4444'
+  const page = (id: string, time: string) =>
+    `<p>50万円</p><script>(function(){function c(){window.__CF$cv$params={r:'${id}',t:'${time}'}; 'main.js?ray=${id}'}})();</script></body></html>`
+  const data = (p: string, url = origin) => {
+    const input = Buffer.from(p)
+    return { ...fingerprint(input), deliverySha256: deliveryDigest(url, input) }
+  }
+  const original = data(page(a, '01234567890123=='))
+  const alt = page(b, '01234567890124==')
+  assert.notEqual(original.sha256, data(alt).sha256)
+  assert.ok(deliveryOnly(original, data(alt)))
+  for (const s of [
+    alt.replace('50万', '51万'),
+    alt.replace('function c', 'function d'),
+    alt + 'extra',
+    alt + alt,
+    alt.replace(b, a),
+    alt.replace('main.js', 'next.js'),
+  ]) {
+    assert.ok(!deliveryOnly(original, data(s)))
+  }
+  assert.ok(!deliveryOnly(original, data(alt, 'https://example.org/')))
+  assert.ok(!deliveryOnly(fingerprint(Buffer.from(alt)), fingerprint(Buffer.from(alt))))
 })

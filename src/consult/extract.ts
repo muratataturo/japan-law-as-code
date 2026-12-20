@@ -1,5 +1,6 @@
 import type { Facts, Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
+import { medicalFacts, childLabels } from './medical.ts'
 import { insuranceFacts } from './insurance.ts'
 import { workplaceFacts } from './workplace.ts'
 import { roadFacts } from './road.ts'
@@ -216,14 +217,16 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
           .normalize('NFKC')
           .replace(/(?<![\d./-])(\d{4})([/-])(\d{1,2})\2(\d{1,2})(?=から\d)/g, '$1年$3月$4日')
       : question
+  const normalized = rule.id === 'childamount' ? childLabels(original) : original
   const input =
     rule.id === 'jobcover'
       ? original.replace(/見込み/g, '見込')
-      : rule.area === '年金'
-        ? original
+      : rule.area === '年金' || rule.area === '子育て'
+        ? normalized
+            .normalize('NFKC')
             .replace(/振り?込み/g, '振込')
             .replace(/令和([1-9]|[1-9]\d)年(?=\d{1,2}月分)/g, (_, y) => String(2018 + Number(y)) + '年')
-        : original
+        : normalized
   const text = unambiguousText(input.replace(/どう違う(?=[？?。]|$)/g, 'の違い'))
   if (!text) return {}
   const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
@@ -235,6 +238,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   Object.assign(facts, labelledFacts(rule, quantities, today))
   workplaceFacts(rule, quantities, facts, today)
   insuranceFacts(rule, quantities, facts, today)
+  medicalFacts(rule, quantities, facts, today)
   if (rule.id === 'wage') {
     const place = workplace(rule, s)
     if (place) facts.prefecture = place

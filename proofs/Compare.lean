@@ -259,10 +259,68 @@ def compareInsurance : IO Unit := do
     for d in [1:367] do
       emit "jobsenior" [m,d,seniorBenefit m d]
 
+-- Bounds in thousands of yen. The Japanese source table is independently
+-- read by checks/medical.ts for tests on the standard amounts and endpoints.
+def healthBounds : List Nat :=
+  [63,73,83,93,101,107,114,122,130,138,146,155,165,175,185,195,210,230,250,270,290,310,330,
+    350,370,395,425,455,485,515,545,575,605,635,665,695,730,770,810,855,905,955,
+    1005,1055,1115,1175,1235,1295,1355].map (· * 1000)
+
+def compareMedical : IO Unit := do
+  for y in healthBounds do
+    for r in [y-1,y,y+1] do
+      emit "standardpay" [r,healthGrade healthBounds r]
+  for avg in [58000:1390001:50] do
+    emit "sick" [avg,allowanceBase avg,allowanceDaily avg]
+  for n in [1:366] do
+    emit "absence" [n,absenceDays n]
+  for many in [false,true] do
+    for actual in [19800:20201] do
+      emit "maternity" [actual,bit many,maternityStart 20000 actual many,maternityDays 20000 actual many,
+        allowanceDaily 170000]
+  for n in [1:11] do
+    emit "baby" [n,birthGrant n false,birthGrant n true]
+  for m in [2024*12:2029*12] do
+    let last := firstOfMonth (m+1) - 1
+    for d in [1:monthSize m + 1] do
+      let start := firstOfMonth m + d - 1
+      emit "benefitlimit" [start,claimStart start last false,excludeInitial m d 24,
+        claimStart start last true,advanceMonths (m+1) 1 24]
+  for retire in [firstOfMonth (2026*12):firstOfMonth (2027*12)] do
+    emit "retired" [retire,afterRetirement retire 14,afterRetirement retire 20]
+  for age in [:131] do
+    emit "medicalAge" [age,bit (seniorInsurance age false),bit (seniorInsurance age true),
+      careClass age false,careClass age true]
+  for g in [:3] do emit "seniorrate" [g,elderShare g]
+  for p in [:31] do
+    for a in [:31] do
+      for b in [:31] do
+        emit "childamount" [p,a,b,laterChildren p a b,childTotal p a b]
+  for month in [2000*12:2005*12] do
+    for d in [1:monthSize month + 1] do
+      let born := firstOfMonth month + d - 1
+      let base := schoolYear (month / 12) (month % 12 + 1) d
+      let finish := firstOfMonth ((base+6)*12+3) - 1
+      let older := firstOfMonth (month + 840 + (if d = 1 then 0 else 1))
+      for visit in [finish,finish+1,older-1,older] do
+        emit "copay" [born,visit,coPercent finish older visit false,finish,older]
+      emit "childage" [born,firstOfMonth (month+37),firstOfMonth ((base+18)*12+3)-1,
+        firstOfMonth ((base+22)*12+3)-1]
+  for m in [2024*12+9:2050*12] do
+    emit "childmonth" [firstOfMonth m,firstOfMonth (paymentMonth m)]
+    for d in [1:monthSize m + 1] do
+      let event := firstOfMonth m + d - 1
+      for n in [0,1,14,15,16] do
+        let crossed := decide (event+n ≥ firstOfMonth (m+1))
+        let early := lateFiling event (event+n) crossed
+        let add := if crossed && !early then 2 else 1
+        emit "childrequest" [event,event+n,bit early,firstOfMonth (m+add)]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareMedical
   compareInsurance
   compareContracts
   comparePeriods

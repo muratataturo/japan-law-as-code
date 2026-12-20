@@ -101,5 +101,21 @@
   ["wait_exact", ["jobwait"], "待期の残日数は失業日が通算7日に達するための最小の日数である"],
   ["ordinary_days_monotone", ["jobdays"], "一般区分で算定基礎期間が増えても所定給付日数は減らない"],
   ["jobdays_limits", ["jobdays"], "特定受給資格者の表は90〜330日、就職困難者の表は150〜360日に収まる"],
-  ["senior_cap", ["jobsenior"], "算定日数は1年未満30日、1年以上50日と残日数の両方に収まる最大の日数になる"]
+  ["senior_cap", ["jobsenior"], "算定日数は1年未満30日、1年以上50日と残日数の両方に収まる最大の日数になる"],
+  ["health_grade_order", ["standardpay"], "同じ等級表で報酬月額が増えるとき、標準報酬の等級は下がらない"],
+  ["allowance_half_up", ["sick", "maternity"], "標準報酬日額を10円単位に丸めた誤差と、給付日額を1円単位に丸めた誤差がそれぞれの範囲内に収まる"],
+  ["paid_absence", ["sick"], "待期と初回の支給対象を足すと連続休業日数になり、3日までは対象が0日"],
+  ["maternity_interval", ["maternity"], "産前・超過・産後期間の長さは、開始日から出産56日後までの日数に一致し、多胎は単胎より56日長い"],
+  ["birth_supplement", ["baby"], "協会けんぽの加算ありとなしの差額は人数に12,000円を掛けた額になる"],
+  ["reimbursement_difference", ["benefitlimit"], "翌日起算と診療月の翌月初日起算の日数の差は月末までの残り日数になる"],
+  ["alternatives_after_exit", ["voluntary", "nhi"], "通常の資格喪失日を含めて数えた20日目と14日目は、休日調整前で6日違う"],
+  ["copay_income_group", ["copay"], "一般区分と現役並み所得の区分で負担割合に差が出るのは70歳到達月の翌月以降"],
+  ["recognized_only", ["seniorcover"], "広域連合の認定の有無で年齢条件が変わるのは65歳から74歳まで"],
+  ["elder_share_order", ["seniorrate"], "3つの確認済み所得区分の順に後期高齢者の窓口負担率が高くなる"],
+  ["care_band", ["carecover"], "通常の居住者で1号は65歳以上、2号は医療保険に加入する40歳から64歳の人に限る"],
+  ["counted_once", ["childamount"], "通常額と第3子以降の人数の合計は対象児童数に等しく、加算人数は年長者を含む順位で決まる"],
+  ["child_amount_increment", ["childamount"], "3歳未満の区分に末子を一人加えた月額の増分は第2子まで15,000円、第3子以降30,000円"],
+  ["april_first_special", ["childage", "copay"], "年齢の年度区分で4月1日生まれは3月31日と同じになり、4月2日に切り替わる"],
+  ["filing_last_day", ["childrequest"], "事由日後の月またぎの申請で、15日特例の最終日と起算日からの日数が一致する"],
+  ["child_payment_adjacent", ["childmonth"], "偶数月分と次の奇数月分の定期払いは次の偶数月で一致する"]
 ]

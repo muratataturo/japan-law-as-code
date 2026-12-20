@@ -16,14 +16,78 @@ import { actLink, articleLink, provisionIndex } from '../src/provision-index.ts'
 import type { IndexedParagraph } from '../src/provision-index.ts'
 import { baseline, CopyButton, Empty, External, github, Kind } from './ui.tsx'
 import { publicLink } from './published.tsx'
+// 児童手当法6条の区分列。原文の空セル・結合セルを、表示では同一条件の行見出しとしてまとめる。
+// 同じ文を埋め直すと、画面から抜き出した本文と収録時の原文が一致しなくなる。
+const childHeaders: [rows: number, columns: number][][] = [
+  [
+    [5, 1],
+    [2, 1],
+    [1, 1],
+  ],
+  [[1, 1]],
+  [
+    [2, 1],
+    [1, 1],
+  ],
+  [[1, 1]],
+  [[1, 2]],
+  [
+    [2, 1],
+    [1, 2],
+  ],
+  [[1, 2]],
+  [[1, 3]],
+]
+function ChildTable({ label, cells }: { label: string; cells: string[][] }) {
+  const [columns, ...body] = cells
+  if (
+    columns.length !== 2 ||
+    body.length !== childHeaders.length ||
+    body.some((r, i) => r.length !== childHeaders[i].length + 1)
+  )
+    return <p>{cells.map((r) => r.join(' ｜ ')).join('\n')}</p>
+  return (
+    <>
+      <p className="table-guide">表は左右にスクロールできます。</p>
+      <div className="statute-grid family-grid" tabIndex={0} role="region" aria-label={label + 'の表'}>
+        <table>
+          <thead>
+            <tr>
+              <th colSpan={3} scope="colgroup">
+                {columns[0]}
+              </th>
+              <th scope="col">{columns[1]}</th>
+            </tr>
+          </thead>
+          {[0, 5, 7].map((start, g) => (
+            <tbody key={start}>
+              {body.slice(start, [5, 7, 8][g]).map((r, j) => (
+                <tr key={j}>
+                  {childHeaders[start + j].map(([rows, cols], k) => (
+                    <th key={k} rowSpan={rows} colSpan={cols} scope={rows > 1 ? 'rowgroup' : 'row'}>
+                      {r[k]}
+                    </th>
+                  ))}
+                  <td>{r.at(-1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </>
+  )
+}
 function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
   const { key, label } = entry.citation
   const cells = lines.map((s) => s.split(' ｜ '))
+  if (key === 'childPay.6.1') return <ChildTable label={label} cells={cells} />
   const multiple = key === 'workrules.24_3.3'
-  const leave = key === 'labor.39.2'
+  const pay = key === 'health.40.1'
+  const original = key === 'labor.39.2' || pay
   const rates = ['income.89.1', 'estate.16.1', 'estate.21_7.1', 'special.70_2_5.1']
   const headers =
-    multiple || leave
+    multiple || original
       ? cells[0]
       : key === 'holiday.2.1'
         ? ['名称', '日', '趣旨']
@@ -32,13 +96,18 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
           : rates.includes(key)
             ? ['金額の区分', '税率']
             : cells[0].map((_, i) => '第' + (i + 1) + '列')
-  const data = cells.slice(multiple ? 2 : leave ? 1 : 0)
+  const data = cells.slice(multiple ? 2 : original ? 1 : 0)
   if (data.some((row) => row.length !== (multiple ? 9 : headers.length))) return <p>{lines.join('\n')}</p>
   return (
     <>
-      {(multiple || key === 'holiday.2.1') && <p className="table-guide">表は左右にスクロールできます。</p>}
+      {(multiple || pay || key === 'holiday.2.1') && (
+        <p className="table-guide">表は左右にスクロールできます。</p>
+      )}
       <div
-        className={'statute-grid' + (multiple ? ' leave-grid' : key === 'holiday.2.1' ? ' dates-grid' : '')}
+        className={
+          'statute-grid' +
+          (multiple ? ' leave-grid' : pay ? ' grades-grid' : key === 'holiday.2.1' ? ' dates-grid' : '')
+        }
         tabIndex={0}
         role="region"
         aria-label={label + 'の表'}
@@ -79,7 +148,7 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
           </tbody>
         </table>
       </div>
-      {!multiple && !leave && <p className="editorial">表の列見出しは読みやすさのために補いました。</p>}
+      {!multiple && !original && <p className="editorial">表の列見出しは読みやすさのために補いました。</p>}
     </>
   )
 }

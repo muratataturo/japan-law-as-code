@@ -197,6 +197,26 @@ const changes = [
     'seniorMonths > 12 ? 50 : 30',
     '高年齢求職者給付金の満1年を30日分とする',
   ],
+  ['medical', 'remuneration >= lower', 'remuneration > lower', '健康保険の各等級の下限を除外'],
+  ['medical', 'absent - 3', 'absent - 2', '傷病手当金の待期を1日短縮'],
+  ['medical', '1 - prior', '0 - prior', '出産手当金で出産日を日数に含めない'],
+  ['medical', '488000 + additional', '488000 - additional', '出産育児一時金の加算を減算'],
+  ['medical', 'lastDay(start, 24)', 'lastDay(start, 23)', '健康保険給付の消滅時効を1か月短縮'],
+  ['medical', 'continuous >= 2', 'continuous > 2', '任意継続でちょうど2か月を除く'],
+  ['medical', 'dayAfter(start, 13)', 'dayAfter(start, 14)', '国保で資格取得日を算入しない'],
+  ['medical', 'serviceDay <= schoolEnd ? 20', 'serviceDay < schoolEnd ? 20', '就学前の区分から年度末を除外'],
+  ['medical', 'age >= 75 ||', 'age > 75 ||', '後期高齢者医療の開始年齢を1年遅らせる'],
+  ['medical', "'middle' ? 20 : 10", "'middle' ? 10 : 10", '所得に応じた2割負担を除く'],
+  ['medical', 'age >= 40 &&', 'age > 40 &&', '介護保険の第2号から40歳を除く'],
+  ['medical', '2 - siblings', '2 + siblings', '年長者がいるときの児童手当の順位を下げる'],
+  [
+    'medical',
+    "born.endsWith('-01') ? dayAfter(third) : third",
+    "born.endsWith('-01') ? third : third",
+    '児童手当で初日生まれの3歳の特例を除外',
+  ],
+  ['medical', 'applied <= fifteenth', 'applied < fifteenth', '児童手当の15日特例の最終日を除外'],
+  ['medical', '% 2 === 1 ? 1 : 2', '% 2 === 1 ? 2 : 1', '児童手当の定期払いを奇数月に変更'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

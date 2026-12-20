@@ -1,3 +1,4 @@
+import { medicalTopics } from './medical.ts'
 import { insuranceTopics } from './insurance.ts'
 import { workTopics } from './workplace.ts'
 import { roadTopics } from './road.ts'
@@ -199,6 +200,7 @@ export function topicsFor(question: string): Intake {
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, notices, withheld)
   insuranceTopics(s, topics, notices, withheld)
+  medicalTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id)
     if (reason) {

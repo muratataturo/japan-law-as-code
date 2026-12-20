@@ -1,0 +1,263 @@
+// A field name is local to a rule. For example, required can be a duration,
+// a number of qualifying months, or a decision about an obligation. This
+// catalogue also drives the printed report and before/after comparisons.
+const classes = {
+  driver: '運転者本人',
+  rider: '同乗者を乗せる運転者',
+  guardian: '保護責任者',
+  national: '国民の祝日',
+  substitute: '振替休日',
+  bridge: '祝日に挟まれた休日',
+  ordinary: '該当なし',
+} as Record<string, string>
+type Unit =
+  | '円'
+  | '人'
+  | '歳'
+  | '年'
+  | 'か月'
+  | '週'
+  | '日'
+  | '日分'
+  | '回'
+  | '分'
+  | '%'
+  | '個'
+  | 'cm'
+  | '条件'
+  | '区分'
+  | '分類'
+  | '等級'
+  | '付与'
+  | '年率'
+  | '超過率'
+  | '十分の一円'
+  | '時間額'
+  | '日付'
+  | '月分'
+  | '文字'
+  | '持分'
+type Row = Record<string, [string, Unit]>
+const conversion: Row = {
+  hourlyExact: ['換算した時間額', '時間額'],
+  requiredRate: ['比較した最低賃金', '円'],
+}
+const proceedings: Row = {
+  byKnowledge: ['知った日から', '日付'],
+  byAction: ['処分の日から', '日付'],
+  end: ['末日', '日付'],
+}
+const rate: Row = { cap: ['上限年率', '年率'], excess: ['超過分', '超過率'] }
+const ageLimit: Row = { minimum: ['必要年齢', '歳'], ageEligible: ['年齢条件を満たす', '条件'] }
+const daysOff: Row = { limit: ['上限日数', '日'], remaining: ['残り日数', '日'] }
+const splitLeave: Row = {
+  maxDays: ['通算の上限', '日'],
+  maxTimes: ['分割の上限', '回'],
+  daysOk: ['日数は上限内', '条件'],
+  timesOk: ['回数は上限内', '条件'],
+}
+const basicPension: Row = {
+  remainingYears: ['年齢の不足', '年'],
+  remainingMonths: ['受給資格期間の不足', 'か月'],
+}
+const grant: Row = {
+  days: ['支給対象', '日'],
+  dailyBase: ['標準報酬日額', '円'],
+  daily: ['1日分の手当金', '円'],
+  total: ['手当金の合計', '円'],
+}
+const coRate: Row = { percent: ['窓口負担率', '%'] }
+const entitlement: Row = { met: ['要件充足', '条件'] }
+const income: Row = { base: ['端数処理後', '円'], tax: ['算出額', '円'] }
+const amounts: Record<string, Row> = {
+  break: { required: ['必要な休憩', '分'], shortfall: ['不足時間', '分'] },
+  leave: { grant: ['付与日数', '日'], band: ['付与区分', '付与'] },
+  designation: { remaining: ['残りの指定', '日'] },
+  notice: { days: ['平均賃金', '日分'] },
+  conversion: { eligible: ['要件充足', '条件'] },
+  postpartum: { restricted: ['就業制限', '条件'] },
+  wage: { floor: ['地域別最低賃金', '円'], effective: ['発効日', '日付'], deficit: ['1時間の不足額', '円'] },
+  'wage-conversion': conversion,
+  'wage-commission': conversion,
+  holiday: { name: ['名称', '文字'], kind: ['種類', '分類'] },
+  adult: { adult: ['成年年齢以上', '条件'], threshold: ['満18年経過後', '日付'] },
+  election: { minimum: ['必要年齢', '歳'], reached: ['年齢到達日', '日付'], ...entitlement },
+  period: { first: ['起算日', '日付'], end: ['末日', '日付'], adjusted: ['調整後', '日付'] },
+  registry: { end: ['末日', '日付'] },
+  appeal: proceedings,
+  suit: proceedings,
+  'court-day': { adjusted: ['調整後', '日付'] },
+  inheritance: {
+    spouse: ['配偶者', '持分'],
+    children: ['子・各人', '持分'],
+    grandchildren: ['孫・各人', '持分'],
+    ancestors: ['直系尊属・各人', '持分'],
+    full: ['両親が同じ・各人', '持分'],
+    half: ['片親が同じ・各人', '持分'],
+  },
+  allowance: { count: ['算入人数', '人'], amount: ['基礎控除', '円'] },
+  estate: { tax: ['算出額', '円'] },
+  income,
+  gift: { ...income, generalTax: ['一般分', '円'], preferredTax: ['特例分', '円'] },
+  interest: rate,
+  damages: rate,
+  cancellation: { excess: ['超過分', '円'] },
+  'consumer-delay': rate,
+  cooling: { days: ['日数', '日'], end: ['末日', '日付'] },
+  'mail-return': { end: ['末日', '日付'] },
+  minor: { consent: ['同意が必要', '条件'] },
+  land: { minimum: ['原則の期間', '年'], years: ['期間', '年'] },
+  building: { indefinite: ['期間の定めなし', '条件'] },
+  marriage: entitlement,
+  quorum: { needed: ['必要な出席', '人'], ...entitlement },
+  repass: { minimum: ['定足数', '人'], needed: ['必要な賛成', '人'], ...entitlement },
+  amendment: { lowerMin: ['衆院の必要数', '人'], upperMin: ['参院の必要数', '人'], ...entitlement },
+  stock: { minimum: ['定足数', '個'], needed: ['必要な賛成', '個'], ...entitlement },
+  childseat: { required: ['使用義務あり', '条件'], limit: ['義務の年齢上限（未満）', '歳'] },
+  sidewalk: { allowed: ['歩道を通行できる', '条件'] },
+  helmet: { role: ['確認した立場', '分類'], effort: ['努力義務あり', '条件'] },
+  blueticket: ageLimit,
+  license: { examAge: ['受験の年齢条件を満たす', '条件'], issueAge: ['交付の年齢条件を満たす', '条件'] },
+  stoptype: { parked: ['駐車に該当', '条件'] },
+  nostop: { limitCm: ['禁止範囲の境界', 'cm'], prohibited: ['駐停車禁止', '条件'] },
+  nopark: { limitCm: ['禁止範囲の境界', 'cm'], prohibited: ['駐車禁止', '条件'] },
+  clearance: { minimumCm: ['必要な余地', 'cm'], shortfallCm: ['不足幅', 'cm'] },
+  alcohol: ageLimit,
+  tobacco: ageLimit,
+  criminalage: { minimum: ['刑事責任年齢', '歳'], excluded: ['刑事未成年', '条件'] },
+  regulations: { minimum: ['常時使用する人数の下限', '人'], required: ['作成・届出が必要', '条件'] },
+  protection: { afterDays: ['休業後の制限期間', '日'], restricted: ['解雇制限あり', '条件'] },
+  hours: { dayOver: ['1日の超過時間', '分'], weekOver: ['週の超過時間', '分'] },
+  dayoff: { required: ['必要な休日', '日'], missing: ['不足日数', '日'] },
+  overtime: { limitMinutes: ['原則の限度', '分'], extra: ['超過時間', '分'] },
+  workload: {
+    totalLimit: ['期間合計の基準', '分'],
+    inclusive: ['基準ちょうどを含む', '条件'],
+    within: ['基準を満たす', '条件'],
+  },
+  premium: { extraRate: ['最低割増率', '%'], totalRate: ['通常分を含む率', '%'] },
+  suspension: {
+    rate: ['平均賃金に対する率', '%'],
+    thresholdTenths: ['基準額', '十分の一円'],
+    enough: ['最低額を満たす', '条件'],
+  },
+  finalpay: { deadline: ['請求からの期限', '日'], over: ['超過日数', '日'] },
+  prenatal: { weeks: ['出産前の期間', '週'], days: ['日数換算', '日'] },
+  feeding: { times: ['1日の回数', '回'], minutesEach: ['1回あたりの時間', '分'] },
+  retirement: { minimumMet: ['定年の下限を満たす', '条件'], measures: ['雇用確保措置が必要', '条件'] },
+  childcare: daysOff,
+  carebreak: daysOff,
+  careleave: splitLeave,
+  papaleave: splitLeave,
+
+  national: { category: ['国民年金の区分', '区分'] },
+  kosei: { member: ['被保険者に該当', '条件'] },
+  pensionbase: basicPension,
+  pensionwork: { ...basicPension, employeePeriod: ['厚生年金の期間あり', '条件'] },
+  pensionstart: { reached: ['年齢到達日', '日付'], startMonth: ['支給開始月', '月分'] },
+  pensionpay: { nominal: ['調整前の支払日', '日付'], paidOn: ['定期支払日', '日付'] },
+  pensiondue: { nominal: ['調整前の納期限', '日付'], due: ['納期限', '日付'] },
+  pensionfee: {
+    base: ['通常の月額', '円'],
+    add: ['付加保険料', '円'],
+    monthly: ['毎月の合計', '円'],
+    annual: ['12か月の合計', '円'],
+  },
+  jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
+  jobmonth: { months: ['算入できる期間', 'か月'] },
+  jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  jobwait: { remaining: ['待期の残り', '日'] },
+  jobdays: { days: ['所定給付日数', '日'] },
+  jobsenior: { maximum: ['期間区分の上限', '日分'], days: ['給付額の算定日数', '日分'] },
+  standardpay: { grade: ['等級', '等級'], standard: ['標準報酬月額', '円'] },
+  sick: grant,
+  maternity: {
+    start: ['支給対象の初日', '日付'],
+    end: ['支給対象の末日', '日付'],
+    delay: ['予定日超過', '日'],
+    ...grant,
+  },
+  baby: { additional: ['1児の加算額', '円'], each: ['1児の支給額', '円'], total: ['一時金の合計', '円'] },
+  benefitlimit: { start: ['時効の起算日', '日付'], end: ['補正前の満了日', '日付'] },
+  voluntary: {
+    qualified: ['加入期間を満たす', '条件'],
+    start: ['資格喪失日', '日付'],
+    nominal: ['20日目', '日付'],
+    end: ['申出期限', '日付'],
+  },
+  nhi: { start: ['資格取得日', '日付'], day14: ['届出の14日目', '日付'] },
+  copay: { ...coRate, schoolEnd: ['就学前区分の末日', '日付'], older: ['70歳区分の開始日', '日付'] },
+  seniorcover: { included: ['医療制度の対象', '条件'] },
+  seniorrate: coRate,
+  carecover: { category: ['介護保険の区分', '区分'] },
+  childamount: {
+    regularOlder: ['通常額の年長児', '人'],
+    regularYoung: ['通常額の年少児', '人'],
+    added: ['第3子以降', '人'],
+    amount: ['児童手当の月額', '円'],
+  },
+  childage: {
+    revised: ['3歳の区分変更', '月分'],
+    last: ['支給対象の末日', '日付'],
+    siblingEnd: ['加算で数える年齢の末日', '日付'],
+  },
+  childrequest: {
+    fifteenth: ['事由翌日から15日目', '日付'],
+    exception: ['15日特例の適用', '条件'],
+    first: ['支給開始月', '月分'],
+  },
+  childmonth: {
+    payment: ['定期支払月', '月分'],
+    earlier: ['対象月の最初', '月分'],
+    later: ['対象月の最後', '月分'],
+  },
+}
+function info(rule: string, key: string) {
+  const row = Object.hasOwn(amounts, rule) ? amounts[rule] : undefined
+  return row && Object.hasOwn(row, key) ? row[key] : undefined
+}
+export function metricLabel(rule: string, key: string) {
+  return info(rule, key)?.[0] ?? key
+}
+export function metricUnit(rule: string, key: string) {
+  return info(rule, key)?.[1]
+}
+export function compareAmount(rule: string, key: string) {
+  const unit = metricUnit(rule, key)
+  return unit && !['条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字'].includes(unit)
+}
+const format = (n: number) => n.toLocaleString('ja-JP')
+export function metricValue(rule: string, key: string, val: unknown): string {
+  const unit = metricUnit(rule, key)
+  const s = String(val)
+  if (unit === '持分' && s === '1') return '全部（1）'
+  if (unit === '分類') return Object.hasOwn(classes, s) ? classes[s] : s
+  if (unit === '時間額' && /^\d+ 円$/.test(s)) return format(Number.parseInt(s, 10)) + '円'
+  if (unit === '月分' && /^\d{4}-\d\d(?:-01)?$/.test(s))
+    return s.slice(0, 4) + '年' + Number(s.slice(5, 7)) + '月'
+  if (typeof val !== 'number' || !unit) return s
+  switch (unit) {
+    case '条件':
+      return val === 1 ? 'はい' : val === 0 ? 'いいえ' : s
+    case '区分':
+      return val ? '第' + val + '号' : '対象外'
+    case '等級':
+      return '第' + val + '級'
+    case '付与':
+      return val === 5 ? '通常付与' : '週' + val + '日相当'
+    case '年率':
+      return format(val / 100) + '%'
+    case '超過率':
+      return format(val / 100) + 'ポイント'
+    case '十分の一円':
+      return format(val / 10) + '円'
+    case '持分':
+    case '日付':
+    case '月分':
+    case '文字':
+    case '時間額':
+      return s
+    default:
+      return format(val) + unit
+  }
+}

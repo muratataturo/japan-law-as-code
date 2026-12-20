@@ -3831,5 +3831,803 @@
         ]
       }
     ]
+  },
+  {
+    "file": "medical",
+    "title": "健康保険の各等級の下限を除外",
+    "before": "remuneration >= lower",
+    "after": "remuneration > lower",
+    "caught": [
+      "standardpay-threshold",
+      "standardpay-last"
+    ],
+    "differences": [
+      {
+        "id": "standardpay-threshold",
+        "rule": "standardpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "grade",
+            "expected": 22,
+            "actual": 21
+          },
+          {
+            "key": "standard",
+            "expected": 300000,
+            "actual": 280000
+          }
+        ]
+      },
+      {
+        "id": "standardpay-last",
+        "rule": "standardpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "grade",
+            "expected": 50,
+            "actual": 49
+          },
+          {
+            "key": "standard",
+            "expected": 1390000,
+            "actual": 1330000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "傷病手当金の待期を1日短縮",
+    "before": "absent - 3",
+    "after": "absent - 2",
+    "caught": [
+      "sick-daily",
+      "sick-three",
+      "sick-four",
+      "sick-paid"
+    ],
+    "differences": [
+      {
+        "id": "sick-daily",
+        "rule": "sick",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 7,
+            "actual": 8
+          },
+          {
+            "key": "total",
+            "expected": 26460,
+            "actual": 30240
+          }
+        ]
+      },
+      {
+        "id": "sick-three",
+        "rule": "sick",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "total",
+            "expected": 0,
+            "actual": 6667
+          }
+        ]
+      },
+      {
+        "id": "sick-four",
+        "rule": "sick",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "total",
+            "expected": 6667,
+            "actual": 13334
+          }
+        ]
+      },
+      {
+        "id": "sick-paid",
+        "rule": "sick",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 27,
+            "actual": 28
+          },
+          {
+            "key": "total",
+            "expected": 162000,
+            "actual": 168000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "出産手当金で出産日を日数に含めない",
+    "before": "1 - prior",
+    "after": "0 - prior",
+    "caught": [
+      "maternity-due",
+      "maternity-late",
+      "maternity-twins"
+    ],
+    "differences": [
+      {
+        "id": "maternity-due",
+        "rule": "maternity",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-30",
+            "actual": "2026-04-29"
+          }
+        ]
+      },
+      {
+        "id": "maternity-late",
+        "rule": "maternity",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-30",
+            "actual": "2026-04-29"
+          }
+        ]
+      },
+      {
+        "id": "maternity-twins",
+        "rule": "maternity",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-02-24",
+            "actual": "2026-02-23"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "出産育児一時金の加算を減算",
+    "before": "488000 + additional",
+    "after": "488000 - additional",
+    "caught": [
+      "baby-one",
+      "baby-twins"
+    ],
+    "differences": [
+      {
+        "id": "baby-one",
+        "rule": "baby",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "total",
+            "expected": 500000,
+            "actual": 476000
+          }
+        ]
+      },
+      {
+        "id": "baby-twins",
+        "rule": "baby",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "total",
+            "expected": 1000000,
+            "actual": 952000
+          },
+          {
+            "key": "each",
+            "expected": 500000,
+            "actual": 476000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "健康保険給付の消滅時効を1か月短縮",
+    "before": "lastDay(start, 24)",
+    "after": "lastDay(start, 23)",
+    "caught": [
+      "benefitlimit-rest",
+      "benefitlimit-day",
+      "benefitlimit-birth",
+      "benefitlimit-month"
+    ],
+    "differences": [
+      {
+        "id": "benefitlimit-rest",
+        "rule": "benefitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-07-15",
+            "actual": "2028-06-15"
+          }
+        ]
+      },
+      {
+        "id": "benefitlimit-day",
+        "rule": "benefitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-06-13",
+            "actual": "2028-05-13"
+          }
+        ]
+      },
+      {
+        "id": "benefitlimit-birth",
+        "rule": "benefitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-02-28",
+            "actual": "2026-01-31"
+          }
+        ]
+      },
+      {
+        "id": "benefitlimit-month",
+        "rule": "benefitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-02-29",
+            "actual": "2028-01-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "任意継続でちょうど2か月を除く",
+    "before": "continuous >= 2",
+    "after": "continuous > 2",
+    "caught": [
+      "voluntary-two",
+      "voluntary-saturday",
+      "voluntary-winter",
+      "voluntary-future"
+    ],
+    "differences": [
+      {
+        "id": "voluntary-two",
+        "rule": "voluntary",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "qualified",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": null
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-10-20",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-10-20",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "voluntary-saturday",
+        "rule": "voluntary",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-06-20",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-06-22",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "voluntary-winter",
+        "rule": "voluntary",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-29",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2027-01-04",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "voluntary-future",
+        "rule": "voluntary",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "国保で資格取得日を算入しない",
+    "before": "dayAfter(start, 13)",
+    "after": "dayAfter(start, 14)",
+    "caught": [
+      "nhi-lost",
+      "nhi-year",
+      "nhi-leap"
+    ],
+    "differences": [
+      {
+        "id": "nhi-lost",
+        "rule": "nhi",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2026-10-14",
+            "actual": "2026-10-15"
+          }
+        ]
+      },
+      {
+        "id": "nhi-year",
+        "rule": "nhi",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2027-01-14",
+            "actual": "2027-01-15"
+          }
+        ]
+      },
+      {
+        "id": "nhi-leap",
+        "rule": "nhi",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2024-03-13",
+            "actual": "2024-03-14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "就学前の区分から年度末を除外",
+    "before": "serviceDay <= schoolEnd ? 20",
+    "after": "serviceDay < schoolEnd ? 20",
+    "caught": [
+      "copay-school"
+    ],
+    "differences": [
+      {
+        "id": "copay-school",
+        "rule": "copay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "percent",
+            "expected": 20,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "後期高齢者医療の開始年齢を1年遅らせる",
+    "before": "age >= 75 ||",
+    "after": "age > 75 ||",
+    "caught": [
+      "seniorcover-birthday"
+    ],
+    "differences": [
+      {
+        "id": "seniorcover-birthday",
+        "rule": "seniorcover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "所得に応じた2割負担を除く",
+    "before": "'middle' ? 20 : 10",
+    "after": "'middle' ? 10 : 10",
+    "caught": [
+      "seniorrate-middle"
+    ],
+    "differences": [
+      {
+        "id": "seniorrate-middle",
+        "rule": "seniorrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "percent",
+            "expected": 20,
+            "actual": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "介護保険の第2号から40歳を除く",
+    "before": "age >= 40 &&",
+    "after": "age > 40 &&",
+    "caught": [
+      "carecover-forty"
+    ],
+    "differences": [
+      {
+        "id": "carecover-forty",
+        "rule": "carecover",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": 2,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "年長者がいるときの児童手当の順位を下げる",
+    "before": "2 - siblings",
+    "after": "2 + siblings",
+    "caught": [
+      "childamount-third",
+      "childamount-siblings"
+    ],
+    "differences": [
+      {
+        "id": "childamount-third",
+        "rule": "childamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "regularYoung",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "added",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "amount",
+            "expected": 40000,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "childamount-siblings",
+        "rule": "childamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "regularOlder",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "regularYoung",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "added",
+            "expected": 2,
+            "actual": 0
+          },
+          {
+            "key": "amount",
+            "expected": 60000,
+            "actual": 25000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "児童手当で初日生まれの3歳の特例を除外",
+    "before": "born.endsWith('-01') ? dayAfter(third) : third",
+    "after": "born.endsWith('-01') ? third : third",
+    "caught": [
+      "childage-first",
+      "childage-newyear"
+    ],
+    "differences": [
+      {
+        "id": "childage-first",
+        "rule": "childage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "revised",
+            "expected": "2011-05-01",
+            "actual": "2011-04-01"
+          }
+        ]
+      },
+      {
+        "id": "childage-newyear",
+        "rule": "childage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "revised",
+            "expected": "2026-02-01",
+            "actual": "2026-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "児童手当の15日特例の最終日を除外",
+    "before": "applied <= fifteenth",
+    "after": "applied < fifteenth",
+    "caught": [
+      "childrequest-fifteen"
+    ],
+    "differences": [
+      {
+        "id": "childrequest-fifteen",
+        "rule": "childrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "exception",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "medical",
+    "title": "児童手当の定期払いを奇数月に変更",
+    "before": "% 2 === 1 ? 1 : 2",
+    "after": "% 2 === 1 ? 2 : 1",
+    "caught": [
+      "childmonth-even",
+      "childmonth-odd",
+      "childmonth-start"
+    ],
+    "differences": [
+      {
+        "id": "childmonth-even",
+        "rule": "childmonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "payment",
+            "expected": "2027-02",
+            "actual": "2027-01"
+          },
+          {
+            "key": "earlier",
+            "expected": "2026-12",
+            "actual": "2026-11"
+          },
+          {
+            "key": "later",
+            "expected": "2027-01",
+            "actual": "2026-12"
+          }
+        ]
+      },
+      {
+        "id": "childmonth-odd",
+        "rule": "childmonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "payment",
+            "expected": "2026-12",
+            "actual": "2027-01"
+          },
+          {
+            "key": "earlier",
+            "expected": "2026-10",
+            "actual": "2026-11"
+          },
+          {
+            "key": "later",
+            "expected": "2026-11",
+            "actual": "2026-12"
+          }
+        ]
+      },
+      {
+        "id": "childmonth-start",
+        "rule": "childmonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "payment",
+            "expected": "2024-12",
+            "actual": "2024-11"
+          }
+        ]
+      }
+    ]
   }
 ]

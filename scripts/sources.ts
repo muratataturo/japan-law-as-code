@@ -138,9 +138,12 @@ const data: Snapshot = refresh ? { asOf, laws: {} } : parseSnapshot(JSON.parse(r
 assert.equal(data.asOf, asOf)
 let count = 0
 for (const [name, [id, numbers]] of Object.entries(selection)) {
+  const row = rows.get(id)
+  assert.ok(row, '法令索引に ' + id + ' がありません。')
   if (online || refresh) {
-    const url =
-      'law_data/' + id + '?asof=' + asOf + '&response_format=json&omit_amendment_suppl_provision=true'
+    // 健康保険法は基準日を指定しても 404004 の場合がある。索引に固定した同じ日の改正IDで取得する。
+    const ref = name === 'health' ? row[5] + '?' : id + '?asof=' + asOf + '&'
+    const url = 'law_data/' + ref + 'response_format=json&omit_amendment_suppl_provision=true'
     const fetched = extract(await get(url), id, numbers)
     if (refresh) data.laws[name] = fetched
     else assert.deepEqual(fetched, data.laws[name], name + ' changed, review before refreshing')
@@ -148,8 +151,6 @@ for (const [name, [id, numbers]] of Object.entries(selection)) {
   }
   const law = data.laws[name]
   assert.equal(law.id, id)
-  const row = rows.get(id)
-  assert.ok(row, '法令索引に ' + id + ' がありません。')
   assert.equal(law.title, row[1])
   assert.equal(law.revision, row[5])
   assert.deepEqual(Object.keys(law.articles).sort(), numbers.split(' ').sort())

@@ -53,6 +53,86 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'standardpay':
+      equal(decide(kind, { applicability, remuneration: x }).values.grade, y)
+      break
+    case 'sick': {
+      const r = decide(kind, { applicability, absent: 4, average: x })
+      equal(r.values.dailyBase, y)
+      equal(r.values.daily, z)
+      break
+    }
+    case 'absence':
+      equal(decide('sick', { applicability, absent: x, average: 300000 }).values.days, y)
+      break
+    case 'maternity': {
+      const r = decide(kind, {
+        applicability: y ? 'multiple' : 'single',
+        expectedBirth: iso(20000),
+        actualBirth: iso(x),
+        average: 170000,
+      })
+      equal(r.values.start, iso(z))
+      equal(r.values.end, iso(x + 56))
+      equal(r.values.days, u)
+      equal(r.values.total, u * v)
+      break
+    }
+    case 'baby':
+      equal(decide(kind, { applicability: 'basic', infants: x }).values.total, y)
+      equal(decide(kind, { applicability: 'included', infants: x }).values.total, z)
+      break
+    case 'benefitlimit': {
+      const a = decide(kind, { applicability: 'birth', trigger: iso(x) })
+      const b = decide(kind, { applicability: 'high', trigger: iso(x) })
+      equal(a.values.start, iso(y))
+      equal(a.values.end, iso(z))
+      equal(b.values.start, iso(u))
+      equal(b.values.end, iso(v))
+      break
+    }
+    case 'retired':
+      equal(decide('nhi', { applicability, retired: iso(x) }).values.day14, iso(y))
+      equal(decide('voluntary', { applicability, continuous: 2, retired: iso(x) }).values.nominal, iso(z))
+      break
+    case 'medicalAge':
+      equal(decide('seniorcover', { applicability: 'ordinary', age: x }).values.included, y)
+      if (x >= 65) equal(decide('seniorcover', { applicability: 'recognized', age: x }).values.included, z)
+      equal(decide('carecover', { applicability: 'none', age: x }).values.category, u)
+      equal(decide('carecover', { applicability: 'insured', age: x }).values.category, v)
+      break
+    case 'seniorrate':
+      equal(decide(kind, { applicability: ['ordinary', 'middle', 'active'][x] }).values.percent, y)
+      break
+    case 'childamount': {
+      const r = decide(kind, { applicability, siblings: x, older: y, underThree: z })
+      equal(r.values.added, u)
+      equal(r.values.amount, v)
+      break
+    }
+    case 'copay': {
+      const r = decide(kind, { born: iso(x), serviceDay: iso(y), applicability: 'normal' })
+      equal(r.values.percent, z)
+      equal(r.values.schoolEnd, iso(u))
+      equal(r.values.older, iso(v))
+      break
+    }
+    case 'childage': {
+      const r = decide(kind, { applicability, born: iso(x) })
+      equal(r.values.revised, iso(y))
+      equal(r.values.last, iso(z))
+      equal(r.values.siblingEnd, iso(u))
+      break
+    }
+    case 'childmonth':
+      equal(decide(kind, { applicability, coveredDay: iso(x) }).values.payment, iso(y).slice(0, 7))
+      break
+    case 'childrequest': {
+      const r = decide(kind, { applicability: 'birth', eventDay: iso(x), applied: iso(y) })
+      equal(r.values.exception, z)
+      equal(r.values.first, iso(u))
+      break
+    }
     case 'national':
       equal(decide('national', { age: x, applicability: 'own' }).values.category, y)
       equal(decide('national', { age: x, applicability: 'spouse' }).values.category, z)
@@ -555,6 +635,20 @@ try {
     counts[key] = (counts[key] ?? 0) + 1
   }
   assert.deepEqual(Object.keys(byRule).sort(), ruleNames, 'Missing TypeScript differential check')
+  assert.equal(counts.standardpay, 49 * 3)
+  assert.equal(counts.sick, 26641)
+  assert.equal(counts.absence, 365)
+  assert.equal(counts.maternity, 802)
+  assert.equal(counts.baby, 10)
+  assert.equal(counts.benefitlimit, 1827)
+  assert.equal(counts.retired, 365)
+  assert.equal(counts.medicalAge, 131)
+  assert.equal(counts.seniorrate, 3)
+  assert.equal(counts.childamount, 31 ** 3)
+  assert.equal(counts.copay, 1827 * 4)
+  assert.equal(counts.childage, 1827)
+  assert.equal(counts.childmonth, 303)
+  assert.equal(counts.childrequest, 9223 * 5)
   assert.equal(counts.regulations, 365)
   assert.equal(counts.protection, 366)
   assert.equal(counts.finalpay, 366)

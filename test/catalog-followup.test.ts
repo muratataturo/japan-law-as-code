@@ -23,7 +23,9 @@ test('第2回取得分から9,592件の索引を全バイト復元し、判定�
   })
   const before = new Map(parseCatalog(restored).map((row) => [row[0], row]))
   const after = new Map(parseCatalog(text).map((row) => [row[0], row]))
-  const verified = checkSelectedRevisions(changes.entries)
+  const verified = checkSelectedRevisions(changes.entries).filter((row) =>
+    changes.entries.some((e) => e.currentAtCheck === row.revision),
+  )
   const changed = Object.values(selection)
     .map(([id]) => id)
     .filter((id) => before.get(id)?.[5] !== after.get(id)?.[5])
@@ -102,6 +104,17 @@ test('判定用の照合記録で旧版、採用版、条、項数、本文の�
   const rows = checkSelectedRevisions(changes.entries)
   const traffic = rows.find((x) => x.name === 'traffic')!
   assert.ok(traffic)
+  const care = rows.find((r) => r.name === 'nursingInsurance')!
+  assert.equal(care.previous, '409AC0000000123_20261001_507AC0000000087')
+  assert.equal(care.revision, '409AC0000000123_20261218_508AC0000000098')
+  assert.ok(care.articles.includes('9'))
+  assert.throws(() =>
+    checkSelectedRevisions(
+      changes.entries,
+      undefined,
+      rows.filter((x) => x !== care),
+    ),
+  )
   for (const edit of [
     { previous: traffic.revision },
     { revision: traffic.previous },

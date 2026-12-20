@@ -43,6 +43,30 @@ const samples = [
 ]
 const moreSamples = [
   {
+    title: '出生届と児童手当',
+    text: '子どもが生まれました。出生届と児童手当の申請期限を教えて',
+    icon: CalendarDays,
+    tone: 'berry',
+  },
+  {
+    title: '出産の一時金と手当金',
+    text: '出産育児一時金と出産手当金の違いとそれぞれの金額を知りたい',
+    icon: HandHeart,
+    tone: 'pine',
+  },
+  {
+    title: '退職後の医療保険',
+    text: '退職後に任意継続する期限と国保へ切り替える期限の違いは？',
+    icon: ArrowLeftRight,
+    tone: 'teal',
+  },
+  {
+    title: '児童手当ときょうだい',
+    text: '児童手当は何歳までもらえる？第3子の加算と月額は？',
+    icon: Wallet,
+    tone: 'clay',
+  },
+  {
     title: '残業時間と割増率',
     text: '時間外労働の上限、休日労働込みの上限、深夜の割増率を比べたい',
     icon: Timer,

@@ -34,6 +34,7 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
 })
 
 test('既知の取引・議案・行為・投票区分だけで参照先を絞り込み、JSONにも記録する', async () => {
+  assert.deepEqual(decide('voluntary', { retired: '2026-05-31' }).refs, ['health.3.4', 'health.37.1'])
   const cases = [
     ['stock', { kind: 'special' }, 'company.309.2'],
     ['stock', { kind: 'ordinary', total: -1 }, 'company.309.1'],

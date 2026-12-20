@@ -1,20 +1,21 @@
 {
-  "engineId": "6910290305206e2e271bb1b6803106d3e6435f09562b24ea2fc6ff264a91c633",
-  "overall": 4813865,
+  "engineId": "4651d94e043e8660e615c21d6ba8b46a6dc7c5c6e12df8ecd594b9d26f4d9d64",
+  "overall": 5108556,
   "counts": {
-    "unmet": 1381658,
-    "met": 2602480,
-    "review": 94987,
-    "missing": 221,
-    "invalid": 70687,
-    "calculated": 663832
+    "unmet": 1382613,
+    "met": 2602602,
+    "review": 101578,
+    "missing": 258,
+    "invalid": 83660,
+    "calculated": 937845
   },
-  "examples": 535,
-  "exampleDigest": "8011dbb79931418681a15508029924882881a6c31dc73cdb57af82ec8e5c3659",
-  "scenariosHash": "2679dc539474b4cccb59f11c26e6428e1dbecbdc93f1c1793caa92c0894979ae",
+  "examples": 647,
+  "exampleDigest": "6f261ce239f70038aa9aa05fffab982c7426a61cba27fb1b36cd1b4d705ab025",
+  "scenariosHash": "f5e6ef884a052e2abb2cd414d22d1857f7c6a4f7682f22c1b98c1c33f993966e",
   "results": [
     {
       "rule": "wage",
+      "source": "checks/scenarios.ts",
       "method": "47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較",
       "rows": 255650,
       "counts": {
@@ -50,6 +51,7 @@
     },
     {
       "rule": "wage-conversion",
+      "source": "checks/scenarios.ts",
       "method": "日給から逆算した必要月額の上下1円。年間1〜366日・日ごとの所定時間・除外賃金を変え、整数で切り上げた必要額と照合",
       "rows": 158147,
       "counts": {
@@ -79,6 +81,7 @@
     },
     {
       "rule": "wage-commission",
+      "source": "checks/scenarios.ts",
       "method": "月間の総労働時間1〜744時間。所定時間・固定給を変え、必要な歩合給を有理数で逆算し境界の1円前後を比較",
       "rows": 89310,
       "counts": {
@@ -108,6 +111,7 @@
     },
     {
       "rule": "break",
+      "source": "checks/scenarios.ts",
       "method": "1日内の実労働と休憩の組合せを1分刻みで調べ、合計が1日を1分超える入力も検査",
       "rows": 1040415,
       "counts": {
@@ -130,6 +134,7 @@
     },
     {
       "rule": "leave",
+      "source": "checks/scenarios.ts",
       "method": "全労働日1〜366日の全出勤数を欠勤許容日数で判定。比例付与表は全7列・日数・週30時間の前後を照合",
       "rows": 84029,
       "counts": {
@@ -158,6 +163,7 @@
     },
     {
       "rule": "designation",
+      "source": "checks/scenarios.ts",
       "method": "法定付与0〜20日、請求・計画取得0〜40日を全組合せで比較",
       "rows": 875,
       "counts": {
@@ -178,6 +184,7 @@
     },
     {
       "rule": "notice",
+      "source": "checks/scenarios.ts",
       "method": "予告期間0〜3,650日と、30日に届くまでの最小の追加日数を照合",
       "rows": 3660,
       "counts": {
@@ -198,6 +205,7 @@
     },
     {
       "rule": "conversion",
+      "source": "checks/scenarios.ts",
       "method": "契約1〜60件・通算1〜240か月で、月数と契約数の矛盾を含め検査",
       "rows": 14414,
       "counts": {
@@ -219,6 +227,7 @@
     },
     {
       "rule": "postpartum",
+      "source": "checks/scenarios.ts",
       "method": "産後365日 × 本人の請求3区分 × 医師の判断3区分。未確認の分岐を含む",
       "rows": 3297,
       "counts": {
@@ -240,6 +249,7 @@
     },
     {
       "rule": "holiday",
+      "source": "checks/scenarios.ts",
       "method": "2022〜2027年の毎日を内閣府のCSVで照合。休日の内訳は同府の備考と比較",
       "rows": 2196,
       "counts": {
@@ -263,6 +273,7 @@
     },
     {
       "rule": "adult",
+      "source": "checks/scenarios.ts",
       "method": "連続8年分の生年月日を18年後の前後5日間で検査。2月29日の年繰上げを含む",
       "rows": 14619,
       "counts": {
@@ -289,6 +300,7 @@
     },
     {
       "rule": "election",
+      "source": "checks/scenarios.ts",
       "method": "国政選挙の投票と6種類の被選挙権を年齢の境界5日間で比較",
       "rows": 51147,
       "counts": {
@@ -315,6 +327,7 @@
     },
     {
       "rule": "period",
+      "source": "checks/scenarios.ts",
       "method": "初日算入・不算入と、日・週・月・年の末日を暦計算の別式で比較",
       "rows": 46771,
       "counts": {
@@ -338,6 +351,7 @@
     },
     {
       "rule": "registry",
+      "source": "checks/scenarios.ts",
       "method": "国内の出生と死亡の届出期間を4年分の日付から初日算入で確認",
       "rows": 2933,
       "counts": {
@@ -359,6 +373,7 @@
     },
     {
       "rule": "appeal",
+      "source": "checks/scenarios.ts",
       "method": "毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較",
       "rows": 4548,
       "counts": {
@@ -381,6 +396,7 @@
     },
     {
       "rule": "suit",
+      "source": "checks/scenarios.ts",
       "method": "毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較",
       "rows": 4548,
       "counts": {
@@ -406,6 +422,7 @@
     },
     {
       "rule": "court-day",
+      "source": "checks/scenarios.ts",
       "method": "民事訴訟の休日調整を内閣府データ・土日・年末年始から逆順に計算",
       "rows": 2199,
       "counts": {
@@ -431,6 +448,7 @@
     },
     {
       "rule": "inheritance",
+      "source": "checks/scenarios.ts",
       "method": "配偶者の有無と第1〜第3順位の人数を変化。均等な取り分の逆数で確認",
       "rows": 632,
       "counts": {
@@ -453,6 +471,7 @@
     },
     {
       "rule": "allowance",
+      "source": "checks/scenarios.ts",
       "method": "養子の算入人数、実子の有無と上限を検査。実子あり・他の相続人0人は保留",
       "rows": 395,
       "counts": {
@@ -476,6 +495,7 @@
     },
     {
       "rule": "estate",
+      "source": "checks/scenarios.ts",
       "method": "配偶者と子1〜6人の仮定取得額を国税庁の速算表で計算し、総額と比較",
       "rows": 20005,
       "counts": {
@@ -499,6 +519,7 @@
     },
     {
       "rule": "income",
+      "source": "checks/scenarios.ts",
       "method": "0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合",
       "rows": 330010,
       "counts": {
@@ -520,6 +541,7 @@
     },
     {
       "rule": "gift",
+      "source": "checks/scenarios.ts",
       "method": "控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較",
       "rows": 105017,
       "counts": {
@@ -544,6 +566,7 @@
     },
     {
       "rule": "interest",
+      "source": "checks/scenarios.ts",
       "method": "10万・100万円の前後10円を1円刻み、年0〜25%を0.01ポイント刻みで照合",
       "rows": 105061,
       "counts": {
@@ -565,6 +588,7 @@
     },
     {
       "rule": "damages",
+      "source": "checks/scenarios.ts",
       "method": "営業・非営業、元本区分ごとに年0〜30%を0.01ポイント刻みで検査",
       "rows": 18020,
       "counts": {
@@ -590,6 +614,7 @@
     },
     {
       "rule": "cancellation",
+      "source": "checks/scenarios.ts",
       "method": "解約料と確認済みの平均的損害を1円単位の差額から検査",
       "rows": 7018,
       "counts": {
@@ -611,6 +636,7 @@
     },
     {
       "rule": "consumer-delay",
+      "source": "checks/scenarios.ts",
       "method": "単利年率0〜30%で境界と超過分を検査",
       "rows": 3010,
       "counts": {
@@ -632,6 +658,7 @@
     },
     {
       "rule": "cooling",
+      "source": "checks/scenarios.ts",
       "method": "うるう年366日 × 6類型 × 受領から25日分と通販の保留",
       "rows": 55281,
       "counts": {
@@ -667,6 +694,7 @@
     },
     {
       "rule": "mail-return",
+      "source": "checks/scenarios.ts",
       "method": "4年分の引渡日ごとに、特約なし・表示あり・未確認を比較",
       "rows": 4391,
       "counts": {
@@ -689,6 +717,7 @@
     },
     {
       "rule": "minor",
+      "source": "checks/scenarios.ts",
       "method": "有償の契約と例外3類型、事実評価が必要な場合を全件比較",
       "rows": 9,
       "counts": {
@@ -714,6 +743,7 @@
     },
     {
       "rule": "land",
+      "source": "checks/scenarios.ts",
       "method": "設定・初回更新・2回目以降の更新それぞれで合意期間0〜999年を検査",
       "rows": 3012,
       "counts": {
@@ -735,6 +765,7 @@
     },
     {
       "rule": "building",
+      "source": "checks/scenarios.ts",
       "method": "普通借家・定期借家・未確認を1〜1,200か月で比較",
       "rows": 3609,
       "counts": {
@@ -761,6 +792,7 @@
     },
     {
       "rule": "marriage",
+      "source": "checks/scenarios.ts",
       "method": "双方の満年齢0〜150歳の組合せを個別の不等式で確認",
       "rows": 22812,
       "counts": {
@@ -782,6 +814,7 @@
     },
     {
       "rule": "quorum",
+      "source": "checks/scenarios.ts",
       "method": "総議員1〜1,000人の全出席数と総数超過の矛盾を確認",
       "rows": 502511,
       "counts": {
@@ -803,6 +836,7 @@
     },
     {
       "rule": "repass",
+      "source": "checks/scenarios.ts",
       "method": "総議員1〜100人で全出席・賛成数を変化させ、分母2種類を照合",
       "rows": 176866,
       "counts": {
@@ -825,6 +859,7 @@
     },
     {
       "rule": "amendment",
+      "source": "checks/scenarios.ts",
       "method": "衆院465人・参院248人を仮定し、それぞれの全賛成数を独立に比較",
       "rows": 116055,
       "counts": {
@@ -846,6 +881,7 @@
     },
     {
       "rule": "stock",
+      "source": "checks/scenarios.ts",
       "method": "行使可能な議決権1〜100個の全出席・賛成数を普通決議・特別決議の両方で確認",
       "rows": 353722,
       "counts": {
@@ -868,6 +904,7 @@
     },
     {
       "rule": "childseat",
+      "source": "checks/scenarios.ts",
       "method": "0〜125歳で年齢条件と一般旅客・免除未確認を交差",
       "rows": 387,
       "counts": {
@@ -891,6 +928,7 @@
     },
     {
       "rule": "sidewalk",
+      "source": "checks/scenarios.ts",
       "method": "全年齢に標識・障害・安全・判断保留と指示の全パターンを組み合わせる",
       "rows": 1902,
       "counts": {
@@ -921,6 +959,7 @@
     },
     {
       "rule": "helmet",
+      "source": "checks/scenarios.ts",
       "method": "運転者、同乗者に着用させる運転者、保護責任者の3区分",
       "rows": 7,
       "counts": {
@@ -943,6 +982,7 @@
     },
     {
       "rule": "blueticket",
+      "source": "checks/scenarios.ts",
       "method": "0〜125歳で16歳未満の対象外を確認",
       "rows": 132,
       "counts": {
@@ -966,6 +1006,7 @@
     },
     {
       "rule": "license",
+      "source": "checks/scenarios.ts",
       "method": "各歳の全12か月で受験と取得の年齢条件を独立に比較",
       "rows": 1523,
       "counts": {
@@ -986,6 +1027,7 @@
     },
     {
       "rule": "stoptype",
+      "source": "checks/scenarios.ts",
       "method": "目的と運転者の状態で、独立に成立する2つの駐車条件と未確定を全件確認",
       "rows": 22,
       "counts": {
@@ -1008,6 +1050,7 @@
     },
     {
       "rule": "nostop",
+      "source": "checks/scenarios.ts",
       "method": "場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合",
       "rows": 8426,
       "counts": {
@@ -1031,6 +1074,7 @@
     },
     {
       "rule": "nopark",
+      "source": "checks/scenarios.ts",
       "method": "場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合",
       "rows": 6022,
       "counts": {
@@ -1054,6 +1098,7 @@
     },
     {
       "rule": "clearance",
+      "source": "checks/scenarios.ts",
       "method": "0〜12mで右側余地の不足分と、指定・例外未確認の保留を比較",
       "rows": 2411,
       "counts": {
@@ -1080,6 +1125,7 @@
     },
     {
       "rule": "alcohol",
+      "source": "checks/scenarios.ts",
       "method": "0〜125歳で成年年齢と20歳の境界を区別",
       "rows": 132,
       "counts": {
@@ -1102,6 +1148,7 @@
     },
     {
       "rule": "tobacco",
+      "source": "checks/scenarios.ts",
       "method": "0〜125歳で成年年齢と20歳の境界を区別",
       "rows": 132,
       "counts": {
@@ -1124,6 +1171,7 @@
     },
     {
       "rule": "criminalage",
+      "source": "checks/scenarios.ts",
       "method": "0〜125歳で刑法41条の除外と非除外を比較",
       "rows": 132,
       "counts": {
@@ -1143,6 +1191,7 @@
     },
     {
       "rule": "regulations",
+      "source": "checks/scenarios.ts",
       "method": "常用1〜1,000人と事業場単位が不明な場合を確認",
       "rows": 1010,
       "counts": {
@@ -1166,6 +1215,7 @@
     },
     {
       "rule": "protection",
+      "source": "checks/scenarios.ts",
       "method": "業務災害・産休について休業中から終了後365日目までと例外を照合",
       "rows": 2208,
       "counts": {
@@ -1191,6 +1241,7 @@
     },
     {
       "rule": "hours",
+      "source": "checks/scenarios.ts",
       "method": "日と週の枠を別々に比較し、実現できない合計は入力エラーにする",
       "rows": 21616,
       "counts": {
@@ -1219,6 +1270,7 @@
     },
     {
       "rule": "dayoff",
+      "source": "checks/scenarios.ts",
       "method": "休日0〜28日と毎週制・4週制・制度未確認を組み合わせる",
       "rows": 96,
       "counts": {
@@ -1244,6 +1296,7 @@
     },
     {
       "rule": "overtime",
+      "source": "checks/scenarios.ts",
       "method": "1年単位の変形制と一般について年・月の限度を1分刻みで比較",
       "rows": 49638,
       "counts": {
@@ -1271,6 +1324,7 @@
     },
     {
       "rule": "workload",
+      "source": "checks/scenarios.ts",
       "method": "単月と連続2〜6か月の各合計を1分刻みで、別計算の月平均から判定",
       "rows": 128132,
       "counts": {
@@ -1295,6 +1349,7 @@
     },
     {
       "rule": "premium",
+      "source": "checks/scenarios.ts",
       "method": "深夜と昼の割増率表全8区分と区分不明を比較",
       "rows": 17,
       "counts": {
@@ -1321,6 +1376,7 @@
     },
     {
       "rule": "suspension",
+      "source": "checks/scenarios.ts",
       "method": "平均賃金1円〜2万円について6割以上の最小整数円の直前・一致・直後を比較",
       "rows": 60015,
       "counts": {
@@ -1345,6 +1401,7 @@
     },
     {
       "rule": "finalpay",
+      "source": "checks/scenarios.ts",
       "method": "請求から0〜365日と争いがある金品を比較",
       "rows": 376,
       "counts": {
@@ -1369,6 +1426,7 @@
     },
     {
       "rule": "prenatal",
+      "source": "checks/scenarios.ts",
       "method": "単胎と多胎のそれぞれの週数と暦日数を確認",
       "rows": 6,
       "counts": {
@@ -1388,6 +1446,7 @@
     },
     {
       "rule": "feeding",
+      "source": "checks/scenarios.ts",
       "method": "0〜240か月と短時間等の要確認を照合",
       "rows": 491,
       "counts": {
@@ -1411,6 +1470,7 @@
     },
     {
       "rule": "retirement",
+      "source": "checks/scenarios.ts",
       "method": "定年1〜125歳で下限60歳と確保措置65歳の2条件を照合",
       "rows": 259,
       "counts": {
@@ -1434,6 +1494,7 @@
     },
     {
       "rule": "childcare",
+      "source": "checks/scenarios.ts",
       "method": "1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認",
       "rows": 36615,
       "counts": {
@@ -1458,6 +1519,7 @@
     },
     {
       "rule": "carebreak",
+      "source": "checks/scenarios.ts",
       "method": "1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認",
       "rows": 36615,
       "counts": {
@@ -1482,6 +1544,7 @@
     },
     {
       "rule": "careleave",
+      "source": "checks/scenarios.ts",
       "method": "1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認",
       "rows": 5490,
       "counts": {
@@ -1508,6 +1571,7 @@
     },
     {
       "rule": "papaleave",
+      "source": "checks/scenarios.ts",
       "method": "1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認",
       "rows": 5490,
       "counts": {
@@ -1535,6 +1599,7 @@
     },
     {
       "rule": "national",
+      "source": "checks/scenarios.ts",
       "method": "年齢0〜130歳と扶養の有無を全て組み合わせる。対象外なら区分0。",
       "rows": 272,
       "counts": {
@@ -1557,6 +1622,7 @@
     },
     {
       "rule": "kosei",
+      "source": "checks/scenarios.ts",
       "method": "通常の常用従業員を0〜130歳で比較。70歳から外す。",
       "rows": 141,
       "counts": {
@@ -1579,6 +1645,7 @@
     },
     {
       "rule": "pensionbase",
+      "source": "checks/scenarios.ts",
       "method": "受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。",
       "rows": 30616,
       "counts": {
@@ -1604,6 +1671,7 @@
     },
     {
       "rule": "pensionwork",
+      "source": "checks/scenarios.ts",
       "method": "受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。",
       "rows": 91821,
       "counts": {
@@ -1630,6 +1698,7 @@
     },
     {
       "rule": "pensionstart",
+      "source": "checks/scenarios.ts",
       "method": "1954〜2035年の全ての誕生日を走査。1日生まれ、うるう日、年またぎを暦で確認。",
       "rows": 29959,
       "counts": {
@@ -1656,6 +1725,7 @@
     },
     {
       "rule": "pensionpay",
+      "source": "checks/scenarios.ts",
       "method": "2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。",
       "rows": 2200,
       "counts": {
@@ -1682,6 +1752,7 @@
     },
     {
       "rule": "pensiondue",
+      "source": "checks/scenarios.ts",
       "method": "2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。",
       "rows": 2200,
       "counts": {
@@ -1707,6 +1778,7 @@
     },
     {
       "rule": "pensionfee",
+      "source": "checks/scenarios.ts",
       "method": "日本年金機構の公表月額と12か月の合計を付加保険料の有無で照合。",
       "rows": 12,
       "counts": {
@@ -1731,6 +1803,7 @@
     },
     {
       "rule": "jobcover",
+      "source": "checks/scenarios.ts",
       "method": "0〜週60時間まで1分刻みで継続見込み0〜62日と比較。",
       "rows": 226878,
       "counts": {
@@ -1755,6 +1828,7 @@
     },
     {
       "rule": "jobmonth",
+      "source": "checks/scenarios.ts",
       "method": "0〜31日と100時間までの全分を通常と再集計で比較。時間が日数の範囲を超える入力も含む。",
       "rows": 384079,
       "counts": {
@@ -1780,6 +1854,7 @@
     },
     {
       "rule": "jobqual",
+      "source": "checks/scenarios.ts",
       "method": "2年と直近1年の月数であり得ない内訳を区別し、離職区分ごとに必要期間を照合。",
       "rows": 665,
       "counts": {
@@ -1808,6 +1883,7 @@
     },
     {
       "rule": "jobwait",
+      "source": "checks/scenarios.ts",
       "method": "通算0〜1461日。初日と7日満了の残り日数を確認。",
       "rows": 1468,
       "counts": {
@@ -1829,6 +1905,7 @@
     },
     {
       "rule": "jobdays",
+      "source": "checks/scenarios.ts",
       "method": "給付日数の公表表を年数ごとに転置。離職区分3種、年齢0〜130歳、年数0〜65年を走査。",
       "rows": 25953,
       "counts": {
@@ -1854,6 +1931,7 @@
     },
     {
       "rule": "jobsenior",
+      "source": "checks/scenarios.ts",
       "method": "算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。",
       "rows": 42105,
       "counts": {
@@ -1874,6 +1952,391 @@
         "employment.37_3.1",
         "employment.37_4.1",
         "employment.37_4.5"
+      ]
+    },
+    {
+      "rule": "standardpay",
+      "source": "checks/medical.ts",
+      "method": "保存した健康保険法40条の表を読み、全50等級の両端とその内側、標準額を照合。",
+      "rows": 260,
+      "counts": {
+        "calculated": 250,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 251,
+        "missing": 252,
+        "invalid": 253
+      },
+      "sequenceHash": "d236503c28fbcd158adc73d02cd84da080f68215fe11c6e3f8c071e493cd73af",
+      "refs": [
+        "health.40.1"
+      ]
+    },
+    {
+      "rule": "sick",
+      "source": "checks/medical.ts",
+      "method": "連続1〜365日と50等級の日額。10円丸めの全折返し点で直前・直後を含めて検査。",
+      "rows": 31585,
+      "counts": {
+        "unmet": 150,
+        "calculated": 31420,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 4,
+        "review": 31571,
+        "missing": 31572,
+        "invalid": 31573
+      },
+      "sequenceHash": "546d1c7b1debe4af4f557e2ba99de8b3768dcb002f6b8a891c8520034dddea1e",
+      "refs": [
+        "health.103.1",
+        "health.104.1",
+        "health.108.1",
+        "health.99.1",
+        "health.99.2",
+        "health.99.4"
+      ]
+    },
+    {
+      "rule": "maternity",
+      "source": "checks/medical.ts",
+      "method": "予定日と出産日の差を前後で変え、単胎・多胎の期間を両端の日付から数え直す。",
+      "rows": 8178,
+      "counts": {
+        "calculated": 8160,
+        "review": 1,
+        "missing": 4,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 8161,
+        "missing": 8162,
+        "invalid": 8163
+      },
+      "sequenceHash": "619f1af3641077691e21bec2f256cec8bdebe5e09a2a6b11db2441fe792db5fd",
+      "refs": [
+        "health.102.1",
+        "health.102.2",
+        "health.103.1",
+        "health.108.2",
+        "health.99.2"
+      ]
+    },
+    {
+      "rule": "baby",
+      "source": "checks/medical.ts",
+      "method": "1〜10児、加算あり・なし。一人当たりの公表額を積算。",
+      "rows": 30,
+      "counts": {
+        "calculated": 20,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 21,
+        "missing": 22,
+        "invalid": 23
+      },
+      "sequenceHash": "9003de2b5de2556c3bd84cc143cc8da4362669df83c48993ea383336d485258d",
+      "refs": [
+        "health.101.1",
+        "health.114.1",
+        "healthOrder.36.1"
+      ]
+    },
+    {
+      "rule": "benefitlimit",
+      "source": "checks/medical.ts",
+      "method": "2000〜2032年の各日で、翌日起算と診療月翌月起算の違い、2年後のうるう日付近を検査。",
+      "rows": 48225,
+      "counts": {
+        "calculated": 48216,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 48217,
+        "missing": 48218,
+        "invalid": 48219
+      },
+      "sequenceHash": "2be643dd6915cc4b32c0a0a89d209656ad94c9618c566219ba2d6e826ab91520",
+      "refs": [
+        "civil.140.1",
+        "civil.143.2",
+        "health.193.1"
+      ]
+    },
+    {
+      "rule": "voluntary",
+      "source": "checks/medical.ts",
+      "method": "2026年の全退職日。加入期間と、内閣府休日・土日・協会けんぽ公表の年末年始を除く最初の受付日を照合。",
+      "rows": 2204,
+      "counts": {
+        "unmet": 730,
+        "calculated": 1460,
+        "review": 1,
+        "missing": 3,
+        "invalid": 10
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 3,
+        "review": 2191,
+        "missing": 2192,
+        "invalid": 2193
+      },
+      "sequenceHash": "974b23e06f01257e474cc0c76c700cebc10f630c28b919a1fdd5f7e85fe39034",
+      "refs": [
+        "civil.140.1",
+        "health.3.4",
+        "health.36.1",
+        "health.37.1",
+        "health.37.2",
+        "health.38.1",
+        "holiday.2.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "rule": "nhi",
+      "source": "checks/medical.ts",
+      "method": "2000〜2032年の退職翌日と当日を含む14日目を月末・年末をまたいで照合。",
+      "rows": 12063,
+      "counts": {
+        "calculated": 12054,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12055,
+        "missing": 12056,
+        "invalid": 12057
+      },
+      "sequenceHash": "8ca3966a33d730e706f871083f052795dd040ac50eb1df1f4e6412ea1fb03442",
+      "refs": [
+        "civil.140.1",
+        "health.36.1",
+        "nationalHealth.5.1",
+        "nationalHealth.6.1",
+        "nationalHealth.7.1",
+        "nationalHealth.9.1",
+        "nationalHealthRules.2.1",
+        "nationalHealthRules.3.1"
+      ]
+    },
+    {
+      "rule": "copay",
+      "source": "checks/medical.ts",
+      "method": "1996〜2004年の全誕生日で、就学、70歳の区分変更、75歳の移行前後。一般と現役並みを区別。",
+      "rows": 39469,
+      "counts": {
+        "calculated": 23016,
+        "invalid": 9873,
+        "review": 6577,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 11,
+        "missing": 39458
+      },
+      "sequenceHash": "a5ad8362c424fd2670c07c91a292e36c6570cbd48b0bd728cdfdb57145cbf1a4",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "health.110.2",
+        "health.74.1",
+        "nationalHealth.42.1",
+        "seniorHealth.50.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "seniorcover",
+      "source": "checks/medical.ts",
+      "method": "0〜130歳、通常と広域連合による認定あり。65歳未満との矛盾を分離。",
+      "rows": 272,
+      "counts": {
+        "unmet": 75,
+        "invalid": 72,
+        "met": 122,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 2,
+        "met": 132,
+        "review": 263,
+        "missing": 264
+      },
+      "sequenceHash": "7e72c153a93cb395de1a1be5997146caf361df10d8e257df953a14c25d5b149e",
+      "refs": [
+        "seniorHealth.50.1",
+        "seniorHealth.51.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "seniorrate",
+      "source": "checks/medical.ts",
+      "method": "所得区分の全選択肢と、未判定時の保留。",
+      "rows": 8,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "533efb47e8accde187cb39068c70ff2e4d81db1f6bd7e624b520d67cdfc1e63e",
+      "refs": [
+        "seniorHealth.67.1"
+      ]
+    },
+    {
+      "rule": "carecover",
+      "source": "checks/medical.ts",
+      "method": "0〜130歳の年齢と医療保険の有無を総当たり。",
+      "rows": 272,
+      "counts": {
+        "calculated": 262,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 263,
+        "missing": 264,
+        "invalid": 265
+      },
+      "sequenceHash": "be049e9f6becd00989686c4810723289ede1b285e99462c9901f1f5b5db8cf74",
+      "refs": [
+        "nursingInsurance.9.1"
+      ]
+    },
+    {
+      "rule": "childamount",
+      "source": "checks/medical.ts",
+      "method": "3つの人数を0〜30人まで総当たり。年長順に一人ずつ第何子かを数え、月額を合算。",
+      "rows": 29811,
+      "counts": {
+        "calculated": 29791,
+        "review": 1,
+        "missing": 4,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 29792,
+        "missing": 29793,
+        "invalid": 29794
+      },
+      "sequenceHash": "c023a56abc50b9d3083a06cbb68c2dac9e879eee934c873c260ff10fa338bd54",
+      "refs": [
+        "childPay.3.1",
+        "childPay.4.1",
+        "childPay.6.1",
+        "childPay.6.2",
+        "childPay.6.3"
+      ]
+    },
+    {
+      "rule": "childage",
+      "source": "checks/medical.ts",
+      "method": "2000〜2032年の全誕生日。4月1日と2日、初日と月末、うるう日の区切りを含む。",
+      "rows": 12063,
+      "counts": {
+        "calculated": 12054,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12055,
+        "missing": 12056,
+        "invalid": 12057
+      },
+      "sequenceHash": "8440740bc6411a019ecab44a2ae92b0ad39383e015085d5d2fea9b305efc7d9e",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "childPay.3.1",
+        "childPay.4.1",
+        "childPay.6.2",
+        "childPay.9.3",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "childrequest",
+      "source": "checks/medical.ts",
+      "method": "2025〜2028年の全事由日で、前日〜35日後に請求。出生と転出予定日の両方で月またぎの15日特例を検査。",
+      "rows": 108127,
+      "counts": {
+        "invalid": 2931,
+        "calculated": 105192,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 3,
+        "review": 108115,
+        "missing": 108116
+      },
+      "sequenceHash": "416cdaec5e2c976aa28df49d716481f14a144c873e2f03fc5cd653aefbeadf4c",
+      "refs": [
+        "childPay.7.1",
+        "childPay.8.2",
+        "childPay.8.3"
+      ]
+    },
+    {
+      "rule": "childmonth",
+      "source": "checks/medical.ts",
+      "method": "2024年10月から2200年12月までの全月。偶数月の支払いから逆算した2か月の範囲で照合。",
+      "rows": 2124,
+      "counts": {
+        "calculated": 2115,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2116,
+        "missing": 2117,
+        "invalid": 2118
+      },
+      "sequenceHash": "e3075802e1f9e5ba0254a88f3247609dd3faf9083c144459d39efc7472c4aea7",
+      "refs": [
+        "childPay.8.4"
       ]
     }
   ]

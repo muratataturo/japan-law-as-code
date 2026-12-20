@@ -1,3 +1,4 @@
+import { gate } from './applicability.ts'
 import { choice, date, integer, invalid, result, review, rule, scope, type StepFn } from '../engine.ts'
 import { civilRange, dayAfter, displayDate, lastDay, weekday } from './dates.ts'
 import { holidayOn } from './holidays.ts'
@@ -66,17 +67,6 @@ const age = integer(
   130,
   '年齢到達日の境界では、年齢を公的な記録で確認してください。',
 )
-function gate(detail: string, ...refs: [string, ...string[]]) {
-  const reason = '標準の適用条件を確認できません。'
-  return {
-    hold: ({ applicability }: { applicability?: string }) =>
-      applicability === 'review' ? { reason, detail, refs } : undefined,
-    stop(step: StepFn) {
-      step('適用範囲', reason, ...refs)
-      return review(detail)
-    },
-  }
-}
 const domestic = gate(
   '厚生年金加入者の区分、海外居住、任意加入、扶養認定や適用除外は年金事務所に確認してください。',
   'pension.7.1',

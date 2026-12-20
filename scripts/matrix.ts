@@ -4,6 +4,7 @@ import assert from 'node:assert/strict'
 import { decide, rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import type { Probe, Suite } from '../checks/scenarios.ts'
+import { metricUnit } from '../web/measurements.ts'
 import { suites } from '../checks/scenarios.ts'
 import { walk, generatedRow } from '../checks/generate.ts'
 import { shapeFor } from '../src/shape.ts'
@@ -19,6 +20,7 @@ function validate(suite: Suite) {
   const counts: Record<string, number> = {}
   const firstByStatus: Record<string, number> = {}
   const refs = new Set<string>()
+  const outputs = new Set<string>()
   let rows = 0
   const digest = createHash('sha256')
   const probe: Probe = (facts, status, expected = {}) => {
@@ -33,6 +35,7 @@ function validate(suite: Suite) {
     digest.update(JSON.stringify([facts, status, expected]) + '\n')
     firstByStatus[status] ??= rows
     for (const ref of decision.refs) refs.add(ref)
+    for (const key of Object.keys(decision.values)) outputs.add(key)
     counts[status] = (counts[status] ?? 0) + 1
   }
   walk(suite, shapeFor(rule), probe)
@@ -40,7 +43,17 @@ function validate(suite: Suite) {
   for (const key of sorted) cite(key)
   assert.ok(counts.invalid && counts.missing && (counts.calculated || counts.met), rule)
   console.log(rule, rows)
-  return { rule, method, rows, counts, firstByStatus, sequenceHash: digest.digest('hex'), refs: sorted }
+  for (const key of outputs) assert.ok(metricUnit(rule, key), '結果の単位未設定 ' + rule + '.' + key)
+  return {
+    rule,
+    source: suite.source ?? 'checks/scenarios.ts',
+    method,
+    rows,
+    counts,
+    firstByStatus,
+    sequenceHash: digest.digest('hex'),
+    refs: sorted,
+  }
 }
 if (target !== undefined) {
   const match = target.match(/^([a-z][a-z0-9-]*):([1-9][0-9]*)$/)
@@ -67,7 +80,8 @@ if (target !== undefined) {
     exampleDigest.update(e.id + ' ' + receipt.sha256 + '\n')
   }
   const files = [
-    'checks/scenarios.ts',
+    ...new Set(suites.map((s) => s.source ?? 'checks/scenarios.ts')),
+    'data/provisions.json',
     'checks/quick.ts',
     'checks/generate.ts',
     'src/shape.ts',

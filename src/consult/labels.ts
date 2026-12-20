@@ -13,6 +13,18 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  standardpay: { remuneration: ['算定済みの報酬月額', '健康保険の報酬月額'] },
+  sick: { absent: ['連続休業日数', '労務不能日数'], average: ['標準報酬月額の平均', '平均標準報酬月額'] },
+  maternity: { average: ['標準報酬月額の平均', '平均標準報酬月額'] },
+  baby: { infants: ['出産児数', '胎児数'] },
+  voluntary: { continuous: ['退職前の継続加入期間', '継続被保険者期間'] },
+  seniorcover: { age: ['現在の満年齢'] },
+  carecover: { age: ['現在の満年齢'] },
+  childamount: {
+    underThree: ['3歳未満の人数', '3歳未満の子'],
+    older: ['3歳以上の支給対象', '3歳以上の人数'],
+    siblings: ['年長のきょうだい', '多子加算のきょうだい'],
+  },
   national: { age: ['現在', '今', '満年齢'] },
   kosei: { age: ['現在', '今', '満年齢'] },
   pensionbase: { age: ['現在', '今', '満年齢'], qualified: ['受給資格期間', '通算の受給資格期間'] },

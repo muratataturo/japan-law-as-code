@@ -30,9 +30,9 @@ test('複合質問全件の表記違い。テーマ、全入力候補、確認�
   }
   assert.deepEqual(
     [...ranges.values()].sort((x, y) => x - y),
-    [229, 238, 303, 303, 368, 368],
+    [249, 272, 343, 343, 419, 419],
   )
-  assert.equal(checked, 1809)
+  assert.equal(checked, 2045)
   assert.equal(checked, unique.size)
 })
 test('挨拶を後置しても分と時を保つ。追加の希望・訂正は読み飛ばさない', () => {

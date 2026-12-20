@@ -1,3 +1,4 @@
+import { medicalExamples } from './medical.ts'
 import { insuranceExamples } from './insurance.ts'
 import { workplaceExamples } from './workplace.ts'
 import { roadExamples } from './road.ts'
@@ -23,4 +24,5 @@ export const examples = [
   ...roadExamples,
   ...workplaceExamples,
   ...insuranceExamples,
+  ...medicalExamples,
 ]

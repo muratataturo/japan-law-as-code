@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict'
-import { compareDownload, withoutTrailingScript, restoreWageTemplate } from './download-diff.ts'
+import {
+  deliveryDigest,
+  deliveryOnly,
+  seniorPage,
+  restoreBreakTemplate,
+  compareDownload,
+  withoutTrailingScript,
+  hoursPage,
+  restoreWageTemplate,
+} from './download-diff.ts'
 import type { Fingerprint } from './download-diff.ts'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -27,6 +36,9 @@ const reviewed: string[] = []
 const verifiedOrders = new Map<string, string[]>()
 const reordered: string[] = []
 const variants = new Map<string, Fingerprint>()
+const breakTemplates = new Map<string, Fingerprint>()
+const lunchChanges: string[] = []
+const deliveries: string[] = []
 const wageTemplates = new Map<string, Fingerprint>()
 const formatting: string[] = []
 const explained: string[] = []
@@ -66,7 +78,7 @@ const refs = [...links.keys()].sort().map((url) => {
 })
 type Ref = (typeof refs)[number]
 type Snapshot = { type: 'text/html' | 'application/pdf'; bytes: number; sha256: string; htmlTitle?: string }
-type Row = Ref & Snapshot
+type Row = Ref & Snapshot & { deliverySha256?: string }
 function checkLock(value: unknown): asserts value is { checkedOn: string; documents: Row[] } {
   assert.ok(
     value &&
@@ -77,7 +89,12 @@ function checkLock(value: unknown): asserts value is { checkedOn: string; docume
   )
   assert.ok('documents' in value && Array.isArray(value.documents) && value.documents.length === refs.length)
   value.documents.forEach((row, index) => {
-    const { type, bytes, sha256, htmlTitle, ...rest } = row
+    const { type, bytes, sha256, htmlTitle, deliverySha256, ...rest } = row
+    if (deliverySha256 !== undefined) {
+      assert.equal(new URL(refs[index].url).origin, 'https://www.kyoukaikenpo.or.jp')
+      assert.equal(type, 'text/html')
+      assert.match(deliverySha256, /^[a-f0-9]{64}$/)
+    }
     assert.deepEqual(rest, refs[index], '参照 URL と設例の対応を確認してください。')
     assert.ok(Number.isSafeInteger(bytes) && bytes > 0)
     assert.match(sha256, /^[a-f0-9]{64}$/)
@@ -130,10 +147,13 @@ async function inspect(ref: Ref): Promise<Row> {
     }
     const candidate = withoutTrailingScript(sample)
     if (candidate) variants.set(ref.url, candidate)
+    const faq = restoreBreakTemplate(ref.url, sample)
+    if (faq) breakTemplates.set(ref.url, faq)
     const original = restoreWageTemplate(ref.url, sample)
     if (original) wageTemplates.set(ref.url, original)
   }
-  return { ...ref, type, bytes, sha256, htmlTitle }
+  const deliverySha256 = sample.length === bytes ? deliveryDigest(ref.url, sample) : undefined
+  return { ...ref, type, bytes, sha256, htmlTitle, ...(deliverySha256 ? { deliverySha256 } : {}) }
 }
 async function scan() {
   const output: Row[] = []
@@ -174,9 +194,20 @@ if (update) {
       if (!base) return row
       assert.equal(row.type, base.type, row.url)
       assert.equal(row.htmlTitle, base.htmlTitle, row.url)
-      const result = compareDownload(base, row, variants.get(row.url), wageTemplates.get(row.url))
+      const result = compareDownload(
+        base,
+        row,
+        variants.get(row.url),
+        wageTemplates.get(row.url),
+        breakTemplates.get(row.url),
+      )
       assert.ok(
-        result === 'identical' || (!strict && (result === 'trailing-script' || result === 'wage-template')),
+        result === 'identical' ||
+          (!strict &&
+            (result === 'trailing-script' ||
+              result === 'wage-template' ||
+              result === 'break-template' ||
+              deliveryOnly(base, row))),
         '既存の出典の変更は個別に確認してください ' + row.url,
       )
       return { ...row, bytes: base.bytes, sha256: base.sha256 }
@@ -202,7 +233,19 @@ if (online) {
     const other = matches[i]
     assert.equal(other.type, ref.type, ref.url)
     assert.equal(other.htmlTitle, ref.htmlTitle, ref.url)
-    const result = compareDownload(ref, other, variants.get(ref.url), wageTemplates.get(ref.url))
+    const result = compareDownload(
+      ref,
+      other,
+      variants.get(ref.url),
+      wageTemplates.get(ref.url),
+      breakTemplates.get(ref.url),
+    )
+    if (result !== 'identical' && deliveryOnly(ref, other)) {
+      deliveries.push(ref.url)
+      console.warn('協会けんぽの配信ID・時刻以外は一致。HTML全体には差分', ref.url, other.sha256)
+      if (strict) changed.push(ref.url)
+      continue
+    }
     const status = reviewStatus(ref.url, other, sections.get(ref.url), salary ? ref : undefined)
     const order = verifiedOrders.get(ref.url)
     if ((salary || reviewOnly) && status === 'different-wrapper' && result !== 'identical' && order) {
@@ -239,10 +282,21 @@ if (online) {
         ref.url,
         other.sha256,
       )
+    } else if (result === 'break-template') {
+      lunchChanges.push(ref.url)
+      console.warn(
+        ref.url === seniorPage
+          ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
+          : '昼当番のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
+        ref.url,
+        other.sha256,
+      )
     } else if (result === 'wage-template') {
       formatting.push(ref.url)
       console.warn(
-        '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
+        ref.url === hoursPage
+          ? '労働時間の案内のHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致'
+          : '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
         ref.url,
         other.sha256,
       )
@@ -266,6 +320,8 @@ console.log({
           refs.length -
           explained.length -
           formatting.length -
+          lunchChanges.length -
+          deliveries.length -
           different.length -
           reviewed.length -
           reordered.length,
@@ -273,6 +329,8 @@ console.log({
         ...(salary ? { reviewed } : {}),
         ...(reviewOnly ? { sections: sections.size } : {}),
         wageTemplate: formatting,
+        breakTemplate: lunchChanges,
+        deliveryParameters: deliveries,
         trailingScript: explained,
         changed: different,
       }

@@ -7,7 +7,7 @@ import './overview.css'
 
 // Emphasis only. Keep the exact words, comparators and units of the reviewed text.
 const magnitude =
-  /((?:[0-9][0-9,]*(?:\.[0-9]+)?(?:万|億)?(?:円|日間?|か月|箇月|時間|労働日|週間|週|年(?!度)|分|歳|割|人|倍|回|%|m|cm)(?:以上|以下|以内|未満|超|まで)?|翌月末日|努力義務))/g
+  /((?:[0-9][0-9,]*(?:\.[0-9]+)?(?:(?:億(?:[0-9,]+万)?|万)(?:[0-9][0-9,]*(?=円))?)?(?:円|日間?|か月|箇月|時間|労働日|週間|週|年(?!度)|分の[0-9]+|分|歳|割|人|倍|回|%|m|cm)(?:以上|以下|以内|未満|超|まで)?|翌月末日|努力義務))/g
 function Principle({ text }: { text: string }) {
   return <p>{text.split(magnitude).map((part, n) => (n % 2 ? <strong key={n}>{part}</strong> : part))}</p>
 }
