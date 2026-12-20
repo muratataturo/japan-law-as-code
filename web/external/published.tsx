@@ -114,6 +114,7 @@ export default function Published({
         <a aria-current={repeat ? 'page' : undefined} href={'#results/unknown/again/' + k}>
           修正前後の比較
         </a>
+        <a href="#results/unknown/second">新しい588問</a>
       </nav>
       <nav className="faq-tabs" aria-label="質問の集合">
         {sections.map((s) => (

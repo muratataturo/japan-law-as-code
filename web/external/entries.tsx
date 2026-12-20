@@ -6,6 +6,7 @@ import { Empty, normal, number, SearchBox } from '../ui.tsx'
 
 export type Row = Mark & {
   question?: string
+  caption?: string
   article?: boolean
   guided?: boolean
   corrected?: boolean
@@ -29,7 +30,7 @@ function status(r: Row) {
   if (r.missed.length) return r.extra.length ? '選択違い' : '一部のみ'
   return '選びすぎ'
 }
-type Filter = [string, (x: Row) => boolean]
+export type Filter = [string, (x: Row) => boolean]
 const firstFilters: Filter[] = [
   ['すべて', () => true],
   ['対象内', (x) => !!x.expected.length],
@@ -52,14 +53,17 @@ export function Entries({
   download,
   initial = '',
   repeat = false,
+  filters = repeat ? repeatFilters : firstFilters,
+  badge,
 }: {
   rows: Row[]
   details?: (r: Row) => ReactNode
   download: () => void
   initial?: string
   repeat?: boolean
+  filters?: Filter[]
+  badge?: (r: Row) => ReactNode
 }) {
-  const filters = repeat ? repeatFilters : firstFilters
   const [q, setQ] = useState(initial),
     [filter, setFilter] = useState(0),
     [page, setPage] = useState(0)
@@ -80,6 +84,7 @@ export function Entries({
           [
             x.id,
             x.question,
+            x.caption,
             x.text,
             x.expected,
             x.selected,
@@ -116,9 +121,11 @@ export function Entries({
         </button>
       </div>
       <p>
-        {details
-          ? '本文は収録せず、出典・行IDと選んだテーマを表示しています。'
-          : '手元の質問だけで採点しました。保存するファイルに質問文は含みません。'}{' '}
+        {rows[0]?.caption
+          ? '見出しは当プロジェクトの要約です。行を開くと原問の出典と判断理由が読めます。'
+          : details
+            ? '本文は収録せず、出典・行IDと選んだテーマを表示しています。'
+            : '手元の質問だけで採点しました。保存するファイルに質問文は含みません。'}{' '}
         候補の提示・制度案内・条文照会は計算の自動開始に含めません。
       </p>
       <div className="faq-filter">
@@ -162,13 +169,14 @@ export function Entries({
             {picked.slice(page * size, (page + 1) * size).map(({ row: r }) => (
               <details key={r.id} className="faq-row" open={initial === r.id || undefined}>
                 <summary>
-                  {r.question && <span className="faq-query">{r.question}</span>}
+                  {(r.question || r.caption) && <span className="faq-query">{r.question || r.caption}</span>}
                   <span className="faq-grid">
                     <span className="faq-id">{r.id}</span>
                     <span
                       className={'faq-result ' + (!r.exact ? 'is-off' : r.expected.length ? 'is-match' : '')}
                     >
                       {status(r)}
+                      {badge?.(r)}
                     </span>
                     <span>
                       <small>期待</small>

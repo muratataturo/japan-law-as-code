@@ -1,6 +1,6 @@
 # 条文ラボ　Japan Law as Code
 
-[新しい588問での測定](docs/external-second-results.md)で、計算対象の選択が一致したのは15/39問、対象外での誤開始は32/549問でした。自転車と労働の相談、複合質問も別々に記録しています。
+[新しい588問の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second)・[出典と再現手順](docs/external-second-results.md)で、計算対象の選択が一致したのは15/39問、対象外での誤開始は32/549問でした。自転車と労働の相談、複合質問も別々に記録しています。
 
 [外部FAQ 1,371問の評価](https://muratataturo.github.io/japan-law-as-code/#results/unknown)で、初回測定時の取りこぼしと誤開始を行ごとに確認できます。[修正前後の比較](https://muratataturo.github.io/japan-law-as-code/#results/unknown/again)では、計算を始めなかった質問に案内や条文を出せたかも調べられます。[再現手順](docs/external-regression.md)があります。[自分の質問で試す](https://muratataturo.github.io/japan-law-as-code/#results/unknown/try) · [初回結果と再現方法](docs/external-results.md)
 

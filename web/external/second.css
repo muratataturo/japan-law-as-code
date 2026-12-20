@@ -1,0 +1,123 @@
+.second-tabs a:first-child {
+  flex: 1.2;
+}
+.second-tabs a:nth-child(n + 5) {
+  flex: 1.4;
+}
+.second-advice {
+  padding: 22px var(--faq-pad);
+  margin: 14px 0;
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.6fr 1fr 1fr 1.25fr;
+  gap: 12px;
+}
+.second-advice h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+.second-advice p {
+  margin: 0;
+  max-width: 24em;
+}
+.second-advice h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 570;
+}
+.second-advice > div:not(:first-child) {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(12px, 1.6vw, 24px);
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.second-advice b {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.second-advice b span {
+  font-size: 13px;
+}
+.second-parts > div {
+  border-left: 2px solid var(--line);
+  padding: 4px 14px;
+  margin: 8px 0;
+}
+.second-flag {
+  display: block;
+  font-size: 11px;
+  font-weight: 650;
+  color: #86340e;
+  font-style: normal;
+}
+.faq-result:has(.second-flag) {
+  background: #fff0dc;
+  color: #773309;
+}
+@media (max-width: 900px) {
+  .second-advice {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .second-advice > div:first-child {
+    grid-column: 1/-1;
+  }
+  .second-advice p {
+    max-width: none;
+  }
+  .second-advice > div:nth-child(2) {
+    border: 0;
+    padding-left: 0;
+  }
+}
+@media (max-width: 760px) {
+  .faq-tabs.second-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .faq-tabs.second-tabs a:nth-child(-n + 4) {
+    grid-column: span 2;
+  }
+  .faq-tabs.second-tabs a:first-child {
+    grid-column: 1/-1;
+  }
+  .faq-tabs.second-tabs a:nth-child(n + 5) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 540px) {
+  .second-advice {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 10px;
+  }
+  .second-advice > div:last-child {
+    grid-column: 1/-1;
+    flex-direction: row;
+    align-items: center;
+    padding: 12px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    gap: 8px;
+  }
+  .second-advice h3 {
+    font-size: 12px;
+  }
+  .second-advice b {
+    font-size: 19px;
+  }
+  .second-advice > div:last-child h3 {
+    margin: 0;
+  }
+  .faq-tabs.second-tabs a {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  .second-flag {
+    display: inline;
+    margin-left: 6px;
+  }
+}

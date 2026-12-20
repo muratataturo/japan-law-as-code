@@ -111,3 +111,17 @@ test(
     )
   },
 )
+
+test('表示用の見出しは個別の原問と一対一で対応し、予測には渡さない', () => {
+  const titles: Record<string, string> = JSON.parse(readFileSync('web/external/topics.json', 'utf8'))
+  assert.deepEqual(
+    Object.keys(titles),
+    rows.slice(0, 588).map((x) => x.id),
+  )
+  for (const title of Object.values(titles)) {
+    assert.ok(title.trim().length > 0 && title.length <= 35)
+    assert(!title.includes('\n'))
+  }
+  assert(!raw.includes('"caption":'))
+  assert(!readFileSync('scripts/replay-second.ts', 'utf8').includes('topics.json'))
+})
