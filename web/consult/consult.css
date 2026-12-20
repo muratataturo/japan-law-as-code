@@ -458,6 +458,14 @@
   border-color: #28765c;
   background: #e8f5ed;
 }
+.ask-options button.known-outcome {
+  background: #125743;
+  border-color: #125743;
+  color: white;
+}
+.ask-options button.known-outcome:hover {
+  background: #0c4132;
+}
 .ask-options button:active {
   background: #d9ece2;
 }

@@ -1,3 +1,4 @@
+import { outsideCyclePassing, unrelatedRoadUse } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadScope } from './plan/road-context.ts'
 
@@ -298,12 +299,18 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     add('road-payment')
   if (
     /横断歩道/.test(q) &&
+    !unrelatedRoadUse.test(q) &&
+    !/(?:信号(?:機)?(?:は|が)?赤|赤信号|歩行者信号|横断歩道(?:の|が|は)?(?:ない|なし)|自転車(?:が|に乗|の横断)|自転車で(?:道路|横断歩道)を渡)/.test(
+      q,
+    ) &&
     /止ま|停ま|徐行|一時停止|減速|歩行者優先|歩行者が|横断中|横断しよう/.test(q) &&
     !/駐停車|駐車|停車禁止|車を停め|停めても|信号(?:機)?が(?:赤|青)|過失割合/.test(q)
   )
     add('road-crossing')
   if (
     !scope.earlier &&
+    !outsideCyclePassing.test(q) &&
+    !unrelatedRoadUse.test(q) &&
     /側方通過|(?:自転車|チャリ).{0,14}(?:横|側方|右側|追い?抜|追い?越).{0,16}(?:間隔|メートル|距離|通過|減速|安全な速度)|(?:車|自動車).{0,13}自転車を?追い?抜/.test(
       q,
     ) &&
@@ -328,8 +335,10 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   )
     add('bike-reverse')
   else if (/車道.{0,10}(?:どっち|どちら|左側|左端)|左側通行|通行位置|走る場所/.test(q)) add('bike-lane')
-  if (/路側帯/.test(q) && !/駐車|停車|駐停車/.test(q)) add('bike-strip')
-  if (scope.path && scope.pedestrian && !/歩道橋|事故|賠償/.test(q)) add('bike-walk')
+  if (/路側帯/.test(q) && !/駐車|停車|駐停車|自転車を押|手押し|押し歩|押して通|押して歩/.test(q))
+    add('bike-strip')
+  if (scope.path && scope.pedestrian && !unrelatedRoadUse.test(q) && !/歩道橋|事故|賠償|違反点数/.test(q))
+    add('bike-walk')
   if (/(?:二段階|2段階|交差点の?)?右折/.test(q) && !/自動車の右折|車の右折|右折車|巻き込/.test(q) && rule)
     add('bike-turn')
   if (

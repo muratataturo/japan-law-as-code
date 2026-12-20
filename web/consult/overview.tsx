@@ -18,11 +18,13 @@ export function TopicNote({
   open,
   index,
   children,
+  related,
 }: {
   id: string
   open: Open
   index?: number
   children?: ReactNode
+  related?: ReactNode
 }) {
   const info = overview(id)
   return (
@@ -62,13 +64,24 @@ export function TopicNote({
             </External>
           ))}
         </div>
+        {related}
       </details>
       {children}
     </div>
   )
 }
 
-export function Overview({ ids, expanded, open }: { ids: string[]; expanded: boolean; open: Open }) {
+export function Overview({
+  ids,
+  expanded,
+  open,
+  related,
+}: {
+  ids: string[]
+  expanded: boolean
+  open: Open
+  related?: ReactNode
+}) {
   return (
     <details className="topic-overview" open={expanded}>
       <summary>
@@ -80,7 +93,7 @@ export function Overview({ ids, expanded, open }: { ids: string[]; expanded: boo
       </summary>
       <div className="topic-notes">
         {ids.map((id) => (
-          <TopicNote key={id} id={id} open={open} />
+          <TopicNote key={id} id={id} open={open} related={ids.length === 1 ? related : undefined} />
         ))}
         <p className="topic-date">
           {asOf.replaceAll('-', '.')} 時点の原則です。

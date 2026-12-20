@@ -25,13 +25,19 @@ const bike = /自転車|チャリ|ロードバイク/
 const actor = /歩行者|徒歩|歩(?:き|いて|く|行中)|歩く人|人が(?:道路を)?渡/
 const noMark = subjects.unmarked
 const stopped =
-  /停止(?:中|車|し(?:た|て)|の車)|[止停]ま(?:った|って|る)(?:いる|いた|る)?(?:前の|別の|他の)?(?:車|バス)|停車(?:中|した|して|車)/
+  /(?:路上)?駐車(?:中|した|して|車)|停止(?:中|車|し(?:た|て)|の車)|[止停]ま(?:った|って|る)(?:いる|いた|る)?(?:前の|別の|他の)?(?:車|バス)|停車(?:中|した|して|車)/
 const over =
   /追い?[越抜ぬこ][しすいせさ]|追い?[越抜]|[抜ぬ](?:く|い|け|き)|側方|(?:脇|わき|横)を(?:通|すり)|前(?:方)?に出/
 const jam =
   /渋滞|混雑|詰ま|つまって|ふさぐ|塞ぐ|(?:先|前方|出口).{0,10}(?:空き|空い|進め|動け|出られ|抜けられ)|止ま(?:ってしま|るおそれ)|停止する(?:おそれ|ことに)|停止禁止部分/
 const irrelevant =
   /駐車場の?場所|事故|過失|賠償|慰謝料|違反点数|何点|何円|反則金|罰金|罰則|量刑|免許停止|免停|裁判|判例|道路工事の申請|通報先|取締|取り締ま|相談先|窓口|購入|販売|修理|保険料|設置(?:方法|費用|要望|基準)|積雪|除雪|空き状況|地図|時刻表|道案内|どこにある|ルート|の由来|ゲーム|クイズの作成|翻訳/
+export const unrelatedRoadUse =
+  /録音|撮影|画像|写真|動画|自動運転|支援システム|自動で止|認識技術|検出する|録画|サイレンの音|搬送費|運賃|請求書|費用|価格|料金|交通量|統計|整備計画|予算/
+export const outsideCyclePassing =
+  /自転車同士|(?<!ロード)(?<!クロス)(?<!マウンテン)バイク(?:で|が|の)|オートバイ|原付|二輪車|キック(?:ボード|スケーター)|対向|すれ違|自転車を押|自転車を降/
+export const parkedAtCrossing =
+  /(?:横断歩道|自転車横断帯)(?:の)?(?:上|直前|手前)(?:で|に)?(?:路上)?(?:駐車|停車|停止)(?:中|している|した|車).{0,8}(?:追い?[抜越]|抜い|抜く|側方|横|脇|わき|前に出)/
 const parking = /駐停車|駐車|停車禁止|駐輪|停めて(?:も|いい)|[停止]める場所|何分(?:まで|間)|客待ち|客を降ろ/
 const ridingOther =
   /キック(?:ボード|スケーター)|オートバイ|自動二輪|原付|モペット|フル電動|手押し|押し歩|押して|自転車以外/
@@ -61,7 +67,13 @@ export function dutyRequests(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   if (/海外|外国の|日本以外|米国|アメリカ|英国|イギリス|韓国|ドイツ|フランス|中国で/.test(s)) return found
   for (const q of dutyClauses(s)) {
-    if (!q || irrelevant.test(q) || parking.test(q)) continue
+    if (
+      !q ||
+      irrelevant.test(q) ||
+      unrelatedRoadUse.test(q) ||
+      (parking.test(q) && !parkedAtCrossing.test(q))
+    )
+      continue
     const add = (id: string, ok: boolean) => {
       const match = ok && q.match(subjects[id])
       if (match && !found.has(id)) {
@@ -80,7 +92,7 @@ export function dutyRequests(text: string) {
     add(
       'walkedge',
       !cyclist &&
-        !/横断歩道|車椅子|車いす|歩行者天国|歩道橋|マラソン|集団|行列/.test(q) &&
+        !/自転車|バイク|横断歩道|車椅子|車いす|歩行者天国|歩道橋|マラソン|集団|行列/.test(q) &&
         /歩道|路側帯|道(?:路)?の?(?:右|左|どちら|どっち)|通行位置|右側通行|左側通行/.test(q) &&
         /右|左|端|どこ|どっち|どちら|どの側|通行位置|歩く側|工事|やむを得ず/.test(q),
     )
@@ -88,6 +100,7 @@ export function dutyRequests(text: string) {
       'footcross',
       (angle || walk || /横断禁止/.test(q)) &&
         !cyclist &&
+        !/点滅|赤信号|信号(?:が|は)赤/.test(q) &&
         /横断|渡|わたる/.test(q) &&
         !/歩行者を|車で|停ま|停止|優先/.test(q),
     )
@@ -107,6 +120,7 @@ export function dutyRequests(text: string) {
       'bikepass',
       cyclist &&
         !crossing &&
+        !outsideCyclePassing.test(q) &&
         !/路側帯|歩行者の横|自転車同士|対向|すれ違|逆走|歩道を走/.test(q) &&
         /(?:横|脇|わき|側方|右側|追い?[越抜]|追い?[こぬ]|抜く).{0,15}(?:間隔|通過|速度|時速|距離|通る|安全|離|空け|あけ|メートル|cm|減速)|自転車との?(?:側方)?間隔|(?:車|自動車)で?自転車を追い?[抜越]/.test(
           q,
@@ -116,7 +130,12 @@ export function dutyRequests(text: string) {
     add('crossblind', !isUnmarked && carStopped && passing && !/手前(?:の)?\d/.test(q))
     add(
       'crosspass',
-      !isUnmarked && passing && !carStopped && !/自転車を|原付を|歩行者を|通り抜け|抜けられ|停止中/.test(q),
+      !isUnmarked &&
+        passing &&
+        !carStopped &&
+        !/(?:横断歩道|自転車横断帯)(?:の|を)?(?:通過(?:した)?後|過ぎ|越え|直後|先)|自転車を|原付を|歩行者を|通り抜け|抜けられ|停止中/.test(
+          q,
+        ),
     )
     add(
       'crossyield',
@@ -158,7 +177,7 @@ export function dutyRequests(text: string) {
     )
     add(
       'railstop',
-      !/開かず|渡れない時間|非常ボタン|故障|立ち往生|閉じ込め|動かなく|通行止|工事|警報音の|待ち時間|開かない|追い?越|鉄道会社/.test(
+      !/開かず|信号(?:機)?の(?:種類|色|構造|仕組み|意味|表示)|止まる時間|渡れない時間|非常ボタン|故障|立ち往生|閉じ込め|動かなく|通行止|工事|警報音の|待ち時間|開かない|追い?越|鉄道会社/.test(
         q,
       ) &&
         /一時停止|止ま|とま|停ま|停止線|進入|入って|入れる|警報|遮断機が|通過|止める|信号|通り方|渡って/.test(

@@ -9,6 +9,13 @@ export function dutyFacts(
   text: string,
   centimeters: (text: string) => number | undefined,
 ): Facts {
+  if (id === 'crosspass') {
+    const labelled = /^横断歩道等の手前の縁までの距離(?:は|が|:)?(.+?)(?:です)?[。!?]?$/.exec(text)
+    if (labelled) {
+      const distance = centimeters(labelled[1])
+      return distance !== undefined && distance <= 100000 ? { distance } : {}
+    }
+  }
   const parts = dutyClauses(text).filter((s) => dutyRequests(s).has(id))
   if (parts.length !== 1) return {}
   const q = parts[0]

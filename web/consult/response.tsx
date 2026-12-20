@@ -21,7 +21,7 @@ import { fieldError, type Scalar } from '../../src/engine.ts'
 import type { Dialog } from '../../src/consult/dialog.ts'
 import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
 import { readReply } from '../../src/consult/reply.ts'
-import { promptFor } from '../../src/consult/prompts.ts'
+import { mayLeaveUnconfirmed, promptFor } from '../../src/consult/prompts.ts'
 
 function hint(session: Dialog, id: string) {
   const { rule, facts } = session
@@ -109,7 +109,11 @@ export function Response({
     options.length === 3 &&
     ((field.type === 'integer' && options.every((o) => o.label.length <= 5)) ||
       (field.type === 'date' && options.every((o) => o.label.length <= 3)))
-  const help = guidance(session, id)
+  const optional = mayLeaveUnconfirmed(rule, id, facts)
+  if (optional) options.sort((a, b) => Number(b.value === 'review') - Number(a.value === 'review'))
+  const help = optional
+    ? 'この項目は未確認でも判定できます。分からない場合は最初の選択肢で進めます。'
+    : guidance(session, id)
   const isChoice = field.type === 'choice'
   const place = id === 'prefecture' && isChoice
   const typed = acceptsText(field, id, rule)
@@ -171,6 +175,7 @@ export function Response({
             <button
               type="button"
               key={o.value}
+              className={optional && o.value === 'review' ? 'known-outcome' : undefined}
               aria-pressed={value === o.value}
               onClick={() => reply(o.value)}
             >

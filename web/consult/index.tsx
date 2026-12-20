@@ -32,6 +32,7 @@ import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
+import { dutyIds } from '../../src/router/road-duties.ts'
 import { showPrinciple } from '../../src/consult/plan/overview.ts'
 import { NoticeSource } from './notice-source.tsx'
 import { Welcome } from './welcome.tsx'
@@ -457,6 +458,19 @@ function Single({
               !(session.rule.id === 'cooling' && session.facts.method === 'online' && id === 'mail-return'),
           )
       : undefined
+  // When the guide and the rule address the same provision, show one
+  // answer. Keep the source links and downloadable guide in its evidence.
+  const duty = session && dutyIds.has(session.rule.id)
+  const principle =
+    session &&
+    (!plan || plan.items.length === 1) &&
+    step?.stage === 'question' &&
+    !session.last &&
+    !session.editing &&
+    showPrinciple(session.question, session.rule.id)
+  const related =
+    duty && principle ? guides.filter((g) => 'road' in g && g.refs.includes(session.rule.primary)) : []
+  const separate = related.length ? guides.filter((g) => !related.includes(g)) : guides
   const last = session?.last
   const recent =
     last && !session?.editing && step?.stage === 'question' && last !== step.key ? last : undefined
@@ -793,14 +807,23 @@ function Single({
                         </span>
                       )}
                     </div>
-                    <GuideList items={guides} expanded={!last && !shown && !session.editing} />
-                    {(!plan || plan.items.length === 1) &&
-                      step.stage === 'question' &&
-                      !session.last &&
-                      !session.editing &&
-                      showPrinciple(session.question, session.rule.id) && (
-                        <Overview ids={[session.rule.id]} expanded open={setArticle} />
-                      )}
+                    <GuideList
+                      items={separate}
+                      expanded={
+                        !last &&
+                        !shown &&
+                        !session.editing &&
+                        !(duty && separate.length === 1 && separate[0].refs.includes(session.rule.primary))
+                      }
+                    />
+                    {principle && (
+                      <Overview
+                        ids={[session.rule.id]}
+                        expanded
+                        open={setArticle}
+                        related={related.length ? <GuideList items={related} /> : undefined}
+                      />
+                    )}
                     {step.stage === 'question' && !session.editing && (
                       <Readback session={session} recent={recent} edit={edit} />
                     )}

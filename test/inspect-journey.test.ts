@@ -43,7 +43,8 @@ test('ブラウザで実行した複合相談の記録と、現在のコード�
 })
 
 test('内容・質問順・ハッシュ・版が異なるときは一致と表示できない', async () => {
-  const ref = capture.rows[0]
+  const ref = capture.rows.find((row) => row.turns[0].questions.length > 1)!
+  assert.ok(ref)
   const edited = structuredClone(ref)
   edited.turns[0].questions.reverse()
   for (const bad of [

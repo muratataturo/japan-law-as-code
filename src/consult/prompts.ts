@@ -1,4 +1,4 @@
-import type { Facts, Rule } from '../engine.ts'
+import { assess, type Facts, type Rule } from '../engine.ts'
 
 const family = {
   spouse: '法律上の配偶者はいますか？',
@@ -708,6 +708,30 @@ const prompts: Record<string, Record<string, string>> = {
     votes: '賛成の議決権は何個ですか？',
     applicability: '定款や議案に特別な決まりはありますか？',
   },
+}
+
+// Put the explicit "unknown" option first only when it leads to the same
+// outcome as every possible response. A skipped value is never inferred.
+export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
+  if (
+    !(
+      (rule.id === 'railstop' && (key === 'condition' || key === 'signal')) ||
+      (rule.id === 'bikestrip' && key === 'crowd')
+    )
+  )
+    return false
+  const field = rule.fields[key]
+  if (field.type !== 'choice' || !Object.hasOwn(field.choices, 'review')) return false
+  const unknown = assess(rule, { ...facts, [key]: 'review' })
+  if (unknown.status !== 'calculated') return false
+  return Object.keys(field.choices).every((value) => {
+    const d = assess(rule, { ...facts, [key]: value })
+    return (
+      d.status === 'calculated' &&
+      d.headline === unknown.headline &&
+      JSON.stringify(d.values) === JSON.stringify(unknown.values)
+    )
+  })
 }
 
 export function promptFor(rule: Rule, key: string, facts: Facts) {
