@@ -408,7 +408,7 @@ function Paragraphs({ rows, form, change, act }: { act?: ActIndex } & ListProps)
 const reset = { q: '', filter: '', page: 0 }
 const blank: CatalogRow[] = []
 export function Laws({ fragment, choose }: { fragment: string; choose: (id: string) => void }) {
-  const full = fragment === '#laws/text' || fragment.startsWith('#laws/text/')
+  const full = fragment === '#laws/find' || fragment === '#laws/text' || fragment.startsWith('#laws/text/')
   const [rows, setRows] = useState(cache)
   const [error, setError] = useState(false),
     [attempt, setAttempt] = useState(0)

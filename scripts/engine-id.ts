@@ -34,3 +34,19 @@ for (const path of [
     .update(readFileSync(path))
     .update('\0')
 export const consultId = consult.digest('hex')
+
+// The search index and the displayed evidence are versioned independently
+// of the decision engine. The manifest binds each volume to its exact text.
+const evidence = createHash('sha256')
+for (const path of [
+  'src/evidence-search.ts',
+  'src/evidence-record.ts',
+  'src/article-number.ts',
+  'src/law-volume.ts',
+  'data/articles.lock.json',
+])
+  evidence
+    .update(path + '\0')
+    .update(readFileSync(path))
+    .update('\0')
+export const evidenceId = evidence.digest('hex')
