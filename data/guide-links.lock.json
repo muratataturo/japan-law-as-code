@@ -243,5 +243,159 @@
     "sha256": "58157f201b04bdb75ace00b170c4f6574b2c70fa77cab18323a1bbaccda541a6",
     "bytes": 15009,
     "checked": "2026-12-20"
+  },
+  "individualNumber": {
+    "title": "国税庁「令和8年分 贈与税の申告のしかた マイナンバーの記載等について」",
+    "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/pdf/004.pdf#page=1",
+    "sha256": "41c77e46e66bfc518e7bbd5438bfd13628c9508bf21ab07f8402a4aacbc077c2",
+    "bytes": 349722,
+    "checked": "2026-12-20"
+  },
+  "numberStart": {
+    "title": "国税庁「平成27年分 贈与税の申告のしかた 番号制度の導入について」",
+    "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2015/pdf/01.pdf#page=2",
+    "sha256": "4c131f54c135b6a5abbae0c5b216ec75b45e14952834a723fcff9fc7758c8faf",
+    "bytes": 1070999,
+    "checked": "2026-12-20"
+  },
+  "residenceYear": {
+    "title": "台東区「課税の内容に関する質問」",
+    "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html",
+    "sha256": "1a66b5076588cb4ee7010d9892c512383b5ea3f6a89b3238ce50b196bc4dccc6",
+    "bytes": 22371,
+    "checked": "2026-12-20"
+  },
+  "noIncomeTax": {
+    "title": "国税庁「No.2011 課税される所得と非課税所得」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2011.htm",
+    "sha256": "ee97548ddad6c168a593595b8a71c3abb3983e4f59ba19f8a1a77d2050da45f0",
+    "bytes": 21290,
+    "checked": "2026-12-20"
+  },
+  "noEstateTax": {
+    "title": "国税庁「No.4108 相続税がかからない財産」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm",
+    "sha256": "720ad35cf56662d8412e8bf77c74edb106495f05923c677da6ce714eaf21ae77",
+    "bytes": 16305,
+    "checked": "2026-12-20"
+  },
+  "noGiftTax": {
+    "title": "国税庁「No.4405 贈与税がかからない場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm",
+    "sha256": "72f31837193f6a8c652c1b021b5e3741a6e633ca45fdc01986b4d29ab4a9b033",
+    "bytes": 17994,
+    "checked": "2026-12-20"
+  },
+  "condolence": {
+    "title": "国税庁「No.4120 弔慰金を受け取ったときの取扱い」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4120.htm",
+    "sha256": "f9af3791930f42cd4735a47cc28314918475895a3ede2060ae3a5f0b83bb7fac",
+    "bytes": 13668,
+    "checked": "2026-12-20"
+  },
+  "lifeTax": {
+    "title": "国税庁「No.1750 死亡保険金を受け取ったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1750.htm",
+    "sha256": "8c983242ce44b15adb095340efec364f57e78b5128afc50e316969609bebbc76",
+    "bytes": 21388,
+    "checked": "2026-12-20"
+  },
+  "maturity": {
+    "title": "国税庁「No.1755 生命保険契約に係る満期保険金等を受け取ったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1755.htm",
+    "sha256": "3c8439d9d43e63dc6034fa05531329731bc31f85a921fc7b481c92303ed93e3e",
+    "bytes": 19516,
+    "checked": "2026-12-20"
+  },
+  "severance": {
+    "title": "国税庁「No.4117 相続税の課税対象になる死亡退職金」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4117.htm",
+    "sha256": "d5e2dc786562d244916ee4ba1d76859385c24437e7949dd9e3471753366247e7",
+    "bytes": 18564,
+    "checked": "2026-12-20"
+  },
+  "taxDebt": {
+    "title": "国税庁「No.4126 相続財産から控除できる債務」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4126.htm",
+    "sha256": "b42f9c862a88fd3dd34b227feee7d7346cf3ee9efcc399f039c7a33853bc2a33",
+    "bytes": 17969,
+    "checked": "2026-12-20"
+  },
+  "landLoss": {
+    "title": "国税庁「No.3203 不動産を譲渡して譲渡損失が生じた場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3203.htm",
+    "sha256": "4d3ec1028dfb9fb8d4d4c0af2f31b4577fd077786dfe7b7a40de3d23c50bbcaa",
+    "bytes": 13792,
+    "checked": "2026-12-20"
+  },
+  "landReduction": {
+    "title": "国税庁「No.4124 相続した事業の用や居住の用の宅地等の価額の特例」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+    "sha256": "a26233e837a4ed72009df77a879e032a8d686e30e2ac81c24b5c152b73fb572a",
+    "bytes": 46057,
+    "checked": "2026-12-20"
+  },
+  "taxWill": {
+    "title": "国税庁「No.4176 遺言書の内容と異なる遺産分割をした場合の相続税と贈与税」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+    "sha256": "01327310388b8b25a72506e66b82b11fd96ac4c9397f97159f1d36fc6e3bc331",
+    "bytes": 12311,
+    "checked": "2026-12-20"
+  },
+  "paperScan": {
+    "title": "国税庁「スキャナ保存の適用要件 問15・16」",
+    "url": "https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/r0807scan/02.htm",
+    "sha256": "1458121a31b8a549d6d041c7a5b815c6841d5719876edd8ba69922d540e4871d",
+    "bytes": 113613,
+    "checked": "2026-12-20"
+  },
+  "taxOffice": {
+    "title": "国税庁「No.2029 確定申告書の提出先（納税地）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2029.htm",
+    "sha256": "2ecad6425d3ce9d2245543104479520306baeb35ad90553a1008bbe71c85b1e2",
+    "bytes": 14646,
+    "checked": "2026-12-20"
+  },
+  "residency": {
+    "title": "国税庁「No.2875 居住者と非居住者の区分」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm",
+    "sha256": "665db9f5b1b0ce869004088366018390c1d3bd8bbbf56e299b19e2a1bbc2aba4",
+    "bytes": 15022,
+    "checked": "2026-12-20"
+  },
+  "nonResident": {
+    "title": "国税庁「No.2884 非居住者等に対する源泉徴収・源泉徴収の税率」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm",
+    "sha256": "c0dc53b18325d84479fb4ef7ed9c76ff17d4d845f1c44114e42ce8bdb2767ac4",
+    "bytes": 20333,
+    "checked": "2026-12-20"
+  },
+  "healthDeduction": {
+    "title": "国税庁「No.1130 社会保険料控除」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",
+    "sha256": "eb55eb32e48ff54dfb00477e5ad6177162ae07a466defca88e83293c65b63239",
+    "bytes": 20169,
+    "checked": "2026-12-20"
+  },
+  "individualGift": {
+    "title": "国税庁「No.4402 贈与税がかかる場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4402.htm",
+    "sha256": "323630845a8e34b21145ef763fe0a7a22e014506c9f71eee055b49c9661e7796",
+    "bytes": 19946,
+    "checked": "2026-12-20"
+  },
+  "taitoLimit": {
+    "title": "台東区「課税の基準に関する質問」",
+    "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230110162105324.html",
+    "sha256": "34016f10598d2d250afee89c4788f531f06fe92b4563e0f195138e0be6d89a33",
+    "bytes": 18161,
+    "checked": "2026-12-20"
+  },
+  "policyGift": {
+    "title": "国税庁「No.4417 贈与税の対象になる生命保険金」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4417.htm",
+    "sha256": "b1a54ae99bab0a2ff6f4bd67fb4cbe7e31055639d13350e23127dbbd06f3802d",
+    "bytes": 12764,
+    "checked": "2026-12-20"
   }
 }

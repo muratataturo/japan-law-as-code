@@ -97,8 +97,23 @@ const otherYear =
 // unrelated year with the selected salary. Who paid it needs confirmation.
 const uncertainInsurance =
   /(?:夫|妻|父|母|両親|配偶者|家族|親族|子ども|子供|他人|別の人|会社|昨年|去年|前年|来年)(?:が払った|が負担した|の|分の|負担の)(?:年額の?|年間の?)?(?:社保|社会保険料)|(?:社保|社会保険料)[^。、!?]{0,24}(?:[万億円]か月|(?:夫|妻|父|母|両親|配偶者|家族|会社)(?:分|負担))|(?:社保|社会保険料)(?:は|が)?(?:昨年|去年|前年|来年)/
+// A separate question about the definition of a non-taxable household
+// does not turn an explicitly labelled personal salary into joint income.
+function salaryContext(s: string) {
+  if (!/給与年収|給与収入|給与年額|年間の?給与|(?:私|本人|自分)の年収/.test(s)) return s
+  return s
+    .split(/([。!?;])/)
+    .map((part) =>
+      /住民税の?非課税世帯/.test(part) &&
+      /基準|いつの所得|どの時点|どの年|何年|判定|定義|とは|条件/.test(part) &&
+      !/年収|収入|合算|給与|夫婦|夫の|妻の|社保|保険料|[万億円]/.test(part)
+        ? part.replace(/住民税の?非課税世帯/g, '住民税の制度')
+        : part,
+    )
+    .join('')
+}
 export function salaryScopeWarnings(text: string) {
-  const s = text.normalize('NFKC').replace(/\s/g, '')
+  const s = salaryContext(text.normalize('NFKC').replace(/\s/g, ''))
   const notices: string[] = []
   if (
     /(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|去年|来年|翌年|前年|前年度/.test(
@@ -248,7 +263,7 @@ export function salaryFacts(text: string): Facts {
   if (text.length > 300) return {}
   const normalized = text.normalize('NFKC')
   if (/\d\s+\d/.test(normalized)) return {}
-  const s = normalized.replace(/\s/g, '')
+  const s = salaryContext(normalized.replace(/\s/g, ''))
   if (
     /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|(?:賞与|ボーナス)(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
       s,

@@ -101,7 +101,10 @@ export function successionTopics(
       /(?:相続税(?:と|や|、|・)贈与税|贈与税(?:と|や|、|・)相続税).{0,8}(?:申告|期限|納税|納付|いつまで)/.test(
         s,
       )
-    const action = /申告|払|納付|納税/.test(segment)
+    const action = /申告|払|納付|納税|納め/.test(segment)
+    const whenToFile = /^(?:は|の|を|って|には|も)?いつ(?:に|頃に|ごろに)?(?:払|納め|納付|申告|納税)/.test(
+      segment,
+    )
     const listDeadline =
       !/取り分|分け方|税額|総額/.test(s) &&
       /^(?:[、とや・]|及び)(?:(?:準確定申告|贈与税|相続放棄|相続登記|死亡届|登記|遺留分)[、とや・]*)+(?:の|は)?(?:期限|期日|いつまで)/.test(
@@ -114,17 +117,26 @@ export function successionTopics(
     const when =
       !mentionOnly &&
       (listDeadline ||
+        whenToFile ||
         shared ||
         (time.test(segment) &&
           (/^(?:は|の|を|って|には|も)?(?:いつまで|期限|何か月|何ヶ月|いつから|納期)/.test(segment) ||
             action)) ||
         (/(?:いつまでに|いつから|期限は).{0,7}$/.test(s.slice(0, pos)) && action))
+    const separateAmount = s.split(/[。!?;]/).some((p) => {
+      const index = p.indexOf(tax)
+      if (index < 0) return false
+      return /^(?:額|の)?(?:は|が|を|も)?(?:いくら|何円|税率|総額|計算|試算)/.test(
+        p.slice(index + tax.length),
+      )
+    })
     const amountRequested =
+      separateAmount ||
       assetAmounts.test(segment) ||
       /^額(?:を|は|の|も|と|が|や)/.test(segment) ||
       /(?:計算|試算)(?:したい|する)?(?:相続税|贈与税)/.test(s)
     if (!general) {
-      if (when && !filingException.test(s) && (!forms || specificTime)) {
+      if (when && !filingException.test(s) && (!forms || specificTime || whenToFile)) {
         add(id, tax)
         const first = segment.search(/(?:申告|納付|納税|いつまで|期限|払う)/)
         const money = segment.search(/額|総額|いくら|計算|試算|何円|何万円|税率/)

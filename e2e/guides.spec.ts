@@ -146,3 +146,47 @@ test('相続税の条文2つと民法上の割合、代襲の有無を判定に�
   await expect(page.locator('main')).toContainText('代襲や養子縁組の有無')
   await fits(page)
 })
+
+test('課税の基準年は年収を聞かずに示し、同じ質問に含まれる個人の給与だけを試算する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await ask(page, '住民税の非課税世帯はいつの所得で判定しますか')
+  const guide = page.locator('.guide')
+  await expect(guide).toContainText('2025年1月から12月')
+  await expect(guide.getByRole('link', { name: /台東区/ })).toHaveAttribute('href', /city\.taito\.lg\.jp/)
+  await expect(page.locator('[data-fact]')).toHaveCount(0)
+  await fits(page)
+  await checkA11y(page)
+  await page.reload()
+  await ask(page, '給与年収5000万円の税金は？住民税の非課税世帯はいつの所得で判定しますか')
+  await expect(guide).toHaveCount(1)
+  await expect(page.locator('main')).toContainText(/5,000万|50,000,000/)
+  await expect(page.locator('main')).not.toContainText('手取り年収を入力')
+  await fits(page)
+})
+test('贈与の基礎控除の特例と本則を両方保存し、質問に入れた金額は案内の記録に残さない', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await ask(page, '現金587万の贈与は贈与税の課税対象ですか')
+  const card = page.locator('.guide[open]')
+  await expect(card).toContainText('110万円')
+  await expect(card).toContainText('60万円')
+  await expect(card.locator('a[href^="#laws/text"]')).toHaveCount(2)
+  const received = page.waitForEvent('download')
+  await card.getByRole('button', { name: '案内と根拠を保存' }).click()
+  const saved = await received
+  const file = await saved.path()
+  const content = await readFile(file, 'utf8')
+  expect(content).not.toContain('現金587万')
+  expect(JSON.parse(content).references.map((a: { requestedArticle: string }) => a.requestedArticle)).toEqual(
+    ['70_2_4', '21_5'],
+  )
+  expect(execFileSync(process.execPath, ['scripts/read-article.ts', file], { encoding: 'utf8' })).toContain(
+    '一致しました',
+  )
+  await fits(page)
+  await page.reload()
+  await ask(page, '贈与税申告書にマイナンバーを書くのはいつからですか')
+  await expect(card).toContainText('2016年分')
+  await expect(card).toContainText('入力しない')
+  await expect(page.locator('[data-fact]')).toHaveCount(0)
+  await fits(page)
+})

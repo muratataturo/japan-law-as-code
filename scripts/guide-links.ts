@@ -13,7 +13,9 @@ function isPublisher(u: URL) {
   return (
     u.protocol === 'https:' &&
     !u.port &&
-    (u.hostname.endsWith('.go.jp') || u.hostname === 'www.kyoukaikenpo.or.jp')
+    (u.hostname.endsWith('.go.jp') ||
+      u.hostname === 'www.kyoukaikenpo.or.jp' ||
+      u.hostname === 'www.city.taito.lg.jp')
   )
 }
 const urls = new Set<string>()

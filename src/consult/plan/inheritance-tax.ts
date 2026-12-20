@@ -64,6 +64,21 @@ export function inheritanceTaxTopics(
   )
     return
   const estate = estateContext.test(s)
+  // A cutoff or an exemption in a different tax question says nothing
+  // about the amount of an estate. Some lexical triggers span punctuation.
+  const parts = s.split(/[。!?;]/).filter(Boolean)
+  if (
+    /非課税所得|住民税.{0,6}非課税/.test(s) &&
+    !/基礎控除|人数|数え方|何人|相続税の?非課税|非課税枠/.test(s)
+  )
+    drop('allowance')
+  const threshold = s.match(
+    /相続税(?:って|は|が|の)?(?:かか(?:る|らない)のは)?(?:遺産(?:総額)?(?:が|は)?)?(?:いくら|何万|何円|どのくらい)(?:から|まで)|(?:遺産額?|相続額?)?(?:いくら|何万円?)(?:から|まで)(?:なら|で|が|は)?相続税/,
+  )
+  if (threshold && !/死亡[退保]|保険金|未成年|障[害がい]|配偶者|贈与税|非課税枠|納税猶予/.test(s)) {
+    topics.set('allowance', threshold[0])
+    if (!/相続税の?総額|別に相続税額|税金も|税額も/.test(s)) drop('estate')
+  }
   const creditException =
     /(?:制限納税義務者|控除不足(?:額)?|既に.{0,16}控除|以前に?.{0,16}控除|控除.{0,8}(?:以前|前に|過去)|過去に.{0,14}使|扶養義務者|残額を誰|引き切れ|国外転出|海外に住)/.test(
       s,
@@ -91,8 +106,10 @@ export function inheritanceTaxTopics(
     if (!/非課税|限度額|控除枠/.test(s)) {
       drop('lifeallowance')
       drop('deathpay')
-      drop('estate')
-      drop('gift')
+      const separateAmounts = parts.filter((p) => !life.test(p) && !pay.test(p))
+      if (!separateAmounts.some((p) => /相続税/.test(p) && headings.test(p))) drop('estate')
+      if (!separateAmounts.some((p) => /贈与税(?:額|の)?[がはをも]?(?:いくら|何円|計算|試算|税率)/.test(p)))
+        drop('gift')
       if (!/課税所得|所得税(?:の税率|の計算)/.test(s)) drop('income')
     }
   }
@@ -194,7 +211,10 @@ export function inheritanceTaxTopics(
     /加算額|持ち戻し額|いくら|(?:100万|百万円)|加算の?計算|加算する金額|足す金額/,
     gifts && addBack && amount.test(s.replace(/贈与税(?:額)?[がはもを]?いくら/g, '')) && !procedural,
   )
-  if (estate && taxConflict.test(s) && /相続人|相続分|総額|どう分け/.test(s)) {
+  const international = parts.some(
+    (p) => taxConflict.test(p) && (estateContext.test(p) || !/給与|所得税|雇用|源泉徴収/.test(p)),
+  )
+  if (estate && international && /相続人|相続分|総額|どう分け/.test(s)) {
     for (const id of ['allowance', 'estate', 'inheritance']) drop(id)
     note('国境をまたぐ相続で適用する法律や相続人の範囲は、国籍・居住地なども含めて個別にご確認ください。')
     return
