@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, ChevronRight, MessageCirclePlus, Pencil } from 'lucide-react'
 import { Dialog } from '../ui.tsx'
 import { focusTopic, type Plan, type Part } from '../../src/consult/plan/index.ts'
+import { separateFollowUp } from '../../src/consult/plan/requests.ts'
 import { extendConsult, proposeFollowUp, type Suggestion } from '../../src/consult/plan/followup.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { yen } from '../../src/rules/tax.ts'
@@ -119,7 +120,17 @@ function InsuranceChange({ proposal, submit }: { proposal: Revision; submit: () 
   )
 }
 
-function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) => void; close: () => void }) {
+function FollowUpDialog({
+  plan,
+  apply,
+  close,
+  independent,
+}: {
+  plan: Plan
+  apply: (p: Plan) => void
+  close: () => void
+  independent: (text: string) => void
+}) {
   const [text, edit] = useState('')
   const [proposal, show] = useState<Suggestion>()
   const [selected, select] = useState<string[]>([])
@@ -322,6 +333,18 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
             ) : (
               <>
                 <p>{proposal.reason}</p>
+                {separateFollowUp(text) && (
+                  <button
+                    type="button"
+                    className="button primary follow-action"
+                    onClick={() => {
+                      close()
+                      independent(separateFollowUp(text)!)
+                    }}
+                  >
+                    別件として開く <ArrowRight size={16} />
+                  </button>
+                )}
                 {proposal.possible.map((id) => (
                   <button
                     key={id}
@@ -346,7 +369,15 @@ function FollowUpDialog({ plan, apply, close }: { plan: Plan; apply: (p: Plan) =
   )
 }
 
-export function FollowUp({ plan, update }: { plan: Plan; update: (p: Plan) => void }) {
+export function FollowUp({
+  plan,
+  update,
+  independent,
+}: {
+  plan: Plan
+  update: (p: Plan) => void
+  independent: (text: string) => void
+}) {
   const [open, toggle] = useState(false)
   return (
     <>
@@ -357,6 +388,7 @@ export function FollowUp({ plan, update }: { plan: Plan; update: (p: Plan) => vo
       </button>
       {open && (
         <FollowUpDialog
+          independent={independent}
           plan={plan}
           close={() => toggle(false)}
           apply={(p) => {

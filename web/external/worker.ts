@@ -15,10 +15,11 @@ self.onmessage = ({ data }: MessageEvent<string>) => {
   try {
     const rows = input.map((item, i) => {
       if (i % 20 === 0) send({ done: i, total: input.length })
+      const observed = observe(item.question)
       return {
-        ...mark(item, observe(item.question)),
+        ...mark(item, observed),
         question: item.question,
-        article: !!articleIntent(item.question)?.lookup,
+        article: !observed.parts && !!articleIntent(item.question)?.lookup,
       }
     })
     send({ rows })

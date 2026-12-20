@@ -39,7 +39,7 @@ import './audit.css'
 import { FieldReview } from './field-review.tsx'
 import { studyFor } from '../checks/readings.ts'
 import './field-review.css'
-import { begin } from '../src/consult/plan/index.ts'
+import { openQuestions } from './consult/requests.tsx'
 import { Consult, fresh, fromFields, type Conversation } from './consult/index.tsx'
 import './print.css'
 import { PublicLog } from './published.tsx'
@@ -239,7 +239,7 @@ function App() {
     else if (location.hash && location.hash !== '#work') window.history.replaceState(null, '', '#work')
   }
   function askExample(question: string) {
-    guide({ current: begin(question), past: [...consult.past.slice(-23), consult.current] })
+    guide({ current: openQuestions(question), past: [...consult.past.slice(-23), consult.current] })
   }
   function load(e: Example) {
     setDraft(fromExample(e))

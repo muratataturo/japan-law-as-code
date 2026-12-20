@@ -1,9 +1,10 @@
 import { rules } from '../../src/registry.ts'
 import { begin } from '../../src/consult/plan/index.ts'
+import { readRequests, type Initial } from '../../src/consult/plan/requests.ts'
 
 // A candidate offered to the user is not an automatically selected topic.
-export type Mode = 'dialog' | 'plan' | 'choice' | 'outside'
-export type Observation = { mode: Mode; selected: string[]; suggestions: string[] }
+export type Mode = 'dialog' | 'plan' | 'choice' | 'outside' | 'batch'
+export type Observation = { mode: Mode; selected: string[]; suggestions: string[]; parts?: Observation[] }
 export type Gold = { id: string; question: string; expected: string[] }
 export type Mark = Observation & {
   id: string
@@ -15,8 +16,22 @@ export type Mark = Observation & {
 export const supported = new Set([...rules.map((r) => r.id), 'salary'])
 export type Reader = typeof begin
 
+// An explicitly supplied reader runs the entire pinned implementation unchanged.
+// The current UI opens each independent request and keeps its own session.
 export function observe(question: string, start: Reader = begin): Observation {
-  const result = start(question)
+  if (start !== begin) return observation(start(question))
+  const parts = readRequests(question).map((r) => observation(r.initial))
+  if (parts.length === 1) return parts[0]
+  const selected = [...new Set(parts.flatMap((p) => p.selected))]
+  const suggestions = [...new Set(parts.flatMap((p) => p.suggestions))].filter((x) => !selected.includes(x))
+  return {
+    mode: selected.length ? 'batch' : suggestions.length ? 'choice' : 'outside',
+    selected,
+    suggestions,
+    parts,
+  }
+}
+function observation(result: Initial): Observation {
   if (result.kind === 'choose') {
     const suggestions = result.matches.map((m) => m.id)
     return { mode: suggestions.length ? 'choice' : 'outside', selected: [], suggestions }
