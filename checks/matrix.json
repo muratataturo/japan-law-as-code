@@ -1,17 +1,17 @@
 {
-  "engineId": "5f9616bd08fe99101d425580f10a0fd4d0b796f66e2a0d04b837137e5690cab7",
-  "overall": 3975496,
+  "engineId": "6910290305206e2e271bb1b6803106d3e6435f09562b24ea2fc6ff264a91c633",
+  "overall": 4813865,
   "counts": {
-    "unmet": 1068378,
-    "met": 2211833,
-    "review": 79354,
-    "missing": 186,
-    "invalid": 32615,
-    "calculated": 583130
+    "unmet": 1381658,
+    "met": 2602480,
+    "review": 94987,
+    "missing": 221,
+    "invalid": 70687,
+    "calculated": 663832
   },
-  "examples": 444,
-  "exampleDigest": "e213d06f32c503ec8e04a88e9f1832228b9fcc2ee8039b0ac15e2e11b93b4b6a",
-  "scenariosHash": "b635f3e8c8aa1e58489dfb796086be2355cececd3b9437e75c98506bc74b2586",
+  "examples": 535,
+  "exampleDigest": "8011dbb79931418681a15508029924882881a6c31dc73cdb57af82ec8e5c3659",
+  "scenariosHash": "2679dc539474b4cccb59f11c26e6428e1dbecbdc93f1c1793caa92c0894979ae",
   "results": [
     {
       "rule": "wage",
@@ -1531,6 +1531,349 @@
         "familycare.9_2.4",
         "familycare.9_3.1",
         "familycare.9_5.6"
+      ]
+    },
+    {
+      "rule": "national",
+      "method": "年齢0〜130歳と扶養の有無を全て組み合わせる。対象外なら区分0。",
+      "rows": 272,
+      "counts": {
+        "calculated": 262,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 263,
+        "missing": 264,
+        "invalid": 265
+      },
+      "sequenceHash": "610f330735a6e20db7517f46d3c40e85aa3a42e669b9ff899901e24478b86437",
+      "refs": [
+        "pension.7.1",
+        "pension.7.2"
+      ]
+    },
+    {
+      "rule": "kosei",
+      "method": "通常の常用従業員を0〜130歳で比較。70歳から外す。",
+      "rows": 141,
+      "counts": {
+        "calculated": 131,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 132,
+        "missing": 133,
+        "invalid": 134
+      },
+      "sequenceHash": "82b83cea30b5ccc8a8e34c1d1fd473511c5b0026db16851e741a390d2ab38b02",
+      "refs": [
+        "employeePension.12.1",
+        "employeePension.9.1"
+      ]
+    },
+    {
+      "rule": "pensionbase",
+      "method": "受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。",
+      "rows": 30616,
+      "counts": {
+        "unmet": 13284,
+        "met": 17316,
+        "invalid": 12,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 9120,
+        "invalid": 30601,
+        "review": 30602,
+        "missing": 30603
+      },
+      "sequenceHash": "b34fc07da179a7d419f19093fe6121d239dd908613a3f3bb5edf6f442ddffef6",
+      "refs": [
+        "pension.26.1",
+        "pension.5.1",
+        "pension.5.2"
+      ]
+    },
+    {
+      "rule": "pensionwork",
+      "method": "受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。",
+      "rows": 91821,
+      "counts": {
+        "unmet": 57168,
+        "met": 34632,
+        "invalid": 16,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 27359,
+        "invalid": 91801,
+        "review": 91802,
+        "missing": 91803
+      },
+      "sequenceHash": "0c36cbf0b70091b1d5c93ecc58f4c5f6464d2c30a5b5a7832a63121c8c0a6607",
+      "refs": [
+        "employeePension.42.1",
+        "pension.26.1",
+        "pension.5.1",
+        "pension.5.2"
+      ]
+    },
+    {
+      "rule": "pensionstart",
+      "method": "1954〜2035年の全ての誕生日を走査。1日生まれ、うるう日、年またぎを暦で確認。",
+      "rows": 29959,
+      "counts": {
+        "calculated": 29950,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 29951,
+        "missing": 29952,
+        "invalid": 29953
+      },
+      "sequenceHash": "e84566727596c9f8787b4548bbd151423efca7e03d3661dd35646e71993e01bb",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "pension.18.1",
+        "pension.26.1"
+      ]
+    },
+    {
+      "rule": "pensionpay",
+      "method": "2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。",
+      "rows": 2200,
+      "counts": {
+        "calculated": 2160,
+        "review": 32,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2161,
+        "missing": 2193,
+        "invalid": 2194
+      },
+      "sequenceHash": "9d5c3827bb0c2d0c5d4671501bdfe05d6a054b2b65833138117bdffdd99e8124",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "pension.18.2",
+        "pension.18.3"
+      ]
+    },
+    {
+      "rule": "pensiondue",
+      "method": "2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。",
+      "rows": 2200,
+      "counts": {
+        "calculated": 2130,
+        "review": 62,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2131,
+        "missing": 2193,
+        "invalid": 2194
+      },
+      "sequenceHash": "c367ea81eb5d04f26ec7488a77b66474004cfb2f7a3c06ae9bb4c2e619aeeb57",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "pension.91.1"
+      ]
+    },
+    {
+      "rule": "pensionfee",
+      "method": "日本年金機構の公表月額と12か月の合計を付加保険料の有無で照合。",
+      "rows": 12,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "690804dec4c8d4d675aa7852aebfb89da0e4ba6281351d11ef25449bf49b5657",
+      "refs": [
+        "pension.87.3",
+        "pension.87_2.1",
+        "pensionRate.2.1",
+        "pensionRate.2.2"
+      ]
+    },
+    {
+      "rule": "jobcover",
+      "method": "0〜週60時間まで1分刻みで継続見込み0〜62日と比較。",
+      "rows": 226878,
+      "counts": {
+        "unmet": 150031,
+        "met": 76832,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 75632,
+        "review": 226864,
+        "missing": 226865,
+        "invalid": 226866
+      },
+      "sequenceHash": "9006f2fde56e25046a152e161ae54a08b34da40daaf4dfd229a093b47a70a26e",
+      "refs": [
+        "employment.5.1",
+        "employment.6.1"
+      ]
+    },
+    {
+      "rule": "jobmonth",
+      "method": "0〜31日と100時間までの全分を通常と再集計で比較。時間が日数の範囲を超える入力も含む。",
+      "rows": 384079,
+      "counts": {
+        "unmet": 92655,
+        "invalid": 31211,
+        "met": 260209,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 3,
+        "met": 57610,
+        "review": 384065,
+        "missing": 384066
+      },
+      "sequenceHash": "387e37f622822688e87422a012655e91d47b21b0bb50aa52726c675ba19bf4d9",
+      "refs": [
+        "employment.14.1",
+        "employment.14.2",
+        "employment.14.3"
+      ]
+    },
+    {
+      "rule": "jobqual",
+      "method": "2年と直近1年の月数であり得ない内訳を区別し、離職区分ごとに必要期間を照合。",
+      "rows": 665,
+      "counts": {
+        "unmet": 135,
+        "invalid": 323,
+        "met": 203,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 3,
+        "met": 170,
+        "review": 651,
+        "missing": 652
+      },
+      "sequenceHash": "034d7e66e64def49564fba5ba9a604291dae0662f9a8fb48aef1dee3522b0450",
+      "refs": [
+        "employment.13.1",
+        "employment.13.2",
+        "employment.13.3",
+        "employment.14.1",
+        "employment.14.3",
+        "employment.4.3"
+      ]
+    },
+    {
+      "rule": "jobwait",
+      "method": "通算0〜1461日。初日と7日満了の残り日数を確認。",
+      "rows": 1468,
+      "counts": {
+        "unmet": 7,
+        "met": 1455,
+        "missing": 1,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 8,
+        "missing": 1463,
+        "invalid": 1464
+      },
+      "sequenceHash": "dd3be5735cd923aeaaddeb79f68c5b6ec8ce5ad37c01d1b213f3abffebc3d808",
+      "refs": [
+        "employment.21.1"
+      ]
+    },
+    {
+      "rule": "jobdays",
+      "method": "給付日数の公表表を年数ごとに転置。離職区分3種、年齢0〜130歳、年数0〜65年を走査。",
+      "rows": 25953,
+      "counts": {
+        "review": 15529,
+        "invalid": 6446,
+        "calculated": 3975,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 4,
+        "calculated": 2971,
+        "missing": 25940
+      },
+      "sequenceHash": "6b381d10719f164337f3677c91ed6585912bb5fe8cea76a50faa4cda07eaef38",
+      "refs": [
+        "employment.22.1",
+        "employment.22.2",
+        "employment.22.3",
+        "employment.23.1",
+        "employment.37_2.1"
+      ]
+    },
+    {
+      "rule": "jobsenior",
+      "method": "算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。",
+      "rows": 42105,
+      "counts": {
+        "calculated": 42090,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 42091,
+        "missing": 42092,
+        "invalid": 42093
+      },
+      "sequenceHash": "6bf56e358bb8fcf2a558d46d37f67be28ca5893f7eb6794d657dd02622d3ec57",
+      "refs": [
+        "employment.37_2.1",
+        "employment.37_3.1",
+        "employment.37_4.1",
+        "employment.37_4.5"
       ]
     }
   ]

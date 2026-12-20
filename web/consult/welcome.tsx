@@ -55,6 +55,18 @@ const moreSamples = [
     tone: 'berry',
   },
   {
+    title: '国民年金の月額と期限',
+    text: '2026年11月分の国民年金の保険料と納付期限を教えて',
+    icon: Wallet,
+    tone: 'teal',
+  },
+  {
+    title: '失業手当の条件と日数',
+    text: '失業手当の受給条件と待期期間と給付日数は？',
+    icon: BriefcaseBusiness,
+    tone: 'clay',
+  },
+  {
     title: '自転車のルール',
     text: '自転車の歩道通行とヘルメット、青切符は何歳から？',
     icon: Bike,

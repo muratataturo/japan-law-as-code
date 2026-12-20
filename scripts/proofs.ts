@@ -53,6 +53,70 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'national':
+      equal(decide('national', { age: x, applicability: 'own' }).values.category, y)
+      equal(decide('national', { age: x, applicability: 'spouse' }).values.category, z)
+      equal(decide('kosei', { age: x, applicability }).values.member, u)
+      break
+    case 'pensionbase':
+      equal(decide(kind, { age: x, qualified: y, applicability }).status, z ? 'met' : 'unmet')
+      break
+    case 'pensionwork':
+      equal(
+        decide(kind, { age: x, qualified: y, employeeMonths: z, applicability }).status,
+        u ? 'met' : 'unmet',
+      )
+      break
+    case 'pensionstart': {
+      const result = decide(kind, { born: iso(x), applicability })
+      equal(result.values.reached, iso(y))
+      equal(result.values.startMonth, iso(z).slice(0, 7))
+      break
+    }
+    case 'pensionpay':
+    case 'pensiondue': {
+      const result = decide(kind, { coveredDay: iso(x), applicability })
+      equal(result.values.nominal, iso(y))
+      equal(result.values[kind === 'pensionpay' ? 'paidOn' : 'due'], iso(z))
+      break
+    }
+    case 'pensionfee':
+      equal(
+        decide(kind, { fiscal: x ? 'fy27' : 'fy26', applicability: y ? 'extra' : 'standard' }).values.monthly,
+        z,
+      )
+      break
+    case 'jobcover':
+      equal(decide(kind, { weekly: x, prospect: y, applicability }).status, z ? 'met' : 'unmet')
+      break
+    case 'jobmonth':
+      for (const [applicability, ok] of [
+        ['ordinary', z],
+        ['fallback', u],
+      ] as const)
+        equal(decide(kind, { paidDays: x, paidMinutes: y, applicability }).status, ok ? 'met' : 'unmet')
+      break
+    case 'jobqual':
+      for (const [applicability, ok] of [
+        ['ordinary', z],
+        ['special', u],
+      ] as const)
+        equal(decide(kind, { recentTwo: x, recentOne: y, applicability }).status, ok ? 'met' : 'unmet')
+      break
+    case 'jobwait':
+      equal(decide(kind, { idle: x }).values.remaining, y)
+      break
+    case 'jobdays':
+      for (const [applicability, days] of [
+        ['ordinary', z],
+        ['special', u],
+        ['difficulty', v],
+      ] as const)
+        equal(decide(kind, { separation: x, earnedYears: y, applicability }).values.days, days)
+      break
+    case 'jobsenior':
+      equal(decide(kind, { seniorMonths: x, daysLeft: y, applicability }).values.days, z)
+      break
     case 'regulations':
       equal(decide(kind, { workers: x, applicability }).values.required, y)
       break
@@ -436,7 +500,7 @@ function lean(...args: string[]) {
   return execFileSync('lean', ['-DwarningAsError=true', ...args], {
     env: { ...process.env, LEAN_PATH: home },
     encoding: 'utf8',
-    maxBuffer: 32 * 1024 * 1024,
+    maxBuffer: 64 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'inherit'],
   })
 }

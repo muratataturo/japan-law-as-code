@@ -13,6 +13,29 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  national: { age: ['現在', '今', '満年齢'] },
+  kosei: { age: ['現在', '今', '満年齢'] },
+  pensionbase: { age: ['現在', '今', '満年齢'], qualified: ['受給資格期間', '通算の受給資格期間'] },
+  pensionwork: {
+    age: ['現在', '今', '満年齢'],
+    qualified: ['受給資格期間'],
+    employeeMonths: ['厚生年金の加入期間', '厚生年金加入歴'],
+  },
+  jobcover: {
+    weekly: ['週所定労働時間', '週の所定時間'],
+    prospect: ['継続雇用の見込', '雇用予定日数', '契約日数'],
+  },
+  jobmonth: { paidDays: ['賃金支払い基礎日数', '基礎日数'], paidMinutes: ['賃金支払い基礎時間', '基礎時間'] },
+  jobqual: {
+    recentTwo: ['直近2年間の被保険者期間', '離職前2年で', '離職前2年間で'],
+    recentOne: ['直近1年間の被保険者期間', '離職前1年で', '直近1年で', 'うち1年で'],
+  },
+  jobwait: { idle: ['求職申込後の失業日数', '失業日数'] },
+  jobdays: {
+    separation: ['離職時', '離職時点', '退職時', '離職時年齢'],
+    earnedYears: ['算定基礎期間', '通算被保険者期間'],
+  },
+  jobsenior: { seniorMonths: ['算定基礎期間'], daysLeft: ['受給期限まであと', '認定日から期限まで'] },
   regulations: {
     workers: [
       '常時使用する従業員',
@@ -115,7 +138,7 @@ export function labelledFacts(rule: Rule, s: string, today: string): Facts {
   if (
     !set ||
     /予定額|予想|希望|できれば|想定|見込み?|仮定|求人|増減|何人か(?!ら)|手取り|うろ覚え|いつか|たぶん|多分|おそらく|かどうか|違って/.test(
-      s,
+      rule.id === 'jobcover' ? s.replaceAll('継続雇用の見込', '') : s,
     )
   )
     return facts

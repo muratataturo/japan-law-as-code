@@ -695,9 +695,111 @@ export const workplaceExamples: ConsultExample[] = [
     warnings: ['給付・賃金'],
   },
 ]
+export const insuranceExamples: ConsultExample[] = [
+  {
+    question: '20歳の学生。国民年金は何号で、今年度の国民年金の保険料はいくら？',
+    expected: ['national', 'pensionfee'],
+    fields: { national: { age: 20 }, pensionfee: { fiscal: null } },
+  },
+  {
+    question: '現在59歳です。国民年金と厚生年金の加入年齢の違いは？',
+    expected: ['national', 'kosei'],
+    fields: { national: { age: 59 }, kosei: { age: 59 } },
+  },
+  {
+    question: '厚生年金は何歳まで、老齢厚生年金は何歳からもらえますか？',
+    expected: ['kosei', 'pensionwork'],
+  },
+  {
+    question: '現在65歳、受給資格期間は10年、厚生年金の加入期間は1か月。老齢基礎年金と老齢厚生年金の条件は？',
+    expected: ['pensionbase', 'pensionwork'],
+    fields: {
+      pensionbase: { age: 65, qualified: 120 },
+      pensionwork: { age: 65, qualified: 120, employeeMonths: 1 },
+    },
+  },
+  {
+    question: '老齢基礎年金の受給資格と、いつから受け取れるか開始月を知りたい。年金は何月分から？',
+    expected: ['pensionbase', 'pensionstart'],
+  },
+  {
+    question: '1961年4月1日生まれ。年金は何月分から？振り込みはいつ？',
+    expected: ['pensionstart', 'pensionpay'],
+    fields: { pensionstart: { born: '1961-04-01' }, pensionpay: { coveredDay: null } },
+  },
+  {
+    question: '2026年3月分の年金の振込日と、老齢基礎年金の受給要件を調べて',
+    expected: ['pensionpay', 'pensionbase'],
+    fields: { pensionpay: { coveredDay: '2026-03-01' }, pensionbase: { qualified: null } },
+  },
+  {
+    question: '令和8年度の国民年金保険料の月額と納付期限は？',
+    expected: ['pensionfee', 'pensiondue'],
+    fields: { pensionfee: { fiscal: 'fy26' }, pensiondue: { coveredDay: null } },
+  },
+  {
+    question: '2026年11月分の国民年金の保険料と納付期限を教えて',
+    expected: ['pensionfee', 'pensiondue'],
+    fields: { pensionfee: { fiscal: 'fy26' }, pensiondue: { coveredDay: '2026-11-01' } },
+  },
+  {
+    question: '国民年金に入る人は何歳？厚生年金に入る人は何歳？雇用保険の加入条件は？',
+    expected: ['national', 'kosei', 'jobcover'],
+  },
+  {
+    question: '週20時間、31日雇われるパートで雇用保険に加入できる？年休も知りたい',
+    expected: ['jobcover', 'leave'],
+    fields: { jobcover: { weekly: 1200, prospect: 31 }, leave: { months: null, minutes: 1200 } },
+  },
+  {
+    question: '会社都合退職で失業手当の対象になりますか。解雇予告は何日前？',
+    expected: ['jobqual', 'notice'],
+  },
+  { question: '失業手当の受給条件と待期期間と給付日数', expected: ['jobqual', 'jobwait', 'jobdays'] },
+  { question: '雇用保険の加入条件と、被保険者期間の数え方を比較して', expected: ['jobcover', 'jobmonth'] },
+  {
+    question: '賃金支払基礎日数は10日、基礎時間は80時間。基本手当の受給資格と1か月の数え方は？',
+    expected: ['jobmonth', 'jobqual'],
+    fields: { jobmonth: { paidDays: 10, paidMinutes: 4800 }, jobqual: { recentTwo: null, recentOne: null } },
+  },
+  {
+    question: '離職前2年で11か月、直近1年で6か月。失業保険の受給要件と給付日数は？',
+    expected: ['jobqual', 'jobdays'],
+    fields: { jobqual: { recentTwo: 11, recentOne: 6 }, jobdays: { earnedYears: null } },
+  },
+  {
+    question: '基本手当の待期と所定給付日数。45歳で離職、算定基礎期間は20年、失業日数は7日。',
+    expected: ['jobwait', 'jobdays'],
+    fields: { jobdays: { separation: 45, earnedYears: 20 }, jobwait: { idle: 7 } },
+  },
+  {
+    question: '高年齢求職者給付金の日数と老齢基礎年金の受給資格を知りたい',
+    expected: ['jobsenior', 'pensionbase'],
+  },
+  {
+    question: '年収5000万の税金の内訳と国民年金の納付期限を別々に教えて',
+    expected: ['salary', 'pensiondue'],
+    fields: { pensiondue: { coveredDay: null } },
+    gross: 50000000,
+  },
+  { question: '国民年金の保険料はいくら？障害年金の診断書をどこに提出する？', expected: ['pensionfee'] },
+  {
+    question: '雇用保険の加入手続きと、法定休憩の時間を教えて',
+    expected: ['break'],
+    warnings: ['雇用保険は所定時間'],
+  },
+  {
+    question: '退職金と失業手当の待期、給付日数について教えて',
+    expected: ['jobwait', 'jobdays'],
+    warnings: ['退職金や離職票'],
+  },
+  { question: '年金の定期振込日と国民年金の支払期限を比較して', expected: ['pensionpay', 'pensiondue'] },
+  { question: '育児時間と雇用保険の加入条件はどう違う？', expected: ['feeding', 'jobcover'] },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...insuranceExamples,
 ]

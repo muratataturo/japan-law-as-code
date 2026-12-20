@@ -3306,5 +3306,530 @@
         ]
       }
     ]
+  },
+  {
+    "file": "insurance",
+    "title": "20歳を国民年金の加入年齢から外す",
+    "before": "age >= 20 && age < 60",
+    "after": "age > 20 && age < 60",
+    "caught": [
+      "national-student"
+    ],
+    "differences": [
+      {
+        "id": "national-student",
+        "rule": "national",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "70歳の人も厚生年金の強制加入に含める",
+    "before": "age < 70",
+    "after": "age <= 70",
+    "caught": [
+      "kosei-seventy"
+    ],
+    "differences": [
+      {
+        "id": "kosei-seventy",
+        "rule": "kosei",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "member",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "65歳ちょうどを老齢年金から外す",
+    "before": "years >= 65",
+    "after": "years > 65",
+    "caught": [
+      "pensionbase-ten",
+      "pensionwork-one"
+    ],
+    "differences": [
+      {
+        "id": "pensionbase-ten",
+        "rule": "pensionbase",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "pensionwork-one",
+        "rule": "pensionwork",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "厚生年金の被保険者期間1か月を無視する",
+    "before": "covered >= 1",
+    "after": "covered > 1",
+    "caught": [
+      "pensionwork-one"
+    ],
+    "differences": [
+      {
+        "id": "pensionwork-one",
+        "rule": "pensionwork",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "employeePeriod",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "1日生まれの年金開始を1か月遅らせる",
+    "before": "lastDay(born, 65 * 12)",
+    "after": "dayAfter(lastDay(born, 65 * 12))",
+    "caught": [
+      "pensionstart-first",
+      "pensionstart-second",
+      "pensionstart-leap"
+    ],
+    "differences": [
+      {
+        "id": "pensionstart-first",
+        "rule": "pensionstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "startMonth",
+            "expected": "2026-04",
+            "actual": "2026-05"
+          }
+        ]
+      },
+      {
+        "id": "pensionstart-second",
+        "rule": "pensionstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-04-01",
+            "actual": "2026-04-02"
+          }
+        ]
+      },
+      {
+        "id": "pensionstart-leap",
+        "rule": "pensionstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2025-02-28",
+            "actual": "2025-03-01"
+          },
+          {
+            "key": "startMonth",
+            "expected": "2025-03",
+            "actual": "2025-04"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "休日に当たる年金振込を翌営業日にする",
+    "before": "shiftOpen(nominal, -1)",
+    "after": "shiftOpen(nominal, 1)",
+    "caught": [
+      "pensionpay-sunday"
+    ],
+    "differences": [
+      {
+        "id": "pensionpay-sunday",
+        "rule": "pensionpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paidOn",
+            "expected": "2026-02-13",
+            "actual": "2026-02-16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "国民年金の納付を当月末に早める",
+    "before": "lastDay(first(coveredDay), 2)",
+    "after": "lastDay(first(coveredDay), 1)",
+    "caught": [
+      "pensiondue-yearend",
+      "pensiondue-leap",
+      "pensiondue-sat"
+    ],
+    "differences": [
+      {
+        "id": "pensiondue-yearend",
+        "rule": "pensiondue",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-31",
+            "actual": "2026-11-30"
+          },
+          {
+            "key": "due",
+            "expected": "2027-01-04",
+            "actual": "2026-11-30"
+          }
+        ]
+      },
+      {
+        "id": "pensiondue-leap",
+        "rule": "pensiondue",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-02-29",
+            "actual": "2024-01-31"
+          }
+        ]
+      },
+      {
+        "id": "pensiondue-sat",
+        "rule": "pensiondue",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2026-03-02",
+            "actual": "2026-02-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "保険料の10円単位の丸めを全て切り捨てにする",
+    "before": "(before + 5) / 10",
+    "after": "before / 10",
+    "caught": [
+      "pensionfee-eight",
+      "pensionfee-extra"
+    ],
+    "differences": [
+      {
+        "id": "pensionfee-eight",
+        "rule": "pensionfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "base",
+            "expected": 17920,
+            "actual": 17910
+          },
+          {
+            "key": "monthly",
+            "expected": 17920,
+            "actual": 17910
+          },
+          {
+            "key": "annual",
+            "expected": 215040,
+            "actual": 214920
+          }
+        ]
+      },
+      {
+        "id": "pensionfee-extra",
+        "rule": "pensionfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 18320,
+            "actual": 18310
+          },
+          {
+            "key": "annual",
+            "expected": 219840,
+            "actual": 219720
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "週20時間ちょうどを加入条件から外す",
+    "before": "weekly >= 1200",
+    "after": "weekly > 1200",
+    "caught": [
+      "jobcover-both"
+    ],
+    "differences": [
+      {
+        "id": "jobcover-both",
+        "rule": "jobcover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "hoursMet",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "賃金支払基礎時間ちょうど80時間を外す",
+    "before": "paidMinutes >= 4800",
+    "after": "paidMinutes > 4800",
+    "caught": [
+      "jobmonth-eighty"
+    ],
+    "differences": [
+      {
+        "id": "jobmonth-eighty",
+        "rule": "jobmonth",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "離職前1年で6か月を外す",
+    "before": "recentOne >= 6",
+    "after": "recentOne > 6",
+    "caught": [
+      "jobqual-six"
+    ],
+    "differences": [
+      {
+        "id": "jobqual-six",
+        "rule": "jobqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "失業の待期を1日増やす",
+    "before": "7 - idle",
+    "after": "8 - idle",
+    "caught": [
+      "jobwait-seven",
+      "jobwait-six",
+      "jobwait-zero"
+    ],
+    "differences": [
+      {
+        "id": "jobwait-seven",
+        "rule": "jobwait",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "jobwait-six",
+        "rule": "jobwait",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "jobwait-zero",
+        "rule": "jobwait",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "remaining",
+            "expected": 7,
+            "actual": 8
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "特定受給資格者の日数上限を300日に減らす",
+    "before": "[90, 180, 240, 270, 330]",
+    "after": "[90, 180, 240, 270, 300]",
+    "caught": [
+      "jobdays-special"
+    ],
+    "differences": [
+      {
+        "id": "jobdays-special",
+        "rule": "jobdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 330,
+            "actual": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insurance",
+    "title": "高年齢求職者給付金の満1年を30日分とする",
+    "before": "seniorMonths >= 12 ? 50 : 30",
+    "after": "seniorMonths > 12 ? 50 : 30",
+    "caught": [
+      "jobsenior-year",
+      "jobsenior-cap"
+    ],
+    "differences": [
+      {
+        "id": "jobsenior-year",
+        "rule": "jobsenior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "maximum",
+            "expected": 50,
+            "actual": 30
+          },
+          {
+            "key": "days",
+            "expected": 50,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "jobsenior-cap",
+        "rule": "jobsenior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "maximum",
+            "expected": 50,
+            "actual": 30
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -24,7 +24,7 @@ const report = inspectAllQuestions()
 const { rows, matched, themes, amounts } = report
 const names = (ids: string[]) => ids.map((id) => topicRule(id)?.name ?? id).join('、') || 'なし'
 const clean = (s: string) => normal(s).replace(/[、,・。！？!?]/g, '')
-const areas = ['すべて', '税金', '労働', '相続', '契約', '暮らし', '公法', '会社']
+const areas = ['すべて', '税金', '労働', '年金', '雇用保険', '相続', '契約', '暮らし', '公法', '会社']
 const size = 8
 const samples = rows.map((row, index) => ({
   row,

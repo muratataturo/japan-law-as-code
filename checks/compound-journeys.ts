@@ -172,6 +172,42 @@ export const journeys: Journey[] = [
     question: '就業規則の作成義務と定年年齢は？',
     cases: ['regulations-ten', 'retirement-sixty'],
   },
+  {
+    id: 'membership',
+    question: '国民年金と厚生年金の加入年齢を確認したい',
+    cases: ['national-student', 'kosei-young'],
+  },
+  {
+    id: 'oldage',
+    reuse: { pensionwork: 'pensionbase' },
+    question: '老齢基礎年金と老齢厚生年金の受給資格は？',
+    cases: ['pensionbase-ten', 'pensionwork-one'],
+  },
+  {
+    id: 'firstmonth',
+    question: '年金は何月分から？通常の年金の振込日は？',
+    cases: ['pensionstart-first', 'pensionpay-april'],
+  },
+  {
+    id: 'premiums',
+    question: '国民年金保険料の月額と納付期限を知りたい',
+    cases: ['pensionfee-eight', 'pensiondue-yearend'],
+  },
+  {
+    id: 'unemployment',
+    question: '雇用保険の加入条件と賃金支払基礎日数を確認したい',
+    cases: ['jobcover-both', 'jobmonth-eleven'],
+  },
+  {
+    id: 'allowances',
+    question: '失業手当の受給条件と待期期間と給付日数は？',
+    cases: ['jobqual-twelve', 'jobwait-seven', 'jobdays-twenty'],
+  },
+  {
+    id: 'older',
+    question: '高年齢求職者給付金の日数と老齢基礎年金の受給資格は？',
+    cases: ['jobsenior-cap', 'pensionbase-ten'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

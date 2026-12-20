@@ -11,7 +11,7 @@ import gallery from '../docs/screenshots/ask-gallery.json' with { type: 'json' }
 function content(log: WithFamily) {
   return JSON.parse(
     JSON.stringify(log, function (key, value) {
-      if (this === log && ['engine', 'ledger', 'sha256'].includes(key)) return
+      if (this === log && ['engine', 'ledger', 'consult', 'sha256'].includes(key)) return
       if ((key === 'engine' || key === 'ledger') && this.decision && this.facts) return
       if (key === 'sha256' && this.record?.decision && this.record?.facts) return
       return value
@@ -41,6 +41,10 @@ for (const [name, source] of [
     source.gift?.input,
     'sum' in source ? source.sum?.input : undefined,
   )
+  // The permitted sharing list is versioned with the compound calculator.
+  // Check both version identities before comparing the unchanged inputs and results.
+  assert.equal(source.consult, '7a29bd431b771c82438c0cb2d9a81649126ffbaf77ff0be93603ea87ec26df18')
+  assert.equal(log.consult, consultId)
   assert.deepEqual(content(log), content(source), name + ' の判定や根拠が変化しました。')
   assert.equal(await verifyLinked(log, engineId, consultId), 'match')
   files[folder + 'ask-' + name + '.json'] = JSON.stringify(log, null, 2) + '\n'

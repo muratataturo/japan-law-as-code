@@ -51,6 +51,10 @@ function matchingChoice(field: Field & { type: 'choice' }, key: string, s: strin
   const choices = Object.entries(field.choices)
   const match = choices.find(([, v]) => v.normalize('NFKC').replace(/\s/g, '') === s)
   if (match) return match[0]
+  if (key === 'fiscal') {
+    if (/^(?:2026|令和[8八]|[rR]8)(?:年度?)?$/.test(s)) return 'fy26'
+    if (/^(?:2027|令和[9九]|[rR]9)(?:年度?)?$/.test(s)) return 'fy27'
+  }
   if (key === 'prefecture') {
     const name = s
       .replace(/^(?:勤務先|勤務地)(?:は|が)?/, '')
@@ -87,6 +91,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       s = s
         .replace(/^(?:勤務日|働いた日|働いたの)(?:は|が)?/, '')
         .replace(/(?:に)?(?:働きました|勤務しました)$/, '')
+    if (key === 'coveredDay') {
+      const m = /^((?:\d{4}|令和\d{1,2})年\d{1,2}月)(?:分)?$/.exec(s)
+      if (m) s = m[1] + '1日'
+    }
     v = calendar(s, today)
     if (!validDate(v))
       return fail(
@@ -104,6 +112,9 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     }
     if (unit === '円' && s === 'ゼロ') s = '0'
     s = smallNumbers(s)
+    if (rule.id === 'jobcover' && key === 'weekly')
+      s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
+    if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')
     if (rule.id === 'break') {
       if (key === 'work') {
         if (/週/.test(s)) return fail('休憩を除いた1日分の実働時間を「8時間」のように入力してください。')

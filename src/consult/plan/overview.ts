@@ -4,6 +4,82 @@ import { topicRule } from './topics.ts'
 // Explanations only. No thresholds or amounts in this file are used to compute a decision.
 type Overview = [summary: string, ...paragraphs: string[]]
 const notes: Record<string, Overview> = {
+  national: [
+    '国内に住む20歳以上60歳未満の人が原則です。厚生年金の加入者を除き、第2号の被扶養配偶者は第3号、それ以外は原則第1号です。',
+    'pension.7.1',
+    'pension.7.2',
+  ],
+  kosei: [
+    '適用事業所で常用される通常の従業員は原則70歳未満が対象です。短時間勤務や臨時雇用の扱いは別に確認します。',
+    'employeePension.9.1',
+    'employeePension.12.1',
+  ],
+  pensionbase: [
+    '原則は65歳からで、納付済み・免除期間などを合算した受給資格期間が10年以上必要です。繰上げなどの特例は別に確認します。',
+    'pension.26.1',
+    'pension.5.1',
+    'pension.5.2',
+  ],
+  pensionwork: [
+    '原則65歳以上で、受給資格期間が10年以上あり、厚生年金の被保険者期間があれば対象です。特別支給や支給停止は別の確認が必要です。',
+    'employeePension.42.1',
+    'pension.26.1',
+  ],
+  pensionstart: [
+    '65歳到達時に資格がある人は原則、誕生日の前日が属する月の翌月分からです。1日生まれは誕生月分からになります。初回振込日は別です。',
+    'pension.18.1',
+    'pension.26.1',
+    'age.body.1',
+    'civil.143.2',
+  ],
+  pensionpay: [
+    '通常は偶数月の15日に前月と前々月の2か月分が振り込まれます。日本年金機構の案内では15日が土日・祝日なら直前の平日です。',
+    'pension.18.3',
+  ],
+  pensiondue: [
+    '毎月の国民年金保険料は原則、対象月の翌月末日までに納めます。日本年金機構の案内では金融機関の休日なら次の営業日です。',
+    'pension.91.1',
+  ],
+  pensionfee: [
+    '第1号の通常の月額は令和8年度が17,920円、令和9年度が18,290円です。付加保険料を納める人は月400円を加えます。',
+    'pension.87.3',
+    'pensionRate.2.1',
+    'pensionRate.2.2',
+    'pension.87_2.1',
+  ],
+  jobcover: [
+    'この基準日では、一般に週の所定労働時間が20時間以上で、31日以上雇用される見込みが必要です。適用除外と特例があります。',
+    'employment.5.1',
+    'employment.6.1',
+  ],
+  jobmonth: [
+    '完全な1か月に賃金支払基礎日数が11日以上あるかを見ます。必要月数に不足する場合は80時間以上ある月も再計算に含めます。',
+    'employment.14.1',
+    'employment.14.3',
+  ],
+  jobqual: [
+    '基本手当には、失業状態にあり原則として離職前2年間に通算12か月以上の被保険者期間が必要です。特定受給資格者等は直近1年に6か月以上でも対象となり得ます。',
+    'employment.4.3',
+    'employment.13.1',
+    'employment.13.2',
+    'employment.14.1',
+  ],
+  jobwait: [
+    '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
+    'employment.21.1',
+  ],
+  jobdays: [
+    '一般の区分の所定給付日数は算定基礎期間が10年未満で90日、10年以上20年未満で120日、20年以上で150日です。離職区分や年齢による別表があります。',
+    'employment.22.1',
+    'employment.22.2',
+    'employment.23.1',
+  ],
+  jobsenior: [
+    '原則65歳以上で離職し受給資格のある人に、算定基礎期間1年未満は30日分、1年以上は50日分が一時金として支給されます。受給期限が近ければ日数が減ります。',
+    'employment.37_2.1',
+    'employment.37_3.1',
+    'employment.37_4.1',
+  ],
   regulations: [
     '1事業場で常時10人以上の労働者を使用するときは就業規則の作成・届出が必要です。作成・変更時には過半数組合または過半数代表者の意見を聴きます。',
     'labor.89.1',
@@ -352,6 +428,28 @@ export function wantsExplanation(text: string) {
 }
 
 const comparisons: [string, string, string][] = [
+  [
+    'suspension',
+    'jobqual',
+    '休業手当は在職中の使用者の責任による休業が対象です。雇用保険の基本手当は離職後、働く意思と能力がありながら就職できない場合に確認します。',
+  ],
+  ['national', 'kosei', '国民年金第1号・第3号と、会社に勤める人の厚生年金では適用の条件も年齢も異なります。'],
+  [
+    'pensionbase',
+    'pensionwork',
+    '老齢基礎年金の受給資格期間と、上乗せに必要な厚生年金の被保険者期間を区別します。',
+  ],
+  [
+    'pensionstart',
+    'pensionpay',
+    '最初に支給の対象となる月と、実際に振り込まれる日は異なります。最初の入金時期は請求・審査の後に確認してください。',
+  ],
+  ['pensionfee', 'pensiondue', '対象の年度で保険料を出し、何月分かを確認して納付期限を計算します。'],
+  [
+    'jobqual',
+    'jobdays',
+    '離職前の被保険者期間で受給資格を確認します。給付日数には別の算定基礎期間を使います。',
+  ],
   [
     'careleave',
     'carebreak',

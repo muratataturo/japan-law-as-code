@@ -85,5 +85,21 @@
   ["annual_leave_limit", ["childcare", "carebreak"], "1人で5日、2人以上なら人数を増やしても10日"],
   ["annual_leave_balance", ["childcare", "carebreak"], "既に利用した日と残日数を足すと、法定枠内なら元の年度枠になる"],
   ["period_caps", ["papaleave", "careleave"], "日数と回数のいずれかだけの超過も見落とさない"],
-  ["split_last_day", ["papaleave", "careleave"], "日数と回数の上限を両方使ったときの次の1日・1回の扱い"]
+  ["split_last_day", ["papaleave", "careleave"], "日数と回数の上限を両方使ったときの次の1日・1回の扱い"],
+  ["domestic_window", ["national"], "第1号・第3号の年齢範囲は20歳以上60歳未満と一致する"],
+  ["staff_member_limit", ["kosei"], "通常の適用で年齢による対象外となるのは70歳以上である"],
+  ["pension_shortfalls", ["pensionbase"], "必要な年齢と月数の不足の合計が0のときに限り両方を満たす"],
+  ["staff_period", ["pensionwork"], "老齢年金の原則要件に加え、厚生年金の被保険者期間が少なくとも1か月必要になる"],
+  ["first_benefit_date", ["pensionstart"], "65歳到達時に受給権が生じて誕生月分から対象になるのは1日生まれに限る"],
+  ["payment_month_pair", ["pensionpay"], "定期払いの月は対象月より後の2か月以内の偶数月になる"],
+  ["contribution_end_last", ["pensiondue"], "通常の期限の当日までと、翌々月の初日より前は同じ範囲になる"],
+  ["premium_rounding", ["pensionfee"], "10円単位に丸めた保険料は切上げ5円以内、切捨て5円未満になる"],
+  ["contribution_years", ["pensionfee"], "令和8年度と9年度の月額は各17,920円と18,290円で付加は月400円になる"],
+  ["employment_entry_both", ["jobcover"], "週20時間未満か雇用見込み30日以下なら2要件がそろわない"],
+  ["month_credit_extra", ["jobmonth"], "再集計で増えるのは11日未満かつ賃金支払基礎時間80時間以上の月だけになる"],
+  ["duration_exception", ["jobqual"], "離職区分により月数要件の結果が変わるのは2年で12か月未満かつ直近1年で6か月以上に限る"],
+  ["wait_exact", ["jobwait"], "待期の残日数は失業日が通算7日に達するための最小の日数である"],
+  ["ordinary_days_monotone", ["jobdays"], "一般区分で算定基礎期間が増えても所定給付日数は減らない"],
+  ["jobdays_limits", ["jobdays"], "特定受給資格者の表は90〜330日、就職困難者の表は150〜360日に収まる"],
+  ["senior_cap", ["jobsenior"], "算定日数は1年未満30日、1年以上50日と残日数の両方に収まる最大の日数になる"]
 ]

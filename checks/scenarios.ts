@@ -675,5 +675,206 @@ const suites: Suite[] = [
       p({ [days]: 1, [times]: 1, applicability: 'review' }, 'review')
     }),
   ),
+  group('national', '年齢0〜130歳と扶養の有無を全て組み合わせる。対象外なら区分0。', (p) => {
+    for (const applicability of ['spouse', 'own'])
+      for (let age = 0; age <= 130; age++)
+        p({ age, applicability }, 'calculated', {
+          category: age <= 19 || age >= 60 ? 0 : applicability === 'spouse' ? 3 : 1,
+        })
+    p({ applicability: 'review' }, 'review')
+  }),
+  group('kosei', '通常の常用従業員を0〜130歳で比較。70歳から外す。', (p) => {
+    for (let age = 0; age <= 130; age++)
+      p({ age, applicability }, 'calculated', { member: Number(age <= 69) })
+    p({ applicability: 'review' }, 'review')
+  }),
+  ...['pensionbase', 'pensionwork'].map((id) =>
+    group(id, '受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。', (p) => {
+      for (let age = 50; age <= 100; age++)
+        for (let qualified = 1; qualified <= 600; qualified++) {
+          for (const employeeMonths of id === 'pensionwork' ? [0, 1, 12] : [undefined]) {
+            const ok = age > 64 && qualified > 119 && employeeMonths !== 0
+            p(
+              { age, qualified, applicability, ...(employeeMonths === undefined ? {} : { employeeMonths }) },
+              verdict(ok),
+              {
+                remainingMonths: qualified >= 120 ? 0 : 120 - qualified,
+                remainingYears: age > 64 ? 0 : 65 - age,
+              },
+            )
+          }
+        }
+      p(
+        { age: 65, qualified: 0, applicability, ...(id === 'pensionwork' ? { employeeMonths: 0 } : {}) },
+        'invalid',
+      )
+      p({ applicability: 'review' }, 'review')
+    }),
+  ),
+  group(
+    'pensionstart',
+    '1954〜2035年の全ての誕生日を走査。1日生まれ、うるう日、年またぎを暦で確認。',
+    (p) => {
+      for (let t = Date.UTC(1954, 0, 1); t < Date.UTC(2036, 0, 1); t += 86400000) {
+        const d = new Date(t),
+          born = d.toISOString().slice(0, 10)
+        const month = d.getUTCMonth() + 1,
+          year = d.getUTCFullYear() + 65,
+          day = d.getUTCDate()
+        const reached = date(year, month, day - 1)
+        const startMonth = date(year, day === 1 ? month : month + 1, 1).slice(0, 7)
+        p({ born, applicability }, 'calculated', { reached, startMonth })
+      }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+  ...['pensionpay', 'pensiondue'].map((id) =>
+    group(id, '2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。', (p) => {
+      const pay = id === 'pensionpay'
+      for (let t = Date.UTC(2022, 0, 1); t < Date.UTC(2028, 0, 1); t += 86400000) {
+        const d = new Date(t),
+          coveredDay = d.toISOString().slice(0, 10),
+          m = d.getUTCMonth()
+        const nominal = pay
+          ? date(d.getUTCFullYear(), (Math.floor((m + 1) / 2) + 1) * 2, 15)
+          : date(d.getUTCFullYear(), m + 3, 0)
+        let target = nominal
+        while (true) {
+          if (target > '2027-12-31') {
+            p({ coveredDay, applicability }, 'review')
+            break
+          }
+          const week = new Date(target).getUTCDay()
+          if (
+            week >= 1 &&
+            week <= 5 &&
+            !holidays[target] &&
+            !['12-31', '01-02', '01-03'].includes(target.slice(5))
+          ) {
+            p({ coveredDay, applicability }, 'calculated', { nominal, [pay ? 'paidOn' : 'due']: target })
+            break
+          }
+          target = new Date(Date.parse(target) + (pay ? -86400000 : 86400000)).toISOString().slice(0, 10)
+        }
+      }
+      p({ applicability: 'review' }, 'review')
+    }),
+  ),
+  group('pensionfee', '日本年金機構の公表月額と12か月の合計を付加保険料の有無で照合。', (p) => {
+    for (const [fiscal, base] of [
+      ['fy26', 17920],
+      ['fy27', 18290],
+    ] as const)
+      for (const add of [0, 400])
+        p({ fiscal, applicability: add ? 'extra' : 'standard' }, 'calculated', {
+          base,
+          monthly: base + add,
+          annual: 12 * (base + add),
+        })
+    p({ applicability: 'review' }, 'review')
+  }),
+  group('jobcover', '0〜週60時間まで1分刻みで継続見込み0〜62日と比較。', (p) => {
+    for (let weekly = 0; weekly <= 3600; weekly++)
+      for (let prospect = 0; prospect <= 62; prospect++)
+        p({ weekly, prospect, applicability }, verdict(Math.trunc(weekly / 60) >= 20 && prospect > 30), {
+          hoursMet: Number(weekly > 1199),
+          daysMet: Number(prospect > 30),
+        })
+    p({ applicability: 'review' }, 'review')
+  }),
+  group(
+    'jobmonth',
+    '0〜31日と100時間までの全分を通常と再集計で比較。時間が日数の範囲を超える入力も含む。',
+    (p) => {
+      for (let paidDays = 0; paidDays <= 31; paidDays++)
+        for (let paidMinutes = 0; paidMinutes <= 6000; paidMinutes++)
+          for (const applicability of ['ordinary', 'fallback']) {
+            const f = { paidDays, paidMinutes, applicability }
+            if (paidMinutes > paidDays * 1440) {
+              p(f, 'invalid')
+              continue
+            }
+            const ok = paidDays > 10 || (applicability === 'fallback' && Math.trunc(paidMinutes / 60) > 79)
+            p(f, verdict(ok), { months: Number(ok) })
+          }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+  group('jobqual', '2年と直近1年の月数であり得ない内訳を区別し、離職区分ごとに必要期間を照合。', (p) => {
+    for (let recentTwo = 0; recentTwo <= 24; recentTwo++)
+      for (let recentOne = 0; recentOne <= 12; recentOne++)
+        for (const applicability of ['ordinary', 'special']) {
+          const f = { recentTwo, recentOne, applicability }
+          const earlier = recentTwo - recentOne
+          if (earlier < 0 || earlier > 12) {
+            p(f, 'invalid')
+            continue
+          }
+          const reduced = recentTwo < 12 && applicability === 'special'
+          const required = reduced ? 6 : 12,
+            months = reduced ? recentOne : recentTwo
+          p(f, verdict(months >= required), { months, required })
+        }
+    p({ applicability: 'review' }, 'review')
+  }),
+  group('jobwait', '通算0〜1461日。初日と7日満了の残り日数を確認。', (p) => {
+    for (let idle = 0; idle <= 1461; idle++)
+      p({ idle }, verdict(idle > 6), { remaining: idle > 6 ? 0 : 7 - idle })
+  }),
+  group(
+    'jobdays',
+    '給付日数の公表表を年数ごとに転置。離職区分3種、年齢0〜130歳、年数0〜65年を走査。',
+    (p) => {
+      const special = [
+        [90, 90, 90, 90, 90],
+        [90, 120, 150, 180, 150],
+        [120, 180, 180, 240, 180],
+        [180, 210, 240, 270, 210],
+        [180, 240, 270, 330, 240],
+      ]
+      for (let separation = 0; separation <= 130; separation++)
+        for (let earnedYears = 0; earnedYears <= 65; earnedYears++)
+          for (const applicability of ['ordinary', 'special', 'difficulty']) {
+            const f = { separation, earnedYears, applicability }
+            if (separation > 64) {
+              p(f, 'review')
+              continue
+            }
+            if (earnedYears > separation) {
+              p(f, 'invalid')
+              continue
+            }
+            if (separation < 15 || earnedYears + 14 > separation) {
+              p(f, 'review')
+              continue
+            }
+            const band = [29, 34, 44, 59, 64].findIndex((x) => separation <= x)
+            const column = [0, 4, 9, 19, 65].findIndex((x) => earnedYears <= x)
+            const days =
+              applicability === 'ordinary'
+                ? [90, 90, 90, 120, 150][column]
+                : applicability === 'special'
+                  ? special[column][band]
+                  : !earnedYears
+                    ? 150
+                    : band <= 2
+                      ? 300
+                      : 360
+            p(f, 'calculated', { days })
+          }
+      p({ applicability: 'review' }, 'review')
+    },
+  ),
+  group('jobsenior', '算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。', (p) => {
+    for (let seniorMonths = 6; seniorMonths <= 120; seniorMonths++)
+      for (let daysLeft = 1; daysLeft <= 366; daysLeft++) {
+        const maximum = seniorMonths <= 11 ? 30 : 50
+        p({ seniorMonths, daysLeft, applicability }, 'calculated', {
+          maximum,
+          days: daysLeft < maximum ? daysLeft : maximum,
+        })
+      }
+    p({ applicability: 'review' }, 'review')
+  }),
 ]
 export { suites }

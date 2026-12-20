@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　64ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　78ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 444 件のうち、出典付きは 141 件です。公的設例 24 件、公的資料を基に設定した例 85 件、公表事例を再構成した例 32 件に分かれます。残り 303 件は独自に作成しました。出典と補足資料は計 81 点です。
-- 収録した 423 項のうち 218 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 3,975,496 件には、項目の欠落 186 件、入力エラー 32,615 件、個別確認 79,354 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 87 件です。TypeScript との比較は 776,244 行、延べ 948,479 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 76 種類中 76 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 535 件のうち、出典付きは 157 件です。公的設例 24 件、公的資料を基に設定した例 101 件、公表事例を再構成した例 32 件に分かれます。残り 378 件は独自に作成しました。出典と補足資料は計 94 点です。
+- 収録した 490 項のうち 252 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 4,813,865 件には、項目の欠落 221 件、入力エラー 70,687 件、個別確認 94,987 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 103 件です。TypeScript との比較は 938,743 行、延べ 1,127,728 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 90 種類中 90 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -126,6 +126,30 @@
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | [刑事責任の年齢](https://muratataturo.github.io/japan-law-as-code/#rule/criminalage) | [刑法第41条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/penal.41.1) | [1 / 4](#criminalage) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/criminalage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/criminalage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/criminalage) |
+
+### 年金
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [国民年金の加入区分](https://muratataturo.github.io/japan-law-as-code/#rule/national) | [国民年金法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.7.1) | [1 / 7](#national) | [272](https://muratataturo.github.io/japan-law-as-code/#results/rule/national) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/national) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/national) |
+| [厚生年金の加入年齢](https://muratataturo.github.io/japan-law-as-code/#rule/kosei) | [厚生年金保険法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.9.1) | [1 / 6](#kosei) | [141](https://muratataturo.github.io/japan-law-as-code/#results/rule/kosei) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/kosei) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/kosei) |
+| [老齢基礎年金の受給要件](https://muratataturo.github.io/japan-law-as-code/#rule/pensionbase) | [国民年金法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.26.1) | [1 / 7](#pensionbase) | [30,616](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionbase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionbase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionbase) |
+| [老齢厚生年金の受給要件](https://muratataturo.github.io/japan-law-as-code/#rule/pensionwork) | [厚生年金保険法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.42.1) | [1 / 6](#pensionwork) | [91,821](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionwork) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionwork) |
+| [年金の最初の対象月](https://muratataturo.github.io/japan-law-as-code/#rule/pensionstart) | [国民年金法第18条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.1) | [1 / 6](#pensionstart) | [29,959](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionstart) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionstart) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionstart) |
+| [年金の定期振込日](https://muratataturo.github.io/japan-law-as-code/#rule/pensionpay) | [国民年金法第18条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.3) | [1 / 6](#pensionpay) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionpay) |
+| [国民年金の納付期限](https://muratataturo.github.io/japan-law-as-code/#rule/pensiondue) | [国民年金法第91条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.91.1) | [1 / 6](#pensiondue) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensiondue) |
+| [国民年金の保険料](https://muratataturo.github.io/japan-law-as-code/#rule/pensionfee) | [国民年金法第87条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.87.3) | [2 / 6](#pensionfee) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionfee) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionfee) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionfee) |
+
+### 雇用保険
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [雇用保険の加入条件](https://muratataturo.github.io/japan-law-as-code/#rule/jobcover) | [雇用保険法第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.6.1) | [1 / 6](#jobcover) | [226,878](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobcover) |
+| [被保険者期間の1か月](https://muratataturo.github.io/japan-law-as-code/#rule/jobmonth) | [雇用保険法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.14.1) | [1 / 8](#jobmonth) | [384,079](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobmonth) |
+| [失業給付の受給資格期間](https://muratataturo.github.io/japan-law-as-code/#rule/jobqual) | [雇用保険法第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.13.1) | [1 / 8](#jobqual) | [665](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobqual) |
+| [基本手当の待期](https://muratataturo.github.io/japan-law-as-code/#rule/jobwait) | [雇用保険法第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.21.1) | [1 / 5](#jobwait) | [1,468](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobwait) |
+| [基本手当の所定給付日数](https://muratataturo.github.io/japan-law-as-code/#rule/jobdays) | [雇用保険法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.22.1) | [2 / 8](#jobdays) | [25,953](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobdays) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobdays) |
+| [高年齢求職者給付金](https://muratataturo.github.io/japan-law-as-code/#rule/jobsenior) | [雇用保険法第37条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.37_4.1) | [1 / 6](#jobsenior) | [42,105](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobsenior) |
 
 ## 事例と検査の内訳
 
@@ -898,6 +922,174 @@
 - 生成方法　1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認
 - 各区分の件数と先頭の入力　[条件を満たす 55](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/1)　[条件に届かない 5,315](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/33)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/5476)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/5477)　[入力エラー 116](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/2)
 - Lean 照合 705 回　[period_caps](../proofs/JapanLaw.lean#L741)　[split_last_day](../proofs/JapanLaw.lean#L745)
+
+### national
+
+**国民年金の加入区分**　[実装](../src/rules/insurance.ts#L86)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+日本に住所があり、厚生年金に加入せず、法定の除外もない方の第1号・第3号への強制加入だけを確認します。扶養認定は別に必要です。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/national-student)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/national-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/national-invalid)
+- 出典付きの例　[20歳になった国内の学生。厚生年金なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/national-student)　[参照資料](https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html)
+- 生成方法　年齢0〜130歳と扶養の有無を全て組み合わせる。対象外なら区分0。
+- 各区分の件数と先頭の入力　[計算結果 262](https://muratataturo.github.io/japan-law-as-code/#probe/national/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/national/263)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/national/264)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/national/265)
+- Lean 照合 262 回　[domestic_window](../proofs/JapanLaw.lean#L755)
+
+### kosei
+
+**厚生年金の加入年齢**　[実装](../src/rules/insurance.ts#L137)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
+
+厚生年金の適用事業所で常用される通常の従業員で、法定の適用除外がない場合の70歳未満の要件です。健康保険は別制度です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/kosei-young)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/kosei-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/kosei-invalid)
+- 出典付きの例　[18歳の常用社員](https://muratataturo.github.io/japan-law-as-code/#logs/public/kosei-young)　[参照資料](https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html)
+- 生成方法　通常の常用従業員を0〜130歳で比較。70歳から外す。
+- 各区分の件数と先頭の入力　[計算結果 131](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/132)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/133)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/134)
+- Lean 照合 131 回　[staff_member_limit](../proofs/JapanLaw.lean#L761)
+
+### pensionbase
+
+**老齢基礎年金の受給要件**　[実装](../src/rules/insurance.ts#L221)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.26.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+国民年金法26条の対象となる納付済み又は免除期間があり、通常の受給資格期間を確認済みとした場合の原則です。年金額は計算しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionbase-ten)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionbase-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionbase-timeline)
+- 出典付きの例　[65歳で受給資格期間10年](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionbase-ten)　[参照資料](https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html)
+- 生成方法　受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。
+- 各区分の件数と先頭の入力　[条件を満たす 17,316](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/9120)　[条件に届かない 13,284](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30602)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30603)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30601)
+- Lean 照合 19,680 回　[pension_shortfalls](../proofs/JapanLaw.lean#L768)
+
+### pensionwork
+
+**老齢厚生年金の受給要件**　[実装](../src/rules/insurance.ts#L247)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
+
+原則65歳からの老齢厚生年金について、年齢、確認済みの受給資格期間と厚生年金に加入した期間の有無を確かめます。特別支給、在職中の支給停止は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionwork-one)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionwork-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionwork-invalid)
+- 出典付きの例　[受給資格10年のうち厚生年金1か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionwork-one)　[参照資料](https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-01.html)
+- 生成方法　受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。
+- 各区分の件数と先頭の入力　[条件を満たす 34,632](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/27359)　[条件に届かない 57,168](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91802)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91803)　[入力エラー 16](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91801)
+- Lean 照合 59,040 回　[staff_period](../proofs/JapanLaw.lean#L773)
+
+### pensionstart
+
+**年金の最初の対象月**　[実装](../src/rules/insurance.ts#L274)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+65歳到達時に受給資格を満たし、その時点から受け取る場合です。将来は基準日の規定を当てはめた試算です。実際の初回入金は審査の時期で変わります。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionstart-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionstart-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionstart-invalid)
+- 出典付きの例　[1961年4月1日生まれ](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionstart-first)　[参照資料](https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/seikyu/gaiyou.html)
+- 生成方法　1954〜2035年の全ての誕生日を走査。1日生まれ、うるう日、年またぎを暦で確認。
+- 各区分の件数と先頭の入力　[計算結果 29,950](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29951)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29952)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29953)
+- Lean 照合 25,933 回　[first_benefit_date](../proofs/JapanLaw.lean#L782)
+
+### pensionpay
+
+**年金の定期振込日**　[実装](../src/rules/insurance.ts#L330)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.3)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+老齢基礎年金の通常の支払。対象月以後の最初の支払期の15日を土日・祝日で調整します。初回入金や金融機関独自の休業は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionpay-sunday)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionpay-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionpay-invalid)
+- 出典付きの例　[12月分が翌年の2月15日の日曜に当たる](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionpay-sunday)　[参照資料](https://www.nenkin.go.jp/section/faq/jukyu/uketori/uketori/shiharaiduki/20140421-01.html)
+- 生成方法　2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。
+- 各区分の件数と先頭の入力　[計算結果 2,160](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/1)　[個別確認 32](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2161)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2194)
+- Lean 照合 71 回　[payment_month_pair](../proofs/JapanLaw.lean#L789)
+
+### pensiondue
+
+**国民年金の納付期限**　[実装](../src/rules/insurance.ts#L370)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.91.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+第1号の通常の毎月納付。対象月の翌月末が土日・祝日、年末年始なら次の金融機関の営業日に調整します。特例や臨時休業は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensiondue-yearend)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensiondue-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensiondue-invalid)
+- 出典付きの例　[11月分の翌月末が年末休業](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensiondue-yearend)　[参照資料](https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html)
+- 生成方法　2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。
+- 各区分の件数と先頭の入力　[計算結果 2,130](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/1)　[個別確認 62](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2131)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2194)
+- Lean 照合 70 回　[contribution_end_last](../proofs/JapanLaw.lean#L796)
+
+### pensionfee
+
+**国民年金の保険料**　[実装](../src/rules/insurance.ts#L419)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.87.3)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+2026・2027年度に第1号が全額を毎月納める場合です。12か月分は同じ条件で1年納めた場合の合計です。前納割引は含めません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfee-eight)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfee-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfee-invalid)
+- 出典付きの例　[令和8年度の毎月納付](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfee-eight)　[参照資料](https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html)
+- 生成方法　日本年金機構の公表月額と12か月の合計を付加保険料の有無で照合。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/6)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/7)
+- Lean 照合 4 回　[premium_rounding](../proofs/JapanLaw.lean#L805)　[contribution_years](../proofs/JapanLaw.lean#L810)
+
+### jobcover
+
+**雇用保険の加入条件**　[実装](../src/rules/insurance.ts#L473)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+基準日現在、適用事業で働く通常の労働者の2条件を確認します。学生、日雇い、季節、過去の雇用実績による例外、複数事業所の特例は別です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobcover-both)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobcover-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobcover-invalid)
+- 出典付きの例　[週20時間で31日の雇用見込み](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobcover-both)　[参照資料](https://jsite.mhlw.go.jp/tokushima-roudoukyoku/newpage_02059.html)
+- 生成方法　0〜週60時間まで1分刻みで継続見込み0〜62日と比較。
+- 各区分の件数と先頭の入力　[条件を満たす 76,832](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/75632)　[条件に届かない 150,031](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226864)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226865)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226866)
+- Lean 照合 25,207 回　[employment_entry_both](../proofs/JapanLaw.lean#L817)
+
+### jobmonth
+
+**被保険者期間の1か月**　[実装](../src/rules/insurance.ts#L514)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+離職日から遡って区切った完全な1か月で、賃金支払基礎日数・時間が確定している場合です。80時間の基準は11日基準で必要な月数に足りないときだけ使います。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobmonth-eleven)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobmonth-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobmonth-combination)
+- 出典付きの例　[賃金の基礎日数がちょうど11日](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobmonth-eleven)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html)
+- 生成方法　0〜31日と100時間までの全分を通常と再集計で比較。時間が日数の範囲を超える入力も含む。
+- 各区分の件数と先頭の入力　[条件を満たす 260,209](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/57610)　[条件に届かない 92,655](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/384065)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/384066)　[入力エラー 31,211](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/3)
+- Lean 照合 27,338 回　[month_credit_extra](../proofs/JapanLaw.lean#L825)
+
+### jobqual
+
+**失業給付の受給資格期間**　[実装](../src/rules/insurance.ts#L566)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.13.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+65歳未満で失業の要件を満たし、算定対象期間の延長や除外を処理した場合の月数だけを確認します。離職理由の認定と実際の給付は別です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobqual-twelve)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobqual-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobqual-overlap)
+- 出典付きの例　[離職前2年に12か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobqual-twelve)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html)
+- 生成方法　2年と直近1年の月数であり得ない内訳を区別し、離職区分ごとに必要期間を照合。
+- 各区分の件数と先頭の入力　[条件を満たす 203](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/170)　[条件に届かない 135](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/651)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/652)　[入力エラー 323](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/3)
+- Lean 照合 338 回　[duration_exception](../proofs/JapanLaw.lean#L833)
+
+### jobwait
+
+**基本手当の待期**　[実装](../src/rules/insurance.ts#L622)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.21.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+離職後、最初にハローワークで求職を申し込んだ日から通算した失業日数を使い、各日の終了時に確認します。給付制限期間や振込日は別です。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobwait-seven)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobwait-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobwait-invalid)
+- 出典付きの例　[申込日から通算7日目の終了時](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobwait-seven)　[参照資料](https://www.hellowork.mhlw.go.jp/help/question05.html)
+- 生成方法　通算0〜1461日。初日と7日満了の残り日数を確認。
+- 各区分の件数と先頭の入力　[条件を満たす 1,455](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/8)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1463)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1464)
+- Lean 照合 1,462 回　[wait_exact](../proofs/JapanLaw.lean#L841)
+
+### jobdays
+
+**基本手当の所定給付日数**　[実装](../src/rules/insurance.ts#L659)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+65歳未満の受給資格者の離職時年齢と算定基礎期間の満年数を使います。離職理由・就職困難者の認定、延長給付、実際に受給できる期間は扱いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobdays-twenty)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobdays-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobdays-invalid)
+- 出典付きの例　[一般の離職で20年](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobdays-twenty)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_benefitdays.html)
+- 生成方法　給付日数の公表表を年数ごとに転置。離職区分3種、年齢0〜130歳、年数0〜65年を走査。
+- 各区分の件数と先頭の入力　[計算結果 3,975](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/2971)　[個別確認 15,529](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/25940)　[入力エラー 6,446](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/4)
+- Lean 照合 3,975 回　[ordinary_days_monotone](../proofs/JapanLaw.lean#L862)　[jobdays_limits](../proofs/JapanLaw.lean#L868)
+
+### jobsenior
+
+**高年齢求職者給付金**　[実装](../src/rules/insurance.ts#L735)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.37_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+高年齢被保険者で離職前1年に通算6か月以上などの受給資格を確認済みの方について、一時金の算定日数を確認します。日額の決定は対象外です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobsenior-year)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobsenior-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobsenior-invalid)
+- 出典付きの例　[1年以上で受給期限まで余裕あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobsenior-year)　[参照資料](https://jsite.mhlw.go.jp/oita-roudoukyoku/content/contents/001051200.pdf#page=2)
+- 生成方法　算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。
+- 各区分の件数と先頭の入力　[計算結果 42,090](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42091)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42092)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42093)
+- Lean 照合 15,738 回　[senior_cap](../proofs/JapanLaw.lean#L885)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

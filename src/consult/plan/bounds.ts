@@ -2,7 +2,7 @@
 // an intake when its questions can actually resolve the requested issue.
 type Boundary = { purpose: RegExp; elsewhere: RegExp; message: string }
 const paperwork =
-  /申告書|申請書|明細書|証明書|源泉徴収票|源泉徴収義務|支払調書|調査票|個人番号|マイナンバー|添付書類|必要書類|手続(?:き)?方法|提出(?:先|方法)|記載|書き方|記入|届出先|登録方法/
+  /申告書|申請書|明細書|証明書|源泉徴収票|源泉徴収義務|支払調書|調査票|個人番号|マイナンバー|添付書類|必要な?書類|手続(?:き)?方法|提出(?:先|方法)|記載|書き方|記入|届出先|登録方法/
 const valuation =
   /評価(?:額|方法|基準|時点|する|し|でき|され|の方法)|時価|純資産価額|路線価|宅地等|土地の価額|資産の価額|課税価格に?算入/
 const relief =
@@ -46,7 +46,78 @@ function familyLeaveBoundary(name: string): Boundary {
       '育児・介護に関する休業・休暇等は法定の期間や時間を扱います。給付・賃金・保険料、申請や待遇の扱いは対象外です。',
   }
 }
+function ageBenefit(benefit: string): Boundary {
+  return {
+    purpose: /(?:老齢|基礎|厚生|国民)年金.{0,12}(?:何歳|何年|何か月|要件|条件|受給資格)/,
+    elsewhere: any(
+      paperwork,
+      /特別支給|在職老齢年金|支給停止|加給年金|年金額|年金の額|受給額|いくら(?:貰|もら|受け取|変)|受け取りながら|受給しながら|年金基金|年金の計算方法|手続き?|繰り?[上下]/,
+    ),
+    message:
+      benefit + 'は原則の受給年齢と期間を扱います。特別支給、金額や手続きは年金事務所でご確認ください。',
+  }
+}
 const limits: Record<string, Boundary> = {
+  pensionbase: ageBenefit('老齢基礎年金'),
+  pensionwork: ageBenefit('老齢厚生年金'),
+  pensionpay: {
+    purpose: /振り?込み?日|定期振込|入金日|支払日|支給日/,
+    elsewhere: any(
+      paperwork,
+      /年金基金|企業年金|振り?込み?(?:先|口座)|障害年金|遺族年金|個人年金|初回|支給停止|振り?込まれない/,
+    ),
+    message: '通常の老齢基礎年金の定期振込を扱います。初回入金や口座変更は年金事務所で確認してください。',
+  },
+  national: {
+    purpose: /国民年金.{0,12}(?:加入対象|何歳|何号|入れる|加入しな|加入する必要|加入義務)/,
+    elsewhere: any(
+      paperwork,
+      /加入(?:の)?(?:手続|届|証明|記録|履歴|番号|方法|の仕方|するには|の流れ)|年金手帳|届出|加入期間の確認|加入記録|年金番号|保険料免除|障害年金|遺族年金|法人|外国人の脱退一時金|免除を受け|住民票|資格取得届|年金事務所|どこで|窓口/,
+    ),
+    message:
+      '国民年金は第1号・第3号の年齢と区分が対象です。届出、加入記録、免除などは年金事務所で確認してください。',
+  },
+  kosei: {
+    purpose: /厚生年金.{0,10}(?:加入対象|加入年齢|何歳|入れる|加入義務)/,
+    elsewhere: any(
+      paperwork,
+      /加入(?:の)?(?:手続|届|記録|方法|証明|履歴|の仕方|するには)|標準報酬月額|厚生年金基金|年金事務所|障害厚生年金|遺族厚生年金|加入中に|加入してい(?:る|ます).{0,15}(?:国民年金|健康保険|障害|出産|育児)|加入期間|企業年金|保険料率|二以上事業所/,
+    ),
+    message:
+      '厚生年金は通常の従業員の加入年齢を扱います。加入手続、期間の照会、保険料や基金は別にご確認ください。',
+  },
+  pensionfee: {
+    purpose: /国民年金.{0,18}(?:月額|いくら|年額|保険料)/,
+    elsewhere: any(
+      paperwork,
+      /追納|納付猶予|滞納|控除|未払い?|還付|時効|払えな|納付方法|口座振替|分割払い|納付書|年度の途中|免除(?:期間|の金額|申請|制度|され|を受け)|障害年金|遺族年金|前納額/,
+    ),
+    message:
+      '通常の第1号保険料の月額と12か月合計を扱います。免除、追納、納付方法や税務は別にご確認ください。',
+  },
+  pensiondue: {
+    purpose: /国民年金.{0,15}(?:期限|納期限|いつまで)/,
+    elsewhere: any(paperwork, /追納|時効|未納|免除|猶予|過去の|滞納|督促|年金基金/),
+    message:
+      '国民年金保険料の通常の毎月納付だけを扱います。未納分、追納や免除は年金事務所で確認してください。',
+  },
+  jobcover: {
+    purpose: /雇用保険.{0,10}(?:加入条件|加入義務|対象|何時間|週|入れる|適用基準)/,
+    elsewhere: any(
+      paperwork,
+      /雇用保険の?加入(?:の)?(?:手続|方法|証明|履歴|記録|届|の仕方|するには|状況|歴)|加入しているか(?:どうか|を)?確認|届出|事業主の手続|被保険者証|再交付|被保険者番号|加入していること|育児休業給付|介護休業給付|教育訓練|保険料率|離職票の発行/,
+    ),
+    message:
+      '雇用保険は所定時間と雇用見込みによる加入条件を扱います。届出や記録の確認はハローワークにご相談ください。',
+  },
+  jobqual: {
+    purpose: /失業(?:給付|手当|保険)|基本手当/,
+    elsewhere: any(
+      paperwork,
+      /受給資格者証|受給資格通知|給付の延長|受給期間の延長|受給期間延長|再就職手当|不正受給|被保険者番号|育児休業給付|教育訓練|受給資格を証明/,
+    ),
+    message: '基本手当の月数要件を扱います。証書の手続や他の給付は別に確認してください。',
+  },
   prenatal: familyLeaveBoundary('産前休業'),
   postpartum: familyLeaveBoundary('産後の就業制限'),
   papaleave: familyLeaveBoundary('産後パパ育休'),
@@ -93,7 +164,7 @@ const limits: Record<string, Boundary> = {
   suspension: {
     purpose: /何割|いくら以上|最低|6割|60%|平均賃金の何/,
     elsewhere:
-      /雇用調整助成金|課税|所得税|非課税|源泉徴収|社会保険|算定基礎|賞与|失業給付|育児休業手当|休業手当金|公務員|コロナ.*給付/,
+      /雇用調整助成金|課税|所得税|非課税|源泉徴収|社会保険|算定基礎|賞与|育児休業手当|休業手当金|公務員|コロナ.*給付/,
     message: '対象は労基法26条の休業手当の下限です。給付金、助成、税務や社会保険の扱いは対象外です。',
   },
   finalpay: {
@@ -285,6 +356,9 @@ const limits: Record<string, Boundary> = {
 }
 // When two independent requests appear together, keep the one we can resolve.
 export function outsidePurpose(text: string, id: string) {
+  // Do not turn the due date of a separately named pension payment into a tax filing question.
+  if (['salary', 'income', 'gift', 'estate', 'allowance'].includes(id))
+    text = text.replace(/国民年金(?:の?保険料)?(?:の)?納付(?:期限|方法|先)/g, '国民年金')
   const guard = limits[id]
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
   const separate = text.split(
