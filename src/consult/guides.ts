@@ -1,13 +1,15 @@
+import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { volumes } from './articles.ts'
 import { taxGuides } from './tax-guides.ts'
+import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
 import { provisionGuides } from './provision-guides.ts'
 import { pensionGuides } from './pension-guides.ts'
 import { pensionContext, type PensionGuideKey } from './plan/pension-context.ts'
 
 // A short, cited explanation can help even when there is no decision procedure.
 // These responses never collect facts or count as an automatic calculation.
-export type SourceKey = keyof typeof links
+export type SourceKey = keyof typeof links | keyof typeof locations
 export type Guidance = {
   title: string
   answer: string
@@ -33,6 +35,7 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
   ...Object.entries(pensionGuides).map(([id, g]) => ({
@@ -250,17 +253,35 @@ export const guides: Guide[] = [
     sources: ['post'],
   },
 ]
-export const guideLinks = links
+export const guideLinks = { ...links, ...locations }
 export function guidesFor(text: string) {
   if (!text.trim() || text.length > 300) return []
   const q = text.normalize('NFKC').replace(/\s/g, '')
-  const lines = q.split(/[。!?;]+/).filter(Boolean)
+  // An inline definition such as （以下「対象」という。） stays attached
+  // to the remainder of the sentence. Do not turn it into a new request.
+  const lines = q
+    .replace(/\([^()]{1,100}\)/g, (part) => part.replace(/[。!?;]+/g, ' '))
+    .split(/[。!?;]+/)
+    .filter(Boolean)
+  const continuesReview = lines.map((line, i) => i > 0 && reviewContinuation(line, lines[i - 1]))
   const pension = pensionContext(q).tags
   return guides.filter((g) =>
     'pension' in g
       ? pension[g.id]
       : !g.exclude?.test(q) &&
         lines.some((line, i) => {
+          const prev = lines[i - 1]
+          if (
+            continuesReview[i] &&
+            (g.id.startsWith('appeal-') ||
+              g.id === 'pension-appeal' ||
+              g.id === 'tax-appeal' ||
+              g.id === 'patent-exam' ||
+              g.id === 'public-hospital-data')
+          ) {
+            if (g.id.startsWith('appeal-')) return false
+            if (g.topic.test(prev) && g.goal.test(line) && !g.excludeClause?.test(prev + line)) return true
+          }
           if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
           if (g.topic.test(line)) return true
           // Elliptical follow-up ("必要な書類は？") only when the preceding subject

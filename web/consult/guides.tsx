@@ -30,12 +30,19 @@ function Basis({ topic }: { topic: Guide }) {
             </a>
           )
         })}
-        {topic.sources.map((s) => (
-          <External key={s} href={guideLinks[s].url}>
-            {guideLinks[s].title}
-          </External>
-        ))}
+        {topic.sources.map((s) => {
+          const ref = guideLinks[s]
+          return (
+            <External key={s} href={ref.url}>
+              {ref.title}
+              {'locator' in ref ? '　' + ref.locator : ''}
+            </External>
+          )
+        })}
       </div>
+      {topic.sources.some((s) => 'locator' in guideLinks[s]) && (
+        <p className="guide-limit">掲載箇所を記録しました。リンク先の配信ファイルは未照合です。</p>
+      )}
       <div className="guide-save">
         <button type="button" className="text-link" disabled={state === 'waiting'} onClick={save}>
           {state === 'done' ? <Check size={15} /> : <Download size={15} />}
@@ -101,9 +108,18 @@ export function ComparedGuide({ record: r }: { record: GuideRecord }) {
       {r.sources.map((s) => (
         <div key={s.url}>
           <External href={s.url}>{s.title}</External>
-          <p className="hash">
-            {s.checked} 取得　SHA-256　{s.sha256}
-          </p>
+          {'locator' in s ? (
+            <p>
+              {s.checked} 掲載箇所を確認　{s.locator}。配信ファイルは未照合です。
+            </p>
+          ) : (
+            <>
+              <p className="hash">
+                {s.checked} 取得　SHA-256　{s.sha256}
+              </p>
+              {'bodySha256' in s && <p className="hash">末尾の配信用タグを除いたSHA-256　{s.bodySha256}</p>}
+            </>
+          )}
         </div>
       ))}
     </div>

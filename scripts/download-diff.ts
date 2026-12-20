@@ -123,3 +123,13 @@ export function deliveryOnly(
 ) {
   return a.bytes === b.bytes && a.deliverySha256 !== undefined && a.deliverySha256 === b.deliverySha256
 }
+
+export const fiscalRatePage = 'https://www.mof.go.jp/faq/filp/05ac.htm'
+// The fiscal loan FAQ also arrives with a delivery script immediately
+// before the closing body. Retain the raw digest alongside this comparison.
+export function fiscalText(bytes: Buffer) {
+  const trailer =
+    /<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=\d{1,12}&cb=\d{1,12}" async><\/script>(?=<\/body>\s*<\/html>\s*$)/
+  const s = bytes.toString('latin1')
+  return createHash('sha256').update(s.replace(trailer, ''), 'latin1').digest('hex')
+}

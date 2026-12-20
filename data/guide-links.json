@@ -226,5 +226,57 @@
   "policyGift": {
     "title": "国税庁「No.4417 贈与税の対象になる生命保険金」",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4417.htm"
+  },
+  "reviewArticle": {
+    "title": "厚生労働省「行政不服審査法」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1"
+  },
+  "reviewPension": {
+    "title": "日本年金機構「年金の決定に不服があるとき（審査請求）」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/fufuku/20140709.html"
+  },
+  "reviewRevenue": {
+    "title": "国税庁「No.7200 税務署長等の処分に不服があるときの不服申立手続」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/fufuku/7200.htm"
+  },
+  "reviewHospital": {
+    "title": "個人情報保護委員会「地方公共団体の病院等への開示請求と審査請求」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-9/"
+  },
+  "billing": {
+    "title": "個人情報保護委員会「健保組合からのレセプト再審査請求と本人の同意（問304）」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq4-q304/"
+  },
+  "rentValue": {
+    "title": "国税庁「No.4611 借地権の評価」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4611.htm"
+  },
+  "rentTransfer": {
+    "title": "国税庁「借地権譲渡契約書」",
+    "url": "https://www.nta.go.jp/law/shitsugi/inshi/09/04.htm"
+  },
+  "rentRights": {
+    "title": "国税庁「No.3111 土地を貸し付けて権利金などをもらったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3111.htm"
+  },
+  "rentStamp": {
+    "title": "国税庁「No.7106 建物の賃貸借契約書」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7106.htm"
+  },
+  "restoreRent": {
+    "title": "国土交通省「原状回復をめぐるトラブルとガイドライン Q&A」",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000024.html"
+  },
+  "fiscalRate": {
+    "title": "財務省「財政融資資金の調達金利と貸付金利」",
+    "url": "https://www.mof.go.jp/faq/filp/05ac.htm"
+  },
+  "homeLoan": {
+    "title": "国税庁「No.1225 住宅借入金等特別控除の対象となる住宅ローン等」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1225.htm"
+  },
+  "alcoholShop": {
+    "title": "国税庁「通信販売酒類小売業免許申請の手引」",
+    "url": "https://www.nta.go.jp/taxes/sake/menkyo/tebiki/8285.pdf#page=4"
   }
 }

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
   deliveryDigest,
+  fiscalText,
   deliveryOnly,
   compareDownload,
   seniorPage,
@@ -161,4 +162,26 @@ test('協会けんぽは末尾の配信識別値だけを区別し、金額や�
   }
   assert.ok(!deliveryOnly(original, data(alt, 'https://example.org/')))
   assert.ok(!deliveryOnly(fingerprint(Buffer.from(alt)), fingerprint(Buffer.from(alt))))
+})
+
+test('財政融資の案内では末尾の既知の配信タグだけを区別し、本文・他のタグ・文字コードを見落とさない', () => {
+  const text = Buffer.from([0xff, 0xee, ...Buffer.from('<p>金利は国債の流通利回りを基準に決定</p>')])
+  const tag =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=414290976" async></script>'
+  const page = (t: string, s = text) => Buffer.concat([s, Buffer.from(t + tail)])
+  const expected = fiscalText(page(''))
+  assert.equal(expected, fiscalText(page(tag)))
+  assert.equal(expected, fiscalText(page(tag.replace('ns=1', 'ns=37'))))
+  assert.equal(expected, fiscalText(page(tag.replace('414290976', '341'))))
+  for (const variant of [
+    tag + tag,
+    tag.replace('Resource', 'Another'),
+    tag + ' ',
+    tag.replace('ns=1', 'ns=x'),
+    tag.replace('719d34d31', '719d34d32'),
+    tag.replace('414290976', '123x'),
+  ])
+    assert.notEqual(fiscalText(page(variant)), expected)
+  assert.notEqual(fiscalText(page(tag, text.subarray(1))), expected)
+  assert.notEqual(fiscalText(page(tag, Buffer.from('金利は年10%'))), expected)
 })

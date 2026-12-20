@@ -1,0 +1,37 @@
+{
+  "examGuide": {
+    "url": "https://www.jpo.go.jp/system/laws/rule/guideline/document/syutugan_tetuzuki/02_13-1.pdf#page=1",
+    "title": "特許庁「早期審査の手続」",
+    "locator": "第十三節 I 1(1) 1ページ",
+    "checked": "2026-12-20",
+    "verification": "location"
+  },
+  "examFaq": {
+    "url": "https://www.jpo.go.jp/faq/yokuaru/patent/soukishinri_shinsa.html",
+    "title": "特許庁「早期審査・早期審理（特許出願）についてのQ&A」",
+    "locator": "問7・問78",
+    "checked": "2026-12-20",
+    "verification": "location"
+  },
+  "sharedAppeal": {
+    "url": "https://www.jpo.go.jp/faq/yokuaru/shinpan/document/index/01.pdf#page=8",
+    "title": "特許庁「審判に関するよくある質問」",
+    "locator": "在外者と国内企業の共同出訴 8ページ",
+    "checked": "2026-12-20",
+    "verification": "location"
+  },
+  "patentTime": {
+    "url": "https://www.jpo.go.jp/system/trial_appeal/document/sinpan-binran/51-21.pdf#page=1",
+    "title": "特許庁「審判便覧」",
+    "locator": "51-21 審決取消訴訟 1ページ",
+    "checked": "2026-12-20",
+    "verification": "location"
+  },
+  "patentAct": {
+    "url": "https://laws.e-gov.go.jp/law/334AC0000000121",
+    "title": "e-Gov「特許法」",
+    "locator": "第48条の3・第155条・第178条（2026年12月18日時点）",
+    "checked": "2026-12-20",
+    "verification": "location"
+  }
+}

@@ -233,7 +233,7 @@ export function labelledFacts(rule: Rule, s: string, today: string): Facts {
   const facts: Facts = {}
   if (
     !set ||
-    /予定額|予想|希望|できれば|想定|見込み?|仮定|求人|増減|何人か(?!ら)|手取り|うろ覚え|いつか|たぶん|多分|おそらく|かどうか|違って/.test(
+    /予定額|予想|希望|できれば|想定|見込み?|仮定|(?<!請)求人|増減|何人か(?!ら)|手取り|うろ覚え|いつか|たぶん|多分|おそらく|かどうか|違って/.test(
       rule.id === 'jobcover' ? s.replaceAll('継続雇用の見込', '') : s,
     )
   )

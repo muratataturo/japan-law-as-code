@@ -5,6 +5,7 @@ import { pensionQuestions } from './pension-context.ts'
 import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
 import { workTopics } from './workplace.ts'
+import { reviewContext } from './review-context.ts'
 import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
 import { grantLanguage } from './shared.ts'
@@ -216,6 +217,7 @@ export function topicsFor(question: string): Intake {
   successionTopics(s, topics, notices, withheld)
   inheritanceTaxTopics(s, topics, notices, withheld)
   pensionQuestions(s, topics, notices, withheld)
+  reviewContext(s, topics, notices, withheld)
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {
     if (!topics.has(id)) continue
