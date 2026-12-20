@@ -1,0 +1,52 @@
+{
+  "by": "Codex",
+  "protocol": "fe8e072ffd97c2e4ffa7aea6e5db4f1dcc1d73ff",
+  "selection": "f15318094bee69b578105e126cc0ac419ccf3e56",
+  "datasets": {
+    "work": {
+      "questions": 61,
+      "calculable": 10,
+      "multiple": 1,
+      "mixed": 6,
+      "guided": 8,
+      "withFacts": 1,
+      "sha256": "430728a74c33dc393b012c0f2c7386a022e2c5930737b593b07cd5210aa3cb82"
+    },
+    "tax": {
+      "questions": 48,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 0,
+      "withFacts": 0,
+      "sha256": "3305a90f314f20be603fb8028e017ef0d210e3b58a5a9150b96f0b7a00e7f296"
+    },
+    "family": {
+      "questions": 240,
+      "calculable": 2,
+      "multiple": 0,
+      "mixed": 2,
+      "guided": 0,
+      "withFacts": 0,
+      "sha256": "bcd64e4c77a5bf9557041933d9e8f084bf48dc5cc64a7bb1b5add1953d8e8fb5"
+    },
+    "privacy": {
+      "questions": 8,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 0,
+      "withFacts": 0,
+      "sha256": "4c362adae093cea57e45891797604dcf1bb13b01ecb2e5a7507ebfdd2b2f175a"
+    },
+    "road": {
+      "questions": 87,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 4,
+      "withFacts": 0,
+      "sha256": "e9b49c5d39b09139b4bb5a66e46350d75d96adf8ae791d140e069719298d7089"
+    }
+  }
+}
