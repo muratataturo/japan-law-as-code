@@ -7,8 +7,32 @@ import { guideRecord, verifyGuide } from '../src/guide-record.ts'
 import { verifyArticle } from '../src/article-record.ts'
 import { parseVolume, volumePath, type VolumeEntry } from '../src/law-volume.ts'
 import { observe } from '../checks/external/score.ts'
+import { begin } from '../src/consult/plan/index.ts'
+import { taxGuides } from '../src/consult/tax-guides.ts'
+import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'taito-person': '住民税非課税世帯の基準は？',
+  'policy-holder': '生命保険の契約者を変更したら贈与税がかかりますか',
+  'gift-threshold': '現金500万の贈与は贈与税の課税対象ですか',
+  'estate-threshold': '相続税がかかるのは遺産いくらから？',
+  'tax-year-local': '住民税の非課税世帯はいつの所得で判定しますか',
+  'untaxed-income': '非課税所得には何がありますか',
+  'tax-return-desk': '所得税の確定申告書の提出先はどこですか',
+  'gift-number': '贈与税申告書にマイナンバーを書くのはいつからですか',
+  'money-from-firm': '法人から個人への贈与にも贈与税はかかりますか',
+  'life-tax': '死亡保険金は相続税と所得税と贈与税のどれがかかりますか',
+  'life-maturity': '生命保険の満期保険金には所得税がかかりますか',
+  'farewell-money': '会社から弔慰金をもらうと相続税がかかりますか',
+  'death-payment': '死亡退職金はいつ確定すると課税される？',
+  'tax-liability': '被相続人の借金は相続税から債務控除できますか',
+  'real-loss': '土地の売却損を給与所得から差し引ける？',
+  'tax-site': '小規模宅地等の特例の特定居住用宅地の面積を知りたい',
+  'estate-will': '全遺産を一人に与える遺言書と異なる遺産分割で贈与税はかかる？',
+  religion: '自宅の祠や鳥居は相続税の非課税財産に当たりますか',
+  'scan-tax': '所得税の帳簿書類のスキャナ保存でどんな検索機能が必要ですか',
+  'tax-visitor': '外国人留学生の給与にかかる所得税は居住者と同じですか',
+  'premium-credit': '家族の国民年金を払った場合も社会保険料控除の対象ですか',
   'hours-limits': '労働基準法第36条第6項違反の例を教えて',
   'estate-people': '相続税法15条2項の相続人の数と同法16条の相続分はどうなりますか',
   'adopted-grandchild': '孫を養子にしたとき、相続税額の加算の対象になりますか',
@@ -63,6 +87,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'estate-threshold': ['allowance'],
       'hours-limits': ['workload'],
       'estate-people': ['allowance', 'inheritance'],
       'adopted-grandchild': ['surcharge'],
@@ -159,4 +184,108 @@ test('制度名が同じでも、様式・支払状況・職場の運用だけ�
     '休暇の管理のため、年休取得率を上げたい',
   ])
     assert.deepEqual(observe(q).selected, [], q)
+})
+
+test('税務の案内と別の計算を前後に組み合わせ、質問順にかかわらずテーマ・事実・案内を保つ', () => {
+  function facts(q: string) {
+    const r = begin(q)
+    return r.kind === 'plan'
+      ? r.plan.items.map((e) => e.session.facts)
+      : r.kind === 'dialog'
+        ? [r.session.facts]
+        : []
+  }
+  const calculations = {
+    income: '課税所得700万円の所得税と復興特別所得税はいくら',
+    gift: '親からの現金の贈与税は何円ですか',
+    estate: '相続税の総額を計算してください',
+    salary: '給与年収5000万の税金と手取りは？',
+    childseat: 'チャイルドシートは何歳まで？',
+    break: '休憩時間は何分必要？',
+    allowance: '遺産の基礎控除はいくら？',
+    inheritance: '相続人の法定相続分の割合は？',
+  }
+  const info = taxGuides.filter((g) => g.id !== 'estate-threshold')
+  assert.ok(info.length >= 20)
+  for (const guide of info) {
+    const a = examples[guide.id]
+    for (const [rule, b] of Object.entries(calculations)) {
+      for (const q of [a + '。' + b, b + '。' + a]) {
+        assert.deepEqual(observe(q).selected, [rule], q)
+        assert.deepEqual(facts(q), facts(b), q)
+        assert.ok(
+          guidesFor(q).some((g) => g.id === guide.id),
+          q,
+        )
+      }
+    }
+  }
+  assert.deepEqual(facts(calculations.salary), [{ gross: 50000000 }])
+  for (const q of [
+    '世帯年収5000万円',
+    '給与年収500万と夫婦の合算は800万円',
+    '給与年収500万と世帯年収を比べる',
+    '非課税世帯の給与年収500万の税金',
+  ])
+    assert.deepEqual(salaryFacts(q), {}, q)
+})
+test('贈与の110万円は特例まで復元。個人番号の案内は記載開始年と申告時期を区別する', async () => {
+  const r = await guideRecord('gift-threshold', read)
+  assert.ok(r.references.some((x) => x.requestedArticle === '70_2_4'))
+  assert.match(JSON.stringify(r.references), /百十万円/)
+  assert.match(JSON.stringify(r.references), /六十万円/)
+  assert.match(r.guidance.answer, /特例/)
+  for (const [tax, id] of [
+    ['贈与税', 'giftfile'],
+    ['相続税', 'estatefile'],
+  ]) {
+    for (const when of [
+      'いつ払いますか？',
+      'いつ申告しますか',
+      'いつ頃に納めますか',
+      'いつまでに納付すればいい？',
+    ]) {
+      const q = tax + 'を' + when
+      assert.deepEqual(observe(q).selected, [id], q)
+    }
+  }
+  for (const q of [
+    '贈与税の申告書にいつから個人番号が必要？',
+    '贈与税の納付書にマイナンバーを書く必要がありますか',
+    '相続税の申告期限までに自宅に住んでいる必要がある？',
+    '健康保険料控除の書類はどこに提出する？',
+    '株主総会で死亡退職金を決議。返還されたら相続税の課税は？',
+    '遺言と異なる遺産分割では贈与税が課税されますか',
+    '外国の相続人の国籍で法定相続分の扱いが変わりますか',
+    '借金は相続税の計算で死亡退職金から債務控除できますか',
+    '法人が生命保険の受取人で遺族に支給。相続税が課税されますか',
+    '今年度の住民税は何年分の所得で判定？',
+  ])
+    assert.deepEqual(observe(q).selected, [], q)
+  const both = '贈与税の申告期限と申告書に個人番号を書くか知りたい'
+  assert.deepEqual(observe(both).selected, ['giftfile'])
+  assert.deepEqual(
+    guidesFor(both).map((g) => g.id),
+    ['gift-number'],
+  )
+  assert.deepEqual(observe('死亡退職金の相続税の課税対象額が知りたい').selected, ['deathpay'])
+  assert.deepEqual(observe('年収5000万円の税金と親からの結婚祝いの贈与税は？').selected.sort(), [
+    'gift',
+    'salary',
+  ])
+})
+test('手続や用語が似ていても違う制度を案内しない', () => {
+  for (const q of [
+    '贈与税の申告書の提出先は？',
+    '親からの結婚祝いに贈与税がかかる？',
+    '親からの借入金は贈与税の課税対象？',
+    '住民税の非課税証明書をどこで取れる？',
+    '相続税法の基本通達を読みたい',
+    '準確定申告書はどこに提出しますか',
+    '所得税の確定申告書はどこで保管しますか',
+    'マイクロフィルムで書類を保存したときの検索要件',
+    '保険契約者の名義を変更する手続方法を教えて',
+    '所得税の税率と、法人への寄付の手続を知りたい',
+  ])
+    assert.deepEqual(guidesFor(q), [], q)
 })

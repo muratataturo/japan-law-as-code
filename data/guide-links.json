@@ -138,5 +138,93 @@
   "familyShares": {
     "title": "国税庁「No.4132 相続人の範囲と法定相続分」",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm"
+  },
+  "individualNumber": {
+    "title": "国税庁「令和8年分 贈与税の申告のしかた マイナンバーの記載等について」",
+    "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/pdf/004.pdf#page=1"
+  },
+  "numberStart": {
+    "title": "国税庁「平成27年分 贈与税の申告のしかた 番号制度の導入について」",
+    "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2015/pdf/01.pdf#page=2"
+  },
+  "residenceYear": {
+    "title": "台東区「課税の内容に関する質問」",
+    "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html"
+  },
+  "noIncomeTax": {
+    "title": "国税庁「No.2011 課税される所得と非課税所得」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2011.htm"
+  },
+  "noEstateTax": {
+    "title": "国税庁「No.4108 相続税がかからない財産」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm"
+  },
+  "noGiftTax": {
+    "title": "国税庁「No.4405 贈与税がかからない場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm"
+  },
+  "condolence": {
+    "title": "国税庁「No.4120 弔慰金を受け取ったときの取扱い」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4120.htm"
+  },
+  "lifeTax": {
+    "title": "国税庁「No.1750 死亡保険金を受け取ったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1750.htm"
+  },
+  "maturity": {
+    "title": "国税庁「No.1755 生命保険契約に係る満期保険金等を受け取ったとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1755.htm"
+  },
+  "severance": {
+    "title": "国税庁「No.4117 相続税の課税対象になる死亡退職金」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4117.htm"
+  },
+  "taxDebt": {
+    "title": "国税庁「No.4126 相続財産から控除できる債務」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4126.htm"
+  },
+  "landLoss": {
+    "title": "国税庁「No.3203 不動産を譲渡して譲渡損失が生じた場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/joto/3203.htm"
+  },
+  "landReduction": {
+    "title": "国税庁「No.4124 相続した事業の用や居住の用の宅地等の価額の特例」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm"
+  },
+  "taxWill": {
+    "title": "国税庁「No.4176 遺言書の内容と異なる遺産分割をした場合の相続税と贈与税」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm"
+  },
+  "paperScan": {
+    "title": "国税庁「スキャナ保存の適用要件 問15・16」",
+    "url": "https://www.nta.go.jp/law/joho-zeikaishaku/sonota/jirei/r0807scan/02.htm"
+  },
+  "taxOffice": {
+    "title": "国税庁「No.2029 確定申告書の提出先（納税地）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2029.htm"
+  },
+  "residency": {
+    "title": "国税庁「No.2875 居住者と非居住者の区分」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm"
+  },
+  "nonResident": {
+    "title": "国税庁「No.2884 非居住者等に対する源泉徴収・源泉徴収の税率」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm"
+  },
+  "healthDeduction": {
+    "title": "国税庁「No.1130 社会保険料控除」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm"
+  },
+  "individualGift": {
+    "title": "国税庁「No.4402 贈与税がかかる場合」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4402.htm"
+  },
+  "taitoLimit": {
+    "title": "台東区「課税の基準に関する質問」",
+    "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230110162105324.html"
+  },
+  "policyGift": {
+    "title": "国税庁「No.4417 贈与税の対象になる生命保険金」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4417.htm"
   }
 }

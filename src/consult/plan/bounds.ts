@@ -1,3 +1,5 @@
+import { familyLoan } from './family-transfer.ts'
+
 // A topic word can describe context rather than the user's request. Only start
 // an intake when its questions can actually resolve the requested issue.
 type Boundary = { purpose: RegExp; elsewhere: RegExp; message: string }
@@ -9,6 +11,17 @@ const relief =
   /納税猶予|(?:の|に係る|について)(?:税額)?(?:軽減|特例|減免|免除)|特例の(?:適用|対象|要件)|小規模宅地|(?:農地|事業承継)等?|非課税(?:の|枠|に|とな|財産|とし)|控除(?:を)?(?:でき|の対象|の適用|を適用)|(?:控除|加算)の規定|相続時精算課税|繰り?越す|外国税額/
 const taxProcess =
   /源泉徴収|還付(?:金|申告|され)|納付(?:期限|方法|先)|申告(?:先|期限|方法)|税法上|消費税(?:では?|について|の取扱)|税務上|課税関係|課税対象|課税上|課税されるか|猶予期限|取得費加算|譲渡所得|特別徴収|天引き.{0,12}(?:変更|やめ|止め)/
+// An event may be taxable, while the question only asks which tax applies.
+// These phrases describe recognition, valuation or special treatment before
+// any tax base is available. A separate request for an amount is kept below.
+const taxability =
+  /課税(?:問題|財産|の取扱|の対象|[はがを]|され|しな|にな|とな)|非課税財産|税法の?基本通達|税額を控除すること|税額控除の?(?:対象|適用|可否)|加算税|延滞税/
+const transfer =
+  /外国税額|外国.{0,5}税額|[A-Zア-ン]国(?:在住|の贈与税|の相続税)|税額を控除|海外不動産|所得税額控除|非居住者|贈与税額控除|他国|準拠法|医療法人|相続税法の?基本通達/
+const benefitOther =
+  /弔慰[金料]|退職慰労金|退職給与規程|返還(?:する|した|され|しな)|支給.{0,10}確定|いつ確定|支給時期|債務を?控除|債務.{0,28}控除|株(?:式|当たり)|純資産|負債|損金|経費|勘定科目|貸借対照表|保険契約者|保険金受取人|受取人の?変更|何税|税金の種類|法人契約|課税対象(?!額|金額)/
+const classifyIncome =
+  /非課税所得|免税条項|租税条約|所得税の免税|外国人.{0,12}(?:学生|留学|就学|給与)|留学生|非居住者|法人税|損益通算|必要経費|損失を?|売却損|所得税の?申告|満期保険金|解約返戻金|(?:生命|養老)保険の?(?:満期|解約)|弔慰金|電子帳簿|スキャナ(?:ー)?保存|撮影タイプ|検索機能|電子取引|住民税の?非課税(?:世帯|証明|者|の|等|」)|所得要件|就学支援|奨学金/
 const taxes =
   '税務手続・財産の評価・特例の適用は個別に確認してください。ここでは条件を確認できた税額の計算を扱います。'
 const procedure = '書類や申請手続の判断は扱っていません。期限や年齢など、確かめたい条件を指定してください。'
@@ -276,18 +289,57 @@ const limits: Record<string, Boundary> = {
   estate: {
     purpose:
       /相続税の?総額|相続税(?:額)?(?:は|が|を)?(?:いくら|何円|計算|試算|どのくらい)|課税遺産総額.{0,10}[0-9億万]/,
-    elsewhere: any(fileOrRelief, /相続税法(?:第)?(?!16条|15条)\d+条|控除の可否|債務控除/),
+    elsewhere: any(
+      fileOrRelief,
+      taxability,
+      transfer,
+      /必要経費|固定資産税|不動産所得|弔慰金|退職慰労金|課税はどの|出資持分|財産の範囲|保険金受取人|死亡退職金の返還|相続税法(?:第)?(?!16条|15条)\d+条|控除の可否|債務控除/,
+    ),
     message: taxes,
   },
   allowance: {
     purpose: /相続税の?基礎控除|遺産に係る基礎控除|遺産の基礎控除|法定相続人の数/,
-    elsewhere: any(paperwork, /所得税の?基礎控除|住民税の?基礎控除|贈与税の?基礎控除|精算課税|基礎控除申告/),
+    elsewhere: any(
+      paperwork,
+      /非課税財産|財産の範囲|税の非課税対象|非課税に該当|所得税の?基礎控除|住民税の?基礎控除|贈与税の?基礎控除|精算課税|基礎控除申告/,
+    ),
     message: taxes,
+  },
+  giftfile: {
+    purpose: /贈与税.{0,15}(?:期限|納期|いつまで|何月何日|いつ(?:払|納め|申告|納付)|申告期間|何日まで)/,
+    elsewhere:
+      /マイナンバー|個人番号|番号確認|申告書の記載|いつから.{0,5}(?:記載|記入|必要)|添付書類|記入方法|提出先/,
+    message: '申告する時期と書類への記載事項は分けて確認します。',
+  },
+  estatefile: {
+    purpose: /相続税.{0,14}(?:いつまで|期限(?:は|って|[?。]|$)|何か月|何ヶ月|いつ申告)/,
+    elsewhere: /特定居住用|小規模宅地|適用要件|申告期限.{0,20}居住|申告期限.{0,20}保有|納税猶予/,
+    message: '特例の適用条件と申告・納付の期限は別々に確認してください。',
+  },
+  spousecap: {
+    purpose: /(?:妻|夫|配偶者).{0,12}(?:税額軽減|[税枠]の上限|いくらまで|非課税枠)|1億6千万/,
+    elsewhere: /納税猶予|農地|軽減申告書|相続税の申告書の?記載/,
+    message: '配偶者の税額軽減の枠を確認できます。別の特例や納税猶予の条件は判定できません。',
+  },
+  lifeallowance: {
+    purpose: /死亡保険金.{0,14}(?:非課税|限度額|控除枠|いくらまで)/,
+    elsewhere: benefitOther,
+    message: '死亡保険金は相続税の非課税枠を扱います。保険料の負担や財産の評価は別に確認してください。',
+  },
+  deathpay: {
+    purpose: /(?:死亡退職金|退職手当金).{0,14}(?:非課税|限度額|控除枠|いくらまで)/,
+    elsewhere: benefitOther,
+    message: '死亡退職金の非課税枠は、相続税の対象となる金額が分かってから確認します。',
   },
   gift: {
     purpose:
       /贈与税(?:額)?(?:は|を|が|の)?(?:いくら|何円|計算|試算|どのくらい|税率)|暦年課税(?:の税額|で計算)/,
-    elsewhere: any(fileOrRelief, /贈与税の配偶者控除|住宅取得等資金/),
+    elsewhere: any(
+      fileOrRelief,
+      taxability,
+      transfer,
+      /贈与税の配偶者控除|弔慰金|(?:法人|会社|勤務先)(?:から|が).{0,18}(?:贈与|もら|貰|譲り受|寄付|贈っ|無償)|(?:生命|養老)保険契約|保険契約者|(?:生命|養老)?保険(?:の)?(?:契約者|名義)|契約者変更|解約返戻金|満期保険金|遺言|遺贈|遺産分割|住宅取得等資金/,
+    ),
     message: taxes,
   },
   income: {
@@ -295,6 +347,8 @@ const limits: Record<string, Boundary> = {
       /所得税(?:額)?(?:は|が|を|の)?(?:いくら|計算|試算|税率|何円|どのくらい)|課税所得(?:金額)?(?:が|は|:)?[0-9億万]|累進税率|所得税法(?:第)?89条/,
     elsewhere: any(
       fileOrRelief,
+      taxability,
+      classifyIncome,
       /所得税法(?:第)?(?!89条)\d+条|給与所得の範囲|所得区分|税の?取扱|適用対象者|優遇制度|所得(?:です|になります)か/,
     ),
     message: taxes,
@@ -304,7 +358,9 @@ const limits: Record<string, Boundary> = {
       /(?:年収|年俸|年間の?給与).{0,21}(?:手取り|いくら(?:残|引)|税金|税額|住民税|所得税)|(?:給料|給与)(?:から|の)(?:手取り|税額)/,
     elsewhere: any(
       fileOrRelief,
-      /保育料|保育園|非課税証明|住民税の?(?:申告|届出)|法人税法|年末調整(?:の手続|の結果|の対象)/,
+      taxability,
+      classifyIncome,
+      /住民税(?:の?非課税|.{0,8}非課税世帯)|何年の所得|いつの(?:所得|収入|年収|給与)|どの時点での所得|何年度|何年分の?(?:所得|給与|年収|収入)|どの年の?(?:所得|給与|年収|収入)|(?:今|現在).{0,9}(?:収入|働).{0,6}(?:ない|ません)|(?:前年|昨年).{0,8}退職|住民税.{0,7}前年|保育料|保育園|非課税証明|住民税の?(?:申告|届出)|法人税法|年末調整(?:の手続|の結果|の対象)/,
     ),
     message: taxes,
   },
@@ -314,7 +370,9 @@ const limits: Record<string, Boundary> = {
     elsewhere: any(
       paperwork,
       valuation,
-      /合併|倒産|承認申請|国庫帰属|届出|登記|遺産分割(?:協議|のやり直し)|共有物|代襲相続人に?と?な(?:る|り)|相続人(?:ですか|になりますか)/,
+      taxability,
+      transfer,
+      /法定相続情報|戸除籍|遺言(?:が|に|を|と|の内容)|遺言執行|法定相続人である|戸籍謄本|遺言書|包括遺贈|公正証書|贈与税の?課税|納税猶予|課税の対象|合有不動産権|合併|倒産|承認申請|国庫帰属|届出|登記|遺産分割(?:協議|のやり直し)|共有物|代襲相続人に?と?な(?:る|り)|相続人(?:ですか|になりますか)/,
     ),
     message:
       '法定相続分の計算には、相続する人の範囲を先に確認する必要があります。登記・財産評価・相続人の認定はこの計算には含みません。',
@@ -339,7 +397,7 @@ const limits: Record<string, Boundary> = {
     elsewhere: any(
       paperwork,
       taxProcess,
-      /役員給与|損金|同族会社|株主(?:の)?名簿|株主(?:の)?リスト|個人情報|警備|議事録|招集/,
+      /死亡退職金|退職金の支給|役員給与|損金|同族会社|株主(?:の)?名簿|株主(?:の)?リスト|個人情報|警備|議事録|招集/,
     ),
     message: '株主総会については決議の人数・議決権の条件を扱います。税務や個人情報の扱いは判定できません。',
   },
@@ -391,6 +449,9 @@ const limits: Record<string, Boundary> = {
 }
 // When two independent requests appear together, keep the one we can resolve.
 export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<string, string>) {
+  // A family loan already has its own review of repayment and gift status.
+  // It cannot supply the amount of a gift or silently start a tax calculation.
+  if (id === 'gift' && familyLoan(text)) text = text.replace(/課税される/g, '贈与になる')
   if (
     topics?.has('carepay') &&
     ['careleave', 'carebreak'].includes(id) &&
@@ -446,7 +507,7 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
     return { remove: false, message: procedure }
   }
   const separate = text.split(
-    /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|の計算|の試算))(?:と|や|、|も)/,
+    /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|基礎控除|非課税枠|の計算|の試算))(?:と|や|、|も)/,
   )
   const remove = !separate.some((x) => guard.purpose.test(x) && !guard.elsewhere.test(x))
   return { remove, message: guard.message }

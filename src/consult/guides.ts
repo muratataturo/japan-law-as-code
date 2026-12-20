@@ -1,5 +1,6 @@
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { volumes } from './articles.ts'
+import { taxGuides } from './tax-guides.ts'
 import { provisionGuides } from './provision-guides.ts'
 import { pensionGuides } from './pension-guides.ts'
 import { pensionContext, type PensionGuideKey } from './plan/pension-context.ts'
@@ -15,7 +16,10 @@ export type Guidance = {
   sources: SourceKey[]
 }
 export type Guide = Guidance &
-  ({ id: string; topic: RegExp; goal: RegExp; exclude?: RegExp } | { id: PensionGuideKey; pension: true })
+  (
+    | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
+    | { id: PensionGuideKey; pension: true }
+  )
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
 const place =
   /どこ(?:へ|に|で)|どちら(?:へ|に|で)|場所|窓口|提出先|届出先|何時|夜間|時間外|休日|土日|祝日|受け?付け?時間/
@@ -30,6 +34,7 @@ const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
   ...provisionGuides,
+  ...taxGuides,
   ...Object.entries(pensionGuides).map(([id, g]) => ({
     ...g,
     pension: true as const,
@@ -256,13 +261,14 @@ export function guidesFor(text: string) {
       ? pension[g.id]
       : !g.exclude?.test(q) &&
         lines.some((line, i) => {
-          if (!g.goal.test(line)) return false
+          if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
           if (g.topic.test(line)) return true
           // Elliptical follow-up ("必要な書類は？") only when the preceding subject
           // is explicit. Do not assign a different payment's missed deposit to it.
           return (
             i > 0 &&
             g.topic.test(lines[i - 1]) &&
+            !g.excludeClause?.test(lines[i - 1]) &&
             ((g.id === 'hours-limits' && /^(?:単月|平均|何時間|上限|違反例)/.test(line)) ||
               /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
                 line,
