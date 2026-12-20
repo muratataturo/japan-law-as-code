@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
   deliveryDigest,
+  restoreCityToken,
   fiscalText,
   deliveryOnly,
   compareDownload,
@@ -184,4 +185,43 @@ test('財政融資の案内では末尾の既知の配信タグだけを区別�
     assert.notEqual(fiscalText(page(variant)), expected)
   assert.notEqual(fiscalText(page(tag, text.subarray(1))), expected)
   assert.notEqual(fiscalText(page(tag, Buffer.from('金利は年10%'))), expected)
+})
+
+test('広島市の2件は保存時の末尾のcbだけを復元する。本文・他パラメータ・別URLは除外しない', () => {
+  const root = 'https://www.city.hiroshima.lg.jp/faq/koseki/1001558/'
+  const script = (cb: string) =>
+    `<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=${cb}" async></script>`
+  for (const [page, token] of [
+    ['1001857', '1175747977'],
+    ['1001860', '1123462654'],
+  ]) {
+    const url = root + page + '.html'
+    const pinned = fingerprint(Buffer.from(content + script(token) + tail))
+    const match = (text: string, where = url) => {
+      const bytes = Buffer.from(text)
+      return compareDownload(
+        pinned,
+        fingerprint(bytes),
+        undefined,
+        undefined,
+        undefined,
+        restoreCityToken(where, bytes),
+      )
+    }
+    const fresh = content + script('981650448') + tail
+    assert.equal(match(content + script(token) + tail), 'identical')
+    assert.equal(match(fresh), 'city-token')
+    for (const other of [
+      fresh.replace('平均', '通常'),
+      fresh.replace('ns=1', 'ns=2'),
+      fresh.replace('981650448', 'abc'),
+      fresh.replace('981650448', '9876543210123'),
+      fresh.trim(),
+      content + script('3') + script('2') + tail,
+      content + tail,
+    ])
+      assert.equal(match(other), 'changed')
+    for (const page of [root + '1001858.html', url + '?x=1', url.replace('.lg.jp', '.lg.jp.example.org')])
+      assert.equal(match(fresh, page), 'changed')
+  }
 })

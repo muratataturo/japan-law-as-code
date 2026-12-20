@@ -82,12 +82,34 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
+// Only the decimal cache value in these two archived Hiroshima FAQs is
+// variable. Reconstruct the pinned bytes before comparing the entire body.
+const hiroshima = 'https://www.city.hiroshima.lg.jp/faq/koseki/1001558/'
+const cityTokens = new Map([
+  [hiroshima + '1001857.html', '1175747977'],
+  [hiroshima + '1001860.html', '1123462654'],
+])
+export function restoreCityToken(url: string, bytes: Buffer): Fingerprint | undefined {
+  const token = cityTokens.get(url)
+  if (!token) return
+  const html = bytes.toString('latin1')
+  const trailer =
+    /(<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=)\d{1,12}(?=" async><\/script><\/body>\s*<\/html>\s*$)/
+  if (!trailer.test(html)) return
+  const restored = Buffer.from(
+    html.replace(trailer, (_, prefix) => prefix + token),
+    'latin1',
+  )
+  return { bytes: restored.length, sha256: createHash('sha256').update(restored).digest('hex') }
+}
+
 export function compareDownload(
   stored: Fingerprint,
   live: Fingerprint,
   stripped?: Fingerprint,
   restored?: Fingerprint,
   restoredFAQ?: Fingerprint,
+  restoredCity?: Fingerprint,
 ) {
   const same = (candidate: Fingerprint) =>
     candidate.sha256 === stored.sha256 && candidate.bytes === stored.bytes
@@ -95,6 +117,7 @@ export function compareDownload(
   if (stripped && same(stripped)) return 'trailing-script'
   if (restored && same(restored)) return 'wage-template'
   if (restoredFAQ && same(restoredFAQ)) return 'break-template'
+  if (restoredCity && same(restoredCity)) return 'city-token'
   return 'changed'
 }
 
