@@ -35,15 +35,14 @@ export function SchoolCalendar({
         <ol>
           {rows.map(([day, title, ref], i) => (
             <li key={title} className={i === 1 ? 'school-cutoff' : ''}>
-              <button
-                type="button"
-                onClick={() => open(ref)}
-                aria-label={displayDate(day) + ' ' + title + 'の条文を開く'}
-              >
+              <button type="button" onClick={() => open(ref)}>
                 <i aria-hidden="true">{i === 1 ? <HeartHandshake size={19} /> : <span />}</i>
                 <span>
                   <time dateTime={day}>{displayDate(day)}</time>
-                  <b>{title}</b>
+                  <b>
+                    {title}
+                    <span className="sr-only">の条文を開く</span>
+                  </b>
                 </span>
                 <BookOpen size={16} />
               </button>
