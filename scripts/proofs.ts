@@ -53,6 +53,139 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'schoolstart': {
+      const r = decide(kind, { born: iso(x) }).values
+      equal(r.elementary, iso(y))
+      equal(r.middle, iso(z))
+      equal(r.end, iso(u))
+      break
+    }
+    case 'nurseage': {
+      const r = decide(kind, { born: iso(x) }).values
+      equal(r.ninth, iso(y))
+      equal(r.end, iso(z))
+      break
+    }
+    case 'nursecause':
+      equal(
+        decide(kind, {
+          cause: [
+            'illness',
+            'vaccine',
+            'checkup',
+            'closure',
+            'suspended',
+            'ceremony',
+            'event',
+            'storm',
+            'other',
+          ][x],
+        }).status,
+        ['unmet', 'met', 'review'][y],
+      )
+      break
+    case 'parententry':
+      equal(
+        decide(kind, {
+          applicability,
+          contractEnd: ['open', 'continuing', 'ending'][x],
+          agreement: y ? 'excluded' : 'none',
+        }).status,
+        z ? 'met' : 'unmet',
+      )
+      break
+    case 'parentparts': {
+      const r = decide(kind, { applicability, parts: x })
+      equal(r.values.remaining, y)
+      equal(r.status, x + y === 2 ? 'met' : 'unmet')
+      break
+    }
+    case 'parentend': {
+      const r = decide(kind, {
+        applicability,
+        born: iso(x),
+        stage: ['ordinary', 'first', 'second'][y],
+      }).values
+      equal(r.months, z)
+      equal(r.end, iso(u))
+      break
+    }
+    case 'parentplus': {
+      const r = decide(kind, { applicability, born: iso(x), planned: iso(y), partner: iso(x), usedDays: z })
+      equal(r.status, v ? 'met' : 'unmet')
+      equal(r.values.remaining, u)
+      equal(r.values.end, v ? iso(v) : undefined)
+      break
+    }
+    case 'parentnotice':
+      for (const delta of [-1, 0, 1]) {
+        const r = decide(kind, {
+          applicability,
+          applied: iso(x),
+          planned: iso(z + delta),
+          kind: ['ordinary', 'extend', 'urgent'][y],
+        })
+        equal(r.values.latest, iso(z))
+        equal(r.status, delta < 0 ? 'unmet' : 'met')
+      }
+      break
+    case 'shortshift': {
+      const r = decide(kind, { applicability, scheduledMinutes: x })
+      equal(r.values.over, y)
+      equal(r.status, y ? 'met' : 'unmet')
+      break
+    }
+    case 'flexwork':
+      equal(decide(kind, { applicability, measures: x }).values.shortfall, y)
+      break
+    case 'flexdays': {
+      const d = decide(kind, { applicability, supportDays: x })
+      equal(d.values.shortfall, y)
+      equal(d.status, y ? 'unmet' : 'met')
+      if (x <= 31) {
+        const r = decide('flexremote', { applicability, remoteDays: x })
+        equal(r.values.shortfall, y)
+        equal(r.status, y ? 'unmet' : 'met')
+      }
+      break
+    }
+    case 'familySpan':
+      for (const support of ['family', 'child']) {
+        const f = { applicability, support, spanMonths: x }
+        equal(decide('familyexempt', f).status, y ? 'met' : 'unmet')
+        equal(decide('familynight', f).status, z ? 'met' : 'unmet')
+      }
+      break
+    case 'familyhours':
+      for (const support of ['family', 'child'])
+        for (const window of ['month', 'year']) {
+          const r = decide(kind, { applicability, support, window, extended: x })
+          const n = window === 'year' ? z : y
+          equal(r.values.excess, n)
+          equal(r.status, n ? 'unmet' : 'met')
+        }
+      break
+    case 'parentpublish': {
+      const r = decide(kind, { employees: x })
+      equal(r.values.required, y)
+      equal(r.values.minimum, y)
+      break
+    }
+    case 'careoptions':
+      equal(decide(kind, { applicability, careMonths: x, uses: y }).status, z ? 'met' : 'unmet')
+      break
+    case 'careinfo': {
+      const d = decide(kind, { workerBirth: iso(x), yearStart: y })
+      if (z === 0) {
+        equal(d.status, 'review')
+        break
+      }
+      const r = d.values
+      equal(r.first, iso(z))
+      equal(r.last, iso(u))
+      equal(r.birthday, iso(v))
+      break
+    }
     case 'estateprice': {
       const r = decide(kind, { applicability, net: x, count: y })
       equal(r.values.amount, z)
@@ -771,6 +904,22 @@ try {
   assert.equal(counts.legitime, 2191 * 5)
   assert.equal(counts.landheir, 2191 * 3)
   assert.equal(counts.moveout, 2191 * 3)
+  assert.equal(counts.schoolstart, 1461)
+  assert.equal(counts.nurseage, 1461)
+  assert.equal(counts.parentplus, 7305)
+  assert.equal(counts.parentend, 4383)
+  assert.equal(counts.parentnotice, 4383)
+  assert.equal(counts.nursecause, 9)
+  assert.equal(counts.parententry, 6)
+  assert.equal(counts.parentparts, 100)
+  assert.equal(counts.shortshift, 1440)
+  assert.equal(counts.flexwork, 6)
+  assert.equal(counts.flexdays, 367)
+  assert.equal(counts.familySpan, 120)
+  assert.equal(counts.familyhours, 9002)
+  assert.equal(counts.parentpublish, 1001)
+  assert.equal(counts.careoptions, 605)
+  assert.equal(counts.careinfo, 17532)
   assert.equal(counts.giftfile, 6)
   assert.equal(counts.estateprice, 103 * 5)
   assert.equal(counts.deathBenefit, 103 * 10 - 2)

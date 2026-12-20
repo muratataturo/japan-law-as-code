@@ -356,6 +356,8 @@ const limits: Record<string, Boundary> = {
 }
 // When two independent requests appear together, keep the one we can resolve.
 export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<string, string>) {
+  if (topics?.has('parentnotice') && ['papaleave', 'childcare', 'postpartum', 'careleave'].includes(id))
+    text = text.replace(/(?<!パパ)(?:育休|育児休業)(?:は|の)?(?:いつまでに申し?出る|申し?出期限)/g, '')
   if (topics && (id === 'salary' || id === 'estate' || id === 'gift')) {
     // Only remove the explicitly named relief already handled as its own question.
     if (topics.has('spousecap')) text = text.replace(/(?:配偶者|妻|夫)の?(?:税額)?軽減/g, '配偶者分')

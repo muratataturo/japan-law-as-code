@@ -5984,5 +5984,642 @@
         ]
       }
     ]
+  },
+  {
+    "file": "parenting",
+    "title": "小学校の就学開始を新年度前日にずらす",
+    "before": "const elementary = dayAfter(fiscalEnd(six))",
+    "after": "const elementary = fiscalEnd(six)",
+    "caught": [
+      "schoolstart-early",
+      "schoolstart-next",
+      "schoolstart-leap"
+    ],
+    "differences": [
+      {
+        "id": "schoolstart-early",
+        "rule": "schoolstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "elementary",
+            "expected": "2023-04-01",
+            "actual": "2023-03-31"
+          }
+        ]
+      },
+      {
+        "id": "schoolstart-next",
+        "rule": "schoolstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "elementary",
+            "expected": "2024-04-01",
+            "actual": "2024-03-31"
+          }
+        ]
+      },
+      {
+        "id": "schoolstart-leap",
+        "rule": "schoolstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "elementary",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "9歳到達日を1か月遅くする",
+    "before": "const ninth = lastDay(born, 108)",
+    "after": "const ninth = lastDay(born, 109)",
+    "caught": [
+      "nurseage-early",
+      "nurseage-next",
+      "nurseage-summer",
+      "nurseage-past"
+    ],
+    "differences": [
+      {
+        "id": "nurseage-early",
+        "rule": "nurseage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ninth",
+            "expected": "2026-03-31",
+            "actual": "2026-04-30"
+          },
+          {
+            "key": "end",
+            "expected": "2026-03-31",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "nurseage-next",
+        "rule": "nurseage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ninth",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          }
+        ]
+      },
+      {
+        "id": "nurseage-summer",
+        "rule": "nurseage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ninth",
+            "expected": "2027-07-19",
+            "actual": "2027-08-19"
+          }
+        ]
+      },
+      {
+        "id": "nurseage-past",
+        "rule": "nurseage",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "台風だけで看護休暇の理由に含める",
+    "before": "cause !== 'event' && cause !== 'storm'",
+    "after": "cause !== 'event'",
+    "caught": [
+      "nursecause-typhoon"
+    ],
+    "differences": [
+      {
+        "id": "nursecause-typhoon",
+        "rule": "nursecause",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "契約条件と除外協定のいずれかを無視",
+    "before": "const ok = !fixedOut && !excluded",
+    "after": "const ok = !fixedOut || !excluded",
+    "caught": [
+      "parententry-ending",
+      "parententry-excluded"
+    ],
+    "differences": [
+      {
+        "id": "parententry-ending",
+        "rule": "parententry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "parententry-excluded",
+        "rule": "parententry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "2回目の分割を認めない",
+    "before": "const ok = parts <= 2",
+    "after": "const ok = parts < 2",
+    "caught": [
+      "parentparts-two"
+    ],
+    "differences": [
+      {
+        "id": "parentparts-two",
+        "rule": "parentparts",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "1歳半までの育休を1か月短くする",
+    "before": "stage === 'first' ? 18 : 24",
+    "after": "stage === 'first' ? 17 : 24",
+    "caught": [
+      "parentend-extend",
+      "parentend-month"
+    ],
+    "differences": [
+      {
+        "id": "parentend-extend",
+        "rule": "parentend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 18,
+            "actual": 17
+          },
+          {
+            "key": "end",
+            "expected": "2027-09-30",
+            "actual": "2027-08-31"
+          }
+        ]
+      },
+      {
+        "id": "parentend-month",
+        "rule": "parentend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 18,
+            "actual": 17
+          },
+          {
+            "key": "end",
+            "expected": "2027-02-28",
+            "actual": "2027-01-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "両親の特例で2つの上限の遅い方を選ぶ",
+    "before": "personalEnd < ageEnd ? personalEnd : ageEnd",
+    "after": "personalEnd > ageEnd ? personalEnd : ageEnd",
+    "caught": [
+      "parentplus-both",
+      "parentplus-used",
+      "parentplus-leap"
+    ],
+    "differences": [
+      {
+        "id": "parentplus-both",
+        "rule": "parentplus",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-05-31",
+            "actual": "2028-03-30"
+          }
+        ]
+      },
+      {
+        "id": "parentplus-used",
+        "rule": "parentplus",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-04-02",
+            "actual": "2027-05-31"
+          }
+        ]
+      },
+      {
+        "id": "parentplus-leap",
+        "rule": "parentplus",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2028-05-31",
+            "actual": "2029-01-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "1か月前ちょうどの申出を遅いと判定",
+    "before": "planned >= latest",
+    "after": "planned > latest",
+    "caught": [
+      "parentnotice-timely",
+      "parentnotice-extend",
+      "parentnotice-urgent",
+      "parentnotice-month"
+    ],
+    "differences": [
+      {
+        "id": "parentnotice-timely",
+        "rule": "parentnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "parentnotice-extend",
+        "rule": "parentnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "parentnotice-urgent",
+        "rule": "parentnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "parentnotice-month",
+        "rule": "parentnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "6時間ちょうどを時短措置の対象にする",
+    "before": "scheduledMinutes > 360",
+    "after": "scheduledMinutes >= 360",
+    "caught": [
+      "shortshift-six"
+    ],
+    "differences": [
+      {
+        "id": "shortshift-six",
+        "rule": "shortshift",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "柔軟な働き方を1種類で足りるとする",
+    "before": "measures >= 2",
+    "after": "measures >= 1",
+    "caught": [
+      "flexwork-one"
+    ],
+    "differences": [
+      {
+        "id": "flexwork-one",
+        "rule": "flexwork",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "テレワークの月日数を1日少なく数える",
+    "before": "dayCount(remoteDays, true, step)",
+    "after": "dayCount(remoteDays - 1, true, step)",
+    "caught": [
+      "flexremote-ten",
+      "flexremote-nine"
+    ],
+    "differences": [
+      {
+        "id": "flexremote-ten",
+        "rule": "flexremote",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "shortfall",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "flexremote-nine",
+        "rule": "flexremote",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "shortfall",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "養育両立支援休暇の年日数を水増しする",
+    "before": "dayCount(supportDays, false, step)",
+    "after": "dayCount(supportDays + 1, false, step)",
+    "caught": [
+      "flexdays-nine"
+    ],
+    "differences": [
+      {
+        "id": "flexdays-nine",
+        "rule": "flexdays",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "shortfall",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "残業免除の12か月を除外する",
+    "before": "spanMonths <= 12",
+    "after": "spanMonths < 12",
+    "caught": [
+      "familyexempt-year"
+    ],
+    "differences": [
+      {
+        "id": "familyexempt-year",
+        "rule": "familyexempt",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "時間外制限ちょうどを違反にする",
+    "before": "extended <= limit",
+    "after": "extended < limit",
+    "caught": [
+      "familyhours-month",
+      "familyhours-year"
+    ],
+    "differences": [
+      {
+        "id": "familyhours-month",
+        "rule": "familyhours",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "familyhours-year",
+        "rule": "familyhours",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "深夜業制限の上限を残業免除と同じにする",
+    "before": "spanMonths <= 6",
+    "after": "spanMonths <= 12",
+    "caught": [
+      "familynight-seven"
+    ],
+    "differences": [
+      {
+        "id": "familynight-seven",
+        "rule": "familynight",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "常時300人も育休公表義務の対象とする",
+    "before": "employees > 300",
+    "after": "employees >= 300",
+    "caught": [
+      "parentpublish-small"
+    ],
+    "differences": [
+      {
+        "id": "parentpublish-small",
+        "rule": "parentpublish",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "minimum",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "介護時短の期間か回数だけ満たせばよいとする",
+    "before": "careMonths >= 36 && uses >= 2",
+    "after": "careMonths >= 36 || uses >= 2",
+    "caught": [
+      "careoptions-short",
+      "careoptions-once"
+    ],
+    "differences": [
+      {
+        "id": "careoptions-short",
+        "rule": "careoptions",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "careoptions-once",
+        "rule": "careoptions",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parenting",
+    "title": "年度開始月の40歳到達日を前年度に入れる",
+    "before": "Number(at.slice(5, 7)) < yearStart",
+    "after": "Number(at.slice(5, 7)) <= yearStart",
+    "caught": [
+      "careinfo-next"
+    ],
+    "differences": [
+      {
+        "id": "careinfo-next",
+        "rule": "careinfo",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": "2025-04-01"
+          },
+          {
+            "key": "last",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          }
+        ]
+      }
+    ]
   }
 ]

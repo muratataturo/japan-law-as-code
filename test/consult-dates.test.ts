@@ -72,6 +72,20 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    ['schoolstart', '2017年4月1日生まれの子の入学はいつ？', { born: '2017-04-01' }],
+    ['nurseage', '子の生年月日は平成29年4月2日。看護休暇は何歳まで？', { born: '2017-04-02' }],
+    ['parentend', '2026年4月1日生まれの子、育休はいつまで？', { born: '2026-04-01' }],
+    [
+      'parentplus',
+      '生年月日は2026-04-01、配偶者の育休初日は2026-06-01、本人の育休開始日は2026-09-01です',
+      { born: '2026-04-01', partner: '2026-06-01', planned: '2026-09-01' },
+    ],
+    [
+      'parentnotice',
+      '育休の申出日は2026-04-01、本人の育休開始予定日は2026-05-01',
+      { applied: '2026-04-01', planned: '2026-05-01' },
+    ],
+    ['careinfo', '昭和61年4月1日生まれの社員。介護の情報提供はいつ？', { workerBirth: '1986-04-01' }],
     ['pensiondue', '令和9年2月分の国民年金の納付期限は？', { coveredDay: '2027-02-01' }],
     ['pensionpay', '2026年3月分の年金の振込日を知りたい', { coveredDay: '2026-03-01' }],
     [
@@ -179,7 +193,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 46)
+  assert.equal(checked.size, 55)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

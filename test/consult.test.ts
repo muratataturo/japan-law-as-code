@@ -87,7 +87,7 @@ test('全テーマを名前で指定でき、全項目の問い・入力例・�
       const label = r.id + '.' + key
       assert.notEqual(promptFor(r, key, {}), field.label + 'を教えてください。', label)
       const options = optionsFor(r, key, {}, today)
-      if (key !== 'born') assert.ok(options.length > 0, label)
+      if (key !== 'born' && key !== 'workerBirth') assert.ok(options.length > 0, label)
       assert.equal(new Set(options.map((x) => x.value)).size, options.length, label)
       for (const { value, label: text } of options) {
         assert.equal(fieldError(field, value), undefined, label)

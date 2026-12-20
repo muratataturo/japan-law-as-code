@@ -56,7 +56,7 @@ async function checkForm(page: Page, rule: Rule) {
         await input.selectOption('')
       } else {
         // A date of birth is never suggested. Exercise the empty state and manual input.
-        if (key === 'born') {
+        if (key === 'born' || key === 'workerBirth') {
           await expect(group).toHaveCount(0)
           await input.fill('2000-02-29')
           await verify({ [key]: '2000-02-29' })

@@ -17,6 +17,18 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  parentparts: { parts: [1, 2, 3] },
+  parentplus: { usedDays: [0, 14, 28, 56, 57] },
+  shortshift: { scheduledMinutes: [330, 360, 390, 450, 480] },
+  flexwork: { measures: [0, 1, 2, 3, 5] },
+  flexremote: { remoteDays: [5, 9, 10, 12] },
+  flexdays: { supportDays: [5, 9, 10, 12] },
+  familyexempt: { spanMonths: [1, 6, 12, 13] },
+  familyhours: { extended: [1200, 1440, 1500, 9000] },
+  familynight: { spanMonths: [1, 3, 6, 7] },
+  parentpublish: { employees: [100, 300, 301, 500] },
+  careoptions: { careMonths: [12, 24, 36, 48], uses: [1, 2, 3] },
+  careinfo: { yearStart: [1, 4, 7, 10] },
   estateprice: { count: [1, 2, 3, 4], net: [36000000, 48000000, 100000000, 200000000] },
   lifeallowance: { count: [1, 2, 3, 4], received: [5000000, 10000000, 15000000, 20000000] },
   deathpay: { count: [1, 2, 3, 4], received: [5000000, 10000000, 15000000, 20000000] },
@@ -136,7 +148,7 @@ export function japanDay(now = new Date()) {
 }
 
 function dates(key: string, facts: Facts, today: string): Option[] {
-  if (key === 'born') return []
+  if (key === 'born' || key === 'workerBirth') return []
   if (key === 'coveredDay') {
     let month = today.slice(0, 7) + '-01'
     return [0, 1, 2].map(() => {

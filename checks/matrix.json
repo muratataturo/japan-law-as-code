@@ -1,17 +1,17 @@
 {
-  "engineId": "2c034f0e0fc02c0045f66d4a832c2270c2b3478131668c813b5db9f5c3e9bcbf",
-  "overall": 5391408,
+  "engineId": "32a57f070fc780b59f31ba07013549fc58ada8b18eab3ba8a4341e16f4813d94",
+  "overall": 6412535,
   "counts": {
-    "unmet": 1437408,
-    "met": 2657397,
-    "review": 108554,
-    "missing": 317,
-    "invalid": 110325,
-    "calculated": 1077407
+    "unmet": 1591688,
+    "met": 2824793,
+    "review": 116887,
+    "missing": 362,
+    "invalid": 117806,
+    "calculated": 1760999
   },
-  "examples": 812,
-  "exampleDigest": "e41dc7f5b46b12d6750d8a90f360535ee4585e3ebe0d57911db4330b84673fb2",
-  "scenariosHash": "ec693af5291dbbc21ff766b5c78eb5deb5c2bde4b422e344fb4fa76f631a614b",
+  "examples": 927,
+  "exampleDigest": "c6974be754576baa984eb2c2b1c9655c9f0aadc6c8d7c3cc31047637b3867b8d",
+  "scenariosHash": "d8e1fde571bf254012f4d8871f444ded78448c84931e726c906226608a169b72",
   "results": [
     {
       "rule": "wage",
@@ -2939,6 +2939,512 @@
         "estate.19.1",
         "estate.r5n3_19.1",
         "estate.r5n3_19.2"
+      ]
+    },
+    {
+      "rule": "schoolstart",
+      "source": "checks/parenting.ts",
+      "method": "西暦1800〜2199年の400年間の全誕生日を4月2日基準の学年群と照合。",
+      "rows": 146103,
+      "counts": {
+        "calculated": 146097,
+        "invalid": 5,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 146098,
+        "missing": 146099
+      },
+      "sequenceHash": "bdda82e76812b7550eac22b80437c968b0be0be5124a9f744f9ea8d86c4fe40a",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "school.17.1",
+        "school.17.2",
+        "schoolRule.59.1",
+        "schoolRule.79.1"
+      ]
+    },
+    {
+      "rule": "nurseage",
+      "source": "checks/parenting.ts",
+      "method": "2014〜2040年の全誕生日。満9歳到達日、学年群の終期と2025年施行境界。",
+      "rows": 9868,
+      "counts": {
+        "review": 822,
+        "calculated": 9040,
+        "invalid": 5,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 823,
+        "invalid": 9863,
+        "missing": 9864
+      },
+      "sequenceHash": "f33e8c3e11dce386307739e88d294cbe87c764346dfa77cfeb9c28281830819f",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "familycare.16_2.1"
+      ]
+    },
+    {
+      "rule": "nursecause",
+      "source": "checks/parenting.ts",
+      "method": "予防、健診、行事、本人無症状の感染予防、荒天等の選択肢を全照合。",
+      "rows": 15,
+      "counts": {
+        "met": 6,
+        "unmet": 2,
+        "review": 1,
+        "invalid": 4,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 7,
+        "review": 9,
+        "invalid": 10,
+        "missing": 11
+      },
+      "sequenceHash": "010584beb8415fe8e03998d0a257d09c6f686cf0ad1f6b3c13c3a78960f8cb5b",
+      "refs": [
+        "childcareRule.32.1",
+        "childcareRule.33.1",
+        "childcareRule.33_2.1",
+        "familycare.16_2.1",
+        "schoolhealth.19.1",
+        "schoolhealth.20.1"
+      ]
+    },
+    {
+      "rule": "parententry",
+      "source": "checks/parenting.ts",
+      "method": "契約終了の見通し3区分と労使協定2区分の直積。",
+      "rows": 18,
+      "counts": {
+        "unmet": 4,
+        "met": 2,
+        "review": 1,
+        "invalid": 8,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 7,
+        "invalid": 8,
+        "missing": 9
+      },
+      "sequenceHash": "7e78bbb2f2c67ebc7b9fbe7cb04391e42f368bba869540aad4d88b9399bf0b4a",
+      "refs": [
+        "childcareRule.8.1",
+        "familycare.2.1",
+        "familycare.5.1",
+        "familycare.6.1"
+      ]
+    },
+    {
+      "rule": "parentparts",
+      "source": "checks/parenting.ts",
+      "method": "通常取得の分割回数1〜100回。撤回、前後の不正値を確認。",
+      "rows": 112,
+      "counts": {
+        "invalid": 9,
+        "met": 2,
+        "unmet": 98,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "met": 2,
+        "unmet": 4,
+        "review": 103,
+        "missing": 104
+      },
+      "sequenceHash": "aa51f40b8707d01a8e5a9751dcb041c0076957db0cdaead44754ae608f70077f",
+      "refs": [
+        "childcareRule.5.1",
+        "familycare.5.1",
+        "familycare.5.2",
+        "familycare.5.7",
+        "familycare.8.2",
+        "familycare.9_2.1"
+      ]
+    },
+    {
+      "rule": "parentend",
+      "source": "checks/parenting.ts",
+      "method": "400年間の全誕生日で、1歳・1歳半・2歳の暦上限を月オーバーフロー方式で確認。",
+      "rows": 438304,
+      "counts": {
+        "calculated": 438291,
+        "review": 1,
+        "invalid": 9,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 438292,
+        "invalid": 438293,
+        "missing": 438294
+      },
+      "sequenceHash": "280e86444e3c7da2a093d4af8c1357b0379d8e2f807f44f990b3e13b28bafb60",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "childcareRule.6.1",
+        "childcareRule.6_2.1",
+        "civil.143.1",
+        "civil.143.2",
+        "familycare.5.1",
+        "familycare.5.3",
+        "familycare.5.4",
+        "familycare.9.2"
+      ]
+    },
+    {
+      "rule": "parentplus",
+      "source": "checks/parenting.ts",
+      "method": "平年・うるう年・月末の全誕生日。配偶者と本人の初日、残日数と年齢上限の交差を確認。",
+      "rows": 204646,
+      "counts": {
+        "met": 89523,
+        "unmet": 107793,
+        "invalid": 7324,
+        "review": 1,
+        "missing": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "invalid": 103,
+        "review": 204625,
+        "missing": 204626
+      },
+      "sequenceHash": "a0acd518a2479c6a2d6a6dc3d3db80256460f4e017c18bac7d9a1fa7dc18815d",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "familycare.9.2",
+        "familycare.9_6.1",
+        "familycare.9_6.2"
+      ]
+    },
+    {
+      "rule": "parentnotice",
+      "source": "checks/parenting.ts",
+      "method": "20年間の全申出日。1か月・2週間・1週間の経過日の前日、当日、翌日を照合。",
+      "rows": 65762,
+      "counts": {
+        "unmet": 21915,
+        "met": 43830,
+        "review": 1,
+        "invalid": 12,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 65746,
+        "invalid": 65747,
+        "missing": 65748
+      },
+      "sequenceHash": "b1f497d0eddae6a81a1224a613eeb9faeff629955f06da0f4b3c2f537a889602",
+      "refs": [
+        "childcareRule.10.1",
+        "childcareRule.11.1",
+        "civil.143.1",
+        "civil.143.2",
+        "familycare.6.3",
+        "familycare.7.1"
+      ]
+    },
+    {
+      "rule": "shortshift",
+      "source": "checks/parenting.ts",
+      "method": "1日の所定時間を1分刻みで全て比較し、ちょうど6時間を除く。",
+      "rows": 1452,
+      "counts": {
+        "invalid": 9,
+        "unmet": 360,
+        "met": 1080,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 2,
+        "met": 362,
+        "review": 1443,
+        "missing": 1444
+      },
+      "sequenceHash": "7da1af8c1921c38da97de5d2f9e77315749caff1169c1d646a8658413015cc36",
+      "refs": [
+        "childcareRule.72.1",
+        "childcareRule.73.1",
+        "familycare.23.1",
+        "familycare.23.2"
+      ]
+    },
+    {
+      "rule": "flexwork",
+      "source": "checks/parenting.ts",
+      "method": "法定の全5分類を0〜5種類で検査。不正値、条件未確認も含む。",
+      "rows": 18,
+      "counts": {
+        "invalid": 9,
+        "unmet": 2,
+        "met": 4,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 2,
+        "met": 4,
+        "review": 9,
+        "missing": 10
+      },
+      "sequenceHash": "2490b88509c12985ad2f3a39e1faec24adbe51f1f0d453c24b2d0196d4a12419",
+      "refs": [
+        "childcareRule.75_2.1",
+        "childcareRule.75_3.1",
+        "childcareRule.75_3.4",
+        "childcareRule.75_4.1",
+        "childcareRule.75_6.1",
+        "familycare.23_3.1",
+        "familycare.23_3.2",
+        "familycare.23_3.3",
+        "familycare.23_3.4"
+      ]
+    },
+    {
+      "rule": "flexremote",
+      "source": "checks/parenting.ts",
+      "method": "制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。",
+      "rows": 44,
+      "counts": {
+        "invalid": 9,
+        "unmet": 10,
+        "met": 22,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 2,
+        "met": 12,
+        "review": 35,
+        "missing": 36
+      },
+      "sequenceHash": "ce1d8c93f2b4ad3560ec5bd115a554be5a5b56f0923202f0ffa390bcd0c8d92c",
+      "refs": [
+        "childcareRule.75_3.1",
+        "childcareRule.75_3.4",
+        "childcareRule.75_6.1",
+        "familycare.23_3.1",
+        "familycare.23_3.2",
+        "familycare.23_3.3"
+      ]
+    },
+    {
+      "rule": "flexdays",
+      "source": "checks/parenting.ts",
+      "method": "制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。",
+      "rows": 379,
+      "counts": {
+        "invalid": 9,
+        "unmet": 10,
+        "met": 357,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 2,
+        "met": 12,
+        "review": 370,
+        "missing": 371
+      },
+      "sequenceHash": "795772282e70fbdebbf4649803c04da4070bb75c8808b613ca9d9f18449db3c5",
+      "refs": [
+        "childcareRule.75_3.1",
+        "childcareRule.75_3.4",
+        "childcareRule.75_6.1",
+        "familycare.23_3.1",
+        "familycare.23_3.2",
+        "familycare.23_3.3"
+      ]
+    },
+    {
+      "rule": "familyexempt",
+      "source": "checks/parenting.ts",
+      "method": "育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。",
+      "rows": 257,
+      "counts": {
+        "invalid": 13,
+        "met": 24,
+        "unmet": 216,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "met": 2,
+        "unmet": 14,
+        "review": 245,
+        "missing": 246
+      },
+      "sequenceHash": "7cfe8c9cc7fe6d115aaed7c02d9cd19aa54a0a088421025188051b60c2c2ad44",
+      "refs": [
+        "childcareRule.44.1",
+        "childcareRule.48.1",
+        "familycare.16_8.1",
+        "familycare.16_8.2",
+        "familycare.16_9.1"
+      ]
+    },
+    {
+      "rule": "familyhours",
+      "source": "checks/parenting.ts",
+      "method": "育児・介護の月24時間と年150時間。各上限の2倍まで1分刻み、日数上限の直後も比較。",
+      "rows": 41784,
+      "counts": {
+        "met": 20884,
+        "unmet": 20880,
+        "invalid": 15,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 1442,
+        "invalid": 2882,
+        "review": 41769,
+        "missing": 41770
+      },
+      "sequenceHash": "fd547a60695e16804c33aca36bd6467d52a386fb74cb175b627c63f35786397a",
+      "refs": [
+        "childcareRule.52.1",
+        "childcareRule.56.1",
+        "familycare.17.1",
+        "familycare.17.2",
+        "familycare.18.1"
+      ]
+    },
+    {
+      "rule": "familynight",
+      "source": "checks/parenting.ts",
+      "method": "育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。",
+      "rows": 257,
+      "counts": {
+        "invalid": 13,
+        "met": 12,
+        "unmet": 228,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "met": 2,
+        "unmet": 8,
+        "review": 245,
+        "missing": 246
+      },
+      "sequenceHash": "c78649b5800240c29232da95d6cbc909823cd2634ca8a3d5c2ab6544006b965e",
+      "refs": [
+        "childcareRule.60.1",
+        "childcareRule.61.1",
+        "childcareRule.65.1",
+        "childcareRule.66.1",
+        "familycare.19.1",
+        "familycare.19.2",
+        "familycare.20.1"
+      ]
+    },
+    {
+      "rule": "parentpublish",
+      "source": "checks/parenting.ts",
+      "method": "0〜1万人と人数上限を確認。300人は対象外、301人は年1回以上。",
+      "rows": 10009,
+      "counts": {
+        "calculated": 10001,
+        "invalid": 7,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 10002,
+        "missing": 10004
+      },
+      "sequenceHash": "4cfaf1d4640b781947843d10c2fdcdf1b7e76a74eed7058ba8752f6f9a0d31d1",
+      "refs": [
+        "childcareRule.71_5.1",
+        "childcareRule.71_6.1",
+        "familycare.22_2.1"
+      ]
+    },
+    {
+      "rule": "careoptions",
+      "source": "checks/parenting.ts",
+      "method": "連続期間0〜1200か月に回数0〜10、上限値を組合せ。費用助成等は保留。",
+      "rows": 14428,
+      "counts": {
+        "unmet": 2762,
+        "met": 11650,
+        "review": 1,
+        "invalid": 12,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 435,
+        "review": 14413,
+        "invalid": 14414,
+        "missing": 14415
+      },
+      "sequenceHash": "7f16b2214a4903cd1df6dd009df3a26d8fb26e6be502736641a4ec5f25cd1343",
+      "refs": [
+        "childcareRule.74_2.1",
+        "familycare.23.3"
+      ]
+    },
+    {
+      "rule": "careinfo",
+      "source": "checks/parenting.ts",
+      "method": "20年分の誕生日を12通りの年度起算月で検査。40歳到達日・翌日と施行日の境界。",
+      "rows": 87671,
+      "counts": {
+        "review": 7497,
+        "calculated": 80163,
+        "invalid": 9,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 5488,
+        "invalid": 87661,
+        "missing": 87662
+      },
+      "sequenceHash": "9cfd91bf0a21ce42ce8c449390dfa920fa2a1f5773a983308c06eb27fab6a7c7",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "childcareRule.69_13.1",
+        "childcareRule.69_14.1",
+        "civil.143.1",
+        "civil.143.2",
+        "familycare.21.5"
       ]
     }
   ]

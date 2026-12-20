@@ -29,6 +29,78 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  schoolstart: { born: 'お子さんはいつ生まれましたか？' },
+  nurseage: { born: 'お子さんはいつ生まれましたか？' },
+  nursecause: { cause: 'お休みを取りたい理由を教えてください。' },
+  parententry: {
+    contractEnd: '契約は更新後も含めて、お子さんが1歳半になるまでに終わることが明らかですか？',
+    agreement: '有効な労使協定で育休の対象から外れていますか？',
+    applicability: 'お子さんの年齢と雇用契約、労使協定は確認済みですか？',
+  },
+  parentparts: {
+    parts: '1歳までは本人の通常の育休を計何回に分けますか？',
+    applicability: '撤回や再取得の特別な事情はありますか？',
+  },
+  parentend: {
+    born: 'お子さんはいつ生まれましたか？',
+    stage: '通常の育休と延長のどちらの最終日を調べますか？',
+    applicability: '通常の上限を調べますか？ 延長の場合は要件を確認済みですか？',
+  },
+  parentplus: {
+    born: 'お子さんはいつ生まれましたか？',
+    partner: '配偶者が最初に育休を取った日はいつですか？',
+    planned: '本人はいつ育休を始める予定ですか？',
+    usedDays: '本人の産前産後休業や育休で、出生日以降に使ったのは合計何日ですか？',
+    applicability: '配偶者の取得実績や本人の取得日数、分割の条件を確認できていますか？',
+  },
+  parentnotice: {
+    applied: '会社に育休を申し出た日はいつですか？',
+    planned: '本人はいつ育休を始める予定ですか？',
+    kind: 'どの種類の育休申出ですか？',
+    applicability: '開始日変更や、延長の年齢到達日を過ぎた申出ですか？',
+  },
+  shortshift: {
+    scheduledMinutes: '休憩を除いて、1日は何時間働く契約ですか？',
+    applicability: '3歳未満のお子さんがいて、短時間勤務の対象ですか？',
+  },
+  flexwork: {
+    measures: '会社が用意したのは5分類のうち何種類ですか？',
+    applicability: '3歳から就学前の子向けに、条件を満たす制度を数えていますか？',
+  },
+  flexremote: {
+    remoteDays: '在宅勤務などを1か月に何日使えますか？',
+    applicability: '週5日勤務で時短せず、時間単位でも使える制度ですか？',
+  },
+  flexdays: {
+    supportDays: '養育両立支援休暇を1年に何日使えますか？',
+    applicability: '看護休暇などと別に、条件を満たす制度がありますか？',
+  },
+  familyexempt: {
+    support: '育児と介護のどちらで請求しますか？',
+    spanMonths: '1回で何か月分の制限を請求しますか？',
+    applicability: '請求の時期や除外協定、ほかの制限との重なりを確認済みですか？',
+  },
+  familyhours: {
+    support: '育児と介護のどちらで請求しますか？',
+    window: '1か月と1年、どちらの上限を調べますか？',
+    extended: 'その期間の法定時間外労働は何時間何分ですか？',
+    applicability: '対象の労働者で、すでに有効な請求をしていますか？',
+  },
+  familynight: {
+    support: '育児と介護のどちらで請求しますか？',
+    spanMonths: '1回で何か月分の制限を請求しますか？',
+    applicability: '夜間に世話ができる同居家族の有無など、請求の条件を確認済みですか？',
+  },
+  parentpublish: { employees: '会社全体で常時雇用している労働者は何人ですか？' },
+  careoptions: {
+    careMonths: '利用開始から連続して何か月、制度を使えますか？',
+    uses: 'その間に何回利用できますか？',
+    applicability: '介護のための短時間勤務や時差出勤などの制度ですか？',
+  },
+  careinfo: {
+    workerBirth: '従業員の生年月日はいつですか？',
+    yearStart: '会社の年度は何月から始まりますか？',
+  },
   estateprice: {
     net: '基礎控除を引く前に、各人の課税価格を合計するといくらですか？',
     count: '放棄がなかったとして、養子の上限を反映した法定相続人は何人ですか？',

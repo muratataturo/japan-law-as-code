@@ -3,7 +3,7 @@ import test from 'node:test'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { examples } from '../src/examples/index.ts'
 import { rules } from '../src/registry.ts'
-import { verifyFile } from '../src/check-log.ts'
+import { verifyFile, maxLogBytes } from '../src/check-log.ts'
 import { digest, replay } from '../src/receipt.ts'
 import { confirmedInputs, issueConsult, verifyConsult } from '../src/consult/plan/record.ts'
 import { confirm, createPlan, focusTopic, previewSalary, respond, reuse } from '../src/consult/plan/index.ts'
@@ -20,7 +20,7 @@ test('全テーマの記録が同じ入力から再現でき、履歴の容量�
   }))
   const record = await issue([...entries, pay])
   const file = JSON.stringify(record, null, 2)
-  assert.ok(Buffer.byteLength(file) + 1 <= 1000000)
+  assert.ok(Buffer.byteLength(file) + 1 <= maxLogBytes)
   assert.deepEqual(await verifyFile(JSON.parse(file), engineId, undefined, consultId), {
     kind: 'consult',
     result: 'match',

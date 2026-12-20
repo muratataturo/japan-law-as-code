@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　116ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　134ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 812 件のうち、出典付きは 198 件です。公的設例 26 件、公的資料を基に設定した例 140 件、公表事例を再構成した例 32 件に分かれます。残り 614 件は独自に作成しました。出典と補足資料は計 135 点です。
-- 収録した 684 項のうち 347 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 5,391,408 件には、項目の欠落 317 件、入力エラー 110,325 件、個別確認 108,554 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 143 件です。TypeScript との比較は 1,124,443 行、延べ 1,329,563 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 128 種類中 128 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 927 件のうち、出典付きは 218 件です。公的設例 26 件、公的資料を基に設定した例 160 件、公表事例を再構成した例 32 件に分かれます。残り 709 件は独自に作成しました。出典と補足資料は計 149 点です。
+- 収録した 789 項のうち 412 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 6,412,535 件には、項目の欠落 362 件、入力エラー 117,806 件、個別確認 116,887 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 162 件です。TypeScript との比較は 1,173,624 行、延べ 1,414,908 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 146 種類中 146 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -47,6 +47,23 @@
 | [介護休暇](https://muratataturo.github.io/japan-law-as-code/#rule/carebreak) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第16条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_5.1) | [1 / 5](#carebreak) | [36,615](https://muratataturo.github.io/japan-law-as-code/#results/rule/carebreak) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carebreak) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carebreak) |
 | [介護休業](https://muratataturo.github.io/japan-law-as-code/#rule/careleave) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第11条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.11.2) | [1 / 7](#careleave) | [5,490](https://muratataturo.github.io/japan-law-as-code/#results/rule/careleave) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careleave) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careleave) |
 | [産後パパ育休](https://muratataturo.github.io/japan-law-as-code/#rule/papaleave) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第9条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9_2.2) | [1 / 6](#papaleave) | [5,490](https://muratataturo.github.io/japan-law-as-code/#results/rule/papaleave) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/papaleave) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/papaleave) |
+| [子の看護等休暇の年齢上限](https://muratataturo.github.io/japan-law-as-code/#rule/nurseage) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第16条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1) | [1 / 6](#nurseage) | [9,868](https://muratataturo.github.io/japan-law-as-code/#results/rule/nurseage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nurseage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nurseage) |
+| [子の看護等休暇を取る理由](https://muratataturo.github.io/japan-law-as-code/#rule/nursecause) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第16条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1) | [1 / 8](#nursecause) | [15](https://muratataturo.github.io/japan-law-as-code/#results/rule/nursecause) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nursecause) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nursecause) |
+| [有期契約と育休の対象](https://muratataturo.github.io/japan-law-as-code/#rule/parententry) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.1) | [1 / 6](#parententry) | [18](https://muratataturo.github.io/japan-law-as-code/#results/rule/parententry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parententry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parententry) |
+| [通常の育休の分割回数](https://muratataturo.github.io/japan-law-as-code/#rule/parentparts) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第5条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.2) | [1 / 6](#parentparts) | [112](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentparts) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentparts) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentparts) |
+| [育児休業の年齢別の最終日](https://muratataturo.github.io/japan-law-as-code/#rule/parentend) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第9条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9.2) | [1 / 7](#parentend) | [438,304](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentend) |
+| [パパ・ママ育休プラスの最終日](https://muratataturo.github.io/japan-law-as-code/#rule/parentplus) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第9条の6第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9_6.1) | [1 / 9](#parentplus) | [204,646](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentplus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentplus) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentplus) |
+| [育休の申出日と開始予定日](https://muratataturo.github.io/japan-law-as-code/#rule/parentnotice) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第6条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.6.3) | [1 / 9](#parentnotice) | [65,762](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentnotice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentnotice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentnotice) |
+| [育児短時間勤務と所定労働時間](https://muratataturo.github.io/japan-law-as-code/#rule/shortshift) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第23条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.1) | [1 / 6](#shortshift) | [1,452](https://muratataturo.github.io/japan-law-as-code/#results/rule/shortshift) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/shortshift) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/shortshift) |
+| [育児と両立できる働き方の選択肢](https://muratataturo.github.io/japan-law-as-code/#rule/flexwork) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第23条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23_3.1) | [1 / 6](#flexwork) | [18](https://muratataturo.github.io/japan-law-as-code/#results/rule/flexwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/flexwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/flexwork) |
+| [育児のテレワーク措置の日数](https://muratataturo.github.io/japan-law-as-code/#rule/flexremote) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則第75条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.1) | [1 / 5](#flexremote) | [44](https://muratataturo.github.io/japan-law-as-code/#results/rule/flexremote) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/flexremote) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/flexremote) |
+| [養育両立支援休暇の年日数](https://muratataturo.github.io/japan-law-as-code/#rule/flexdays) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則第75条の3第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.4) | [1 / 5](#flexdays) | [379](https://muratataturo.github.io/japan-law-as-code/#results/rule/flexdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/flexdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/flexdays) |
+| [育児・介護の残業免除の期間](https://muratataturo.github.io/japan-law-as-code/#rule/familyexempt) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第16条の8第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_8.2) | [1 / 6](#familyexempt) | [257](https://muratataturo.github.io/japan-law-as-code/#results/rule/familyexempt) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/familyexempt) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/familyexempt) |
+| [育児・介護中の時間外労働の制限](https://muratataturo.github.io/japan-law-as-code/#rule/familyhours) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第17条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.17.1) | [2 / 8](#familyhours) | [41,784](https://muratataturo.github.io/japan-law-as-code/#results/rule/familyhours) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/familyhours) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/familyhours) |
+| [育児・介護の深夜業制限](https://muratataturo.github.io/japan-law-as-code/#rule/familynight) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第19条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.19.2) | [2 / 6](#familynight) | [257](https://muratataturo.github.io/japan-law-as-code/#results/rule/familynight) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/familynight) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/familynight) |
+| [育児休業の取得状況を公表する義務](https://muratataturo.github.io/japan-law-as-code/#rule/parentpublish) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第22条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.22_2.1) | [1 / 4](#parentpublish) | [10,009](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentpublish) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentpublish) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentpublish) |
+| [介護のための短時間勤務等の期間と回数](https://muratataturo.github.io/japan-law-as-code/#rule/careoptions) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第23条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.3) | [1 / 6](#careoptions) | [14,428](https://muratataturo.github.io/japan-law-as-code/#results/rule/careoptions) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careoptions) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careoptions) |
+| [40歳の介護制度の情報提供期間](https://muratataturo.github.io/japan-law-as-code/#rule/careinfo) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則第69条の13第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.69_13.1) | [1 / 6](#careinfo) | [87,671](https://muratataturo.github.io/japan-law-as-code/#results/rule/careinfo) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careinfo) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careinfo) |
 
 ### 暮らし
 
@@ -64,6 +81,7 @@
 | [転居届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/movewithin) | [住民基本台帳法第23条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.23.1) | [1 / 6](#movewithin) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/movewithin) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/movewithin) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/movewithin) |
 | [転出届の事前届出](https://muratataturo.github.io/japan-law-as-code/#rule/moveout) | [住民基本台帳法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.24.1) | [1 / 6](#moveout) | [113,256](https://muratataturo.github.io/japan-law-as-code/#results/rule/moveout) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/moveout) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/moveout) |
 | [世帯変更届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/household) | [住民基本台帳法第25条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.25.1) | [1 / 6](#household) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/household) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/household) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/household) |
+| [小中学校の入学年度と義務教育の終期](https://muratataturo.github.io/japan-law-as-code/#rule/schoolstart) | [学校教育法第17条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/school.17.1) | [1 / 6](#schoolstart) | [146,103](https://muratataturo.github.io/japan-law-as-code/#results/rule/schoolstart) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/schoolstart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/schoolstart) |
 
 ### 公法
 
@@ -1594,6 +1612,222 @@
 - 生成方法　延長前後の相続開始日と100万円の前後各100円を確認。相続開始前3年以内の額からは控除しない。
 - 各区分の件数と先頭の入力　[計算結果 4,914](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8569)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8570)　[入力エラー 3,668](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/2)
 - Lean 照合 35 回　[only_earlier_discounted](../proofs/JapanLaw.lean#L1201)　[once_for_all_years](../proofs/JapanLaw.lean#L1208)
+
+### schoolstart
+
+**小中学校の入学年度と義務教育の終期**　[実装](../src/rules/parenting.ts#L73)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/school.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000026/20260617_508AC0000000037)　[一覧へ](#ルールから探す)
+
+日本の学年暦で小学校を標準の6年で修了する場合の就学義務。入学式の日時、就学猶予・免除や海外での就学等は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolstart-early)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolstart-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolstart-invalid)
+- 出典付きの例　[4月1日生まれの就学](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolstart-early)　[参照資料](https://www.mext.go.jp/a_menu/shotou/shugaku/detail/1422233.htm)
+- 生成方法　西暦1800〜2199年の400年間の全誕生日を4月2日基準の学年群と照合。
+- 各区分の件数と先頭の入力　[計算結果 146,097](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/146099)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/146098)
+- Lean 照合 1,461 回　[school_terms_span](../proofs/JapanLaw.lean#L1216)　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1223)
+
+### nurseage
+
+**子の看護等休暇の年齢上限**　[実装](../src/rules/parenting.ts#L119)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+2025年4月からの年齢条件のみ。対象事由・年度の残日数・労使協定による除外は別に確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nurseage-early)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nurseage-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nurseage-invalid)
+- 出典付きの例　[4月1日生まれは3月末に9歳到達](https://muratataturo.github.io/japan-law-as-code/#logs/public/nurseage-early)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/)
+- 生成方法　2014〜2040年の全誕生日。満9歳到達日、学年群の終期と2025年施行境界。
+- 各区分の件数と先頭の入力　[計算結果 9,040](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/823)　[個別確認 822](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/9864)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/9863)
+- Lean 照合 1,461 回　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1223)
+
+### nursecause
+
+**子の看護等休暇を取る理由**　[実装](../src/rules/parenting.ts#L157)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+2025年4月以降の取得事由だけを確認します。年齢・残日数・労使協定は別に確認し、会社独自の休暇は含めません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nursecause-closed)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nursecause-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nursecause-invalid)
+- 出典付きの例　[本人は元気だが感染症による学級閉鎖](https://muratataturo.github.io/japan-law-as-code/#logs/public/nursecause-closed)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/)
+- 生成方法　予防、健診、行事、本人無症状の感染予防、荒天等の選択肢を全照合。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/7)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/11)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/10)
+- Lean 照合 9 回　[nursing_events](../proofs/JapanLaw.lean#L1231)
+
+### parententry
+
+**有期契約と育休の対象**　[実装](../src/rules/parenting.ts#L210)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+1歳未満の子を育てる日々雇用以外の労働者。契約期間と有効な労使協定による除外だけを確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parententry-part)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parententry-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parententry-invalid)
+- 出典付きの例　[有期契約で更新の余地あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/parententry-part)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
+- 生成方法　契約終了の見通し3区分と労使協定2区分の直積。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/2)　[条件に届かない 4](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/9)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/8)
+- Lean 照合 6 回　[parent_contract_terms](../proofs/JapanLaw.lean#L1239)
+
+### parentparts
+
+**通常の育休の分割回数**　[実装](../src/rules/parenting.ts#L279)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+子1人について本人の1歳までの通常育休を数えます。産後パパ育休の回数は別枠です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentparts-two)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentparts-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentparts-invalid)
+- 出典付きの例　[通常の育休を2回に分ける](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentparts-two)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
+- 生成方法　通常取得の分割回数1〜100回。撤回、前後の不正値を確認。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/2)　[条件に届かない 98](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/4)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/103)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/104)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/1)
+- Lean 照合 100 回　[split_balance](../proofs/JapanLaw.lean#L1244)
+
+### parentend
+
+**育児休業の年齢別の最終日**　[実装](../src/rules/parenting.ts#L328)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+各段階の要件を満たす場合の年齢による上限です。早期終了・両親の特例・給付期間や、延長の可否は含めません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentend-normal)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentend-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentend-invalid)
+- 出典付きの例　[通常の育休は1歳到達日まで](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentend-normal)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
+- 生成方法　400年間の全誕生日で、1歳・1歳半・2歳の暦上限を月オーバーフロー方式で確認。
+- 各区分の件数と先頭の入力　[計算結果 438,291](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438292)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438294)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438293)
+- Lean 照合 4,383 回　[parental_age_stages](../proofs/JapanLaw.lean#L1249)
+
+### parentplus
+
+**パパ・ママ育休プラスの最終日**　[実装](../src/rules/parenting.ts#L379)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9_6.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+配偶者の取得初日と本人の開始日を照合し、本人の既取得日数と年齢の両方で上限を計算します。分割可否、他の延長、支給額は別です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentplus-both)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentplus-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentplus-impossible)
+- 出典付きの例　[本人の開始が1歳の誕生日](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentplus-both)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/plus/)
+- 生成方法　平年・うるう年・月末の全誕生日。配偶者と本人の初日、残日数と年齢上限の交差を確認。
+- 各区分の件数と先頭の入力　[条件を満たす 89,523](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/1)　[条件に届かない 107,793](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/204625)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/204626)　[入力エラー 7,324](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/103)
+- Lean 照合 7,305 回　[plus_start_boundary](../proofs/JapanLaw.lean#L1258)　[plus_exact_limits](../proofs/JapanLaw.lean#L1266)　[plus_used_shortens](../proofs/JapanLaw.lean#L1273)
+
+### parentnotice
+
+**育休の申出日と開始予定日**　[実装](../src/rules/parenting.ts#L481)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.6.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+通常の新規申出、各年齢到達日までに行う延長申出または法定の繰上げ事由がある新規申出を対象とします。申出の失効や給付期限の判定は含みません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentnotice-timely)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentnotice-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentnotice-reverse)
+- 出典付きの例　[通常の1か月前ちょうどの申出](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentnotice-timely)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
+- 生成方法　20年間の全申出日。1か月・2週間・1週間の経過日の前日、当日、翌日を照合。
+- 各区分の件数と先頭の入力　[条件を満たす 43,830](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/2)　[条件に届かない 21,915](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65746)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65748)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65747)
+- Lean 照合 13,149 回　[application_ranges](../proofs/JapanLaw.lean#L1280)
+
+### shortshift
+
+**育児短時間勤務と所定労働時間**　[実装](../src/rules/parenting.ts#L552)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+3歳未満の子を養育する労働者の1日の所定労働時間だけを比較します。賃金・給付金や会社独自の制度を除きます。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortshift-eight)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortshift-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortshift-invalid)
+- 出典付きの例　[所定8時間からの時短](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortshift-eight)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/shortworking/)
+- 生成方法　1日の所定時間を1分刻みで全て比較し、ちょうど6時間を除く。
+- 各区分の件数と先頭の入力　[条件を満たす 1,080](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/362)　[条件に届かない 360](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1443)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1444)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1)
+- Lean 照合 1,440 回　[short_hours](../proofs/JapanLaw.lean#L1287)
+
+### flexwork
+
+**育児と両立できる働き方の選択肢**　[実装](../src/rules/parenting.ts#L603)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+2025年10月以降。会社の整備する措置の種類数を確認します。個別の対象判定、意見聴取や周知の履行は含みません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexwork-two)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexwork-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexwork-invalid)
+- 出典付きの例　[時差出勤と短時間勤務を用意](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexwork-two)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
+- 生成方法　法定の全5分類を0〜5種類で検査。不正値、条件未確認も含む。
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/4)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/10)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/1)
+- Lean 照合 6 回　[two_choices](../proofs/JapanLaw.lean#L1294)
+
+### flexremote
+
+**育児のテレワーク措置の日数**　[実装](../src/rules/parenting.ts#L669)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+
+3歳から就学前の子がいる労働者向けの5種類のうち、会社が在宅勤務等を選んだ場合。週5日勤務の月日数だけを確認します。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexremote-ten)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexremote-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexremote-invalid)
+- 出典付きの例　[週5日勤務で月10日在宅勤務が可能](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexremote-ten)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
+- 生成方法　制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。
+- 各区分の件数と先頭の入力　[条件を満たす 22](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/12)　[条件に届かない 10](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/35)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/36)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/1)
+- Lean 照合 32 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1300)
+
+### flexdays
+
+**養育両立支援休暇の年日数**　[実装](../src/rules/parenting.ts#L692)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.4)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+
+3歳から就学前向けの柔軟な働き方にこの措置を選んだ場合の年日数。年休・看護休暇・介護休暇との合算はできません。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexdays-ten)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexdays-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexdays-invalid)
+- 出典付きの例　[年10日使える両立支援休暇](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexdays-ten)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
+- 生成方法　制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。
+- 各区分の件数と先頭の入力　[条件を満たす 357](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/12)　[条件に届かない 10](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/370)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/371)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/1)
+- Lean 照合 367 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1300)
+
+### familyexempt
+
+**育児・介護の残業免除の期間**　[実装](../src/rules/parenting.ts#L728)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_8.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+所定外労働の制限を請求する期間を月単位で比較します。法定時間外の上限とは別で、同じ期間に重ねて請求できません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyexempt-year)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyexempt-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyexempt-invalid)
+- 出典付きの例　[育児で12か月の残業免除を請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyexempt-year)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/unscheduled/)
+- 生成方法　育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。
+- 各区分の件数と先頭の入力　[条件を満たす 24](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/2)　[条件に届かない 216](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/14)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/245)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/246)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/1)
+- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1307)
+
+### familyhours
+
+**育児・介護中の時間外労働の制限**　[実装](../src/rules/parenting.ts#L774)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+適法な請求に基づく制限期間中の法定時間外労働だけを比較します。期間をまたぐ按分、所定外の免除や36協定の適否は含みません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyhours-month)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyhours-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyhours-impossible)
+- 出典付きの例　[育児の時間外労働が月24時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyhours-month)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/overtimework/)
+- 生成方法　育児・介護の月24時間と年150時間。各上限の2倍まで1分刻み、日数上限の直後も比較。
+- 各区分の件数と先頭の入力　[条件を満たす 20,884](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/1)　[条件に届かない 20,880](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/1442)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/41769)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/41770)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/2882)
+- Lean 照合 36,008 回　[care_over_exact](../proofs/JapanLaw.lean#L1315)　[monthly_not_annual](../proofs/JapanLaw.lean#L1319)
+
+### familynight
+
+**育児・介護の深夜業制限**　[実装](../src/rules/parenting.ts#L834)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.19.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+22時から翌5時までの深夜業を制限する請求期間を月単位で確認します。深夜割増賃金の算定や勤務全体の免除は扱いません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/familynight-six)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/familynight-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/familynight-invalid)
+- 出典付きの例　[育児で6か月の深夜業免除](https://muratataturo.github.io/japan-law-as-code/#logs/public/familynight-six)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/midnightwork/)
+- 生成方法　育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。
+- 各区分の件数と先頭の入力　[条件を満たす 12](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/2)　[条件に届かない 228](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/8)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/245)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/246)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/1)
+- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1307)
+
+### parentpublish
+
+**育児休業の取得状況を公表する義務**　[実装](../src/rules/parenting.ts#L876)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.22_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+2025年4月以降に開始する事業年度で、常時雇用する人数を事業主単位で確認します。実際の取得率の計算や他法の義務は含みません。
+
+- 公開ログ 4件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentpublish-large)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentpublish-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentpublish-invalid)
+- 出典付きの例　[常時雇用301人](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentpublish-large)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/law-amendment/)
+- 生成方法　0〜1万人と人数上限を確認。300人は対象外、301人は年1回以上。
+- 各区分の件数と先頭の入力　[計算結果 10,001](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/10004)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/10002)
+- Lean 照合 1,001 回　[disclosure_cutoff](../proofs/JapanLaw.lean#L1323)
+
+### careoptions
+
+**介護のための短時間勤務等の期間と回数**　[実装](../src/rules/parenting.ts#L917)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+要介護状態の対象家族1人ごとに、利用開始から連続して使える期間と利用回数を確認します。介護休業や費用助成等は別です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/careoptions-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/careoptions-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/careoptions-invalid)
+- 出典付きの例　[介護の時短が3年間に2回利用可能](https://muratataturo.github.io/japan-law-as-code/#logs/public/careoptions-three)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shortworking/)
+- 生成方法　連続期間0〜1200か月に回数0〜10、上限値を組合せ。費用助成等は保留。
+- 各区分の件数と先頭の入力　[条件を満たす 11,650](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/435)　[条件に届かない 2,762](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14413)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14415)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14414)
+- Lean 照合 605 回　[care_access_requirements](../proofs/JapanLaw.lean#L1329)
+
+### careinfo
+
+**40歳の介護制度の情報提供期間**　[実装](../src/rules/parenting.ts#L954)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.69_13.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+
+2025年4月以降、継続雇用中の労働者の情報提供期間です。月初からの1年の事業年度を扱います。介護に直面した申出後の個別周知は別です。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/careinfo-april)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/careinfo-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/careinfo-invalid)
+- 出典付きの例　[4月1日生まれの40歳到達日](https://muratataturo.github.io/japan-law-as-code/#logs/public/careinfo-april)　[参照資料](https://www.mhlw.go.jp/content/11900000/001407488.pdf#page=16)
+- 生成方法　20年分の誕生日を12通りの年度起算月で検査。40歳到達日・翌日と施行日の境界。
+- 各区分の件数と先頭の入力　[計算結果 80,163](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/5488)　[個別確認 7,497](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/87662)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/87661)
+- Lean 照合 17,532 回　[employer_period_contains](../proofs/JapanLaw.lean#L1337)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

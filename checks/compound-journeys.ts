@@ -324,6 +324,59 @@ export const journeys: Journey[] = [
     cases: ['estateprice-twohundred', 'spousecap-floor'],
     reuse: { spousecap: 'estateprice' },
   },
+  {
+    id: 'school-age',
+    question: '小学校の入学年度と子の看護等休暇は何歳までか教えて',
+    cases: ['schoolstart-next', 'nurseage-next'],
+    reuse: { nurseage: 'schoolstart' },
+  },
+  {
+    id: 'nurse-reason',
+    question: '感染症の学級閉鎖は子の看護等休暇の対象か、あと何日取れるか教えて',
+    cases: ['nursecause-closed', 'childcare-two'],
+  },
+  {
+    id: 'parent-contract',
+    question: '有期雇用でも育休は取れる？ 通常の育休の分割回数も知りたい',
+    cases: ['parententry-part', 'parentparts-two'],
+  },
+  {
+    id: 'parent-extension',
+    question: '通常の育休の最終日とパパ・ママ育休プラスの最終日は？',
+    cases: ['parentend-normal', 'parentplus-both'],
+    reuse: { parentplus: 'parentend' },
+  },
+  {
+    id: 'parent-request',
+    question: '育休の申出期限と育児休業の最終日を知りたい',
+    cases: ['parentnotice-timely', 'parentend-normal'],
+  },
+  {
+    id: 'parent-choice',
+    question: '3歳未満の育児の時短勤務と、就学前の柔軟な働き方の措置は何種類必要か',
+    cases: ['shortshift-eight', 'flexwork-two'],
+  },
+  {
+    id: 'parent-remote',
+    question: '育児のテレワークは月何日、養育両立支援休暇は年何日必要？',
+    cases: ['flexremote-ten', 'flexdays-nine'],
+  },
+  {
+    id: 'parent-hours',
+    question: '育児の残業免除と時間外労働の上限、それに深夜業の制限も教えて',
+    cases: ['familyexempt-year', 'familyhours-month', 'familynight-six'],
+    reuse: { familyhours: 'familyexempt', familynight: 'familyexempt' },
+  },
+  {
+    id: 'parent-company',
+    question: '育休取得率の公表義務と40歳の介護制度の情報提供はいつ？',
+    cases: ['parentpublish-large', 'careinfo-april'],
+  },
+  {
+    id: 'care-work',
+    question: '介護休業は何日まで？ 介護のための短時間勤務の回数と期間も教えて',
+    cases: ['careleave-max', 'careoptions-three'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

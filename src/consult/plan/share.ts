@@ -21,6 +21,16 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string) {
+  const child = ['schoolstart', 'nurseage', 'childage', 'parentend', 'parentplus']
+  if (from !== dest && child.includes(from) && child.includes(dest))
+    return { kind: 'answer' as const, keys: ['born'], condition: '同じ子について確認する場合' }
+  const limit = ['familyexempt', 'familyhours', 'familynight']
+  if (from !== dest && limit.includes(from) && limit.includes(dest))
+    return {
+      kind: 'answer' as const,
+      keys: ['support'],
+      condition: '同じ目的で、制度別に条件を比較する場合。制限の期間は別に確認します。',
+    }
   const counted = ['estateprice', 'lifeallowance', 'deathpay']
   if (counted.includes(dest) && from !== dest && (from === 'allowance' || counted.includes(from)))
     return {

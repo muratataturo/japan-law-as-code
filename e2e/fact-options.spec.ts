@@ -118,7 +118,7 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
     await page.goto('./#rule/' + rule.id)
     await expect(page.locator('.topic-select')).toHaveText(rule.name)
     const expected = Object.entries(rule.fields)
-      .filter(([k, f]) => k === 'prefecture' || (f.type !== 'choice' && k !== 'born'))
+      .filter(([k, f]) => k === 'prefecture' || (f.type !== 'choice' && k !== 'born' && k !== 'workerBirth'))
       .map(([k]) => k)
     const observed = await page.locator('.input-card').evaluate((card) => {
       const ids = Array.from(card.querySelectorAll<HTMLElement>('[data-picks]'), (el) => el.dataset.picks)
@@ -150,5 +150,5 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
     expect(observed.overflow, rule.id).toBeLessThanOrEqual(0)
     groups += expected.length
   }
-  expect(groups).toBe(182)
+  expect(groups).toBe(199)
 })

@@ -846,6 +846,21 @@
       "deliverySha256": "3767eb270ecb8d2be38069fe36e2e50ff8dc2b9bd4c88bf532d1e4852e7228aa"
     },
     {
+      "url": "https://www.mext.go.jp/a_menu/shotou/shugaku/detail/1422233.htm",
+      "examples": [
+        "schoolstart-early"
+      ],
+      "rules": [
+        "nurseage",
+        "schoolstart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 9062,
+      "sha256": "4a68be2eb3d2b5ac92069f2dbbaa1760203b9ccdbb7fa29b0135363dc53bba69",
+      "htmlTitle": "4. 4月1日生まれの児童生徒の学年について：文部科学省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html",
       "examples": [
         "break-duty"
@@ -935,6 +950,34 @@
       "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/11900000/001407488.pdf",
+      "examples": [
+        "careinfo-april"
+      ],
+      "rules": [
+        "careinfo"
+      ],
+      "fragments": [
+        "#page=16"
+      ],
+      "type": "application/pdf",
+      "bytes": 20972339,
+      "sha256": "37ca9ce0d7ac4a7b551671b772166e32b8309eae343c1e78516222c2dba2cf50"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11909000/000355354.pdf",
+      "examples": [],
+      "rules": [
+        "careinfo"
+      ],
+      "fragments": [
+        "#page=207"
+      ],
+      "type": "application/pdf",
+      "bytes": 3976973,
+      "sha256": "5842d738b2dafa57191829d1d66c3e6164263e786dab1035b77decedf9c225e7"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/12400000/001416337.pdf",
       "examples": [],
       "rules": [
@@ -949,18 +992,103 @@
       "sha256": "ea0ddeee8756ba375e327210c60637675d9ccbbd976be479854df7de16405e7f"
     },
     {
-      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/",
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/",
       "examples": [
-        "childcare-two"
+        "parentend-normal",
+        "parententry-part",
+        "parentnotice-timely",
+        "parentparts-two"
       ],
       "rules": [
-        "childcare"
+        "parentend",
+        "parententry",
+        "parentnotice",
+        "parentparts"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26429,
+      "sha256": "5631b439169f6edef63598a4ac0c249a716887d587effa3d935dcfc0c8ace7e5",
+      "htmlTitle": "育児休業｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/",
+      "examples": [
+        "flexdays-ten",
+        "flexremote-ten",
+        "flexwork-two"
+      ],
+      "rules": [
+        "flexdays",
+        "flexremote",
+        "flexwork"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20598,
+      "sha256": "6227dc4c0f0fa1a92546d5bc554e62a50006bc5c2153084cc1b34ad8a817587d",
+      "htmlTitle": "柔軟な働き方を実現するための措置｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/law-amendment/",
+      "examples": [
+        "parentpublish-large"
+      ],
+      "rules": [
+        "familyexempt",
+        "parentpublish"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35814,
+      "sha256": "9d4c2c59c50878439d9d048cd85f1df3911e43c5beacb755c80a79e0b7b4de03",
+      "htmlTitle": "法改正のポイント｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/midnightwork/",
+      "examples": [
+        "familynight-six"
+      ],
+      "rules": [
+        "familynight"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19647,
+      "sha256": "c704bd6d2ab12391d85188cb55485156ba10f2e5c493f4c6e220dd673d84d78f",
+      "htmlTitle": "深夜業の制限｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/",
+      "examples": [
+        "childcare-two",
+        "nurseage-early",
+        "nursecause-closed"
+      ],
+      "rules": [
+        "childcare",
+        "nurseage",
+        "nursecause"
       ],
       "fragments": [],
       "type": "text/html",
       "bytes": 20105,
       "sha256": "281f85f8de6b461cda6347555a6ee316a682762fb4fe33aeb710726eb0328ad5",
       "htmlTitle": "子の看護等休暇｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/overtimework/",
+      "examples": [
+        "familyhours-month"
+      ],
+      "rules": [
+        "familyhours"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18871,
+      "sha256": "515b298b562bc45a3646a42ab000d74b16475a2d3b36a5388a3e26c3d4ff98ef",
+      "htmlTitle": "時間外労働の制限｜育児休業制度特設サイト｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/paternity/",
@@ -977,6 +1105,48 @@
       "htmlTitle": "産後パパ育休｜育児休業制度特設サイト｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/plus/",
+      "examples": [
+        "parentplus-both"
+      ],
+      "rules": [
+        "parentplus"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20121,
+      "sha256": "3473f5b76063185b75e78c1fa8997ae71c24ac712064689200ec8e2bd4a4014f",
+      "htmlTitle": "パパ・ママ育休プラス｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/shortworking/",
+      "examples": [
+        "shortshift-eight"
+      ],
+      "rules": [
+        "shortshift"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19444,
+      "sha256": "5bc69922fb5cfa698becf3c4049fe00895a9f6e9b78888a3f05463b56a224deb",
+      "htmlTitle": "短時間勤務等の措置｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/unscheduled/",
+      "examples": [
+        "familyexempt-year"
+      ],
+      "rules": [
+        "familyexempt"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19293,
+      "sha256": "d778d1cd9226ff12695bc567318666971e5079802236d19092da5bc6db821eae",
+      "htmlTitle": "所定外労働の制限（残業免除）｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html",
       "examples": [
         "careleave-max"
@@ -991,6 +1161,34 @@
       "htmlTitle": "介護休業｜介護休業制度特設サイト｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/midnightwork/",
+      "examples": [
+        "familynight-care"
+      ],
+      "rules": [
+        "familynight"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20385,
+      "sha256": "8bf0231029d9004ceba5194c13422bcc4a23da3c0aad66321fa72765bcaa98e1",
+      "htmlTitle": "深夜業の制限｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/overtimework/",
+      "examples": [
+        "familyhours-year"
+      ],
+      "rules": [
+        "familyhours"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19898,
+      "sha256": "90f54fbedd3d8e776d608e4bbf7035d529f436aa8daf0f60aeccd4184fa7dddc",
+      "htmlTitle": "時間外労働の制限｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/",
       "examples": [
         "carebreak-one"
@@ -1003,6 +1201,20 @@
       "bytes": 21277,
       "sha256": "61a5cae2c86e5a26598311457eb8bcc852e01a69a694782ecf1d3f5cd62b16f1",
       "htmlTitle": "介護休暇｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shortworking/",
+      "examples": [
+        "careoptions-three"
+      ],
+      "rules": [
+        "careoptions"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21281,
+      "sha256": "5c806cfe1d2597f3e5dabae2246510a86b06a0c69f97325aadbd586c138de2e4",
+      "htmlTitle": "短時間勤務等の措置｜介護休業制度特設サイト｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/newpage_21539.html",

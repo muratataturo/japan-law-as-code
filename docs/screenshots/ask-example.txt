@@ -131,7 +131,7 @@
 
 【検算】
 相談ログのSHA-256
-7c0d2960522dcd774dd9c53f0c81c8be03ad2c883b2c5fcef573376866132e59
+97dfd6616cbc6803dd4bd450f19e0744244ddde8a4ce9b1639c818f3019954ce
 メモは閲覧用です。元のJSONを「履歴」のログ照合で読み込むと、条件と根拠を再計算できます。
 https://muratataturo.github.io/japan-law-as-code/#logs
 個別の適用は別途確認してください。共有前に金額や日付などの内容を確認してください。
