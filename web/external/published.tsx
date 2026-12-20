@@ -115,6 +115,7 @@ export default function Published({
           修正前後の比較
         </a>
         <a href="#results/unknown/second">新しい588問</a>
+        <a href="#results/unknown/retrieval">条文検索 140問</a>
       </nav>
       <nav className="faq-tabs" aria-label="質問の集合">
         {sections.map((s) => (

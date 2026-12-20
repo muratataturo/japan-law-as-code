@@ -4,6 +4,14 @@
 
 [デジタル庁による試験公開のお知らせ](https://www.digital.go.jp/news/9d06cea7-4b62-4d27-b036-d39cf65dad73)と[法令QAの配布版](https://github.com/digital-go-jp/lawqa_jp/tree/fce599797ce9b582045a32a5710d9197e7200959)を[公共データ利用規約第1.0版](https://www.digital.go.jp/resources/open_data/public_data_license_v1.0)に従い加工・集計しました。複数の言語モデルで作られた四択問題で、実際の相談者の分布や口調とは異なります。デジタル庁による本ツールの検査・推薦はありません。
 
+## 検証画面で根拠を開く
+
+[条文検索の初回検査](https://muratataturo.github.io/japan-law-as-code/#results/unknown/retrieval)で色分けされた区分を選ぶと、該当する設問に絞り込めます。問番号を開き、4条件を切り替えて順位を比較できます。例えば[DA-031](https://muratataturo.github.io/japan-law-as-code/#results/unknown/retrieval/DA-031)は、69法令のBM25が照合先を拾い、新方式では外れた問です。
+
+- 「一致した48文字を確認」を選ぶと、照合先の法令ファイルを取得して版を検証します。[照合位置](../checks/retrieval/witness.jsonl)をもとに、配布元の参照文と本則の一つの項で一致した部分を強調します。表示は検索用の正規化後です。業務で原文を確認する場合は各条のリンクからe-Govを参照してください。
+- 問題文や参照文も読むには「設問を読み込む」で配布元のGitHubから原本を取得するか、手元の固定版を選択します。ボタンを押すまで外部への取得要求は送りません。元ファイルの指紋、設問ごとの指紋、一致箇所の指紋がすべて合う場合だけ表示します。元データは検索結果のJSONに含めません。
+- 位置情報は初回測定の後から付けました。集計した204条それぞれについて、参照文の先頭から最初に一致する部分と、当該条の最初の出現位置を記録します。両側とも位置は正規化後のUnicode符号位置で、JSONでは0から、画面では1から数えます。項番号はどちらも1からです。初回の照合先や順位は変更していません。
+
 ## 先に固定した比較
 
 [事前規約](retrieval-plan.md)・[採点コード](https://github.com/muratataturo/japan-law-as-code/tree/42ef192cf64b65d367c023f4a4ee112e7c0ed061/checks/retrieval)を先に公開し、[検索版](https://github.com/muratataturo/japan-law-as-code/blob/5e8481de0e8f01a9b91ac486700f503f149e7c76/src/evidence-search.ts)をGitに固定した後で評価用ファイルの個々の設問を展開しました。法令版の基準日は2026年12月18日です。収録範囲の追加には事前に配布元の資料一覧を使っています。元の57法令に含まれる借地借家法と、新たに収録した法令12件の計13件が資料一覧のe-Gov法令です。PDFの11件は検索対象に含めていません。
@@ -37,7 +45,7 @@ Git履歴を含むクローンとNode.js 24を使います。最初のコマン�
 ```sh
 npm run retrieval:download
 npm run retrieval:replay
-node --test test/retrieval-protocol.test.ts test/retrieval-results.test.ts test/evidence-search.test.ts
+VERIFY_RETRIEVAL=1 node --test test/retrieval-protocol.test.ts test/retrieval-results.test.ts test/retrieval-witness.test.ts test/evidence-search.test.ts
 ```
 
 [再実行スクリプト](../scripts/replay-retrieval.ts)は設問ごとの順位、集計、事後分析の各ファイルがバイト単位で一致しなければ停止します。通常の単体テストは配布原本にアクセスせず、全行から集計し直して行の欠落、条の重複、余分な属性なども検査します。

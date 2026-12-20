@@ -7,6 +7,7 @@ import { bigramBaseline, queryText } from '../checks/retrieval/baseline.ts'
 import { articleId, referenceSet } from '../checks/retrieval/gold.ts'
 import { lawKeys, verifyInput, sha } from '../checks/retrieval/material.ts'
 import { lookupSummary, pins, sampleId, serializeRows, type LookupRow } from '../checks/retrieval/report.ts'
+import { witnesses } from '../checks/retrieval/witness.ts'
 import { diagnose } from '../checks/retrieval/diagnostics.ts'
 import plan from '../checks/retrieval/plan.json' with { type: 'json' }
 import type { VolumeManifest, VolumeEntry, ArticleText } from '../src/law-volume.ts'
@@ -125,6 +126,13 @@ try {
   output('first.jsonl', serializeRows(rows))
   output('first.json', JSON.stringify(report, null, 2) + '\n')
   output('diagnostics.json', JSON.stringify(diagnose(rows, inputs), null, 2) + '\n')
+  const marks = witnesses(
+    rows,
+    records.map((r) => r[plan.dataset.gold]),
+    refs(all),
+  )
+  const witnessText = marks.map((mark) => JSON.stringify(mark) + '\n').join('')
+  output('witness.jsonl', witnessText)
   console.table(report.scores)
   console.log(report.resultsSha256, '全行と集計を初回と照合しました。')
 } finally {
