@@ -1,0 +1,55 @@
+{
+  "kind": "jp-law-retrieval/protocol-v1",
+  "base": "583224b509e97d68035acbb5da2af7982f49bf16",
+  "asOf": "2026-12-18",
+  "catalogSha256": "ab650a5074c61c179d88f433d20e640465fc8ee9dba8eec37f8d2f6dc3422d88",
+  "baseManifestSha256": "9d7b7c164484a6bec18b03b09b21a6c5f9a2fb216d7020582a6a6b4748745eb5",
+  "dataset": {
+    "repo": "digital-go-jp/lawqa_jp",
+    "revision": "fce599797ce9b582045a32a5710d9197e7200959",
+    "source": "https://www.digital.go.jp/news/9d06cea7-4b62-4d27-b036-d39cf65dad73",
+    "license": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+    "files": {
+      "selection.json": "157a196ed236e745c8c133ab2eff83af8c839f4dbf1d02f21da453fa71f19d03",
+      "law_list.json": "7ad2374e1938878d7d893e8adb38105682d8d83497775621ab006ce93038a0ca"
+    },
+    "count": 140,
+    "root": "samples",
+    "question": "問題文",
+    "gold": "コンテキスト"
+  },
+  "newLaws": {
+    "market": "323AC0000000025",
+    "medicines": "335AC0000000145",
+    "medicinesOrder": "336M50000100001",
+    "marketOrder": "340CO0000000321",
+    "disclosure": "348M50000040005",
+    "tenderOffer": "402M50000040038",
+    "marketTerms": "405M50000040014",
+    "marketPenalties": "417M60000002017",
+    "marketOperators": "419M60000002052",
+    "tradeLimits": "419M60000002059",
+    "securitiesInfo": "420M60000002078",
+    "importantInfo": "429M60000002054"
+  },
+  "sets": {
+    "base": 57,
+    "expanded": 69
+  },
+  "window": 48,
+  "primary": {
+    "set": "expanded",
+    "ranker": "candidate",
+    "at": 5
+  },
+  "ranks": [
+    1,
+    5
+  ],
+  "rankers": [
+    "bigram",
+    "candidate"
+  ],
+  "queryChars": 300,
+  "unit": "article"
+}
