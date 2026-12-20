@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-20",
+  "checkedOn": "2026-12-21",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -1777,16 +1777,54 @@
       "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
       "examples": [
         "clearance-enough",
+        "crossblind-open",
+        "crosspass-exact",
+        "emergency-stop",
+        "footcross-near",
+        "horn-point",
+        "jamblock-jam",
+        "junction-left",
         "nopark-garage",
-        "nostop-crosswalk"
+        "nostop-crosswalk",
+        "railstop-clear",
+        "schoolbus-boarding",
+        "slowzone-blind",
+        "stopline-none",
+        "unmarked-crossing",
+        "walkedge-path"
       ],
       "rules": [
+        "bikepass",
         "clearance",
+        "crossblind",
+        "crosspass",
+        "crossyield",
+        "emergency",
+        "footcross",
+        "horn",
+        "jamblock",
+        "junction",
         "nopark",
-        "nostop"
+        "nostop",
+        "railstop",
+        "schoolbus",
+        "slowzone",
+        "stopline",
+        "unmarked",
+        "walkedge"
       ],
       "fragments": [
-        "#page=58"
+        "#page=12",
+        "#page=13",
+        "#page=45",
+        "#page=47",
+        "#page=48",
+        "#page=51",
+        "#page=53",
+        "#page=55",
+        "#page=57",
+        "#page=58",
+        "#page=65"
       ],
       "type": "application/pdf",
       "bytes": 3254852,
@@ -1807,6 +1845,21 @@
       "htmlTitle": "子供を守るチャイルドシート｜警察庁Webサイト"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/202603.pdf",
+      "examples": [
+        "bikepass-short"
+      ],
+      "rules": [
+        "bikepass"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 110010,
+      "sha256": "818b285c94cc9b926aecf526cec28d7703eee461e5b1a62df03c7f470d151793"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/info.html",
       "examples": [
         "sidewalk-twelve"
@@ -1823,9 +1876,13 @@
     {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html",
       "examples": [
+        "bikefoot-blocked",
+        "bikestrip-right",
         "helmet-self"
       ],
       "rules": [
+        "bikefoot",
+        "bikestrip",
         "helmet"
       ],
       "fragments": [],
@@ -1847,6 +1904,20 @@
       "bytes": 15106,
       "sha256": "d5a414378cd2221f42ab0cea62b09ec02b32b0252b1304262124e10f41a07925",
       "htmlTitle": "自転車の新しい制度｜自転車ポータルサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+      "examples": [
+        "crossyield-intent"
+      ],
+      "rules": [
+        "crossyield"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13973,
+      "sha256": "02d3c53848208e0b5fd407169e027e40b26480f8966d827815f3ff58a0cd406c",
+      "htmlTitle": "横断歩道は歩行者優先です｜警察庁Webサイト"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",

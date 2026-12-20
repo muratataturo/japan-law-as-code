@@ -1,3 +1,10 @@
+import {
+  dutyClauses,
+  dutyIds,
+  dutyRequests,
+  parkedAtCrossing,
+  unrelatedRoadUse,
+} from '../../router/road-duties.ts'
 import { roadScope } from './road-context.ts'
 
 // Scope language ("自転車", "年齢") may occur once for several requests.
@@ -16,6 +23,22 @@ const cues: Record<string, RegExp> = {
 }
 export function roadTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
   const scope = roadScope(s)
+  const requests = dutyRequests(s)
+  for (const id of dutyIds) {
+    const trigger = requests.get(id)
+    if (!trigger) topics.delete(id)
+    else if (id === 'bikepass' && scope.earlier) {
+      topics.delete(id)
+      withheld.push(id)
+      notices.push('自転車の右側通過の特則は2026年4月1日以降の場面に限ります。')
+    } else topics.set(id, trigger)
+  }
+  if (
+    requests.has('crossblind') &&
+    parkedAtCrossing.test(s) &&
+    !dutyClauses(s).some((q) => !parkedAtCrossing.test(q) && /駐車|停車|停め|駐停車/.test(q))
+  )
+    topics.delete('nostop')
   if (scope.route && !topics.has('sidewalk'))
     topics.set('sidewalk', s.match(/車道|どこを|道路/)?.[0] ?? '自転車')
   if (/自転車|チャリ/.test(s)) {
@@ -28,7 +51,23 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       topics.set(id, term)
     }
   }
+  if (
+    topics.has('sidewalk') &&
+    dutyClauses(s)
+      .filter((q) => /(?<!横断)歩道|車道/.test(q))
+      .every((q) => unrelatedRoadUse.test(q)) &&
+    !scope.route
+  )
+    topics.delete('sidewalk')
   if (scope.pathOnly && topics.delete('sidewalk')) withheld.push('sidewalk')
+  if (
+    requests.has('bikefoot') &&
+    !dutyClauses(s).some((q) => {
+      const part = roadScope(q)
+      return part.route || (part.path && part.allowed)
+    })
+  )
+    topics.delete('sidewalk')
   if (
     topics.has('adult') &&
     (topics.has('alcohol') || topics.has('tobacco')) &&

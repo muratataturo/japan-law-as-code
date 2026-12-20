@@ -1504,4 +1504,134 @@ theorem pension_month_cap (start stop applied : Nat) :
   unfold pensionBack
   omega
 
+-- Road traffic. Each Boolean is a fact within the rule's stated scope.
+-- The differential runner enumerates the realizable combinations separately.
+def walkSide (separated unavoidable : Bool) : Bool × Bool × Bool :=
+  (separated && !unavoidable, !separated && !unavoidable, !separated && unavoidable)
+
+theorem walk_side_exclusive : ∀ s u : Bool,
+    let x := walkSide s u
+    (x.2.1 = true ∨ x.2.2 = true ↔ s = false) ∧
+    ¬ (x.2.1 = true ∧ x.2.2 = true) ∧
+    (x.1 = true → x.2.1 = false ∧ x.2.2 = false) := by decide
+
+def footProhibited (badPlace badAngle close onCrossing obeySignal : Bool) : Bool :=
+  badPlace || badAngle || (close && !(onCrossing || obeySignal))
+
+theorem foot_exceptions : ∀ p a on sig : Bool,
+    (on = true ∨ sig = true) →
+    (footProhibited p a true on sig = false ↔ p = false ∧ a = false) := by decide
+
+def stripOk (left signedClosed obstruct : Bool) := left && !(signedClosed || obstruct)
+
+theorem strip_requires_all : ∀ l b o : Bool,
+    stripOk l b o = true ↔ l = true ∧ b = false ∧ o = false := by decide
+
+def cycleSidewalk (marked present impede : Bool) : Bool × Bool :=
+  (!(marked && !present), impede)
+
+theorem cycle_sidewalk_empty : ∀ m p : Bool,
+    ((cycleSidewalk m p false).1 = false ↔ m = true ∧ p = false) ∧
+    (cycleSidewalk m true true = (true, true)) := by decide
+
+def passCycle (overtaking sufficient : Bool) : Bool × Bool :=
+  (!(overtaking || sufficient), overtaking)
+
+theorem cycle_pass_disjoint : ∀ o g : Bool,
+    let x := passCycle o g
+    ¬ (x.1 = true ∧ x.2 = true) ∧
+    (x.1 = false ∧ x.2 = false ↔ g = true ∧ o = false) := by decide
+
+def yieldCrossing (crossing intent obscured : Bool) : Bool × Bool :=
+  (obscured || crossing || intent, crossing || intent)
+
+theorem crossing_stages : ∀ c i h : Bool,
+    let x := yieldCrossing c i h
+    (x.2 = true → x.1 = true) ∧
+    (x = (true, false) ↔ h = true ∧ c = false ∧ i = false) := by decide
+
+def passStopped (onOrBefore inFront barred : Bool) :=
+  onOrBefore && inFront && !barred
+
+theorem stopped_signal : ∀ atLine pass : Bool,
+    passStopped atLine pass true = false ∧
+    (passStopped atLine pass false = true ↔ atLine = true ∧ pass = true) := by decide
+
+-- The 30 m interval starts at the near edge. Both endpoints are included.
+def passMoving (cm : Nat) (overtaking barred : Bool) : Bool :=
+  decide (cm ≤ 30 * 100) && (overtaking || !barred)
+
+theorem moving_limit (n : Nat) (o b : Bool) :
+    passMoving n o b = true ↔ n < 3001 ∧ (o = true ∨ b = false) := by
+  cases o <;> cases b <;> simp [passMoving] <;> omega
+
+theorem moving_signal_exception (n : Nat) :
+    passMoving n true true = passMoving n true false ∧
+    passMoving n false true = false ∧
+    passMoving n false false = passMoving n true false := by simp [passMoving]
+
+def unmarkedDuty (nearby crossing : Bool) := nearby && crossing
+
+theorem unmarked_needs_crossing : ∀ n c : Bool,
+    unmarkedDuty n c = false ↔ n = false ∨ c = false := by decide
+
+def signedStop (controlled designated line : Bool) : Bool × Bool :=
+  (!controlled && designated, !controlled && designated && line)
+
+theorem stop_location : ∀ c d : Bool,
+    (signedStop c d true).1 = (signedStop c d false).1 ∧
+    (signedStop c d false).2 = false ∧
+    (signedStop c d true).2 = (signedStop c d true).1 := by decide
+
+def slowAt (sign bendOrSlope blind controlled priority : Bool) :=
+  sign || bendOrSlope || (blind && !(controlled || priority))
+
+theorem slow_priority_limited : ∀ s b x c p : Bool,
+    (c = true ∨ p = true) →
+    (slowAt s b x c p = true ↔ s = true ∨ b = true) := by decide
+
+def railDuty (blocked go halt : Bool) : Bool × Bool :=
+  (blocked || halt, blocked || halt || !go)
+
+theorem rail_override : ∀ b g h : Bool,
+    let x := railDuty b g h
+    (x.1 = true → x.2 = true) ∧
+    (x.2 = false ↔ b = false ∧ h = false ∧ g = true) := by decide
+
+def makeWay (junction oneWay obstructs : Bool) : Bool × Bool :=
+  (oneWay && obstructs, junction)
+
+theorem emergency_stop_independent : ∀ j w o : Bool,
+    (makeWay j w o).2 = (makeWay j false false).2 ∧
+    ((makeWay j w o).1 = true ↔ w = true ∧ o = true) := by decide
+
+def hornDuty (designated otherDuty necessary : Bool) : Bool × Bool :=
+  (designated || otherDuty, !(designated || otherDuty || necessary))
+
+theorem horn_disjoint : ∀ d o n : Bool,
+    let x := hornDuty d o n
+    ¬ (x.1 = true ∧ x.2 = true) ∧
+    (x = (false, false) ↔ n = true ∧ d = false ∧ o = false) := by decide
+
+def blockedEntry (controlled wouldStop hinder protectedStopRisk : Bool) :=
+  (controlled && wouldStop && hinder) || protectedStopRisk
+
+theorem blocked_locations : ∀ c s h : Bool,
+    blockedEntry c s h true = true ∧
+    (blockedEntry c s h false = true ↔ c = true ∧ s = true ∧ h = true) := by decide
+
+def busDuty (marked pickup flashing : Bool) := marked && pickup && flashing
+
+theorem bus_requires_pickup : ∀ m p f : Bool,
+    busDuty m p f = false ↔ m = false ∨ p = false ∨ f = false := by decide
+
+def junctionDuty (ours theirs wider left : Bool) : Bool × Bool :=
+  let slow := !ours && (theirs || wider)
+  (slow, slow || (!ours && left))
+
+theorem junction_left : ∀ a b w l : Bool,
+    let x := junctionDuty a b w l
+    (x.1 = true → x.2 = true) ∧
+    (x = (false, true) ↔ a = false ∧ b = false ∧ w = false ∧ l = true) := by decide
+
 end JapanLaw

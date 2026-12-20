@@ -175,6 +175,69 @@ def compareContracts : IO Unit := do
   for i in [:367] do
     emit "registry" [i,inclusiveEnd i 14,inclusiveEnd i 7]
 
+-- Enumerate the applicable, resolved alternatives. Unknown facts and malformed
+-- inputs are checked separately in the typed input contract and scenario suite.
+def compareRoadDuties : IO Unit := do
+  for i in [:5] do
+    let x := walkSide (decide (i < 3)) (i == 2 || i == 4)
+    emit "walkedge" [i, bit x.1, bit x.2.1, bit x.2.2, bit (i == 1)]
+  for i in [:4] do
+    for j in [:3] do
+      for k in [:3] do
+        let loc := i == 1 || i == 3
+        let angle := j == 2
+        let f := footProhibited loc angle (k != 0) (i == 0) (k == 1)
+        let close := footProhibited false false (k != 0) (i == 0) (k == 1)
+        emit "footcross" [i, j, k, bit f, bit loc, bit angle, bit close]
+  for i in [:3] do
+    for b in [false,true] do
+      emit "bikestrip" [i, bit b, bit (stripOk (i != 1) (i == 2) b)]
+  for i in [:5] do
+    let marked := i == 2 || i == 3 || i == 4
+    let x := cycleSidewalk marked (i != 4) (i == 1 || i == 3)
+    emit "bikefoot" [i, bit marked, bit x.1, bit x.2]
+  for i in [:3] do
+    let x := passCycle (i == 2) (i == 1)
+    emit "bikepass" [i, bit x.1, bit x.1, bit x.2]
+  for i in [:4] do
+    let x := yieldCrossing (i == 0) (i == 1) (i == 2)
+    emit "crossyield" [i, bit x.1, bit x.2, bit x.2]
+  for b in [false,true] do
+    emit "crossblind" [bit b, bit (passStopped true true b)]
+  for cm in [:100001] do
+    for o in [true,false] do
+      for b in [false,true] do
+        emit "crosspass" [cm, if o then 0 else if b then 2 else 1, bit (passMoving cm o b), 30*100]
+  for i in [:3] do
+    emit "unmarked" [i, bit (unmarkedDuty (i != 2) (i != 1))]
+  for i in [:4] do
+    let x := signedStop (i == 3) (i != 2) (i != 1)
+    emit "stopline" [i, bit x.1, bit x.2]
+  for i in [:8] do
+    let slow := slowAt (i == 0) (i == 1 || i == 2 || i == 3) (i == 4 || i == 5 || i == 6) (i == 6) (i == 5)
+    emit "slowzone" [i, bit slow]
+  for i in [:3] do
+    for j in [:3] do
+      let x := railDuty (i != 2) (j == 1) (j == 2)
+      emit "railstop" [i, j, bit x.1, bit x.2]
+  for i in [:2] do
+    for j in [:3] do
+      let x := makeWay (i == 0) (j != 0) (j == 2)
+      emit "emergency" [i, j, bit x.1, bit x.2]
+  for i in [:5] do
+    let x := hornDuty (i == 0 || i == 1) (i == 2) (i == 3)
+    emit "horn" [i, bit x.1, bit x.2]
+  for i in [:6] do
+    let x := blockedEntry (i == 0 || i == 1) (i != 5) (i == 0) (i == 2 || i == 3 || i == 4)
+    emit "jamblock" [i, bit x]
+  for i in [:3] do
+    let duty := busDuty (i != 2) (i != 1) true
+    emit "schoolbus" [i, bit duty, bit duty]
+  for i in [:4] do
+    for j in [:2] do
+      let x := junctionDuty (i == 0) (i == 1) (i == 2) (j == 0)
+      emit "junction" [i, j, bit x.1, bit x.2]
+
 def compareRoad : IO Unit := do
   for y in [:126] do
     emit "thresholds" [y, bit (oldEnough y 20), bit (oldEnough y 16), bit (oldEnough y 14)]
@@ -508,6 +571,7 @@ def compareBenefits : IO Unit := do
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
+  compareRoadDuties
   compareWork
   compareBenefits
   compareParenting

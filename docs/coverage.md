@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　152ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　169ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1057 件のうち、出典付きは 241 件です。公的設例 34 件、公的資料を基に設定した例 174 件、公表事例を再構成した例 33 件に分かれます。残り 816 件は独自に作成しました。出典と補足資料は計 163 点です。
-- 収録した 951 項のうち 482 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 6,762,930 件には、項目の欠落 422 件、入力エラー 169,771 件、個別確認 117,437 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 184 件です。TypeScript との比較は 1,283,304 行、延べ 1,524,588 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 167 種類中 167 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1188 件のうち、出典付きは 258 件です。公的設例 34 件、公的資料を基に設定した例 191 件、公表事例を再構成した例 33 件に分かれます。残り 930 件は独自に作成しました。出典と補足資料は計 165 点です。
+- 収録した 998 項のうち 522 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,163,223 件には、項目の欠落 446 件、入力エラー 169,838 件、個別確認 217,518 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 202 件です。TypeScript との比較は 1,683,421 行、延べ 1,924,705 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 187 種類中 187 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -161,6 +161,23 @@
 | [駐停車禁止の距離](https://muratataturo.github.io/japan-law-as-code/#rule/nostop) | [道路交通法第44条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.44.1) | [1 / 6](#nostop) | [8,426](https://muratataturo.github.io/japan-law-as-code/#results/rule/nostop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nostop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nostop) |
 | [駐車禁止の距離](https://muratataturo.github.io/japan-law-as-code/#rule/nopark) | [道路交通法第45条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.1) | [1 / 6](#nopark) | [6,022](https://muratataturo.github.io/japan-law-as-code/#results/rule/nopark) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nopark) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nopark) |
 | [駐車時の右側の余地](https://muratataturo.github.io/japan-law-as-code/#rule/clearance) | [道路交通法第45条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.2) | [1 / 5](#clearance) | [2,411](https://muratataturo.github.io/japan-law-as-code/#results/rule/clearance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/clearance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/clearance) |
+| [歩行者が歩く側と場所](https://muratataturo.github.io/japan-law-as-code/#rule/walkedge) | [道路交通法第10条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.10.1) | [1 / 8](#walkedge) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/walkedge) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/walkedge) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/walkedge) |
+| [歩行者の横断場所と斜め横断](https://muratataturo.github.io/japan-law-as-code/#rule/footcross) | [道路交通法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.12.1) | [1 / 9](#footcross) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/footcross) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/footcross) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/footcross) |
+| [自転車で通れる路側帯](https://muratataturo.github.io/japan-law-as-code/#rule/bikestrip) | [道路交通法第17条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17_3.1) | [1 / 9](#bikestrip) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/bikestrip) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bikestrip) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bikestrip) |
+| [歩道を走る普通自転車の位置・徐行・停止](https://muratataturo.github.io/japan-law-as-code/#rule/bikefoot) | [道路交通法第63条の4第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_4.2) | [1 / 8](#bikefoot) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/bikefoot) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bikefoot) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bikefoot) |
+| [車が自転車の右側を通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/bikepass) | [道路交通法第18条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.18.3) | [1 / 6](#bikepass) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/bikepass) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bikepass) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bikepass) |
+| [横断歩道への接近と歩行者優先](https://muratataturo.github.io/japan-law-as-code/#rule/crossyield) | [道路交通法第38条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.1) | [1 / 7](#crossyield) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/crossyield) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crossyield) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crossyield) |
+| [横断歩道付近の停止車の脇を通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/crossblind) | [道路交通法第38条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.2) | [1 / 5](#crossblind) | [7](https://muratataturo.github.io/japan-law-as-code/#results/rule/crossblind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crossblind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crossblind) |
+| [横断歩道手前の追越し・追抜き](https://muratataturo.github.io/japan-law-as-code/#rule/crosspass) | [道路交通法第38条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.3) | [1 / 8](#crosspass) | [400,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crosspass) |
+| [横断歩道のない交差点と歩行者](https://muratataturo.github.io/japan-law-as-code/#rule/unmarked) | [道路交通法第38条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38_2.1) | [1 / 6](#unmarked) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/unmarked) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unmarked) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unmarked) |
+| [「止まれ」と一時停止の位置](https://muratataturo.github.io/japan-law-as-code/#rule/stopline) | [道路交通法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.43.1) | [1 / 7](#stopline) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/stopline) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stopline) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stopline) |
+| [徐行の標識・交差点・曲がり角と坂](https://muratataturo.github.io/japan-law-as-code/#rule/slowzone) | [道路交通法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.42.1) | [1 / 9](#slowzone) | [13](https://muratataturo.github.io/japan-law-as-code/#results/rule/slowzone) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/slowzone) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/slowzone) |
+| [踏切前の停止と進入禁止](https://muratataturo.github.io/japan-law-as-code/#rule/railstop) | [道路交通法第33条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.33.1) | [1 / 11](#railstop) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/railstop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/railstop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/railstop) |
+| [緊急自動車に進路を譲る方法](https://muratataturo.github.io/japan-law-as-code/#rule/emergency) | [道路交通法第40条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.40.1) | [1 / 7](#emergency) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/emergency) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/emergency) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/emergency) |
+| [クラクション・自転車のベルの使用](https://muratataturo.github.io/japan-law-as-code/#rule/horn) | [道路交通法第54条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.54.1) | [1 / 7](#horn) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/horn) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/horn) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/horn) |
+| [渋滞時の交差点・横断歩道等への進入](https://muratataturo.github.io/japan-law-as-code/#rule/jamblock) | [道路交通法第50条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.50.1) | [1 / 8](#jamblock) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/jamblock) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jamblock) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jamblock) |
+| [通学通園バスのそばを通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/schoolbus) | [道路交通法第71条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1) | [1 / 7](#schoolbus) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/schoolbus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/schoolbus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/schoolbus) |
+| [信号のない交差点の優先関係](https://muratataturo.github.io/japan-law-as-code/#rule/junction) | [道路交通法第36条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.36.1) | [1 / 9](#junction) | [25](https://muratataturo.github.io/japan-law-as-code/#results/rule/junction) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/junction) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/junction) |
 
 ### 刑事
 
@@ -2072,6 +2089,210 @@
 - 生成方法　うるう年の全誕生日、申出月まで0〜61か月。直近24か月の各月を条件に当てて数える。
 - 各区分の件数と先頭の入力　[計算結果 22,692](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22693)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22694)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22695)
 - Lean 照合 13,149 回　[pension_month_cap](../proofs/JapanLaw.lean#L1500)
+
+### walkedge
+
+**歩行者が歩く側と場所**　[実装](../src/rules/roadDuties.ts#L41)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.10.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路に沿って歩く一般の歩行者を対象とします。横断中や行列、個別の通行指示は含みません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/walkedge-path)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/walkedge-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/walkedge-malformed)
+- 出典付きの例　[十分な幅の路側帯がある](https://muratataturo.github.io/japan-law-as-code/#logs/public/walkedge-path)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=12)
+- 生成方法　歩道等の有無、指定部分、工事と右端の危険を独立の行にした判定表
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/walkedge/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/walkedge/6)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/walkedge/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/walkedge/8)
+- Lean 照合 5 回　[walk_side_exclusive](../proofs/JapanLaw.lean#L1512)
+
+### footcross
+
+**歩行者の横断場所と斜め横断**　[実装](../src/rules/roadDuties.ts#L98)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+一般の歩行者の横断場所・向きと車両等の直前直後を確認します。信号や警察官の指示も別に守る必要があります。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/footcross-near)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/footcross-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/footcross-malformed)
+- 出典付きの例　[近くの横断歩道を使わず渡る](https://muratataturo.github.io/japan-law-as-code/#logs/public/footcross-near)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=13)
+- 生成方法　横断場所5通り、斜め横断の指定4通り、車両の直前直後と信号4通りの直積
+- 各区分の件数と先頭の入力　[計算結果 36](https://muratataturo.github.io/japan-law-as-code/#probe/footcross/1)　[個別確認 44](https://muratataturo.github.io/japan-law-as-code/#probe/footcross/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/footcross/81)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/footcross/82)
+- Lean 照合 36 回　[foot_exceptions](../proofs/JapanLaw.lean#L1521)
+
+### bikestrip
+
+**自転車で通れる路側帯**　[実装](../src/rules/roadDuties.ts#L180)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+通常の自転車に乗って道路に沿って進む場合の路側帯を確認します。歩道、車道外側線だけの路肩、自転車道は対象外です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikestrip-right)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikestrip-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikestrip-malformed)
+- 出典付きの例　[右側の路側帯で歩行者がいない](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikestrip-right)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html)
+- 生成方法　路側帯の位置・禁止標示4通りと歩行者への影響3通りを総当たり
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/bikestrip/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/bikestrip/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/bikestrip/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/bikestrip/14)
+- Lean 照合 6 回　[strip_requires_all](../proofs/JapanLaw.lean#L1527)
+
+### bikefoot
+
+**歩道を走る普通自転車の位置・徐行・停止**　[実装](../src/rules/roadDuties.ts#L234)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_4.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通自転車で歩道を通れる条件を満たし、警察官等による通行禁止の指示がない場合に限ります。歩道に入れるかは別の判定です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikefoot-blocked)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikefoot-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikefoot-malformed)
+- 出典付きの例　[進むと歩道の歩行者を妨げる](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikefoot-blocked)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html)
+- 生成方法　通行指定部分、歩行者の通行と妨害について成立する組合せと保留
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/bikefoot/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/bikefoot/6)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/bikefoot/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/bikefoot/8)
+- Lean 照合 5 回　[cycle_sidewalk_empty](../proofs/JapanLaw.lean#L1533)
+
+### bikepass
+
+**車が自転車の右側を通るとき**　[実装](../src/rules/roadDuties.ts#L297)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.18.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通車が、同じ方向に車道を走る自転車の右側を通るときの速度と通行方法です。歩道・自転車道、対向時、追越し自体の可否は含みません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikepass-short)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikepass-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikepass-malformed)
+- 出典付きの例　[同方向の車道の自転車と間隔が不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/bikepass-short)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/202603.pdf#page=1)
+- 生成方法　進路を変えて追い越す場面と間隔の異なる側方通過で両者の義務を比較
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/bikepass/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/bikepass/4)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/bikepass/5)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/bikepass/6)
+- Lean 照合 3 回　[cycle_pass_disjoint](../proofs/JapanLaw.lean#L1540)
+
+### crossyield
+
+**横断歩道への接近と歩行者優先**　[実装](../src/rules/roadDuties.ts#L371)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+車両で信号・手信号のない横断歩道に接近し、進路の前方を横断する歩行者が対象の場合です。乗車中の自転車の横断は扱いません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossyield-intent)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossyield-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossyield-malformed)
+- 出典付きの例　[信号のない横断歩道を渡ろうとする人がいる](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossyield-intent)　[参照資料](https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html)
+- 生成方法　横断中、横断意思あり、不明瞭、明らかに不在を比較し、対象違いを保留
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/crossyield/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/crossyield/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/crossyield/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/crossyield/7)
+- Lean 照合 4 回　[crossing_stages](../proofs/JapanLaw.lean#L1548)
+
+### crossblind
+
+**横断歩道付近の停止車の脇を通るとき**　[実装](../src/rules/roadDuties.ts#L428)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+横断歩道・自転車横断帯の上またはその手前の直前に停止中の別の車両等があり、その側方を通って前に出る場面です。走行車の追抜きは別の判定です。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossblind-open)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossblind-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossblind-malformed)
+- 出典付きの例　[横断歩道の直前で停止中の車の前に出る](https://muratataturo.github.io/japan-law-as-code/#logs/public/crossblind-open)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=47)
+- 生成方法　停止車の前に出る際の歩行者等への信号の違いを比較
+- 各区分の件数と先頭の入力　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/crossblind/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/crossblind/3)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/crossblind/4)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/crossblind/5)
+- Lean 照合 2 回　[stopped_signal](../proofs/JapanLaw.lean#L1556)
+
+### crosspass
+
+**横断歩道手前の追越し・追抜き**　[実装](../src/rules/roadDuties.ts#L473)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+走行中の普通車の側方を通って前に出る場面です。横断歩道・自転車横断帯とその手前だけを確認します。停止車、自転車を抜く場合、通過後は対象外です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-exact)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-malformed)
+- 出典付きの例　[手前ちょうど30mで普通車を追い抜く](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-exact)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=47)
+- 生成方法　横断歩道上から手前1kmまで1cm刻みで、追越し・追抜き・横断禁止信号中の追抜き・保留を全比較
+- 各区分の件数と先頭の入力　[計算結果 300,003](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/1)　[個別確認 100,001](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/400005)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/400006)
+- Lean 照合 400,004 回　[moving_limit](../proofs/JapanLaw.lean#L1564)　[moving_signal_exception](../proofs/JapanLaw.lean#L1568)
+
+### unmarked
+
+**横断歩道のない交差点と歩行者**　[実装](../src/rules/roadDuties.ts#L547)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+横断歩道のない場所で、車両等が歩行者の横断に出会う場合の第38条の2の要件です。信号や警察官等の指示、安全運転義務は別に守ります。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/unmarked-crossing)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/unmarked-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/unmarked-malformed)
+- 出典付きの例　[横断歩道のない交差点で横断中](https://muratataturo.github.io/japan-law-as-code/#logs/public/unmarked-crossing)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=47)
+- 生成方法　横断歩道のない交差点の内外と横断開始前後を比較
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/unmarked/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/unmarked/4)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/unmarked/5)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/unmarked/6)
+- Lean 照合 3 回　[unmarked_needs_crossing](../proofs/JapanLaw.lean#L1575)
+
+### stopline
+
+**「止まれ」と一時停止の位置**　[実装](../src/rules/roadDuties.ts#L592)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+環状交差点を除き、車両等が交差点またはその手前の直近で「止まれ」の指定を受ける場合の停止位置と進行妨害です。信号・警察官等による交通整理、踏切や横断歩道での停止は別に確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/stopline-none)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/stopline-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/stopline-malformed)
+- 出典付きの例　[止まれの標識があり、停止線なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/stopline-none)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=57)
+- 生成方法　停止線の有無と一時停止の指定なし・交通整理中を区別
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/stopline/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/stopline/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/stopline/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/stopline/7)
+- Lean 照合 4 回　[stop_location](../proofs/JapanLaw.lean#L1581)
+
+### slowzone
+
+**徐行の標識・交差点・曲がり角と坂**　[実装](../src/rules/roadDuties.ts#L641)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+車両等が道路交通法第42条で徐行すべき場所を確認します。複数に該当する場合は指定、曲がり角・坂、交差点の順に選びます。他の徐行義務は別です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/slowzone-blind)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/slowzone-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/slowzone-malformed)
+- 出典付きの例　[交通整理のない見通しの悪い交差点](https://muratataturo.github.io/japan-law-as-code/#logs/public/slowzone-blind)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=51)
+- 生成方法　指定と道路形状、交差点の交通整理・優先道路の例外を比較
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/slowzone/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/slowzone/9)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/slowzone/10)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/slowzone/11)
+- Lean 照合 8 回　[slow_priority_limited](../proofs/JapanLaw.lean#L1589)
+
+### railstop
+
+**踏切前の停止と進入禁止**　[実装](../src/rules/roadDuties.ts#L706)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.33.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+車両等が踏切に入る前の確認です。進行を許す信号に従える場合と、警報・遮断・前方の詰まりを区別します。踏切内の故障時は扱いません。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/railstop-clear)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/railstop-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/railstop-malformed)
+- 出典付きの例　[信号のない踏切で前方が空いている](https://muratataturo.github.io/japan-law-as-code/#logs/public/railstop-clear)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=65)
+- 生成方法　警報・遮断、前方の詰まりと信号の全16組で進入禁止と停止を別に確認
+- 各区分の件数と先頭の入力　[計算結果 12](https://muratataturo.github.io/japan-law-as-code/#probe/railstop/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/railstop/12)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/railstop/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/railstop/18)
+- Lean 照合 9 回　[rail_override](../proofs/JapanLaw.lean#L1596)
+
+### emergency
+
+**緊急自動車に進路を譲る方法**　[実装](../src/rules/roadDuties.ts#L793)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.40.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通車等を運転中、緊急用務で法定の方法により走行中の緊急自動車が接近した場合です。路面電車、緊急自動車自身や、緊急走行でない回送は含みません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/emergency-stop)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/emergency-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/emergency-malformed)
+- 出典付きの例　[交差点のそばで救急車が接近](https://muratataturo.github.io/japan-law-as-code/#logs/public/emergency-stop)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=45)
+- 生成方法　交差点付近かそれ以外かと一方通行の例外を含む12組で寄せる側と停止を比較
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/emergency/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/emergency/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/emergency/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/emergency/14)
+- Lean 照合 6 回　[emergency_stop_independent](../proofs/JapanLaw.lean#L1604)
+
+### horn
+
+**クラクション・自転車のベルの使用**　[実装](../src/rules/roadDuties.ts#L848)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.54.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+車や自転車の運転者が警音器を使う場合です。指定場所、指定区間内の見通しのきかない場所、その他の法令上の義務を先に確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/horn-point)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/horn-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/horn-malformed)
+- 出典付きの例　[見通しのきかない曲がり角に警笛鳴らせの標識](https://muratataturo.github.io/japan-law-as-code/#logs/public/horn-point)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=53)
+- 生成方法　指定地点・区間、別の義務、危険回避、単なる催促を区別
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/horn/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/horn/6)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/horn/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/horn/8)
+- Lean 照合 5 回　[horn_disjoint](../proofs/JapanLaw.lean#L1611)
+
+### jamblock
+
+**渋滞時の交差点・横断歩道等への進入**　[実装](../src/rules/roadDuties.ts#L913)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.50.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+進路前方の車両等の状況により停止する場合の進入禁止です。交差点の中に法定の停止線があるときは、その線を越えた部分で判定します。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jamblock-jam)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jamblock-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jamblock-malformed)
+- 出典付きの例　[青信号でも交差点をふさぐおそれ](https://muratataturo.github.io/japan-law-as-code/#logs/public/jamblock-jam)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=57)
+- 生成方法　交差交通を妨げるおそれと、横断歩道等で停止するおそれの違いを確認
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/jamblock/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jamblock/7)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/jamblock/8)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/jamblock/9)
+- Lean 照合 6 回　[blocked_locations](../proofs/JapanLaw.lean#L1619)
+
+### schoolbus
+
+**通学通園バスのそばを通るとき**　[実装](../src/rules/roadDuties.ts#L973)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+運転中、児童や幼児等の送迎車両の側方を通る場面です。法定表示・乗降目的・非常点滅表示灯を確認します。追越し自体の可否やバスの発進は別です。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolbus-boarding)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolbus-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolbus-malformed)
+- 出典付きの例　[非常点滅表示灯をつけ乗降中の通園バス](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolbus-boarding)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=48)
+- 生成方法　法定表示・乗降停車と点灯がそろう場合、他の停車・車種、確認不能を比較
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/schoolbus/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/schoolbus/4)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/schoolbus/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/schoolbus/7)
+- Lean 照合 3 回　[bus_requires_pickup](../proofs/JapanLaw.lean#L1625)
+
+### junction
+
+**信号のない交差点の優先関係**　[実装](../src/rules/roadDuties.ts#L1029)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.36.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+信号や警察官等の交通整理・一時停止の指定がない通常の交差点で、直進する普通車同士の関係です。環状交差点・路面電車・右左折や対向車は除きます。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/junction-left)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/junction-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/junction-malformed)
+- 出典付きの例　[優先道路ではなく同じ道幅で左から車](https://muratataturo.github.io/japan-law-as-code/#logs/public/junction-left)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=57)
+- 生成方法　優先道路・道幅と交差車両の方向の18組で進行妨害禁止と徐行を比較
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/junction/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/junction/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/junction/19)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/junction/20)
+- Lean 照合 8 回　[junction_left](../proofs/JapanLaw.lean#L1632)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

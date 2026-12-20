@@ -1,3 +1,4 @@
+import { dutyReplies } from './road-duty-inputs.ts'
 import { centimeters } from './road.ts'
 import { entryField } from './fields.ts'
 import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field } from '../engine.ts'
@@ -85,6 +86,11 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
+    const replies = dutyReplies[rule.id + '.' + key]
+    if (!v && replies)
+      v = Object.keys(replies).find(
+        (choice) => Object.hasOwn(field.choices, choice) && replies[choice].includes(s),
+      )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
     if (rule.id === 'wage' && key === 'day')

@@ -1,3 +1,5 @@
+import { dutyIds } from '../router/road-duties.ts'
+import { dutyFacts } from './road-duty-inputs.ts'
 import type { Facts } from '../engine.ts'
 import { quantityWords } from './numbers.ts'
 import { unambiguousText } from '../router/inputs.ts'
@@ -91,6 +93,11 @@ function ageIn(id: string, s: string, ids: string[]) {
 }
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
+  if (dutyIds.has(id)) {
+    const raw = unambiguousText(text)
+    const plain = raw && unambiguousText(quantityWords(raw))
+    return plain ? dutyFacts(id, plain, centimeters) : {}
+  }
   const age = Object.hasOwn(ageTargets, id)
   const area = Object.hasOwn(locations, id)
   if (!age && !area && id !== 'clearance') return

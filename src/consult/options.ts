@@ -106,6 +106,7 @@ const values: Record<string, Record<string, number[]>> = {
   carebreak: { familyCount: [1, 2, 3], careUsed: [0, 1, 3, 5] },
   careleave: { careDays: [14, 30, 60, 93, 94], careTimes: [1, 2, 3, 4] },
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
+  crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
   sidewalk: { age: [12, 13, 18, 69, 70] },
   blueticket: { age: [14, 15, 16, 17, 18] },
