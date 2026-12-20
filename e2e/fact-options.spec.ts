@@ -108,7 +108,7 @@ test('総数が変わると、出席数・賛成数の候補が範囲内で更�
   await expect(group(page, 'votes').locator('[aria-pressed=true]')).toHaveCount(0)
 })
 
-test('幅320pxで36テーマの全入力例を表示。未回答の初期値、欠け、押しにくい高さを検査', async ({ page }) => {
+test('幅320pxで登録済みテーマの全入力例を表示。未回答の初期値、欠け、押しにくい高さを検査', async ({ page }) => {
   test.setTimeout(120000)
   await page.setViewportSize({ width: 320, height: 720 })
   let groups = 0
@@ -148,5 +148,5 @@ test('幅320pxで36テーマの全入力例を表示。未回答の初期値、�
     expect(observed.overflow, rule.id).toBeLessThanOrEqual(0)
     groups += expected.length
   }
-  expect(groups).toBe(81)
+  expect(groups).toBe(92)
 })

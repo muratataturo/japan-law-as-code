@@ -7,6 +7,8 @@ import {
   Scale,
   ArrowLeftRight,
   Banknote,
+  Bike,
+  CarFront,
   ChevronDown,
   Clock3,
   Landmark,
@@ -38,6 +40,18 @@ const samples = [
   },
 ]
 const moreSamples = [
+  {
+    title: '自転車のルール',
+    text: '自転車の歩道通行とヘルメット、青切符は何歳から？',
+    icon: Bike,
+    tone: 'teal',
+  },
+  {
+    title: '駐車と停車の違い',
+    text: '交差点と消火栓の近くは何mまで駐車禁止？駐車と停車の違いは？',
+    icon: CarFront,
+    tone: 'clay',
+  },
   {
     title: '年収による税金の違い',
     text: '年収500万円と700万円で税金はいくら変わる？',

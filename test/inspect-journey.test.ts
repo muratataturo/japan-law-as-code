@@ -2,16 +2,21 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { capture, inspectJourney } from '../checks/inspect-journey.ts'
+import { menu, titles } from '../checks/journey-titles.ts'
 import { journeys } from '../checks/compound-journeys.ts'
 
-test('公開版で実行した複合相談の記録と、現在のコードの全件再生を照合する', async () => {
+test('ブラウザで実行した複合相談の記録と、現在のコードの全件再生を照合する', async () => {
   assert.equal(capture.format, 'jp-law-compound-replay/v1')
-  assert.equal(capture.base, 'https://muratataturo.github.io/japan-law-as-code/')
+  assert.ok(
+    ['https://muratataturo.github.io/japan-law-as-code/', 'http://127.0.0.1:4173/'].includes(capture.base),
+  )
   assert.match(capture.commit, /^[a-f0-9]{40}$/)
   assert.deepEqual(
     capture.rows.map((r) => r.id),
     journeys.map((j) => j.id),
   )
+  assert.deepEqual(menu.toSorted(), journeys.map((r) => r.id).sort())
+  assert.equal(new Set(menu.map((k) => titles[k])).size, menu.length)
   const entries = capture.rows.flatMap((r) => r.turns)
   assert.deepEqual(capture.summary, {
     questions: journeys.length,

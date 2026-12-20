@@ -1,19 +1,19 @@
 {
   "format": "jp-law-compound-replay/v1",
-  "commit": "46ce1543478d1d2d19956e99f296319b23d7f8bb",
-  "base": "https://muratataturo.github.io/japan-law-as-code/",
-  "checkedAt": "2026-12-18T11:10:21.095Z",
+  "commit": "4bbf88a17353b216a75dd2759242de6c9380df73",
+  "base": "http://127.0.0.1:4173/",
+  "checkedAt": "2026-12-20T04:42:27.183Z",
   "browserName": "chromium",
   "browser": "159.0.8154.112",
-  "engineId": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
+  "engineId": "7d509c85b64272228d548e37b315afcde871f1f63bc9fd5f2f2506ff19d33105",
   "consultId": "7a29bd431b771c82438c0cb2d9a81649126ffbaf77ff0be93603ea87ec26df18",
   "summary": {
-    "questions": 21,
-    "topics": 37,
-    "parts": 48,
-    "turns": 156,
+    "questions": 26,
+    "topics": 49,
+    "parts": 62,
+    "turns": 182,
     "links": 5,
-    "review": 1,
+    "review": 2,
     "blocked": 1
   },
   "rows": [
@@ -62,7 +62,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "ad8d06c1e532bff3ad8d401ae8a452a5d93e0c7d3f75d4e63f8f7f5046a17eaf"
+      "sha256": "8ba45bbff48ad8ff4dff82d116ea5699ed71e60bf96540f15e2c55f6abfb857e"
     },
     {
       "id": "paid-days",
@@ -97,7 +97,7 @@
           "from": "leave"
         }
       ],
-      "sha256": "6e63e4df125740e94947fc916b39bca7717c649e806513b88ff401d37dfdad46"
+      "sha256": "4348655399080545a52f951b1b0a2515e385eb8b090ad844985baf43a1f5b46f"
     },
     {
       "id": "contract",
@@ -127,7 +127,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7e1e68770c97454fa36f8ad948f317059a0f815fcd14103b31408b9c2fa4643b"
+      "sha256": "ec11011544f53e98aeacf320d88def556dc936b9cc602eaf1bda93d58216f7c7"
     },
     {
       "id": "birth",
@@ -157,7 +157,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "953736a427421413f89906a24614953bd30642c00b3bada321946206bb991ee7"
+      "sha256": "7399b2071a976d048525250d77f8fda16d7c6d76e0bb89043802d129b2716d87"
     },
     {
       "id": "wages",
@@ -192,7 +192,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "30e434e8b6232ea66377719c1f5eb14277972f3b361cc185ed29de6b4966b361"
+      "sha256": "53a3be2782bc59b416ba6ad24fae5d62e9ad38f179721d32a85f43b561f92492"
     },
     {
       "id": "commission",
@@ -230,7 +230,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "2c22abcce663a2bbba18b11a6bc4026703d94400082ad88442a24f30bfbae9dd"
+      "sha256": "69d55435d129424bb6ae11e6467a2443c4f2f3ee511ca67f7c604b300ca0ceac"
     },
     {
       "id": "vote",
@@ -260,7 +260,7 @@
           "from": "adult"
         }
       ],
-      "sha256": "946e17906d1a3cec20dc3680481e00dd03cb501cce6097a5b46e2efb5e402522"
+      "sha256": "604485718b3da1e282d04ba4cec5720265eead5a2964700ab27c1bf4843e9c53"
     },
     {
       "id": "marriage",
@@ -289,7 +289,7 @@
           "status": "met"
         }
       ],
-      "sha256": "a158d9965083fd04c24141cc90e88ddb077dd89354f821ddea069b42e4a88b65"
+      "sha256": "5e98de57c2852c2ade62699fc36f904102fac0ad577ad0946a6d594ca049c199"
     },
     {
       "id": "calendar",
@@ -320,7 +320,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "58ea54c265829d4f3cd6685d1f0491153b0e6f03b1adfdd3661da910a54e965c"
+      "sha256": "676a675b39f348353823ce7745a5c757194dcd9a1d708cf4c9ad0ac7927145d0"
     },
     {
       "id": "appeal",
@@ -350,7 +350,7 @@
           "from": "appeal"
         }
       ],
-      "sha256": "ad1714b5fa2af58782a8a67e7e107e64e9644351ad2ab58d2e60c57ea0d28dd0"
+      "sha256": "4d659cbbdf567eb1c96c7a2d022d018fd3f0ec4df02bad8b4f97e05cb6326eaa"
     },
     {
       "id": "courts",
@@ -378,7 +378,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "149eef1b44a8f3a2dc135edb55f65c298db1c7a99aaa5d9520e98558d99ff9ee"
+      "sha256": "3497cdd97467a689a77cc16781753661abb3918a1dced59657e7be35fc0be88b"
     },
     {
       "id": "family",
@@ -425,7 +425,7 @@
           "from": "inheritance"
         }
       ],
-      "sha256": "7d80f1b02882d5dc454e92368d86c71ae3b46432fe84ea590b346e8c0b632e0c"
+      "sha256": "1475eddc0844227e62c3df28364a0a5cc1c23fb644d00e5edb8f6539b7437122"
     },
     {
       "id": "pay-gift",
@@ -456,7 +456,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "448bf407658cae2778970fdc4e751b452e3afcb1ddf99e0c16d4d7498f0bd7ae"
+      "sha256": "48b7ce08a167664385c5040464e897ffaffb1843180d5b0e7e3913619fb44f92"
     },
     {
       "id": "taxes",
@@ -514,7 +514,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "c2faae4c173c67e309a1540f26b9e17d430f520fc1fd807ed3f9e2491581d7be"
+      "sha256": "04e6e0fdd7757d8b7ad1c0106a1078faa13b854773ebcb4961cc23a4822fcfd5"
     },
     {
       "id": "loan",
@@ -546,7 +546,7 @@
           "from": "interest"
         }
       ],
-      "sha256": "977a8efeaec3784a2c40712e76892ff47f9a66f9638233f1577514eaf82ababe"
+      "sha256": "bec1d879b5a6f284b283eaddd605e3f82b93663dc06c1ab52d1f9e757bc09d56"
     },
     {
       "id": "shop",
@@ -576,7 +576,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e552206b9b1775df91f28600feb28233e917f6f498f3543f86775afbc05a0ed0"
+      "sha256": "0ef8ec8cc2a7693584975326d4ebbea5ca08ea0ab8e2ab2423168c1517104ab6"
     },
     {
       "id": "online",
@@ -613,7 +613,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7e664a8f397377ad85c9639919a5c4c02a11acc739084471c73c2eb9329afa27"
+      "sha256": "f906eeda58be87e8c222f87a8a1d2715afdf7b16e46e600e8e9d99d60172140f"
     },
     {
       "id": "housing",
@@ -643,7 +643,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "13a1a1f1928b6f1522c979ff09a3cd8ef6bca41e902b15edd9ac94813d87257e"
+      "sha256": "0e67eea4fc199d5d5bb91e22c1b8ac8b3abd26ecbce0697fbc900bc777e41b2d"
     },
     {
       "id": "assembly",
@@ -685,7 +685,7 @@
           "status": "met"
         }
       ],
-      "sha256": "06629c6ecfdb32460b441490a1ef66bed95755e13afdf97702c23c04d97af709"
+      "sha256": "0ebe04970838435751af1a4e90d95ad049fe60767cc10a895681d9f2b255b149"
     },
     {
       "id": "votes",
@@ -717,7 +717,7 @@
           "status": "met"
         }
       ],
-      "sha256": "278578095d29922431bad811b560bb82ddc72424f4cae48c8e86da987f75cb4f"
+      "sha256": "f95ee3179701357ebe962d0b8acd1c796b9c56cc9f2ce6d717cff1668b8686ff"
     },
     {
       "id": "blocked",
@@ -749,7 +749,190 @@
           "status": "met"
         }
       ],
-      "sha256": "c22a74abf436aa2b09d48ab678814351ca1d284cd4563718f92921e833bfbbb5"
+      "sha256": "56778066027d03c31c624823e18bf2f945ed1053408c715c35abfa93c912bd90"
+    },
+    {
+      "id": "bike",
+      "scenario": "f8a211d04d83fdb749cf4e392fd00b600f2bf823f14b2748d43d30072342c55a",
+      "order": [
+        "sidewalk",
+        "helmet",
+        "blueticket"
+      ],
+      "turns": [
+        {
+          "example": "sidewalk-twelve",
+          "rule": "sidewalk",
+          "questions": [
+            "age",
+            "bicycle",
+            "ground"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "helmet-child",
+          "rule": "helmet",
+          "questions": [
+            "role"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "blueticket-fifteen",
+          "rule": "blueticket",
+          "questions": [
+            "age"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "d58ebe58e03601b8fee41d2a9c5a7c1c7562bb0c5aa3ea11bfc2f206a6898645"
+    },
+    {
+      "id": "driving",
+      "scenario": "61e5958a091fad09399ee86a38a5bc777b65ef90bf32f71ac38113aabd6b208f",
+      "order": [
+        "license",
+        "childseat"
+      ],
+      "turns": [
+        {
+          "example": "license-exam",
+          "rule": "license",
+          "questions": [
+            "age",
+            "months"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "childseat-five",
+          "rule": "childseat",
+          "questions": [
+            "age",
+            "ride"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "9b86f7e91db34eb9372e42b91985321223766a9698a65f762ea8e5d01a551678"
+    },
+    {
+      "id": "park",
+      "scenario": "ee48ff2e18241a1393c24270ae45451ca6a511da9be30806cf60e9bcfa8e9a96",
+      "order": [
+        "stoptype",
+        "nostop",
+        "nopark",
+        "clearance"
+      ],
+      "turns": [
+        {
+          "example": "stoptype-away",
+          "rule": "stoptype",
+          "questions": [
+            "purpose",
+            "driver"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "nostop-crosswalk",
+          "rule": "nostop",
+          "questions": [
+            "place",
+            "distance",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "nopark-garage",
+          "rule": "nopark",
+          "questions": [
+            "place",
+            "distance",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "clearance-enough",
+          "rule": "clearance",
+          "questions": [
+            "width",
+            "applicability"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "ca419f78332a39485314b28d6839534145724548b88903fd565ed7450ec48cae"
+    },
+    {
+      "id": "limits",
+      "scenario": "7375e08c2c604cf183759c0093f0927979694cd03b106beefec2290b8186ede1",
+      "order": [
+        "alcohol",
+        "tobacco",
+        "criminalage"
+      ],
+      "turns": [
+        {
+          "example": "alcohol-adult",
+          "rule": "alcohol",
+          "questions": [
+            "age"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "tobacco-nineteen",
+          "rule": "tobacco",
+          "questions": [
+            "age"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "criminalage-thirteen",
+          "rule": "criminalage",
+          "questions": [
+            "age"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "a8e4e91d3e423e8db1ad495fd4c6b2ec8badffb89295111aefaac58ab0af690a"
+    },
+    {
+      "id": "school",
+      "scenario": "1586907a1539f686abb1ce977f154f82914ec2e13df7cc8476e5f2ab4fafc2b2",
+      "order": [
+        "helmet",
+        "sidewalk"
+      ],
+      "turns": [
+        {
+          "example": "helmet-self",
+          "rule": "helmet",
+          "questions": [
+            "role"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "sidewalk-unclear",
+          "rule": "sidewalk",
+          "questions": [
+            "age",
+            "bicycle",
+            "ground"
+          ],
+          "status": "review"
+        }
+      ],
+      "sha256": "3563e3b08de6ec29dacef0b39ad2caea6dcdbd55a1b9682cf90fa24dc32c90ff"
     }
   ]
 }

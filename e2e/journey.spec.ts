@@ -38,6 +38,7 @@ test('相談の再現。全例を切り替え、仮定・引き継ぎ・個別�
     await expect(result).toContainText('質問順・判定・根拠が一致')
     await fit()
   }
+  await select.selectOption('blocked')
   await expect(page.locator('.journey-record')).toContainText('未確定1件')
   await page.locator('[data-journey-topic=break]>summary').click()
   await expect(page.locator('.journey-topic[open] .tax-alert')).toContainText('矛盾')

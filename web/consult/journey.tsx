@@ -164,7 +164,8 @@ function Walk({ row, ask }: { row: Snapshot; ask: (q: string) => void }) {
       </section>
       <footer>
         <p>
-          公開版をブラウザで操作した{capture.summary.questions}件、計{capture.summary.turns}
+          {capture.base.startsWith('https://') ? '公開版' : '配信用ビルド'}をブラウザで操作した
+          {capture.summary.questions}件、計{capture.summary.turns}
           問の記録から、選択した1件をこの端末で再現しました。質問と回答の表示文は現在のコードで組み立てています。
         </p>
         <div>
