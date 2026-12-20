@@ -536,7 +536,7 @@ const notes: Record<string, Overview> = {
     'workrules.20.2',
   ],
   suspension: [
-    '使用者の責に帰すべき事由で休業した場合、原則として平均賃金の60％以上の休業手当が必要です。ここでは丸1日休業したケースを比較できます。',
+    '会社側に原因がある休業（使用者の責に帰すべき事由）なら、原則として平均賃金の60％以上の休業手当が必要です。ここでは丸1日休業したケースを比較できます。',
     'labor.26.1',
     'labor.12.1',
   ],
@@ -840,6 +840,12 @@ export function overview(id: string) {
 export function showPrinciple(text: string, id: string) {
   if (wantsExplanation(text)) return true
   if (id === 'salary') return false
+  if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true
+  if (
+    ['hours', 'overtime', 'dayoff', 'premium', 'protection', 'notice', 'wage'].includes(id) &&
+    /上限|決まり|きまり|ルール|原則|無制限|予告|休みがない|残業代|違法|法律|労基法|労働基準法/.test(text)
+  )
+    return true
   if ((id === 'appeal' || id === 'suit') && /期限|期間|締[め切]/.test(text)) return true
   if (id === 'income' && /計算方法|どう計算|復興特別所得税/.test(text)) return true
   return /いくら|幾ら|何円|何日|何時間|何月|何割|何号|何等級|何級|待期は|支払月|振込月|何人|何か月|何ヶ月|何年|何回|何%|何パーセント|何分|何週間|いつ(?:まで|から|頃|ごろ|ですか|[?？])|上限|下限|期間は|期限は|対象者|原則|条件|適用範囲|要件|教えて|とは$|って何/.test(

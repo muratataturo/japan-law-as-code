@@ -297,7 +297,12 @@ function Single({
           : current.session.question
   const lookup = current.kind === 'entry' ? undefined : articleIntent(text)
   const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
-  const context = current.kind === 'choose' && !guides.length && !lookup?.lookup ? clarify(text) : undefined
+  const context =
+    current.kind === 'choose' &&
+    !lookup?.lookup &&
+    (!guides.length || guides.some((g) => g.id === 'shift-change'))
+      ? clarify(text)
+      : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
   const linkedText = lookup && !lookup.lookup && (
     <details className="linked-article" key={text}>
@@ -391,11 +396,25 @@ function Single({
   const title = session?.rule.name
   const sectionTitle = lookup?.lookup
     ? '条文の確認'
-    : context || (guides.length && guides.every((g) => 'road' in g))
+    : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
       ? '道路・交通の相談'
-      : guides.length
-        ? '手続と制度の案内'
-        : 'テーマの確認'
+      : guides.length &&
+          guides.every(
+            (g) =>
+              'employment' in g ||
+              [
+                'hours-limits',
+                'leave-bonus',
+                'dismissal-exception',
+                'leave-hours',
+                'overtime-form',
+                'work-rules',
+              ].includes(g.id),
+          )
+        ? '仕事と賃金の相談'
+        : guides.length
+          ? '手続と制度の案内'
+          : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
@@ -443,7 +462,7 @@ function Single({
       window.scrollTo(0, 0)
       return
     }
-    if (!last && main.querySelector('.guide[open]')) {
+    if (!last && main.querySelector('.guide[open], .guide-overview')) {
       window.scrollTo(0, 0)
       return
     }
@@ -667,7 +686,7 @@ function Single({
                     </div>
                   </>
                 )}
-                <GuideList items={guides} expanded />
+                <GuideList items={guides} expanded={!context} />
                 {!!helpNotices.length && (
                   <div className="plan-notices">
                     {helpNotices.map((text) => (
@@ -868,7 +887,13 @@ function Single({
                     {!session.editing && (
                       <button type="button" className="plain" onClick={back}>
                         <ArrowLeft size={15} />
-                        {fromResult ? '前の判定に戻る' : past.length > 1 ? '一つ戻る' : '最初に戻る'}
+                        {canReselect
+                          ? '前提を選び直す'
+                          : fromResult
+                            ? '前の判定に戻る'
+                            : past.length > 1
+                              ? '一つ戻る'
+                              : '最初に戻る'}
                       </button>
                     )}
                     <button

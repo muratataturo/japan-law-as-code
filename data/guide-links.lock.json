@@ -573,5 +573,103 @@
     "sha256": "576a42bbedfc631b1b48e297a1c41a7c880ca2380ce340ccceede7db9fef750a",
     "bytes": 52071,
     "checked": "2026-12-21"
+  },
+  "dismiss": {
+    "title": "厚生労働省「労働契約の終了に関するルール」",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html",
+    "sha256": "c3d773e60202b2a4ca99dfeb5157eba089dc49988b9760f7faed4ca6adbd3fe7",
+    "bytes": 57696,
+    "checked": "2026-12-21"
+  },
+  "quit": {
+    "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html",
+    "sha256": "6e5c72ee580642a4d1a5a217f505c00eac11af34ff1749878dccfeb2d2b72db8",
+    "bytes": 10195,
+    "checked": "2026-12-21"
+  },
+  "rulePublic": {
+    "title": "厚生労働省「就業規則の閲覧と周知」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/syuugyoukisoku/q1.html",
+    "sha256": "c924b427a5d1f834201db973be00f4f85dd3eece984907160f6759e791587aea",
+    "bytes": 9874,
+    "checked": "2026-12-21"
+  },
+  "minimum": {
+    "title": "厚生労働省「最低賃金に関するQ&A」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_saiteichingin.html",
+    "sha256": "7adc8393c96cc823808233183d3b8df9ba1b9608e7c34bc6f7d40a8bd3dcb56e",
+    "bytes": 52117,
+    "checked": "2026-12-21"
+  },
+  "leavePay": {
+    "title": "厚生労働省「年次有給休暇を取得した日の賃金」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q5.html",
+    "sha256": "4ccece8cbc90c7dfb146cd627328a3760842cfa2eded317b94bedc915f75b986",
+    "bytes": 19834,
+    "checked": "2026-12-21"
+  },
+  "halfLeave": {
+    "title": "厚生労働省「年休5日付与義務と半日・時間単位の扱い」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q4.html",
+    "sha256": "517dc3fe06dc1964f643eca85e1b290c18fac27fecc6be9bd68ab31043cc193d",
+    "bytes": 11868,
+    "checked": "2026-12-21"
+  },
+  "pause": {
+    "title": "山梨労働局「休憩？手待ち時間？？」",
+    "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html",
+    "sha256": "57ec98832569f72dc040b5fa4a24e130cc88d3f59589441d8066349a175d1d88",
+    "bytes": 53244,
+    "checked": "2026-12-21"
+  },
+  "pensionEmployer": {
+    "title": "厚生労働省「高年齢者雇用安定法Q&A・雇用確保措置」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/newpage_55003.html",
+    "sha256": "15086bc68294c7b19a2c361927ef15bf021a480ab4b259637f66e379c999665d",
+    "bytes": 83794,
+    "checked": "2026-12-21"
+  },
+  "annualSalary": {
+    "title": "厚生労働省「年俸制と割増賃金」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q4.html",
+    "sha256": "7a8ed99052dcbc697a1b8fc77dcb0253aae43662e1d02b5d05e54dde77423223",
+    "bytes": 15262,
+    "checked": "2026-12-21"
+  },
+  "holidayTransfer": {
+    "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+    "url": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html",
+    "sha256": "1c0d4b57de0de0e68585692661b49026b44575403a991be0943cb7915f0c0dc6",
+    "bytes": 26306,
+    "checked": "2026-12-21"
+  },
+  "payRules": {
+    "title": "厚生労働省「賃金の額と支払方法」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html",
+    "sha256": "0f85b6451d74fa2ffcefa622e041327fac5bc6c9ca90638542fe668fc55525a3",
+    "bytes": 35360,
+    "checked": "2026-12-21"
+  },
+  "remoteWork": {
+    "title": "厚生労働省「テレワークの労働時間管理と残業代」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q8.html",
+    "sha256": "be48f7f6680e3838f49725e8941e855145f48523bb84a84fc678ed44cda195be",
+    "bytes": 12610,
+    "checked": "2026-12-21"
+  },
+  "shiftOrder": {
+    "title": "厚生労働省「シフト制の雇用管理に関する留意事項」2〜3頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001749108.pdf",
+    "sha256": "bc8989671c4cc96a213b2ada565b82b1dfb83fcaa50a053edd0e4d3d3e49ffae",
+    "bytes": 360860,
+    "checked": "2026-12-21"
+  },
+  "partShift": {
+    "title": "厚生労働省「会社都合の休業・1労働日の一部を休業した場合」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q6.html",
+    "sha256": "b9f9a7aaa2a672c1102c17b5447a279d1d79317b160f259f9026a83c3848260e",
+    "bytes": 12514,
+    "checked": "2026-12-21"
   }
 }

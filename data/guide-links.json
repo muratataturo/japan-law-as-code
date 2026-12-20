@@ -326,5 +326,61 @@
   "bikeTokyo": {
     "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html"
+  },
+  "dismiss": {
+    "title": "厚生労働省「労働契約の終了に関するルール」",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+  },
+  "quit": {
+    "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html"
+  },
+  "rulePublic": {
+    "title": "厚生労働省「就業規則の閲覧と周知」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/syuugyoukisoku/q1.html"
+  },
+  "minimum": {
+    "title": "厚生労働省「最低賃金に関するQ&A」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_saiteichingin.html"
+  },
+  "leavePay": {
+    "title": "厚生労働省「年次有給休暇を取得した日の賃金」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q5.html"
+  },
+  "halfLeave": {
+    "title": "厚生労働省「年休5日付与義務と半日・時間単位の扱い」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q4.html"
+  },
+  "pause": {
+    "title": "山梨労働局「休憩？手待ち時間？？」",
+    "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html"
+  },
+  "pensionEmployer": {
+    "title": "厚生労働省「高年齢者雇用安定法Q&A・雇用確保措置」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/newpage_55003.html"
+  },
+  "annualSalary": {
+    "title": "厚生労働省「年俸制と割増賃金」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q4.html"
+  },
+  "holidayTransfer": {
+    "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+    "url": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html"
+  },
+  "payRules": {
+    "title": "厚生労働省「賃金の額と支払方法」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html"
+  },
+  "remoteWork": {
+    "title": "厚生労働省「テレワークの労働時間管理と残業代」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q8.html"
+  },
+  "shiftOrder": {
+    "title": "厚生労働省「シフト制の雇用管理に関する留意事項」2〜3頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001749108.pdf"
+  },
+  "partShift": {
+    "title": "厚生労働省「会社都合の休業・1労働日の一部を休業した場合」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q6.html"
   }
 }

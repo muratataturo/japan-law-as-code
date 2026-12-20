@@ -67,7 +67,8 @@ export function GuideList({ items, expanded = false }: { items: Guide[]; expande
   const list = useRef<HTMLDivElement>(null)
   const [allShown, setAllShown] = useState(false)
   if (!items.length) return null
-  const overview = items.length > 1 && items.every((g) => 'road' in g)
+  const overview =
+    items.length > 1 && items.every((g) => 'road' in g || 'employment' in g || g.id === 'hours-limits')
   const panels = () => Array.from(list.current?.querySelectorAll<HTMLDetailsElement>('details.guide') ?? [])
   const update = () => setAllShown(panels().every((d) => d.open))
   function toggleAll() {

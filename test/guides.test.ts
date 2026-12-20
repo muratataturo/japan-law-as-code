@@ -13,6 +13,20 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'shift-change': '決まったシフトを一方的に変更されました。補償は？',
+  'dismissal-validity': '解雇はどんな場合でも認められますか？',
+  'dismissal-days': '20日前に予告されて解雇されました。予告期間が足りないときは？',
+  'shift-swap': '振替休日と代休はどう違う？',
+  'work-access': '上司が就業規則を見せてくれません',
+  'pay-method': '給料の支払い方法に決まりはありますか？',
+  'yearly-salary': '年俸制だと時間外手当はもらえない？',
+  'remote-hours': '在宅勤務中の勤怠の管理はどうする？',
+  'leave-wage': '有給休暇を取った日の給与を教えて',
+  'leave-count': '半日単位の年休は年5日の取得義務に含める？',
+  'break-split': '休憩を分けてもいいですか？',
+  'minimum-setting': '最低賃金はどう決まる？',
+  'minimum-industry': '産業別最低賃金が適用される業種は？',
+  'continued-employment': '継続雇用制度を作らないと60歳の定年は無効？',
   'road-accident': '自転車と車がぶつかった直後、けが人がいます。警察への報告は？',
   'road-walk': '徒歩のとき、歩道のない道路の右と左のどちらを歩く？',
   'road-damage': '国道の路面に穴が開いている。どこに連絡？',
@@ -132,6 +146,8 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'dismissal-validity': ['protection'],
+      'dismissal-days': ['notice'],
       'estate-threshold': ['allowance'],
       'hours-limits': ['workload'],
       'estate-people': ['allowance', 'inheritance'],
