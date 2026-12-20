@@ -1,0 +1,1524 @@
+{
+  "format": "jp-law-second-report/v1",
+  "protocol": "21ba97c3090f82d5c06c1e77b049a73bb38b3b01",
+  "labels": "b25d1aad48780646a8b74b4663c1c414d8c6bc18",
+  "baseline": "1c22e7ef8bfeb25942ff86de1d192257ed53accb",
+  "candidate": "a58e3c19cb53ddd542c77d6307eed693cb38bbcd",
+  "sha256": "00330de5403f535b0dbc72660e3b93bfb4c6331d8d0b3dd5eea32d933d9aadf5",
+  "scores": {
+    "reserve": {
+      "before": {
+        "size": 491,
+        "inScopeExact": {
+          "n": 8,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 39,
+          "total": 473
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 473
+        },
+        "noCandidate": {
+          "n": 433,
+          "total": 473
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 18
+        },
+        "coverage": {
+          "n": 49,
+          "total": 491
+        },
+        "exactWhenOpened": {
+          "n": 8,
+          "total": 49
+        },
+        "topicPrecision": {
+          "n": 10,
+          "total": 54
+        },
+        "topicRecall": {
+          "n": 10,
+          "total": 19
+        },
+        "topicF1": {
+          "n": 20,
+          "total": 73
+        },
+        "missed": {
+          "n": 8,
+          "total": 18
+        },
+        "extra": {
+          "n": 41,
+          "total": 491
+        },
+        "partial": {
+          "n": 5,
+          "total": 11
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "after": {
+        "size": 491,
+        "inScopeExact": {
+          "n": 8,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 29,
+          "total": 473
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 473
+        },
+        "noCandidate": {
+          "n": 443,
+          "total": 473
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 18
+        },
+        "coverage": {
+          "n": 39,
+          "total": 491
+        },
+        "exactWhenOpened": {
+          "n": 8,
+          "total": 39
+        },
+        "topicPrecision": {
+          "n": 10,
+          "total": 42
+        },
+        "topicRecall": {
+          "n": 10,
+          "total": 19
+        },
+        "topicF1": {
+          "n": 20,
+          "total": 61
+        },
+        "missed": {
+          "n": 8,
+          "total": 18
+        },
+        "extra": {
+          "n": 31,
+          "total": 491
+        },
+        "partial": {
+          "n": 5,
+          "total": 11
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "guidePrecision": {
+        "n": 6,
+        "total": 25
+      },
+      "guideRecall": {
+        "n": 6,
+        "total": 8
+      },
+      "guidePartExact": {
+        "n": 0,
+        "total": 0
+      },
+      "guideExtra": 19,
+      "guideMissed": 2,
+      "improved": 11,
+      "regressed": 1,
+      "unresolved": 38,
+      "outside": {
+        "guided": 23,
+        "lookup": 42,
+        "neither": 379
+      }
+    },
+    "work": {
+      "before": {
+        "size": 77,
+        "inScopeExact": {
+          "n": 6,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 59
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 59
+        },
+        "noCandidate": {
+          "n": 55,
+          "total": 59
+        },
+        "abstainInScope": {
+          "n": 12,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 6,
+          "total": 18
+        },
+        "coverage": {
+          "n": 10,
+          "total": 77
+        },
+        "exactWhenOpened": {
+          "n": 6,
+          "total": 10
+        },
+        "topicPrecision": {
+          "n": 6,
+          "total": 10
+        },
+        "topicRecall": {
+          "n": 6,
+          "total": 18
+        },
+        "topicF1": {
+          "n": 12,
+          "total": 28
+        },
+        "missed": {
+          "n": 12,
+          "total": 18
+        },
+        "extra": {
+          "n": 4,
+          "total": 77
+        },
+        "partial": {
+          "n": 2,
+          "total": 6
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "after": {
+        "size": 77,
+        "inScopeExact": {
+          "n": 6,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 3,
+          "total": 59
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 59
+        },
+        "noCandidate": {
+          "n": 56,
+          "total": 59
+        },
+        "abstainInScope": {
+          "n": 12,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 6,
+          "total": 18
+        },
+        "coverage": {
+          "n": 9,
+          "total": 77
+        },
+        "exactWhenOpened": {
+          "n": 6,
+          "total": 9
+        },
+        "topicPrecision": {
+          "n": 6,
+          "total": 9
+        },
+        "topicRecall": {
+          "n": 6,
+          "total": 18
+        },
+        "topicF1": {
+          "n": 12,
+          "total": 27
+        },
+        "missed": {
+          "n": 12,
+          "total": 18
+        },
+        "extra": {
+          "n": 3,
+          "total": 77
+        },
+        "partial": {
+          "n": 2,
+          "total": 6
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 1
+      },
+      "guidePartExact": {
+        "n": 0,
+        "total": 0
+      },
+      "guideExtra": 0,
+      "guideMissed": 1,
+      "improved": 1,
+      "regressed": 0,
+      "unresolved": 15,
+      "outside": {
+        "guided": 0,
+        "lookup": 0,
+        "neither": 56
+      }
+    },
+    "bicycle": {
+      "before": {
+        "size": 20,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 17
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 17
+        },
+        "noCandidate": {
+          "n": 17,
+          "total": 17
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 1,
+          "total": 20
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 4
+        },
+        "missed": {
+          "n": 2,
+          "total": 3
+        },
+        "extra": {
+          "n": 0,
+          "total": 20
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "after": {
+        "size": 20,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 17
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 17
+        },
+        "noCandidate": {
+          "n": 17,
+          "total": 17
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 1,
+          "total": 20
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 4
+        },
+        "missed": {
+          "n": 2,
+          "total": 3
+        },
+        "extra": {
+          "n": 0,
+          "total": 20
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 0,
+          "total": 0
+        }
+      },
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 0
+      },
+      "guidePartExact": {
+        "n": 0,
+        "total": 0
+      },
+      "guideExtra": 0,
+      "guideMissed": 0,
+      "improved": 0,
+      "regressed": 0,
+      "unresolved": 2,
+      "outside": {
+        "guided": 0,
+        "lookup": 0,
+        "neither": 17
+      }
+    },
+    "two": {
+      "before": {
+        "size": 11,
+        "inScopeExact": {
+          "n": 1,
+          "total": 11
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 11
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 4,
+          "total": 11
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 11
+        },
+        "coverage": {
+          "n": 7,
+          "total": 11
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 8,
+          "total": 9
+        },
+        "topicRecall": {
+          "n": 8,
+          "total": 22
+        },
+        "topicF1": {
+          "n": 16,
+          "total": 31
+        },
+        "missed": {
+          "n": 10,
+          "total": 11
+        },
+        "extra": {
+          "n": 1,
+          "total": 11
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 0,
+          "total": 11
+        }
+      },
+      "after": {
+        "size": 11,
+        "inScopeExact": {
+          "n": 1,
+          "total": 11
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 11
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 3,
+          "total": 11
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 11
+        },
+        "coverage": {
+          "n": 8,
+          "total": 11
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 8
+        },
+        "topicPrecision": {
+          "n": 9,
+          "total": 10
+        },
+        "topicRecall": {
+          "n": 9,
+          "total": 22
+        },
+        "topicF1": {
+          "n": 18,
+          "total": 32
+        },
+        "missed": {
+          "n": 10,
+          "total": 11
+        },
+        "extra": {
+          "n": 1,
+          "total": 11
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 1,
+          "total": 11
+        }
+      },
+      "guidePrecision": {
+        "n": 1,
+        "total": 1
+      },
+      "guideRecall": {
+        "n": 1,
+        "total": 2
+      },
+      "guidePartExact": {
+        "n": 1,
+        "total": 2
+      },
+      "guideExtra": 0,
+      "guideMissed": 1,
+      "improved": 0,
+      "regressed": 0,
+      "unresolved": 10,
+      "outside": {
+        "guided": 0,
+        "lookup": 0,
+        "neither": 0
+      }
+    },
+    "mixed": {
+      "before": {
+        "size": 22,
+        "inScopeExact": {
+          "n": 6,
+          "total": 22
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 15,
+          "total": 22
+        },
+        "recoverable": {
+          "n": 6,
+          "total": 22
+        },
+        "coverage": {
+          "n": 7,
+          "total": 22
+        },
+        "exactWhenOpened": {
+          "n": 6,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 6,
+          "total": 7
+        },
+        "topicRecall": {
+          "n": 6,
+          "total": 22
+        },
+        "topicF1": {
+          "n": 12,
+          "total": 29
+        },
+        "missed": {
+          "n": 16,
+          "total": 22
+        },
+        "extra": {
+          "n": 1,
+          "total": 22
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 0,
+          "total": 22
+        }
+      },
+      "after": {
+        "size": 22,
+        "inScopeExact": {
+          "n": 7,
+          "total": 22
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 13,
+          "total": 22
+        },
+        "recoverable": {
+          "n": 9,
+          "total": 22
+        },
+        "coverage": {
+          "n": 9,
+          "total": 22
+        },
+        "exactWhenOpened": {
+          "n": 7,
+          "total": 9
+        },
+        "topicPrecision": {
+          "n": 9,
+          "total": 11
+        },
+        "topicRecall": {
+          "n": 9,
+          "total": 22
+        },
+        "topicF1": {
+          "n": 18,
+          "total": 33
+        },
+        "missed": {
+          "n": 13,
+          "total": 22
+        },
+        "extra": {
+          "n": 2,
+          "total": 22
+        },
+        "partial": {
+          "n": 0,
+          "total": 0
+        },
+        "partExact": {
+          "n": 7,
+          "total": 22
+        }
+      },
+      "guidePrecision": {
+        "n": 1,
+        "total": 1
+      },
+      "guideRecall": {
+        "n": 1,
+        "total": 2
+      },
+      "guidePartExact": {
+        "n": 1,
+        "total": 2
+      },
+      "guideExtra": 0,
+      "guideMissed": 1,
+      "improved": 1,
+      "regressed": 0,
+      "unresolved": 15,
+      "outside": {
+        "guided": 0,
+        "lookup": 0,
+        "neither": 0
+      }
+    }
+  },
+  "originals": {
+    "before": {
+      "size": 588,
+      "inScopeExact": {
+        "n": 15,
+        "total": 39
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 43,
+        "total": 549
+      },
+      "outOfScopeChoice": {
+        "n": 1,
+        "total": 549
+      },
+      "noCandidate": {
+        "n": 505,
+        "total": 549
+      },
+      "abstainInScope": {
+        "n": 22,
+        "total": 39
+      },
+      "recoverable": {
+        "n": 17,
+        "total": 39
+      },
+      "coverage": {
+        "n": 60,
+        "total": 588
+      },
+      "exactWhenOpened": {
+        "n": 15,
+        "total": 60
+      },
+      "topicPrecision": {
+        "n": 17,
+        "total": 65
+      },
+      "topicRecall": {
+        "n": 17,
+        "total": 40
+      },
+      "topicF1": {
+        "n": 34,
+        "total": 105
+      },
+      "missed": {
+        "n": 22,
+        "total": 39
+      },
+      "extra": {
+        "n": 45,
+        "total": 588
+      },
+      "partial": {
+        "n": 7,
+        "total": 17
+      },
+      "partExact": {
+        "n": 0,
+        "total": 0
+      }
+    },
+    "after": {
+      "size": 588,
+      "inScopeExact": {
+        "n": 15,
+        "total": 39
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 32,
+        "total": 549
+      },
+      "outOfScopeChoice": {
+        "n": 1,
+        "total": 549
+      },
+      "noCandidate": {
+        "n": 516,
+        "total": 549
+      },
+      "abstainInScope": {
+        "n": 22,
+        "total": 39
+      },
+      "recoverable": {
+        "n": 17,
+        "total": 39
+      },
+      "coverage": {
+        "n": 49,
+        "total": 588
+      },
+      "exactWhenOpened": {
+        "n": 15,
+        "total": 49
+      },
+      "topicPrecision": {
+        "n": 17,
+        "total": 52
+      },
+      "topicRecall": {
+        "n": 17,
+        "total": 40
+      },
+      "topicF1": {
+        "n": 34,
+        "total": 92
+      },
+      "missed": {
+        "n": 22,
+        "total": 39
+      },
+      "extra": {
+        "n": 34,
+        "total": 588
+      },
+      "partial": {
+        "n": 7,
+        "total": 17
+      },
+      "partExact": {
+        "n": 0,
+        "total": 0
+      }
+    },
+    "guidePrecision": {
+      "n": 6,
+      "total": 25
+    },
+    "guideRecall": {
+      "n": 6,
+      "total": 9
+    },
+    "guidePartExact": {
+      "n": 0,
+      "total": 0
+    },
+    "guideExtra": 19,
+    "guideMissed": 3,
+    "improved": 12,
+    "regressed": 1,
+    "unresolved": 55,
+    "outside": {
+      "guided": 23,
+      "lookup": 42,
+      "neither": 452
+    }
+  },
+  "paired": {
+    "before": {
+      "size": 33,
+      "inScopeExact": {
+        "n": 7,
+        "total": 33
+      },
+      "multiExact": {
+        "n": 1,
+        "total": 11
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 19,
+        "total": 33
+      },
+      "recoverable": {
+        "n": 7,
+        "total": 33
+      },
+      "coverage": {
+        "n": 14,
+        "total": 33
+      },
+      "exactWhenOpened": {
+        "n": 7,
+        "total": 14
+      },
+      "topicPrecision": {
+        "n": 14,
+        "total": 16
+      },
+      "topicRecall": {
+        "n": 14,
+        "total": 44
+      },
+      "topicF1": {
+        "n": 28,
+        "total": 60
+      },
+      "missed": {
+        "n": 26,
+        "total": 33
+      },
+      "extra": {
+        "n": 2,
+        "total": 33
+      },
+      "partial": {
+        "n": 0,
+        "total": 0
+      },
+      "partExact": {
+        "n": 0,
+        "total": 33
+      }
+    },
+    "after": {
+      "size": 33,
+      "inScopeExact": {
+        "n": 8,
+        "total": 33
+      },
+      "multiExact": {
+        "n": 1,
+        "total": 11
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 16,
+        "total": 33
+      },
+      "recoverable": {
+        "n": 10,
+        "total": 33
+      },
+      "coverage": {
+        "n": 17,
+        "total": 33
+      },
+      "exactWhenOpened": {
+        "n": 8,
+        "total": 17
+      },
+      "topicPrecision": {
+        "n": 18,
+        "total": 21
+      },
+      "topicRecall": {
+        "n": 18,
+        "total": 44
+      },
+      "topicF1": {
+        "n": 36,
+        "total": 65
+      },
+      "missed": {
+        "n": 23,
+        "total": 33
+      },
+      "extra": {
+        "n": 3,
+        "total": 33
+      },
+      "partial": {
+        "n": 0,
+        "total": 0
+      },
+      "partExact": {
+        "n": 8,
+        "total": 33
+      }
+    },
+    "guidePrecision": {
+      "n": 2,
+      "total": 2
+    },
+    "guideRecall": {
+      "n": 2,
+      "total": 4
+    },
+    "guidePartExact": {
+      "n": 2,
+      "total": 4
+    },
+    "guideExtra": 0,
+    "guideMissed": 2,
+    "improved": 1,
+    "regressed": 0,
+    "unresolved": 25,
+    "outside": {
+      "guided": 0,
+      "lookup": 0,
+      "neither": 0
+    }
+  },
+  "overlap": {
+    "count": 5,
+    "template": 0,
+    "similar": 0,
+    "reference": 5
+  },
+  "withoutOverlap": {
+    "before": {
+      "size": 583,
+      "inScopeExact": {
+        "n": 15,
+        "total": 38
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 41,
+        "total": 545
+      },
+      "outOfScopeChoice": {
+        "n": 1,
+        "total": 545
+      },
+      "noCandidate": {
+        "n": 503,
+        "total": 545
+      },
+      "abstainInScope": {
+        "n": 22,
+        "total": 38
+      },
+      "recoverable": {
+        "n": 16,
+        "total": 38
+      },
+      "coverage": {
+        "n": 57,
+        "total": 583
+      },
+      "exactWhenOpened": {
+        "n": 15,
+        "total": 57
+      },
+      "topicPrecision": {
+        "n": 16,
+        "total": 60
+      },
+      "topicRecall": {
+        "n": 16,
+        "total": 39
+      },
+      "topicF1": {
+        "n": 32,
+        "total": 99
+      },
+      "missed": {
+        "n": 22,
+        "total": 38
+      },
+      "extra": {
+        "n": 42,
+        "total": 583
+      },
+      "partial": {
+        "n": 7,
+        "total": 16
+      },
+      "partExact": {
+        "n": 0,
+        "total": 0
+      }
+    },
+    "after": {
+      "size": 583,
+      "inScopeExact": {
+        "n": 15,
+        "total": 38
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 30,
+        "total": 545
+      },
+      "outOfScopeChoice": {
+        "n": 1,
+        "total": 545
+      },
+      "noCandidate": {
+        "n": 514,
+        "total": 545
+      },
+      "abstainInScope": {
+        "n": 22,
+        "total": 38
+      },
+      "recoverable": {
+        "n": 16,
+        "total": 38
+      },
+      "coverage": {
+        "n": 46,
+        "total": 583
+      },
+      "exactWhenOpened": {
+        "n": 15,
+        "total": 46
+      },
+      "topicPrecision": {
+        "n": 16,
+        "total": 47
+      },
+      "topicRecall": {
+        "n": 16,
+        "total": 39
+      },
+      "topicF1": {
+        "n": 32,
+        "total": 86
+      },
+      "missed": {
+        "n": 22,
+        "total": 38
+      },
+      "extra": {
+        "n": 31,
+        "total": 583
+      },
+      "partial": {
+        "n": 7,
+        "total": 16
+      },
+      "partExact": {
+        "n": 0,
+        "total": 0
+      }
+    },
+    "guidePrecision": {
+      "n": 6,
+      "total": 25
+    },
+    "guideRecall": {
+      "n": 6,
+      "total": 9
+    },
+    "guidePartExact": {
+      "n": 0,
+      "total": 0
+    },
+    "guideExtra": 19,
+    "guideMissed": 3,
+    "improved": 12,
+    "regressed": 1,
+    "unresolved": 52,
+    "outside": {
+      "guided": 23,
+      "lookup": 42,
+      "neither": 450
+    }
+  },
+  "advice": {
+    "pension-transition": {
+      "title": "退職から次の就職までの空白",
+      "answer": "国内で20歳以上60歳未満の人が退職で厚生年金を外れ、次の加入まで間が空くときは原則、第1号に切り替えます。第2号の配偶者の扶養に入る場合は第3号を確認します。",
+      "limit": "前職の資格喪失日と再就職先での資格取得日を確認してください。同じ月に入退社がある場合の保険料や、個別の扶養認定は別に確認が必要です。",
+      "refs": [
+        "pension.7",
+        "pension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「退職時の国民年金の手続き」",
+          "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+        }
+      ]
+    },
+    "leave-bonus": {
+      "title": "年休取得と賞与・昇給の査定",
+      "answer": "厚生労働省は、年休を取ったことで金額や支給基準に差をつけ、取得を事実上抑える不利益な取扱いをしないよう説明しています。",
+      "limit": "具体的な査定や規程の効力は個別の確認が必要です。年休の付与基準は下記の条文、査定の考え方は厚生労働省の案内で確認できます。",
+      "refs": [
+        "labor.39.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「年休取得と賞与等の査定」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html"
+        }
+      ]
+    },
+    "leave-hours": {
+      "title": "年休を時間単位・半日単位で取るには",
+      "answer": "時間単位の年休は、書面で労使協定を結んだ事業場で対象となる労働者が請求する仕組みです。上限は年5日分です。半日単位は、本人が希望し会社が同意して、1日単位の取得を妨げない場合に認められます。",
+      "limit": "労使協定の対象、使える時間数や申請手順は勤務先で確認してください。",
+      "refs": [
+        "labor.39.4"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「時間単位年休の要件」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q3.html"
+        },
+        {
+          "title": "厚生労働省「時間単位・半日単位の年休」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q3.html"
+        }
+      ]
+    },
+    "pension-survivors": {
+      "title": "家族を亡くしたときに確認する年金",
+      "answer": "亡くなった方の加入歴・納付状況と、生計を維持されていた遺族の続柄や年齢によって、遺族基礎年金と遺族厚生年金を別々に確認します。遺族基礎年金は要件を満たす子がいる配偶者または子が対象です。",
+      "limit": "遺族厚生年金では子のいない配偶者も該当し得ます。死亡日、亡くなった方の年金記録、遺族の構成を年金事務所で確認してください。受給の可否・額はここでは確定しません。",
+      "refs": [
+        "pension.37",
+        "pension.37_2",
+        "employeePension.58",
+        "employeePension.59"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「遺族年金」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html"
+        }
+      ]
+    },
+    "farewell-money": {
+      "title": "弔慰金は支払った人と実際の支給理由で分けます",
+      "answer": "個人から受ける社会通念上相当な香典は贈与税の対象外です。勤務先などからの弔慰金は実質的な退職手当部分を先に区別します。残りも業務上の死亡なら普通給与3年分、それ以外なら半年分を超える部分は退職手当金等として相続税の対象です。",
+      "limit": "勤務先の退職給与規程や支給の内訳を確認してください。すべての法人からの支払いに同じ基準を当てはめることはできません。",
+      "refs": [
+        "estate.3.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4120 弔慰金を受け取ったときの取扱い」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4120.htm"
+        },
+        {
+          "title": "国税庁「No.4405 贈与税がかからない場合」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4405.htm"
+        }
+      ]
+    },
+    "tax-liability": {
+      "title": "相続で引ける債務は死亡時に存在し、確実なものです",
+      "answer": "被相続人が亡くなったときに残っていた借入金や未払金などを確認します。金額だけでなく、実際に債務を負担する人が誰かも必要です。",
+      "limit": "非課税財産に関する債務などは例外です。放棄や遺贈を含む場合や、どの財産から控除できるかは個別に確認します。",
+      "refs": [
+        "estate.13.1",
+        "estate.14.1"
+      ],
+      "sources": [
+        {
+          "title": "国税庁「No.4126 相続財産から控除できる債務」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4126.htm"
+        }
+      ]
+    },
+    "tax-visitor": {
+      "title": "外国籍や留学生というだけでは所得税の扱いは決まりません",
+      "answer": "所得税法上の居住者は国内に住所がある人、または引き続き1年以上国内に居所がある人です。非居住者への支払いは、所得の種類や租税条約によって源泉徴収の扱いが変わります。",
+      "limit": "生活の本拠、滞在期間、仕事をした場所、相手国との条約や届出を確認します。個別に免税となるかは判断していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.2875 居住者と非居住者の区分」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2875.htm"
+        },
+        {
+          "title": "国税庁「No.2884 非居住者等に対する源泉徴収・源泉徴収の税率」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2884.htm"
+        }
+      ]
+    },
+    "land-value": {
+      "title": "普通借地権の相続税評価では自用地の価額と借地権割合を使います",
+      "answer": "一般的には、その土地を自分で使うとしたときの価額に、路線価図や評価倍率表などで確認した借地権割合を掛けます。",
+      "limit": "どこまでを一つの土地として評価するかは契約と利用状況などで変わります。定期借地権等の評価や取引慣行がない地域は別に確認します。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.4611 借地権の評価」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4611.htm"
+        }
+      ]
+    },
+    "pension-leaving": {
+      "title": "出国後の脱退一時金は将来の加入期間にも影響します",
+      "answer": "日本国籍がなく、公的年金の資格を失って日本に住所がない人は、納付済期間等の要件を満たし老齢年金の受給資格期間が足りない場合などに脱退一時金を請求できることがあります。",
+      "limit": "受け取ると請求前のすべての期間が日本の年金加入期間から外れます。資格喪失日や住所を失った日からの2年の期限、年金の受給権、社会保障協定による通算を先に確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "日本年金機構「脱退一時金の制度」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html"
+        },
+        {
+          "title": "日本年金機構「脱退一時金を受け取るときの注意点」",
+          "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/sonota-kyufu/dattai-ichiji/2020042808.html"
+        }
+      ]
+    },
+    "pension-workplace": {
+      "title": "肩書だけでは厚生年金の加入は決まりません",
+      "answer": "勤務先が適用事業所か、そこでどのように働き報酬を得ているか、常用の従業員か、短時間勤務の要件を満たすかなどを確認します。",
+      "limit": "職名と年齢だけで判断せず、法人や事業所の種類、契約、勤務実態、報酬を年金事務所で確認してください。",
+      "refs": [
+        "employeePension.6",
+        "employeePension.9",
+        "employeePension.12"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+          "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+        }
+      ]
+    },
+    "premium-credit": {
+      "title": "社会保険料控除は、実際に支払った人と金額で考えます",
+      "answer": "本人のほか、生計を一にする配偶者や親族が負担すべき社会保険料を支払った場合も対象です。基本はその年に実際に支払った額や給与・年金から引かれた額の全額です。",
+      "limit": "誰の口座から支払われたか、誰の年金から引かれたか、控除証明書や領収書を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁「No.1130 社会保険料控除」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm"
+        }
+      ]
+    },
+    "pension-special": {
+      "title": "65歳前の特別支給は生年月日と加入歴を確認",
+      "answer": "特別支給の老齢厚生年金には、生年月日、受給資格期間10年以上、厚生年金保険等への加入1年以上、支給開始年齢への到達などの条件があります。",
+      "limit": "共済や長期加入者の特例もあるため、年齢だけで受給開始を決められません。通常の支給要件は下の条文、特別支給の対象と年齢は機構の表で確かめてください。",
+      "refs": [
+        "employeePension.42"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「特別支給の老齢厚生年金」",
+          "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-02.html"
+        }
+      ]
+    },
+    "pension-extension": {
+      "title": "70歳以降の厚生年金は受給資格に届かない場合の特例",
+      "answer": "通常の厚生年金の加入は70歳未満までです。70歳以降も働き、老齢年金の受給資格期間が足りない人は、期間を満たすまでの高齢任意加入を検討できます。増額だけを目的とする制度ではありません。",
+      "limit": "適用事業所での勤務や加入記録を年金事務所へ伝え、申出の要件を確認してください。下の条文は通常の加入年齢の規定です。",
+      "refs": [
+        "employeePension.9"
+      ],
+      "sources": [
+        {
+          "title": "日本年金機構「70歳以上の高齢任意加入」",
+          "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/koureininni.html"
+        }
+      ]
+    },
+    "patent-fast": {
+      "title": "日本の特許出願では、審査請求と早期審査を同時に申請できます",
+      "answer": "特許庁は、同時に申し込むときは事情説明書の「その他」に審査請求済みと記すことを勧めています。審査請求料の納付を繰り延べている場合、早期審査の申請時までに手続補正書で納付します。",
+      "limit": "早期審査の対象要件はほかにもあります。手数料や個別の申請方法は特許庁の資料で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "特許庁「早期審査の手続」",
+          "url": "https://www.jpo.go.jp/system/laws/rule/guideline/document/syutugan_tetuzuki/02_13-1.pdf#page=1",
+          "locator": "第十三節 I 1(1) 1ページ"
+        },
+        {
+          "title": "特許庁「早期審査・早期審理（特許出願）についてのQ&A」",
+          "url": "https://www.jpo.go.jp/faq/yokuaru/patent/soukishinri_shinsa.html",
+          "locator": "問7・問78"
+        }
+      ]
+    },
+    "patent-withdraw": {
+      "title": "特許の審判請求を取り下げるときは、答弁書の提出も確認します",
+      "answer": "審判請求は審決の確定まで取り下げられます。特許法134条1項の答弁書が出た後に取り下げるには相手方の承諾が必要です。",
+      "limit": "審判請求の取下げと訴訟の取下げは区別します。係属中の訴訟への影響や、書類の到達時点で効力が生じたかは判断していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "e-Gov「特許法」",
+          "url": "https://laws.e-gov.go.jp/law/334AC0000000121",
+          "locator": "第48条の3・第155条・第178条（2026年12月18日時点）"
+        }
+      ]
+    },
+    "hours-limits": {
+      "title": "時間外と法定休日の労働は合計して比べます",
+      "answer": "一般の上限規制では、月の時間外80時間と休日労働20時間で計100時間になると「100時間未満」を満たしません。合計が前月90時間、今月70時間なら2か月平均は80時間で上限以内です。今月が71時間なら平均80.5時間で超えます。",
+      "limit": "第6項2号・3号の例です。2〜6か月のすべての平均、協定の限度、業務別の特則も確認します。第1号の有害業務の制限や刑罰の判断は含みません。",
+      "refs": [
+        "labor.36.6"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「時間外労働の上限規制・労基法36条6項違反となる場合」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q6.html"
+        }
+      ]
+    }
+  }
+}
