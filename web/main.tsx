@@ -55,6 +55,18 @@ const compoundFailure = () => ({
     </section>
   ),
 })
+const ExternalResults = lazy(() =>
+  import('./external/index.tsx').catch(() => ({
+    default: () => (
+      <section role="alert" className="panel empty">
+        <h1>質問の評価を読み込めませんでした</h1>
+        <button className="button outline" onClick={() => location.reload()}>
+          再読み込み
+        </button>
+      </section>
+    ),
+  })),
+)
 const CompoundReport = lazy(() => import('./consult/compound-report.tsx').catch(compoundFailure))
 const JourneyView = lazy(() => import('./consult/journey.tsx').catch(compoundFailure))
 const ConsultInspector = lazy(() =>
@@ -149,6 +161,11 @@ function App() {
   useEffect(() => {
     if (/^#results\/readings(?:\/|$)/.test(fragment)) {
       document.title = (studyFor(fragment.split('/')[2])?.topic ?? '事例を読み解く') + ' | 条文ラボ'
+      return
+    }
+    if (/^#results\/unknown(?:\/|$)/.test(fragment)) {
+      document.title =
+        (fragment === '#results/unknown/try' ? '手元の質問で試す' : '初めて見る質問での評価') + ' | 条文ラボ'
       return
     }
     if (fragment.startsWith('#results/compound/')) {
@@ -380,6 +397,10 @@ function App() {
             ) : (
               <CompoundReport ask={askExample} />
             )}
+          </Suspense>
+        ) : page === 'results' && /^#results\/unknown(?:\/|$)/.test(fragment) ? (
+          <Suspense fallback={<p role="status">質問の評価を読み込み中…</p>}>
+            <ExternalResults fragment={fragment} />
           </Suspense>
         ) : page === 'results' && fragment === '#results/audit' ? (
           <LiveAudit />

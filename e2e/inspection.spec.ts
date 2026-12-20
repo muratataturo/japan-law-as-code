@@ -25,7 +25,7 @@ async function download(page: Page, label: string, filename: string) {
 test('相談から検査記録を開き、質問順・条文・ダウンロードしたログを照合できる', async ({ page }) => {
   test.setTimeout(120_000)
   await page.goto('./#ask')
-  await page.locator('.ask-local a').click()
+  await page.locator('.ask-local a[href="#results/consult"]').click()
   const e = examples.find((x) => x.id === 'break-overtime')!
   await checkRow(page, e.id)
   await expect(page.locator('.trace-outcome')).toContainText('判定ログが一致')

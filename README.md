@@ -1,6 +1,6 @@
 # 条文ラボ　Japan Law as Code
 
-[初めて見る質問での測定結果](docs/external-results.md)を公開しました。外部FAQ 1,371件で、必要なテーマの取りこぼしと、対象外の質問で確認を始める誤りを分けて調べました。
+[外部FAQ 1,371問の評価](https://muratataturo.github.io/japan-law-as-code/#results/unknown)で、初回測定時の取りこぼしと誤開始を行ごとに確認できます。[自分の質問で試す](https://muratataturo.github.io/japan-law-as-code/#results/unknown/try) · [初回結果と再現方法](docs/external-results.md)
 
 [**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
