@@ -786,3 +786,26 @@
     font-size: clamp(11px, 3.4vw, 13px);
   }
 }
+@media (max-width: 610px) {
+  .faq-sessions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px 8px;
+    padding: 5px;
+    background: #eef2ee;
+    border-radius: 12px;
+    border-bottom: 0;
+  }
+  .faq-sessions a {
+    border-radius: 8px;
+    font-size: 13px;
+    text-align: center;
+    border: none;
+    padding: 10px 2px;
+  }
+  .faq-sessions a[aria-current],
+  .faq-sessions a:hover {
+    background: white;
+    box-shadow: 0 1px 5px #152b1f16;
+  }
+}

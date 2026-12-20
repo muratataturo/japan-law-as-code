@@ -200,7 +200,10 @@ function RecordTools({ hits }: { hits: EvidenceHit[] }) {
       </span>
       <div className="ev-log-actions">
         <External href={github('docs/evidence-search.md')}>検索方法</External>
-        <External href={github('docs/retrieval-results.md')}>初回140問の検査</External>
+        <a className="text-link" href="#results/unknown/retrieval">
+          初回140問の検査
+          <ArrowUpRight size={14} />
+        </a>
       </div>
     </details>
   )

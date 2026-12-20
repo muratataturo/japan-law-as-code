@@ -189,6 +189,7 @@ export default function Second({ group, initial }: { group?: string; initial?: s
         <a aria-current="page" href={root}>
           新しい588問
         </a>
+        <a href="#results/unknown/retrieval">条文検索 140問</a>
       </nav>
       <nav className="faq-tabs second-tabs" aria-label="質問の集合">
         {choices.map((s) => (
