@@ -6,6 +6,8 @@
 
 [比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second)では、[自転車の例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second/bicycle/bike-4)や[労働の例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second/work/work4-3)のように、計算と案内の不一致を行ごとに確認できます。見出しは実装側が結果を記録した後に検索用に用意した要約です。測定には原問を使い、要約は予測・採点に入力していません。
 
+この質問を改善に使った後の[再検査と未対応の内訳](external-known.md)は別に記録しています。
+
 ## 1問ずつ比較した結果
 
 矢印の左側が[初回と同じ版](https://github.com/muratataturo/japan-law-as-code/tree/1c22e7ef8bfeb25942ff86de1d192257ed53accb)、右側が[手続案内と質問の解釈を修正した版](https://github.com/muratataturo/japan-law-as-code/tree/a58e3c19cb53ddd542c77d6307eed693cb38bbcd)です。選択肢の提案だけ、案内だけ、条文検索だけなら自動開始に数えません。

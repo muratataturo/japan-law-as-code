@@ -12,6 +12,8 @@
 
 [外部FAQ 1,371問の評価](https://muratataturo.github.io/japan-law-as-code/#results/unknown)で、初回測定時の取りこぼしと誤開始を行ごとに確認できます。[修正前後の比較](https://muratataturo.github.io/japan-law-as-code/#results/unknown/again)では、計算を始めなかった質問に案内や条文を出せたかも調べられます。[再現手順](docs/external-regression.md)があります。[自分の質問で試す](https://muratataturo.github.io/japan-law-as-code/#results/unknown/try) · [初回結果と再現方法](docs/external-results.md)
 
+[既知の質問での再検査](https://muratataturo.github.io/japan-law-as-code/#results/unknown/known)では初見の誤りと修正後を比較できます。計算対象外で制度案内・条文照会・聞き返し・候補のいずれも出ない原問は第1回1,165問、第2回426問です。[2,022件の内訳と再現手順](docs/external-known.md)で確認できます。
+
 ## 試せること
 
 [民法709条と710条を読み比べる](docs/articles.md)こともできます。**69法令・35,036項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
