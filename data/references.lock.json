@@ -27,6 +27,20 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
+      "examples": [
+        "finalpay-seven"
+      ],
+      "rules": [
+        "finalpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 51125,
+      "sha256": "2c21cd4539edf8789a3281284fce67ca41b3be532d0867bd3c9d1692a2b7fc42",
+      "htmlTitle": "よくあるご質問（退職・解雇・雇止め）｜大阪労働局"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002093685.pdf",
       "examples": [
         "notice-twenty"
@@ -94,17 +108,46 @@
       "htmlTitle": "あなたの賃金を比較チェック｜最低賃金制度"
     },
     {
+      "url": "https://www.bosei-navi.mhlw.go.jp/glossary/returntowork01.html",
+      "examples": [
+        "feeding-eleven"
+      ],
+      "rules": [
+        "feeding"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27264,
+      "sha256": "28fea842abb028781eb6019226efb8076491cecca41d152740a7bd207463c09e",
+      "htmlTitle": "育児時間｜母性健康管理に関する用語辞典｜働く女性の心とからだの応援サイト（厚生労働省）"
+    },
+    {
       "url": "https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html",
       "examples": [
         "postpartum-week6",
-        "postpartum-week7"
+        "postpartum-week7",
+        "prenatal-single"
       ],
-      "rules": [],
+      "rules": [
+        "prenatal"
+      ],
       "fragments": [],
       "type": "text/html",
       "bytes": 34995,
       "sha256": "c8cf73ca8213129317f6ca2a6315711f27225ced528cf2cdafc6f4048ff7e06b",
       "htmlTitle": "産前・産後休業を取るときは｜働きながら妊娠・出産を迎えるために｜働く女性の心とからだの応援サイト（厚生労働省）"
+    },
+    {
+      "url": "https://www.bosei-navi.mhlw.go.jp/senmon/senmon18.html",
+      "examples": [],
+      "rules": [
+        "prenatal"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27452,
+      "sha256": "525793962322c9c6a266f88251a40e1f604304e60c80ec64c72fa1b932ba789b",
+      "htmlTitle": "帝王切開の場合の、産前休業の日数の算出方法を知りたい。｜専門家がお答えします｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
       "url": "https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf",
@@ -135,6 +178,21 @@
       "type": "application/pdf",
       "bytes": 783374,
       "sha256": "51017f6802e8f7c9ead80c6b24730f3eb147b7532d612079e5d350cf060641b8"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/pdf/shakaijinmukeshiryou_2_1.pdf",
+      "examples": [
+        "premium-night"
+      ],
+      "rules": [
+        "premium"
+      ],
+      "fragments": [
+        "#page=9"
+      ],
+      "type": "application/pdf",
+      "bytes": 1322810,
+      "sha256": "2a330e76e30e080ae0de765f9c12e5f24e3a19fe1bbfff7d7c666b05653ddf99"
     },
     {
       "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html",
@@ -356,6 +414,20 @@
       "htmlTitle": "訪問購入_国民生活センター"
     },
     {
+      "url": "https://www.kourei-koyou.mhlw.go.jp/businessowner.html",
+      "examples": [
+        "retirement-sixty"
+      ],
+      "rules": [
+        "retirement"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 56468,
+      "sha256": "9c3146cd0420a81c97b34463e33cb8d422c689f153b5e0835be8e00be36c257b",
+      "htmlTitle": "事業主の方へ｜高齢者雇用対策のポータルサイト｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html",
       "examples": [
         "break-duty"
@@ -366,6 +438,20 @@
       "bytes": 50633,
       "sha256": "a5df44387a94e35d80c15d2fd7683bb12be1f643254dc436e2ad79d932675c9d",
       "htmlTitle": "私の職場では、昼休みに電話や来客対応をする昼当番が月に２～３回ありますが、このような場合は勤務時間に含まれるのでしょうか。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html",
+      "examples": [
+        "suspension-minimum"
+      ],
+      "rules": [
+        "suspension"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50283,
+      "sha256": "f3091da93094a9358aaf9f106b9a46011d9f46c65ac8826b64021350494e165f",
+      "htmlTitle": "会社の都合で仕事を休まされている。休んでいる分の補償はないのか。｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/churoi/chyousei_jirei/dl/12.pdf",
@@ -431,6 +517,62 @@
       "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
     },
     {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/",
+      "examples": [
+        "childcare-two"
+      ],
+      "rules": [
+        "childcare"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20105,
+      "sha256": "281f85f8de6b461cda6347555a6ee316a682762fb4fe33aeb710726eb0328ad5",
+      "htmlTitle": "子の看護等休暇｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/paternity/",
+      "examples": [
+        "papaleave-max"
+      ],
+      "rules": [
+        "papaleave"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 24059,
+      "sha256": "1044db3c0cf90ccc99837646aa60ce08a38fe9c0b446d1601779925e96872979",
+      "htmlTitle": "産後パパ育休｜育児休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html",
+      "examples": [
+        "careleave-max"
+      ],
+      "rules": [
+        "careleave"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23339,
+      "sha256": "0b72cc030db12d23993f1105ca248f999e836151f27be9e17110a79b40ae1e42",
+      "htmlTitle": "介護休業｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/",
+      "examples": [
+        "carebreak-one"
+      ],
+      "rules": [
+        "carebreak"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21277,
+      "sha256": "61a5cae2c86e5a26598311457eb8bcc852e01a69a694782ecf1d3f5cd62b16f1",
+      "htmlTitle": "介護休暇｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
       "examples": [
         "wage-commission-c",
@@ -448,6 +590,22 @@
       "bytes": 56820,
       "sha256": "973d48040c09f3dcd5f3dec9fb007fd1bc96767e5a849fce317d2433ac52bdaa",
       "htmlTitle": "最低賃金額以上かどうかを確認する方法｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html",
+      "examples": [
+        "dayoff-one",
+        "hours-exact"
+      ],
+      "rules": [
+        "dayoff",
+        "hours"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 58168,
+      "sha256": "dd1c172c3a02f0dd94d9038703dc359aad2a32474ff5c023a83a740e2c34b77d",
+      "htmlTitle": "労働時間・休日 ｜厚生労働省"
     },
     {
       "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001399558.pdf",
@@ -937,6 +1095,50 @@
       "type": "application/pdf",
       "bytes": 5022145,
       "sha256": "39a53d2d94f24b3db1345d0081bc8d53484e9d15d0cd7bf5f42fc7b02af2a3de"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/36_pact.html",
+      "examples": [
+        "overtime-month",
+        "workload-hundred"
+      ],
+      "rules": [
+        "overtime",
+        "workload"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26031,
+      "sha256": "2c5739c9f9ff965029e2468ae14de56d41cbc1a5c15a6d053e4e939a3e54c856",
+      "htmlTitle": "時間外労働の上限について｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q2.html",
+      "examples": [
+        "protection-end"
+      ],
+      "rules": [
+        "protection"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16342,
+      "sha256": "72a7e7945694e62e47675e7f77db2e1fba144708c74c3d984cdd312aa75aacbd",
+      "htmlTitle": "解雇ができない時期はありますか。&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q1.html",
+      "examples": [
+        "regulations-ten"
+      ],
+      "rules": [
+        "regulations"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17266,
+      "sha256": "9f1219824c0347fe7ffc22dcfdda24515fb79c6ec16d779ef905fc61efbc8d6a",
+      "htmlTitle": "就業規則は必ず作成しなければならないのですか。｜事業者・労務管理担当の方のQ&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
     },
     {
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",

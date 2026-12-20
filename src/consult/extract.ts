@@ -1,5 +1,6 @@
 import type { Facts, Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
+import { workplaceFacts } from './workplace.ts'
 import { roadFacts } from './road.ts'
 import { japanDay } from './options.ts'
 import { readReply } from './reply.ts'
@@ -214,7 +215,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
           .normalize('NFKC')
           .replace(/(?<![\d./-])(\d{4})([/-])(\d{1,2})\2(\d{1,2})(?=から\d)/g, '$1年$3月$4日')
       : question
-  const text = unambiguousText(original)
+  const text = unambiguousText(original.replace(/どう違う(?=[？?。]|$)/g, 'の違い'))
   if (!text) return {}
   const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
   const s = hasDate ? normalizeDates(text) : text
@@ -223,6 +224,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (!unambiguousText(quantities)) return {}
   const facts = suggestions(rule.id, rule.id === 'break' ? hours(s) : quantities)
   Object.assign(facts, labelledFacts(rule, quantities, today))
+  workplaceFacts(rule, quantities, facts, today)
   if (rule.id === 'wage') {
     const place = workplace(rule, s)
     if (place) facts.prefecture = place

@@ -113,7 +113,7 @@ export function paragraphMatcher(query: string, catalog: CatalogRow[] = []) {
       const [, name, article, paragraph] = match
       const [, actual, number] = location.match(/^(.*?)第(\d+項)$/)!
       return (
-        (!name || names.some((n) => normal(n).includes(name))) &&
+        (!name || names.some((n) => articleNumbers(normal(n)).includes(name))) &&
         (!article || article === actual) &&
         (!paragraph || paragraph === number)
       )

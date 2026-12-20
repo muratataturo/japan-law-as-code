@@ -2725,5 +2725,586 @@
         ]
       }
     ]
+  },
+  {
+    "file": "workplace",
+    "title": "10人の事業場を作成届出義務から外す",
+    "before": "workers >= 10",
+    "after": "workers > 10",
+    "caught": [
+      "regulations-ten"
+    ],
+    "differences": [
+      {
+        "id": "regulations-ten",
+        "rule": "regulations",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "休業終了後30日目を解雇制限から外す",
+    "before": "elapsed <= 30",
+    "after": "elapsed < 30",
+    "caught": [
+      "protection-end"
+    ],
+    "differences": [
+      {
+        "id": "protection-end",
+        "rule": "protection",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "restricted",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "1日8時間1分を超過なしとする",
+    "before": "longest - 480",
+    "after": "longest - 481",
+    "caught": [
+      "hours-day"
+    ],
+    "differences": [
+      {
+        "id": "hours-day",
+        "rule": "hours",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "dayOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "週44時間制を一般の制度に誤適用する",
+    "before": "weekOver = Math.max(0, weekly - 2400)",
+    "after": "weekOver = Math.max(0, weekly - 2640)",
+    "caught": [
+      "hours-week"
+    ],
+    "differences": [
+      {
+        "id": "hours-week",
+        "rule": "hours",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "weekOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "4週制の必要休日を5日にする",
+    "before": "cycle === 'week' ? 1 : 4",
+    "after": "cycle === 'week' ? 1 : 5",
+    "caught": [
+      "dayoff-four"
+    ],
+    "differences": [
+      {
+        "id": "dayoff-four",
+        "rule": "dayoff",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "対象期間3か月超の1年単位の変形制にも月45時間を適用する",
+    "before": "annual ? 42 : 45",
+    "after": "annual ? 45 : 45",
+    "caught": [
+      "overtime-variable"
+    ],
+    "differences": [
+      {
+        "id": "overtime-variable",
+        "rule": "overtime",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "extra",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "休日労働込みの単月100時間を許容する",
+    "before": "combined < limit :",
+    "after": "combined <= limit :",
+    "caught": [
+      "workload-hundred"
+    ],
+    "differences": [
+      {
+        "id": "workload-hundred",
+        "rule": "workload",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "複数月の月平均80時間を上限超過とする",
+    "before": ": combined <= limit",
+    "after": ": combined < limit",
+    "caught": [
+      "workload-eighty"
+    ],
+    "differences": [
+      {
+        "id": "workload-eighty",
+        "rule": "workload",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "月60時間を超える部分を通常の時間外割増とする",
+    "before": "over: 50, holiday: 35",
+    "after": "over: 25, holiday: 35",
+    "caught": [
+      "premium-night"
+    ],
+    "differences": [
+      {
+        "id": "premium-night",
+        "rule": "premium",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "extraRate",
+            "expected": 75,
+            "actual": 50
+          },
+          {
+            "key": "totalRate",
+            "expected": 175,
+            "actual": 150
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "深夜の割増を加算せず高い方だけにする",
+    "before": "base + midnight",
+    "after": "Math.max(base, midnight)",
+    "caught": [
+      "premium-night",
+      "premium-holiday"
+    ],
+    "differences": [
+      {
+        "id": "premium-night",
+        "rule": "premium",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "extraRate",
+            "expected": 75,
+            "actual": 50
+          },
+          {
+            "key": "totalRate",
+            "expected": 175,
+            "actual": 150
+          }
+        ]
+      },
+      {
+        "id": "premium-holiday",
+        "rule": "premium",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "extraRate",
+            "expected": 60,
+            "actual": 35
+          },
+          {
+            "key": "totalRate",
+            "expected": 160,
+            "actual": 135
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "平均賃金の60％ちょうどで不足とする",
+    "before": "paid * 5 >= numerator",
+    "after": "paid * 5 > numerator",
+    "caught": [
+      "suspension-minimum"
+    ],
+    "differences": [
+      {
+        "id": "suspension-minimum",
+        "rule": "suspension",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "enough",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "退職後の請求から7日目を期限超過にする",
+    "before": "afterRequest <= 7",
+    "after": "afterRequest < 7",
+    "caught": [
+      "finalpay-seven"
+    ],
+    "differences": [
+      {
+        "id": "finalpay-seven",
+        "rule": "finalpay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "多胎妊娠にも産前6週間を適用する",
+    "before": "? 14 : 6",
+    "after": "? 6 : 6",
+    "caught": [
+      "prenatal-twins"
+    ],
+    "differences": [
+      {
+        "id": "prenatal-twins",
+        "rule": "prenatal",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weeks",
+            "expected": 14,
+            "actual": 6
+          },
+          {
+            "key": "days",
+            "expected": 98,
+            "actual": 42
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "満1歳も育児時間の対象とする",
+    "before": "infantMonths < 12",
+    "after": "infantMonths <= 12",
+    "caught": [
+      "feeding-year"
+    ],
+    "differences": [
+      {
+        "id": "feeding-year",
+        "rule": "feeding",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "times",
+            "expected": 0,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "定年60歳を下限未満とする",
+    "before": "retirementAge >= 60",
+    "after": "retirementAge > 60",
+    "caught": [
+      "retirement-sixty"
+    ],
+    "differences": [
+      {
+        "id": "retirement-sixty",
+        "rule": "retirement",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumMet",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "定年65歳にも65歳までの雇用確保措置を課す",
+    "before": "retirementAge < 65",
+    "after": "retirementAge <= 65",
+    "caught": [
+      "retirement-sixtyfive"
+    ],
+    "differences": [
+      {
+        "id": "retirement-sixtyfive",
+        "rule": "retirement",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "measures",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "子が2人の看護等休暇を5日とする",
+    "before": "childrenCount >= 2",
+    "after": "childrenCount > 2",
+    "caught": [
+      "childcare-two"
+    ],
+    "differences": [
+      {
+        "id": "childcare-two",
+        "rule": "childcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 10,
+            "actual": 5
+          },
+          {
+            "key": "remaining",
+            "expected": 7,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "対象家族3人の介護休暇を15日とする",
+    "before": "familyCount === 1 ? 5 : 10",
+    "after": "familyCount === 1 ? 5 : familyCount * 5",
+    "caught": [
+      "carebreak-three"
+    ],
+    "differences": [
+      {
+        "id": "carebreak-three",
+        "rule": "carebreak",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 10,
+            "actual": 15
+          },
+          {
+            "key": "remaining",
+            "expected": 10,
+            "actual": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "介護休業の通算を1日短くする",
+    "before": "careTimes,\n      93,",
+    "after": "careTimes,\n      92,",
+    "caught": [
+      "careleave-max"
+    ],
+    "differences": [
+      {
+        "id": "careleave-max",
+        "rule": "careleave",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "maxDays",
+            "expected": 93,
+            "actual": 92
+          },
+          {
+            "key": "daysOk",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workplace",
+    "title": "出生時育児休業の分割を3回までにする",
+    "before": "birthTimes,\n      28,\n      2,",
+    "after": "birthTimes,\n      28,\n      3,",
+    "caught": [
+      "papaleave-max",
+      "papaleave-three"
+    ],
+    "differences": [
+      {
+        "id": "papaleave-max",
+        "rule": "papaleave",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "maxTimes",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "papaleave-three",
+        "rule": "papaleave",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "timesOk",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

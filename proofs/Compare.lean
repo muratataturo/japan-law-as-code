@@ -164,9 +164,54 @@ def compareRoad : IO Unit := do
     for metres in [1,3,5,10] do
       emit "zone" [cm, metres, bit (inZone cm metres)]
 
+def compareWork : IO Unit := do
+  for n in [:366] do
+    if n > 0 then
+      emit "regulations" [n, bit (rulesNeeded n)]
+    emit "protection" [n, bit (dismissalBar n)]
+    emit "finalpay" [n, requestGap n]
+    if n > 0 && n ≤ 125 then
+      emit "retirement" [n, bit (retirementFloor n), bit (retention n)]
+    if n ≤ 240 then
+      emit "feeding" [n, feedingPeriods n]
+  for d in [:1441] do
+    for w in [d, d*5, d*7, 2399, 2400, 2401] do
+      if d ≤ w && w ≤ d*7 then
+        let s := normalExcess d w
+        emit "hours" [d, w, s.1, s.2]
+  for four in [false,true] do
+    for n in [:if four then 29 else 8] do
+      emit "dayoff" [bit four, n, restGap four n]
+  for year in [false,true] do
+    for varied in [false,true] do
+      let minutes := extensionMinutes year varied
+      for n in [:minutes+61] do
+        emit "overtime" [bit year, bit varied, n, minutes, n - minutes]
+  for months in [1:7] do
+    let bound := if months = 1 then 6000 else months*4800
+    for total in [:bound+61] do
+      emit "workload" [months, total, bit (combinedLimit months total)]
+  for night in [false,true] do
+    for k in [:4] do
+      emit "premium" [k, bit night, premiumPercent k night]
+    emit "prenatal" [bit night, prenatalWeeks night]
+  for avg in [1:20001] do
+    let minPay := minimumPaid avg
+    for paid in [minPay-1,minPay,minPay+1] do
+      emit "suspension" [avg,paid,bit (decide (minPay ≤ paid))]
+  for count in [1:101] do
+    let limit := familyDays count
+    for used in [:limit+1] do
+      emit "familydays" [count,used,limit,limit-used]
+  for birth in [false,true] do
+    for days in [1:121] do
+      for n in [1:min days 6 + 1] do
+        emit "leaveperiod" [bit birth,days,n,bit (withinPeriod birth days n)]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
+  compareWork
   compareContracts
   comparePeriods
   compareHolidays calendarPath

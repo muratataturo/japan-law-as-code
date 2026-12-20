@@ -53,6 +53,76 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'regulations':
+      equal(decide(kind, { workers: x, applicability }).values.required, y)
+      break
+    case 'protection':
+      for (const reason of ['injury', 'birth'])
+        equal(decide(kind, { reason, elapsed: x, applicability }).values.restricted, y)
+      break
+    case 'hours': {
+      const d = decide(kind, { longest: x, weekly: y, applicability })
+      equal(d.values.dayOver, z)
+      equal(d.values.weekOver, u)
+      equal(d.status, z + u ? 'unmet' : 'met')
+      break
+    }
+    case 'dayoff': {
+      const d = decide(kind, { cycle: x ? 'four' : 'week', daysOff: y })
+      equal(d.values.missing, z)
+      equal(d.status, z ? 'unmet' : 'met')
+      break
+    }
+    case 'overtime': {
+      const d = decide(kind, { regime: y ? 'annual' : 'ordinary', window: x ? 'year' : 'month', extended: z })
+      equal(d.values.limitMinutes, u)
+      equal(d.values.extra, v)
+      equal(d.status, v ? 'unmet' : 'met')
+      break
+    }
+    case 'workload':
+      equal(decide(kind, { span: x, combined: y, applicability }).status, z ? 'met' : 'unmet')
+      break
+    case 'premium': {
+      const d = decide(kind, { band: ['regular', 'extra', 'over', 'holiday'][x], night: y ? 'yes' : 'no' })
+      equal(d.values.extraRate, z)
+      equal(d.values.totalRate, z + 100)
+      break
+    }
+    case 'suspension':
+      equal(decide(kind, { averagePay: x, paid: y, applicability }).status, z ? 'met' : 'unmet')
+      break
+    case 'finalpay':
+      equal(decide(kind, { afterRequest: x, applicability }).values.over, y)
+      break
+    case 'prenatal':
+      equal(decide(kind, { pregnancy: x ? 'multiple' : 'single' }).values.weeks, y)
+      break
+    case 'feeding':
+      equal(decide(kind, { infantMonths: x, applicability }).values.times, y)
+      break
+    case 'retirement': {
+      const v = decide(kind, { retirementAge: x, applicability }).values
+      equal(v.minimumMet, y)
+      equal(v.measures, z)
+      break
+    }
+    case 'familydays':
+      for (const r of [
+        decide('childcare', { childrenCount: x, childUsed: y, applicability }),
+        decide('carebreak', { familyCount: x, careUsed: y, applicability }),
+      ]) {
+        equal(r.values.limit, z)
+        equal(r.values.remaining, u)
+      }
+      break
+    case 'leaveperiod': {
+      const r = x
+        ? decide('papaleave', { birthDays: y, birthTimes: z, applicability })
+        : decide('careleave', { careDays: y, careTimes: z, applicability })
+      equal(r.status, u ? 'met' : 'unmet')
+      break
+    }
     case 'thresholds': {
       for (const id of ['alcohol', 'tobacco']) equal(decide(id, { age: x }).values.ageEligible, y)
       equal(decide('blueticket', { age: x }).values.ageEligible, z)
@@ -421,6 +491,18 @@ try {
     counts[key] = (counts[key] ?? 0) + 1
   }
   assert.deepEqual(Object.keys(byRule).sort(), ruleNames, 'Missing TypeScript differential check')
+  assert.equal(counts.regulations, 365)
+  assert.equal(counts.protection, 366)
+  assert.equal(counts.finalpay, 366)
+  assert.equal(counts.retirement, 125)
+  assert.equal(counts.feeding, 241)
+  assert.equal(counts.dayoff, 37)
+  assert.equal(counts.overtime, (45 + 42 + 360 + 320) * 60 + 61 * 4)
+  assert.equal(counts.workload, 6000 + 4800 * 20 + 61 * 6)
+  assert.equal(counts.premium, 8)
+  assert.equal(counts.suspension, 20000 * 3)
+  assert.equal(counts.familydays, 6 + 99 * 11)
+  assert.equal(counts.leaveperiod, (120 * 6 - 15) * 2)
   assert.equal(counts.thresholds, 126)
   assert.equal(counts.license, 126 * 12)
   assert.equal(counts.sidewalk, 126 * 4 * 2)

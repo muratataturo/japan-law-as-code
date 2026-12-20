@@ -17,6 +17,20 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  regulations: { workers: [5, 9, 10, 15, 30] },
+  protection: { elapsed: [0, 1, 14, 30, 31] },
+  hours: { longest: [360, 450, 480, 540], weekly: [1800, 2100, 2400, 2520] },
+  dayoff: { daysOff: [0, 1, 2, 3, 4] },
+  overtime: { extended: [1200, 2400, 2520, 2700, 3600] },
+  workload: { span: [1, 2, 3, 4, 5, 6], combined: [4200, 4800, 5400, 6000] },
+  suspension: { averagePay: [8000, 10000, 12000, 15000], paid: [0, 4800, 6000, 7200, 9000] },
+  finalpay: { afterRequest: [0, 3, 7, 8, 14] },
+  feeding: { infantMonths: [3, 6, 11, 12] },
+  retirement: { retirementAge: [59, 60, 63, 65, 70] },
+  childcare: { childrenCount: [1, 2, 3], childUsed: [0, 1, 3, 5] },
+  carebreak: { familyCount: [1, 2, 3], careUsed: [0, 1, 3, 5] },
+  careleave: { careDays: [14, 30, 60, 93, 94], careTimes: [1, 2, 3, 4] },
+  papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   childseat: { age: [0, 3, 5, 6, 7] },
   sidewalk: { age: [12, 13, 18, 69, 70] },
   blueticket: { age: [14, 15, 16, 17, 18] },
@@ -132,6 +146,20 @@ function examples(rule: Rule, key: string, facts: Facts) {
     const limit = facts.gross
     const amounts = limit < 5000000 ? [0, 100000, 200000, 300000, 500000] : all
     return amounts.filter((amount) => amount <= limit)
+  }
+  if (id === 'overtime' && key === 'extended' && facts.window === 'year') return [14400, 19200, 21600, 24000]
+  if (
+    id === 'workload' &&
+    key === 'combined' &&
+    typeof facts.span === 'number' &&
+    facts.span >= 2 &&
+    facts.span <= 6
+  )
+    return [3600, 4200, 4800, 5400].map((v) => v * Number(facts.span))
+  if (id === 'dayoff' && key === 'daysOff' && facts.cycle === 'four') return [2, 3, 4, 6, 8]
+  if ((id === 'careleave' && key === 'careTimes') || (id === 'papaleave' && key === 'birthTimes')) {
+    const days = facts[id === 'careleave' ? 'careDays' : 'birthDays']
+    if (typeof days === 'number') return all.filter((v) => v <= days)
   }
   if (id === 'interest' && key === 'balance' && facts.kind === 'single') return [0]
   if (id === 'period' && key === 'amount' && facts.unit === 'days') return [7, 14, 30]

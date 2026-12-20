@@ -148,5 +148,5 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
     expect(observed.overflow, rule.id).toBeLessThanOrEqual(0)
     groups += expected.length
   }
-  expect(groups).toBe(92)
+  expect(groups).toBe(113)
 })

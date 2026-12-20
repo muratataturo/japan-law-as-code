@@ -510,5 +510,170 @@ const suites: Suite[] = [
     for (let age = 0; age <= 125; age++)
       p({ age }, 'calculated', { minimum: 14, excluded: Number(age <= 13) })
   }),
+  group('regulations', '常用1〜1,000人と事業場単位が不明な場合を確認', (p) => {
+    for (let workers = 1; workers <= 1000; workers++)
+      p({ workers, applicability }, 'calculated', { minimum: 10, required: Number(workers > 9) })
+    p({ workers: 10, applicability: 'review' }, 'review')
+  }),
+  group('protection', '業務災害・産休について休業中から終了後365日目までと例外を照合', (p) => {
+    for (const reason of ['birth', 'injury', 'other'])
+      for (let elapsed = 0; elapsed <= 365; elapsed++) {
+        if (reason === 'other') p({ reason, elapsed, applicability }, 'review')
+        else
+          p({ reason, elapsed, applicability }, 'calculated', {
+            restricted: Number(elapsed < 31),
+            afterDays: 30,
+          })
+        p({ reason, elapsed, applicability: 'review' }, 'review')
+      }
+  }),
+  group('hours', '日と週の枠を別々に比較し、実現できない合計は入力エラーにする', (p) => {
+    const weeklyCases = [0, 1, 479, 480, 481, 1920, 2399, 2400, 2401, 2640, 2880, 10080]
+    for (let longest = 0; longest <= 1440; longest++) {
+      for (const weekly of new Set([...weeklyCases, longest, longest * 7, longest * 6])) {
+        const input = { longest, weekly, applicability }
+        if (weekly < longest || Math.ceil(weekly / 7) > longest) p(input, 'invalid')
+        else
+          p(input, verdict(longest / 60 <= 8 && weekly / 60 <= 40), {
+            dayOver: longest < 480 ? 0 : longest - 480,
+            weekOver: weekly < 2400 ? 0 : weekly - 2400,
+          })
+      }
+    }
+    p({ longest: 480, weekly: 2400, applicability: 'review' }, 'review')
+  }),
+  group('dayoff', '休日0〜28日と毎週制・4週制・制度未確認を組み合わせる', (p) => {
+    for (const cycle of ['week', 'four', 'review'])
+      for (let daysOff = 0; daysOff <= 28; daysOff++) {
+        const f = { cycle, daysOff }
+        const n = cycle === 'four' ? 4 : 1
+        if (cycle === 'review') p(f, 'review')
+        else if (cycle === 'week' && daysOff > 7) p(f, 'invalid')
+        else p(f, verdict(daysOff >= n), { required: n, missing: daysOff < n ? n - daysOff : 0 })
+      }
+  }),
+  group('overtime', '1年単位の変形制と一般について年・月の限度を1分刻みで比較', (p) => {
+    for (const [window, regime, h] of [
+      ['month', 'ordinary', 45],
+      ['month', 'annual', 42],
+      ['year', 'ordinary', 360],
+      ['year', 'annual', 320],
+    ] as const) {
+      for (let extended = 0; extended <= h * 60 + 900; extended++) {
+        p({ window, regime, extended }, verdict(extended / 60 <= h), {
+          limitMinutes: h * 60,
+          extra: extended > h * 60 ? extended - h * 60 : 0,
+        })
+      }
+    }
+    p({ window: 'month', regime: 'review', extended: 3600 }, 'review')
+    p({ window: 'month', regime: 'ordinary', extended: 44641 }, 'invalid')
+  }),
+  group('workload', '単月と連続2〜6か月の各合計を1分刻みで、別計算の月平均から判定', (p) => {
+    for (let span = 1; span <= 6; span++) {
+      for (let combined = 0; combined <= span * 6100; combined++) {
+        const meanMinutes = combined / span
+        const within = span > 1 ? meanMinutes / 60 <= 80 : combined / 60 < 100
+        p({ span, combined, applicability }, verdict(within), {
+          totalLimit: span * (span > 1 ? 80 : 100) * 60,
+          inclusive: Number(span > 1),
+          within: Number(within),
+        })
+      }
+      p({ span, combined: 1 + 44640 * span, applicability }, 'invalid')
+      p({ span, combined: 0, applicability: 'review' }, 'review')
+    }
+  }),
+  group('premium', '深夜と昼の割増率表全8区分と区分不明を比較', (p) => {
+    for (const [band, day, late] of [
+      ['regular', 100, 125],
+      ['extra', 125, 150],
+      ['holiday', 135, 160],
+      ['over', 150, 175],
+    ] as const) {
+      for (const night of ['yes', 'no']) {
+        const totalRate = night === 'yes' ? late : day
+        p({ band, night }, 'calculated', { totalRate, extraRate: totalRate - 100 })
+      }
+    }
+    for (const night of ['yes', 'no']) p({ band: 'review', night }, 'review')
+  }),
+  group('suspension', '平均賃金1円〜2万円について6割以上の最小整数円の直前・一致・直後を比較', (p) => {
+    for (let averagePay = 1; averagePay <= 20000; averagePay++) {
+      const min = Math.ceil((averagePay * 60) / 100)
+      for (const paid of [min - 1, min, min + 1])
+        p({ averagePay, paid, applicability }, verdict(paid >= min), {
+          thresholdTenths: averagePay * 6,
+          enough: Number(paid >= min),
+          rate: 60,
+        })
+    }
+    p({ averagePay: 10000, paid: 6000, applicability: 'review' }, 'review')
+  }),
+  group('finalpay', '請求から0〜365日と争いがある金品を比較', (p) => {
+    for (let afterRequest = 0; afterRequest <= 365; afterRequest++)
+      p({ afterRequest, applicability }, verdict(afterRequest < 8), {
+        deadline: 7,
+        over: afterRequest > 7 ? afterRequest - 7 : 0,
+      })
+    p({ afterRequest: 7, applicability: 'review' }, 'review')
+  }),
+  group('prenatal', '単胎と多胎のそれぞれの週数と暦日数を確認', (p) => {
+    p({ pregnancy: 'single' }, 'calculated', { weeks: 6, days: 42 })
+    p({ pregnancy: 'multiple' }, 'calculated', { weeks: 14, days: 98 })
+  }),
+  group('feeding', '0〜240か月と短時間等の要確認を照合', (p) => {
+    for (let infantMonths = 0; infantMonths <= 240; infantMonths++) {
+      const under = Math.floor(infantMonths / 12) === 0
+      p({ infantMonths, applicability }, 'calculated', { times: under ? 2 : 0, minutesEach: under ? 30 : 0 })
+      p({ infantMonths, applicability: 'review' }, 'review')
+    }
+  }),
+  group('retirement', '定年1〜125歳で下限60歳と確保措置65歳の2条件を照合', (p) => {
+    for (let retirementAge = 1; retirementAge <= 125; retirementAge++) {
+      p({ retirementAge, applicability }, 'calculated', {
+        minimumMet: Number(retirementAge > 59),
+        measures: Number(retirementAge <= 64),
+      })
+      p({ retirementAge, applicability: 'review' }, 'review')
+    }
+  }),
+  ...[
+    ['childcare', 'childrenCount', 'childUsed'],
+    ['carebreak', 'familyCount', 'careUsed'],
+  ].map(([rule, count, days]) =>
+    group(rule, '1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認', (p) => {
+      for (let n = 1; n <= 100; n++)
+        for (let taken = 0; taken <= 365; taken++) {
+          const limit = Math.min(n, 2) * 5,
+            f = { [count]: n, [days]: taken, applicability }
+          if (taken > limit) p(f, 'review')
+          else p(f, 'calculated', { limit, remaining: limit - taken })
+        }
+      p({ [count]: 1, [days]: 0, applicability: 'review' }, 'review')
+    }),
+  ),
+  ...(
+    [
+      ['careleave', 'careDays', 'careTimes', 93, 3],
+      ['papaleave', 'birthDays', 'birthTimes', 28, 2],
+    ] as const
+  ).map(([rule, days, times, maxDays, maxTimes]) =>
+    group(rule, '1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認', (p) => {
+      for (let d = 1; d <= 365; d++)
+        for (let n = 1; n <= 15; n++) {
+          const f = { [days]: d, [times]: n, applicability }
+          if (d < n) p(f, 'invalid')
+          else
+            p(f, verdict(d < maxDays + 1 && n < maxTimes + 1), {
+              maxDays,
+              maxTimes,
+              daysOk: Number(d <= maxDays),
+              timesOk: Number(n <= maxTimes),
+            })
+        }
+      p({ [days]: 1, [times]: 1, applicability: 'review' }, 'review')
+    }),
+  ),
 ]
 export { suites }

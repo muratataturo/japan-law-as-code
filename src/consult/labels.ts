@@ -13,6 +13,46 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  regulations: {
+    workers: [
+      '常時使用する従業員',
+      '常時雇用する労働者',
+      '事業場の常用労働者',
+      '当店は常時',
+      'この店舗で常時',
+    ],
+  },
+  protection: { elapsed: ['療養休業終了後', '産前産後休業終了後'] },
+  hours: {
+    longest: ['最長日の実働', '最長の実働', '最長の1日', '最も長い日の実働'],
+    weekly: ['週の実働', '週の実労働', '週合計の実働', '1週間の実働合計'],
+  },
+  dayoff: { daysOff: ['期間中の休日数', '同じ週の休日数'] },
+  overtime: { extended: ['法定休日を除く残業', '法定休日労働を除く時間外労働'] },
+  workload: { span: ['確認期間の月数'], combined: ['時間外と休日労働の合計', '残業と休日労働の合計'] },
+  suspension: {
+    averagePay: ['労基法上の平均賃金', '1日の平均賃金', '平均賃金'],
+    paid: ['1日分の休業手当', '休業手当の日額', '1日あたりの休業手当'],
+  },
+  finalpay: { afterRequest: ['賃金の請求後', '退職後の請求から'] },
+  feeding: { infantMonths: ['子の月齢', '生後'] },
+  retirement: { retirementAge: ['定年', '定年年齢'] },
+  childcare: {
+    childrenCount: ['対象の子どもの人数', '小3までの子', '小学3年生までの子'],
+    childUsed: ['今年度の子の看護休暇の取得済み日数'],
+  },
+  carebreak: {
+    familyCount: ['介護休暇の対象家族', '要介護の対象家族'],
+    careUsed: ['今年度の介護休暇の取得済み日数'],
+  },
+  careleave: {
+    careDays: ['介護休業の通算日数', '介護休業は通算', '介護休業は合計'],
+    careTimes: ['介護休業の合計回数'],
+  },
+  papaleave: {
+    birthDays: ['産後パパ育休の通算日数', '産後パパ育休は合計'],
+    birthTimes: ['産後パパ育休の回数'],
+  },
   leave: { total: ['全労働日数', '全労働日'], attended: ['出勤扱い', '出勤とみなす日数'] },
   interest: { balance: ['同じ営業貸主のほかの対象元本'] },
   designation: {
@@ -74,7 +114,7 @@ export function labelledFacts(rule: Rule, s: string, today: string): Facts {
   const facts: Facts = {}
   if (
     !set ||
-    /予定額|予想|希望|できれば|想定|見込み?|仮定|求人|増減|何人か|手取り|うろ覚え|いつか|たぶん|多分|おそらく|かどうか|違って/.test(
+    /予定額|予想|希望|できれば|想定|見込み?|仮定|求人|増減|何人か(?!ら)|手取り|うろ覚え|いつか|たぶん|多分|おそらく|かどうか|違って/.test(
       s,
     )
   )

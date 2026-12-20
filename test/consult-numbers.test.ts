@@ -87,8 +87,8 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 77)
-  assert.ok(coverage >= 219)
+  assert.equal(fields, 98)
+  assert.ok(coverage >= 303)
 })
 
 test('漢数字を含む日常の質問を分類し、明記した値と残りの条件を切り分ける', () => {

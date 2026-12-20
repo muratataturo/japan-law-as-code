@@ -41,7 +41,7 @@ test('索引は版・項・ルールを逆引きでき、本文を収録した�
   )
   assert.equal(paragraphs.get('labor.34.2')!.rules.length, 0)
   assert.ok(paragraphs.get('labor.41.1')!.examples.some((e) => e.id === 'break-nap'))
-  assert.deepEqual(paragraphs.get('labor.41.1')!.matrixRules, [])
+  assert.deepEqual(paragraphs.get('labor.41.1')!.matrixRules, ['hours'])
 })
 
 test('条番号・枝番号・2桁の項・略称と本文を区別する', () => {
@@ -58,6 +58,11 @@ test('条番号・枝番号・2桁の項・略称と本文を区別する', () =
   assert.deepEqual(keys('労基法第四十一条の二第五項'), ['labor.41_2.5'])
   assert.deepEqual(keys('特定商取引法 第26条第10項'), ['sale.26.10'])
   assert.ok(keys('年齢計算 本則第1項').includes('age.body.1'))
+  assert.deepEqual(
+    keys('労働基準法第三十七条第一項の時間外及び休日の割増賃金に係る率の最低限度を定める政令 本則第1項'),
+    ['premium.body.1'],
+  )
+  assert.deepEqual(keys('労基法 第37条第1項'), ['labor.37.1'])
   assert.equal(keys('存在しない法令 第34条').length, 0)
   assert.equal(keys('   ').length, lock.paragraphs)
   for (const { citation: c } of paragraphs.values()) assert.ok(keys(c.label).includes(c.key), c.label)

@@ -602,4 +602,102 @@ export const roadExamples: ConsultExample[] = [
     expected: ['helmet', 'license'],
   },
 ]
-export const compoundExamples = [...spellingBaseline, ...sharedExamples, ...roadExamples]
+export const workplaceExamples: ConsultExample[] = [
+  {
+    question: '当店は常時十人。就業規則を届け出る？定年は60歳です',
+    expected: ['regulations', 'retirement'],
+    fields: { regulations: { workers: 10, applicability: null }, retirement: { retirementAge: 60 } },
+  },
+  {
+    question: '定年は60歳、就業規則は何人から必要？',
+    expected: ['retirement', 'regulations'],
+    fields: { retirement: { retirementAge: 60 }, regulations: { workers: null } },
+  },
+  { question: '法定労働時間と法定休日の日数、休憩時間を教えて', expected: ['hours', 'dayoff', 'break'] },
+  {
+    question: '法定労働時間は？最長日の実働8時間。週の実働は40時間。休憩は何分？',
+    expected: ['hours', 'break'],
+    fields: { hours: { longest: 480, weekly: 2400 }, break: { work: null, rest: null } },
+  },
+  { question: '法定休日は週に何日？休憩と休日の違いは', expected: ['dayoff', 'break'] },
+  {
+    question: '時間外労働の上限、休日労働込みの上限、深夜の割増率を比べたい',
+    expected: ['overtime', 'workload', 'premium'],
+  },
+  {
+    question: '労災の解雇制限と予告手当、退職時の賃金は何日？',
+    expected: ['protection', 'notice', 'finalpay'],
+  },
+  { question: '退職後の賃金と休業手当の最低額は？', expected: ['finalpay', 'suspension'] },
+  {
+    question: '1日の平均賃金1万円でその日の休業手当は6000円。退職時の給料についても知りたい',
+    expected: ['suspension', 'finalpay'],
+    fields: { suspension: { averagePay: 10000, paid: 6000 }, finalpay: { afterRequest: null } },
+  },
+  {
+    question: '産前休業と産後の働ける時期と産後パパ育休の違いは？',
+    expected: ['prenatal', 'postpartum', 'papaleave'],
+  },
+  {
+    question: '双子を妊娠中です。産前休業と産後の働ける時期を知りたい',
+    expected: ['prenatal', 'postpartum'],
+    fields: { prenatal: { pregnancy: 'multiple' }, postpartum: { day: null } },
+  },
+  {
+    question: '生後8か月です。育児時間と法定休憩の違いは？',
+    expected: ['feeding', 'break'],
+    fields: { feeding: { infantMonths: 8 }, break: { work: null, rest: null } },
+  },
+  { question: '子の看護等休暇と介護休暇は、何日ずつ？', expected: ['childcare', 'carebreak'] },
+  {
+    question: '介護休暇と介護休業の違いは？今年度に介護休暇を2日使った。介護休業を3回に分けて通算93日。',
+    expected: ['carebreak', 'careleave'],
+    fields: { carebreak: { familyCount: null, careUsed: 2 }, careleave: { careDays: 93, careTimes: 3 } },
+  },
+  {
+    question: '小3までの子が二人、今年度は子の看護等休暇を3日使った、介護休暇とあと何日ずつ取れる？',
+    expected: ['childcare', 'carebreak'],
+    fields: {
+      childcare: { childrenCount: 2, childUsed: 3 },
+      carebreak: { familyCount: null, careUsed: null },
+    },
+  },
+  {
+    question: '産後パパ育休を2回に分けて合計28日。介護休業は通算93日、どう違う？',
+    expected: ['papaleave', 'careleave'],
+    fields: { papaleave: { birthDays: 28, birthTimes: 2 }, careleave: { careDays: 93, careTimes: null } },
+  },
+  {
+    question: '年収5000万の税金と、退職時の賃金の支払期限と定年年齢について教えて',
+    expected: ['salary', 'finalpay', 'retirement'],
+    gross: 50000000,
+    fields: { retirement: { retirementAge: null } },
+  },
+  {
+    question: '月60時間を超えた残業の割増率と36協定の限度時間を比較したい',
+    expected: ['premium', 'overtime'],
+    fields: { premium: { band: null, night: null }, overtime: { extended: null } },
+  },
+  {
+    question: '法定労働時間と最低賃金と年次有給休暇、それぞれの条件は？',
+    expected: ['hours', 'wage', 'leave'],
+  },
+  { question: '産休中の解雇制限と解雇予告はどう違う？', expected: ['protection', 'notice'] },
+  { question: '36協定の上限と単月100時間の上限はどう違う？', expected: ['overtime', 'workload'] },
+  { question: '法定休日の日数と法定休日に深夜に働いた時の割増率は？', expected: ['dayoff', 'premium'] },
+  {
+    question: '産前休業と子の看護等休暇と育児時間を知りたい',
+    expected: ['prenatal', 'childcare', 'feeding'],
+  },
+  {
+    question: '介護休業と介護休暇はいつ使う？介護休業給付金の金額も気になる',
+    expected: ['careleave', 'carebreak'],
+    warnings: ['給付・賃金'],
+  },
+]
+export const compoundExamples = [
+  ...spellingBaseline,
+  ...sharedExamples,
+  ...roadExamples,
+  ...workplaceExamples,
+]
