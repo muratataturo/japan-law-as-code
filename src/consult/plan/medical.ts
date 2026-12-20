@@ -37,6 +37,16 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
   )
     add('carecover', '介護保険')
   if (/(?:傷病手当金|出産手当金|出産育児一時金|出産一時金|高額療養費|健康保険給付)/.test(s)) {
+    if (/出産手当金|出産育児一時金/.test(s) && /医療費控除|医療費を?補[填て]|医療費から差し?引/.test(s)) {
+      if (!/(?:出産手当金|出産育児一時金).{0,6}(?:いくら|日額|支給額|何円)/.test(s)) drop('maternity', 'baby')
+    }
+    if (
+      /傷病手当金/.test(s) &&
+      /再雇用|給与.{0,4}(?:変わ|下が|上が|減[るっ]|減額)|転職/.test(s) &&
+      /影響|変わり|変わる|減額|再計算/.test(s) &&
+      !/いくら|日額の計算/.test(s)
+    )
+      drop('sick')
     if (filing.test(s)) {
       mention(filing, 'benefitlimit')
       if (!values.test(s)) drop(...benefits)

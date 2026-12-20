@@ -9,12 +9,17 @@ const update = process.argv.includes('--update')
 const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date())
 type Link = { title: string; url: string; sha256: string; bytes: number; checked: string }
 const saved: Record<string, Link> = update ? {} : JSON.parse(readFileSync(target, 'utf8'))
+function isPublisher(u: URL) {
+  return (
+    u.protocol === 'https:' &&
+    !u.port &&
+    (u.hostname.endsWith('.go.jp') || u.hostname === 'www.kyoukaikenpo.or.jp')
+  )
+}
 const urls = new Set<string>()
 for (const [k, l] of Object.entries(links)) {
   const u = new URL(l.url)
-  assert.ok(
-    u.protocol === 'https:' && u.hostname.endsWith('.go.jp') && !u.username && !u.password && !u.search,
-  )
+  assert.ok(isPublisher(u) && !u.username && !u.password && !u.search)
   assert.ok(l.title.trim() && !urls.has(u.href), k)
   urls.add(u.href)
   if (!update) {
@@ -38,7 +43,7 @@ if (online || update) {
         })
         assert.ok(req.ok, k + ' HTTP ' + req.status)
         const u = new URL(req.url)
-        assert.ok(u.protocol === 'https:' && u.hostname.endsWith('.go.jp'))
+        assert.ok(isPublisher(u))
         const data = Buffer.from(await req.arrayBuffer())
         assert.ok(data.length > 1000 && /html|pdf/i.test(req.headers.get('content-type') || ''))
         result[k] = {

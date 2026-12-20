@@ -82,5 +82,131 @@
     "sha256": "050e9b9e2b5cec9506bb07f0dd61ab7997390702a3bbc69556fb07ce51bf2c1d",
     "bytes": 91440,
     "checked": "2026-12-20"
+  },
+  "employed": {
+    "title": "日本年金機構「第2号被保険者」",
+    "url": "https://www.nenkin.go.jp/service/yougo/tagyo/dai2hihokensha.html",
+    "sha256": "67c34d3c46f34d8ed36e02939311e10eb53701b5cf2980dbba95d651a3ac1522",
+    "bytes": 24440,
+    "checked": "2026-12-20"
+  },
+  "retired": {
+    "title": "日本年金機構「退職時の国民年金の手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html",
+    "sha256": "49ba4d41266421366b421035b59c3f01b3a9898070567b2d701897ec10c8b987",
+    "bytes": 35242,
+    "checked": "2026-12-20"
+  },
+  "over": {
+    "title": "日本年金機構「70歳以上の高齢任意加入」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/koureininni.html",
+    "sha256": "3bcbc52b4164515004d744eefe0207dcf6ecffeeee6478f476445ebf93aa46b3",
+    "bytes": 31707,
+    "checked": "2026-12-20"
+  },
+  "special": {
+    "title": "日本年金機構「特別支給の老齢厚生年金」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-02.html",
+    "sha256": "cf37c6884d14e0b5678bb601d77a19bf3d657ead1982c80bff202fd193b56d6c",
+    "bytes": 29103,
+    "checked": "2026-12-20"
+  },
+  "basic": {
+    "title": "日本年金機構「国民年金の任意加入」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-03.html",
+    "sha256": "e151b6594734fb1c417fa0f00e76bc4c2646ceeba0c5c828929a5c3861ce520d",
+    "bytes": 29683,
+    "checked": "2026-12-20"
+  },
+  "survivor": {
+    "title": "日本年金機構「遺族年金」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html",
+    "sha256": "6e493dcbe25cc0672c1e52ad18ffb537c8ad51d5419da05c0ddd9ced17794b7e",
+    "bytes": 27616,
+    "checked": "2026-12-20"
+  },
+  "widow": {
+    "title": "日本年金機構「遺族年金と国民年金の加入」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/jukyusha/20120306-04.html",
+    "sha256": "4296c62a319e3de3b7082450c6074eef3620c802ebe087a034690ede40a7c65a",
+    "bytes": 24117,
+    "checked": "2026-12-20"
+  },
+  "spouse": {
+    "title": "日本年金機構「被扶養配偶者になった場合の保険料」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-02.html",
+    "sha256": "6bc8382fa9fedec6d658f90e0ae6e008eeee7db8c81e2c57e75d4e4d8eb0647f",
+    "bytes": 24882,
+    "checked": "2026-12-20"
+  },
+  "work": {
+    "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html",
+    "sha256": "71040570e7831a13dc12cbc1795263d5426fc413774bf3b67bdfde6de4d9168a",
+    "bytes": 36956,
+    "checked": "2026-12-20"
+  },
+  "di": {
+    "title": "日本年金機構「国民年金保険料の法定免除」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20140710.html",
+    "sha256": "9cf7d7ca164205d363d3c7e7e0872e2c309e6f02bb10f70cf31e6fd7f3ec802f",
+    "bytes": 28618,
+    "checked": "2026-12-20"
+  },
+  "gap": {
+    "title": "日本年金機構「退職者と老齢年金を受ける人の国民年金加入」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20120629.html",
+    "sha256": "959bcab9427ca334f174282b52d66ef61b9e77d643fe5cf8fbc05eba789ac3c0",
+    "bytes": 24515,
+    "checked": "2026-12-20"
+  },
+  "notice": {
+    "title": "日本年金機構「国民年金保険料の納付書」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/nofusho.html",
+    "sha256": "d8fb0fee0ab49420a8b15322c437241e15c098b58f6c3a399328cb3d36e46818",
+    "bytes": 36407,
+    "checked": "2026-12-20"
+  },
+  "loss": {
+    "title": "日本年金機構「脱退一時金を受け取るときの注意点」",
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/sonota-kyufu/dattai-ichiji/2020042808.html",
+    "sha256": "f16870ba2e01587a9c5f6ba4397b83a861b10a488f4f994497f944125fcdbcf0",
+    "bytes": 28618,
+    "checked": "2026-12-20"
+  },
+  "abroad": {
+    "title": "日本年金機構「脱退一時金の制度」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html",
+    "sha256": "cdf3853262fd74a206cb8899d1633e51ae32e20007f40d3152cc03e6f8389c56",
+    "bytes": 38082,
+    "checked": "2026-12-20"
+  },
+  "stop": {
+    "title": "日本年金機構「本人の申出による年金の支給停止と撤回」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140421.html",
+    "sha256": "da9e16f9ff8f95877cdea00d3bc647fa04db766d0a0f826ba870c53efe32bb95",
+    "bytes": 33065,
+    "checked": "2026-12-20"
+  },
+  "kanyu": {
+    "title": "日本年金機構「退職後等の国民年金加入のご案内」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20220330.html",
+    "sha256": "3d15a925f95b48126aecbe9fea309809fbee8b0e8a16598a883fa72f7562154c",
+    "bytes": 27218,
+    "checked": "2026-12-20"
+  },
+  "maternityCredit": {
+    "title": "国税庁「医療費控除の対象となる出産費用の具体例」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1124.htm",
+    "sha256": "693a597dc60d1e125d1e770f6888122634bcbc246d8459a89b4ee12152bff012",
+    "bytes": 19147,
+    "checked": "2026-12-20"
+  },
+  "sickAmount": {
+    "title": "協会けんぽ福岡支部「傷病手当金の支給額」（8ページ）",
+    "url": "https://www.kyoukaikenpo.or.jp/shibu/fukuoka/assets/kouensiryou2.pdf#page=8",
+    "sha256": "ae0d2f95b7e3e7717ec397741210ef50ff729e0f56a465ec726c4595baca97fe",
+    "bytes": 3228388,
+    "checked": "2026-12-20"
   }
 }

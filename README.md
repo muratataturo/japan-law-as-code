@@ -57,6 +57,8 @@
 
 ## 年金と雇用保険を確認する
 
+[退職後の国民年金、障害年金と免除、遺族年金などの案内](docs/procedure-guides.md#年金や健康保険について聞く)では、加入状況と質問の目的を分けます。「雇用保険と厚生年金ってどっちも加入するの？」のようにまとめて聞けます。
+
 「2026年11月分の国民年金の保険料と納付期限を教えて」と入力すると、[年度と納付期限](https://muratataturo.github.io/japan-law-as-code/#results/compound/premiums)を別々に確認します。[失業手当の受給資格・待期・給付日数](https://muratataturo.github.io/japan-law-as-code/#results/compound/allowances)や老齢年金の開始月と定期振込日もまとめて聞けます。[14テーマの範囲と根拠](docs/insurance.md)を参照してください。
 
 ## 仕事と介護の制度を比べる

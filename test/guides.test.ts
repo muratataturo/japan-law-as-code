@@ -9,6 +9,23 @@ import { parseVolume, volumePath, type VolumeEntry } from '../src/law-volume.ts'
 import { observe } from '../checks/external/score.ts'
 
 const examples: Record<string, string> = {
+  'pension-employed': '現在、厚生年金に加入中ですが、国民年金も払う必要がありますか',
+  'pension-transition': '退職後、次の仕事まで国民年金に加入する必要は？',
+  'pension-slip': '厚生年金に加入したのに国民年金の納付書が届きました',
+  'pension-spouse': '会社員と結婚。今の国民年金保険料を払う必要は？',
+  'pension-disabled': '障害年金を受けていますが国民年金にも加入するのですか',
+  'pension-widowed': '遺族年金を受けています。国民年金に加入する必要がありますか',
+  'pension-old': '60歳未満で老齢年金を受けています。国民年金に加入する必要がありますか',
+  'pension-survivors': '厚生年金に加入していた妻が亡くなったら年金をもらえますか',
+  'pension-stop': '老齢基礎年金だけ支給停止を申し出たい',
+  'pension-voluntary': '63歳でも国民年金に加入できますか',
+  'pension-extension': '70歳を過ぎても厚生年金に加入できますか',
+  'pension-special': '特別支給の老齢厚生年金はいつから？',
+  'pension-notification': '国民年金加入のお知らせが来ました',
+  'pension-leaving': '出国後の脱退一時金はいくら？',
+  'pension-workplace': '宗教法人の代表は厚生年金に加入する義務がありますか',
+  'maternity-credit': '出産手当金は医療費控除のとき引きますか',
+  'sick-pay-change': '再雇用で給与が減額されたとき傷病手当金に影響しますか',
   'birth-office': '赤ちゃんの出生届はどこに提出できますか？',
   'birth-reporter': '出生届は父親が提出可能ですか？',
   'birth-papers': '出生の届出に必要なものは？',
@@ -42,8 +59,15 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       [g.id],
       question,
     )
-    const key = g.id === 'inheritance-pending' ? ['landheir'] : g.id === 'child-delay' ? ['childrequest'] : []
-    assert.deepEqual(observe(question).selected, key, question)
+    const selected: Record<string, string[]> = {
+      'inheritance-pending': ['landheir'],
+      'child-delay': ['childrequest'],
+      'pension-transition': ['national'],
+      'pension-spouse': ['national'],
+      'pension-disabled': ['national'],
+      'pension-widowed': ['national'],
+    }
+    assert.deepEqual(observe(question).selected, selected[g.id] ?? [], question)
     const record = await guideRecord(g.id, read)
     assert.ok(record.sources.length)
     assert.equal(record.references.length, g.refs.length)
