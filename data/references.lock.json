@@ -27,6 +27,21 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/oita-roudoukyoku/content/contents/001051200.pdf",
+      "examples": [
+        "jobsenior-year"
+      ],
+      "rules": [
+        "jobsenior"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 1673568,
+      "sha256": "84974d6a98b45d7de8c7ac72d6005c3433325c10f0494a05efdc8f6a40c13a5d"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
       "examples": [
         "finalpay-seven"
@@ -39,6 +54,20 @@
       "bytes": 51125,
       "sha256": "2c21cd4539edf8789a3281284fce67ca41b3be532d0867bd3c9d1692a2b7fc42",
       "htmlTitle": "よくあるご質問（退職・解雇・雇止め）｜大阪労働局"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/tokushima-roudoukyoku/newpage_02059.html",
+      "examples": [
+        "jobcover-both"
+      ],
+      "rules": [
+        "jobcover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 45665,
+      "sha256": "ad7ec525ec7fb22f76b8dc966c363cf566bcb476b2ccb98c51f909776e38ab92",
+      "htmlTitle": "雇用保険の加入手続き"
     },
     {
       "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002093685.pdf",
@@ -346,6 +375,51 @@
       "type": "application/pdf",
       "bytes": 372405,
       "sha256": "9e33eccc9fe8e0cd8284dbd6322824659b17a42ca16cf7cd6159f4f4aa104de2"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/help/question05.html",
+      "examples": [
+        "jobwait-seven"
+      ],
+      "rules": [
+        "jobwait"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 42328,
+      "sha256": "178d02c804cbeb65e8b7624f17f68995717c72db0b470201d4c5ee97b5793734",
+      "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;よくあるご質問（雇用保険について）"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html",
+      "examples": [
+        "jobmonth-eleven",
+        "jobqual-twelve"
+      ],
+      "rules": [
+        "jobmonth",
+        "jobqual"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29756,
+      "sha256": "951eb9fc99efab6209f3d60f0aa35ebfdcdbabbf9e03b55e5ff0b6f95eaf3038",
+      "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当について"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_benefitdays.html",
+      "examples": [
+        "jobdays-special",
+        "jobdays-twenty"
+      ],
+      "rules": [
+        "jobdays"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 6426,
+      "sha256": "10620e8c1c0d3cf3fb24bc8fd6b5e9be0ac2193a9d2da340e4b2a2459cc67c6c",
+      "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当の所定給付日数"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
@@ -720,6 +794,123 @@
       "bytes": 57119,
       "sha256": "7e4d89e764cb82772662790f429476eeaec63bba1cc253c1d26bb6d59ef92178",
       "htmlTitle": "第２話 | 契約について"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/section/faq/jukyu/uketori/uketori/shiharaiduki/20140421-01.html",
+      "examples": [
+        "pensionpay-sunday"
+      ],
+      "rules": [
+        "pensionpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 25040,
+      "sha256": "beaf76faff38c08ba0eafcf5156ac195efd8e07e7f20005eeba0673975f07a0e",
+      "htmlTitle": "年金はいつ支払われますか。｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-01.html",
+      "examples": [
+        "pensionwork-one"
+      ],
+      "rules": [
+        "pensionwork"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 32566,
+      "sha256": "31e2dd46aa246ceea8e400aa3e03718015e8c4a8c5a1d39d9e26456620e5dce6",
+      "htmlTitle": "老齢厚生年金の受給要件・支給開始時期・年金額｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html",
+      "examples": [
+        "pensionbase-ten"
+      ],
+      "rules": [
+        "pensionbase",
+        "pensionstart",
+        "pensionwork"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 30247,
+      "sha256": "3a557a28367a8395db21afe3dc572aa6c83a8848d4aa0ff90529ebe7d73e150f",
+      "htmlTitle": "老齢基礎年金の受給要件・支給開始時期・年金額｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/seikyu/gaiyou.html",
+      "examples": [
+        "pensionstart-first"
+      ],
+      "rules": [
+        "pensionpay",
+        "pensionstart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 30739,
+      "sha256": "7f0188d06a541f4997712fd78879d642ba5254079865f15262fe05ee3eff55ff",
+      "htmlTitle": "老齢年金の請求手続きの流れ｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html",
+      "examples": [
+        "pensiondue-yearend",
+        "pensionfee-eight"
+      ],
+      "rules": [
+        "pensiondue",
+        "pensionfee"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31506,
+      "sha256": "3dc7a93c7eca385dccc2448a94151ac986b4092d74ed1bffd07ffb27ff9dca4f",
+      "htmlTitle": "国民年金保険料｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/ninenzenno.html",
+      "examples": [
+        "pensionfee-nine"
+      ],
+      "rules": [
+        "pensionfee"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 32213,
+      "sha256": "07eb8e6f1d19eb5a1c64262b21055617c3ca778dfa5987d929ce01e723554ad5",
+      "htmlTitle": "国民年金保険料の「2年前納」制度｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html",
+      "examples": [
+        "national-student"
+      ],
+      "rules": [
+        "national"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35363,
+      "sha256": "2e3d4767848433e9de33bb072b650c3b897d4f5f740dd5f1ec37b4fd91ef048f",
+      "htmlTitle": "国民年金に加入するための手続き｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html",
+      "examples": [
+        "kosei-young"
+      ],
+      "rules": [
+        "kosei"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36956,
+      "sha256": "71040570e7831a13dc12cbc1795263d5426fc413774bf3b67bdfde6de4d9168a",
+      "htmlTitle": "適用事業所と被保険者｜日本年金機構"
     },
     {
       "url": "https://www.no-trouble.caa.go.jp/pdf/20230607_1.pdf",

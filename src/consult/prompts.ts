@@ -29,6 +29,67 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  national: {
+    age: '今、おいくつですか？',
+    applicability: '国内の住所、厚生年金の加入、配偶者の扶養状況はどれに当たりますか？',
+  },
+  kosei: {
+    age: '厚生年金の加入を確認する人は何歳ですか？',
+    applicability: '適用事業所で通常の従業員として勤務していますか？',
+  },
+  pensionbase: {
+    age: '老齢基礎年金を確認する人は現在何歳ですか？',
+    qualified: '年金記録で確認した受給資格期間の合計は何年何か月ですか？',
+    applicability: '納付や免除の記録があり、原則の65歳開始を確認しますか？',
+  },
+  pensionwork: {
+    age: '老齢厚生年金を確認する人は現在何歳ですか？',
+    qualified: '老齢年金の受給資格期間は合計で何年何か月ですか？',
+    employeeMonths: '厚生年金の被保険者として記録された期間は何年何か月ですか？',
+    applicability: '年金記録と原則の65歳からの受給を確認していますか？',
+  },
+  pensionstart: {
+    born: '65歳になる人の生年月日はいつですか？',
+    applicability: '65歳の時点で資格を満たし、原則どおりに受け取りますか？',
+  },
+  pensionpay: {
+    coveredDay: '何年何月分の年金ですか？ その月の任意の日を選べます。',
+    applicability: '受給中の年金で、通常の定期振込ですか？',
+  },
+  pensiondue: {
+    coveredDay: '何年何月分の保険料ですか？ その月の任意の日を選べます。',
+    applicability: '国民年金の毎月納付の期限を確認しますか？',
+  },
+  pensionfee: {
+    fiscal: '何年度の保険料を確認しますか？ 4月から翌年3月までの区切りです。',
+    applicability: '第1号としての納付の条件に当てはまるものはどれですか？',
+  },
+  jobcover: {
+    weekly: '契約上の1週間の所定労働時間は何時間何分ですか？',
+    prospect: '契約の更新予定を含め、何日続けて雇われる見込みですか？',
+    applicability: '雇用保険の適用事業で、除外や特例のない働き方ですか？',
+  },
+  jobmonth: {
+    paidDays: 'その1か月で、賃金の支払いの基礎になった日が何日ありますか？',
+    paidMinutes: 'その1か月の賃金の基礎となった時間は、合計何時間何分ですか？',
+    applicability: 'まず11日基準で数えますか？ 必要月数に不足した後の再計算ですか？',
+  },
+  jobqual: {
+    recentTwo: '離職前の2年間で、被保険者期間は通算何か月ですか？',
+    recentOne: 'そのうち離職の直前1年間に入るのは何か月ですか？',
+    applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
+  },
+  jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  jobdays: {
+    separation: '離職した日の年齢は何歳ですか？',
+    earnedYears: '確認済みの算定基礎期間は満何年ですか？ 1年未満は0年です。',
+    applicability: '基本手当の受給資格と、給付日数を決める区分は確認できていますか？',
+  },
+  jobsenior: {
+    seniorMonths: '算定基礎期間は何年何か月ですか？',
+    daysLeft: '失業認定の日から受給期限まで、両端を含めて何日ありますか？',
+    applicability: '65歳以上で離職し、高年齢求職者給付金の受給資格を確認していますか？',
+  },
   regulations: {
     workers: '同じ事業場で、パート等も含めて常時何人を雇っていますか？',
     applicability: '通常の人数を事業場ごとに確認できていますか？',

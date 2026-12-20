@@ -1,4 +1,11 @@
 export const titles: Record<string, string> = {
+  membership: '加入年齢の違い',
+  oldage: '老齢基礎年金と老齢厚生年金',
+  firstmonth: '支給開始と振込日',
+  premiums: '月額と納付期限',
+  unemployment: '雇用保険と被保険者期間',
+  allowances: '受給資格・待期・日数',
+  older: '65歳以上の離職と年金',
   'pay-gift': '年収と贈与税',
   shift: '時給・休憩・有給',
   'paid-days': '年休と年5日の取得義務',

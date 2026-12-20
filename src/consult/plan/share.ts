@@ -9,6 +9,7 @@ const shared: [string, string, string[], string][] = [
     '相続人の範囲と人数が同じ場合',
   ],
   ['interest', 'damages', ['principal'], '同じ貸付の元本を比べる場合'],
+  ['pensionbase', 'pensionwork', ['age', 'qualified'], '同じ人の同じ年金記録で、受給資格期間が共通する場合'],
   ['adult', 'election', ['born'], '同じ人について確認する場合'],
   ['quorum', 'repass', ['seats', 'present'], '同じ衆議院の会議について確認する場合'],
 ]

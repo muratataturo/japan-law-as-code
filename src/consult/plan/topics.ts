@@ -1,3 +1,4 @@
+import { insuranceTopics } from './insurance.ts'
 import { workTopics } from './workplace.ts'
 import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
@@ -44,7 +45,11 @@ const noticePatterns: [RegExp, string][] = [
     /売上.{0,24}所得税|所得税.{0,24}売上/,
     '事業の売上から課税所得への換算はできません。事業の経費や所得控除などを反映済みの課税所得が必要です。',
   ],
-  [/退職金|失業(?:保険|手当)|離職票/, '退職金や雇用保険の給付は対象外です。'],
+  [/退職金|離職票/, '退職金や離職票の手続は対象外です。'],
+  [
+    /(?:失業(?:保険|手当|給付)|基本手当).{0,7}(?:日額|いくら|総額|金額|振り?込|給付制限)|給付制限期間/,
+    '基本手当の日額や入金日、給付制限期間は対象外です。受給資格の月数、待期、所定給付日数を確認できます。',
+  ],
   [/不当解雇|解雇の(?:有効|正当)|解雇(?:できる|していい)/, '解雇自体の有効性は判定できません。'],
   [/雇止め|雇い止め/, '雇止めの可否は判定できません。無期転換の申込要件とは別に確認してください。'],
   [/遺留分|相続放棄の期限|遺言(?:の効力|書の書き方)/, '遺留分・相続放棄の期限・遺言の効力は対象外です。'],
@@ -193,6 +198,7 @@ export function topicsFor(question: string): Intake {
   const withheld: string[] = []
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, notices, withheld)
+  insuranceTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id)
     if (reason) {

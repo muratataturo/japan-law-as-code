@@ -10,12 +10,26 @@ import { compoundExamples } from '../checks/compound.ts'
 import archive from '../docs/compound-replay.json' with { type: 'json' }
 import { journeys } from '../checks/compound-journeys.ts'
 import { cite } from '../src/source.ts'
+import classifier from '../checks/classifier.json' with { type: 'json' }
+import { inspectAllQuestions } from '../checks/compound-report.ts'
 import matrix from '../checks/matrix.json' with { type: 'json' }
 import proofs from '../proofs/results.json' with { type: 'json' }
 import ledger from '../data/sources.lock.json' with { type: 'json' }
 
 const root = 'https://muratataturo.github.io/japan-law-as-code/'
 const read = (file: string) => readFileSync(file, 'utf8')
+test('相談文の件数・給与年収の候補と組み合わせ数を説明書の表示に照合する', () => {
+  const doc = read('docs/compound.md')
+  const { rows, themes, amounts } = inspectAllQuestions()
+  const withheld = rows.filter((x) => x.expectedGross === null).length
+  for (const phrase of [
+    '候補にする' + (amounts - withheld) + '文',
+    '一つに絞らない' + withheld + '文',
+    formatted(themes * (themes - 1)) + '通りの語順',
+    archive.summary.links + '件では指定した',
+  ])
+    assert.ok(doc.includes(phrase), phrase)
+})
 const sample = (id: string) => examples.find((e) => e.id === id)
 const formatted = (n: number) => n.toLocaleString('ja-JP')
 test('入口に表示する現在の基準日、実装と検査の規模を集計に照合する', () => {
@@ -25,6 +39,8 @@ test('入口に表示する現在の基準日、実装と検査の規模を集�
     year + '年' + month + '月' + day + '日',
     ledger.laws + '法令から' + ledger.paragraphs + '項',
     rules.length + 'ルール',
+    new Set(rules.map((r) => r.area)).size + '分野',
+    '合成' + (classifier.single.total + classifier.multiple.total + classifier.outside.total) + '問',
     formatted(ledger.catalogRows) + '件の名称索引',
     formatted(matrix.overall) + '件',
     matrix.examples + '件',

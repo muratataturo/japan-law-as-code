@@ -15,6 +15,10 @@ test('収録したすべての項で本文・原文リンク・版・公開ロ�
     const c = cite(key)
     await page.goto('./' + articleLink(key))
     await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+    if (key === 'pension.87.3') {
+      await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
+      await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)
+    }
     if (p.examples.length > 5) await page.locator('.reverse-cases>button').click()
     const actual = await page.locator('.law-page').evaluate((el) => {
       const article = el.querySelector('.statute-text')!.cloneNode(true) as HTMLElement

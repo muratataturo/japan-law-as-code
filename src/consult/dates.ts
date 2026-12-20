@@ -69,6 +69,7 @@ const proceedings = {
 // Distinct clues for the dates of an event, receipt of information and dispatch.
 // A date in the question alone is never treated as all of them.
 const roles: Record<string, Record<string, Clue>> = {
+  pensionstart: { born },
   adult: { born, on: { before: /(?:基準日|確認日|判定日)(?:が|は|:)?$/, after: /^(?:の)?(?:時点|現在)/ } },
   election: {
     born,

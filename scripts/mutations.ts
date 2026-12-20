@@ -163,6 +163,40 @@ const changes = [
     'birthTimes,\n      28,\n      3,',
     '出生時育児休業の分割を3回までにする',
   ],
+  ['insurance', 'age >= 20 && age < 60', 'age > 20 && age < 60', '20歳を国民年金の加入年齢から外す'],
+  ['insurance', 'age < 70', 'age <= 70', '70歳の人も厚生年金の強制加入に含める'],
+  ['insurance', 'years >= 65', 'years > 65', '65歳ちょうどを老齢年金から外す'],
+  ['insurance', 'covered >= 1', 'covered > 1', '厚生年金の被保険者期間1か月を無視する'],
+  [
+    'insurance',
+    'lastDay(born, 65 * 12)',
+    'dayAfter(lastDay(born, 65 * 12))',
+    '1日生まれの年金開始を1か月遅らせる',
+  ],
+  ['insurance', 'shiftOpen(nominal, -1)', 'shiftOpen(nominal, 1)', '休日に当たる年金振込を翌営業日にする'],
+  [
+    'insurance',
+    'lastDay(first(coveredDay), 2)',
+    'lastDay(first(coveredDay), 1)',
+    '国民年金の納付を当月末に早める',
+  ],
+  ['insurance', '(before + 5) / 10', 'before / 10', '保険料の10円単位の丸めを全て切り捨てにする'],
+  ['insurance', 'weekly >= 1200', 'weekly > 1200', '週20時間ちょうどを加入条件から外す'],
+  ['insurance', 'paidMinutes >= 4800', 'paidMinutes > 4800', '賃金支払基礎時間ちょうど80時間を外す'],
+  ['insurance', 'recentOne >= 6', 'recentOne > 6', '離職前1年で6か月を外す'],
+  ['insurance', '7 - idle', '8 - idle', '失業の待期を1日増やす'],
+  [
+    'insurance',
+    '[90, 180, 240, 270, 330]',
+    '[90, 180, 240, 270, 300]',
+    '特定受給資格者の日数上限を300日に減らす',
+  ],
+  [
+    'insurance',
+    'seniorMonths >= 12 ? 50 : 30',
+    'seniorMonths > 12 ? 50 : 30',
+    '高年齢求職者給付金の満1年を30日分とする',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

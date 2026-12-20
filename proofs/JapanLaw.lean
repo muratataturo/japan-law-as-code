@@ -748,4 +748,143 @@ theorem split_last_day (b : Bool) :
     withinPeriod b (daysCap b) (timesCap b + 1) = false := by
   simp [withinPeriod]
 
+-- 年金・雇用保険。被保険者区分、各期間の算入、資格の認定は前提。
+def domesticClass (years : Nat) (spouse : Bool) : Nat :=
+  if years < 20 ∨ 60 ≤ years then 0 else if spouse then 3 else 1
+
+theorem domestic_window (y : Nat) (s : Bool) :
+    domesticClass y s ≠ 0 ↔ 20 ≤ y ∧ y < 60 := by
+  cases s <;> simp [domesticClass] <;> omega
+
+def staffMember (years : Nat) : Bool := decide (years < 70)
+
+theorem staff_member_limit (y : Nat) :
+    staffMember y = false ↔ 70 ≤ y := by
+  simp [staffMember]
+
+def basePension (y m : Nat) : Bool := decide (65 ≤ y ∧ 10 * 12 ≤ m)
+def staffPension (y m w : Nat) : Bool := basePension y m && decide (0 < w)
+
+theorem pension_shortfalls (y m : Nat) :
+    basePension y m = true ↔ 65 - y + (120 - m) = 0 := by
+  simp [basePension]
+  omega
+
+theorem staff_period (y m w : Nat) :
+    staffPension y m w = true ↔ basePension y m = true ∧ 1 ≤ w := by
+  simp [staffPension]
+  omega
+
+-- Month indices count from January of year 0, using 0-based months.
+def firstBenefitMonth (birthMonth day : Nat) :=
+  birthMonth + 65 * 12 + (if day = 1 then 0 else 1)
+
+theorem first_benefit_date (m d : Nat) (_hd : 1 ≤ d) :
+    firstBenefitMonth m d = m + 780 ↔ d = 1 := by
+  unfold firstBenefitMonth
+  split <;> omega
+
+def paymentMonth (m : Nat) := 2 * ((m + 1) / 2) + 1
+
+theorem payment_month_pair (m : Nat) :
+    m < paymentMonth m ∧ paymentMonth m ≤ m + 2 ∧ (paymentMonth m + 1) % 2 = 0 := by
+  unfold paymentMonth
+  omega
+
+def contributionEnd (firstAfterNext : Nat) := firstAfterNext - 1
+
+theorem contribution_end_last (f d : Nat) (hf : 0 < f) :
+    d ≤ contributionEnd f ↔ d < f := by
+  unfold contributionEnd
+  omega
+
+def roundYenTen (n : Nat) := (n + 5) / 10 * 10
+def pensionContribution (next extra : Bool) :=
+  roundYenTen (17 * (if next then 1076 else 1054)) + (if extra then 400 else 0)
+
+theorem premium_rounding (n : Nat) :
+    roundYenTen n % 10 = 0 ∧ roundYenTen n ≤ n + 5 ∧ n < roundYenTen n + 5 := by
+  unfold roundYenTen
+  omega
+
+theorem contribution_years (f : Bool) :
+    pensionContribution f true = pensionContribution f false + 400 ∧
+    pensionContribution f false = (if f then 18290 else 17920) := by
+  cases f <;> decide
+
+def employmentEntry (minutes days : Nat) : Bool := decide (20 * 60 ≤ minutes ∧ 31 ≤ days)
+
+theorem employment_entry_both (m d : Nat) :
+    employmentEntry m d = false ↔ m < 1200 ∨ d ≤ 30 := by
+  simp [employmentEntry]
+  omega
+
+def monthCredit (basis minutes : Nat) (retry : Bool) : Bool :=
+  decide (11 ≤ basis) || (retry && decide (80 * 60 ≤ minutes))
+
+theorem month_credit_extra (d m : Nat) :
+    (monthCredit d m false = false ∧ monthCredit d m true = true) ↔ d < 11 ∧ 4800 ≤ m := by
+  simp [monthCredit]
+  omega
+
+def insuredDuration (two one : Nat) (special : Bool) : Bool :=
+  decide (12 ≤ two) || (special && decide (6 ≤ one))
+
+theorem duration_exception (two one : Nat) :
+    (insuredDuration two one false = false ∧ insuredDuration two one true = true) ↔
+    two < 12 ∧ 6 ≤ one := by
+  simp [insuredDuration]
+  omega
+
+def waitRemaining (days : Nat) := 7 - days
+
+theorem wait_exact (d more : Nat) :
+    waitRemaining d ≤ more ↔ 7 ≤ d + more := by
+  unfold waitRemaining
+  omega
+
+def ordinaryDays (years : Nat) := if 20 ≤ years then 150 else if 10 ≤ years then 120 else 90
+def difficultDays (age years : Nat) :=
+  if years = 0 then 150 else if 45 ≤ age then 360 else 300
+
+-- A transposed table, with seniority as the outer branch.
+def specialDays (a y : Nat) :=
+  if y = 0 then 90
+  else if y < 5 then
+    if a < 30 then 90 else if a < 35 then 120 else if a < 45 ∨ 60 ≤ a then 150 else 180
+  else if y < 10 then
+    if a < 30 then 120 else if 45 ≤ a ∧ a < 60 then 240 else 180
+  else if y < 20 then
+    if a < 30 then 180 else if a < 35 ∨ 60 ≤ a then 210 else if a < 45 then 240 else 270
+  else
+    if a < 30 then 180 else if a < 35 ∨ 60 ≤ a then 240 else if a < 45 then 270 else 330
+
+theorem ordinary_days_monotone (a b : Nat) (h : a ≤ b) :
+    ordinaryDays a ≤ ordinaryDays b := by
+  unfold ordinaryDays
+  repeat' split
+  all_goals omega
+
+theorem jobdays_limits (age years : Nat) :
+    90 ≤ specialDays age years ∧ specialDays age years ≤ 330 ∧
+    150 ≤ difficultDays age years ∧ difficultDays age years ≤ 360 := by
+  constructor
+  · unfold specialDays
+    repeat' split
+    all_goals omega
+  constructor
+  · unfold specialDays
+    repeat' split
+    all_goals omega
+  · unfold difficultDays
+    repeat' split
+    all_goals omega
+
+def seniorBenefit (months daysLeft : Nat) := min daysLeft (if 12 ≤ months then 50 else 30)
+
+theorem senior_cap (m left k : Nat) :
+    k ≤ seniorBenefit m left ↔ k ≤ left ∧ (k ≤ 30 ∨ 12 ≤ m ∧ k ≤ 50) := by
+  unfold seniorBenefit
+  split <;> omega
+
 end JapanLaw

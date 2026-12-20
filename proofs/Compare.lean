@@ -98,6 +98,21 @@ def compareHolidays (path : String) : IO Unit := do
   let weekend := fun (day : Nat) => dow day == 0 || dow day == 6
   let notTrading := fun (day : Nat) => weekend day || classify day != 0
   let closed := fun (day : Nat) => notTrading day || yearBreaks.contains day
+  -- Bank closures on New Year's Eve and January 1-3 are not court recesses.
+  let bankBreaks := (List.range 7).flatMap fun i =>
+    let jan := firstOfMonth ((2022+i)*12)
+    [jan-1,jan,jan+1,jan+2]
+  let bankClosed := fun (day : Nat) => notTrading day || bankBreaks.contains day
+  for m in [2022*12:2028*12] do
+    let nominal := firstOfMonth (paymentMonth m) + 14
+    let prevClosed := fun offset => bankClosed (nominal - offset)
+    let adjustment := (firstOpen prevClosed 0 20).getD 0
+    let limit := contributionEnd (firstOfMonth (m+2))
+    let due := (firstOpen bankClosed limit (stop-limit)).getD 0
+    if nominal < stop then
+      emit "pensionpay" [firstOfMonth m,nominal,nominal-adjustment]
+    if 0 < due then
+      emit "pensiondue" [firstOfMonth m,limit,due]
   for endDay in [start:stop] do
     let court := (firstOpen closed endDay (stop-endDay)).getD 0
     let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
@@ -208,10 +223,47 @@ def compareWork : IO Unit := do
       for n in [1:min days 6 + 1] do
         emit "leaveperiod" [bit birth,days,n,bit (withinPeriod birth days n)]
 
+def compareInsurance : IO Unit := do
+  for age in [:131] do
+    emit "national" [age,domesticClass age false,domesticClass age true,bit (staffMember age)]
+  for age in [50:91] do
+    for count in [1:481] do
+      emit "pensionbase" [age,count,bit (basePension age count)]
+      for work in [0,1,12] do
+        emit "pensionwork" [age,count,work,bit (staffPension age count work)]
+  for month in [1970*12:2041*12] do
+    for d in [1:monthSize month + 1] do
+      let born := firstOfMonth month + d - 1
+      emit "pensionstart" [born,advanceMonths month d 780,firstOfMonth (firstBenefitMonth month d)]
+  for later in [false,true] do
+    for extra in [false,true] do
+      emit "pensionfee" [bit later,bit extra,pensionContribution later extra]
+  for m in [:3601] do
+    for p in [0,1,29,30,31,32,365] do
+      emit "jobcover" [m,p,bit (employmentEntry m p)]
+  for n in [:32] do
+    for m in [:min (1440*n+1) 6001:13] do
+      emit "jobmonth" [n,m,bit (monthCredit n m false),bit (monthCredit n m true)]
+    if 4 ≤ n then
+      for m in [4799,4800,4801] do
+        emit "jobmonth" [n,m,bit (monthCredit n m false),bit (monthCredit n m true)]
+  for earlier in [:13] do
+    for recent in [:13] do
+      let n := earlier + recent
+      emit "jobqual" [n,recent,bit (insuredDuration n recent false),bit (insuredDuration n recent true)]
+  for d in [:1462] do emit "jobwait" [d,waitRemaining d]
+  for age in [15:65] do
+    for years in [:age-13] do
+      emit "jobdays" [age,years,ordinaryDays years,specialDays age years,difficultDays age years]
+  for m in [6:49] do
+    for d in [1:367] do
+      emit "jobsenior" [m,d,seniorBenefit m d]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareInsurance
   compareContracts
   comparePeriods
   compareHolidays calendarPath

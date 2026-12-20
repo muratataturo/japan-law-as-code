@@ -62,7 +62,7 @@ test('初日・末日・閏日・元年、漢数字と全角入力を検査し�
   }
 })
 
-test('日付のある全11テーマ・16欄で、何の日かが明記された値を取り込む', () => {
+test('日付のある全14テーマ・19欄で、何の日かが明記された値を取り込む', () => {
   assert.deepEqual(propose('period', '2026-09-01から2か月の期間計算'), {
     event: '2026-09-01',
     amount: 2,
@@ -72,6 +72,9 @@ test('日付のある全11テーマ・16欄で、何の日かが明記された�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    ['pensiondue', '令和9年2月分の国民年金の納付期限は？', { coveredDay: '2027-02-01' }],
+    ['pensionpay', '2026年3月分の年金の振込日を知りたい', { coveredDay: '2026-03-01' }],
+    ['pensionstart', '昭和36年4月1日生まれの年金の開始月は？', { born: '1961-04-01' }],
     ['holiday', '令和8年9月22日は国民の休日？', { day: '2026-09-22' }],
     [
       'wage',
@@ -131,7 +134,7 @@ test('日付のある全11テーマ・16欄で、何の日かが明記された�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 16)
+  assert.equal(checked.size, 19)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

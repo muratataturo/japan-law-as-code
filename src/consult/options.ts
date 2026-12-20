@@ -17,6 +17,20 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  national: { age: [19, 20, 30, 59, 60] },
+  kosei: { age: [18, 20, 65, 69, 70] },
+  pensionbase: { age: [60, 64, 65, 70], qualified: [60, 119, 120, 240, 480] },
+  pensionwork: {
+    age: [60, 64, 65, 70],
+    qualified: [119, 120, 240, 480],
+    employeeMonths: [0, 1, 12, 120, 240],
+  },
+  jobcover: { weekly: [900, 1199, 1200, 1800, 2400], prospect: [14, 30, 31, 60, 365] },
+  jobmonth: { paidDays: [8, 10, 11, 15, 20], paidMinutes: [3600, 4799, 4800, 7200] },
+  jobqual: { recentTwo: [6, 11, 12, 18, 24], recentOne: [0, 5, 6, 11, 12] },
+  jobwait: { idle: [0, 1, 6, 7, 8] },
+  jobdays: { separation: [29, 35, 45, 60, 64], earnedYears: [0, 1, 5, 10, 20] },
+  jobsenior: { seniorMonths: [6, 11, 12, 60], daysLeft: [7, 30, 50, 90] },
   regulations: { workers: [5, 9, 10, 15, 30] },
   protection: { elapsed: [0, 1, 14, 30, 31] },
   hours: { longest: [360, 450, 480, 540], weekly: [1800, 2100, 2400, 2520] },
@@ -104,6 +118,14 @@ export function japanDay(now = new Date()) {
 
 function dates(key: string, facts: Facts, today: string): Option[] {
   if (key === 'born') return []
+  if (key === 'coveredDay') {
+    let month = today.slice(0, 7) + '-01'
+    return [0, 1, 2].map(() => {
+      const value = month
+      month = dayAfter(month, -1).slice(0, 7) + '-01'
+      return { value, label: value.slice(0, 4) + '年' + Number(value.slice(5, 7)) + '月分' }
+    })
+  }
   const ref = key === 'learned' ? facts.made : key === 'sent' ? facts.start : undefined
   const days: Option[] = []
   if (validDate(ref)) days.push({ value: ref, label: key === 'learned' ? '処分と同じ日' : '起算日と同じ日' })
