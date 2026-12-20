@@ -747,3 +747,31 @@
     padding-block: 13px;
   }
 }
+
+.faq-sessions {
+  display: flex;
+  align-items: stretch;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.faq-sessions a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+  padding: 9px 2px 11px;
+  border-bottom: 3px solid transparent;
+}
+.faq-sessions a[aria-current],
+.faq-sessions a:hover {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+@media (max-width: 440px) {
+  .faq-sessions {
+    gap: 18px;
+  }
+  .faq-sessions a {
+    font-size: 13px;
+  }
+}

@@ -165,7 +165,11 @@ function App() {
     }
     if (/^#results\/unknown(?:\/|$)/.test(fragment)) {
       document.title =
-        (fragment === '#results/unknown/try' ? '手元の質問で試す' : '初めて見る質問での評価') + ' | 条文ラボ'
+        (fragment === '#results/unknown/try'
+          ? '手元の質問で試す'
+          : fragment.split('/')[2] === 'again'
+            ? '修正前後の比較'
+            : '初めて見る質問での評価') + ' | 条文ラボ'
       return
     }
     if (fragment.startsWith('#results/compound/')) {

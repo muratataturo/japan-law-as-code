@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { ArrowRight, ChevronDown, Info, Link2 } from 'lucide-react'
 import raw from '../../checks/external/observed.jsonl?raw'
 import plan from '../../checks/external/labels/plan.json' with { type: 'json' }
@@ -9,6 +10,7 @@ import { External, base, downloadJson, github } from '../ui.tsx'
 import { Entries, names } from './entries.tsx'
 import { Metrics } from './metrics.tsx'
 
+const Repeat = lazy(() => import('./repeat.tsx'))
 const attempts: Attempt[] = raw
   .trimEnd()
   .split('\n')
@@ -51,6 +53,9 @@ function Details({ r }: { r: Attempt }) {
       </p>
       {r.overlap?.page && <p>根拠として収録済みの資料と同じ掲載ページです。</p>}
       <Source r={r} />
+      <a className="text-link" href={'#results/unknown/again/' + r.section + '/' + r.id}>
+        この行の修正前後を見る <ArrowRight size={15} />
+      </a>
       {!r.source && (
         <>
           <p>組み合わせた原問</p>
@@ -65,7 +70,15 @@ function Details({ r }: { r: Attempt }) {
     </>
   )
 }
-export default function Published({ group, initial }: { group?: string; initial?: string }) {
+export default function Published({
+  group,
+  initial,
+  repeat,
+}: {
+  group?: string
+  initial?: string
+  repeat: boolean
+}) {
   const k = sections.find((s) => s === group) ?? 'audit'
   const stats = report.scores[k]
   const { baseline: before, candidate: value } = stats
@@ -94,9 +107,21 @@ export default function Published({ group, initial }: { group?: string; initial?
     )
   return (
     <>
+      <nav className="faq-sessions" aria-label="測定時点">
+        <a aria-current={!repeat ? 'page' : undefined} href={'#results/unknown/' + k}>
+          初回の結果
+        </a>
+        <a aria-current={repeat ? 'page' : undefined} href={'#results/unknown/again/' + k}>
+          修正前後の比較
+        </a>
+      </nav>
       <nav className="faq-tabs" aria-label="質問の集合">
         {sections.map((s) => (
-          <a key={s} aria-current={s === k ? 'page' : undefined} href={'#results/unknown/' + s}>
+          <a
+            key={s}
+            aria-current={s === k ? 'page' : undefined}
+            href={'#results/unknown/' + (repeat ? 'again/' : '') + s}
+          >
             {label[s]} <span>{rawGroup(s)}</span>
           </a>
         ))}
@@ -107,56 +132,65 @@ export default function Published({ group, initial }: { group?: string; initial?
         </h2>
         <p>{intro[k]}</p>
       </div>
-      <Metrics value={value} before={before} />
-      <aside className="faq-caution">
-        <Info size={18} aria-hidden />
-        <div>
-          <p>
-            <strong>初回測定時の結果です。</strong>{' '}
-            実装を担当したAIが期待値を決めました。独立した人の評価や、回答内容の法的な確認は含みません。
-          </p>
-          <details>
-            <summary>
-              対象の範囲と比較条件 <ChevronDown size={15} />
-            </summary>
-            <p>
-              初期版{' '}
-              <External href={base + '/tree/' + report.baseline}>{report.baseline.slice(0, 7)}</External>{' '}
-              <ArrowRight size={13} aria-hidden /> 固定版{' '}
-              <External href={base + '/tree/' + report.candidate}>{report.candidate.slice(0, 7)}</External>
-              。固定版の時点で確認できるテーマが1つでもあれば対象内です。初期版で扱えないテーマも同じ基準で採点しました。
-            </p>
-            {exact.total > 0 && (
+      {repeat ? (
+        <Repeat samples={attempts} section={k} initial={initial} />
+      ) : (
+        <>
+          <Metrics value={value} before={before} />
+          <aside className="faq-caution">
+            <Info size={18} aria-hidden />
+            <div>
               <p>
-                初期版でも扱えたテーマだけの質問に絞ると、対象内での完全一致は初期版が
-                {stats.available.baseline.inScopeExact.n}/{exact.total}、固定版が{exact.n}/{exact.total}です。
+                <strong>初回測定時の結果です。</strong>{' '}
+                実装を担当したAIが期待値を決めました。独立した人の評価や、回答内容の法的な確認は含みません。
               </p>
-            )}
-            {stats.partial.candidate.size > 0 && (
-              <p>
-                依頼の一部だけが対象の質問が{stats.partial.candidate.size}
-                問あります。対応できる部分だけを採点しました。
-              </p>
-            )}
-            <p>
-              選ばれたテーマに過不足がなければ完全一致です。候補を出して選択を待つものや、条文を参照するだけのものは自動で開始した件数には含めません。
-            </p>
-            <div className="faq-links">
-              <External href={github('docs/external-results.md')}>再現手順</External>
-              <External href={base + '/tree/' + report.labels + '/checks/external/labels'}>
-                採点前の期待値
-              </External>
-              <External href={github('checks/external/report.json')}>集計とハッシュ</External>
+              <details>
+                <summary>
+                  対象の範囲と比較条件 <ChevronDown size={15} />
+                </summary>
+                <p>
+                  初期版{' '}
+                  <External href={base + '/tree/' + report.baseline}>{report.baseline.slice(0, 7)}</External>{' '}
+                  <ArrowRight size={13} aria-hidden /> 固定版{' '}
+                  <External href={base + '/tree/' + report.candidate}>
+                    {report.candidate.slice(0, 7)}
+                  </External>
+                  。固定版の時点で確認できるテーマが1つでもあれば対象内です。初期版で扱えないテーマも同じ基準で採点しました。
+                </p>
+                {exact.total > 0 && (
+                  <p>
+                    初期版でも扱えたテーマだけの質問に絞ると、対象内での完全一致は初期版が
+                    {stats.available.baseline.inScopeExact.n}/{exact.total}、固定版が{exact.n}/{exact.total}
+                    です。
+                  </p>
+                )}
+                {stats.partial.candidate.size > 0 && (
+                  <p>
+                    依頼の一部だけが対象の質問が{stats.partial.candidate.size}
+                    問あります。対応できる部分だけを採点しました。
+                  </p>
+                )}
+                <p>
+                  選ばれたテーマに過不足がなければ完全一致です。候補を出して選択を待つものや、条文を参照するだけのものは自動で開始した件数には含めません。
+                </p>
+                <div className="faq-links">
+                  <External href={github('docs/external-results.md')}>再現手順</External>
+                  <External href={base + '/tree/' + report.labels + '/checks/external/labels'}>
+                    採点前の期待値
+                  </External>
+                  <External href={github('checks/external/report.json')}>集計とハッシュ</External>
+                </div>
+              </details>
             </div>
-          </details>
-        </div>
-      </aside>
-      <Entries
-        rows={items}
-        initial={initial}
-        download={save}
-        details={(item) => <Details r={byId.get(item.id)!} />}
-      />
+          </aside>
+          <Entries
+            rows={items}
+            initial={initial}
+            download={save}
+            details={(item) => <Details r={byId.get(item.id)!} />}
+          />
+        </>
+      )}
       <div className="faq-credits">
         <p>
           松xR氏収集の{' '}

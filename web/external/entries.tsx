@@ -7,6 +7,9 @@ import { Empty, normal, number, SearchBox } from '../ui.tsx'
 export type Row = Mark & {
   question?: string
   article?: boolean
+  guided?: boolean
+  corrected?: boolean
+  assigned?: boolean
   text?: string
 }
 export const names = (ids: string[]) => ids.map((id) => topicRule(id)?.name ?? id).join('、') || 'なし'
@@ -14,17 +17,20 @@ function status(r: Row) {
   if (!r.expected.length)
     return r.selected.length
       ? '誤開始'
-      : r.article
-        ? '条文照会'
-        : r.suggestions.length
-          ? '候補のみ'
-          : '開始なし'
+      : r.guided
+        ? '制度案内'
+        : r.article
+          ? '条文照会'
+          : r.suggestions.length
+            ? '候補のみ'
+            : '開始なし'
   if (r.exact) return '完全一致'
   if (!r.selected.length) return '保留'
   if (r.missed.length) return r.extra.length ? '選択違い' : '一部のみ'
   return '選びすぎ'
 }
-const filters: [string, (x: Row) => boolean][] = [
+type Filter = [string, (x: Row) => boolean]
+const firstFilters: Filter[] = [
   ['すべて', () => true],
   ['対象内', (x) => !!x.expected.length],
   ['取りこぼし', (x) => !!x.missed.length],
@@ -32,17 +38,28 @@ const filters: [string, (x: Row) => boolean][] = [
   ['複数テーマ', (x) => x.expected.length > 1],
   ['条文照会', (x) => !!x.article],
 ]
+const repeatFilters: Filter[] = [
+  ['すべて', () => true],
+  ['修正で一致', (x) => !!x.corrected],
+  ['対象内', (x) => !!x.expected.length],
+  ['案内あり（全体）', (x) => !!x.guided],
+  ['条文照会', (x) => !!x.article],
+  ['対象外・案内も条文もなし', (x) => !x.expected.length && !x.selected.length && !x.article && !x.guided],
+]
 export function Entries({
   rows,
   details,
   download,
   initial = '',
+  repeat = false,
 }: {
   rows: Row[]
   details?: (r: Row) => ReactNode
   download: () => void
   initial?: string
+  repeat?: boolean
 }) {
+  const filters = repeat ? repeatFilters : firstFilters
   const [q, setQ] = useState(initial),
     [filter, setFilter] = useState(0),
     [page, setPage] = useState(0)
@@ -102,7 +119,7 @@ export function Entries({
         {details
           ? '本文は収録せず、出典・行IDと選んだテーマを表示しています。'
           : '手元の質問だけで採点しました。保存するファイルに質問文は含みません。'}{' '}
-        候補の提示と条文照会は自動開始に含めません。
+        候補の提示・制度案内・条文照会は計算の自動開始に含めません。
       </p>
       <div className="faq-filter">
         <div role="group" aria-label="結果で絞り込む">
@@ -140,7 +157,7 @@ export function Entries({
               <span>行ID</span>
               <span>判定</span>
               <span>期待したテーマ</span>
-              <span>{details ? '固定版の選択' : '今回の選択'}</span>
+              <span>{repeat ? '修正後の選択' : details ? '固定版の選択' : '今回の選択'}</span>
             </div>
             {picked.slice(page * size, (page + 1) * size).map(({ row: r }) => (
               <details key={r.id} className="faq-row" open={initial === r.id || undefined}>
@@ -159,7 +176,7 @@ export function Entries({
                     </span>
                     <span>
                       <small>選択</small>
-                      {r.article ? '条文照会のみ' : names(r.selected)}
+                      {r.article && !r.selected.length ? '条文照会のみ' : names(r.selected)}
                     </span>
                     <ChevronDown size={17} aria-hidden />
                   </span>
@@ -179,7 +196,11 @@ export function Entries({
                         </p>
                       ))}
                       <p>
-                        採点は各件のテーマを合わせ、同じテーマは1回だけ数えます。どの件に割り当てたかは別に確認してください。
+                        {r.assigned === undefined
+                          ? '採点は各件のテーマを合わせ、同じテーマは1回だけ数えます。どの件に割り当てたかは別に確認してください。'
+                          : r.assigned
+                            ? '合成元の2問と同じ順でテーマを選びました。'
+                            : '合成元の質問ごとの割り当てが一致しません。'}
                       </p>
                     </div>
                   )}
