@@ -125,6 +125,13 @@ def compareHolidays (path : String) : IO Unit := do
         let due := excludeInitial m d n
         let next := if due < start then 0 else (firstOpen closed due (stop-due)).getD 0
         emit (if n = 4 then "lastreturn" else "estatefile") [event,due,next]
+  for m in [2022*12:2028*12] do
+    for d in [1:monthSize m + 1] do
+      let beginDay := firstOfMonth m + d - 1
+      for length in [2,4] do
+        let due := firstOfMonth (filingMonth m d length + 1) - 1
+        let next := if due ≥ stop then 0 else (firstOpen closed due (stop-due)).getD 0
+        emit (if length = 4 then "leavefile" else "carefile") [beginDay,due,next]
   for endDay in [start:stop] do
     let court := (firstOpen closed endDay (stop-endDay)).getD 0
     let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
@@ -440,10 +447,69 @@ def compareParenting : IO Unit := do
         let activeStart := if initial < 2025*12+3 then 0 else firstOfMonth initial
         emit "careinfo" [born,start+1,activeStart,firstOfMonth (initial+12)-1,next]
 
+def compareBenefits : IO Unit := do
+  for n in [:25] do
+    emit "benefitqual" [n,insuredGap n]
+  for finalPeriod in [true,false] do
+    for n in [(if finalPeriod then 1 else 28):32] do
+      emit "benefitdays" [bit finalPeriod,n,unitDays finalPeriod n]
+  for d in [:32] do
+    for m in [d,4799,4800,4801,4860] do
+      if m ≤ d*1440 then
+        emit "childwork" [d,m,bit (withinWork d m)]
+    for n in [1:32] do
+      if d ≤ n then emit "carework" [n,d,bit (careAllowed n d)]
+    for n in [1:29] do
+      if d ≤ n then
+        let cutoff := (80*n/28 + 1)*60
+        for m in [d,cutoff-60,cutoff-1,cutoff,cutoff+1] do
+          if d ≤ m ∧ m ≤ d*1440 then
+            emit "birthwork" [n,d,m,birthLimit n,bit (birthAllowed n d m)]
+  for wage in [1,3202,3203,9979,10000,16540,16541,18220,19215] do
+    let base := wageWithLimits false wage
+    let care := wageWithLimits true wage
+    for days in [1:31] do
+      for pay in [0,base * days * 13 / 100,base * days / 2,base * days * 4 / 5] do
+        if days ≤ 28 then
+          emit "birthpay" [wage,days,pay,leaveBenefit base days days pay]
+        emit "carepay" [wage,days,pay,leaveBenefit care days days pay]
+        for used in [0,149,150,159,170,178,179,180,181] do
+          emit "leavepay" [wage,days,pay,used,leaveBenefit base days (highDays used days) pay]
+    for days in [:61] do
+      for partner in [false,true] do
+        let n := supportedDays partner days
+        emit "supportpay" [wage,days,bit partner,n,base*n*13/100]
+  for base in [96090,300000,496200] do
+    for w in [0:500001:109] do
+      let rate := shortRate w base
+      emit "shortpay" [base,w,rate,shortDue (w*rate/10000) w]
+  for w in [0,2562,2563,18004,201000,332454,100000000] do
+    emit "benefitfree" [w,taxWithoutBenefit 0 w]
+  for m in [2024*12:2028*12] do
+    for d in [1:monthSize m + 1] do
+      let fromDay := firstOfMonth m + d - 1
+      for stage in [:3] do
+        let last := advanceMonths m d (parentalMonths stage)
+        emit "benefitend" [fromDay,stage,last,childBenefitEnd last]
+      for n in [1,13,14,15,28,29,30,31,32,62] do
+        let last := fromDay + n - 1
+        let ends := ((List.range 4).filter fun j =>
+          decide (firstOfMonth (m+j+1) ≤ last+1)).length
+        emit "leavepremium" [fromDay,last,premiumMonths false ends n]
+        emit "motherpremium" [fromDay,last,premiumMonths true ends n]
+        let oneMonth := advanceMonths m d 1
+        for k in [1,2] do
+          let bonusEnd := firstOfMonth (m+k)-1
+          emit "leavebonus" [fromDay,last,bonusEnd,oneMonth,bit (bonusExempt fromDay last oneMonth bonusEnd)]
+      for gap in [1,12,23,24,25,36,37,59,60] do
+        let stop := if d ≤ monthSize (m+36) then m+36 else m+37
+        emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareBenefits
   compareParenting
   compareInheritanceTax
   compareSuccession

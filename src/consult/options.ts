@@ -17,6 +17,36 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  benefitqual: { insuredMonths: [6, 11, 12, 18, 24] },
+  childwork: { workDays: [0, 3, 5, 10, 11], workMinutes: [0, 480, 2400, 4800, 4860] },
+  birthwork: {
+    birthDays: [7, 10, 14, 28],
+    workDays: [0, 3, 5, 10, 11],
+    workMinutes: [0, 480, 2400, 4800, 4860],
+  },
+  carework: { calendarDays: [10, 14, 28, 30, 31], workDays: [0, 3, 5, 10, 11] },
+  leavepay: {
+    wageDay: [8000, 10000, 12000, 16540, 17000],
+    paidDays: [1, 14, 28, 30, 31],
+    priorDays: [0, 14, 28, 150, 180],
+    unitPay: [0, 30000, 48000, 100000, 300000],
+  },
+  birthpay: {
+    wageDay: [8000, 10000, 12000, 16540, 17000],
+    birthDays: [7, 10, 14, 28],
+    unitPay: [0, 30000, 48000, 100000, 300000],
+  },
+  supportpay: { wageDay: [8000, 10000, 12000, 16540, 17000], supportDays: [13, 14, 21, 28, 30] },
+  carepay: {
+    wageDay: [8000, 10000, 12000, 18220, 20000],
+    paidDays: [1, 14, 28, 30, 31],
+    unitPay: [0, 30000, 48000, 100000, 300000],
+  },
+  shortpay: {
+    baseMonth: [200000, 250000, 300000, 400000, 496200],
+    shortWage: [150000, 200000, 250000, 280000, 450000],
+  },
+  benefitfree: { benefit: [18004, 100000, 150000, 201000, 332454] },
   parentparts: { parts: [1, 2, 3] },
   parentplus: { usedDays: [0, 14, 28, 56, 57] },
   shortshift: { scheduledMinutes: [330, 360, 390, 450, 480] },

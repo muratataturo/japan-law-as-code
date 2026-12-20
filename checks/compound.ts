@@ -691,8 +691,7 @@ export const workplaceExamples: ConsultExample[] = [
   },
   {
     question: '介護休業と介護休暇はいつ使う？介護休業給付金の金額も気になる',
-    expected: ['careleave', 'carebreak'],
-    warnings: ['給付・賃金'],
+    expected: ['careleave', 'carebreak', 'carepay'],
   },
 ]
 export const insuranceExamples: ConsultExample[] = [
@@ -1308,11 +1307,103 @@ export const parentingExamples: ConsultExample[] = [
     expected: ['parentnotice', 'papaleave', 'parentparts'],
   },
 ]
+export const parentBenefitExamples: ConsultExample[] = [
+  { question: '子の育休はいつまで？育休給付はいつまで？', expected: ['parentend', 'benefitend'] },
+  { question: '育児休業給付の加入期間と金額を知りたい', expected: ['benefitqual', 'leavepay'] },
+  {
+    question: '育児休業給付はいつまで受け取れる？初回申請期限も確認したい',
+    expected: ['benefitend', 'leavefile'],
+  },
+  {
+    question: '育休給付の支給日数は何日分？育休中に何時間働けますか',
+    expected: ['benefitdays', 'childwork'],
+  },
+  {
+    question: '産後パパ育休の給付金と出生後休業支援給付金はそれぞれいくら？',
+    expected: ['birthpay', 'supportpay'],
+  },
+  { question: '出生時育児休業給付の就業上限と金額を調べたい', expected: ['birthwork', 'birthpay'] },
+  {
+    question: '介護休業給付で何日働ける？金額と申請期限も知りたい',
+    expected: ['carework', 'carepay', 'carefile'],
+  },
+  { question: '育児時短就業給付はいくら？所得に含むかも知りたい', expected: ['shortpay', 'benefitfree'] },
+  { question: '育休で給与と賞与の保険料は免除されますか', expected: ['leavepremium', 'leavebonus'] },
+  { question: '産前産後休業と育児休業の保険料免除は何か月？', expected: ['motherpremium', 'leavepremium'] },
+  {
+    question: '育児時短就業給付の金額と養育特例で何か月遡れるか知りたい',
+    expected: ['shortpay', 'carepension'],
+  },
+  {
+    question: '2026年4月1日生まれです。育休の最終日と育児休業給付の対象最終日を教えて',
+    expected: ['parentend', 'benefitend'],
+    fields: { parentend: { born: '2026-04-01' }, benefitend: { born: '2026-04-01' } },
+  },
+  {
+    question: '2026年4月1日生まれ。育休はいつまでで、育休の手当は何歳まで支給されますか',
+    expected: ['parentend', 'benefitend'],
+  },
+  { question: '育休給付がいくらになるかと非課税かを知りたい', expected: ['leavepay', 'benefitfree'] },
+  { question: '育児休業給付は支給日数が何日分で、給付率は何割ですか', expected: ['benefitdays', 'leavepay'] },
+  { question: '産後パパ育休の期間と給付金額を教えて', expected: ['papaleave', 'birthpay'] },
+  {
+    question: '産後パパ育休の給付と上乗せはいくら？賃金日額1万円です',
+    expected: ['birthpay', 'supportpay'],
+    fields: { birthpay: { wageDay: 10000 }, supportpay: { wageDay: 10000 } },
+  },
+  {
+    question: '育休中の社会保険料と、育児休業給付の初回申請期限を知りたい',
+    expected: ['leavepremium', 'leavefile'],
+  },
+  {
+    question: '育児時短就業給付はいくらで非課税？時短前30万、時短後28万',
+    expected: ['shortpay', 'benefitfree'],
+    fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
+  },
+  {
+    question: '育休開始日は2026年8月1日、育休終了日は2026年8月14日。給与とボーナスの社保は免除？',
+    expected: ['leavepremium', 'leavebonus'],
+    fields: {
+      leavepremium: { fromDay: '2026-08-01', throughDay: '2026-08-14' },
+      leavebonus: { fromDay: '2026-08-01', throughDay: '2026-08-14' },
+    },
+  },
+  {
+    question: '2026年10月31日で介護休業が終了。給付の申請期限と所得税について教えて',
+    expected: ['carefile', 'benefitfree'],
+    fields: { carefile: { endDay: '2026-10-31' } },
+  },
+  {
+    question: '育休給付の支給額と就業時間の上限と申請期限も。賃金日額は1万2千円',
+    expected: ['leavepay', 'childwork', 'leavefile'],
+    fields: { leavepay: { wageDay: 12000 } },
+  },
+  {
+    question: '妻は育休中。育休給付はいつまでもらえて配偶者控除の所得に入るの？',
+    expected: ['benefitend', 'benefitfree'],
+  },
+  {
+    question: '産休で保険料は何か月免除？出産手当金の支給額も知りたい',
+    expected: ['motherpremium', 'maternity'],
+  },
+  {
+    question: '介護休業給付の金額と申請期限は？休業中の賃金10万円、賃金日額1万円、支給日数30日',
+    expected: ['carepay', 'carefile'],
+    fields: { carepay: { wageDay: 10000, unitPay: 100000, paidDays: 30 } },
+  },
+  { question: '育休給付はいくら？上乗せの金額も知りたい', expected: ['leavepay', 'supportpay'] },
+  {
+    question: '時短前30万円・時短後28万円、育児時短就業給付の額と年金の養育特例が何年遡れるか教えて',
+    expected: ['shortpay', 'carepension'],
+    fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...parentBenefitExamples,
   ...parentingExamples,
   ...inheritanceTaxExamples,
   ...successionExamples,

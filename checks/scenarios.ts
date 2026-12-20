@@ -1,4 +1,5 @@
 import type { Facts, Status } from '../src/engine.ts'
+import { parentBenefitsSuites } from './parentBenefits.ts'
 import { parentingSuites } from './parenting.ts'
 import { inheritanceTaxSuites } from './inheritanceTax.ts'
 import { successionSuites } from './succession.ts'
@@ -884,5 +885,6 @@ const suites: Suite[] = [
   ...successionSuites.map((s) => ({ ...s, source: 'checks/succession.ts' })),
   ...inheritanceTaxSuites.map((s) => ({ ...s, source: 'checks/inheritanceTax.ts' })),
   ...parentingSuites.map((s) => ({ ...s, source: 'checks/parenting.ts' })),
+  ...parentBenefitsSuites.map((s) => ({ ...s, source: 'checks/parentBenefits.ts' })),
 ]
 export { suites }

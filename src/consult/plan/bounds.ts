@@ -43,7 +43,7 @@ function familyLeaveBoundary(name: string): Boundary {
       /社会保険|保険料|出産手当金|育児休業給付|介護休業給付|休業補償給付|給付金|賃金の支払|給与の扱い|有給ですか|有給にし|有給か|無給ですか|手当の申請|申出期限|申請期限|いつまでに申し出|申請はいつ|申請(?:に|には|するには|で)何が必要|申し?出の方法|取得率|助成金|取得状況|調査結果|統計|取得を理由に|ハラスメント|不利益取扱い|育児時間の給与/,
     ),
     message:
-      '育児・介護に関する休業・休暇等は法定の期間や時間を扱います。給付・賃金・保険料、申請や待遇の扱いは対象外です。',
+      '休める日数や期間の判定と、給付・保険料の条件は別です。勤務先の待遇や申請書類は個別に確認してください。',
   }
 }
 function ageBenefit(benefit: string): Boundary {
@@ -356,6 +356,19 @@ const limits: Record<string, Boundary> = {
 }
 // When two independent requests appear together, keep the one we can resolve.
 export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<string, string>) {
+  if (
+    topics?.has('carepay') &&
+    ['careleave', 'carebreak'].includes(id) &&
+    /(?:介護休業と介護休暇|介護休暇と介護休業).{0,8}(?:使|日数|違|何日)/.test(text)
+  )
+    return
+  if (
+    topics &&
+    (id === 'papaleave' || id === 'careleave') &&
+    /(?:パパ育休|出生時の?育児休業|介護休業)の?(?:期間|日数|回数)(?:と|や|、)/.test(text) &&
+    [...topics.keys()].some((x) => ['birthpay', 'birthwork', 'carepay', 'carework'].includes(x))
+  )
+    return
   if (topics?.has('parentnotice') && ['papaleave', 'childcare', 'postpartum', 'careleave'].includes(id))
     text = text.replace(/(?<!パパ)(?:育休|育児休業)(?:は|の)?(?:いつまでに申し?出る|申し?出期限)/g, '')
   if (topics && (id === 'salary' || id === 'estate' || id === 'gift')) {

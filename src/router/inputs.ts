@@ -4,6 +4,9 @@ import { getRule } from '../registry.ts'
 // Validate the whole decimal group before discarding separators. Smaller parts
 // in a compound number may not overflow into a unit already supplied.
 export function yen(raw: string) {
+  const thousands = /^(?:([1-9]\d{0,3})万)?([1-9])千(?:([1-9])百)?$/.exec(raw)
+  if (thousands)
+    return Number(thousands[1] ?? 0) * 10000 + Number(thousands[2]) * 1000 + Number(thousands[3] ?? 0) * 100
   const parts = /^(?:([\d,]+)億)?(?:([\d,]+)万)?([\d,]+)?$/.exec(raw)
   if (!parts || !raw) return
   let value = 0

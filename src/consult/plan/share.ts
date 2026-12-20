@@ -3,6 +3,25 @@ import type { Plan } from './index.ts'
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  [
+    'leavepremium',
+    'leavebonus',
+    ['fromDay', 'throughDay'],
+    '同じ子の同じ1回の育児休業について月額と賞与を比べる場合',
+  ],
+  ['birthpay', 'birthwork', ['birthDays'], '分割がない同じ子の同じ産後パパ育休を確認する場合'],
+  [
+    'birthpay',
+    'supportpay',
+    ['wageDay'],
+    '同じ子、同じ休業で支援給付の日額も同じ場合。対象日数は別途確認します。',
+  ],
+  [
+    'leavepay',
+    'supportpay',
+    ['wageDay'],
+    '同じ子に対し同じ休業開始時賃金日額を使える場合。対象日数は別途確認します。',
+  ],
   ['voluntary', 'nhi', ['retired'], '同じ人の同じ退職日で、退職後の選択肢を別々に検討する場合'],
   ['seniorcover', 'carecover', ['age'], '同じ人の同じ時点の年齢を確認する場合'],
   ['appeal', 'suit', ['made', 'learned'], '同じ処分について確認する場合'],
@@ -21,7 +40,15 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string) {
-  const child = ['schoolstart', 'nurseage', 'childage', 'parentend', 'parentplus']
+  const child = [
+    'schoolstart',
+    'nurseage',
+    'childage',
+    'parentend',
+    'parentplus',
+    'benefitend',
+    'carepension',
+  ]
   if (from !== dest && child.includes(from) && child.includes(dest))
     return { kind: 'answer' as const, keys: ['born'], condition: '同じ子について確認する場合' }
   const limit = ['familyexempt', 'familyhours', 'familynight']

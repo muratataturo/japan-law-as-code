@@ -377,6 +377,65 @@ export const journeys: Journey[] = [
     question: '介護休業は何日まで？ 介護のための短時間勤務の回数と期間も教えて',
     cases: ['careleave-max', 'careoptions-three'],
   },
+  {
+    id: 'leave-and-pay-end',
+    question: '子の育休はいつまで？育休給付はいつまで？',
+    cases: ['parentend-normal', 'benefitend-first'],
+    reuse: { benefitend: 'parentend' },
+  },
+  {
+    id: 'leave-income',
+    question: '育児休業給付の加入期間と金額を知りたい',
+    cases: ['benefitqual-full', 'leavepay-ordinary'],
+  },
+  {
+    id: 'leave-filing',
+    question: '育児休業給付はいつまで受け取れる？初回申請期限も確認したい',
+    cases: ['benefitend-first', 'leavefile-first'],
+  },
+  {
+    id: 'leave-unit',
+    question: '育休給付の支給日数は何日分？育休中に何時間働けますか',
+    cases: ['benefitdays-feb', 'childwork-hours'],
+  },
+  {
+    id: 'papa-support',
+    question: '産後パパ育休の給付金と出生後休業支援給付金はそれぞれいくら？',
+    cases: ['birthpay-two', 'supportpay-two'],
+    reuse: { supportpay: 'birthpay' },
+  },
+  {
+    id: 'papa-work',
+    question: '出生時育児休業給付の就業上限と金額を調べたい',
+    cases: ['birthwork-days', 'birthpay-cap'],
+    reuse: { birthpay: 'birthwork' },
+  },
+  {
+    id: 'care-income',
+    question: '介護休業給付で何日働ける？金額と申請期限も知りたい',
+    cases: ['carework-one', 'carepay-normal', 'carefile-winter'],
+  },
+  {
+    id: 'short-income',
+    question: '育児時短就業給付はいくら？所得に含むかも知りたい',
+    cases: ['shortpay-percent', 'benefitfree-reduced'],
+  },
+  {
+    id: 'leave-premiums',
+    question: '育休で給与と賞与の保険料は免除されますか',
+    cases: ['leavepremium-fourteen', 'leavebonus-short'],
+    reuse: { leavebonus: 'leavepremium' },
+  },
+  {
+    id: 'mother-premiums',
+    question: '産前産後休業と育児休業の保険料免除は何か月？',
+    cases: ['motherpremium-full', 'leavepremium-fourteen'],
+  },
+  {
+    id: 'child-pension',
+    question: '育児時短就業給付の金額と養育特例で何か月遡れるか知りたい',
+    cases: ['shortpay-ten', 'carepension-two'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

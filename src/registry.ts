@@ -1,3 +1,4 @@
+import { parentBenefitsRules } from './rules/parentBenefits.ts'
 import { parentingRules } from './rules/parenting.ts'
 import { inheritanceTaxRules } from './rules/inheritanceTax.ts'
 import { successionRules } from './rules/succession.ts'
@@ -32,6 +33,7 @@ export const rules = [
   ...successionRules,
   ...inheritanceTaxRules,
   ...parentingRules,
+  ...parentBenefitsRules,
 ]
 const index = new Map(rules.map((rule) => [rule.id, rule]))
 if (index.size !== rules.length) throw new Error('Duplicate rule ID')

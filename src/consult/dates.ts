@@ -90,7 +90,66 @@ const ownStart = {
   before: /(?:本人|自分|私)の?育休開始(?:予定)?日(?:が|は|:)?$/,
   after: /^(?:に|から)(?:本人|自分|私)が育休/,
 }
+const childcareDates = {
+  fromDay: {
+    before: /(?:育児休業|育休)(?:の)?(?:初日|開始日)(?:が|は|:)?$/,
+    after: /^(?:から|に)(?:育児休業|育休)(?:を開始|開始|に入)/,
+  },
+  throughDay: {
+    before: /(?:育児休業|育休)(?:の)?(?:最終日|終了日)(?:が|は|:)?$/,
+    after: /^(?:に|で)(?:育児休業|育休)(?:が|を)?終了/,
+  },
+}
+const unitStart = {
+  before: /(?:支給単位期間|支給期間)(?:の)?(?:初日|開始日)(?:が|は|:)?$/,
+  after: /^(?:に|から)(?:最初の)?支給単位期間が始/,
+}
 const roles: Record<string, Record<string, Clue>> = {
+  benefitend: { born },
+  benefitdays: {
+    fromDay: unitStart,
+    throughDay: {
+      before: /(?:支給単位期間|支給期間)(?:の)?(?:末日|終了日)(?:が|は|:)?$/,
+      after: /^で支給単位期間が終了/,
+    },
+  },
+  leavefile: {
+    fromDay: {
+      before: /(?:支給単位期間|支給期間|育児休業|育休)(?:の)?(?:初日|開始日)(?:が|は|:)?$/,
+      after: /^(?:に|から)(?:最初の支給単位期間が始|育休を開始|育児休業を開始)/,
+    },
+  },
+  carefile: {
+    endDay: {
+      before: /介護休業(?:の)?(?:最終日|終了日)(?:が|は|:)?$/,
+      after: /^(?:で|に)介護休業(?:が|を)?終了/,
+    },
+  },
+  leavepremium: childcareDates,
+  leavebonus: {
+    ...childcareDates,
+    bonusDay: {
+      before: /(?:賞与|ボーナス)(?:の)?(?:支給日|支払日)(?:が|は|:)?$/,
+      after: /^に(?:賞与|ボーナス)(?:が|を)?支給/,
+    },
+  },
+  motherpremium: {
+    fromDay: {
+      before: /(?:産前産後休業|産休|産前休業)(?:の)?(?:初日|開始日)(?:が|は|:)?$/,
+      after: /^(?:から|に)産休(?:に入|を開始)/,
+    },
+    throughDay: {
+      before: /(?:産前産後休業|産休|産後休業)(?:の)?(?:最終日|終了日)(?:が|は|:)?$/,
+      after: /^(?:で|に)産休(?:が|を)?終了/,
+    },
+  },
+  carepension: {
+    born,
+    applied: {
+      before: /養育(?:期間の?)?特例の?申(?:し)?出日(?:は|が|:)?$/,
+      after: /^に養育(?:期間の?)?特例を申/,
+    },
+  },
   schoolstart: { born },
   nurseage: { born },
   parentend: { born },

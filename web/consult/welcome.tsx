@@ -43,6 +43,18 @@ const samples = [
 ]
 const moreSamples = [
   {
+    title: '育休と給付の最終日',
+    text: '2026年4月1日生まれです。育休の最終日と育児休業給付の対象最終日を教えて',
+    icon: CalendarDays,
+    tone: 'pine',
+  },
+  {
+    title: '産後パパ育休の給付',
+    text: '産後パパ育休の給付と上乗せはいくら？賃金日額1万円です',
+    icon: HandHeart,
+    tone: 'berry',
+  },
+  {
     title: '就学と看護休暇',
     text: '2017年4月2日生まれ。小学校の入学年度と子の看護休暇がいつまで使えるか知りたい',
     icon: CalendarDays,

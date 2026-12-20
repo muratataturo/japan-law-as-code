@@ -27,6 +27,50 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/kagawa-hellowork/content/contents/002134852.pdf",
+      "examples": [],
+      "rules": [
+        "shortpay"
+      ],
+      "fragments": [
+        "#page=8"
+      ],
+      "type": "application/pdf",
+      "bytes": 2918437,
+      "sha256": "aacc6e527089245945ed9989d859190c4432b547491a85dfa766120543130bf4"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/miyazaki-roudoukyoku/content/contents/002913059.pdf",
+      "examples": [],
+      "rules": [
+        "birthpay",
+        "carepay",
+        "leavepay",
+        "shortpay",
+        "supportpay"
+      ],
+      "fragments": [
+        "#page=1",
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 228107,
+      "sha256": "88d741e14a71a67db9c99b1b4338f095d8bc7a24b49f3c2bc73ba839c4e904b4"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/niigata-roudoukyoku/content/contents/NEW_all_R081102_tebiki.pdf",
+      "examples": [],
+      "rules": [
+        "shortpay"
+      ],
+      "fragments": [
+        "#page=178"
+      ],
+      "type": "application/pdf",
+      "bytes": 36810831,
+      "sha256": "7c8f51f5ab65a5009589f5c23b07ef2b13ce621d038ecd3daa5493d3cf1d9940"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/oita-roudoukyoku/content/contents/001051200.pdf",
       "examples": [
         "jobsenior-year"
@@ -40,6 +84,48 @@
       "type": "application/pdf",
       "bytes": 1673568,
       "sha256": "84974d6a98b45d7de8c7ac72d6005c3433325c10f0494a05efdc8f6a40c13a5d"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf",
+      "examples": [
+        "benefitdays-feb",
+        "benefitend-first",
+        "birthpay-cap",
+        "birthpay-offset",
+        "birthwork-days",
+        "childwork-days",
+        "leavepay-cap",
+        "leavepay-early",
+        "leavepay-offset",
+        "shortpay-limit",
+        "shortpay-percent",
+        "shortpay-ten",
+        "supportpay-cap"
+      ],
+      "rules": [
+        "benefitdays",
+        "benefitend",
+        "birthpay",
+        "birthwork",
+        "childwork",
+        "leavepay",
+        "shortpay",
+        "supportpay"
+      ],
+      "fragments": [
+        "#page=13",
+        "#page=14",
+        "#page=16",
+        "#page=17",
+        "#page=32",
+        "#page=42",
+        "#page=43",
+        "#page=5",
+        "#page=8"
+      ],
+      "type": "application/pdf",
+      "bytes": 10658217,
+      "sha256": "924a0718c498fb6e01903d1cdd464f47e2ee359d4fd9b69431415aa2ba954181"
     },
     {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
@@ -631,6 +717,27 @@
       "sha256": "9e33eccc9fe8e0cd8284dbd6322824659b17a42ca16cf7cd6159f4f4aa104de2"
     },
     {
+      "url": "https://www.hellowork.mhlw.go.jp/doc/kaigokyuugyou.pdf",
+      "examples": [
+        "carefile-winter",
+        "carepay-normal",
+        "carework-one"
+      ],
+      "rules": [
+        "benefitdays",
+        "carefile",
+        "carepay",
+        "carework"
+      ],
+      "fragments": [
+        "#page=3",
+        "#page=6"
+      ],
+      "type": "application/pdf",
+      "bytes": 582728,
+      "sha256": "2cd5309749c5f681879d7e58958e3ecebd2913ab9dc0b4577f1f0d31ff8c0ce9"
+    },
+    {
       "url": "https://www.hellowork.mhlw.go.jp/help/question05.html",
       "examples": [
         "jobwait-seven"
@@ -992,6 +1099,21 @@
       "sha256": "ea0ddeee8756ba375e327210c60637675d9ccbbd976be479854df7de16405e7f"
     },
     {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/data/dl/toriatsukai_youryou_q.pdf",
+      "examples": [
+        "leavefile-first"
+      ],
+      "rules": [
+        "leavefile"
+      ],
+      "fragments": [
+        "#page=11"
+      ],
+      "type": "application/pdf",
+      "bytes": 3613114,
+      "sha256": "d1d0bf28bc496d5fef0a82a99444d5ae78d51ed7a61c1a9072a1e54a6a9e2c88"
+    },
+    {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/",
       "examples": [
         "parentend-normal",
@@ -1227,6 +1349,54 @@
       "bytes": 103675,
       "sha256": "ce8dc0f6d5446f490a27df764dd665eeb31110a21d904702f7e72087f12cec6c",
       "htmlTitle": "国民健康保険の加入資格"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html",
+      "examples": [
+        "benefitqual-full"
+      ],
+      "rules": [
+        "benefitend",
+        "benefitfree",
+        "benefitqual",
+        "birthpay",
+        "birthwork",
+        "childwork",
+        "leavefile",
+        "leavepay",
+        "supportpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 210089,
+      "sha256": "91117cde9667bb1ea4b898406df25308081bd81eb3857055bc8dc327b9a70dd1",
+      "htmlTitle": "Q＆A～育児休業等給付～｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html",
+      "examples": [],
+      "rules": [
+        "benefitqual",
+        "carepay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 70955,
+      "sha256": "e2b7d4dcf5b54c5df19c70af18c470d92c5f5730680f72e70e9c9faa5d036314",
+      "htmlTitle": "Q&A～介護休業給付～について紹介しています。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00030.html",
+      "examples": [],
+      "rules": [
+        "carefile",
+        "leavefile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 49530,
+      "sha256": "73a2c250639db7bae58f54f123f58e4e258b3fe73a9b8b9f64063c65ee400852",
+      "htmlTitle": "雇用保険の給付金は、2年の時効の範囲内であれば、支給申請が可能です｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html",
@@ -1495,6 +1665,22 @@
       "htmlTitle": "国民年金に加入するための手続き｜日本年金機構"
     },
     {
+      "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/ikuji-menjo/20140327-05.html",
+      "examples": [
+        "leavebonus-month",
+        "leavepremium-fourteen"
+      ],
+      "rules": [
+        "leavebonus",
+        "leavepremium"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31862,
+      "sha256": "5d92312051cf91b8f8059a9e5989354d5436400b24f987a9e014a05b392f8e82",
+      "htmlTitle": "従業員（健康保険・厚生年金保険の被保険者）が育児休業等を取得・延長したときの手続き｜日本年金機構"
+    },
+    {
       "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html",
       "examples": [
         "kosei-young"
@@ -1522,6 +1708,35 @@
       "type": "application/pdf",
       "bytes": 4013520,
       "sha256": "7544756636c89e2d9c973945ae4b9397cfded06082e5f0415126bb456f6101d8"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/shinsei/kounen/tekiyo/menjo/20140326-01.html",
+      "examples": [
+        "motherpremium-full"
+      ],
+      "rules": [
+        "motherpremium"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 30260,
+      "sha256": "4647d4cb22423513191fb55202f0927af2b39406aea27af2eb79fd4e1d1c6ed6",
+      "htmlTitle": "6-1：産前産後休業を取得し、保険料の免除を受けようとするとき｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/shinsei/kounen/tekiyo/menjo/20141203.files/0000023995b0kMAEQt00.pdf",
+      "examples": [
+        "carepension-two"
+      ],
+      "rules": [
+        "carepension"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 954363,
+      "sha256": "083e337f1f5bbd2ff1bbf4b8627b6f508db91a979b2852bc65622f16ece01968"
     },
     {
       "url": "https://www.no-trouble.caa.go.jp/pdf/20230607_1.pdf",
@@ -1647,6 +1862,20 @@
       "type": "application/pdf",
       "bytes": 7988325,
       "sha256": "7242549fdb26e2ef698097dffe043a842778ddc41bb95ded27f43f83ccd65ae1"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm",
+      "examples": [
+        "benefitfree-single"
+      ],
+      "rules": [
+        "benefitfree"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17170,
+      "sha256": "04288504dd5441ab5d46405ffea474ed079d5bcbb7c325a90081a08c80515551",
+      "htmlTitle": "No.1191&emsp;配偶者控除｜国税庁"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",

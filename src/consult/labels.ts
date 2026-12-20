@@ -13,6 +13,52 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  benefitqual: { insuredMonths: ['みなし被保険者期間', '通算みなし被保険者期間'] },
+  childwork: {
+    workDays: ['就業した日数', '就業日数', '働いた日数'],
+    workMinutes: ['就業時間', '合計の就業時間', '働いた合計時間'],
+  },
+  birthwork: {
+    workDays: ['就業した日数', '就業日数', '働いた日数'],
+    workMinutes: ['就業時間', '合計の就業時間', '働いた合計時間'],
+    birthDays: ['出生時育休の日数', '産後パパ育休の日数', '出生時育児休業日数'],
+  },
+  carework: {
+    workDays: ['就業した日数', '就業日数', '働いた日数'],
+    calendarDays: ['支給単位の暦日数', '対象期間の暦日数'],
+  },
+  leavepay: {
+    wageDay: ['休業開始時賃金日額', '開始時賃金日額', '賃金日額', '休業前の日額'],
+    paidDays: ['支給日数', '給付日数', '今回の支給日数'],
+    priorDays: ['前回までの通算', '通算済みの給付日数', '前回までの支給日数'],
+    unitPay: ['支給期間の支払賃金', '休業中の支払賃金', '休業中の賃金', '休業中の給与'],
+  },
+  birthpay: {
+    wageDay: ['休業開始時賃金日額', '開始時賃金日額', '賃金日額', '休業前の日額'],
+    birthDays: ['出生時育休の日数', '産後パパ育休の日数', '出生時育児休業日数'],
+    unitPay: ['支給期間の支払賃金', '休業中の支払賃金', '休業中の賃金', '休業中の給与'],
+  },
+  supportpay: {
+    wageDay: ['休業開始時賃金日額', '開始時賃金日額', '賃金日額', '休業前の日額'],
+    supportDays: ['支援給付の対象日数', '本人の給付対象日数'],
+  },
+  carepay: {
+    wageDay: ['休業開始時賃金日額', '開始時賃金日額', '賃金日額', '休業前の日額'],
+    paidDays: ['支給日数', '給付日数', '今回の支給日数'],
+    unitPay: ['支給期間の支払賃金', '休業中の支払賃金', '休業中の賃金', '休業中の給与'],
+  },
+  shortpay: {
+    baseMonth: [
+      '育児時短就業開始時賃金月額',
+      '時短開始時賃金月額',
+      '開始時賃金月額',
+      '時短前の月額',
+      '時短前の賃金',
+      '時短前',
+    ],
+    shortWage: ['時短中の賃金', '時短後の賃金', '時短後の月額', '時短後', '時短中'],
+  },
+  benefitfree: { benefit: ['受け取った給付金', '育休給付の受給額', '給付受取額', '給付総額', '給付額'] },
   parentparts: { parts: ['通常の育休の回数', '通常育休の回数', '育児休業の取得回数'] },
   parentplus: { usedDays: ['本人の既取得日数', '本人の取得済み日数'] },
   shortshift: { scheduledMinutes: ['1日の所定労働時間', '1日所定労働時間'] },
@@ -165,7 +211,7 @@ const names: Record<string, Record<string, string[]>> = {
 function amountPattern(unit: string) {
   switch (unit) {
     case '円':
-      return String.raw`[\d,億万]+円`
+      return String.raw`(?:[\d,億万千百]+円|[1-9]\d{0,3}万(?=$|[、。!？?・]|です|で[、。]|よろしくお願いします))`
     case '分':
       return String.raw`(?:\d+時間(?:半|\d+分)?|\d+分)`
     case 'か月':
