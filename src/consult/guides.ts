@@ -4,6 +4,8 @@ import { employmentAdvice, employmentAnswers, type EmploymentKey } from './emplo
 import { unlimitedWork } from './plan/work-questions.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
+import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
+import { contextGuides } from './context-guides.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
 import { provisionGuides } from './provision-guides.ts'
@@ -49,6 +51,7 @@ export const guides: Guide[] = [
   ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
+  ...contextGuides,
   ...Object.entries(pensionGuides).map(([id, g]) => ({
     ...g,
     pension: true as const,
@@ -282,6 +285,15 @@ export function guidesFor(text: string) {
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
+    if (g.id === 'income-nonresident' && !lines.some(ownForeignStatus)) return false
+    if (
+      g.id === 'tax-visitor' &&
+      (lines.some(ownForeignStatus) ||
+        relativeAbroad.test(q) ||
+        /非居住者(?:ではな|じゃな|でない)/.test(q)) &&
+      !/外国人|留学|租税条約/.test(q)
+    )
+      return false
     if (g.id === 'hours-limits' && unlimitedWork(q)) return true
     if (g.id === 'leave-hours' && employment.has('leave-count')) return false
     if (g.exclude?.test(q)) return false
@@ -299,6 +311,16 @@ export function guidesFor(text: string) {
         if (g.topic.test(prev) && g.goal.test(line) && !g.excludeClause?.test(prev + line)) return true
       }
       if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
+      if (
+        i > 0 &&
+        (g.id.startsWith('surcharge-') || g.id === 'birth-income' || g.id === 'income-nonresident') &&
+        g.topic.test(prev) &&
+        !g.excludeClause?.test(prev) &&
+        (/^(?:この場合|その場合|このとき|それなら|この時|これ|その分)/.test(line) ||
+          (g.id === 'birth-income' && /^(?:年末調整|配偶者|非課税|所得|合計所得金額)/.test(line)) ||
+          (g.id === 'income-nonresident' && /^(?:年収|給与|課税所得|所得税|手取り)/.test(line)))
+      )
+        return true
       if (g.topic.test(line)) return true
       // Elliptical follow-up ("必要な書類は？") only when the preceding subject
       // is explicit. Do not assign a different payment's missed deposit to it.
@@ -336,6 +358,14 @@ export function otherNotices(notices: string[], items: Guide[]) {
   if (!items.length) return notices
   const has = (prefix: string) => items.some((g) => g.id.startsWith(prefix))
   return notices.filter((text) => {
+    if (
+      has('income-nonresident') &&
+      /^(?:給与以外の所得|国内の居住者を前提として|日本に居住|同じ給与に対応|給与の試算では)/.test(text)
+    )
+      return false
+    if (has('joint-disclosure') && text.startsWith('養育費・財産分与')) return false
+    if (has('surcharge-deferred') && text.startsWith('税務手続・財産')) return false
+    if (has('practice-expense') && text.startsWith('消費者契約の解約料と')) return false
     if ((has('road-payment') || has('bike-points')) && text.startsWith('自転車の青切符は対象年齢'))
       return false
     if ((has('birth-') || has('death-')) && /^(?:届出の期限のみ|書類や申請手続の判断)/.test(text))

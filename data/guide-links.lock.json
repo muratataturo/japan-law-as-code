@@ -741,5 +741,138 @@
     "sha256": "8c765dafc595b8b0aa8992178bf48f5bc38a9d6b0eda74da7373e87ee663aec2",
     "bytes": 26520,
     "checked": "2026-12-21"
+  },
+  "officerPay": {
+    "title": "国税庁「制度廃止に伴い在職中の役員に支払う退職慰労金」",
+    "url": "https://www.nta.go.jp/law/shitsugi/shotoku/02/17.htm",
+    "sha256": "3f66f7bf00855626415a6be6a1dd603d5f2b23701d655fa7c2b7672a843b5408",
+    "bytes": 5651,
+    "checked": "2026-12-21"
+  },
+  "deferredIncrease": {
+    "title": "国税庁「相続時精算課税適用者に係る相続税額の加算」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/16a/12.htm",
+    "sha256": "23d0176dc0755a25e37ec545d562c39d0af725665f382f496cb576220c1df5da",
+    "bytes": 4591,
+    "checked": "2026-12-21"
+  },
+  "indirectHeir": {
+    "title": "国税庁「相続税額の加算と一親等の血族の範囲」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/07/02.htm",
+    "sha256": "52cf5caaef588ebf638590dd8073e498d758d2f5650904b023457e938a40226a",
+    "bytes": 5310,
+    "checked": "2026-12-21"
+  },
+  "spouseIncome": {
+    "title": "国税庁「配偶者控除の質疑応答（年の中途の死亡・出産給付）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm",
+    "sha256": "04288504dd5441ab5d46405ffea474ed079d5bcbb7c325a90081a08c80515551",
+    "bytes": 17170,
+    "checked": "2026-12-21"
+  },
+  "foreignYear": {
+    "title": "国税庁「海外勤務の予定期間が変わった場合の居住者判定」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/02.htm",
+    "sha256": "a7d271c4ceecaae61d7fb83a752b53c6e48721feaeaaec99e6b3704dbe9bd428",
+    "bytes": 5200,
+    "checked": "2026-12-21"
+  },
+  "taxResidence": {
+    "title": "国税庁「No.2010 納税義務者となる個人」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+    "sha256": "c1dbe65ee0ca5ad82e710a96b223975ebad8202ed3a271c642b6d293c499e90a",
+    "bytes": 18844,
+    "checked": "2026-12-21"
+  },
+  "taxHistory": {
+    "title": "税務大学校「所得税の歴史」",
+    "url": "https://www.nta.go.jp/about/organization/ntc/sozei/tokubetsu/h18shiryoukan/01.htm",
+    "sha256": "b7988dda8959602e7a554fdbfb956640d025187c17b4e94088b4870ea24f993d",
+    "bytes": 14692,
+    "checked": "2026-12-21"
+  },
+  "personalBonds": {
+    "title": "財務省「個人向け国債を買う・未成年者の購入」",
+    "url": "https://www.mof.go.jp/jgbs/individual/kojinmuke/main/how_to_buy/",
+    "sha256": "9b01f3f36211aeeb3e42dba734651ab320458b404880d6a1d92f442e1b32e905",
+    "bytes": 33134,
+    "checked": "2026-12-21"
+  },
+  "parentsTogether": {
+    "title": "個人情報保護委員会「行政機関等編 Q5-3-5 父母の連名と開示請求」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq7-q5-3-5_/",
+    "sha256": "8a4b1e02f53c8d310069e657f2fb605bd6f2bc1581382c971ff6a904af1d3628",
+    "bytes": 42337,
+    "checked": "2026-12-21"
+  },
+  "dataConsent": {
+    "title": "個人情報保護委員会「Q1-62 子どもの同意と年齢」",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq1-q1-62/",
+    "sha256": "90a0336bcae30e3699cb48606549ec3a5e1dad1f098e72070b41adfdd06a7e15",
+    "bytes": 41945,
+    "checked": "2026-12-21"
+  },
+  "alcoholSales": {
+    "title": "国税庁「20歳未満の飲酒防止のための酒販店への指導」",
+    "url": "https://www.nta.go.jp/taxes/sake/qa/13/54.htm",
+    "sha256": "80082837c3f9c06164399eb02d49779224b22aa744232ecf1e16e523ae9c54b0",
+    "bytes": 8724,
+    "checked": "2026-12-21"
+  },
+  "medicalCosts": {
+    "title": "国税庁「社会保険診療報酬の所得計算の特例と解約した手付金」",
+    "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/02.htm",
+    "sha256": "fe558f6c3681819cd7a212ab80ad0de63d70b6d39a5db70ac3aa75e161ef2758",
+    "bytes": 5025,
+    "checked": "2026-12-21"
+  },
+  "executiveRent": {
+    "title": "国税庁「社宅の賃貸料と管理費」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/03/29.htm",
+    "sha256": "c2cd233f8e937f78519c9bb5f3f59349cb4916fc3910ac4d33c97c1b9c4cd545",
+    "bytes": 4865,
+    "checked": "2026-12-21"
+  },
+  "completion": {
+    "title": "国税庁「建築完了前の売買契約とマンションの取得時期」",
+    "url": "https://www.nta.go.jp/law/shitsugi/joto/05/09.htm",
+    "sha256": "7dc6e2829a26d248a04c06a625695482b27bdfbf906372213c3a4b6f990f56a9",
+    "bytes": 4935,
+    "checked": "2026-12-21"
+  },
+  "jobAdjust": {
+    "title": "厚生労働省「雇用調整助成金のご案内・主な支給要件」1頁",
+    "url": "https://www.mhlw.go.jp/content/001672064.pdf#page=1",
+    "sha256": "ef6f7cd589ea8fa2399fef69a42041fc945b2242398247851056d4795e3350a5",
+    "bytes": 282098,
+    "checked": "2026-12-21"
+  },
+  "payBill": {
+    "title": "国税庁「退職金を手形で支払う場合の源泉徴収時期」",
+    "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm",
+    "sha256": "700138cae1f347c2be03b380ba74007e704ceb81fe2a62d547e3559d4b851d55",
+    "bytes": 2007,
+    "checked": "2026-12-21"
+  },
+  "renouncedHeir": {
+    "title": "国税庁「相続放棄した代襲相続人の遺贈と相続税額の加算」",
+    "url": "https://www.nta.go.jp/law/shitsugi/sozoku/07/01.htm",
+    "sha256": "98fcaadff4c999c435032273020ef93e046c6d80aa6882d14218596a1a217964",
+    "bytes": 4593,
+    "checked": "2026-12-21"
+  },
+  "ageTransition": {
+    "title": "岡山労働局掲載「高年齢者雇用安定法Q&A」Q3-3（PDF13枚目）",
+    "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/library/okayama-roudoukyoku/syokugyoutaisaku/250401kaiseikoureihou-QA.pdf#page=13",
+    "sha256": "7511d535d065b4c1bb4e6b57f086e526c6aa202b687afa501f81c8479f37af36",
+    "bytes": 541516,
+    "checked": "2026-12-21"
+  },
+  "transitionEnd": {
+    "title": "厚生労働省「高年齢者雇用確保措置の経過措置の終了」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/tp120903-1.html",
+    "sha256": "5fa57c667ac9cf3e79924e2fef2a2f59f97f48dca57363a024fc36aad21d8c55",
+    "bytes": 55107,
+    "checked": "2026-12-21"
   }
 }

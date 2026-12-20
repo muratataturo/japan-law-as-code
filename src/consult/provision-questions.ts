@@ -12,7 +12,7 @@ export const taxConflict = /海外在住|外国人|準拠法|国際相続|国外
 export const differentAdditions =
   /取得費加算|延滞税|加算税|贈与財産の加算|贈与.{0,32}(?:何年前|持ち戻|さかのぼ)|相続税額の加算(?:の対象)?(?:となる)?(?:贈与|期間|は何年)/
 export const increaseTax =
-  /(?:2割|二割|20%|20パーセント)(?:の)?(?:加算(?!税)|増)|相続税額の?加算(?!税|金|期間|の?対象期間)/
+  /(?:2割|二割|20%|20パーセント)(?:の)?(?:加算(?!税)|増)|相続税額の?加算(?!税|金|期間|の?対象期間)|相続税法(?:の)?第?(?:18|十八)条(?:の|にある)(?:2割)?加算|(?:甥|姪|孫|代襲|兄弟姉妹|養子).{0,16}相続税の加算(?!税|期間)/
 export function includesCalculation(q: string) {
   return (
     (workloadArticle.test(q) && workloadGoal.test(q)) ||
@@ -20,6 +20,10 @@ export function includesCalculation(q: string) {
       shares.test(q) &&
       shareGoal.test(q) &&
       /どう|どの|どんな|何[人割]|教え|知りたい|計算/.test(q)) ||
-    (increaseTax.test(q) && !differentAdditions.test(q) && /該当|対象|加算され|かかる/.test(q))
+    (increaseTax.test(q) &&
+      !differentAdditions.test(q) &&
+      (/該当|対象|加算され|かかる/.test(q) ||
+        (/一親等|直系卑属|甥|姪|代襲|配偶者|養子|孫/.test(q) &&
+          /適用(?:され|が|は|の?有無)|当てはま|扱い|適用しな/.test(q))))
   )
 }

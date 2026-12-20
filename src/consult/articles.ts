@@ -200,7 +200,7 @@ export function resolveLaw(query: ArticleRequest, names: ReturnType<typeof lawNa
     if (!list) continue
     if (
       i > 0 &&
-      !/(?:の|[、。,?！!?とや:+]|及び|並びに|では|次に|まず|教えて|日本の|根拠は|について|現行|現行の|改正|改正後の|第\d+版)$/.test(
+      !/(?:の|[、。,?！!?とや:+]|及び|並びに|では|は|なら|にも|だと|の場合|次に|まず|教えて|日本の|根拠は|について|現行|現行の|改正|改正後の|第\d+版)$/.test(
         prefix.slice(0, i),
       )
     )

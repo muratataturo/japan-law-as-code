@@ -44,7 +44,10 @@ export function pensionPurposes(q: string) {
   const lines = parts.flatMap((p) => p.split(/[。!?]+/)).filter(Boolean)
   const who = (s: string) =>
     people.test(s) &&
-    (membership.test(s) || /(?:加入|入る|入らな|入ります|対象|被保険者|誰が払|だれが納め)/.test(s)) &&
+    (membership.test(s) ||
+      /(?:加入|入る|入らな|入ります|被保険者|誰が払|だれが納め|(?:国民|厚生)年金(?:保険)?[^。!?]{0,12}(?:どんな人|誰|だれ)が?対象)/.test(
+        s,
+      )) &&
     !/加入して(?:い|る)|加入者の|加入歴|加入期間|(?:納付|請求|届出|払|保険料)の?対象|受給(?:資格|者)|届出|証明書|申請/.test(
       s,
     )

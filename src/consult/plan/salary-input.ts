@@ -1,3 +1,4 @@
+import { salarySubject } from './context-goals.ts'
 import { familyTransfer } from './family-transfer.ts'
 import { yen } from '../../router/inputs.ts'
 import type { Facts } from '../../engine.ts'
@@ -99,7 +100,8 @@ const uncertainInsurance =
   /(?:夫|妻|父|母|両親|配偶者|家族|親族|子ども|子供|他人|別の人|会社|昨年|去年|前年|来年)(?:が払った|が負担した|の|分の|負担の)(?:年額の?|年間の?)?(?:社保|社会保険料)|(?:社保|社会保険料)[^。、!?]{0,24}(?:[万億円]か月|(?:夫|妻|父|母|両親|配偶者|家族|会社)(?:分|負担))|(?:社保|社会保険料)(?:は|が)?(?:昨年|去年|前年|来年)/
 // A separate question about the definition of a non-taxable household
 // does not turn an explicitly labelled personal salary into joint income.
-function salaryContext(s: string) {
+function salaryContext(text: string) {
+  const s = salarySubject(text)
   if (!/給与年収|給与収入|給与年額|年間の?給与|(?:私|本人|自分)の年収/.test(s)) return s
   return s
     .split(/([。!?;])/)

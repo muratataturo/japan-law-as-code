@@ -20,6 +20,7 @@ import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { clarify } from '../../src/consult/clarify.ts'
+import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
 import { directoryFor } from '../../src/consult/directory.ts'
@@ -809,7 +810,10 @@ function Single({
                     </div>
                     <GuideList
                       items={separate}
-                      preview={session.rule.id === 'salary' || separate.some((g) => 'pension' in g)}
+                      preview={
+                        session.rule.id === 'salary' ||
+                        separate.some((g) => 'pension' in g || contextGuides.includes(g))
+                      }
                       expanded={
                         !last &&
                         !shown &&

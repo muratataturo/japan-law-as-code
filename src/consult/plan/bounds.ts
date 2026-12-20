@@ -6,6 +6,7 @@ import {
   unlimitedWork,
 } from './work-questions.ts'
 import { familyLoan } from './family-transfer.ts'
+import { salarySubject } from './context-goals.ts'
 import { pensionPurposes } from './pension-purposes.ts'
 
 // A topic word can describe context rather than the user's request. Only start
@@ -278,7 +279,7 @@ const limits: Record<string, Boundary> = {
     message: '車庫出入口や消火栓などの駐車禁止の距離を確認します。車庫証明や反則金は扱いません。',
   },
   alcohol: {
-    purpose: /飲(?:める|んでいい|んでもいい)|飲酒でき|飲酒年齢|飲酒の年齢|お酒は何歳/,
+    purpose: /飲(?:める|んでいい|んでもいい)|飲酒でき|飲酒年齢|飲酒の年齢|(?:飲酒|お酒)は何歳|何歳から飲酒/,
     elsewhere:
       /飲酒運転|酒気帯び|広告|商品|表示規制|提供|販売|売って|買え|購入|事故|罰則|アルコール依存|健康|病気|妊娠|授乳|適量|税率/,
     message: '飲酒する本人の年齢制限だけを確認します。酒類の販売・提供、運転や健康などは別の問題です。',
@@ -507,6 +508,7 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
         '死亡給付分',
       )
   }
+  if (id === 'salary' || id === 'income') text = salarySubject(text)
   // Do not turn the due date of a separately named pension payment into a tax filing question.
   if (['salary', 'income', 'gift', 'estate', 'allowance'].includes(id))
     text = text.replace(/国民年金(?:の?保険料)?(?:の)?納付(?:期限|方法|先)/g, '国民年金')
