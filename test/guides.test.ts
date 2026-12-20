@@ -9,6 +9,9 @@ import { parseVolume, volumePath, type VolumeEntry } from '../src/law-volume.ts'
 import { observe } from '../checks/external/score.ts'
 
 const examples: Record<string, string> = {
+  'hours-limits': '労働基準法第36条第6項違反の例を教えて',
+  'estate-people': '相続税法15条2項の相続人の数と同法16条の相続分はどうなりますか',
+  'adopted-grandchild': '孫を養子にしたとき、相続税額の加算の対象になりますか',
   'pension-employed': '現在、厚生年金に加入中ですが、国民年金も払う必要がありますか',
   'pension-transition': '退職後、次の仕事まで国民年金に加入する必要は？',
   'pension-slip': '厚生年金に加入したのに国民年金の納付書が届きました',
@@ -60,6 +63,9 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'hours-limits': ['workload'],
+      'estate-people': ['allowance', 'inheritance'],
+      'adopted-grandchild': ['surcharge'],
       'inheritance-pending': ['landheir'],
       'child-delay': ['childrequest'],
       'pension-transition': ['national'],

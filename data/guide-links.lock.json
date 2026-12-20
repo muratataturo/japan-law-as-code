@@ -208,5 +208,40 @@
     "sha256": "ae0d2f95b7e3e7717ec397741210ef50ff729e0f56a465ec726c4595baca97fe",
     "bytes": 3228388,
     "checked": "2026-12-20"
+  },
+  "overtimeLimits": {
+    "title": "厚生労働省「時間外労働の上限規制・労基法36条6項違反となる場合」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q6.html",
+    "sha256": "09823c1f038173bfe3da0fde66cb3ef4adb6df266ce1fc73b6152d15d89afb2f",
+    "bytes": 17733,
+    "checked": "2026-12-20"
+  },
+  "adoptionTax": {
+    "title": "国税庁「No.4157 相続税額の2割加算」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+    "sha256": "b94d803b5888a6061e065053097fa09f86c130d621e67348ef5e3667b48cd264",
+    "bytes": 14616,
+    "checked": "2026-12-20"
+  },
+  "taxShares": {
+    "title": "国税庁「No.4152 相続税の計算」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+    "sha256": "fb03acf8aa4dd829503514bf3e2c3e471079bcbfb5ffc8ce0c5b6208106a1418",
+    "bytes": 22850,
+    "checked": "2026-12-20"
+  },
+  "adoptees": {
+    "title": "国税庁「No.4170 相続人の中に養子がいるとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm",
+    "sha256": "293fcb62c9f488c7d1dbf63d48d89a797298c9cf3bd2292a5692a5e1957b67a0",
+    "bytes": 13668,
+    "checked": "2026-12-20"
+  },
+  "familyShares": {
+    "title": "国税庁「No.4132 相続人の範囲と法定相続分」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+    "sha256": "58157f201b04bdb75ace00b170c4f6574b2c70fa77cab18323a1bbaccda541a6",
+    "bytes": 15009,
+    "checked": "2026-12-20"
   }
 }

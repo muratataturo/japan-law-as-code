@@ -118,5 +118,25 @@
   "sickAmount": {
     "title": "協会けんぽ福岡支部「傷病手当金の支給額」（8ページ）",
     "url": "https://www.kyoukaikenpo.or.jp/shibu/fukuoka/assets/kouensiryou2.pdf#page=8"
+  },
+  "overtimeLimits": {
+    "title": "厚生労働省「時間外労働の上限規制・労基法36条6項違反となる場合」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q6.html"
+  },
+  "adoptionTax": {
+    "title": "国税庁「No.4157 相続税額の2割加算」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm"
+  },
+  "taxShares": {
+    "title": "国税庁「No.4152 相続税の計算」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm"
+  },
+  "adoptees": {
+    "title": "国税庁「No.4170 相続人の中に養子がいるとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4170.htm"
+  },
+  "familyShares": {
+    "title": "国税庁「No.4132 相続人の範囲と法定相続分」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm"
   }
 }

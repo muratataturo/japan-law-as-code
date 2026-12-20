@@ -1,3 +1,5 @@
+import { workloadArticle, workloadGoal } from '../provision-questions.ts'
+
 // Keep the subject of a duration or a percentage attached to the right question.
 // Similar nouns can describe a benefit, a period of leave, or the reason for dismissal.
 const focus: Record<string, RegExp> = {
@@ -63,7 +65,18 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
     )
   )
     remove('overtime')
-  if (topics.has('workload') && !/時間外|残業|休日(?:労働|出勤|も入|を含)|36協定/.test(s)) remove('workload')
+  const limits = s.match(workloadArticle)
+  if (limits && workloadGoal.test(s)) {
+    topics.set('workload', limits[0])
+    // Paragraph 6 addresses actual work, including work on statutory holidays.
+    // Preserve a concurrent request for the agreement's separate ordinary limit.
+    const ordinary = s.match(
+      /(?:原則|通常|一般|36協定)(?:の|で|は|も|における)?(?:上限|限度|時間)|(?:月|年)何時間まで|(?:月45|年360)時間|(?:36|三十六)条第?[4四]項|時間外労働の(?:上限|限度)(?:を教|も|は何|はいく|はど)/,
+    )
+    if (ordinary) topics.set('overtime', ordinary[0])
+    else remove('overtime')
+  } else if (topics.has('workload') && !/時間外|残業|休日(?:労働|出勤|も入|を含)|36協定/.test(s))
+    remove('workload')
   if (
     /(?:残業代|残業手当|割増賃金).{0,9}(?:計算|いくら|何円|払われ|金額|いくらもらえ)/.test(s) &&
     !/割増率|何[%割倍]|何パーセント/.test(s)
