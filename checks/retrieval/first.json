@@ -1,0 +1,111 @@
+{
+  "format": "jp-law-retrieval/first-v1",
+  "asOf": "2026-12-18",
+  "protocol": "42ef192cf64b65d367c023f4a4ee112e7c0ed061",
+  "candidate": "5e8481de0e8f01a9b91ac486700f503f149e7c76",
+  "base": "583224b509e97d68035acbb5da2af7982f49bf16",
+  "source": "fce599797ce9b582045a32a5710d9197e7200959",
+  "inputs": {
+    "selection.json": "157a196ed236e745c8c133ab2eff83af8c839f4dbf1d02f21da453fa71f19d03",
+    "law_list.json": "7ad2374e1938878d7d893e8adb38105682d8d83497775621ab006ce93038a0ca"
+  },
+  "manifestHash": "6e80ceef6ffb99fc0cdc4ca7ff05d5f61dae6e4bb5e3b02b380c9e09e962120c",
+  "resultsSha256": "a782f30befb2732b859e019bc84ca907962a299acb175dc8654a8359879630f5",
+  "uniqueQueries": 125,
+  "primary": {
+    "condition": "candidate69",
+    "hits": 95,
+    "all": 140
+  },
+  "scores": {
+    "bigram57": {
+      "all": 140,
+      "covered": 125,
+      "returned": 140,
+      "top1": 7,
+      "top5": 10,
+      "available": 204,
+      "retrieved": 700,
+      "matched": 10
+    },
+    "candidate57": {
+      "all": 140,
+      "covered": 125,
+      "returned": 121,
+      "top1": 12,
+      "top5": 12,
+      "available": 204,
+      "retrieved": 582,
+      "matched": 13
+    },
+    "bigram69": {
+      "all": 140,
+      "covered": 125,
+      "returned": 140,
+      "top1": 45,
+      "top5": 73,
+      "available": 204,
+      "retrieved": 700,
+      "matched": 90
+    },
+    "candidate69": {
+      "all": 140,
+      "covered": 125,
+      "returned": 121,
+      "top1": 83,
+      "top5": 95,
+      "available": 204,
+      "retrieved": 390,
+      "matched": 110
+    }
+  },
+  "missing": [
+    "DA-032",
+    "DA-036",
+    "DA-043",
+    "DA-044",
+    "DA-049",
+    "DA-069",
+    "DA-076",
+    "DA-087",
+    "DA-089",
+    "DA-106",
+    "DA-118",
+    "DA-131",
+    "DA-132",
+    "DA-133",
+    "DA-134"
+  ],
+  "missed": [
+    "DA-002",
+    "DA-009",
+    "DA-011",
+    "DA-015",
+    "DA-019",
+    "DA-030",
+    "DA-031",
+    "DA-034",
+    "DA-035",
+    "DA-037",
+    "DA-039",
+    "DA-047",
+    "DA-050",
+    "DA-062",
+    "DA-068",
+    "DA-070",
+    "DA-078",
+    "DA-081",
+    "DA-083",
+    "DA-084",
+    "DA-090",
+    "DA-091",
+    "DA-092",
+    "DA-093",
+    "DA-096",
+    "DA-109",
+    "DA-115",
+    "DA-119",
+    "DA-127",
+    "DA-128"
+  ]
+}
