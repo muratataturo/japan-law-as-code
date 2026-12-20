@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
+  restoreCityToken,
   deliveryOnly,
   seniorPage,
   suspensionPage,
@@ -38,6 +39,7 @@ const sections = new Map<string, Fingerprint>()
 const reviewed: string[] = []
 const verifiedOrders = new Map<string, string[]>()
 const reordered: string[] = []
+const cityTokens = new Map<string, Fingerprint>()
 const variants = new Map<string, Fingerprint>()
 const breakTemplates = new Map<string, Fingerprint>()
 const lunchChanges: string[] = []
@@ -148,6 +150,8 @@ async function inspect(ref: Ref): Promise<Row> {
       const order = verifiedFaqOrder(ref.url, sample, section)
       if (order) verifiedOrders.set(ref.url, order)
     }
+    const city = restoreCityToken(ref.url, sample)
+    if (city) cityTokens.set(ref.url, city)
     const candidate = withoutTrailingScript(sample)
     if (candidate) variants.set(ref.url, candidate)
     const faq = restoreBreakTemplate(ref.url, sample)
@@ -203,6 +207,7 @@ if (update) {
         variants.get(row.url),
         wageTemplates.get(row.url),
         breakTemplates.get(row.url),
+        cityTokens.get(row.url),
       )
       assert.ok(
         result === 'identical' ||
@@ -210,6 +215,7 @@ if (update) {
             (result === 'trailing-script' ||
               result === 'wage-template' ||
               result === 'break-template' ||
+              result === 'city-token' ||
               deliveryOnly(base, row))),
         '既存の出典の変更は個別に確認してください ' + row.url,
       )
@@ -242,6 +248,7 @@ if (online) {
       variants.get(ref.url),
       wageTemplates.get(ref.url),
       breakTemplates.get(ref.url),
+      cityTokens.get(ref.url),
     )
     if (result !== 'identical' && deliveryOnly(ref, other)) {
       deliveries.push(ref.url)
@@ -278,6 +285,9 @@ if (online) {
         ref.url,
         other.sha256,
       )
+    } else if (result === 'city-token') {
+      deliveries.push(ref.url)
+      console.warn('広島市FAQの末尾配信タグのcb値だけを復元すると全バイトが一致', ref.url, other.sha256)
     } else if (result === 'trailing-script') {
       explained.push(ref.url)
       console.warn(
