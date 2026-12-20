@@ -12,6 +12,12 @@
 
 [画面の集計・説明文](../checks/consult-proofs.ts)とLeanの対応は[自動検査](../test/consult-proofs.test.ts)で確認します。公開画面の各定理名から、その版のソースの該当行へ移動できます。自然文からの入力候補の取り出し、法令の解釈、個人への適用可否はこれらの定理の範囲外です。
 
+### 交通の条件と例外
+
+[17件の交通ルール](../docs/road.md)について18定理を追加しました。例えば `moving_limit` は任意の自然数cmについて、30m以内の範囲と信号・追越しの条件を結び付けます。`moving_signal_exception` は横断側への信号の影響が進路を変える追越しと進路を変えない追抜きで異なることを検査します。
+
+差分検査の追加400,117行のうち400,004行がこの境界です。0〜100,000cmで追越しかどうかと横断禁止信号の有無を組み合わせ、追越しの場合は横断側の信号の両方を同じTypeScript入力にも照合します。件数は異なる法的論点の数や自然文の解釈精度を表しません。未確認の扱いと入力エラーは[別の検査](../checks/roadDuties.ts)で扱います。
+
 ## 3種類の検査
 
 1. **定義内の証明**　例えば `income_equals_quick` は千円単位の任意の課税額について、累進税率の各区間を足す式と、[国税庁の所得税速算表](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm) を転記した式の等価性を証明します。[贈与税2表](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm) と [相続税の1人分](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm) にも同じ検査があります。速算表の転記や適用対象は人がレビューする必要があります。
