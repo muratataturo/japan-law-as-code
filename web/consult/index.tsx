@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { articleIntent } from '../../src/consult/articles.ts'
+import { ArticleAnswer } from './read-article.tsx'
 import {
   ArrowLeft,
   ArrowRight,
@@ -277,6 +279,13 @@ export function Consult({
         : current.kind === 'plan'
           ? (part?.session.question ?? current.plan.question)
           : current.session.question
+  const lookup = current.kind === 'entry' ? undefined : articleIntent(text)
+  const linkedText = lookup && !lookup.lookup && (
+    <details className="linked-article" key={text}>
+      <summary>質問で指定した条文を読む　{lookup.requests.length}件</summary>
+      <ArticleAnswer intent={lookup} choose={choose} open={setArticle} />
+    </details>
+  )
   const additional = plan ? questionsOf(plan).filter((q) => q !== plan.question) : []
   function go(next: Screen) {
     set({ current: next, past: [...past.slice(-23), current] })
@@ -303,6 +312,10 @@ export function Consult({
       return
     }
     if (session?.rule.id === id) return
+    if (lookup?.lookup) {
+      go({ kind: 'dialog', session: start(getRule(id)!) })
+      return
+    }
     const topics =
       current.kind === 'choose'
         ? current.matches.filter((m) => m.direct).map((m) => m.id)
@@ -514,7 +527,7 @@ export function Consult({
                 </button>
               </h1>
             ) : (
-              <h1>テーマの確認</h1>
+              <h1>{lookup?.lookup ? '条文の確認' : 'テーマの確認'}</h1>
             )}
             <button className="button outline ask-new" onClick={() => set(fresh)}>
               <MessageCirclePlus size={17} />
@@ -524,6 +537,7 @@ export function Consult({
           {plan && !part ? (
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
+              {linkedText}
               {additional.length > 0 && (
                 <div className="follow-questions">
                   <b>追加した質問</b>
@@ -567,9 +581,19 @@ export function Consult({
                 </>
               )}
             </div>
+          ) : lookup?.lookup ? (
+            <div className="ask-topic-list">
+              <QuestionQuote text={text} edit={rewrite} />
+              <ArticleAnswer key={text} intent={lookup} choose={choose} open={setArticle} />
+              <button className="plain article-edit" onClick={rewrite}>
+                <ArrowLeft size={16} />
+                質問を書き直す
+              </button>
+            </div>
           ) : current.kind === 'choose' ? (
             <div className="ask-topic-list">
               <QuestionQuote text={current.question} edit={rewrite} />
+              {linkedText}
               <div className="ask-body">
                 <Nameplate />
                 <h2 tabIndex={-1} data-ask-focus>
@@ -636,6 +660,7 @@ export function Consult({
                 <div className="ask-thread">
                   {plan && <PlanLink plan={plan} board={() => update(focusTopic(plan))} />}
                   {session.question && <QuestionQuote text={session.question} edit={rewrite} />}
+                  {linkedText}
                   <div className="ask-body">
                     <div className="ask-byline">
                       <Nameplate />

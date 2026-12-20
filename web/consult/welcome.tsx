@@ -8,6 +8,7 @@ import {
   Timer,
   Scale,
   ArrowLeftRight,
+  BookOpen,
   Banknote,
   Bike,
   CarFront,
@@ -42,6 +43,8 @@ const samples = [
   },
 ]
 const moreSamples = [
+  { title: '民法の条文を比べる', text: '民法第709条と第710条の条文を見せて', icon: BookOpen, tone: 'pine' },
+  { title: '道路交通法の条文', text: '道路交通法第71条の3第3項を読みたい', icon: CarFront, tone: 'teal' },
   {
     title: '育休と給付の最終日',
     text: '2026年4月1日生まれです。育休の最終日と育児休業給付の対象最終日を教えて',

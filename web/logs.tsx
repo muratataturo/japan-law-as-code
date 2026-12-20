@@ -17,6 +17,8 @@ import { RecordView } from './consult/record.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
+import { verifyArticle, type ArticleRecord } from '../src/article-record.ts'
+import { loadVolume } from './volume-loader.ts'
 import { verifyFile, checkMessages, maxLogBytes } from '../src/check-log.ts'
 import type { Notes, Review } from './review.tsx'
 import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
@@ -273,6 +275,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const [receipt, setReceipt] = useState<Receipt>()
   const [older, setOlder] = useState<Receipt>()
   const [check, setCheck] = useState<CheckLog>()
+  const [article, setArticle] = useState<ArticleRecord | 'pending' | 'failure' | 'mismatch'>()
   const [consult, setConsult] = useState<ConsultRecord>()
   const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
@@ -284,6 +287,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     setGenerated(false)
     setCheck(undefined)
     setConsult(undefined)
+    setArticle(undefined)
     setResult(undefined)
     setName(name)
   }
@@ -293,6 +297,17 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     try {
       if (f.size > maxLogBytes) throw Error()
       const json = JSON.parse(await f.text())
+      if (seq !== request.current) return
+      if (json?.format === 'jp-law-article/v1') {
+        setArticle('pending')
+        try {
+          const same = await verifyArticle(json, loadVolume)
+          if (seq === request.current) setArticle(same ? json : 'mismatch')
+        } catch {
+          if (seq === request.current) setArticle('failure')
+        }
+        return
+      }
       const { kind, result } = await verifyFile(json, __ENGINE__, loadRow, __CONSULT__)
       if (seq !== request.current) return
       setGenerated(kind === 'check')
@@ -321,8 +336,8 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            判定・検査・相談ログの JSON（{maxLogBytes / 1_000_000} MB
-            以内）を端末内で照合します。レビュー本文は照合対象外です。
+            判定・検査・相談ログ、条文の参照記録の JSON（{maxLogBytes / 1_000_000} MB
+            以内）を端末内で照合します。条文の場合は対応する法令の本文を取得します。レビュー本文は照合対象外です。
           </p>
         </div>
         <input
@@ -358,7 +373,37 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       {name && (
         <div className="import-result">
           <strong>{name}</strong>
-          <Recheck label={result} check={generated} />
+          {article ? (
+            <div role="status">
+              {article === 'pending' ? (
+                '条文の版と本文を照合しています…'
+              ) : article === 'failure' ? (
+                '法令本文を取得または確認できませんでした。通信状態をご確認ください。'
+              ) : article === 'mismatch' ? (
+                '参照記録をこの版の条文で再現できません。法令の版や内容をご確認ください。'
+              ) : (
+                <>
+                  <p className="verified-probe">条文の版・参照位置・本文が一致しました</p>
+                  <p>
+                    {article.title}　{article.label}
+                    {article.requestedParagraph ? ' 第' + article.requestedParagraph + '項' : ''}
+                  </p>
+                  <p className="hash">法令履歴ID　{article.revision}</p>
+                  <External href={article.url}>e-Govで原文を確認</External>
+                  <details>
+                    <summary>照合した本文</summary>
+                    {article.paragraphs.map((p) => (
+                      <p key={p.number}>
+                        第{p.number}項　{p.text}
+                      </p>
+                    ))}
+                  </details>
+                </>
+              )}
+            </div>
+          ) : (
+            <Recheck label={result} check={generated} />
+          )}
           {consult && <RecordView record={consult} />}
           {older && <PreviousVersion key={older.sha256} record={older} edit={edit} />}
           {check && (

@@ -14,7 +14,8 @@ import {
   parseListing,
   parseSnapshot,
 } from './source-format.ts'
-import type { Law, Article, Snapshot, ElementNode, LawNode } from './source-format.ts'
+import { find, render } from './law-text.ts'
+import type { Law, Article, Snapshot, ElementNode } from './source-format.ts'
 
 const base = 'https://laws.e-gov.go.jp/api/2/'
 const ledger = 'data/provisions.json'
@@ -49,24 +50,6 @@ async function catalog() {
     .join('')
 }
 
-function* find(node: LawNode, tag: string): Generator<ElementNode> {
-  if (typeof node === 'string') return
-  if (node.tag === tag) yield node
-  else for (const child of node.children) yield* find(child, tag)
-}
-function render(node: LawNode): string {
-  if (typeof node === 'string') return node
-  if (['Rt', 'ParagraphNum'].includes(node.tag)) return ''
-  const delimiter =
-    node.tag === 'TableRow'
-      ? ' ｜ '
-      : ['Table', 'Paragraph', 'List', 'Item', 'TableStruct', 'Subitem1', 'Subitem2'].includes(node.tag)
-        ? '\n'
-        : node.tag === 'ItemSentence'
-          ? '　'
-          : ''
-  return node.children.map(render).filter(Boolean).join(delimiter).trim()
-}
 function extract(raw: unknown, id: string, numbers: string): Law {
   const { law_info: info, revision_info: rev, law_full_text: tree } = parseDocument(raw)
   assert.equal(info.law_id, id)

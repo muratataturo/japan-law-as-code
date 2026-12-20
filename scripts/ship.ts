@@ -10,6 +10,7 @@ import { examples } from '../src/examples/index.ts'
 import { issue } from '../src/receipt.ts'
 assert.equal(matrix.engineId, engineId, '検証レポートが判定コードと一致しません。')
 assert.equal(matrix.examples, examples.length)
+mkdirSync('dist/data/articles', { recursive: true })
 mkdirSync('dist/data/receipts', { recursive: true })
 for (const [path, data] of bundleFiles()) writeFileSync('dist/' + path, data)
 const digest = createHash('sha256')

@@ -79,7 +79,7 @@ test('法令名・略称・本文・使用状況を切り替え、根拠条文�
   await checkA11y(page)
   await page.getByRole('link', { name: '索引に戻る' }).click()
   await expect(field).toHaveValue('労基法第三十四条第一項')
-  await page.getByRole('link', { name: /条文を読む/ }).click()
+  await page.getByRole('link', { name: /根拠を読む/ }).click()
   const search = page.getByRole('searchbox', { name: '法令名・条番号・本文で検索' })
   await search.fill('休憩時間 四十五分')
   await expect(page.locator('.paragraph-list mark').first()).toBeVisible()

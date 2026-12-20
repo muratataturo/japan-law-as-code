@@ -1,3 +1,4 @@
+import { kanjiNumber } from './article-number.ts'
 import ledger from '../data/provisions.json' with { type: 'json' }
 import matrix from '../checks/matrix.json' with { type: 'json' }
 import { cite } from './source.ts'
@@ -64,24 +65,6 @@ export const actLink = (act: ActIndex) => '#laws/act/' + act.key
 
 // Treat Arabic, full-width, and ordinary kanji article numbers alike.
 // Only normalize article/paragraph markers. Terms in the body stay unchanged.
-function kanjiNumber(s: string) {
-  if (
-    !/^(?=.+)(?:[一二三四五六七八九]?千)?(?:[一二三四五六七八九]?百)?(?:[一二三四五六七八九]?十)?[一二三四五六七八九]?$/.test(
-      s,
-    )
-  )
-    return s
-  let value = 0,
-    digit = 0
-  for (const n of s) {
-    const multiplier = ({ 千: 1000, 百: 100, 十: 10 } as Record<string, number>)[n]
-    if (multiplier) {
-      value += (digit || 1) * multiplier
-      digit = 0
-    } else digit = '〇一二三四五六七八九'.indexOf(n)
-  }
-  return String(value + digit)
-}
 const normal = (value: string) => value.normalize('NFKC').toLowerCase()
 function articleNumbers(value: string) {
   return value
