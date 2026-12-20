@@ -7539,5 +7539,619 @@
         ]
       }
     ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "歩道工事や危険時も右端を必須にする",
+    "before": "route === 'none'",
+    "after": "route !== 'path'",
+    "caught": [
+      "walkedge-danger",
+      "walkedge-works",
+      "walkedge-marked"
+    ],
+    "differences": [
+      {
+        "id": "walkedge-danger",
+        "rule": "walkedge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "right",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "walkedge-works",
+        "rule": "walkedge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "right",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "walkedge-marked",
+        "rule": "walkedge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "right",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "横断歩道でも車の直前直後の禁止を適用する",
+    "before": "position === 'close' && place !== 'on'",
+    "after": "position === 'close'",
+    "caught": [
+      "footcross-on"
+    ],
+    "differences": [
+      {
+        "id": "footcross-on",
+        "rule": "footcross",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "restricted",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "close",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "標識で認められた斜め横断を禁止する",
+    "before": "direction === 'diagonal'",
+    "after": "direction !== 'straight'",
+    "caught": [
+      "footcross-signal"
+    ],
+    "differences": [
+      {
+        "id": "footcross-signal",
+        "rule": "footcross",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "restricted",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "slant",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "著しく妨げるときにも自転車の路側帯通行を認める",
+    "before": "strip === 'left' && crowd === 'clear'",
+    "after": "strip === 'left'",
+    "caught": [
+      "bikestrip-blocked"
+    ],
+    "differences": [
+      {
+        "id": "bikestrip-blocked",
+        "rule": "bikestrip",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "allowed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "指定部分のない歩道でも徐行を不要にする",
+    "before": "situation !== 'empty'",
+    "after": "situation === 'marked'",
+    "caught": [
+      "bikefoot-blocked",
+      "bikefoot-regular",
+      "bikefoot-obstruct"
+    ],
+    "differences": [
+      {
+        "id": "bikefoot-blocked",
+        "rule": "bikefoot",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "slow",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "bikefoot-regular",
+        "rule": "bikefoot",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "slow",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "bikefoot-obstruct",
+        "rule": "bikefoot",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "slow",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "追越しにも第18条第3項を適用する",
+    "before": "action === 'short'",
+    "after": "action !== 'wide'",
+    "caught": [
+      "bikepass-change"
+    ],
+    "differences": [
+      {
+        "id": "bikepass-change",
+        "rule": "bikepass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "adjust",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "横断者が見えないだけで接近時の速度義務を外す",
+    "before": "state !== 'clear'",
+    "after": "state !== 'clear' && state !== 'hidden'",
+    "caught": [
+      "crossyield-hidden"
+    ],
+    "differences": [
+      {
+        "id": "crossyield-hidden",
+        "rule": "crossyield",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "渡ろうとする歩行者への一時停止を除く",
+    "before": "state === 'crossing' || state === 'intent'",
+    "after": "state === 'crossing'",
+    "caught": [
+      "crossyield-intent"
+    ],
+    "differences": [
+      {
+        "id": "crossyield-intent",
+        "rule": "crossyield",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "stop",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "yield",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "信号等で横断禁止でも停止車の前で第38条第2項を適用する",
+    "before": "signal === 'open'",
+    "after": "signal !== 'review'",
+    "caught": [
+      "crossblind-closed"
+    ],
+    "differences": [
+      {
+        "id": "crossblind-closed",
+        "rule": "crossblind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "stop",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "横断歩道手前30mちょうどの追抜きを除く",
+    "before": "distance <= 3000",
+    "after": "distance < 3000",
+    "caught": [
+      "crosspass-exact"
+    ],
+    "differences": [
+      {
+        "id": "crosspass-exact",
+        "rule": "crosspass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "横断側の信号による追抜きの例外をなくす",
+    "before": "within && action !== 'closed'",
+    "after": "within",
+    "caught": [
+      "crosspass-closed"
+    ],
+    "differences": [
+      {
+        "id": "crosspass-closed",
+        "rule": "crosspass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "横断歩道のない交差点で横断開始前も第38条の2に含める",
+    "before": "scene === 'crossing'",
+    "after": "scene !== 'away'",
+    "caught": [
+      "unmarked-waiting"
+    ],
+    "differences": [
+      {
+        "id": "unmarked-waiting",
+        "rule": "unmarked",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "protect",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "止まれの指定があっても停止線なしなら不要にする",
+    "before": "sign === 'line' || sign === 'none'",
+    "after": "sign === 'line'",
+    "caught": [
+      "stopline-none"
+    ],
+    "differences": [
+      {
+        "id": "stopline-none",
+        "rule": "stopline",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "stop",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "優先道路でも見通しだけで第42条の徐行を課す",
+    "before": "'crest', 'downhill', 'blind'",
+    "after": "'crest', 'downhill', 'blind', 'priority'",
+    "caught": [
+      "slowzone-priority"
+    ],
+    "differences": [
+      {
+        "id": "slowzone-priority",
+        "rule": "slowzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "slow",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "踏切の先の渋滞による進入禁止を無視する",
+    "before": "condition !== 'clear' || signal === 'red'",
+    "after": "condition === 'alarm' || signal === 'red'",
+    "caught": [
+      "railstop-jam"
+    ],
+    "differences": [
+      {
+        "id": "railstop-jam",
+        "rule": "railstop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "stop",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "一方通行なら常に緊急自動車に右へ寄って譲る",
+    "before": "way === 'right'",
+    "after": "way !== 'both'",
+    "caught": [
+      "emergency-left"
+    ],
+    "differences": [
+      {
+        "id": "emergency-left",
+        "rule": "emergency",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "right",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "危険防止でやむを得ない警音器も禁止する",
+    "before": "use === 'courtesy'",
+    "after": "use === 'courtesy' || use === 'danger'",
+    "caught": [
+      "horn-danger"
+    ],
+    "differences": [
+      {
+        "id": "horn-danger",
+        "rule": "horn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "標示の停止禁止部分へ進入させる",
+    "before": "['crossing', 'rail', 'marked']",
+    "after": "['crossing', 'rail']",
+    "caught": [
+      "jamblock-marked"
+    ],
+    "differences": [
+      {
+        "id": "jamblock-marked",
+        "rule": "jamblock",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "路線バスにも通学通園バスの特則を適用する",
+    "before": "bus === 'boarding'",
+    "after": "bus !== 'other'",
+    "caught": [
+      "schoolbus-route"
+    ],
+    "differences": [
+      {
+        "id": "schoolbus-route",
+        "rule": "schoolbus",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "slow",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "check",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadDuties",
+    "title": "自分が優先道路を走行中でも左方の車を一律に優先する",
+    "before": "road === 'equal' && side === 'left'",
+    "after": "side === 'left'",
+    "caught": [
+      "junction-priority"
+    ],
+    "differences": [
+      {
+        "id": "junction-priority",
+        "rule": "junction",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "protect",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

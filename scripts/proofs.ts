@@ -631,6 +631,133 @@ function compare(line: string) {
       equal(decide('criminalage', { age: x }).values.excluded, 1 - u)
       break
     }
+    case 'walkedge': {
+      const d = decide(kind, { route: ['path', 'marked', 'blocked', 'none', 'danger'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.path, y)
+      equal(d.values.right, z)
+      equal(d.values.leftOption, u)
+      equal(d.values.avoid, v)
+      break
+    }
+    case 'footcross': {
+      const d = decide(kind, {
+        place: ['on', 'near', 'far', 'forbidden'][x],
+        direction: ['straight', 'allowed', 'diagonal'][y],
+        position: ['apart', 'signal', 'close'][z],
+      })
+      equal(d.status, 'calculated')
+      equal(d.values.restricted, u)
+      equal(d.values.location, v)
+      equal(d.values.slant, Number(raw[5]))
+      equal(d.values.close, Number(raw[6]))
+      break
+    }
+    case 'bikestrip': {
+      const d = decide(kind, { strip: ['left', 'right', 'closed'][x], crowd: ['clear', 'blocked'][y] })
+      equal(d.status, 'calculated')
+      equal(d.values.allowed, z)
+      break
+    }
+    case 'bikefoot': {
+      const d = decide(kind, { situation: ['regular', 'blocked', 'marked', 'obstruct', 'empty'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.marked, y)
+      equal(d.values.slow, z)
+      equal(d.values.stop, u)
+      break
+    }
+    case 'bikepass': {
+      const d = decide(kind, { action: ['short', 'wide', 'change'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.adjust, y)
+      equal(d.values.left, z)
+      equal(d.values.overtake, u)
+      break
+    }
+    case 'crossyield': {
+      const d = decide(kind, { state: ['crossing', 'intent', 'hidden', 'clear'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.ready, y)
+      equal(d.values.stop, z)
+      equal(d.values.yield, u)
+      break
+    }
+    case 'crossblind': {
+      const d = decide(kind, { signal: ['open', 'closed'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.stop, y)
+      break
+    }
+    case 'crosspass': {
+      const d = decide(kind, { distance: x, action: ['change', 'straight', 'closed'][y] })
+      equal(d.status, 'calculated')
+      equal(d.values.banned, z)
+      equal(d.values.limit, u)
+      break
+    }
+    case 'unmarked': {
+      const d = decide(kind, { scene: ['crossing', 'waiting', 'away'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.protect, y)
+      break
+    }
+    case 'stopline': {
+      const d = decide(kind, { sign: ['line', 'none', 'undesignated', 'controlled'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.stop, y)
+      equal(d.values.line, z)
+      break
+    }
+    case 'slowzone': {
+      const d = decide(kind, {
+        location: ['sign', 'corner', 'crest', 'downhill', 'blind', 'priority', 'controlled', 'elsewhere'][x],
+      })
+      equal(d.status, 'calculated')
+      equal(d.values.slow, y)
+      break
+    }
+    case 'railstop': {
+      const d = decide(kind, { condition: ['alarm', 'jam', 'clear'][x], signal: ['none', 'go', 'red'][y] })
+      equal(d.status, 'calculated')
+      equal(d.values.banned, z)
+      equal(d.values.stop, u)
+      break
+    }
+    case 'emergency': {
+      const d = decide(kind, { place: ['junction', 'elsewhere'][x], way: ['both', 'left', 'right'][y] })
+      equal(d.status, 'calculated')
+      equal(d.values.right, z)
+      equal(d.values.stop, u)
+      break
+    }
+    case 'horn': {
+      const d = decide(kind, { use: ['point', 'zone', 'duty', 'danger', 'courtesy'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.mandatory, y)
+      equal(d.values.banned, z)
+      break
+    }
+    case 'jamblock': {
+      const d = decide(kind, { scene: ['junction', 'free', 'crossing', 'rail', 'marked', 'clear'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.banned, y)
+      break
+    }
+    case 'schoolbus': {
+      const d = decide(kind, { bus: ['boarding', 'other', 'route'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.slow, y)
+      equal(d.values.check, z)
+      break
+    }
+    case 'junction': {
+      const d = decide(kind, { road: ['priority', 'other', 'wider', 'equal'][x], side: ['left', 'right'][y] })
+      equal(d.status, 'calculated')
+      equal(d.values.slow, z)
+      equal(d.values.protect, u)
+      break
+    }
     case 'childseat':
       equal(decide(kind, { age: x, ride: y ? 'passenger' : 'standard' }).values.required, z)
       break
@@ -1069,6 +1196,23 @@ try {
   assert.equal(counts.license, 126 * 12)
   assert.equal(counts.sidewalk, 126 * 4 * 2)
   assert.equal(counts.helmet, 3)
+  assert.equal(counts.walkedge, 5)
+  assert.equal(counts.footcross, 4 * 3 * 3)
+  assert.equal(counts.bikestrip, 3 * 2)
+  assert.equal(counts.bikefoot, 5)
+  assert.equal(counts.bikepass, 3)
+  assert.equal(counts.crossyield, 4)
+  assert.equal(counts.crossblind, 2)
+  assert.equal(counts.crosspass, 100001 * 4)
+  assert.equal(counts.unmarked, 3)
+  assert.equal(counts.stopline, 4)
+  assert.equal(counts.slowzone, 8)
+  assert.equal(counts.railstop, 3 * 3)
+  assert.equal(counts.emergency, 2 * 3)
+  assert.equal(counts.horn, 5)
+  assert.equal(counts.jamblock, 6)
+  assert.equal(counts.schoolbus, 3)
+  assert.equal(counts.junction, 4 * 2)
   assert.equal(counts.childseat, 126 * 2)
   assert.equal(counts.stoptype, 3 * 2 * 5)
   assert.equal(counts.zone, 1201 * 4)

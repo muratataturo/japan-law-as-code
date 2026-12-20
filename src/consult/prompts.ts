@@ -492,6 +492,42 @@ const prompts: Record<string, Record<string, string>> = {
     birthTimes: '産後パパ育休を合計何回に分けますか？',
     applicability: '対象期間や分割の申出を確認済みですか？',
   },
+  walkedge: { route: '歩道や歩ける幅の路側帯と車道は分かれていますか？' },
+  footcross: {
+    place: '横断歩道の位置や、横断禁止の指定はどうなっていますか？',
+    direction: 'どの向きに渡りますか？',
+    position: '車や路面電車のすぐ前や後ろを渡りますか？',
+  },
+  bikestrip: {
+    strip: '走りたい路側帯は進行方向のどちら側で、禁止の標示はありますか？',
+    crowd: '歩行者が通るのを著しく妨げますか？',
+  },
+  bikefoot: { situation: '歩道に自転車の通行指定部分はありますか？ 歩行者を妨げますか？' },
+  bikepass: { action: '進路を変えて自転車を追い越しますか？ 横の間隔は十分ですか？' },
+  crossyield: { state: '横断歩道を渡る人がいますか？' },
+  crossblind: { signal: '停止車の脇を通るとき、信号などで歩行者等の横断は禁止されていますか？' },
+  crosspass: {
+    distance: '前車を抜く動作をするのは横断歩道などの手前何cmですか？',
+    action: '走行中の前車をどのように抜きますか？',
+  },
+  unmarked: { scene: '横断歩道のないどの場所で、歩行者は渡り始めていますか？' },
+  stopline: { sign: '交通整理や「止まれ」の指定、停止線はありますか？' },
+  slowzone: { location: '徐行の指定や、道の形・見通しはどうなっていますか？' },
+  railstop: {
+    condition: '警報や遮断機、踏切の先の空きはどうですか？',
+    signal: '踏切自体の通行を規制する信号はありますか？',
+  },
+  emergency: {
+    place: '緊急自動車が近づいたのは交差点の近くですか？',
+    way: '一方通行ですか？ 左に寄ると通行を妨げますか？',
+  },
+  horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
+  jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  schoolbus: { bus: 'どんなバスが、どのように停車していますか？' },
+  junction: {
+    road: 'どちらかが優先道路ですか？ 道幅には明らかな違いがありますか？',
+    side: '交差する車はどちらから来ますか？',
+  },
   childseat: { age: '車に乗せるお子さんは何歳ですか？', ride: 'どんな車に、どのような事情で乗りますか？' },
   sidewalk: {
     age: '自転車を運転する方は何歳ですか？',
@@ -675,6 +711,16 @@ const prompts: Record<string, Record<string, string>> = {
 }
 
 export function promptFor(rule: Rule, key: string, facts: Facts) {
+  if (
+    rule.id === 'railstop' &&
+    key === 'signal' &&
+    (facts.condition === 'alarm' || facts.condition === 'jam')
+  )
+    return '今は進入禁止です。記録に加える踏切の信号は分かりますか？'
+  if (rule.id === 'railstop' && key === 'condition' && facts.signal === 'red')
+    return '停止信号のため進めません。踏切と前方の状況も分かりますか？'
+  if (rule.id === 'bikestrip' && key === 'crowd' && (facts.strip === 'right' || facts.strip === 'closed'))
+    return 'この路側帯は走れません。歩行者への影響も分かりますか？'
   if (rule.id === 'leave' && key === 'days' && facts.period)
     return (facts.period === 'annual' ? '年間' : '週') + 'の所定労働日数は何日ですか？'
   if (rule.id === 'period' && key === 'amount' && facts.unit) {

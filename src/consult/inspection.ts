@@ -74,7 +74,7 @@ export async function inspectConsultation(row: Trace, engine: string): Promise<I
       const reply = String(value) + (field.type === 'integer' && field.unit === 'bp' ? 'bp' : '')
       const parsed = readReply(rule, key, session.facts, reply)
       check(parsed.kind === 'error', '収録時に拒否した入力が受け付けられました。')
-      if (!acceptsText(field, key)) {
+      if (!acceptsText(field, key, rule)) {
         check(
           field.type === 'choice' &&
             !Object.hasOwn(field.choices, value) &&

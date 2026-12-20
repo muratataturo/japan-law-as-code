@@ -14,6 +14,49 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'pedestrian',
+    question: '歩道のない道を歩くなら右と左のどちら？ 歩いて斜めに横断することはできますか？',
+    cases: ['walkedge-right', 'footcross-diagonal'],
+  },
+  {
+    id: 'cycle-space',
+    question:
+      '自転車で右の路側帯を通れる？ 自転車で歩道を走る時の徐行は？ 車が自転車の右側を通過する場合の間隔も教えて。',
+    cases: ['bikestrip-right', 'bikefoot-blocked', 'bikepass-short'],
+  },
+  {
+    id: 'crossing',
+    question:
+      '横断歩道で歩行者がいたら一時停止は必要？ 横断歩道の直前で止まっている車の前に出る時と、横断歩道の手前で走行中の車を追い抜く時は？',
+    cases: ['crossyield-intent', 'crossblind-open', 'crosspass-exact'],
+  },
+  {
+    id: 'without-lines',
+    question: '交差点に横断歩道がないとき、歩行者が横断中ならどうする？ 止まれの標識があれば停止位置はどこ？',
+    cases: ['unmarked-crossing', 'stopline-none'],
+  },
+  {
+    id: 'priority-road',
+    question: '見通しの悪い交差点は優先道路でも徐行する？ 同じ幅の交差点で左から来る車に譲る？',
+    cases: ['slowzone-priority', 'junction-left'],
+  },
+  {
+    id: 'do-not-block',
+    question: '先が渋滞する交差点に青信号で入れる？ 踏切に信号があるときの一時停止は？',
+    cases: ['jamblock-jam', 'railstop-jam'],
+  },
+  {
+    id: 'alert',
+    question:
+      '救急車が近づいたらどうやって譲る？ クラクションはいつ鳴らす？ 通学通園バスの横を通るときの安全確認は？',
+    cases: ['emergency-right', 'horn-courtesy', 'schoolbus-boarding'],
+  },
+  {
+    id: 'road-distances',
+    question: '横断歩道の手前30mで普通車を追い抜いてよい？ 車庫の前に駐車する場合の禁止距離も教えて。',
+    cases: ['crosspass-exact', 'nopark-garage'],
+  },
+  {
     id: 'shift',
     question: '時給と休憩と有給は？',
     cases: ['wage-tokyo-before', 'break-overtime', 'leave-four'],

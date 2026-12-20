@@ -1,17 +1,17 @@
 {
-  "engineId": "d5ec7bb7f2865905a65ca88bd80b7dcaa5d7a248efd94d6e19c3f1b149217ab4",
-  "overall": 6762930,
+  "engineId": "706b71e04df2603f6e960e9a4904bb26c7321904a3334205be1f1cc55dd0dc1e",
+  "overall": 7163223,
   "counts": {
     "unmet": 1663831,
     "met": 2854707,
-    "review": 117437,
-    "missing": 422,
-    "invalid": 169771,
-    "calculated": 1956762
+    "review": 217518,
+    "missing": 446,
+    "invalid": 169838,
+    "calculated": 2256883
   },
-  "examples": 1057,
-  "exampleDigest": "5097de2fc819fd8b500868eefc39a78ce1fd69ab66ec84256f4ed7211b134b6e",
-  "scenariosHash": "562af93e9a8c59f8e76dfada255b68fab93ec36469e31a57a35c9a437658ae13",
+  "examples": 1188,
+  "exampleDigest": "d24ff5e18a3477525f1711966e3454a8acae1ac633cf485f2ecf61bae750483f",
+  "scenariosHash": "950674c46c6bb1347c25fab72e0d6286dfa7401633d2076094b6c137dee305c5",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,417 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "walkedge",
+      "source": "checks/roadDuties.ts",
+      "method": "歩道等の有無、指定部分、工事と右端の危険を独立の行にした判定表",
+      "rows": 10,
+      "counts": {
+        "calculated": 5,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "762e8f1eb574f336b462e38e9d68dde104f393cbf515c27d940da40d222c1c86",
+      "refs": [
+        "traffic.10.1",
+        "traffic.10.2",
+        "traffic.10.3"
+      ]
+    },
+    {
+      "rule": "footcross",
+      "source": "checks/roadDuties.ts",
+      "method": "横断場所5通り、斜め横断の指定4通り、車両の直前直後と信号4通りの直積",
+      "rows": 90,
+      "counts": {
+        "calculated": 36,
+        "review": 44,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 81,
+        "invalid": 82
+      },
+      "sequenceHash": "32b4cfe83c60cc25196b6fe3553569d24c2b7dec5826ba3aa62aafda4ed49b9c",
+      "refs": [
+        "traffic.12.1",
+        "traffic.12.2",
+        "traffic.13.1",
+        "traffic.13.2"
+      ]
+    },
+    {
+      "rule": "bikestrip",
+      "source": "checks/roadDuties.ts",
+      "method": "路側帯の位置・禁止標示4通りと歩行者への影響3通りを総当たり",
+      "rows": 19,
+      "counts": {
+        "calculated": 8,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "852c2d0e8e566b532eb3b80aad31f1cc0a5fac54d7b68eb36ed1e5a97e3aa50c",
+      "refs": [
+        "traffic.17_3.1",
+        "traffic.17_3.2",
+        "traffic.2.1"
+      ]
+    },
+    {
+      "rule": "bikefoot",
+      "source": "checks/roadDuties.ts",
+      "method": "通行指定部分、歩行者の通行と妨害について成立する組合せと保留",
+      "rows": 10,
+      "counts": {
+        "calculated": 5,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "fe199d3e82d70c5cb6db5146d608bfc3aa2fcec20cc561f12b4c81c2ff2a0e87",
+      "refs": [
+        "traffic.2.1",
+        "traffic.63_4.1",
+        "traffic.63_4.2"
+      ]
+    },
+    {
+      "rule": "bikepass",
+      "source": "checks/roadDuties.ts",
+      "method": "進路を変えて追い越す場面と間隔の異なる側方通過で両者の義務を比較",
+      "rows": 8,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "73262a0c073c846fe16e28c1786ec5ec4a78651d034921db0b6e1cad7921c395",
+      "refs": [
+        "traffic.18.1",
+        "traffic.18.3",
+        "traffic.18.4",
+        "traffic.2.1",
+        "traffic.28.4",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "crossyield",
+      "source": "checks/roadDuties.ts",
+      "method": "横断中、横断意思あり、不明瞭、明らかに不在を比較し、対象違いを保留",
+      "rows": 9,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "7a75f7f0df6b64b704e1d47a345f1866b9a27770e5e9c43302fdba9547391f0e",
+      "refs": [
+        "traffic.38.1"
+      ]
+    },
+    {
+      "rule": "crossblind",
+      "source": "checks/roadDuties.ts",
+      "method": "停止車の前に出る際の歩行者等への信号の違いを比較",
+      "rows": 7,
+      "counts": {
+        "calculated": 2,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 4,
+        "invalid": 5
+      },
+      "sequenceHash": "e92a7016b22262f25845213b9d555c5728e7f636f939c5c5ffd43680a720d263",
+      "refs": [
+        "traffic.38.2"
+      ]
+    },
+    {
+      "rule": "crosspass",
+      "source": "checks/roadDuties.ts",
+      "method": "横断歩道上から手前1kmまで1cm刻みで、追越し・追抜き・横断禁止信号中の追抜き・保留を全比較",
+      "rows": 400013,
+      "counts": {
+        "calculated": 300003,
+        "review": 100001,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 400005,
+        "invalid": 400006
+      },
+      "sequenceHash": "77e58086810741facc6a8fd1f9f30a9241f1b47f8c1805c1318ab0916b8cbd5c",
+      "refs": [
+        "traffic.2.1",
+        "traffic.30.1",
+        "traffic.38.2",
+        "traffic.38.3"
+      ]
+    },
+    {
+      "rule": "unmarked",
+      "source": "checks/roadDuties.ts",
+      "method": "横断歩道のない交差点の内外と横断開始前後を比較",
+      "rows": 8,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "ad1c9133dad6d3eaf8f5d2e86de176b76b515a880cfaa781ef5532c874a053a7",
+      "refs": [
+        "traffic.38_2.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "stopline",
+      "source": "checks/roadDuties.ts",
+      "method": "停止線の有無と一時停止の指定なし・交通整理中を区別",
+      "rows": 9,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "aa70ea4a6f0e2a5432bec984ce18194cfb1ad861f61c094e7ae1f86e4c48b4f6",
+      "refs": [
+        "traffic.36.2",
+        "traffic.43.1"
+      ]
+    },
+    {
+      "rule": "slowzone",
+      "source": "checks/roadDuties.ts",
+      "method": "指定と道路形状、交差点の交通整理・優先道路の例外を比較",
+      "rows": 13,
+      "counts": {
+        "calculated": 8,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 9,
+        "missing": 10,
+        "invalid": 11
+      },
+      "sequenceHash": "aa720cd22bce87570508b9256c42204dd3ccbbad1057d8506d7c569a7f6bb91e",
+      "refs": [
+        "traffic.2.1",
+        "traffic.36.2",
+        "traffic.36.3",
+        "traffic.42.1"
+      ]
+    },
+    {
+      "rule": "railstop",
+      "source": "checks/roadDuties.ts",
+      "method": "警報・遮断、前方の詰まりと信号の全16組で進入禁止と停止を別に確認",
+      "rows": 23,
+      "counts": {
+        "calculated": 12,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "3efd7aa52846156cae7d386b1e4ad6ec6850e738d34cca399c91f6ee95793e61",
+      "refs": [
+        "traffic.33.1",
+        "traffic.33.2",
+        "traffic.50.2",
+        "traffic.7.1"
+      ]
+    },
+    {
+      "rule": "emergency",
+      "source": "checks/roadDuties.ts",
+      "method": "交差点付近かそれ以外かと一方通行の例外を含む12組で寄せる側と停止を比較",
+      "rows": 19,
+      "counts": {
+        "calculated": 6,
+        "review": 6,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "e7a70c58e2afc85471ad4a819373d355d075bb3c9319768a79cd7ba229643979",
+      "refs": [
+        "traffic.39.1",
+        "traffic.40.1",
+        "traffic.40.2",
+        "trafficOrder.13.1",
+        "trafficOrder.14.1"
+      ]
+    },
+    {
+      "rule": "horn",
+      "source": "checks/roadDuties.ts",
+      "method": "指定地点・区間、別の義務、危険回避、単なる催促を区別",
+      "rows": 10,
+      "counts": {
+        "calculated": 5,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "c7d67b2c28a0d3bb8b904aeac121953762fe367e58ab6cc5c6307211121fb55a",
+      "refs": [
+        "traffic.54.1",
+        "traffic.54.2"
+      ]
+    },
+    {
+      "rule": "jamblock",
+      "source": "checks/roadDuties.ts",
+      "method": "交差交通を妨げるおそれと、横断歩道等で停止するおそれの違いを確認",
+      "rows": 11,
+      "counts": {
+        "calculated": 6,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "a01397dd6e05de885b21371b6bf72cc5f7c06eea421a3f624433a478fc0e4e65",
+      "refs": [
+        "traffic.50.1",
+        "traffic.50.2"
+      ]
+    },
+    {
+      "rule": "schoolbus",
+      "source": "checks/roadDuties.ts",
+      "method": "法定表示・乗降停車と点灯がそろう場合、他の停車・車種、確認不能を比較",
+      "rows": 9,
+      "counts": {
+        "calculated": 3,
+        "review": 2,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "c0e40fa774cd6dac6f16a621f1327c6f0787d6bb2f4ead6ecb0f766d8302c643",
+      "refs": [
+        "traffic.2.1",
+        "traffic.71.1",
+        "trafficOrder.26_3.1",
+        "trafficOrder.26_3.2"
+      ]
+    },
+    {
+      "rule": "junction",
+      "source": "checks/roadDuties.ts",
+      "method": "優先道路・道幅と交差車両の方向の18組で進行妨害禁止と徐行を比較",
+      "rows": 25,
+      "counts": {
+        "calculated": 8,
+        "review": 10,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 19,
+        "invalid": 20
+      },
+      "sequenceHash": "2319e08e187d7aa0c036b29562604f315b148edf04a787f65e364c8309a73088",
+      "refs": [
+        "traffic.36.1",
+        "traffic.36.2",
+        "traffic.36.3",
+        "traffic.36.4"
       ]
     }
   ]

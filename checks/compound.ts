@@ -1398,6 +1398,84 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const roadDutyExamples: ConsultExample[] = [
+  {
+    question: '給与年収5000万円のそれぞれの税金と、信号のない横断歩道の一時停止について教えて',
+    expected: ['salary', 'crossyield'],
+    fields: { crossyield: { state: null } },
+    gross: 50000000,
+  },
+  {
+    question: '運転中に救急車が交差点で近づいたらどう譲る？チャイルドシートは何歳まで必要？',
+    expected: ['emergency', 'childseat'],
+    fields: { emergency: { place: 'junction', way: null }, childseat: { age: null } },
+  },
+  {
+    question: '赤信号で渋滞した交差点に進入できる？　信号のない踏切で止まる義務も確認したい',
+    expected: ['jamblock', 'railstop'],
+    fields: { railstop: { signal: 'none', condition: null } },
+  },
+  {
+    question: '横断歩道の手前29.99mで走る車を追い抜ける？ 消火栓から5mでの駐車は？',
+    expected: ['crosspass', 'nopark'],
+    fields: { crosspass: { distance: 2999, action: null }, nopark: { distance: 500, place: 'hydrant' } },
+  },
+  {
+    question: '歩道がない道は右と左のどちらを歩く？ 歩いて斜め横断してもよい？',
+    expected: ['walkedge', 'footcross'],
+    fields: { walkedge: { route: null }, footcross: { place: null } },
+  },
+  {
+    question: '踏切の警報機が鳴っているときに入れる？通学通園バスの横を通るときの注意点も。',
+    expected: ['railstop', 'schoolbus'],
+    fields: { railstop: { condition: 'alarm', signal: null }, schoolbus: { bus: null } },
+  },
+  {
+    question: '信号のない横断歩道で人が見えないとき止まる？ 横断歩道のない交差点で人が横断中なら？',
+    expected: ['crossyield', 'unmarked'],
+    fields: { crossyield: { state: 'hidden' }, unmarked: { scene: null } },
+  },
+  {
+    question: '歩行者がいる歩道で自転車が徐行する場合と、歩行者に自転車のベルを鳴らす場合は？',
+    expected: ['bikefoot', 'horn'],
+    fields: { bikefoot: { situation: null }, horn: { use: null } },
+  },
+  {
+    question: '見通しの悪い交差点は徐行する？止まれの停止位置も知りたい',
+    expected: ['slowzone', 'stopline'],
+    fields: { slowzone: { location: null }, stopline: { sign: null } },
+  },
+  {
+    question: '自転車の右側を通過するときの間隔と速度、横断歩道で止まっている車の前に出る時の注意は？',
+    expected: ['bikepass', 'crossblind'],
+    fields: { bikepass: { action: null }, crossblind: { signal: null } },
+  },
+  {
+    question: '交差点で右から来る車に道を譲る必要は？ 同乗する子のチャイルドシートも必要？',
+    expected: ['junction', 'childseat'],
+    fields: { junction: { side: 'right', road: null } },
+  },
+  {
+    question: '自転車で右の路側帯は通れる？自転車のヘルメットの義務も知りたい',
+    expected: ['bikestrip', 'helmet'],
+    fields: { bikestrip: { strip: 'right', crowd: null } },
+  },
+  {
+    question: '横断歩道の手前約30mでの追い抜きと、交差点の左方優先について',
+    expected: ['crosspass', 'junction'],
+    fields: { crosspass: { distance: null, action: null } },
+  },
+  {
+    question: '横断歩道の手前30mで追い抜いてもいい？ 横断歩道で止まっている車を抜く場合は？',
+    expected: ['crosspass', 'crossblind'],
+    fields: { crosspass: { distance: 3000, action: null }, crossblind: { signal: null } },
+  },
+  {
+    question: '歩道を自転車で走っていい条件と、歩道で自転車が徐行する位置を教えて',
+    expected: ['sidewalk', 'bikefoot'],
+    fields: { sidewalk: { age: null }, bikefoot: { situation: null } },
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
@@ -1409,4 +1487,5 @@ export const compoundExamples = [
   ...successionExamples,
   ...medicalExamples,
   ...insuranceExamples,
+  ...roadDutyExamples,
 ]

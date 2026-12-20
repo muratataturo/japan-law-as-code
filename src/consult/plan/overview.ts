@@ -1,3 +1,4 @@
+import { dutyIds } from '../../router/road-duties.ts'
 import { sources } from '../salary/sources.ts'
 import { cite } from '../../source.ts'
 import { topicRule } from './topics.ts'
@@ -584,6 +585,102 @@ const notes: Record<string, Overview> = {
     'familycare.9_3.1',
     'familycare.9_5.6',
   ],
+  walkedge: [
+    '歩道や十分な幅の路側帯があれば原則そこを通ります。なければ右端に寄り、右端が危険などやむを得ないときは左端も選べます。',
+    'traffic.10.1',
+    'traffic.10.2',
+    'traffic.10.3',
+  ],
+  footcross: [
+    '横断歩道の付近ではそこを使い、斜め横断は指定された交差点に限ります。車の直前直後や横断禁止の指定も確認します。',
+    'traffic.12.1',
+    'traffic.12.2',
+    'traffic.13.1',
+    'traffic.13.2',
+  ],
+  bikestrip: [
+    '自転車で通れるのは原則として左側で、通行を禁じる標示のない路側帯です。歩行者の通行を著しく妨げるなら通れません。',
+    'traffic.17_3.1',
+    'traffic.17_3.2',
+  ],
+  bikefoot: [
+    '普通自転車で歩道を通れる場合も、中央から車道寄りか指定部分を徐行し、歩行者を妨げるときは一時停止します。指定部分には徐行の例外があります。',
+    'traffic.63_4.1',
+    'traffic.63_4.2',
+  ],
+  bikepass: [
+    '車が進路を変えず同じ向きの自転車の右側を通り、間隔が不十分なら、間隔に応じた安全な速度が必要です。法律に一律の距離・時速の指定はありません。',
+    'traffic.18.3',
+    'traffic.18.4',
+    'traffic.28.4',
+    'traffic.2.1',
+  ],
+  crossyield: [
+    '横断する人がいないと明らかな場合を除き、停止線か横断歩道の直前で止まれる速度で接近します。渡っている人や渡ろうとする人がいれば一時停止し、通行を妨げません。',
+    'traffic.38.1',
+  ],
+  crossblind: [
+    '横断歩道等の上や直前に停止した車があるとき、その脇から前に出る前に一時停止します。信号等で歩行者等の横断が禁止される場合には例外があります。',
+    'traffic.38.2',
+  ],
+  crosspass: [
+    '横断歩道等の上と手前30m以内では、走行中の普通車の追越しも追抜きも原則禁止です。横断側の信号による除外は追越しには及びません。',
+    'traffic.38.3',
+    'traffic.38.2',
+    'traffic.30.1',
+  ],
+  unmarked: [
+    '交差点やその直近に横断歩道がなくても、現に横断している歩行者の通行を妨げてはいけません。',
+    'traffic.38_2.1',
+    'traffic.70.1',
+  ],
+  stopline: [
+    '交通整理のない交差点で「止まれ」の指定があれば、停止線の直前、線がなければ交差点の直前で一時停止します。',
+    'traffic.43.1',
+    'traffic.36.2',
+  ],
+  slowzone: [
+    '徐行はすぐに停止できる速度です。指定場所や曲がり角付近、上り坂の頂上付近、急な下り坂、一定の見通しの悪い交差点で必要です。',
+    'traffic.42.1',
+    'traffic.2.1',
+    'traffic.36.3',
+  ],
+  railstop: [
+    '踏切は直前で停止し安全を確認するのが原則です。進行を許す信号に従える場合にも、警報・遮断中や踏切内で止まるおそれがあるときは入れません。',
+    'traffic.33.1',
+    'traffic.33.2',
+    'traffic.50.2',
+    'traffic.7.1',
+  ],
+  emergency: [
+    '緊急自動車が近づいたら原則左に寄り、交差点付近では交差点を避けて一時停止。それ以外では進路を譲ります。一方通行には右に寄る場合があります。',
+    'traffic.40.1',
+    'traffic.40.2',
+    'traffic.39.1',
+  ],
+  horn: [
+    '警音器は法令で義務があるときに鳴らします。それ以外は危険防止のためやむを得ない場合を除いて禁止です。',
+    'traffic.54.1',
+    'traffic.54.2',
+  ],
+  jamblock: [
+    '青信号でも、交差点内で止まって交差交通を妨げるおそれがあれば入れません。横断歩道などでは、その上で止まるおそれがあれば進入禁止です。',
+    'traffic.50.1',
+    'traffic.50.2',
+  ],
+  schoolbus: [
+    '児童等の乗降のため所定の方法で停車中の通学通園バスの側方を通るときは、徐行して安全を確認します。',
+    'traffic.71.1',
+    'trafficOrder.26_3.1',
+    'trafficOrder.26_3.2',
+  ],
+  junction: [
+    '交通整理のない交差点では優先道路と道幅を先に確認します。どちらも優先道路でなく同程度の幅なら、左から来る車の進行を妨げてはいけません。',
+    'traffic.36.1',
+    'traffic.36.2',
+    'traffic.36.3',
+    'traffic.36.4',
+  ],
   childseat: [
     '6歳未満の子を自動車に乗せるとき、運転者は原則チャイルドシートを使わせます。営業中のタクシーに旅客として乗る場合などには例外があります。',
     'traffic.71_3.3',
@@ -838,7 +935,7 @@ export function overview(id: string) {
 // General questions can be answered without asking for personal facts. Keep a
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
-  if (wantsExplanation(text)) return true
+  if (dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false
   if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true
   if (

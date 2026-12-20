@@ -4,6 +4,7 @@ import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
+import { dutyReplies } from '../../src/consult/road-duty-inputs.ts'
 import { acceptsText, entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
 import {
@@ -25,7 +26,17 @@ import { promptFor } from '../../src/consult/prompts.ts'
 function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
-  if (field.type === 'choice') return '候補の言葉で回答'
+  if (field.type === 'choice') {
+    const replies = dutyReplies[rule.id + '.' + id]
+    if (replies)
+      return (
+        '例　' +
+        Object.values(replies)
+          .map((list) => list[0])
+          .sort((a, b) => a.length - b.length)[0]
+      )
+    return '候補の言葉で回答'
+  }
   if (field.type === 'date') return '例　2026/9/22'
   const unit = field.unit
   if (rule.id === 'leave' && id === 'minutes') return '例　週15時間、週20時間'
@@ -101,7 +112,7 @@ export function Response({
   const help = guidance(session, id)
   const isChoice = field.type === 'choice'
   const place = id === 'prefecture' && isChoice
-  const typed = acceptsText(field, id)
+  const typed = acceptsText(field, id, rule)
   const value = facts[id]
   const selected = value !== undefined
   const hasCalendar = field.type === 'date'

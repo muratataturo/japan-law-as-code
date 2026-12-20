@@ -146,6 +146,10 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'road-walk': ['walkedge'],
+      'bike-strip': ['bikestrip'],
+      'road-crossing': ['crossyield'],
+      'bike-passing': ['bikepass'],
       'dismissal-validity': ['protection'],
       'dismissal-days': ['notice'],
       'estate-threshold': ['allowance'],
