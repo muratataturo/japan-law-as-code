@@ -1,0 +1,1662 @@
+{
+  "format": "jp-law-ask-third-report/v1",
+  "pins": {
+    "protocol": "fe8e072ffd97c2e4ffa7aea6e5db4f1dcc1d73ff",
+    "selection": "f15318094bee69b578105e126cc0ac419ccf3e56",
+    "labels": "98cbdceaab4649390279e5c9c02d0ca49d1aaf76",
+    "reference": "a58e3c19cb53ddd542c77d6307eed693cb38bbcd",
+    "candidate": "34986519cc19747b7f3d34a4e3c0ff2fe6cab3f4"
+  },
+  "sha256": "103e6422088f4a16cf640297cb9da3a89aac72829680f4b15ee8fd298f68c653",
+  "main": {
+    "before": {
+      "size": 357,
+      "inScopeExact": {
+        "n": 3,
+        "total": 12
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 20,
+        "total": 345
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 345
+      },
+      "noCandidate": {
+        "n": 325,
+        "total": 345
+      },
+      "abstainInScope": {
+        "n": 8,
+        "total": 12
+      },
+      "recoverable": {
+        "n": 3,
+        "total": 12
+      },
+      "coverage": {
+        "n": 24,
+        "total": 357
+      },
+      "exactWhenOpened": {
+        "n": 3,
+        "total": 24
+      },
+      "topicPrecision": {
+        "n": 3,
+        "total": 25
+      },
+      "topicRecall": {
+        "n": 3,
+        "total": 13
+      },
+      "topicF1": {
+        "n": 6,
+        "total": 38
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 1
+      },
+      "pairsOrdered": {
+        "n": 0,
+        "total": 0
+      },
+      "missed": 9,
+      "extra": 21,
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 8
+      },
+      "missingGuide": 8,
+      "extraGuide": 0,
+      "article": 2,
+      "noDirectRoute": 331,
+      "outsideWithoutRoute": 323,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 1
+        },
+        "missing": 1,
+        "wrong": 0
+      }
+    },
+    "after": {
+      "size": 357,
+      "inScopeExact": {
+        "n": 5,
+        "total": 12
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 20,
+        "total": 345
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 345
+      },
+      "noCandidate": {
+        "n": 325,
+        "total": 345
+      },
+      "abstainInScope": {
+        "n": 6,
+        "total": 12
+      },
+      "recoverable": {
+        "n": 5,
+        "total": 12
+      },
+      "coverage": {
+        "n": 26,
+        "total": 357
+      },
+      "exactWhenOpened": {
+        "n": 5,
+        "total": 26
+      },
+      "topicPrecision": {
+        "n": 5,
+        "total": 27
+      },
+      "topicRecall": {
+        "n": 5,
+        "total": 13
+      },
+      "topicF1": {
+        "n": 10,
+        "total": 40
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 1
+      },
+      "pairsOrdered": {
+        "n": 0,
+        "total": 0
+      },
+      "missed": 7,
+      "extra": 21,
+      "guidePrecision": {
+        "n": 0,
+        "total": 1
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 8
+      },
+      "missingGuide": 8,
+      "extraGuide": 1,
+      "article": 2,
+      "noDirectRoute": 329,
+      "outsideWithoutRoute": 323,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 1
+        },
+        "missing": 1,
+        "wrong": 0
+      }
+    },
+    "improved": 2,
+    "regressed": 0
+  },
+  "pairs": {
+    "before": {
+      "size": 4,
+      "inScopeExact": {
+        "n": 1,
+        "total": 4
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 2,
+        "total": 4
+      },
+      "recoverable": {
+        "n": 1,
+        "total": 4
+      },
+      "coverage": {
+        "n": 2,
+        "total": 4
+      },
+      "exactWhenOpened": {
+        "n": 1,
+        "total": 2
+      },
+      "topicPrecision": {
+        "n": 2,
+        "total": 2
+      },
+      "topicRecall": {
+        "n": 2,
+        "total": 5
+      },
+      "topicF1": {
+        "n": 4,
+        "total": 7
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 0
+      },
+      "pairsOrdered": {
+        "n": 1,
+        "total": 4
+      },
+      "missed": 3,
+      "extra": 0,
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 0
+      },
+      "missingGuide": 0,
+      "extraGuide": 0,
+      "article": 0,
+      "noDirectRoute": 2,
+      "outsideWithoutRoute": 0,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 0
+        },
+        "missing": 0,
+        "wrong": 0
+      }
+    },
+    "after": {
+      "size": 4,
+      "inScopeExact": {
+        "n": 2,
+        "total": 4
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 1,
+        "total": 4
+      },
+      "recoverable": {
+        "n": 2,
+        "total": 4
+      },
+      "coverage": {
+        "n": 3,
+        "total": 4
+      },
+      "exactWhenOpened": {
+        "n": 2,
+        "total": 3
+      },
+      "topicPrecision": {
+        "n": 3,
+        "total": 3
+      },
+      "topicRecall": {
+        "n": 3,
+        "total": 5
+      },
+      "topicF1": {
+        "n": 6,
+        "total": 8
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 0
+      },
+      "pairsOrdered": {
+        "n": 2,
+        "total": 4
+      },
+      "missed": 2,
+      "extra": 0,
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 0
+      },
+      "missingGuide": 0,
+      "extraGuide": 0,
+      "article": 0,
+      "noDirectRoute": 1,
+      "outsideWithoutRoute": 0,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 0
+        },
+        "missing": 0,
+        "wrong": 0
+      }
+    },
+    "improved": 1,
+    "regressed": 0
+  },
+  "groups": {
+    "work": {
+      "before": {
+        "size": 61,
+        "inScopeExact": {
+          "n": 3,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 8,
+          "total": 51
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 51
+        },
+        "noCandidate": {
+          "n": 43,
+          "total": 51
+        },
+        "abstainInScope": {
+          "n": 6,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 10
+        },
+        "coverage": {
+          "n": 12,
+          "total": 61
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 12
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 13
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 24
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 1
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 7,
+        "extra": 9,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 8
+        },
+        "missingGuide": 8,
+        "extraGuide": 0,
+        "article": 1,
+        "noDirectRoute": 48,
+        "outsideWithoutRoute": 42,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "missing": 1,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 61,
+        "inScopeExact": {
+          "n": 5,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 8,
+          "total": 51
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 51
+        },
+        "noCandidate": {
+          "n": 43,
+          "total": 51
+        },
+        "abstainInScope": {
+          "n": 4,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 10
+        },
+        "coverage": {
+          "n": 14,
+          "total": 61
+        },
+        "exactWhenOpened": {
+          "n": 5,
+          "total": 14
+        },
+        "topicPrecision": {
+          "n": 5,
+          "total": 15
+        },
+        "topicRecall": {
+          "n": 5,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 10,
+          "total": 26
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 1
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 5,
+        "extra": 9,
+        "guidePrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 8
+        },
+        "missingGuide": 8,
+        "extraGuide": 1,
+        "article": 1,
+        "noDirectRoute": 46,
+        "outsideWithoutRoute": 42,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "missing": 1,
+          "wrong": 0
+        }
+      },
+      "improved": 2,
+      "regressed": 0
+    },
+    "tax": {
+      "before": {
+        "size": 48,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 48
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 48
+        },
+        "noCandidate": {
+          "n": 44,
+          "total": 48
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 4,
+          "total": 48
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 4
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 4,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 44,
+        "outsideWithoutRoute": 44,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 48,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 48
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 48
+        },
+        "noCandidate": {
+          "n": 44,
+          "total": 48
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 4,
+          "total": 48
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 4
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 4,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 44,
+        "outsideWithoutRoute": 44,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "family": {
+      "before": {
+        "size": 240,
+        "inScopeExact": {
+          "n": 0,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 7,
+          "total": 238
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 238
+        },
+        "noCandidate": {
+          "n": 231,
+          "total": 238
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 2
+        },
+        "coverage": {
+          "n": 7,
+          "total": 240
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 7
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 9
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 2,
+        "extra": 7,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 1,
+        "noDirectRoute": 232,
+        "outsideWithoutRoute": 230,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 240,
+        "inScopeExact": {
+          "n": 0,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 7,
+          "total": 238
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 238
+        },
+        "noCandidate": {
+          "n": 231,
+          "total": 238
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 2
+        },
+        "coverage": {
+          "n": 7,
+          "total": 240
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 7
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 9
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 2,
+        "extra": 7,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 1,
+        "noDirectRoute": 232,
+        "outsideWithoutRoute": 230,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "privacy": {
+      "before": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 7,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 1,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 1
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 1,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 7,
+        "outsideWithoutRoute": 7,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 7,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 1,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 1
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 1,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 7,
+        "outsideWithoutRoute": 7,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "road": {
+      "before": {
+        "size": 87,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 87
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 87
+        },
+        "noCandidate": {
+          "n": 87,
+          "total": 87
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 87
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 5
+        },
+        "missingGuide": 4,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 87,
+        "outsideWithoutRoute": 87,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 87,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 87
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 87
+        },
+        "noCandidate": {
+          "n": 87,
+          "total": 87
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 87
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 5
+        },
+        "missingGuide": 4,
+        "extraGuide": 1,
+        "article": 0,
+        "noDirectRoute": 86,
+        "outsideWithoutRoute": 86,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "two": {
+      "before": {
+        "size": 1,
+        "inScopeExact": {
+          "n": 0,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 1
+        },
+        "coverage": {
+          "n": 1,
+          "total": 1
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 3
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 1
+        },
+        "missed": 1,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 1,
+        "inScopeExact": {
+          "n": 0,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 1
+        },
+        "coverage": {
+          "n": 1,
+          "total": 1
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 3
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 1
+        },
+        "missed": 1,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "mixed": {
+      "before": {
+        "size": 3,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 1,
+          "total": 3
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 1,
+          "total": 3
+        },
+        "missed": 2,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 2,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 3,
+        "inScopeExact": {
+          "n": 2,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 3
+        },
+        "coverage": {
+          "n": 2,
+          "total": 3
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 2,
+          "total": 3
+        },
+        "missed": 1,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 1,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0
+    }
+  },
+  "advice": {
+    "reference": {},
+    "candidate": {
+      "dismissal-validity": {
+        "title": "予告や手当だけで解雇の有効性は決まりません",
+        "answer": "解雇には客観的に合理的な理由が必要です。それを欠き、社会通念上相当と認められない解雇は、解雇権の濫用として無効です。業務上のけがなどで療養のため休む期間や産前産後の法定休業と、それぞれの終了後30日間には、別の解雇制限もあります。",
+        "limit": "有期契約の途中では、やむを得ない事由が必要です。解雇に至った事情や他の禁止事由は個別に確認します。ここで確認できる制限期間や予告の日数だけでは、具体的な解雇の有効・無効は判定できません。",
+        "refs": [
+          "contract.16.1",
+          "contract.17.1",
+          "labor.19.1",
+          "labor.20.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "pay-method": {
+        "title": "賃金は原則として本人に全額を毎月一定の日に支払います",
+        "answer": "原則は、通貨で、本人に直接、全額を、毎月1回以上、一定の期日に支払うことです。額には最低賃金法による下限があります。",
+        "limit": "法令に基づく控除、労使協定に基づく一定の控除、本人の同意を得た口座振込などには例外があります。賞与等では支払時期の扱いが異なります。",
+        "refs": [
+          "labor.24.1",
+          "labor.24.2",
+          "workrules.7_2.1",
+          "wage.4.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「賃金の額と支払方法」",
+            "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html"
+          }
+        ]
+      },
+      "leave-wage": {
+        "title": "年休を取った日の賃金は就業規則などの定めを確認します",
+        "answer": "1日単位の年休では、平均賃金または所定労働時間働いた場合の通常の賃金が原則です。あらかじめ就業規則等で定めた方法を使い、その都度選びません。",
+        "limit": "書面の労使協定があれば、健康保険の標準報酬月額を30で割り法定の端数処理をした額を用いる方法もあります。ここでは個別の支給額は算出しません。",
+        "refs": [
+          "labor.39.9",
+          "labor.12.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「年次有給休暇を取得した日の賃金」",
+            "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q5.html"
+          }
+        ]
+      },
+      "leave-bonus": {
+        "title": "年休取得と賞与・昇給の査定",
+        "answer": "厚生労働省は、年休を取ったことで金額や支給基準に差をつけ、取得を事実上抑える不利益な取扱いをしないよう説明しています。",
+        "limit": "具体的な査定や規程の効力は個別の確認が必要です。年休の付与基準は下記の条文、査定の考え方は厚生労働省の案内で確認できます。",
+        "refs": [
+          "labor.39.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「年休取得と賞与等の査定」",
+            "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html"
+          }
+        ]
+      },
+      "break-split": {
+        "title": "分けた休憩も、仕事から離れて休めることが必要です",
+        "answer": "労働時間の途中で休憩を分割することはできます。実際の労働時間が6時間を超えると計45分以上、8時間を超えると計60分以上が必要です。電話対応などで仕事から離れられない時間は休憩に数えません。",
+        "limit": "各回の長さや待機の指示を確認します。一斉に与える原則と労使協定等による例外も別に確認します。",
+        "refs": [
+          "labor.34"
+        ],
+        "sources": [
+          {
+            "title": "山梨労働局「休憩？手待ち時間？？」",
+            "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html"
+          }
+        ]
+      },
+      "dismissal-days": {
+        "title": "解雇予告の日数が不足すれば原則として手当が必要です",
+        "answer": "原則は少なくとも30日前の予告です。予告した日の翌日から、休日も含めた暦日で数えます。例えば20日前の予告なら、足りない10日分以上の平均賃金を支払う必要があります。",
+        "limit": "予告しないで即時に解雇する場合は、原則として申渡しと同時に30日分以上の平均賃金を支払います。予告の適用除外や除外認定が関わる場合、解雇自体の有効性は別に確認します。",
+        "refs": [
+          "labor.20.1",
+          "labor.20.2",
+          "labor.21",
+          "labor.12.1",
+          "civil.140.1",
+          "civil.141.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+            "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html"
+          },
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "road-office": {
+        "title": "危ない箇所の改善は道路管理者に相談できます",
+        "answer": "市町村道は市町村、県道は県の担当部署、国が管理する国道は国道事務所などが窓口です。管理者が分からなければ、まず現地の市区町村に場所を伝えて確認してください。",
+        "limit": "通行の安全についての相談先です。穴や落下物の通報は #9910、事故の通報は110番です。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "国土交通省「道の相談室」交通安全対策の相談先",
+            "url": "https://www.mlit.go.jp/road/soudan/soudan_06_06.html"
+          },
+          {
+            "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+            "url": "https://www.mlit.go.jp/road/dia/"
+          }
+        ]
+      },
+      "road-damage": {
+        "title": "道路の穴や落下物の連絡先は #9910 です",
+        "answer": "危険な場所に近づかず、安全な所から道路緊急ダイヤルへ。全国共通で24時間、通話は無料です。道路名、進行方向、近くの建物や距離標など、場所が分かる情報を伝えてください。",
+        "limit": "道路の異状を知らせる窓口です。交通事故の連絡は110番、けが人がいる場合は119番にも連絡します。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+            "url": "https://www.mlit.go.jp/road/dia/"
+          },
+          {
+            "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+            "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"
+          }
+        ]
+      }
+    }
+  }
+}
