@@ -1,3 +1,4 @@
+import { batches } from './batches.ts'
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { parseCatalog } from '../src/catalog.ts'
@@ -5,61 +6,65 @@ import { checkA11y } from './support.ts'
 import { provisionIndex, articleLink } from '../src/provision-index.ts'
 import { cite } from '../src/source.ts'
 
-test('収録したすべての項で本文・原文リンク・版・公開ログを照合し、320pxで読める', async ({ page }) => {
-  test.setTimeout(180000)
-  await page.setViewportSize({ width: 320, height: 720 })
-  const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  const { paragraphs } = provisionIndex()
-  for (const [key, p] of paragraphs) {
-    const c = cite(key)
-    await page.goto('./' + articleLink(key))
-    await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
-    if (key === 'health.40.1') {
-      await expect(page.locator('.statute-text thead th')).toHaveText([
-        '標準報酬月額等級',
-        '標準報酬月額',
-        '報酬月額',
-      ])
-      await expect(page.locator('.statute-text tbody tr')).toHaveCount(50)
-    }
-    if (key === 'childPay.6.1') {
-      const grid = page.locator('.family-grid')
-      await expect(grid.locator('tbody tr')).toHaveCount(8)
-      await expect(grid.locator('tbody')).toHaveCount(3)
-      await expect(grid.locator('tbody th').first()).toHaveAttribute('rowspan', '5')
-      await expect(grid.locator('tbody th').last()).toHaveAttribute('colspan', '3')
-      await checkA11y(page)
-    }
-    if (key === 'pension.87.3') {
-      await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
-      await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)
-    }
-    if (p.examples.length > 5) await page.locator('.reverse-cases>button').click()
-    const actual = await page.locator('.law-page').evaluate((el) => {
-      const article = el.querySelector('.statute-text')!.cloneNode(true) as HTMLElement
-      article.querySelector('.table-guide')?.remove()
-      if (article.querySelector('.editorial')) {
-        article.querySelector('thead')?.remove()
-        article.querySelector('.editorial')?.remove()
+for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 200)) {
+  test(
+    '収録したすべての項で本文・原文リンク・版・公開ログを照合し、320pxで読める' + range,
+    async ({ page }) => {
+      test.setTimeout(180000)
+      await page.setViewportSize({ width: 320, height: 720 })
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(e.message))
+      for (const [key, p] of group) {
+        const c = cite(key)
+        await page.goto('./' + articleLink(key))
+        await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+        if (key === 'health.40.1') {
+          await expect(page.locator('.statute-text thead th')).toHaveText([
+            '標準報酬月額等級',
+            '標準報酬月額',
+            '報酬月額',
+          ])
+          await expect(page.locator('.statute-text tbody tr')).toHaveCount(50)
+        }
+        if (key === 'childPay.6.1') {
+          const grid = page.locator('.family-grid')
+          await expect(grid.locator('tbody tr')).toHaveCount(8)
+          await expect(grid.locator('tbody')).toHaveCount(3)
+          await expect(grid.locator('tbody th').first()).toHaveAttribute('rowspan', '5')
+          await expect(grid.locator('tbody th').last()).toHaveAttribute('colspan', '3')
+          await checkA11y(page)
+        }
+        if (key === 'pension.87.3') {
+          await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
+          await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)
+        }
+        if (p.examples.length > 5) await page.locator('.reverse-cases>button').click()
+        const actual = await page.locator('.law-page').evaluate((el) => {
+          const article = el.querySelector('.statute-text')!.cloneNode(true) as HTMLElement
+          article.querySelector('.table-guide')?.remove()
+          if (article.querySelector('.editorial')) {
+            article.querySelector('thead')?.remove()
+            article.querySelector('.editorial')?.remove()
+          }
+          return {
+            text: article.textContent?.replace(/\s/g, ''),
+            clipped: document.documentElement.scrollWidth > innerWidth || el.scrollWidth > el.clientWidth + 1,
+            original: el.querySelector('.page-citation a')?.getAttribute('href'),
+            details: el.querySelector('.page-seal')?.textContent,
+            links: [...document.querySelectorAll('.reverse-cases>a')].map((a) => a.getAttribute('href')),
+          }
+        })
+        expect(actual.text, key).toBe(c.text.replaceAll(' ｜ ', '').replace(/\s/g, ''))
+        expect(actual.clipped, key).toBe(false)
+        expect(actual.original, key).toBe(c.url)
+        expect(actual.details, key).toContain(c.sha256)
+        expect(actual.details, key).toContain(c.revision)
+        expect(actual.links, key).toEqual(p.examples.map((e) => '#logs/public/' + e.id))
       }
-      return {
-        text: article.textContent?.replace(/\s/g, ''),
-        clipped: document.documentElement.scrollWidth > innerWidth || el.scrollWidth > el.clientWidth + 1,
-        original: el.querySelector('.page-citation a')?.getAttribute('href'),
-        details: el.querySelector('.page-seal')?.textContent,
-        links: [...document.querySelectorAll('.reverse-cases>a')].map((a) => a.getAttribute('href')),
-      }
-    })
-    expect(actual.text, key).toBe(c.text.replaceAll(' ｜ ', '').replace(/\s/g, ''))
-    expect(actual.clipped, key).toBe(false)
-    expect(actual.original, key).toBe(c.url)
-    expect(actual.details, key).toContain(c.sha256)
-    expect(actual.details, key).toContain(c.revision)
-    expect(actual.links, key).toEqual(p.examples.map((e) => '#logs/public/' + e.id))
-  }
-  expect(errors).toEqual([])
-})
+      expect(errors).toEqual([])
+    },
+  )
+}
 
 test('法令名・略称・本文・使用状況を切り替え、根拠条文から判定と公表例を逆引きする', async ({ page }) => {
   await page.goto('./#laws')

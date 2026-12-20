@@ -51,25 +51,33 @@ import { References, checkExample } from './evidence.tsx'
 import { metricLabel, metricValue } from './metrics.tsx'
 
 const { matrix, proofReport } = report
-const verifications = examples.map((e) => {
-  const rule = getRule(e.rule)!
-  const { decision: d, matches } = checkExample(e)
-  const expected = Object.entries(e.expected)
-    .map(([k, v]) => metricLabel(e.rule, k) + ' ' + metricValue(e.rule, k, v))
-    .join('、')
-  const text = normal(
-    [
-      e.title,
-      e.id,
-      rule.name,
-      ...d.refs.map((k) => cite(k).label),
-      e.source?.title,
-      kindNames[e.kind],
-      d.headline,
-    ].join(' '),
-  )
-  return { e, rule, d, matches, text, expected }
-})
+function verifyExamples() {
+  return examples.map((e) => {
+    const rule = getRule(e.rule)!
+    const { decision: d, matches } = checkExample(e)
+    const expected = Object.entries(e.expected)
+      .map(([k, v]) => metricLabel(e.rule, k) + ' ' + metricValue(e.rule, k, v))
+      .join('、')
+    const text = normal(
+      [
+        e.title,
+        e.id,
+        rule.name,
+        ...d.refs.map((k) => cite(k).label),
+        e.source?.title,
+        kindNames[e.kind],
+        d.headline,
+      ].join(' '),
+    )
+    return { e, rule, d, matches, text, expected }
+  })
+}
+// Immutable, bundled examples. Delay the browser-side replay until a view
+// needs it and reuse it across that view's filters and subsequent visits.
+let cache: ReturnType<typeof verifyExamples> | undefined
+function verifiedExamples() {
+  return (cache ??= verifyExamples())
+}
 function ruleExample(id: string) {
   return '#case/' + examples.find((e) => e.rule === id)!.id
 }
@@ -123,6 +131,7 @@ export function Examples({
   set: (filters: ExampleFilters) => void
 }) {
   const { area, kind, outcome, q, page } = filters
+  const verifications = verifiedExamples()
   const filtered = Boolean(area || kind || outcome || q)
   const selected = verifications.filter(
     ({ rule, e, text, d }) =>
@@ -295,6 +304,55 @@ export function Examples({
     </div>
   )
 }
+function RuleCheck({
+  x,
+  initial,
+  setRef,
+}: {
+  x: (typeof matrix.results)[number]
+  initial: boolean
+  setRef: (id: string) => void
+}) {
+  const [expanded, setExpanded] = useState(initial)
+  const r = getRule(x.rule)!
+  return (
+    <details
+      className="test-row"
+      id={'check-' + r.id}
+      open={expanded}
+      onToggle={(e) => setExpanded(e.currentTarget.open)}
+    >
+      <summary>
+        <span className="meta">{r.area}</span>
+        <strong>{r.name}</strong>
+        <Segments values={x.counts} />
+        <b>{number(x.rows)}</b>
+        <ChevronRight size={16} />
+      </summary>
+      {expanded && (
+        <div className="row-content">
+          <p>{x.method}</p>
+          <StatusLinks meta={x} />
+          <div className="actions">
+            <a className="button primary" href={rowLink(x, 1)}>
+              1行目を再現
+              <ArrowRight size={15} />
+            </a>
+            <a className="button outline" href={ruleExample(r.id)}>
+              事例で試す
+            </a>
+            <External href={github(x.source)}>検査コード</External>
+          </div>
+          <div className="ref-list">
+            {x.refs.map((k) => (
+              <RefLink id={k} key={k} open={setRef} />
+            ))}
+          </div>
+        </div>
+      )}
+    </details>
+  )
+}
 function RuleResults({ focused }: { focused?: string }) {
   const [area, setArea] = useState(''),
     [ref, setRef] = useState(''),
@@ -337,39 +395,9 @@ function RuleResults({ focused }: { focused?: string }) {
             <span className="mix-heading">判定の内訳</span>
             <span>検査件数</span>
           </div>
-          {rows.map((x) => {
-            const r = getRule(x.rule)!
-            return (
-              <details key={x.rule} className="test-row" id={'check-' + r.id} open={focused === r.id}>
-                <summary>
-                  <span className="meta">{r.area}</span>
-                  <strong>{r.name}</strong>
-                  <Segments values={x.counts} />
-                  <b>{number(x.rows)}</b>
-                  <ChevronRight size={16} />
-                </summary>
-                <div className="row-content">
-                  <p>{x.method}</p>
-                  <StatusLinks meta={x} />
-                  <div className="actions">
-                    <a className="button primary" href={rowLink(x, 1)}>
-                      1行目を再現
-                      <ArrowRight size={15} />
-                    </a>
-                    <a className="button outline" href={ruleExample(r.id)}>
-                      事例で試す
-                    </a>
-                    <External href={github(x.source)}>検査コード</External>
-                  </div>
-                  <div className="ref-list">
-                    {x.refs.map((k) => (
-                      <RefLink id={k} key={k} open={setRef} />
-                    ))}
-                  </div>
-                </div>
-              </details>
-            )
-          })}
+          {rows.map((x) => (
+            <RuleCheck key={x.rule} x={x} initial={focused === x.rule} setRef={setRef} />
+          ))}
         </>
       ) : (
         <Empty title="該当するルールがありません" detail="分野を変えるか、検索する語を短くしてください。" />
@@ -581,7 +609,7 @@ export function Results({ fragment }: { fragment: string }) {
   const tab = Math.max(0, reportPaths.indexOf('#results/' + section))
   const group = tab === 1 && consultProofs.some((g) => g.id === id)
   const filter = id && (group || getRule(id)) ? id : ''
-  const passed = verifications.filter((v) => v.matches).length
+  const passed = verifiedExamples().filter((v) => v.matches).length
   return (
     <>
       <PageTitle title="検証レポート">

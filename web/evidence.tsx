@@ -145,71 +145,92 @@ function titleFor(url: string) {
   const example = examples.find((e) => e.source?.url.split('#')[0] === url)
   return ruleReading?.title ?? example?.source?.title ?? new URL(url).hostname
 }
-const resources = references.documents.map((r) => {
-  const title = titleFor(r.url)
-  const cases = r.examples.map((id) => examples.find((x) => x.id === id)!)
-  return {
-    ...r,
-    title,
-    cases,
-    search: normal(
-      [title, r.url, ...cases.map((e) => e.title), ...r.rules.map((id) => getRule(id)?.name)].join(' '),
-    ),
-  }
-})
+function resourcesForReport() {
+  return references.documents.map((r) => {
+    const title = titleFor(r.url)
+    const cases = r.examples.map((id) => examples.find((x) => x.id === id)!)
+    return {
+      ...r,
+      title,
+      cases,
+      search: normal(
+        [title, r.url, ...cases.map((e) => e.title), ...r.rules.map((id) => getRule(id)?.name)].join(' '),
+      ),
+    }
+  })
+}
+let catalogue: ReturnType<typeof resourcesForReport> | undefined
 export function References() {
+  const [seen, setSeen] = useState(false)
+  return (
+    <details
+      className="panel bibliography"
+      onToggle={(event) => {
+        if (event.currentTarget.open) setSeen(true)
+      }}
+    >
+      <summary>
+        <FileCheck2 size={19} />
+        設例・補足資料の照合記録<span>{references.documents.length}件</span>
+        <ChevronRight size={18} />
+      </summary>
+      {seen && <SourceIndex />}
+    </details>
+  )
+}
+function SourceIndex() {
+  const resources = (catalogue ??= resourcesForReport())
   const [query, setQuery] = useState('')
   const subset = resources.filter((r) => r.search.includes(normal(query)))
   const pdf = resources.filter((r) => r.type === 'application/pdf').length
   return (
-    <details className="panel bibliography">
-      <summary>
-        <FileCheck2 size={19} />
-        設例・補足資料の照合記録<span>{resources.length}件</span>
-        <ChevronRight size={18} />
-      </summary>
-      <div className="bibliography-body">
-        <p>
-          {references.checkedOn} に PDF {pdf}件、HTML {resources.length - pdf}
-          件を取得。ページが異なる同じ資料は1件として数えました。ハッシュは取得したファイルの内容についての記録です。
-        </p>
-        <p className="recheck-note">
-          12月18日の再取得で、厚生労働省の換算例はコメントと空白、高知県の相談例は末尾のスクリプトに差がありました。この差を除くと保存版に一致します。{' '}
-          <External href={github('data/refresh-2026-12-18.md')}>再照合結果と差分</External>
-        </p>
-        <SearchBox value={query} setValue={setQuery} placeholder="資料名・関連する事例で検索" />
-        <div className="section-line">
-          <span className="small muted">{subset.length}件</span>
-          <External href={github('data/references.lock.json')}>照合記録の JSON</External>
-        </div>
-        {subset.map((r) => (
-          <details key={r.url} className="reference-row">
-            <summary>{r.title}</summary>
-            <div className="reference-inner">
-              <External href={r.cases[0]?.source?.url ?? r.url}>
-                {new URL(r.url).hostname} ・ {r.type === 'text/html' ? 'HTML' : 'PDF'}
-              </External>
-              <p className="hash">
-                {number(r.bytes)} bytes　SHA-256　{r.sha256}
-              </p>
-              <div className="ref-list">
-                {r.cases.map((e) => (
-                  <a className="ref-link" key={e.id} href={'#case/' + e.id}>
-                    {e.title}
-                    <ChevronRight size={14} />
-                  </a>
-                ))}
-                {r.rules.map((id) => (
-                  <a className="ref-link" key={id} href={'#rule/' + id}>
-                    {getRule(id)?.name}の入力へ
-                    <ChevronRight size={14} />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </details>
-        ))}
+    <div className="bibliography-body">
+      <p>
+        {references.checkedOn} に照合した PDF {pdf}件、HTML {resources.length - pdf}
+        件です。ページが異なる同じ資料は1件として数えました。ハッシュは取得したファイルの内容についての記録です。
+      </p>
+      <p className="recheck-note">
+        配信のたびに変わる識別子などの差と、ファイル全体の一致を区別します。{' '}
+        <External href={github('data/recheck-2026-12-20.md')}>照合方法と差分の例</External>
+      </p>
+      <SearchBox value={query} setValue={setQuery} placeholder="資料名・関連する事例で検索" />
+      <div className="section-line">
+        <span className="small muted">{subset.length}件</span>
+        <External href={github('data/references.lock.json')}>照合記録の JSON</External>
       </div>
-    </details>
+      {subset.map((r) => (
+        <details key={r.url} className="reference-row">
+          <summary>{r.title}</summary>
+          <div className="reference-inner">
+            <External href={r.cases[0]?.source?.url ?? r.url}>
+              {new URL(r.url).hostname} ・ {r.type === 'text/html' ? 'HTML' : 'PDF'}
+            </External>
+            <p className="hash">
+              {number(r.bytes)} bytes　SHA-256　{r.sha256}
+              {r.deliverySha256 && (
+                <>
+                  <br />
+                  配信ID・時刻を除く照合用 SHA-256　{r.deliverySha256}
+                </>
+              )}
+            </p>
+            <div className="ref-list">
+              {r.cases.map((e) => (
+                <a className="ref-link" key={e.id} href={'#case/' + e.id}>
+                  {e.title}
+                  <ChevronRight size={14} />
+                </a>
+              ))}
+              {r.rules.map((id) => (
+                <a className="ref-link" key={id} href={'#rule/' + id}>
+                  {getRule(id)?.name}の入力へ
+                  <ChevronRight size={14} />
+                </a>
+              ))}
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
   )
 }

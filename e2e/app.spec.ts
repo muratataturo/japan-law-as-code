@@ -1,3 +1,4 @@
+import { batches } from './batches.ts'
 import { test, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 import { checkA11y, tabThrough } from './support.ts'
@@ -206,55 +207,57 @@ test('公的設例の差し替えとルールの選び直し', async ({ page }) 
   await expect(title(page)).toHaveText('国民の休日です')
 })
 
-test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を照合', async ({ page }) => {
-  test.setTimeout(Math.max(180_000, examples.length * 800))
-  await page.setViewportSize({ width: 320, height: 720 })
-  const errors: string[] = []
-  page.on('pageerror', (error) => errors.push(error.message))
-  for (const e of examples) {
-    await page.goto('./#case/' + e.id)
-    await expect(page.locator('.case-select'), e.id).toContainText(e.title)
-    const expected = await issue(e.rule, e.facts, engineId, e.id)
-    const decision = expected.record.decision
-    expect(decision.status, e.id).toBe(e.status)
-    expect(decision.values, e.id).toMatchObject(e.expected)
-    await expect(title(page), e.id).toHaveText(decision.headline)
-    if (decision.status === 'invalid' || decision.status === 'missing') {
-      const labels = rules.find((r) => r.id === e.rule)!.fields
-      const keys = decision.fieldsToCheck!
-      await expect(page.locator('.complete-figure button'), e.id).toHaveText(
-        keys.slice(0, 3).map((k) => labels[k].label),
-      )
-      if (decision.status === 'invalid') {
-        for (const key of keys) await expect(fact(page, key), e.id).toHaveAttribute('aria-invalid', 'true')
+for (const { rows: group, range } of batches(examples, 80)) {
+  test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を照合' + range, async ({ page }) => {
+    test.setTimeout(Math.max(180_000, group.length * 800))
+    await page.setViewportSize({ width: 320, height: 720 })
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    for (const e of group) {
+      await page.goto('./#case/' + e.id)
+      await expect(page.locator('.case-select'), e.id).toContainText(e.title)
+      const expected = await issue(e.rule, e.facts, engineId, e.id)
+      const decision = expected.record.decision
+      expect(decision.status, e.id).toBe(e.status)
+      expect(decision.values, e.id).toMatchObject(e.expected)
+      await expect(title(page), e.id).toHaveText(decision.headline)
+      if (decision.status === 'invalid' || decision.status === 'missing') {
+        const labels = rules.find((r) => r.id === e.rule)!.fields
+        const keys = decision.fieldsToCheck!
+        await expect(page.locator('.complete-figure button'), e.id).toHaveText(
+          keys.slice(0, 3).map((k) => labels[k].label),
+        )
+        if (decision.status === 'invalid') {
+          for (const key of keys) await expect(fact(page, key), e.id).toHaveAttribute('aria-invalid', 'true')
+        }
       }
+      const figure = await page.locator('.judgement').evaluate((el) => ({
+        text: el.textContent,
+        clipped: el.scrollWidth > el.clientWidth + 1,
+        invalid: !!el.querySelector('svg [stroke-dasharray*="NaN"],svg [stroke-dashoffset*="NaN"]'),
+      }))
+      expect(figure.text, e.id).not.toMatch(/undefined|NaN|Infinity/)
+      expect(figure.clipped || figure.invalid, e.id).toBe(false)
+      const refs = await page
+        .locator('.outcome-citation button:not(.context-jump),.tab-body .ref-link')
+        .allTextContents()
+      expect(
+        refs.every((label) => decision.refs.map((k) => cite(k).label).includes(label)),
+        e.id,
+      ).toBe(true)
+      for (const k of decision.refs) expect(refs, e.id).toContain(cite(k).label)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), e.id).toBe(true)
+      await button(page, 'JSON').last().click()
+      const raw = await page.locator('.tab-body pre').innerText()
+      expect(JSON.parse(raw), e.id).toEqual(expected)
+      const built = JSON.parse(readFileSync('dist/data/receipts/' + e.id + '.json', 'utf8'))
+      expect(await replay(built, engineId), e.id).toBe('match')
+      expect(built, e.id).toEqual(expected)
+      await button(page, '判定の流れ').click()
     }
-    const figure = await page.locator('.judgement').evaluate((el) => ({
-      text: el.textContent,
-      clipped: el.scrollWidth > el.clientWidth + 1,
-      invalid: !!el.querySelector('svg [stroke-dasharray*="NaN"],svg [stroke-dashoffset*="NaN"]'),
-    }))
-    expect(figure.text, e.id).not.toMatch(/undefined|NaN|Infinity/)
-    expect(figure.clipped || figure.invalid, e.id).toBe(false)
-    const refs = await page
-      .locator('.outcome-citation button:not(.context-jump),.tab-body .ref-link')
-      .allTextContents()
-    expect(
-      refs.every((label) => decision.refs.map((k) => cite(k).label).includes(label)),
-      e.id,
-    ).toBe(true)
-    for (const k of decision.refs) expect(refs, e.id).toContain(cite(k).label)
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), e.id).toBe(true)
-    await button(page, 'JSON').last().click()
-    const raw = await page.locator('.tab-body pre').innerText()
-    expect(JSON.parse(raw), e.id).toEqual(expected)
-    const built = JSON.parse(readFileSync('dist/data/receipts/' + e.id + '.json', 'utf8'))
-    expect(await replay(built, engineId), e.id).toBe('match')
-    expect(built, e.id).toEqual(expected)
-    await button(page, '判定の流れ').click()
-  }
-  expect(errors).toEqual([])
-})
+    expect(errors).toEqual([])
+  })
+}
 
 test('主要画面とモーダルをアクセシビリティ自動検査に通す', async ({ page }) => {
   test.setTimeout(120_000)

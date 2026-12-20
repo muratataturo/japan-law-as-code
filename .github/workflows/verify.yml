@@ -20,6 +20,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run verify
+      - run: npm run e2e:check
   proofs:
     name: Lean proofs and differential tests
     runs-on: ubuntu-latest
@@ -43,11 +44,12 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.37.0-linux/bin" >> "$GITHUB_PATH"
       - run: npm run prove
   browser:
-    name: Browser replay and accessibility (${{ matrix.browser }})
+    name: Browser replay (${{ matrix.browser }}) ${{ matrix.shard }}/2
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
+        shard: [1, 2]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -65,13 +67,14 @@ jobs:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '120000'
       - run: sudo apt-get install -y fonts-noto-cjk poppler-utils
       - name: Compare the PDF with its five attached receipts
-        if: matrix.browser == 'chromium'
+        if: matrix.browser == 'chromium' && matrix.shard == 1
         run: npm run handout:verify
-      - run: npm run e2e
+      - run: npm run e2e -- --fully-parallel --shard="$SHARD/2"
         env:
+          SHARD: ${{ matrix.shard }}
           E2E_BROWSER: ${{ matrix.browser }}
       - name: Upload the tested static site
-        if: matrix.browser == 'chromium' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: matrix.browser == 'chromium' && matrix.shard == 1 && github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: dist

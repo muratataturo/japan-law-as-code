@@ -117,7 +117,7 @@ E2E_BROWSER=firefox npm run e2e
 E2E_BROWSER=webkit npm run e2e
 ```
 
-CI では静的サイトをビルドし、Chromium・Firefox・WebKit の各環境で同じテストを実行します。3環境と判定・証明の検査をすべて通過した場合に、Chromium で検査した配信物を main への push 時だけ公開します。WebKit の検査は iPhone 実機での試験を含みません。
+CI では静的サイトをビルドし、Chromium・Firefox・WebKit の各環境で同じテストを2組に分けて実行します。3環境と判定・証明の検査をすべて通過した場合に、Chromium で検査した配信物を main への push 時だけ公開します。WebKit の検査は iPhone 実機での試験を含みません。
 
 [複合質問の再現](compound.md)は `npm run replay:compound -- --online --compare`、[12場面の画面幅の検査](interface.md#相談する)は `npm run gallery:compound -- --online --layout` で実行します。
 
@@ -126,6 +126,8 @@ CI では静的サイトをビルドし、Chromium・Firefox・WebKit の各環�
 ```sh
 APP_URL=https://muratataturo.github.io/japan-law-as-code/ npm run e2e
 ```
+
+[Playwright の分割実行](https://playwright.dev/docs/test-sharding)を使います。`npm run e2e:check` で、通常実行の全テストと分割後の2組をテストIDで比較します。欠落・重複は失敗です。事例は80件ごと、収録項は200項ごと、複合質問は110文ごとにブラウザの状態を初期化します。印刷の組合せはルール単位で分け、同じ制度の2例が分割をまたいで検査から抜けることを防ぎます。
 
 [ブラウザテスト](../e2e/app.spec.ts) は全設例の見出し・根拠・ログを Node.js 版と照合します。入力不足や異常入力、比較、質問の保留、JSON の変更検出、ログの削除、根拠や証明へのリンクも確認します。幅320pxでの横方向のはみ出しと、主要画面の axe-core による検査を含みます。自動検査だけで支援技術の使い心地や WCAG 適合を保証するものではありません。
 
