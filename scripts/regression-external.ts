@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
-import { pathToFileURL } from 'node:url'
+import { capture, loadRuntime } from './external-runtime.ts'
 import { resolve } from 'node:path'
 import { prompts } from './external-set.ts'
 import { groupName, sections, type Attempt } from '../checks/external/report.ts'
@@ -15,21 +15,6 @@ import {
 import { digest } from '../checks/external/sampling.ts'
 import initial from '../checks/external/report.json' with { type: 'json' }
 
-type Runtime = {
-  observe: typeof import('../checks/external/score.ts').observe
-  splitRequests: typeof import('../src/consult/plan/requests.ts').splitRequests
-  guideLinks: typeof import('../src/consult/guides.ts').guideLinks
-  guidesFor: typeof import('../src/consult/guides.ts').guidesFor
-  articleIntent: typeof import('../src/consult/articles.ts').articleIntent
-}
-async function load(dir: string): Promise<Runtime> {
-  const uri = (file: string) => pathToFileURL(resolve(dir, file)).href
-  const { observe } = await import(uri('checks/external/score.ts'))
-  const { splitRequests } = await import(uri('src/consult/plan/requests.ts'))
-  const { guidesFor, guideLinks } = await import(uri('src/consult/guides.ts'))
-  const { articleIntent } = await import(uri('src/consult/articles.ts'))
-  return { observe, splitRequests, guidesFor, guideLinks, articleIntent }
-}
 const args = process.argv.slice(2)
 const mode = args[0] ?? '--current'
 assert.ok(
@@ -54,35 +39,14 @@ try {
     execFileSync('git', ['archive', '--format=tar', '-o', tar, afterCommit, 'src', 'data', 'checks'])
     execFileSync('tar', ['-xf', tar, '-C', dir])
   }
-  const { observe, splitRequests, guidesFor, guideLinks, articleIntent } = await load(dir ?? '.')
+  const runtime = await loadRuntime(dir ?? '.')
   const advice: Record<string, Advice> = {}
   const readings: Reading[] = data.map(({ id, section, expected, question }, i) => {
     const first = samples[i]
     assert.equal(first.id, id)
     assert.equal(first.section, section)
     assert.deepEqual(first.expected, expected)
-    const observed = observe(question)
-    const routes = splitRequests(question).map((part) => {
-      const article = !!articleIntent(part)?.lookup
-      const guides = article
-        ? []
-        : guidesFor(part).map((g) => {
-            const { title, answer, limit, refs } = g
-            advice[g.id] = {
-              title,
-              answer,
-              limit,
-              refs,
-              sources: g.sources.map((k) => {
-                const s = guideLinks[k]
-                return { title: s.title, url: s.url, ...('locator' in s ? { locator: s.locator } : {}) }
-              }),
-            }
-            return g.id
-          })
-      return { article, guides }
-    })
-    return { id, observed, routes }
+    return capture(runtime, advice, id, question)
   })
   const rows = joinReadings(samples, readings)
   const lines = readings.map((r) => JSON.stringify(r) + '\n').join('')

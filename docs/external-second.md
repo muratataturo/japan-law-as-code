@@ -2,6 +2,8 @@
 
 [初回の質問での修正前後](external-regression.md)と分け、修正を始める前に確保した予備と、新しく選んだ公表元の質問で確かめます。以下は質問の書き出しと採点より前に固定する内容です。[版の指定](../checks/external/second-plan.json)・[抽出コード](../checks/external/second.ts)・[件数と指紋](../checks/external/second.json)を公開します。
 
+[588問の結果と再現手順](external-second-results.md)　·　[採点した期待値](../checks/external/second-labels/README.md)
+
 ## 質問の出所と使い方
 
 | 集合 | 対象 | 選び方 |

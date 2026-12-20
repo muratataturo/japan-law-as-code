@@ -34,6 +34,7 @@
     "external:municipal": "node scripts/sample-municipal.ts",
     "external:sample": "node scripts/sample-external.ts",
     "external:second": "node scripts/sample-second.ts",
+    "external:second:replay": "node scripts/replay-second.ts",
     "external:replay": "node scripts/replay-external.ts",
     "external:regression": "node scripts/regression-external.ts",
     "evaluate:ask": "node scripts/evaluate-ask.ts",
