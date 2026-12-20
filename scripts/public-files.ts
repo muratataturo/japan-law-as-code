@@ -4,6 +4,8 @@ import { examples } from '../src/examples/index.ts'
 import { engineId } from './engine-id.ts'
 import matrix from '../checks/matrix.json' with { type: 'json' }
 import lock from '../data/sources.lock.json' with { type: 'json' }
+import volumes from '../data/articles.lock.json' with { type: 'json' }
+import { volumePath } from '../src/law-volume.ts'
 
 export const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
 export const version = {
@@ -21,6 +23,7 @@ export function bundleFiles() {
   const output = new Map<string, Buffer>()
   for (const path of [
     'data/catalog.jsonl',
+    'data/articles.lock.json',
     'data/wages.json',
     'data/sources.lock.json',
     'data/references.lock.json',
@@ -33,6 +36,10 @@ export function bundleFiles() {
     'proofs/salary-results.json',
   ])
     output.set('data/' + path.split('/').at(-1), readFileSync(path))
+  for (const volume of volumes.entries) {
+    const path = volumePath(volume)
+    output.set(path, readFileSync(path))
+  }
   output.set('data/examples.json', jsonBytes(examples))
   output.set('data/version.json', jsonBytes(version))
   return output

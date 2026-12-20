@@ -1,0 +1,873 @@
+{
+  "format": "jp-law-articles/v1",
+  "asOf": "2026-12-18",
+  "totals": {
+    "laws": 56,
+    "articles": 10508,
+    "paragraphs": 26220,
+    "ranges": 44,
+    "withLayout": 175
+  },
+  "entries": [
+    {
+      "key": "constitution",
+      "id": "321CONSTITUTION",
+      "title": "日本国憲法",
+      "revision": "321CONSTITUTION_19470503_000000000000000",
+      "effectiveFrom": "1947-05-03",
+      "aliases": [],
+      "articles": 103,
+      "paragraphs": 160,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "d73b9e3c7de8a5b3567de327ee49717cdc87bdf767ca275846bcb10b336bf018",
+      "bytes": 35170
+    },
+    {
+      "key": "civil",
+      "id": "129AC0000000089",
+      "title": "民法",
+      "revision": "129AC0000000089_20260624_508AC0000000045",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 1173,
+      "paragraphs": 1966,
+      "ranges": 8,
+      "withLayout": 0,
+      "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be",
+      "bytes": 623465
+    },
+    {
+      "key": "age",
+      "id": "135AC1000000050",
+      "title": "明治三十五年法律第五十号（年齢計算ニ関スル法律）",
+      "revision": "135AC1000000050_19021222_000000000000000",
+      "effectiveFrom": "1902-12-22",
+      "aliases": [],
+      "articles": 1,
+      "paragraphs": 3,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "2e3ac6e0b67a0dbea668be230a498621c60f3cdaf1305576f35660daa03a4da3",
+      "bytes": 258
+    },
+    {
+      "key": "labor",
+      "id": "322AC0000000049",
+      "title": "労働基準法",
+      "revision": "322AC0000000049_20260717_508AC0000000060",
+      "effectiveFrom": "2026-07-17",
+      "aliases": [
+        "労基法"
+      ],
+      "articles": 124,
+      "paragraphs": 260,
+      "ranges": 2,
+      "withLayout": 1,
+      "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9",
+      "bytes": 112396
+    },
+    {
+      "key": "workrules",
+      "id": "322M40000100023",
+      "title": "労働基準法施行規則",
+      "revision": "322M40000100023_20260401_508M60000100057",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [
+        "労基法施行規則"
+      ],
+      "articles": 110,
+      "paragraphs": 219,
+      "ranges": 2,
+      "withLayout": 1,
+      "sha256": "98b9a25e5f6f90c60d70d72709253fe6c3726379aa1e2a40e3f29ccc9d21e808",
+      "bytes": 111623
+    },
+    {
+      "key": "contract",
+      "id": "419AC0000000128",
+      "title": "労働契約法",
+      "revision": "419AC0000000128_20200401_430AC0000000071",
+      "effectiveFrom": "2020-04-01",
+      "aliases": [
+        "労契法"
+      ],
+      "articles": 21,
+      "paragraphs": 31,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73",
+      "bytes": 12815
+    },
+    {
+      "key": "holiday",
+      "id": "323AC1000000178",
+      "title": "国民の祝日に関する法律",
+      "revision": "323AC1000000178_20200101_430AC1000000057",
+      "effectiveFrom": "2020-01-01",
+      "aliases": [
+        "国民祝日法",
+        "祝日法"
+      ],
+      "articles": 3,
+      "paragraphs": 5,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "61d4d27271643e89d06e866a7c9192cce4f5552746f8b0dbe43e685cc8513d2d",
+      "bytes": 2771
+    },
+    {
+      "key": "foundation",
+      "id": "341CO0000000376",
+      "title": "建国記念の日となる日を定める政令",
+      "revision": "341CO0000000376_19661209_000000000000000",
+      "effectiveFrom": "1966-12-09",
+      "aliases": [],
+      "articles": 1,
+      "paragraphs": 1,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "c39ade65f10b186ddb313ca64e6a7110e93b41a6cf8ac13eaf71a81932b29064",
+      "bytes": 180
+    },
+    {
+      "key": "election",
+      "id": "325AC1000000100",
+      "title": "公職選挙法",
+      "revision": "325AC1000000100_20260903_508AC0000000027",
+      "effectiveFrom": "2026-09-03",
+      "aliases": [
+        "公選法"
+      ],
+      "articles": 418,
+      "paragraphs": 1170,
+      "ranges": 2,
+      "withLayout": 8,
+      "sha256": "4f0128de07aa027b858403e00f1a9196c53e666ef0145f38061f9531d23b0f39",
+      "bytes": 718664
+    },
+    {
+      "key": "interest",
+      "id": "329AC0000000100",
+      "title": "利息制限法",
+      "revision": "329AC0000000100_20100618_418AC0000000115",
+      "effectiveFrom": "2010-06-18",
+      "aliases": [
+        "利限法"
+      ],
+      "articles": 9,
+      "paragraphs": 21,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "910d11ac32b88242993000b8980d829088e2824e61f41f7357ea60c06ae22604",
+      "bytes": 11589
+    },
+    {
+      "key": "consumer",
+      "id": "412AC0000000061",
+      "title": "消費者契約法",
+      "revision": "412AC0000000061_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 61,
+      "paragraphs": 158,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "39aaa57f731f0c6d3e91a2928528a8f5360bf0ef3bd211143c99171b40f1d26c",
+      "bytes": 98763
+    },
+    {
+      "key": "lease",
+      "id": "403AC0000000090",
+      "title": "借地借家法",
+      "revision": "403AC0000000090_20260521_504AC0000000048",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 61,
+      "paragraphs": 131,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "832423746c26db078a2b19a016226642075e8ed18043efaa0bbbe360b3f110aa",
+      "bytes": 49151
+    },
+    {
+      "key": "sale",
+      "id": "351AC0000000057",
+      "title": "特定商取引に関する法律",
+      "revision": "351AC0000000057_20260812_508AC0000000064",
+      "effectiveFrom": "2026-08-12",
+      "aliases": [
+        "特定商取引法",
+        "訪問販売、通信販売、マルチ販売等法",
+        "訪販、通販、マルチ等法"
+      ],
+      "articles": 157,
+      "paragraphs": 409,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d",
+      "bytes": 303411
+    },
+    {
+      "key": "income",
+      "id": "340AC0000000033",
+      "title": "所得税法",
+      "revision": "340AC0000000033_20261201_508AC0000000012",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [],
+      "articles": 302,
+      "paragraphs": 833,
+      "ranges": 2,
+      "withLayout": 1,
+      "sha256": "3ce3374afc83ac0f8d24597a5cef4368ca32013571d793326bf50cb29bfe91ad",
+      "bytes": 810270
+    },
+    {
+      "key": "estate",
+      "id": "325AC0000000073",
+      "title": "相続税法",
+      "revision": "325AC0000000073_20260401_506AC0000000008",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 110,
+      "paragraphs": 397,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "3c61da8fac2314bebf8a771cef67bce75a7b71ccebbe24312a044c3bdf69894c",
+      "bytes": 294043
+    },
+    {
+      "key": "tax",
+      "id": "337AC0000000066",
+      "title": "国税通則法",
+      "revision": "337AC0000000066_20261101_507AC0000000013",
+      "effectiveFrom": "2026-11-01",
+      "aliases": [],
+      "articles": 194,
+      "paragraphs": 580,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "b667a284317a49da27a5f65854c3442beecde051b02f85e72d8c128755cf9910",
+      "bytes": 357467
+    },
+    {
+      "key": "special",
+      "id": "332AC0000000026",
+      "title": "租税特別措置法",
+      "revision": "332AC0000000026_20261201_508AC0000000012",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [
+        "租特法"
+      ],
+      "articles": 497,
+      "paragraphs": 3415,
+      "ranges": 5,
+      "withLayout": 50,
+      "sha256": "37010f18edec85bdb1c1f515781a0cd02e1df827c8f5c13e4f7eaafd30776c78",
+      "bytes": 4203776
+    },
+    {
+      "key": "registry",
+      "id": "322AC0000000224",
+      "title": "戸籍法",
+      "revision": "322AC0000000224_20260903_508AC0000000027",
+      "effectiveFrom": "2026-09-03",
+      "aliases": [],
+      "articles": 171,
+      "paragraphs": 280,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "d932ac48bfd19cbbad058f193ed09f7869acda063321c2c15ade779a43bb6460",
+      "bytes": 92324
+    },
+    {
+      "key": "company",
+      "id": "417AC0000000086",
+      "title": "会社法",
+      "revision": "417AC0000000086_20260812_508AC0000000064",
+      "effectiveFrom": "2026-08-12",
+      "aliases": [],
+      "articles": 1078,
+      "paragraphs": 3040,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "faf3d95f272a661faa2a60041607a68faebcdf981dadd618c8aac9280e296ed3",
+      "bytes": 1393090
+    },
+    {
+      "key": "appeals",
+      "id": "426AC0000000068",
+      "title": "行政不服審査法",
+      "revision": "426AC0000000068_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "行審法",
+        "行服法"
+      ],
+      "articles": 87,
+      "paragraphs": 217,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "f4ee992d64130b833e303d1a1ac7c339eb6f7151bebf8cee85986d04b849244d",
+      "bytes": 83571
+    },
+    {
+      "key": "admin",
+      "id": "337AC0000000139",
+      "title": "行政事件訴訟法",
+      "revision": "337AC0000000139_20261001_507AC0000000070",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "行訴法"
+      ],
+      "articles": 51,
+      "paragraphs": 144,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "a6063fa3c231d9a65d087bfc12f58395bc94c36d33cc9f066159d0608925d8b9",
+      "bytes": 47501
+    },
+    {
+      "key": "procedure",
+      "id": "408AC0000000109",
+      "title": "民事訴訟法",
+      "revision": "408AC0000000109_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "民訴法"
+      ],
+      "articles": 475,
+      "paragraphs": 1010,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "4ef2d02475f94bf0ee56003c52c9969eb251f8db69e4c2f4cb2651aff4465d32",
+      "bytes": 343022
+    },
+    {
+      "key": "wage",
+      "id": "334AC0000000137",
+      "title": "最低賃金法",
+      "revision": "334AC0000000137_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [
+        "最賃法"
+      ],
+      "articles": 42,
+      "paragraphs": 84,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "e99b535611fe94bd6569e546523c51004926dd4022443cbf0f55235598998188",
+      "bytes": 28507
+    },
+    {
+      "key": "wageOrder",
+      "id": "334M50002000016",
+      "title": "最低賃金法施行規則",
+      "revision": "334M50002000016_20240331_505M60000100164",
+      "effectiveFrom": "2024-03-31",
+      "aliases": [
+        "最賃法施行規則"
+      ],
+      "articles": 18,
+      "paragraphs": 35,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "f5af27af7b89aee833e41fce2c8a9c6173738b54a7fbdd454fde630cee5d302c",
+      "bytes": 18119
+    },
+    {
+      "key": "traffic",
+      "id": "335AC0000000105",
+      "title": "道路交通法",
+      "revision": "335AC0000000105_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "道交法"
+      ],
+      "articles": 355,
+      "paragraphs": 1014,
+      "ranges": 0,
+      "withLayout": 6,
+      "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011",
+      "bytes": 616581
+    },
+    {
+      "key": "trafficOrder",
+      "id": "335CO0000000270",
+      "title": "道路交通法施行令",
+      "revision": "335CO0000000270_20260901_506CO0000000248",
+      "effectiveFrom": "2026-09-01",
+      "aliases": [
+        "道交法施行令"
+      ],
+      "articles": 157,
+      "paragraphs": 277,
+      "ranges": 0,
+      "withLayout": 15,
+      "sha256": "899e8ba282633e5bb150661eb764ac6ba31167e77f1b83df5c9a5650b8684e3d",
+      "bytes": 333248
+    },
+    {
+      "key": "trafficRules",
+      "id": "335M50000002060",
+      "title": "道路交通法施行規則",
+      "revision": "335M50000002060_20260901_506M60000002067",
+      "effectiveFrom": "2026-09-01",
+      "aliases": [
+        "道交法施行規則"
+      ],
+      "articles": 260,
+      "paragraphs": 516,
+      "ranges": 0,
+      "withLayout": 27,
+      "sha256": "2fd284c0fcaca48e1c232c4f9a8d9e6cd890f7f505793cabe6551436b739a37c",
+      "bytes": 366193
+    },
+    {
+      "key": "drinking",
+      "id": "211AC1000000020",
+      "title": "二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律",
+      "revision": "211AC1000000020_20220401_430AC0000000059",
+      "effectiveFrom": "2022-04-01",
+      "aliases": [],
+      "articles": 4,
+      "paragraphs": 8,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "e15914679a30c02e2799df07c8500ae58816c4ac355a36cb14b0be507898bd49",
+      "bytes": 1560
+    },
+    {
+      "key": "smoking",
+      "id": "133AC1000000033",
+      "title": "二十歳未満ノ者ノ喫煙ノ禁止ニ関スル法律",
+      "revision": "133AC1000000033_20220401_430AC0000000059",
+      "effectiveFrom": "2022-04-01",
+      "aliases": [],
+      "articles": 6,
+      "paragraphs": 7,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "dfc2c1fa9d732d25d67270e92adcbdbebea9f96c5092605cf1c6636ae7f9786b",
+      "bytes": 1389
+    },
+    {
+      "key": "penal",
+      "id": "140AC0000000045",
+      "title": "刑法",
+      "revision": "140AC0000000045_20260521_507AC0000000039",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 301,
+      "paragraphs": 449,
+      "ranges": 3,
+      "withLayout": 0,
+      "sha256": "01d36aab056d1e6c5c944cb1db2eea1794cb43819d2da30e1545b421cc112c3d",
+      "bytes": 129687
+    },
+    {
+      "key": "premium",
+      "id": "406CO0000000005",
+      "title": "労働基準法第三十七条第一項の時間外及び休日の割増賃金に係る率の最低限度を定める政令",
+      "revision": "406CO0000000005_20010106_412CO0000000309",
+      "effectiveFrom": "2001-01-06",
+      "aliases": [
+        "労基法時間外及び休日割増賃金率最低限度政令"
+      ],
+      "articles": 1,
+      "paragraphs": 1,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "46aa8fa8ca82a7ef76a77874293c736e794c637c272a54b31be23e75e751c32a",
+      "bytes": 375
+    },
+    {
+      "key": "familycare",
+      "id": "403AC0000000076",
+      "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律",
+      "revision": "403AC0000000076_20261001_507AC0000000063",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "育児・介護休業法",
+        "育児介護休業法"
+      ],
+      "articles": 79,
+      "paragraphs": 257,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4",
+      "bytes": 163868
+    },
+    {
+      "key": "elder",
+      "id": "346AC0000000068",
+      "title": "高年齢者等の雇用の安定等に関する法律",
+      "revision": "346AC0000000068_20221001_504AC0000000012",
+      "effectiveFrom": "2022-10-01",
+      "aliases": [
+        "高年齢者雇用安定法"
+      ],
+      "articles": 60,
+      "paragraphs": 130,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "b722a1e1abad74a137b1ab87f6caa31b7c1e7d33527b4c2a61cfcf41f59c3356",
+      "bytes": 67287
+    },
+    {
+      "key": "pension",
+      "id": "334AC0000000141",
+      "title": "国民年金法",
+      "revision": "334AC0000000141_20261001_507AC0000000074",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 267,
+      "paragraphs": 670,
+      "ranges": 3,
+      "withLayout": 4,
+      "sha256": "aaf462055bd88ae4e7ab621e9425f65ce447d4a059347bbc059e2827037c2b87",
+      "bytes": 289075
+    },
+    {
+      "key": "pensionRate",
+      "id": "417CO0000000092",
+      "title": "国民年金法による改定率の改定等に関する政令",
+      "revision": "417CO0000000092_20260401_508CO0000000075",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 6,
+      "paragraphs": 10,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "66fbee94aba9046f6244e616f536c3144b504cb9ff92e3e1df187349b1f82b13",
+      "bytes": 5121
+    },
+    {
+      "key": "employeePension",
+      "id": "329AC0000000115",
+      "title": "厚生年金保険法",
+      "revision": "329AC0000000115_20261201_507AC0000000074",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [
+        "厚生年金法"
+      ],
+      "articles": 221,
+      "paragraphs": 506,
+      "ranges": 3,
+      "withLayout": 5,
+      "sha256": "fb0a617fb39cc86f93ce02bdd9d4ad7173e52945fa25abe3abff7edc0f531cd4",
+      "bytes": 269176
+    },
+    {
+      "key": "employment",
+      "id": "349AC0000000116",
+      "title": "雇用保険法",
+      "revision": "349AC0000000116_20260513_507AC0000000032",
+      "effectiveFrom": "2026-05-13",
+      "aliases": [],
+      "articles": 120,
+      "paragraphs": 332,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "a5e5a546c99d84f824790126b50b6ee68d536b296c9540290b65b2f183aaba7b",
+      "bytes": 225668
+    },
+    {
+      "key": "health",
+      "id": "211AC0000000070",
+      "title": "健康保険法",
+      "revision": "211AC0000000070_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "健保法"
+      ],
+      "articles": 323,
+      "paragraphs": 708,
+      "ranges": 0,
+      "withLayout": 3,
+      "sha256": "823e509e1c0959fdef4ef9544f3fc75fbc143410a7faf8aee0270b7cb83feea9",
+      "bytes": 354404
+    },
+    {
+      "key": "healthOrder",
+      "id": "215IO0000000243",
+      "title": "健康保険法施行令",
+      "revision": "215IO0000000243_20261001_508CO0000000276",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "健保法施行令"
+      ],
+      "articles": 121,
+      "paragraphs": 253,
+      "ranges": 0,
+      "withLayout": 8,
+      "sha256": "109d104b2a433f9ffaf2502e1ddc1f5ef7677dc6e4e779c9add135dacf3ffb69",
+      "bytes": 245392
+    },
+    {
+      "key": "nationalHealth",
+      "id": "333AC0000000192",
+      "title": "国民健康保険法",
+      "revision": "333AC0000000192_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "国健保法",
+        "国保法"
+      ],
+      "articles": 190,
+      "paragraphs": 433,
+      "ranges": 2,
+      "withLayout": 0,
+      "sha256": "0084c3d9a2508449f08666e67f0ddeaf5c077e5d1b977eea3c823b239e65bd60",
+      "bytes": 203415
+    },
+    {
+      "key": "nationalHealthRules",
+      "id": "333M50000100053",
+      "title": "国民健康保険法施行規則",
+      "revision": "333M50000100053_20261112_508M60000100153",
+      "effectiveFrom": "2026-11-12",
+      "aliases": [
+        "国健保法施行規則",
+        "国保法施行規則"
+      ],
+      "articles": 176,
+      "paragraphs": 363,
+      "ranges": 0,
+      "withLayout": 9,
+      "sha256": "dbedec9bf39ace267425d6352340962570f01680198f07aad1032c36c0fc77ce",
+      "bytes": 299990
+    },
+    {
+      "key": "seniorHealth",
+      "id": "357AC0000000080",
+      "title": "高齢者の医療の確保に関する法律",
+      "revision": "357AC0000000080_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "高齢者医療確保法"
+      ],
+      "articles": 202,
+      "paragraphs": 492,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "df2a2777ba6fa3bcf18e0684dd3abd08fde419a3218dab717bc0240577c4ebc3",
+      "bytes": 262707
+    },
+    {
+      "key": "nursingInsurance",
+      "id": "409AC0000000123",
+      "title": "介護保険法",
+      "revision": "409AC0000000123_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [],
+      "articles": 405,
+      "paragraphs": 1261,
+      "ranges": 0,
+      "withLayout": 4,
+      "sha256": "ad9f0d21025c54b691ba5e070add4178f418e5914d197ad55ddd8959166b2f72",
+      "bytes": 783685
+    },
+    {
+      "key": "childPay",
+      "id": "346AC0000000073",
+      "title": "児童手当法",
+      "revision": "346AC0000000073_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [],
+      "articles": 34,
+      "paragraphs": 73,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796",
+      "bytes": 44766
+    },
+    {
+      "key": "taxOrder",
+      "id": "337CO0000000135",
+      "title": "国税通則法施行令",
+      "revision": "337CO0000000135_20260401_507CO0000000126",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 82,
+      "paragraphs": 182,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "f02d80a495387670c6fc918bd66b04f05f8923bdab9fd9b34de374615a5fd348",
+      "bytes": 153327
+    },
+    {
+      "key": "property",
+      "id": "416AC0000000123",
+      "title": "不動産登記法",
+      "revision": "416AC0000000123_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "新不動産登記法",
+        "不登法"
+      ],
+      "articles": 175,
+      "paragraphs": 357,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "29b4cb094e82453527bd79b0eac2067fdd8f8dd534230aaafa38b011210f7921",
+      "bytes": 162409
+    },
+    {
+      "key": "resident",
+      "id": "342AC0000000081",
+      "title": "住民基本台帳法",
+      "revision": "342AC0000000081_20261024_508AC0000000066",
+      "effectiveFrom": "2026-10-24",
+      "aliases": [
+        "住基法",
+        "住基台帳法"
+      ],
+      "articles": 143,
+      "paragraphs": 308,
+      "ranges": 0,
+      "withLayout": 6,
+      "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282",
+      "bytes": 175271
+    },
+    {
+      "key": "childcareRule",
+      "id": "403M50002000025",
+      "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則",
+      "revision": "403M50002000025_20261001_508M60000100018",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "育児介護休業法施行規則",
+        "育児・介護休業法施行規則"
+      ],
+      "articles": 169,
+      "paragraphs": 244,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "2037d74fc04cb2e2f40b5d1cbeba0db7d70d5faf3730fb3c0896e86383760e62",
+      "bytes": 162320
+    },
+    {
+      "key": "school",
+      "id": "322AC0000000026",
+      "title": "学校教育法",
+      "revision": "322AC0000000026_20260617_508AC0000000037",
+      "effectiveFrom": "2026-06-17",
+      "aliases": [
+        "学教法"
+      ],
+      "articles": 161,
+      "paragraphs": 320,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "8791422a22ac2b6be1312346a83bb3b46f9dc6acff0a2d63b99788325b16b4d3",
+      "bytes": 106543
+    },
+    {
+      "key": "schoolhealth",
+      "id": "333AC0000000056",
+      "title": "学校保健安全法",
+      "revision": "333AC0000000056_20160401_427AC0000000046",
+      "effectiveFrom": "2016-04-01",
+      "aliases": [],
+      "articles": 32,
+      "paragraphs": 52,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "0d23027097a3960d0864f20e364ff66b2c78e68fec9dff500e60d13847bf0d49",
+      "bytes": 16930
+    },
+    {
+      "key": "schoolRule",
+      "id": "322M40000080011",
+      "title": "学校教育法施行規則",
+      "revision": "322M40000080011_20260401_508M60000080007",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [
+        "学教法施行規則"
+      ],
+      "articles": 251,
+      "paragraphs": 394,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "95bd2899d5c1d2df6bbbe382dc30b9892e4ac99febb4415fc8346d69e1bd1510",
+      "bytes": 182700
+    },
+    {
+      "key": "employmentRules",
+      "id": "350M50002000003",
+      "title": "雇用保険法施行規則",
+      "revision": "350M50002000003_20261022_508M60000100149",
+      "effectiveFrom": "2026-10-22",
+      "aliases": [],
+      "articles": 305,
+      "paragraphs": 710,
+      "ranges": 3,
+      "withLayout": 2,
+      "sha256": "a750a1773c551aaa94f252107615d6694b8ad004485f469551fa437ac125eee3",
+      "bytes": 727369
+    },
+    {
+      "key": "healthRules",
+      "id": "215M10000008036",
+      "title": "健康保険法施行規則",
+      "revision": "215M10000008036_20261028_508M60000100151",
+      "effectiveFrom": "2026-10-28",
+      "aliases": [
+        "健保法施行規則"
+      ],
+      "articles": 342,
+      "paragraphs": 640,
+      "ranges": 3,
+      "withLayout": 11,
+      "sha256": "29b4723f40f5fa0cb299698a113975f994e6cdddfd41f527039873737d03848f",
+      "bytes": 485341
+    },
+    {
+      "key": "employeeRules",
+      "id": "329M50000100037",
+      "title": "厚生年金保険法施行規則",
+      "revision": "329M50000100037_20261001_508M60000100138",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "厚生年金法施行規則"
+      ],
+      "articles": 284,
+      "paragraphs": 670,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "2aeb6ea557eacbd136d07b0ef91beeddb570ce6512081289c97e42e27fd20c8f",
+      "bytes": 574962
+    },
+    {
+      "key": "publicRound",
+      "id": "325AC0000000061",
+      "title": "国等の債権債務等の金額の端数計算に関する法律",
+      "revision": "325AC0000000061_20101001_422AC0000000015",
+      "effectiveFrom": "2010-10-01",
+      "aliases": [],
+      "articles": 7,
+      "paragraphs": 10,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "de5aa595db93ce6c1551d10ccce5abfe85bb47b294a411bd935c6fb13292ce5b",
+      "bytes": 4608
+    },
+    {
+      "key": "adminHoliday",
+      "id": "363AC0000000091",
+      "title": "行政機関の休日に関する法律",
+      "revision": "363AC0000000091_19920501_404AC0000000028",
+      "effectiveFrom": "1992-05-01",
+      "aliases": [
+        "行政機関休日法"
+      ],
+      "articles": 2,
+      "paragraphs": 4,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "2dcfc556916942ad98872c64f441d5ea2020d7d35045c998820715982469f706",
+      "bytes": 1650
+    }
+  ]
+}

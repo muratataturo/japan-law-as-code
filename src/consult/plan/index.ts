@@ -1,3 +1,4 @@
+import { articleIntent } from '../articles.ts'
 import { differentRecipientNotice } from './shared.ts'
 import type { TaxChoice } from './tax-sum.ts'
 import { calendarNotice } from './calendar.ts'
@@ -83,6 +84,9 @@ export function createPlan(question: string, ids: string[], notices: string[] = 
 // for a composed estimate, multiple requests, or an explicit partial-coverage notice.
 export function begin(question: string) {
   const text = question.trim()
+  const article = articleIntent(text)
+  if (article?.lookup)
+    return { kind: 'choose' as const, question: text, matches: [], notices: [] as string[] }
   const alternatives = inheritanceExemptionChoices(text)
   if (alternatives) return alternatives
   const { topics, notices, withheld } = topicsFor(text)

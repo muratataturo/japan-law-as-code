@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   BookOpen,
+  TextSearch,
   BookText,
   ChevronLeft,
   ChevronRight,
@@ -9,7 +10,9 @@ import {
   ListFilter,
   LibraryBig,
 } from 'lucide-react'
-import { parseCatalog } from '../src/catalog.ts'
+import manifest from '../data/articles.lock.json' with { type: 'json' }
+import { ArticleSearch } from './article-search.tsx'
+import { cache, getCatalog } from './catalog-loader.ts'
 import type { CatalogRow } from '../src/catalog.ts'
 import { getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -26,23 +29,6 @@ const lawStatus: Record<string, string> = {
   unknown: '状態未記載',
 }
 const limit = 20
-let cache: CatalogRow[] | undefined
-async function getCatalog() {
-  if (cache) return cache
-  const response = await fetch('./data/catalog.jsonl')
-  if (!response.ok) throw Error()
-  const raw = await response.arrayBuffer()
-  if (crypto.subtle) {
-    const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', raw)), (x) =>
-      x.toString(16).padStart(2, '0'),
-    ).join('')
-    if (sha !== lock.catalogSha256) throw Error()
-  }
-  const rows = parseCatalog(new TextDecoder().decode(raw))
-  if (rows.length !== lock.catalogRows) throw Error()
-  cache = rows
-  return rows
-}
 function Volumes() {
   return (
     <svg
@@ -411,7 +397,8 @@ function Paragraphs({ rows, form, change, act }: { act?: ActIndex } & ListProps)
 }
 const reset = { q: '', filter: '', page: 0 }
 const blank: CatalogRow[] = []
-export function Laws({ fragment }: { fragment: string }) {
+export function Laws({ fragment, choose }: { fragment: string; choose: (id: string) => void }) {
+  const full = fragment === '#laws/text' || fragment.startsWith('#laws/text/')
   const [rows, setRows] = useState(cache)
   const [error, setError] = useState(false),
     [attempt, setAttempt] = useState(0)
@@ -432,6 +419,7 @@ export function Laws({ fragment }: { fragment: string }) {
     if (key !== undefined) return
     let active = true
     lastList.current = fragment
+    if (full) return
     getCatalog()
       .then((x) => {
         if (active) {
@@ -445,7 +433,7 @@ export function Laws({ fragment }: { fragment: string }) {
     return () => {
       active = false
     }
-  }, [attempt, fragment, key])
+  }, [attempt, fragment, key, full])
   if (key !== undefined)
     return entry ? (
       <div onClickCapture={clearActFilters}>
@@ -462,7 +450,7 @@ export function Laws({ fragment }: { fragment: string }) {
       </PageTitle>
       <div className="index-switch">
         <nav aria-label="索引の種類">
-          <a href="#laws" aria-current={reading ? undefined : 'page'}>
+          <a href="#laws" aria-current={reading || full ? undefined : 'page'}>
             <LibraryBig size={18} />
             法令を探す<span>{number(lock.catalogRows)}件</span>
           </a>
@@ -474,12 +462,16 @@ export function Laws({ fragment }: { fragment: string }) {
             aria-current={reading ? 'page' : undefined}
           >
             <BookOpen size={18} />
-            条文を読む<span>{paragraphs.size}項</span>
+            根拠を読む<span>{paragraphs.size}項</span>
+          </a>
+          <a href="#laws/text" aria-current={full ? 'page' : undefined}>
+            <TextSearch size={18} />
+            本則を検索<span>{number(manifest.totals.paragraphs)}項</span>
           </a>
         </nav>
         <Volumes />
       </div>
-      {error && (
+      {error && !full && (
         <div className="index-error" role="alert">
           <p>
             {reading
@@ -497,7 +489,9 @@ export function Laws({ fragment }: { fragment: string }) {
           </button>
         </div>
       )}
-      {reading ? (
+      {full ? (
+        <ArticleSearch fragment={fragment} choose={choose} />
+      ) : reading ? (
         <Paragraphs act={act} rows={rows ?? blank} form={articles} change={setArticles} />
       ) : rows ? (
         <Catalog rows={rows} form={catalog} change={setCatalog} />

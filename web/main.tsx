@@ -388,7 +388,12 @@ function App() {
         ) : page === 'probe' ? (
           <Probe key={fragment} path={fragment} edit={edit} />
         ) : page === 'laws' ? (
-          <Laws fragment={fragment} />
+          <Laws
+            fragment={fragment}
+            choose={(id) =>
+              guide({ ...fromFields(id, {}), past: [...consult.past.slice(-23), consult.current] })
+            }
+          />
         ) : page === 'logs' && fragment.startsWith('#logs/compare/') ? (
           <Archive id={fragment.slice('#logs/compare/'.length)} edit={edit} />
         ) : page === 'logs' && fragment.startsWith('#logs/public/') ? (
