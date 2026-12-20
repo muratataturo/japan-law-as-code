@@ -1,3 +1,4 @@
+import { outsidePurpose } from './bounds.ts'
 import { grantLanguage } from './shared.ts'
 import { calendarTopics } from './calendar.ts'
 import { loanLanguage, membership, spokenTopics } from './spoken.ts'
@@ -8,7 +9,7 @@ import { salaryIntent, salaryWarnings } from './salary-input.ts'
 
 export const topicRule = (id: string) => (id === 'salary' ? salary : getRule(id))
 export type Topic = { id: string; trigger: string }
-export type Intake = { topics: Topic[]; notices: string[] }
+export type Intake = { topics: Topic[]; notices: string[]; withheld?: string[] }
 
 const supplements: Record<string, RegExp> = {
   break: /休憩(?!所|室|場|スペース)/,
@@ -163,18 +164,31 @@ export function topicsFor(question: string): Intake {
     const i = s.indexOf(rule.name)
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
+  const withheld: string[] = []
   for (const [id, label] of topics) {
+    const reason = outsidePurpose(s, id)
+    if (reason) {
+      if (!notices.includes(reason.message)) notices.push(reason.message)
+      if (reason.remove) {
+        withheld.push(id)
+        topics.delete(id)
+        continue
+      }
+    }
     const end = s.indexOf(label)
     if (
       end >= 0 &&
       /^(?:の?こと)?(?:は|を|に)?(?:不要|いいです|結構|以外|除いて|除く|抜き|聞いていない|関係ない|いらない|ではなく|じゃなく)/.test(
         s.slice(end + label.length),
       )
-    )
+    ) {
+      withheld.push(id)
       topics.delete(id)
+    }
   }
   const at = (label: string) => (s.includes(label) ? s.indexOf(label) : s.length)
   return {
+    ...(withheld.length ? { withheld } : {}),
     topics: [...topics]
       .map(([id, trigger]) => ({ id, trigger }))
       .sort((a, b) => at(a.trigger) - at(b.trigger)),

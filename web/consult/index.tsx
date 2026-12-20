@@ -14,7 +14,8 @@ import {
 import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
-import { duration, Article, RulePicker, StatusBadge, statusTone } from '../ui.tsx'
+import { directoryFor } from '../../src/consult/directory.ts'
+import { duration, Article, RulePicker, StatusBadge, statusTone, External } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
 import { FollowUp } from './followup.tsx'
 import { carryDialog, questionsOf } from '../../src/consult/plan/followup.ts'
@@ -24,6 +25,7 @@ import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
 import { wantsExplanation } from '../../src/consult/plan/overview.ts'
+import { NoticeSource } from './notice-source.tsx'
 import { Welcome } from './welcome.tsx'
 import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
@@ -58,7 +60,7 @@ import './compound.css'
 type Screen =
   | { kind: 'entry'; text: string }
   | { kind: 'plan'; plan: Plan; familyEdit?: boolean }
-  | Extract<ReturnType<typeof ask>, { kind: 'choose' }>
+  | (Extract<ReturnType<typeof ask>, { kind: 'choose' }> & { notices?: string[] })
   | { kind: 'dialog'; session: Dialog; shown?: boolean }
 export type Conversation = { current: Screen; past: Screen[] }
 export const fresh: Conversation = { current: { kind: 'entry', text: '' }, past: [] }
@@ -82,6 +84,24 @@ function QuestionQuote({ text, edit }: { text: string; edit: () => void }) {
       >
         <Pencil size={15} />
       </button>
+    </div>
+  )
+}
+function Directory({ text }: { text: string }) {
+  const destinations = directoryFor(text)
+  if (!destinations.length) return null
+  return (
+    <div className="ask-directory">
+      <h3>関連する公的機関の案内</h3>
+      {destinations.map((r) => (
+        <External key={r.id} href={r.url} className="ask-destination">
+          <span>
+            <small>{r.owner}</small>
+            {r.title}
+          </span>
+        </External>
+      ))}
+      <p>外部サイトに質問文や入力した条件は送りません。</p>
     </div>
   )
 }
@@ -553,13 +573,28 @@ export function Consult({
                 <h2 tabIndex={-1} data-ask-focus>
                   {current.matches.length
                     ? 'どのテーマから確認しますか？'
-                    : '対応するテーマを特定できませんでした'}
+                    : current.notices?.length
+                      ? 'この質問は個別の確認が必要です'
+                      : '対応するテーマを特定できませんでした'}
                 </h2>
+                {!!current.notices?.length && (
+                  <div className="plan-notices">
+                    {current.notices.map((text) => (
+                      <p key={text}>
+                        {text}
+                        <NoticeSource text={text} />
+                      </p>
+                    ))}
+                  </div>
+                )}
                 <p className="ask-explain">
                   {current.matches.length
                     ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
-                    : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
+                    : current.notices?.length
+                      ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
+                      : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
                 </p>
+                {!current.matches.length && <Directory text={current.question} />}
                 <div className="ask-options picker-answers">
                   {current.matches.map((m) => {
                     const rule = getRule(m.id)!
