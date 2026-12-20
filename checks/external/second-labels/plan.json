@@ -1,0 +1,27 @@
+{
+  "protocol": "21ba97c3090f82d5c06c1e77b049a73bb38b3b01",
+  "by": "Codex",
+  "datasets": {
+    "reserve": {
+      "questions": 491,
+      "some": 18,
+      "mixed": 11,
+      "guided": 8,
+      "sha256": "5e01a63704922d08a8541093d12fb16fac6a704798a0403804b38acfd2f3d8e8"
+    },
+    "work": {
+      "questions": 77,
+      "some": 18,
+      "mixed": 6,
+      "guided": 1,
+      "sha256": "d7648859e19192e74af1e3b25072dc4a181de8d12a9112083d4c4cfcf64868b7"
+    },
+    "bicycle": {
+      "questions": 20,
+      "some": 3,
+      "mixed": 0,
+      "guided": 0,
+      "sha256": "b563cdee053bd5869ceb8f2feb1f871e1d12140fa6a4804f51aa94f2749f75df"
+    }
+  }
+}
