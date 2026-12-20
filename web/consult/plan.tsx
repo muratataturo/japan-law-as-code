@@ -96,19 +96,27 @@ function ReadCandidates({ item }: { item: Part }) {
         typeof facts[k] === 'string' &&
         (rule.id === 'pensionpay' || rule.id === 'pensiondue' || rule.id === 'childmonth')
       ) {
-        return '対象月 ' + facts[k].slice(0, 4) + '年' + Number(facts[k].slice(5, 7)) + '月'
+        return { label: '対象月', value: facts[k].slice(0, 4) + '年' + Number(facts[k].slice(5, 7)) + '月' }
       }
-      return f.label + ' ' + formatValue(f, facts[k])
+      const value = formatValue(f, facts[k])
+      return {
+        label: f.label,
+        value: f.type === 'date' ? value.replace(/^(\d{4})-0?(\d\d?)-0?(\d\d?)$/, '$1年$2月$3日') : value,
+      }
     })
   if (rule.id === 'gift' && !Object.keys(facts).length && canGuideGift(question)) {
     const gift = suggestedGift(question)
-    if (gift) candidates.push('贈与額 ' + formatValue(rule.fields.general, gift))
+    if (gift) candidates.push({ label: '贈与額', value: formatValue(rule.fields.general, gift) })
   }
   if (!candidates.length) return null
   return (
     <div className="plan-candidates">
       <span>質問からの候補</span>
-      <b>{candidates.join('、')}</b>
+      {candidates.map(({ label, value }, i) => (
+        <b key={i}>
+          <span>{label}</span> <span>{value}</span>
+        </b>
+      ))}
     </div>
   )
 }

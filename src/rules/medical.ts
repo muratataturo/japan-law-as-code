@@ -467,6 +467,7 @@ const voluntary = rule({
   name: '健康保険の任意継続',
   question: '会社の健康保険を退職後も任意継続できる？申出期限は？',
   primary: 'health.37.1',
+  inputRefs: () => ['health.3.4', 'health.37.1'],
   reading: [g.extend, g.closed],
   scope:
     '協会けんぽを退職日の翌日から任意継続する場合の加入歴と申出期限です。船員保険・後期高齢者医療等を除きます。休日は土日祝と確認済みの2026年末〜2027年始を考慮し、臨時休業は含めません。',

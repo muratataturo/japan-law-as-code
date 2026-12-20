@@ -1190,7 +1190,7 @@
 
 ### nhi
 
-**退職後の国保加入の届出**　[実装](../src/rules/medical.ts#L554)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/333M50000100053/20261112_508M60000100153)　[一覧へ](#ルールから探す)
+**退職後の国保加入の届出**　[実装](../src/rules/medical.ts#L555)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/333M50000100053/20261112_508M60000100153)　[一覧へ](#ルールから探す)
 
 退職翌日に勤務先の資格を失い、市町村国保に入る居住者。世帯主の届出の14日目を数えます。国保組合、転居、自治体独自の受付や閉庁日の扱いは別に確認します。
 
@@ -1202,7 +1202,7 @@
 
 ### copay
 
-**75歳未満の医療費の負担割合**　[実装](../src/rules/medical.ts#L607)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**75歳未満の医療費の負担割合**　[実装](../src/rules/medical.ts#L608)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 市町村国保と健康保険の通常の保険診療の割合。75歳未満で後期高齢者医療の対象ではない場合です。所得区分は既に判定されたものを使い、子ども医療費助成・公費・高額療養費・端数処理を含めません。
 
@@ -1214,7 +1214,7 @@
 
 ### seniorcover
 
-**後期高齢者医療の加入年齢**　[実装](../src/rules/medical.ts#L685)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**後期高齢者医療の加入年齢**　[実装](../src/rules/medical.ts#L686)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 広域連合の区域内に住所があり適用除外がない例。65〜74歳の障害による加入は広域連合の認定が必要です。障害の程度は判定しません。
 
@@ -1226,7 +1226,7 @@
 
 ### seniorrate
 
-**後期高齢者医療の窓口負担**　[実装](../src/rules/medical.ts#L727)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**後期高齢者医療の窓口負担**　[実装](../src/rules/medical.ts#L728)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 後期高齢者医療に加入済みで広域連合が判定した所得区分から、保険診療の原則割合だけを示します。所得区分の推定、入院時の食事代、上限や公費負担を含めません。
 
@@ -1238,7 +1238,7 @@
 
 ### carecover
 
-**介護保険の加入区分**　[実装](../src/rules/medical.ts#L761)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**介護保険の加入区分**　[実装](../src/rules/medical.ts#L762)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 市区町村に住所がある人の通常の被保険者区分を扱います。保険料の徴収開始月、要介護認定やサービスの利用条件は別です。
 
@@ -1250,7 +1250,7 @@
 
 ### childamount
 
-**児童手当の月額**　[実装](../src/rules/medical.ts#L806)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の月額**　[実装](../src/rules/medical.ts#L807)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 2024年10月分以降の通常の個人受給。出生順で数え、認定された年長のきょうだいも多子加算の順位に含めます。支給額が変わる月は認定済みの区分で入力してください。
 
@@ -1262,7 +1262,7 @@
 
 ### childage
 
-**児童手当の年齢の区切り**　[実装](../src/rules/medical.ts#L869)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の年齢の区切り**　[実装](../src/rules/medical.ts#L870)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 通常の個人受給について、現行法で生年月日から年齢の区切りだけを示します。将来の制度や受給資格を保証しません。第3子以降の額は3歳で変わりません。
 
@@ -1274,7 +1274,7 @@
 
 ### childrequest
 
-**児童手当の申請と開始月**　[実装](../src/rules/medical.ts#L928)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の申請と開始月**　[実装](../src/rules/medical.ts#L929)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 出生や転入に伴う通常の新規認定請求。出生日または前住所地の転出予定日と受理日を使います。現行制度で、やむを得ない事情や窓口の休日調整がなく、継続して資格がある場合の開始月です。
 
@@ -1286,7 +1286,7 @@
 
 ### childmonth
 
-**児童手当の支払月**　[実装](../src/rules/medical.ts#L986)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の支払月**　[実装](../src/rules/medical.ts#L987)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 2024年10月分以降の通常の定期払い。未払分、初回、資格消滅等の例外を除きます。各自治体の具体的な振込日は含めません。
 
