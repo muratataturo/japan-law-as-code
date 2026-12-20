@@ -183,14 +183,6 @@ export default function Second({ group, initial }: { group?: string; initial?: s
   }
   return (
     <>
-      <nav className="faq-sessions" aria-label="測定時点">
-        <a href="#results/unknown">初回の結果</a>
-        <a href="#results/unknown/again">修正前後の比較</a>
-        <a aria-current="page" href={root}>
-          新しい588問
-        </a>
-        <a href="#results/unknown/retrieval">条文検索 140問</a>
-      </nav>
       <nav className="faq-tabs second-tabs" aria-label="質問の集合">
         {choices.map((s) => (
           <a key={s} aria-current={s === k ? 'page' : undefined} href={s === 'all' ? root : root + '/' + s}>

@@ -10,11 +10,15 @@ export type Row = Mark & {
   article?: boolean
   guided?: boolean
   corrected?: boolean
+  followup?: boolean
+  uncovered?: boolean
   assigned?: boolean
   text?: string
 }
 export const names = (ids: string[]) => ids.map((id) => topicRule(id)?.name ?? id).join('、') || 'なし'
 function status(r: Row) {
+  if (r.followup) return '聞き返し'
+  if (r.uncovered) return '案内なし'
   if (!r.expected.length)
     return r.selected.length
       ? '誤開始'

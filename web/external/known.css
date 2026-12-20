@@ -1,0 +1,238 @@
+.known-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  margin-top: 18px;
+  overflow: hidden;
+}
+.known-overview > div {
+  padding: 24px var(--faq-pad);
+  min-width: 0;
+}
+.known-overview h2 {
+  font-size: 17px;
+  line-height: 1.5;
+  letter-spacing: 0;
+  margin: 0;
+}
+.known-overview p {
+  margin: 14px 0 0;
+  line-height: 1.75;
+}
+.known-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.known-points {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.known-shift h3 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 650;
+}
+.known-shift h3 small {
+  font-weight: 500;
+  margin-left: 6px;
+  font-size: 12px;
+}
+.known-shift > div {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.1vw, 22px);
+  line-height: 1.15;
+  font-size: clamp(26px, 2.5vw, 35px);
+  font-weight: 650;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.known-shift > div svg {
+  margin-top: 20px;
+  stroke-width: 1.6;
+}
+.known-shift span:last-child {
+  color: var(--brand);
+}
+.known-shift span small {
+  display: block;
+  font-size: 12px;
+  font-weight: 540;
+  color: inherit;
+}
+.known-right {
+  background: #f1f6f2;
+  border-left: 1px solid var(--line);
+}
+.known-track {
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+  border-radius: 4px;
+  height: 14px;
+  margin: 20px 0 16px;
+}
+.known-track span {
+  min-width: 3px;
+}
+.kc-guide {
+  background: #176953;
+}
+.kc-article {
+  background: #42769f;
+}
+.kc-ask {
+  background: #b77b25;
+}
+.kc-candidate {
+  background: #7564a0;
+}
+.kc-none {
+  background: #c2cfc9;
+}
+.known-right dl {
+  margin: 0;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.known-right dt {
+  display: flex;
+  align-items: center;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 550;
+  gap: 5px;
+}
+.known-right i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.known-right dd {
+  font-weight: 660;
+  font-size: 21px;
+  margin: 1px 0 0 13px;
+  font-variant-numeric: tabular-nums;
+}
+.known-info {
+  padding: 14px 1px 20px;
+}
+.known-info summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--brand);
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 30px;
+}
+.known-info summary::-webkit-details-marker {
+  display: none;
+}
+.known-info[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.known-info p {
+  margin: 9px 0;
+}
+.is-pair .known-points {
+  grid-template-columns: 1fr;
+}
+.known-change strong {
+  color: var(--ink);
+}
+@media (max-width: 1170px) {
+  .known-shift h3 small {
+    display: block;
+    margin: 0;
+  }
+  .known-right dl {
+    gap: 10px 8px;
+  }
+  .known-right dt {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .known-right dd {
+    margin-left: 12px;
+  }
+  .known-overview {
+    grid-template-columns: 0.92fr 1.08fr;
+  }
+}
+@media (max-width: 890px) {
+  .known-overview {
+    grid-template-columns: 1fr;
+  }
+  .known-right {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .known-tabs.faq-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .known-tabs.faq-tabs a {
+    padding: 10px 2px;
+  }
+}
+@media (max-width: 520px) {
+  .known-overview {
+    margin-top: 12px;
+  }
+  .known-overview > div {
+    padding: 17px;
+  }
+  .known-overview h2 {
+    font-size: 16px;
+  }
+  .known-overview p {
+    font-size: 12px;
+    line-height: 1.74;
+    margin-top: 11px;
+  }
+  .known-points {
+    gap: 8px;
+    margin-top: 11px;
+  }
+  .known-shift h3 {
+    font-size: 13px;
+  }
+  .known-shift > div {
+    margin-top: 5px;
+  }
+  .known-track {
+    margin: 13px 0;
+  }
+  .known-right dl {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px 5px;
+  }
+  .known-right dd {
+    font-size: 18px;
+  }
+  .known-tabs.faq-tabs a {
+    font-size: 13px;
+    white-space: normal;
+  }
+  .known-tabs.faq-tabs span {
+    margin-left: 2px;
+  }
+}
+
+.known-overview p {
+  text-wrap: pretty;
+}
+@media (max-width: 890px) {
+  .faq-tabs.known-tabs a:nth-child(n) {
+    grid-column: auto;
+  }
+}

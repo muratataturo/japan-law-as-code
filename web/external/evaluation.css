@@ -315,6 +315,10 @@
   width: clamp(202px, 17vw, 270px);
   max-width: 100%;
 }
+.faq .faq-filter label.search-box {
+  flex: 1 1 min(100%, 232px);
+  min-width: min(100%, 220px);
+}
 .faq-list,
 .faq-latest {
   scroll-margin-top: 95px;
@@ -751,7 +755,8 @@
 .faq-sessions {
   display: flex;
   align-items: stretch;
-  gap: 25px;
+  flex-wrap: wrap;
+  gap: 0 clamp(12px, 2vw, 25px);
   border-bottom: 1px solid var(--line);
   margin-bottom: 16px;
 }
@@ -786,7 +791,10 @@
     font-size: clamp(11px, 3.4vw, 13px);
   }
 }
-@media (max-width: 610px) {
+@media (max-width: 745px) {
+  .faq-sessions a:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
   .faq-sessions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
