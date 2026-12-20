@@ -512,4 +512,94 @@ export const spellingBaseline: ConsultExample[] = [
   ...fieldExamples,
   ...everydayExamples,
 ]
-export const compoundExamples = [...spellingBaseline, ...sharedExamples]
+export const roadExamples: ConsultExample[] = [
+  {
+    question: '自転車の歩道通行とヘルメット、青切符の年齢を教えて',
+    expected: ['sidewalk', 'helmet', 'blueticket'],
+  },
+  {
+    question: '普通免許は何歳で受験できますか？チャイルドシートは何歳まで？',
+    expected: ['license', 'childseat'],
+  },
+  {
+    question: '駐車と停車の違いと、駐停車禁止の距離、駐車禁止の距離、右側の余地を比べたい',
+    expected: ['stoptype', 'nostop', 'nopark', 'clearance'],
+  },
+  { question: '飲酒と喫煙は何歳から？刑事責任は何歳から？', expected: ['alcohol', 'tobacco', 'criminalage'] },
+  { question: '自転車のヘルメットと歩道通行はどうなってる？', expected: ['helmet', 'sidewalk'] },
+  {
+    question: '自転車で歩道を走るとき、ヘルメットは義務？青きっぷの対象年齢は？',
+    expected: ['sidewalk', 'helmet', 'blueticket'],
+  },
+  {
+    question: '年収5000万の税金と19歳の喫煙制限は？',
+    expected: ['salary', 'tobacco'],
+    gross: 50000000,
+    fields: { tobacco: { age: 19 } },
+  },
+  {
+    question: '5歳の子のチャイルドシートと車の免許の年齢を知りたい',
+    expected: ['childseat', 'license'],
+    fields: { license: { age: null, months: null } },
+  },
+  {
+    question: '18歳でお酒とたばこは大丈夫？',
+    expected: ['alcohol', 'tobacco'],
+    fields: { alcohol: { age: 18 }, tobacco: { age: 18 } },
+  },
+  {
+    question: '13歳の子が自転車で歩道を走る条件と青切符の年齢とヘルメット義務は？',
+    expected: ['sidewalk', 'blueticket', 'helmet'],
+    fields: {
+      sidewalk: { age: 13, bicycle: null, ground: null },
+      blueticket: { age: 13 },
+      helmet: { role: null },
+    },
+  },
+  {
+    question: '荷下ろしは駐車に当たる？車を止めた後の右側の余地は3.5mです',
+    expected: ['stoptype', 'clearance'],
+    fields: { clearance: { width: 350, applicability: null } },
+  },
+  {
+    question: '交差点から5m、消火栓から3mの所に駐車できますか',
+    expected: ['nostop', 'nopark'],
+    fields: {
+      nostop: { place: 'intersection', distance: null },
+      nopark: { place: 'hydrant', distance: null },
+    },
+  },
+  {
+    question: '横断歩道の端から5mに停車できる？消火栓から4mに駐車できる？',
+    expected: ['nostop', 'nopark'],
+    fields: { nostop: { place: 'crossing', distance: 500 }, nopark: { place: 'hydrant', distance: 400 } },
+  },
+  {
+    question: '17歳6か月で普通免許を受験できる？6歳の子にチャイルドシートは必要？',
+    expected: ['license', 'childseat'],
+    fields: { license: { age: 17, months: 6 }, childseat: { age: 6, ride: null } },
+  },
+  { question: '国政選挙の選挙権と飲酒の年齢制限は一緒？', expected: ['election', 'alcohol'] },
+  {
+    question: '自転車の歩道通行の条件を知りたい。自転車の青切符はいくら？',
+    expected: ['sidewalk'],
+    warnings: ['対象年齢'],
+  },
+  {
+    question: '子どものチャイルドシートはいつまで必要？自転車のヘルメットの購入補助は？',
+    expected: ['childseat'],
+    warnings: ['補助金'],
+  },
+  {
+    question: '年収800万円の手取りと、自転車の青切符の納付方法は？',
+    expected: ['salary'],
+    gross: 8000000,
+    warnings: ['対象年齢'],
+  },
+  { question: '車庫の前の駐車制限は？交差点の駐停車禁止の距離も教えて', expected: ['nopark', 'nostop'] },
+  {
+    question: '運転中の自転車のヘルメット義務と普通免許の受験年齢の両方が知りたい',
+    expected: ['helmet', 'license'],
+  },
+]
+export const compoundExamples = [...spellingBaseline, ...sharedExamples, ...roadExamples]

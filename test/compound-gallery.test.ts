@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import test from 'node:test'
+import { digest } from '../src/receipt.ts'
 import { verifyFile } from '../src/check-log.ts'
 import type { WithFamily } from '../src/consult/plan/family-record.ts'
 import { answerMemo } from '../src/consult/plan/memo.ts'
@@ -41,7 +42,13 @@ test('画面から保存した年収の比較と贈与のログを再計算し�
   const text = await readFile(dir + 'ask-example.json', 'utf8')
   const record: WithFamily = JSON.parse(text)
   assert.equal((await verifyFile(record, engineId, undefined, consultId)).result, 'match')
-  assert.equal(record.sha256, published.example)
+  const historical: WithFamily = JSON.parse(await readFile(dir + 'ask-captured-sum.json', 'utf8'))
+  const { sha256, sum, ...original } = historical
+  assert.equal(await digest({ ...original, sum }), sha256)
+  assert.equal(await digest(original), published.example)
+  assert.deepEqual(original.inputs, record.inputs)
+  assert.deepEqual(original.comparison?.calculation, record.comparison?.calculation)
+  assert.deepEqual(original.gift, record.gift)
   assert.deepEqual(
     record.inputs.map((x) => x.id),
     ['salary', 'gift'],

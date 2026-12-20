@@ -6,10 +6,11 @@ import { restoreListing } from '../scripts/catalog-followup.ts'
 import { checkRevisionHistory } from '../scripts/source-format.ts'
 import changes from '../data/catalog-followup-2026-12-18.json' with { type: 'json' }
 import { parseCatalog } from '../src/catalog.ts'
+import { checkSelectedRevisions } from '../scripts/selected-revisions.ts'
 import { selection } from '../scripts/selection.ts'
 
 const text = readFileSync('data/catalog.jsonl', 'utf8')
-test('第2回取得分から9,592件の索引を全バイト復元する。判定に使う24法令の行には触れない', () => {
+test('第2回取得分から9,592件の索引を全バイト復元し、判定用で履歴にある行は旧版と採用版の照合を求める', () => {
   const { summary, restored } = restoreListing(text)
   assert.deepEqual(summary, {
     before: 9592,
@@ -22,7 +23,16 @@ test('第2回取得分から9,592件の索引を全バイト復元する。判�
   })
   const before = new Map(parseCatalog(restored).map((row) => [row[0], row]))
   const after = new Map(parseCatalog(text).map((row) => [row[0], row]))
-  for (const [id] of Object.values(selection)) assert.deepEqual(before.get(id), after.get(id))
+  const verified = checkSelectedRevisions(changes.entries)
+  const changed = Object.values(selection)
+    .map(([id]) => id)
+    .filter((id) => before.get(id)?.[5] !== after.get(id)?.[5])
+  assert.deepEqual(changed.sort(), verified.map((r) => r.revision.split('_')[0]).sort())
+  for (const [id] of Object.values(selection)) {
+    const review = verified.find((r) => r.revision === after.get(id)?.[5])
+    if (review) assert.equal(before.get(id)?.[5], review.previous)
+    else assert.deepEqual(before.get(id), after.get(id))
+  }
   assert.equal(before.has('508AC0000000097'), false)
   assert.equal(after.get('508AC0000000097')?.[5], '508AC0000000097_20261218_000000000000000')
   assert.equal(after.get('340AC0000000144')?.[5], '340AC0000000144_19651218_000000000000000')
@@ -86,4 +96,26 @@ test('個別履歴が1件だけの法令は旧IDの不掲載を別に検査し�
       target,
     ),
   )
+})
+
+test('判定用の照合記録で旧版、採用版、条、項数、本文の指紋のすり替えを拒む', () => {
+  const rows = checkSelectedRevisions(changes.entries)
+  const traffic = rows.find((x) => x.name === 'traffic')!
+  assert.ok(traffic)
+  for (const edit of [
+    { previous: traffic.revision },
+    { revision: traffic.previous },
+    { articles: traffic.articles.slice(1) },
+    { paragraphs: 0 },
+    { articlesSha256: '0'.repeat(64) },
+  ]) {
+    assert.throws(() =>
+      checkSelectedRevisions(
+        changes.entries,
+        undefined,
+        rows.map((r) => (r === traffic ? { ...r, ...edit } : r)),
+      ),
+    )
+  }
+  assert.throws(() => checkSelectedRevisions(changes.entries, undefined, []))
 })

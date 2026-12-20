@@ -32,6 +32,8 @@ function hint(session: Dialog, id: string) {
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
   if (unit === 'bp') return '例　14.6%'
+  if (unit === 'cm') return '例　3.5m、350cm'
+  if (rule.id === 'license' && id === 'months') return '例　0か月、6か月'
   if (unit === 'か月') return '例　18か月、1年半'
   return '数字で回答' + (unit ? '（' + unit + '）' : '')
 }
@@ -262,8 +264,14 @@ export function Response({
             <p className="ask-unit" id="ask-unit">
               {interpreter.kind === 'answer' ? (
                 <>
-                  入力した値　<b>{formatValue(field, interpreter.value)}</b>
+                  入力した値　
+                  <b>
+                    {formatValue(field, interpreter.value)}
+                    {field.unit === 'cm' && '（' + interpreter.value + 'cm）'}
+                  </b>
                 </>
+              ) : field.unit === 'cm' ? (
+                '数字だけならcmです。メートルは「5m」のように入力します。'
               ) : field.unit === '分' ? (
                 '数字だけの回答は分単位です。'
               ) : field.unit === 'bp' ? (

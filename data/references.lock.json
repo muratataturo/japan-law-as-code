@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-18",
+  "checkedOn": "2026-12-20",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -290,6 +290,20 @@
       "sha256": "9e33eccc9fe8e0cd8284dbd6322824659b17a42ca16cf7cd6159f4f4aa104de2"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
+      "examples": [
+        "license-exam"
+      ],
+      "rules": [
+        "license"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23853,
+      "sha256": "7db9b10a331248a36c69cb860e3587262fe6430b838f2b09be40cd52184094d5",
+      "htmlTitle": "受験資格に係る年齢要件の引き下げ 警視庁"
+    },
+    {
       "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
       "examples": [
         "cooling-online",
@@ -492,10 +506,14 @@
       "url": "https://www.moj.go.jp/MINJI/minji07_00238.html",
       "examples": [
         "adult-next",
-        "adult-reform"
+        "adult-reform",
+        "alcohol-adult",
+        "tobacco-nineteen"
       ],
       "rules": [
-        "adult"
+        "adult",
+        "alcohol",
+        "tobacco"
       ],
       "fragments": [],
       "type": "text/html",
@@ -579,6 +597,81 @@
       "bytes": 61914,
       "sha256": "612d6d13c7fcc063468482f52a43891151cab71e5e5c5b7da18eac87e5a62d2b",
       "htmlTitle": "通信販売｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+      "examples": [
+        "clearance-enough",
+        "nopark-garage",
+        "nostop-crosswalk"
+      ],
+      "rules": [
+        "clearance",
+        "nopark",
+        "nostop"
+      ],
+      "fragments": [
+        "#page=58"
+      ],
+      "type": "application/pdf",
+      "bytes": 3254852,
+      "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/anzen/childseat.html",
+      "examples": [
+        "childseat-five"
+      ],
+      "rules": [
+        "childseat"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 12970,
+      "sha256": "93316b955697ff03f504629247e2c4d7b0731817736643779f517d6f06e1674a",
+      "htmlTitle": "子供を守るチャイルドシート｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/info.html",
+      "examples": [
+        "sidewalk-twelve"
+      ],
+      "rules": [
+        "sidewalk"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23820,
+      "sha256": "677986be1b26bf3e5ad48a32c0330e0170982b037c72cd13ce82ce5b8f20b152",
+      "htmlTitle": "自転車は車のなかま～自転車はルールを守って安全運転～｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html",
+      "examples": [
+        "helmet-self"
+      ],
+      "rules": [
+        "helmet"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23697,
+      "sha256": "ec2632a7bffbf6a2b107fea1c5a32bbbf5efbdc52f66e167f0637da0e1614778",
+      "htmlTitle": "自転車の交通ルール｜自転車ポータルサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html",
+      "examples": [
+        "blueticket-sixteen"
+      ],
+      "rules": [
+        "blueticket"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15106,
+      "sha256": "d5a414378cd2221f42ab0cea62b09ec02b32b0252b1304262124e10f41a07925",
+      "htmlTitle": "自転車の新しい制度｜自転車ポータルサイト"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",
@@ -696,6 +789,35 @@
       "type": "application/pdf",
       "bytes": 826722,
       "sha256": "770023bc0364364ac0f5c687e235a37a57c864d4bfce473b1f3b43b2eec5a269"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/21011.html",
+      "examples": [
+        "stoptype-load"
+      ],
+      "rules": [
+        "stoptype"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46844,
+      "sha256": "2babb2522e54c6cb4607c8ccc2a7c09a0d6f964e22e535cf56caabbd3309a1e1",
+      "htmlTitle": "駐車の定義／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/material/files/group/2/shonenhiko_gaiyo_r07.pdf",
+      "examples": [
+        "criminalage-thirteen"
+      ],
+      "rules": [
+        "criminalage"
+      ],
+      "fragments": [
+        "#page=4"
+      ],
+      "type": "application/pdf",
+      "bytes": 6533172,
+      "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
     },
     {
       "url": "https://www.pref.kagawa.lg.jp/documents/37027/5-1.pdf",

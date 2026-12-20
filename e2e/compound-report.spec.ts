@@ -69,7 +69,7 @@ test('検査画面から入力候補と未入力、注意書き、出典、実�
   const detailed = button('入力欄も照合')
   await detailed.click()
   await expect(detailed).toHaveAttribute('aria-pressed', 'true')
-  await expect(page.locator('.intake-hits')).toContainText('40件中')
+  await expect(page.locator('.intake-hits')).toContainText(inspectAllQuestions().checkedQuestions + '件中')
   const search = page.getByRole('searchbox', { name: '質問やテーマで検索' })
   await search.fill('利息相当の利益')
   await page.locator('.intake-open').filter({ hasText: '給与年収700万円' }).click()

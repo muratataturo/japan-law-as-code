@@ -111,6 +111,31 @@ export const journeys: Journey[] = [
     question: '休憩と最低賃金について教えて',
     cases: ['break-impossible', 'wage-tokyo-before'],
   },
+  {
+    id: 'bike',
+    question: '自転車の歩道通行とヘルメット、青切符の年齢を教えて',
+    cases: ['sidewalk-twelve', 'helmet-child', 'blueticket-fifteen'],
+  },
+  {
+    id: 'driving',
+    question: '普通免許は何歳で受験できますか？チャイルドシートは何歳まで？',
+    cases: ['license-exam', 'childseat-five'],
+  },
+  {
+    id: 'park',
+    question: '駐車と停車の違いと、駐停車禁止の距離、駐車禁止の距離、右側の余地を比べたい',
+    cases: ['stoptype-away', 'nostop-crosswalk', 'nopark-garage', 'clearance-enough'],
+  },
+  {
+    id: 'limits',
+    question: '飲酒と喫煙は何歳から？刑事責任は何歳から？',
+    cases: ['alcohol-adult', 'tobacco-nineteen', 'criminalage-thirteen'],
+  },
+  {
+    id: 'school',
+    question: '自転車のヘルメットと歩道通行はどうなってる？',
+    cases: ['helmet-self', 'sidewalk-unclear'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

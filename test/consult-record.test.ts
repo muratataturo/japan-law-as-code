@@ -25,7 +25,7 @@ test('全テーマの記録が同じ入力から再現でき、履歴の容量�
     kind: 'consult',
     result: 'match',
   })
-  assert.equal(record.topics.length, 37)
+  assert.equal(record.topics.length, rules.length + 1)
   for (const item of record.topics) {
     if (item.receipt) assert.equal(await replay(item.receipt, engineId), 'match')
   }

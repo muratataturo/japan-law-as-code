@@ -56,7 +56,7 @@ export function smallNumbers(text: string) {
 // names (千葉県, 三重県), 一昨日 and legal terms such as 一般贈与財産 untouched.
 export function quantityWords(text: string) {
   return text.replace(
-    /[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*(?=円|歳|人|個|分|時間|件|年|日|週間|(?:か|カ|ヶ|箇)月|パーセント|%)/g,
+    /[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*(?=円|歳|人|個|分|時間|件|年|日|週間|(?:か|カ|ヶ|箇)月|パーセント|%|メートル|センチ|cm|m(?![a-z]))/g,
     numberWord,
   )
 }

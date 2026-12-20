@@ -413,5 +413,102 @@ const suites: Suite[] = [
               ),
             )
   }),
+  group('childseat', '0〜125歳で年齢条件と一般旅客・免除未確認を交差', (p) => {
+    for (let age = 0; age <= 125; age++) {
+      for (const ride of ['standard', 'passenger', 'review']) {
+        if (age <= 5 && ride === 'review') p({ age, ride }, 'review')
+        else p({ age, ride }, 'calculated', { limit: 6, required: Number(age <= 5 && ride === 'standard') })
+      }
+    }
+  }),
+  group('sidewalk', '全年齢に標識・障害・安全・判断保留と指示の全パターンを組み合わせる', (p) => {
+    for (let age = 0; age <= 125; age++) {
+      for (const bicycle of ['ordinary', 'directed', 'review'])
+        for (const ground of ['none', 'sign', 'necessary', 'disability', 'review']) {
+          const facts = { age, bicycle, ground }
+          const needsOther = 13 <= age && age <= 69
+          if (bicycle === 'review' || (bicycle === 'ordinary' && needsOther && ground === 'review'))
+            p(facts, 'review')
+          else {
+            const ok =
+              bicycle === 'ordinary' && (!needsOther || ['sign', 'necessary', 'disability'].includes(ground))
+            p(facts, verdict(ok), { allowed: Number(ok) })
+          }
+        }
+    }
+  }),
+  group('helmet', '運転者、同乗者に着用させる運転者、保護責任者の3区分', (p) => {
+    for (const role of ['driver', 'rider', 'guardian']) p({ role }, 'calculated', { role, effort: 1 })
+  }),
+  group('blueticket', '0〜125歳で16歳未満の対象外を確認', (p) => {
+    for (let age = 0; age <= 125; age++)
+      p({ age }, verdict(age > 15), { minimum: 16, ageEligible: Number(age > 15) })
+  }),
+  group('license', '各歳の全12か月で受験と取得の年齢条件を独立に比較', (p) => {
+    for (let age = 0; age <= 125; age++)
+      for (let months = 0; months < 12; months++)
+        p({ age, months }, 'calculated', {
+          examAge: Number(age > 17 || (age === 17 && months > 5)),
+          issueAge: Number(age > 17),
+        })
+  }),
+  group('stoptype', '目的と運転者の状態で、独立に成立する2つの駐車条件と未確定を全件確認', (p) => {
+    const outcomes: Record<string, number[]> = {
+      wait: [1, 1, 1],
+      boarding: [0, 1, -1],
+      short: [0, 1, -1],
+      long: [1, 1, 1],
+      review: [-1, 1, -1],
+    }
+    for (const [purpose, row] of Object.entries(outcomes))
+      for (const [index, driver] of ['ready', 'away', 'review'].entries()) {
+        const value = row[index]
+        if (value < 0) p({ purpose, driver }, 'review')
+        else p({ purpose, driver }, 'calculated', { parked: value })
+      }
+  }),
+  ...(['nostop', 'nopark'] as const).map((rule) =>
+    group(rule, '場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合', (p) => {
+      const table: [number, string[]][] =
+        rule === 'nostop'
+          ? [
+              [5, ['intersection', 'corner', 'crossing', 'cycle']],
+              [10, ['rail', 'zone', 'bus']],
+            ]
+          : [
+              [1, ['alarm']],
+              [3, ['entrance']],
+              [5, ['works', 'hydrant', 'tank']],
+            ]
+      for (const [meters, places] of table)
+        for (const place of places) {
+          for (let distance = 0; distance <= 1200; distance++)
+            p({ distance, place, applicability }, 'calculated', {
+              limitCm: meters * 100,
+              prohibited: Number(distance / 100 <= meters),
+            })
+          p({ distance: 0, place, applicability: 'review' }, 'review')
+        }
+    }),
+  ),
+  group('clearance', '0〜12mで右側余地の不足分と、指定・例外未確認の保留を比較', (p) => {
+    for (let width = 0; width <= 1200; width++) {
+      p({ width, applicability }, verdict(width > 349), {
+        minimumCm: 350,
+        shortfallCm: width < 350 ? 350 - width : 0,
+      })
+      p({ width, applicability: 'review' }, 'review')
+    }
+  }),
+  ...['alcohol', 'tobacco'].map((rule) =>
+    group(rule, '0〜125歳で成年年齢と20歳の境界を区別', (p) => {
+      for (let age = 0; age <= 125; age++)
+        p({ age }, verdict(age > 19), { minimum: 20, ageEligible: Number(age > 19) })
+    }),
+  ),
+  group('criminalage', '0〜125歳で刑法41条の除外と非除外を比較', (p) => {
+    for (let age = 0; age <= 125; age++)
+      p({ age }, 'calculated', { minimum: 14, excluded: Number(age <= 13) })
+  }),
 ]
 export { suites }

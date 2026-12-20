@@ -63,7 +63,7 @@ test('一から九千九百九十九と万・億の組合せを整数へ復元�
   }
 })
 
-test('66個の数値欄に項目名と単位つきの入力例を伝えて、正しい欄と整数だけが仮入力される', () => {
+test('全テーマの数値欄に項目名と単位つきの入力例を伝えて、正しい欄と整数だけが仮入力される', () => {
   let fields = 0,
     coverage = 0
   for (const rule of rules) {
@@ -87,7 +87,7 @@ test('66個の数値欄に項目名と単位つきの入力例を伝えて、正
       }
     }
   }
-  assert.equal(fields, 66)
+  assert.equal(fields, 77)
   assert.ok(coverage >= 219)
 })
 

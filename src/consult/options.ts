@@ -17,6 +17,16 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  childseat: { age: [0, 3, 5, 6, 7] },
+  sidewalk: { age: [12, 13, 18, 69, 70] },
+  blueticket: { age: [14, 15, 16, 17, 18] },
+  license: { age: [16, 17, 18, 19], months: [0, 5, 6, 11] },
+  nostop: { distance: [300, 500, 600, 1000, 1100] },
+  nopark: { distance: [100, 200, 300, 500, 600] },
+  clearance: { width: [300, 340, 350, 400] },
+  alcohol: { age: [17, 18, 19, 20, 21] },
+  tobacco: { age: [17, 18, 19, 20, 21] },
+  criminalage: { age: [12, 13, 14, 15, 16] },
   salary: {
     gross: [3000000, 5000000, 10000000, 50000000],
     insurance: [0, 500000, 1000000, 1500000, 2000000],
@@ -98,6 +108,7 @@ export function formatValue(field: Field, value: Scalar) {
   if (field.type === 'choice')
     return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
   if (field.type === 'date' || typeof value !== 'number') return String(value)
+  if (field.unit === 'cm') return (value / 100).toFixed(2).replace(/\.?0+$/, '') + 'm'
   if (field.unit === 'bp') return printPercent(value) + '%'
   if (field.unit === '分' && value >= 60)
     return Math.trunc(value / 60) + '時間' + (value % 60 ? (value % 60) + '分' : '')

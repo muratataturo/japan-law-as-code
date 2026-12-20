@@ -17,7 +17,7 @@
     "sources:verify": "node scripts/sources.ts --online",
     "sources:refresh": "node scripts/sources.ts --refresh",
     "test": "node --test test/*.test.ts",
-    "verify": "npm run sources:check && npm run revisions:check && npm run wages:check && npm run references:check && npm run typecheck && npm test && npm run classifier && npm run matrix && npm run mutations && npm run coverage",
+    "verify": "npm run sources:check && npm run revisions:check && npm run wages:check && npm run references:check && npm run typecheck && npm run records:check && npm test && npm run classifier && npm run matrix && npm run mutations && npm run coverage",
     "coverage": "node scripts/coverage.ts",
     "typecheck": "tsc",
     "law": "node scripts/law.ts",
@@ -41,6 +41,8 @@
     "wages:refresh": "node scripts/wages.ts --refresh",
     "gallery:consult": "node scripts/consult-gallery.ts",
     "gallery:compound": "node scripts/compound-gallery.ts",
+    "records:check": "node scripts/reissue-examples.ts",
+    "records:refresh": "node scripts/reissue-examples.ts --update",
     "replay:consult": "node scripts/consult-replay.ts",
     "replay:example": "node scripts/consult-example.ts",
     "replay:compound": "node scripts/compound-replay.ts"

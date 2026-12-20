@@ -194,7 +194,7 @@ test('相談の開始・質問・結果・候補選択をアクセシビリテ�
   await checkA11y(page)
 })
 
-test('全36テーマの正常例で一問ずつ回答し、幅320pxの表示と判定を直接計算と照合する', async ({ page }) => {
+test('登録済みの全テーマの正常例で一問ずつ回答し、幅320pxの表示と判定を直接計算と照合する', async ({ page }) => {
   test.setTimeout(270000)
   await page.setViewportSize({ width: 320, height: 840 })
   await page.goto('./#ask')

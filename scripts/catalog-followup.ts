@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { parseCatalog } from '../src/catalog.ts'
-import { asOf, selection } from './selection.ts'
+import { asOf } from './selection.ts'
+import { checkSelectedRevisions } from './selected-revisions.ts'
 import followup from '../data/catalog-followup-2026-12-18.json' with { type: 'json' }
 import previous from '../data/revisions-2026-12-18.json' with { type: 'json' }
 
@@ -21,7 +22,7 @@ export function restoreListing(text: string, report = followup) {
   assert.equal(report.previousCatalog, previous.catalogSha256)
   assert.equal(hash(text), report.catalogSha256)
   assert.ok(Date.parse(report.verifiedAt) >= Date.parse(report.downloadedAt))
-  const selected = new Set<string>(Object.values(selection).map(([id]) => id))
+  checkSelectedRevisions(report.entries)
   const rows = parseCatalog(text)
   const updates = new Map(report.entries.map((e) => [e.id, e]))
   assert.equal(updates.size, report.entries.length)
@@ -52,7 +53,6 @@ export function restoreListing(text: string, report = followup) {
     if (entry) {
       touched++
       assert.match(id, /^[A-Za-z0-9]+$/)
-      assert.ok(!selected.has(id), id + ' は判定用です。別途原典との照合が必要です。')
       assert.equal(
         entry.history,
         'https://laws.e-gov.go.jp/api/2/law_revisions/' + id + '?response_format=json',

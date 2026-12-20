@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test'
 import { checkA11y } from './support.ts'
+import theoremIndex from '../proofs/manifest.json' with { type: 'json' }
 import { proofLines } from '../scripts/proof-lines.ts'
 import { consultProofs, proofTotals } from '../checks/consult-proofs.ts'
 
@@ -44,7 +45,7 @@ test('年収の計算結果から、証明した性質と照合件数、相続�
   await page.goBack()
   await filter.selectOption('')
   await expect(page.locator('.consult-proof')).toHaveCount(2)
-  await expect(page.locator('.proof-row')).toHaveCount(57)
+  await expect(page.locator('.proof-row')).toHaveCount(theoremIndex.length)
   await filter.selectOption('income')
   await expect(page.locator('.consult-proof')).toHaveCount(0)
   await expect(page.locator('.proof-row').first()).toBeVisible()

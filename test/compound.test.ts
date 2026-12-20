@@ -144,7 +144,7 @@ test('7分野の複合質問。含まれる論点と候補にしない論点を�
         )
         count++
       }
-  assert.equal(count, 1332)
+  assert.equal(count, all.length * (all.length - 1))
 })
 
 test('税目別の課税額・契約別の年率を、語順にかかわらず分離する', () => {

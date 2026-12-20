@@ -1,3 +1,4 @@
+import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
 import { grantLanguage } from './shared.ts'
 import { calendarTopics } from './calendar.ts'
@@ -58,13 +59,37 @@ const noticePatterns: [RegExp, string][] = [
   [/天気|天候|明日の気温/, '天気や気温は確認できません。'],
 ]
 
+// A list of complete menu titles is an explicit selection, even if one of
+// those titles also contains another topic's keyword or a conjunction.
+const titles = [...rules, salary].sort((a, b) => b.name.length - a.name.length)
+function namedTopics(text: string): Topic[] | undefined {
+  let s = text
+  const explicit = new Map<string, string>()
+  while (s) {
+    const next = titles.find((r) => s.startsWith(r.name))
+    if (!next) return
+    explicit.set(next.id, next.name)
+    s = s.slice(next.name.length)
+    if (
+      /^(?:について|のこと|を|は)?(?:それぞれ|まとめて|両方|全部)?(?:教えて(?:ください)?|知りたい|確認したい|お願い(?:します)?)?[。!?]*$/.test(
+        s,
+      )
+    ) {
+      return Array.from(explicit, ([id, trigger]) => ({ id, trigger }))
+    }
+    const separator = /^(?:と|や|、|,|・|及び|とそれから|それと|そして|それから|\/|\+)+/.exec(s)
+    if (!separator) return
+    s = s.slice(separator[0].length)
+  }
+}
+
 // Independent requested topics are different from alternative meanings of the same phrase.
 // Keep the default top-three search unchanged for the regular picker and for ambiguous queries.
 export function topicsFor(question: string): Intake {
   if (!question.trim() || question.length > 300) return { topics: [], notices: [] }
   const s = question.normalize('NFKC').replace(/\s/g, '')
-  const exact = rules.find((r) => r.name === s)
-  if (exact) return { topics: [{ id: exact.id, trigger: s }], notices: [] }
+  const named = namedTopics(s)
+  if (named) return { topics: named, notices: [] }
   const pay = salaryIntent(question)
   const topics = new Map<string, string>()
   const notices = noticePatterns.filter(([pattern]) => pattern.test(s)).map(([, n]) => n)
@@ -165,6 +190,7 @@ export function topicsFor(question: string): Intake {
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
   const withheld: string[] = []
+  roadTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id)
     if (reason) {

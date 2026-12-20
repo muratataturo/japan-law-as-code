@@ -34,7 +34,7 @@ test('相談から検査記録を開き、質問順・条文・ダウンロー�
     '45分',
     '通常の労働者・休憩の特例なし',
   ])
-  await expect(page.locator('.trace-cases a')).toHaveCount(286)
+  await expect(page.locator('.trace-cases a')).toHaveCount(recording.rows.length)
   await page.locator('.trace-skip').focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('.trace-sheet')).toBeFocused()
@@ -70,14 +70,19 @@ test('検証レポートから事例を絞り込み、個別確認に進んだ�
   await checkRow(page, 'cancellation-unknown')
   await expect(page.locator('.trace-omitted')).toContainText('平均的な損害')
   await expect(page.locator('.trace-turns .turn-skipped')).toHaveCount(0)
-  await page.getByRole('button', { name: '未回答 36件' }).click()
+  await page
+    .getByRole('button', { name: `未回答 ${examples.filter((e) => e.status === 'missing').length}件` })
+    .click()
   await checkRow(page, 'break-unknown')
   await expect(page.locator('.turn-skipped')).toContainText('わからないので後で答える')
   await expect(page.locator('.trace-refs')).toContainText('参考条文')
   await expect(page.locator('.trace-omitted')).toHaveCount(0)
   await page.goBack()
   await checkRow(page, 'cancellation-unknown')
-  await expect(page.getByRole('button', { name: '全件 286件' })).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: `全件 ${recording.rows.length}件` })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  )
   await search.fill('break-')
   const first = await page.locator('.trace-cases a').first().getAttribute('href')
   await page.getByRole('link', { name: '次の事例' }).click()
@@ -85,17 +90,19 @@ test('検証レポートから事例を絞り込み、個別確認に進んだ�
   await search.fill('該当する事例なし')
   await expect(page.locator('.trace-empty')).toContainText('一致する事例はありません')
   await page.getByRole('button', { name: '絞り込みを解除' }).click()
-  await expect(page.locator('.trace-cases a')).toHaveCount(286)
+  await expect(page.locator('.trace-cases a')).toHaveCount(recording.rows.length)
 })
 
 test('幅320pxで矛盾・選択不能・入力拒否を読み分け、確定前のログは発行しない', async ({ page }) => {
   test.setTimeout(120_000)
   await page.setViewportSize({ width: 320, height: 720 })
   await page.goto('./' + path)
-  await page.getByRole('button', { name: '入力エラー 36件' }).click()
+  await page
+    .getByRole('button', { name: `入力エラー ${examples.filter((e) => e.status === 'invalid').length}件` })
+    .click()
   await checkRow(page, 'break-impossible')
   const picker = page.getByRole('combobox', { name: '表示する事例' })
-  await expect(picker.locator('option')).toHaveCount(36)
+  await expect(picker.locator('option')).toHaveCount(examples.filter((e) => e.status === 'invalid').length)
   await expect(page.locator('.trace-outcome')).toContainText('実労働と休憩の合計')
   await page.locator('.trace-evidence summary').click()
   await expect(page.getByRole('button', { name: '判定 JSON', exact: true })).toHaveCount(0)

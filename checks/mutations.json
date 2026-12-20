@@ -2233,6 +2233,422 @@
     ]
   },
   {
+    "file": "road",
+    "title": "6歳にも幼児用補助装置の使用を義務づける",
+    "before": "age < 6",
+    "after": "age <= 6",
+    "caught": [
+      "childseat-six"
+    ],
+    "differences": [
+      {
+        "id": "childseat-six",
+        "rule": "childseat",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "歩道通行の年齢の両端を誤る",
+    "before": "age < 13 || age >= 70",
+    "after": "age <= 13 || age > 70",
+    "caught": [
+      "sidewalk-thirteen",
+      "sidewalk-senior"
+    ],
+    "differences": [
+      {
+        "id": "sidewalk-thirteen",
+        "rule": "sidewalk",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "allowed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "sidewalk-senior",
+        "rule": "sidewalk",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "allowed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "警察官等の禁止より通行可の標識を優先する",
+    "before": "bicycle === 'directed')\n      return result(",
+    "after": "bicycle === 'directed' && ground !== 'sign')\n      return result(",
+    "caught": [
+      "sidewalk-directed"
+    ],
+    "differences": [
+      {
+        "id": "sidewalk-directed",
+        "rule": "sidewalk",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "allowed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "同乗者への着用の努力義務を外す",
+    "before": "{ role, effort: 1 }",
+    "after": "{ role, effort: role === \"rider\" ? 0 : 1 }",
+    "caught": [
+      "helmet-rider"
+    ],
+    "differences": [
+      {
+        "id": "helmet-rider",
+        "rule": "helmet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "effort",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "16歳を青切符の年齢要件から外す",
+    "before": "age >= 16",
+    "after": "age > 16",
+    "caught": [
+      "blueticket-sixteen"
+    ],
+    "differences": [
+      {
+        "id": "blueticket-sixteen",
+        "rule": "blueticket",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "ageEligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "受験可能年齢を取得可能年齢と混同する",
+    "before": "total >= 210",
+    "after": "total >= 216",
+    "caught": [
+      "license-exam"
+    ],
+    "differences": [
+      {
+        "id": "license-exam",
+        "rule": "license",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "examAge",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "受験可能なら交付の年齢も満たすとする",
+    "before": "total >= 216",
+    "after": "total >= 210",
+    "caught": [
+      "license-exam"
+    ],
+    "differences": [
+      {
+        "id": "license-exam",
+        "rule": "license",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "issueAge",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "継続停止と車を離れた状態の両方を要求する",
+    "before": "continuous || away",
+    "after": "continuous && away",
+    "caught": [
+      "stoptype-wait",
+      "stoptype-away",
+      "stoptype-long"
+    ],
+    "differences": [
+      {
+        "id": "stoptype-wait",
+        "rule": "stoptype",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "stoptype-away",
+        "rule": "stoptype",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "stoptype-long",
+        "rule": "stoptype",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "横断歩道の端からちょうど5mを許容する",
+    "before": "crossing: 500",
+    "after": "crossing: 499",
+    "caught": [
+      "nostop-crosswalk"
+    ],
+    "differences": [
+      {
+        "id": "nostop-crosswalk",
+        "rule": "nostop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limitCm",
+            "expected": 500,
+            "actual": 499
+          },
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "車庫出入口からちょうど3mを許容する",
+    "before": "entrance: 300",
+    "after": "entrance: 299",
+    "caught": [
+      "nopark-garage"
+    ],
+    "differences": [
+      {
+        "id": "nopark-garage",
+        "rule": "nopark",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limitCm",
+            "expected": 300,
+            "actual": 299
+          },
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "road",
+    "title": "右側余地3.5mちょうどを不足とする",
+    "before": "width >= 350",
+    "after": "width > 350",
+    "caught": [
+      "clearance-enough"
+    ],
+    "differences": [
+      {
+        "id": "clearance-enough",
+        "rule": "clearance",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "restrictions",
+    "title": "飲酒を民法の成年年齢と取り違える",
+    "before": "age >= 20\n    step(\n      '飲酒の年齢制限'",
+    "after": "age >= 18\n    step(\n      '飲酒の年齢制限'",
+    "caught": [
+      "alcohol-adult"
+    ],
+    "differences": [
+      {
+        "id": "alcohol-adult",
+        "rule": "alcohol",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "ageEligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "restrictions",
+    "title": "喫煙を民法の成年年齢と取り違える",
+    "before": "age >= 20\n    step(\n      '喫煙の年齢制限'",
+    "after": "age >= 18\n    step(\n      '喫煙の年齢制限'",
+    "caught": [
+      "tobacco-nineteen"
+    ],
+    "differences": [
+      {
+        "id": "tobacco-nineteen",
+        "rule": "tobacco",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "ageEligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "restrictions",
+    "title": "14歳の行為にも刑法41条の除外を適用する",
+    "before": "age < 14",
+    "after": "age <= 14",
+    "caught": [
+      "criminalage-fourteen"
+    ],
+    "differences": [
+      {
+        "id": "criminalage-fourteen",
+        "rule": "criminalage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "calendar",
     "title": "裁判の期間で12月29日を年末の休日から外す",
     "before": "suffix >= '12-29'",

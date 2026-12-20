@@ -1,5 +1,6 @@
 import type { Facts, Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
+import { roadFacts } from './road.ts'
 import { japanDay } from './options.ts'
 import { readReply } from './reply.ts'
 import { smallNumbers, quantityWords } from './numbers.ts'
@@ -205,6 +206,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   // In an ISO date followed by a duration, the final digit before から belongs to
   // the day. Keep ordinary numeric ranges subject to the shared ambiguity guard.
   if (question.length > 300) return {}
+  const road = roadFacts(rule.id, question)
+  if (road) return road
   const original =
     rule.id === 'period'
       ? question

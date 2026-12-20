@@ -55,5 +55,17 @@
   ["short_lease", ["building"], "普通借家で11か月以下のときだけ期間の定めなし。種類が不明なら保留する"],
   ["repeat_two_bases", ["repass"], "定足数は総議員、再可決の賛成数は出席議員を分母にした二つの不等式と一致する"],
   ["represented_all", ["inheritance"], "代襲1系統で、配偶者・子・孫の取り分の分子の合計が共通分母に一致する"],
-  ["siblings_all", ["inheritance"], "全血と半血の重みと配偶者の4分の3を合計すると共通分母に一致する"]
+  ["siblings_all", ["inheritance"], "全血と半血の重みと配偶者の4分の3を合計すると共通分母に一致する"],
+  ["seat_duty_exact", ["childseat"], "免除なしで5歳以下の場合だけ幼児用補助装置の使用義務が生じる"],
+  ["sidewalk_limits", ["sidewalk"], "標識等の例外も禁止の指示もなければ13歳以上70歳未満では歩道通行の例外に当たらない"],
+  ["sidewalk_override", ["sidewalk"], "警察官等の禁止の指示があれば他の例外より優先し、指示がなく他の例外があれば年齢を問わず通行条件を満たす"],
+  ["helmet_roles", ["helmet"], "3つの立場ごとに着用の努力義務があり、他人を乗せる運転者には本人の努力義務もある"],
+  ["ticket_penal_ages", ["blueticket", "criminalage"], "刑法41条の年齢による除外がなく、かつ青切符の対象年齢外なのは14歳と15歳"],
+  ["adult_twenty_gap", ["alcohol", "tobacco"], "成年でも飲酒と喫煙の年齢制限が続くのは18歳と19歳"],
+  ["licence_exam_gap", ["license"], "受験だけが年齢条件を満たすのは17歳6か月から17歳11か月"],
+  ["licence_issue_implies_exam", ["license"], "普通免許の取得年齢に達していれば受験年齢にも達している"],
+  ["loading_time", ["stoptype"], "積み下ろしだけで直ちに運転できる場合、5分以内の停止は300秒以内と一致する"],
+  ["away_counts", ["stoptype"], "車を離れて直ちに運転できない状態と、客待ちでの継続停止はそれぞれ単独で駐車に当たる"],
+  ["distance_inclusive", ["nostop", "nopark"], "センチメートルで境界を含めて比較した結果は、メートルに切り上げて整数の基準と比べた結果に一致する"],
+  ["clearance_minimum", ["clearance"], "3.5mの余地を確保するために追加で必要となる最小の幅を特定する"]
 ]
