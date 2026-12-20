@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { parseDocument, parseSnapshot, type ElementNode, type Law } from './source-format.ts'
+import { articleVolumes } from './additional-volumes.ts'
 import { parseCatalog } from '../src/catalog.ts'
 import { find, render } from './law-text.ts'
 import {
@@ -83,7 +84,7 @@ if (update) {
   mkdirSync('data/articles', { recursive: true })
 }
 let linked = 0
-for (const [key, law] of Object.entries(ledger.laws)) {
+for (const [key, law] of Object.entries(articleVolumes(ledger, catalog))) {
   const { id, title, revision, effectiveFrom } = law
   const row = catalog.get(id)!
   assert.equal(row[1], title)
@@ -100,6 +101,8 @@ for (const [key, law] of Object.entries(ledger.laws)) {
         )
       : readFileSync(path, 'utf8')
   const articles = parseVolume(raw)
+  // Catalog links for additional acts open the first article directly.
+  if (!Object.hasOwn(ledger.laws, key)) assert.equal(articles[0]?.num, '1', key)
   for (const [num, ref] of Object.entries(law.articles)) {
     if (num.startsWith('r')) continue
     const match = articles.find((a) => a.num === num)

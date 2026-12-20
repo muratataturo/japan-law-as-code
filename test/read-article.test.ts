@@ -301,3 +301,31 @@ test('条番号や複数語で本文を引き、法令・号・項の混同と�
   )
   assert.equal(read, 0)
 })
+
+test('条文参照専用の法令も正式名と略称で特定し、適用を個別判定しない', () => {
+  for (const [text, key, num] of [
+    ['金融商品取引法第二条に規定する定義に関する内閣府令第1条', 'marketTerms', '1'],
+    ['金商法定義府令第一条', 'marketTerms', '1'],
+    ['金商法166条の要件を教えて', 'market', '166'],
+    ['金商法施行令第1条', 'marketOrder', '1'],
+    ['薬機法第66条の広告は違法ですか', 'medicines', '66'],
+    ['薬機法施行規則第一条', 'medicinesOrder', '1'],
+  ]) {
+    const q = one(text)
+    assert.equal(q.num, num, text)
+    assert.deepEqual(
+      resolveLaw(q, names).map((r) => r.volume?.key),
+      [key],
+      text,
+    )
+    assert.equal(begin(text).kind, 'choose', text)
+  }
+  const combined = articleIntent('金融商品取引法第二条に規定する定義に関する内閣府令第1条と金商法第2条')
+  assert.deepEqual(
+    combined?.requests.map((q) => [resolveLaw(q, names)[0].volume?.key, q.num]),
+    [
+      ['marketTerms', '1'],
+      ['market', '2'],
+    ],
+  )
+})
