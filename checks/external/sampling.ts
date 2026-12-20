@@ -45,20 +45,21 @@ export type Sample = {
   split: Split
   sha256: string
 }
-const norm = (s: string) =>
+export const norm = (s: string) =>
   s
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\p{P}\p{Z}\s]/gu, '')
 export const skeleton = (s: string) => norm(s).replace(/[0-9]+/g, '#')
 const key = (s: Sample) => digest(seed + '/order/' + s.sha256)
+// Do not split different anchors or query strings for the same web page.
+export const pageKey = (url: URL) => url.hostname + url.pathname.replace(/\/(?:index\.html?)?$/, '')
 const shard = (url: URL): Split => {
-  // Do not split different anchors or query strings for the same web page.
-  const page = url.hostname + url.pathname.replace(/\/(?:index\.html?)?$/, '')
+  const page = pageKey(url)
   const n = parseInt(digest(seed + '/page/' + page).slice(0, 8), 16) % 10
   return n < 3 ? 'dev' : n < 7 ? 'audit' : 'reserve'
 }
-function grams(text: string) {
+export function grams(text: string) {
   const chars = Array.from(text)
   return new Set(chars.slice(2).map((_, i) => chars.slice(i, i + 3).join('')))
 }
@@ -146,5 +147,5 @@ export function sampleCorpus(raw: string) {
       })
     }
   }
-  return { groups, protocol: { seed, archive: govArchive, stats, manifest } }
+  return { pool, groups, protocol: { seed, archive: govArchive, stats, manifest } }
 }

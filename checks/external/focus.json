@@ -1,0 +1,44 @@
+{
+  "base": "df8c1768b48e9b91fcce058b32ad704a47b0864a56a671d42d52df0e7b35b242",
+  "remaining": 10933,
+  "pages": 217,
+  "selected": 224,
+  "manifest": [
+    {
+      "area": "work",
+      "matches": 35,
+      "selected": 35,
+      "sha256": "1a98277774d2c1fa5d1810a4f3317db4d678ed3c90014735bab635ec96879a54"
+    },
+    {
+      "area": "family",
+      "matches": 60,
+      "selected": 60,
+      "sha256": "cfce738f9386a1478d2f24b0d26e2bfea27656115a02619c5e636e3356955414"
+    },
+    {
+      "area": "tax",
+      "matches": 21,
+      "selected": 21,
+      "sha256": "7bd3a3fbdce939f867dc446f3bf0a1034ea28c0b665a4fd3888cde339af01331"
+    },
+    {
+      "area": "road",
+      "matches": 1,
+      "selected": 1,
+      "sha256": "817de1a07820a26d1019180140e0bc56485e3a2f09d6cf7c101fefdcc9a1590c"
+    },
+    {
+      "area": "contract",
+      "matches": 46,
+      "selected": 46,
+      "sha256": "4a58c62ec073e41ec833daa1ecb5fe2666a7e7478a9c6715e8fb062a16857dc9"
+    },
+    {
+      "area": "social",
+      "matches": 62,
+      "selected": 61,
+      "sha256": "55643ecc4076bb17b1c76f4fbfd3f8debfac9ec4d9e515272e418855f3ef2d26"
+    }
+  ]
+}

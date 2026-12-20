@@ -11,6 +11,12 @@ import {
   summarize,
 } from '../checks/external/score.ts'
 import { digest, govArchive, nearDuplicate, sampleCorpus, skeleton } from '../checks/external/sampling.ts'
+import { focusCorpus } from '../checks/external/focus.ts'
+import { municipalCorpus } from '../checks/external/municipal.ts'
+import { pairQuestions } from '../checks/external/pair.ts'
+import { pageKey, grams } from '../checks/external/sampling.ts'
+import focus from '../checks/external/focus.json' with { type: 'json' }
+import municipal from '../checks/external/municipal.json' with { type: 'json' }
 import split from '../checks/external/split.json' with { type: 'json' }
 
 test('対象外で候補だけを表示した場合と、誤って判定を始めた場合を区別する', () => {
@@ -134,6 +140,53 @@ test('事前に公開した分割は開発320問、検証503問、予備491問',
   if (process.env.VERIFY_LOCAL_FAQ === '1') {
     const raw = readFileSync('.local/external/data.jsonl')
     assert.equal(digest(raw), govArchive.sha256)
-    assert.deepEqual(sampleCorpus(raw.toString('utf8')).protocol, split)
+    const result = sampleCorpus(raw.toString('utf8'))
+    assert.deepEqual(result.protocol, split)
+    const focused = focusCorpus(result)
+    assert.deepEqual(focused.plan, focus)
+    const old = Object.values(result.groups).flat()
+    const pages = new Set(old.map((row) => pageKey(new URL(row.url))))
+    for (const x of focused.rows) assert.ok(!pages.has(pageKey(new URL(x.url))))
+    const seen = old.map((x) => grams(skeleton(x.question)))
+    for (const row of focused.rows) {
+      const features = grams(skeleton(row.question))
+      assert.ok(!seen.some((other) => nearDuplicate(other, features)))
+      seen.push(features)
+    }
   }
+})
+
+test('補足の224問と別出典644問。数字や表記の違い、重複、長さを除外する', () => {
+  assert.equal(focus.selected, 224)
+  assert.equal(focus.pages, 217)
+  assert.equal(municipal.stats.selected, 644)
+  assert.equal(pageKey(new URL('https://example.jp/x/index.htm?y=2#3')), 'example.jp/x')
+  const x = municipalCorpus(
+    [
+      [1, '年収1000万円の税金は?'],
+      [2, 'あいうえお'],
+      [3, '相談です。'.repeat(100)],
+      [4, '転入手続について詳しく知りたいです'],
+      [5, '転入手続について詳しく知りたいですか'],
+    ],
+    [{ question: '年収５０００万円の税金は？' }],
+  )
+  assert.deepEqual(x.plan.stats, { source: 5, length: 1, repeated: 1, similar: 1, selected: 2 })
+})
+test('補足の合成質問は順序によらず、別のテーマを組み合わせ、同じ試行では再使用しない', () => {
+  const rows = ['a', 'b', 'c', 'd', 'e', 'f'].map((id, i) => ({
+    id,
+    question: id + 'の計算は？',
+    expected: i < 4 ? [i % 2 === 0 ? 'gift' : 'leave'] : [],
+  }))
+  for (const k of ['two', 'mixed'] as const) {
+    const actual = pairQuestions(rows, k)
+    assert.deepEqual(actual, pairQuestions([...rows].reverse(), k))
+    assert.equal(actual.length, 2)
+    assert.equal(new Set(actual.flatMap((a) => a.id.split('-').slice(1))).size, 4)
+    assert.ok(actual.every((a) => new Set(a.expected).size === (k === 'two' ? 2 : 1)))
+  }
+  assert.deepEqual(pairQuestions([rows[0], rows[2]], 'two'), [])
+  assert.deepEqual(pairQuestions([rows[0], { ...rows[1], question: '問'.repeat(300) }], 'two'), [])
+  assert.throws(() => pairQuestions([rows[2], rows[2]], 'mixed'))
 })

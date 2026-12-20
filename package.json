@@ -25,6 +25,7 @@
     "prove": "node scripts/proofs.ts",
     "verify:all": "npm run verify && npm run prove",
     "classifier": "node scripts/classifier.ts",
+    "external:municipal": "node scripts/sample-municipal.ts",
     "external:sample": "node scripts/sample-external.ts",
     "evaluate:ask": "node scripts/evaluate-ask.ts",
     "matrix": "node scripts/matrix.ts",
