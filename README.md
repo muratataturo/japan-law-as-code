@@ -1,6 +1,8 @@
 # 条文ラボ　Japan Law as Code
 
-[**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+[**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+
+[民法709条と710条を読み比べる](docs/articles.md)こともできます。**56法令・26,220項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 
 ## 年収5,000万円の税金を聞いてみる
 
