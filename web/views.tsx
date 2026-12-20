@@ -359,7 +359,7 @@ function RuleResults({ focused }: { focused?: string }) {
                     <a className="button outline" href={ruleExample(r.id)}>
                       事例で試す
                     </a>
-                    <External href={github('checks/scenarios.ts')}>検査コード</External>
+                    <External href={github(x.source)}>検査コード</External>
                   </div>
                   <div className="ref-list">
                     {x.refs.map((k) => (

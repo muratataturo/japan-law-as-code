@@ -230,7 +230,7 @@ function RunProbe({ meta, index, edit }: Target & { edit: StartEdit }) {
         <div role="alert" className="panel empty">
           <h2>検査行を生成できませんでした</h2>
           <p>再読み込み後も続くときは、検査コードを確認してください。</p>
-          <External href={github('checks/scenarios.ts')}>検査コード</External>
+          <External href={github(meta.source)}>検査コード</External>
         </div>
       ) : !data ? (
         <p className="muted generating" role="status">
@@ -261,6 +261,7 @@ function CanEdit({ rule, facts, edit }: { rule: string; facts: Facts; edit: Star
 function Inspection({ log, input, edit }: Loaded & { edit: StartEdit }) {
   const [ref, setRef] = useState('')
   const { rule, index } = log.probe
+  const meta = checkMeta(rule)!
   const { matches, rows, decision: d } = checkExample({ rule, ...input })
   const { facts } = input
   const cmd = 'node scripts/matrix.ts --case=' + rule + ':' + index + ' | node scripts/law.ts verify -'
@@ -344,7 +345,7 @@ function Inspection({ log, input, edit }: Loaded & { edit: StartEdit }) {
         </p>
         <pre tabIndex={0}>{cmd}</pre>
         <div className="probe-links">
-          <External href={github('checks/scenarios.ts')}>
+          <External href={github(meta.source)}>
             <CodeXml size={15} />
             生成コード
           </External>

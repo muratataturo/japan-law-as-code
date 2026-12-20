@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import initial from '../data/revisions-2026-12-18.json' with { type: 'json' }
 import verified from '../data/selected-revisions.json' with { type: 'json' }
 import saved from '../data/provisions.json' with { type: 'json' }
 import { selection } from './selection.ts'
@@ -12,7 +13,13 @@ export function checkSelectedRevisions(
   data: Snapshot = saved,
   checks = verified,
 ) {
-  const touched = entries.filter((e) => Object.values(selection).some(([id]) => e.id === id))
+  const history = [...initial.entries, ...entries]
+  assert.equal(
+    new Set(history.map((x) => x.id)).size,
+    history.length,
+    '同じ法令IDに複数の版更新があるため順番を確認してください。',
+  )
+  const touched = history.filter((e) => Object.values(selection).some(([id]) => e.id === id))
   assert.equal(touched.length, checks.length, '判定用に追加する法令の旧版と採用版を比較してください。')
   assert.equal(new Set(checks.map((c) => c.name)).size, checks.length)
   for (const row of checks) {

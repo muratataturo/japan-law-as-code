@@ -6,7 +6,7 @@ import cabinet from '../data/cabinet-holidays.json' with { type: 'json' }
 
 // A suite emits expected values, not implementation calls. Keep oracles independent of src/rules.
 export type Probe = (input: Facts, status: Status, expected?: Facts) => void
-export type Suite = { rule: string; method: string; generate: (probe: Probe) => void }
+export type Suite = { source?: string; rule: string; method: string; generate: (probe: Probe) => void }
 const group = (rule: string, method: string, generate: (probe: Probe) => void): Suite => ({
   rule,
   method,
@@ -877,6 +877,6 @@ const suites: Suite[] = [
       }
     p({ applicability: 'review' }, 'review')
   }),
-  ...medicalSuites,
+  ...medicalSuites.map((s) => ({ ...s, source: 'checks/medical.ts' })),
 ]
 export { suites }

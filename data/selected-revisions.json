@@ -22,5 +22,15 @@
     ],
     "paragraphs": 49,
     "articlesSha256": "2a8609cc388d7ad0d4dcd2861389241b1b5818f61f22f52cc06fee73406aebef"
+  },
+  {
+    "name": "nursingInsurance",
+    "previous": "409AC0000000123_20261001_507AC0000000087",
+    "revision": "409AC0000000123_20261218_508AC0000000098",
+    "articles": [
+      "9"
+    ],
+    "paragraphs": 1,
+    "articlesSha256": "e1cd39e88ee4338b6b1d1d2273eca3811b19d39c2bcdb5a5c0f9841c720bddad"
   }
 ]

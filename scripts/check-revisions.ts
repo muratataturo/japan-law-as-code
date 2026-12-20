@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { parseCatalog } from '../src/catalog.ts'
-import { selection } from './selection.ts'
+import { checkSelectedRevisions } from './selected-revisions.ts'
 import changes from '../data/revisions-2026-12-18.json' with { type: 'json' }
 import followup from '../data/catalog-followup-2026-12-18.json' with { type: 'json' }
 import { restoreListing } from './catalog-followup.ts'
@@ -15,7 +15,7 @@ const sha256 = (data: string) => createHash('sha256').update(data).digest('hex')
 assert.equal(sha256(text), changes.catalogSha256, '対象の索引と履歴の版が違います。')
 const rows = parseCatalog(text)
 const index = new Map(changes.entries.map((e) => [e.id, e]))
-const selected = new Set<string>(Object.values(selection).map(([id]) => id))
+const checked = checkSelectedRevisions(followup.entries)
 assert.equal(index.size, changes.entries.length)
 let touched = 0
 let added = 0
@@ -26,7 +26,11 @@ for (const row of rows) {
     touched++
     const { id, previous, listedRevision, currentAtCheck, from, priorStatus, history } = entry
     assert.match(id, /^[A-Za-z0-9]+$/)
-    assert.equal(selected.has(id), false, id + ' は判定用の法令です。')
+    const pinned = checked.find((x) => x.revision.split('_')[0] === id)
+    if (pinned) {
+      assert.equal(pinned.previous, previous)
+      assert.equal(pinned.revision, listedRevision)
+    }
     assert.equal(history, 'https://laws.e-gov.go.jp/api/2/law_revisions/' + id + '?response_format=json')
     assert.equal(row[5], listedRevision)
     assert.equal(row[4], 'CurrentEnforced')

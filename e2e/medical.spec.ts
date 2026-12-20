@@ -51,3 +51,24 @@ test('児童手当の口座や書類について金額を答えず、固定し�
   ).toBeVisible()
   await expect(page.locator('.ask-result, .plan-answers,#consult-reply')).toHaveCount(0)
 })
+
+test('事例の判定結果で年齢・義務・期間・金額・割合を単位まで確認する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 770 })
+  for (const [id, field, value] of [
+    ['childseat-five', '使用義務あり', 'はい'],
+    ['blueticket-sixteen', '必要年齢', '16歳'],
+    ['jobqual-twelve', '必要な被保険者期間', '12か月'],
+    ['pensionfee-eight', '通常の月額', '17,920円'],
+    ['suspension-fraction', '基準額', '6,000.6円'],
+    ['sick-daily', '手当金の合計', '26,460円'],
+    ['childamount-two', '児童手当の月額', '25,000円'],
+    ['copay-first', '窓口負担率', '20%'],
+  ]) {
+    await page.goto('./#case/' + id)
+    await expect(
+      page.locator('.judgement .values > div').filter({ hasText: field }).locator('b'),
+      id,
+    ).toHaveText(value)
+    await fit(page)
+  }
+})
