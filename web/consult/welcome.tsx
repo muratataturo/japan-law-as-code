@@ -319,6 +319,10 @@ export function Welcome({
       )}
       <p className="ask-local">
         入力はこのブラウザで処理します。相談文は保存されません。{' '}
+        <a className="text-link" href="#laws/find">
+          質問から条文を探す
+          <ArrowUpRight size={14} />
+        </a>{' '}
         <a className="text-link" href="#results/consult">
           相談の検査記録
           <ArrowUpRight size={14} />

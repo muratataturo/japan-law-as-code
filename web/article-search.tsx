@@ -7,6 +7,7 @@ import { articleLink } from '../src/provision-index.ts'
 import { number } from './ui.tsx'
 import { loadVolume } from './volume-loader.ts'
 import { LawBlock } from './consult/read-article.tsx'
+import { EvidenceSearch, SearchMode } from './related-articles.tsx'
 import './article-search.css'
 
 const index = new Map(volumes.map((v) => [v.key, v]))
@@ -169,6 +170,7 @@ export function ArticleSearch({ fragment, choose }: Props) {
     first.current?.focus()
     first.current?.scrollIntoView({ block: 'start' })
   }
+  if (fragment === '#laws/find') return <EvidenceSearch choose={choose} />
   if (fragment !== '#laws/text')
     return (
       <Reading
@@ -187,7 +189,10 @@ export function ArticleSearch({ fragment, choose }: Props) {
           void search(law, term)
         }}
       >
-        <h2>本則から条文を探す</h2>
+        <div className="ev-top">
+          <h2>本則から条文を探す</h2>
+          <SearchMode />
+        </div>
         <p>条番号・見出し・本文を検索できます。空白で区切った語をすべて含む条文を表示します。</p>
         <div className="text-seek">
           <label>

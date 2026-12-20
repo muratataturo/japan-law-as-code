@@ -1,12 +1,18 @@
 # 条文ラボ　Japan Law as Code
 
+[**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+
+日本法の条文と判定コード、計算過程を読み比べる実験サイトです。[質問から条文を探す](https://muratataturo.github.io/japan-law-as-code/#laws/find)では、近い表現がある条と出典を最大5件表示し、[順位や抜粋を保存・照合](docs/evidence-search.md)できます。
+
+## 初めて見る質問での検査
+
 [法令QA 140問での条文検索](docs/retrieval-results.md)は上位5条で95問、同じ69法令で比較用の検索は73問。条文の一部と原文が一致した問数です。法的な結論の正答率は測っていません。
 
 [新しい588問の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second)・[出典と再現手順](docs/external-second-results.md)で、計算対象の選択が一致したのは15/39問、対象外での誤開始は32/549問でした。自転車と労働の相談、複合質問も別々に記録しています。
 
 [外部FAQ 1,371問の評価](https://muratataturo.github.io/japan-law-as-code/#results/unknown)で、初回測定時の取りこぼしと誤開始を行ごとに確認できます。[修正前後の比較](https://muratataturo.github.io/japan-law-as-code/#results/unknown/again)では、計算を始めなかった質問に案内や条文を出せたかも調べられます。[再現手順](docs/external-regression.md)があります。[自分の質問で試す](https://muratataturo.github.io/japan-law-as-code/#results/unknown/try) · [初回結果と再現方法](docs/external-results.md)
 
-[**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
+## 試せること
 
 [民法709条と710条を読み比べる](docs/articles.md)こともできます。**69法令・35,036項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 

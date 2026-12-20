@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { ArticleAnswer } from './read-article.tsx'
+import { EvidenceSearch } from '../related-articles.tsx'
+import { missingDetails } from '../../src/consult/missing-details.ts'
+import { MoreDetails } from './more-details.tsx'
 import {
   ArrowLeft,
   ArrowRight,
@@ -303,6 +306,9 @@ function Single({
     (!guides.length || guides.some((g) => g.id === 'shift-change'))
       ? clarify(text)
       : undefined
+  const canSearch =
+    current.kind === 'choose' && !context && !lookup && !current.matches.length && !guides.length
+  const missing = canSearch ? missingDetails(text) : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
   const linkedText = lookup && !lookup.lookup && (
     <details className="linked-article" key={text}>
@@ -654,14 +660,17 @@ function Single({
               <div className="ask-body">
                 <Nameplate />
                 <h2 tabIndex={-1} data-ask-focus>
-                  {context?.prompt ??
+                  {missing?.title ??
+                    context?.prompt ??
                     (current.matches.length
                       ? 'どのテーマから確認しますか？'
                       : guides.length
                         ? '公的資料で確認できること'
                         : current.notices?.length && directoryFor(current.question).length
                           ? 'この質問は個別の確認が必要です'
-                          : '対応するテーマを特定できませんでした')}
+                          : canSearch && /条文|条項|法律|法令|規定|根拠/.test(text)
+                            ? '質問文から条文を探せます'
+                            : 'この質問はまだ自動で判定できません')}
                 </h2>
                 {context && (
                   <>
@@ -699,16 +708,27 @@ function Single({
                 )}
                 {!context && (
                   <p className="ask-explain">
-                    {current.matches.length
-                      ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
-                      : guides.length
-                        ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
-                        : current.notices?.length
-                          ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
-                          : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
+                    {missing?.help ??
+                      (current.matches.length
+                        ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
+                        : guides.length
+                          ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
+                          : current.notices?.length
+                            ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
+                            : '近い表現がある条文を最大5件、出典と一緒に表示します。')}
                   </p>
                 )}
-                {!context && !current.matches.length && <Directory text={current.question} />}
+                {missing ? (
+                  <MoreDetails key={text} prompt={missing} send={(value) => go(openQuestions(value))} />
+                ) : canSearch ? (
+                  <EvidenceSearch
+                    key={text}
+                    question={text}
+                    choose={(id) => go({ kind: 'dialog', session: start(getRule(id)!) })}
+                    open={setArticle}
+                  />
+                ) : null}
+                {!context && !missing && !current.matches.length && <Directory text={current.question} />}
                 <div className="ask-options picker-answers">
                   {!context &&
                     current.matches.map((m) => {

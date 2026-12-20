@@ -1,7 +1,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { execFileSync } from 'node:child_process'
-import { engineId, consultId } from './scripts/engine-id.ts'
+import { engineId, consultId, evidenceId } from './scripts/engine-id.ts'
 import { proofLines } from './scripts/proof-lines.ts'
 
 const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
@@ -25,6 +25,7 @@ export default defineConfig({
   },
   plugins: [react()],
   define: {
+    __EVIDENCE__: JSON.stringify(evidenceId),
     __ENGINE__: JSON.stringify(engineId),
     __CONSULT__: JSON.stringify(consultId),
     __COMMIT__: JSON.stringify(commit),
