@@ -26,4 +26,10 @@ export const selection = {
   procedure: ['408AC0000000109', '95'],
   wage: ['334AC0000000137', '2 3 4 5 6 7 9 13 14 15 16'],
   wageOrder: ['334M50002000016','1 2'],
+  traffic: ['335AC0000000105', '2 14 17 44 45 46 47 63_3 63_4 63_11 71_3 88 96 125 126'],
+  trafficOrder: ['335CO0000000270', '26 26_3_2'],
+  trafficRules: ['335M50000002060', '9_2_2 9_2_3'],
+  drinking: ['211AC1000000020', '1'],
+  smoking: ['133AC1000000033', '1'],
+  penal: ['140AC0000000045', '41'],
 } as const satisfies Record<string, readonly [lawId: string, articles: string]>

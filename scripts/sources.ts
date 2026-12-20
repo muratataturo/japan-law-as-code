@@ -2,6 +2,8 @@ import { strict as assert } from 'node:assert'
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { setTimeout as delay } from 'node:timers/promises'
+import { checkSelectedRevisions } from './selected-revisions.ts'
+import followup from '../data/catalog-followup-2026-12-18.json' with { type: 'json' }
 import { asOf, selection } from './selection.ts'
 import { parseCatalog } from '../src/catalog.ts'
 import {
@@ -159,6 +161,23 @@ for (const [name, [id, numbers]] of Object.entries(selection)) {
   }
 }
 assert.deepEqual(Object.keys(selection), Object.keys(data.laws))
+for (const row of checkSelectedRevisions(followup.entries, data)) {
+  if (!online && !refresh) continue
+  const pinned = data.laws[row.name]
+  for (const revision of [row.previous, row.revision]) {
+    const raw = await get(
+      'law_data/' + revision + '?response_format=json&omit_amendment_suppl_provision=true',
+    )
+    const version = extract(raw, pinned.id, row.articles.join(' '))
+    assert.equal(version.revision, revision)
+    assert.deepEqual(
+      version.articles,
+      pinned.articles,
+      '再取得した改正前後で本文・項番号・見出しに差があります。' + revision,
+    )
+    console.log('判定用の項を改正IDで照合', revision, row.paragraphs + '項')
+  }
+}
 const summary = {
   asOf,
   catalogRows: rows.size,

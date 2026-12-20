@@ -1,3 +1,4 @@
+import { roadExamples } from './road.ts'
 import { validationExamples } from './validation.ts'
 import { sourceExamples } from './sourced.ts'
 import { recordExamples } from './records.ts'
@@ -17,4 +18,5 @@ export const examples = [
   ...recordExamples,
   ...sourceExamples,
   ...validationExamples,
+  ...roadExamples,
 ]

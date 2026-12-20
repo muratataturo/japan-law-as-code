@@ -141,8 +141,32 @@ def compareContracts : IO Unit := do
   for i in [:367] do
     emit "registry" [i,inclusiveEnd i 14,inclusiveEnd i 7]
 
+def compareRoad : IO Unit := do
+  for y in [:126] do
+    emit "thresholds" [y, bit (oldEnough y 20), bit (oldEnough y 16), bit (oldEnough y 14)]
+    for exempt in [false, true] do
+      emit "childseat" [y, bit exempt, bit (seatDuty y exempt)]
+    for g in [:4] do
+      for blocked in [false, true] do
+        emit "sidewalk" [y, g, bit blocked, bit (sidewalkOk y (g != 0) blocked)]
+    for m in [:12] do
+      emit "license" [y, m, bit (examAge y m), bit (issueAge y m)]
+  for role in [1,2,3] do
+    let duties := helmetDuties role
+    emit "helmet" [role, bit (duties.contains 1), bit (duties.contains 2), bit (duties.contains 3)]
+  for seconds in [1,299,300,301,600] do
+    for purpose in [:3] do
+      for away in [false,true] do
+        emit "stoptype" [purpose, seconds, bit away,
+          bit (parking (purpose == 0) (purpose == 1) seconds away)]
+  for cm in [:1201] do
+    emit "clearance" [cm, clearanceGap cm]
+    for metres in [1,3,5,10] do
+      emit "zone" [cm, metres, bit (inZone cm metres)]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
+  compareRoad
   compareContracts
   comparePeriods
   compareHolidays calendarPath

@@ -29,6 +29,36 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  childseat: { age: '車に乗せるお子さんは何歳ですか？', ride: 'どんな車に、どのような事情で乗りますか？' },
+  sidewalk: {
+    age: '自転車を運転する方は何歳ですか？',
+    bicycle: '普通自転車ですか？ 警察官などから禁止の指示はありましたか？',
+    ground: '通行可の標識や、ほかに当てはまる事情がありますか？',
+  },
+  helmet: { role: '誰のヘルメットについて確認しますか？' },
+  blueticket: { age: '自転車を運転した時点で何歳ですか？' },
+  license: {
+    age: '受験や取得を考えている日の満年齢は何歳ですか？',
+    months: 'その日は、直近の誕生日から何か月たっていますか？',
+  },
+  stoptype: { purpose: '車を止めた理由と状況を教えてください。', driver: '運転者は車を離れましたか？' },
+  nostop: {
+    place: 'どの場所からの距離を測りますか？',
+    distance: 'その位置からの距離はどのくらいですか？',
+    applicability: '運行時間、標識や緊急停止などの事情はありますか？',
+  },
+  nopark: {
+    place: 'どこからの距離を測りますか？',
+    distance: 'その位置からの距離はどのくらいですか？',
+    applicability: '駐車の扱いや許可などで、確認が必要なことはありますか？',
+  },
+  clearance: {
+    width: '車の右側に残る道路の幅はどれだけですか？',
+    applicability: '標識による指定や積み下ろしなどの事情はありますか？',
+  },
+  alcohol: { age: '飲酒する時点の満年齢は何歳ですか？' },
+  tobacco: { age: '喫煙する時点の満年齢は何歳ですか？' },
+  criminalage: { age: '行為があったときの満年齢は何歳ですか？' },
   salary: {
     profile: 'どの条件で試算しますか？',
     gross: '2026年の給与年収はいくらですか？',

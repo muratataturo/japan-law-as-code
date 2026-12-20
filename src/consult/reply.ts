@@ -1,3 +1,4 @@
+import { centimeters } from './road.ts'
 import { entryField } from './fields.ts'
 import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field } from '../engine.ts'
 import { minutes, yen } from '../router/inputs.ts'
@@ -33,6 +34,8 @@ function numeric(s: string, unit: string) {
     if (typeof rate === 'number') return rate
     return
   }
+  if (unit === 'cm') return centimeters(s)
+  if (unit === '歳') return unsigned(s.replace(/^満/, '').replace(/[歳才]$/, ''))
   if (unit === '円') return yen(s.replace(/円$/, ''))
   if (unit === '分') return unsigned(s) ?? time(s)
   if (unit === 'か月') {
@@ -142,6 +145,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       v = yenAmount(clean)
     } else v = numeric(s, unit)
     if (v === undefined) {
+      if (unit === 'cm')
+        return fail('「3.5m」「350cm」のように、1cm単位で入力してください。数字だけならcmで扱います。')
       if (unit === 'bp') return fail('年率を 14.6% のように小数第2位までで入力してください。')
       if (unit === '分')
         return fail('「45分」「1時間半」のように一つの時間を入力してください。数字だけなら分で扱います。')

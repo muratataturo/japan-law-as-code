@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　36ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　48ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 286 件のうち、出典付きは 113 件です。公的設例 24 件、公的資料を基に設定した例 57 件、公表事例を再構成した例 32 件に分かれます。残り 173 件は独自に作成しました。出典と補足資料は計 59 点です。
-- 収録した 257 項のうち 139 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 3,606,194 件には、項目の欠落 124 件、入力エラー 22,660 件、個別確認 4,558 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 57 件です。TypeScript との比較は 547,046 行、延べ 707,834 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 42 種類中 42 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 350 件のうち、出典付きは 125 件です。公的設例 24 件、公的資料を基に設定した例 69 件、公表事例を再構成した例 32 件に分かれます。残り 225 件は独自に作成しました。出典と補足資料は計 67 点です。
+- 収録した 318 項のうち 168 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 3,627,422 件には、項目の欠落 146 件、入力エラー 22,738 件、個別確認 6,468 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 69 件です。TypeScript との比較は 555,982 行、延べ 726,756 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 56 種類中 56 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -41,6 +41,8 @@
 | [民法の期間計算](https://muratataturo.github.io/japan-law-as-code/#rule/period) | [民法第140条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1) | [2 / 10](#period) | [46,771](https://muratataturo.github.io/japan-law-as-code/#results/rule/period) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/period) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/period) |
 | [出生届・死亡届](https://muratataturo.github.io/japan-law-as-code/#rule/registry) | [戸籍法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1) | [1 / 5](#registry) | [2,933](https://muratataturo.github.io/japan-law-as-code/#results/rule/registry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/registry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/registry) |
 | [婚姻適齢](https://muratataturo.github.io/japan-law-as-code/#rule/marriage) | [民法第731条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1) | [2 / 6](#marriage) | [22,812](https://muratataturo.github.io/japan-law-as-code/#results/rule/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/marriage) |
+| [飲酒の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/alcohol) | [二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/drinking.1.1) | [1 / 4](#alcohol) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/alcohol) |
+| [喫煙の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/tobacco) | [二十歳未満ノ者ノ喫煙ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/smoking.1.1) | [1 / 4](#tobacco) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/tobacco) |
 
 ### 公法
 
@@ -88,6 +90,26 @@
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
 | [株主総会の決議](https://muratataturo.github.io/japan-law-as-code/#rule/stock) | [会社法第309条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.1) | [4 / 9](#stock) | [353,722](https://muratataturo.github.io/japan-law-as-code/#results/rule/stock) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stock) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stock) |
+
+### 道路交通
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [チャイルドシートの使用義務](https://muratataturo.github.io/japan-law-as-code/#rule/childseat) | [道路交通法第71条の3第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71_3.3) | [1 / 6](#childseat) | [387](https://muratataturo.github.io/japan-law-as-code/#results/rule/childseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childseat) |
+| [普通自転車の歩道通行](https://muratataturo.github.io/japan-law-as-code/#rule/sidewalk) | [道路交通法第63条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_4.1) | [1 / 8](#sidewalk) | [1,902](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidewalk) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidewalk) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidewalk) |
+| [自転車のヘルメット](https://muratataturo.github.io/japan-law-as-code/#rule/helmet) | [道路交通法第63条の11第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_11.1) | [1 / 5](#helmet) | [7](https://muratataturo.github.io/japan-law-as-code/#results/rule/helmet) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/helmet) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/helmet) |
+| [自転車の青切符の対象年齢](https://muratataturo.github.io/japan-law-as-code/#rule/blueticket) | [道路交通法第125条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.2) | [1 / 4](#blueticket) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/blueticket) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/blueticket) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/blueticket) |
+| [普通免許の受験と取得年齢](https://muratataturo.github.io/japan-law-as-code/#rule/license) | [道路交通法第96条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.96.1) | [1 / 5](#license) | [1,523](https://muratataturo.github.io/japan-law-as-code/#results/rule/license) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/license) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/license) |
+| [駐車と停車の区別](https://muratataturo.github.io/japan-law-as-code/#rule/stoptype) | [道路交通法第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1) | [1 / 7](#stoptype) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/stoptype) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stoptype) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stoptype) |
+| [駐停車禁止の距離](https://muratataturo.github.io/japan-law-as-code/#rule/nostop) | [道路交通法第44条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.44.1) | [1 / 6](#nostop) | [8,426](https://muratataturo.github.io/japan-law-as-code/#results/rule/nostop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nostop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nostop) |
+| [駐車禁止の距離](https://muratataturo.github.io/japan-law-as-code/#rule/nopark) | [道路交通法第45条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.1) | [1 / 6](#nopark) | [6,022](https://muratataturo.github.io/japan-law-as-code/#results/rule/nopark) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nopark) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nopark) |
+| [駐車時の右側の余地](https://muratataturo.github.io/japan-law-as-code/#rule/clearance) | [道路交通法第45条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.2) | [1 / 5](#clearance) | [2,411](https://muratataturo.github.io/japan-law-as-code/#results/rule/clearance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/clearance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/clearance) |
+
+### 刑事
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [刑事責任の年齢](https://muratataturo.github.io/japan-law-as-code/#rule/criminalage) | [刑法第41条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/penal.41.1) | [1 / 4](#criminalage) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/criminalage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/criminalage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/criminalage) |
 
 ## 事例と検査の内訳
 
@@ -524,6 +546,150 @@
 - 生成方法　行使可能な議決権1〜100個の全出席・賛成数を普通決議・特別決議の両方で確認
 - 各区分の件数と先頭の入力　[条件を満たす 109,650](https://muratataturo.github.io/japan-law-as-code/#probe/stock/5)　[条件に届かない 244,050](https://muratataturo.github.io/japan-law-as-code/#probe/stock/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/stock/353701)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/stock/353702)
 - Lean 照合 1,000 回　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[majority_exact](../proofs/JapanLaw.lean#L125)　[supermajority_implies_majority](../proofs/JapanLaw.lean#L129)　[stock_special](../proofs/JapanLaw.lean#L136)
+
+### childseat
+
+**チャイルドシートの使用義務**　[実装](../src/rules/road.ts#L36)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71_3.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+自動車の運転者が子どもに使用させる義務を確認します。一般旅客の例外は、一般旅客自動車運送事業の車に旅客として乗る場合に限ります。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/childseat-five)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/childseat-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/childseat-malformed)
+- 出典付きの例　[5歳の子を自家用車に乗せる](https://muratataturo.github.io/japan-law-as-code/#logs/public/childseat-five)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/childseat.html)
+- 生成方法　0〜125歳で年齢条件と一般旅客・免除未確認を交差
+- 各区分の件数と先頭の入力　[計算結果 372](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/379)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/380)
+- Lean 照合 252 回　[seat_duty_exact](../proofs/JapanLaw.lean#L555)
+
+### sidewalk
+
+**普通自転車の歩道通行**　[実装](../src/rules/road.ts#L90)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+けん引していない普通自転車が、歩道を通れる例外に当たるかを確認します。道路の危険性や障害の認定は行いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidewalk-twelve)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidewalk-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidewalk-malformed)
+- 出典付きの例　[12歳が標識のない歩道を通る](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidewalk-twelve)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/info.html)
+- 生成方法　全年齢に標識・障害・安全・判断保留と指示の全パターンを組み合わせる
+- 各区分の件数と先頭の入力　[条件を満たす 516](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1)　[条件に届かない 687](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/6)　[個別確認 687](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/11)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1891)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1892)
+- Lean 照合 1,008 回　[sidewalk_limits](../proofs/JapanLaw.lean#L562)　[sidewalk_override](../proofs/JapanLaw.lean#L566)
+
+### helmet
+
+**自転車のヘルメット**　[実装](../src/rules/road.ts#L182)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_11.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+自転車の運転者本人、同乗者を乗せる運転者、運転する児童・幼児の保護責任者について、法律上の努力義務を区別します。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/helmet-self)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/helmet-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/helmet-malformed)
+- 出典付きの例　[大人が自分で自転車を運転](https://muratataturo.github.io/japan-law-as-code/#logs/public/helmet-self)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html)
+- 生成方法　運転者、同乗者に着用させる運転者、保護責任者の3区分
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/4)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/5)
+- Lean 照合 3 回　[helmet_roles](../proofs/JapanLaw.lean#L574)
+
+### blueticket
+
+**自転車の青切符の対象年齢**　[実装](../src/rules/road.ts#L221)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+2026年4月1日以後の自転車の運転者について、年齢条件だけを確認します。取締りの結果、個々の違反の種類・金額は判定しません。
+
+- 公開ログ 4件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/blueticket-sixteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/blueticket-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/blueticket-malformed)
+- 出典付きの例　[16歳の自転車運転者](https://muratataturo.github.io/japan-law-as-code/#logs/public/blueticket-sixteen)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html)
+- 生成方法　0〜125歳で16歳未満の対象外を確認
+- 各区分の件数と先頭の入力　[条件を満たす 110](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/17)　[条件に届かない 16](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/128)
+- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L581)
+
+### license
+
+**普通免許の受験と取得年齢**　[実装](../src/rules/road.ts#L255)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.96.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+2026年4月1日以後の普通免許・準中型免許（第一種）の本免許試験と取得の年齢だけを確認します。仮免許、適性、欠格事由、試験合格の有無は別です。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/license-exam)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/license-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/license-malformed)
+- 出典付きの例　[17歳6か月で本免許試験を希望](https://muratataturo.github.io/japan-law-as-code/#logs/public/license-exam)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html)
+- 生成方法　各歳の全12か月で受験と取得の年齢条件を独立に比較
+- 各区分の件数と先頭の入力　[計算結果 1,512](https://muratataturo.github.io/japan-law-as-code/#probe/license/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/license/1513)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/license/1514)
+- Lean 照合 1,512 回　[licence_exam_gap](../proofs/JapanLaw.lean#L592)　[licence_issue_implies_exam](../proofs/JapanLaw.lean#L596)
+
+### stoptype
+
+**駐車と停車の区別**　[実装](../src/rules/road.ts#L298)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+特定自動運行を除く車両の停止について、客待ち・荷待ち、乗降、積み下ろしの典型例を区別します。そこで停止してよいかは別の問題です。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoptype-load)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoptype-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoptype-malformed)
+- 出典付きの例　[5分だけ荷下ろし。すぐ運転できる](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoptype-load)　[参照資料](https://www.police.pref.osaka.lg.jp/kotsu/tyusya/21011.html)
+- 生成方法　目的と運転者の状態で、独立に成立する2つの駐車条件と未確定を全件確認
+- 各区分の件数と先頭の入力　[計算結果 11](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/17)
+- Lean 照合 30 回　[loading_time](../proofs/JapanLaw.lean#L604)　[away_counts](../proofs/JapanLaw.lean#L608)
+
+### nostop
+
+**駐停車禁止の距離**　[実装](../src/rules/road.ts#L386)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.44.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+一般車について選んだ端の外側の距離を判定します。バス停等はその系統の運行時間中に限ります。交差点内やトンネル内など距離によらず禁止される場所もあります。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nostop-crosswalk)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nostop-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nostop-malformed)
+- 出典付きの例　[横断歩道の端から5m](https://muratataturo.github.io/japan-law-as-code/#logs/public/nostop-crosswalk)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
+- 生成方法　場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合
+- 各区分の件数と先頭の入力　[計算結果 8,407](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/1202)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/8415)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/8416)
+- Lean 照合 8,407 回　[distance_inclusive](../proofs/JapanLaw.lean#L614)
+
+### nopark
+
+**駐車禁止の距離**　[実装](../src/rules/road.ts#L441)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+駐車に当たる停止について、車庫、消防設備、工事区域などとの距離だけを判定します。駐停車禁止場所や道路の余地も別途確認してください。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nopark-garage)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nopark-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nopark-malformed)
+- 出典付きの例　[車庫の出入口から3mに駐車](https://muratataturo.github.io/japan-law-as-code/#logs/public/nopark-garage)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
+- 生成方法　場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合
+- 各区分の件数と先頭の入力　[計算結果 6,005](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/1202)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/6011)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/6012)
+- Lean 照合 6,005 回　[distance_inclusive](../proofs/JapanLaw.lean#L614)
+
+### clearance
+
+**駐車時の右側の余地**　[実装](../src/rules/road.ts#L487)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.45.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路交通法47条2項・3項の方法で駐車するとき、標識で距離の指定がない場合の原則を判定します。道路全体の幅ではありません。
+
+- 公開ログ 5件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/clearance-enough)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/clearance-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/clearance-malformed)
+- 出典付きの例　[車の右側にちょうど3.5m残る](https://muratataturo.github.io/japan-law-as-code/#logs/public/clearance-enough)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
+- 生成方法　0〜12mで右側余地の不足分と、指定・例外未確認の保留を比較
+- 各区分の件数と先頭の入力　[条件を満たす 851](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/701)　[条件に届かない 350](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/1)　[個別確認 1,201](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2403)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2404)
+- Lean 照合 1,201 回　[clearance_minimum](../proofs/JapanLaw.lean#L620)
+
+### alcohol
+
+**飲酒の年齢制限**　[実装](../src/rules/restrictions.ts#L13)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/drinking.1.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC1000000020/20220401_430AC0000000059)　[一覧へ](#ルールから探す)
+
+酒類を飲用する本人への年齢制限だけを確認します。販売・提供・運転や、健康への影響は扱いません。
+
+- 公開ログ 4件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/alcohol-adult)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/alcohol-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/alcohol-malformed)
+- 出典付きの例　[成年になった18歳の飲酒](https://muratataturo.github.io/japan-law-as-code/#logs/public/alcohol-adult)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
+- 生成方法　0〜125歳で成年年齢と20歳の境界を区別
+- 各区分の件数と先頭の入力　[条件を満たす 106](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/21)　[条件に届かない 20](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/128)
+- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L585)
+
+### tobacco
+
+**喫煙の年齢制限**　[実装](../src/rules/restrictions.ts#L38)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/smoking.1.1)　[e-Gov](https://laws.e-gov.go.jp/law/133AC1000000033/20220401_430AC0000000059)　[一覧へ](#ルールから探す)
+
+たばこを吸う本人への年齢制限だけを確認します。製品の区分、販売、喫煙場所、受動喫煙の規制は扱いません。
+
+- 公開ログ 4件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/tobacco-nineteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/tobacco-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/tobacco-malformed)
+- 出典付きの例　[19歳の喫煙](https://muratataturo.github.io/japan-law-as-code/#logs/public/tobacco-nineteen)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
+- 生成方法　0〜125歳で成年年齢と20歳の境界を区別
+- 各区分の件数と先頭の入力　[条件を満たす 106](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/21)　[条件に届かない 20](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/128)
+- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L585)
+
+### criminalage
+
+**刑事責任の年齢**　[実装](../src/rules/restrictions.ts#L64)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/penal.41.1)　[e-Gov](https://laws.e-gov.go.jp/law/140AC0000000045/20260521_507AC0000000039)　[一覧へ](#ルールから探す)
+
+刑法41条の年齢だけを確認します。事件の成立・処分、少年法に基づく手続、児童福祉上の対応や民事責任は扱いません。
+
+- 公開ログ 4件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/criminalage-thirteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/criminalage-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/criminalage-malformed)
+- 出典付きの例　[行為時13歳の刑法41条](https://muratataturo.github.io/japan-law-as-code/#logs/public/criminalage-thirteen)　[参照資料](https://www.police.pref.osaka.lg.jp/material/files/group/2/shonenhiko_gaiyo_r07.pdf#page=4)
+- 生成方法　0〜125歳で刑法41条の除外と非除外を比較
+- 各区分の件数と先頭の入力　[計算結果 126](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/128)
+- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L581)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

@@ -1,3 +1,4 @@
+import { roadFacts } from '../road.ts'
 import { comparisonWording, incompleteStart, contractTerm } from './calendar.ts'
 import type { Rule, Facts } from '../../engine.ts'
 import { unambiguousText } from '../../router/inputs.ts'
@@ -82,6 +83,8 @@ export function draft(id: string, question: string, ids: string[]): Dialog {
     if (duration) return { ...start(rule, question, duration), proposed: Object.keys(duration) }
     return { ...start(rule, comparisonWording(question)), question }
   }
+  const road = roadFacts(id, question, ids)
+  if (road) return { ...start(rule, question, road), proposed: Object.keys(road) }
   const d = start(rule, question)
   if (
     ['interest', 'damages'].includes(id) &&

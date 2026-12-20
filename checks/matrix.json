@@ -1,17 +1,17 @@
 {
-  "engineId": "9c7a340dff40868d2f78df766a3a0caa61f7ca65834e7039e1d2fa19d156dc88",
-  "overall": 3606194,
+  "engineId": "7d509c85b64272228d548e37b315afcde871f1f63bc9fd5f2f2506ff19d33105",
+  "overall": 3627422,
   "counts": {
-    "unmet": 997647,
-    "met": 2018809,
-    "review": 4558,
-    "missing": 124,
-    "invalid": 22660,
-    "calculated": 562396
+    "unmet": 998740,
+    "met": 2020498,
+    "review": 6468,
+    "missing": 146,
+    "invalid": 22738,
+    "calculated": 578832
   },
-  "examples": 286,
-  "exampleDigest": "b553850352b13149b968b4cf8c1c898556b340003e9ba33bf55170c26386a8de",
-  "scenariosHash": "fc7659d81c4da0f45756ae5b887da78d40e10143ad0c1ec0eb3a21eb25945a75",
+  "examples": 350,
+  "exampleDigest": "b4e118e148b93352671ef77467cb9bc81aa7cabe4a9c943e6ec0010852c028fc",
+  "scenariosHash": "dcf0b3237506baa95168b36d03b27eb3d342297ce6bdfbb79c6302a051132945",
   "results": [
     {
       "rule": "wage",
@@ -864,6 +864,281 @@
       "refs": [
         "company.309.1",
         "company.309.2"
+      ]
+    },
+    {
+      "rule": "childseat",
+      "method": "0〜125歳で年齢条件と一般旅客・免除未確認を交差",
+      "rows": 387,
+      "counts": {
+        "calculated": 372,
+        "review": 6,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 379,
+        "invalid": 380
+      },
+      "sequenceHash": "1b4ed4fef6a449a45f35c52853550d91f4925de157c4a8f9aeeab138f168229a",
+      "refs": [
+        "traffic.14.3",
+        "traffic.71_3.3",
+        "trafficOrder.26_3_2.3"
+      ]
+    },
+    {
+      "rule": "sidewalk",
+      "method": "全年齢に標識・障害・安全・判断保留と指示の全パターンを組み合わせる",
+      "rows": 1902,
+      "counts": {
+        "met": 516,
+        "unmet": 687,
+        "review": 687,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 6,
+        "review": 11,
+        "missing": 1891,
+        "invalid": 1892
+      },
+      "sequenceHash": "b8b68ff54f9053f23779f5ee85d2fb89558cfbf7cd262fbed78a064f1bfd7156",
+      "refs": [
+        "traffic.14.3",
+        "traffic.17.1",
+        "traffic.63_3.1",
+        "traffic.63_4.1",
+        "traffic.63_4.2",
+        "trafficOrder.26.1",
+        "trafficRules.9_2_2.1",
+        "trafficRules.9_2_3.1"
+      ]
+    },
+    {
+      "rule": "helmet",
+      "method": "運転者、同乗者に着用させる運転者、保護責任者の3区分",
+      "rows": 7,
+      "counts": {
+        "calculated": 3,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 4,
+        "invalid": 5
+      },
+      "sequenceHash": "732eaaf743291be1ef5e83c9ad44d89144d1092353d8491158ddda7856e3d338",
+      "refs": [
+        "traffic.14.3",
+        "traffic.63_11.1",
+        "traffic.63_11.2",
+        "traffic.63_11.3"
+      ]
+    },
+    {
+      "rule": "blueticket",
+      "method": "0〜125歳で16歳未満の対象外を確認",
+      "rows": 132,
+      "counts": {
+        "unmet": 16,
+        "met": 110,
+        "missing": 1,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 17,
+        "missing": 127,
+        "invalid": 128
+      },
+      "sequenceHash": "e88d3f9e553ca196a6979decfdd0dc875c2f1eb9f1ca14be39fd806b0ce96b29",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.126.1"
+      ]
+    },
+    {
+      "rule": "license",
+      "method": "各歳の全12か月で受験と取得の年齢条件を独立に比較",
+      "rows": 1523,
+      "counts": {
+        "calculated": 1512,
+        "missing": 2,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 1513,
+        "invalid": 1514
+      },
+      "sequenceHash": "77424c4ff45effee07c8d53810a468f76989c7448b36ce4b5a840c8e1337b07d",
+      "refs": [
+        "traffic.88.1",
+        "traffic.96.1"
+      ]
+    },
+    {
+      "rule": "stoptype",
+      "method": "目的と運転者の状態で、独立に成立する2つの駐車条件と未確定を全件確認",
+      "rows": 22,
+      "counts": {
+        "calculated": 11,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 16,
+        "invalid": 17
+      },
+      "sequenceHash": "0b502b22b4eb3e2c9c6dadcc1ea336be1c9e5f997f767f941404e6d904c62e82",
+      "refs": [
+        "traffic.2.1",
+        "traffic.44.1"
+      ]
+    },
+    {
+      "rule": "nostop",
+      "method": "場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合",
+      "rows": 8426,
+      "counts": {
+        "calculated": 8407,
+        "review": 7,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 1202,
+        "missing": 8415,
+        "invalid": 8416
+      },
+      "sequenceHash": "000a24f2caebb9f9fc4c2fd0384154a42de4549fce106f7d80d0393f075e5c9a",
+      "refs": [
+        "traffic.44.1",
+        "traffic.44.2",
+        "traffic.46.1"
+      ]
+    },
+    {
+      "rule": "nopark",
+      "method": "場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合",
+      "rows": 6022,
+      "counts": {
+        "calculated": 6005,
+        "review": 5,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 1202,
+        "missing": 6011,
+        "invalid": 6012
+      },
+      "sequenceHash": "f501ade6206d428bc6e5076fc36c3c58570fbbdeb1e641ed5370e47e83d41c78",
+      "refs": [
+        "traffic.2.1",
+        "traffic.45.1",
+        "traffic.46.1"
+      ]
+    },
+    {
+      "rule": "clearance",
+      "method": "0〜12mで右側余地の不足分と、指定・例外未確認の保留を比較",
+      "rows": 2411,
+      "counts": {
+        "unmet": 350,
+        "review": 1201,
+        "met": 851,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "review": 2,
+        "met": 701,
+        "missing": 2403,
+        "invalid": 2404
+      },
+      "sequenceHash": "21d6b5739496463524d79b1136af00b31a26cb91c2638430db9aea03d83e81df",
+      "refs": [
+        "traffic.45.2",
+        "traffic.45.3",
+        "traffic.47.2",
+        "traffic.47.3"
+      ]
+    },
+    {
+      "rule": "alcohol",
+      "method": "0〜125歳で成年年齢と20歳の境界を区別",
+      "rows": 132,
+      "counts": {
+        "unmet": 20,
+        "met": 106,
+        "missing": 1,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 21,
+        "missing": 127,
+        "invalid": 128
+      },
+      "sequenceHash": "61dd6378e766dab12040b3f7cde0ccbf86eef6fedfab74455a3d1b85e85a77a7",
+      "refs": [
+        "civil.4.1",
+        "drinking.1.1"
+      ]
+    },
+    {
+      "rule": "tobacco",
+      "method": "0〜125歳で成年年齢と20歳の境界を区別",
+      "rows": 132,
+      "counts": {
+        "unmet": 20,
+        "met": 106,
+        "missing": 1,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 21,
+        "missing": 127,
+        "invalid": 128
+      },
+      "sequenceHash": "265901080eb65bc88df300516776e28accde15e28db7b64bbd607dbc5645d8a6",
+      "refs": [
+        "civil.4.1",
+        "smoking.1.1"
+      ]
+    },
+    {
+      "rule": "criminalage",
+      "method": "0〜125歳で刑法41条の除外と非除外を比較",
+      "rows": 132,
+      "counts": {
+        "calculated": 126,
+        "missing": 1,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 127,
+        "invalid": 128
+      },
+      "sequenceHash": "2d641433f5faeb8caf398bd5ef030ea20a746f59480b6ae5700c97541b0138b7",
+      "refs": [
+        "penal.41.1"
       ]
     }
   ]

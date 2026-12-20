@@ -548,4 +548,78 @@ theorem represented_all (living grandchildren : Nat) :
 theorem siblings_all (full half : Nat) :
     3 * (full * 2 + half) + full * 2 + half = 4 * (full * 2 + half) := by omega
 
+-- 交通・年齢。該当する車種や乗車形態、例外の成立は入力で確認済みとする。
+def seatDuty (years : Nat) (exempt : Bool) : Bool :=
+  decide (years < 6) && !exempt
+
+theorem seat_duty_exact (years : Nat) (exempt : Bool) :
+    seatDuty years exempt = true ↔ years ≤ 5 ∧ exempt = false := by
+  cases exempt <;> simp [seatDuty] <;> omega
+
+def sidewalkOk (years : Nat) (other blocked : Bool) : Bool :=
+  !blocked && (decide (years < 13) || decide (70 ≤ years) || other)
+
+theorem sidewalk_limits (years : Nat) :
+    sidewalkOk years false false = false ↔ 13 ≤ years ∧ years < 70 := by
+  simp [sidewalkOk] <;> omega
+
+theorem sidewalk_override (years : Nat) (other : Bool) :
+    sidewalkOk years other true = false ∧ sidewalkOk years true false = true := by
+  simp [sidewalkOk]
+
+-- 1 運転者本人、2 同乗者への着用、3 児童・幼児の保護責任者。
+def helmetDuties (role : Nat) : List Nat :=
+  if role = 1 then [1] else if role = 2 then [2, 1] else if role = 3 then [3] else []
+
+theorem helmet_roles (r : Nat) (lo : 1 ≤ r) (hi : r ≤ 3) :
+    r ∈ helmetDuties r ∧ (1 ∈ helmetDuties r ↔ r ≠ 3) := by
+  have h : r = 1 ∨ r = 2 ∨ r = 3 := by omega
+  rcases h with h | h | h <;> subst r <;> decide
+
+def oldEnough (years minimum : Nat) : Bool := decide (minimum ≤ years)
+
+theorem ticket_penal_ages (y : Nat) :
+    (oldEnough y 16 = false ∧ oldEnough y 14 = true) ↔ y = 14 ∨ y = 15 := by
+  simp [oldEnough] <;> omega
+
+theorem adult_twenty_gap (y : Nat) :
+    oldEnough y 18 = true ∧ oldEnough y 20 = false ↔ y = 18 ∨ y = 19 := by
+  simp [oldEnough] <;> omega
+
+def examAge (y m : Nat) : Bool := decide (17 * 12 + 6 ≤ y * 12 + m)
+def issueAge (y m : Nat) : Bool := decide (18 * 12 ≤ y * 12 + m)
+
+theorem licence_exam_gap (y m : Nat) (h : m < 12) :
+    (examAge y m = true ∧ issueAge y m = false) ↔ y = 17 ∧ 6 ≤ m := by
+  simp [examAge, issueAge] <;> omega
+
+theorem licence_issue_implies_exam (y m : Nat) :
+    issueAge y m = true → examAge y m = true := by
+  simp [examAge, issueAge] <;> omega
+
+-- 客待ち等で継続、荷物を積み下ろし、乗降の3状況を比較。時間単位は秒。
+def parking (waiting loading : Bool) (seconds : Nat) (away : Bool) : Bool :=
+  away || waiting || (loading && decide (5 * 60 < seconds))
+
+theorem loading_time (s : Nat) :
+    parking false true s false = false ↔ s ≤ 300 := by
+  simp [parking] <;> omega
+
+theorem away_counts (wait load : Bool) (s : Nat) :
+    parking wait load s true = true ∧ parking true load s false = true := by
+  simp [parking]
+
+def inZone (cm metres : Nat) : Bool := decide (cm ≤ metres * 100)
+
+theorem distance_inclusive (cm metres : Nat) :
+    inZone cm metres = true ↔ (cm + 99) / 100 ≤ metres := by
+  simp [inZone] <;> omega
+
+def clearanceGap (cm : Nat) : Nat := 350 - cm
+
+theorem clearance_minimum (cm added : Nat) :
+    350 ≤ cm + added ↔ clearanceGap cm ≤ added := by
+  unfold clearanceGap
+  omega
+
 end JapanLaw

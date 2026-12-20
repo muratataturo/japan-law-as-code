@@ -53,6 +53,70 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'thresholds': {
+      for (const id of ['alcohol', 'tobacco']) equal(decide(id, { age: x }).values.ageEligible, y)
+      equal(decide('blueticket', { age: x }).values.ageEligible, z)
+      equal(decide('criminalage', { age: x }).values.excluded, 1 - u)
+      break
+    }
+    case 'childseat':
+      equal(decide(kind, { age: x, ride: y ? 'passenger' : 'standard' }).values.required, z)
+      break
+    case 'sidewalk':
+      equal(
+        decide(kind, {
+          age: x,
+          ground: ['none', 'sign', 'disability', 'necessary'][y],
+          bicycle: z ? 'directed' : 'ordinary',
+        }).values.allowed,
+        u,
+      )
+      break
+    case 'license': {
+      const d = decide(kind, { age: x, months: y })
+      equal(d.values.examAge, z)
+      equal(d.values.issueAge, u)
+      break
+    }
+    case 'helmet': {
+      const role = ['driver', 'rider', 'guardian'][x - 1]
+      const d = decide(kind, { role })
+      equal(d.values.role, role)
+      equal(d.values.effort, 1)
+      for (const [i, flag] of [y, z, u].entries())
+        equal(Number(d.refs.includes('traffic.63_11.' + (i + 1))), flag)
+      break
+    }
+    case 'stoptype':
+      equal(
+        decide(kind, {
+          purpose: x === 0 ? 'wait' : x === 2 ? 'boarding' : y <= 300 ? 'short' : 'long',
+          driver: z ? 'away' : 'ready',
+        }).values.parked,
+        u,
+      )
+      break
+    case 'clearance': {
+      const d = decide(kind, { width: x, applicability })
+      equal(d.values.shortfallCm, y)
+      equal(d.status, y ? 'unmet' : 'met')
+      break
+    }
+    case 'zone': {
+      const byLimit: Record<number, [string, string[]][]> = {
+        1: [['nopark', ['alarm']]],
+        3: [['nopark', ['entrance']]],
+        5: [
+          ['nostop', ['intersection', 'corner', 'crossing', 'cycle']],
+          ['nopark', ['works', 'hydrant', 'tank']],
+        ],
+        10: [['nostop', ['rail', 'zone', 'bus']]],
+      }
+      for (const [id, places] of byLimit[y])
+        for (const place of places)
+          equal(decide(id, { place, distance: x, applicability }).values.prohibited, z)
+      break
+    }
     case 'minor':
     case 'building': {
       const action = ['purchase', 'benefit', 'allowed', 'business', 'review'][x]
@@ -357,6 +421,14 @@ try {
     counts[key] = (counts[key] ?? 0) + 1
   }
   assert.deepEqual(Object.keys(byRule).sort(), ruleNames, 'Missing TypeScript differential check')
+  assert.equal(counts.thresholds, 126)
+  assert.equal(counts.license, 126 * 12)
+  assert.equal(counts.sidewalk, 126 * 4 * 2)
+  assert.equal(counts.helmet, 3)
+  assert.equal(counts.childseat, 126 * 2)
+  assert.equal(counts.stoptype, 3 * 2 * 5)
+  assert.equal(counts.zone, 1201 * 4)
+  assert.equal(counts.clearance, 1201)
   assert.equal(counts.holiday, 2191)
   assert.equal(counts.period, 2191 * 6)
   assert.equal(counts.dual, 2191 * 6 * 2)
