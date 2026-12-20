@@ -1268,3 +1268,46 @@
     font-size: 13px;
   }
 }
+
+.ask-directory {
+  margin: 22px 0 10px;
+}
+.ask-directory h3 {
+  font-size: 14px;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.ask-directory p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ask-destination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 13px;
+  background: var(--wash);
+  color: var(--brand);
+  padding: 13px 16px;
+  border-radius: 11px;
+  margin-top: 7px;
+  line-height: 1.6;
+  font-size: 15px;
+  font-weight: 640;
+  text-decoration: none;
+}
+.ask-destination small {
+  font-weight: 500;
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.ask-destination svg {
+  flex-shrink: 0;
+}
+.ask-destination:hover span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

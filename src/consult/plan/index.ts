@@ -82,7 +82,7 @@ export function createPlan(question: string, ids: string[], notices: string[] = 
 // for a composed estimate, multiple requests, or an explicit partial-coverage notice.
 export function begin(question: string) {
   const text = question.trim()
-  const { topics, notices } = topicsFor(text)
+  const { topics, notices, withheld } = topicsFor(text)
   const ids = topics.map((t) => t.id)
   if (ids.length > 1 || ids.includes('salary') || (notices.length && ids.length)) {
     return { kind: 'plan' as const, plan: createPlan(text, ids, notices) }
@@ -90,9 +90,15 @@ export function begin(question: string) {
   if (ids.length === 1 && ids[0] === 'period')
     return { kind: 'dialog' as const, session: draft('period', text, ids) }
   const one = ask(text)
-  if (ids.length === 1 && one.kind === 'choose' && one.matches.filter((m) => m.direct).length > 1) {
+  // A second, independent search must not bring back a topic that the user
+  // excluded or a contextual boundary removed. Likewise use a sole clear
+  // contextual topic even if a similarity-only search missed it.
+  if (ids.length === 1) {
+    if (one.kind === 'dialog' && one.session.rule.id === ids[0]) return one
     return { kind: 'dialog' as const, session: draft(ids[0], text, ids) }
   }
+  if (withheld?.length || notices.length || one.kind === 'dialog')
+    return { kind: 'choose' as const, question: text, matches: [], notices }
   return one
 }
 

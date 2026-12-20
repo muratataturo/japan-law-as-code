@@ -87,6 +87,8 @@ test('曖昧な論点と未収録を確認し、選択・保留・再開・個�
   await page.goto('./#ask')
   await ask(page, '今日の天気を教えて')
   await expect(page.locator('.ask-body h2')).toContainText('特定できません')
+  await expect(page.locator('.plan-notices')).toContainText('天気や気温は確認できません')
+  await expect(page.locator('.ask-directory')).toHaveCount(0)
   await expect(headline(page)).toHaveCount(0)
   await page.locator('.ask-quote button').click()
   await ask(page, '相続分と相続税を知りたい')
