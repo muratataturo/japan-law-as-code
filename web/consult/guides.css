@@ -1,0 +1,123 @@
+.guide-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 19px;
+  min-width: 0;
+}
+.guide,
+.guide-view {
+  overflow-wrap: anywhere;
+}
+.guide {
+  background: #f2f7f4;
+  border-radius: 13px;
+  border: 1px solid #d9e7dd;
+  color: var(--ink);
+  overflow: hidden;
+}
+.guide summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 17px;
+  color: var(--deep);
+  font-size: 15px;
+  list-style: none;
+  line-height: 1.55;
+}
+.guide summary::-webkit-details-marker {
+  display: none;
+}
+.guide summary:hover {
+  background: var(--wash);
+}
+.guide summary:focus-visible {
+  outline-offset: -4px;
+}
+.guide[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.guide-basis {
+  padding: 0 17px 14px;
+}
+.guide-list .guide p,
+.guide-view p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink);
+  white-space: pre-line;
+}
+.guide-list .guide .guide-limit {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 6px;
+}
+.guide-links,
+.guide-save {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 14px;
+  font-size: 13px;
+}
+.guide-links {
+  border-top: 1px solid #d5e2dd;
+  margin-top: 13px;
+  padding-top: 12px;
+}
+.guide-links a,
+.guide-save .text-link {
+  font-size: 13px;
+  font-weight: 650;
+  gap: 4px;
+  align-items: center;
+  justify-content: flex-start;
+}
+.guide-links a:hover {
+  text-decoration: underline;
+}
+.guide-save {
+  margin-top: 12px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted);
+}
+.guide-view h3,
+.guide-view h4 {
+  margin: 15px 0 7px;
+}
+.guide-view details,
+.guide-view > div {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.guide-view p.hash {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+.guide-view small {
+  display: block;
+  margin: 9px 0 5px;
+  color: var(--muted);
+}
+@media (max-width: 620px) {
+  .guide summary {
+    font-size: 14px;
+    padding: 12px;
+    gap: 7px;
+  }
+  .guide-basis {
+    padding: 0 12px 12px;
+  }
+  .guide-list .guide p,
+  .guide-view p {
+    font-size: 13px;
+  }
+  .guide-list .guide .guide-limit,
+  .guide-save .text-link,
+  .guide-links a {
+    font-size: 12px;
+  }
+}

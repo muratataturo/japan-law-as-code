@@ -31,6 +31,10 @@
 
 [複合質問の例と操作手順](docs/compound.md)　·　[541文の判定と84通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[複数の金額と省略の検査](docs/compound.md#複数の金額と省略の検査)　·　[表記を変えて照合する](docs/compound.md#表記と挨拶を変えて照合する)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
 
+## 手続を調べる
+
+[出生届の場所・届出人・書類や、時間単位の年休](docs/procedure-guides.md)なども聞けます。案内と根拠をJSONに保存し、履歴画面で照合できます。
+
 ## 育休と給付を一緒に聞く
 
 「2026年4月1日生まれです。育休の最終日と育児休業給付の対象最終日を教えて」で[1日違う2つの上限を比較](docs/parent-benefits.md)します。「産後パパ育休の給付と上乗せはいくら？賃金日額1万円です」では[支給対象の日数、賃金、配偶者の条件を確認](https://muratataturo.github.io/japan-law-as-code/#results/compound/papa-support)します。[時短給付の公表額が資料間で異なる例](https://muratataturo.github.io/japan-law-as-code/#case/shortpay-limit)では、双方の公表値と差額の理由を確認できます。

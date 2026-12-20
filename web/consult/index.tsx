@@ -16,6 +16,8 @@ import {
 import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
+import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
+import { GuideList } from './guides.tsx'
 import { directoryFor } from '../../src/consult/directory.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone, External } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
@@ -293,6 +295,8 @@ function Single({
           ? (part?.session.question ?? current.plan.question)
           : current.session.question
   const lookup = current.kind === 'entry' ? undefined : articleIntent(text)
+  const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
+  const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
   const linkedText = lookup && !lookup.lookup && (
     <details className="linked-article" key={text}>
       <summary>質問で指定した条文を読む　{lookup.requests.length}件</summary>
@@ -427,6 +431,10 @@ function Single({
       window.scrollTo(0, 0)
       return
     }
+    if (!last && main.querySelector('.guide[open]')) {
+      window.scrollTo(0, 0)
+      return
+    }
     const tax = main.querySelector('.salary-result')
     if (tax) {
       window.scrollTo(0, 0)
@@ -540,7 +548,7 @@ function Single({
                 </button>
               </h1>
             ) : (
-              <h1>{lookup?.lookup ? '条文の確認' : 'テーマの確認'}</h1>
+              <h1>{lookup?.lookup ? '条文の確認' : guides.length ? '手続と制度の案内' : 'テーマの確認'}</h1>
             )}
             <button className="button outline ask-new" onClick={() => set(fresh)}>
               <MessageCirclePlus size={17} />
@@ -551,6 +559,7 @@ function Single({
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
               {linkedText}
+              <GuideList items={guides} />
               {additional.length > 0 && (
                 <div className="follow-questions">
                   <b>追加した質問</b>
@@ -616,13 +625,16 @@ function Single({
                 <h2 tabIndex={-1} data-ask-focus>
                   {current.matches.length
                     ? 'どのテーマから確認しますか？'
-                    : current.notices?.length && directoryFor(current.question).length
-                      ? 'この質問は個別の確認が必要です'
-                      : '対応するテーマを特定できませんでした'}
+                    : guides.length
+                      ? '公的資料で確認できること'
+                      : current.notices?.length && directoryFor(current.question).length
+                        ? 'この質問は個別の確認が必要です'
+                        : '対応するテーマを特定できませんでした'}
                 </h2>
-                {!!current.notices?.length && (
+                <GuideList items={guides} expanded />
+                {!!helpNotices.length && (
                   <div className="plan-notices">
-                    {current.notices.map((text) => (
+                    {helpNotices.map((text) => (
                       <p key={text}>
                         {text}
                         <NoticeSource text={text} />
@@ -633,9 +645,11 @@ function Single({
                 <p className="ask-explain">
                   {current.matches.length
                     ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
-                    : current.notices?.length
-                      ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
-                      : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
+                    : guides.length
+                      ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
+                      : current.notices?.length
+                        ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
+                        : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
                 </p>
                 {!current.matches.length && <Directory text={current.question} />}
                 <div className="ask-options picker-answers">
@@ -691,6 +705,7 @@ function Single({
                         </span>
                       )}
                     </div>
+                    <GuideList items={guides} expanded={!last && !shown && !session.editing} />
                     {(!plan || plan.items.length === 1) &&
                       step.stage === 'question' &&
                       !session.last &&

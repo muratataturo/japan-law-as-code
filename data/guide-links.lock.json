@@ -1,0 +1,86 @@
+{
+  "birth": {
+    "title": "法務省「出生届」",
+    "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html",
+    "sha256": "dfe5f0f0fdaa256571399f53d00b22414564fd6723cc93f892c5b94d47646084",
+    "bytes": 29883,
+    "checked": "2026-12-20"
+  },
+  "death": {
+    "title": "法務省「死亡届」",
+    "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-4.html",
+    "sha256": "9ac15052267799df98651273768c2ea7c4f3e4850583f0cc7d1f18fd7fff369c",
+    "bytes": 29502,
+    "checked": "2026-12-20"
+  },
+  "leave": {
+    "title": "厚生労働省「時間単位・半日単位の年休」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q3.html",
+    "sha256": "ea832960d1c8e37526f7f4062efa762c51e469cd02624035cac0041de949a3a4",
+    "bytes": 18016,
+    "checked": "2026-12-20"
+  },
+  "leaf": {
+    "title": "厚生労働省「時間単位年休の要件」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q3.html",
+    "sha256": "7d19047d993033fcc363b04a33d39325499d865d999ce2fa839599b67c4d38ce",
+    "bytes": 13610,
+    "checked": "2026-12-20"
+  },
+  "intent": {
+    "title": "厚生労働省「年休取得と賞与等の査定」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html",
+    "sha256": "c6a0574f524675a1328762e76b28361d22c90674e3700d471aa51d6a72449b22",
+    "bytes": 17107,
+    "checked": "2026-12-20"
+  },
+  "ot": {
+    "title": "厚生労働省「36協定届の記載例」",
+    "url": "https://www.mhlw.go.jp/content/001202904.pdf#page=2",
+    "sha256": "1cc1d86150c7dc190ee747fb8c17c379a2098c0afdccdc4e2b32fe4f8743c93c",
+    "bytes": 1549217,
+    "checked": "2026-12-20"
+  },
+  "exempt": {
+    "title": "厚生労働省「解雇予告・予告手当の除外」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q2.html",
+    "sha256": "9f211db513e2fa4d7e2ce2547a281571a90a618bc3efd1506d6a0a67a121f311",
+    "bytes": 10976,
+    "checked": "2026-12-20"
+  },
+  "moving": {
+    "title": "デジタル庁「オンラインの引越し手続」",
+    "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
+    "sha256": "58743a613aedda553dd6f8a691321034d784986212edba3700b3890d2c8726a0",
+    "bytes": 60871,
+    "checked": "2026-12-20"
+  },
+  "late": {
+    "title": "こども家庭庁「児童手当制度のご案内」",
+    "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai",
+    "sha256": "1fe0fd9fc767b4dd1779e33eb87df6054f4825e5f7d0fa56b8bc39adeeb39bb7",
+    "bytes": 57604,
+    "checked": "2026-12-20"
+  },
+  "land": {
+    "title": "法務省「相続登記の申請義務化」",
+    "url": "https://www.moj.go.jp/MINJI/minji05_00599",
+    "sha256": "72e684258a4bba094ff5f9d49a5712daf97cb29dbc317c465609fa033cf2436c",
+    "bytes": 38938,
+    "checked": "2026-12-20"
+  },
+  "reg2": {
+    "title": "厚生労働省「就業規則の作成手続」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q3.html",
+    "sha256": "686b9ff92c259c06f65fd030df9048b5933a067dc12d8a40abc72804cb330fb6",
+    "bytes": 16514,
+    "checked": "2026-12-20"
+  },
+  "post": {
+    "title": "厚生労働省「産後に使える制度・サービス」",
+    "url": "https://birth-navi.mhlw.go.jp/support/postnatal",
+    "sha256": "050e9b9e2b5cec9506bb07f0dd61ab7997390702a3bbc69556fb07ce51bf2c1d",
+    "bytes": 91440,
+    "checked": "2026-12-20"
+  }
+}

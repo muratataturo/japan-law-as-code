@@ -1,0 +1,111 @@
+import { useState } from 'react'
+import { BookOpenText, ChevronDown, Download, Check } from 'lucide-react'
+import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
+import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
+import { loadVolume } from '../volume-loader.ts'
+import { downloadJson, External } from '../ui.tsx'
+import './guides.css'
+function Basis({ topic }: { topic: Guide }) {
+  const [state, status] = useState<'waiting' | 'done' | 'failed'>()
+  async function save() {
+    status('waiting')
+    try {
+      const data = await guideRecord(topic.id, loadVolume)
+      downloadJson(data, 'guide-' + topic.id)
+      status('done')
+    } catch {
+      status('failed')
+    }
+  }
+  return (
+    <div className="guide-basis">
+      <p>{topic.answer}</p>
+      <p className="guide-limit">{topic.limit}</p>
+      <div className="guide-links">
+        {topic.refs.map((ref) => {
+          const { title, volume, num, paragraph } = resolveRef(ref)
+          return (
+            <a key={ref} href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}>
+              {title}
+            </a>
+          )
+        })}
+        {topic.sources.map((s) => (
+          <External key={s} href={guideLinks[s].url}>
+            {guideLinks[s].title}
+          </External>
+        ))}
+      </div>
+      <div className="guide-save">
+        <button type="button" className="text-link" disabled={state === 'waiting'} onClick={save}>
+          {state === 'done' ? <Check size={15} /> : <Download size={15} />}
+          {state === 'waiting' ? '条文を照合中…' : '案内と根拠を保存'}
+        </button>
+        <span role="status">
+          {state === 'failed' ? (
+            '取得に失敗しました。もう一度お試しください。'
+          ) : state === 'done' ? (
+            <a className="text-link" href="#logs">
+              履歴でJSONを照合
+            </a>
+          ) : (
+            '質問文は含みません'
+          )}
+        </span>
+      </div>
+    </div>
+  )
+}
+export function GuideList({ items, expanded = false }: { items: Guide[]; expanded?: boolean }) {
+  if (!items.length) return null
+  return (
+    <div className="guide-list">
+      {items.map((g) => (
+        <details className="guide" key={g.id} open={expanded || undefined}>
+          <summary>
+            <BookOpenText size={17} />
+            <span>{g.title}</span>
+            <ChevronDown size={17} />
+          </summary>
+          <Basis topic={g} />
+        </details>
+      ))}
+    </div>
+  )
+}
+export function ComparedGuide({ record: r }: { record: GuideRecord }) {
+  return (
+    <div className="guide-view">
+      <p className="verified-probe">案内文・資料情報と収録した根拠が一致しました</p>
+      <h3>{r.guidance.title}</h3>
+      <p>{r.guidance.answer}</p>
+      <p>{r.guidance.limit}</p>
+      <small>法令基準日 {r.asOf}　個別事案への当てはまりは確認していません。</small>
+      {r.references.map((ref, i) => (
+        <details key={i}>
+          <summary>
+            {ref.title}　{ref.label}
+            {ref.requestedParagraph ? ' 第' + ref.requestedParagraph + '項' : ''}
+          </summary>
+          <p className="hash">法令履歴ID　{ref.revision}</p>
+          <External href={ref.url}>e-Govで原文を確認</External>
+          {ref.paragraphs.map((p) => (
+            <p key={p.number}>
+              第{p.number}項　{p.text}
+            </p>
+          ))}
+        </details>
+      ))}
+      <h4>案内の出典</h4>
+      <p>取得時の資料情報をこの版の記録と比較しました。外部サイトの現在の内容までは確認していません。</p>
+      {r.sources.map((s) => (
+        <div key={s.url}>
+          <External href={s.url}>{s.title}</External>
+          <p className="hash">
+            {s.checked} 取得　SHA-256　{s.sha256}
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}

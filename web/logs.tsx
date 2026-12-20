@@ -17,6 +17,8 @@ import { RecordView } from './consult/record.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
+import { verifyGuide, type GuideRecord } from '../src/guide-record.ts'
+import { ComparedGuide } from './consult/guides.tsx'
 import { verifyArticle, type ArticleRecord } from '../src/article-record.ts'
 import { loadVolume } from './volume-loader.ts'
 import { verifyFile, checkMessages, maxLogBytes } from '../src/check-log.ts'
@@ -275,7 +277,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const [receipt, setReceipt] = useState<Receipt>()
   const [older, setOlder] = useState<Receipt>()
   const [check, setCheck] = useState<CheckLog>()
-  const [article, setArticle] = useState<ArticleRecord | 'pending' | 'failure' | 'mismatch'>()
+  const [article, setArticle] = useState<ArticleRecord | GuideRecord | 'pending' | 'failure' | 'mismatch'>()
   const [consult, setConsult] = useState<ConsultRecord>()
   const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
@@ -298,10 +300,13 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       if (f.size > maxLogBytes) throw Error()
       const json = JSON.parse(await f.text())
       if (seq !== request.current) return
-      if (json?.format === 'jp-law-article/v1') {
+      if (json?.format === 'jp-law-article/v1' || json?.format === 'jp-law-guide/v1') {
         setArticle('pending')
         try {
-          const same = await verifyArticle(json, loadVolume)
+          const same = await (json.format === 'jp-law-guide/v1' ? verifyGuide : verifyArticle)(
+            json,
+            loadVolume,
+          )
           if (seq === request.current) setArticle(same ? json : 'mismatch')
         } catch {
           if (seq === request.current) setArticle('failure')
@@ -336,7 +341,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            判定・検査・相談ログ、条文の参照記録の JSON（{maxLogBytes / 1_000_000} MB
+            判定・検査・相談ログ、手続案内や条文の参照記録の JSON（{maxLogBytes / 1_000_000} MB
             以内）を端末内で照合します。条文の場合は対応する法令の本文を取得します。レビュー本文は照合対象外です。
           </p>
         </div>
@@ -381,6 +386,8 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
                 '法令本文を取得または確認できませんでした。通信状態をご確認ください。'
               ) : article === 'mismatch' ? (
                 '参照記録をこの版の条文で再現できません。法令の版や内容をご確認ください。'
+              ) : 'guidance' in article ? (
+                <ComparedGuide record={article} />
               ) : (
                 <>
                   <p className="verified-probe">条文の版・参照位置・本文が一致しました</p>

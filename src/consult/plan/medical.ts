@@ -149,7 +149,7 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     if (/児童手当と年金の振り?込(?:み)?月|年金と児童手当の振り?込(?:み)?月/.test(s)) add('pensionpay', '年金')
     const application = /申請|手続|認定請求|15日特例|届出|申し?込/
     const timing =
-      /何月分から|申請.{0,10}(?:遅|期限|いつ|翌月|過ぎ|何日)|いつまでに?申請|15日特例|出生後.{0,12}(?:期限|何日|いつまで)|開始月|何日以内/
+      /何月分から|(?:申請|請求|手続).{0,10}(?:し?忘れ|失念|間に合わ|遅|期限|いつ|翌月|過ぎ|何日)|(?:申請|認定請求)し?そびれ|いつまでに?申請|15日特例|出生後.{0,12}(?:期限|何日|いつまで)|開始月|何日以内/
     if (
       timing.test(s) ||
       (application.test(s) && /いつからもらえ|申請はいつまで|支給開始|いつから受給|期限/.test(s))
@@ -162,15 +162,19 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     )
       mention(/何歳|対象年齢|高校生|年齢制限|いつまで|3歳で|月額/, 'childage')
     else if (application.test(s) || /振込|振り?込|いつまでに/.test(s)) drop('childage')
+    const missedDeposit =
+      /(?:振り?込まれ|入金され|支給され|届い|振り?込んでくれ)(?:て(?:い|おり)?)?(?:い?な[いかく]|ません|ず|いません)|未(?:入金|振込|支給)|振込が(?:ない|ありません)|振込先の変更/
+    const payMonth = /(?:もら|貰|受け取)える(?:のは)?(?:何月|月(?!額|分))|いつもらえる/
     if (
-      /いつ(?:振り?込|支払|もらえる|支給)|(?:支給|振り?込|支払|入金)(?:み|い|は|月)?(?:いつ|何月|月|何回)|年に何回|支払期月/.test(
-        s,
-      ) &&
-      !/初回|最初の振込|振り?込まれない|振り?込まれていない|支給されない/.test(s)
+      (payMonth.test(s) ||
+        /いつ(?:振り?込|支払|もらえる|支給)|(?:支給|振り?込|支払|入金)(?:み|い|は|月)?(?:いつ|何月|月|何回)|年に何回|支払期月/.test(
+          s,
+        )) &&
+      !/初回|最初の振込/.test(s) &&
+      !missedDeposit.test(s)
     )
-      mention(/振り?込|支払|支給|入金|いつもらえる|年に何回/, 'childmonth')
-    if (/初回|最初の振込|振り?込まれない|振り?込まれていない|支給されない|振り?込み?先|口座/.test(s))
-      drop('childmonth')
+      mention(payMonth.test(s) ? payMonth : /振り?込|支払|支給|入金|いつもらえる|年に何回/, 'childmonth')
+    if (missedDeposit.test(s) || /初回|最初の振込|振り?込み?先|口座/.test(s)) drop('childmonth')
     if (
       /児童手当の?(?:月額|額|金額)|(?:いくら|何円|月額|第[三3]子|加算)[^。!?、]{0,7}児童手当|多子加算|何人目から|第[三3]子(?:以降|の?加算)|児童手当.*(?:きょうだい|[0-9]人).*(?:いくら|月額)/.test(
         s,
@@ -185,6 +189,7 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     if (/3歳で減|3歳にな/.test(s) && !/申請|請求/.test(s)) drop('childrequest')
     if (
       forms.test(s) ||
+      missedDeposit.test(s) ||
       /転出届|公務員の|差押|受給者変更|離婚|監護者|里親|所得制限|誰が|振り?込まれない|支給されない|支給証明|課税証明|滞納|貸付|口座|返還/.test(
         s,
       )
