@@ -1,5 +1,6 @@
 import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
+import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
@@ -21,6 +22,7 @@ export type Guide = Guidance &
   (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
+    | { id: RoadGuideKey; road: true }
   )
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
 const place =
@@ -35,6 +37,7 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  ...Object.entries(roadAdvice).map(([id, g]) => ({ ...g, id: id as RoadGuideKey, road: true as const })),
   ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
@@ -265,37 +268,40 @@ export function guidesFor(text: string) {
     .filter(Boolean)
   const continuesReview = lines.map((line, i) => i > 0 && reviewContinuation(line, lines[i - 1]))
   const pension = pensionContext(q).tags
+  const road = roadAnswers(q)
   return guides.filter((g) =>
-    'pension' in g
-      ? pension[g.id]
-      : !g.exclude?.test(q) &&
-        lines.some((line, i) => {
-          const prev = lines[i - 1]
-          if (
-            continuesReview[i] &&
-            (g.id.startsWith('appeal-') ||
-              g.id === 'pension-appeal' ||
-              g.id === 'tax-appeal' ||
-              g.id === 'patent-exam' ||
-              g.id === 'public-hospital-data')
-          ) {
-            if (g.id.startsWith('appeal-')) return false
-            if (g.topic.test(prev) && g.goal.test(line) && !g.excludeClause?.test(prev + line)) return true
-          }
-          if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
-          if (g.topic.test(line)) return true
-          // Elliptical follow-up ("必要な書類は？") only when the preceding subject
-          // is explicit. Do not assign a different payment's missed deposit to it.
-          return (
-            i > 0 &&
-            g.topic.test(lines[i - 1]) &&
-            !g.excludeClause?.test(lines[i - 1]) &&
-            ((g.id === 'hours-limits' && /^(?:単月|平均|何時間|上限|違反例)/.test(line)) ||
-              /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
-                line,
-              ))
-          )
-        }),
+    'road' in g
+      ? road.has(g.id)
+      : 'pension' in g
+        ? pension[g.id]
+        : !g.exclude?.test(q) &&
+          lines.some((line, i) => {
+            const prev = lines[i - 1]
+            if (
+              continuesReview[i] &&
+              (g.id.startsWith('appeal-') ||
+                g.id === 'pension-appeal' ||
+                g.id === 'tax-appeal' ||
+                g.id === 'patent-exam' ||
+                g.id === 'public-hospital-data')
+            ) {
+              if (g.id.startsWith('appeal-')) return false
+              if (g.topic.test(prev) && g.goal.test(line) && !g.excludeClause?.test(prev + line)) return true
+            }
+            if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
+            if (g.topic.test(line)) return true
+            // Elliptical follow-up ("必要な書類は？") only when the preceding subject
+            // is explicit. Do not assign a different payment's missed deposit to it.
+            return (
+              i > 0 &&
+              g.topic.test(lines[i - 1]) &&
+              !g.excludeClause?.test(lines[i - 1]) &&
+              ((g.id === 'hours-limits' && /^(?:単月|平均|何時間|上限|違反例)/.test(line)) ||
+                /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
+                  line,
+                ))
+            )
+          }),
   )
 }
 export function resolveRef(ref: string) {
@@ -320,6 +326,8 @@ export function otherNotices(notices: string[], items: Guide[]) {
   if (!items.length) return notices
   const has = (prefix: string) => items.some((g) => g.id.startsWith(prefix))
   return notices.filter((text) => {
+    if ((has('road-payment') || has('bike-points')) && text.startsWith('自転車の青切符は対象年齢'))
+      return false
     if ((has('birth-') || has('death-')) && /^(?:届出の期限のみ|書類や申請手続の判断)/.test(text))
       return false
     if (has('leave-') && text.startsWith('年休の付与日数を確認')) return false

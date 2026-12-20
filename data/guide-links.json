@@ -278,5 +278,53 @@
   "alcoholShop": {
     "title": "国税庁「通信販売酒類小売業免許申請の手引」",
     "url": "https://www.nta.go.jp/taxes/sake/menkyo/tebiki/8285.pdf#page=4"
+  },
+  "bikeHelp": {
+    "title": "警察庁「自転車の取締りなどのよくある質問」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+  },
+  "bikeSystem": {
+    "title": "警察庁「自転車の新しい制度」青切符と手続",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
+  },
+  "bikeRules": {
+    "title": "警察庁「自転車の交通ルール」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+  },
+  "bikeRisk": {
+    "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+    "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+  },
+  "bikeFraud": {
+    "title": "警察庁「自転車の反則金名目の詐欺に注意」",
+    "url": "https://www.npa.go.jp/bureau/traffic/shidou/fraud-alert.html"
+  },
+  "bikeBook": {
+    "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+  },
+  "roadReport": {
+    "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+    "url": "https://www.mlit.go.jp/road/dia/"
+  },
+  "roadConsult": {
+    "title": "国土交通省「道の相談室」交通安全対策の相談先",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_06.html"
+  },
+  "roadCross": {
+    "title": "警察庁「横断歩道は歩行者優先です」",
+    "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html"
+  },
+  "roadAccident": {
+    "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"
+  },
+  "walker": {
+    "title": "警察庁「道路交通法の新旧対照」第10条・歩行者等の通行方法（PDF 124ページ）",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20241101_24.pdf#page=124"
+  },
+  "bikeTokyo": {
+    "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html"
   }
 }

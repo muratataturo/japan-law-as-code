@@ -1,3 +1,5 @@
+import { roadScope } from './road-context.ts'
+
 // Scope language ("自転車", "年齢") may occur once for several requests.
 // Prefer each actual topic noun for the visible evidence and ordering.
 const cues: Record<string, RegExp> = {
@@ -13,6 +15,9 @@ const cues: Record<string, RegExp> = {
   clearance: /右側の余地|駐車余地|残余幅|無余地駐車|右側/,
 }
 export function roadTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
+  const scope = roadScope(s)
+  if (scope.route && !topics.has('sidewalk'))
+    topics.set('sidewalk', s.match(/車道|どこを|道路/)?.[0] ?? '自転車')
   if (/自転車|チャリ/.test(s)) {
     for (const id of ['helmet', 'sidewalk', 'blueticket']) {
       const term = s.match(cues[id])?.[0]
@@ -23,6 +28,7 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       topics.set(id, term)
     }
   }
+  if (scope.pathOnly && topics.delete('sidewalk')) withheld.push('sidewalk')
   if (
     topics.has('adult') &&
     (topics.has('alcohol') || topics.has('tobacco')) &&

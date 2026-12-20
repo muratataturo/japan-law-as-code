@@ -24,7 +24,9 @@ function isPublisher(u: URL) {
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
-      u.hostname === 'www.city.taito.lg.jp')
+      u.hostname === 'www.city.taito.lg.jp' ||
+      u.hostname === 'www.police.pref.chiba.jp' ||
+      u.hostname === 'www.keishicho.metro.tokyo.lg.jp')
   )
 }
 const urls = new Set<string>()

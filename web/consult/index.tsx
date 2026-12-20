@@ -16,6 +16,7 @@ import {
 import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
+import { clarify } from '../../src/consult/clarify.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
 import { directoryFor } from '../../src/consult/directory.ts'
@@ -296,6 +297,7 @@ function Single({
           : current.session.question
   const lookup = current.kind === 'entry' ? undefined : articleIntent(text)
   const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
+  const context = current.kind === 'choose' && !guides.length && !lookup?.lookup ? clarify(text) : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
   const linkedText = lookup && !lookup.lookup && (
     <details className="linked-article" key={text}>
@@ -387,7 +389,17 @@ function Single({
     canGuideGift(text)
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
+  const sectionTitle = lookup?.lookup
+    ? '条文の確認'
+    : context || (guides.length && guides.every((g) => 'road' in g))
+      ? '道路・交通の相談'
+      : guides.length
+        ? '手続と制度の案内'
+        : 'テーマの確認'
   const previous = past.at(-1)
+  const canReselect =
+    previous?.kind === 'choose' &&
+    clarify(previous.question)?.options.some((option) => option.question === text)
   const fromResult =
     (previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id) ||
     (previous?.kind === 'plan' &&
@@ -548,7 +560,7 @@ function Single({
                 </button>
               </h1>
             ) : (
-              <h1>{lookup?.lookup ? '条文の確認' : guides.length ? '手続と制度の案内' : 'テーマの確認'}</h1>
+              <h1>{sectionTitle}</h1>
             )}
             <button className="button outline ask-new" onClick={() => set(fresh)}>
               <MessageCirclePlus size={17} />
@@ -623,14 +635,38 @@ function Single({
               <div className="ask-body">
                 <Nameplate />
                 <h2 tabIndex={-1} data-ask-focus>
-                  {current.matches.length
-                    ? 'どのテーマから確認しますか？'
-                    : guides.length
-                      ? '公的資料で確認できること'
-                      : current.notices?.length && directoryFor(current.question).length
-                        ? 'この質問は個別の確認が必要です'
-                        : '対応するテーマを特定できませんでした'}
+                  {context?.prompt ??
+                    (current.matches.length
+                      ? 'どのテーマから確認しますか？'
+                      : guides.length
+                        ? '公的資料で確認できること'
+                        : current.notices?.length && directoryFor(current.question).length
+                          ? 'この質問は個別の確認が必要です'
+                          : '対応するテーマを特定できませんでした')}
                 </h2>
+                {context && (
+                  <>
+                    <p className="ask-explain">{context.detail}</p>
+                    <div className="ask-options picker-answers" role="group" aria-label="前提を選ぶ">
+                      {context.options.map((option) => (
+                        <button key={option.label} onClick={() => go(openQuestions(option.question))}>
+                          <span>
+                            <strong>{option.label}</strong>
+                            <small>{option.hint}</small>
+                          </span>
+                          <ChevronRight size={17} />
+                        </button>
+                      ))}
+                      <button onClick={rewrite}>
+                        <span>
+                          <strong>別の状況</strong>
+                          <small>元の質問を編集する</small>
+                        </span>
+                        <ChevronRight size={17} />
+                      </button>
+                    </div>
+                  </>
+                )}
                 <GuideList items={guides} expanded />
                 {!!helpNotices.length && (
                   <div className="plan-notices">
@@ -642,29 +678,32 @@ function Single({
                     ))}
                   </div>
                 )}
-                <p className="ask-explain">
-                  {current.matches.length
-                    ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
-                    : guides.length
-                      ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
-                      : current.notices?.length
-                        ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
-                        : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
-                </p>
-                {!current.matches.length && <Directory text={current.question} />}
+                {!context && (
+                  <p className="ask-explain">
+                    {current.matches.length
+                      ? '一つ選ぶと、そのテーマで必要なことだけをお聞きします。'
+                      : guides.length
+                        ? '一般的な案内です。個別の事情を入力して判定した結果ではありません。'
+                        : current.notices?.length
+                          ? '確認したいことがほかにもある場合は、質問を書き直すかテーマを選んでください。'
+                          : '言葉を変えて質問するか、収録済みのテーマを選んでください。'}
+                  </p>
+                )}
+                {!context && !current.matches.length && <Directory text={current.question} />}
                 <div className="ask-options picker-answers">
-                  {current.matches.map((m) => {
-                    const rule = getRule(m.id)!
-                    return (
-                      <button key={m.id} onClick={() => choose(m.id)}>
-                        <span>
-                          <strong>{rule.name}</strong>
-                          <small>{rule.question}</small>
-                        </span>
-                        <ChevronRight size={17} />
-                      </button>
-                    )
-                  })}
+                  {!context &&
+                    current.matches.map((m) => {
+                      const rule = getRule(m.id)!
+                      return (
+                        <button key={m.id} onClick={() => choose(m.id)}>
+                          <span>
+                            <strong>{rule.name}</strong>
+                            <small>{rule.question}</small>
+                          </span>
+                          <ChevronRight size={17} />
+                        </button>
+                      )
+                    })}
                 </div>
                 <div className="ask-footer-links">
                   <button className="plain" onClick={() => setPicker(true)}>
@@ -679,9 +718,9 @@ function Single({
                   )}
                 </div>
               </div>
-              <button className="plain ask-back" onClick={rewrite}>
+              <button className="plain ask-back" onClick={canReselect ? back : rewrite}>
                 <ArrowLeft size={15} />
-                質問を書き直す
+                {canReselect ? '前提を選び直す' : '質問を書き直す'}
               </button>
             </div>
           ) : (

@@ -489,5 +489,89 @@
     "sha256": "bd97f8d4b88cbf23f7f96d7f6c3fbb45b939488f3c242637d82629f60811587a",
     "bytes": 6797782,
     "checked": "2026-12-20"
+  },
+  "bikeHelp": {
+    "title": "警察庁「自転車の取締りなどのよくある質問」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+    "sha256": "02af2976322cf9031914f9cfbf72de2bcdf12b0edf7150f8db9b5ad1bb0aae87",
+    "bytes": 21350,
+    "checked": "2026-12-21"
+  },
+  "bikeSystem": {
+    "title": "警察庁「自転車の新しい制度」青切符と手続",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html",
+    "sha256": "d5a414378cd2221f42ab0cea62b09ec02b32b0252b1304262124e10f41a07925",
+    "bytes": 15106,
+    "checked": "2026-12-21"
+  },
+  "bikeRules": {
+    "title": "警察庁「自転車の交通ルール」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html",
+    "sha256": "ec2632a7bffbf6a2b107fea1c5a32bbbf5efbdc52f66e167f0637da0e1614778",
+    "bytes": 23697,
+    "checked": "2026-12-21"
+  },
+  "bikeRisk": {
+    "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+    "url": "https://www.police.pref.chiba.jp/faq/bicycle.html",
+    "sha256": "3c5bb6abe4cef256563e23cbe9aa372f8ac959b80539994bc9ba30d92bff3b2d",
+    "bytes": 34350,
+    "checked": "2026-12-21"
+  },
+  "bikeFraud": {
+    "title": "警察庁「自転車の反則金名目の詐欺に注意」",
+    "url": "https://www.npa.go.jp/bureau/traffic/shidou/fraud-alert.html",
+    "sha256": "1d2b859f096b02f8f9aa0b7960ec270e8f39d1f473c6e5c98a3fae2aa609f446",
+    "bytes": 3739,
+    "checked": "2026-12-21"
+  },
+  "bikeBook": {
+    "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf",
+    "sha256": "51b481f2c6311c708217f06b081d7372008fb0655997a53f26c03b8696990879",
+    "bytes": 19668666,
+    "checked": "2026-12-21"
+  },
+  "roadReport": {
+    "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+    "url": "https://www.mlit.go.jp/road/dia/",
+    "sha256": "859d6b31625c1da25763625a741be37dd0c39607cb955ebf257549e2180b3d36",
+    "bytes": 5912,
+    "checked": "2026-12-21"
+  },
+  "roadConsult": {
+    "title": "国土交通省「道の相談室」交通安全対策の相談先",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_06.html",
+    "sha256": "e8da40ea578989f2700d5619ddfbf931de5deab13f4356d69fc28adccfbceca8",
+    "bytes": 7426,
+    "checked": "2026-12-21"
+  },
+  "roadCross": {
+    "title": "警察庁「横断歩道は歩行者優先です」",
+    "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
+    "sha256": "02d3c53848208e0b5fd407169e027e40b26480f8966d827815f3ff58a0cd406c",
+    "bytes": 13973,
+    "checked": "2026-12-21"
+  },
+  "roadAccident": {
+    "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",
+    "sha256": "fc332d849b46d877f891dd0e66e442ffdc34ef2b50df84c9393827a39e4639c7",
+    "bytes": 1289143,
+    "checked": "2026-12-21"
+  },
+  "walker": {
+    "title": "警察庁「道路交通法の新旧対照」第10条・歩行者等の通行方法（PDF 124ページ）",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20241101_24.pdf#page=124",
+    "sha256": "fdc1d7e424f15409ee6b93691b2fa74d9bcf1eb494176c8f9d7d73b3fa57d49a",
+    "bytes": 13375162,
+    "checked": "2026-12-21"
+  },
+  "bikeTokyo": {
+    "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html",
+    "sha256": "576a42bbedfc631b1b48e297a1c41a7c880ca2380ce340ccceede7db9fef750a",
+    "bytes": 52071,
+    "checked": "2026-12-21"
   }
 }
