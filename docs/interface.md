@@ -6,7 +6,7 @@
 
 法令名と条番号を指定して[条文を読む・検索する・参照記録を照合する](articles.md)手順もあります。
 
-画面写真は撮影時のものです。追加したルールでログの版が変わったため、例の回答メモとJSONは再発行しました。[撮影時の5税のログ](screenshots/ask-captured-sum.json)を保存し、[再発行時の検査](../scripts/reissue-examples.ts)では版とログのハッシュ以外に差があれば停止します。
+画面写真は撮影時のものです。[撮影時の5税のログ](screenshots/ask-captured-sum.json)と、復興特別所得税の条文と令和8年分の手引きを追加し[再度ブラウザーで保存したログ](screenshots/ask-captured-income.json)を残しています。[再発行時の検査](../scripts/reissue-examples.ts)で両者の入力、給与の試算、比較、贈与、合計を照合し、後者に対しては版とログのハッシュ以外に差があれば停止します。
 
 [「相談する」を開く](https://muratataturo.github.io/japan-law-as-code/#ask)と、質問を入力するか、例を選んですぐに試せます。PCでは左のメニュー、スマートフォンでは下のメニューの左から2番目です。氏名や連絡先などの個人情報は入力しないでください。
 

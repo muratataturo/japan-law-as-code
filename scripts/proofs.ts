@@ -911,12 +911,17 @@ function compare(line: string) {
     case 'round':
       equal(thousand(x), y)
       break
-    case 'tax':
-      equal(decide('income', { taxable: x * 1000, applicability }).values.tax, y)
+    case 'tax': {
+      assert.equal(raw.length, 7)
+      const amounts = decide('income', { taxable: x * 1000, applicability }).values
+      equal(amounts.tax, y)
+      equal(amounts.surtax, Number(raw[5]))
+      equal(amounts.national, Number(raw[6]))
       equal(decide('gift', { general: x * 1000 + 1100000, preferred: 0, applicability }).values.tax, z)
       equal(decide('gift', { general: 0, preferred: x * 1000 + 1100000, applicability }).values.tax, u)
       equal(estate(x), v)
       break
+    }
     case 'estate':
       equal(estate(x), y)
       break

@@ -197,6 +197,29 @@ theorem income_monotone (a b : Nat) (h : a ≤ b) : income a ≤ income b := by
   repeat' split
   all_goals omega
 
+-- 2026年分。税額控除がなく、源泉徴収額や予定納税額の精算を行う前。
+def recovery (k : Nat) : Nat := income k * 21 / 1000
+def nationalBeforeSettlement (k : Nat) : Nat := income k + recovery k
+
+theorem combined_matches_quick (k : Nat) :
+    nationalBeforeSettlement k = quickIncome k * 1021 / 1000 := by
+  unfold nationalBeforeSettlement recovery
+  rw [income_equals_quick]
+  omega
+
+theorem combined_monotone (a b : Nat) (h : a ≤ b) :
+    nationalBeforeSettlement a ≤ nationalBeforeSettlement b := by
+  have := income_monotone a b h
+  unfold nationalBeforeSettlement recovery
+  omega
+
+theorem recovery_product_in_range (k : Nat) (h : k ≤ 330000) :
+    income k * 21 < 9007199254740992 ∧ nationalBeforeSettlement k < 9007199254740992 := by
+  have top : income 330000 = 143704000 := by decide
+  have := income_monotone k 330000 h
+  unfold nationalBeforeSettlement recovery
+  omega
+
 -- 贈与税（一般）の累進計算。相続税法21条の7。控除後の千円単位。
 def generalGift (k : Nat) : Nat :=
   min k 2000 * 100 + (min k 3000 - 2000) * 150 + (min k 4000 - 3000) * 200 +

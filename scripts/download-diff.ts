@@ -22,17 +22,18 @@ export const conversionPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html'
 export const hoursPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html'
+export const childcarePage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html'
 export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
-  if (url !== conversionPage && url !== hoursPage) return
+  if (url !== conversionPage && url !== hoursPage && url !== childcarePage) return
   const html = bytes.toString('latin1')
   const gap = '<!--\r\n\r\n-->'
   const br = '<!---->'
   const space = '&#160;'
   if (
-    !html.startsWith(gap) ||
+    !html.startsWith(url === childcarePage ? '\r\n\r\n' + gap : gap) ||
     html.split(gap).length !== 7 ||
     html.split(br).length !== 6 ||
-    html.split(space).length !== (url === hoursPage ? 1 : 2)
+    html.split(space).length !== (url === hoursPage ? 1 : url === childcarePage ? 241 : 2)
   )
     return
   const restored = html
@@ -42,20 +43,20 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
     )
     .replaceAll(gap, '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->')
     .replaceAll(br, '<!--\r\n<?ra break?>\r\n-->')
-    .replace(space, '&nbsp;')
-  const raw = Buffer.from(restored, 'latin1')
+  const raw = Buffer.from(restored.replaceAll(space, '&nbsp;'), 'latin1')
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// Only these three pages use this rendering. All other bytes must reproduce the pinned file.
+// Only these four pages use this rendering. All other bytes must reproduce the pinned file.
 export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
 export const seniorPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html'
 export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html'
+export const suspensionPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
   const senior = url === seniorPage
   const nhi = url === nhiPage
-  if (url !== breakPage && !senior && !nhi) return
+  if (url !== breakPage && url !== suspensionPage && !senior && !nhi) return
   const text = bytes.toString('latin1')
   const header =
     '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->'

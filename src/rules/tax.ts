@@ -68,15 +68,19 @@ export const incomeReading = {
   title: '国税庁 No.2260｜所得税の税率',
   url: 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm',
 }
+export const surtaxReading = {
+  title: '国税庁｜復興特別所得税の端数処理（令和8年分手引き p.47）',
+  url: 'https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/060.pdf#page=47',
+}
 export const income = rule({
   id: 'income',
   area,
   name: '所得税の累進税率',
   primary: 'income.89.1',
-  question: '所得控除後の金額から、所得税の本税を計算すると？',
+  question: '所得控除後の金額から、所得税と復興特別所得税を計算すると？',
   scope:
-    '2026年分の居住者の総合課税分のみ。給与年収や売上を直接入れないでください。税額控除・特別税・分離課税・源泉徴収額は含めず、最終納付額は計算しません。',
-  reading: [incomeReading],
+    '2026年分の居住者の総合課税分で税額控除がない場合の所得税と復興特別所得税です。給与年収や売上を直接入れないでください。源泉徴収額や予定納税額を精算した最終納付額は計算しません。',
+  reading: [incomeReading, surtaxReading],
   fields: {
     taxable: integer(
       '所得控除後の総所得金額',
@@ -88,7 +92,7 @@ export const income = rule({
     applicability: scope(
       '課税の前提',
       '居住者・総合課税のみ・特例なし',
-      '分離課税・山林・退職所得・高額所得の特例等を含む',
+      '税額控除・分離課税・山林・退職所得・高額所得の特例等を含む',
     ),
   },
   run({ taxable, applicability }, step) {
@@ -108,11 +112,31 @@ export const income = rule({
       step(rate + '%の区分', yen(part) + ' × ' + rate + '% ＝ ' + yen(due), 'income.89.1'),
     )
     step('各区分を合計', '所得税額は' + yen(tax) + 'です。', 'income.89.1')
+    // Integer product stays below 2^53 throughout the supported range.
+    const surtax = Math.floor((tax * 21) / 1000)
+    const national = tax + surtax
+    step(
+      '基準所得税額',
+      '2026年分で税額控除がないため、本税の' + yen(tax) + 'を使います。',
+      'recovery.9.1',
+      'recovery.10.1',
+      'recovery.12.1',
+    )
+    step('復興特別所得税', yen(tax) + ' × 2.1% → ' + yen(surtax) + '（1円未満切り捨て）', 'recovery.13.1')
+    step(
+      '国税2項目の合計',
+      yen(tax) + ' ＋ ' + yen(surtax) + ' ＝ ' + yen(national) + '（源泉徴収等を差し引く前）',
+      'recovery.17.1',
+    )
     return result(
       'calculated',
       '所得税の本税は' + yen(tax),
-      '所得控除後の金額を区分に分けて積み上げました。特別税・税額控除等は反映していません。',
-      { base, tax },
+      '復興特別所得税は' +
+        yen(surtax) +
+        'で、合計は' +
+        yen(national) +
+        'です。源泉徴収額や予定納税額の精算前です。',
+      { base, tax, surtax, national },
     )
   },
 })

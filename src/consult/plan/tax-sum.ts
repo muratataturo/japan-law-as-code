@@ -26,12 +26,12 @@ type Source = {
   cases: { gross?: number; amounts: Values }[]
   gift: number
 }
-function numberDue(id: 'income' | 'gift', entries: Entries) {
+function due(id: 'income' | 'gift', entries: Entries) {
   const facts = entries.find((p) => p.id === id)?.facts
   if (!facts) return
   const d = assess(getRule(id)!, facts)
   if (d.status === 'calculated' && typeof d.values.tax === 'number' && Number.isSafeInteger(d.values.tax))
-    return d.values.tax
+    return d.values
 }
 function salaryCase(t: Estimate) {
   return {
@@ -44,8 +44,8 @@ function salaryCase(t: Estimate) {
 // salary, never another item to add. No missing or reviewed amount becomes zero.
 export function sumSources(entries: Entries, otherGross?: number) {
   const result: Source[] = []
-  const gift = numberDue('gift', entries)
-  if (gift === undefined) return result
+  const gift = due('gift', entries)?.tax
+  if (typeof gift !== 'number') return result
   const facts = entries.find((p) => p.id === 'salary')?.facts
   const first = salaryBreakdown(facts)
   if (facts && first) {
@@ -54,9 +54,14 @@ export function sumSources(entries: Entries, otherGross?: number) {
     const options = keys.filter((k) => cases.every((c) => c.amounts[k] !== undefined))
     result.push({ basis: 'salary', gift, cases, options })
   }
-  const income = numberDue('income', entries)
-  if (income !== undefined)
-    result.push({ basis: 'income', gift, cases: [{ amounts: { income } }], options: ['income'] })
+  const { tax: income, surtax } = due('income', entries) ?? {}
+  if (typeof income === 'number' && typeof surtax === 'number' && Number.isSafeInteger(surtax))
+    result.push({
+      basis: 'income',
+      gift,
+      cases: [{ amounts: { income, surtax } }],
+      options: ['income', 'surtax'],
+    })
   return result
 }
 
@@ -89,7 +94,11 @@ export function taxSum(entries: Entries, otherGross: number | undefined, input: 
   const regional = include.includes('residence') || include.includes('forest')
   const detail = [
     input.basis === 'income'
-      ? '課税所得から算出した所得税の本税と贈与税です。復興特別所得税・住民税・森林環境税は含みません。'
+      ? include.includes('surtax')
+        ? '課税所得から算出した' +
+          (include.includes('income') ? '所得税の本税・' : '') +
+          '復興特別所得税と贈与税です。住民税・森林環境税は含みません。'
+        : '課税所得から算出した所得税の本税と贈与税です。復興特別所得税・住民税・森林環境税は含みません。'
       : '給与の試算から選んだ税額と贈与税です。社会保険料は加えません。',
     regional
       ? '住民税・森林環境税のうち選んだ分は、2027年度の台東区の例です。'
@@ -164,7 +173,7 @@ export function automaticChoice(plan: Plan, text: string) {
   const [source] = sourcesFor(plan)
   if (!source) return
   const s = text.normalize('NFKC').replace(/\s/g, '')
-  if (source.basis === 'income' && /給与|年収|復興|住民税|森林環境税/.test(s)) return
+  if (source.basis === 'income' && /給与|年収|住民税|森林環境税/.test(s)) return
   const chosen = keys.filter((k) =>
     ({
       income: /(?<!特別)所得税/,
@@ -173,7 +182,11 @@ export function automaticChoice(plan: Plan, text: string) {
       forest: /森林環境税/,
     })[k].test(s),
   )
-  const include = chosen.length ? chosen : source.options
+  const include: IncomeTax[] = chosen.length
+    ? chosen
+    : source.basis === 'income'
+      ? ['income']
+      : source.options
   if (include.some((k) => !source.options.includes(k))) return
   return { basis: source.basis, include }
 }

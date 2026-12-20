@@ -35,4 +35,4 @@
 - [判定コード](../src/rules/insurance.ts)、[公開事例](../src/examples/insurance.ts)、[文言と境界のテスト](../test/insurance.test.ts)、[公表表と照合する組み合わせ](../checks/scenarios.ts)、[前の444件との比較](../checks/versions-insurance-2026-12-20.json)を公開しています。新規91件は自作の条件または公的資料を基にした設例です。
 - [Leanの定理](../proofs/JapanLaw.lean)は年齢・期間・丸め・上限などの性質を扱います。[日付と整数を別に計算](../proofs/Compare.lean)し、[TypeScriptと照合](../scripts/proofs.ts)します。金融機関の臨時休業や本人の加入記録は証明の対象外です。
 - 日付を確定できる休日表の範囲は2022〜2027年です。範囲を超える振込日や納付期限は個別確認にします。手入力した年月はその月の1日として保存し、年・月だけを判定に使います。
-- 受給資格期間の再利用を加えたことで、複合計算の識別子が変わります。[元の記録](screenshots/ask-captured-sum.json)を保持し、[再発行処理](../scripts/reissue-examples.ts)は版の識別子とそのハッシュを別途確認した上で入力、結果、条文の一致を検査します。
+- 受給資格期間の再利用を加えたことで、複合計算の識別子が変わります。[元の記録](screenshots/ask-captured-sum.json)を残し、令和8年分の国税の根拠を追加した後の[ブラウザーの記録](screenshots/ask-captured-income.json)と金額を照合します。[再発行処理](../scripts/reissue-examples.ts)では後者の入力、結果、条文、資料を検査します。

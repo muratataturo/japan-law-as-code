@@ -225,7 +225,12 @@ const amounts: Record<string, Row> = {
     end: ['最終日', '日付'],
   },
   giftadd: { deduction: ['3年より前の控除分', '円'], added: ['合計加算額', '円'] },
-  income,
+  income: {
+    ...income,
+    tax: ['所得税の本税', '円'],
+    surtax: ['復興特別所得税', '円'],
+    national: ['国税2項目の合計', '円'],
+  },
   gift: { ...income, generalTax: ['一般分', '円'], preferredTax: ['特例分', '円'] },
   interest: rate,
   damages: rate,

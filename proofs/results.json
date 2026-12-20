@@ -1,6 +1,6 @@
 {
   "version": "4.37.0",
-  "theorems": 181,
+  "theorems": 184,
   "rows": 1283304,
   "counts": {
     "thresholds": 126,
@@ -294,6 +294,6 @@
     "wage-conversion": 39528,
     "workload": 102366
   },
-  "proofHash": "cb8913864eeee5088fb300b34a6546e945f9b5ecf81bd13dfff923a2ee84366a",
-  "witnessHash": "2e339a7ca1ed5c22f757ba72ec1dee2e47efce3fd252cd9e39fa691114cfa43c"
+  "proofHash": "ecf07e16fef311504f79e38931779e8437e24a5c81b7a3ed7f94c16b2ef38d4b",
+  "witnessHash": "5cb3cf4c5a307df735821792724536f746cfab6b3d57a64b9102b8abe7b22823"
 }

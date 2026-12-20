@@ -294,9 +294,12 @@ const suites: Suite[] = [
         p({ ...family, children, taxable }, 'calculated', { tax })
       }
   }),
-  group('income', '0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合', (p) => {
-    for (let taxable = 0; taxable <= 330000000; taxable += 1000)
-      p({ taxable, applicability }, 'calculated', { tax: quick('income', taxable) })
+  group('income', '0〜3億3,000万円まで1,000円ごとに速算表と102.1%の整数計算で国税2項目を照合', (p) => {
+    for (let taxable = 0; taxable <= 330000000; taxable += 1000) {
+      const tax = quick('income', taxable)
+      const national = Number((BigInt(tax) * 1021n) / 1000n)
+      p({ taxable, applicability }, 'calculated', { tax, surtax: national - tax, national })
+    }
   }),
   group('gift', '控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較', (p) => {
     for (let base = 0; base <= 50000000; base += 1000) {

@@ -12,7 +12,7 @@
 
 | 公開ログ | 参照した資料 | 確認したこと |
 | --- | --- | --- |
-| [所得税](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta) | [国税庁の速算表と具体例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm) | 控除後の課税所得700万円。税率の区分ごとに積み上げた本税974,000円が速算式と一致。特別税や税額控除を含めない。 |
+| [所得税](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta) | [国税庁の速算表と具体例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm) | 控除後の課税所得700万円。税率の区分ごとに積み上げた本税974,000円が速算式と一致。税額控除がない前提で、[復興特別所得税](https://www.nta.go.jp/publication/pamph/shotoku/fukko_tokubetsu/)20,454円を別に試算。両税の計994,454円は源泉徴収額などを引く前の金額。 |
 | [発効の前日](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)・[発効日](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo) | [厚生労働省の地域別一覧](https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1) | 仮定した東京の時給1,226円は9月30日に基準と同額。10月1日に基準が1,280円となり54円不足。 |
 | [月給22万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-a)・[端数の自作例](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-below) | [厚生労働省のAさんの例](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html) | 4万円を除外した公的設例は1,080円。別条件の自作例は159,999円÷160時間で、1,000円まで1/160円足りない。 |
 | [短時間勤務の年休](https://muratataturo.github.io/japan-law-as-code/#logs/public/leave-miyazaki-30) | [宮崎県の相談例](https://www.pref.miyazaki.lg.jp/documents/53321/53321_20200811111052-1.pdf#page=1) | 週3日、勤続30か月の時点で6日付与。週18時間、156日すべて出勤を補った。残日数は求めていない。 |

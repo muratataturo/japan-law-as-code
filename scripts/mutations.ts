@@ -44,6 +44,12 @@ const changes = [
   ['inheritance', 'f.full * 2 + f.half', 'f.full + f.half', '全血と半血の重みを誤る'],
   ['inheritance', 'rest * branches * f.grandchildren', 'rest * branches', '孫ごとに枝全体を割り当てる'],
   ['tax', '[1950000, 5]', '[1950000, 6]', '所得税の最低税率を1ポイント増やす'],
+  [
+    'tax',
+    'Math.floor((tax * 21) / 1000)',
+    'Math.round((tax * 21) / 1000)',
+    '復興特別所得税の円未満を四捨五入する',
+  ],
   ['tax', 'total - 1100000', 'total - 600000', '贈与税で特別措置を見落とす'],
   ['tax', 'Math.min(adopted, limit)', 'adopted', '養子の算入上限を外す'],
   ['interest', 'principal < 100000 ?', 'principal <= 100000 ?', '元本10万円を下の区分に含める'],

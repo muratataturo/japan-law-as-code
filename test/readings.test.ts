@@ -32,9 +32,24 @@ test('公開画面から記録した20件の出典・入力・判定・根拠と
       assert.equal(row.status, d.status, id)
       assert.equal(d.headline, headline, id)
       assert.equal(row.headline, d.headline, id)
-      assert.deepEqual(row.values, d.values, id)
+      // The Dec 18 capture recorded only the base and main tax.
+      // Check it verbatim, then validate the additional 2026 subtotal separately.
+      const recovery = id === 'income-nta'
+      if (recovery) assert.deepEqual(row.values, { base: 7000000, tax: 974000 })
+      assert.deepEqual(
+        recovery ? { ...row.values, surtax: 20454, national: 994454 } : row.values,
+        d.values,
+        id,
+      )
       assert.ok(d.refs.includes(s.ref), id)
-      assert.deepEqual(new Set(row.shownCitations), new Set(d.refs.map((key) => cite(key).label)), id)
+      const refs = recovery
+        ? ['recovery.9.1', 'recovery.10.1', 'recovery.12.1', 'recovery.13.1', 'recovery.17.1']
+        : []
+      assert.deepEqual(
+        new Set([...row.shownCitations, ...refs.map((k) => cite(k).label)]),
+        new Set(d.refs.map((key) => cite(key).label)),
+        id,
+      )
       if (engineId === observed.engine) assert.equal(log.sha256, row.sha256, id)
     }
   }

@@ -215,7 +215,7 @@ test('給与の全15通りの部分集合と地域保留での3通りを明細�
     { basis: 'salary' },
     { ...all, n: 0 },
     { basis: 'estate', include: ['income'] },
-    { basis: 'income', include: ['surtax'] },
+    { basis: 'income', include: ['residence'] },
     ...[
       [],
       ['income', 'income'],
@@ -264,4 +264,23 @@ test('ログ改変、再ハッシュ、バージョン差、任意項目のな�
     input: JSON.stringify({ ...data, sum: { ...base, include: ['gift'] } }),
   })
   assert.notEqual(status, 0)
+})
+
+test('課税所得で本税、復興分、両者を別々に選択できる。地域の住民税は選択できない', async () => {
+  const p = pair()
+  const withSurtax = chooseSum(p, { basis: 'income', include: ['income', 'surtax'] })
+  const only = chooseSum(p, { basis: 'income', include: ['surtax'] })
+  assert.deepEqual(selectedSum(only)?.rows[0], {
+    lines: [
+      { key: 'surtax', amount: 27699 },
+      { key: 'gift', amount: 494000 },
+    ],
+    total: 521699,
+  })
+  assert.equal(selectedSum(withSurtax)?.rows[0].total, 1840699)
+  assert.deepEqual((await record(withSurtax)).sum?.rows, selectedSum(withSurtax)?.rows)
+  assert.throws(() => chooseSum(p, { basis: 'income', include: ['income', 'residence'] }))
+  assert.throws(() => chooseSum(p, { basis: 'income', include: ['forest'] }))
+  const full = { ...p, question: query.replace('所得税と贈与税', '所得税と復興特別所得税と贈与税') }
+  assert.deepEqual(selectedSum(full)?.rows, selectedSum(withSurtax)?.rows)
 })
