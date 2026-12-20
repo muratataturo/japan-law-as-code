@@ -42,6 +42,18 @@ export function selectTopic(id: string, question: string, topics: string[] = [])
 
 // Ask for the unit before the amount. A documented early hold must not solicit more personal data.
 const priority: Record<string, string[]> = {
+  regulations: ['applicability'],
+  protection: ['reason', 'applicability'],
+  hours: ['applicability'],
+  workload: ['applicability'],
+  suspension: ['applicability'],
+  finalpay: ['applicability'],
+  retirement: ['applicability'],
+  feeding: ['applicability'],
+  childcare: ['applicability'],
+  carebreak: ['applicability'],
+  careleave: ['applicability'],
+  papaleave: ['applicability'],
   period: ['event', 'start', 'unit'],
   'mail-return': ['terms'],
   cooling: ['method', 'applicability'],

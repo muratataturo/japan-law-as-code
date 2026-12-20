@@ -1,17 +1,17 @@
 {
-  "engineId": "7d509c85b64272228d548e37b315afcde871f1f63bc9fd5f2f2506ff19d33105",
-  "overall": 3627422,
+  "engineId": "5f9616bd08fe99101d425580f10a0fd4d0b796f66e2a0d04b837137e5690cab7",
+  "overall": 3975496,
   "counts": {
-    "unmet": 998740,
-    "met": 2020498,
-    "review": 6468,
-    "missing": 146,
-    "invalid": 22738,
-    "calculated": 578832
+    "unmet": 1068378,
+    "met": 2211833,
+    "review": 79354,
+    "missing": 186,
+    "invalid": 32615,
+    "calculated": 583130
   },
-  "examples": 350,
-  "exampleDigest": "b4e118e148b93352671ef77467cb9bc81aa7cabe4a9c943e6ec0010852c028fc",
-  "scenariosHash": "dcf0b3237506baa95168b36d03b27eb3d342297ce6bdfbb79c6302a051132945",
+  "examples": 444,
+  "exampleDigest": "e213d06f32c503ec8e04a88e9f1832228b9fcc2ee8039b0ac15e2e11b93b4b6a",
+  "scenariosHash": "b635f3e8c8aa1e58489dfb796086be2355cececd3b9437e75c98506bc74b2586",
   "results": [
     {
       "rule": "wage",
@@ -1139,6 +1139,398 @@
       "sequenceHash": "2d641433f5faeb8caf398bd5ef030ea20a746f59480b6ae5700c97541b0138b7",
       "refs": [
         "penal.41.1"
+      ]
+    },
+    {
+      "rule": "regulations",
+      "method": "常用1〜1,000人と事業場単位が不明な場合を確認",
+      "rows": 1010,
+      "counts": {
+        "calculated": 1000,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 1001,
+        "missing": 1002,
+        "invalid": 1003
+      },
+      "sequenceHash": "b615cc2962e047977f20516298409d2e565d8bbf930de8c041f6462c2d9fe074",
+      "refs": [
+        "labor.89.1",
+        "labor.90.1",
+        "labor.90.2"
+      ]
+    },
+    {
+      "rule": "protection",
+      "method": "業務災害・産休について休業中から終了後365日目までと例外を照合",
+      "rows": 2208,
+      "counts": {
+        "calculated": 732,
+        "review": 1464,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 2197,
+        "invalid": 2198
+      },
+      "sequenceHash": "f65177a8cb13b68415f4c354aa4fb05eca9498edc21ff557f7ff2906dda838fd",
+      "refs": [
+        "labor.19.1",
+        "labor.19.2",
+        "labor.65.1",
+        "labor.65.2",
+        "labor.81.1"
+      ]
+    },
+    {
+      "rule": "hours",
+      "method": "日と週の枠を別々に比較し、実現できない合計は入力エラーにする",
+      "rows": 21616,
+      "counts": {
+        "met": 2935,
+        "invalid": 9512,
+        "unmet": 9165,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 5148,
+        "review": 21602,
+        "missing": 21603
+      },
+      "sequenceHash": "15854e51dcaed4557f2e0629bdde77c2e71bd079729de5924a8041980e4c1f29",
+      "refs": [
+        "labor.32.1",
+        "labor.32.2",
+        "labor.40.1",
+        "labor.41.1",
+        "labor.41_2.1",
+        "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "dayoff",
+      "method": "休日0〜28日と毎週制・4週制・制度未確認を組み合わせる",
+      "rows": 96,
+      "counts": {
+        "unmet": 5,
+        "met": 32,
+        "invalid": 28,
+        "review": 29,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 9,
+        "review": 59,
+        "missing": 88
+      },
+      "sequenceHash": "e22e426ed53cbca5510565b327362dbb5b3f949cceb1dd3f600302c631f548d1",
+      "refs": [
+        "labor.35.1",
+        "labor.35.2",
+        "workrules.12_2.2"
+      ]
+    },
+    {
+      "rule": "overtime",
+      "method": "1年単位の変形制と一般について年・月の限度を1分刻みで比較",
+      "rows": 49638,
+      "counts": {
+        "met": 46024,
+        "unmet": 3600,
+        "review": 1,
+        "invalid": 10,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2702,
+        "review": 49625,
+        "invalid": 49626,
+        "missing": 49627
+      },
+      "sequenceHash": "7d8716f140268e1b43d47b34170dd75c7387c2c9f49eac40b8c0e646efeaa6ef",
+      "refs": [
+        "labor.36.11",
+        "labor.36.3",
+        "labor.36.4",
+        "labor.36.5",
+        "labor.36.6"
+      ]
+    },
+    {
+      "rule": "workload",
+      "method": "単月と連続2〜6か月の各合計を1分刻みで、別計算の月平均から判定",
+      "rows": 128132,
+      "counts": {
+        "met": 102005,
+        "unmet": 26101,
+        "invalid": 17,
+        "review": 6,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 6001,
+        "invalid": 6102,
+        "review": 6103,
+        "missing": 128119
+      },
+      "sequenceHash": "8161a8cb5e6c8c489aa4868750803626262d30faf98195eec720e149d0e8ce34",
+      "refs": [
+        "labor.36.11",
+        "labor.36.6"
+      ]
+    },
+    {
+      "rule": "premium",
+      "method": "深夜と昼の割増率表全8区分と区分不明を比較",
+      "rows": 17,
+      "counts": {
+        "calculated": 8,
+        "review": 2,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 9,
+        "missing": 11,
+        "invalid": 12
+      },
+      "sequenceHash": "9fdb8c8d676f17252f698512cfb3f0fbaef36bae8e00d00f43fbc1eb02dc915c",
+      "refs": [
+        "labor.37.1",
+        "labor.37.3",
+        "labor.37.4",
+        "premium.body.1",
+        "workrules.20.1",
+        "workrules.20.2"
+      ]
+    },
+    {
+      "rule": "suspension",
+      "method": "平均賃金1円〜2万円について6割以上の最小整数円の直前・一致・直後を比較",
+      "rows": 60015,
+      "counts": {
+        "unmet": 20000,
+        "met": 40000,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 60001,
+        "missing": 60002,
+        "invalid": 60003
+      },
+      "sequenceHash": "0936e0f6e09aff60075f89898e9f4b6941fec64be962dfaa1aee4e3c41e778d1",
+      "refs": [
+        "labor.12.1",
+        "labor.26.1"
+      ]
+    },
+    {
+      "rule": "finalpay",
+      "method": "請求から0〜365日と争いがある金品を比較",
+      "rows": 376,
+      "counts": {
+        "met": 8,
+        "unmet": 358,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 9,
+        "review": 367,
+        "missing": 368,
+        "invalid": 369
+      },
+      "sequenceHash": "1746f1908aa46a604ff769b382e28bfd6b13d0a87cf2d69036be0fa74947fd23",
+      "refs": [
+        "labor.23.1",
+        "labor.23.2"
+      ]
+    },
+    {
+      "rule": "prenatal",
+      "method": "単胎と多胎のそれぞれの週数と暦日数を確認",
+      "rows": 6,
+      "counts": {
+        "calculated": 2,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 3,
+        "invalid": 4
+      },
+      "sequenceHash": "7ca0e266e4939480d00bf1675c0156993f8517ebbdf5f02ba4c361bf5c061d26",
+      "refs": [
+        "labor.65.1"
+      ]
+    },
+    {
+      "rule": "feeding",
+      "method": "0〜240か月と短時間等の要確認を照合",
+      "rows": 491,
+      "counts": {
+        "calculated": 241,
+        "review": 241,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 483,
+        "invalid": 484
+      },
+      "sequenceHash": "0967a6a73d986bda84ea6e932718ff3f22657da24b6863d855a3f1ec1d6fbbb0",
+      "refs": [
+        "labor.34.1",
+        "labor.67.1",
+        "labor.67.2"
+      ]
+    },
+    {
+      "rule": "retirement",
+      "method": "定年1〜125歳で下限60歳と確保措置65歳の2条件を照合",
+      "rows": 259,
+      "counts": {
+        "calculated": 125,
+        "review": 125,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 251,
+        "invalid": 252
+      },
+      "sequenceHash": "3e6e9505a482751c6bf315dd554eac2c991352d7387f10d1824dcaa1971016ea",
+      "refs": [
+        "elder.10_2.1",
+        "elder.8.1",
+        "elder.9.1"
+      ]
+    },
+    {
+      "rule": "childcare",
+      "method": "1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認",
+      "rows": 36615,
+      "counts": {
+        "calculated": 1095,
+        "review": 35506,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 36602,
+        "invalid": 36603
+      },
+      "sequenceHash": "199ab77b004399b0999b7407daa76083d86b3c5477068a1465a7602aca8b3302",
+      "refs": [
+        "familycare.16_2.1",
+        "familycare.16_2.2",
+        "familycare.16_2.4",
+        "familycare.16_3.2"
+      ]
+    },
+    {
+      "rule": "carebreak",
+      "method": "1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認",
+      "rows": 36615,
+      "counts": {
+        "calculated": 1095,
+        "review": 35506,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 36602,
+        "invalid": 36603
+      },
+      "sequenceHash": "ec1cc0d7e51a817e20c151a2ef4a25bbb6b5cb3c619d64240ff7ec41639fc167",
+      "refs": [
+        "familycare.16_5.1",
+        "familycare.16_5.4",
+        "familycare.16_6.2",
+        "familycare.2.1"
+      ]
+    },
+    {
+      "rule": "careleave",
+      "method": "1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認",
+      "rows": 5490,
+      "counts": {
+        "met": 276,
+        "invalid": 116,
+        "unmet": 5094,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 49,
+        "review": 5476,
+        "missing": 5477
+      },
+      "sequenceHash": "f8cc43b7bb3a28044694fc0a54c24afbcdef6aac975713c89b08ae0918fd1729",
+      "refs": [
+        "familycare.11.1",
+        "familycare.11.2",
+        "familycare.12.2",
+        "familycare.15.1"
+      ]
+    },
+    {
+      "rule": "papaleave",
+      "method": "1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認",
+      "rows": 5490,
+      "counts": {
+        "met": 55,
+        "invalid": 116,
+        "unmet": 5315,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "invalid": 2,
+        "unmet": 33,
+        "review": 5476,
+        "missing": 5477
+      },
+      "sequenceHash": "50b3f0f26ed92b956458dd7c2f4c31f445a5c80c9d72091bf20a53a8ddbcec93",
+      "refs": [
+        "familycare.9_2.1",
+        "familycare.9_2.2",
+        "familycare.9_2.4",
+        "familycare.9_3.1",
+        "familycare.9_5.6"
       ]
     }
   ]

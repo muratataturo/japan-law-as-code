@@ -136,6 +136,42 @@ export const journeys: Journey[] = [
     question: '自転車のヘルメットと歩道通行はどうなってる？',
     cases: ['helmet-self', 'sidewalk-unclear'],
   },
+  {
+    id: 'hours-days',
+    question: '法定労働時間と法定休日の日数、休憩時間を教えて',
+    cases: ['hours-exact', 'dayoff-one', 'break-overtime'],
+  },
+  {
+    id: 'overtime',
+    question: '時間外労働の上限、休日労働込みの上限、深夜の割増率を比べたい',
+    cases: ['overtime-month', 'workload-hundred', 'premium-night'],
+  },
+  {
+    id: 'dismissal',
+    question: '労災の解雇制限と予告手当、退職時の賃金は何日？',
+    cases: ['protection-end', 'notice-twenty', 'finalpay-seven'],
+  },
+  {
+    id: 'pay-days',
+    question: '退職後の賃金と休業手当の最低額は？',
+    cases: ['finalpay-disputed', 'suspension-minimum'],
+  },
+  {
+    id: 'pregnancy',
+    question: '産前休業と産後の働ける時期と産後パパ育休の違いは？',
+    cases: ['prenatal-twins', 'postpartum-week6', 'papaleave-max'],
+  },
+  { id: 'care', question: '介護休暇と介護休業の違いは？', cases: ['carebreak-one', 'careleave-max'] },
+  {
+    id: 'nursing',
+    question: '子の看護等休暇と介護休暇と育児時間を教えて',
+    cases: ['childcare-two', 'carebreak-uncertain', 'feeding-eleven'],
+  },
+  {
+    id: 'office',
+    question: '就業規則の作成義務と定年年齢は？',
+    cases: ['regulations-ten', 'retirement-sixty'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

@@ -1,19 +1,19 @@
 {
   "format": "jp-law-compound-replay/v1",
-  "commit": "4bbf88a17353b216a75dd2759242de6c9380df73",
+  "commit": "55203b1ddabb092c102176209361334ceb25b887",
   "base": "http://127.0.0.1:4173/",
-  "checkedAt": "2026-12-20T04:42:27.183Z",
+  "checkedAt": "2026-12-20T05:20:15.260Z",
   "browserName": "chromium",
   "browser": "159.0.8154.112",
-  "engineId": "7d509c85b64272228d548e37b315afcde871f1f63bc9fd5f2f2506ff19d33105",
+  "engineId": "5f9616bd08fe99101d425580f10a0fd4d0b796f66e2a0d04b837137e5690cab7",
   "consultId": "7a29bd431b771c82438c0cb2d9a81649126ffbaf77ff0be93603ea87ec26df18",
   "summary": {
-    "questions": 26,
-    "topics": 49,
-    "parts": 62,
-    "turns": 182,
+    "questions": 34,
+    "topics": 65,
+    "parts": 83,
+    "turns": 232,
     "links": 5,
-    "review": 2,
+    "review": 4,
     "blocked": 1
   },
   "rows": [
@@ -62,7 +62,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "8ba45bbff48ad8ff4dff82d116ea5699ed71e60bf96540f15e2c55f6abfb857e"
+      "sha256": "58359d8ad4093ce9da9ece254447de3937b82c9c4c1afe8eebdce028af029f58"
     },
     {
       "id": "paid-days",
@@ -97,7 +97,7 @@
           "from": "leave"
         }
       ],
-      "sha256": "4348655399080545a52f951b1b0a2515e385eb8b090ad844985baf43a1f5b46f"
+      "sha256": "95383a9941c74f532e956ff022afe496bf12a8a00f2e198ab37000222f95cf0f"
     },
     {
       "id": "contract",
@@ -127,7 +127,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "ec11011544f53e98aeacf320d88def556dc936b9cc602eaf1bda93d58216f7c7"
+      "sha256": "8c06dc915eac223df4310b8b763902d332ae1827cae0e4dc97506211a6b54f1e"
     },
     {
       "id": "birth",
@@ -157,7 +157,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7399b2071a976d048525250d77f8fda16d7c6d76e0bb89043802d129b2716d87"
+      "sha256": "9b9a08a2500a4f8b9394094ffc6922cd72a8c4e6b55d755d3377820ea0f3da62"
     },
     {
       "id": "wages",
@@ -192,7 +192,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "53a3be2782bc59b416ba6ad24fae5d62e9ad38f179721d32a85f43b561f92492"
+      "sha256": "fb28db3807d8b836fd300009ab4f183c8ba7f8b7109eac41ac9c180d32ba11af"
     },
     {
       "id": "commission",
@@ -230,7 +230,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "69d55435d129424bb6ae11e6467a2443c4f2f3ee511ca67f7c604b300ca0ceac"
+      "sha256": "b3ac22e608d5f39e46036d6f6f16b066e7c3cea9da034ed61c6010521562313f"
     },
     {
       "id": "vote",
@@ -260,7 +260,7 @@
           "from": "adult"
         }
       ],
-      "sha256": "604485718b3da1e282d04ba4cec5720265eead5a2964700ab27c1bf4843e9c53"
+      "sha256": "f1bf43e354a2e09cf271f2a86c628c1d171b6a4513ad1a6cc19acae907c7a26c"
     },
     {
       "id": "marriage",
@@ -289,7 +289,7 @@
           "status": "met"
         }
       ],
-      "sha256": "5e98de57c2852c2ade62699fc36f904102fac0ad577ad0946a6d594ca049c199"
+      "sha256": "c31407eb116606676efa7aa6e40fc937446e0bfcc0e46c064be62fe28b8c3137"
     },
     {
       "id": "calendar",
@@ -320,7 +320,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "676a675b39f348353823ce7745a5c757194dcd9a1d708cf4c9ad0ac7927145d0"
+      "sha256": "8e813d75c23f331db7f9b945caa996ecfd2c61ce0d03e65548d15f600dcec439"
     },
     {
       "id": "appeal",
@@ -350,7 +350,7 @@
           "from": "appeal"
         }
       ],
-      "sha256": "4d659cbbdf567eb1c96c7a2d022d018fd3f0ec4df02bad8b4f97e05cb6326eaa"
+      "sha256": "537a2595d13336869d72958c0c3cd38f5454c4f5144e4a8728dbe90cfb3ea40a"
     },
     {
       "id": "courts",
@@ -378,7 +378,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "3497cdd97467a689a77cc16781753661abb3918a1dced59657e7be35fc0be88b"
+      "sha256": "bb90441b1b4c9f89ee3a679949690853b61e3678074b6addc4bb32637d00e416"
     },
     {
       "id": "family",
@@ -425,7 +425,7 @@
           "from": "inheritance"
         }
       ],
-      "sha256": "1475eddc0844227e62c3df28364a0a5cc1c23fb644d00e5edb8f6539b7437122"
+      "sha256": "0ae0c4acebac161e039d819c8443759eebb0640f2c7ab49d4337d7f75a4bfd97"
     },
     {
       "id": "pay-gift",
@@ -456,7 +456,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "48b7ce08a167664385c5040464e897ffaffb1843180d5b0e7e3913619fb44f92"
+      "sha256": "063623a502c7ac592b5d39d6eafd03fa48910206b8956d7c539c0cb8f5b584f3"
     },
     {
       "id": "taxes",
@@ -514,7 +514,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "04e6e0fdd7757d8b7ad1c0106a1078faa13b854773ebcb4961cc23a4822fcfd5"
+      "sha256": "b0a9a80f18c36a90823430edb69615f6b7f8f8d440156f2adf2ac7c6458b8bf9"
     },
     {
       "id": "loan",
@@ -546,7 +546,7 @@
           "from": "interest"
         }
       ],
-      "sha256": "bec1d879b5a6f284b283eaddd605e3f82b93663dc06c1ab52d1f9e757bc09d56"
+      "sha256": "96eaba6714135e75bc0e3b36be17fc5f126f3aacb2095b983d3c93547169bdc2"
     },
     {
       "id": "shop",
@@ -576,7 +576,7 @@
           "status": "met"
         }
       ],
-      "sha256": "0ef8ec8cc2a7693584975326d4ebbea5ca08ea0ab8e2ab2423168c1517104ab6"
+      "sha256": "e0aff834c2d4dfc3f902fe7053d0d1b8eb1fb2741b47d6f5ecc106e30ef828b8"
     },
     {
       "id": "online",
@@ -613,7 +613,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "f906eeda58be87e8c222f87a8a1d2715afdf7b16e46e600e8e9d99d60172140f"
+      "sha256": "401dead19dbc15f326183b389d65ab7ecd889194aa492deb1a395d611141fcdc"
     },
     {
       "id": "housing",
@@ -643,7 +643,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "0e67eea4fc199d5d5bb91e22c1b8ac8b3abd26ecbce0697fbc900bc777e41b2d"
+      "sha256": "3d7c6e7efba2d5e8052b1671487261fce1a96e8a284a5a91fbe5d3fd419d35b7"
     },
     {
       "id": "assembly",
@@ -685,7 +685,7 @@
           "status": "met"
         }
       ],
-      "sha256": "0ebe04970838435751af1a4e90d95ad049fe60767cc10a895681d9f2b255b149"
+      "sha256": "f9a6d1bc13c9b69fcfe26825bfd10466a1f5c790570042d4f354e1f5058ab811"
     },
     {
       "id": "votes",
@@ -717,7 +717,7 @@
           "status": "met"
         }
       ],
-      "sha256": "f95ee3179701357ebe962d0b8acd1c796b9c56cc9f2ce6d717cff1668b8686ff"
+      "sha256": "89427a39fe24778e0393c3cf3a1fb3f67fad525c33505c502b2fcc2d26bb0081"
     },
     {
       "id": "blocked",
@@ -749,7 +749,7 @@
           "status": "met"
         }
       ],
-      "sha256": "56778066027d03c31c624823e18bf2f945ed1053408c715c35abfa93c912bd90"
+      "sha256": "5402b973bab6faba2c56756bd2547e0fcc20d9abe434a134f6481df9b87e5f0c"
     },
     {
       "id": "bike",
@@ -787,7 +787,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "d58ebe58e03601b8fee41d2a9c5a7c1c7562bb0c5aa3ea11bfc2f206a6898645"
+      "sha256": "351f7abe2ffc06ab4d0d505b533e95a01aeafa08aa43788370872d2adaa55f1e"
     },
     {
       "id": "driving",
@@ -816,7 +816,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "9b86f7e91db34eb9372e42b91985321223766a9698a65f762ea8e5d01a551678"
+      "sha256": "54f040fdfa31ffa8ed6512ceef733d348fb4af55c3c4dee2240fd07e0cf4bddf"
     },
     {
       "id": "park",
@@ -867,7 +867,7 @@
           "status": "met"
         }
       ],
-      "sha256": "ca419f78332a39485314b28d6839534145724548b88903fd565ed7450ec48cae"
+      "sha256": "423299646bc613fc63f31f40ac749049f06d97120e0ceb37cb33696b2afa5550"
     },
     {
       "id": "limits",
@@ -903,7 +903,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "a8e4e91d3e423e8db1ad495fd4c6b2ec8badffb89295111aefaac58ab0af690a"
+      "sha256": "4e67f8676336ad304e270be90314f18248e71c92aa0f45bae0250a4abec070a8"
     },
     {
       "id": "school",
@@ -932,7 +932,297 @@
           "status": "review"
         }
       ],
-      "sha256": "3563e3b08de6ec29dacef0b39ad2caea6dcdbd55a1b9682cf90fa24dc32c90ff"
+      "sha256": "5a8e1ab26be7cae89e0468a77106e937a24ef2fcc89381f46c178e7ddb3d1745"
+    },
+    {
+      "id": "hours-days",
+      "scenario": "a5b98e0635d01e2fd82a6a108e084c43aacb1733caff859618a3b517246b2687",
+      "order": [
+        "hours",
+        "dayoff",
+        "break"
+      ],
+      "turns": [
+        {
+          "example": "hours-exact",
+          "rule": "hours",
+          "questions": [
+            "applicability",
+            "longest",
+            "weekly"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "dayoff-one",
+          "rule": "dayoff",
+          "questions": [
+            "cycle",
+            "daysOff"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "break-overtime",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "dc922329e7f8dce5992992f92043fa231ee356d9c26ee8a0b06c63db58d4004b"
+    },
+    {
+      "id": "overtime",
+      "scenario": "d3ab1979339b896d245e6f61e922491d5e6545101cb898585dd824e84a161b49",
+      "order": [
+        "overtime",
+        "workload",
+        "premium"
+      ],
+      "turns": [
+        {
+          "example": "overtime-month",
+          "rule": "overtime",
+          "questions": [
+            "regime",
+            "window",
+            "extended"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "workload-hundred",
+          "rule": "workload",
+          "questions": [
+            "applicability",
+            "span",
+            "combined"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "premium-night",
+          "rule": "premium",
+          "questions": [
+            "band",
+            "night"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "6000ed85a0060c14035829f1711cb9103f0f5081152a7773334d1bb24a3762e2"
+    },
+    {
+      "id": "dismissal",
+      "scenario": "39f29dabe438967b896692f746052eb47505e9cf8f37ccacc2636938cc2d6281",
+      "order": [
+        "protection",
+        "notice",
+        "finalpay"
+      ],
+      "turns": [
+        {
+          "example": "protection-end",
+          "rule": "protection",
+          "questions": [
+            "reason",
+            "applicability",
+            "elapsed"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "notice-twenty",
+          "rule": "notice",
+          "questions": [
+            "notice",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "finalpay-seven",
+          "rule": "finalpay",
+          "questions": [
+            "applicability",
+            "afterRequest"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "ec04381885f808e4ab520418e7b674ec4fe0371004f8936d05e84324e7a8b24b"
+    },
+    {
+      "id": "pay-days",
+      "scenario": "30d0517fd4df0bb54124bebf6b70340aaa4d9c30226e79d216fc513796fe6787",
+      "order": [
+        "finalpay",
+        "suspension"
+      ],
+      "turns": [
+        {
+          "example": "finalpay-disputed",
+          "rule": "finalpay",
+          "questions": [
+            "applicability"
+          ],
+          "status": "review"
+        },
+        {
+          "example": "suspension-minimum",
+          "rule": "suspension",
+          "questions": [
+            "applicability",
+            "averagePay",
+            "paid"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "06f883dc0c68cddb00412466c0711d65e0d4f3ecc3abf2ac0e5d2406be2dbb75"
+    },
+    {
+      "id": "pregnancy",
+      "scenario": "f3826924b765432a3c6401a5ce7a42d79081d17132bc8a0b39a1c5330a1ef5b6",
+      "order": [
+        "prenatal",
+        "postpartum",
+        "papaleave"
+      ],
+      "turns": [
+        {
+          "example": "prenatal-twins",
+          "rule": "prenatal",
+          "questions": [
+            "pregnancy"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "postpartum-week6",
+          "rule": "postpartum",
+          "questions": [
+            "day",
+            "request",
+            "doctor"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "papaleave-max",
+          "rule": "papaleave",
+          "questions": [
+            "applicability",
+            "birthDays",
+            "birthTimes"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "96995c250b08f1bd507dc5fff9117fa7f0b5b3a959fe404734df2fe8943338fe"
+    },
+    {
+      "id": "care",
+      "scenario": "0f7464efb9978495a5673ad7b4853e96239a6d3c57d17abeea759b482dba8d9a",
+      "order": [
+        "carebreak",
+        "careleave"
+      ],
+      "turns": [
+        {
+          "example": "carebreak-one",
+          "rule": "carebreak",
+          "questions": [
+            "applicability",
+            "familyCount",
+            "careUsed"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "careleave-max",
+          "rule": "careleave",
+          "questions": [
+            "applicability",
+            "careDays",
+            "careTimes"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "796f3f60c385e94b0ce5aeacc711d9d5a201c17503bfcfe29b09edcb6e25c424"
+    },
+    {
+      "id": "nursing",
+      "scenario": "4b445fa5f5c6705dbba6a426170fad4522c9ae42d15e239188d5e463c18bc1ac",
+      "order": [
+        "childcare",
+        "carebreak",
+        "feeding"
+      ],
+      "turns": [
+        {
+          "example": "childcare-two",
+          "rule": "childcare",
+          "questions": [
+            "applicability",
+            "childrenCount",
+            "childUsed"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "carebreak-uncertain",
+          "rule": "carebreak",
+          "questions": [
+            "applicability"
+          ],
+          "status": "review"
+        },
+        {
+          "example": "feeding-eleven",
+          "rule": "feeding",
+          "questions": [
+            "applicability",
+            "infantMonths"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "5da4b7a75a349cbb33905b839aafc04e2b1c51332e1366520c3342c5be5dd57a"
+    },
+    {
+      "id": "office",
+      "scenario": "79bbddd8265ff309ad9ebb9ebdbb30bb3e2dc095c94f89070622648d1186dd2e",
+      "order": [
+        "regulations",
+        "retirement"
+      ],
+      "turns": [
+        {
+          "example": "regulations-ten",
+          "rule": "regulations",
+          "questions": [
+            "applicability",
+            "workers"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "retirement-sixty",
+          "rule": "retirement",
+          "questions": [
+            "applicability",
+            "retirementAge"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "5e4c8cc7c75c1be4a33dd69df4f46e567a6278a5f508a80805b6f1d6c131896b"
     }
   ]
 }

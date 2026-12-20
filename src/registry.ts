@@ -1,3 +1,4 @@
+import { workplaceRules, familyWorkRules } from './rules/workplace.ts'
 import { roadRules } from './rules/road.ts'
 import { restrictionRules } from './rules/restrictions.ts'
 import { wageRules } from './rules/wages.ts'
@@ -19,6 +20,8 @@ export const rules = [
   ...voteRules,
   ...roadRules,
   ...restrictionRules,
+  ...workplaceRules,
+  ...familyWorkRules,
 ]
 const index = new Map(rules.map((rule) => [rule.id, rule]))
 if (index.size !== rules.length) throw new Error('Duplicate rule ID')

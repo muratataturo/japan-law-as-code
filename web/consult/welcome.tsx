@@ -4,6 +4,8 @@ import {
   CalendarDays,
   Calculator,
   BriefcaseBusiness,
+  HandHeart,
+  Timer,
   Scale,
   ArrowLeftRight,
   Banknote,
@@ -40,6 +42,18 @@ const samples = [
   },
 ]
 const moreSamples = [
+  {
+    title: '残業時間と割増率',
+    text: '時間外労働の上限、休日労働込みの上限、深夜の割増率を比べたい',
+    icon: Timer,
+    tone: 'teal',
+  },
+  {
+    title: '介護休暇と介護休業',
+    text: '介護休暇と介護休業はどう違う？',
+    icon: HandHeart,
+    tone: 'berry',
+  },
   {
     title: '自転車のルール',
     text: '自転車の歩道通行とヘルメット、青切符は何歳から？',

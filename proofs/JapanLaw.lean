@@ -622,4 +622,130 @@ theorem clearance_minimum (cm added : Nat) :
   unfold clearanceGap
   omega
 
+-- 労働。期間・人数・金額が対象に含まれることは別に確認する。
+def rulesNeeded (workers : Nat) : Bool := decide (10 ≤ workers)
+
+theorem regulations_monotone (n extra : Nat) (h : rulesNeeded n = true) :
+    rulesNeeded (n + extra) = true := by
+  simp [rulesNeeded] at *
+  omega
+
+def dismissalBar (days : Nat) : Bool := decide (days < 31)
+
+theorem protection_end (d : Nat) :
+    dismissalBar d = true ↔ d = 0 ∨ 1 ≤ d ∧ d ≤ 30 := by
+  simp [dismissalBar] <;> omega
+
+def normalExcess (day week : Nat) : Nat × Nat := (day - 480, week - 2400)
+
+theorem normal_hours_both (d w : Nat) :
+    normalExcess d w = (0,0) ↔ d ≤ 8*60 ∧ w ≤ 40*60 := by
+  have spec (a b : Nat) : (d - a, w - b) = (0,0) ↔ d ≤ a ∧ w ≤ b := by
+    simp only [Prod.mk.injEq, Nat.sub_eq_zero_iff_le]
+  exact spec 480 2400
+
+def restGap (four : Bool) (n : Nat) : Nat := (if four then 4 else 1) - n
+
+theorem rest_day_gap (four : Bool) (n more : Nat) :
+    restGap four n ≤ more ↔ (if four then 4 else 1) ≤ n + more := by
+  cases four <;> simp [restGap] <;> omega
+
+-- 年間比較か、対象期間3か月超の1年単位の変形制か。
+def extensionMinutes (year varied : Bool) : Nat :=
+  60 * (if year then (if varied then 320 else 360) else (if varied then 42 else 45))
+
+theorem extension_limit (year varied : Bool) (m : Nat) :
+    m ≤ extensionMinutes year varied ↔
+      (m + 59) / 60 ≤ (if year then (if varied then 320 else 360) else (if varied then 42 else 45)) := by
+  cases year <;> cases varied <;> simp [extensionMinutes] <;> omega
+
+theorem extension_stricter (year : Bool) (m : Nat) (h : m ≤ extensionMinutes year true) :
+    m ≤ extensionMinutes year false := by
+  cases year <;> simp [extensionMinutes] at * <;> omega
+
+def combinedLimit (months m : Nat) : Bool :=
+  if months = 1 then decide (m < 6000) else decide (m ≤ months * 4800)
+
+theorem combined_strict (months : Nat) (h : 2 ≤ months) :
+    combinedLimit 1 5999 = true ∧ combinedLimit 1 6000 = false ∧
+    combinedLimit months (months * 4800) = true ∧
+    combinedLimit months (months * 4800 + 1) = false := by
+  have hn : months ≠ 1 := by omega
+  simp [combinedLimit, hn]
+
+-- 0 法定内、1 法定時間外の月60時間以下、2 その超過分、3 法定休日。
+def premiumPercent (kind : Nat) (night : Bool) : Nat :=
+  (if kind = 0 then 0 else if kind = 1 then 25 else if kind = 2 then 50 else 35)
+    + if night then 25 else 0
+
+theorem night_increment (kind : Nat) :
+    premiumPercent kind true = premiumPercent kind false + 25 := by
+  simp [premiumPercent]
+
+theorem night_rate_bounds (kind : Nat) (night : Bool) :
+    0 ≤ premiumPercent kind night ∧ premiumPercent kind night ≤ 75 := by
+  unfold premiumPercent
+  repeat' split
+  all_goals omega
+
+def minimumPaid (average : Nat) : Nat := (average * 3 + 4) / 5
+
+theorem pay_ratio (average paid : Nat) :
+    minimumPaid average ≤ paid ↔ average * 60 ≤ paid * 100 := by
+  unfold minimumPaid
+  omega
+
+def requestGap (d : Nat) : Nat := d - 7
+
+theorem requested_wages_gap (d : Nat) :
+    requestGap d = 0 ↔ d < 8 := by
+  unfold requestGap
+  omega
+
+def prenatalWeeks (multiple : Bool) : Nat := if multiple then 14 else 6
+
+theorem prenatal_difference :
+    prenatalWeeks true * 7 = prenatalWeeks false * 7 + 56 := by decide
+
+def feedingPeriods (months : Nat) : Nat := if months < 12 then 2 else 0
+
+theorem infant_time_age (m : Nat) :
+    (feedingPeriods m = 2 ↔ m / 12 = 0) ∧ (feedingPeriods m = 0 ↔ 1 ≤ m / 12) := by
+  unfold feedingPeriods
+  split <;> omega
+
+def retirementFloor (age : Nat) : Bool := decide (60 ≤ age)
+def retention (age : Nat) : Bool := decide (age < 65)
+
+theorem retirement_interval (age : Nat) :
+    retirementFloor age = true ∧ retention age = true ↔ 60 ≤ age ∧ age ≤ 64 := by
+  simp [retirementFloor, retention] <;> omega
+
+-- 子の看護等休暇・介護休暇。人数は1以上、時間単位の端数なし。
+def familyDays (n : Nat) : Nat := min 2 n * 5
+
+theorem annual_leave_limit (n : Nat) (h : 2 ≤ n) :
+    familyDays 1 = 5 ∧ familyDays n = 10 := by
+  simp [familyDays, Nat.min_eq_left h]
+
+theorem annual_leave_balance (n used : Nat) (h : used ≤ familyDays n) :
+    familyDays n - used + used = familyDays n := by
+  omega
+
+-- 同じ子・同じ対象家族の分割回数と期間合計。true が出生時育児休業。
+def daysCap (birth : Bool) : Nat := if birth then 28 else 93
+def timesCap (birth : Bool) : Nat := if birth then 2 else 3
+def withinPeriod (birth : Bool) (d n : Nat) : Bool :=
+  decide (d ≤ daysCap birth ∧ n ≤ timesCap birth)
+
+theorem period_caps (birth : Bool) (days times : Nat) :
+    withinPeriod birth days times = false ↔ daysCap birth < days ∨ timesCap birth < times := by
+  simp [withinPeriod] <;> omega
+
+theorem split_last_day (b : Bool) :
+    withinPeriod b (daysCap b) (timesCap b) = true ∧
+    withinPeriod b (daysCap b + 1) (timesCap b) = false ∧
+    withinPeriod b (daysCap b) (timesCap b + 1) = false := by
+  simp [withinPeriod]
+
 end JapanLaw

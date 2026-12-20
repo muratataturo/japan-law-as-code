@@ -24,6 +24,14 @@ export const titles: Record<string, string> = {
   park: '駐車と停車・場所と距離の制限',
   limits: '飲酒・喫煙・刑事責任の年齢',
   school: '自転車のヘルメットと車種の確認',
+  'hours-days': '法定労働時間・休日・休憩',
+  overtime: '残業の原則限度と割増率',
+  dismissal: '解雇制限・予告・賃金の返還',
+  'pay-days': '退職時の支払と休業手当',
+  pregnancy: '産前と産後・産後パパ育休',
+  care: '介護休暇と介護休業',
+  nursing: '子の看護・介護・育児時間',
+  office: '就業規則の届出と定年',
   votes: '会社の決議と国会の定足数',
 }
 export const menu = Object.keys(titles)

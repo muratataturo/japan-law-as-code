@@ -207,7 +207,7 @@ test('公的設例の差し替えとルールの選び直し', async ({ page }) 
 })
 
 test('全事例を320px幅で開き、表示・根拠・ログ・Node.js版を照合', async ({ page }) => {
-  test.setTimeout(180_000)
+  test.setTimeout(Math.max(180_000, examples.length * 800))
   await page.setViewportSize({ width: 320, height: 720 })
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))

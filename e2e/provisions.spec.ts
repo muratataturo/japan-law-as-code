@@ -67,8 +67,11 @@ test('法令名・略称・本文・使用状況を切り替え、根拠条文�
   await expect(page.locator('.reverse-help')).toContainText('参照はありません')
   await page.getByRole('link', { name: /前の収録項/ }).click()
   await expect(page.locator('.law-page h1')).toHaveText('第34条第1項')
-  await page.getByRole('button', { name: /残り 3 件を見る/ }).click()
-  await expect(page.locator('.reverse-cases>a')).toHaveCount(8)
+  const cases = provisionIndex().paragraphs.get('labor.34.1')!.examples
+  await expect(page.locator('.reverse-cases>a')).toHaveCount(5)
+  await page.getByRole('button', { name: '残り ' + (cases.length - 5) + ' 件を見る', exact: true }).click()
+  await expect(page.locator('.reverse-cases>a')).toHaveCount(cases.length)
+  await expect(page.locator('.reverse-cases>a[href="#logs/public/feeding-eleven"]')).toBeVisible()
   await page.locator('.reverse-cases>a').first().click()
   await expect(page.locator('.record-headline')).toContainText('15分不足')
   await page.goto('./#laws/article/labor.41.1')

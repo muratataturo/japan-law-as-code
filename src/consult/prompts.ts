@@ -29,6 +29,70 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  regulations: {
+    workers: '同じ事業場で、パート等も含めて常時何人を雇っていますか？',
+    applicability: '通常の人数を事業場ごとに確認できていますか？',
+  },
+  protection: {
+    reason: '対象の休業はどちらに当たりますか？',
+    elapsed: 'その休業が終了してから何日目ですか？ 休業中は0日です。',
+    applicability: '打切補償や事業の継続不能などの例外はありますか？',
+  },
+  hours: {
+    longest: 'この週で最も長い日の実働は何時間何分ですか？',
+    weekly: '同じ週の実働は合計何時間何分ですか？',
+    applicability: '一般の1日8時間・週40時間制ですか？',
+  },
+  dayoff: { cycle: '休日をどう数える制度ですか？', daysOff: 'その期間に休日は何日ありますか？' },
+  overtime: {
+    regime: '協定に特別条項や労働時間制の特例がありますか？',
+    window: '月と年、どちらの原則限度を確認しますか？',
+    extended: '法定休日労働を除いた時間外労働は合計で何時間何分ですか？',
+  },
+  workload: {
+    span: '単月の確認なら1、平均なら連続する何か月を確認しますか？',
+    combined: 'その期間の時間外労働と法定休日労働の合計は何時間何分ですか？',
+    applicability: '一般の上限規制が適用される勤務ですか？',
+  },
+  premium: { band: '割増率を知りたい時間はどの区分ですか？', night: 'その時間は深夜帯に当たりますか？' },
+  suspension: {
+    averagePay: '労基法上の平均賃金は1日いくらですか？',
+    paid: 'その日の休業手当はいくらですか？',
+    applicability: '使用者の責に帰すべき事由で丸1日休業しましたか？',
+  },
+  finalpay: {
+    afterRequest: '権利者の請求から支払・返還まで何日ですか？',
+    applicability: '請求した賃金・金品に争いはなく、期間の数え方も確認済みですか？',
+  },
+  prenatal: { pregnancy: '妊娠の区分を選んでください。' },
+  feeding: {
+    infantMonths: '育てているお子さんは満何か月ですか？',
+    applicability: 'お子さんを養育する女性が1日4時間を超えて働く場合ですか？',
+  },
+  retirement: {
+    retirementAge: '勤務先で定められた定年は何歳ですか？',
+    applicability: '定年の定めがあり、省令で除かれた業務に該当しませんか？',
+  },
+  childcare: {
+    childrenCount: '小学校3年生修了までのお子さんを何人養育していますか？',
+    childUsed: '同じ年度に子の看護等休暇を何日使いましたか？',
+    applicability: '対象者・取得事由を確認し、日単位だけで数えられますか？',
+  },
+  carebreak: {
+    familyCount: '要介護状態にある対象家族は何人ですか？',
+    careUsed: 'この年度の介護休暇は何日使いましたか？',
+    applicability: '介護休暇の対象要件を確認し、日単位で数えられますか？',
+  },
+  careleave: {
+    careDays: 'そのご家族1人について介護休業は予定を含めて計何日ですか？',
+    careTimes: '同じご家族の介護休業を合計何回に分けますか？',
+    applicability: '対象家族や契約・申出の条件を確認できていますか？',
+  },
+  papaleave: {
+    birthDays: 'そのお子さんの産後パパ育休は合計何日ですか？',
+    birthTimes: '産後パパ育休を合計何回に分けますか？',
+    applicability: '対象期間や分割の申出を確認済みですか？',
+  },
   childseat: { age: '車に乗せるお子さんは何歳ですか？', ride: 'どんな車に、どのような事情で乗りますか？' },
   sidewalk: {
     age: '自転車を運転する方は何歳ですか？',

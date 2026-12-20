@@ -1,3 +1,4 @@
+import { workTopics } from './workplace.ts'
 import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
 import { grantLanguage } from './shared.ts'
@@ -36,8 +37,8 @@ const supplements: Record<string, RegExp> = {
 }
 const noticePatterns: [RegExp, string][] = [
   [
-    /残業(?:代|手当)|割増賃金|深夜割増|休日出勤手当/,
-    '残業代・割増賃金の金額は計算できません。休憩や最低賃金の結果とは別に確認してください。',
+    /残業(?:代|手当)(?!の?割増率|は何[%割倍])|割増賃金(?!率|の率|は何[%割倍])|休日出勤手当/,
+    '残業代・割増賃金の金額は計算できません。法定の割増率は勤務の区分から確認できます。',
   ],
   [
     /売上.{0,24}所得税|所得税.{0,24}売上/,
@@ -191,6 +192,7 @@ export function topicsFor(question: string): Intake {
   }
   const withheld: string[] = []
   roadTopics(s, topics, notices, withheld)
+  workTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id)
     if (reason) {

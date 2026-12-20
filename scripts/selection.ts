@@ -5,8 +5,8 @@ export const selection = {
   constitution: ['321CONSTITUTION', '56 59 96'],
   civil: ['129AC0000000089', '4 5 6 21 138 139 140 141 142 143 731 887 889 890 900 901 939'],
   age: ['135AC1000000050', 'body'],
-  labor: ['322AC0000000049', '19 20 21 32 34 39 41 41_2 65'],
-  workrules: ['322M40000100023', '24_3'],
+  labor: ['322AC0000000049', '12 19 20 21 23 26 32 32_4 34 35 36 37 39 40 41 41_2 65 67 81 89 90'],
+  workrules: ['322M40000100023', '12_2 20 24_3 25_2'],
   contract: ['419AC0000000128', '18'],
   holiday: ['323AC1000000178', '2 3'],
   foundation: ['341CO0000000376', 'body'],
@@ -32,4 +32,7 @@ export const selection = {
   drinking: ['211AC1000000020', '1'],
   smoking: ['133AC1000000033', '1'],
   penal: ['140AC0000000045', '41'],
+  premium: ['406CO0000000005', 'body'],
+  familycare: ['403AC0000000076', '2 6 9_2 9_3 9_5 11 12 15 16_2 16_3 16_5 16_6'],
+  elder: ['346AC0000000068', '8 9 10_2'],
 } as const satisfies Record<string, readonly [lawId: string, articles: string]>
