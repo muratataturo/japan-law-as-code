@@ -46,5 +46,77 @@
   "post": {
     "title": "厚生労働省「産後に使える制度・サービス」",
     "url": "https://birth-navi.mhlw.go.jp/support/postnatal"
+  },
+  "employed": {
+    "title": "日本年金機構「第2号被保険者」",
+    "url": "https://www.nenkin.go.jp/service/yougo/tagyo/dai2hihokensha.html"
+  },
+  "retired": {
+    "title": "日本年金機構「退職時の国民年金の手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-03.html"
+  },
+  "over": {
+    "title": "日本年金機構「70歳以上の高齢任意加入」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/koureininni.html"
+  },
+  "special": {
+    "title": "日本年金機構「特別支給の老齢厚生年金」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-02.html"
+  },
+  "basic": {
+    "title": "日本年金機構「国民年金の任意加入」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-03.html"
+  },
+  "survivor": {
+    "title": "日本年金機構「遺族年金」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/izokunenkin/jukyu-yoken/20150401-03.html"
+  },
+  "widow": {
+    "title": "日本年金機構「遺族年金と国民年金の加入」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/jukyusha/20120306-04.html"
+  },
+  "spouse": {
+    "title": "日本年金機構「被扶養配偶者になった場合の保険料」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-02.html"
+  },
+  "work": {
+    "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+  },
+  "di": {
+    "title": "日本年金機構「国民年金保険料の法定免除」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20140710.html"
+  },
+  "gap": {
+    "title": "日本年金機構「退職者と老齢年金を受ける人の国民年金加入」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20120629.html"
+  },
+  "notice": {
+    "title": "日本年金機構「国民年金保険料の納付書」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/nofusho.html"
+  },
+  "loss": {
+    "title": "日本年金機構「脱退一時金を受け取るときの注意点」",
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/sonota-kyufu/dattai-ichiji/2020042808.html"
+  },
+  "abroad": {
+    "title": "日本年金機構「脱退一時金の制度」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/dattai-ichiji/20150406.html"
+  },
+  "stop": {
+    "title": "日本年金機構「本人の申出による年金の支給停止と撤回」",
+    "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/kyotsu/jukyu/20140421.html"
+  },
+  "kanyu": {
+    "title": "日本年金機構「退職後等の国民年金加入のご案内」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/taishoku/20220330.html"
+  },
+  "maternityCredit": {
+    "title": "国税庁「医療費控除の対象となる出産費用の具体例」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1124.htm"
+  },
+  "sickAmount": {
+    "title": "協会けんぽ福岡支部「傷病手当金の支給額」（8ページ）",
+    "url": "https://www.kyoukaikenpo.or.jp/shibu/fukuoka/assets/kouensiryou2.pdf#page=8"
   }
 }

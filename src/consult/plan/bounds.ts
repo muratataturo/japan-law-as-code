@@ -427,6 +427,11 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
   ) {
     text = text.replace(/(?:申告|納付)(?:期限|期間)/g, '提出の時期')
   }
+  if (
+    id === 'national' &&
+    /国民年金(?:に[もは]?|へも?|は|も|の)?(?:加入(?:する|しな|義務|条件|対象)|入[れるら]|何号)/.test(text)
+  )
+    text = text.replace(/(?:遺族|障害)(?:基礎|厚生)?年金/g, '受給中の年金')
   const guard = limits[id]
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
   // One sentence can ask about both the due date and the office. A time

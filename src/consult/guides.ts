@@ -1,20 +1,20 @@
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { volumes } from './articles.ts'
+import { pensionGuides } from './pension-guides.ts'
+import { pensionContext, type PensionGuideKey } from './plan/pension-context.ts'
 
 // A short, cited explanation can help even when there is no decision procedure.
 // These responses never collect facts or count as an automatic calculation.
 export type SourceKey = keyof typeof links
-export type Guide = {
-  id: string
-  topic: RegExp
-  goal: RegExp
-  exclude?: RegExp
+export type Guidance = {
   title: string
   answer: string
   limit: string
   refs: string[]
   sources: SourceKey[]
 }
+export type Guide = Guidance &
+  ({ id: string; topic: RegExp; goal: RegExp; exclude?: RegExp } | { id: PensionGuideKey; pension: true })
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
 const place =
   /どこ(?:へ|に|で)|どちら(?:へ|に|で)|場所|窓口|提出先|届出先|何時|夜間|時間外|休日|土日|祝日|受け?付け?時間/
@@ -28,6 +28,34 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  ...Object.entries(pensionGuides).map(([id, g]) => ({
+    ...g,
+    pension: true as const,
+    id: id as PensionGuideKey,
+  })),
+  {
+    id: 'maternity-credit',
+    topic: /出産手当金|出産育児一時金/,
+    goal: /医療費控除|医療費を?補[填て]|医療費から差し?引/,
+    title: '医療費控除で出産手当金を引く必要はありません',
+    answer:
+      '健康保険の出産手当金は休業中の収入を補う給付で、医療費控除の計算で医療費から差し引きません。出産育児一時金は、その給付の対象になった出産費用から差し引きます。',
+    limit: '明細で給付名と対象の費用を確認してください。医療費控除の額や個別の申告内容は計算していません。',
+    refs: ['income.73.1', 'health.102.1', 'health.101'],
+    sources: ['maternityCredit'],
+  },
+  {
+    id: 'sick-pay-change',
+    topic: /傷病手当金/,
+    goal: /(?:再雇用|転職|給与|給料|賃金).{0,40}(?:減額|変わ[るり]|下が|影響|再計算)/,
+    title: '傷病手当金の基準と、休業中に受ける給与',
+    answer:
+      '日額は原則、支給開始日の月までの直近12か月の標準報酬月額の平均から求めます。休業日に対応する報酬を受けられる場合は、その額と手当金の日額を比べ、報酬が少なければ差額が支給されます。',
+    limit:
+      '再雇用時の給与だけでは決まりません。支給開始日、被保険者期間、資格の継続、休業中の給与の内訳を加入先で確認してください。加入が12か月未満の場合は計算が異なります。',
+    refs: ['health.99.2', 'health.108.1'],
+    sources: ['sickAmount'],
+  },
   {
     id: 'birth-office',
     topic: birth,
@@ -220,22 +248,24 @@ export function guidesFor(text: string) {
   if (!text.trim() || text.length > 300) return []
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const lines = q.split(/[。!?;]+/).filter(Boolean)
-  return guides.filter(
-    (g) =>
-      !g.exclude?.test(q) &&
-      lines.some((line, i) => {
-        if (!g.goal.test(line)) return false
-        if (g.topic.test(line)) return true
-        // Elliptical follow-up ("必要な書類は？") only when the preceding subject
-        // is explicit. Do not assign a different payment's missed deposit to it.
-        return (
-          i > 0 &&
-          g.topic.test(lines[i - 1]) &&
-          /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
-            line,
+  const pension = pensionContext(q).tags
+  return guides.filter((g) =>
+    'pension' in g
+      ? pension[g.id]
+      : !g.exclude?.test(q) &&
+        lines.some((line, i) => {
+          if (!g.goal.test(line)) return false
+          if (g.topic.test(line)) return true
+          // Elliptical follow-up ("必要な書類は？") only when the preceding subject
+          // is explicit. Do not assign a different payment's missed deposit to it.
+          return (
+            i > 0 &&
+            g.topic.test(lines[i - 1]) &&
+            /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
+              line,
+            )
           )
-        )
-      }),
+        }),
   )
 }
 export function resolveRef(ref: string) {

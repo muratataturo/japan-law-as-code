@@ -1,6 +1,7 @@
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
+import { pensionQuestions } from './pension-context.ts'
 import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
 import { workTopics } from './workplace.ts'
@@ -207,6 +208,7 @@ export function topicsFor(question: string): Intake {
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)
   inheritanceTaxTopics(s, topics, notices, withheld)
+  pensionQuestions(s, topics, notices, withheld)
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id, topics)
     if (reason) {
