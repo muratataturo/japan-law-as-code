@@ -2,7 +2,7 @@
 
 [相談を試す](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[画面例](interface.md#相談する)　·　[事例ごとに読む](https://muratataturo.github.io/japan-law-as-code/#results/consult)　·　[全件のJSON](consult-replay.json)　·　[回答を再現するコード](../scripts/walk-consult.ts)
 
-[配信用ビルド d1bd434](https://github.com/muratataturo/japan-law-as-code/tree/d1bd4348d7605eb0a39aa55830b217e27e38dbd5)の「相談する」をChromeの幅390px、高さ844pxの画面で操作しました。152テーマの[事例](../src/examples/index.ts)を1件ずつ再現し、画面に現れた計2,834問に対応しました。各回は空の相談欄にテーマ名を入力して開始します。画面が聞いた項目にだけ事例の値で答え、記載のない項目では「わからないので後で答える」を選びます。
+[配信用ビルド ccf6b57](https://github.com/muratataturo/japan-law-as-code/tree/ccf6b572a2b8cd500132f059d85c79f54beb2a97)の「相談する」をChromeの幅390px、高さ844pxの画面で操作しました。152テーマの[事例](../src/examples/index.ts)を1件ずつ再現し、画面に現れた計2,834問に対応しました。各回は空の相談欄にテーマ名を入力して開始します。画面が聞いた項目にだけ事例の値で答え、記載のない項目では「わからないので後で答える」を選びます。
 
 複数のテーマを組み合わせる検査は[別の84例](compound.md#過去の検査を画面で再現する)にまとめています。年収の比較や追質問を含む[画面の記録](interface.md#相談する)も参照してください。
 
