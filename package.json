@@ -30,6 +30,7 @@
     "classifier": "node scripts/classifier.ts",
     "external:municipal": "node scripts/sample-municipal.ts",
     "external:sample": "node scripts/sample-external.ts",
+    "external:replay": "node scripts/replay-external.ts",
     "evaluate:ask": "node scripts/evaluate-ask.ts",
     "matrix": "node scripts/matrix.ts",
     "mutations": "node scripts/mutations.ts",
