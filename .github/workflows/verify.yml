@@ -87,13 +87,31 @@ jobs:
     concurrency:
       group: pages
       cancel-in-progress: false
+      queue: max
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.publish.outputs.page_url }}
     steps:
+      # Check after taking the Pages lock. Slow browser runs can finish out of push order.
+      - name: Confirm the tested commit still heads main
+        id: revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          [[ "$head" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Invalid main revision"; exit 1; }
+          if [[ "$head" == "$GITHUB_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipping $GITHUB_SHA because main is now $head"
+          fi
       - name: Deploy the exact artifact checked by Playwright
+        if: steps.revision.outputs.current == 'true'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: publish
