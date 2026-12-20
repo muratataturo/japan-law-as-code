@@ -671,5 +671,75 @@
     "sha256": "b9f9a7aaa2a672c1102c17b5447a279d1d79317b160f259f9026a83c3848260e",
     "bytes": 12514,
     "checked": "2026-12-21"
+  },
+  "npsRetired": {
+    "title": "日本年金機構「配偶者が退職したときの国民年金の届出」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/20120306-11.html",
+    "sha256": "2f76007954c4a410aad31e19c8f8986e43d68c83e61627b39a15a77d55032e15",
+    "bytes": 23971,
+    "checked": "2026-12-21"
+  },
+  "npsJob": {
+    "title": "日本年金機構「配偶者が転職・退職したときの手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20120712.html",
+    "sha256": "9daa0b58bbe1dc73a0b51532a7a3d5e13b886e35a7c47d056fc9612cc427245e",
+    "bytes": 28892,
+    "checked": "2026-12-21"
+  },
+  "npsCoverage": {
+    "title": "日本年金機構「国民年金に加入する人」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/seidosetsumei/20140116.html",
+    "sha256": "cc392113da4a76cf5b25de6a61739cad29354b58b56ee2eacb57c962343bdf9d",
+    "bytes": 24744,
+    "checked": "2026-12-21"
+  },
+  "npsParttime": {
+    "title": "日本年金機構「2026年10月の短時間労働者の賃金要件撤廃」",
+    "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html",
+    "sha256": "2a92370dfa5554a182cadcd896cecb70d3c04a58f74c831ffce9abd230392e09",
+    "bytes": 25137,
+    "checked": "2026-12-21"
+  },
+  "npsAbroad": {
+    "title": "日本年金機構「海外居住と国民年金の任意加入手続き」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140627-02.html",
+    "sha256": "65a97f24cdb1e528debf7b640686a1e3f3b5da46b6e5266bc1ff341e6440b27a",
+    "bytes": 30420,
+    "checked": "2026-12-21"
+  },
+  "npsPay": {
+    "title": "日本年金機構「国民年金保険料の納付方法」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/hokenryo/seidosetsumei/20121003-01.html",
+    "sha256": "1f10487909d5589e94e70d271ae44e20da60bb79eec52007a70bf082f16b2ac4",
+    "bytes": 25553,
+    "checked": "2026-12-21"
+  },
+  "npsAmount": {
+    "title": "日本年金機構「国民年金保険料の変遷と改定率」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryogaku.html",
+    "sha256": "b4c5372c873dfc3621b2b0f875696322ab7098246f5f868b02a972f993a264b6",
+    "bytes": 36979,
+    "checked": "2026-12-21"
+  },
+  "npsSplit": {
+    "title": "日本年金機構「合意分割と老齢厚生年金の受給資格期間」",
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/seido/kyotsu/rikonbunkatsu/20140421-05.html",
+    "sha256": "00bc6aa505c00c8bdeca5620beab6ff00b4bb6864f61824e22f690e7a41c07f4",
+    "bytes": 24720,
+    "checked": "2026-12-21"
+  },
+  "npsShorttime": {
+    "title": "日本年金機構「短時間労働者の加入要件と4分の3基準」",
+    "url": "https://www.nenkin.go.jp/section/faq/kounen/tekiyoukakudai/tanjikan/shutokuyouken.html",
+    "sha256": "e2941baa5e7c5314cf69a96208955665ef41aa92debd52fa67281fef9778e194",
+    "bytes": 26431,
+    "checked": "2026-12-21"
+  },
+  "npsLost": {
+    "title": "日本年金機構「扶養から外れたときの年金の届出」",
+    "url": "https://www.nenkin.go.jp/section/faq/kokunen/seido/kanyu/haigusha/syuunyuuzouka.html",
+    "sha256": "8c765dafc595b8b0aa8992178bf48f5bc38a9d6b0eda74da7373e87ee663aec2",
+    "bytes": 26520,
+    "checked": "2026-12-21"
   }
 }

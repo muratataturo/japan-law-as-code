@@ -105,6 +105,8 @@ test('国民年金の加入と障害年金受給中の免除を分けて確認�
   await expect(card).toHaveCount(1)
   await expect(card).toContainText('法定免除')
   await expect(page.locator('main')).toContainText('厚生年金の加入と扶養')
+  await expect(card.getByText('注意点と根拠')).toBeVisible()
+  await card.locator('summary').click()
   await expect(card.getByRole('link', { name: /第89条/ })).toHaveAttribute('href', '#laws/text/pension/89')
   await fits(page)
   await checkA11y(page)

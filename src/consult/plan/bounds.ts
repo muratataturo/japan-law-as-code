@@ -6,6 +6,7 @@ import {
   unlimitedWork,
 } from './work-questions.ts'
 import { familyLoan } from './family-transfer.ts'
+import { pensionPurposes } from './pension-purposes.ts'
 
 // A topic word can describe context rather than the user's request. Only start
 // an intake when its questions can actually resolve the requested issue.
@@ -525,6 +526,13 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
     text = text.replace(/(?:遺族|障害)(?:基礎|厚生)?年金/g, '受給中の年金')
   const guard = limits[id]
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
+  // For a change in the spouse's employment, the filing obligation
+  // follows from the membership category. Show the procedure alongside it.
+  if (id === 'national' && pensionPurposes(text).household) return
+  if (id === 'pensionfee' && /納付方法|口座振替/.test(text)) {
+    const { payment, hasAmount } = pensionPurposes(text)
+    if (payment && hasAmount && !/免除|追納|滞納|還付|割引|未納|控除/.test(text)) return
+  }
   // One sentence can ask about both the due date and the office. A time
   // attached to a different procedure must not activate the family-register rule.
   if (

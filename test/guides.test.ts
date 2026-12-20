@@ -13,6 +13,12 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'pension-household': '妻が退職して厚生年金を出たら、夫の国民年金の届出が必要？',
+  'pension-coverage': 'どんな人が国民年金に入るの？',
+  'pension-expat': '海外在住でも国民年金に加入できますか',
+  'pension-payment': '国民年金保険料の納め方を知りたい',
+  'pension-revision': '国民年金の保険料はどうやって決まる？',
+  'pension-division': '離婚後の年金分割で老齢厚生年金の受給資格を満たせる？',
   'shift-change': '決まったシフトを一方的に変更されました。補償は？',
   'dismissal-validity': '解雇はどんな場合でも認められますか？',
   'dismissal-days': '20日前に予告されて解雇されました。予告期間が足りないときは？',
@@ -146,6 +152,8 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'pension-household': ['national'],
+      'pension-coverage': ['national'],
       'road-walk': ['walkedge'],
       'bike-strip': ['bikestrip'],
       'road-crossing': ['crossyield'],

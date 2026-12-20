@@ -134,3 +134,41 @@
 .guide-overview .text-link {
   min-height: 36px;
 }
+
+.guide-brief > strong {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  padding: 14px 16px 0;
+  font-size: 14px;
+  color: var(--deep);
+  line-height: 1.55;
+}
+.guide-brief > strong svg {
+  margin-top: 3px;
+}
+.guide-list .guide-brief > p {
+  padding: 6px 16px 2px;
+  line-height: 1.75;
+}
+.guide-brief summary {
+  grid-template-columns: auto 1fr auto;
+  padding: 8px 16px;
+  min-height: 44px;
+  font-size: 13px;
+  gap: 6px;
+}
+.guide-brief summary small {
+  font-size: 12px;
+  font-weight: 500;
+}
+.guide-brief details[open] summary svg {
+  transform: rotate(180deg);
+}
+.guide-brief details[open] summary {
+  box-shadow: inset 0 -1px #d5e2dd;
+}
+.guide-brief details .guide-basis {
+  padding: 4px 16px 14px;
+}
