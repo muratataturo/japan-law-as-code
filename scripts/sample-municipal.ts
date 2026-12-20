@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { councilQuestions } from './read-council.ts'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { digest, govArchive, sampleCorpus } from '../checks/external/sampling.ts'
 import { focusCorpus } from '../checks/external/focus.ts'
@@ -20,29 +20,7 @@ if (action === 'download' && !existsSync(file)) {
   writeFileSync(file, data, { flag: 'wx' })
 }
 if (!existsSync(file)) throw Error('npm run external:municipal -- download を先に実行してください。')
-const bytes = readFileSync(file)
-assert.equal(digest(bytes), council.sha256)
-
-// Only Python's standard ZIP and XML readers are needed to decode the pinned
-// workbook. Read column C by reference, omit phonetic guides and answers.
-const source = String.raw`
-from io import BytesIO
-import json, sys, zipfile, xml.etree.ElementTree as tree
-with zipfile.ZipFile(BytesIO(sys.stdin.buffer.read())) as book:
-    strings = tree.fromstring(book.read('xl/sharedStrings.xml'))
-    sheet = tree.fromstring(book.read('xl/worksheets/sheet1.xml'))
-    rows = []
-    for cell in sheet.findall('.//{*}c'):
-        ref = cell.get('r')
-        if ref[0] != 'C' or ref == 'C1':
-            continue
-        item = strings[int(cell.findtext('{*}v'))]
-        texts = item.findall('{*}t') + item.findall('{*}r/{*}t')
-        rows.append([int(ref[1:]), ''.join(t.text or '' for t in texts).strip()])
-    print(json.dumps(rows))
-`
-const column = JSON.parse(execFileSync('python3', ['-c', source], { input: bytes, encoding: 'utf8' }))
-assert.equal(digest(JSON.stringify(column)), council.columnSha256)
+const column = councilQuestions(readFileSync(file))
 const gov = readFileSync(dir + '/data.jsonl')
 assert.equal(digest(gov), govArchive.sha256)
 const corpus = sampleCorpus(gov.toString('utf8'))

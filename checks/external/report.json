@@ -1,0 +1,2673 @@
+{
+  "format": "jp-law-external-report/v1",
+  "baseline": "61be20fe868a11ec5252e133c3ef9298748f5e3a",
+  "candidate": "1c22e7ef8bfeb25942ff86de1d192257ed53accb",
+  "labels": "578ba194ae2cb9d6cd791586b23cd3b5f280bbf9",
+  "prior": [
+    "break",
+    "leave",
+    "designation",
+    "notice",
+    "conversion",
+    "postpartum",
+    "wage",
+    "wage-conversion",
+    "wage-commission",
+    "holiday",
+    "adult",
+    "election",
+    "period",
+    "registry",
+    "appeal",
+    "suit",
+    "court-day",
+    "inheritance",
+    "allowance",
+    "estate",
+    "income",
+    "gift",
+    "interest",
+    "damages",
+    "cancellation",
+    "consumer-delay",
+    "cooling",
+    "mail-return",
+    "minor",
+    "land",
+    "building",
+    "marriage",
+    "quorum",
+    "repass",
+    "amendment",
+    "stock",
+    "salary"
+  ],
+  "scores": {
+    "audit": {
+      "baseline": {
+        "size": 503,
+        "inScopeExact": {
+          "n": 2,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 3
+        },
+        "outOfScopeOpened": {
+          "n": 76,
+          "total": 493
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 493
+        },
+        "noCandidate": {
+          "n": 417,
+          "total": 493
+        },
+        "abstainInScope": {
+          "n": 7,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 10
+        },
+        "coverage": {
+          "n": 79,
+          "total": 503
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 79
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 99
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 13
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 112
+        }
+      },
+      "candidate": {
+        "size": 503,
+        "inScopeExact": {
+          "n": 5,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 2,
+          "total": 3
+        },
+        "outOfScopeOpened": {
+          "n": 38,
+          "total": 493
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 493
+        },
+        "noCandidate": {
+          "n": 455,
+          "total": 493
+        },
+        "abstainInScope": {
+          "n": 5,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 10
+        },
+        "coverage": {
+          "n": 43,
+          "total": 503
+        },
+        "exactWhenOpened": {
+          "n": 5,
+          "total": 43
+        },
+        "topicPrecision": {
+          "n": 7,
+          "total": 49
+        },
+        "topicRecall": {
+          "n": 7,
+          "total": 13
+        },
+        "topicF1": {
+          "n": 14,
+          "total": 62
+        }
+      },
+      "available": {
+        "baseline": {
+          "size": 495,
+          "inScopeExact": {
+            "n": 2,
+            "total": 2
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 76,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 417,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 2
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 2
+          },
+          "coverage": {
+            "n": 78,
+            "total": 495
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 78
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 98
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 3
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 101
+          }
+        },
+        "candidate": {
+          "size": 495,
+          "inScopeExact": {
+            "n": 2,
+            "total": 2
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 38,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 455,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 2
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 2
+          },
+          "coverage": {
+            "n": 40,
+            "total": 495
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 40
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 45
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 3
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 48
+          }
+        }
+      },
+      "clean": {
+        "baseline": {
+          "size": 500,
+          "inScopeExact": {
+            "n": 1,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 76,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 417,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 7
+          },
+          "coverage": {
+            "n": 78,
+            "total": 500
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 78
+          },
+          "topicPrecision": {
+            "n": 1,
+            "total": 97
+          },
+          "topicRecall": {
+            "n": 1,
+            "total": 8
+          },
+          "topicF1": {
+            "n": 2,
+            "total": 105
+          }
+        },
+        "candidate": {
+          "size": 500,
+          "inScopeExact": {
+            "n": 4,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 38,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 455,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 3,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 4,
+            "total": 7
+          },
+          "coverage": {
+            "n": 42,
+            "total": 500
+          },
+          "exactWhenOpened": {
+            "n": 4,
+            "total": 42
+          },
+          "topicPrecision": {
+            "n": 5,
+            "total": 47
+          },
+          "topicRecall": {
+            "n": 5,
+            "total": 8
+          },
+          "topicF1": {
+            "n": 10,
+            "total": 55
+          }
+        }
+      },
+      "partial": {
+        "baseline": {
+          "size": 3,
+          "inScopeExact": {
+            "n": 1,
+            "total": 3
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 2,
+            "total": 3
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 3
+          },
+          "coverage": {
+            "n": 1,
+            "total": 3
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 1
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 2
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 5
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 7
+          }
+        },
+        "candidate": {
+          "size": 3,
+          "inScopeExact": {
+            "n": 1,
+            "total": 3
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 2,
+            "total": 3
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 3
+          },
+          "coverage": {
+            "n": 1,
+            "total": 3
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 1
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 2
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 5
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 7
+          }
+        }
+      },
+      "noKnownOverlap": {
+        "baseline": {
+          "size": 502,
+          "inScopeExact": {
+            "n": 2,
+            "total": 9
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 76,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 417,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 6,
+            "total": 9
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 9
+          },
+          "coverage": {
+            "n": 79,
+            "total": 502
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 79
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 99
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 11
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 110
+          }
+        },
+        "candidate": {
+          "size": 502,
+          "inScopeExact": {
+            "n": 4,
+            "total": 9
+          },
+          "multiExact": {
+            "n": 1,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 38,
+            "total": 493
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 493
+          },
+          "noCandidate": {
+            "n": 455,
+            "total": 493
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 9
+          },
+          "recoverable": {
+            "n": 4,
+            "total": 9
+          },
+          "coverage": {
+            "n": 42,
+            "total": 502
+          },
+          "exactWhenOpened": {
+            "n": 4,
+            "total": 42
+          },
+          "topicPrecision": {
+            "n": 5,
+            "total": 47
+          },
+          "topicRecall": {
+            "n": 5,
+            "total": 11
+          },
+          "topicF1": {
+            "n": 10,
+            "total": 58
+          }
+        }
+      },
+      "overlap": {
+        "template": 0,
+        "similar": 0,
+        "page": 1
+      }
+    },
+    "focus": {
+      "baseline": {
+        "size": 224,
+        "inScopeExact": {
+          "n": 2,
+          "total": 16
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 2
+        },
+        "outOfScopeOpened": {
+          "n": 100,
+          "total": 208
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 208
+        },
+        "noCandidate": {
+          "n": 108,
+          "total": 208
+        },
+        "abstainInScope": {
+          "n": 10,
+          "total": 16
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 16
+        },
+        "coverage": {
+          "n": 106,
+          "total": 224
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 106
+        },
+        "topicPrecision": {
+          "n": 4,
+          "total": 123
+        },
+        "topicRecall": {
+          "n": 4,
+          "total": 18
+        },
+        "topicF1": {
+          "n": 8,
+          "total": 141
+        }
+      },
+      "candidate": {
+        "size": 224,
+        "inScopeExact": {
+          "n": 8,
+          "total": 16
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 2
+        },
+        "outOfScopeOpened": {
+          "n": 60,
+          "total": 208
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 208
+        },
+        "noCandidate": {
+          "n": 148,
+          "total": 208
+        },
+        "abstainInScope": {
+          "n": 5,
+          "total": 16
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 16
+        },
+        "coverage": {
+          "n": 71,
+          "total": 224
+        },
+        "exactWhenOpened": {
+          "n": 8,
+          "total": 71
+        },
+        "topicPrecision": {
+          "n": 10,
+          "total": 80
+        },
+        "topicRecall": {
+          "n": 10,
+          "total": 18
+        },
+        "topicF1": {
+          "n": 20,
+          "total": 98
+        }
+      },
+      "available": {
+        "baseline": {
+          "size": 212,
+          "inScopeExact": {
+            "n": 2,
+            "total": 4
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 100,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 108,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 4
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 4
+          },
+          "coverage": {
+            "n": 104,
+            "total": 212
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 104
+          },
+          "topicPrecision": {
+            "n": 4,
+            "total": 121
+          },
+          "topicRecall": {
+            "n": 4,
+            "total": 5
+          },
+          "topicF1": {
+            "n": 8,
+            "total": 126
+          }
+        },
+        "candidate": {
+          "size": 212,
+          "inScopeExact": {
+            "n": 2,
+            "total": 4
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 1
+          },
+          "outOfScopeOpened": {
+            "n": 60,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 148,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 1,
+            "total": 4
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 4
+          },
+          "coverage": {
+            "n": 63,
+            "total": 212
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 63
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 70
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 5
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 75
+          }
+        }
+      },
+      "clean": {
+        "baseline": {
+          "size": 215,
+          "inScopeExact": {
+            "n": 1,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 100,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 108,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 7
+          },
+          "coverage": {
+            "n": 102,
+            "total": 215
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 102
+          },
+          "topicPrecision": {
+            "n": 1,
+            "total": 117
+          },
+          "topicRecall": {
+            "n": 1,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 2,
+            "total": 124
+          }
+        },
+        "candidate": {
+          "size": 215,
+          "inScopeExact": {
+            "n": 5,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 60,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 148,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 2,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 5,
+            "total": 7
+          },
+          "coverage": {
+            "n": 65,
+            "total": 215
+          },
+          "exactWhenOpened": {
+            "n": 5,
+            "total": 65
+          },
+          "topicPrecision": {
+            "n": 5,
+            "total": 72
+          },
+          "topicRecall": {
+            "n": 5,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 10,
+            "total": 79
+          }
+        }
+      },
+      "partial": {
+        "baseline": {
+          "size": 9,
+          "inScopeExact": {
+            "n": 1,
+            "total": 9
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 9
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 9
+          },
+          "coverage": {
+            "n": 4,
+            "total": 9
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 4
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 6
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 11
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 17
+          }
+        },
+        "candidate": {
+          "size": 9,
+          "inScopeExact": {
+            "n": 3,
+            "total": 9
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 3,
+            "total": 9
+          },
+          "recoverable": {
+            "n": 5,
+            "total": 9
+          },
+          "coverage": {
+            "n": 6,
+            "total": 9
+          },
+          "exactWhenOpened": {
+            "n": 3,
+            "total": 6
+          },
+          "topicPrecision": {
+            "n": 5,
+            "total": 8
+          },
+          "topicRecall": {
+            "n": 5,
+            "total": 11
+          },
+          "topicF1": {
+            "n": 10,
+            "total": 19
+          }
+        }
+      },
+      "noKnownOverlap": {
+        "baseline": {
+          "size": 223,
+          "inScopeExact": {
+            "n": 2,
+            "total": 15
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 100,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 108,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 9,
+            "total": 15
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 15
+          },
+          "coverage": {
+            "n": 106,
+            "total": 223
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 106
+          },
+          "topicPrecision": {
+            "n": 4,
+            "total": 123
+          },
+          "topicRecall": {
+            "n": 4,
+            "total": 17
+          },
+          "topicF1": {
+            "n": 8,
+            "total": 140
+          }
+        },
+        "candidate": {
+          "size": 223,
+          "inScopeExact": {
+            "n": 7,
+            "total": 15
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 2
+          },
+          "outOfScopeOpened": {
+            "n": 60,
+            "total": 208
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 208
+          },
+          "noCandidate": {
+            "n": 148,
+            "total": 208
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 15
+          },
+          "recoverable": {
+            "n": 9,
+            "total": 15
+          },
+          "coverage": {
+            "n": 70,
+            "total": 223
+          },
+          "exactWhenOpened": {
+            "n": 7,
+            "total": 70
+          },
+          "topicPrecision": {
+            "n": 9,
+            "total": 79
+          },
+          "topicRecall": {
+            "n": 9,
+            "total": 17
+          },
+          "topicF1": {
+            "n": 18,
+            "total": 96
+          }
+        }
+      },
+      "overlap": {
+        "template": 0,
+        "similar": 0,
+        "page": 1
+      }
+    },
+    "municipal": {
+      "baseline": {
+        "size": 644,
+        "inScopeExact": {
+          "n": 2,
+          "total": 14
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 12,
+          "total": 630
+        },
+        "outOfScopeChoice": {
+          "n": 2,
+          "total": 630
+        },
+        "noCandidate": {
+          "n": 616,
+          "total": 630
+        },
+        "abstainInScope": {
+          "n": 12,
+          "total": 14
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 14
+        },
+        "coverage": {
+          "n": 14,
+          "total": 644
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 14
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 14
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 14
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 28
+        }
+      },
+      "candidate": {
+        "size": 644,
+        "inScopeExact": {
+          "n": 9,
+          "total": 14
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 11,
+          "total": 630
+        },
+        "outOfScopeChoice": {
+          "n": 2,
+          "total": 630
+        },
+        "noCandidate": {
+          "n": 617,
+          "total": 630
+        },
+        "abstainInScope": {
+          "n": 5,
+          "total": 14
+        },
+        "recoverable": {
+          "n": 9,
+          "total": 14
+        },
+        "coverage": {
+          "n": 20,
+          "total": 644
+        },
+        "exactWhenOpened": {
+          "n": 9,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 9,
+          "total": 20
+        },
+        "topicRecall": {
+          "n": 9,
+          "total": 14
+        },
+        "topicF1": {
+          "n": 18,
+          "total": 34
+        }
+      },
+      "available": {
+        "baseline": {
+          "size": 632,
+          "inScopeExact": {
+            "n": 2,
+            "total": 2
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 12,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 616,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 2
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 2
+          },
+          "coverage": {
+            "n": 14,
+            "total": 632
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 14
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 14
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 2
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 16
+          }
+        },
+        "candidate": {
+          "size": 632,
+          "inScopeExact": {
+            "n": 2,
+            "total": 2
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 11,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 617,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 2
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 2
+          },
+          "coverage": {
+            "n": 13,
+            "total": 632
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 13
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 13
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 2
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 15
+          }
+        }
+      },
+      "clean": {
+        "baseline": {
+          "size": 637,
+          "inScopeExact": {
+            "n": 1,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 12,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 616,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 6,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 7
+          },
+          "coverage": {
+            "n": 13,
+            "total": 637
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 13
+          },
+          "topicPrecision": {
+            "n": 1,
+            "total": 13
+          },
+          "topicRecall": {
+            "n": 1,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 2,
+            "total": 20
+          }
+        },
+        "candidate": {
+          "size": 637,
+          "inScopeExact": {
+            "n": 6,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 11,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 617,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 1,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 6,
+            "total": 7
+          },
+          "coverage": {
+            "n": 17,
+            "total": 637
+          },
+          "exactWhenOpened": {
+            "n": 6,
+            "total": 17
+          },
+          "topicPrecision": {
+            "n": 6,
+            "total": 17
+          },
+          "topicRecall": {
+            "n": 6,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 12,
+            "total": 24
+          }
+        }
+      },
+      "partial": {
+        "baseline": {
+          "size": 7,
+          "inScopeExact": {
+            "n": 1,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 6,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 1,
+            "total": 7
+          },
+          "coverage": {
+            "n": 1,
+            "total": 7
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 1
+          },
+          "topicPrecision": {
+            "n": 1,
+            "total": 1
+          },
+          "topicRecall": {
+            "n": 1,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 2,
+            "total": 8
+          }
+        },
+        "candidate": {
+          "size": 7,
+          "inScopeExact": {
+            "n": 3,
+            "total": 7
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 4,
+            "total": 7
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 7
+          },
+          "coverage": {
+            "n": 3,
+            "total": 7
+          },
+          "exactWhenOpened": {
+            "n": 3,
+            "total": 3
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 3
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 7
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 10
+          }
+        }
+      },
+      "noKnownOverlap": {
+        "baseline": {
+          "size": 644,
+          "inScopeExact": {
+            "n": 2,
+            "total": 14
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 12,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 616,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 12,
+            "total": 14
+          },
+          "recoverable": {
+            "n": 2,
+            "total": 14
+          },
+          "coverage": {
+            "n": 14,
+            "total": 644
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 14
+          },
+          "topicPrecision": {
+            "n": 2,
+            "total": 14
+          },
+          "topicRecall": {
+            "n": 2,
+            "total": 14
+          },
+          "topicF1": {
+            "n": 4,
+            "total": 28
+          }
+        },
+        "candidate": {
+          "size": 644,
+          "inScopeExact": {
+            "n": 9,
+            "total": 14
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 11,
+            "total": 630
+          },
+          "outOfScopeChoice": {
+            "n": 2,
+            "total": 630
+          },
+          "noCandidate": {
+            "n": 617,
+            "total": 630
+          },
+          "abstainInScope": {
+            "n": 5,
+            "total": 14
+          },
+          "recoverable": {
+            "n": 9,
+            "total": 14
+          },
+          "coverage": {
+            "n": 20,
+            "total": 644
+          },
+          "exactWhenOpened": {
+            "n": 9,
+            "total": 20
+          },
+          "topicPrecision": {
+            "n": 9,
+            "total": 20
+          },
+          "topicRecall": {
+            "n": 9,
+            "total": 14
+          },
+          "topicF1": {
+            "n": 18,
+            "total": 34
+          }
+        }
+      },
+      "overlap": {
+        "template": 0,
+        "similar": 0,
+        "page": 0
+      }
+    },
+    "two": {
+      "baseline": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 0,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 10
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 6,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 10
+        },
+        "coverage": {
+          "n": 4,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 25
+        }
+      },
+      "candidate": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 4,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 4,
+          "total": 10
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 4,
+          "total": 10
+        },
+        "coverage": {
+          "n": 10,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 4,
+          "total": 10
+        },
+        "topicPrecision": {
+          "n": 14,
+          "total": 14
+        },
+        "topicRecall": {
+          "n": 14,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 28,
+          "total": 34
+        }
+      },
+      "available": {
+        "baseline": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        },
+        "candidate": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        }
+      },
+      "clean": {
+        "baseline": {
+          "size": 10,
+          "inScopeExact": {
+            "n": 0,
+            "total": 10
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 10
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 6,
+            "total": 10
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 10
+          },
+          "coverage": {
+            "n": 4,
+            "total": 10
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 4
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 5
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 25
+          }
+        },
+        "candidate": {
+          "size": 10,
+          "inScopeExact": {
+            "n": 4,
+            "total": 10
+          },
+          "multiExact": {
+            "n": 4,
+            "total": 10
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 10
+          },
+          "recoverable": {
+            "n": 4,
+            "total": 10
+          },
+          "coverage": {
+            "n": 10,
+            "total": 10
+          },
+          "exactWhenOpened": {
+            "n": 4,
+            "total": 10
+          },
+          "topicPrecision": {
+            "n": 14,
+            "total": 14
+          },
+          "topicRecall": {
+            "n": 14,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 28,
+            "total": 34
+          }
+        }
+      },
+      "partial": {
+        "baseline": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        },
+        "candidate": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        }
+      },
+      "noKnownOverlap": {
+        "baseline": {
+          "size": 10,
+          "inScopeExact": {
+            "n": 0,
+            "total": 10
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 10
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 6,
+            "total": 10
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 10
+          },
+          "coverage": {
+            "n": 4,
+            "total": 10
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 4
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 5
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 25
+          }
+        },
+        "candidate": {
+          "size": 10,
+          "inScopeExact": {
+            "n": 4,
+            "total": 10
+          },
+          "multiExact": {
+            "n": 4,
+            "total": 10
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 10
+          },
+          "recoverable": {
+            "n": 4,
+            "total": 10
+          },
+          "coverage": {
+            "n": 10,
+            "total": 10
+          },
+          "exactWhenOpened": {
+            "n": 4,
+            "total": 10
+          },
+          "topicPrecision": {
+            "n": 14,
+            "total": 14
+          },
+          "topicRecall": {
+            "n": 14,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 28,
+            "total": 34
+          }
+        }
+      },
+      "overlap": {
+        "template": 0,
+        "similar": 0,
+        "page": 0
+      }
+    },
+    "mixed": {
+      "baseline": {
+        "size": 20,
+        "inScopeExact": {
+          "n": 1,
+          "total": 20
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 13,
+          "total": 20
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 20
+        },
+        "coverage": {
+          "n": 7,
+          "total": 20
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 9
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 29
+        }
+      },
+      "candidate": {
+        "size": 20,
+        "inScopeExact": {
+          "n": 9,
+          "total": 20
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 20
+        },
+        "recoverable": {
+          "n": 12,
+          "total": 20
+        },
+        "coverage": {
+          "n": 12,
+          "total": 20
+        },
+        "exactWhenOpened": {
+          "n": 9,
+          "total": 12
+        },
+        "topicPrecision": {
+          "n": 12,
+          "total": 15
+        },
+        "topicRecall": {
+          "n": 12,
+          "total": 20
+        },
+        "topicF1": {
+          "n": 24,
+          "total": 35
+        }
+      },
+      "available": {
+        "baseline": {
+          "size": 3,
+          "inScopeExact": {
+            "n": 1,
+            "total": 3
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 3
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 3
+          },
+          "coverage": {
+            "n": 3,
+            "total": 3
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 3
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 5
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 3
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 8
+          }
+        },
+        "candidate": {
+          "size": 3,
+          "inScopeExact": {
+            "n": 2,
+            "total": 3
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 3
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 3
+          },
+          "coverage": {
+            "n": 3,
+            "total": 3
+          },
+          "exactWhenOpened": {
+            "n": 2,
+            "total": 3
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 4
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 3
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 7
+          }
+        }
+      },
+      "clean": {
+        "baseline": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        },
+        "candidate": {
+          "size": 0,
+          "inScopeExact": {
+            "n": 0,
+            "total": 0
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 0,
+            "total": 0
+          },
+          "recoverable": {
+            "n": 0,
+            "total": 0
+          },
+          "coverage": {
+            "n": 0,
+            "total": 0
+          },
+          "exactWhenOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "topicPrecision": {
+            "n": 0,
+            "total": 0
+          },
+          "topicRecall": {
+            "n": 0,
+            "total": 0
+          },
+          "topicF1": {
+            "n": 0,
+            "total": 0
+          }
+        }
+      },
+      "partial": {
+        "baseline": {
+          "size": 20,
+          "inScopeExact": {
+            "n": 1,
+            "total": 20
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 13,
+            "total": 20
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 20
+          },
+          "coverage": {
+            "n": 7,
+            "total": 20
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 7
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 9
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 29
+          }
+        },
+        "candidate": {
+          "size": 20,
+          "inScopeExact": {
+            "n": 9,
+            "total": 20
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 8,
+            "total": 20
+          },
+          "recoverable": {
+            "n": 12,
+            "total": 20
+          },
+          "coverage": {
+            "n": 12,
+            "total": 20
+          },
+          "exactWhenOpened": {
+            "n": 9,
+            "total": 12
+          },
+          "topicPrecision": {
+            "n": 12,
+            "total": 15
+          },
+          "topicRecall": {
+            "n": 12,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 24,
+            "total": 35
+          }
+        }
+      },
+      "noKnownOverlap": {
+        "baseline": {
+          "size": 20,
+          "inScopeExact": {
+            "n": 1,
+            "total": 20
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 13,
+            "total": 20
+          },
+          "recoverable": {
+            "n": 3,
+            "total": 20
+          },
+          "coverage": {
+            "n": 7,
+            "total": 20
+          },
+          "exactWhenOpened": {
+            "n": 1,
+            "total": 7
+          },
+          "topicPrecision": {
+            "n": 3,
+            "total": 9
+          },
+          "topicRecall": {
+            "n": 3,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 6,
+            "total": 29
+          }
+        },
+        "candidate": {
+          "size": 20,
+          "inScopeExact": {
+            "n": 9,
+            "total": 20
+          },
+          "multiExact": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeOpened": {
+            "n": 0,
+            "total": 0
+          },
+          "outOfScopeChoice": {
+            "n": 0,
+            "total": 0
+          },
+          "noCandidate": {
+            "n": 0,
+            "total": 0
+          },
+          "abstainInScope": {
+            "n": 8,
+            "total": 20
+          },
+          "recoverable": {
+            "n": 12,
+            "total": 20
+          },
+          "coverage": {
+            "n": 12,
+            "total": 20
+          },
+          "exactWhenOpened": {
+            "n": 9,
+            "total": 12
+          },
+          "topicPrecision": {
+            "n": 12,
+            "total": 15
+          },
+          "topicRecall": {
+            "n": 12,
+            "total": 20
+          },
+          "topicF1": {
+            "n": 24,
+            "total": 35
+          }
+        }
+      },
+      "overlap": {
+        "template": 0,
+        "similar": 0,
+        "page": 0
+      }
+    }
+  },
+  "sha256": "d17c3fd47ca5fe4bd8cd8eac31ba3ae5768c3f48b88bff2a58ef47cfa0fe648d"
+}
