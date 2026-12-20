@@ -1,9 +1,10 @@
+import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
 import { changedShift } from './plan/work-questions.ts'
 import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
 export type Clarification = {
-  subject: 'road' | 'shift'
+  subject: 'road' | 'shift' | 'tax-notice'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -14,6 +15,27 @@ export type Clarification = {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    noticeMail.test(q) &&
+    taxMail.test(q) &&
+    /納税通知書/.test(q) &&
+    !cityNotice.test(q) &&
+    !taxTypes.test(q) &&
+    !/過去|昨年|来年|退職|転職|(?:19|20)(?!26)\d\d年度|令和(?!8年|八年)\d+年度/.test(q)
+  )
+    return {
+      subject: 'tax-notice',
+      prompt: 'どの税金の納税通知書ですか？',
+      detail:
+        '税目と自治体、年度で発送時期が変わります。選択すると、確認先と横浜市または神奈川県の例を表示します。',
+      options: [
+        ['個人住民税（普通徴収）', '自分で納付する場合'],
+        ['個人住民税（給与の特別徴収）', '勤務先で通知を受け取る場合'],
+        ['固定資産税・都市計画税', '土地や家屋などのある自治体'],
+        ['自動車税', '軽自動車を除く、都道府県の通知'],
+        ['軽自動車税', '原付や軽自動車など、市区町村の通知'],
+      ].map(([label, hint]) => ({ label, hint, question: label + 'の' + text })),
+    }
   if (changedShift(q) === 'ask')
     return {
       subject: 'shift',

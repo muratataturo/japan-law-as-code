@@ -1,3 +1,5 @@
+import { abandonFirst, afterAbandonment } from './case-context.ts'
+
 // A tax amount, a filing period and the subject of paperwork can share
 // all their nouns. Require a time question about the specific procedure.
 const time =
@@ -67,6 +69,7 @@ export function successionTopics(
     renounce,
     civilAllowed &&
       (timeQuestion ||
+        (abandonFirst.test(s) && !afterAbandonment.test(s)) ||
         /伸長/.test(s) ||
         /^(?:相続放棄|相続の放棄)(?:は|について)?(?:教えて)?[?。]*$/.test(s)),
   )
