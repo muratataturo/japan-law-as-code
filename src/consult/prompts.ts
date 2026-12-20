@@ -29,6 +29,71 @@ const pay = {
 
 // Wording only. The engine determines which fields are missing and whether to stop.
 const prompts: Record<string, Record<string, string>> = {
+  standardpay: {
+    remuneration: '算定した健康保険の報酬月額はいくらですか？',
+    applicability: '健康保険の報酬月額として確認した金額ですか？',
+  },
+  sick: {
+    absent: '今回、続けて何日間働けませんでしたか？',
+    average: '支給開始月までの12か月の標準報酬月額の平均はいくらですか？',
+    applicability: '健康保険の本人が初めて連続で休む場合ですか？',
+  },
+  maternity: {
+    expectedBirth: '出産予定日はいつでしたか？',
+    actualBirth: '実際に出産したのはいつですか？',
+    average: '支給開始月までの12か月の標準報酬月額の平均はいくらですか？',
+    applicability: '出産と休業の条件に当てはまるのはどれですか？',
+  },
+  baby: {
+    infants: '今回、何人のお子さんを出産しましたか？',
+    applicability: '協会けんぽの加入者や被扶養者で、どの区分ですか？',
+  },
+  benefitlimit: {
+    trigger: '給付の対象日はいつですか？',
+    applicability: 'どの健康保険給付の請求を確認しますか？',
+  },
+  voluntary: {
+    retired: '退職日はいつですか？',
+    continuous: '退職日まで継続して被保険者だったのは満何か月ですか？',
+    applicability: '退職後の健康保険はどの条件ですか？',
+  },
+  nhi: {
+    retired: '勤務先の退職日はいつですか？',
+    applicability: '退職翌日から市区町村の国保に加入する場合ですか？',
+  },
+  copay: {
+    born: '受診した方の生年月日はいつですか？',
+    serviceDay: '診療を受けたのはいつですか？',
+    applicability: '保険の種類と所得の区分はどれですか？',
+  },
+  seniorcover: {
+    age: '確認する時点で満何歳ですか？',
+    applicability: '広域連合の区域内の住所や障害認定の状況はどうですか？',
+  },
+  seniorrate: { applicability: '後期高齢者医療の所得区分はどれですか？' },
+  carecover: {
+    age: '確認する時点で満何歳ですか？',
+    applicability: '市区町村内に住所があり、医療保険に加入していますか？',
+  },
+  childamount: {
+    underThree: '支給対象のうち、3歳の誕生月までの区分は何人ですか？',
+    older: '支給対象のうち、3歳の誕生月を過ぎた区分は何人ですか？',
+    siblings: '多子加算で数える年長のきょうだいは何人ですか？',
+    applicability: '支給対象と多子加算に含める人数は確認済みですか？',
+  },
+  childage: {
+    born: '対象のお子さんの生年月日はいつですか？',
+    applicability: 'お子さんの年齢の区切りを確認しますか？',
+  },
+  childrequest: {
+    eventDay: '出生日または前住所地での転出予定日はいつですか？',
+    applied: '認定請求が受理された日はいつですか？',
+    applicability: '何をきっかけに児童手当を申請しましたか？',
+  },
+  childmonth: {
+    coveredDay: '何月分の児童手当を確認しますか？',
+    applicability: '受給中の通常の支払いですか？',
+  },
   national: {
     age: '今、おいくつですか？',
     applicability: '国内の住所、厚生年金の加入、配偶者の扶養状況はどれに当たりますか？',

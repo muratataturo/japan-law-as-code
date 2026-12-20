@@ -1,5 +1,42 @@
 // Public navigation only. Do not put the question, inferred facts or a search term in the URL.
+import { medicalGuides as g } from '../rules/medical.ts'
 const sources = [
+  {
+    id: 'child',
+    owner: 'こども家庭庁',
+    title: '児童手当のよくある質問',
+    url: g.childFAQ.url,
+    match: /児童手当/,
+  },
+  {
+    id: 'injury',
+    owner: '協会けんぽ',
+    title: '傷病手当金の条件と手続き',
+    url: g.sick.url,
+    match: /(?<!雇用保険の)傷病手当金/,
+  },
+  {
+    id: 'maternity',
+    owner: '協会けんぽ',
+    title: '出産手当金の条件と手続き',
+    url: g.maternity.url,
+    match: /出産手当金|産休手当/,
+  },
+  {
+    id: 'birth',
+    owner: '協会けんぽ',
+    title: '出産育児一時金と受け取り方',
+    url: g.birth.url,
+    match: /出産(?:育児)?一時金/,
+  },
+  { id: 'extend', owner: '協会けんぽ', title: '退職後の任意継続', url: g.extend.url, match: /任意継続/ },
+  {
+    id: 'nhi',
+    owner: '厚生労働省',
+    title: '国民健康保険の加入・脱退手続き',
+    url: g.nhi.url,
+    match: /国民健康保険|国保/,
+  },
   {
     id: 'marriage',
     owner: '日本年金機構',

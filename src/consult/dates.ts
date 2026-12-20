@@ -68,7 +68,44 @@ const proceedings = {
 }
 // Distinct clues for the dates of an event, receipt of information and dispatch.
 // A date in the question alone is never treated as all of them.
+const retired = {
+  before: /(?:退職日|退職した日)(?:は|が|:)?$/,
+  after: /^(?:付(?:け)?で|に)?(?:会社を)?退職(?!日から|金|後)/,
+}
 const roles: Record<string, Record<string, Clue>> = {
+  childage: { born },
+  copay: {
+    born,
+    serviceDay: { before: /(?:受診日|診療日)(?:は|が|:)?$/, after: /^(?:に)?(?:受診|診療を受け)/ },
+  },
+  maternity: {
+    expectedBirth: {
+      before: /(?:出産予定日|お産の予定日)(?:は|が|:)?$/,
+      after: /^(?:が|の|に)?(?:出産予定日|出産予定(?:で|だった|の|[、。!?]))/,
+    },
+    actualBirth: {
+      before: /(?<!予定)(?:実際の)?出産日(?:は|が|:)?$/,
+      after: /^(?:に)?(?:実際に)?出産(?!予定|手当|育児|一時金)/,
+    },
+  },
+  voluntary: { retired },
+  nhi: { retired },
+  benefitlimit: {
+    trigger: {
+      before: /(?:対象日|出産日|休業日|労務不能日|診療日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:受診しま|休んだ分|出産した分)/,
+    },
+  },
+  childrequest: {
+    eventDay: {
+      before: /(?:出生日|転出予定日|生まれた日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:生まれ|出生(?!届)|転出予定)/,
+    },
+    applied: {
+      before: /(?:申請日|受理日|認定請求日)(?:は|が|:)?$/,
+      after: /^(?:に)?(?:児童手当を)?(?:申請(?:し|[、。!?])|受理|認定請求)/,
+    },
+  },
   pensionstart: { born },
   adult: { born, on: { before: /(?:基準日|確認日|判定日)(?:が|は|:)?$/, after: /^(?:の)?(?:時点|現在)/ } },
   election: {

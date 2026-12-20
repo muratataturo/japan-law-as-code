@@ -796,10 +796,198 @@ export const insuranceExamples: ConsultExample[] = [
   { question: '年金の定期振込日と国民年金の支払期限を比較して', expected: ['pensionpay', 'pensiondue'] },
   { question: '育児時間と雇用保険の加入条件はどう違う？', expected: ['feeding', 'jobcover'] },
 ]
+export const medicalExamples: ConsultExample[] = [
+  { question: '健康保険の標準報酬月額は何等級？傷病手当金の計算方法は？', expected: ['standardpay', 'sick'] },
+  { question: '傷病手当金は何日分で、いつまでに申請するの？', expected: ['sick', 'benefitlimit'] },
+  { question: '出産育児一時金と出産手当金の違いとそれぞれの金額を知りたい', expected: ['baby', 'maternity'] },
+  { question: '退職後に任意継続する期限と国保へ切り替える期限の違いは？', expected: ['voluntary', 'nhi'] },
+  {
+    question: '国保の窓口負担は何割？後期高齢者医療の自己負担割合も教えて',
+    expected: ['copay', 'seniorrate'],
+  },
+  {
+    question: '介護保険と後期高齢者医療はそれぞれ何歳から加入するの？',
+    expected: ['carecover', 'seniorcover'],
+  },
+  { question: '児童手当の申請期限と振込月は？', expected: ['childrequest', 'childmonth'] },
+  { question: '児童手当は何歳までもらえる？第3子の加算と月額は？', expected: ['childage', 'childamount'] },
+  {
+    question: '2026年3月31日に退職。任意継続と国保の加入期限について。',
+    expected: ['voluntary', 'nhi'],
+    fields: { voluntary: { retired: '2026-03-31', continuous: null }, nhi: { retired: '2026-03-31' } },
+  },
+  {
+    question: '退職前に健保に継続加入2か月。国民健康保険の届出期限と任意継続の申出期限を比較したい',
+    expected: ['voluntary', 'nhi'],
+    fields: { voluntary: { continuous: 2 }, nhi: { retired: null } },
+  },
+  {
+    question: '退職した後、国民年金の加入条件と国民健康保険の切り替え期限を教えて',
+    expected: ['national', 'nhi'],
+  },
+  {
+    question: '雇用保険の加入条件、健康保険の標準報酬月額の等級の決め方は？',
+    expected: ['jobcover', 'standardpay'],
+  },
+  {
+    question: '退職後の任意継続の加入条件と失業手当の待期期間を知りたい',
+    expected: ['voluntary', 'jobwait'],
+  },
+  {
+    question: '年収5000万のそれぞれの税金と児童手当の月額を知りたい。',
+    expected: ['salary', 'childamount'],
+    fields: { childamount: { older: null, siblings: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収650万円の税金と、傷病手当金の金額は？',
+    expected: ['salary', 'sick'],
+    fields: { sick: { absent: null, average: null } },
+    gross: 6500000,
+  },
+  {
+    question: '給与収入は1200万円、所得税と住民税の内訳、それと出産育児一時金はいくら？',
+    expected: ['salary', 'baby'],
+    fields: { baby: { infants: null } },
+    gross: 12000000,
+  },
+  {
+    question: '健康保険の報酬月額は31万円。標準報酬月額は何等級で、出産手当金は何日分？',
+    expected: ['standardpay', 'maternity'],
+    fields: { standardpay: { remuneration: 310000 }, maternity: { average: null } },
+  },
+  {
+    question: '連続で10日休んだ。標準報酬月額の平均は30万円。傷病手当金は何日分、申請期限も知りたい',
+    expected: ['sick', 'benefitlimit'],
+    fields: { sick: { absent: 10, average: 300000 }, benefitlimit: { trigger: null, applicability: null } },
+  },
+  {
+    question: '出産手当金と傷病手当金の額の違いは？傷病手当金の平均標準報酬月額は28万円。',
+    expected: ['maternity', 'sick'],
+    fields: { maternity: { average: null }, sick: { average: null } },
+  },
+  { question: '傷病手当金の待期と失業手当の待期はそれぞれ何日？', expected: ['sick', 'jobwait'] },
+  {
+    question: '病気で休んだら傷病手当金、会社の都合で休んだら休業手当。それぞれの金額を教えて',
+    expected: ['sick', 'suspension'],
+  },
+  { question: '傷病手当金と年次有給休暇の日数を確認したい', expected: ['sick', 'leave'] },
+  {
+    question: '出産予定日は令和8年10月31日、実際の出産日は2026年11月3日。出産手当金と一時金の額は？',
+    expected: ['maternity', 'baby'],
+    fields: {
+      maternity: { expectedBirth: '2026-10-31', actualBirth: '2026-11-03' },
+      baby: { infants: null },
+    },
+  },
+  {
+    question: '双子を出産しました。出産育児一時金の金額、申請期限も知りたい',
+    expected: ['baby', 'benefitlimit'],
+    fields: { baby: { infants: 2, applicability: null } },
+  },
+  {
+    question: '子どもを産むと出産手当金と出産一時金はそれぞれいくら？児童手当は何歳まで？',
+    expected: ['maternity', 'baby', 'childage'],
+  },
+  { question: '出産育児一時金はいくらですか。産後休業はいつまでですか。', expected: ['baby', 'postpartum'] },
+  { question: '出産手当金を計算したい。産前休業は何週前から？', expected: ['maternity', 'prenatal'] },
+  { question: '出産間近です。出生届の期限と出産育児一時金の額は？', expected: ['registry', 'baby'] },
+  {
+    question: '出産手当金の金額と請求期限、産後パパ育休は何日取れますか？',
+    expected: ['maternity', 'benefitlimit', 'papaleave'],
+  },
+  {
+    question: '出産一時金はいくら？児童手当の申請が遅れたら何月分から？',
+    expected: ['baby', 'childrequest'],
+  },
+  {
+    question: '子どもが生まれました。出生届と児童手当の申請期限を教えて',
+    expected: ['registry', 'childrequest'],
+  },
+  {
+    question: '申請日は2026年4月7日で、出生日は令和8年3月31日。児童手当は何月分からで、何月に支払い？',
+    expected: ['childrequest', 'childmonth'],
+    fields: {
+      childrequest: { eventDay: '2026-03-31', applied: '2026-04-07' },
+      childmonth: { coveredDay: null },
+    },
+  },
+  {
+    question: '2026年7月分の児童手当はいつ振り込まれますか？月額も知りたい',
+    expected: ['childmonth', 'childamount'],
+    fields: { childmonth: { coveredDay: '2026-07-01' } },
+  },
+  {
+    question: '令和8年8月分の児童手当の振り込みはいつ？対象年齢は何歳まで？',
+    expected: ['childmonth', 'childage'],
+    fields: { childmonth: { coveredDay: '2026-08-01' }, childage: { born: null } },
+  },
+  {
+    question: '児童手当。3歳未満が1人、3歳以上の支給対象が2人、年長のきょうだいは0人。月額と振込月は？',
+    expected: ['childamount', 'childmonth'],
+    fields: { childamount: { underThree: 1, older: 2, siblings: 0 } },
+  },
+  {
+    question: '2023年4月1日生まれ。児童手当は何歳まで？月額はいくら？',
+    expected: ['childage', 'childamount'],
+    fields: { childage: { born: '2023-04-01' }, childamount: { underThree: null, older: null } },
+  },
+  { question: '児童手当の対象年齢と、子の看護等休暇の日数を確認したい', expected: ['childage', 'childcare'] },
+  {
+    question: '児童手当の15日特例と定期支払月、それに第3子加算も教えて',
+    expected: ['childrequest', 'childmonth', 'childamount'],
+  },
+  {
+    question: '児童手当と年金の振込月は？2026年11月分の児童手当について',
+    expected: ['childmonth', 'pensionpay'],
+    fields: { childmonth: { coveredDay: null }, pensionpay: { coveredDay: null } },
+  },
+  {
+    question: '児童手当はいつまでに申請？申請書はどこでもらえるの？',
+    expected: ['childrequest'],
+    warnings: ['児童手当の書類'],
+  },
+  {
+    question: '生年月日は2020年9月3日。受診日は2026年12月1日。国保の窓口負担は何割？児童手当は何歳まで？',
+    expected: ['copay', 'childage'],
+    fields: { copay: { born: '2020-09-03', serviceDay: '2026-12-01' }, childage: { born: null } },
+  },
+  { question: '後期高齢者医療の加入年齢、医療費の窓口負担は何割？', expected: ['seniorcover', 'seniorrate'] },
+  {
+    question: '現在65歳です。介護保険は何号？後期高齢者医療はいつから加入？',
+    expected: ['carecover', 'seniorcover'],
+    fields: { carecover: { age: 65 }, seniorcover: { age: 65 } },
+  },
+  {
+    question: '後期高齢者医療の負担割合と、介護保険の加入年齢を知りたい',
+    expected: ['seniorrate', 'carecover'],
+  },
+  { question: '病院での自己負担は何割？高額療養費の申請期限も知りたい', expected: ['copay', 'benefitlimit'] },
+  { question: '介護保険の加入年齢と介護休業の上限日数は？', expected: ['carecover', 'careleave'] },
+  { question: '介護保険は何歳から、国民年金は何歳まで加入？', expected: ['carecover', 'national'] },
+  { question: '傷病手当金の金額と申請書の書き方が気になる', expected: ['sick'], warnings: ['振込日、書類'] },
+  {
+    question: '国保に加入する期限は？任意継続の保険料も計算できる？',
+    expected: ['nhi'],
+    warnings: ['退職後の保険料'],
+  },
+  {
+    question: '給与年収800万円の税金と任意継続の保険料は？',
+    expected: ['salary'],
+    gross: 8000000,
+    warnings: ['退職後の保険料'],
+  },
+  {
+    question: '児童手当の振り込み口座を変える方法と、出生届の期限を教えて',
+    expected: ['registry'],
+    warnings: ['児童手当の書類'],
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...medicalExamples,
   ...insuranceExamples,
 ]

@@ -17,6 +17,14 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  standardpay: { remuneration: [200000, 290000, 300000, 500000] },
+  sick: { absent: [3, 4, 10, 30], average: [170000, 200000, 300000, 400000] },
+  maternity: { average: [170000, 200000, 300000, 400000] },
+  baby: { infants: [1, 2, 3] },
+  voluntary: { continuous: [1, 2, 6, 12, 24] },
+  seniorcover: { age: [64, 65, 74, 75, 80] },
+  carecover: { age: [39, 40, 64, 65, 75] },
+  childamount: { underThree: [0, 1, 2, 3], older: [0, 1, 2, 3], siblings: [0, 1, 2, 3] },
   national: { age: [19, 20, 30, 59, 60] },
   kosei: { age: [18, 20, 65, 69, 70] },
   pensionbase: { age: [60, 64, 65, 70], qualified: [60, 119, 120, 240, 480] },

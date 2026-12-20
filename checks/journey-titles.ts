@@ -1,4 +1,12 @@
 export const titles: Record<string, string> = {
+  'health-grade': '健保の報酬等級と休業中の給付',
+  'health-time': '療養中の給付と申請期限',
+  'childbirth-pay': '出産の一時金と産休中の日額',
+  'health-options': '退職後の医療保険の期限',
+  'medical-age': '窓口負担の違い',
+  'care-age': '介護保険と後期高齢者医療の対象',
+  'child-claim': '児童手当の申請と支払い',
+  'child-siblings': 'きょうだいと支給対象の年齢',
   membership: '加入年齢の違い',
   oldage: '老齢基礎年金と老齢厚生年金',
   firstmonth: '支給開始と振込日',

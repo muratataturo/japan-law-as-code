@@ -1036,3 +1036,24 @@
     display: none;
   }
 }
+
+.statute-grid.family-grid table {
+  min-width: 46em;
+}
+.statute-grid.grades-grid table {
+  min-width: 34em;
+}
+.statute-grid.family-grid th {
+  border: 1px solid #d7e5db;
+  background: #f2f7f2;
+}
+.statute-grid.family-grid tbody th {
+  font-weight: 540;
+}
+.statute-grid.family-grid:not(.dates-grid):not(.leave-grid) td {
+  width: 42%;
+  line-height: 1.95;
+}
+.statute-grid.grades-grid:not(.dates-grid):not(.leave-grid) td:last-child {
+  width: 46%;
+}

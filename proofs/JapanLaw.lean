@@ -887,4 +887,147 @@ theorem senior_cap (m left k : Nat) :
   unfold seniorBenefit
   split <;> omega
 
+-- Health insurance and childcare. All month indices are zero-based.
+def healthGrade : List Nat → Nat → Nat
+  | [], _ => 1
+  | first :: rest, pay => if pay < first then 1 else 1 + healthGrade rest pay
+
+theorem health_grade_order (bounds : List Nat) (x y : Nat) (h : x ≤ y) :
+    healthGrade bounds x ≤ healthGrade bounds y := by
+  induction bounds with
+  | nil => simp [healthGrade]
+  | cons a t ih =>
+    simp only [healthGrade]
+    repeat' split
+    all_goals omega
+
+def allowanceBase (avg : Nat) := ((avg + 150) / 300) * 10
+def allowanceDaily (avg : Nat) := (2 * allowanceBase avg + 1) / 3
+def absenceDays (count : Nat) := count - 3
+
+theorem allowance_half_up (a : Nat) :
+    allowanceBase a % 10 = 0 ∧
+    30 * allowanceBase a ≤ a + 150 ∧ a < 30 * allowanceBase a + 150 ∧
+    3 * allowanceDaily a ≤ 2 * allowanceBase a + 1 ∧
+    2 * allowanceBase a ≤ 3 * allowanceDaily a + 1 := by
+  unfold allowanceDaily allowanceBase
+  omega
+
+theorem paid_absence (n : Nat) :
+    absenceDays n + min n 3 = n ∧ (absenceDays n = 0 ↔ n ≤ 3) := by
+  unfold absenceDays
+  omega
+
+def preBirth (many : Bool) := if many then 98 else 42
+def maternityStart (due actual : Nat) (many : Bool) :=
+    min due actual + 1 - preBirth many
+def maternityDays (due actual : Nat) (many : Bool) :=
+    preBirth many + (actual - due) + 56
+
+theorem maternity_interval (due actual : Nat) (many : Bool)
+    (hd : 98 ≤ due) (ha : 98 ≤ actual) :
+    maternityDays due actual many + maternityStart due actual many = actual + 56 + 1 ∧
+    maternityDays due actual true = maternityDays due actual false + 56 := by
+  simp only [maternityDays, maternityStart, preBirth, ite_true, Bool.false_eq_true, ite_false]
+  split <;> omega
+
+def birthGrant (n : Nat) (covered : Bool) := n * (if covered then 500000 else 488000)
+
+theorem birth_supplement (n : Nat) :
+    birthGrant n true = birthGrant n false + n * 12000 := by
+  simp [birthGrant]
+  omega
+
+def claimStart (day finalDay : Nat) (monthly : Bool) :=
+    (if monthly then finalDay else day) + 1
+
+theorem reimbursement_difference (day last : Nat) (h : day ≤ last) :
+    claimStart day last true = claimStart day last false + (last - day) := by
+  simp [claimStart]
+  omega
+
+def afterRetirement (retired span : Nat) := retired + span
+
+theorem alternatives_after_exit (d : Nat) :
+    afterRetirement d 20 = afterRetirement d 14 + 6 ∧
+    afterRetirement d 14 - (d + 1) + 1 = 14 ∧
+    afterRetirement d 20 - (d + 1) + 1 = 20 := by
+  unfold afterRetirement
+  omega
+
+def coPercent (lastSchool older visit : Nat) (active : Bool) :=
+    if visit ≤ lastSchool then 20 else if older ≤ visit ∧ active = false then 20 else 30
+
+theorem copay_income_group (lastSchool older visit : Nat) (h : lastSchool < older) :
+    coPercent lastSchool older visit false < coPercent lastSchool older visit true ↔
+    older ≤ visit := by
+  simp [coPercent]
+  repeat' split
+  all_goals omega
+
+def seniorInsurance (age : Nat) (recognized : Bool) : Bool :=
+    decide (age ≥ 75 ∨ (65 ≤ age ∧ recognized = true))
+
+theorem recognized_only (a : Nat) :
+    seniorInsurance a false ≠ seniorInsurance a true ↔ 65 ≤ a ∧ a < 75 := by
+  simp [seniorInsurance]
+
+def elderShare (group : Nat) := if group = 0 then 10 else if group = 1 then 20 else 30
+
+theorem elder_share_order (g h : Nat) (less : g < h) (within : h ≤ 2) :
+    elderShare g < elderShare h := by
+  unfold elderShare
+  repeat' split
+  all_goals omega
+
+def careClass (age : Nat) (covered : Bool) :=
+    if age < 40 then 0 else if age < 65 then (if covered then 2 else 0) else 1
+
+theorem care_band (a : Nat) (b : Bool) :
+    (careClass a b = 2 ↔ 40 ≤ a ∧ a < 65 ∧ b = true) ∧
+    (careClass a b = 1 ↔ a ≥ 65) := by
+  cases b
+  all_goals simp [careClass]
+  all_goals repeat' split
+  all_goals omega
+
+def olderRegular (prior older : Nat) := min older (2 - prior)
+def youngRegular (prior older young : Nat) := min young (2 - (prior + older))
+def laterChildren (prior older young : Nat) :=
+    older + young - olderRegular prior older - youngRegular prior older young
+def childTotal (prior older young : Nat) :=
+    olderRegular prior older * 10000 + youngRegular prior older young * 15000 +
+      laterChildren prior older young * 30000
+
+theorem counted_once (p a b : Nat) :
+    olderRegular p a + youngRegular p a b + laterChildren p a b = a + b ∧
+    laterChildren p a b = min (a + b) (a + b + p - 2) := by
+  unfold laterChildren olderRegular youngRegular
+  omega
+
+theorem child_amount_increment (p a b : Nat) :
+    childTotal p a (b + 1) = childTotal p a b + (if p + a + b < 2 then 15000 else 30000) := by
+  unfold childTotal laterChildren olderRegular youngRegular
+  split <;> omega
+
+def schoolYear (y m d : Nat) := y + (if m * 100 + d ≤ 401 then 0 else 1)
+
+theorem april_first_special (y : Nat) :
+    schoolYear y 4 1 = schoolYear y 3 31 ∧
+    schoolYear y 4 2 = schoolYear y 4 1 + 1 := by
+  simp [schoolYear]
+
+def lateFiling (d received : Nat) (crossed : Bool) : Bool :=
+    crossed && decide (received ≤ d + 15)
+
+theorem filing_last_day (d n : Nat) (h : d ≤ n) :
+    lateFiling d n true = true ↔ n - d ≤ 15 := by
+  simp [lateFiling]
+  omega
+
+theorem child_payment_adjacent (m : Nat) (hm : 0 < m) :
+    paymentMonth (2 * m) = paymentMonth (2 * m - 1) ∧ paymentMonth (2 * m) = 2 * m + 1 := by
+  unfold paymentMonth
+  omega
+
 end JapanLaw

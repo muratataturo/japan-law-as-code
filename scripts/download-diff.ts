@@ -20,8 +20,10 @@ export function withoutTrailingScript(bytes: Buffer): Fingerprint | undefined {
 // known directives and nonbreaking-space spelling. Preserve all other bytes.
 export const conversionPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html'
+export const hoursPage =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html'
 export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
-  if (url !== conversionPage) return
+  if (url !== conversionPage && url !== hoursPage) return
   const html = bytes.toString('latin1')
   const gap = '<!--\r\n\r\n-->'
   const br = '<!---->'
@@ -30,7 +32,7 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
     !html.startsWith(gap) ||
     html.split(gap).length !== 7 ||
     html.split(br).length !== 6 ||
-    html.split(space).length !== 2
+    html.split(space).length !== (url === hoursPage ? 1 : 2)
   )
     return
   const restored = html
@@ -45,16 +47,75 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
+// Only these two pages use this rendering. All other bytes must reproduce the pinned file.
+export const seniorPage =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html'
+export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html'
+export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
+  const senior = url === seniorPage
+  if (url !== breakPage && !senior) return
+  const text = bytes.toString('latin1')
+  const header =
+    '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->'
+  const mobile = '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->'
+  const br = '<!--\r\n<?ra break?>\r\n-->'
+  if (
+    !text.startsWith(header) ||
+    text.split(header).length !== 2 ||
+    text.split(mobile).length !== (senior ? 5 : 6) ||
+    text.split(br).length !== (senior ? 5 : 6) ||
+    (senior && text.split('&nbsp;').length !== 12)
+  )
+    return
+  const gap = '<!--\r\n\r\n-->'
+  const raw = Buffer.from(
+    (senior ? text.replaceAll('&nbsp;', '&#160;') : text)
+      .replace(header, gap)
+      .replaceAll(mobile, gap)
+      .replaceAll(br, '<!---->'),
+    'latin1',
+  )
+  return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
+}
+
 export function compareDownload(
   stored: Fingerprint,
   live: Fingerprint,
   stripped?: Fingerprint,
   restored?: Fingerprint,
+  restoredFAQ?: Fingerprint,
 ) {
   const same = (candidate: Fingerprint) =>
     candidate.sha256 === stored.sha256 && candidate.bytes === stored.bytes
   if (same(live)) return 'identical'
   if (stripped && same(stripped)) return 'trailing-script'
   if (restored && same(restored)) return 'wage-template'
+  if (restoredFAQ && same(restoredFAQ)) return 'break-template'
   return 'changed'
+}
+
+// 協会けんぽの配信ごとに変わる2値だけを同じ長さの印で置換する。
+// 配信スクリプトの他の箇所、改行、本文を含む全バイトを比較する。実行や外部アクセスはしない。
+export function deliveryDigest(url: string, bytes: Buffer) {
+  if (new URL(url).origin !== 'https://www.kyoukaikenpo.or.jp') return
+  const s = bytes.toString('latin1')
+  const pattern = /window\.__CF\$cv\$params=\{r:'([0-9a-f]{16})',t:'[a-zA-Z0-9+/=]{16}'\}/g
+  const hits = [...s.matchAll(pattern)]
+  if (hits.length !== 1) return
+  const i = hits[0].index!
+  const start = s.lastIndexOf('<script>', i)
+  if (start < 0 || i - start > 300 || !s.startsWith('<script>(function(){function c(){', start)) return
+  if (!/^[^<>]*<\/script><\/body>\s*<\/html>\s*$/i.test(s.slice(i))) return
+  const ray = 'main.js?ray=' + hits[0][1] + "'"
+  if (s.split(ray).length !== 2 || s.indexOf(ray) < i || s.indexOf(ray) > i + 500) return
+  const normalized = s
+    .replace(pattern, "window.__CF$cv$params={r:'################',t:'################'}")
+    .replace(ray, "main.js?ray=################'")
+  return createHash('sha256').update(normalized, 'latin1').digest('hex')
+}
+export function deliveryOnly(
+  a: Fingerprint & { deliverySha256?: string },
+  b: Fingerprint & { deliverySha256?: string },
+) {
+  return a.bytes === b.bytes && a.deliverySha256 !== undefined && a.deliverySha256 === b.deliverySha256
 }

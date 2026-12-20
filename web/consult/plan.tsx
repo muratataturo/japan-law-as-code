@@ -94,7 +94,7 @@ function ReadCandidates({ item }: { item: Part }) {
       if (
         k === 'coveredDay' &&
         typeof facts[k] === 'string' &&
-        (rule.id === 'pensionpay' || rule.id === 'pensiondue')
+        (rule.id === 'pensionpay' || rule.id === 'pensiondue' || rule.id === 'childmonth')
       ) {
         return '対象月 ' + facts[k].slice(0, 4) + '年' + Number(facts[k].slice(5, 7)) + '月'
       }

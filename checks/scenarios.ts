@@ -1,4 +1,5 @@
 import type { Facts, Status } from '../src/engine.ts'
+import { medicalSuites } from './medical.ts'
 import { quick } from './quick.ts'
 import wages from '../data/wages.json' with { type: 'json' }
 import cabinet from '../data/cabinet-holidays.json' with { type: 'json' }
@@ -876,5 +877,6 @@ const suites: Suite[] = [
       }
     p({ applicability: 'review' }, 'review')
   }),
+  ...medicalSuites,
 ]
 export { suites }

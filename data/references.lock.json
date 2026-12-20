@@ -209,6 +209,38 @@
       "sha256": "51017f6802e8f7c9ead80c6b24730f3eb147b7532d612079e5d350cf060641b8"
     },
     {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/",
+      "examples": [
+        "childage-first",
+        "childamount-two",
+        "childmonth-even",
+        "childrequest-fifteen"
+      ],
+      "rules": [
+        "childage",
+        "childamount",
+        "childmonth",
+        "childrequest"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 57604,
+      "sha256": "1fe0fd9fc767b4dd1779e33eb87df6054f4825e5f7d0fa56b8bc39adeeb39bb7",
+      "htmlTitle": "児童手当制度のご案内｜こども家庭庁"
+    },
+    {
+      "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/faq/ippan/",
+      "examples": [],
+      "rules": [
+        "childamount"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 68991,
+      "sha256": "3732e1bddfff725256f400dbfb6df0c460aa63fc83ff97b6536a3f4549fc310a",
+      "htmlTitle": "児童手当Q&amp;A｜こども家庭庁"
+    },
+    {
       "url": "https://www.check-roudou.mhlw.go.jp/pdf/shakaijinmukeshiryou_2_1.pdf",
       "examples": [
         "premium-night"
@@ -263,6 +295,20 @@
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.city.inzai.lg.jp/0000019939.html",
+      "examples": [
+        "copay-first"
+      ],
+      "rules": [
+        "copay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20795,
+      "sha256": "bfc71dc147adfc885b0a60f17d885b9889798dd8d50c4d532e385cfd2b5797fd",
+      "htmlTitle": "一部負担金の自己負担割合について | 印西市ホームページ"
+    },
+    {
       "url": "https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html",
       "examples": [
         "election-eve"
@@ -277,6 +323,48 @@
       "htmlTitle": "選挙クイズ 新潟市"
     },
     {
+      "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html",
+      "examples": [
+        "carecover-forty"
+      ],
+      "rules": [
+        "carecover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 9473,
+      "sha256": "8629faf293a77cd7b0c3b99183ce9db07f13e2a72901672cf011ed5d1f7d0710",
+      "htmlTitle": "介護保険の第1号被保険者と第2号被保険者は、どのような違いがありますか？"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/02060/334.html",
+      "examples": [
+        "seniorcover-birthday"
+      ],
+      "rules": [
+        "seniorcover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21755,
+      "sha256": "cefb33afac96606062331c6ef0f9b4c2157192515ec116511fc3f81eb7da77d4",
+      "htmlTitle": "後期高齢者医療 被保険者(対象者) | 世田谷区公式ホームページ"
+    },
+    {
+      "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
+      "examples": [],
+      "rules": [
+        "childage",
+        "childamount",
+        "childrequest"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46671,
+      "sha256": "0771e100e870feb71e713428f5fd2a31566b268208eefa1785c11bdb1b7d3e62",
+      "htmlTitle": "児童手当のご案内 | 世田谷区公式ホームページ"
+    },
+    {
       "url": "https://www.city.shinjuku.lg.jp/kusei/soumu02_002009.html",
       "examples": [
         "appeal-january",
@@ -288,6 +376,20 @@
       "bytes": 73980,
       "sha256": "5c8c2fed685b94de2fe5123638ba0e3c25b06a4895c733390a7f46229009c4bf",
       "htmlTitle": "審査請求（不服申立て）について：新宿区"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/hoken-nenkin/20211014092646834.html",
+      "examples": [
+        "nhi-lost"
+      ],
+      "rules": [
+        "nhi"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52852,
+      "sha256": "b921e846298e9e82e32285778700614d1723c79d0e5a005693e8b775ef67d838",
+      "htmlTitle": "会社を退職して（又は被扶養者ではなくなったので）国民健康保険に加入したいのですが。 横浜市"
     },
     {
       "url": "https://www.coj.gr.jp/injunction/topic_250807_02.html",
@@ -502,6 +604,96 @@
       "htmlTitle": "事業主の方へ｜高齢者雇用対策のポータルサイト｜厚生労働省"
     },
     {
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/",
+      "examples": [
+        "maternity-due"
+      ],
+      "rules": [
+        "maternity"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 33076,
+      "sha256": "30daa69a7c6f590c3d9e54696bff528170e9903ca15e8fad17c1106c79fa8128",
+      "htmlTitle": "出産手当金｜出産育児一時金・出産手当金｜給付と手続き｜協会けんぽ",
+      "deliverySha256": "ccb7223560ea6d76c8c31bfa1c848f61c373ec87721d9bc23a47f437b23ace63"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/childbirth/002/index.html",
+      "examples": [
+        "baby-one"
+      ],
+      "rules": [
+        "baby"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36347,
+      "sha256": "ee6764e49c812b62e44c1375b20b25379a0afe9c63dc589975c38d0e1ad2f38a",
+      "htmlTitle": "出産育児一時金｜出産育児一時金・出産手当金｜給付と手続き｜協会けんぽ",
+      "deliverySha256": "36605c32ccd6dd70595042307114504208d96943b6d6e0b7992d501cd3c92fb9"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/index.html",
+      "examples": [
+        "sick-daily"
+      ],
+      "rules": [
+        "sick"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35230,
+      "sha256": "818973d990c6644eeaca4b87c18bcbb2213fb9c981778b1139b96487acbe7de8",
+      "htmlTitle": "傷病手当金｜給付と手続き｜協会けんぽ",
+      "deliverySha256": "0d233132bb4c0d9c7920067cec633bdb093a66d23fcb8652e6c8777fc20895a0"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/index.html",
+      "examples": [
+        "voluntary-two"
+      ],
+      "rules": [
+        "voluntary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 40935,
+      "sha256": "f6cd0d43b75680563b323ecd46ab6e0dcb2ab9ca55e014aeaa74037118039252",
+      "htmlTitle": "任意継続｜給付と手続き｜協会けんぽ",
+      "deliverySha256": "2cfc099d8babd211a4a7c7173a0aa4d820855cce2e587be30e35b3a0e3749e64"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/001/index.html",
+      "examples": [
+        "benefitlimit-rest"
+      ],
+      "rules": [
+        "benefitlimit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 37762,
+      "sha256": "63d798076cc777d2e87df695576f94ea796e68b780e2f081741e86fb42d82b2a",
+      "htmlTitle": "健康保険給付について｜健康保険の給付について｜よくあるご質問｜協会けんぽ",
+      "deliverySha256": "f7d2c8942ef29f6966ef4741b9754d879c0d5a5c83765a3a5bd06097fc98e975"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/1600.html",
+      "examples": [
+        "voluntary-winter"
+      ],
+      "rules": [
+        "voluntary"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 42325,
+      "sha256": "25147f2e0100563dc589540132f7ecf3f4759bf6f527fc838b71cebcd1279316",
+      "htmlTitle": "年末年始の業務について｜令和08年12月｜滋賀支部からのお知らせ｜滋賀支部｜都道府県支部｜協会けんぽ",
+      "deliverySha256": "3767eb270ecb8d2be38069fe36e2e50ff8dc2b9bd4c88bf532d1e4852e7228aa"
+    },
+    {
       "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html",
       "examples": [
         "break-duty"
@@ -591,6 +783,20 @@
       "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/12400000/001416337.pdf",
+      "examples": [],
+      "rules": [
+        "copay",
+        "seniorrate"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 1184544,
+      "sha256": "ea0ddeee8756ba375e327210c60637675d9ccbbd976be479854df7de16405e7f"
+    },
+    {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/",
       "examples": [
         "childcare-two"
@@ -645,6 +851,32 @@
       "bytes": 21277,
       "sha256": "61a5cae2c86e5a26598311457eb8bcc852e01a69a694782ecf1d3f5cd62b16f1",
       "htmlTitle": "介護休暇｜介護休業制度特設サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/newpage_21539.html",
+      "examples": [],
+      "rules": [
+        "nhi"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 103675,
+      "sha256": "ce8dc0f6d5446f490a27df764dd665eeb31110a21d904702f7e72087f12cec6c",
+      "htmlTitle": "国民健康保険の加入資格"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html",
+      "examples": [
+        "seniorrate-middle"
+      ],
+      "rules": [
+        "seniorrate"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 62739,
+      "sha256": "da71f57330739460c7306c341b167a8aefb45df55d45025ea16da1c5059e9f0c",
+      "htmlTitle": "後期高齢者の窓口負担割合の変更等（令和３年法律改正について） | 厚生労働省｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
@@ -911,6 +1143,21 @@
       "bytes": 36956,
       "sha256": "71040570e7831a13dc12cbc1795263d5426fc413774bf3b67bdfde6de4d9168a",
       "htmlTitle": "適用事業所と被保険者｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/learn/seidosetsumei.files/shinshakai2026.pdf",
+      "examples": [
+        "standardpay-nenkin"
+      ],
+      "rules": [
+        "standardpay"
+      ],
+      "fragments": [
+        "#page=8"
+      ],
+      "type": "application/pdf",
+      "bytes": 4013520,
+      "sha256": "7544756636c89e2d9c973945ae4b9397cfded06082e5f0415126bb456f6101d8"
     },
     {
       "url": "https://www.no-trouble.caa.go.jp/pdf/20230607_1.pdf",

@@ -15,6 +15,22 @@ test('収録したすべての項で本文・原文リンク・版・公開ロ�
     const c = cite(key)
     await page.goto('./' + articleLink(key))
     await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+    if (key === 'health.40.1') {
+      await expect(page.locator('.statute-text thead th')).toHaveText([
+        '標準報酬月額等級',
+        '標準報酬月額',
+        '報酬月額',
+      ])
+      await expect(page.locator('.statute-text tbody tr')).toHaveCount(50)
+    }
+    if (key === 'childPay.6.1') {
+      const grid = page.locator('.family-grid')
+      await expect(grid.locator('tbody tr')).toHaveCount(8)
+      await expect(grid.locator('tbody')).toHaveCount(3)
+      await expect(grid.locator('tbody th').first()).toHaveAttribute('rowspan', '5')
+      await expect(grid.locator('tbody th').last()).toHaveAttribute('colspan', '3')
+      await checkA11y(page)
+    }
     if (key === 'pension.87.3') {
       await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
       await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)

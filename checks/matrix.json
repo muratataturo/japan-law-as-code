@@ -1,17 +1,17 @@
 {
-  "engineId": "6910290305206e2e271bb1b6803106d3e6435f09562b24ea2fc6ff264a91c633",
-  "overall": 4813865,
+  "engineId": "c0497e1a7ed233a94b1c926e281a7ff4315a6dedd9d5c75c615f934f2b7558d6",
+  "overall": 5108556,
   "counts": {
-    "unmet": 1381658,
-    "met": 2602480,
-    "review": 94987,
-    "missing": 221,
-    "invalid": 70687,
-    "calculated": 663832
+    "unmet": 1382613,
+    "met": 2602602,
+    "review": 101578,
+    "missing": 258,
+    "invalid": 83660,
+    "calculated": 937845
   },
-  "examples": 535,
-  "exampleDigest": "8011dbb79931418681a15508029924882881a6c31dc73cdb57af82ec8e5c3659",
-  "scenariosHash": "2679dc539474b4cccb59f11c26e6428e1dbecbdc93f1c1793caa92c0894979ae",
+  "examples": 647,
+  "exampleDigest": "2dbd31a81e751e195da515e9be0cd5a46ff150c06bf6b6675d16b96bbd1653e3",
+  "scenariosHash": "6a76f16628f309808bc4b6860fc024675c091f5e1220c16a118682a7f3cc2826",
   "results": [
     {
       "rule": "wage",
@@ -1874,6 +1874,376 @@
         "employment.37_3.1",
         "employment.37_4.1",
         "employment.37_4.5"
+      ]
+    },
+    {
+      "rule": "standardpay",
+      "method": "保存した健康保険法40条の表を読み、全50等級の両端とその内側、標準額を照合。",
+      "rows": 260,
+      "counts": {
+        "calculated": 250,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 251,
+        "missing": 252,
+        "invalid": 253
+      },
+      "sequenceHash": "d236503c28fbcd158adc73d02cd84da080f68215fe11c6e3f8c071e493cd73af",
+      "refs": [
+        "health.40.1"
+      ]
+    },
+    {
+      "rule": "sick",
+      "method": "連続1〜365日と50等級の日額。10円丸めの全折返し点で直前・直後を含めて検査。",
+      "rows": 31585,
+      "counts": {
+        "unmet": 150,
+        "calculated": 31420,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 4,
+        "review": 31571,
+        "missing": 31572,
+        "invalid": 31573
+      },
+      "sequenceHash": "546d1c7b1debe4af4f557e2ba99de8b3768dcb002f6b8a891c8520034dddea1e",
+      "refs": [
+        "health.103.1",
+        "health.104.1",
+        "health.108.1",
+        "health.99.1",
+        "health.99.2",
+        "health.99.4"
+      ]
+    },
+    {
+      "rule": "maternity",
+      "method": "予定日と出産日の差を前後で変え、単胎・多胎の期間を両端の日付から数え直す。",
+      "rows": 8178,
+      "counts": {
+        "calculated": 8160,
+        "review": 1,
+        "missing": 4,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 8161,
+        "missing": 8162,
+        "invalid": 8163
+      },
+      "sequenceHash": "619f1af3641077691e21bec2f256cec8bdebe5e09a2a6b11db2441fe792db5fd",
+      "refs": [
+        "health.102.1",
+        "health.102.2",
+        "health.103.1",
+        "health.108.2",
+        "health.99.2"
+      ]
+    },
+    {
+      "rule": "baby",
+      "method": "1〜10児、加算あり・なし。一人当たりの公表額を積算。",
+      "rows": 30,
+      "counts": {
+        "calculated": 20,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 21,
+        "missing": 22,
+        "invalid": 23
+      },
+      "sequenceHash": "9003de2b5de2556c3bd84cc143cc8da4362669df83c48993ea383336d485258d",
+      "refs": [
+        "health.101.1",
+        "health.114.1",
+        "healthOrder.36.1"
+      ]
+    },
+    {
+      "rule": "benefitlimit",
+      "method": "2000〜2032年の各日で、翌日起算と診療月翌月起算の違い、2年後のうるう日付近を検査。",
+      "rows": 48225,
+      "counts": {
+        "calculated": 48216,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 48217,
+        "missing": 48218,
+        "invalid": 48219
+      },
+      "sequenceHash": "2be643dd6915cc4b32c0a0a89d209656ad94c9618c566219ba2d6e826ab91520",
+      "refs": [
+        "civil.140.1",
+        "civil.143.2",
+        "health.193.1"
+      ]
+    },
+    {
+      "rule": "voluntary",
+      "method": "2026年の全退職日。加入期間と、内閣府休日・土日・協会けんぽ公表の年末年始を除く最初の受付日を照合。",
+      "rows": 2204,
+      "counts": {
+        "unmet": 730,
+        "calculated": 1460,
+        "review": 1,
+        "missing": 3,
+        "invalid": 10
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 3,
+        "review": 2191,
+        "missing": 2192,
+        "invalid": 2193
+      },
+      "sequenceHash": "974b23e06f01257e474cc0c76c700cebc10f630c28b919a1fdd5f7e85fe39034",
+      "refs": [
+        "civil.140.1",
+        "health.3.4",
+        "health.36.1",
+        "health.37.1",
+        "health.37.2",
+        "health.38.1",
+        "holiday.2.1",
+        "holiday.3.2",
+        "holiday.3.3"
+      ]
+    },
+    {
+      "rule": "nhi",
+      "method": "2000〜2032年の退職翌日と当日を含む14日目を月末・年末をまたいで照合。",
+      "rows": 12063,
+      "counts": {
+        "calculated": 12054,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12055,
+        "missing": 12056,
+        "invalid": 12057
+      },
+      "sequenceHash": "8ca3966a33d730e706f871083f052795dd040ac50eb1df1f4e6412ea1fb03442",
+      "refs": [
+        "civil.140.1",
+        "health.36.1",
+        "nationalHealth.5.1",
+        "nationalHealth.6.1",
+        "nationalHealth.7.1",
+        "nationalHealth.9.1",
+        "nationalHealthRules.2.1",
+        "nationalHealthRules.3.1"
+      ]
+    },
+    {
+      "rule": "copay",
+      "method": "1996〜2004年の全誕生日で、就学、70歳の区分変更、75歳の移行前後。一般と現役並みを区別。",
+      "rows": 39469,
+      "counts": {
+        "calculated": 23016,
+        "invalid": 9873,
+        "review": 6577,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 11,
+        "missing": 39458
+      },
+      "sequenceHash": "a5ad8362c424fd2670c07c91a292e36c6570cbd48b0bd728cdfdb57145cbf1a4",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "health.110.2",
+        "health.74.1",
+        "nationalHealth.42.1",
+        "seniorHealth.50.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "seniorcover",
+      "method": "0〜130歳、通常と広域連合による認定あり。65歳未満との矛盾を分離。",
+      "rows": 272,
+      "counts": {
+        "unmet": 75,
+        "invalid": 72,
+        "met": 122,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 2,
+        "met": 132,
+        "review": 263,
+        "missing": 264
+      },
+      "sequenceHash": "7e72c153a93cb395de1a1be5997146caf361df10d8e257df953a14c25d5b149e",
+      "refs": [
+        "seniorHealth.50.1",
+        "seniorHealth.51.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "seniorrate",
+      "method": "所得区分の全選択肢と、未判定時の保留。",
+      "rows": 8,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "533efb47e8accde187cb39068c70ff2e4d81db1f6bd7e624b520d67cdfc1e63e",
+      "refs": [
+        "seniorHealth.67.1"
+      ]
+    },
+    {
+      "rule": "carecover",
+      "method": "0〜130歳の年齢と医療保険の有無を総当たり。",
+      "rows": 272,
+      "counts": {
+        "calculated": 262,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 263,
+        "missing": 264,
+        "invalid": 265
+      },
+      "sequenceHash": "be049e9f6becd00989686c4810723289ede1b285e99462c9901f1f5b5db8cf74",
+      "refs": [
+        "nursingInsurance.9.1"
+      ]
+    },
+    {
+      "rule": "childamount",
+      "method": "3つの人数を0〜30人まで総当たり。年長順に一人ずつ第何子かを数え、月額を合算。",
+      "rows": 29811,
+      "counts": {
+        "calculated": 29791,
+        "review": 1,
+        "missing": 4,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 29792,
+        "missing": 29793,
+        "invalid": 29794
+      },
+      "sequenceHash": "c023a56abc50b9d3083a06cbb68c2dac9e879eee934c873c260ff10fa338bd54",
+      "refs": [
+        "childPay.3.1",
+        "childPay.4.1",
+        "childPay.6.1",
+        "childPay.6.2",
+        "childPay.6.3"
+      ]
+    },
+    {
+      "rule": "childage",
+      "method": "2000〜2032年の全誕生日。4月1日と2日、初日と月末、うるう日の区切りを含む。",
+      "rows": 12063,
+      "counts": {
+        "calculated": 12054,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12055,
+        "missing": 12056,
+        "invalid": 12057
+      },
+      "sequenceHash": "8440740bc6411a019ecab44a2ae92b0ad39383e015085d5d2fea9b305efc7d9e",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "childPay.3.1",
+        "childPay.4.1",
+        "childPay.6.2",
+        "childPay.9.3",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "childrequest",
+      "method": "2025〜2028年の全事由日で、前日〜35日後に請求。出生と転出予定日の両方で月またぎの15日特例を検査。",
+      "rows": 108127,
+      "counts": {
+        "invalid": 2931,
+        "calculated": 105192,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 3,
+        "review": 108115,
+        "missing": 108116
+      },
+      "sequenceHash": "416cdaec5e2c976aa28df49d716481f14a144c873e2f03fc5cd653aefbeadf4c",
+      "refs": [
+        "childPay.7.1",
+        "childPay.8.2",
+        "childPay.8.3"
+      ]
+    },
+    {
+      "rule": "childmonth",
+      "method": "2024年10月から2200年12月までの全月。偶数月の支払いから逆算した2か月の範囲で照合。",
+      "rows": 2124,
+      "counts": {
+        "calculated": 2115,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2116,
+        "missing": 2117,
+        "invalid": 2118
+      },
+      "sequenceHash": "e3075802e1f9e5ba0254a88f3247609dd3faf9083c144459d39efc7472c4aea7",
+      "refs": [
+        "childPay.8.4"
       ]
     }
   ]

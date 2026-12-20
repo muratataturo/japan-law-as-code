@@ -359,6 +359,8 @@ export function outsidePurpose(text: string, id: string) {
   // Do not turn the due date of a separately named pension payment into a tax filing question.
   if (['salary', 'income', 'gift', 'estate', 'allowance'].includes(id))
     text = text.replace(/国民年金(?:の?保険料)?(?:の)?納付(?:期限|方法|先)/g, '国民年金')
+  if (id === 'postpartum' || id === 'prenatal')
+    text = text.replace(/出産手当金(?:の?(?:支給額|申請期限|金額))?/g, '')
   const guard = limits[id]
   if (!Object.hasOwn(limits, id) || !guard.elsewhere.test(text)) return
   const separate = text.split(

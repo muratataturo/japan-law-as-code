@@ -118,8 +118,7 @@ export function spokenTopics(
       'postpartum',
       /いつまで(?:仕事を|会社を|働くのを)?休|(?:職場|仕事|勤務)に?(?:復帰|戻)|(?:いつ|何週|何日)(?:から|後に)(?:仕事|働|勤務|出勤)/,
     )
-    if (topics.has('postpartum') && /出産手当金|育児休業給付/.test(s))
-      notices.push('出産手当金や育児休業給付の金額は対象外です。')
+    if (topics.has('postpartum') && /育児休業給付/.test(s)) notices.push('育児休業給付の金額は対象外です。')
   }
   if (topics.has('registry') && /どこに|どこで|届出先|提出先/.test(s))
     notices.push('届出の期限のみを扱います。提出先や必要書類は市区町村に確認してください。')
