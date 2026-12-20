@@ -1,13 +1,16 @@
+import { useState } from 'react'
+import { asOf } from '../../src/source.ts'
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
 import { TaxSumPanel } from './tax-sum.tsx'
-import { Overview } from './overview.tsx'
+import { Overview, TopicNote } from './overview.tsx'
 import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
 import { FamilyPanel } from './family.tsx'
 import { comparePay } from '../../src/consult/plan/pay-comparison.ts'
 import { yen } from '../../src/rules/tax.ts'
 import { isFamily } from '../../src/consult/plan/family.ts'
 import { progress } from '../../src/consult/dialog.ts'
-import { entryField } from '../../src/consult/fields.ts'
+import { canGuideGift, suggestedGift } from '../../src/consult/plan/gift.ts'
+import { entryFields, entryField } from '../../src/consult/fields.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import {
   isComplete,
@@ -82,6 +85,34 @@ export function Notices({ plan, giftOnly = false }: { plan: Plan; giftOnly?: boo
   )
 }
 
+// Use only the question's unconfirmed candidates. Never copy an answer between topics here.
+function ReadCandidates({ item }: { item: Part }) {
+  const { rule, facts, proposed, question } = item.session
+  const candidates = entryFields(rule, facts)
+    .filter(([k]) => proposed.includes(k) && Object.hasOwn(facts, k))
+    .map(([k, f]) => {
+      if (
+        k === 'coveredDay' &&
+        typeof facts[k] === 'string' &&
+        (rule.id === 'pensionpay' || rule.id === 'pensiondue')
+      ) {
+        return '対象月 ' + facts[k].slice(0, 4) + '年' + Number(facts[k].slice(5, 7)) + '月'
+      }
+      return f.label + ' ' + formatValue(f, facts[k])
+    })
+  if (rule.id === 'gift' && !Object.keys(facts).length && canGuideGift(question)) {
+    const gift = suggestedGift(question)
+    if (gift) candidates.push('贈与額 ' + formatValue(rule.fields.general, gift))
+  }
+  if (!candidates.length) return null
+  return (
+    <div className="plan-candidates">
+      <span>質問からの候補</span>
+      <b>{candidates.join('、')}</b>
+    </div>
+  )
+}
+
 export function PlanBoard({
   plan,
   update,
@@ -106,63 +137,102 @@ export function PlanBoard({
   const total = plan.items.length
   const ids = plan.items.map((p) => p.session.rule.id)
   const explain = !started && wantsExplanation(plan.question)
+  const [concise, setConcise] = useState(false)
+  const focus = !started && !concise
+  const difference = comparison(ids)
   return (
     <div className="ask-body plan-board">
       <div className="plan-kicker">
         <Layers size={18} />
-        {total}つのテーマ
+        <h2 tabIndex={-1} data-ask-focus>
+          {started
+            ? '相談のまとめ'
+            : concise
+              ? '確認するテーマ'
+              : explain && difference
+                ? '制度の違い'
+                : 'テーマ別の要点'}
+        </h2>
         <span>
           {done} / {total} 確認済み
         </span>
       </div>
-      <h2 tabIndex={-1} data-ask-focus>
-        {started ? '相談のまとめ' : explain ? '制度の違いと確認方法' : 'どのテーマから確認しますか？'}
-      </h2>
-      <p className="ask-explain">
-        {started
-          ? '各テーマを開くと、回答を見直せます。'
-          : explain
-            ? (comparison(ids) ?? '要点を比べたあと、必要なテーマを選ぶとご自身の条件を確認できます。')
-            : '質問をテーマごとに分けました。順番は自由です。必要なければ一覧から外せます。'}
-      </p>
+      {(started || (explain && difference && !concise)) && (
+        <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
+      )}
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
-      <Overview ids={ids} open={open} expanded={explain} />
+      {started && <Overview ids={ids} open={open} expanded={false} />}
       <FamilyPanel plan={plan} edit={family} />
-      <div className="ask-options plan-list">
-        {plan.items.map((item, i) => {
-          const { rule } = item.session
-          const { title, text, action } = peek(item, plan)
-          const complete = isComplete(item)
-          const { decision } = progress(item.session)
-          return (
-            <div key={rule.id} className={'plan-row' + (complete ? ' checked' : '')}>
-              <button
-                type="button"
-                className="plan-open"
-                onClick={() => choose(rule.id)}
-                data-topic={rule.id}
-              >
-                <span aria-hidden className="plan-no">
-                  {complete ? <Check size={16} /> : i + 1}
-                </span>
-                <span className="plan-copy">
-                  <span className="plan-label">
-                    <strong>{rule.name}</strong>
-                    {complete ? <StatusBadge value={decision.status} /> : <small>{title}</small>}
+      {!started && (
+        <div className="principle-mode">
+          <span>{asOf.replaceAll('-', '.')} 時点の原則</span>
+          <button type="button" className="plain" aria-expanded={focus} onClick={() => setConcise(!concise)}>
+            {focus ? '要点を閉じる' : '要点を開く'} <ChevronRight size={15} />
+          </button>
+        </div>
+      )}
+      {focus ? (
+        <div className="plan-answers">
+          {plan.items.map((item, i) => {
+            const { rule } = item.session
+            const { title } = peek(item, plan)
+            return (
+              <TopicNote key={rule.id} id={rule.id} index={i} open={open}>
+                <ReadCandidates item={item} />
+                <button
+                  type="button"
+                  className="plan-open"
+                  data-topic={rule.id}
+                  onClick={() => choose(rule.id)}
+                >
+                  <span>{title}</span>
+                  <strong>
+                    条件を確認する
+                    <span className="sr-only">（{rule.name}）</span>
+                    <ChevronRight size={15} />
+                  </strong>
+                </button>
+              </TopicNote>
+            )
+          })}
+        </div>
+      ) : (
+        <div className="ask-options plan-list">
+          {plan.items.map((item, i) => {
+            const { rule } = item.session
+            const { title, text, action } = peek(item, plan)
+            const complete = isComplete(item)
+            const { decision } = progress(item.session)
+            return (
+              <div key={rule.id} className={'plan-row' + (complete ? ' checked' : '')}>
+                <button
+                  type="button"
+                  className="plan-open"
+                  onClick={() => choose(rule.id)}
+                  data-topic={rule.id}
+                >
+                  <span aria-hidden className="plan-no">
+                    {complete ? <Check size={16} /> : i + 1}
                   </span>
-                  {complete && <b>{title}</b>}
-                  <span className="plan-desc">{complete || started ? text : rule.question}</span>
-                </span>
-                <span className="plan-arrow">
-                  <span>{started ? action : '確認する'}</span>
-                  <ChevronRight size={16} />
-                </span>
-              </button>
-            </div>
-          )
-        })}
-      </div>
+                  <span className="plan-copy">
+                    <span className="plan-label">
+                      <strong>{rule.name}</strong>
+                      {complete ? <StatusBadge value={decision.status} /> : <small>{title}</small>}
+                    </span>
+                    {complete && <b>{title}</b>}
+                    <span className="plan-desc">{complete || started ? text : rule.question}</span>
+                  </span>
+                  <span className="plan-arrow">
+                    <span>{started ? action : '確認する'}</span>
+                    <ChevronRight size={16} />
+                  </span>
+                </button>
+              </div>
+            )
+          })}
+        </div>
+      )}
       {first && (
         <button
           type="button"

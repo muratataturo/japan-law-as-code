@@ -69,7 +69,7 @@ await browseConsult('consult', async ({ page, base, commit, folder, browserName,
     await expect(page.locator('.ask-read button')).toHaveCount(2)
     await record('consult-gift')
     await nextQuestion('相続分と相続税を知りたい')
-    await expect(page.locator('.ask-body h2')).toContainText('どのテーマ')
+    await expect(page.locator('.ask-body h2')).toContainText('テーマ別の要点')
     await record('consult-topics')
     await nextQuestion('明日の天気はどうなりそうですか？')
     await expect(page.locator('.ask-body h2')).toContainText('特定できません')
