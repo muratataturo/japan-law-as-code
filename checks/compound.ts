@@ -1228,11 +1228,92 @@ export const inheritanceTaxExamples: ConsultExample[] = [
     fields: { estateprice: { net: 200000000 }, spousecap: { net: 200000000, acquired: null } },
   },
 ]
+export const parentingExamples: ConsultExample[] = [
+  { question: '小学校の入学年度と子の看護等休暇は何歳までか教えて', expected: ['schoolstart', 'nurseage'] },
+  {
+    question: '感染症の学級閉鎖は子の看護等休暇の対象か、あと何日取れるか教えて',
+    expected: ['nursecause', 'childcare'],
+  },
+  {
+    question: '有期雇用でも育休は取れる？ 通常の育休の分割回数も知りたい',
+    expected: ['parententry', 'parentparts'],
+  },
+  { question: '通常の育休の最終日とパパ・ママ育休プラスの最終日は？', expected: ['parentend', 'parentplus'] },
+  { question: '育休の申出期限と育児休業の最終日を知りたい', expected: ['parentnotice', 'parentend'] },
+  {
+    question: '3歳未満の育児の時短勤務と、就学前の柔軟な働き方の措置は何種類必要か',
+    expected: ['shortshift', 'flexwork'],
+  },
+  {
+    question: '育児のテレワークは月何日、養育両立支援休暇は年何日必要？',
+    expected: ['flexremote', 'flexdays'],
+  },
+  {
+    question: '育児の残業免除と時間外労働の上限、それに深夜業の制限も教えて',
+    expected: ['familyexempt', 'familyhours', 'familynight'],
+  },
+  {
+    question: '育休取得率の公表義務と40歳の介護制度の情報提供はいつ？',
+    expected: ['parentpublish', 'careinfo'],
+  },
+  {
+    question: '介護休業は何日まで？ 介護のための短時間勤務の回数と期間も教えて',
+    expected: ['careleave', 'careoptions'],
+  },
+  {
+    question: '2017年4月2日生まれ。小学校の入学年度と子の看護休暇がいつまで使えるか知りたい',
+    expected: ['schoolstart', 'nurseage'],
+    fields: { schoolstart: { born: '2017-04-02' }, nurseage: { born: '2017-04-02' } },
+  },
+  {
+    question: '子の看護休暇で入学式に行けるか、対象年齢と日数も教えて',
+    expected: ['nursecause', 'nurseage', 'childcare'],
+  },
+  {
+    question: '契約社員の育休は取れる？ いつまでで、何回に分けて取れる？',
+    expected: ['parententry', 'parentend', 'parentparts'],
+  },
+  {
+    question: '産後パパ育休は何日、通常の育児休業は何回に分けられる？',
+    expected: ['papaleave', 'parentparts'],
+  },
+  {
+    question: 'パートで育休を取る条件と、会社への申出期限、育休は何歳まで？',
+    expected: ['parententry', 'parentnotice', 'parentend'],
+  },
+  {
+    question: '育児休業の分割回数と申出期限、通常の最終日も',
+    expected: ['parentparts', 'parentnotice', 'parentend'],
+  },
+  { question: '3歳未満の育児の時短と育児の残業免除はどうなる？', expected: ['shortshift', 'familyexempt'] },
+  {
+    question: '育児の柔軟な働き方の措置は何種類？ テレワークと養育両立支援休暇の必要日数も知りたい',
+    expected: ['flexwork', 'flexremote', 'flexdays'],
+  },
+  {
+    question: '介護による深夜業の制限と残業免除はそれぞれ何か月？',
+    expected: ['familynight', 'familyexempt'],
+  },
+  { question: '介護の時間外労働の上限と、36協定の原則限度は違うの？', expected: ['familyhours', 'overtime'] },
+  { question: '育児の時間外労働の制限と夜勤免除を比べたい', expected: ['familyhours', 'familynight'] },
+  { question: '介護の短時間勤務と40歳の介護の情報提供はいつですか', expected: ['careoptions', 'careinfo'] },
+  {
+    question: '常時雇用は301人。育児休業の取得状況の公表義務と就業規則の作成義務は？',
+    expected: ['parentpublish', 'regulations'],
+    fields: { parentpublish: { employees: 301 }, regulations: { workers: null } },
+  },
+  { question: '子の看護休暇の対象年齢と児童手当の対象年齢を整理して', expected: ['nurseage', 'childage'] },
+  {
+    question: '育休はいつまでに申し出る？産後パパ育休との分割回数の違いも',
+    expected: ['parentnotice', 'papaleave', 'parentparts'],
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...parentingExamples,
   ...inheritanceTaxExamples,
   ...successionExamples,
   ...medicalExamples,

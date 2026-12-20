@@ -86,7 +86,32 @@ const opened = {
   before: /(?:相続開始日|死亡日|亡くなった日)(?:は|が|:)?$/,
   after: /^(?:に)?(?:相続が始まった|相続開始|亡くなっ|死亡(?!を知った|の事実))/,
 }
+const ownStart = {
+  before: /(?:本人|自分|私)の?育休開始(?:予定)?日(?:が|は|:)?$/,
+  after: /^(?:に|から)(?:本人|自分|私)が育休/,
+}
 const roles: Record<string, Record<string, Clue>> = {
+  schoolstart: { born },
+  nurseage: { born },
+  parentend: { born },
+  parentplus: {
+    born,
+    partner: {
+      before: /(?:配偶者|妻|夫)の?育休(?:初日|開始日)(?:は|が|:)?$/,
+      after: /^(?:に|から)(?:配偶者|妻|夫)が育休/,
+    },
+    planned: ownStart,
+  },
+  parentnotice: {
+    applied: { before: /育休の?申(?:し)?出日(?:が|は|:)?$/, after: /^に(?:会社に)?(?:育休を)?申し?出/ },
+    planned: ownStart,
+  },
+  careinfo: {
+    workerBirth: {
+      before: /(?:社員|従業員|労働者|本人)の?生年月日(?:が|は|:)?$/,
+      after: /^生まれの?(?:従業員|社員|労働者)/,
+    },
+  },
   renounce: { known },
   lastreturn: { known },
   estatefile: { known },
@@ -258,7 +283,8 @@ export function datedFacts(rule: Rule, s: string, today: string): Facts {
     if (possible.length !== 1 || /^(?:以前|以降|前|後|間|かも|の翌日|の前日|の翌月|ごろ|頃)/.test(after))
       return seed
     const key = possible[0][0]
-    if (Object.hasOwn(captured, key) || (key === 'born' && !/^\d/.test(raw))) return seed
+    if (Object.hasOwn(captured, key) || ((key === 'born' || key === 'workerBirth') && !/^\d/.test(raw)))
+      return seed
     captured[key] = date
     rest = rest.replace(raw, '')
   }

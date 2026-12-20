@@ -2,6 +2,7 @@ import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
 import { insuranceTopics } from './insurance.ts'
+import { parentingTopics } from './parenting.ts'
 import { workTopics } from './workplace.ts'
 import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
@@ -200,7 +201,8 @@ export function topicsFor(question: string): Intake {
   }
   const withheld: string[] = []
   roadTopics(s, topics, notices, withheld)
-  workTopics(s, topics, notices, withheld)
+  workTopics(s, topics, withheld)
+  parentingTopics(s, topics, notices, withheld)
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)

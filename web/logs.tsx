@@ -17,7 +17,7 @@ import { RecordView } from './consult/record.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
 import type { CheckLog } from '../src/check-log.ts'
-import { verifyFile, checkMessages } from '../src/check-log.ts'
+import { verifyFile, checkMessages, maxLogBytes } from '../src/check-log.ts'
 import type { Notes, Review } from './review.tsx'
 import { ReviewPane, ReadableDownload, reviewLabels, marks } from './review.tsx'
 import { ArchiveLinks } from './archive.tsx'
@@ -291,7 +291,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     reset(f.name)
     const seq = request.current
     try {
-      if (f.size > 1000000) throw Error()
+      if (f.size > maxLogBytes) throw Error()
       const json = JSON.parse(await f.text())
       const { kind, result } = await verifyFile(json, __ENGINE__, loadRow, __CONSULT__)
       if (seq !== request.current) return
@@ -321,7 +321,8 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            判定・検査・相談ログの JSON（1 MB 以内）を端末内で照合します。レビュー本文は照合対象外です。
+            判定・検査・相談ログの JSON（{maxLogBytes / 1_000_000} MB
+            以内）を端末内で照合します。レビュー本文は照合対象外です。
           </p>
         </div>
         <input

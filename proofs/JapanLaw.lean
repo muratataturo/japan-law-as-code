@@ -1210,4 +1210,135 @@ theorem once_for_all_years (recent a b : Nat) :
   unfold giftIncluded
   omega
 
+-- Model school intake as the year containing 1 April of the birth cohort.
+-- Civil ordinals and the March cut-off are connected to the engine by Compare.
+def schoolTerms (base : Nat) := (base+6,base+12,base+15)
+theorem school_terms_span (base : Nat) :
+    (schoolTerms base).2.1 = (schoolTerms base).1 + 6 ∧
+    (schoolTerms base).2.2 = (schoolTerms base).1 + 9 := by
+  unfold schoolTerms
+  simp
+
+def nurseYear (year month day : Nat) := schoolYear year month day + 9
+theorem school_nurse_cutoff (year month day : Nat) :
+    nurseYear year month day = (schoolTerms (schoolYear year month day)).1 + 3 ∧
+    nurseYear year 4 2 = nurseYear year 4 1 + 1 := by
+  simp [nurseYear, schoolYear, schoolTerms]
+
+-- 0 illness/injury, 1 vaccination, 2 checkup, 3 closure, 4 attendance stop,
+-- 5 ceremony, 6 sports/observation only, 7 weather alone, 8 needs review.
+def nurseResult (r : Nat) := if r ≥ 8 then 2 else if r ≤ 5 then 1 else 0
+theorem nursing_events (r : Nat) :
+    (nurseResult r = 1 ↔ r < 6) ∧ (nurseResult r = 0 ↔ r = 6 ∨ r = 7) ∧
+    (nurseResult r = 2 ↔ 8 ≤ r) := by
+  unfold nurseResult
+  repeat' split
+  all_goals omega
+
+def workEntry (ending excluded : Bool) := !(ending || excluded)
+theorem parent_contract_terms (ending excluded : Bool) :
+    workEntry ending excluded = true ↔ ending = false ∧ excluded = false := by
+  cases ending <;> cases excluded <;> decide
+
+def partBalance (n : Nat) := 2 - n
+theorem split_balance (n : Nat) : partBalance n + n = 2 ↔ n ≤ 2 := by
+  unfold partBalance
+  omega
+
+def parentalMonths (stage : Nat) := 12 + min stage 2 * 6
+theorem parental_age_stages (s : Nat) :
+    12 ≤ parentalMonths s ∧ parentalMonths s ≤ 24 ∧
+    (parentalMonths s = 24 ↔ 2 ≤ s) ∧
+    (s < 2 → parentalMonths (s+1) = parentalMonths s + 6) := by
+  unfold parentalMonths
+  omega
+
+def plusDates (one partner planned : Nat) :=
+  decide (partner ≤ one ∧ partner ≤ planned ∧ planned ≤ one+1)
+theorem plus_start_boundary (one partner : Nat) :
+    (plusDates one partner (one + 1) = true ↔ partner ≤ one) ∧
+    plusDates one partner (one + 2) = false := by
+  simp [plusDates]
+  omega
+
+def plusCap (ageEnd planned available used : Nat) :=
+  min ageEnd (planned + (available - used) - 1)
+theorem plus_exact_limits (ageEnd planned available used last : Nat)
+    (h : used < available) (h₁ : planned ≤ last) :
+    last ≤ plusCap ageEnd planned available used ↔
+      last ≤ ageEnd ∧ (last - planned + 1) + used ≤ available := by
+  unfold plusCap
+  omega
+
+theorem plus_used_shortens (ageEnd planned available a b : Nat) (h : a ≤ b) :
+    plusCap ageEnd planned available b ≤ plusCap ageEnd planned available a := by
+  unfold plusCap
+  omega
+
+def applicationWindow (kind monthLength : Nat) :=
+  if kind = 0 then monthLength else if kind = 1 then 14 else 7
+theorem application_ranges (m : Nat) (h : 28 ≤ m) :
+    applicationWindow 2 m < applicationWindow 1 m ∧
+    applicationWindow 1 m < applicationWindow 0 m := by
+  simp [applicationWindow]
+  omega
+
+def shorter (minutes : Nat) := minutes - 6 * 60
+theorem short_hours (minutes : Nat) :
+    (shorter minutes = 0 ↔ minutes ≤ 360) ∧
+    (0 < shorter minutes ↔ 361 ≤ minutes) := by
+  unfold shorter
+  omega
+
+def choiceShortfall (n : Nat) := 2 - n
+theorem two_choices (n more : Nat) :
+    choiceShortfall n ≤ more ↔ 2 ≤ n + more := by
+  unfold choiceShortfall
+  omega
+
+def flexibleGap (days : Nat) := 10 - days
+theorem flex_days_minimum (days extra : Nat) :
+    flexibleGap days ≤ extra ↔ 10 ≤ days + extra := by
+  unfold flexibleGap
+  omega
+
+def allowedSpan (night : Bool) (months : Nat) :=
+  decide (0 < months ∧ months ≤ if night then 6 else 12)
+theorem night_stricter (n : Nat) :
+    (allowedSpan true n = true → allowedSpan false n = true) ∧
+    (allowedSpan true n = false ∧ allowedSpan false n = true ↔ 7 ≤ n ∧ n ≤ 12) := by
+  simp [allowedSpan]
+  omega
+
+def careExtra (yearly : Bool) (minutes : Nat) :=
+  minutes - (if yearly then 150 else 24) * 60
+theorem care_over_exact (yearly : Bool) (minutes : Nat) :
+    careExtra yearly minutes = 0 ↔ minutes ≤ if yearly then 9000 else 1440 := by
+  cases yearly <;> simp [careExtra] <;> omega
+
+theorem monthly_not_annual :
+    careExtra false 1440 = 0 ∧ careExtra true (12 * 1440) > 0 := by decide
+
+def mustDisclose (employees : Nat) := decide (300 < employees)
+theorem disclosure_cutoff (n : Nat) :
+    mustDisclose n = true ↔ 301 ≤ n := by
+  simp [mustDisclose]
+  omega
+
+def careAccess (months times : Nat) := decide (months ≥ 3 * 12 ∧ 2 ≤ times)
+theorem care_access_requirements (months times : Nat) :
+    careAccess months times = false ↔ months < 36 ∨ times < 2 := by
+  simp [careAccess]
+  omega
+
+-- The first month of the employer year containing an age-attainment month.
+def employerStart (month yearStart : Nat) :=
+  ((month - yearStart) / 12) * 12 + yearStart
+theorem employer_period_contains (month yearStart : Nat) (h : yearStart ≤ month) :
+    employerStart month yearStart ≤ month ∧
+    month < employerStart month yearStart + 12 ∧
+    (employerStart month yearStart - yearStart) % 12 = 0 := by
+  unfold employerStart
+  omega
+
 end JapanLaw

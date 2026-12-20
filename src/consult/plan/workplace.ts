@@ -19,7 +19,7 @@ const focus: Record<string, RegExp> = {
   carebreak: /介護休暇/,
   papaleave: /産後パパ育休|パパ育休|出生時の?育児休業/,
 }
-export function workTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
+export function workTopics(s: string, topics: Map<string, string>, withheld: string[]) {
   const remove = (id: string) => {
     if (topics.delete(id)) withheld.push(id)
   }
@@ -82,10 +82,6 @@ export function workTopics(s: string, topics: Map<string, string>, notices: stri
       topics.set('careleave', s.includes('介護休業') ? '介護休業' : '休業')
     }
   }
-  if (/(?:^|[、。?])(?:育児休業|育休)(?:給付|の給付|はいつまで|の期間)/.test(s) && !topics.has('papaleave'))
-    notices.push(
-      '通常の育児休業の期間・給付は対象外です。出生時育児休業や子の看護等休暇の法定日数を確認できます。',
-    )
   for (const [id, re] of Object.entries(focus)) {
     if (!topics.has(id)) continue
     const cue = s.match(re)?.[0]

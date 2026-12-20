@@ -13,6 +13,21 @@ const rate = ['比較する最低賃金額', '比較対象の最低賃金額']
 // Whitelist the numeric facts for which a full field label (or a narrow equivalent)
 // and its unit have a single meaning. A legal qualification is never derived here.
 const names: Record<string, Record<string, string[]>> = {
+  parentparts: { parts: ['通常の育休の回数', '通常育休の回数', '育児休業の取得回数'] },
+  parentplus: { usedDays: ['本人の既取得日数', '本人の取得済み日数'] },
+  shortshift: { scheduledMinutes: ['1日の所定労働時間', '1日所定労働時間'] },
+  flexwork: { measures: ['法定の措置', '導入した種類', '柔軟な働き方の措置'] },
+  flexremote: { remoteDays: ['テレワークは月', '在宅勤務は月'] },
+  flexdays: { supportDays: ['養育両立支援休暇は年', '養育両立支援休暇は年間'] },
+  familyexempt: { spanMonths: ['残業免除の請求期間', '所定外労働制限の期間'] },
+  familyhours: { extended: ['育児中の時間外労働', '介護中の時間外労働'] },
+  familynight: { spanMonths: ['深夜業制限の請求期間', '夜勤免除の請求期間'] },
+  parentpublish: { employees: ['常時雇用する労働者', '常時雇用', '会社全体で常時'] },
+  careoptions: {
+    careMonths: ['介護時短の利用期間', '介護の時短を使える期間'],
+    uses: ['介護時短の利用回数', '介護の時短を使える回数'],
+  },
+  careinfo: { yearStart: ['年度開始月', '年度の開始月'] },
   estateprice: {
     count: ['税法上の法定相続人数', '法定相続人の数', '法定相続人', '法定相続人数'],
     net: ['課税価格の合計額', '課税価格の合計', '課税価格合計'],

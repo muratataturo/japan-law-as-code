@@ -5,6 +5,112 @@ import { topicRule } from './topics.ts'
 // Explanations only. No thresholds or amounts in this file are used to compute a decision.
 type Overview = [summary: string, ...paragraphs: string[]]
 const notes: Record<string, Overview> = {
+  schoolstart: [
+    '標準の就学は満6歳到達日の翌日以後、最初の4月1日から。4月1日生まれは3月31日生まれと同じ学年です。',
+    'school.17.1',
+    'school.17.2',
+    'schoolRule.59.1',
+    'schoolRule.79.1',
+    'age.body.1',
+    'age.body.2',
+  ],
+  nurseage: [
+    '9歳に達した日以後で最初の3月31日まで、通常は小学校3年生の終わりまでです。',
+    'familycare.16_2.1',
+    'age.body.1',
+    'age.body.2',
+  ],
+  nursecause: [
+    '病気やけが、予防接種・健診、感染症による休校等での世話、入園・卒園・入学等の式典が対象です。',
+    'familycare.16_2.1',
+    'childcareRule.32.1',
+    'childcareRule.33.1',
+    'childcareRule.33_2.1',
+  ],
+  parententry: [
+    '有期契約では更新分を含め1歳半までの契約満了が明らかか、労使協定で除外されているかを確認します。',
+    'familycare.5.1',
+    'familycare.6.1',
+    'childcareRule.8.1',
+  ],
+  parentparts: [
+    '子が1歳になるまで、本人の通常の育休は原則2回まで。産後パパ育休の回数は別です。',
+    'familycare.5.1',
+    'familycare.5.2',
+    'familycare.9_2.1',
+  ],
+  parentend: [
+    '通常は1歳到達日まで。保育所に入れないなどの要件を各段階で満たせば、1歳半、さらに2歳までです。',
+    'familycare.5.1',
+    'familycare.5.3',
+    'familycare.5.4',
+    'familycare.9.2',
+  ],
+  parentplus: [
+    '配偶者の育休と本人の開始日を照合し、1歳2か月到達日と、本人に残る日数の早い方で区切ります。',
+    'familycare.9_6.1',
+    'familycare.9_6.2',
+  ],
+  parentnotice: [
+    '通常の申出は原則1か月前、年齢到達日までの延長申出は2週間前。遅いと会社が開始日を指定できる場合があります。',
+    'familycare.6.3',
+    'childcareRule.10.1',
+    'childcareRule.11.1',
+  ],
+  shortshift: [
+    '3歳未満の子を養育する対象者には原則1日6時間を含む短時間勤務制度。すでに所定が6時間以下の場合は除きます。',
+    'familycare.23.1',
+    'childcareRule.72.1',
+    'childcareRule.73.1',
+  ],
+  flexwork: [
+    '3歳から就学前は、事業主が5種類から2種類以上を整備し、本人がその中から1つ選べます。',
+    'familycare.23_3.1',
+    'familycare.23_3.4',
+  ],
+  flexremote: [
+    '会社がテレワーク等を選んだ場合、週5日の勤務なら月10労働日以上。週5日以外は所定日数等に応じます。',
+    'familycare.23_3.1',
+    'childcareRule.75_3.1',
+  ],
+  flexdays: [
+    '養育両立支援休暇を会社が選んだ場合は年10労働日以上。年休や看護等休暇の分は含めません。',
+    'familycare.23_3.1',
+    'childcareRule.75_3.4',
+  ],
+  familyexempt: [
+    '就学前の育児や対象家族の介護で、1回の残業免除の請求は1か月から1年。所定外の労働が対象です。',
+    'familycare.16_8.1',
+    'familycare.16_8.2',
+    'familycare.16_9.1',
+  ],
+  familyhours: [
+    '育児や介護のため有効に請求した場合、法定時間外労働は月24時間、年150時間の両方が上限です。',
+    'familycare.17.1',
+    'familycare.18.1',
+  ],
+  familynight: [
+    '22時から翌5時までが対象。1回の請求は1か月から6か月。夜間の世話ができる同居家族などの条件があります。',
+    'familycare.19.1',
+    'familycare.19.2',
+    'familycare.20.1',
+  ],
+  parentpublish: [
+    '常時雇用が300人を超える事業主は年1回以上、育児休業の取得状況を公表します。',
+    'familycare.22_2.1',
+    'childcareRule.71_5.1',
+    'childcareRule.71_6.1',
+  ],
+  careoptions: [
+    '対象家族1人につき介護の短時間勤務等は連続する3年以上に2回以上。費用助成等には回数の例外があります。',
+    'familycare.23.3',
+    'childcareRule.74_2.1',
+  ],
+  careinfo: [
+    '40歳到達日の属する年度、またはその翌日からの1年のどちらかで、会社が制度の情報を提供します。',
+    'familycare.21.5',
+    'childcareRule.69_13.1',
+  ],
   estateprice: [
     '各人の課税価格を合計し、3,000万円＋600万円×税法上の法定相続人の数を引きます。残額が課税遺産総額です。',
     'estate.15.1',

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { SchoolCalendar } from './school-calendar.tsx'
 import { asOf } from '../../src/source.ts'
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
 import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
@@ -178,6 +179,9 @@ export function PlanBoard({
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
       {deadlines && <Deadlines rows={deadlines} choose={choose} />}
+      {(focus || started) && (
+        <SchoolCalendar key={'school-' + plan.question} plan={plan} update={update} open={open} />
+      )}
       {(focus || started) && (
         <BenefitComparison key={plan.question} plan={plan} update={update} choose={choose} open={open} />
       )}

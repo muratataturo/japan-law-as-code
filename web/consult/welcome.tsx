@@ -43,6 +43,18 @@ const samples = [
 ]
 const moreSamples = [
   {
+    title: '就学と看護休暇',
+    text: '2017年4月2日生まれ。小学校の入学年度と子の看護休暇がいつまで使えるか知りたい',
+    icon: CalendarDays,
+    tone: 'pine',
+  },
+  {
+    title: '育児と残業・夜勤',
+    text: '育児の残業免除と時間外労働の上限、それに深夜業の制限も教えて',
+    icon: Clock3,
+    tone: 'berry',
+  },
+  {
     title: '死亡保険金と退職金',
     text: '父が他界。法定相続人は3人、死亡保険金は2000万円、死亡退職金は3000万円。非課税の枠をそれぞれ教えて',
     icon: Wallet,

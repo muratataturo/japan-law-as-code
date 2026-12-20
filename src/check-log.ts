@@ -4,6 +4,8 @@ import { digest, issue, replay } from './receipt.ts'
 import type { Generated } from '../checks/generate.ts'
 import { shapeFor } from './shape.ts'
 
+// Keep the upload bound explicit and shared with the all-topic round-trip test.
+export const maxLogBytes = 4_000_000
 export type ReplayResult = Awaited<ReturnType<typeof replay>>
 export type CheckLog = Awaited<ReturnType<typeof createCheck>>
 export type LoadRow = (rule: string, index: number) => Promise<Generated>

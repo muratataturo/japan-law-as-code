@@ -385,10 +385,66 @@ def compareInheritanceTax : IO Unit := do
     for recent in [0,1,1100000,3000000,1000000000000] do
       emit "giftadd" [recent,earlier,giftIncluded recent earlier]
 
+def compareParenting : IO Unit := do
+  for m in [2024*12:2028*12] do
+    for d in [1:monthSize m + 1] do
+      let born := firstOfMonth m + d - 1
+      let base := schoolYear (m / 12) (m % 12 + 1) d
+      let (a,b,c) := schoolTerms base
+      emit "schoolstart" [born,firstOfMonth (a*12+3),firstOfMonth (b*12+3),firstOfMonth (c*12+3)-1]
+      let cutoff := nurseYear (m / 12) (m % 12 + 1) d
+      emit "nurseage" [born,advanceMonths m d 108,firstOfMonth (cutoff*12+3)-1]
+      let one := advanceMonths m d 12
+      let maxAge := advanceMonths m d 14
+      let available := one - born + 1
+      for off in [0,60,62,available,available+1] do
+        let planned := born+off
+        let used := min 28 off
+        let final := if plusDates one born planned then plusCap maxAge planned available used else 0
+        emit "parentplus" [born,planned,used,available-used,final]
+      for stage in [:3] do
+        let n := parentalMonths stage
+        emit "parentend" [born,stage,n,advanceMonths m d n]
+        let applied := born-1
+        let boundary := applied + applicationWindow stage (advanceMonths m d 1 - applied)
+        emit "parentnotice" [applied,stage,boundary]
+  for r in [:9] do
+    emit "nursecause" [r,nurseResult r]
+  for e in [:3] do
+    for excluded in [false,true] do
+      emit "parententry" [e,bit excluded,bit (workEntry (e == 2) excluded)]
+  for n in [1:101] do
+    emit "parentparts" [n,partBalance n]
+  for n in [1:1441] do
+    emit "shortshift" [n,shorter n]
+  for n in [:6] do
+    emit "flexwork" [n,choiceShortfall n]
+  for n in [:367] do
+    emit "flexdays" [n,flexibleGap n]
+  for n in [1:121] do
+    emit "familySpan" [n,bit (allowedSpan false n),bit (allowedSpan true n)]
+  for n in [:9002] do
+    emit "familyhours" [n,careExtra false n,careExtra true n]
+  for n in [:1001] do
+    emit "parentpublish" [n,bit (mustDisclose n)]
+  for n in [:121] do
+    for times in [:5] do
+      emit "careoptions" [n,times,bit (careAccess n times)]
+  for m in [1986*12:1990*12] do
+    for d in [1:monthSize m+1] do
+      let born := firstOfMonth m + d - 1
+      let next := advanceMonths m d 480 + 1
+      let atMonth := m+480-(if d = 1 then 1 else 0)
+      for start in [:12] do
+        let initial := employerStart atMonth start
+        let activeStart := if initial < 2025*12+3 then 0 else firstOfMonth initial
+        emit "careinfo" [born,start+1,activeStart,firstOfMonth (initial+12)-1,next]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareParenting
   compareInheritanceTax
   compareSuccession
   compareMedical

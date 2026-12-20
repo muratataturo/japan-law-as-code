@@ -1,6 +1,37 @@
 // Co-occurrence rules supplement lexical retrieval. Matched spans are shown for review.
 // Do not feed a score or a class into the legal decision as if it were a fact.
+import { nursingPurposes } from './nursing.ts'
 const hints: Record<string, RegExp[]> = {
+  schoolstart: [
+    /小学校の?入学(?:年|はいつ|時期)|就学義務|中学校の?入学年|いつから小学生|小学校はいつから|何年に小学生/,
+  ],
+  nurseage: [
+    /小学[1-6一二三四五六]年生.{0,9}看護等?休暇|看護等?休暇.{0,12}(?:何歳|何年生|年齢|対象学年|何学年|いつまで)/,
+  ],
+  nursecause: [
+    /看護等?休暇.{0,15}(?:学級閉鎖|入学式|予防接種|理由|行事|運動会|事由)|(?:学級閉鎖|入学式|卒園式|予防接種|健診|運動会).{0,10}看護等?休暇/,
+  ],
+  parententry: [
+    /(?:契約社員|有期|労使協定|アルバイト|パート).{0,12}(?:育休|育児休業)|(?:育休|育児休業).{0,12}(?:契約社員|有期|労使協定|パート)/,
+  ],
+  parentparts: [/(?<!パパ)(?:育休|(?<!出生時)育児休業).{0,8}(?:何回|分割|回に分け|回数)/],
+  parentend: [
+    /(?<!パパ)(?:育休|(?<!出生時)育児休業)(?:は|の|を)?(?:延長|期間|最終日|いつまで(?!に)|何歳まで|何か月|どれくらい)/,
+  ],
+  parentplus: [/育休プラス|両親.{0,8}育休の?特例|1歳2(?:か|ヶ)月.{0,7}育休/],
+  parentnotice: [
+    /(?:育休|育児休業).{0,8}(?:申し?出|申請の?時期|何日前|いつまでに申)|(?:いつまでに|何日前).{0,9}(?:育休|育児休業).{0,8}(?:申|会社)/,
+  ],
+  shortshift: [/育児の?(?:ための)?(?:短時間勤務|時短)|3歳未満.{0,10}時短/],
+  flexwork: [/柔軟な働き方の?措置|柔軟な働き方.{0,10}(?:いくつ|種類|何個)|就学前.{0,8}働き方.{0,8}種類/],
+  flexremote: [/(?:育児|子育て|両立|就学前|柔軟な働き方).{0,15}(?:テレワーク|在宅勤務)/],
+  flexdays: [/(?:養育|育児)両立支援休暇/],
+  familyexempt: [/(?:育児|介護|就学前|子育て).{0,10}(?:残業の?免除|所定外労働の?(?:制限|免除))/],
+  familyhours: [/(?:育児|介護|就学前|子育て).{0,10}(?:時間外労働|残業).{0,9}(?:制限|上限|何時間|24時間)/],
+  familynight: [/(?:育児|子育て|介護|就学前).{0,10}(?:夜勤|深夜業)(?:の)?(?:免除|制限|断)|深夜業の?制限/],
+  parentpublish: [/(?:育児休業|育休).{0,10}(?:公表|開示)|公表.{0,9}(?:育児休業|育休)取得/],
+  careoptions: [/介護の?(?:ための)?(?:短時間勤務|時短)/],
+  careinfo: [/(?:介護|40歳).{0,10}(?:情報提供|介護の周知)|40歳.{0,15}介護制度/],
   estateprice: [
     /基礎控除.{0,7}(?:引いた|差し引|控除後).{0,12}(?:課税遺産|残り)|課税価格の?合計.{0,22}(?:課税遺産|基礎控除)/,
   ],
@@ -289,6 +320,17 @@ export function hintsFor(id: string, text: string) {
   return (hints[id] ?? []).flatMap((pattern) => text.match(pattern)?.slice(0, 1) ?? [])
 }
 export function excluded(id: string, text: string) {
+  if (['nurseage', 'nursecause', 'childcare'].includes(id)) {
+    const { active, count, age, reason } = nursingPurposes(text)
+    if (
+      active &&
+      ((id === 'childcare' && !count && (age || reason)) ||
+        (id === 'nursecause' && !reason) ||
+        (id === 'nurseage' && !age))
+    )
+      return true
+  }
+  if (id === 'parentend' && /(?:育休|育児休業)はいつまでに申/.test(text)) return true
   if (
     [
       'estatefile',
