@@ -42,7 +42,7 @@ export function articleRecord(volume: VolumeEntry, request: ArticleRequest, sele
   }
 }
 export type ArticleRecord = ReturnType<typeof articleRecord>
-function identical(a: unknown, b: unknown): boolean {
+export function identical(a: unknown, b: unknown): boolean {
   if (a === b) return true
   if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b))
     return false

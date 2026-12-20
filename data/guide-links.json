@@ -1,0 +1,50 @@
+{
+  "birth": {
+    "title": "法務省「出生届」",
+    "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"
+  },
+  "death": {
+    "title": "法務省「死亡届」",
+    "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-4.html"
+  },
+  "leave": {
+    "title": "厚生労働省「時間単位・半日単位の年休」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q3.html"
+  },
+  "leaf": {
+    "title": "厚生労働省「時間単位年休の要件」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q3.html"
+  },
+  "intent": {
+    "title": "厚生労働省「年休取得と賞与等の査定」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html"
+  },
+  "ot": {
+    "title": "厚生労働省「36協定届の記載例」",
+    "url": "https://www.mhlw.go.jp/content/001202904.pdf#page=2"
+  },
+  "exempt": {
+    "title": "厚生労働省「解雇予告・予告手当の除外」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q2.html"
+  },
+  "moving": {
+    "title": "デジタル庁「オンラインの引越し手続」",
+    "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01"
+  },
+  "late": {
+    "title": "こども家庭庁「児童手当制度のご案内」",
+    "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai"
+  },
+  "land": {
+    "title": "法務省「相続登記の申請義務化」",
+    "url": "https://www.moj.go.jp/MINJI/minji05_00599"
+  },
+  "reg2": {
+    "title": "厚生労働省「就業規則の作成手続」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q3.html"
+  },
+  "post": {
+    "title": "厚生労働省「産後に使える制度・サービス」",
+    "url": "https://birth-navi.mhlw.go.jp/support/postnatal"
+  }
+}

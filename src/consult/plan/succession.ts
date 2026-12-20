@@ -153,9 +153,19 @@ export function successionTopics(
   const split = /遺産分割.{0,17}(?:登記|名義変更)|(?:相続人申告登記|法定相続分で登記).{0,15}分割/
   const property =
     /相続登記|(?:相続した|相続する)(?:土地|家|マンション|不動産).{0,12}(?:名義変更|登記)|(?:土地|家|実家|マンション|不動産).{0,5}相続.{0,12}(?:登記|名義変更)|不動産の相続.{0,8}登記/
+  const unregistered =
+    /相続登記/.test(s) &&
+    /(?:未登記|して(?:いません|ない|おらず|おりません)|まだ(?:です|だ|して)|済んでいない|せずに|放置|し忘れ|失念|手付かず)/.test(
+      s,
+    ) &&
+    !/売却|登記費用|免許税|登記名義人を変更できる/.test(s)
+  if (unregistered && !forms)
+    note('相続登記の期限を確認します。未登記の経緯や申請書類は法務局に確認してください。')
   const canRegister =
     civilAllowed &&
-    (registerTime || /^(?:相続登記|住所変更登記|氏名変更登記)(?:について)?(?:教えて)?[?。]*$/.test(s))
+    (registerTime ||
+      unregistered ||
+      /^(?:相続登記|住所変更登記|氏名変更登記)(?:について)?(?:教えて)?[?。]*$/.test(s))
   direct('landdivide', split, canRegister)
   direct(
     'landheir',
@@ -209,6 +219,17 @@ export function successionTopics(
       '市区町村をまたぐなら元の自治体の転出届と新しい自治体の転入届、同じ市区町村の中なら転居届を確認します。移動先を指定してください。',
     )
   }
+  // A general request for a named filing includes the deadline. An office,
+  // document, appointment or delivery question alone does not.
+  const moveOverview =
+    /^(?:[「『]?)(転[入出居])(?:した|する|後|した後|の後|時|するとき|のとき|に伴う|[（(][^()]{1,22}[）)])?(?:際|時|後)?(?:に必要な|で必要な|の|に伴う)?(?:届出|手続き?)(?:に(?:ついて|関して)|は|を|って)?(?:ど(?:う|んな).{0,7}|教えて(?:ほしい|下さい|ください)?|知りたい|何が必要)?[。?!]*$/.exec(
+      s,
+    )
+  if (moveOverview && !forms && !/国外|海外|転校|学区|在留|外国/.test(s)) {
+    const id = moveOverview[1] === '転入' ? 'movein' : moveOverview[1] === '転出' ? 'moveout' : 'movewithin'
+    add(id, moveOverview[1])
+    note(documentsNotice)
+  }
   const both = /転出(?:と|・|や|、)転入届|転入(?:と|・|や|、)転出届/
   for (const [id, pattern] of [
     ['moveout', /転出届|転出の届|転出する前の届|旧住所の転出/],
@@ -218,7 +239,7 @@ export function successionTopics(
   ] as const) {
     const match = pattern.exec(s) ?? (id === 'movein' || id === 'moveout' ? both.exec(s) : null)
     if (!match && !topics.has(id)) continue
-    const focus = timeQuestion || /事前|前に|あと何日|引っ?越す前|いつ出/.test(s)
+    const focus = timeQuestion || !!moveOverview || /事前|前に|あと何日|引っ?越す前|いつ出/.test(s)
     const exact = match && s.replace(match[0], '').match(/^(?:について)?(?:教えて)?[?。]*$/)
     if (
       (!focus && !exact && !itinerary) ||

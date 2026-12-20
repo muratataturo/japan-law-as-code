@@ -1,0 +1,272 @@
+import links from '../../data/guide-links.lock.json' with { type: 'json' }
+import { volumes } from './articles.ts'
+
+// A short, cited explanation can help even when there is no decision procedure.
+// These responses never collect facts or count as an automatic calculation.
+export type SourceKey = keyof typeof links
+export type Guide = {
+  id: string
+  topic: RegExp
+  goal: RegExp
+  exclude?: RegExp
+  title: string
+  answer: string
+  limit: string
+  refs: string[]
+  sources: SourceKey[]
+}
+const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
+const place =
+  /どこ(?:へ|に|で)|どちら(?:へ|に|で)|場所|窓口|提出先|届出先|何時|夜間|時間外|休日|土日|祝日|受け?付け?時間/
+const form =
+  /必要(?:な|とする)(?:物|もの|書類|用紙)|添付|書類|持ち物|そろえ|揃え|何を持|証明書を?なく|証明書がない/
+const person =
+  /誰|だれ|届出(?:義務)?人|届出義務者|届け?出る人|親以外|祖父母|父親|母親|届け?出られる人|代わりに/
+const birth = /出生(?:の)?届/
+const death = /死亡(?:の)?届/
+const visit = '受付時間、夜間・休日の預かりや後日の確認方法は、提出先の自治体に確認してください。'
+const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
+const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
+export const guides: Guide[] = [
+  {
+    id: 'birth-office',
+    topic: birth,
+    goal: place,
+    exclude: domestic,
+    title: '出生届を出せる場所',
+    answer: '国内の通常の届出では、子の出生地、本籍地、届出人の所在地のいずれかの市区町村に提出できます。',
+    limit: visit,
+    refs: ['registry.25.1', 'registry.51.1'],
+    sources: ['birth'],
+  },
+  {
+    id: 'birth-reporter',
+    topic: birth,
+    goal: person,
+    exclude: domestic,
+    title: '出生届の届出人',
+    answer:
+      '戸籍法52条の「嫡出子」は父または母が届け出ます。出生前に父母が離婚した場合と「嫡出でない子」の場合は母が届け出ます。届出義務者が届け出られないときには、同居者や出産の立会人などに関する別の定めがあります。',
+    limit: '届出人と窓口に書類を持参する人は区別してください。代理での持参は提出先へ確認してください。',
+    refs: ['registry.52'],
+    sources: ['birth'],
+  },
+  {
+    id: 'birth-papers',
+    topic: birth,
+    goal: form,
+    exclude: domestic,
+    title: '出生届の書類',
+    answer:
+      '医師や助産師などが出産に立ち会ったときは、原則として出生証明書を添えます。法務省の届書用紙は出生証明書と一体です。',
+    limit: 'やむを得ない事情がある場合や当日の持ち物は、提出先の自治体に確認してください。',
+    refs: ['registry.49.3'],
+    sources: ['birth'],
+  },
+  {
+    id: 'death-office',
+    topic: death,
+    goal: place,
+    exclude: domestic,
+    title: '死亡届を出せる場所',
+    answer:
+      '国内の通常の届出では、亡くなった方の死亡地、本籍地、届出人の所在地のいずれかの市区町村に提出できます。',
+    limit: visit,
+    refs: ['registry.25.1', 'registry.88.1'],
+    sources: ['death'],
+  },
+  {
+    id: 'death-reporter',
+    topic: death,
+    goal: person,
+    exclude: domestic,
+    title: '死亡届を出す人',
+    answer:
+      '届出義務は同居の親族、その他の同居者、家主・地主や家屋・土地の管理人の順ですが、届出自体は順番にかかわらずできます。同居していない親族や後見人等も届け出られます。',
+    limit: '実際に届出できる資格や証明書類については提出先で確認してください。',
+    refs: ['registry.87'],
+    sources: ['death'],
+  },
+  {
+    id: 'death-papers',
+    topic: death,
+    goal: form,
+    exclude: domestic,
+    title: '死亡届に添える書類',
+    answer:
+      '原則として死亡診断書か死体検案書を添えます。やむを得ず取得できない場合は、死亡の事実を示す別の書面と、取得できない理由の記載に関する定めがあります。',
+    limit: '具体的にどの書類で受け付けられるかは提出先に確認してください。',
+    refs: ['registry.86'],
+    sources: ['death'],
+  },
+  {
+    id: 'leave-hours',
+    topic: paid,
+    goal: /時間単位|時間休|1時間ずつ|時間ごと|半日|半休/,
+    title: '年休を時間単位・半日単位で取るには',
+    answer:
+      '時間単位の年休は、書面で労使協定を結んだ事業場で対象となる労働者が請求する仕組みです。上限は年5日分です。半日単位は、本人が希望し会社が同意して、1日単位の取得を妨げない場合に認められます。',
+    limit: '労使協定の対象、使える時間数や申請手順は勤務先で確認してください。',
+    refs: ['labor.39.4'],
+    sources: ['leaf', 'leave'],
+  },
+  {
+    id: 'leave-bonus',
+    topic: paid,
+    goal: /賞与|ボーナス|昇給|評価を下げ|マイナス評価|査定|不利益な?扱い/,
+    title: '年休取得と賞与・昇給の査定',
+    answer:
+      '厚生労働省は、年休を取ったことで金額や支給基準に差をつけ、取得を事実上抑える不利益な取扱いをしないよう説明しています。',
+    limit:
+      '具体的な査定や規程の効力は個別の確認が必要です。年休の付与基準は下記の条文、査定の考え方は厚生労働省の案内で確認できます。',
+    refs: ['labor.39.1'],
+    sources: ['intent'],
+  },
+  {
+    id: 'work-rules',
+    topic: /就業規則/,
+    goal: /作成手続|意見書|労働者代表|過半数代表|意見聴取|誰の意見|どのような手続|どんな手続|届出の方法|提出先/,
+    title: '就業規則を作る・変更するときの意見聴取',
+    answer:
+      '事業場で労働者の過半数を組織する労働組合があればその組合、なければ過半数代表者に意見を聴きます。届出の際には意見を記した書面を添え、所轄の労働基準監督署長に届け出ます。',
+    limit: '個別の変更の有効性や、特定の雇用形態について追加で必要な手続までは判定しません。',
+    refs: ['labor.89', 'labor.90'],
+    sources: ['reg2'],
+  },
+  {
+    id: 'dismissal-exception',
+    topic: /解雇予告|即時解雇/,
+    goal: /除外|しなくて|不要|必要ない|支払わず|払わない|認定|なしで/,
+    title: '解雇予告の例外を確認するとき',
+    answer:
+      'やむを得ない事由で事業を続けられなくなった場合や、労働者の責めに帰すべき事由を理由とする場合には、監督署の除外認定が関わります。雇用の形態・期間による適用除外は労働基準法21条に別の定めがあります。',
+    limit: '解雇自体の有効性と予告義務は別です。個別の認定については所轄の労働基準監督署で確認してください。',
+    refs: ['labor.20', 'labor.21'],
+    sources: ['exempt'],
+  },
+  {
+    id: 'overtime-form',
+    topic: /36協定|三六協定|時間外労働.{0,8}協定届/,
+    goal: /記載例|チェック欄|チェックボックス|チェックが必要|様式の記入/,
+    title: '36協定届の確認欄',
+    answer:
+      '厚生労働省の一般的な記載例では、時間外労働と休日労働の合計が単月100時間未満で、2〜6か月の各平均で月80時間以内となることを確認し、チェックを入れます。',
+    limit: '対象業務の特例、協定の内容や他のチェック欄は該当する届出様式で確認してください。',
+    refs: ['labor.36.6'],
+    sources: ['ot'],
+  },
+  {
+    id: 'move-online',
+    topic: move,
+    goal: /オンライン|マイナポータル|ネットで|電子申請|来庁|窓口に行か|役所に行か|手続き?について/,
+    exclude: domestic,
+    title: '引越し手続でオンラインにできること',
+    answer:
+      'マイナポータルの引越し手続では、転出届の提出と、転入届・転居届のための来庁予定の連絡ができます。来庁予定の連絡だけでは転入届や転居届の提出は完了しません。',
+    limit: 'サービスの利用条件と窓口での持ち物は提出先で確認してください。',
+    refs: ['resident.22.1', 'resident.23.1', 'resident.24'],
+    sources: ['moving'],
+  },
+  {
+    id: 'child-delay',
+    topic: /児童手当/,
+    goal: /(?:申請|請求|手続).{0,9}(?:忘れ|失念|遅れ|間に合わ|していな|そびれ)/,
+    title: '児童手当の申請が遅れたら',
+    answer:
+      '原則は申請した月の翌月分からで、遅れた月分を受け取れないことがあります。月末近くの出生や転入では15日以内の特例が関わるため、早めに申請先へ確認してください。',
+    limit: '出生・転入の時期、受理日や、やむを得ない事情の有無によって扱いが変わります。',
+    refs: ['childPay.8.2', 'childPay.8.3'],
+    sources: ['late'],
+  },
+  {
+    id: 'child-deposit',
+    topic: /児童手当/,
+    goal: /振り?込まれ(?:て)?(?:い?な|いませ|ませ|ず)|未入金|未支給|支給され(?:て)?(?:い?な|いませ|ませ|ず)|入金(?:されていない|がない)|振込がな/,
+    title: '児童手当の入金が確認できないとき',
+    answer:
+      '対象月と支払月を確認してください。通常は偶数月に前月までの分が支払われます。予定を過ぎても確認できない場合は、認定・届出の状況を申請先の市区町村や勤務先に照会してください。',
+    limit: '口座や個別の受給状況をここで照会することはできません。口座番号を入力しないでください。',
+    refs: ['childPay.8.4'],
+    sources: ['late'],
+  },
+  {
+    id: 'inheritance-pending',
+    topic: /相続登記/,
+    goal: /未登記|放置|まだ|せずに|していない|しておりません|していません|忘れ|申告登記|失念/,
+    exclude: domestic,
+    title: '相続した不動産が未登記の場合',
+    answer:
+      '原則として、自分のために相続が始まったことと所有権を得たことの両方を知った日から3年以内に申請します。義務化前からの未登記も対象になり得ます。遺産分割がまとまらないときは相続人申告登記という手続もあります。',
+    limit:
+      '申告登記で所有権の移転登記が完了するわけではありません。既に過ぎた期限や分割後の手続は法務局で確認してください。',
+    refs: ['property.76_2.1', 'property.76_3'],
+    sources: ['land'],
+  },
+  {
+    id: 'postnatal-care',
+    topic: /産後|出産後/,
+    goal: /サービス|サポート|手伝って|相談先|育児支援|ケアを受け|産後のこと/,
+    exclude: /医療費控除|税金|課税/,
+    title: '産後に相談できる支援',
+    answer:
+      '乳児家庭全戸訪問事業（こんにちは赤ちゃん事業）では、保健師などに育児の不安や必要な支援について相談できます。厚生労働省の案内から産後ケア事業の施設も探せます。',
+    limit: '家事・育児の援助の有無や利用条件はお住まいの市区町村で確認してください。',
+    refs: [],
+    sources: ['post'],
+  },
+]
+export const guideLinks = links
+export function guidesFor(text: string) {
+  if (!text.trim() || text.length > 300) return []
+  const q = text.normalize('NFKC').replace(/\s/g, '')
+  const lines = q.split(/[。!?;]+/).filter(Boolean)
+  return guides.filter(
+    (g) =>
+      !g.exclude?.test(q) &&
+      lines.some((line, i) => {
+        if (!g.goal.test(line)) return false
+        if (g.topic.test(line)) return true
+        // Elliptical follow-up ("必要な書類は？") only when the preceding subject
+        // is explicit. Do not assign a different payment's missed deposit to it.
+        return (
+          i > 0 &&
+          g.topic.test(lines[i - 1]) &&
+          /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
+            line,
+          )
+        )
+      }),
+  )
+}
+export function resolveRef(ref: string) {
+  const [key, num, n] = ref.split('.')
+  const volume = volumes.find((v) => v.key === key)
+  if (!volume) throw Error('案内の法令が見つかりません。')
+  const paragraph = n ? Number(n) : undefined
+  return {
+    volume,
+    num,
+    paragraph,
+    title:
+      volume.title +
+      ' 第' +
+      num.replaceAll('_', '条の') +
+      (num.includes('_') ? '' : '条') +
+      (n ? '第' + n + '項' : ''),
+  }
+}
+
+export function otherNotices(notices: string[], items: Guide[]) {
+  if (!items.length) return notices
+  const has = (prefix: string) => items.some((g) => g.id.startsWith(prefix))
+  return notices.filter((text) => {
+    if ((has('birth-') || has('death-')) && /^(?:届出の期限のみ|書類や申請手続の判断)/.test(text))
+      return false
+    if (has('leave-') && text.startsWith('年休の付与日数を確認')) return false
+    if (has('child-deposit') && text.startsWith('児童手当の書類')) return false
+    if (has('inheritance-pending') && text.startsWith('相続登記の期限を確認')) return false
+    if (has('postnatal-care') && text.startsWith('休める日数や期間')) return false
+    if (has('overtime-form') && /^(?:通常の時間外|一般の36協定の)/.test(text)) return false
+    return true
+  })
+}

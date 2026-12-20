@@ -25,6 +25,7 @@ import {
   type Part,
   type Plan,
 } from '../../src/consult/plan/index.ts'
+import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import { differentRecipientNotice } from '../../src/consult/plan/shared.ts'
 import { ceremonialNotice, loanNotice } from '../../src/consult/plan/family-transfer.ts'
@@ -74,7 +75,7 @@ function peek(item: Part, plan: Plan) {
 }
 
 export function Notices({ plan, giftOnly = false }: { plan: Plan; giftOnly?: boolean }) {
-  const notices = planNotices(plan).filter(
+  const notices = otherNotices(planNotices(plan), guidesFor(plan.question)).filter(
     (s) => !giftOnly || s === ceremonialNotice || s === loanNotice || s === differentRecipientNotice,
   )
   if (!notices.length) return null
