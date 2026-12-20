@@ -1,0 +1,79 @@
+{
+  "format": "jp-law-ask-third/v1",
+  "candidate": "34986519cc19747b7f3d34a4e3c0ff2fe6cab3f4",
+  "reference": "a58e3c19cb53ddd542c77d6307eed693cb38bbcd",
+  "labelsBy": "Codex",
+  "maxLength": 300,
+  "minSkeleton": 5,
+  "publishQuestion": false,
+  "sources": [
+    {
+      "id": "work",
+      "owner": "埼玉県",
+      "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-203.html",
+      "terms": "https://www.pref.saitama.lg.jp/a0301/tyosaku-rinku.html",
+      "unit": "目次の表に掲載された個別ページの相談文"
+    },
+    {
+      "id": "tax",
+      "owner": "横浜市",
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html",
+      "terms": "https://www.city.yokohama.lg.jp/aboutweb/sitepolicy.html",
+      "unit": "question-text"
+    },
+    {
+      "id": "family",
+      "owner": "裁判所",
+      "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html",
+      "terms": "https://www.courts.go.jp/outline/index.html",
+      "unit": "dt.module-sub-page-parts-basic-parts-item-title"
+    },
+    {
+      "id": "privacy",
+      "owner": "個人情報保護委員会",
+      "url": "https://www.ppc.go.jp/personalinfo/life/faq/",
+      "terms": "https://www.ppc.go.jp/notice/",
+      "unit": "dt.faq-q"
+    },
+    {
+      "id": "road",
+      "owner": "国土交通省",
+      "url": "https://www.mlit.go.jp/road/soudan/soudan.html",
+      "terms": "https://www.mlit.go.jp/road/soudan/soudan_09_06.html",
+      "unit": "JaGovFaqs-22k の既存母集団から www.mlit.go.jp/road/soudan/ 配下を全件",
+      "supplemental": true
+    }
+  ],
+  "selection": {
+    "duplicate": "skeleton または nearDuplicate",
+    "exclude": [
+      "prior-page",
+      "reference-page",
+      "prior-text",
+      "internal-text",
+      "within-third"
+    ],
+    "order": "sources then document order, archived records by ascending original line number"
+  },
+  "primary": [
+    "inScopeExact",
+    "outOfScopeOpened",
+    "exactWhenOpened"
+  ],
+  "secondary": [
+    "guidePrecision",
+    "guideRecall",
+    "noDirectRoute",
+    "missed",
+    "extra",
+    "naturalMultiple",
+    "pairsOrdered",
+    "factsExplicit"
+  ],
+  "pairs": [
+    "two",
+    "mixed"
+  ],
+  "pairSeed": "jp-law-faq-pairs-v1",
+  "assessment": "いずれの版の予測も得る前に、同一の期待テーマ・案内・明示された入力項目を固定する。主指標は候補版のみで、旧版は同じ期待値に対する参考値。"
+}
