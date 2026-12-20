@@ -92,10 +92,10 @@ test('曖昧な論点と未収録を確認し、選択・保留・再開・個�
   await expect(headline(page)).toHaveCount(0)
   await page.locator('.ask-quote button').click()
   await ask(page, '相続分と相続税を知りたい')
-  await expect(page.locator('.ask-options button')).toHaveCount(2)
+  await expect(page.locator('.plan-answers .plan-open')).toHaveCount(2)
   await page
-    .locator('.ask-options')
-    .getByRole('button', { name: /^法定相続分/ })
+    .locator('.plan-answers')
+    .getByRole('button', { name: /条件を確認する.*法定相続分/ })
     .click()
   await expect(page.locator('.ask-topic')).toContainText('法定相続分')
   await reply(page, 'います')
