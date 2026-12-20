@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 57,
-    "articles": 10586,
-    "paragraphs": 26475,
-    "ranges": 44,
-    "withLayout": 177
+    "laws": 69,
+    "articles": 14277,
+    "paragraphs": 35036,
+    "ranges": 49,
+    "withLayout": 268
   },
   "entries": [
     {
@@ -884,6 +884,201 @@
       "withLayout": 0,
       "sha256": "2dcfc556916942ad98872c64f441d5ea2020d7d35045c998820715982469f706",
       "bytes": 1650
+    },
+    {
+      "key": "market",
+      "id": "323AC0000000025",
+      "title": "金融商品取引法",
+      "revision": "323AC0000000025_20261130_505AC0000000079",
+      "effectiveFrom": "2026-11-30",
+      "aliases": [
+        "金商法",
+        "証取法"
+      ],
+      "articles": 1102,
+      "paragraphs": 2809,
+      "ranges": 0,
+      "withLayout": 3,
+      "sha256": "bc653ba27e4bffdf92695a1c62a568a270611fbd873aa4ff55c683642359f935",
+      "bytes": 1995314
+    },
+    {
+      "key": "medicines",
+      "id": "335AC0000000145",
+      "title": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律",
+      "revision": "335AC0000000145_20260521_505AC0000000063",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "薬事法",
+        "医薬品医療機器等法",
+        "薬機法"
+      ],
+      "articles": 357,
+      "paragraphs": 1062,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "9c21e2de81a31c9192d6b7eed3545ad7c4c2eed48abda47c35b4ff20fbcc29f9",
+      "bytes": 656989
+    },
+    {
+      "key": "medicinesOrder",
+      "id": "336M50000100001",
+      "title": "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律施行規則",
+      "revision": "336M50000100001_20261116_508M60000100156",
+      "effectiveFrom": "2026-11-16",
+      "aliases": [
+        "薬事法施行規則",
+        "医薬品医療機器等法施行規則",
+        "薬機法施行規則"
+      ],
+      "articles": 815,
+      "paragraphs": 1664,
+      "ranges": 3,
+      "withLayout": 23,
+      "sha256": "97f1aad11fc915f06cef6e17781709cc4b02279edb1c3079d5a0d148a94a1beb",
+      "bytes": 1187733
+    },
+    {
+      "key": "marketOrder",
+      "id": "340CO0000000321",
+      "title": "金融商品取引法施行令",
+      "revision": "340CO0000000321_20260812_508CO0000000238",
+      "effectiveFrom": "2026-08-12",
+      "aliases": [
+        "証取法施行令",
+        "金商法施行令"
+      ],
+      "articles": 441,
+      "paragraphs": 827,
+      "ranges": 0,
+      "withLayout": 62,
+      "sha256": "50fe12e41f09a29674acc75fbfe38ec584c9a09f61afe9c8fa825a71de789ab4",
+      "bytes": 890504
+    },
+    {
+      "key": "disclosure",
+      "id": "348M50000040005",
+      "title": "企業内容等の開示に関する内閣府令",
+      "revision": "348M50000040005_20261005_508M60000002079",
+      "effectiveFrom": "2026-10-05",
+      "aliases": [
+        "開示府令"
+      ],
+      "articles": 99,
+      "paragraphs": 252,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "1aec31edc5e618a001afdde94cc046c6a4cb15caa4ec026eac4adb2907ec20b8",
+      "bytes": 355341
+    },
+    {
+      "key": "tenderOffer",
+      "id": "402M50000040038",
+      "title": "発行者以外の者による株券等の公開買付けの開示に関する内閣府令",
+      "revision": "402M50000040038_20260501_507M60000002069",
+      "effectiveFrom": "2026-05-01",
+      "aliases": [
+        "他社株買付府令"
+      ],
+      "articles": 53,
+      "paragraphs": 125,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "0d327d7b8eb078d5ce3db78d939607845852ce3018f3526f5fcee224069d967b",
+      "bytes": 121374
+    },
+    {
+      "key": "marketTerms",
+      "id": "405M50000040014",
+      "title": "金融商品取引法第二条に規定する定義に関する内閣府令",
+      "revision": "405M50000040014_20261005_508M60000002079",
+      "effectiveFrom": "2026-10-05",
+      "aliases": [
+        "証取法定義に関する内閣府令",
+        "定義府令"
+      ],
+      "articles": 41,
+      "paragraphs": 124,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "43079b40a417d18a1771f4cd23e0c7763dcb1c4f1e58fecb1c275c2873d70429",
+      "bytes": 214930
+    },
+    {
+      "key": "marketPenalties",
+      "id": "417M60000002017",
+      "title": "金融商品取引法第六章の二の規定による課徴金に関する内閣府令",
+      "revision": "417M60000002017_20261130_508M60000002080",
+      "effectiveFrom": "2026-11-30",
+      "aliases": [
+        "金商法第六章の二の規定による課徴金に関する内閣府令"
+      ],
+      "articles": 112,
+      "paragraphs": 291,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "e6969973ebb67c1f315e453eaebddfdde32ec7cdf68bdbb9dab15174eeba939c",
+      "bytes": 164798
+    },
+    {
+      "key": "marketOperators",
+      "id": "419M60000002052",
+      "title": "金融商品取引業等に関する内閣府令",
+      "revision": "419M60000002052_20261030_508M60000002095",
+      "effectiveFrom": "2026-10-30",
+      "aliases": [
+        "金商業等府令"
+      ],
+      "articles": 556,
+      "paragraphs": 1180,
+      "ranges": 1,
+      "withLayout": 1,
+      "sha256": "5194ab593b3951d979a21463966a4e1fc87f1846150abaac2096abe82287f03c",
+      "bytes": 1735480
+    },
+    {
+      "key": "tradeLimits",
+      "id": "419M60000002059",
+      "title": "有価証券の取引等の規制に関する内閣府令",
+      "revision": "419M60000002059_20260701_508M60000002052",
+      "effectiveFrom": "2026-07-01",
+      "aliases": [],
+      "articles": 84,
+      "paragraphs": 174,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "98435391b03857ccca91702fa5b351734c639b05838d83becf7f47961d688f32",
+      "bytes": 395895
+    },
+    {
+      "key": "securitiesInfo",
+      "id": "420M60000002078",
+      "title": "証券情報等の提供又は公表に関する内閣府令",
+      "revision": "420M60000002078_20250501_507M60000002023",
+      "effectiveFrom": "2025-05-01",
+      "aliases": [],
+      "articles": 19,
+      "paragraphs": 36,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "69ceecf657667fe5a05b10c4d61e5ca71c1cb3b1a221650df3d213eb80012599",
+      "bytes": 35541
+    },
+    {
+      "key": "importantInfo",
+      "id": "429M60000002054",
+      "title": "金融商品取引法第二章の六の規定による重要情報の公表に関する内閣府令",
+      "revision": "429M60000002054_20250501_507M60000002023",
+      "effectiveFrom": "2025-05-01",
+      "aliases": [
+        "重要情報公表府令"
+      ],
+      "articles": 12,
+      "paragraphs": 17,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "bc695b3a2fa42bfa5610d060dfe7d2c4e3eff3b501e7fd80d6fa8f2267e6042c",
+      "bytes": 24449
     }
   ]
 }

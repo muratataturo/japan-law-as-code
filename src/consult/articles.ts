@@ -21,6 +21,11 @@ export type ArticleIntent = {
 }
 export type ActMatch = { id: string; title: string; revision: string; volume?: VolumeEntry }
 export const volumes: VolumeEntry[] = manifest.entries
+// Embedded references can be part of the official title, for example a
+// cabinet office order named after the article that delegates definitions.
+const titlesWithCitations = volumes
+  .flatMap((v) => [v.title, ...v.aliases])
+  .filter((v) => /[0-9一二三四五六七八九十百千]+条/.test(v))
 const n = '[0-9一二三四五六七八九十百千〇零]+'
 const expressions = () =>
   new RegExp(
@@ -86,9 +91,13 @@ export function articleIntent(question: string): ArticleIntent | undefined {
     }
   }
   const requests: ArticleRequest[] = []
+  const masked = titlesWithCitations.reduce(
+    (s, title) => s.replaceAll(title, '・'.repeat(title.length)),
+    text,
+  )
   let start = 0,
     unsupported = false
-  for (const m of text.matchAll(expressions())) {
+  for (const m of masked.matchAll(expressions())) {
     const raw = text.slice(start, m.index)
     const appendix = /(?:附則|付則)(?:\([^()]*\))?の?$/.test(raw)
     const inherit = requests.length > 0 && (connection.test(raw) || refersBack.test(raw))
@@ -132,7 +141,7 @@ export function articleIntent(question: string): ArticleIntent | undefined {
     requests.some((q) => {
       const acts = resolveLaw(q, builtInNames)
       const v = acts.length === 1 ? acts[0].volume : undefined
-      if (!v) return true
+      if (!v || !Object.hasOwn(ledger.laws, v.key)) return true
       const provisions = ledger.laws[v.key as keyof typeof ledger.laws].articles as Record<
         string,
         { paragraphs: Record<string, unknown> }
@@ -147,6 +156,9 @@ export function articleIntent(question: string): ArticleIntent | undefined {
 
 const common = new Map<string, string[]>([
   ['constitution', ['憲法']],
+  ['marketOrder', ['金商法施行令']],
+  ['medicinesOrder', ['薬機法施行規則', '医薬品医療機器等法施行規則']],
+  ['marketTerms', ['金商法定義府令']],
   ['age', ['年齢計算ニ関スル法律']],
   ['sale', ['特商法']],
   ['familycare', ['育介法']],

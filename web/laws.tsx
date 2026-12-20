@@ -69,6 +69,7 @@ function Volumes() {
 function CatalogEntry({ row, indexed }: { row: CatalogRow; indexed?: ActIndex }) {
   const [id, name, num, group, status, rev, alias] = row
   const related = indexed?.rules ?? []
+  const readable = !indexed && manifest.entries.find((item) => item.id === id)
   const url = 'https://laws.e-gov.go.jp/law/' + id + '/' + rev.slice(id.length + 1)
   const tone = group === '労働' ? 'pine' : group === '民事' ? 'clay' : group === '国税' ? 'blue' : 'honey'
   return (
@@ -118,6 +119,15 @@ function CatalogEntry({ row, indexed }: { row: CatalogRow; indexed?: ActIndex })
               ))}
             </div>
           </>
+        ) : readable ? (
+          <div className="volume-links">
+            <a className="text-link" href={'#laws/text/' + readable.key + '/1'}>
+              <BookOpen size={16} />
+              本則 {number(readable.paragraphs)} 項を読む
+              <ChevronRight size={14} />
+            </a>
+            <span>条文のみ・個別判定なし</span>
+          </div>
         ) : (
           <p className="small muted">原文参照のみ</p>
         )}

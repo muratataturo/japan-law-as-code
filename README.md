@@ -6,7 +6,7 @@
 
 [**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
-[民法709条と710条を読み比べる](docs/articles.md)こともできます。**57法令・26,475項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
+[民法709条と710条を読み比べる](docs/articles.md)こともできます。**69法令・35,036項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 
 [道路の質問をまとめて聞く](docs/road-questions.md)では、徒歩と自転車の選び直し、歩道通行と青切符の同時確認、事故と道路損傷の連絡先を試せます。
 
