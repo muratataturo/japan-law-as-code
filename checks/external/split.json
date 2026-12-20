@@ -1,0 +1,234 @@
+{
+  "seed": "jp-law-external-v1",
+  "archive": {
+    "name": "matsuxr/JaGovFaqs-22k",
+    "revision": "a9fd35ae0f7d984cef7c054cfa6ae68bc7b5d354",
+    "sha256": "6c0b62f05ebac1c6130612f61d5d7d461ea75a276ecd04bb276b775043b2a4ca",
+    "license": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "stats": {
+    "source": 22794,
+    "invalid": 3,
+    "length": 206,
+    "repeated": 981,
+    "eligible": 21604
+  },
+  "manifest": [
+    {
+      "split": "dev",
+      "category": "work",
+      "eligible": 181,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "ab7782498cc91831b6162b82bffdff04faf859063907f478f29669514f92b78a"
+    },
+    {
+      "split": "dev",
+      "category": "succession",
+      "eligible": 77,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "c432affdbfb4401ff6d7155e79ad69fb09639adf9a532ce2d64c42dbc05b23f4"
+    },
+    {
+      "split": "dev",
+      "category": "tax",
+      "eligible": 116,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "21f4880ed097c68832d29e1fbaf19a6e8366e885d1c1282bc4975bc763394d32"
+    },
+    {
+      "split": "dev",
+      "category": "transport",
+      "eligible": 48,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "e91d42fc1c42c47670922d2923ebc04744335f6f7a4f1c73624da11018d28d1f"
+    },
+    {
+      "split": "dev",
+      "category": "life",
+      "eligible": 95,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "dd5af3c1d60e730e720f56fa5382f57d0b7ac9ceb72b5b87aafee4b50a346914"
+    },
+    {
+      "split": "dev",
+      "category": "pension",
+      "eligible": 113,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "7371682c57f5e7aeb85224afa3f8081982d57b792c8a6047ebe4b7c7415bf8db"
+    },
+    {
+      "split": "dev",
+      "category": "contract",
+      "eligible": 235,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "0f7717427fe244ec11f84e2401e539835acea2642521938e4f597f65fa2cc9ab"
+    },
+    {
+      "split": "dev",
+      "category": "other",
+      "eligible": 5877,
+      "limit": 40,
+      "similar": 0,
+      "selected": 40,
+      "sha256": "044a8076ed470ed3b25b9de0970d69a0892b2d4ab956a9b3ad287ae4a49cff03"
+    },
+    {
+      "split": "audit",
+      "category": "work",
+      "eligible": 206,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "5d2ad4dc866d0cc702032c3b06d226be7938bd947187130b6e5e0be1151cf966"
+    },
+    {
+      "split": "audit",
+      "category": "succession",
+      "eligible": 99,
+      "limit": 64,
+      "similar": 2,
+      "selected": 64,
+      "sha256": "10a9e77397af1ac88f555856794a485ddca726131d61d0fd5dd92164709862e7"
+    },
+    {
+      "split": "audit",
+      "category": "tax",
+      "eligible": 154,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "b4b4f7f96ae71df463489107a7f07f616f9bb94d488a7136910e2c1a32ec018d"
+    },
+    {
+      "split": "audit",
+      "category": "transport",
+      "eligible": 55,
+      "limit": 64,
+      "similar": 0,
+      "selected": 55,
+      "sha256": "2088f09c9539511273b53b0c3fa03ba46f76e9954e17e6235e9897ecba40bcf1"
+    },
+    {
+      "split": "audit",
+      "category": "life",
+      "eligible": 216,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "362f69e7493341a2c9adc10eb5ec7522235ab9b604b119736c768a0d84ee8ff3"
+    },
+    {
+      "split": "audit",
+      "category": "pension",
+      "eligible": 112,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "fbebc9727c00021b3f89c44c7f61b14de5c20e44d84010a69f95b082d25bb4f3"
+    },
+    {
+      "split": "audit",
+      "category": "contract",
+      "eligible": 257,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "04352475036b8b959484897fa3c5e78b9bb2a25dd21047bd7bbdbabad3029a88"
+    },
+    {
+      "split": "audit",
+      "category": "other",
+      "eligible": 7562,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "cee0ddc24c8c3bfe105404c5a852111b58e5071758b53e5626389c01dcf87e7c"
+    },
+    {
+      "split": "reserve",
+      "category": "work",
+      "eligible": 92,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "b84422ceab387c427b20949cc191a919196ab2781a2946ee0539578db745bb0e"
+    },
+    {
+      "split": "reserve",
+      "category": "succession",
+      "eligible": 97,
+      "limit": 64,
+      "similar": 1,
+      "selected": 64,
+      "sha256": "437db8c31f82840f2d4cea35415794a80eca8617ed8b33e05f95cfa18d64602a"
+    },
+    {
+      "split": "reserve",
+      "category": "tax",
+      "eligible": 103,
+      "limit": 64,
+      "similar": 1,
+      "selected": 64,
+      "sha256": "b646a73a6077b2090b03658763620fb5701722533e8dff6d0eea84b03353c6b1"
+    },
+    {
+      "split": "reserve",
+      "category": "transport",
+      "eligible": 43,
+      "limit": 64,
+      "similar": 0,
+      "selected": 43,
+      "sha256": "1590b5bd601360f165860287af12519ce98b285ed4d3fdaa1e0c28bac167e016"
+    },
+    {
+      "split": "reserve",
+      "category": "life",
+      "eligible": 174,
+      "limit": 64,
+      "similar": 1,
+      "selected": 64,
+      "sha256": "72fceb19e77b260efd355c4a5596df8c5c3c07f2491e061ef324583e7839fe91"
+    },
+    {
+      "split": "reserve",
+      "category": "pension",
+      "eligible": 68,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "88d1840d5f1cdf724db0850d158f25df89067a21bfec76d7c5e8068f6611b773"
+    },
+    {
+      "split": "reserve",
+      "category": "contract",
+      "eligible": 231,
+      "limit": 64,
+      "similar": 1,
+      "selected": 64,
+      "sha256": "4ce23f8f5cbd81bd48fbac9ebc22629036ddcb926c0d6cf52d5b8782401fa063"
+    },
+    {
+      "split": "reserve",
+      "category": "other",
+      "eligible": 5393,
+      "limit": 64,
+      "similar": 0,
+      "selected": 64,
+      "sha256": "a51e0561c69ec4e7e946e38eb81122a225c8bd77af25f567aabe7b34700087fd"
+    }
+  ]
+}
