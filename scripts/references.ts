@@ -3,6 +3,8 @@ import {
   deliveryDigest,
   deliveryOnly,
   seniorPage,
+  suspensionPage,
+  childcarePage,
   nhiPage,
   restoreBreakTemplate,
   compareDownload,
@@ -290,16 +292,19 @@ if (online) {
           ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
           : ref.url === nhiPage
             ? '国民健康保険の加入資格のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
-            : '昼当番のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
+            : (ref.url === suspensionPage ? '休業手当' : '昼当番') +
+              'のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
         ref.url,
         other.sha256,
       )
     } else if (result === 'wage-template') {
       formatting.push(ref.url)
       console.warn(
-        ref.url === hoursPage
-          ? '労働時間の案内のHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致'
-          : '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
+        ref.url === childcarePage
+          ? '育児休業等給付の案内のHTMLに差分。コメント11か所と空白文字参照240か所の表記を戻すと全バイトが保存版と一致'
+          : ref.url === hoursPage
+            ? '労働時間の案内のHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致'
+            : '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
         ref.url,
         other.sha256,
       )

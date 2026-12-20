@@ -39,7 +39,7 @@ const formal = (num: string) =>
     .map((x, i) => x + (i ? '' : '条'))
     .join('の')
 
-test('56法令の本則をすべて法令名・条・項で再取得し、整形本文を比較する', () => {
+test('全法令の本則を法令名・条・項で再取得し、整形本文を比較する', () => {
   assert.equal(manifest.asOf, asOf)
   const tallies = { laws: 0, articles: 0, paragraphs: 0, ranges: 0, withLayout: 0 }
   for (const [v, articles] of all) {

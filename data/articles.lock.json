@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 56,
-    "articles": 10508,
-    "paragraphs": 26220,
+    "laws": 57,
+    "articles": 10586,
+    "paragraphs": 26475,
     "ranges": 44,
-    "withLayout": 175
+    "withLayout": 177
   },
   "entries": [
     {
@@ -221,6 +221,22 @@
       "withLayout": 1,
       "sha256": "3ce3374afc83ac0f8d24597a5cef4368ca32013571d793326bf50cb29bfe91ad",
       "bytes": 810270
+    },
+    {
+      "key": "recovery",
+      "id": "423AC0000000117",
+      "title": "東日本大震災からの復興のための施策を実施するために必要な財源の確保に関する特別措置法",
+      "revision": "423AC0000000117_20261201_508AC0000000012",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [
+        "復興財源確保法"
+      ],
+      "articles": 78,
+      "paragraphs": 255,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "271e8a30d8ffa2c3441d289cd9f5e49dca2e89f741018cd4a011f6c61e20b45a",
+      "bytes": 220348
     },
     {
       "key": "estate",

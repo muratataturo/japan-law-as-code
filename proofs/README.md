@@ -1,12 +1,12 @@
 # 形式証明の範囲
 
-[JapanLaw.lean](JapanLaw.lean) には自然数や真偽値で表現した条件と、Lean が検査する181定理を置いています。[日本語の対応表](manifest.json) は定理名、関連するルール ID、内容の順です。対応表に挙げたルールにも未証明の部分があります。
+[JapanLaw.lean](JapanLaw.lean) には自然数や真偽値で表現した条件と、Lean が検査する184定理を置いています。[日本語の対応表](manifest.json) は定理名、関連するルール ID、内容の順です。対応表に挙げたルールにも未証明の部分があります。
 
-[検証画面](https://muratataturo.github.io/japan-law-as-code/#results/proofs)では、個別のルールと、相談で組み合わせて使う2つの計算を分けて表示します。合計193定理・1,327,182行です。行数は3つの出力ファイルの行数を足したもので、異なる相談や独立した利用者の数を表すものではありません。
+[検証画面](https://muratataturo.github.io/japan-law-as-code/#results/proofs)では、個別のルールと、相談で組み合わせて使う2つの計算を分けて表示します。合計196定理・1,327,182行です。行数は3つの出力ファイルの行数を足したもので、異なる相談や独立した利用者の数を表すものではありません。
 
 | 検査対象 | 定理数 | TypeScriptとの比較行数 | 比較の実行結果 |
 | --- | ---: | ---: | --- |
-| [個別ルール](JapanLaw.lean) | 181 | 1,283,304 | [結果とハッシュ](results.json) |
+| [個別ルール](JapanLaw.lean) | 184 | 1,283,304 | [結果とハッシュ](results.json) |
 | [給与年収の税額](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary) | 6 | 32,097 | [結果とハッシュ](salary-results.json) |
 | [家族構成と相続税の総額](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family) | 6 | 11,781 | [結果とハッシュ](family-results.json) |
 
@@ -16,7 +16,7 @@
 
 1. **定義内の証明**　例えば `income_equals_quick` は千円単位の任意の課税額について、累進税率の各区間を足す式と、[国税庁の所得税速算表](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm) を転記した式の等価性を証明します。[贈与税2表](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm) と [相続税の1人分](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm) にも同じ検査があります。速算表の転記や適用対象は人がレビューする必要があります。
 2. **公理の検査**　[スクリプト](../scripts/proofs.ts) は警告をエラーとして扱い、各定理の `#print axioms` で標準の `propext`、`Quot.sound`、`Classical.choice` 以外の依存を拒否します。証明の省略や独自の公理を許容しません。
-3. **別実装との比較**　[Compare.lean](Compare.lean) で数値を出力し、アプリの判定関数またはそこで用いる数値関数と比較します。[結果](results.json) の `rows` は比較用データの行数です。例えば税の1行では4つの式を比較します。同じ行に対して比較した式の数は、行数に重ねて足しません。
+3. **別実装との比較**　[Compare.lean](Compare.lean) で数値を出力し、アプリの判定関数またはそこで用いる数値関数と比較します。[結果](results.json) の `rows` は比較用データの行数です。例えば税の1行では6つの値を比較します。同じ行に対して比較した式の数は、行数に重ねて足しません。
 
 ## 最低賃金の境界
 

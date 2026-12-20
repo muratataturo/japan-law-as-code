@@ -6,11 +6,11 @@
 
 ## 数え方
 
-- 公開事例 1057 件のうち、出典付きは 241 件です。公的設例 34 件、公的資料を基に設定した例 174 件、公表事例を再構成した例 33 件に分かれます。残り 816 件は独自に作成しました。出典と補足資料は計 162 点です。
-- 収録した 936 項のうち 477 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- 公開事例 1057 件のうち、出典付きは 241 件です。公的設例 34 件、公的資料を基に設定した例 174 件、公表事例を再構成した例 33 件に分かれます。残り 816 件は独自に作成しました。出典と補足資料は計 163 点です。
+- 収録した 951 項のうち 482 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
 - [生成した入力](../checks/README.md) 6,762,930 件には、項目の欠落 422 件、入力エラー 169,771 件、個別確認 117,437 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 181 件です。TypeScript との比較は 1,283,304 行、延べ 1,524,588 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 166 種類中 166 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- [Lean の定理](../proofs/README.md)は 184 件です。TypeScript との比較は 1,283,304 行、延べ 1,524,588 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 167 種類中 167 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -122,7 +122,7 @@
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [所得税の累進税率](https://muratataturo.github.io/japan-law-as-code/#rule/income) | [所得税法第89条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1) | [1 / 7](#income) | [330,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/income) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/income) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/income) |
+| [所得税の累進税率](https://muratataturo.github.io/japan-law-as-code/#rule/income) | [所得税法第89条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1) | [1 / 7](#income) | [330,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/income) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/income) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/income) |
 | [贈与税の暦年課税](https://muratataturo.github.io/japan-law-as-code/#rule/gift) | [租税特別措置法第70条の2の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1) | [4 / 8](#gift) | [105,017](https://muratataturo.github.io/japan-law-as-code/#results/rule/gift) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/gift) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/gift) |
 | [準確定申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/lastreturn) | [所得税法第125条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.125.1) | [1 / 6](#lastreturn) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/lastreturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lastreturn) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lastreturn) |
 | [相続税の申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/estatefile) | [相続税法第27条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.27.1) | [1 / 6](#estatefile) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/estatefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estatefile) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estatefile) |
@@ -331,7 +331,7 @@
 - 出典付きの例　[東京で時給1,226円、改定の前日](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-tokyo-before)　[参照資料](https://www.mhlw.go.jp/content/11200000/001753406.pdf#page=1)
 - 生成方法　47都道府県で2022年1月1日から収録最終日まで全日付を走査。公表額の1円下・同額・1円上を比較
 - 各区分の件数と先頭の入力　[条件を満たす 170,422](https://muratataturo.github.io/japan-law-as-code/#probe/wage/2)　[条件に届かない 85,211](https://muratataturo.github.io/japan-law-as-code/#probe/wage/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255634)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255635)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/wage/255636)
-- Lean 照合 85,211 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[newest_none](../proofs/JapanLaw.lean#L288)　[newest_maximum](../proofs/JapanLaw.lean#L297)　[wage_revision_gap](../proofs/JapanLaw.lean#L320)
+- Lean 照合 85,211 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[newest_none](../proofs/JapanLaw.lean#L311)　[newest_maximum](../proofs/JapanLaw.lean#L320)　[wage_revision_gap](../proofs/JapanLaw.lean#L343)
 
 ### wage-conversion
 
@@ -343,7 +343,7 @@
 - 出典付きの例　[月給22万円から通勤手当と時間外手当を除く](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-conversion-a)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html)
 - 生成方法　日給から逆算した必要月額の上下1円。年間1〜366日・日ごとの所定時間・除外賃金を変え、整数で切り上げた必要額と照合
 - 各区分の件数と先頭の入力　[条件を満たす 105,408](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/2)　[条件に届かない 43,188](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/158113)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/158114)　[入力エラー 9,543](https://muratataturo.github.io/japan-law-as-code/#probe/wage-conversion/19)
-- Lean 照合 39,528 回　[rate_without_rounding](../proofs/JapanLaw.lean#L328)　[rate_rescale](../proofs/JapanLaw.lean#L333)　[monthly_threshold](../proofs/JapanLaw.lean#L344)
+- Lean 照合 39,528 回　[rate_without_rounding](../proofs/JapanLaw.lean#L351)　[rate_rescale](../proofs/JapanLaw.lean#L356)　[monthly_threshold](../proofs/JapanLaw.lean#L367)
 
 ### wage-commission
 
@@ -355,7 +355,7 @@
 - 出典付きの例　[完全歩合給で、残業した月の時間額を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/wage-commission-c)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html)
 - 生成方法　月間の総労働時間1〜744時間。所定時間・固定給を変え、必要な歩合給を有理数で逆算し境界の1円前後を比較
 - 各区分の件数と先頭の入力　[条件を満たす 59,520](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/2)　[条件に届かない 23,064](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/89281)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/89282)　[入力エラー 6,719](https://muratataturo.github.io/japan-law-as-code/#probe/wage-commission/7)
-- Lean 照合 26,784 回　[rate_without_rounding](../proofs/JapanLaw.lean#L328)　[rate_rescale](../proofs/JapanLaw.lean#L333)　[commission_threshold](../proofs/JapanLaw.lean#L354)　[pure_commission](../proofs/JapanLaw.lean#L360)　[same_hours](../proofs/JapanLaw.lean#L366)
+- Lean 照合 26,784 回　[rate_without_rounding](../proofs/JapanLaw.lean#L351)　[rate_rescale](../proofs/JapanLaw.lean#L356)　[commission_threshold](../proofs/JapanLaw.lean#L377)　[pure_commission](../proofs/JapanLaw.lean#L383)　[same_hours](../proofs/JapanLaw.lean#L389)
 
 ### holiday
 
@@ -367,7 +367,7 @@
 - 出典付きの例　[政令で定める建国記念の日](https://muratataturo.github.io/japan-law-as-code/#logs/public/holiday-foundation)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
 - 生成方法　2022〜2027年の毎日を内閣府のCSVで照合。休日の内訳は同府の備考と比較
 - 各区分の件数と先頭の入力　[計算結果 2,191](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/2192)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/holiday/2193)
-- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[bridge_exact](../proofs/JapanLaw.lean#L477)
+- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[bridge_exact](../proofs/JapanLaw.lean#L500)
 
 ### adult
 
@@ -379,7 +379,7 @@
 - 出典付きの例　[2004年4月1日生まれで施行日を迎えた](https://muratataturo.github.io/japan-law-as-code/#logs/public/adult-reform)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
 - 生成方法　連続8年分の生年月日を18年後の前後5日間で検査。2月29日の年繰上げを含む
 - 各区分の件数と先頭の入力　[条件を満たす 8,766](https://muratataturo.github.io/japan-law-as-code/#probe/adult/3)　[条件に届かない 5,844](https://muratataturo.github.io/japan-law-as-code/#probe/adult/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/adult/14611)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/adult/14612)
-- Lean 照合 4,383 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[age_difference](../proofs/JapanLaw.lean#L401)
+- Lean 照合 4,383 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[age_difference](../proofs/JapanLaw.lean#L424)
 
 ### election
 
@@ -391,7 +391,7 @@
 - 出典付きの例　[選挙の翌日が18歳の誕生日](https://muratataturo.github.io/japan-law-as-code/#logs/public/election-eve)　[参照資料](https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html)
 - 生成方法　国政選挙の投票と6種類の被選挙権を年齢の境界5日間で比較
 - 各区分の件数と先頭の入力　[条件を満たす 40,908](https://muratataturo.github.io/japan-law-as-code/#probe/election/2)　[条件に届かない 10,227](https://muratataturo.github.io/japan-law-as-code/#probe/election/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/election/51136)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/election/51137)
-- Lean 照合 13,149 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[age_difference](../proofs/JapanLaw.lean#L401)
+- Lean 照合 13,149 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[age_difference](../proofs/JapanLaw.lean#L424)
 
 ### period
 
@@ -403,7 +403,7 @@
 - 出典付きの例　[9月18日の日中から4日間、土日祝に取引しない](https://muratataturo.github.io/japan-law-as-code/#logs/public/period-bridge)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
 - 生成方法　初日算入・不算入と、日・週・月・年の末日を暦計算の別式で比較
 - 各区分の件数と先頭の入力　[計算結果 46,752](https://muratataturo.github.io/japan-law-as-code/#probe/period/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/period/46753)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/period/46754)
-- Lean 照合 41,629 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[midnight_boundary](../proofs/JapanLaw.lean#L391)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)
+- Lean 照合 41,629 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[midnight_boundary](../proofs/JapanLaw.lean#L414)　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)
 
 ### registry
 
@@ -415,7 +415,7 @@
 - 出典付きの例　[国内で4月1日に出生](https://muratataturo.github.io/japan-law-as-code/#logs/public/registry-birth)　[参照資料](https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html)
 - 生成方法　国内の出生と死亡の届出期間を4年分の日付から初日算入で確認
 - 各区分の件数と先頭の入力　[計算結果 2,922](https://muratataturo.github.io/japan-law-as-code/#probe/registry/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2923)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/registry/2924)
-- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L278)　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)
+- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L301)　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)
 
 ### appeal
 
@@ -427,7 +427,7 @@
 - 出典付きの例　[1月30日に処分を知り、4月に応当日がない](https://muratataturo.github.io/japan-law-as-code/#logs/public/appeal-january)　[参照資料](https://www.city.shinjuku.lg.jp/kusei/soumu02_002009.html)
 - 生成方法　毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較
 - 各区分の件数と先頭の入力　[計算結果 4,536](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/4537)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/appeal/4538)
-- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_windows](../proofs/JapanLaw.lean#L413)　[late_notice](../proofs/JapanLaw.lean#L418)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[both_windows](../proofs/JapanLaw.lean#L436)　[late_notice](../proofs/JapanLaw.lean#L441)
 
 ### suit
 
@@ -439,7 +439,7 @@
 - 出典付きの例　[八丁味噌の登録をめぐり組合が審査請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/suit-miso)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-91290.pdf#page=3)
 - 生成方法　毎月1〜27日に処分があり、知った日まで0〜13か月空いた場合の二つの期間を比較
 - 各区分の件数と先頭の入力　[計算結果 4,536](https://muratataturo.github.io/japan-law-as-code/#probe/suit/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/suit/4537)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/suit/4538)
-- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_windows](../proofs/JapanLaw.lean#L413)　[late_notice](../proofs/JapanLaw.lean#L418)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[both_windows](../proofs/JapanLaw.lean#L436)　[late_notice](../proofs/JapanLaw.lean#L441)
 
 ### court-day
 
@@ -451,7 +451,7 @@
 - 出典付きの例　[民事訴訟の期間の末日が9月22日なら](https://muratataturo.github.io/japan-law-as-code/#logs/public/court-day-september)　[参照資料](https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html)
 - 生成方法　民事訴訟の休日調整を内閣府データ・土日・年末年始から逆順に計算
 - 各区分の件数と先頭の入力　[計算結果 2,188](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/4)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/2192)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/court-day/2193)
-- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)
+- Lean 照合 2,191 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)
 
 ### inheritance
 
@@ -463,11 +463,11 @@
 - 出典付きの例　[配偶者と子2人が相続する](https://muratataturo.github.io/japan-law-as-code/#logs/public/inheritance-two)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm)
 - 生成方法　配偶者の有無と第1〜第3順位の人数を変化。均等な取り分の逆数で確認
 - 各区分の件数と先頭の入力　[計算結果 600](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/1)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/601)　[入力エラー 25](https://muratataturo.github.io/japan-law-as-code/#probe/inheritance/602)
-- Lean 照合 40,600 回　[sibling_pool](../proofs/JapanLaw.lean#L148)　[represented_branch](../proofs/JapanLaw.lean#L151)　[represented_all](../proofs/JapanLaw.lean#L541)　[siblings_all](../proofs/JapanLaw.lean#L548)
+- Lean 照合 40,600 回　[sibling_pool](../proofs/JapanLaw.lean#L148)　[represented_branch](../proofs/JapanLaw.lean#L151)　[represented_all](../proofs/JapanLaw.lean#L564)　[siblings_all](../proofs/JapanLaw.lean#L571)
 
 ### allowance
 
-**相続税の基礎控除**　[実装](../src/rules/tax.ts#L212)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+**相続税の基礎控除**　[実装](../src/rules/tax.ts#L236)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
 
 放棄がなかったものとした相続人を数えます。実子扱いの特別養子等は「普通養子以外」に含めます。民法上の相続分や申告要否は別に判断します。
 
@@ -479,7 +479,7 @@
 
 ### estate
 
-**相続税の総額**　[実装](../src/rules/tax.ts#L274)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.16.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+**相続税の総額**　[実装](../src/rules/tax.ts#L298)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.16.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
 
 基礎控除を引いた後の課税遺産総額を入力します。各人への実際の配分、2割加算、配偶者軽減等を反映する前の計算です。放棄や養子の人数制限等がある事案は対象外です。
 
@@ -487,23 +487,23 @@
 - 出典付きの例　[課税遺産1億5,200万円、配偶者と子2人](https://muratataturo.github.io/japan-law-as-code/#logs/public/estate-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4155.htm)
 - 生成方法　配偶者と子1〜6人の仮定取得額を国税庁の速算表で計算し、総額と比較
 - 各区分の件数と先頭の入力　[計算結果 19,968](https://muratataturo.github.io/japan-law-as-code/#probe/estate/1)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/estate/19969)　[入力エラー 29](https://muratataturo.github.io/japan-law-as-code/#probe/estate/19970)
-- Lean 照合 56,949 回　[estate_equals_quick](../proofs/JapanLaw.lean#L258)
+- Lean 照合 56,949 回　[estate_equals_quick](../proofs/JapanLaw.lean#L281)
 
 ### income
 
-**所得税の累進税率**　[実装](../src/rules/tax.ts#L72)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+**所得税の累進税率**　[実装](../src/rules/tax.ts#L76)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.89.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
 
-2026年分の居住者の総合課税分のみ。給与年収や売上を直接入れないでください。税額控除・特別税・分離課税・源泉徴収額は含めず、最終納付額は計算しません。
+2026年分の居住者の総合課税分で税額控除がない場合の所得税と復興特別所得税です。給与年収や売上を直接入れないでください。源泉徴収額や予定納税額を精算した最終納付額は計算しません。
 
 - 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-bad)
 - 出典付きの例　[課税所得700万円の本税](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)
-- 生成方法　0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合
+- 生成方法　0〜3億3,000万円まで1,000円ごとに速算表と102.1%の整数計算で国税2項目を照合
 - 各区分の件数と先頭の入力　[計算結果 330,001](https://muratataturo.github.io/japan-law-as-code/#probe/income/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/income/330002)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/income/330003)
-- Lean 照合 50,001 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[income_equals_quick](../proofs/JapanLaw.lean#L189)　[income_monotone](../proofs/JapanLaw.lean#L194)
+- Lean 照合 50,001 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[income_equals_quick](../proofs/JapanLaw.lean#L189)　[income_monotone](../proofs/JapanLaw.lean#L194)　[combined_matches_quick](../proofs/JapanLaw.lean#L204)　[combined_monotone](../proofs/JapanLaw.lean#L210)　[recovery_product_in_range](../proofs/JapanLaw.lean#L216)
 
 ### gift
 
-**贈与税の暦年課税**　[実装](../src/rules/tax.ts#L129)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+**贈与税の暦年課税**　[実装](../src/rules/tax.ts#L153)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.70_2_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
 
 特例適用の要件を確認した暦年課税の計算明細段階です。配偶者控除、相続時精算課税、外国税額控除等は対象外。納付時の100円未満の端数処理前です。
 
@@ -511,7 +511,7 @@
 - 出典付きの例　[一般100万円と特例400万円の混合](https://muratataturo.github.io/japan-law-as-code/#logs/public/gift-mixed)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4408.htm)
 - 生成方法　控除後5,000万円まで両税率を1,000円ごとに照合。混合の按分・端数も比較
 - 各区分の件数と先頭の入力　[計算結果 105,003](https://muratataturo.github.io/japan-law-as-code/#probe/gift/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/gift/105004)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/gift/105005)
-- Lean 照合 100,002 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[general_equals_quick](../proofs/JapanLaw.lean#L216)　[special_equals_quick](../proofs/JapanLaw.lean#L237)
+- Lean 照合 100,002 回　[rounded_bounds](../proofs/JapanLaw.lean#L165)　[rounded_idempotent](../proofs/JapanLaw.lean#L169)　[general_equals_quick](../proofs/JapanLaw.lean#L239)　[special_equals_quick](../proofs/JapanLaw.lean#L260)
 
 ### interest
 
@@ -523,7 +523,7 @@
 - 出典付きの例　[元本10万円、年18%で契約](https://muratataturo.github.io/japan-law-as-code/#logs/public/interest-limit)　[参照資料](https://www.fsa.go.jp/policy/kashikin/04.pdf#page=6)
 - 生成方法　10万・100万円の前後10円を1円刻み、年0〜25%を0.01ポイント刻みで照合
 - 各区分の件数と先頭の入力　[条件を満たす 74,342](https://muratataturo.github.io/japan-law-as-code/#probe/interest/1)　[条件に届かない 30,700](https://muratataturo.github.io/japan-law-as-code/#probe/interest/2002)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/interest/105043)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/interest/105044)
-- Lean 照合 11 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[cap_exact](../proofs/JapanLaw.lean#L89)　[cap_nonincreasing](../proofs/JapanLaw.lean#L97)　[excess_split](../proofs/JapanLaw.lean#L485)
+- Lean 照合 11 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[cap_exact](../proofs/JapanLaw.lean#L89)　[cap_nonincreasing](../proofs/JapanLaw.lean#L97)　[excess_split](../proofs/JapanLaw.lean#L508)
 
 ### damages
 
@@ -535,7 +535,7 @@
 - 出典付きの例　[2000年の貸付約定をそのまま評価できるか](https://muratataturo.github.io/japan-law-as-code/#logs/public/damages-old)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-84341.pdf#page=2)
 - 生成方法　営業・非営業、元本区分ごとに年0〜30%を0.01ポイント刻みで検査
 - 各区分の件数と先頭の入力　[条件を満たす 13,744](https://muratataturo.github.io/japan-law-as-code/#probe/damages/1)　[条件に届かない 4,262](https://muratataturo.github.io/japan-law-as-code/#probe/damages/2002)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/damages/18007)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/damages/18008)
-- Lean 照合 22 回　[no_rate_rounding](../proofs/JapanLaw.lean#L105)　[excess_split](../proofs/JapanLaw.lean#L485)
+- Lean 照合 22 回　[no_rate_rounding](../proofs/JapanLaw.lean#L105)　[excess_split](../proofs/JapanLaw.lean#L508)
 
 ### cancellation
 
@@ -547,7 +547,7 @@
 - 出典付きの例　[保守契約の残月数と月額料金で計算する中途解約金](https://muratataturo.github.io/japan-law-as-code/#logs/public/cancellation-membership)　[参照資料](https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf#page=41)
 - 生成方法　解約料と確認済みの平均的損害を1円単位の差額から検査
 - 各区分の件数と先頭の入力　[条件を満たす 3,004](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/1)　[条件に届かない 4,000](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/7005)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/cancellation/7006)
-- Lean 照合 35 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[excess_split](../proofs/JapanLaw.lean#L485)
+- Lean 照合 35 回　[shortfall_minimal](../proofs/JapanLaw.lean#L30)　[excess_split](../proofs/JapanLaw.lean#L508)
 
 ### consumer-delay
 
@@ -559,7 +559,7 @@
 - 出典付きの例　[保守サービスの会員規約に年15%の延滞利息](https://muratataturo.github.io/japan-law-as-code/#logs/public/consumer-delay-support)　[参照資料](https://www.caa.go.jp/policies/policy/consumer_system/collective_litigation_system/about_system/case_examples_of_injunction/assets/consumer_system_cms204_260413_16.pdf#page=41)
 - 生成方法　単利年率0〜30%で境界と超過分を検査
 - 各区分の件数と先頭の入力　[条件を満たす 1,461](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/1)　[条件に届かない 1,540](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/1462)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/3002)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/consumer-delay/3003)
-- Lean 照合 100,011 回　[excess_split](../proofs/JapanLaw.lean#L485)　[consumer_below](../proofs/JapanLaw.lean#L494)　[consumer_hold](../proofs/JapanLaw.lean#L499)
+- Lean 照合 100,011 回　[excess_split](../proofs/JapanLaw.lean#L508)　[consumer_below](../proofs/JapanLaw.lean#L517)　[consumer_hold](../proofs/JapanLaw.lean#L522)
 
 ### cooling
 
@@ -571,7 +571,7 @@
 - 出典付きの例　[通販で注文した衣類の色を間違えた](https://muratataturo.github.io/japan-law-as-code/#logs/public/cooling-online)　[参照資料](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html)
 - 生成方法　うるう年366日 × 6類型 × 受領から25日分と通販の保留
 - 各区分の件数と先頭の入力　[条件を満たす 26,352](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/1)　[条件に届かない 28,548](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/9)　[個別確認 366](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/151)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/55267)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/cooling/55268)
-- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L278)
+- Lean 照合 734 回　[inclusive_window](../proofs/JapanLaw.lean#L301)
 
 ### mail-return
 
@@ -583,7 +583,7 @@
 - 出典付きの例　[返品送料の表示があった通販の事例](https://muratataturo.github.io/japan-law-as-code/#logs/public/mail-return-terms)　[参照資料](https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html)
 - 生成方法　4年分の引渡日ごとに、特約なし・表示あり・未確認を比較
 - 各区分の件数と先頭の入力　[計算結果 1,461](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/1)　[個別確認 2,922](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/4384)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/mail-return/4385)
-- Lean 照合 367 回　[inclusive_window](../proofs/JapanLaw.lean#L278)
+- Lean 照合 367 回　[inclusive_window](../proofs/JapanLaw.lean#L301)
 
 ### minor
 
@@ -595,7 +595,7 @@
 - 出典付きの例　[自由に使ってよいお小遣いの範囲](https://muratataturo.github.io/japan-law-as-code/#logs/public/minor-pocket)　[参照資料](https://www.moj.go.jp/seinen/chapter_02/commentary.html)
 - 生成方法　有償の契約と例外3類型、事実評価が必要な場合を全件比較
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/minor/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/minor/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/minor/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/minor/7)
-- Lean 照合 5 回　[consent_partition](../proofs/JapanLaw.lean#L512)
+- Lean 照合 5 回　[consent_partition](../proofs/JapanLaw.lean#L535)
 
 ### land
 
@@ -607,7 +607,7 @@
 - 出典付きの例　[当初15年とした普通借地権](https://muratataturo.github.io/japan-law-as-code/#logs/public/land-ordinary)　[参照資料](https://www.mlit.go.jp/totikensangyo/totikensangyo_tk5_000106.html)
 - 生成方法　設定・初回更新・2回目以降の更新それぞれで合意期間0〜999年を検査
 - 各区分の件数と先頭の入力　[計算結果 3,000](https://muratataturo.github.io/japan-law-as-code/#probe/land/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/land/3001)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/land/3002)
-- Lean 照合 303 回　[land_least](../proofs/JapanLaw.lean#L266)
+- Lean 照合 303 回　[land_least](../proofs/JapanLaw.lean#L289)
 
 ### building
 
@@ -619,7 +619,7 @@
 - 出典付きの例　[6か月だけの普通建物賃貸借](https://muratataturo.github.io/japan-law-as-code/#logs/public/building-six)　[参照資料](https://www.mlit.go.jp/jutakukentiku/house/content/001399558.pdf#page=39)
 - 生成方法　普通借家・定期借家・未確認を1〜1,200か月で比較
 - 各区分の件数と先頭の入力　[計算結果 2,400](https://muratataturo.github.io/japan-law-as-code/#probe/building/1)　[個別確認 1,200](https://muratataturo.github.io/japan-law-as-code/#probe/building/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/building/3601)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/building/3602)
-- Lean 照合 3,600 回　[short_lease](../proofs/JapanLaw.lean#L522)
+- Lean 照合 3,600 回　[short_lease](../proofs/JapanLaw.lean#L545)
 
 ### marriage
 
@@ -631,7 +631,7 @@
 - 出典付きの例　[一方が17歳、相手が20歳のとき](https://muratataturo.github.io/japan-law-as-code/#logs/public/marriage-before)　[参照資料](https://www.moj.go.jp/content/001300586.pdf#page=6)
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
-- Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L272)
+- Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
 
 ### quorum
 
@@ -655,7 +655,7 @@
 - 出典付きの例　[海賊対処法案の再可決・467票中335票](https://muratataturo.github.io/japan-law-as-code/#logs/public/repass-piracy)　[参照資料](https://www.shugiin.go.jp/internet/itdb_kaigirokua.nsf/html/kaigirokua/000117120090619041.htm)
 - 生成方法　総議員1〜100人で全出席・賛成数を変化させ、分母2種類を照合
 - 各区分の件数と先頭の入力　[条件を満たす 53,351](https://muratataturo.github.io/japan-law-as-code/#probe/repass/3)　[条件に届かない 123,499](https://muratataturo.github.io/japan-law-as-code/#probe/repass/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/repass/176851)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/repass/176852)
-- Lean 照合 3,000 回　[quorum_exact](../proofs/JapanLaw.lean#L117)　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[repeat_two_bases](../proofs/JapanLaw.lean#L535)
+- Lean 照合 3,000 回　[quorum_exact](../proofs/JapanLaw.lean#L117)　[two_thirds_exact](../proofs/JapanLaw.lean#L121)　[repeat_two_bases](../proofs/JapanLaw.lean#L558)
 
 ### amendment
 
@@ -691,7 +691,7 @@
 - 出典付きの例　[5歳の子を自家用車に乗せる](https://muratataturo.github.io/japan-law-as-code/#logs/public/childseat-five)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/childseat.html)
 - 生成方法　0〜125歳で年齢条件と一般旅客・免除未確認を交差
 - 各区分の件数と先頭の入力　[計算結果 372](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/379)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/childseat/380)
-- Lean 照合 252 回　[seat_duty_exact](../proofs/JapanLaw.lean#L555)
+- Lean 照合 252 回　[seat_duty_exact](../proofs/JapanLaw.lean#L578)
 
 ### sidewalk
 
@@ -703,7 +703,7 @@
 - 出典付きの例　[12歳が標識のない歩道を通る](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidewalk-twelve)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/info.html)
 - 生成方法　全年齢に標識・障害・安全・判断保留と指示の全パターンを組み合わせる
 - 各区分の件数と先頭の入力　[条件を満たす 516](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1)　[条件に届かない 687](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/6)　[個別確認 687](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/11)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1891)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidewalk/1892)
-- Lean 照合 1,008 回　[sidewalk_limits](../proofs/JapanLaw.lean#L562)　[sidewalk_override](../proofs/JapanLaw.lean#L566)
+- Lean 照合 1,008 回　[sidewalk_limits](../proofs/JapanLaw.lean#L585)　[sidewalk_override](../proofs/JapanLaw.lean#L589)
 
 ### helmet
 
@@ -715,7 +715,7 @@
 - 出典付きの例　[大人が自分で自転車を運転](https://muratataturo.github.io/japan-law-as-code/#logs/public/helmet-self)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html)
 - 生成方法　運転者、同乗者に着用させる運転者、保護責任者の3区分
 - 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/4)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/helmet/5)
-- Lean 照合 3 回　[helmet_roles](../proofs/JapanLaw.lean#L574)
+- Lean 照合 3 回　[helmet_roles](../proofs/JapanLaw.lean#L597)
 
 ### blueticket
 
@@ -727,7 +727,7 @@
 - 出典付きの例　[16歳の自転車運転者](https://muratataturo.github.io/japan-law-as-code/#logs/public/blueticket-sixteen)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html)
 - 生成方法　0〜125歳で16歳未満の対象外を確認
 - 各区分の件数と先頭の入力　[条件を満たす 110](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/17)　[条件に届かない 16](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/blueticket/128)
-- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L581)
+- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L604)
 
 ### license
 
@@ -739,7 +739,7 @@
 - 出典付きの例　[17歳6か月で本免許試験を希望](https://muratataturo.github.io/japan-law-as-code/#logs/public/license-exam)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html)
 - 生成方法　各歳の全12か月で受験と取得の年齢条件を独立に比較
 - 各区分の件数と先頭の入力　[計算結果 1,512](https://muratataturo.github.io/japan-law-as-code/#probe/license/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/license/1513)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/license/1514)
-- Lean 照合 1,512 回　[licence_exam_gap](../proofs/JapanLaw.lean#L592)　[licence_issue_implies_exam](../proofs/JapanLaw.lean#L596)
+- Lean 照合 1,512 回　[licence_exam_gap](../proofs/JapanLaw.lean#L615)　[licence_issue_implies_exam](../proofs/JapanLaw.lean#L619)
 
 ### stoptype
 
@@ -751,7 +751,7 @@
 - 出典付きの例　[5分だけ荷下ろし。すぐ運転できる](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoptype-load)　[参照資料](https://www.police.pref.osaka.lg.jp/kotsu/tyusya/21011.html)
 - 生成方法　目的と運転者の状態で、独立に成立する2つの駐車条件と未確定を全件確認
 - 各区分の件数と先頭の入力　[計算結果 11](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/stoptype/17)
-- Lean 照合 30 回　[loading_time](../proofs/JapanLaw.lean#L604)　[away_counts](../proofs/JapanLaw.lean#L608)
+- Lean 照合 30 回　[loading_time](../proofs/JapanLaw.lean#L627)　[away_counts](../proofs/JapanLaw.lean#L631)
 
 ### nostop
 
@@ -763,7 +763,7 @@
 - 出典付きの例　[横断歩道の端から5m](https://muratataturo.github.io/japan-law-as-code/#logs/public/nostop-crosswalk)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
 - 生成方法　場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合
 - 各区分の件数と先頭の入力　[計算結果 8,407](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/1202)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/8415)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/nostop/8416)
-- Lean 照合 8,407 回　[distance_inclusive](../proofs/JapanLaw.lean#L614)
+- Lean 照合 8,407 回　[distance_inclusive](../proofs/JapanLaw.lean#L637)
 
 ### nopark
 
@@ -775,7 +775,7 @@
 - 出典付きの例　[車庫の出入口から3mに駐車](https://muratataturo.github.io/japan-law-as-code/#logs/public/nopark-garage)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
 - 生成方法　場所と禁止距離の対応をメートルで定め、0〜12mまで1cm刻みで境界を照合
 - 各区分の件数と先頭の入力　[計算結果 6,005](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/1202)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/6011)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/nopark/6012)
-- Lean 照合 6,005 回　[distance_inclusive](../proofs/JapanLaw.lean#L614)
+- Lean 照合 6,005 回　[distance_inclusive](../proofs/JapanLaw.lean#L637)
 
 ### clearance
 
@@ -787,7 +787,7 @@
 - 出典付きの例　[車の右側にちょうど3.5m残る](https://muratataturo.github.io/japan-law-as-code/#logs/public/clearance-enough)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=58)
 - 生成方法　0〜12mで右側余地の不足分と、指定・例外未確認の保留を比較
 - 各区分の件数と先頭の入力　[条件を満たす 851](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/701)　[条件に届かない 350](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/1)　[個別確認 1,201](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2403)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/clearance/2404)
-- Lean 照合 1,201 回　[clearance_minimum](../proofs/JapanLaw.lean#L620)
+- Lean 照合 1,201 回　[clearance_minimum](../proofs/JapanLaw.lean#L643)
 
 ### alcohol
 
@@ -799,7 +799,7 @@
 - 出典付きの例　[成年になった18歳の飲酒](https://muratataturo.github.io/japan-law-as-code/#logs/public/alcohol-adult)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
 - 生成方法　0〜125歳で成年年齢と20歳の境界を区別
 - 各区分の件数と先頭の入力　[条件を満たす 106](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/21)　[条件に届かない 20](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/alcohol/128)
-- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L585)
+- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L608)
 
 ### tobacco
 
@@ -811,7 +811,7 @@
 - 出典付きの例　[19歳の喫煙](https://muratataturo.github.io/japan-law-as-code/#logs/public/tobacco-nineteen)　[参照資料](https://www.moj.go.jp/MINJI/minji07_00238.html)
 - 生成方法　0〜125歳で成年年齢と20歳の境界を区別
 - 各区分の件数と先頭の入力　[条件を満たす 106](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/21)　[条件に届かない 20](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/tobacco/128)
-- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L585)
+- Lean 照合 126 回　[adult_twenty_gap](../proofs/JapanLaw.lean#L608)
 
 ### criminalage
 
@@ -823,7 +823,7 @@
 - 出典付きの例　[行為時13歳の刑法41条](https://muratataturo.github.io/japan-law-as-code/#logs/public/criminalage-thirteen)　[参照資料](https://www.police.pref.osaka.lg.jp/material/files/group/2/shonenhiko_gaiyo_r07.pdf#page=4)
 - 生成方法　0〜125歳で刑法41条の除外と非除外を比較
 - 各区分の件数と先頭の入力　[計算結果 126](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/127)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/criminalage/128)
-- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L581)
+- Lean 照合 126 回　[ticket_penal_ages](../proofs/JapanLaw.lean#L604)
 
 ### regulations
 
@@ -835,7 +835,7 @@
 - 出典付きの例　[1店舗で常時10人を雇う](https://muratataturo.github.io/japan-law-as-code/#logs/public/regulations-ten)　[参照資料](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q1.html)
 - 生成方法　常用1〜1,000人と事業場単位が不明な場合を確認
 - 各区分の件数と先頭の入力　[計算結果 1,000](https://muratataturo.github.io/japan-law-as-code/#probe/regulations/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/regulations/1001)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/regulations/1002)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/regulations/1003)
-- Lean 照合 365 回　[regulations_monotone](../proofs/JapanLaw.lean#L628)
+- Lean 照合 365 回　[regulations_monotone](../proofs/JapanLaw.lean#L651)
 
 ### protection
 
@@ -847,7 +847,7 @@
 - 出典付きの例　[労災の療養休業が終わって30日目](https://muratataturo.github.io/japan-law-as-code/#logs/public/protection-end)　[参照資料](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q2.html)
 - 生成方法　業務災害・産休について休業中から終了後365日目までと例外を照合
 - 各区分の件数と先頭の入力　[計算結果 732](https://muratataturo.github.io/japan-law-as-code/#probe/protection/1)　[個別確認 1,464](https://muratataturo.github.io/japan-law-as-code/#probe/protection/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/protection/2197)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/protection/2198)
-- Lean 照合 732 回　[protection_end](../proofs/JapanLaw.lean#L635)
+- Lean 照合 732 回　[protection_end](../proofs/JapanLaw.lean#L658)
 
 ### hours
 
@@ -859,7 +859,7 @@
 - 出典付きの例　[最長8時間、週40時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/hours-exact)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html)
 - 生成方法　日と週の枠を別々に比較し、実現できない合計は入力エラーにする
 - 各区分の件数と先頭の入力　[条件を満たす 2,935](https://muratataturo.github.io/japan-law-as-code/#probe/hours/1)　[条件に届かない 9,165](https://muratataturo.github.io/japan-law-as-code/#probe/hours/5148)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/hours/21602)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/hours/21603)　[入力エラー 9,512](https://muratataturo.github.io/japan-law-as-code/#probe/hours/2)
-- Lean 照合 7,617 回　[normal_hours_both](../proofs/JapanLaw.lean#L641)
+- Lean 照合 7,617 回　[normal_hours_both](../proofs/JapanLaw.lean#L664)
 
 ### dayoff
 
@@ -871,7 +871,7 @@
 - 出典付きの例　[毎週1日休み](https://muratataturo.github.io/japan-law-as-code/#logs/public/dayoff-one)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html)
 - 生成方法　休日0〜28日と毎週制・4週制・制度未確認を組み合わせる
 - 各区分の件数と先頭の入力　[条件を満たす 32](https://muratataturo.github.io/japan-law-as-code/#probe/dayoff/2)　[条件に届かない 5](https://muratataturo.github.io/japan-law-as-code/#probe/dayoff/1)　[個別確認 29](https://muratataturo.github.io/japan-law-as-code/#probe/dayoff/59)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/dayoff/88)　[入力エラー 28](https://muratataturo.github.io/japan-law-as-code/#probe/dayoff/9)
-- Lean 照合 37 回　[rest_day_gap](../proofs/JapanLaw.lean#L649)
+- Lean 照合 37 回　[rest_day_gap](../proofs/JapanLaw.lean#L672)
 
 ### overtime
 
@@ -883,7 +883,7 @@
 - 出典付きの例　[一般の協定で月45時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/overtime-month)　[参照資料](https://www.startup-roudou.mhlw.go.jp/36_pact.html)
 - 生成方法　1年単位の変形制と一般について年・月の限度を1分刻みで比較
 - 各区分の件数と先頭の入力　[条件を満たす 46,024](https://muratataturo.github.io/japan-law-as-code/#probe/overtime/1)　[条件に届かない 3,600](https://muratataturo.github.io/japan-law-as-code/#probe/overtime/2702)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/overtime/49625)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/overtime/49627)　[入力エラー 10](https://muratataturo.github.io/japan-law-as-code/#probe/overtime/49626)
-- Lean 照合 46,264 回　[extension_limit](../proofs/JapanLaw.lean#L657)　[extension_stricter](../proofs/JapanLaw.lean#L662)
+- Lean 照合 46,264 回　[extension_limit](../proofs/JapanLaw.lean#L680)　[extension_stricter](../proofs/JapanLaw.lean#L685)
 
 ### workload
 
@@ -895,7 +895,7 @@
 - 出典付きの例　[休日労働と合わせ単月100時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/workload-hundred)　[参照資料](https://www.startup-roudou.mhlw.go.jp/36_pact.html)
 - 生成方法　単月と連続2〜6か月の各合計を1分刻みで、別計算の月平均から判定
 - 各区分の件数と先頭の入力　[条件を満たす 102,005](https://muratataturo.github.io/japan-law-as-code/#probe/workload/1)　[条件に届かない 26,101](https://muratataturo.github.io/japan-law-as-code/#probe/workload/6001)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/workload/6103)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/workload/128119)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/workload/6102)
-- Lean 照合 102,366 回　[combined_strict](../proofs/JapanLaw.lean#L669)
+- Lean 照合 102,366 回　[combined_strict](../proofs/JapanLaw.lean#L692)
 
 ### premium
 
@@ -907,7 +907,7 @@
 - 出典付きの例　[月60時間を超えた時間外かつ深夜](https://muratataturo.github.io/japan-law-as-code/#logs/public/premium-night)　[参照資料](https://www.check-roudou.mhlw.go.jp/pdf/shakaijinmukeshiryou_2_1.pdf#page=9)
 - 生成方法　深夜と昼の割増率表全8区分と区分不明を比較
 - 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/premium/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/premium/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/premium/11)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/premium/12)
-- Lean 照合 8 回　[night_increment](../proofs/JapanLaw.lean#L681)　[night_rate_bounds](../proofs/JapanLaw.lean#L685)
+- Lean 照合 8 回　[night_increment](../proofs/JapanLaw.lean#L704)　[night_rate_bounds](../proofs/JapanLaw.lean#L708)
 
 ### suspension
 
@@ -919,7 +919,7 @@
 - 出典付きの例　[平均賃金1万円で手当6千円](https://muratataturo.github.io/japan-law-as-code/#logs/public/suspension-minimum)　[参照資料](https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html)
 - 生成方法　平均賃金1円〜2万円について6割以上の最小整数円の直前・一致・直後を比較
 - 各区分の件数と先頭の入力　[条件を満たす 40,000](https://muratataturo.github.io/japan-law-as-code/#probe/suspension/2)　[条件に届かない 20,000](https://muratataturo.github.io/japan-law-as-code/#probe/suspension/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/suspension/60001)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/suspension/60002)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/suspension/60003)
-- Lean 照合 60,000 回　[pay_ratio](../proofs/JapanLaw.lean#L693)
+- Lean 照合 60,000 回　[pay_ratio](../proofs/JapanLaw.lean#L716)
 
 ### finalpay
 
@@ -931,7 +931,7 @@
 - 出典付きの例　[退職後に請求し7日目に賃金を受領](https://muratataturo.github.io/japan-law-as-code/#logs/public/finalpay-seven)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html)
 - 生成方法　請求から0〜365日と争いがある金品を比較
 - 各区分の件数と先頭の入力　[条件を満たす 8](https://muratataturo.github.io/japan-law-as-code/#probe/finalpay/1)　[条件に届かない 358](https://muratataturo.github.io/japan-law-as-code/#probe/finalpay/9)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/finalpay/367)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/finalpay/368)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/finalpay/369)
-- Lean 照合 366 回　[requested_wages_gap](../proofs/JapanLaw.lean#L700)
+- Lean 照合 366 回　[requested_wages_gap](../proofs/JapanLaw.lean#L723)
 
 ### prenatal
 
@@ -943,7 +943,7 @@
 - 出典付きの例　[単胎妊娠で産前休業を希望](https://muratataturo.github.io/japan-law-as-code/#logs/public/prenatal-single)　[参照資料](https://www.bosei-navi.mhlw.go.jp/ninshin/sanzen_sango.html)
 - 生成方法　単胎と多胎のそれぞれの週数と暦日数を確認
 - 各区分の件数と先頭の入力　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/prenatal/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/prenatal/3)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/prenatal/4)
-- Lean 照合 2 回　[prenatal_difference](../proofs/JapanLaw.lean#L707)
+- Lean 照合 2 回　[prenatal_difference](../proofs/JapanLaw.lean#L730)
 
 ### feeding
 
@@ -955,7 +955,7 @@
 - 出典付きの例　[11か月の子を育てる女性](https://muratataturo.github.io/japan-law-as-code/#logs/public/feeding-eleven)　[参照資料](https://www.bosei-navi.mhlw.go.jp/glossary/returntowork01.html)
 - 生成方法　0〜240か月と短時間等の要確認を照合
 - 各区分の件数と先頭の入力　[計算結果 241](https://muratataturo.github.io/japan-law-as-code/#probe/feeding/1)　[個別確認 241](https://muratataturo.github.io/japan-law-as-code/#probe/feeding/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/feeding/483)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/feeding/484)
-- Lean 照合 241 回　[infant_time_age](../proofs/JapanLaw.lean#L712)
+- Lean 照合 241 回　[infant_time_age](../proofs/JapanLaw.lean#L735)
 
 ### retirement
 
@@ -967,7 +967,7 @@
 - 出典付きの例　[定年60歳の会社](https://muratataturo.github.io/japan-law-as-code/#logs/public/retirement-sixty)　[参照資料](https://www.kourei-koyou.mhlw.go.jp/businessowner.html)
 - 生成方法　定年1〜125歳で下限60歳と確保措置65歳の2条件を照合
 - 各区分の件数と先頭の入力　[計算結果 125](https://muratataturo.github.io/japan-law-as-code/#probe/retirement/1)　[個別確認 125](https://muratataturo.github.io/japan-law-as-code/#probe/retirement/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/retirement/251)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/retirement/252)
-- Lean 照合 125 回　[retirement_interval](../proofs/JapanLaw.lean#L720)
+- Lean 照合 125 回　[retirement_interval](../proofs/JapanLaw.lean#L743)
 
 ### childcare
 
@@ -979,7 +979,7 @@
 - 出典付きの例　[対象の子2人で取得済み3日](https://muratataturo.github.io/japan-law-as-code/#logs/public/childcare-two)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/)
 - 生成方法　1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認
 - 各区分の件数と先頭の入力　[計算結果 1,095](https://muratataturo.github.io/japan-law-as-code/#probe/childcare/1)　[個別確認 35,506](https://muratataturo.github.io/japan-law-as-code/#probe/childcare/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/childcare/36602)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/childcare/36603)
-- Lean 照合 1,095 回　[annual_leave_limit](../proofs/JapanLaw.lean#L727)　[annual_leave_balance](../proofs/JapanLaw.lean#L731)
+- Lean 照合 1,095 回　[annual_leave_limit](../proofs/JapanLaw.lean#L750)　[annual_leave_balance](../proofs/JapanLaw.lean#L754)
 
 ### carebreak
 
@@ -991,7 +991,7 @@
 - 出典付きの例　[要介護状態の親1人、利用2日](https://muratataturo.github.io/japan-law-as-code/#logs/public/carebreak-one)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/)
 - 生成方法　1〜100人・0〜365日の全域で年度上限と残日数、上乗せ利用の保留を確認
 - 各区分の件数と先頭の入力　[計算結果 1,095](https://muratataturo.github.io/japan-law-as-code/#probe/carebreak/1)　[個別確認 35,506](https://muratataturo.github.io/japan-law-as-code/#probe/carebreak/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/carebreak/36602)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/carebreak/36603)
-- Lean 照合 1,095 回　[annual_leave_limit](../proofs/JapanLaw.lean#L727)　[annual_leave_balance](../proofs/JapanLaw.lean#L731)
+- Lean 照合 1,095 回　[annual_leave_limit](../proofs/JapanLaw.lean#L750)　[annual_leave_balance](../proofs/JapanLaw.lean#L754)
 
 ### careleave
 
@@ -1003,7 +1003,7 @@
 - 出典付きの例　[父の介護で3回に分け計93日](https://muratataturo.github.io/japan-law-as-code/#logs/public/careleave-max)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html)
 - 生成方法　1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認
 - 各区分の件数と先頭の入力　[条件を満たす 276](https://muratataturo.github.io/japan-law-as-code/#probe/careleave/1)　[条件に届かない 5,094](https://muratataturo.github.io/japan-law-as-code/#probe/careleave/49)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/careleave/5476)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/careleave/5477)　[入力エラー 116](https://muratataturo.github.io/japan-law-as-code/#probe/careleave/2)
-- Lean 照合 705 回　[period_caps](../proofs/JapanLaw.lean#L741)　[split_last_day](../proofs/JapanLaw.lean#L745)
+- Lean 照合 705 回　[period_caps](../proofs/JapanLaw.lean#L764)　[split_last_day](../proofs/JapanLaw.lean#L768)
 
 ### papaleave
 
@@ -1015,7 +1015,7 @@
 - 出典付きの例　[産後パパ育休を2回に分け計28日](https://muratataturo.github.io/japan-law-as-code/#logs/public/papaleave-max)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/paternity/)
 - 生成方法　1〜365日と1〜15回を組み合わせ、回数と日数を個別に確認
 - 各区分の件数と先頭の入力　[条件を満たす 55](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/1)　[条件に届かない 5,315](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/33)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/5476)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/5477)　[入力エラー 116](https://muratataturo.github.io/japan-law-as-code/#probe/papaleave/2)
-- Lean 照合 705 回　[period_caps](../proofs/JapanLaw.lean#L741)　[split_last_day](../proofs/JapanLaw.lean#L745)
+- Lean 照合 705 回　[period_caps](../proofs/JapanLaw.lean#L764)　[split_last_day](../proofs/JapanLaw.lean#L768)
 
 ### national
 
@@ -1027,7 +1027,7 @@
 - 出典付きの例　[20歳になった国内の学生。厚生年金なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/national-student)　[参照資料](https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html)
 - 生成方法　年齢0〜130歳と扶養の有無を全て組み合わせる。対象外なら区分0。
 - 各区分の件数と先頭の入力　[計算結果 262](https://muratataturo.github.io/japan-law-as-code/#probe/national/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/national/263)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/national/264)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/national/265)
-- Lean 照合 262 回　[domestic_window](../proofs/JapanLaw.lean#L755)
+- Lean 照合 262 回　[domestic_window](../proofs/JapanLaw.lean#L778)
 
 ### kosei
 
@@ -1039,7 +1039,7 @@
 - 出典付きの例　[18歳の常用社員](https://muratataturo.github.io/japan-law-as-code/#logs/public/kosei-young)　[参照資料](https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html)
 - 生成方法　通常の常用従業員を0〜130歳で比較。70歳から外す。
 - 各区分の件数と先頭の入力　[計算結果 131](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/132)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/133)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/kosei/134)
-- Lean 照合 131 回　[staff_member_limit](../proofs/JapanLaw.lean#L761)
+- Lean 照合 131 回　[staff_member_limit](../proofs/JapanLaw.lean#L784)
 
 ### pensionbase
 
@@ -1051,7 +1051,7 @@
 - 出典付きの例　[65歳で受給資格期間10年](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionbase-ten)　[参照資料](https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20150401-02.html)
 - 生成方法　受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。
 - 各区分の件数と先頭の入力　[条件を満たす 17,316](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/9120)　[条件に届かない 13,284](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30602)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30603)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/pensionbase/30601)
-- Lean 照合 19,680 回　[pension_shortfalls](../proofs/JapanLaw.lean#L768)
+- Lean 照合 19,680 回　[pension_shortfalls](../proofs/JapanLaw.lean#L791)
 
 ### pensionwork
 
@@ -1063,7 +1063,7 @@
 - 出典付きの例　[受給資格10年のうち厚生年金1か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionwork-one)　[参照資料](https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/jukyu-yoken/20140421-01.html)
 - 生成方法　受給資格1〜600か月と50〜100歳。厚生年金なし・1か月・1年を比較。
 - 各区分の件数と先頭の入力　[条件を満たす 34,632](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/27359)　[条件に届かない 57,168](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91802)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91803)　[入力エラー 16](https://muratataturo.github.io/japan-law-as-code/#probe/pensionwork/91801)
-- Lean 照合 59,040 回　[staff_period](../proofs/JapanLaw.lean#L773)
+- Lean 照合 59,040 回　[staff_period](../proofs/JapanLaw.lean#L796)
 
 ### pensionstart
 
@@ -1075,7 +1075,7 @@
 - 出典付きの例　[1961年4月1日生まれ](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionstart-first)　[参照資料](https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/seikyu/gaiyou.html)
 - 生成方法　1954〜2035年の全ての誕生日を走査。1日生まれ、うるう日、年またぎを暦で確認。
 - 各区分の件数と先頭の入力　[計算結果 29,950](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29951)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29952)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensionstart/29953)
-- Lean 照合 25,933 回　[first_benefit_date](../proofs/JapanLaw.lean#L782)
+- Lean 照合 25,933 回　[first_benefit_date](../proofs/JapanLaw.lean#L805)
 
 ### pensionpay
 
@@ -1087,7 +1087,7 @@
 - 出典付きの例　[12月分が翌年の2月15日の日曜に当たる](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionpay-sunday)　[参照資料](https://www.nenkin.go.jp/section/faq/jukyu/uketori/uketori/shiharaiduki/20140421-01.html)
 - 生成方法　2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。
 - 各区分の件数と先頭の入力　[計算結果 2,160](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/1)　[個別確認 32](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2161)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensionpay/2194)
-- Lean 照合 71 回　[payment_month_pair](../proofs/JapanLaw.lean#L789)
+- Lean 照合 71 回　[payment_month_pair](../proofs/JapanLaw.lean#L812)
 
 ### pensiondue
 
@@ -1099,7 +1099,7 @@
 - 出典付きの例　[11月分の翌月末が年末休業](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensiondue-yearend)　[参照資料](https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html)
 - 生成方法　2022〜2027年の全日付を対象に内閣府の休日表で前・後の金融機関営業日を別計算。
 - 各区分の件数と先頭の入力　[計算結果 2,130](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/1)　[個別確認 62](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2131)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/pensiondue/2194)
-- Lean 照合 70 回　[contribution_end_last](../proofs/JapanLaw.lean#L796)
+- Lean 照合 70 回　[contribution_end_last](../proofs/JapanLaw.lean#L819)
 
 ### pensionfee
 
@@ -1111,7 +1111,7 @@
 - 出典付きの例　[令和8年度の毎月納付](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfee-eight)　[参照資料](https://www.nenkin.go.jp/service/kokunen/hokenryo/hokenryo.html)
 - 生成方法　日本年金機構の公表月額と12か月の合計を付加保険料の有無で照合。
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/6)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfee/7)
-- Lean 照合 4 回　[premium_rounding](../proofs/JapanLaw.lean#L805)　[contribution_years](../proofs/JapanLaw.lean#L810)
+- Lean 照合 4 回　[premium_rounding](../proofs/JapanLaw.lean#L828)　[contribution_years](../proofs/JapanLaw.lean#L833)
 
 ### jobcover
 
@@ -1123,7 +1123,7 @@
 - 出典付きの例　[週20時間で31日の雇用見込み](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobcover-both)　[参照資料](https://jsite.mhlw.go.jp/tokushima-roudoukyoku/newpage_02059.html)
 - 生成方法　0〜週60時間まで1分刻みで継続見込み0〜62日と比較。
 - 各区分の件数と先頭の入力　[条件を満たす 76,832](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/75632)　[条件に届かない 150,031](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226864)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226865)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobcover/226866)
-- Lean 照合 25,207 回　[employment_entry_both](../proofs/JapanLaw.lean#L817)
+- Lean 照合 25,207 回　[employment_entry_both](../proofs/JapanLaw.lean#L840)
 
 ### jobmonth
 
@@ -1135,7 +1135,7 @@
 - 出典付きの例　[賃金の基礎日数がちょうど11日](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobmonth-eleven)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html)
 - 生成方法　0〜31日と100時間までの全分を通常と再集計で比較。時間が日数の範囲を超える入力も含む。
 - 各区分の件数と先頭の入力　[条件を満たす 260,209](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/57610)　[条件に届かない 92,655](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/384065)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/384066)　[入力エラー 31,211](https://muratataturo.github.io/japan-law-as-code/#probe/jobmonth/3)
-- Lean 照合 27,338 回　[month_credit_extra](../proofs/JapanLaw.lean#L825)
+- Lean 照合 27,338 回　[month_credit_extra](../proofs/JapanLaw.lean#L848)
 
 ### jobqual
 
@@ -1147,7 +1147,7 @@
 - 出典付きの例　[離職前2年に12か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobqual-twelve)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html)
 - 生成方法　2年と直近1年の月数であり得ない内訳を区別し、離職区分ごとに必要期間を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 203](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/170)　[条件に届かない 135](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/651)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/652)　[入力エラー 323](https://muratataturo.github.io/japan-law-as-code/#probe/jobqual/3)
-- Lean 照合 338 回　[duration_exception](../proofs/JapanLaw.lean#L833)
+- Lean 照合 338 回　[duration_exception](../proofs/JapanLaw.lean#L856)
 
 ### jobwait
 
@@ -1159,7 +1159,7 @@
 - 出典付きの例　[申込日から通算7日目の終了時](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobwait-seven)　[参照資料](https://www.hellowork.mhlw.go.jp/help/question05.html)
 - 生成方法　通算0〜1461日。初日と7日満了の残り日数を確認。
 - 各区分の件数と先頭の入力　[条件を満たす 1,455](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/8)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1463)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/jobwait/1464)
-- Lean 照合 1,462 回　[wait_exact](../proofs/JapanLaw.lean#L841)
+- Lean 照合 1,462 回　[wait_exact](../proofs/JapanLaw.lean#L864)
 
 ### jobdays
 
@@ -1171,7 +1171,7 @@
 - 出典付きの例　[一般の離職で20年](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobdays-twenty)　[参照資料](https://www.hellowork.mhlw.go.jp/insurance/insurance_benefitdays.html)
 - 生成方法　給付日数の公表表を年数ごとに転置。離職区分3種、年齢0〜130歳、年数0〜65年を走査。
 - 各区分の件数と先頭の入力　[計算結果 3,975](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/2971)　[個別確認 15,529](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/1)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/25940)　[入力エラー 6,446](https://muratataturo.github.io/japan-law-as-code/#probe/jobdays/4)
-- Lean 照合 3,975 回　[ordinary_days_monotone](../proofs/JapanLaw.lean#L862)　[jobdays_limits](../proofs/JapanLaw.lean#L868)
+- Lean 照合 3,975 回　[ordinary_days_monotone](../proofs/JapanLaw.lean#L885)　[jobdays_limits](../proofs/JapanLaw.lean#L891)
 
 ### jobsenior
 
@@ -1183,7 +1183,7 @@
 - 出典付きの例　[1年以上で受給期限まで余裕あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobsenior-year)　[参照資料](https://jsite.mhlw.go.jp/oita-roudoukyoku/content/contents/001051200.pdf#page=2)
 - 生成方法　算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。
 - 各区分の件数と先頭の入力　[計算結果 42,090](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42091)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42092)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42093)
-- Lean 照合 15,738 回　[senior_cap](../proofs/JapanLaw.lean#L885)
+- Lean 照合 15,738 回　[senior_cap](../proofs/JapanLaw.lean#L908)
 
 ### standardpay
 
@@ -1195,7 +1195,7 @@
 - 出典付きの例　[報酬月額20万円を健康保険の等級に当てはめる](https://muratataturo.github.io/japan-law-as-code/#logs/public/standardpay-nenkin)　[参照資料](https://www.nenkin.go.jp/service/learn/seidosetsumei.files/shinshakai2026.pdf#page=8)
 - 生成方法　保存した健康保険法40条の表を読み、全50等級の両端とその内側、標準額を照合。
 - 各区分の件数と先頭の入力　[計算結果 250](https://muratataturo.github.io/japan-law-as-code/#probe/standardpay/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/standardpay/251)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/standardpay/252)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/standardpay/253)
-- Lean 照合 147 回　[health_grade_order](../proofs/JapanLaw.lean#L895)
+- Lean 照合 147 回　[health_grade_order](../proofs/JapanLaw.lean#L918)
 
 ### sick
 
@@ -1207,7 +1207,7 @@
 - 出典付きの例　[標準報酬の平均17万円。初回に10日連続で休む](https://muratataturo.github.io/japan-law-as-code/#logs/public/sick-daily)　[参照資料](https://www.kyoukaikenpo.or.jp/benefit/injury_and_sickness_allowance/index.html)
 - 生成方法　連続1〜365日と50等級の日額。10円丸めの全折返し点で直前・直後を含めて検査。
 - 各区分の件数と先頭の入力　[条件に届かない 150](https://muratataturo.github.io/japan-law-as-code/#probe/sick/1)　[計算結果 31,420](https://muratataturo.github.io/japan-law-as-code/#probe/sick/4)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/sick/31571)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/sick/31572)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/sick/31573)
-- Lean 照合 27,006 回　[allowance_half_up](../proofs/JapanLaw.lean#L908)　[paid_absence](../proofs/JapanLaw.lean#L916)
+- Lean 照合 27,006 回　[allowance_half_up](../proofs/JapanLaw.lean#L931)　[paid_absence](../proofs/JapanLaw.lean#L939)
 
 ### maternity
 
@@ -1219,7 +1219,7 @@
 - 出典付きの例　[予定日どおりの単胎で全期間休業](https://muratataturo.github.io/japan-law-as-code/#logs/public/maternity-due)　[参照資料](https://www.kyoukaikenpo.or.jp/benefit/childbirth/001/)
 - 生成方法　予定日と出産日の差を前後で変え、単胎・多胎の期間を両端の日付から数え直す。
 - 各区分の件数と先頭の入力　[計算結果 8,160](https://muratataturo.github.io/japan-law-as-code/#probe/maternity/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/maternity/8161)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/maternity/8162)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/maternity/8163)
-- Lean 照合 802 回　[allowance_half_up](../proofs/JapanLaw.lean#L908)　[maternity_interval](../proofs/JapanLaw.lean#L927)
+- Lean 照合 802 回　[allowance_half_up](../proofs/JapanLaw.lean#L931)　[maternity_interval](../proofs/JapanLaw.lean#L950)
 
 ### baby
 
@@ -1231,7 +1231,7 @@
 - 出典付きの例　[制度加入施設・22週以降の出産](https://muratataturo.github.io/japan-law-as-code/#logs/public/baby-one)　[参照資料](https://www.kyoukaikenpo.or.jp/benefit/childbirth/002/index.html)
 - 生成方法　1〜10児、加算あり・なし。一人当たりの公表額を積算。
 - 各区分の件数と先頭の入力　[計算結果 20](https://muratataturo.github.io/japan-law-as-code/#probe/baby/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/baby/21)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/baby/22)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/baby/23)
-- Lean 照合 20 回　[birth_supplement](../proofs/JapanLaw.lean#L936)
+- Lean 照合 20 回　[birth_supplement](../proofs/JapanLaw.lean#L959)
 
 ### benefitlimit
 
@@ -1243,7 +1243,7 @@
 - 出典付きの例　[傷病手当金の労務不能日ごとに計算](https://muratataturo.github.io/japan-law-as-code/#logs/public/benefitlimit-rest)　[参照資料](https://www.kyoukaikenpo.or.jp/faq/benefit/001/index.html)
 - 生成方法　2000〜2032年の各日で、翌日起算と診療月翌月起算の違い、2年後のうるう日付近を検査。
 - 各区分の件数と先頭の入力　[計算結果 48,216](https://muratataturo.github.io/japan-law-as-code/#probe/benefitlimit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/benefitlimit/48217)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/benefitlimit/48218)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/benefitlimit/48219)
-- Lean 照合 3,654 回　[reimbursement_difference](../proofs/JapanLaw.lean#L944)
+- Lean 照合 3,654 回　[reimbursement_difference](../proofs/JapanLaw.lean#L967)
 
 ### voluntary
 
@@ -1255,7 +1255,7 @@
 - 出典付きの例　[継続加入2か月。9月末で退職](https://muratataturo.github.io/japan-law-as-code/#logs/public/voluntary-two)　[参照資料](https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/index.html)
 - 生成方法　2026年の全退職日。加入期間と、内閣府休日・土日・協会けんぽ公表の年末年始を除く最初の受付日を照合。
 - 各区分の件数と先頭の入力　[条件に届かない 730](https://muratataturo.github.io/japan-law-as-code/#probe/voluntary/1)　[計算結果 1,460](https://muratataturo.github.io/japan-law-as-code/#probe/voluntary/3)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/voluntary/2191)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/voluntary/2192)　[入力エラー 10](https://muratataturo.github.io/japan-law-as-code/#probe/voluntary/2193)
-- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L951)
+- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L974)
 
 ### nhi
 
@@ -1267,7 +1267,7 @@
 - 出典付きの例　[9月末で退職して市の国民健康保険へ](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhi-lost)　[参照資料](https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/hoken-nenkin/20211014092646834.html)
 - 生成方法　2000〜2032年の退職翌日と当日を含む14日目を月末・年末をまたいで照合。
 - 各区分の件数と先頭の入力　[計算結果 12,054](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12055)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12056)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12057)
-- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L951)
+- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L974)
 
 ### copay
 
@@ -1279,7 +1279,7 @@
 - 出典付きの例　[1日生まれで70歳の誕生月から変更](https://muratataturo.github.io/japan-law-as-code/#logs/public/copay-first)　[参照資料](https://www.city.inzai.lg.jp/0000019939.html)
 - 生成方法　1996〜2004年の全誕生日で、就学、70歳の区分変更、75歳の移行前後。一般と現役並みを区別。
 - 各区分の件数と先頭の入力　[計算結果 23,016](https://muratataturo.github.io/japan-law-as-code/#probe/copay/1)　[個別確認 6,577](https://muratataturo.github.io/japan-law-as-code/#probe/copay/11)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/copay/39458)　[入力エラー 9,873](https://muratataturo.github.io/japan-law-as-code/#probe/copay/2)
-- Lean 照合 7,308 回　[copay_income_group](../proofs/JapanLaw.lean#L961)　[april_first_special](../proofs/JapanLaw.lean#L1015)
+- Lean 照合 7,308 回　[copay_income_group](../proofs/JapanLaw.lean#L984)　[april_first_special](../proofs/JapanLaw.lean#L1038)
 
 ### seniorcover
 
@@ -1291,7 +1291,7 @@
 - 出典付きの例　[75歳になり後期高齢者医療に加入](https://muratataturo.github.io/japan-law-as-code/#logs/public/seniorcover-birthday)　[参照資料](https://www.city.setagaya.lg.jp/02060/334.html)
 - 生成方法　0〜130歳、通常と広域連合による認定あり。65歳未満との矛盾を分離。
 - 各区分の件数と先頭の入力　[条件を満たす 122](https://muratataturo.github.io/japan-law-as-code/#probe/seniorcover/132)　[条件に届かない 75](https://muratataturo.github.io/japan-law-as-code/#probe/seniorcover/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/seniorcover/263)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/seniorcover/264)　[入力エラー 72](https://muratataturo.github.io/japan-law-as-code/#probe/seniorcover/2)
-- Lean 照合 197 回　[recognized_only](../proofs/JapanLaw.lean#L971)
+- Lean 照合 197 回　[recognized_only](../proofs/JapanLaw.lean#L994)
 
 ### seniorrate
 
@@ -1303,7 +1303,7 @@
 - 出典付きの例　[一般Ⅱの区分と判定済み](https://muratataturo.github.io/japan-law-as-code/#logs/public/seniorrate-middle)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html)
 - 生成方法　所得区分の全選択肢と、未判定時の保留。
 - 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/seniorrate/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/seniorrate/4)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/seniorrate/5)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/seniorrate/6)
-- Lean 照合 3 回　[elder_share_order](../proofs/JapanLaw.lean#L977)
+- Lean 照合 3 回　[elder_share_order](../proofs/JapanLaw.lean#L1000)
 
 ### carecover
 
@@ -1315,7 +1315,7 @@
 - 出典付きの例　[医療保険に加入して40歳](https://muratataturo.github.io/japan-law-as-code/#logs/public/carecover-forty)　[参照資料](https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html)
 - 生成方法　0〜130歳の年齢と医療保険の有無を総当たり。
 - 各区分の件数と先頭の入力　[計算結果 262](https://muratataturo.github.io/japan-law-as-code/#probe/carecover/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/carecover/263)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/carecover/264)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/carecover/265)
-- Lean 照合 262 回　[care_band](../proofs/JapanLaw.lean#L986)
+- Lean 照合 262 回　[care_band](../proofs/JapanLaw.lean#L1009)
 
 ### childamount
 
@@ -1327,7 +1327,7 @@
 - 出典付きの例　[3歳未満と3歳以上が1人ずつ](https://muratataturo.github.io/japan-law-as-code/#logs/public/childamount-two)　[参照資料](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/)
 - 生成方法　3つの人数を0〜30人まで総当たり。年長順に一人ずつ第何子かを数え、月額を合算。
 - 各区分の件数と先頭の入力　[計算結果 29,791](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29792)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29793)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29794)
-- Lean 照合 29,791 回　[counted_once](../proofs/JapanLaw.lean#L1002)　[child_amount_increment](../proofs/JapanLaw.lean#L1008)
+- Lean 照合 29,791 回　[counted_once](../proofs/JapanLaw.lean#L1025)　[child_amount_increment](../proofs/JapanLaw.lean#L1031)
 
 ### childage
 
@@ -1339,7 +1339,7 @@
 - 出典付きの例　[4月1日生まれの最終月](https://muratataturo.github.io/japan-law-as-code/#logs/public/childage-first)　[参照資料](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/)
 - 生成方法　2000〜2032年の全誕生日。4月1日と2日、初日と月末、うるう日の区切りを含む。
 - 各区分の件数と先頭の入力　[計算結果 12,054](https://muratataturo.github.io/japan-law-as-code/#probe/childage/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childage/12055)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/childage/12056)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/childage/12057)
-- Lean 照合 1,827 回　[april_first_special](../proofs/JapanLaw.lean#L1015)
+- Lean 照合 1,827 回　[april_first_special](../proofs/JapanLaw.lean#L1038)
 
 ### childrequest
 
@@ -1351,7 +1351,7 @@
 - 出典付きの例　[3月末の出生。翌日から15日目に受理](https://muratataturo.github.io/japan-law-as-code/#logs/public/childrequest-fifteen)　[参照資料](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/)
 - 生成方法　2025〜2028年の全事由日で、前日〜35日後に請求。出生と転出予定日の両方で月またぎの15日特例を検査。
 - 各区分の件数と先頭の入力　[計算結果 105,192](https://muratataturo.github.io/japan-law-as-code/#probe/childrequest/3)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childrequest/108115)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/childrequest/108116)　[入力エラー 2,931](https://muratataturo.github.io/japan-law-as-code/#probe/childrequest/1)
-- Lean 照合 46,115 回　[filing_last_day](../proofs/JapanLaw.lean#L1023)
+- Lean 照合 46,115 回　[filing_last_day](../proofs/JapanLaw.lean#L1046)
 
 ### childmonth
 
@@ -1363,7 +1363,7 @@
 - 出典付きの例　[12月分は翌年2月払い](https://muratataturo.github.io/japan-law-as-code/#logs/public/childmonth-even)　[参照資料](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/)
 - 生成方法　2024年10月から2200年12月までの全月。偶数月の支払いから逆算した2か月の範囲で照合。
 - 各区分の件数と先頭の入力　[計算結果 2,115](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2116)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2117)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/childmonth/2118)
-- Lean 照合 303 回　[child_payment_adjacent](../proofs/JapanLaw.lean#L1028)
+- Lean 照合 303 回　[child_payment_adjacent](../proofs/JapanLaw.lean#L1051)
 
 ### renounce
 
@@ -1375,7 +1375,7 @@
 - 出典付きの例　[年明けに自分が相続人だと知る](https://muratataturo.github.io/japan-law-as-code/#logs/public/renounce-jan)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html)
 - 生成方法　2019年7月〜2029年末の全ての日に知った場合の3か月。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/renounce/3840)
-- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[successive_windows](../proofs/JapanLaw.lean#L1061)
 
 ### legitime
 
@@ -1387,7 +1387,7 @@
 - 出典付きの例　[相続の翌年に侵害を知る](https://muratataturo.github.io/japan-law-as-code/#logs/public/legitime-short)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/lkazi_07_26/index.html)
 - 生成方法　2019年7月〜2029年末の開始日ごとに、前日から10年後までの認識日を抽出。1年と10年の先後と一致を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
 - 各区分の件数と先頭の入力　[計算結果 34,533](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/2)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/38371)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/38373)　[入力エラー 3,846](https://muratataturo.github.io/japan-law-as-code/#probe/legitime/1)
-- Lean 照合 10,955 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[both_claim_limits](../proofs/JapanLaw.lean#L1046)　[fixed_claim_ceiling](../proofs/JapanLaw.lean#L1051)
+- Lean 照合 10,955 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[both_claim_limits](../proofs/JapanLaw.lean#L1069)　[fixed_claim_ceiling](../proofs/JapanLaw.lean#L1074)
 
 ### lastreturn
 
@@ -1399,7 +1399,7 @@
 - 出典付きの例　[年の中途に亡くなった居住者](https://muratataturo.github.io/japan-law-as-code/#logs/public/lastreturn-apr)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm)
 - 生成方法　2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。
 - 各区分の件数と先頭の入力　[計算結果 2,188](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/794)　[個別確認 1,650](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/lastreturn/3840)
-- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[successive_windows](../proofs/JapanLaw.lean#L1061)
 
 ### estatefile
 
@@ -1411,7 +1411,7 @@
 - 出典付きの例　[国税庁の例に沿って1月6日に知った場合](https://muratataturo.github.io/japan-law-as-code/#logs/public/estatefile-nta)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm)
 - 生成方法　2019年7月〜2029年末の各日で申告と納付の期限を検査。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。2022〜2027年の内閣府の休日データ、曜日と年末年始から繰延べを照合。
 - 各区分の件数と先頭の入力　[計算結果 2,190](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/610)　[個別確認 1,648](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/estatefile/3840)
-- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[successive_windows](../proofs/JapanLaw.lean#L1038)
+- Lean 照合 2,556 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[successive_windows](../proofs/JapanLaw.lean#L1061)
 
 ### giftfile
 
@@ -1423,7 +1423,7 @@
 - 出典付きの例　[2026年中の贈与の申告期間](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftfile-current)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4429.htm)
 - 生成方法　2021〜2026年の全対象年。翌年2月1日の始期、3月15日の期限と週末の繰延べを照合。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/7)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/8)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/giftfile/9)
-- Lean 照合 6 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L428)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L449)　[gift_window](../proofs/JapanLaw.lean#L1059)
+- Lean 照合 6 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[gift_window](../proofs/JapanLaw.lean#L1082)
 
 ### landheir
 
@@ -1435,7 +1435,7 @@
 - 出典付きの例　[義務化前から知っていた未登記の家](https://muratataturo.github.io/japan-law-as-code/#logs/public/landheir-prior)　[参照資料](https://www.city.osaka.lg.jp/zaisei/page/0000621703.html)
 - 生成方法　義務化・経過措置と2つの認識日の先後を照合。2019年7月〜2029年末の各日とその前後から抽出。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
 - 各区分の件数と先頭の入力　[計算結果 26,859](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26860)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26861)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/landheir/26862)
-- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)　[both_dates_required](../proofs/JapanLaw.lean#L1080)　[registration_knowledge_order](../proofs/JapanLaw.lean#L1085)
+- Lean 照合 13,146 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[registration_transition](../proofs/JapanLaw.lean#L1093)　[registration_monotone](../proofs/JapanLaw.lean#L1098)　[both_dates_required](../proofs/JapanLaw.lean#L1103)　[registration_knowledge_order](../proofs/JapanLaw.lean#L1108)
 
 ### landdivide
 
@@ -1447,7 +1447,7 @@
 - 出典付きの例　[法定相続分を超える所有権を取得](https://muratataturo.github.io/japan-law-as-code/#logs/public/landdivide-more)　[参照資料](https://www.city.osaka.lg.jp/zaisei/page/0000621703.html)
 - 生成方法　法定相続分による登記と相続人申告登記の各場合について、2019年7月〜2029年末の分割日と施行日を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
 - 各区分の件数と先頭の入力　[計算結果 5,938](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/7675)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/7676)　[入力エラー 1,742](https://muratataturo.github.io/japan-law-as-code/#probe/landdivide/2)
-- Lean 照合 3,561 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)
+- Lean 照合 3,561 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[registration_transition](../proofs/JapanLaw.lean#L1093)　[registration_monotone](../proofs/JapanLaw.lean#L1098)
 
 ### landname
 
@@ -1459,7 +1459,7 @@
 - 出典付きの例　[住所等変更登記が義務化される前の変更](https://muratataturo.github.io/japan-law-as-code/#logs/public/landname-prior)　[参照資料](https://www.city.muroran.lg.jp/life/?content=9541)
 - 生成方法　2019年7月〜2029年末の変更日について施行日前の経過措置と2年の期間を照合。日付をうるう年規則から列挙し、月末から月末、他は翌月以降の同日と月末の早い方を使って検算。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/landname/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/landname/3840)
-- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L377)　[monthEnd_missing](../proofs/JapanLaw.lean#L383)　[registration_transition](../proofs/JapanLaw.lean#L1070)　[registration_monotone](../proofs/JapanLaw.lean#L1075)
+- Lean 照合 2,191 回　[monthEnd_exists](../proofs/JapanLaw.lean#L400)　[monthEnd_missing](../proofs/JapanLaw.lean#L406)　[registration_transition](../proofs/JapanLaw.lean#L1093)　[registration_monotone](../proofs/JapanLaw.lean#L1098)
 
 ### movein
 
@@ -1471,7 +1471,7 @@
 - 出典付きの例　[別の自治体からの転入の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/movein-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
 - 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/movein/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/movein/3840)
-- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1115)
 
 ### movewithin
 
@@ -1483,7 +1483,7 @@
 - 出典付きの例　[同じ市内での転居の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/movewithin-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
 - 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/movewithin/3840)
-- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1115)
 
 ### moveout
 
@@ -1495,7 +1495,7 @@
 - 出典付きの例　[引っ越しの前に届け出る](https://muratataturo.github.io/japan-law-as-code/#logs/public/moveout-early)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html)
 - 生成方法　2020〜2029年の全転出日で前後15日の届出と比較。当日なら時刻を確認するまで保留。
 - 各区分の件数と先頭の入力　[条件を満たす 54,795](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/1)　[条件に届かない 54,795](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/17)　[個別確認 3,654](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/16)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/113245)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/moveout/113246)
-- Lean 照合 6,573 回　[same_day_is_open](../proofs/JapanLaw.lean#L1100)
+- Lean 照合 6,573 回　[same_day_is_open](../proofs/JapanLaw.lean#L1123)
 
 ### household
 
@@ -1507,7 +1507,7 @@
 - 出典付きの例　[世帯の分離の翌日から14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/household-apr)　[参照資料](https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001860.html)
 - 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/household/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/household/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/household/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/household/3840)
-- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+- Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1115)
 
 ### estateprice
 
@@ -1519,7 +1519,7 @@
 - 出典付きの例　[課税価格合計1億円で法定相続人3人](https://muratataturo.github.io/japan-law-as-code/#logs/public/estateprice-family)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm)
 - 生成方法　人数別の控除額を600万円ずつ積み上げ、千円の前後と控除額を下回る場合および端数を確認。
 - 各区分の件数と先頭の入力　[計算結果 515](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/722)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/723)　[入力エラー 217](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/3)
-- Lean 照合 515 回　[estate_conservation](../proofs/JapanLaw.lean#L1111)
+- Lean 照合 515 回　[estate_conservation](../proofs/JapanLaw.lean#L1134)
 
 ### lifeallowance
 
@@ -1531,7 +1531,7 @@
 - 出典付きの例　[死亡保険金2,000万円、法定相続人3人](https://muratataturo.github.io/japan-law-as-code/#logs/public/lifeallowance-over)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4114.htm)
 - 生成方法　法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。
 - 各区分の件数と先頭の入力　[計算結果 1,432](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1643)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1644)　[入力エラー 223](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/3)
-- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1120)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1126)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1130)
+- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1143)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1149)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1153)
 
 ### deathpay
 
@@ -1543,7 +1543,7 @@
 - 出典付きの例　[国税庁の設例で相続放棄した長女C](https://muratataturo.github.io/japan-law-as-code/#logs/public/deathpay-c)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4117.htm)
 - 生成方法　法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。
 - 各区分の件数と先頭の入力　[計算結果 1,432](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1643)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1644)　[入力エラー 223](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/3)
-- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1120)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1126)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1130)
+- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1143)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1149)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1153)
 
 ### minorcredit
 
@@ -1555,7 +1555,7 @@
 - 出典付きの例　[15歳9か月の相続人](https://muratataturo.github.io/japan-law-as-code/#logs/public/minorcredit-fifteen)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4164.htm)
 - 生成方法　0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。
 - 各区分の件数と先頭の入力　[計算結果 126](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/127)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/128)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/129)
-- Lean 照合 126 回　[underage_months](../proofs/JapanLaw.lean#L1140)
+- Lean 照合 126 回　[underage_months](../proofs/JapanLaw.lean#L1163)
 
 ### disabilitycredit
 
@@ -1567,7 +1567,7 @@
 - 出典付きの例　[取得時65歳の一般障害者](https://muratataturo.github.io/japan-law-as-code/#logs/public/disabilitycredit-standard)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4167.htm)
 - 生成方法　0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。
 - 各区分の件数と先頭の入力　[計算結果 252](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/253)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/254)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/255)
-- Lean 照合 252 回　[disability_months](../proofs/JapanLaw.lean#L1145)
+- Lean 照合 252 回　[disability_months](../proofs/JapanLaw.lean#L1168)
 
 ### spousecap
 
@@ -1579,7 +1579,7 @@
 - 出典付きの例　[配偶者と子、取得が1億6千万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/spousecap-floor)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4158.htm)
 - 生成方法　法定相続分4区分。千円単位の整数で配偶者の割合を乗算し、定額との逆転点と上限の直前・直後を確認。
 - 各区分の件数と先頭の入力　[計算結果 35,595](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/52225)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/52226)　[入力エラー 16,642](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/2)
-- Lean 照合 25,981 回　[spouse_exact_bounds](../proofs/JapanLaw.lean#L1155)
+- Lean 照合 25,981 回　[spouse_exact_bounds](../proofs/JapanLaw.lean#L1178)
 
 ### surcharge
 
@@ -1591,7 +1591,7 @@
 - 出典付きの例　[養子にした孫、代襲していない](https://muratataturo.github.io/japan-law-as-code/#logs/public/surcharge-adopted)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm)
 - 生成方法　配偶者、直系、代襲あり、孫養子、孫、兄弟姉妹、その他の判定表を全件照合。
 - 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/9)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/10)
-- Lean 照合 7 回　[representation_matters](../proofs/JapanLaw.lean#L1167)
+- Lean 照合 7 回　[representation_matters](../proofs/JapanLaw.lean#L1190)
 
 ### funeral
 
@@ -1603,7 +1603,7 @@
 - 出典付きの例　[通常の通夜の支出](https://muratataturo.github.io/japan-law-as-code/#logs/public/funeral-wake)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm)
 - 生成方法　国税庁No.4129の費目区分。控除4区分と除外3区分を照合。
 - 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/9)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/10)
-- Lean 照合 7 回　[funeral_exclusions](../proofs/JapanLaw.lean#L1173)
+- Lean 照合 7 回　[funeral_exclusions](../proofs/JapanLaw.lean#L1196)
 
 ### ritualasset
 
@@ -1615,7 +1615,7 @@
 - 出典付きの例　[日常礼拝に使っていた仏壇](https://muratataturo.github.io/japan-law-as-code/#logs/public/ritualasset-worship)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm)
 - 生成方法　日常の礼拝、投資、販売の用途別と用途不明を確認。
 - 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/5)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/6)
-- Lean 照合 3 回　[ritual_purpose](../proofs/JapanLaw.lean#L1178)
+- Lean 照合 3 回　[ritual_purpose](../proofs/JapanLaw.lean#L1201)
 
 ### giftperiod
 
@@ -1627,7 +1627,7 @@
 - 出典付きの例　[2026年末の相続開始](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftperiod-three)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm)
 - 生成方法　2024〜2035年の全日。UTC暦で3年前、7年前、改正時の固定日を比較。対応日がない日は保留。
 - 各区分の件数と先頭の入力　[計算結果 4,380](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/60)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/4385)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/4386)
-- Lean 照合 4,380 回　[gift_transition](../proofs/JapanLaw.lean#L1188)　[gift_bounds](../proofs/JapanLaw.lean#L1193)
+- Lean 照合 4,380 回　[gift_transition](../proofs/JapanLaw.lean#L1211)　[gift_bounds](../proofs/JapanLaw.lean#L1216)
 
 ### giftadd
 
@@ -1639,7 +1639,7 @@
 - 出典付きの例　[3年以内は50万円、その前は合計160万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftadd-extended)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm)
 - 生成方法　延長前後の相続開始日と100万円の前後各100円を確認。相続開始前3年以内の額からは控除しない。
 - 各区分の件数と先頭の入力　[計算結果 4,914](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8569)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8570)　[入力エラー 3,668](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/2)
-- Lean 照合 35 回　[only_earlier_discounted](../proofs/JapanLaw.lean#L1201)　[once_for_all_years](../proofs/JapanLaw.lean#L1208)
+- Lean 照合 35 回　[only_earlier_discounted](../proofs/JapanLaw.lean#L1224)　[once_for_all_years](../proofs/JapanLaw.lean#L1231)
 
 ### schoolstart
 
@@ -1651,7 +1651,7 @@
 - 出典付きの例　[4月1日生まれの就学](https://muratataturo.github.io/japan-law-as-code/#logs/public/schoolstart-early)　[参照資料](https://www.mext.go.jp/a_menu/shotou/shugaku/detail/1422233.htm)
 - 生成方法　西暦1800〜2199年の400年間の全誕生日を4月2日基準の学年群と照合。
 - 各区分の件数と先頭の入力　[計算結果 146,097](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/146099)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/schoolstart/146098)
-- Lean 照合 1,461 回　[school_terms_span](../proofs/JapanLaw.lean#L1216)　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1223)
+- Lean 照合 1,461 回　[school_terms_span](../proofs/JapanLaw.lean#L1239)　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1246)
 
 ### nurseage
 
@@ -1663,7 +1663,7 @@
 - 出典付きの例　[4月1日生まれは3月末に9歳到達](https://muratataturo.github.io/japan-law-as-code/#logs/public/nurseage-early)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/)
 - 生成方法　2014〜2040年の全誕生日。満9歳到達日、学年群の終期と2025年施行境界。
 - 各区分の件数と先頭の入力　[計算結果 9,040](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/823)　[個別確認 822](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/9864)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/nurseage/9863)
-- Lean 照合 1,461 回　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1223)
+- Lean 照合 1,461 回　[school_nurse_cutoff](../proofs/JapanLaw.lean#L1246)
 
 ### nursecause
 
@@ -1675,7 +1675,7 @@
 - 出典付きの例　[本人は元気だが感染症による学級閉鎖](https://muratataturo.github.io/japan-law-as-code/#logs/public/nursecause-closed)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/nursing/)
 - 生成方法　予防、健診、行事、本人無症状の感染予防、荒天等の選択肢を全照合。
 - 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/7)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/11)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/nursecause/10)
-- Lean 照合 9 回　[nursing_events](../proofs/JapanLaw.lean#L1231)
+- Lean 照合 9 回　[nursing_events](../proofs/JapanLaw.lean#L1254)
 
 ### parententry
 
@@ -1687,7 +1687,7 @@
 - 出典付きの例　[有期契約で更新の余地あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/parententry-part)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
 - 生成方法　契約終了の見通し3区分と労使協定2区分の直積。
 - 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/2)　[条件に届かない 4](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/9)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/parententry/8)
-- Lean 照合 6 回　[parent_contract_terms](../proofs/JapanLaw.lean#L1239)
+- Lean 照合 6 回　[parent_contract_terms](../proofs/JapanLaw.lean#L1262)
 
 ### parentparts
 
@@ -1699,7 +1699,7 @@
 - 出典付きの例　[通常の育休を2回に分ける](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentparts-two)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
 - 生成方法　通常取得の分割回数1〜100回。撤回、前後の不正値を確認。
 - 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/2)　[条件に届かない 98](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/4)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/103)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/104)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/parentparts/1)
-- Lean 照合 100 回　[split_balance](../proofs/JapanLaw.lean#L1244)
+- Lean 照合 100 回　[split_balance](../proofs/JapanLaw.lean#L1267)
 
 ### parentend
 
@@ -1711,7 +1711,7 @@
 - 出典付きの例　[通常の育休は1歳到達日まで](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentend-normal)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
 - 生成方法　400年間の全誕生日で、1歳・1歳半・2歳の暦上限を月オーバーフロー方式で確認。
 - 各区分の件数と先頭の入力　[計算結果 438,291](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438292)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438294)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/parentend/438293)
-- Lean 照合 4,383 回　[parental_age_stages](../proofs/JapanLaw.lean#L1249)
+- Lean 照合 4,383 回　[parental_age_stages](../proofs/JapanLaw.lean#L1272)
 
 ### parentplus
 
@@ -1723,7 +1723,7 @@
 - 出典付きの例　[本人の開始が1歳の誕生日](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentplus-both)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/plus/)
 - 生成方法　平年・うるう年・月末の全誕生日。配偶者と本人の初日、残日数と年齢上限の交差を確認。
 - 各区分の件数と先頭の入力　[条件を満たす 89,523](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/1)　[条件に届かない 107,793](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/204625)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/204626)　[入力エラー 7,324](https://muratataturo.github.io/japan-law-as-code/#probe/parentplus/103)
-- Lean 照合 7,305 回　[plus_start_boundary](../proofs/JapanLaw.lean#L1258)　[plus_exact_limits](../proofs/JapanLaw.lean#L1266)　[plus_used_shortens](../proofs/JapanLaw.lean#L1273)
+- Lean 照合 7,305 回　[plus_start_boundary](../proofs/JapanLaw.lean#L1281)　[plus_exact_limits](../proofs/JapanLaw.lean#L1289)　[plus_used_shortens](../proofs/JapanLaw.lean#L1296)
 
 ### parentnotice
 
@@ -1735,7 +1735,7 @@
 - 出典付きの例　[通常の1か月前ちょうどの申出](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentnotice-timely)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/childcare/)
 - 生成方法　20年間の全申出日。1か月・2週間・1週間の経過日の前日、当日、翌日を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 43,830](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/2)　[条件に届かない 21,915](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65746)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65748)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/parentnotice/65747)
-- Lean 照合 13,149 回　[application_ranges](../proofs/JapanLaw.lean#L1280)
+- Lean 照合 13,149 回　[application_ranges](../proofs/JapanLaw.lean#L1303)
 
 ### shortshift
 
@@ -1747,7 +1747,7 @@
 - 出典付きの例　[所定8時間からの時短](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortshift-eight)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/shortworking/)
 - 生成方法　1日の所定時間を1分刻みで全て比較し、ちょうど6時間を除く。
 - 各区分の件数と先頭の入力　[条件を満たす 1,080](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/362)　[条件に届かない 360](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1443)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1444)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/shortshift/1)
-- Lean 照合 1,440 回　[short_hours](../proofs/JapanLaw.lean#L1287)
+- Lean 照合 1,440 回　[short_hours](../proofs/JapanLaw.lean#L1310)
 
 ### flexwork
 
@@ -1759,7 +1759,7 @@
 - 出典付きの例　[時差出勤と短時間勤務を用意](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexwork-two)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
 - 生成方法　法定の全5分類を0〜5種類で検査。不正値、条件未確認も含む。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/4)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/10)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexwork/1)
-- Lean 照合 6 回　[two_choices](../proofs/JapanLaw.lean#L1294)
+- Lean 照合 6 回　[two_choices](../proofs/JapanLaw.lean#L1317)
 
 ### flexremote
 
@@ -1771,7 +1771,7 @@
 - 出典付きの例　[週5日勤務で月10日在宅勤務が可能](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexremote-ten)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
 - 生成方法　制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。
 - 各区分の件数と先頭の入力　[条件を満たす 22](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/12)　[条件に届かない 10](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/35)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/36)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexremote/1)
-- Lean 照合 32 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1300)
+- Lean 照合 32 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1323)
 
 ### flexdays
 
@@ -1783,7 +1783,7 @@
 - 出典付きの例　[年10日使える両立支援休暇](https://muratataturo.github.io/japan-law-as-code/#logs/public/flexdays-ten)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/flexiblework/)
 - 生成方法　制度が提供する労働日数の0日から全候補。前後の不正値と条件未確定を区別。
 - 各区分の件数と先頭の入力　[条件を満たす 357](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/12)　[条件に届かない 10](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/370)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/371)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/flexdays/1)
-- Lean 照合 367 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1300)
+- Lean 照合 367 回　[flex_days_minimum](../proofs/JapanLaw.lean#L1323)
 
 ### familyexempt
 
@@ -1795,7 +1795,7 @@
 - 出典付きの例　[育児で12か月の残業免除を請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyexempt-year)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/unscheduled/)
 - 生成方法　育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。
 - 各区分の件数と先頭の入力　[条件を満たす 24](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/2)　[条件に届かない 216](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/14)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/245)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/246)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/familyexempt/1)
-- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1307)
+- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1330)
 
 ### familyhours
 
@@ -1807,7 +1807,7 @@
 - 出典付きの例　[育児の時間外労働が月24時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/familyhours-month)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/overtimework/)
 - 生成方法　育児・介護の月24時間と年150時間。各上限の2倍まで1分刻み、日数上限の直後も比較。
 - 各区分の件数と先頭の入力　[条件を満たす 20,884](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/1)　[条件に届かない 20,880](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/1442)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/41769)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/41770)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/familyhours/2882)
-- Lean 照合 36,008 回　[care_over_exact](../proofs/JapanLaw.lean#L1315)　[monthly_not_annual](../proofs/JapanLaw.lean#L1319)
+- Lean 照合 36,008 回　[care_over_exact](../proofs/JapanLaw.lean#L1338)　[monthly_not_annual](../proofs/JapanLaw.lean#L1342)
 
 ### familynight
 
@@ -1819,7 +1819,7 @@
 - 出典付きの例　[育児で6か月の深夜業免除](https://muratataturo.github.io/japan-law-as-code/#logs/public/familynight-six)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/midnightwork/)
 - 生成方法　育児・介護別に0〜121か月。1か月から1回の上限までを含め、範囲外を検査。
 - 各区分の件数と先頭の入力　[条件を満たす 12](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/2)　[条件に届かない 228](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/8)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/245)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/246)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/familynight/1)
-- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1307)
+- Lean 照合 240 回　[night_stricter](../proofs/JapanLaw.lean#L1330)
 
 ### parentpublish
 
@@ -1831,7 +1831,7 @@
 - 出典付きの例　[常時雇用301人](https://muratataturo.github.io/japan-law-as-code/#logs/public/parentpublish-large)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/law-amendment/)
 - 生成方法　0〜1万人と人数上限を確認。300人は対象外、301人は年1回以上。
 - 各区分の件数と先頭の入力　[計算結果 10,001](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/10004)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/parentpublish/10002)
-- Lean 照合 1,001 回　[disclosure_cutoff](../proofs/JapanLaw.lean#L1323)
+- Lean 照合 1,001 回　[disclosure_cutoff](../proofs/JapanLaw.lean#L1346)
 
 ### careoptions
 
@@ -1843,7 +1843,7 @@
 - 出典付きの例　[介護の時短が3年間に2回利用可能](https://muratataturo.github.io/japan-law-as-code/#logs/public/careoptions-three)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shortworking/)
 - 生成方法　連続期間0〜1200か月に回数0〜10、上限値を組合せ。費用助成等は保留。
 - 各区分の件数と先頭の入力　[条件を満たす 11,650](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/435)　[条件に届かない 2,762](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14413)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14415)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/careoptions/14414)
-- Lean 照合 605 回　[care_access_requirements](../proofs/JapanLaw.lean#L1329)
+- Lean 照合 605 回　[care_access_requirements](../proofs/JapanLaw.lean#L1352)
 
 ### careinfo
 
@@ -1855,7 +1855,7 @@
 - 出典付きの例　[4月1日生まれの40歳到達日](https://muratataturo.github.io/japan-law-as-code/#logs/public/careinfo-april)　[参照資料](https://www.mhlw.go.jp/content/11900000/001407488.pdf#page=16)
 - 生成方法　20年分の誕生日を12通りの年度起算月で検査。40歳到達日・翌日と施行日の境界。
 - 各区分の件数と先頭の入力　[計算結果 80,163](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/5488)　[個別確認 7,497](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/87662)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/careinfo/87661)
-- Lean 照合 17,532 回　[employer_period_contains](../proofs/JapanLaw.lean#L1337)
+- Lean 照合 17,532 回　[employer_period_contains](../proofs/JapanLaw.lean#L1360)
 
 ### benefitqual
 
@@ -1867,7 +1867,7 @@
 - 出典付きの例　[育休前に通算12か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/benefitqual-full)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html)
 - 生成方法　3種類の給付に対し0〜24か月を全て比較し、12か月の両側と期間外を検査。
 - 各区分の件数と先頭の入力　[条件を満たす 39](https://muratataturo.github.io/japan-law-as-code/#probe/benefitqual/14)　[条件に届かない 36](https://muratataturo.github.io/japan-law-as-code/#probe/benefitqual/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/benefitqual/82)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/benefitqual/83)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/benefitqual/1)
-- Lean 照合 25 回　[insured_gap_exact](../proofs/JapanLaw.lean#L1347)
+- Lean 照合 25 回　[insured_gap_exact](../proofs/JapanLaw.lean#L1370)
 
 ### benefitend
 
@@ -1879,7 +1879,7 @@
 - 出典付きの例　[4月1日生まれの原則](https://muratataturo.github.io/japan-law-as-code/#logs/public/benefitend-first)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=14)
 - 生成方法　2000〜2031年に生まれる全日と3段階の年齢を、応当日の繰り上がりを用いて再計算。
 - 各区分の件数と先頭の入力　[計算結果 35,064](https://muratataturo.github.io/japan-law-as-code/#probe/benefitend/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/benefitend/35065)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/benefitend/35066)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/benefitend/35067)
-- Lean 照合 4,383 回　[last_payment_day](../proofs/JapanLaw.lean#L1353)
+- Lean 照合 4,383 回　[last_payment_day](../proofs/JapanLaw.lean#L1376)
 
 ### benefitdays
 
@@ -1891,7 +1891,7 @@
 - 出典付きの例　[継続中の2月は30日分](https://muratataturo.github.io/japan-law-as-code/#logs/public/benefitdays-feb)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=16)
 - 生成方法　2024年の全開始日で0〜32日間、最終期間と継続中の期間を比較。
 - 各区分の件数と先頭の入力　[計算結果 12,810](https://muratataturo.github.io/japan-law-as-code/#probe/benefitdays/29)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/benefitdays/24157)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/benefitdays/24158)　[入力エラー 11,357](https://muratataturo.github.io/japan-law-as-code/#probe/benefitdays/1)
-- Lean 照合 35 回　[final_units](../proofs/JapanLaw.lean#L1359)
+- Lean 照合 35 回　[final_units](../proofs/JapanLaw.lean#L1382)
 
 ### childwork
 
@@ -1903,7 +1903,7 @@
 - 出典付きの例　[10日で合計81時間](https://muratataturo.github.io/japan-law-as-code/#logs/public/childwork-days)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=13)
 - 生成方法　就業日数0〜31日。時間境界の前後と分単位の端数、1日24時間を超す入力、出生時の全28通り。
 - 各区分の件数と先頭の入力　[条件を満たす 157](https://muratataturo.github.io/japan-law-as-code/#probe/childwork/1)　[条件に届かない 105](https://muratataturo.github.io/japan-law-as-code/#probe/childwork/143)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childwork/411)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/childwork/412)　[入力エラー 159](https://muratataturo.github.io/japan-law-as-code/#probe/childwork/2)
-- Lean 照合 144 回　[work_fails_both](../proofs/JapanLaw.lean#L1365)
+- Lean 照合 144 回　[work_fails_both](../proofs/JapanLaw.lean#L1388)
 
 ### birthwork
 
@@ -1915,7 +1915,7 @@
 - 出典付きの例　[14日間のうち就業5日](https://muratataturo.github.io/japan-law-as-code/#logs/public/birthwork-days)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=5)
 - 生成方法　就業日数0〜31日。時間境界の前後と分単位の端数、1日24時間を超す入力、出生時の全28通り。
 - 各区分の件数と先頭の入力　[条件を満たす 2,727](https://muratataturo.github.io/japan-law-as-code/#probe/birthwork/1)　[条件に届かない 744](https://muratataturo.github.io/japan-law-as-code/#probe/birthwork/436)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/birthwork/11477)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/birthwork/11478)　[入力エラー 8,020](https://muratataturo.github.io/japan-law-as-code/#probe/birthwork/2)
-- Lean 照合 1,918 回　[birth_limit_ceil](../proofs/JapanLaw.lean#L1372)　[birth_minute_cutoff](../proofs/JapanLaw.lean#L1376)
+- Lean 照合 1,918 回　[birth_limit_ceil](../proofs/JapanLaw.lean#L1395)　[birth_minute_cutoff](../proofs/JapanLaw.lean#L1399)
 
 ### carework
 
@@ -1927,7 +1927,7 @@
 - 出典付きの例　[最後に全日休業が1日](https://muratataturo.github.io/japan-law-as-code/#logs/public/carework-one)　[参照資料](https://www.hellowork.mhlw.go.jp/doc/kaigokyuugyou.pdf#page=3)
 - 生成方法　0〜32日を就業日数と暦日数の双方で組み合わせ、全日勤務と10日上限を検査。
 - 各区分の件数と先頭の入力　[条件を満たす 286](https://muratataturo.github.io/japan-law-as-code/#probe/carework/2)　[条件に届かない 241](https://muratataturo.github.io/japan-law-as-code/#probe/carework/35)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/carework/1090)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/carework/1091)　[入力エラー 573](https://muratataturo.github.io/japan-law-as-code/#probe/carework/1)
-- Lean 照合 527 回　[care_needs_rest](../proofs/JapanLaw.lean#L1382)
+- Lean 照合 527 回　[care_needs_rest](../proofs/JapanLaw.lean#L1405)
 
 ### leavepay
 
@@ -1939,7 +1939,7 @@
 - 出典付きの例　[支給率50％の上限](https://muratataturo.github.io/japan-law-as-code/#logs/public/leavepay-cap)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=17)
 - 生成方法　上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。
 - 各区分の件数と先頭の入力　[計算結果 24,288](https://muratataturo.github.io/japan-law-as-code/#probe/leavepay/3938)　[個別確認 265](https://muratataturo.github.io/japan-law-as-code/#probe/leavepay/30866)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/leavepay/42770)　[入力エラー 18,235](https://muratataturo.github.io/japan-law-as-code/#probe/leavepay/1)
-- Lean 照合 9,720 回　[rate_day_partition](../proofs/JapanLaw.lean#L1388)　[payment_ceiling](../proofs/JapanLaw.lean#L1400)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1406)　[care_wage_cap](../proofs/JapanLaw.lean#L1410)
+- Lean 照合 9,720 回　[rate_day_partition](../proofs/JapanLaw.lean#L1411)　[payment_ceiling](../proofs/JapanLaw.lean#L1423)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1429)　[care_wage_cap](../proofs/JapanLaw.lean#L1433)
 
 ### birthpay
 
@@ -1951,7 +1951,7 @@
 - 出典付きの例　[14日間の休業で賃金なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/birthpay-cap)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=8)
 - 生成方法　上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。
 - 各区分の件数と先頭の入力　[計算結果 2,016](https://muratataturo.github.io/japan-law-as-code/#probe/birthpay/300)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/birthpay/3235)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/birthpay/3236)　[入力エラー 1,233](https://muratataturo.github.io/japan-law-as-code/#probe/birthpay/1)
-- Lean 照合 1,008 回　[payment_ceiling](../proofs/JapanLaw.lean#L1400)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1406)　[care_wage_cap](../proofs/JapanLaw.lean#L1410)
+- Lean 照合 1,008 回　[payment_ceiling](../proofs/JapanLaw.lean#L1423)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1429)　[care_wage_cap](../proofs/JapanLaw.lean#L1433)
 
 ### supportpay
 
@@ -1963,7 +1963,7 @@
 - 出典付きの例　[支援給付は最大28日](https://muratataturo.github.io/japan-law-as-code/#logs/public/supportpay-cap)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=32)
 - 生成方法　配偶者の3区分に本人0〜180日と賃金の上下限の前後を組み合わせる。
 - 各区分の件数と先頭の入力　[計算結果 4,344](https://muratataturo.github.io/japan-law-as-code/#probe/supportpay/9)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/supportpay/4393)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/supportpay/4394)　[入力エラー 61](https://muratataturo.github.io/japan-law-as-code/#probe/supportpay/1)
-- Lean 照合 1,098 回　[care_wage_cap](../proofs/JapanLaw.lean#L1410)　[support_day_range](../proofs/JapanLaw.lean#L1419)
+- Lean 照合 1,098 回　[care_wage_cap](../proofs/JapanLaw.lean#L1433)　[support_day_range](../proofs/JapanLaw.lean#L1442)
 
 ### carepay
 
@@ -1975,7 +1975,7 @@
 - 出典付きの例　[介護休業30日分・賃金なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepay-normal)　[参照資料](https://www.hellowork.mhlw.go.jp/doc/kaigokyuugyou.pdf#page=3)
 - 生成方法　上下限の前後、各支給日数と180日の境、休業中賃金の減額点前後。各日別の率を加算して検算。
 - 各区分の件数と先頭の入力　[計算結果 2,208](https://muratataturo.github.io/japan-law-as-code/#probe/carepay/330)　[個別確認 25](https://muratataturo.github.io/japan-law-as-code/#probe/carepay/2574)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/carepay/3566)　[入力エラー 1,347](https://muratataturo.github.io/japan-law-as-code/#probe/carepay/1)
-- Lean 照合 1,080 回　[payment_ceiling](../proofs/JapanLaw.lean#L1400)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1406)　[care_wage_cap](../proofs/JapanLaw.lean#L1410)
+- Lean 照合 1,080 回　[payment_ceiling](../proofs/JapanLaw.lean#L1423)　[adjusted_nonincreasing](../proofs/JapanLaw.lean#L1429)　[care_wage_cap](../proofs/JapanLaw.lean#L1433)
 
 ### shortpay
 
@@ -1987,7 +1987,7 @@
 - 出典付きの例　[30万円から20万円に低下](https://muratataturo.github.io/japan-law-as-code/#logs/public/shortpay-ten)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf#page=42)
 - 生成方法　賃金率と支給率を剰余を使って独立に丸める。90％、100％、最低限度・上限の付近では1円刻みでも照合。
 - 各区分の件数と先頭の入力　[計算結果 39,129](https://muratataturo.github.io/japan-law-as-code/#probe/shortpay/4389)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/shortpay/48176)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/shortpay/48177)　[入力エラー 9,057](https://muratataturo.github.io/japan-law-as-code/#probe/shortpay/1)
-- Lean 照合 13,764 回　[short_amount_bounds](../proofs/JapanLaw.lean#L1435)　[short_worked_examples](../proofs/JapanLaw.lean#L1441)
+- Lean 照合 13,764 回　[short_amount_bounds](../proofs/JapanLaw.lean#L1458)　[short_worked_examples](../proofs/JapanLaw.lean#L1464)
 
 ### benefitfree
 
@@ -1999,7 +1999,7 @@
 - 出典付きの例　[育児休業給付だけの場合](https://muratataturo.github.io/japan-law-as-code/#logs/public/benefitfree-single)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm)
 - 生成方法　5種類で0円から検査上限までの給付と範囲外、対象外手当の混在を検査。
 - 各区分の件数と先頭の入力　[計算結果 30](https://muratataturo.github.io/japan-law-as-code/#probe/benefitfree/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/benefitfree/41)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/benefitfree/42)　[入力エラー 19](https://muratataturo.github.io/japan-law-as-code/#probe/benefitfree/1)
-- Lean 照合 7 回　[benefit_income_excluded](../proofs/JapanLaw.lean#L1448)
+- Lean 照合 7 回　[benefit_income_excluded](../proofs/JapanLaw.lean#L1471)
 
 ### leavefile
 
@@ -2011,7 +2011,7 @@
 - 出典付きの例　[4月1日開始の通常期限](https://muratataturo.github.io/japan-law-as-code/#logs/public/leavefile-first)　[参照資料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/data/dl/toriatsukai_youryou_q.pdf#page=11)
 - 生成方法　2022〜2027年の開始または終了日を毎日走査。内閣府の休日データと年末年始、土日を使って別経路で検算。
 - 各区分の件数と先頭の入力　[計算結果 2,039](https://muratataturo.github.io/japan-law-as-code/#probe/leavefile/1)　[個別確認 153](https://muratataturo.github.io/japan-law-as-code/#probe/leavefile/2040)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/leavefile/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/leavefile/2194)
-- Lean 照合 2,191 回　[filing_first_day](../proofs/JapanLaw.lean#L1456)
+- Lean 照合 2,191 回　[filing_first_day](../proofs/JapanLaw.lean#L1479)
 
 ### carefile
 
@@ -2023,7 +2023,7 @@
 - 出典付きの例　[10月末終了の給付申請](https://muratataturo.github.io/japan-law-as-code/#logs/public/carefile-winter)　[参照資料](https://www.hellowork.mhlw.go.jp/doc/kaigokyuugyou.pdf#page=6)
 - 生成方法　2022〜2027年の開始または終了日を毎日走査。内閣府の休日データと年末年始、土日を使って別経路で検算。
 - 各区分の件数と先頭の入力　[計算結果 2,099](https://muratataturo.github.io/japan-law-as-code/#probe/carefile/1)　[個別確認 93](https://muratataturo.github.io/japan-law-as-code/#probe/carefile/2100)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/carefile/2193)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/carefile/2194)
-- Lean 照合 2,191 回　[filing_first_day](../proofs/JapanLaw.lean#L1456)
+- Lean 照合 2,191 回　[filing_first_day](../proofs/JapanLaw.lean#L1479)
 
 ### leavepremium
 
@@ -2035,7 +2035,7 @@
 - 出典付きの例　[月末を含まない14日](https://muratataturo.github.io/japan-law-as-code/#logs/public/leavepremium-fourteen)　[参照資料](https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/ikuji-menjo/20140327-05.html)
 - 生成方法　うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。
 - 各区分の件数と先頭の入力　[計算結果 24,522](https://muratataturo.github.io/japan-law-as-code/#probe/leavepremium/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/leavepremium/24889)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/leavepremium/24890)　[入力エラー 375](https://muratataturo.github.io/japan-law-as-code/#probe/leavepremium/1)
-- Lean 照合 14,610 回　[premium_exception](../proofs/JapanLaw.lean#L1463)
+- Lean 照合 14,610 回　[premium_exception](../proofs/JapanLaw.lean#L1486)
 
 ### leavebonus
 
@@ -2047,7 +2047,7 @@
 - 出典付きの例　[月末を含むがちょうど1か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/leavebonus-month)　[参照資料](https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/ikuji-menjo/20140327-05.html)
 - 生成方法　うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。
 - 各区分の件数と先頭の入力　[条件を満たす 26,705](https://muratataturo.github.io/japan-law-as-code/#probe/leavebonus/128)　[条件に届かない 71,017](https://muratataturo.github.io/japan-law-as-code/#probe/leavebonus/4)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/leavebonus/98821)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/leavebonus/98822)　[入力エラー 1,110](https://muratataturo.github.io/japan-law-as-code/#probe/leavebonus/1)
-- Lean 照合 29,220 回　[bonus_exact_month](../proofs/JapanLaw.lean#L1471)
+- Lean 照合 29,220 回　[bonus_exact_month](../proofs/JapanLaw.lean#L1494)
 
 ### motherpremium
 
@@ -2059,7 +2059,7 @@
 - 出典付きの例　[産休が3回の月末を含む](https://muratataturo.github.io/japan-law-as-code/#logs/public/motherpremium-full)　[参照資料](https://www.nenkin.go.jp/shinsei/kounen/tekiyo/menjo/20140326-01.html)
 - 生成方法　うるう年の全開始日に対し終了日を前日から66日後まで動かし、期間中の月末を直接数えて比較。
 - 各区分の件数と先頭の入力　[計算結果 24,522](https://muratataturo.github.io/japan-law-as-code/#probe/motherpremium/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/motherpremium/24889)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/motherpremium/24890)　[入力エラー 375](https://muratataturo.github.io/japan-law-as-code/#probe/motherpremium/1)
-- Lean 照合 14,610 回　[premium_exception](../proofs/JapanLaw.lean#L1463)
+- Lean 照合 14,610 回　[premium_exception](../proofs/JapanLaw.lean#L1486)
 
 ### carepension
 
@@ -2071,7 +2071,7 @@
 - 出典付きの例　[申出月の前の2年分](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepension-two)　[参照資料](https://www.nenkin.go.jp/shinsei/kounen/tekiyo/menjo/20141203.files/0000023995b0kMAEQt00.pdf#page=1)
 - 生成方法　うるう年の全誕生日、申出月まで0〜61か月。直近24か月の各月を条件に当てて数える。
 - 各区分の件数と先頭の入力　[計算結果 22,692](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22693)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22694)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/carepension/22695)
-- Lean 照合 13,149 回　[pension_month_cap](../proofs/JapanLaw.lean#L1477)
+- Lean 照合 13,149 回　[pension_month_cap](../proofs/JapanLaw.lean#L1500)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

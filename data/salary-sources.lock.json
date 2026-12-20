@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-18",
+  "checkedOn": "2026-12-20",
   "documents": [
     {
       "url": "https://www.city.ota.tokyo.jp/seikatsu/zeikin/kaisei/R09_kaisei.html",
@@ -38,7 +38,7 @@
       "htmlTitle": "住民税のあらまし1 住民税の概要 台東区ホームページ"
     },
     {
-      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/060.pdf",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/060.pdf",
       "examples": [],
       "rules": [
         "salary"
@@ -47,8 +47,8 @@
         "#page=47"
       ],
       "type": "application/pdf",
-      "bytes": 17178701,
-      "sha256": "c84429f3721c05dea4dc13e9b07fda519735050d6fe4cc45c8c6f230ac4de356"
+      "bytes": 8103173,
+      "sha256": "ff80bb9bee5fcd977a0688e275b94128c657b1d8fa23d90ae4eab3d5e6c8656c"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1130.htm",

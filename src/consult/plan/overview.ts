@@ -744,8 +744,10 @@ const notes: Record<string, Overview> = {
     'estate.16.1',
   ],
   income: [
-    '所得控除後の課税所得に、金額の区分ごとに税率を掛けて積み上げます。給与の額面から計算するには、先に給与所得と控除額を確認します。',
+    '所得控除後の課税所得を税率の区分に分け、本税を積み上げます。2026年分で税額控除がなければ、本税の2.1%を1円未満切り捨てした復興特別所得税も加えます。給与の額面から計算するには、先に給与所得と控除額を確認します。',
     'income.89.1',
+    'recovery.12.1',
+    'recovery.13.1',
   ],
   salary: [
     '給与年収から所得と控除を求めて国税を試算し、翌年度の住民税と森林環境税は地域の条件を確認します。給与試算を開くと各段階の資料を確認できます。',
@@ -838,6 +840,7 @@ export function overview(id: string) {
 export function showPrinciple(text: string, id: string) {
   if (wantsExplanation(text)) return true
   if (id === 'salary') return false
+  if (id === 'income' && /計算方法|どう計算|復興特別所得税/.test(text)) return true
   return /いくら|幾ら|何円|何日|何時間|何月|何割|何号|何等級|何級|待期は|支払月|振込月|何人|何か月|何ヶ月|何年|何回|何%|何パーセント|何分|何週間|いつ(?:まで|から|頃|ごろ|ですか|[?？])|上限|下限|期間は|期限は|対象者|原則|条件|適用範囲|要件|教えて|とは$|って何/.test(
     text.normalize('NFKC'),
   )

@@ -8,10 +8,12 @@ import {
   seniorPage,
   nhiPage,
   breakPage,
+  suspensionPage,
   restoreBreakTemplate,
   withoutTrailingScript,
   conversionPage,
   hoursPage,
+  childcarePage,
   restoreWageTemplate,
 } from '../scripts/download-diff.ts'
 
@@ -68,6 +70,18 @@ test('賃金換算の2つのHTMLで既知のコメントと空白の表記だけ
     restoreWageTemplate(hoursPage, Buffer.from(hoursAlt)),
     fingerprint(Buffer.from(ref.replace('&nbsp;', ''))),
   )
+  const benefit = '\r\n\r\n' + hoursAlt + '&#160;'.repeat(240)
+  const expected = '\r\n\r\n' + ref.replace('&nbsp;', '') + '&nbsp;'.repeat(240)
+  assert.deepEqual(
+    restoreWageTemplate(childcarePage, Buffer.from(benefit)),
+    fingerprint(Buffer.from(expected)),
+  )
+  assert.equal(restoreWageTemplate(childcarePage, Buffer.from(benefit.slice(2))), undefined)
+  assert.equal(restoreWageTemplate(childcarePage, Buffer.from(benefit + '&#160;')), undefined)
+  assert.notDeepEqual(
+    restoreWageTemplate(childcarePage, Buffer.from(benefit.replace('1,080', '1,081'))),
+    fingerprint(Buffer.from(expected)),
+  )
   assert.equal(restoreWageTemplate(hoursPage, Buffer.from(alt)), undefined)
   assert.equal(restoreWageTemplate(conversionPage, Buffer.from(hoursAlt)), undefined)
 })
@@ -99,6 +113,9 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
     alt + extra,
   ])
     assert.equal(check(changed), 'changed')
+  assert.equal(check(alt, suspensionPage), 'break-template')
+  assert.equal(check(alt.replace('休憩', '休業'), suspensionPage), 'changed')
+  assert.equal(check(alt, suspensionPage + '?other'), 'changed')
   assert.equal(check(alt, conversionPage), 'changed')
   const nhi = Buffer.from(alt + '&nbsp;')
   const nhiBase = fingerprint(Buffer.from(base + '&#160;'))

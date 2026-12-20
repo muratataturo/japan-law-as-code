@@ -165,18 +165,27 @@ export const moneyExamples = [
     { ...standard, taxable: 7000000 },
     'calculated',
     { tax: 974000 },
-    { ...incomeReading, note: '国税庁の具体例。所得控除後の額で、特別税を含みません。' },
+    {
+      ...incomeReading,
+      note: '国税庁の設例と照合する値は本税です。復興特別所得税と合計額を別に試算します。',
+    },
   ),
   e('income', 'under', '千円に満たない所得', 'edge', { ...standard, taxable: 999 }, 'calculated', {
     base: 0,
     tax: 0,
+    surtax: 0,
+    national: 0,
   }),
   e('income', 'band', '課税所得195万円の境界', 'edge', { ...standard, taxable: 1950999 }, 'calculated', {
     base: 1950000,
     tax: 97500,
+    surtax: 2047,
+    national: 99547,
   }),
   e('income', 'over', '195万円を千円超えたら', 'edge', { ...standard, taxable: 1951000 }, 'calculated', {
     tax: 97600,
+    surtax: 2049,
+    national: 99649,
   }),
   e(
     'income',

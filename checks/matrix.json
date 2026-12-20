@@ -1,5 +1,5 @@
 {
-  "engineId": "759c1e9a74e5ddda59622d08a73998ddc4228a30ee0dbe295df323e1a5c39e79",
+  "engineId": "d5ec7bb7f2865905a65ca88bd80b7dcaa5d7a248efd94d6e19c3f1b149217ab4",
   "overall": 6762930,
   "counts": {
     "unmet": 1663831,
@@ -10,8 +10,8 @@
     "calculated": 1956762
   },
   "examples": 1057,
-  "exampleDigest": "fd502f26a7c9834875a9af9c40c59e44ce6de2f77f6387fd0ce646af6938c997",
-  "scenariosHash": "0218251665343a0544c317d540ec54027a08ac64e338d18e3c44826cbc466926",
+  "exampleDigest": "5097de2fc819fd8b500868eefc39a78ce1fd69ab66ec84256f4ed7211b134b6e",
+  "scenariosHash": "562af93e9a8c59f8e76dfada255b68fab93ec36469e31a57a35c9a437658ae13",
   "results": [
     {
       "rule": "wage",
@@ -520,7 +520,7 @@
     {
       "rule": "income",
       "source": "checks/scenarios.ts",
-      "method": "0〜3億3,000万円まで1,000円ごとに所得税速算表の控除方式で照合",
+      "method": "0〜3億3,000万円まで1,000円ごとに速算表と102.1%の整数計算で国税2項目を照合",
       "rows": 330010,
       "counts": {
         "calculated": 330001,
@@ -532,10 +532,15 @@
         "missing": 330002,
         "invalid": 330003
       },
-      "sequenceHash": "a1b159ed6ae4ba3f681663772eefd2dc09ba1be42f50c088821ad1ea8b8922e9",
+      "sequenceHash": "279af92372b727b299388ac8a85b96e7c764f9d350a785051874d256d8d67d33",
       "refs": [
         "income.89.1",
         "income.89.2",
+        "recovery.10.1",
+        "recovery.12.1",
+        "recovery.13.1",
+        "recovery.17.1",
+        "recovery.9.1",
         "tax.118.1"
       ]
     },

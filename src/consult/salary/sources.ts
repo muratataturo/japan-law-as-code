@@ -1,4 +1,4 @@
-import { incomeReading } from '../../rules/tax.ts'
+import { incomeReading, surtaxReading } from '../../rules/tax.ts'
 
 const nta = (code: string, name: string) => ({
   title: '国税庁 No.' + code + '｜' + name,
@@ -15,10 +15,7 @@ export const sources = {
   basic: nta('1199', '基礎控除'),
   insurance: nta('1130', '社会保険料控除'),
   income: incomeReading,
-  surtax: {
-    title: '国税庁｜復興特別所得税の端数処理（令和7年分手引き p.47）',
-    url: 'https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/060.pdf#page=47',
-  },
+  surtax: surtaxReading,
   filing: nta('1900', '給与所得者で確定申告が必要な人'),
   table: {
     title: '大田区｜令和9年度の給与所得金額の表',

@@ -149,6 +149,13 @@ export function topicsFor(question: string): Intake {
     )
     notices.push(...salaryWarnings(s))
   }
+  if (
+    !pay &&
+    /復興特別所得税/.test(s) &&
+    !/源泉徴収|予定納税|確定申告書|還付|計算書|非居住者|法人税/.test(s)
+  ) {
+    add('income', s.includes('課税所得') ? '課税所得' : '復興特別所得税')
+  }
   // A tax or calculation named inside another title is not itself an extra request.
   if (
     topics.has('allowance') &&
@@ -209,6 +216,28 @@ export function topicsFor(question: string): Intake {
   successionTopics(s, topics, notices, withheld)
   inheritanceTaxTopics(s, topics, notices, withheld)
   pensionQuestions(s, topics, notices, withheld)
+  // A quote for a different tax year must not silently reuse the 2026 rates.
+  for (const id of ['income', 'salary']) {
+    if (!topics.has(id)) continue
+    const different =
+      (id === 'income' || /復興特別所得税/.test(s)) &&
+      s
+        .split(/[。;?!]/)
+        .some(
+          (clause) =>
+            /課税所得|所得税|所得控除後/.test(clause) &&
+            /(?:19\d\d|20(?!26)\d\d)年(?!度)|令和(?!0?8年|八年)(?:[元0-9一二三四五六七八九十]+)年(?!度)|平成\d+年|(?:来年|去年|昨年)(?:分|の所得税|の復興)/.test(
+              clause,
+            ),
+        )
+    if (different || /防衛特別所得税/.test(s)) {
+      topics.delete(id)
+      withheld.push(id)
+      notices.push(
+        '所得税と復興特別所得税の試算は2026年分です。別の年や防衛特別所得税の計算には対応していません。',
+      )
+    }
+  }
   for (const [id, label] of topics) {
     const reason = outsidePurpose(s, id, topics)
     if (reason) {

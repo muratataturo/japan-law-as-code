@@ -4,7 +4,7 @@
 
 [**自然文で相談する**](https://muratataturo.github.io/japan-law-as-code/#ask)　·　[判定画面を開く](https://muratataturo.github.io/japan-law-as-code/)　·　[事例集](https://muratataturo.github.io/japan-law-as-code/#examples)　·　[本則を検索](https://muratataturo.github.io/japan-law-as-code/#laws/text)　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[条文と実装の対応表](docs/coverage.md)　·　[CI の実行履歴](https://github.com/muratataturo/japan-law-as-code/actions/workflows/verify.yml)
 
-[民法709条と710条を読み比べる](docs/articles.md)こともできます。**56法令・26,220項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
+[民法709条と710条を読み比べる](docs/articles.md)こともできます。**57法令・26,475項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 
 ## 年収5,000万円の税金を聞いてみる
 
@@ -87,7 +87,7 @@
 
 ## どこまで判定できるか
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険の15分野で、56法令から936項を抜粋し、条件を限定した152ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険の15分野で、57法令から951項を抜粋し、条件を限定した152ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 
@@ -115,8 +115,8 @@
 | --- | ---: | --- |
 | [公開事例](docs/coverage.md) | 1057件 | 公的設例34件、公的資料に基づく174件、公表事例を再構成した33件、自作816件 |
 | [生成した入力](checks/README.md) | 6,762,930件 | 各ルールの期待値と比較。入力エラー169,771件、欠落422件、個別確認117,437件を含む |
-| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 166種類中166種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
-| [Lean 4 と TypeScript](proofs/README.md) | 193定理 | [合計1,327,182行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[181定理・1,283,304行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
+| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 167種類中167種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
+| [Lean 4 と TypeScript](proofs/README.md) | 196定理 | [合計1,327,182行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[184定理・1,283,304行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
 | [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作541文 | テーマ、給与年収95文、[130文の入力候補・保留294項目と注意書き38件](docs/compound.md#入力欄と注意書きの検査)を照合 |
 | [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の541文から作成した2,560通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
 | [相談の再現](docs/compound-replay.json) | 84通り | 153テーマを組み合わせ、192件の個別相談を計515問で確認。引き継ぎ・保留・入力エラーを含む |

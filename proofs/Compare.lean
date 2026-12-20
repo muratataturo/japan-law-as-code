@@ -553,7 +553,7 @@ def main (args : List String) : IO Unit := do
   for y in [:10001] do
     emit "round" [y,rounded y]
   for k in [:50001] do
-    emit "tax" [k,income k,generalGift k,specialGift k,estateTax k]
+    emit "tax" [k,income k,generalGift k,specialGift k,estateTax k,recovery k,nationalBeforeSettlement k]
   for k in [50001:1000001:137] do
     emit "estate" [k,estateTax k]
   for k in [99999,100000,100001,199999,200000,200001,299999,300000,300001,599999,600000,600001,1000000000] do

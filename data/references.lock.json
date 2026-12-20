@@ -390,8 +390,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 48123,
-      "sha256": "e86cd72ea814cb3d5fb0efecb76dcfa059d6026699bff031e561ded243c196ad",
+      "bytes": 48124,
+      "sha256": "7cb485b40cc8854e71c78658f9265739ce11889c596350f100ace8a44068db07",
       "htmlTitle": "転入・転出届を事前に出してもいいですか。(FAQID-2247～2249・2252）｜広島市公式ウェブサイト"
     },
     {
@@ -409,7 +409,7 @@
       "fragments": [],
       "type": "text/html",
       "bytes": 50050,
-      "sha256": "4de8abff419c09e25cbdefc6aac052ac678a7f74f97efdede284915558084187",
+      "sha256": "5b58163248efb5b74bfc1c01ca2cd1caa1ed6e7034195c7166fa899be3a5ad76",
       "htmlTitle": "住所変更（転入・転居・転出・世帯変更）などの届け出が遅れるとどうなるのですか(FAQID-2247～2249・2252）｜広島市公式ウェブサイト"
     },
     {
@@ -1862,6 +1862,19 @@
       "type": "application/pdf",
       "bytes": 7988325,
       "sha256": "7242549fdb26e2ef698097dffe043a842778ddc41bb95ded27f43f83ccd65ae1"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/060.pdf",
+      "examples": [],
+      "rules": [
+        "income"
+      ],
+      "fragments": [
+        "#page=47"
+      ],
+      "type": "application/pdf",
+      "bytes": 8103173,
+      "sha256": "ff80bb9bee5fcd977a0688e275b94128c657b1d8fa23d90ae4eab3d5e6c8656c"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm",

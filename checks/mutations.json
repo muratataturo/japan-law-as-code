@@ -1099,6 +1099,16 @@
             "key": "tax",
             "expected": 97500,
             "actual": 117000
+          },
+          {
+            "key": "surtax",
+            "expected": 2047,
+            "actual": 2457
+          },
+          {
+            "key": "national",
+            "expected": 99547,
+            "actual": 119457
           }
         ]
       },
@@ -1114,6 +1124,68 @@
             "key": "tax",
             "expected": 97600,
             "actual": 117100
+          },
+          {
+            "key": "surtax",
+            "expected": 2049,
+            "actual": 2459
+          },
+          {
+            "key": "national",
+            "expected": 99649,
+            "actual": 119559
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "tax",
+    "title": "復興特別所得税の円未満を四捨五入する",
+    "before": "Math.floor((tax * 21) / 1000)",
+    "after": "Math.round((tax * 21) / 1000)",
+    "caught": [
+      "income-band",
+      "income-over"
+    ],
+    "differences": [
+      {
+        "id": "income-band",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "surtax",
+            "expected": 2047,
+            "actual": 2048
+          },
+          {
+            "key": "national",
+            "expected": 99547,
+            "actual": 99548
+          }
+        ]
+      },
+      {
+        "id": "income-over",
+        "rule": "income",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "surtax",
+            "expected": 2049,
+            "actual": 2050
+          },
+          {
+            "key": "national",
+            "expected": 99649,
+            "actual": 99650
           }
         ]
       }
@@ -2187,6 +2259,16 @@
             "key": "tax",
             "expected": 0,
             "actual": 50
+          },
+          {
+            "key": "surtax",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "national",
+            "expected": 0,
+            "actual": 51
           }
         ]
       },
@@ -2207,6 +2289,16 @@
             "key": "tax",
             "expected": 97500,
             "actual": 97600
+          },
+          {
+            "key": "surtax",
+            "expected": 2047,
+            "actual": 2049
+          },
+          {
+            "key": "national",
+            "expected": 99547,
+            "actual": 99649
           }
         ]
       }

@@ -95,11 +95,15 @@ export function estimate(gross: number, insurance: number, locality: Locality) {
   const basic = basicDeduction(earned)
   const taxable = Math.max(0, earned - basic - insurance)
   const main = decide('income', { taxable, applicability: 'standard' })
-  const { base, tax: income } = main.values
-  if (main.status !== 'calculated' || typeof income !== 'number' || typeof base !== 'number')
+  const { base, tax: income, surtax, national } = main.values
+  if (
+    main.status !== 'calculated' ||
+    typeof income !== 'number' ||
+    typeof base !== 'number' ||
+    typeof surtax !== 'number' ||
+    typeof national !== 'number'
+  )
     throw Error('所得税の計算範囲外です。')
-  const surtax = Math.floor((income * 21) / 1000)
-  const national = income + surtax
   const local = locality === 'taito' ? taito(earned, insurance) : undefined
   const filingThreshold = gross > 20_000_000
   const payDifference = gross - earned
