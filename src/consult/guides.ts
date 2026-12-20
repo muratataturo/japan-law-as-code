@@ -1,5 +1,6 @@
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { volumes } from './articles.ts'
+import { provisionGuides } from './provision-guides.ts'
 import { pensionGuides } from './pension-guides.ts'
 import { pensionContext, type PensionGuideKey } from './plan/pension-context.ts'
 
@@ -28,6 +29,7 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  ...provisionGuides,
   ...Object.entries(pensionGuides).map(([id, g]) => ({
     ...g,
     pension: true as const,
@@ -261,9 +263,10 @@ export function guidesFor(text: string) {
           return (
             i > 0 &&
             g.topic.test(lines[i - 1]) &&
-            /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
-              line,
-            )
+            ((g.id === 'hours-limits' && /^(?:単月|平均|何時間|上限|違反例)/.test(line)) ||
+              /^(?:(?:また|それと|あと|それで|その際|ちなみに)[:,、]?)?(?:どこ|必要|何を|いつ|半日|誰|だれ|届出人|持ち物|添付|書類|窓口|夜間|休日|土日|振り?込まれ|入金され|オンライン|時間単位)/.test(
+                line,
+              ))
           )
         }),
   )

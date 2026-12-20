@@ -1,3 +1,12 @@
+import {
+  taxConflict,
+  differentAdditions,
+  increaseTax,
+  shares,
+  shareGoal,
+  taxPeople,
+} from '../provision-questions.ts'
+
 export const estateNotices = {
   life: '保険料を負担した人などで税目が変わります。相続税の対象となる金額を確認した後の非課税枠だけを扱います。',
   paid: '被相続人が負担した保険料に対応する部分だけを集計してください。',
@@ -152,8 +161,8 @@ export function inheritanceTaxTopics(
   )
   ask(
     'surcharge',
-    /(?:2割|二割|20%|20パーセント)(?:の)?(?:加算|増)/,
-    !procedural && (estate || /孫養子|代襲/.test(s)),
+    increaseTax,
+    !differentAdditions.test(s) && !procedural && (estate || /孫養子|代襲/.test(s)),
   )
   const funeral = expenses.test(s) || /葬儀|葬式/.test(s)
   const bought = /(?:墓地|墓石|仏壇|仏具)代|買[っう]|購入|代金|代を|代は|費用|支出|葬式|葬儀/.test(s)
@@ -185,6 +194,27 @@ export function inheritanceTaxTopics(
     /加算額|持ち戻し額|いくら|(?:100万|百万円)|加算の?計算|加算する金額|足す金額/,
     gifts && addBack && amount.test(s.replace(/贈与税(?:額)?[がはもを]?いくら/g, '')) && !procedural,
   )
+  if (estate && taxConflict.test(s) && /相続人|相続分|総額|どう分け/.test(s)) {
+    for (const id of ['allowance', 'estate', 'inheritance']) drop(id)
+    note('国境をまたぐ相続で適用する法律や相続人の範囲は、国籍・居住地なども含めて個別にご確認ください。')
+    return
+  }
+  if (
+    /相続税(?:額)?(?:にかかる|に係る|の)?(?:加算税|加算金|延滞税)|(?:加算税|延滞税).{0,12}相続税/.test(s) &&
+    !/相続税の?総額/.test(s)
+  ) {
+    drop('estate')
+    note('加算税や延滞税は相続税額の2割加算とは別の制度です。加算税や延滞税の金額は計算できません。')
+  }
+  const pair = taxPeople.test(s) && shares.test(s) && shareGoal.test(s)
+  if (pair) {
+    topics.set('allowance', s.match(shares)![0])
+    topics.set('inheritance', s.match(/(?:法定)?相続分/)![0])
+    if (!headings.test(s)) drop('estate')
+    note(
+      '相続税の人数は放棄がなかったものとして数え、養子の算入には制限があります。法定相続分の確認は民法上の目安です。税額計算の仮定と実際の遺産分割を区別してください。',
+    )
+  }
   const newTopic = selected.size > 0
   if (gifts && addBack && !/贈与税(?:額|の計算|[はいもがを](?:何円|いくら|計算))/.test(s)) drop('gift')
   if (!newTopic) {
@@ -203,7 +233,7 @@ export function inheritanceTaxTopics(
     }
     return
   }
-  if (!separateAllowance.test(s)) drop('allowance')
+  if (!pair && !separateAllowance.test(s)) drop('allowance')
   else if (/基礎控除/.test(s)) topics.set('allowance', '基礎控除')
   if (
     headings.test(s) &&
@@ -213,7 +243,7 @@ export function inheritanceTaxTopics(
     topics.set('estate', '税金')
   if (!headings.test(s) || /相続税(?:は|が)?いくらまで/.test(s)) drop('estate')
   if (topics.has('estate') && /相続税の?総額/.test(s)) topics.set('estate', s.match(/相続税の?総額/)![0])
-  if (!/法定相続分(?:の|と|を|は|、)|割合|取り分|どう分け/.test(s)) drop('inheritance')
+  if (!pair && !/法定相続分(?:の|と|を|は|、)|割合|取り分|どう分け/.test(s)) drop('inheritance')
   if (!/放棄.{0,12}(?:期限|何[ヶか]月|熟慮|いつまで)/.test(s) && /放棄(?:した|する|して)/.test(s))
     drop('renounce')
   if (/併用|どちらが先|順番/.test(s) && selected.has('minorcredit') && selected.has('disabilitycredit'))

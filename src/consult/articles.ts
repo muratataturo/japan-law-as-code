@@ -1,3 +1,4 @@
+import { includesCalculation } from './provision-questions.ts'
 import ledger from '../../data/provisions.json' with { type: 'json' }
 import { kanjiNumber } from '../article-number.ts'
 import type { CatalogRow } from '../catalog.ts'
@@ -29,6 +30,10 @@ const expressions = () =>
 const valid = (s: string) => /^[1-9]\d{0,5}$/.test(s)
 const era =
   /改正前|改正当時|当時の|施行前|旧(?:法|条文|規定|民法|刑法|憲法)|過去の|旧版|(?:昭和|大正|明治|平成).+年(?:の|時点)|(?:[12]\d{3}|令和[元\d一二三四五六七八九十]{1,3})年(?:\d+月(?:\d+日)?)?(?:の|現在|時点|当時|施行|版)|新旧|施行予定|改正案/
+// A later "同法" may follow an explanation of the first provision. Keep it
+// inside one clause and decline to guess across another act or instrument.
+const refersBack =
+  /^(?:(?!法(?!定)|規則|条例|附則|付則|令|[。!?;]).){1,70}(?:及び|並びに|[とや、,・])(?:そして)?同法の?$/
 const connection = /^(?:[、。,・\/とや+及び並に]|それから|また|または|又は|あわせて|同法の?)+$/
 const independent =
   /(?:\d+|[一二三四五六七八九十百千]+)(?:分(?:間)?(?:の?休憩|働|勤務)|時間|日働|[億万千百]*円|歳|日生まれ)|何分|何日間|いくら|何歳まで|いつまでに|何時間|適用される|当てはまる|違法ですか|違反ですか|最低(?:基準|限度|額)|上限|下限|年齢の?境目|(?:を|の)計算|要件|適用条件|何人|何割|何パーセント|何日まで|何年まで|(?:契約|賃貸借|損害賠償|手当|保険料|給付|休暇)(?:の扱い)?について/
@@ -86,7 +91,7 @@ export function articleIntent(question: string): ArticleIntent | undefined {
   for (const m of text.matchAll(expressions())) {
     const raw = text.slice(start, m.index)
     const appendix = /(?:附則|付則)(?:\([^()]*\))?の?$/.test(raw)
-    const inherit = requests.length > 0 && connection.test(raw)
+    const inherit = requests.length > 0 && (connection.test(raw) || refersBack.test(raw))
     const prefix = inherit
       ? requests.at(-1)!.prefix
       : raw.replace(/(?:附則|付則)(?:\([^()]*\))?の?$/, '').replace(/の$/, '')
@@ -123,7 +128,7 @@ export function articleIntent(question: string): ArticleIntent | undefined {
     revision ||
     unsupported ||
     requests.some((q) => q.appendix) ||
-    !independent.test(facts) ||
+    (!independent.test(facts) && !includesCalculation(facts)) ||
     requests.some((q) => {
       const acts = resolveLaw(q, builtInNames)
       const v = acts.length === 1 ? acts[0].volume : undefined
@@ -183,7 +188,7 @@ export function resolveLaw(query: ArticleRequest, names: ReturnType<typeof lawNa
     if (!list) continue
     if (
       i > 0 &&
-      !/(?:の|[、。,?！!?とや:+]|及び|並びに|では|次に|まず|教えて|日本の|根拠は|について|現行|現行の|第\d+版)$/.test(
+      !/(?:の|[、。,?！!?とや:+]|及び|並びに|では|次に|まず|教えて|日本の|根拠は|について|現行|現行の|改正|改正後の|第\d+版)$/.test(
         prefix.slice(0, i),
       )
     )
