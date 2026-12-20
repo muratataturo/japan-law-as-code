@@ -675,7 +675,7 @@ export function Results({ fragment }: { fragment: string }) {
           <ScanSearch size={27} />
           <span>
             <strong>初めて見る質問での評価</strong>
-            <small>外部FAQ 1,371問で、取りこぼしと誤りを調べます。</small>
+            <small>外部FAQの初回1,371問と、新しい588問を分けて検査します。</small>
           </span>
           <ArrowRight size={17} />
         </a>

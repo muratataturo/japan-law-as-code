@@ -20,7 +20,16 @@ const rest: [Field, string][] = [
 ]
 const pct = (x: number) => (x * 100).toFixed(1) + '%'
 const counts = ({ n, total }: Fraction) => (total ? n + ' / ' + total : '未計測')
-export function Metrics({ value, before }: { value: Stats; before?: Stats }) {
+export function Metrics({
+  value,
+  before,
+  comparison,
+}: {
+  value: Stats
+  before?: Stats
+  comparison?: [string, string]
+}) {
+  const [left, right] = comparison ?? ['初期版', '固定版']
   const title = useId()
   return (
     <section className="faq-summary panel" aria-label="評価の内訳">
@@ -52,8 +61,8 @@ export function Metrics({ value, before }: { value: Stats; before?: Stats }) {
               </p>
               {before && (
                 <small>
-                  初期版 {counts(before[k])}
-                  <ArrowRight size={14} aria-hidden /> 固定版 {counts(f)}
+                  {left} {counts(before[k])}
+                  <ArrowRight size={14} aria-hidden /> {right} {counts(f)}
                 </small>
               )}
             </div>
@@ -70,8 +79,8 @@ export function Metrics({ value, before }: { value: Stats; before?: Stats }) {
             <thead>
               <tr>
                 <th scope="col">項目</th>
-                {before && <th scope="col">初期版</th>}
-                <th scope="col">{before ? '固定版' : '今回'}</th>
+                {before && <th scope="col">{left}</th>}
+                <th scope="col">{before ? right : '今回'}</th>
               </tr>
             </thead>
             <tbody>

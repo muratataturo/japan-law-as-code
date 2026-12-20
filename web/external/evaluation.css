@@ -775,3 +775,14 @@
     font-size: 13px;
   }
 }
+
+@media (max-width: 460px) {
+  .faq-sessions {
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .faq-sessions a {
+    padding-inline: 0;
+    font-size: clamp(11px, 3.4vw, 13px);
+  }
+}
