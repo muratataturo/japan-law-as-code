@@ -3,6 +3,7 @@ import {
   ArrowRight,
   BookOpenCheck,
   ChartNoAxesCombined,
+  ScanSearch,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -670,6 +671,14 @@ export function Results({ fragment }: { fragment: string }) {
       </div>
       <div className="report-resources">
         <ReadingLink />
+        <a className="unknown-gate" href="#results/unknown">
+          <ScanSearch size={27} />
+          <span>
+            <strong>初めて見る質問での評価</strong>
+            <small>外部FAQ 1,371問で、取りこぼしと誤りを調べます。</small>
+          </span>
+          <ArrowRight size={17} />
+        </a>
         <a className="intake-gate" href="#results/compound">
           <ArrowLeftRight size={26} />
           <span>
