@@ -573,7 +573,7 @@ export function Consult({
                 <h2 tabIndex={-1} data-ask-focus>
                   {current.matches.length
                     ? 'どのテーマから確認しますか？'
-                    : current.notices?.length
+                    : current.notices?.length && directoryFor(current.question).length
                       ? 'この質問は個別の確認が必要です'
                       : '対応するテーマを特定できませんでした'}
                 </h2>
