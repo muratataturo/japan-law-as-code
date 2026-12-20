@@ -1,6 +1,6 @@
 # 別の出典での初見評価　第3回
 
-[原問を選んだ手順と出典](external-third.md)　·　[事前の判断](../checks/external/third-labels/README.md)　·　[全行の記録](../checks/external/third-observed.jsonl)　·　[集計](../checks/external/third-report.json)
+[分野別の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/third)　·　[原問を選んだ手順と出典](external-third.md)　·　[事前の判断](../checks/external/third-labels/README.md)　·　[全行の記録](../checks/external/third-observed.jsonl)　·　[集計](../checks/external/third-report.json)
 
 **新しい出典の357問では、必要なテーマを選べたのは対象12問中5問でした。** 自動計算を開始した26問のうち期待どおりだったのは5問です。計算対象外の345問で20問が誤開始になり、対象内でも1問で別の計算を始めています。[既知の質問の成績](external-known.md)を未知の相談に当てはめることはできません。
 

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
+import { assessment } from './external/navigation.ts'
 import { createRoot } from 'react-dom/client'
 import {
   BookOpenText,
@@ -164,18 +165,7 @@ function App() {
       return
     }
     if (/^#results\/unknown(?:\/|$)/.test(fragment)) {
-      document.title =
-        (fragment.split('/')[2] === 'known'
-          ? '同じ質問で再検査'
-          : fragment.split('/')[2] === 'retrieval'
-            ? '条文検索の初回検査'
-            : fragment === '#results/unknown/try'
-              ? '手元の質問で試す'
-              : fragment.split('/')[2] === 'second'
-                ? '新しい質問での評価'
-                : fragment.split('/')[2] === 'again'
-                  ? '修正前後の比較'
-                  : '初めて見る質問での評価') + ' | 条文ラボ'
+      document.title = assessment(fragment).title + ' | 条文ラボ'
       return
     }
     if (fragment.startsWith('#results/compound/')) {

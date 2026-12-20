@@ -1,0 +1,28 @@
+const pages = {
+  first: ['初めて見る質問での評価', '外部FAQ 1,371問で、最初のテーマ選びを調べました。'],
+  again: ['修正前後の比較', '取りこぼしを修正後、同じ質問を再測定しました。'],
+  second: ['新しい質問での評価', '新たな588問で、必要な計算や案内を選べたか比較しました。'],
+  third: [
+    '別の出典での初見評価',
+    '労働・地方税・家事事件・個人情報の357問で、最初の計算の選択と案内を検査しました。',
+  ],
+  known: ['同じ質問で再検査', '2回の初見評価を終え、改善に使った質問を固定版で試し直しました。'],
+  retrieval: ['条文検索の初回検査', '法令QAの140問で、質問文だけから出典の一部を含む条を探しました。'],
+  try: ['手元の質問で試す', '期待するテーマを先に指定して、公開中の版が最初に選ぶテーマと比べます。'],
+} as const
+export function assessment(fragment: string) {
+  const [, , name, id, child] = fragment.split('/')
+  const key = Object.hasOwn(pages, name) ? (name as keyof typeof pages) : 'first'
+  const [title, description] = pages[key]
+  const section = key === 'again' ? id : name
+  const suffix = ['audit', 'focus', 'municipal', 'two', 'mixed'].includes(section) ? '/' + section : ''
+  const links = [
+    ['first', '初回の結果', suffix],
+    ['again', '修正前後の比較', '/again' + suffix],
+    ['second', '新しい588問', '/second'],
+    ['known', '同じ質問で再検査', '/known'],
+    ['third', '第3回 357問', '/third'],
+    ['retrieval', '条文検索 140問', '/retrieval'],
+  ] as const
+  return { key, name, id, child, title, description, links }
+}

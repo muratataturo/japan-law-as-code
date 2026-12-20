@@ -1,0 +1,229 @@
+.third-switch,
+.third-assignment {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 21px 0 16px;
+}
+.third-switch h2,
+.third-sub h2,
+.third-assignment h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.55;
+  font-weight: 690;
+}
+.third-switch h2 span {
+  margin-left: 6px;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.third-switch p,
+.third-sub p,
+.third-assignment p {
+  margin: 4px 0 0;
+}
+.third-switch label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.third-switch select {
+  width: 215px;
+  background-color: white;
+  font-size: 14px;
+  color: var(--ink);
+  font-weight: 620;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c5d1ca;
+  min-height: 43px;
+}
+.third-sub {
+  display: grid;
+  grid-template-columns: 1.48fr 1fr 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  padding: 19px var(--faq-pad);
+  margin-top: 14px;
+}
+.third-sub h2 {
+  font-size: 16px;
+}
+.third-sub h3 {
+  margin: 0 0 5px;
+  font-size: 13px;
+  font-weight: 570;
+  color: var(--text);
+}
+.third-sub b {
+  display: block;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.third-assignment {
+  padding: 24px var(--faq-pad);
+}
+.third-assignment > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  color: var(--muted);
+  font-size: 24px;
+  font-weight: 650;
+}
+.third-assignment small {
+  display: block;
+  font-size: 12px;
+  color: inherit;
+}
+.third-assignment b {
+  color: var(--brand);
+}
+.third-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 215px), 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+.third-examples a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 3px 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #edf3ef;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 660;
+  line-height: 1.66;
+}
+.third-examples a:hover {
+  background: #e1ede6;
+}
+.third-examples small {
+  grid-column: 1/-1;
+  color: var(--brand);
+  font-weight: 630;
+  font-size: 12px;
+}
+.third-examples svg {
+  align-self: center;
+  color: var(--brand);
+}
+.third-method {
+  margin: 12px 0;
+}
+.third-method summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 40px;
+}
+.third-method summary::-webkit-details-marker {
+  display: none;
+}
+.third-method[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.third-fact {
+  background: #fff6df;
+  border-radius: 10px;
+  padding: 14px 17px;
+  margin-top: 12px;
+}
+.third-fact strong,
+.third-fact p {
+  color: #714416;
+}
+@media (max-width: 1110px) {
+  .third-sub {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .third-sub > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 740px) {
+  .third-switch,
+  .third-assignment {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    margin: 12px 0;
+  }
+  .third-switch > div:last-child {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: center;
+  }
+  .third-switch select {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+    min-width: 0;
+  }
+  .third-switch label {
+    margin: 0;
+  }
+  .third-sub {
+    padding: 16px;
+    gap: 10px;
+  }
+  .third-sub h3 {
+    font-size: 12px;
+    line-height: 1.56;
+  }
+  .third-sub > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-self: stretch;
+  }
+  .third-sub b {
+    font-size: 17px;
+  }
+  .third-examples {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .third-examples a {
+    padding: 10px 13px;
+    font-size: 13px;
+    gap: 0 6px;
+  }
+  .third-assignment > div:last-child {
+    gap: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .third-switch > div:last-child {
+    display: block;
+  }
+  .third-switch label {
+    margin-bottom: 4px;
+  }
+  .third-sub {
+    grid-template-columns: 1fr;
+  }
+  .third-sub > div:not(:first-child) {
+    flex-direction: row;
+    align-items: center;
+  }
+  .third-sub h3 {
+    margin: 0;
+  }
+}
