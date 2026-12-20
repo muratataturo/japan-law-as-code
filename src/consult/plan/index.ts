@@ -4,7 +4,8 @@ import { calendarNotice } from './calendar.ts'
 import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
-import { sharing } from './share.ts'
+import { inheritanceExemptionChoices } from './inheritance-tax.ts'
+import { sharing, unlink } from './share.ts'
 import {
   distinctLeavePeriods,
   giftNotice,
@@ -82,6 +83,8 @@ export function createPlan(question: string, ids: string[], notices: string[] = 
 // for a composed estimate, multiple requests, or an explicit partial-coverage notice.
 export function begin(question: string) {
   const text = question.trim()
+  const alternatives = inheritanceExemptionChoices(text)
+  if (alternatives) return alternatives
   const { topics, notices, withheld } = topicsFor(text)
   const ids = topics.map((t) => t.id)
   if (ids.length > 1 || ids.includes('salary') || (notices.length && ids.length)) {
@@ -175,27 +178,6 @@ export function reuse(plan: Plan, from: string): Plan {
     origins[key] = { from, kind: match.kind }
   }
   return replace(plan, { ...item, session, origins })
-}
-
-function unlink(plan: Plan, from: string): Plan {
-  // Answer links can never be re-exported by offers(). Invalidate the accepted group as
-  // one unit if its source is edited. Keep explicitly overwritten answers independent.
-  const items = plan.items.map((item) => {
-    const paths = Object.entries(item.origins).filter(([, link]) => link.from === from)
-    if (!paths.length) return item
-    const facts = { ...item.session.facts }
-    const origins = { ...item.origins }
-    for (const [key] of paths) {
-      delete facts[key]
-      delete origins[key]
-    }
-    return {
-      session: { ...item.session, facts, last: undefined, editing: undefined },
-      origins,
-      confirmed: false,
-    }
-  })
-  return { ...plan, items }
 }
 
 export function removeTopic(plan: Plan, id: string): Plan {

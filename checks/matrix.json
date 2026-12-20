@@ -1,17 +1,17 @@
 {
-  "engineId": "b5059389925fa76326279236a3ffe4746e470ebc9db23219905fde6608ed0fb8",
-  "overall": 5321689,
+  "engineId": "2c034f0e0fc02c0045f66d4a832c2270c2b3478131668c813b5db9f5c3e9bcbf",
+  "overall": 5391408,
   "counts": {
     "unmet": 1437408,
     "met": 2657397,
-    "review": 108540,
-    "missing": 285,
-    "invalid": 89315,
-    "calculated": 1028744
+    "review": 108554,
+    "missing": 317,
+    "invalid": 110325,
+    "calculated": 1077407
   },
-  "examples": 722,
-  "exampleDigest": "6f2a77cc207f631648cbbaa6bead16c2a295251dd8d9ab75ff71fe4153e3f3b4",
-  "scenariosHash": "0fb83d47dc0f6b5f85051de6ce6d1edb52619256e237563aff70fb0e24d6d5b2",
+  "examples": 812,
+  "exampleDigest": "e41dc7f5b46b12d6750d8a90f360535ee4585e3ebe0d57911db4330b84673fb2",
+  "scenariosHash": "ec693af5291dbbc21ff766b5c78eb5deb5c2bde4b422e344fb4fa76f631a614b",
   "results": [
     {
       "rule": "wage",
@@ -2669,6 +2669,276 @@
       "sequenceHash": "41bbadaf7d930f25cede72732baf8d21aff27316290d50f3f7ea02af582ef6f5",
       "refs": [
         "resident.24.1"
+      ]
+    },
+    {
+      "rule": "estateprice",
+      "source": "checks/inheritanceTax.ts",
+      "method": "人数別の控除額を600万円ずつ積み上げ、千円の前後と控除額を下回る場合および端数を確認。",
+      "rows": 736,
+      "counts": {
+        "calculated": 515,
+        "invalid": 217,
+        "review": 1,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 3,
+        "review": 722,
+        "missing": 723
+      },
+      "sequenceHash": "05e433358f641f9b3ac95219a8762763b65b74e0f112cd80b04e05c7ab1a5700",
+      "refs": [
+        "estate.11_2.1",
+        "estate.12.1",
+        "estate.13.1",
+        "estate.15.1",
+        "estate.15.2",
+        "estate.15.3",
+        "estate.16.1",
+        "estate.19.1"
+      ]
+    },
+    {
+      "rule": "lifeallowance",
+      "source": "checks/inheritanceTax.ts",
+      "method": "法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。",
+      "rows": 1660,
+      "counts": {
+        "calculated": 1432,
+        "invalid": 223,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 3,
+        "review": 1643,
+        "missing": 1644
+      },
+      "sequenceHash": "0a87ce57571b45056c20fb59638ce81853627f344d47213537be8588902a2e50",
+      "refs": [
+        "estate.12.1",
+        "estate.15.2",
+        "estate.15.3",
+        "estate.3.1"
+      ]
+    },
+    {
+      "rule": "deathpay",
+      "source": "checks/inheritanceTax.ts",
+      "method": "法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。",
+      "rows": 1660,
+      "counts": {
+        "calculated": 1432,
+        "invalid": 223,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 3,
+        "review": 1643,
+        "missing": 1644
+      },
+      "sequenceHash": "55147024e1aa960c2d0002dadde014d65b52803ed986bfd99eaf1bdd08b7c818",
+      "refs": [
+        "estate.12.1",
+        "estate.15.2",
+        "estate.15.3",
+        "estate.3.1"
+      ]
+    },
+    {
+      "rule": "minorcredit",
+      "source": "checks/inheritanceTax.ts",
+      "method": "0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。",
+      "rows": 136,
+      "counts": {
+        "calculated": 126,
+        "review": 1,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 127,
+        "missing": 128,
+        "invalid": 129
+      },
+      "sequenceHash": "26daaf81927f105b33157cbe079733de5a827e3810db6e4115d5ee1bc0fab649",
+      "refs": [
+        "estate.19_3.1",
+        "estate.19_3.2",
+        "estate.19_3.3"
+      ]
+    },
+    {
+      "rule": "disabilitycredit",
+      "source": "checks/inheritanceTax.ts",
+      "method": "0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。",
+      "rows": 265,
+      "counts": {
+        "calculated": 252,
+        "review": 1,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 253,
+        "missing": 254,
+        "invalid": 255
+      },
+      "sequenceHash": "2ba11e883ef1d93430e1a0fe4d3281846110d0d159e381c0df2b7dac5c73b1c3",
+      "refs": [
+        "estate.19_4.1",
+        "estate.19_4.2",
+        "estate.19_4.3"
+      ]
+    },
+    {
+      "rule": "spousecap",
+      "source": "checks/inheritanceTax.ts",
+      "method": "法定相続分4区分。千円単位の整数で配偶者の割合を乗算し、定額との逆転点と上限の直前・直後を確認。",
+      "rows": 52242,
+      "counts": {
+        "calculated": 35595,
+        "invalid": 16642,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 52225,
+        "missing": 52226
+      },
+      "sequenceHash": "2fb00d801a73fec079d0ebafb6e4f5840d0781ead101e83fe70be3d6334c6dd0",
+      "refs": [
+        "civil.900.1",
+        "estate.19_2.1",
+        "estate.19_2.2",
+        "estate.19_2.3",
+        "estate.19_2.5"
+      ]
+    },
+    {
+      "rule": "surcharge",
+      "source": "checks/inheritanceTax.ts",
+      "method": "配偶者、直系、代襲あり、孫養子、孫、兄弟姉妹、その他の判定表を全件照合。",
+      "rows": 15,
+      "counts": {
+        "calculated": 7,
+        "review": 1,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 8,
+        "missing": 9,
+        "invalid": 10
+      },
+      "sequenceHash": "f2a8beaee4b181a0ee771a1741df8757917507d22ec8b59f6899efc3c8902f16",
+      "refs": [
+        "estate.18.1",
+        "estate.18.2"
+      ]
+    },
+    {
+      "rule": "funeral",
+      "source": "checks/inheritanceTax.ts",
+      "method": "国税庁No.4129の費目区分。控除4区分と除外3区分を照合。",
+      "rows": 15,
+      "counts": {
+        "calculated": 7,
+        "review": 1,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 8,
+        "missing": 9,
+        "invalid": 10
+      },
+      "sequenceHash": "29fd6a3452449bb440e4f2cabf52295f2ad3587c21491413e454d64f8f6c3a9c",
+      "refs": [
+        "estate.13.1",
+        "estate.13.2",
+        "estate.13.3"
+      ]
+    },
+    {
+      "rule": "ritualasset",
+      "source": "checks/inheritanceTax.ts",
+      "method": "日常の礼拝、投資、販売の用途別と用途不明を確認。",
+      "rows": 11,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "e3374034aec702b9c1d883476ba84843ae416ad26b98d8fbf0e01f1c57808f48",
+      "refs": [
+        "estate.12.1"
+      ]
+    },
+    {
+      "rule": "giftperiod",
+      "source": "checks/inheritanceTax.ts",
+      "method": "2024〜2035年の全日。UTC暦で3年前、7年前、改正時の固定日を比較。対応日がない日は保留。",
+      "rows": 4392,
+      "counts": {
+        "calculated": 4380,
+        "review": 4,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 60,
+        "missing": 4385,
+        "invalid": 4386
+      },
+      "sequenceHash": "0c3a0f6adeb1a0f2b885004710c8cd0e73ee99b60dd6c366fb2281764223206c",
+      "refs": [
+        "estate.19.1",
+        "estate.r5n3_19.1",
+        "estate.r5n3_19.2"
+      ]
+    },
+    {
+      "rule": "giftadd",
+      "source": "checks/inheritanceTax.ts",
+      "method": "延長前後の相続開始日と100万円の前後各100円を確認。相続開始前3年以内の額からは控除しない。",
+      "rows": 8587,
+      "counts": {
+        "calculated": 4914,
+        "invalid": 3668,
+        "review": 1,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 8569,
+        "missing": 8570
+      },
+      "sequenceHash": "019c729f444f608fd803e5fbe9006c877afd2634424fc5d890491823028f9b3d",
+      "refs": [
+        "estate.19.1",
+        "estate.r5n3_19.1",
+        "estate.r5n3_19.2"
       ]
     }
   ]

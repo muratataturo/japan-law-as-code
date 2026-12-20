@@ -239,6 +239,52 @@ const changes = [
   ['succession', 'address ? 2 : 3', 'address ? 3 : 3', '住所等変更登記に相続登記の期間を適用'],
   ['succession', 'dayAfter(first, 13)', 'dayAfter(first, 14)', '転入・転居・世帯変更の届出期間を15日に延長'],
   ['succession', 'submitted < leaving', 'submitted > leaving', '転出後の日付を事前の届出とする'],
+  ['inheritanceTax', 'Math.max(0, net - amount)', 'net - amount', '基礎控除後にマイナスを許す'],
+  ['inheritanceTax', '5_000_000 * count', '6_000_000 * count', '死亡保険金の枠を1人600万円に変える'],
+  [
+    'inheritanceTax',
+    'eligible ? 5_000_000',
+    '(eligible || !life) ? 5_000_000',
+    '放棄した人の死亡退職金にも枠を付ける',
+  ],
+  ['inheritanceTax', 'ageRelief(age, 18', 'ageRelief(age, 20', '未成年者控除を20歳までとする'],
+  [
+    'inheritanceTax',
+    "kind === 'special' ? 200_000",
+    "kind === 'special' ? 100_000",
+    '特別障害者の年額を半減',
+  ],
+  [
+    'inheritanceTax',
+    'Math.max(160_000_000 * d',
+    'Math.min(160_000_000 * d',
+    '配偶者軽減の基準額を小さい方に変更',
+  ],
+  [
+    'inheritanceTax',
+    "['spouse', 'direct', 'represent']",
+    "['spouse', 'direct', 'adopted']",
+    '代襲した孫と代襲のない孫養子を逆転',
+  ],
+  [
+    'inheritanceTax',
+    "'wake', 'religious'].includes(expense)",
+    "'wake', 'religious', 'return'].includes(expense)",
+    '香典返しを葬式費用に含める',
+  ],
+  ['inheritanceTax', "use === 'worship'", "use !== 'stock'", '投資目的の仏具も非課税とする'],
+  [
+    'inheritanceTax',
+    'year <= 2026 ? recentStart',
+    'year < 2026 ? recentStart',
+    '相続開始前3年の経過措置の最終年を1年短縮',
+  ],
+  [
+    'inheritanceTax',
+    'Math.min(earlier, 1_000_000)',
+    'Math.min(earlier, 1_100_000)',
+    '生前贈与の加算時の100万円を贈与税の基礎控除と混同',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

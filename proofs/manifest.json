@@ -127,5 +127,19 @@
   ["both_dates_required", ["landheir"], "登記の起算日以後であることは施行日以後でかつ2つの認識日の両方より後であることと同値"],
   ["registration_knowledge_order", ["landheir"], "相続開始と不動産の取得を知る順序を入れ替えても起算日は同じ"],
   ["residence_days", ["movein", "movewithin", "household"], "異動日の翌日を1日目とする14日間は、異動日との差が1〜14日の範囲と一致する"],
-  ["same_day_is_open", ["moveout"], "転出日の前なら事前、同日なら時刻の確認が必要、後なら事後という3区分が日付の順序と一致する"]
+  ["same_day_is_open", ["moveout"], "転出日の前なら事前、同日なら時刻の確認が必要、後なら事後という3区分が日付の順序と一致する"],
+  ["estate_conservation", ["estateprice"], "課税遺産総額と使った基礎控除の合計は元の課税価格合計に一致し、控除額以下の場合に限り残額は0になる"],
+  ["death_partition", ["lifeallowance", "deathpay"], "課税対象分と非課税分の合計は受取額となり、限度額以下のときに限り課税対象は0になる"],
+  ["non_heir_no_exemption", ["lifeallowance", "deathpay"], "相続人以外の受取額は人数によらず全額が課税対象になる"],
+  ["cannot_pool_benefits", ["lifeallowance", "deathpay"], "保険金と退職金の枠を一つにまとめてしまうと、別枠での正しい計算より課税対象を大きくすることはない"],
+  ["underage_months", ["minorcredit"], "18歳までの残り月数を年に切り上げると、満年齢を使った未成年者控除額と一致する"],
+  ["disability_months", ["disabilitycredit"], "85歳までの残り月数の切上げと満年齢の式が一致し、特別障害者の年額による控除枠は2倍"],
+  ["spouse_exact_bounds", ["spousecap"], "千円単位で比較した結果は、分数の端数を落とさず比較した配偶者の軽減の範囲と一致する"],
+  ["representation_matters", ["surcharge"], "通常の子と代襲した孫は0%、代襲のない孫養子は20%になるという区分表の3点を照合"],
+  ["funeral_exclusions", ["funeral"], "定義した7費目で対象外となるのは香典返し、墓地等の購入・借入れ、法事の3区分だけ"],
+  ["ritual_purpose", ["ritualasset"], "礼拝・投資・販売の3用途で、祭祀財産として非課税にならないのは投資・販売の2区分"],
+  ["gift_transition", ["giftperiod"], "相続開始日が2027〜2030年なら対象期間の初日は2024年1月1日になる"],
+  ["gift_bounds", ["giftperiod"], "応当日が存在する日付を数値化したとき、初日は7年前と3年前の間にあり2031年以後は7年前に一致する"],
+  ["only_earlier_discounted", ["giftadd"], "直近3年分は全額残り、それ以前の対象額のうち合計100万円を上限に控除した分だけが加算されない"],
+  ["once_for_all_years", ["giftadd"], "過去分を分けて100万円を複数回引く誤計算は、1回だけ引く場合より加算額を大きくすることはない"]
 ]

@@ -17,6 +17,16 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  estateprice: { count: [1, 2, 3, 4], net: [36000000, 48000000, 100000000, 200000000] },
+  lifeallowance: { count: [1, 2, 3, 4], received: [5000000, 10000000, 15000000, 20000000] },
+  deathpay: { count: [1, 2, 3, 4], received: [5000000, 10000000, 15000000, 20000000] },
+  minorcredit: { age: [0, 10, 15, 17, 18] },
+  disabilitycredit: { age: [15, 60, 65, 84, 85] },
+  spousecap: {
+    net: [100000000, 200000000, 320000000, 400000000],
+    acquired: [50000000, 100000000, 160000000, 200000000],
+  },
+  giftadd: { recent: [0, 500000, 1000000, 1100000], earlier: [0, 500000, 1000000, 1600000] },
   giftfile: { givenYear: [2026, 2025, 2024] },
   standardpay: { remuneration: [200000, 290000, 300000, 500000] },
   sick: { absent: [3, 4, 10, 30], average: [170000, 200000, 300000, 400000] },

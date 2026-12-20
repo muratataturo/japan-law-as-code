@@ -43,6 +43,12 @@ const samples = [
 ]
 const moreSamples = [
   {
+    title: '死亡保険金と退職金',
+    text: '父が他界。法定相続人は3人、死亡保険金は2000万円、死亡退職金は3000万円。非課税の枠をそれぞれ教えて',
+    icon: Wallet,
+    tone: 'teal',
+  },
+  {
     title: '相続と手続きの期限',
     text: '父が亡くなりました。何をいつまでにする？',
     icon: Scale,

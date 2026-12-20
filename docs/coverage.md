@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　105ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　116ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 722 件のうち、出典付きは 186 件です。公的設例 24 件、公的資料を基に設定した例 130 件、公表事例を再構成した例 32 件に分かれます。残り 536 件は独自に作成しました。出典と補足資料は計 126 点です。
-- 収録した 641 項のうち 326 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 5,321,689 件には、項目の欠落 285 件、入力エラー 89,315 件、個別確認 108,540 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 129 件です。TypeScript との比較は 1,092,361 行、延べ 1,296,201 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 117 種類中 117 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 812 件のうち、出典付きは 198 件です。公的設例 26 件、公的資料を基に設定した例 140 件、公表事例を再構成した例 32 件に分かれます。残り 614 件は独自に作成しました。出典と補足資料は計 135 点です。
+- 収録した 684 項のうち 347 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 5,391,408 件には、項目の欠落 317 件、入力エラー 110,325 件、個別確認 108,554 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 143 件です。TypeScript との比較は 1,124,443 行、延べ 1,329,563 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 128 種類中 128 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -88,6 +88,17 @@
 | [遺留分侵害額請求の期間](https://muratataturo.github.io/japan-law-as-code/#rule/legitime) | [民法第1048条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.1048.1) | [1 / 7](#legitime) | [38,384](https://muratataturo.github.io/japan-law-as-code/#results/rule/legitime) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/legitime) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/legitime) |
 | [相続登記の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/landheir) | [不動産登記法第76条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.1) | [1 / 6](#landheir) | [26,872](https://muratataturo.github.io/japan-law-as-code/#results/rule/landheir) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landheir) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landheir) |
 | [遺産分割後の追加登記](https://muratataturo.github.io/japan-law-as-code/#rule/landdivide) | [不動産登記法第76条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_2.2) | [1 / 7](#landdivide) | [7,683](https://muratataturo.github.io/japan-law-as-code/#results/rule/landdivide) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landdivide) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landdivide) |
+| [基礎控除後の課税遺産総額](https://muratataturo.github.io/japan-law-as-code/#rule/estateprice) | [相続税法第15条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1) | [1 / 9](#estateprice) | [736](https://muratataturo.github.io/japan-law-as-code/#results/rule/estateprice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estateprice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estateprice) |
+| [死亡保険金の非課税枠](https://muratataturo.github.io/japan-law-as-code/#rule/lifeallowance) | [相続税法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1) | [1 / 9](#lifeallowance) | [1,660](https://muratataturo.github.io/japan-law-as-code/#results/rule/lifeallowance) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lifeallowance) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lifeallowance) |
+| [死亡退職金の非課税枠](https://muratataturo.github.io/japan-law-as-code/#rule/deathpay) | [相続税法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1) | [2 / 9](#deathpay) | [1,660](https://muratataturo.github.io/japan-law-as-code/#results/rule/deathpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/deathpay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/deathpay) |
+| [相続税の未成年者控除](https://muratataturo.github.io/japan-law-as-code/#rule/minorcredit) | [相続税法第19条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_3.1) | [1 / 7](#minorcredit) | [136](https://muratataturo.github.io/japan-law-as-code/#results/rule/minorcredit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/minorcredit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/minorcredit) |
+| [相続税の障害者控除](https://muratataturo.github.io/japan-law-as-code/#rule/disabilitycredit) | [相続税法第19条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_4.1) | [1 / 8](#disabilitycredit) | [265](https://muratataturo.github.io/japan-law-as-code/#results/rule/disabilitycredit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/disabilitycredit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/disabilitycredit) |
+| [配偶者の税額軽減の範囲](https://muratataturo.github.io/japan-law-as-code/#rule/spousecap) | [相続税法第19条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_2.1) | [1 / 9](#spousecap) | [52,242](https://muratataturo.github.io/japan-law-as-code/#results/rule/spousecap) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/spousecap) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/spousecap) |
+| [相続税額の2割加算](https://muratataturo.github.io/japan-law-as-code/#rule/surcharge) | [相続税法第18条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.18.1) | [1 / 8](#surcharge) | [15](https://muratataturo.github.io/japan-law-as-code/#results/rule/surcharge) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/surcharge) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/surcharge) |
+| [相続税で引ける葬式費用](https://muratataturo.github.io/japan-law-as-code/#rule/funeral) | [相続税法第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.13.1) | [1 / 8](#funeral) | [15](https://muratataturo.github.io/japan-law-as-code/#results/rule/funeral) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/funeral) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/funeral) |
+| [墓地・仏壇などの相続税](https://muratataturo.github.io/japan-law-as-code/#rule/ritualasset) | [相続税法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1) | [1 / 6](#ritualasset) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/ritualasset) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ritualasset) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ritualasset) |
+| [生前贈与の加算対象期間](https://muratataturo.github.io/japan-law-as-code/#rule/giftperiod) | [相続税法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19.1) | [1 / 9](#giftperiod) | [4,392](https://muratataturo.github.io/japan-law-as-code/#results/rule/giftperiod) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/giftperiod) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/giftperiod) |
+| [暦年贈与の相続税への加算額](https://muratataturo.github.io/japan-law-as-code/#rule/giftadd) | [相続税法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19.1) | [1 / 8](#giftadd) | [8,587](https://muratataturo.github.io/japan-law-as-code/#results/rule/giftadd) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/giftadd) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/giftadd) |
 
 ### 税金
 
@@ -1451,6 +1462,138 @@
 - 生成方法　2019年7月〜2029年末の全日について、異動日の翌日と14日目を暦の日付一覧で照合。
 - 各区分の件数と先頭の入力　[計算結果 3,837](https://muratataturo.github.io/japan-law-as-code/#probe/household/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/household/3838)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/household/3839)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/household/3840)
 - Lean 照合 2,191 回　[residence_days](../proofs/JapanLaw.lean#L1092)
+
+### estateprice
+
+**基礎控除後の課税遺産総額**　[実装](../src/rules/inheritanceTax.ts#L74)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.15.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+各人の課税価格を合計した後の計算です。遺産の評価、申告が必要かどうか、個人の納税額は扱いません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/estateprice-twohundred)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/estateprice-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/estateprice-raw)
+- 出典付きの例　[課税価格合計1億円で法定相続人3人](https://muratataturo.github.io/japan-law-as-code/#logs/public/estateprice-family)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm)
+- 生成方法　人数別の控除額を600万円ずつ積み上げ、千円の前後と控除額を下回る場合および端数を確認。
+- 各区分の件数と先頭の入力　[計算結果 515](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/722)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/723)　[入力エラー 217](https://muratataturo.github.io/japan-law-as-code/#probe/estateprice/3)
+- Lean 照合 515 回　[estate_conservation](../proofs/JapanLaw.lean#L1111)
+
+### lifeallowance
+
+**死亡保険金の非課税枠**　[実装](../src/rules/inheritanceTax.ts#L118)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+被相続人の保険料負担分として相続税の対象となる額です。保険料を負担した人や受取人により税目が変わります。 相続人全員の合計か、放棄した人など相続人以外の分を分けて計算します。各人への按分前です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lifeallowance-over)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lifeallowance-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lifeallowance-none)
+- 出典付きの例　[死亡保険金2,000万円、法定相続人3人](https://muratataturo.github.io/japan-law-as-code/#logs/public/lifeallowance-over)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4114.htm)
+- 生成方法　法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。
+- 各区分の件数と先頭の入力　[計算結果 1,432](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1643)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/1644)　[入力エラー 223](https://muratataturo.github.io/japan-law-as-code/#probe/lifeallowance/3)
+- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1120)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1126)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1130)
+
+### deathpay
+
+**死亡退職金の非課税枠**　[実装](../src/rules/inheritanceTax.ts#L118)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+死亡後3年以内に支給が確定し、相続税の対象となる退職手当金等です。弔慰金との区分を先に確認します。 相続人全員の合計か、放棄した人など相続人以外の分を分けて計算します。各人への按分前です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/deathpay-ab)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/deathpay-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/deathpay-none)
+- 出典付きの例　[国税庁の設例で相続放棄した長女C](https://muratataturo.github.io/japan-law-as-code/#logs/public/deathpay-c)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4117.htm)
+- 生成方法　法定相続人0〜102人、受取人区分別。非課税枠の前後1円、半額・上限額と人数不一致を確認。
+- 各区分の件数と先頭の入力　[計算結果 1,432](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1643)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/1644)　[入力エラー 223](https://muratataturo.github.io/japan-law-as-code/#probe/deathpay/3)
+- Lean 照合 1,028 回　[death_partition](../proofs/JapanLaw.lean#L1120)　[non_heir_no_exemption](../proofs/JapanLaw.lean#L1126)　[cannot_pool_benefits](../proofs/JapanLaw.lean#L1130)
+
+### minorcredit
+
+**相続税の未成年者控除**　[実装](../src/rules/inheritanceTax.ts#L242)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+2022年4月以後の相続。国内に住所がある一時居住者以外で、放棄がなかったとした場合の法定相続人が財産を取得した場合です。過去の利用や扶養義務者からの控除は個別確認です。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/minorcredit-fifteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/minorcredit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/minorcredit-invalid)
+- 出典付きの例　[15歳9か月の相続人](https://muratataturo.github.io/japan-law-as-code/#logs/public/minorcredit-fifteen)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4164.htm)
+- 生成方法　0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。
+- 各区分の件数と先頭の入力　[計算結果 126](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/127)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/128)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/minorcredit/129)
+- Lean 照合 126 回　[underage_months](../proofs/JapanLaw.lean#L1140)
+
+### disabilitycredit
+
+**相続税の障害者控除**　[実装](../src/rules/inheritanceTax.ts#L257)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+国内に住所がある一時居住者以外で、放棄がなかったとした場合の法定相続人が財産を取得した場合です。過去の利用や扶養義務者からの控除は個別確認です。 障害者に該当するかの認定はしません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/disabilitycredit-standard)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/disabilitycredit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/disabilitycredit-invalid)
+- 出典付きの例　[取得時65歳の一般障害者](https://muratataturo.github.io/japan-law-as-code/#logs/public/disabilitycredit-standard)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4167.htm)
+- 生成方法　0〜125歳の全年齢について月単位で誕生月までを数える。年の途中の取得と一般・特別の年額を比較。
+- 各区分の件数と先頭の入力　[計算結果 252](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/253)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/254)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/disabilitycredit/255)
+- Lean 照合 252 回　[disability_months](../proofs/JapanLaw.lean#L1145)
+
+### spousecap
+
+**配偶者の税額軽減の範囲**　[実装](../src/rules/inheritanceTax.ts#L283)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+申告期限までに分割を終えた通常の場合です。軽減の基礎となる課税価格の範囲を千円単位で比較します。差し引く税額や手続きの成否は判定しません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/spousecap-floor)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/spousecap-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/spousecap-excess)
+- 出典付きの例　[配偶者と子、取得が1億6千万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/spousecap-floor)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4158.htm)
+- 生成方法　法定相続分4区分。千円単位の整数で配偶者の割合を乗算し、定額との逆転点と上限の直前・直後を確認。
+- 各区分の件数と先頭の入力　[計算結果 35,595](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/52225)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/52226)　[入力エラー 16,642](https://muratataturo.github.io/japan-law-as-code/#probe/spousecap/2)
+- Lean 照合 25,981 回　[spouse_exact_bounds](../proofs/JapanLaw.lean#L1155)
+
+### surcharge
+
+**相続税額の2割加算**　[実装](../src/rules/inheritanceTax.ts#L358)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.18.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+被相続人と取得者の関係が確定した通常の場合です。孫等が代襲しているかで扱いが変わります。算出税額への加算率を確認します。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/surcharge-adopted)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/surcharge-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/surcharge-invalid)
+- 出典付きの例　[養子にした孫、代襲していない](https://muratataturo.github.io/japan-law-as-code/#logs/public/surcharge-adopted)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm)
+- 生成方法　配偶者、直系、代襲あり、孫養子、孫、兄弟姉妹、その他の判定表を全件照合。
+- 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/9)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/surcharge/10)
+- Lean 照合 7 回　[representation_matters](../proofs/JapanLaw.lean#L1167)
+
+### funeral
+
+**相続税で引ける葬式費用**　[実装](../src/rules/inheritanceTax.ts#L409)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.13.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+通常の葬式に必要な支出を、種類ごとに確認します。個別の金額の妥当性や債務控除の全般は扱いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/funeral-wake)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/funeral-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/funeral-invalid)
+- 出典付きの例　[通常の通夜の支出](https://muratataturo.github.io/japan-law-as-code/#logs/public/funeral-wake)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm)
+- 生成方法　国税庁No.4129の費目区分。控除4区分と除外3区分を照合。
+- 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/9)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/funeral/10)
+- Lean 照合 7 回　[funeral_exclusions](../proofs/JapanLaw.lean#L1173)
+
+### ritualasset
+
+**墓地・仏壇などの相続税**　[実装](../src/rules/inheritanceTax.ts#L455)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+墓地・墓石、仏壇・仏具、神を祭る道具などの用途がはっきりしている場合です。相続後の購入費は別に確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/ritualasset-worship)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/ritualasset-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/ritualasset-invalid)
+- 出典付きの例　[日常礼拝に使っていた仏壇](https://muratataturo.github.io/japan-law-as-code/#logs/public/ritualasset-worship)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4108.htm)
+- 生成方法　日常の礼拝、投資、販売の用途別と用途不明を確認。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/5)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/ritualasset/6)
+- Lean 照合 3 回　[ritual_purpose](../proofs/JapanLaw.lean#L1178)
+
+### giftperiod
+
+**生前贈与の加算対象期間**　[実装](../src/rules/inheritanceTax.ts#L539)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+2024〜2035年の相続開始分。2026年12月18日時点の法令で将来日も試算します。遡る日が存在しない2月29日開始は個別確認です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftperiod-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftperiod-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftperiod-invalid)
+- 出典付きの例　[2026年末の相続開始](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftperiod-three)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm)
+- 生成方法　2024〜2035年の全日。UTC暦で3年前、7年前、改正時の固定日を比較。対応日がない日は保留。
+- 各区分の件数と先頭の入力　[計算結果 4,380](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/60)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/4385)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/giftperiod/4386)
+- Lean 照合 4,380 回　[gift_transition](../proofs/JapanLaw.lean#L1188)　[gift_bounds](../proofs/JapanLaw.lean#L1193)
+
+### giftadd
+
+**暦年贈与の相続税への加算額**　[実装](../src/rules/inheritanceTax.ts#L561)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.19.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000073/20260401_506AC0000000008)　[一覧へ](#ルールから探す)
+
+2024〜2035年の相続開始分。2026年12月18日時点の法令で将来日も試算します。遡る日が存在しない2月29日開始は個別確認です。 取得者1人、被相続人1人ごとに贈与時の価額を期間別に集計します。贈与税額の控除は別です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftadd-extended)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftadd-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftadd-contradiction)
+- 出典付きの例　[3年以内は50万円、その前は合計160万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/giftadd-extended)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4161.htm)
+- 生成方法　延長前後の相続開始日と100万円の前後各100円を確認。相続開始前3年以内の額からは控除しない。
+- 各区分の件数と先頭の入力　[計算結果 4,914](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8569)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/8570)　[入力エラー 3,668](https://muratataturo.github.io/japan-law-as-code/#probe/giftadd/2)
+- Lean 照合 35 回　[only_earlier_discounted](../proofs/JapanLaw.lean#L1201)　[once_for_all_years](../proofs/JapanLaw.lean#L1208)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

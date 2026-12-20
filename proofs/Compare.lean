@@ -353,10 +353,43 @@ def compareSuccession : IO Unit := do
       for filed in [event-1,event,event+1] do
         emit "moveout" [event,filed,earlierNotice event filed]
 
+def compareInheritanceTax : IO Unit := do
+  for n in [:103] do
+    let base := allowance n
+    for net in [0, base - 1000, base, base + 1000, 1000000000000] do
+      emit "estateprice" [net,n,base,estateResidue net n]
+    for h in [false,true] do
+      let cap := deathLimit n h
+      for a in [0, cap - 1, cap, cap + 1, 1000000000000] do
+        if n > 0 || !h || a = 0 then
+          emit "deathBenefit" [a,n,bit h,cap,deathIncluded a n h]
+  for a in [:126] do
+    emit "credits" [a,underageLimit a,disabilityLimit a false,disabilityLimit a true]
+  for k in [:4] do
+    for i in [:1500] do
+      let total := i*701
+      let cap := spouseAllowance k total
+      for acq in [0,cap-1,cap,cap+1,total] do
+        if acq ≤ total then emit "spousecap" [k,total,acq,cap,bit (decide (acq ≤ cap))]
+  for k in [:7] do
+    emit "surcharge" [k,taxIncrease k]
+    emit "funeral" [k,validExpense k]
+  for k in [:3] do
+    emit "ritualasset" [k,worshipExempt k]
+  for m in [2024*12:2036*12] do
+    for d in [1:monthSize m+1] do
+      let stamp := m/12*10000 + (m%12+1)*100 + d
+      if stamp % 10000 != 229 then
+        emit "giftperiod" [stamp,lookbackStart stamp,stamp-30000]
+  for earlier in [0,1,999999,1000000,1000001,3000000,1000000000000] do
+    for recent in [0,1,1100000,3000000,1000000000000] do
+      emit "giftadd" [recent,earlier,giftIncluded recent earlier]
+
 def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareWork
+  compareInheritanceTax
   compareSuccession
   compareMedical
   compareInsurance

@@ -53,6 +53,68 @@ function compare(line: string) {
   const [x, y, z, u, v] = raw.map(Number)
   const equal = (actual: unknown, expected: unknown) => assert.equal(actual, expected, line)
   switch (kind) {
+    case 'estateprice': {
+      const r = decide(kind, { applicability, net: x, count: y })
+      equal(r.values.amount, z)
+      equal(r.values.taxable, u)
+      break
+    }
+    case 'deathBenefit': {
+      for (const id of ['lifeallowance', 'deathpay']) {
+        const r = decide(id, { applicability, received: x, count: y, recipients: z ? 'heirs' : 'other' })
+        equal(r.values.limit, u)
+        equal(r.values.included, v)
+        equal(r.values.exempt, x - v)
+      }
+      break
+    }
+    case 'credits': {
+      const f = { applicability, age: x }
+      equal(decide('minorcredit', f).values.credit, y)
+      equal(decide('disabilitycredit', { ...f, kind: 'general' }).values.credit, z)
+      equal(decide('disabilitycredit', { ...f, kind: 'special' }).values.credit, u)
+      break
+    }
+    case 'spousecap': {
+      const r = decide(kind, {
+        applicability,
+        family: ['child', 'parent', 'sibling', 'alone'][x],
+        net: y * 1000,
+        acquired: z * 1000,
+      })
+      equal(r.values.ceiling, u * 1000)
+      equal(r.values.within, v)
+      break
+    }
+    case 'surcharge': {
+      const relation = ['spouse', 'direct', 'represent', 'adopted', 'grandchild', 'sibling', 'other'][x]
+      equal(decide(kind, { applicability, relation }).values.rate, y)
+      break
+    }
+    case 'funeral': {
+      const expense = ['burial', 'transport', 'wake', 'religious', 'return', 'grave', 'memorial'][x]
+      equal(decide(kind, { applicability, expense }).values.deductible, y)
+      break
+    }
+    case 'ritualasset': {
+      const use = ['worship', 'investment', 'stock'][x]
+      equal(decide(kind, { applicability, use }).values.exempt, y)
+      break
+    }
+    case 'giftperiod': {
+      const fromNumber = (n: number) => String(n).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+      const r = decide(kind, { applicability, opened: fromNumber(x) })
+      equal(r.values.first, fromNumber(y))
+      equal(r.values.recentStart, fromNumber(z))
+      equal(r.values.end, fromNumber(x))
+      break
+    }
+    case 'giftadd': {
+      const r = decide(kind, { applicability, opened: '2031-07-03', recent: x, earlier: y })
+      equal(r.values.added, z)
+      equal(r.values.deduction, x + y - z)
+      break
+    }
     case 'renounce': {
       const r = decide(kind, { applicability, known: iso(x) })
       equal(r.values.first, iso(x + 1))
@@ -710,6 +772,15 @@ try {
   assert.equal(counts.landheir, 2191 * 3)
   assert.equal(counts.moveout, 2191 * 3)
   assert.equal(counts.giftfile, 6)
+  assert.equal(counts.estateprice, 103 * 5)
+  assert.equal(counts.deathBenefit, 103 * 10 - 2)
+  assert.equal(counts.credits, 126)
+  assert.equal(counts.spousecap, 25981)
+  assert.equal(counts.surcharge, 7)
+  assert.equal(counts.funeral, 7)
+  assert.equal(counts.ritualasset, 3)
+  assert.equal(counts.giftperiod, 365 * 12)
+  assert.equal(counts.giftadd, 35)
   assert.equal(counts.standardpay, 49 * 3)
   assert.equal(counts.sick, 26641)
   assert.equal(counts.absence, 365)

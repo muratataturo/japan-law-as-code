@@ -1,0 +1,191 @@
+.benefit-comparison {
+  --covered: #157660;
+  --included: #a95b31;
+  margin: 16px 0;
+  border: 1px solid #c6dcd2;
+  border-radius: 14px;
+  background: #fff;
+  color: #213e38;
+  font-size: 14px;
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+}
+.benefit-title,
+.benefit-entry > button,
+.benefit-limit,
+.benefit-amounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  justify-content: space-between;
+}
+.benefit-title {
+  background: #e7f3ed;
+  border-radius: 13px 13px 0 0;
+  padding: 9px 16px;
+}
+.benefit-title span {
+  color: #325c50;
+  font-size: 13px;
+}
+.benefit-title b {
+  font-size: 15px;
+}
+.benefit-entries,
+.benefit-limit {
+  padding: 0 16px;
+}
+.benefit-entry + .benefit-entry {
+  border-top: 1px solid #e3ece6;
+}
+.benefit-entry > button {
+  background: none;
+  border: 0;
+  width: 100%;
+  padding: 9px 0;
+  min-height: 47px;
+  color: #184b3d;
+  text-align: left;
+  gap: 3px;
+  font-weight: 600;
+}
+.benefit-entry > button:hover strong {
+  text-decoration: underline;
+}
+.benefit-entry > button strong {
+  margin-left: auto;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+.benefit-rail {
+  display: flex;
+  width: 100%;
+  height: 9px;
+  border-radius: 4px;
+  background: #edf1ef;
+  overflow: hidden;
+}
+.benefit-rail span:first-child {
+  background: var(--covered);
+}
+.benefit-rail span:last-child {
+  background: var(--included);
+}
+.benefit-amounts {
+  padding: 8px 0 11px;
+  font-size: 13px;
+  gap: 6px;
+}
+.benefit-amounts span {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  align-items: center;
+  gap: 1px 4px;
+  overflow-wrap: anywhere;
+}
+.benefit-amounts span:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--covered);
+}
+.benefit-amounts span + span:before {
+  background: var(--included);
+}
+.benefit-amounts b {
+  grid-column: 2;
+  color: #152d28;
+  font-size: 14px;
+}
+.benefit-limit {
+  padding: 8px 16px;
+  background: #f6f9f7;
+  color: #425d54;
+  font-size: 13px;
+  border-radius: 0 0 13px 13px;
+}
+.benefit-limit .plain {
+  padding: 1px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: #006652;
+  font-size: 13px;
+}
+.benefit-checks {
+  border: 0;
+  border-top: 1px solid #dceae2;
+  min-width: 0;
+  margin: 0;
+  padding: 13px 16px;
+}
+.benefit-checks legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  float: left;
+  font-weight: 700;
+  width: 100%;
+  padding: 0;
+  margin: 0 0 5px;
+}
+.benefit-checks label {
+  display: flex;
+  align-items: flex-start;
+  clear: both;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.55;
+  cursor: pointer;
+  padding: 6px 0;
+}
+.benefit-checks label:hover {
+  color: #00634f;
+}
+.benefit-checks input[type='checkbox'] {
+  accent-color: #096c54;
+  flex: 0 0 19px;
+  min-height: 0;
+  width: 19px;
+  height: 19px;
+  margin: 2px 0 0;
+}
+.benefit-checks .button {
+  width: 100%;
+  margin: 8px 0 0;
+}
+.benefit-checks .button:disabled {
+  opacity: 1;
+  color: #46635b;
+  background: #e2eae6;
+  border-color: #d3e1d9;
+  cursor: not-allowed;
+}
+.benefit-checks p,
+.benefit-entry p {
+  font-size: 12px;
+  color: #556960;
+  line-height: 1.6;
+  margin: 7px 0 0;
+}
+.benefit-entry p {
+  margin: 0 0 10px;
+}
+@media (max-width: 520px) {
+  .benefit-entries,
+  .benefit-checks,
+  .benefit-title,
+  .benefit-limit {
+    padding-inline: 12px;
+  }
+  .benefit-entry > button strong {
+    font-size: 16px;
+  }
+  .benefit-amounts b {
+    font-size: 13px;
+  }
+  .benefit-amounts span {
+    grid-template-columns: auto 1fr;
+  }
+}

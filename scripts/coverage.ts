@@ -24,6 +24,7 @@ function implementation(id: string) {
   const generators = [
     { ids: ['appeal', 'suit'], name: 'administrative' },
     { ids: ['lastreturn', 'estatefile'], name: 'deathReturn' },
+    { ids: ['lifeallowance', 'deathpay'], name: 'deathBenefit' },
     { ids: ['movein', 'movewithin', 'household'], name: 'residentDeadline' },
   ]
   const shared = generators.find(({ ids }) => ids.includes(id))

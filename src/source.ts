@@ -19,6 +19,13 @@ export type Citation = {
 // The 2021 amendment is archived under 不動産登記法 in the e-Gov ledger.
 // Keep the supplement's article namespace separate from articles in the main body.
 export function supplement(num: string) {
+  const gifts = num.match(/^r5n3_(\d+)$/)
+  if (gifts)
+    return {
+      article: gifts[1],
+      descriptor: '令和五年三月三一日法律第三号',
+      prefix: '附則（令和5年法律第3号）',
+    }
   const match = num.match(/^r3n24_(\d+)$/)
   return match
     ? {

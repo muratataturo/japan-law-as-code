@@ -1,3 +1,4 @@
+import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
 import { insuranceTopics } from './insurance.ts'
@@ -47,7 +48,7 @@ const noticePatterns: [RegExp, string][] = [
     /売上.{0,24}所得税|所得税.{0,24}売上/,
     '事業の売上から課税所得への換算はできません。事業の経費や所得控除などを反映済みの課税所得が必要です。',
   ],
-  [/退職金|離職票/, '退職金や離職票の手続は対象外です。'],
+  [/(?<!死亡)退職金|離職票/, '退職金や離職票の手続は対象外です。'],
   [
     /(?:失業(?:保険|手当|給付)|基本手当).{0,7}(?:日額|いくら|総額|金額|振り?込|給付制限)|給付制限期間/,
     '基本手当の日額や入金日、給付制限期間は対象外です。受給資格の月数、待期、所定給付日数を確認できます。',
@@ -203,8 +204,9 @@ export function topicsFor(question: string): Intake {
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)
+  inheritanceTaxTopics(s, topics, notices, withheld)
   for (const [id, label] of topics) {
-    const reason = outsidePurpose(s, id)
+    const reason = outsidePurpose(s, id, topics)
     if (reason) {
       if (!notices.includes(reason.message)) notices.push(reason.message)
       if (reason.remove) {

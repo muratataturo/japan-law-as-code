@@ -1104,4 +1104,110 @@ theorem same_day_is_open (m f : Nat) :
   repeat' split
   all_goals omega
 
+-- Inheritance: financial values are yen. For the spouse test, both inputs are
+-- whole thousands of yen, after rounding each acquisition and before deduction.
+def estateResidue (net n : Nat) := net - allowance n
+
+theorem estate_conservation (net n : Nat) :
+    estateResidue net n + min net (allowance n) = net ∧
+    (estateResidue net n = 0 ↔ net ≤ allowance n) := by
+  unfold estateResidue
+  omega
+
+def deathLimit (n : Nat) (heir : Bool) := if heir then n * 5000000 else 0
+def deathIncluded (a n : Nat) (heir : Bool) := a - deathLimit n heir
+
+theorem death_partition (a n : Nat) (h : Bool) :
+    deathIncluded a n h + min (deathLimit n h) a = a ∧
+    (deathIncluded a n h = 0 ↔ a ≤ deathLimit n h) := by
+  unfold deathIncluded
+  omega
+
+theorem non_heir_no_exemption (a n : Nat) : deathIncluded a n false = a := by
+  simp [deathIncluded, deathLimit]
+
+-- Two distinct caps. Pooling amounts could never make a *larger* amount taxable.
+theorem cannot_pool_benefits (life severance n : Nat) :
+    life + severance - 2 * deathLimit n true ≤
+      deathIncluded life n true + deathIncluded severance n true := by
+  unfold deathIncluded
+  omega
+
+def underageLimit (age : Nat) := (18 - age) * 100000
+def disabilityLimit (age : Nat) (special : Bool) :=
+  if special then (85 - age) * 200000 else (85 - age) * 100000
+
+theorem underage_months (a m : Nat) (h : m < 12) :
+    underageLimit a = ((216 - (12*a + m) + 11) / 12) * 100000 := by
+  unfold underageLimit
+  omega
+
+theorem disability_months (a m : Nat) (h : m < 12) :
+    disabilityLimit a false = ((1020 - (12*a + m) + 11) / 12) * 100000 ∧
+    disabilityLimit a true = 2 * disabilityLimit a false := by
+  simp only [disabilityLimit, Bool.false_eq_true, ↓reduceIte]
+  omega
+
+def spouseAllowance (kind total : Nat) :=
+  max 160000 (if kind = 0 then total / 2 else if kind = 1 then (2 * total) / 3
+    else if kind = 2 then (3 * total) / 4 else total)
+
+theorem spouse_exact_bounds (kind total part : Nat) :
+    part ≤ spouseAllowance kind total ↔ part ≤ 160000 ∨
+    (if kind = 0 then 2*part ≤ total else if kind = 1 then 3*part ≤ 2*total
+     else if kind = 2 then 4*part ≤ 3*total else part ≤ total) := by
+  unfold spouseAllowance
+  repeat' split
+  all_goals omega
+
+-- 0 spouse, 1 first-degree, 2 representative lineal descendant,
+-- 3 adopted lineal descendant without representation, 4..6 other recipients.
+def taxIncrease (relative : Nat) := if relative ≤ 2 then 0 else 20
+
+theorem representation_matters :
+    taxIncrease 2 = 0 ∧ taxIncrease 3 = 20 ∧ taxIncrease 1 = 0 := by decide
+
+def validExpense (category : Nat) := if category < 4 then 1 else 0
+def worshipExempt (use : Nat) := if use = 0 then 1 else 0
+
+theorem funeral_exclusions (category : Nat) (h : category ≤ 6) :
+    validExpense category = 0 ↔ category = 4 ∨ category = 5 ∨ category = 6 := by
+  unfold validExpense
+  split <;> omega
+
+theorem ritual_purpose (use : Nat) (h : use ≤ 2) :
+    worshipExempt use = 0 ↔ use = 1 ∨ use = 2 := by
+  unfold worshipExempt
+  split <;> omega
+
+-- Dates represented by positive, order-preserving YYYYMMDD on ordinary civil days.
+-- Validity and the missing anniversary of 29 February are checked separately.
+def lookbackStart (stamp : Nat) :=
+  if stamp < 20270101 then stamp - 30000 else max 20240101 (stamp - 70000)
+
+theorem gift_transition (d : Nat) (h : 20270101 ≤ d) (k : d < 20310101) :
+    lookbackStart d = 20240101 := by
+  unfold lookbackStart
+  split <;> omega
+
+theorem gift_bounds (d : Nat) (h : 20240101 ≤ d) :
+    d - 70000 ≤ lookbackStart d ∧ lookbackStart d ≤ d - 30000 ∧
+    (20310101 ≤ d → lookbackStart d = d - 70000) := by
+  unfold lookbackStart
+  split <;> omega
+
+def giftIncluded (recent earlier : Nat) := recent + (earlier - 1000000)
+
+theorem only_earlier_discounted (recent earlier : Nat) :
+    recent ≤ giftIncluded recent earlier ∧
+    (giftIncluded recent earlier = recent ↔ earlier ≤ 1000000) ∧
+    giftIncluded recent earlier + min earlier 1000000 = recent + earlier := by
+  unfold giftIncluded
+  omega
+
+theorem once_for_all_years (recent a b : Nat) :
+    giftIncluded recent a + giftIncluded 0 b ≤ giftIncluded recent (a+b) := by
+  unfold giftIncluded
+  omega
+
 end JapanLaw

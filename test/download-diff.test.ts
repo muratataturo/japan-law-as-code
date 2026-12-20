@@ -6,6 +6,7 @@ import {
   deliveryOnly,
   compareDownload,
   seniorPage,
+  nhiPage,
   breakPage,
   restoreBreakTemplate,
   withoutTrailingScript,
@@ -99,6 +100,16 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   ])
     assert.equal(check(changed), 'changed')
   assert.equal(check(alt, conversionPage), 'changed')
+  const nhi = Buffer.from(alt + '&nbsp;')
+  const nhiBase = fingerprint(Buffer.from(base + '&#160;'))
+  assert.deepEqual(restoreBreakTemplate(nhiPage, nhi), nhiBase)
+  assert.equal(restoreBreakTemplate(nhiPage, Buffer.from(alt)), undefined)
+  assert.equal(restoreBreakTemplate(nhiPage, Buffer.from(alt + '&nbsp;&nbsp;')), undefined)
+  assert.notDeepEqual(
+    restoreBreakTemplate(nhiPage, Buffer.from(alt.replace('時間', '時間外') + '&nbsp;')),
+    nhiBase,
+  )
+  assert.equal(restoreBreakTemplate(nhiPage + '?other', nhi), undefined)
   const senior =
     alt.replace('<!--\r\n<?ra g="!MB" line="*"?>\r\n-->', '').replace('<!--\r\n<?ra break?>\r\n-->', '') +
     '&nbsp;'.repeat(11)

@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { asOf } from '../../src/source.ts'
 import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightbulb } from 'lucide-react'
+import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
+import { BenefitComparison } from './death-benefits.tsx'
 import { Deadlines, deadlineIndex } from './deadlines.tsx'
 import { TaxSumPanel } from './tax-sum.tsx'
 import { Overview, TopicNote } from './overview.tsx'
@@ -149,6 +151,7 @@ export function PlanBoard({
   const [concise, setConcise] = useState(false)
   const focus = !started && !concise
   const difference = comparison(ids)
+  const benefitPreview = focus && canConfirmBenefits(plan)
   const deadlines = focus ? deadlineIndex(plan) : undefined
   return (
     <div className="ask-body plan-board">
@@ -159,20 +162,25 @@ export function PlanBoard({
             ? '相談のまとめ'
             : concise
               ? '確認するテーマ'
-              : deadlines
-                ? '手続きと期限'
-                : explain && difference
-                  ? '制度の違い'
-                  : 'テーマ別の要点'}
+              : benefitPreview
+                ? '2つの非課税枠'
+                : deadlines
+                  ? '手続きと期限'
+                  : explain && difference
+                    ? '制度の違い'
+                    : 'テーマ別の要点'}
         </h2>
         <span>
           {done} / {total} 確認済み
         </span>
       </div>
-      {(started || (explain && difference && !concise)) && (
+      {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
       {deadlines && <Deadlines rows={deadlines} choose={choose} />}
+      {(focus || started) && (
+        <BenefitComparison key={plan.question} plan={plan} update={update} choose={choose} open={open} />
+      )}
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
       {started && <Overview ids={ids} open={open} expanded={false} />}

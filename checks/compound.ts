@@ -1090,11 +1090,150 @@ export const successionExamples: ConsultExample[] = [
     fields: { moveout: { leaving: null, submitted: null }, movein: { occurred: null } },
   },
 ]
+export const inheritanceTaxExamples: ConsultExample[] = [
+  {
+    question:
+      '父が他界。法定相続人は3人、死亡保険金は2000万円、死亡退職金は3000万円。非課税の枠をそれぞれ教えて',
+    expected: ['lifeallowance', 'deathpay'],
+    fields: {
+      lifeallowance: { count: 3, received: 20000000, recipients: null },
+      deathpay: { count: 3, received: 30000000, recipients: null },
+    },
+  },
+  {
+    question: '死亡保険金と死亡退職金の非課税枠、相続税の基礎控除も教えて',
+    expected: ['lifeallowance', 'deathpay', 'allowance'],
+  },
+  { question: '死亡保険金と相続税の基礎控除は別ですか', expected: ['lifeallowance', 'allowance'] },
+  {
+    question: '課税価格の合計は1億円。基礎控除と課税遺産総額、相続税の総額を教えて',
+    expected: ['estateprice', 'allowance', 'estate'],
+    fields: { estateprice: { net: 100000000 }, estate: { taxable: null } },
+  },
+  {
+    question: '課税価格の合計額は1億円で法定相続人は3人。基礎控除後の課税遺産総額と相続税の総額は？',
+    expected: ['estateprice', 'estate'],
+    fields: { estateprice: { net: 100000000, count: 3 }, estate: { taxable: null } },
+  },
+  {
+    question: '相続税の総額と配偶者の税額軽減、申告期限を知りたい',
+    expected: ['estate', 'spousecap', 'estatefile'],
+  },
+  { question: '配偶者の税額軽減と孫の相続税の2割加算の両方を教えて', expected: ['spousecap', 'surcharge'] },
+  {
+    question: '相続開始時の年齢は15歳。相続税で未成年者控除と障害者控除は？',
+    expected: ['minorcredit', 'disabilitycredit'],
+    fields: { minorcredit: { age: 15 }, disabilitycredit: { age: 15, kind: null } },
+  },
+  {
+    question: '相続税で未成年者控除と障害者控除は併用できるの？',
+    expected: ['minorcredit', 'disabilitycredit'],
+    warnings: ['計算順'],
+  },
+  {
+    question: '父から相続した仏壇は非課税？葬式費用で控除できるものは？',
+    expected: ['ritualasset', 'funeral'],
+  },
+  {
+    question: '2029年5月1日に相続開始。暦年贈与の加算期間と加算額を教えて',
+    expected: ['giftperiod', 'giftadd'],
+    fields: {
+      giftperiod: { opened: '2029-05-01' },
+      giftadd: { opened: '2029-05-01', recent: null, earlier: null },
+    },
+  },
+  { question: '生前贈与はいつから相続税に加算？いくら加算する？', expected: ['giftperiod', 'giftadd'] },
+  {
+    question: '生前贈与の加算対象期間と加算額、相続税の申告期限を教えて',
+    expected: ['giftperiod', 'giftadd', 'estatefile'],
+  },
+  {
+    question: '死亡退職金と死亡保険金、どっちも非課税？相続放棄の期限は？',
+    expected: ['deathpay', 'lifeallowance', 'renounce'],
+  },
+  {
+    question: '遺産は1億で妻と子2人。課税遺産総額と配偶者の税額軽減、法定相続分と相続税の総額も知りたい',
+    expected: ['spousecap', 'estateprice', 'estate', 'inheritance'],
+    fields: {
+      spousecap: { net: null, acquired: null },
+      estateprice: { net: null },
+      estate: { taxable: null },
+    },
+  },
+  {
+    question: '配偶者が亡くなった。死亡保険金と相続税の申告期限は？',
+    expected: ['lifeallowance', 'estatefile'],
+  },
+  { question: '妻と子二人。1億円相続したら税金は？配偶者控除も知りたい', expected: ['spousecap', 'estate'] },
+  {
+    question: '相続税はいくら？相続税の基礎控除と死亡保険金の非課税枠を教えて',
+    expected: ['estate', 'allowance', 'lifeallowance'],
+  },
+  {
+    question: '年収5000万円です。税金の内訳と、父が他界してもらった死亡保険金の非課税枠を教えて',
+    expected: ['salary', 'lifeallowance'],
+    fields: { lifeallowance: { received: null, count: null } },
+    gross: 50000000,
+  },
+  {
+    question: '相続税の基礎控除と法定相続人の数。死亡保険金と死亡退職金の枠も。',
+    expected: ['allowance', 'lifeallowance', 'deathpay'],
+  },
+  { question: '死亡保険金と死亡退職金の非課税枠を比べたい', expected: ['lifeallowance', 'deathpay'] },
+  {
+    question: '相続税の基礎控除と課税遺産総額、相続税の総額を知りたい',
+    expected: ['allowance', 'estateprice', 'estate'],
+  },
+  {
+    question: '相続税の未成年者控除と障害者控除はそれぞれいくら？',
+    expected: ['minorcredit', 'disabilitycredit'],
+  },
+  { question: '生前贈与の加算対象期間と加算額を計算して', expected: ['giftperiod', 'giftadd'] },
+  { question: '相続税の配偶者の税額軽減と課税遺産総額を教えて', expected: ['spousecap', 'estateprice'] },
+  {
+    question: '相続税で法定相続人は3人。死亡保険金の非課税と葬儀費用の控除について聞きたい',
+    expected: ['lifeallowance', 'funeral'],
+  },
+  {
+    question: '相続税の総額、配偶者の税額軽減と未成年者控除と障害者控除と2割加算を順番に',
+    expected: ['estate', 'spousecap', 'minorcredit', 'disabilitycredit', 'surcharge'],
+  },
+  {
+    question: '相続税の申告期限、基礎控除額と死亡退職金の非課税限度額は？',
+    expected: ['estatefile', 'allowance', 'deathpay'],
+  },
+  {
+    question: '死亡保険金の非課税枠と死亡退職金の非課税枠、法定相続人の数は2人か3人か未確認です',
+    expected: ['lifeallowance', 'deathpay'],
+    fields: { lifeallowance: { count: null }, deathpay: { count: null } },
+  },
+  { question: '生前贈与はいつから加算？贈与税はいくら？', expected: ['gift', 'giftperiod'] },
+  {
+    question: '父の相続で死亡保険金は2,000万円、死亡退職金は3,000万円。非課税の限度は？',
+    expected: ['lifeallowance', 'deathpay'],
+    fields: { lifeallowance: { received: 20000000 }, deathpay: { received: 30000000 } },
+  },
+  {
+    question: '相続税の非課税枠。生命保険金と死亡退職金の対象額を比較して',
+    expected: ['lifeallowance', 'deathpay'],
+  },
+  {
+    question: '年収5000万の税金と相続税の未成年者控除を教えて',
+    expected: ['salary', 'minorcredit'],
+    gross: 50000000,
+  },
+  {
+    question: '基礎控除を引いた残りと配偶者の税額軽減を、課税価格の合計2億円で確認したい',
+    expected: ['estateprice', 'spousecap'],
+    fields: { estateprice: { net: 200000000 }, spousecap: { net: 200000000, acquired: null } },
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
   ...roadExamples,
   ...workplaceExamples,
+  ...inheritanceTaxExamples,
   ...successionExamples,
   ...medicalExamples,
   ...insuranceExamples,

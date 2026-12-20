@@ -3,6 +3,7 @@ import {
   deliveryDigest,
   deliveryOnly,
   seniorPage,
+  nhiPage,
   restoreBreakTemplate,
   compareDownload,
   withoutTrailingScript,
@@ -287,7 +288,9 @@ if (online) {
       console.warn(
         ref.url === seniorPage
           ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
-          : '昼当番のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
+          : ref.url === nhiPage
+            ? '国民健康保険の加入資格のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
+            : '昼当番のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
         ref.url,
         other.sha256,
       )

@@ -1,4 +1,12 @@
 export const titles: Record<string, string> = {
+  'estate-coverage': '死亡保険金と死亡退職金',
+  'estate-deduction': '人数から課税遺産と税額へ',
+  'estate-credits': '未成年者と障害者の控除',
+  'estate-spouse': '配偶者の軽減と孫の加算',
+  'estate-funeral': '仏壇と葬式費用',
+  'estate-gifts': '暦年贈与の対象期間と加算額',
+  'estate-salary': '年収と死亡保険金の税金',
+  'estate-share': '課税価格と配偶者の取得額',
   'estate-steps': '親が亡くなった後の5つの手続き',
   'estate-claim': '放棄・遺留分を考える期間',
   'estate-filing': '相続と贈与の申告・納付期限',

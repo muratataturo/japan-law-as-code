@@ -279,6 +279,51 @@ export const journeys: Journey[] = [
     question: '転入届・転居届・世帯変更届の期限を比べたい',
     cases: ['movein-apr', 'movewithin-leap', 'household-dec'],
   },
+  {
+    id: 'estate-coverage',
+    question: '死亡保険金と死亡退職金の非課税枠を比べたい',
+    cases: ['lifeallowance-over', 'deathpay-ab'],
+    reuse: { deathpay: 'lifeallowance' },
+  },
+  {
+    id: 'estate-deduction',
+    question: '相続税の基礎控除と課税遺産総額、相続税の総額を知りたい',
+    cases: ['allowance-three', 'estateprice-twohundred', 'estate-nta'],
+    reuse: { estateprice: 'allowance', estate: 'estateprice' },
+  },
+  {
+    id: 'estate-credits',
+    question: '相続税の未成年者控除と障害者控除はそれぞれいくら？',
+    cases: ['minorcredit-fifteen', 'disabilitycredit-young'],
+    reuse: { disabilitycredit: 'minorcredit' },
+  },
+  {
+    id: 'estate-spouse',
+    question: '配偶者の税額軽減と孫の相続税の2割加算の両方を教えて',
+    cases: ['spousecap-floor', 'surcharge-adopted'],
+  },
+  {
+    id: 'estate-funeral',
+    question: '父から相続した仏壇は非課税？葬式費用で控除できるものは？',
+    cases: ['ritualasset-worship', 'funeral-wake'],
+  },
+  {
+    id: 'estate-gifts',
+    question: '生前贈与の加算対象期間と加算額を計算して',
+    cases: ['giftperiod-transition', 'giftadd-extended'],
+    reuse: { giftadd: 'giftperiod' },
+  },
+  {
+    id: 'estate-salary',
+    question: '年収5000万円です。税金の内訳と、父が他界してもらった死亡保険金の非課税枠を教えて',
+    cases: ['salary-50m', 'lifeallowance-over'],
+  },
+  {
+    id: 'estate-share',
+    question: '相続税の配偶者の税額軽減と課税遺産総額を教えて',
+    cases: ['estateprice-twohundred', 'spousecap-floor'],
+    reuse: { spousecap: 'estateprice' },
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>
