@@ -625,3 +625,139 @@
   color: var(--brand);
   box-shadow: 0 1px 4px #152b1f18;
 }
+
+.ev-bounds {
+  margin: 18px 0 0;
+  min-width: 0;
+}
+.ev-composer .ev-bounds {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+}
+.ev-pick,
+.ev-pick label,
+.ev-pick summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ev-pick {
+  gap: 5px 18px;
+}
+.ev-pick label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 620;
+  gap: 6px 12px;
+  max-width: 100%;
+}
+.ev-pick select {
+  font-size: 14px;
+  font-weight: 600;
+  background: white;
+  color: var(--ink);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  border: 1px solid #becdc6;
+  border-radius: 10px;
+}
+.ev-pick summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 36px;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+  gap: 6px;
+}
+.ev-pick summary::-webkit-details-marker {
+  display: none;
+}
+.ev-pick details[open] summary svg {
+  transform: rotate(180deg);
+}
+.ev-pick details[open] {
+  flex-basis: 100%;
+  min-width: 0;
+}
+.ev-pick details > div {
+  background: #f4f7f5;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.ev-pick details p {
+  font-weight: 650;
+  color: var(--ink);
+  font-size: 13px;
+  margin: 0;
+}
+.ev-pick ul {
+  line-height: 1.75;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 4px 16px;
+  margin: 9px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.ev-pick li {
+  padding-left: 13px;
+  position: relative;
+}
+.ev-pick li::before {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 0.68em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6a9386;
+}
+.ev-bounds .ev-cost {
+  margin-top: 9px;
+}
+.ev-outside {
+  margin-top: 12px;
+  padding: 12px 16px;
+  color: #713c16;
+  border-radius: 10px;
+  background: #fff2df;
+  line-height: 1.75;
+  font-size: 14px;
+}
+.ev-outside .text-link {
+  display: flex;
+  font-size: 13px;
+  min-height: 38px;
+}
+.inline-evidence .ev-try {
+  margin-top: 13px;
+}
+@media (max-width: 520px) {
+  .ev-pick {
+    gap: 0 10px;
+  }
+  .ev-pick label {
+    width: 100%;
+    gap: 4px 9px;
+  }
+  .ev-pick select {
+    width: 100%;
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+  .ev-pick .text-link {
+    min-height: 36px;
+  }
+  .ev-bounds .ev-cost {
+    margin-top: 3px;
+  }
+}
