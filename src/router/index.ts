@@ -1,3 +1,4 @@
+import { familyIds, familyRequests } from './family.ts'
 import { dutyIds, dutyRequests } from './road-duties.ts'
 import { parentBenefitIds, parentBenefitPurposes } from './parent-benefits.ts'
 import { excluded, hintsFor } from './language.ts'
@@ -57,6 +58,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const text = strip(question.slice(0, 300))
   if (text.length < 2) return { state: 'outside', matches: [] }
   const q = vector(text)
+  const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
   const road = contextual ? dutyRequests(question.slice(0, 300)) : undefined
   const benefits = contextual
     ? parentBenefitPurposes(question.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
@@ -76,7 +78,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
           nearest = p
         }
       }
-      const requested = benefits?.get(id) ?? road?.get(id)
+      const requested = benefits?.get(id) ?? road?.get(id) ?? family?.get(id)
       const spans = requested ? [requested] : contextual ? hintsFor(id, text) : []
       if (benefits && parentBenefitIds.has(id) && !requested && ruleTitles.get(id) !== text) terms.length = 0
       terms.unshift(...spans)
@@ -93,6 +95,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
     })
     .filter((x) => {
+      if (family && familyIds.has(x.id) && !family.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (road && dutyIds.has(x.id) && !road.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (
         road?.has('bikefoot') &&

@@ -4,7 +4,7 @@ import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
 export type Clarification = {
-  subject: 'road' | 'shift' | 'tax-notice'
+  subject: 'road' | 'shift' | 'tax-notice' | 'support'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -35,6 +35,35 @@ export function clarify(text: string): Clarification | undefined {
         ['自動車税', '軽自動車を除く、都道府県の通知'],
         ['軽自動車税', '原付や軽自動車など、市区町村の通知'],
       ].map(([label, hint]) => ({ label, hint, question: label + 'の' + text })),
+    }
+  if (
+    /養育費/.test(q) &&
+    /いくら|何円|何万|どのくらい|どれくらい|金額|月額|上限|計算|^養育費[?。]*$/.test(q) &&
+    !/法定|先取|通常の養育費|増額|減額|決め方|調停|請求方法|差押|児童扶養手当|所得税|住民税|婚姻費用|相場|必要書類|いつまで|何歳|慰謝料|財産分与|年金分割|税金/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'support',
+      prompt: 'どの養育費について確認しますか？',
+      detail: '取決めの有無と、支払う額・回収できる範囲のどちらを知りたいかで使う制度が変わります。',
+      options: [
+        {
+          label: '通常の養育費の決め方',
+          hint: '合意や家裁の手続を確認',
+          question: '通常の養育費の決め方について。' + text,
+        },
+        {
+          label: 'まだ取決めがない',
+          hint: '離婚後の法定養育費の月額',
+          question: '法定養育費の月額について。' + text,
+        },
+        {
+          label: '取決め後の未払い',
+          hint: '先取特権の上限を確認',
+          question: '養育費の先取特権の上限について。' + text,
+        },
+      ],
     }
   if (changedShift(q) === 'ask')
     return {

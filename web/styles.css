@@ -2246,3 +2246,55 @@ details > summary:hover {
     gap: 2px;
   }
 }
+
+.period-change {
+  background: #f4f7f4;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 16px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.period-change summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 650;
+  font-size: 14px;
+  line-height: 1.7;
+  padding: 14px 0;
+}
+.period-change summary::marker {
+  color: var(--brand);
+}
+.period-change p {
+  font-size: 14px;
+  line-height: 1.85;
+  margin: 0 0 14px;
+  color: var(--text);
+  white-space: pre-line;
+}
+.period-change div {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.period-change strong {
+  display: block;
+  color: var(--ink);
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.period-change mark {
+  font-weight: 670;
+  color: #673609;
+  background: #ffe1a4;
+  border-radius: 4px;
+  padding: 0 2px;
+}
+.period-change code {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.5;
+  margin: 6px 0;
+  color: var(--muted);
+}

@@ -14,7 +14,7 @@ import { getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { actLink, articleLink, provisionIndex } from '../src/provision-index.ts'
 import type { IndexedParagraph } from '../src/provision-index.ts'
-import { baseline, CopyButton, Empty, External, github, Kind } from './ui.tsx'
+import { baseline, PeriodChange, CopyButton, Empty, External, github, Kind } from './ui.tsx'
 import { publicLink } from './published.tsx'
 // 児童手当法6条の区分列。原文の空セル・結合セルを、表示では同一条件の行見出しとしてまとめる。
 // 同じ文を埋め直すと、画面から抜き出した本文と収録時の原文が一致しなくなる。
@@ -234,6 +234,7 @@ export function Reader({ entry, back }: { entry: IndexedParagraph; back: string 
               </button>
             </div>
             <StatuteText entry={entry} />
+            <PeriodChange id={c.key} />
             <div className="page-citation">
               <p>
                 デジタル庁「e-Gov

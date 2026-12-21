@@ -1,3 +1,4 @@
+import histories from '../data/family-transition.json' with { type: 'json' }
 import ledger from '../data/provisions.json' with { type: 'json' }
 export const asOf = ledger.asOf
 export type Act = keyof typeof ledger.laws
@@ -15,10 +16,25 @@ export type Citation = {
   api: string
   sha256: string
   text: string
+  transition?: (typeof histories)[keyof typeof histories]
 }
 // The 2021 amendment is archived under 不動産登記法 in the e-Gov ledger.
 // Keep the supplement's article namespace separate from articles in the main body.
 export function supplement(num: string) {
+  const family = num.match(/^r6n33_(\d+)$/)
+  if (family)
+    return {
+      article: family[1],
+      descriptor: '令和六年五月二四日法律第三三号',
+      prefix: '附則（令和6年法律第33号）',
+    }
+  const split = num.match(/^r7n74_(\d+)$/)
+  if (split)
+    return {
+      article: split[1],
+      descriptor: '令和七年六月二〇日法律第七四号',
+      prefix: '附則（令和7年法律第74号）',
+    }
   const gifts = num.match(/^r5n3_(\d+)$/)
   if (gifts)
     return {
@@ -64,5 +80,6 @@ export function cite(key: string): Citation {
     url: 'https://laws.e-gov.go.jp/law/' + law.id + '/' + law.revision.slice(law.id.length + 1),
     api: 'https://laws.e-gov.go.jp/api/2/law_data/' + law.revision + '?response_format=json',
     ...p,
+    ...(Object.hasOwn(histories, key) ? { transition: histories[key as keyof typeof histories] } : {}),
   }
 }

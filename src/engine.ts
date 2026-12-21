@@ -65,22 +65,30 @@ type RuleSpec<F extends Fields> = {
   // When no step has run, let validated fields narrow the reference list.
   // This hook cannot fill gaps or decide a substantive outcome.
   inputRefs?: (facts: Readonly<Partial<Input<F>>>) => [string, ...string[]]
-  // Incomplete input may only produce a documented hold, never a substantive outcome.
+  // A known disqualifying condition may settle coverage alone. This check
+  // runs on both partial and complete input, after validating every supplied field.
+  excludeCoverage?: (facts: Readonly<Partial<Input<F>>>) => Exclusion | undefined
+  // An incompleteReview hook can only produce a documented hold.
   incompleteReview?: (facts: Partial<Input<F>>) => Hold | undefined
   run: (facts: Input<F>, step: StepFn) => Outcome
 }
+type Exclusion = { headline: string; detail: string; refs: [string, ...string[]] }
 type Hold = { detail: string; reason: string; refs: [string, ...string[]] }
-export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview' | 'inputRefs'> & {
+export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview' | 'inputRefs' | 'excludeCoverage'> & {
+  excludeCoverage?: (facts: Facts) => Exclusion | undefined
   inputRefs?: (facts: Facts) => [string, ...string[]]
   run: (facts: Facts, step: StepFn) => Outcome
   incompleteReview?: (facts: Facts) => Hold | undefined
 }
 export function rule<const F extends Fields>(spec: RuleSpec<F>): Rule {
   cite(spec.primary)
-  const { incompleteReview, inputRefs, ...rest } = spec
+  const { incompleteReview, inputRefs, excludeCoverage, ...rest } = spec
   return {
     ...rest,
     ...(inputRefs ? { inputRefs: (facts: Facts) => inputRefs(facts as Partial<Input<F>>) } : {}),
+    ...(excludeCoverage
+      ? { excludeCoverage: (facts: Facts) => excludeCoverage(facts as Partial<Input<F>>) }
+      : {}),
     ...(incompleteReview
       ? { incompleteReview: (facts: Facts) => incompleteReview(facts as Partial<Input<F>>) }
       : {}),
@@ -163,6 +171,11 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
       },
       errors,
     )
+  const exclusion = rule.excludeCoverage?.(facts)
+  if (exclusion) {
+    step('この制度の対象外となる理由', exclusion.detail, ...exclusion.refs)
+    return finish(result('unmet', exclusion.headline, exclusion.detail, { covers: 0 }))
+  }
   if (missing.length) {
     const hold = rule.incompleteReview?.(facts)
     if (hold) {

@@ -529,6 +529,39 @@ const changes = [
     "side === 'left'",
     '自分が優先道路を走行中でも左方の車を一律に優先する',
   ],
+  [
+    'familyChange',
+    'if (divorce < reform)',
+    'if (divorce <= reform)',
+    '施行日当日に離婚した場合も法定養育費を除外する',
+  ],
+  ['familyChange', 'minors * 20_000', 'minors * 80_000', '法定養育費を先取特権の上限と取り違える'],
+  ['familyChange', 'Math.min(due, cap)', 'cap', '定期金が上限に届かなくても先取特権を上限まで認める'],
+  ['familyChange', 'if (arose < reform)', 'if (arose <= reform)', '先取特権の対象期を施行日の翌日からにする'],
+  [
+    'familyChange',
+    'day < reform ? 2 : 5',
+    'day <= reform ? 2 : 5',
+    '施行日成立の離婚にも改正前の2年を用いる',
+  ],
+  [
+    'familyChange',
+    "if (applicability === 'review') return property.stop(step)",
+    "if (applicability === 'standard') return property.stop(step)",
+    '財産分与で特別事情の確認を逆にする',
+  ],
+  [
+    'familyChange',
+    "if (applicability === 'review') return pension.stop(step)",
+    "if (applicability === 'standard') return pension.stop(step)",
+    '年金分割で死亡や手続の特例を通常期間で処理する',
+  ],
+  [
+    'familyChange',
+    "if (f.act === 'major')",
+    "if (f.act === 'major' || f.act === 'urgent')",
+    '子の利益のための急迫時も必ず共同での親権行使を求める',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
@@ -549,6 +582,7 @@ try {
     mkdirSync(join(dir, 'data'), { recursive: true })
     cpSync('src', join(dir, 'src'), { recursive: true })
     cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
+    cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
     cpSync('data/wages.json', join(dir, 'data/wages.json'))
     writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
     const ruleFile = join(dir, 'src/rules/' + file + '.ts')

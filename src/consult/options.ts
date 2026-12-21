@@ -17,6 +17,8 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  legalcare: { minors: [1, 2, 3, 4] },
+  carepriority: { beneficiaries: [1, 2, 3, 4], due: [30000, 50000, 60000, 80000, 100000] },
   benefitqual: { insuredMonths: [6, 11, 12, 18, 24] },
   childwork: { workDays: [0, 3, 5, 10, 11], workMinutes: [0, 480, 2400, 4800, 4860] },
   birthwork: {
@@ -179,6 +181,12 @@ export function japanDay(now = new Date()) {
 }
 
 function dates(key: string, facts: Facts, today: string): Option[] {
+  if (key === 'divorce' || key === 'arose')
+    return [
+      { value: '2026-03-31', label: '2026年3月31日' },
+      { value: '2026-04-01', label: '2026年4月1日' },
+      { value: '2026-04-30', label: '2026年4月30日' },
+    ]
   if (key === 'born' || key === 'workerBirth') return []
   if (key === 'coveredDay') {
     let month = today.slice(0, 7) + '-01'

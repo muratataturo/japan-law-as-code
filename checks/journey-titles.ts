@@ -1,4 +1,10 @@
 export const titles: Record<string, string> = {
+  'divorce-expiry': '施行日以後の二つの期限',
+  'divorce-old': '施行日前の離婚と経過措置',
+  'divorce-support': '養育費と二つの請求期間',
+  'divorce-parent': '単独行使と養育費の未払い',
+  'divorce-timing': '離婚日と各月の発生日',
+  'divorce-two': '法定養育費と先取特権の別例',
   'leave-and-pay-end': '育休と給付で違う最終日',
   'leave-income': '育休の加入要件と給付見込み',
   'leave-filing': '給付の最終日と初回申請',

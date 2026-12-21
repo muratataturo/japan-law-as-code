@@ -29,6 +29,7 @@ export function bundleFiles() {
     'data/references.lock.json',
     'data/salary-sources.lock.json',
     'data/provisions.json',
+    'data/family-transition.json',
     'checks/matrix.json',
     'checks/mutations.json',
     'checks/classifier.json',

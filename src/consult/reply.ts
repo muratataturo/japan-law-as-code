@@ -1,3 +1,4 @@
+import { familyReplies } from './family-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
 import { centimeters } from './road.ts'
 import { entryField } from './fields.ts'
@@ -86,13 +87,21 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
-    const replies = dutyReplies[rule.id + '.' + key]
+    const replies = dutyReplies[rule.id + '.' + key] ?? familyReplies[rule.id + '.' + key]
     if (!v && replies)
       v = Object.keys(replies).find(
         (choice) => Object.hasOwn(field.choices, choice) && replies[choice].includes(s),
       )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
+    if (key === 'divorce')
+      s = s
+        .replace(/^(?:離婚(?:成立)?日|離婚したの)(?:は|が|:)?/, '')
+        .replace(/(?:に)?離婚(?:した|しました|成立)$/, '')
+    if (key === 'arose')
+      s = s
+        .replace(/^(?:養育費の)?発生日(?:は|が|:)?/, '')
+        .replace(/(?:に)?(?:生じた|発生した|発生しました|発生)$/, '')
     if (rule.id === 'wage' && key === 'day')
       s = s
         .replace(/^(?:勤務日|働いた日|働いたの)(?:は|が)?/, '')

@@ -374,7 +374,10 @@ export function otherNotices(notices: string[], items: Guide[]) {
       /^(?:給与以外の所得|国内の居住者を前提として|日本に居住|同じ給与に対応|給与の試算では)/.test(text)
     )
       return false
-    if (has('joint-disclosure') && text.startsWith('養育費・財産分与')) return false
+    if (has('support-') && text.startsWith('通常の養育費')) return false
+    if ((has('parent-') || has('joint-disclosure')) && text.startsWith('既に父母双方が親権者')) return false
+    if ((has('pension-division') || has('pension-deadline')) && text.startsWith('離婚時の年金分割'))
+      return false
     if (has('surcharge-deferred') && text.startsWith('税務手続・財産')) return false
     if (has('practice-expense') && text.startsWith('消費者契約の解約料と')) return false
     if ((has('road-payment') || has('bike-points')) && text.startsWith('自転車の青切符は対象年齢'))

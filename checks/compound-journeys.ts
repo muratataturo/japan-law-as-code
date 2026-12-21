@@ -479,6 +479,40 @@ export const journeys: Journey[] = [
     question: '育児時短就業給付の金額と養育特例で何か月遡れるか知りたい',
     cases: ['shortpay-ten', 'carepension-two'],
   },
+  {
+    id: 'divorce-expiry',
+    question: '離婚の財産分与と年金分割はいつまで？',
+    cases: ['assetlimit-start', 'splitlimit-start'],
+    reuse: { splitlimit: 'assetlimit' },
+  },
+  {
+    id: 'divorce-old',
+    question: '離婚後の年金分割と財産分与の請求期限を知りたい',
+    cases: ['splitlimit-before', 'assetlimit-before'],
+    reuse: { assetlimit: 'splitlimit' },
+  },
+  {
+    id: 'divorce-support',
+    question: '法定養育費の月額、財産分与の期限と年金分割の期限を確認したい',
+    cases: ['legalcare-start', 'assetlimit-start', 'splitlimit-start'],
+    reuse: { assetlimit: 'legalcare', splitlimit: 'legalcare' },
+  },
+  {
+    id: 'divorce-parent',
+    question: '共同親権で単独で決められる？ 養育費の先取特権の上限を知りたい。',
+    cases: ['jointcare-major', 'carepriority-start'],
+  },
+  {
+    id: 'divorce-timing',
+    question:
+      '2026年3月31日に離婚しました。2026年4月1日に発生した養育費の先取特権の上限と財産分与の申立期限は？',
+    cases: ['carepriority-under', 'assetlimit-before'],
+  },
+  {
+    id: 'divorce-two',
+    question: '法定養育費の月額と、別件で養育費の先取特権の限度額を知りたい。',
+    cases: ['legalcare-one', 'carepriority-one'],
+  },
 ]
 
 type Case = Pick<Example, 'id' | 'facts' | 'rule' | 'status' | 'expected'>

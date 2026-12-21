@@ -246,6 +246,15 @@ const amounts: Record<string, Row> = {
   repass: { minimum: ['定足数', '人'], needed: ['必要な賛成', '人'], ...entitlement },
   amendment: { lowerMin: ['衆院の必要数', '人'], upperMin: ['参院の必要数', '人'], ...entitlement },
   stock: { minimum: ['定足数', '個'], needed: ['必要な賛成', '個'], ...entitlement },
+  legalcare: { covers: ['法定養育費の対象', '条件'], monthly: ['法定養育費（月額）', '円'] },
+  carepriority: {
+    covers: ['先取特権の対象', '条件'],
+    cap: ['月ごとの上限', '円'],
+    secured: ['先取特権の対象額', '円'],
+  },
+  assetlimit: { years: ['申立期間', '年'], ...periodBeforeAdjustment },
+  splitlimit: { years: ['請求期間', '年'], ...periodBeforeAdjustment },
+  jointcare: { single: ['単独で行使できる', '条件'] },
   walkedge: {
     path: ['歩道等を通る義務', '条件'],
     right: ['右側端を通る義務', '条件'],

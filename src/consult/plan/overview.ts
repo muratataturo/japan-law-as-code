@@ -585,6 +585,41 @@ const notes: Record<string, Overview> = {
     'familycare.9_3.1',
     'familycare.9_5.6',
   ],
+  legalcare: [
+    '2026年4月1日以後に養育費を決めずに離婚した場合、引き続き主に監護する未成年の子1人につき月2万円が暫定額です。初月・終了月は日割りで、通常の養育費の相場とは異なります。',
+    'civil.766_3.1',
+    'civil.766_3.2',
+    'civil.r6n33_3.2',
+    'childSupport.2.1',
+    'childSupport.2.2',
+  ],
+  carepriority: [
+    '2026年4月1日以後に生じた養育費の各期分について、先取特権の上限は月8万円に扶養対象の子の数を掛けた額です。離婚日とは別に各期の発生日を確認します。',
+    'civil.308_2.1',
+    'civil.r6n33_3.1',
+    'childSupport.1.1',
+  ],
+  assetlimit: [
+    '家庭裁判所への財産分与の申立ては、離婚した日の翌日から原則5年です。2026年4月1日より前に成立した離婚は従来の2年です。',
+    'civil.768.2',
+    'civil.771.1',
+    'civil.r6n33_4.1',
+  ],
+  splitlimit: [
+    '厚生年金の分割請求は、離婚日の翌日から原則5年、2026年4月1日より前に離婚した場合は原則2年です。死亡や、審判・調停等が関係する特例に注意してください。',
+    'employeePension.78_2.1',
+    'employeePension.r7n74_10.1',
+    'employeeRules.78_3.2',
+    'employeePension.78_14.1',
+    'employeeRules.78_17.1',
+  ],
+  jointcare: [
+    '父母双方が親権者なら共同での行使が原則です。監護・教育の日常の行為、子の利益のための急迫の事情、他方が行使できない場合などは一方で行えます。',
+    'civil.824_2.1',
+    'civil.824_2.2',
+    'civil.824_2.3',
+    'civil.824_3.1',
+  ],
   walkedge: [
     '歩道や十分な幅の路側帯があれば原則そこを通ります。なければ右端に寄り、右端が危険などやむを得ないときは左端も選べます。',
     'traffic.10.1',
@@ -935,6 +970,7 @@ export function overview(id: string) {
 // General questions can be answered without asking for personal facts. Keep a
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
+  if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false
   if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true

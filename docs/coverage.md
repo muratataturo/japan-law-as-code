@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　169ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　174ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1188 件のうち、出典付きは 258 件です。公的設例 34 件、公的資料を基に設定した例 191 件、公表事例を再構成した例 33 件に分かれます。残り 930 件は独自に作成しました。出典と補足資料は計 165 点です。
-- 収録した 998 項のうち 522 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,163,223 件には、項目の欠落 446 件、入力エラー 169,838 件、個別確認 217,518 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 202 件です。TypeScript との比較は 1,683,421 行、延べ 1,924,705 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 187 種類中 187 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1235 件のうち、出典付きは 265 件です。公的設例 34 件、公的資料を基に設定した例 198 件、公表事例を再構成した例 33 件に分かれます。残り 970 件は独自に作成しました。出典と補足資料は計 170 点です。
+- 収録した 1046 項のうち 555 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,197,038 件には、項目の欠落 460 件、入力エラー 169,881 件、個別確認 234,400 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 209 件です。TypeScript との比較は 1,699,197 行、延べ 1,940,481 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 195 種類中 195 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -261,6 +261,16 @@
 | [育休中の賞与保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/leavebonus) | [厚生年金保険法第81条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.81_2.1) | [1 / 8](#leavebonus) | [98,837](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavebonus) |
 | [産休中の保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/motherpremium) | [健康保険法第159条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159_3.1) | [1 / 5](#motherpremium) | [24,901](https://muratataturo.github.io/japan-law-as-code/#results/rule/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/motherpremium) |
 | [養育期間の年金特例を遡れる月](https://muratataturo.github.io/japan-law-as-code/#rule/carepension) | [厚生年金保険法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.26.1) | [1 / 7](#carepension) | [22,705](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepension) |
+
+### 家族
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [法定養育費の月額](https://muratataturo.github.io/japan-law-as-code/#rule/legalcare) | [民法第766条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.766_3.1) | [1 / 9](#legalcare) | [2,416](https://muratataturo.github.io/japan-law-as-code/#results/rule/legalcare) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/legalcare) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/legalcare) |
+| [養育費の先取特権の上限](https://muratataturo.github.io/japan-law-as-code/#rule/carepriority) | [民法第308条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.308_2.1) | [1 / 10](#carepriority) | [4,018](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepriority) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepriority) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepriority) |
+| [財産分与の申立期間](https://muratataturo.github.io/japan-law-as-code/#rule/assetlimit) | [民法第768条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2) | [2 / 10](#assetlimit) | [13,682](https://muratataturo.github.io/japan-law-as-code/#results/rule/assetlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/assetlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/assetlimit) |
+| [離婚時の年金分割請求期間](https://muratataturo.github.io/japan-law-as-code/#rule/splitlimit) | [厚生年金保険法第78条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.78_2.1) | [2 / 10](#splitlimit) | [13,682](https://muratataturo.github.io/japan-law-as-code/#results/rule/splitlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/splitlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/splitlimit) |
+| [共同親権での単独行使](https://muratataturo.github.io/japan-law-as-code/#rule/jointcare) | [民法第824条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.824_2.1) | [1 / 8](#jointcare) | [17](https://muratataturo.github.io/japan-law-as-code/#results/rule/jointcare) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jointcare) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jointcare) |
 
 ## 事例と検査の内訳
 
@@ -2293,6 +2303,66 @@
 - 生成方法　優先道路・道幅と交差車両の方向の18組で進行妨害禁止と徐行を比較
 - 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/junction/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/junction/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/junction/19)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/junction/20)
 - Lean 照合 8 回　[junction_left](../proofs/JapanLaw.lean#L1632)
+
+### legalcare
+
+**法定養育費の月額**　[実装](../src/rules/familyChange.ts#L73)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.766_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+法律婚の離婚後、養育費の定めがない間の暫定的な月額です。離婚月・終了月の日割額や、通常の養育費の相場は計算しません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/legalcare-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/legalcare-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/legalcare-invalid)
+- 出典付きの例　[施行日に離婚・2人を継続して監護](https://muratataturo.github.io/japan-law-as-code/#logs/public/legalcare-start)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_07/index.html)
+- 生成方法　子1〜100人、施行日・基準日の4時点、取決めと監護の全6通り。加算で月額を検査。
+- 各区分の件数と先頭の入力　[条件に届かない 1,000](https://muratataturo.github.io/japan-law-as-code/#probe/legalcare/1)　[計算結果 200](https://muratataturo.github.io/japan-law-as-code/#probe/legalcare/601)　[個別確認 1,200](https://muratataturo.github.io/japan-law-as-code/#probe/legalcare/701)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/legalcare/2401)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/legalcare/2402)
+- Lean 照合 600 回　[statutory_support](../proofs/JapanLaw.lean#L1643)　[support_by_child](../proofs/JapanLaw.lean#L1648)
+
+### carepriority
+
+**養育費の先取特権の上限**　[実装](../src/rules/familyChange.ts#L168)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.308_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+定額で毎月支払う取決めのある養育費で、1か月分が全額未払いの場合です。差押えの可否や実際の回収額は判断しません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepriority-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepriority-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepriority-invalid)
+- 出典付きの例　[子2人・月額18万円の取決め](https://muratataturo.github.io/japan-law-as-code/#logs/public/carepriority-start)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_minzi/minzi_25_09/minzi_26_01/index.html)
+- 生成方法　各月分の発生日4時点、子1〜100人と特例。金額の上下限と人数別上限の前後1円を比較。
+- 各区分の件数と先頭の入力　[条件に届かない 1,000](https://muratataturo.github.io/japan-law-as-code/#probe/carepriority/1)　[計算結果 1,000](https://muratataturo.github.io/japan-law-as-code/#probe/carepriority/1001)　[個別確認 2,000](https://muratataturo.github.io/japan-law-as-code/#probe/carepriority/1501)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/carepriority/4001)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/carepriority/4002)
+- Lean 照合 1,500 回　[priority_by_instalment](../proofs/JapanLaw.lean#L1656)　[security_cap](../proofs/JapanLaw.lean#L1662)
+
+### assetlimit
+
+**財産分与の申立期間**　[実装](../src/rules/familyChange.ts#L294)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+法律婚の離婚後、協議が調わないか、協議ができない場合です。分与額・割合と休日等による末日の調整は扱いません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/assetlimit-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/assetlimit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/assetlimit-invalid)
+- 出典付きの例　[施行日に離婚・5年の原則](https://muratataturo.github.io/japan-law-as-code/#logs/public/assetlimit-start)　[参照資料](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_04/index.html)
+- 生成方法　2008年4月1日から基準日までの全離婚日。各月の末日を独立に調べ、年を進めて比較。通常・特例と範囲外を分離。
+- 各区分の件数と先頭の入力　[計算結果 6,836](https://muratataturo.github.io/japan-law-as-code/#probe/assetlimit/1)　[個別確認 6,838](https://muratataturo.github.io/japan-law-as-code/#probe/assetlimit/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/assetlimit/13675)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/assetlimit/13676)
+- Lean 照合 6,836 回　[old_divorce_period](../proofs/JapanLaw.lean#L1673)　[divorce_month_end](../proofs/JapanLaw.lean#L1682)
+
+### splitlimit
+
+**離婚時の年金分割請求期間**　[実装](../src/rules/familyChange.ts#L320)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.78_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074)　[一覧へ](#ルールから探す)
+
+法律婚の離婚に伴う厚生年金の合意分割・3号分割の通常の請求期間です。請求資格や按分割合、特例・休日等による調整は扱いません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/splitlimit-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/splitlimit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/splitlimit-invalid)
+- 出典付きの例　[施行日に離婚・5年の原則](https://muratataturo.github.io/japan-law-as-code/#logs/public/splitlimit-start)　[参照資料](https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/rikon/20140421-04.html)
+- 生成方法　2008年4月1日から基準日までの全離婚日。各月の末日を独立に調べ、年を進めて比較。通常・特例と範囲外を分離。
+- 各区分の件数と先頭の入力　[計算結果 6,836](https://muratataturo.github.io/japan-law-as-code/#probe/splitlimit/1)　[個別確認 6,838](https://muratataturo.github.io/japan-law-as-code/#probe/splitlimit/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/splitlimit/13675)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/splitlimit/13676)
+- Lean 照合 6,836 回　[old_divorce_period](../proofs/JapanLaw.lean#L1673)　[divorce_month_end](../proofs/JapanLaw.lean#L1682)
+
+### jointcare
+
+**共同親権での単独行使**　[実装](../src/rules/familyChange.ts#L371)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.824_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/129AC0000000089/20260624_508AC0000000045)　[一覧へ](#ルールから探す)
+
+父母双方が既に親権者で、別途の監護者指定・分掌や親権行使者の指定がない場合です。日常の行為・急迫の事情に当たるかは個別の事実によります。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jointcare-daily)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jointcare-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jointcare-invalid)
+- 出典付きの例　[食事など重大な影響のない日常の世話](https://muratataturo.github.io/japan-law-as-code/#logs/public/jointcare-daily)　[参照資料](https://www.courts.go.jp/saiban/qa/qa_kazi/index.html)
+- 生成方法　父母の親権・別段の指定と、日常行為・急迫・他方行使不能・通常・判断保留の全組合せ。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/jointcare/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/jointcare/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/jointcare/11)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/jointcare/12)
+- Lean 照合 4 回　[joint_act_conditions](../proofs/JapanLaw.lean#L1689)
 
 ---
 [生成スクリプト](../scripts/coverage.ts) から作成しました。変更後は `npm run coverage -- --update` で更新し、`npm run verify` で照合します。

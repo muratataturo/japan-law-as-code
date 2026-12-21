@@ -2,9 +2,9 @@ import assert from 'node:assert/strict'
 import type { CatalogRow } from '../src/catalog.ts'
 import type { Snapshot, Law } from './source-format.ts'
 
-// Statutory text available for lookup only. These entries create no decision
-// procedure, evidence for a numeric calculation or implicit applicability.
-export const readingOnly = {
+// Preserve the published volume order when a lookup-only law becomes a
+// source for a decision. Only the selected ledger can supply decision text.
+export const additionalVolumes = {
   market: '323AC0000000025',
   medicines: '335AC0000000145',
   medicinesOrder: '336M50000100001',
@@ -97,10 +97,19 @@ export const readingOnly = {
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {
-  const laws: Record<string, Law> = { ...snapshot.laws }
+  const laws: Record<string, Law> = Object.fromEntries(
+    Object.entries(snapshot.laws).filter(([key]) => !Object.hasOwn(additionalVolumes, key)),
+  )
   const seen = new Set(Object.values(laws).map((law) => law.id))
-  for (const [key, id] of Object.entries(readingOnly)) {
+  for (const [key, id] of Object.entries(additionalVolumes)) {
     assert.ok(!Object.hasOwn(laws, key) && !seen.has(id), '重複している法令 ' + id)
+    if (Object.hasOwn(snapshot.laws, key)) {
+      const law = snapshot.laws[key]
+      assert.equal(law.id, id, '参照法令と判定法令のIDの不一致')
+      laws[key] = law
+      seen.add(id)
+      continue
+    }
     const row = catalog.get(id)
     assert.ok(row && row[4] === 'CurrentEnforced', id)
     const [, title, number, , , revision] = row
