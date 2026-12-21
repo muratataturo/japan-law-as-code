@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 69,
-    "articles": 14277,
-    "paragraphs": 35036,
-    "ranges": 49,
-    "withLayout": 268
+    "laws": 146,
+    "articles": 25375,
+    "paragraphs": 63287,
+    "ranges": 125,
+    "withLayout": 389
   },
   "entries": [
     {
@@ -1079,6 +1079,1197 @@
       "withLayout": 0,
       "sha256": "bc695b3a2fa42bfa5610d060dfe7d2c4e3eff3b501e7fd80d6fa8f2267e6042c",
       "bytes": 24449
+    },
+    {
+      "key": "roadlaw",
+      "id": "327AC1000000180",
+      "title": "道路法",
+      "revision": "327AC1000000180_20260723_508AC0000000065",
+      "effectiveFrom": "2026-07-23",
+      "aliases": [],
+      "articles": 227,
+      "paragraphs": 625,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15",
+      "bytes": 295416
+    },
+    {
+      "key": "roadlawOrder",
+      "id": "327CO0000000479",
+      "title": "道路法施行令",
+      "revision": "327CO0000000479_20260401_507CO0000000444",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 108,
+      "paragraphs": 221,
+      "ranges": 0,
+      "withLayout": 10,
+      "sha256": "397c26d263efb293b73457bce7855c7bf2ead08383fac97e0ccdd0d5df112d12",
+      "bytes": 239616
+    },
+    {
+      "key": "roadlawRules",
+      "id": "327M50004000025",
+      "title": "道路法施行規則",
+      "revision": "327M50004000025_20260401_508M60000800038",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 85,
+      "paragraphs": 119,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "a6e9882b965dfee23b057719a3d999627772d7b495fc96cd9e56d51b08d61273",
+      "bytes": 80887
+    },
+    {
+      "key": "roadDesign",
+      "id": "345CO0000000320",
+      "title": "道路構造令",
+      "revision": "345CO0000000320_20201125_502CO0000000329",
+      "effectiveFrom": "2020-11-25",
+      "aliases": [],
+      "articles": 51,
+      "paragraphs": 136,
+      "ranges": 0,
+      "withLayout": 27,
+      "sha256": "e019597a094a4736897d567507a0cb0a20232db39ee4a9861bfa5ad24728d021",
+      "bytes": 76351
+    },
+    {
+      "key": "roadSign",
+      "id": "335M50004002003",
+      "title": "道路標識、区画線及び道路標示に関する命令",
+      "revision": "335M50004002003_20260901_508M60000802003",
+      "effectiveFrom": "2026-09-01",
+      "aliases": [
+        "標識令"
+      ],
+      "articles": 11,
+      "paragraphs": 14,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "e6ce8dd15ca8bd31042107bf8f3b4423e36f9f96ea8f0789125b442d7307c6a1",
+      "bytes": 5533
+    },
+    {
+      "key": "roadService",
+      "id": "326AC0000000183",
+      "title": "道路運送法",
+      "revision": "326AC0000000183_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [],
+      "articles": 178,
+      "paragraphs": 395,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "60227800f3351db88ddcacd26d85ee37bb52a4c2592fa11c9c4c247c3f39a21f",
+      "bytes": 168442
+    },
+    {
+      "key": "motor",
+      "id": "326AC0000000185",
+      "title": "道路運送車両法",
+      "revision": "326AC0000000185_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [],
+      "articles": 224,
+      "paragraphs": 562,
+      "ranges": 2,
+      "withLayout": 0,
+      "sha256": "3e37128389b564ecf6d55b896d8d4d800488e758766477a1879ab002913d94d2",
+      "bytes": 241975
+    },
+    {
+      "key": "motorRules",
+      "id": "326M50000800074",
+      "title": "道路運送車両法施行規則",
+      "revision": "326M50000800074_20261020_508M60000800080",
+      "effectiveFrom": "2026-10-20",
+      "aliases": [],
+      "articles": 217,
+      "paragraphs": 385,
+      "ranges": 5,
+      "withLayout": 3,
+      "sha256": "6b37c48c7990761da97b000d8b8f7a93fdcd36c225a34f324fd5df424de01975",
+      "bytes": 224999
+    },
+    {
+      "key": "vehicleSafety",
+      "id": "326M50000800067",
+      "title": "道路運送車両の保安基準",
+      "revision": "326M50000800067_20261020_508M60000800080",
+      "effectiveFrom": "2026-10-20",
+      "aliases": [],
+      "articles": 151,
+      "paragraphs": 406,
+      "ranges": 0,
+      "withLayout": 4,
+      "sha256": "1a77e6651542589a36675a5ecea6ece61a3f6990a155695a6f5acc0d2ab89577",
+      "bytes": 175201
+    },
+    {
+      "key": "storage",
+      "id": "337AC0000000145",
+      "title": "自動車の保管場所の確保等に関する法律",
+      "revision": "337AC0000000145_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [
+        "ガレージ法",
+        "車庫法"
+      ],
+      "articles": 18,
+      "paragraphs": 34,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "653b820ccc18fdb161c2306edcb55ac64413c5be6de7ac9152a478f8886001c9",
+      "bytes": 14666
+    },
+    {
+      "key": "parking",
+      "id": "332AC0000000106",
+      "title": "駐車場法",
+      "revision": "332AC0000000106_20170615_429AC0000000026",
+      "effectiveFrom": "2017-06-15",
+      "aliases": [],
+      "articles": 29,
+      "paragraphs": 50,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "3cc4bb81605a86d6710d5cb3fd9de85a65f498cfd4a41621f29200dc543afc15",
+      "bytes": 22232
+    },
+    {
+      "key": "bicycle",
+      "id": "355AC1000000087",
+      "title": "自転車の安全利用の促進及び自転車等の駐車対策の総合的推進に関する法律",
+      "revision": "355AC1000000087_19940620_405AC0000000097",
+      "effectiveFrom": "1994-06-20",
+      "aliases": [
+        "自転車法"
+      ],
+      "articles": 15,
+      "paragraphs": 45,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "b2fd851ea8db2cc0792c0d6bf050efc10926b21c64521dd6c4d1fafd5cad1901",
+      "bytes": 16857
+    },
+    {
+      "key": "carDamage",
+      "id": "330AC0000000097",
+      "title": "自動車損害賠償保障法",
+      "revision": "330AC0000000097_20260401_508AC0000000002",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [
+        "自賠法"
+      ],
+      "articles": 115,
+      "paragraphs": 251,
+      "ranges": 2,
+      "withLayout": 0,
+      "sha256": "daf1334edd8a5ac3176be9f70ba56dd9192f752a65671c9a340d1b634f65f697",
+      "bytes": 112770
+    },
+    {
+      "key": "carPunishment",
+      "id": "425AC0000000086",
+      "title": "自動車の運転により人を死傷させる行為等の処罰に関する法律",
+      "revision": "425AC0000000086_20260721_508AC0000000052",
+      "effectiveFrom": "2026-07-21",
+      "aliases": [
+        "自動車運転死傷処罰法",
+        "悪質運転厳罰法",
+        "自動車運転死傷行為処罰法"
+      ],
+      "articles": 6,
+      "paragraphs": 11,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "f3fc12c7580be87be5ba397b2fd52b4d31c3a0d20c1b04e75ecd1be3f193d33d",
+      "bytes": 9553
+    },
+    {
+      "key": "familyProcedure",
+      "id": "423AC0000000052",
+      "title": "家事事件手続法",
+      "revision": "423AC0000000052_20260624_508AC0000000045",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 325,
+      "paragraphs": 826,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "796a3851932c84f3a64f4b157f393e4bd338c860525e162ae526c55b61e868c4",
+      "bytes": 336104
+    },
+    {
+      "key": "litigationPersonal",
+      "id": "415AC0000000109",
+      "title": "人事訴訟法",
+      "revision": "415AC0000000109_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "人訴法"
+      ],
+      "articles": 56,
+      "paragraphs": 142,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "58ffa96762b8f59fb186308f90e4972d3774c6b0431240519d4a6a111846c6eb",
+      "bytes": 52638
+    },
+    {
+      "key": "mediation",
+      "id": "326AC1000000222",
+      "title": "民事調停法",
+      "revision": "326AC1000000222_20260521_505AC0000000053",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "民調法"
+      ],
+      "articles": 58,
+      "paragraphs": 95,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "dfe24c2c5f3b1c49b82d1519f3d4fbc6c3eae08b7a4a2620030481a6131a4138",
+      "bytes": 32684
+    },
+    {
+      "key": "execution",
+      "id": "354AC0000000004",
+      "title": "民事執行法",
+      "revision": "354AC0000000004_20260521_505AC0000000053",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "民執法"
+      ],
+      "articles": 250,
+      "paragraphs": 720,
+      "ranges": 2,
+      "withLayout": 0,
+      "sha256": "0975733b94ea1723ac9a6303450e2a883373a0fc2bfd62e04a3b4a58eed4ebd6",
+      "bytes": 278567
+    },
+    {
+      "key": "childSupport",
+      "id": "507M60000010056",
+      "title": "民法第三百八条の二の規定による子の監護費用の先取特権に係る額の算定等に関する省令",
+      "revision": "507M60000010056_20260401_000000000000000",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [],
+      "articles": 2,
+      "paragraphs": 4,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "7a163ac629164f482d4d29990decf233e18d5a4d2b8243efc4d5640b286941d6",
+      "bytes": 1311
+    },
+    {
+      "key": "guardian",
+      "id": "411AC0000000150",
+      "title": "任意後見契約に関する法律",
+      "revision": "411AC0000000150_20260624_508AC0000000045",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "成年後見制度等関連四法",
+        "任意後見契約法"
+      ],
+      "articles": 11,
+      "paragraphs": 21,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "5f0b9099e50b726446af21c286860f2cd80d990ea3848405976b4546a3c52f22",
+      "bytes": 7963
+    },
+    {
+      "key": "guardRegistry",
+      "id": "411AC0000000152",
+      "title": "後見登記等に関する法律",
+      "revision": "411AC0000000152_20260624_508AC0000000045",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "成年後見制度等関連四法",
+        "後見登記法"
+      ],
+      "articles": 17,
+      "paragraphs": 33,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "305f370c6c0b8dcc6f7082869bbd6a0ba9b6a154f0c9fa3907a6c8082a3c7f9b",
+      "bytes": 17165
+    },
+    {
+      "key": "domestic",
+      "id": "413AC0100000031",
+      "title": "配偶者からの暴力の防止及び被害者の保護等に関する法律",
+      "revision": "413AC0100000031_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "配偶者暴力防止法",
+        "ＤＶ防止法"
+      ],
+      "articles": 44,
+      "paragraphs": 103,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "2782eefea18171b4fca7bc36b058ab70509f5c67f93de51857b9bd88b8a956b7",
+      "bytes": 56628
+    },
+    {
+      "key": "childAbuse",
+      "id": "412AC1000000082",
+      "title": "児童虐待の防止等に関する法律",
+      "revision": "412AC1000000082_20261001_507AC0000000029",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "児童虐待防止法"
+      ],
+      "articles": 39,
+      "paragraphs": 90,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "2a5201225f1eea6670bb3c8f111afa1ed34dc37c7946c09705097e402c7e3190",
+      "bytes": 48162
+    },
+    {
+      "key": "childWelfare",
+      "id": "322AC0000000164",
+      "title": "児童福祉法",
+      "revision": "322AC0000000164_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "児福法"
+      ],
+      "articles": 393,
+      "paragraphs": 1077,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "a485a91e8628db18f903ad4d2d69b4f3a3c2c27eb21062309d0ca9a65874db6e",
+      "bytes": 544900
+    },
+    {
+      "key": "childBasic",
+      "id": "504AC1000000077",
+      "title": "こども基本法",
+      "revision": "504AC1000000077_20240925_506AC1000000068",
+      "effectiveFrom": "2024-09-25",
+      "aliases": [],
+      "articles": 20,
+      "paragraphs": 41,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "29de8a6a66f2a285bc548bd8d93c08c636626c9c67ed4ce8410a82ffbd5c6aa6",
+      "bytes": 15422
+    },
+    {
+      "key": "singleParent",
+      "id": "336AC0000000238",
+      "title": "児童扶養手当法",
+      "revision": "336AC0000000238_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [],
+      "articles": 45,
+      "paragraphs": 74,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "94436fe996831f640f66baaa92cc05423de31c18e406ec99cb7b6198ec924961",
+      "bytes": 37831
+    },
+    {
+      "key": "supportService",
+      "id": "424AC0000000065",
+      "title": "子ども・子育て支援法",
+      "revision": "424AC0000000065_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [],
+      "articles": 167,
+      "paragraphs": 422,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "9df2941cb04f55a78f6dbf81aad3f1eec8df180f203da233bb9d10aa924832ff",
+      "bytes": 239952
+    },
+    {
+      "key": "privacy",
+      "id": "415AC0000000057",
+      "title": "個人情報の保護に関する法律",
+      "revision": "415AC0000000057_20261102_508AC0000000062",
+      "effectiveFrom": "2026-11-02",
+      "aliases": [
+        "個人情報保護法"
+      ],
+      "articles": 185,
+      "paragraphs": 417,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "43a12437157fc7c78ec033fff0b52079444781c78d5bf59a6e88030b2bc49ea0",
+      "bytes": 221855
+    },
+    {
+      "key": "privacyRules",
+      "id": "428M60020000003",
+      "title": "個人情報の保護に関する法律施行規則",
+      "revision": "428M60020000003_20260614_508M60020000002",
+      "effectiveFrom": "2026-06-14",
+      "aliases": [
+        "個人情報保護法施行規則"
+      ],
+      "articles": 71,
+      "paragraphs": 125,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "3a80f4b9d555c13aa5f14308c777d34a47b0557a490cb686262850c564446890",
+      "bytes": 79116
+    },
+    {
+      "key": "numbers",
+      "id": "425AC0000000027",
+      "title": "行政手続における特定の個人を識別するための番号の利用等に関する法律",
+      "revision": "425AC0000000027_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "マイナンバー法",
+        "個人番号法",
+        "番号法"
+      ],
+      "articles": 87,
+      "paragraphs": 225,
+      "ranges": 0,
+      "withLayout": 5,
+      "sha256": "0b01c574e02d47d2dcdef1c05f0f5cecc7dd39f80b301a7c228f4189bc833a51",
+      "bytes": 139981
+    },
+    {
+      "key": "disclosureAct",
+      "id": "411AC0000000042",
+      "title": "行政機関の保有する情報の公開に関する法律",
+      "revision": "411AC0000000042_20261102_508AC0000000062",
+      "effectiveFrom": "2026-11-02",
+      "aliases": [
+        "行政機関情報公開法",
+        "情報公開法",
+        "行情法"
+      ],
+      "articles": 27,
+      "paragraphs": 50,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "96cf153941fa8c5aa424c515928127b6f8ed0c693b79919817cc00f626c2ec49",
+      "bytes": 33403
+    },
+    {
+      "key": "procedureAdmin",
+      "id": "405AC0000000088",
+      "title": "行政手続法",
+      "revision": "405AC0000000088_20260724_508AC0000000066",
+      "effectiveFrom": "2026-07-24",
+      "aliases": [
+        "行手法"
+      ],
+      "articles": 48,
+      "paragraphs": 106,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "994ef2eb4eb68a2584c53d4d8dc523c4fa424d7a41777d49266194eedebe08a3",
+      "bytes": 56462
+    },
+    {
+      "key": "stateDamage",
+      "id": "322AC0000000125",
+      "title": "国家賠償法",
+      "revision": "322AC0000000125_19471027_000000000000000",
+      "effectiveFrom": "1947-10-27",
+      "aliases": [
+        "国賠法"
+      ],
+      "articles": 6,
+      "paragraphs": 9,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "7762d39872a8244d24b09a93545cee2e0057552b14adfe74084820568de12e38",
+      "bytes": 2259
+    },
+    {
+      "key": "localTax",
+      "id": "325AC0000000226",
+      "title": "地方税法",
+      "revision": "325AC0000000226_20261124_508AC0000000002",
+      "effectiveFrom": "2026-11-24",
+      "aliases": [],
+      "articles": 1348,
+      "paragraphs": 4191,
+      "ranges": 34,
+      "withLayout": 38,
+      "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667",
+      "bytes": 2830334
+    },
+    {
+      "key": "localGovernment",
+      "id": "322AC0000000067",
+      "title": "地方自治法",
+      "revision": "322AC0000000067_20261203_508AC0000000027",
+      "effectiveFrom": "2026-12-03",
+      "aliases": [
+        "地自法"
+      ],
+      "articles": 520,
+      "paragraphs": 1668,
+      "ranges": 3,
+      "withLayout": 0,
+      "sha256": "0e42dc85d69e9b91d795c7be91bc6ef240677f8dbf615f9f2cffca159d72e706",
+      "bytes": 644780
+    },
+    {
+      "key": "consumption",
+      "id": "363AC0000000108",
+      "title": "消費税法",
+      "revision": "363AC0000000108_20261218_508AC0000000102",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [],
+      "articles": 85,
+      "paragraphs": 355,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "4359b154ed14c0781e1cc67bb5a52d3dd7eade0fc4bd02e2e7da506ed71536e8",
+      "bytes": 291584
+    },
+    {
+      "key": "collection",
+      "id": "334AC0000000147",
+      "title": "国税徴収法",
+      "revision": "334AC0000000147_20260525_506AC0000000052",
+      "effectiveFrom": "2026-05-25",
+      "aliases": [],
+      "articles": 173,
+      "paragraphs": 415,
+      "ranges": 8,
+      "withLayout": 0,
+      "sha256": "dd148b7c8166637356a15ea765a76560ccf354f1a280d722b252632fa92bc23e",
+      "bytes": 220502
+    },
+    {
+      "key": "stamp",
+      "id": "342AC0000000023",
+      "title": "印紙税法",
+      "revision": "342AC0000000023_20261120_508AC0000000029",
+      "effectiveFrom": "2026-11-20",
+      "aliases": [],
+      "articles": 24,
+      "paragraphs": 62,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "84069caec568071819de5c1f6f5fb291e67e41fa1de4c77338ed944f03875172",
+      "bytes": 27459
+    },
+    {
+      "key": "socialReview",
+      "id": "328AC0000000206",
+      "title": "社会保険審査官及び社会保険審査会法",
+      "revision": "328AC0000000206_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 63,
+      "paragraphs": 133,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "22ec1fd2a3fd44baef5e44207fba5c22249f78caa43611921458f2c9e39f7df3",
+      "bytes": 52103
+    },
+    {
+      "key": "jobReview",
+      "id": "331AC0000000126",
+      "title": "労働保険審査官及び労働保険審査会法",
+      "revision": "331AC0000000126_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "労審法"
+      ],
+      "articles": 70,
+      "paragraphs": 140,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "ec9723215c95ccd74d6a419841c356b823956c8cdfb0d01a3756fa9f8d03731b",
+      "bytes": 45996
+    },
+    {
+      "key": "workAccident",
+      "id": "322AC0000000050",
+      "title": "労働者災害補償保険法",
+      "revision": "322AC0000000050_20260717_508AC0000000060",
+      "effectiveFrom": "2026-07-17",
+      "aliases": [
+        "労災法",
+        "労災保険法"
+      ],
+      "articles": 98,
+      "paragraphs": 185,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "70082af5df89d5171e13700ae9db9380619684a78cc9d76f490b23c86214b2c3",
+      "bytes": 91705
+    },
+    {
+      "key": "safety",
+      "id": "347AC0000000057",
+      "title": "労働安全衛生法",
+      "revision": "347AC0000000057_20261001_507AC0000000033",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "労安衛法",
+        "安衛法",
+        "保安四法"
+      ],
+      "articles": 211,
+      "paragraphs": 508,
+      "ranges": 0,
+      "withLayout": 4,
+      "sha256": "088d2595fb5ba7d2ab68357ede6eb3351ed48491e83e83b81fab8e66c72b11a4",
+      "bytes": 235241
+    },
+    {
+      "key": "tempWork",
+      "id": "360AC0000000088",
+      "title": "労働者派遣事業の適正な運営の確保及び派遣労働者の保護等に関する法律",
+      "revision": "360AC0000000088_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "労働者派遣法",
+        "人材派遣法"
+      ],
+      "articles": 94,
+      "paragraphs": 216,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "7bbad635c942d1c5f257382f2131e2a1a2bba0118cce8e8127a4617f06bbc41c",
+      "bytes": 152395
+    },
+    {
+      "key": "laborTribunal",
+      "id": "416AC0000000045",
+      "title": "労働審判法",
+      "revision": "416AC0000000045_20260521_504AC0000000048",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 36,
+      "paragraphs": 70,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "401bbe0b25f81adf506719e8819de343a25be9f4585d8a1dba761efb70aee829",
+      "bytes": 25327
+    },
+    {
+      "key": "equality",
+      "id": "347AC0000000113",
+      "title": "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律",
+      "revision": "347AC0000000113_20261001_507AC0000000063",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "男女雇用機会均等法"
+      ],
+      "articles": 39,
+      "paragraphs": 83,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "a14ea6b8e27bc70577ff4ef27e945bcdd1196787f8dde141ca673a733e9cdc1a",
+      "bytes": 32698
+    },
+    {
+      "key": "partTime",
+      "id": "405AC0000000076",
+      "title": "短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律",
+      "revision": "405AC0000000076_20261001_507AC0000000063",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "パートタイム法",
+        "パート労働法"
+      ],
+      "articles": 32,
+      "paragraphs": 51,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "d963492799c0627ac64a57bf9adb42e8902ea7db99f7357d2984e8038476bb1a",
+      "bytes": 23124
+    },
+    {
+      "key": "employmentMeasures",
+      "id": "341AC0000000132",
+      "title": "労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律",
+      "revision": "341AC0000000132_20261001_507AC0000000063",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "雇対法",
+        "労働施策総合推進法"
+      ],
+      "articles": 55,
+      "paragraphs": 118,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "32b428dc560765e5febfbe82c1fcefa93e3236a2b4da90079a02edb73fdbe01c",
+      "bytes": 55700
+    },
+    {
+      "key": "union",
+      "id": "324AC0000000174",
+      "title": "労働組合法",
+      "revision": "324AC0000000174_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [
+        "労組法",
+        "労働三法"
+      ],
+      "articles": 91,
+      "paragraphs": 188,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "18b7e8b7c226194c407f8182a26118afded52f4200b11e5ac6484d62d29e3b53",
+      "bytes": 67430
+    },
+    {
+      "key": "freeWork",
+      "id": "505AC0000000025",
+      "title": "特定受託事業者に係る取引の適正化等に関する法律",
+      "revision": "505AC0000000025_20241101_000000000000000",
+      "effectiveFrom": "2024-11-01",
+      "aliases": [
+        "フリーランス・事業者間取引適正化等法"
+      ],
+      "articles": 26,
+      "paragraphs": 61,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "89ec492c6bd55d12acccb6dd6657ec1baadb5aada8f2b38b51308cc3d3deacea",
+      "bytes": 28473
+    },
+    {
+      "key": "wageSecurity",
+      "id": "351AC0000000034",
+      "title": "賃金の支払の確保等に関する法律",
+      "revision": "351AC0000000034_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [
+        "賃確法",
+        "賃金支払確保法"
+      ],
+      "articles": 21,
+      "paragraphs": 31,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "7db442138eab63ddf5192d8997ca60342da78a57c3bb07bebd4aabc1bae44aa7",
+      "bytes": 13604
+    },
+    {
+      "key": "employmentSecurity",
+      "id": "322AC0000000141",
+      "title": "職業安定法",
+      "revision": "322AC0000000141_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "職安法"
+      ],
+      "articles": 118,
+      "paragraphs": 219,
+      "ranges": 1,
+      "withLayout": 1,
+      "sha256": "c3a550bad1168795fa2546899d038385e858de5cbc1a289b12f7902c69d44480",
+      "bytes": 104786
+    },
+    {
+      "key": "socialAssistance",
+      "id": "325AC0000000144",
+      "title": "生活保護法",
+      "revision": "325AC0000000144_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 126,
+      "paragraphs": 293,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "cc4d384a36b2a8328a481b8ecca9fcc023491bf254c17bba2bd390a2520cc1bf",
+      "bytes": 146206
+    },
+    {
+      "key": "disability",
+      "id": "425AC0000000065",
+      "title": "障害を理由とする差別の解消の推進に関する法律",
+      "revision": "425AC0000000065_20261102_508AC0000000062",
+      "effectiveFrom": "2026-11-02",
+      "aliases": [
+        "障害者差別解消法"
+      ],
+      "articles": 26,
+      "paragraphs": 48,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "0d046943d67762ddcf8fece3e6e9726f1117fbe6718e2edb4bbba22c1d197c6a",
+      "bytes": 19266
+    },
+    {
+      "key": "medical",
+      "id": "323AC0000000205",
+      "title": "医療法",
+      "revision": "323AC0000000205_20261001_507AC0000000087",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 321,
+      "paragraphs": 747,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "56eff59af04720524cb71f9d7fdf00ba7f0018d886d394c6a8cc795a6a634fc5",
+      "bytes": 372404
+    },
+    {
+      "key": "insolvency",
+      "id": "416AC0000000075",
+      "title": "破産法",
+      "revision": "416AC0000000075_20260521_505AC0000000053",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 297,
+      "paragraphs": 881,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "03a610b8c2fce9b25b893a50926bbb6f71f78ec7ec077f985f253e20931b3e0e",
+      "bytes": 328893
+    },
+    {
+      "key": "civilRehabilitation",
+      "id": "411AC0000000225",
+      "title": "民事再生法",
+      "revision": "411AC0000000225_20260521_505AC0000000053",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 297,
+      "paragraphs": 964,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "09df6e007d9630d57f5a550e0e315805fef2b3031a07aca44a0c7d1887298fe1",
+      "bytes": 384904
+    },
+    {
+      "key": "loan",
+      "id": "358AC1000000032",
+      "title": "貸金業法",
+      "revision": "358AC1000000032_20251001_505AC0000000053",
+      "effectiveFrom": "2025-10-01",
+      "aliases": [
+        "ノンバンク規制法"
+      ],
+      "articles": 201,
+      "paragraphs": 478,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "10d6100deb2ac8204024f39c2dba5ec6bab3dd40264e4556b4c74f2e53d95c6d",
+      "bytes": 288172
+    },
+    {
+      "key": "installment",
+      "id": "336AC0000000159",
+      "title": "割賦販売法",
+      "revision": "336AC0000000159_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [
+        "割販法"
+      ],
+      "articles": 214,
+      "paragraphs": 512,
+      "ranges": 1,
+      "withLayout": 0,
+      "sha256": "7ff18325d2480d3844f972e63e388b7b48a4582a438d02e36b788cc0f2a2d147",
+      "bytes": 361027
+    },
+    {
+      "key": "fairDisplay",
+      "id": "337AC0000000134",
+      "title": "不当景品類及び不当表示防止法",
+      "revision": "337AC0000000134_20260521_504AC0000000048",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "景表法",
+        "景品表示法"
+      ],
+      "articles": 52,
+      "paragraphs": 146,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "51dde3c215c111f025f980a52b05057bedd084f9509323a829b7bd8f502b25a6",
+      "bytes": 68759
+    },
+    {
+      "key": "defects",
+      "id": "406AC0000000085",
+      "title": "製造物責任法",
+      "revision": "406AC0000000085_20200401_429AC0000000045",
+      "effectiveFrom": "2020-04-01",
+      "aliases": [
+        "ＰＬ法"
+      ],
+      "articles": 6,
+      "paragraphs": 10,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "7c9e2378562517e98fc1ec792d0ee65033905db03f385daee09f6e58ff7296cd",
+      "bytes": 4258
+    },
+    {
+      "key": "protection",
+      "id": "421AC0000000050",
+      "title": "消費者安全法",
+      "revision": "421AC0000000050_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [
+        "消費者庁関連三法"
+      ],
+      "articles": 86,
+      "paragraphs": 202,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "cbc531ba0c73339d8af32f02d8beda9129d3f7b5ba134b6a7908b49a3fb8d276",
+      "bytes": 86922
+    },
+    {
+      "key": "patent",
+      "id": "334AC0000000121",
+      "title": "特許法",
+      "revision": "334AC0000000121_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 302,
+      "paragraphs": 815,
+      "ranges": 2,
+      "withLayout": 1,
+      "sha256": "6b7a9e93c10e5b6de3d5fcada2e2b9a19e511df8ac2927b99816d5bad5057aa5",
+      "bytes": 351196
+    },
+    {
+      "key": "copyright",
+      "id": "345AC0000000048",
+      "title": "著作権法",
+      "revision": "345AC0000000048_20260624_508AC0000000048",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 239,
+      "paragraphs": 604,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "d306ad06c316747dc4586c35224bdc0f9281b8bd725e84f2eac05ce6df573ed9",
+      "bytes": 355443
+    },
+    {
+      "key": "trademark",
+      "id": "334AC0000000127",
+      "title": "商標法",
+      "revision": "334AC0000000127_20260521_504AC0000000048",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [],
+      "articles": 185,
+      "paragraphs": 453,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "7e263a383e60fe6d8c44db2c9e2b92461f8183fe1bf4b8caa25214abc44f2711",
+      "bytes": 205418
+    },
+    {
+      "key": "unfair",
+      "id": "405AC0000000047",
+      "title": "不正競争防止法",
+      "revision": "405AC0000000047_20260521_507AC0000000039",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "不競法"
+      ],
+      "articles": 45,
+      "paragraphs": 123,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "5dbbd399e28ca401b363be362b829ceb8f5287ba6f2c8b66e1ebb6c02ab3196b",
+      "bytes": 93863
+    },
+    {
+      "key": "commercial",
+      "id": "132AC0000000048",
+      "title": "商法",
+      "revision": "132AC0000000048_20261202_508AC0000000090",
+      "effectiveFrom": "2026-12-02",
+      "aliases": [],
+      "articles": 264,
+      "paragraphs": 428,
+      "ranges": 9,
+      "withLayout": 0,
+      "sha256": "a0358c8cf62bc388c2290ea373c0e7fb33f4241551f745390d2882c0690c5d6f",
+      "bytes": 140939
+    },
+    {
+      "key": "realtor",
+      "id": "327AC1000000176",
+      "title": "宅地建物取引業法",
+      "revision": "327AC1000000176_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "宅建業法"
+      ],
+      "articles": 201,
+      "paragraphs": 455,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "e27f031390af376cf9a69bb6ab3eeb417a15747c45a207e588c754b701a4393a",
+      "bytes": 228694
+    },
+    {
+      "key": "condo",
+      "id": "337AC0000000069",
+      "title": "建物の区分所有等に関する法律",
+      "revision": "337AC0000000069_20260401_507AC0000000047",
+      "effectiveFrom": "2026-04-01",
+      "aliases": [
+        "区分所有法",
+        "マンション法"
+      ],
+      "articles": 134,
+      "paragraphs": 395,
+      "ranges": 0,
+      "withLayout": 3,
+      "sha256": "f78423036cb6d9adc579527608ab2c0899eef9b302370bd5b1b05eb7b2f2b557",
+      "bytes": 206018
+    },
+    {
+      "key": "rental",
+      "id": "502AC0000000060",
+      "title": "賃貸住宅の管理業務等の適正化に関する法律",
+      "revision": "502AC0000000060_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [],
+      "articles": 46,
+      "paragraphs": 80,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "47931330985ca7084d2cf171a40eaee9dc3bceb6b91c6f8458c1fbb058d76b88",
+      "bytes": 36749
+    },
+    {
+      "key": "zoning",
+      "id": "343AC0000000100",
+      "title": "都市計画法",
+      "revision": "343AC0000000100_20261124_508AC0000000023",
+      "effectiveFrom": "2026-11-24",
+      "aliases": [
+        "都計法"
+      ],
+      "articles": 164,
+      "paragraphs": 462,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "c8da434360957fcc94e05c5b5aa04c8ad91a2a9afb80adb8c241fd83e8be69fa",
+      "bytes": 246049
+    },
+    {
+      "key": "construction",
+      "id": "325AC0000000201",
+      "title": "建築基準法",
+      "revision": "325AC0000000201_20261124_508AC0000000023",
+      "effectiveFrom": "2026-11-24",
+      "aliases": [
+        "建基法"
+      ],
+      "articles": 292,
+      "paragraphs": 875,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "5d3e1be6005395f9fefe737d809d2d325499d4788001bdc1e474d4ad34221cf9",
+      "bytes": 542961
+    },
+    {
+      "key": "eviction",
+      "id": "426AC1000000127",
+      "title": "空家等対策の推進に関する特別措置法",
+      "revision": "426AC1000000127_20260903_508AC0000000027",
+      "effectiveFrom": "2026-09-03",
+      "aliases": [
+        "空家特措法"
+      ],
+      "articles": 30,
+      "paragraphs": 95,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "4b541af47dd6408b6ab1939b4100631c190bafe6583901f6cdf6026c6cb6d66e",
+      "bytes": 42621
+    },
+    {
+      "key": "criminalProcedure",
+      "id": "323AC0000000131",
+      "title": "刑事訴訟法",
+      "revision": "323AC0000000131_20261020_508AC0000000067",
+      "effectiveFrom": "2026-10-20",
+      "aliases": [
+        "刑訴法"
+      ],
+      "articles": 724,
+      "paragraphs": 1434,
+      "ranges": 1,
+      "withLayout": 7,
+      "sha256": "af267c032e222ffbe2b36f5303ed73a6d0ebc657a0ba433fce8781130b04be29",
+      "bytes": 544124
+    },
+    {
+      "key": "youth",
+      "id": "323AC0000000168",
+      "title": "少年法",
+      "revision": "323AC0000000168_20260624_508AC0000000046",
+      "effectiveFrom": "2026-06-24",
+      "aliases": [],
+      "articles": 98,
+      "paragraphs": 232,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "6ba6ef141baa3d890df1f40d35de520a10cf951eb6e60b055c5d34c8527da675",
+      "bytes": 82411
+    },
+    {
+      "key": "stalking",
+      "id": "412AC0100000081",
+      "title": "ストーカー行為等の規制等に関する法律",
+      "revision": "412AC0100000081_20260521_505AC0000000063",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "ストーカー規制法",
+        "ストーカー法"
+      ],
+      "articles": 21,
+      "paragraphs": 55,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "704dfc0d47411f5c28859b3f5555f164bae615128634bc97606f6fd6bc6ea949",
+      "bytes": 27027
+    },
+    {
+      "key": "immigration",
+      "id": "326CO0000000319",
+      "title": "出入国管理及び難民認定法",
+      "revision": "326CO0000000319_20261218_508AC0000000098",
+      "effectiveFrom": "2026-12-18",
+      "aliases": [
+        "入管法"
+      ],
+      "articles": 316,
+      "paragraphs": 898,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "16873f38ea5a3a0e07d0782e5dc1066afc4335e0e3fe9c06af3299f8dadfeda5",
+      "bytes": 438264
+    },
+    {
+      "key": "citizenship",
+      "id": "325AC0000000147",
+      "title": "国籍法",
+      "revision": "325AC0000000147_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [],
+      "articles": 21,
+      "paragraphs": 38,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "0bd096fda0679cea1ebf9a55e6a0468e89abedfed2c5d829f36025e0ef0ce303",
+      "bytes": 12084
     }
   ]
 }

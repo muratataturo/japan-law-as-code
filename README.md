@@ -6,7 +6,7 @@
 
 ## 初めて見る質問での検査
 
-[法令QA 140問での条文検索](https://muratataturo.github.io/japan-law-as-code/#results/unknown/retrieval)（[一致箇所と再現手順](docs/retrieval-results.md)）は上位5条で95問、同じ69法令で比較用の検索は73問。条文の一部と原文が一致した問数です。法的な結論の正答率は測っていません。
+[法令QA 140問での条文検索](https://muratataturo.github.io/japan-law-as-code/#results/unknown/retrieval)（[一致箇所と再現手順](docs/retrieval-results.md)）は上位5条で95問、検査時と同じ69法令で比較用の検索は73問。146法令に拡張した現在の検索はこの初回検査の対象外です。条文の一部と原文が一致した問数です。法的な結論の正答率は測っていません。
 
 [新しい588問の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/second)・[出典と再現手順](docs/external-second-results.md)で、計算対象の選択が一致したのは15/39問、対象外での誤開始は32/549問でした。自転車と労働の相談、複合質問も別々に記録しています。
 
@@ -20,7 +20,7 @@
 
 ## 試せること
 
-[民法709条と710条を読み比べる](docs/articles.md)こともできます。**69法令・35,036項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
+[民法709条と710条を読み比べる](docs/articles.md)こともできます。**146法令・63,287項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 
 [道路の質問をまとめて聞く](docs/road-questions.md)では、徒歩と自転車の選び直し、歩道通行と青切符の同時確認、事故と道路損傷の連絡先を試せます。
 

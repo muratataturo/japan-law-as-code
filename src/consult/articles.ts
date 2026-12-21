@@ -1,6 +1,7 @@
 import { includesCalculation } from './provision-questions.ts'
 import ledger from '../../data/provisions.json' with { type: 'json' }
 import { kanjiNumber } from '../article-number.ts'
+import { common, sharedAliases } from '../law-aliases.ts'
 import type { CatalogRow } from '../catalog.ts'
 import type { ArticleText, VolumeEntry } from '../law-volume.ts'
 import manifest from '../../data/articles.lock.json' with { type: 'json' }
@@ -154,18 +155,6 @@ export function articleIntent(question: string): ArticleIntent | undefined {
   return { requests: requests.slice(0, 6), revision, unsupported, lookup }
 }
 
-const common = new Map<string, string[]>([
-  ['constitution', ['憲法']],
-  ['marketOrder', ['金商法施行令']],
-  ['medicinesOrder', ['薬機法施行規則', '医薬品医療機器等法施行規則']],
-  ['marketTerms', ['金商法定義府令']],
-  ['age', ['年齢計算ニ関スル法律']],
-  ['sale', ['特商法']],
-  ['familycare', ['育介法']],
-  ['penal', ['日本刑法']],
-  ['drinking', ['未成年者飲酒禁止法', '二十歳未満飲酒禁止法']],
-  ['smoking', ['未成年者喫煙禁止法', '二十歳未満喫煙禁止法']],
-])
 const trim = (s: string) => s.normalize('NFKC').replace(/[\s・「」『』]/g, '')
 export function lawNames(catalog: CatalogRow[]) {
   const entries = new Map(volumes.map((v) => [v.id, v]))
@@ -180,7 +169,8 @@ export function lawNames(catalog: CatalogRow[]) {
   for (const v of volumes) {
     const value = { id: v.id, title: v.title, revision: v.revision, volume: v }
     add(value, v.title)
-    for (const name of [...v.aliases, ...(common.get(v.key) ?? [])]) add(value, name)
+    for (const name of [...v.aliases, ...(common.get(v.key) ?? [])])
+      if (!sharedAliases.has(trim(name))) add(value, name)
   }
   for (const [id, title, , , status, revision, alias] of catalog) {
     if (status !== 'CurrentEnforced') continue

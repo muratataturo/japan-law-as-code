@@ -138,7 +138,7 @@ test('法令・事例・検証レポートの検索と相互参照', async ({ pa
   await expect(page.locator('.list-heading strong')).toHaveText(
     lock.catalogRows.toLocaleString('ja-JP') + '件',
   )
-  await page.getByRole('searchbox', { name: /法令名・略称/ }).fill('著作権法')
+  await page.getByRole('searchbox', { name: /法令名・略称/ }).fill('森林法')
   await expect(page.locator('.law-row').first()).toContainText('原文参照のみ')
   await page.getByRole('searchbox', { name: /法令名・略称/ }).fill('322AC0000000049')
   await page.locator('.law-row').getByRole('link', { name: '休憩時間' }).click()

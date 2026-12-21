@@ -44,3 +44,48 @@ test('法令索引に原文参照専用の法令を示し、最初の条と本�
   await fit(page)
   await checkA11y(page)
 })
+
+test('道路法と道交法、子の監護費用の省令と民法を混ぜずに読み、複数の法令の共通略称は聞き返す', async ({
+  page,
+}) => {
+  test.setTimeout(70000)
+  await page.setViewportSize({ width: 320, height: 754 })
+  await page.goto('./#ask')
+  const send = async (q: string) => {
+    const input = page.locator('#consult-input')
+    await input.fill(q)
+    await input.press('Enter')
+  }
+  const cards = page.locator('.law-excerpt-box')
+  for (const [q, keys] of [
+    ['道路法第32条と道交法第77条', ['roadlaw', 'traffic']],
+    ['法定養育費省令第2条と民法第766条の3', ['childSupport', 'civil']],
+    ['家事事件手続法244条と個情法第27条', ['familyProcedure', 'privacy']],
+    ['著作権法30条と特許法第48条の3', ['copyright', 'patent']],
+  ] as const) {
+    await send(q)
+    await expect(cards).toHaveCount(keys.length)
+    for (const [pos, key] of keys.entries()) {
+      const v = manifest.entries.find((x) => x.key === key)!
+      await expect(cards.nth(pos).locator('header strong')).toHaveText(v.title)
+      await expect(cards.nth(pos).locator('.law-excerpt-status')).toContainText('本文照合済み')
+      await expect(cards.nth(pos).getByRole('link', { name: /e-Gov/ })).toHaveAttribute(
+        'href',
+        new RegExp(v.id),
+      )
+    }
+    await fit(page)
+    await page.getByRole('button', { name: '新しい相談', exact: true }).click()
+  }
+  await send('情報公開法第1条')
+  const pick = page.locator('.law-pick select')
+  await expect(pick.locator('option')).toHaveCount(3)
+  await expect(cards).toHaveCount(0)
+  await fit(page)
+  const choice = manifest.entries.find((v) => v.key === 'disclosureAct')!
+  await pick.selectOption(choice.id)
+  await expect(cards.locator('header strong')).toHaveText(choice.title)
+  await expect(cards.locator('.law-excerpt-status')).toContainText('本文照合済み')
+  await fit(page)
+  await checkA11y(page)
+})
