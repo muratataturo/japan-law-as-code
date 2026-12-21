@@ -40,6 +40,7 @@ export const consultId = consult.digest('hex')
 const evidence = createHash('sha256')
 for (const path of [
   'src/evidence-search.ts',
+  'src/law-aliases.ts',
   'src/evidence-record.ts',
   'src/article-number.ts',
   'src/law-volume.ts',

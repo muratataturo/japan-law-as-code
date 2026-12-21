@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { execFileSync, spawnSync } from 'node:child_process'
+import { sharedAliases } from '../src/law-aliases.ts'
 import { parseCatalog } from '../src/catalog.ts'
 import {
   volumes,
@@ -189,8 +190,9 @@ test('範囲指定、誤番号、附則、過去版、未収録法、曖昧な�
   const appendix = one('不動産登記法附則（令和3年法律第24号）第5条第7項')
   assert.equal(appendix.appendix, true)
   assert.equal(selectArticle(appendix, rows(law('property'))), undefined)
-  const catalogOnly = resolveLaw(one('著作権法第1条'), names)
-  assert.equal(catalogOnly[0].title, '著作権法')
+  assert.equal(resolveLaw(one('著作権法第1条'), names)[0].volume?.key, 'copyright')
+  const catalogOnly = resolveLaw(one('森林法第1条'), names)
+  assert.equal(catalogOnly[0].title, '森林法')
   assert.equal(catalogOnly[0].volume, undefined)
   assert.match(lawOrigin(catalogOnly[0]), /^https:\/\/laws\.e-gov\.go\.jp\/law\//)
   assert.equal(articleIntent('労基法34条で実働8時間の休憩何分？')?.lookup, false)
@@ -326,6 +328,53 @@ test('条文参照専用の法令も正式名と略称で特定し、適用を�
     [
       ['marketTerms', '1'],
       ['market', '2'],
+    ],
+  )
+})
+
+test('全文の一部しか読めないときも、複数の現行法に対応する略称を1法令に限定しない', () => {
+  const ambiguous = [...names].filter(([, a]) => a.length > 1 && a.some((x) => x.volume)).map(([k]) => k)
+  assert.deepEqual(new Set(ambiguous), sharedAliases)
+  const offline = lawNames([])
+  for (const name of ambiguous) {
+    const q = one(name + '第1条')
+    assert.ok(resolveLaw(q, names).length > 1)
+    assert.equal(resolveLaw(q, offline).length, 0)
+  }
+})
+test('役所の略称・通称・省令名を同法の参照や法令名中の委任条項と混同しない', () => {
+  for (const [input, key, num] of [
+    ['道路法第32条', 'roadlaw', '32'],
+    ['道路交通法77条', 'traffic', '77'],
+    ['家事事件手続法第244条', 'familyProcedure', '244'],
+    ['法定養育費省令第２条', 'childSupport', '2'],
+    ['標識令1条', 'roadSign', '1'],
+    ['車庫法の第三条', 'storage', '3'],
+    ['フリーランス新法第3条', 'freeWork', '3'],
+    ['ＤＶ防止法第1条', 'domestic', '1'],
+    ['著作権法30条', 'copyright', '30'],
+    ['個情法第２７条', 'privacy', '27'],
+    ['労災保険法第7条', 'workAccident', '7'],
+    ['地方税法第294条', 'localTax', '294'],
+    ['刑訴法第1条', 'criminalProcedure', '1'],
+    ['特許法第48条の3', 'patent', '48_3'],
+    ['国賠法第2条', 'stateDamage', '2'],
+  ]) {
+    const hit = one(input)
+    assert.deepEqual(
+      resolveLaw(hit, names).map((v) => v.volume?.key),
+      [key],
+      input,
+    )
+    assert.equal(selectArticle(hit, rows(law(key)))?.article.num, num, input)
+  }
+  const question = law('childSupport').title + '第2条と民法第766条の3、同法第308条の2'
+  assert.deepEqual(
+    articleIntent(question)?.requests.map((q) => [resolveLaw(q, names)[0].volume?.key, q.num]),
+    [
+      ['childSupport', '2'],
+      ['civil', '766_3'],
+      ['civil', '308_2'],
     ],
   )
 })

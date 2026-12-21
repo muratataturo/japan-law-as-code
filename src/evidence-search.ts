@@ -1,3 +1,4 @@
+import { common, sharedAliases } from './law-aliases.ts'
 import type { ArticleText, VolumeEntry } from './law-volume.ts'
 import { kanjiNumber } from './article-number.ts'
 
@@ -89,15 +90,6 @@ const variants: [RegExp, string][] = [
   [/インサイダー/, '会社関係者'],
   [/遺産の取り分|相続の取り分/, '法定相続分'],
 ]
-const aliases: Record<string, string[]> = {
-  constitution: ['憲法'],
-  medicinesOrder: ['薬機法施行規則', '医薬品医療機器等法施行規則'],
-  marketOrder: ['金商法施行令'],
-  marketTerms: ['金商法定義府令'],
-  familycare: ['育介法'],
-  sale: ['特商法'],
-}
-
 function* pairs(s: string) {
   for (let i = 0; i < s.length; ) {
     const next = i + (s.codePointAt(i)! > 0xffff ? 2 : 1)
@@ -122,6 +114,24 @@ function understand(s: string, names: Name[]) {
   // the title of an implementing order as a reference to a different law.
   for (const { name, key } of names) {
     if (!q.includes(name)) continue
+    if (sharedAliases.has(name)) {
+      // A name may refer to another act beyond this set of readable laws.
+      // Ask can resolve the choice using the full law catalog.
+      if (
+        q
+          .split(name)
+          .slice(1)
+          .some((t) => /^[の、・\s]*第?[0-9一二三四五六七八九十百千]+条/.test(t))
+      )
+        return {
+          named: new Set<string>(),
+          direct: new Map<string, number | undefined>(),
+          words: [],
+          extra: [],
+        }
+      q = q.replaceAll(name, ' ')
+      continue
+    }
     for (const tail of q.split(name).slice(1)) {
       const reference = tail.match(
         /^[の、・\s]*第?([0-9一二三四五六七八九十百千]+)条(?!例|約|件)((?:の[0-9一二三四五六七八九十百千]+)*)(?:第?([0-9一二三四五六七八九十百千]+)項)?/,
@@ -202,7 +212,7 @@ export class EvidenceIndex {
   add(v: EvidenceVolume, articles: readonly ArticleText[]) {
     if (this.keys.has(v.key)) throw Error('同じ法令が重複しています。')
     this.keys.add(v.key)
-    const names = new Set([v.title, ...v.aliases, ...(Object.hasOwn(aliases, v.key) ? aliases[v.key] : [])])
+    const names = new Set([v.title, ...v.aliases, ...(common.get(v.key) ?? [])])
     for (const name of names) if (name.length >= 2) this.names.push({ name: normal(name), key: v.key })
     const seen = new Set<string>()
     for (const article of articles) {
@@ -265,7 +275,18 @@ export class EvidenceIndex {
       [...words, ...extra]
         .flatMap((s) => s.match(/[\p{Script=Katakana}ー]{3,}/gu) ?? [])
         .filter(
-          (s) => !['データ', 'ファイル', 'ページ', 'インターネット', 'サービス', 'システム'].includes(s),
+          (s) =>
+            ![
+              'データ',
+              'ファイル',
+              'ページ',
+              'リンク',
+              'アップロード',
+              'ダウンロード',
+              'インターネット',
+              'サービス',
+              'システム',
+            ].includes(s),
         ),
     )
     const anchor = new Uint8Array(docs.length)
