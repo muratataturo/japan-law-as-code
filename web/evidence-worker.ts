@@ -1,21 +1,22 @@
 import { EvidenceIndex, type EvidenceHit } from '../src/evidence-search.ts'
+import { selectScope } from '../src/evidence-scope.ts'
 import { volumePath } from '../src/law-volume.ts'
 import manifest from '../data/articles.lock.json' with { type: 'json' }
 import { checkVolume } from './volume-loader.ts'
 
-export type EvidenceRequest = { root: string; question: string }
+export type EvidenceRequest = { root: string; question: string; scope: string }
 export type EvidenceResponse =
   | { phase: 'loading'; count: number }
   | { phase: 'ready'; hits: EvidenceHit[] }
   | { phase: 'error'; key: string }
 
 const send = (data: EvidenceResponse) => self.postMessage(data)
-let cached: EvidenceIndex | undefined
+let cached: { id: string; index: EvidenceIndex } | undefined
 
 // Never build a partial index for a result. The main thread terminates the
 // worker on an error or on cancel, including any other in-flight downloads.
-async function load(root: string) {
-  const books = manifest.entries
+async function load(root: string, id: string) {
+  const books = selectScope(manifest, id).manifest.entries
   const index = new EvidenceIndex()
   let next = 0,
     done = 0
@@ -46,8 +47,8 @@ async function load(root: string) {
 }
 self.onmessage = async ({ data }: MessageEvent<EvidenceRequest>) => {
   try {
-    cached ??= await load(data.root)
-    send({ phase: 'ready', hits: cached.search(data.question) })
+    if (cached?.id !== data.scope) cached = { id: data.scope, index: await load(data.root, data.scope) }
+    send({ phase: 'ready', hits: cached.index.search(data.question) })
   } catch (e) {
     send({ phase: 'error', key: e instanceof Error ? e.message : '' })
   }

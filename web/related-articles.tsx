@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useMemo, useState, type ReactNode } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,6 +14,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
+import { selectScope, searchScopes, outsideCitations, type Scope } from '../src/evidence-scope.ts'
 import manifest from '../data/articles.lock.json' with { type: 'json' }
 import type { EvidenceHit } from '../src/evidence-search.ts'
 import type { EvidenceRequest, EvidenceResponse } from './evidence-worker.ts'
@@ -25,8 +26,7 @@ import { downloadJson, External, github, number } from './ui.tsx'
 import './related-articles.css'
 
 const volumes = new Map(manifest.entries.map((v) => [v.key, v]))
-const bytes = manifest.entries.reduce((total, v) => total + v.bytes, 0)
-const size = (Math.ceil(bytes / 100000) / 10).toFixed(1)
+const ranges = searchScopes.map((id) => selectScope(manifest, id))
 const examples = [
   ['道路', '歩行者が横断歩道を渡ろうとしているとき、車は止まる必要がある？'],
   ['住まい', '大家に賃貸アパートの立ち退きを求められた。正当な事由って？'],
@@ -135,8 +135,8 @@ function EvidenceRow({ hit, order, choose, open }: Targets & { hit: EvidenceHit;
   )
 }
 
-function RecordTools({ hits }: { hits: EvidenceHit[] }) {
-  const record = evidenceRecord(manifest, __EVIDENCE__, hits)
+function RecordTools({ hits, scope }: { hits: EvidenceHit[]; scope: Scope }) {
+  const record = evidenceRecord(manifest, __EVIDENCE__, hits, scope.id)
   const [matched, setMatched] = useState<boolean>()
   const seq = useRef(0)
   async function check(file?: File) {
@@ -196,7 +196,8 @@ function RecordTools({ hits }: { hits: EvidenceHit[] }) {
       </p>
       <p>比較するのは検索結果です。違う質問でも同じ結果になることがあります。</p>
       <span className="ev-meta">
-        検索版 {__EVIDENCE__.slice(0, 12)}　法令基準日 {manifest.asOf}
+        {scope.title}　{scope.manifest.entries.length}法令　検索版 {__EVIDENCE__.slice(0, 12)}　法令基準日{' '}
+        {manifest.asOf}
       </span>
       <div className="ev-log-actions">
         <External href={github('docs/evidence-search.md')}>検索方法</External>
@@ -224,7 +225,67 @@ export function SearchMode({ question = false }: { question?: boolean }) {
   )
 }
 
-const fee = '本則' + volumes.size + '法令・最大' + size + ' MB'
+function ScopePicker({
+  scope,
+  busy,
+  change,
+  conflicts,
+}: {
+  scope: Scope
+  busy: boolean
+  change: (s: Scope) => void
+  conflicts: string[]
+}) {
+  return (
+    <div className="ev-bounds">
+      <div className="ev-pick">
+        <label>
+          検索範囲
+          <select
+            aria-label="条文を探す範囲"
+            disabled={busy}
+            value={scope.id}
+            onChange={(e) => change(ranges.find((s) => s.id === e.target.value)!)}
+          >
+            {ranges.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.title}　{s.manifest.entries.length}法令
+              </option>
+            ))}
+          </select>
+        </label>
+        <details key={scope.id}>
+          <summary>
+            対象を見る <ChevronDown size={14} aria-hidden />
+          </summary>
+          <div>
+            <p>対象の法令　最大 {scope.mb} MB（圧縮前）</p>
+            <ul>
+              {scope.manifest.entries.map((v) => (
+                <li key={v.key}>{v.title}</li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </div>
+      <div className="ev-cost">
+        <LockKeyhole size={14} />
+        <span>
+          初回は最大 {scope.mb} MB。質問は送信しません。
+          {scope.id !== 'all' && '配信元には取得した法令が分かります。'}
+        </span>
+      </div>
+      {conflicts.length > 0 && (
+        <div role="status" className="ev-outside">
+          指定された{conflicts.join('、')}は範囲外です。
+          <button type="button" className="text-link" onClick={() => change(ranges[0])}>
+            すべての法令に切り替える
+          </button>
+        </div>
+      )}
+    </div>
+  )
+}
 type State = { phase: 'idle' } | EvidenceResponse
 export function EvidenceSearch({ question, choose, open }: Targets & { question?: string }) {
   const inline = question !== undefined
@@ -236,7 +297,13 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
   const heading = useRef<HTMLHeadingElement>(null)
   const busy = state.phase === 'loading'
   const count = Array.from(text).length
-  const valid = text.trim().length > 0 && count <= 300
+  const [scope, select] = useState(ranges[0])
+  const conflicts = useMemo(
+    () => (count > 300 ? [] : outsideCitations(manifest, scope, text)),
+    [scope, text, count],
+  )
+  const books = scope.manifest.totals.laws
+  const valid = text.trim().length > 0 && count <= 300 && !conflicts.length
   function stop() {
     worker.current?.terminate()
     worker.current = null
@@ -259,9 +326,15 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
     stop()
     set({ phase: 'idle' })
   }
+  function changeScope(value: Scope) {
+    stop()
+    select(value)
+    set({ phase: 'idle' })
+  }
+  const picker = <ScopePicker scope={scope} busy={busy} change={changeScope} conflicts={conflicts} />
   function search() {
     if (!valid || busy) return
-    set({ phase: 'loading', count: worker.current ? volumes.size : 0 })
+    set({ phase: 'loading', count: worker.current ? books : 0 })
     try {
       const w = (worker.current ??= new Worker(new URL('./evidence-worker.ts', import.meta.url), {
         type: 'module',
@@ -281,6 +354,7 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
       w.postMessage({
         root: new URL('.', location.href).href,
         question: text.trim(),
+        scope: scope.id,
       } satisfies EvidenceRequest)
     } catch {
       stop()
@@ -290,6 +364,7 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
   const title = state.phase === 'error' ? volumes.get(state.key)?.title : undefined
   return (
     <section className={'evidence' + (inline ? ' inline-evidence' : '')} aria-label="質問から条文を探す">
+      {inline && picker}
       {inline ? (
         state.phase === 'idle' && (
           <div className="ev-try">
@@ -298,10 +373,6 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
               この質問で条文を探す
               <ArrowRight size={16} />
             </button>
-            <span className="ev-cost">
-              <LockKeyhole size={14} />
-              端末内で検索　{fee}
-            </span>
           </div>
         )
       ) : (
@@ -360,10 +431,7 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
               </button>
             ))}
           </div>
-          <div className="ev-cost">
-            <LockKeyhole size={14} />
-            質問は送信しません。初回に本文を取得します（{fee}）。
-          </div>
+          {picker}
         </form>
       )}
       <div ref={feedback} className="ev-feedback">
@@ -371,15 +439,15 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
           <div className="ev-wait">
             <div>
               <div role="status">
-                {state.count === volumes.size ? '一致する条を探しています' : '本文と版を照合中'}　
-                {state.count} / {volumes.size} 法令
+                {state.count === books ? '一致する条を探しています' : '本文と版を照合中'}　{state.count} /{' '}
+                {books} 法令
               </div>
               <button type="button" onClick={cancel} className="plain">
                 <X size={15} />
                 中止
               </button>
             </div>
-            <progress max={volumes.size} value={state.count} aria-label="照合済みの法令数" />
+            <progress max={books} value={state.count} aria-label="照合済みの法令数" />
           </div>
         )}
         {state.phase === 'error' && (
@@ -407,7 +475,8 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
               </h3>
               <span>
                 <Check size={15} />
-                {volumes.size}法令を照合
+                {scope.id !== 'all' ? scope.title + '　' : ''}
+                {books}法令を照合
               </span>
             </div>
             <p className="ev-note">
@@ -422,7 +491,7 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
                 ))}
               </ol>
             )}
-            <RecordTools hits={state.hits} />
+            <RecordTools hits={state.hits} scope={scope} />
             {inline && (
               <a className="text-link" href="#laws/find">
                 別の文章で探す
@@ -438,7 +507,7 @@ export function EvidenceSearch({ question, choose, open }: Targets & { question?
           <div>
             <h3>検索と相談の使い分け</h3>
             <p>
-              本則{number(manifest.totals.paragraphs)}
+              本則{number(scope.manifest.totals.paragraphs)}
               項のうち、近い表現を含む条を最大5件表示します。金額や日数の試算、条件に応じた判定は
               <a href="#ask">相談する</a>から始められます。
             </p>
