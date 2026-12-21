@@ -79,3 +79,17 @@ test('事故と道路の損傷が一緒なら初めから救護と連絡先を�
   await expect(page.getByRole('button', { name: 'すべて閉じる', exact: true })).toBeVisible()
   await checkA11y(page)
 })
+
+test('信号と案内標識は別の窓口を示し、両方の出典をスマホで開ける', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await submit(page, '案内標識と信号機を設置してもらうにはどこに相談？')
+  const list = page.locator('.guide-list')
+  await expect(list.locator('.guide')).toHaveCount(2)
+  await list.getByRole('button', { name: 'すべて開く', exact: true }).click()
+  await expect(list.locator('.guide[open]')).toHaveCount(2)
+  await expect(list.locator('a[href*="soudan_04a_06"]').first()).toBeVisible()
+  await expect(list.locator('a[href*="shinngoukibox"]').first()).toBeVisible()
+  await expect(list).toContainText('道路管理者')
+  await expect(list).toContainText('標識BOX')
+  await checkA11y(page)
+})

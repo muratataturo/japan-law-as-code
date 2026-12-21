@@ -24,3 +24,13 @@
 - [独自の言い換えと反例](../test/road-guidance.test.ts)は `node --test test/road-guidance.test.ts` で実行できます。通勤という背景に続き勤務先でのイヤホン利用を聞く例、事故後の健保照会、地域や乗り物が異なる場合も含めています。
 - [画面の検査](../e2e/road-guidance.spec.ts)は聞き返しの選び直し、要点の一括・個別の開閉、保存したJSONの照合、計算との併記、緊急時の表示を対象にします。
 - `npm run guides:verify` は[出典ファイルの記録](../data/guide-links.lock.json)と配信内容を照合します。[掲載箇所だけを記録した出典](../data/guide-locations.json)はファイルの照合件数から除いています。
+
+## 道路を管理する人への相談
+
+- 「案内標識と信号機を設置してもらうにはどこに相談？」で、[案内標識](https://www.mlit.go.jp/road/soudan/soudan_04a_06.html)の要望は道路管理者、[信号機や規制標識](https://www.mlit.go.jp/road/soudan/soudan_04b_02.html)の要望は警察、と別の窓口を示します。
+- 「落下物の回収は誰が担当？」のような[維持管理の分担](https://www.mlit.go.jp/road/soudan/soudan_08b_05.html)と、[道路の異状を見つけたとき](https://www.mlit.go.jp/road/dia/)を区別します。事故対応を伴う場合は救護・通報の案内を先に表示します。
+- [乗り入れのための道路工事](https://www.mlit.go.jp/road/soudan/soudan_08b_07.html)、[物件の占用](https://www.mlit.go.jp/road/senyo/01.html)、[道路の使用](https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html)の手続を複数表示できます。現地の管理者や許可の可否、現在有効な交通規制までは判定しません。
+
+[第3回の初見記録](external-third-results.md)の後で[案内6件](../src/consult/road-services.ts)を追加しました。`road-3550` は事前に通報と改善相談の両方を正解にしましたが、[当該設問の回答](https://www.mlit.go.jp/road/soudan/soudan_08b_13.html)に沿って破損の通報だけを案内します。後の再検査でも当初の期待値を変えず、不足1件として扱います。
+
+資料を追加する際は `npm run guides:extend` で新しいURLだけを取得できます。既存のURLや表題の変更、削除は受け付けません。全件の配信内容の照合には `npm run guides:verify` が必要です。

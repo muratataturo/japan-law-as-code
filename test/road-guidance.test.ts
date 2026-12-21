@@ -95,7 +95,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
   assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
 })
 test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
-  assert.equal(Object.keys(roadAdvice).length, 24)
+  assert.equal(Object.keys(roadAdvice).length, 30)
   for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
     assert.deepEqual(advice(q), ['bike-capacity'])
   for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])
@@ -196,4 +196,76 @@ test('横断歩道前での停車・交通事故・道路の異状・相談窓�
   ])
   assert.deepEqual(advice('道路交通法で自転車の横を通過するにはどれくらい距離が必要？'), ['bike-passing'])
   assert.deepEqual(advice('2025年の自転車の側方通過とは？'), [])
+})
+
+test('道路の設備・異状、工事や継続利用の手続を区別し、車両の故障や賠償の相談を混ぜない', () => {
+  const groups: [string[], string[]][] = [
+    [
+      ['road-damage'],
+      [
+        '県道のわきのガードレールが壊れている。連絡先は？',
+        'ガードレールが破損しているのを見つけた。どうすれば？',
+        '高速道路でタイヤが転がっている。どこに通報したらいい？',
+        '道路緊急ダイヤルはいつかけられる？',
+      ],
+    ],
+    [
+      ['road-signal'],
+      [
+        '近所の通学路の信号機の改善要望はどこへ？',
+        '青信号の時間が短いので延ばしてほしい',
+        '公道の信号機について相談するには？',
+      ],
+    ],
+    [
+      ['road-office', 'road-signal'],
+      ['案内標識と信号機を設置してもらうにはどこに相談？', '規制標識の相談と、街路樹の剪定はどこに依頼？'],
+    ],
+    [
+      ['road-occupation', 'road-use'],
+      [
+        '道路に常設の広告板を設置したい。占用許可と使用許可をどう申請？',
+        '道路の使用許可と占用の違いを教えて',
+      ],
+    ],
+    [
+      ['road-construction'],
+      ['歩道の縁石を下げて車庫に車を入れたい、誰に頼む？', '歩道のガードレールを勝手に撤去してもいい？'],
+    ],
+    [['road-construction', 'road-use'], ['歩道の切下げ工事の費用と道路使用許可について']],
+    [['road-use'], ['路上の撮影には許可が要りますか']],
+    [['road-info'], ['道路の通行止めは今も続いている？']],
+    [
+      [],
+      [
+        '道路の穴に落ちてタイヤが破損。賠償を請求できますか',
+        '車道を走っていて車が故障した。どこに連絡したらいい？',
+        '高速道路で車が壊れました',
+        '信号機のある交差点ではどこで停止するの？',
+        '渋滞するのはなぜ？',
+        '国道で車が破損してしまった。どうしたらいい？',
+      ],
+    ],
+  ]
+  for (const [expected, questions] of groups)
+    for (const q of questions) {
+      assert.deepEqual(advice(q), expected, q)
+      assert.deepEqual(selected(q), [], q)
+    }
+})
+test('同じ道路の名詞でも維持担当と通報を分け、緊急通報を先頭にする', () => {
+  const care = '国道の落下物の回収は誰が担当していますか'
+  const report = '市道に落下物を見かけた。連絡先は'
+  assert.deepEqual(advice(care), ['road-maintenance'])
+  assert.deepEqual(advice(report), ['road-damage'])
+  for (const q of [care + '？' + report, report + '？' + care]) {
+    assert.deepEqual(advice(q), ['road-damage', 'road-maintenance'])
+  }
+  for (const q of [
+    '私有地の道路の穴を補修したい',
+    '道路に落ちたスマホの破損は保険対象？',
+    'フランスで道路の渋滞情報を調べたい',
+    '道路にある信号のどこで一時停止？',
+  ])
+    assert.deepEqual(advice(q), [], q)
 })

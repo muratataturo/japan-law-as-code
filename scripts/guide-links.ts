@@ -8,6 +8,11 @@ import links from '../data/guide-links.json' with { type: 'json' }
 const target = 'data/guide-links.lock.json'
 const online = process.argv.includes('--online')
 const update = process.argv.includes('--update')
+const extend = process.argv.includes('--extend')
+assert.ok(
+  [online, update, extend].filter(Boolean).length <= 1,
+  '更新・追加・照合はそれぞれ単独で実行してください',
+)
 const stamp = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Tokyo' }).format(new Date())
 type Link = {
   title: string
@@ -47,7 +52,7 @@ for (const [k, l] of Object.entries(links)) {
   assert.ok(isPublisher(u) && !u.username && !u.password && (!u.search || lawText))
   assert.ok(l.title.trim() && !urls.has(u.href), k)
   urls.add(u.href)
-  if (!update) {
+  if (!update && (!extend || Object.hasOwn(saved, k))) {
     const row = saved[k]
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
@@ -82,9 +87,11 @@ async function download(key: string, url: string, retry = true): Promise<Buffer>
   }
 }
 
-if (online || update) {
-  const result: Record<string, Link> = {}
-  const rows = Object.entries(links)
+if (extend) for (const k of Object.keys(saved)) assert.ok(Object.hasOwn(links, k), k + ' は削除されています')
+if (online || update || extend) {
+  const result: Record<string, Link> = extend ? { ...saved } : {}
+  const all = Object.entries(links)
+  const rows = all.filter(([k]) => !extend || !Object.hasOwn(saved, k))
   for (let start = 0; start < rows.length; start += 3) {
     await Promise.all(
       rows.slice(start, start + 3).map(async ([k, l]) => {
@@ -103,23 +110,23 @@ if (online || update) {
           console.log(l.title + '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。')
         const same = (raw && previous?.bodySha256 === result[k].bodySha256) || (!raw && sameBody)
         if (same && previous.url === l.url && previous.title === l.title) result[k] = previous
-        if (!update && !same) {
+        if (!update && !extend && !same) {
           console.error(l.title + '　配信内容の差分を確認してください。')
           process.exitCode = 1
         }
       }),
     )
   }
-  if (update)
+  if (update || extend)
     writeFileSync(
       target,
-      JSON.stringify(Object.fromEntries(rows.map(([k]) => [k, result[k]])), null, 2) + '\n',
+      JSON.stringify(Object.fromEntries(all.map(([k]) => [k, result[k]])), null, 2) + '\n',
     )
 } else assert.deepEqual(Object.keys(saved), Object.keys(links))
 console.log(
   Object.keys(links).length +
     '件の手続案内の資料' +
-    (update
+    (update || extend
       ? 'のファイル指紋を記録しました。'
       : online
         ? process.exitCode

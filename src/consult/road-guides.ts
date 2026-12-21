@@ -1,5 +1,6 @@
 import { outsideCyclePassing, unrelatedRoadUse } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
+import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { roadScope } from './plan/road-context.ts'
 
 // Keep a short answer separate from a finding that a particular user broke
@@ -31,14 +32,7 @@ export const roadAdvice = {
     refs: [],
     sources: ['roadReport', 'roadAccident'],
   },
-  'road-office': {
-    title: '危ない箇所の改善は道路管理者に相談できます',
-    answer:
-      '市町村道は市町村、県道は県の担当部署、国が管理する国道は国道事務所などが窓口です。管理者が分からなければ、まず現地の市区町村に場所を伝えて確認してください。',
-    limit: '通行の安全についての相談先です。穴や落下物の通報は #9910、事故の通報は110番です。',
-    refs: [],
-    sources: ['roadConsult', 'roadReport'],
-  },
+  ...roadServices,
   'bike-lane': {
     title: '自転車は車道の左側が原則です',
     answer:
@@ -280,21 +274,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
         )))
   )
     add('road-accident')
-  if (/道路|路面|車道|高速道|国道|県道|市道|路肩|歩道|#9910/.test(q)) {
-    if (
-      /落下物|穴(?:ぼこ|が|の|を|あき|だらけ)|陥没|崩落|壊れ|崩れ|破損|異状|#9910|道路緊急ダイ[ヤア]ル/.test(
-        q,
-      ) &&
-      !/賠償|弁償|損害|裁判/.test(q)
-    )
-      add('road-damage')
-    else if (
-      /危険|危な|改善|安全対策|道の相談室/.test(q) &&
-      /どこ|相談先|窓口|連絡先|問い合わせ|要望/.test(q) &&
-      !/事故|交通違反|通報|取[り]?締/.test(q)
-    )
-      add('road-office')
-  }
+  roadServiceAnswers(q, add)
   if (!scope.earlier && ticket.test(q) && pay.test(q) && !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q))
     add('road-payment')
   if (
