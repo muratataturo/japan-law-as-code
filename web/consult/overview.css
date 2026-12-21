@@ -44,7 +44,7 @@
   padding: 14px 0;
   border-top: 1px solid var(--line);
 }
-.topic-note h3 {
+.topic-note :is(h2, h3) {
   color: var(--ink);
   font-size: 15px;
   line-height: 1.6;
@@ -100,7 +100,7 @@
 .topic-note {
   position: relative;
 }
-.topic-note h3 {
+.topic-note :is(h2, h3) {
   padding-right: 64px;
 }
 .note-sources > summary {

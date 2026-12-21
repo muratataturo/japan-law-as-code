@@ -5,6 +5,7 @@ import { pensionQuestions } from './pension-context.ts'
 import { distinguishGoals } from './context-goals.ts'
 import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
+import { employmentScope } from './employment-context.ts'
 import { workTopics } from './workplace.ts'
 import { reviewContext } from './review-context.ts'
 import { roadTopics } from './road.ts'
@@ -213,6 +214,7 @@ export function topicsFor(question: string): Intake {
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, withheld)
   parentingTopics(s, topics, notices, withheld)
+  employmentScope(s, topics, withheld)
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)

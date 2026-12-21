@@ -67,3 +67,16 @@ npm run matrix
 npm run mutations
 npm run prove
 ```
+
+## 手続と個別の計算を分ける
+
+| 相談の例 | 最初に確認すること |
+| --- | --- |
+| 夕方まで電話番です。実働7時間の休憩は何分必要？ | [電話番と手待ち時間](https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-165.html)の扱いと、仕事から離れて休める時間。休憩と書かれた時間を無条件に使いません |
+| この店で16年間勤務しています。有休は何日？ | 16年を192か月として仮入力し、対象期間の所定労働日数と実際の出勤などを確認。前職・離職済み・将来の予定・訂正は別に検査します |
+| 皆勤手当で不利になると年休を取れない。年休の付与日数も知りたい | [皆勤手当](https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-164.html)と日数の相談を両方残します |
+| 業績悪化を理由に解雇された。解雇予告は何日前？ | [整理解雇の判断材料](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html)と、予告についての日数や手当。解雇の有効性は自動判定しません |
+| 有期契約を更新し続けて5年を超えました。会社から雇止めを告げられました | [更新の扱い](https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html)を説明し、無期転換を別に確認。「5年超」だけから更新回数や通算月数を補いません |
+| 介護休業の規定がないと断られた。何日まで休める？ | [取得の条件](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html)と労使協定による除外を確認します。日数・回数も聞かれた場合だけ、同じ家族の取得予定などを追加で確認します |
+
+[質問の切り分け](../src/consult/plan/employment-context.ts)・[説明の根拠](../src/consult/work-scenarios.ts)・[賃金と休憩の説明](../src/consult/employment-guides.ts)・[12組の順序を両方試す検査](../test/work-scenarios.test.ts)・[ブラウザでの確認](../e2e/employment.spec.ts)で追跡できます。第3回の外部設問は改善の材料として使ったため、同じ設問での再検査と初見の成績を区別します。

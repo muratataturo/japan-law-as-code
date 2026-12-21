@@ -131,9 +131,35 @@ function leave(rule: Rule, facts: Facts, text: string, today: string) {
   const s = smallNumbers(text)
   if (!unambiguousText(s) || /(?:希望|予定|シフト次第|隔週|月ごと|変則|増減|変更|ばらばら|不定)/.test(s))
     return
+  // Do not borrow service already attached to another person.
+  const anotherWorker =
+    /(?:父|母|夫|妻|娘|息子|家族|同僚|上司|友人|親戚|知人|前任者|同居人|兄|姉|弟|妹|彼女|彼)(?:の勤続|が|は|も|の勤務)|(?:[A-Z一-龯ぁ-ん]{1,6}さん|同僚|友人)は.{0,20}(?:勤務|勤続|入社|勤め)/.test(
+      s,
+    )
+  // A duration preceding a job or an occupation is usable only when the
+  // worker describes continuing service. A reference period is not tenure.
+  if (
+    !anotherWorker &&
+    !/前職|転職|退職|再雇用|前の(?:職場|会社)|別(?:の|会社)|掛け持ち|かけもち|掛持ち|派遣先|合計|通算|間のうち|過去|以内|他社|見込|予定|休職|休業|(?:数|何)年|約\d|およそ|ほど|未満|以上|超え|断続|勤めていま(?:した|せん)|働いていま(?:した|せん)/.test(
+      s,
+    ) &&
+    (s.match(/半年|\d+年|\d+(?:か|ヶ|カ|箇)月/g) ?? []).length === 1
+  ) {
+    capture(
+      rule,
+      facts,
+      'months',
+      s,
+      /(?<![\d.])([1-9]\d?年)間(?:、|,)?(?:ずっと|同じ会社で|この会社で)?(?:[一-龯ァ-ヴー]{1,12}として)?(?:勤めて|働いて|勤務して|在籍して)(?:いる|います|おります|きました|きた|ます)(?!が終|かどうか)/g,
+      today,
+    )
+  }
   // Do not infer employment duration from the length of an absence or the age of the employee.
   if (
-    !/前職|転職|退職|別の会社|掛け持ち|かけもち|掛持ち/.test(s) &&
+    !anotherWorker &&
+    !/前職|転職|退職|別の会社|掛け持ち|かけもち|掛持ち|もう辞め|昨年入社|だけ勤務しました|だけ働きました/.test(
+      s,
+    ) &&
     (s.match(/半年|\d+年(?!間)|\d+(?:か|ヶ|カ|箇)月/g) ?? []).length === 1
   )
     capture(
@@ -217,7 +243,15 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
           .normalize('NFKC')
           .replace(/(?<![\d./-])(\d{4})([/-])(\d{1,2})\2(\d{1,2})(?=から\d)/g, '$1年$3月$4日')
       : question
-  const normalized = rule.id === 'childamount' ? childLabels(original) : original
+  const normalized =
+    rule.id === 'childamount'
+      ? childLabels(original)
+      : rule.id === 'leave'
+        ? original.replace(
+            /((?:会社|職場|事業所)(?:によって|ごとに)(?:年次有給休暇|年休|有休|休暇|有給休暇)?の?(?:取[り]?扱い|制度|決まり|ルール)(?:は|が))違う(?=の|[?？。]|$)/g,
+            '$1異なる',
+          )
+        : original
   const input =
     rule.id === 'jobcover'
       ? original.replace(/見込み/g, '見込')

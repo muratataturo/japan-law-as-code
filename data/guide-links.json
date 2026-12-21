@@ -630,5 +630,77 @@
   "taxdate": {
     "title": "横浜市　個人住民税の特別徴収、令和8年度の発送日",
     "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/20120330144100.html"
+  },
+  "trialDismiss": {
+    "title": "埼玉県　試用期間中の解雇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1204-151.html"
+  },
+  "commonDues": {
+    "title": "埼玉県　賃金からの天引き",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html"
+  },
+  "paidTiming": {
+    "title": "埼玉県　年休の時季変更権",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-162.html"
+  },
+  "paidReturn": {
+    "title": "埼玉県　定年再雇用と年次有給休暇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-163.html"
+  },
+  "paidAttendance": {
+    "title": "埼玉県　年休取得と皆勤手当",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-164.html"
+  },
+  "onCall": {
+    "title": "埼玉県　昼休みの電話番と休憩時間",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-165.html"
+  },
+  "noDismiss": {
+    "title": "埼玉県　法律で禁止されている解雇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-171.html"
+  },
+  "serviceWorker": {
+    "title": "埼玉県　委託契約と退職の申入れ",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-174.html"
+  },
+  "partRules": {
+    "title": "埼玉県　パートタイム労働者と就業規則",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-188.html"
+  },
+  "fixedRenew": {
+    "title": "埼玉県　契約の更新と雇止め",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html"
+  },
+  "childLeave": {
+    "title": "埼玉県　育児休業制度と事業主の対応",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-193.html"
+  },
+  "careEligibility": {
+    "title": "厚生労働省　介護休業の対象者と除外要件",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html"
+  },
+  "worker": {
+    "title": "厚生労働省　労働者とは",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html"
+  },
+  "paidSafeguard": {
+    "title": "厚生労働省　年次有給休暇の付与と不利益な取扱い",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html"
+  },
+  "savingRules": {
+    "title": "厚生労働省　社内預金と給与からの控除",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q1.html"
+  },
+  "earlyEnd": {
+    "title": "埼玉県　有期労働契約を期間途中で終了した場合の賃金",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-190.html"
+  },
+  "leaveBuy": {
+    "title": "長野労働局　年次有給休暇に関する相談・退職時の取扱い（PDF 11頁）",
+    "url": "https://jsite.mhlw.go.jp/nagano-roudoukyoku/content/contents/roudoujyouken_handbook202602-19.pdf#page=11"
+  },
+  "fixedNotice": {
+    "title": "厚生労働省　有期雇用労働者の雇止めの事前予告（PDF 45頁）",
+    "url": "https://www.mhlw.go.jp/content/11901000/001211122.pdf#page=45"
   }
 }

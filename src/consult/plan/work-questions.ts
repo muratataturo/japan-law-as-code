@@ -1,3 +1,5 @@
+import { businessReasonOnly, forbiddenDismissal } from './employment-context.ts'
+
 // Match the requested decision, not every legal noun in the narrative.
 // Use the original expression as the visible trigger and for topic ordering.
 const standard = /労働基準法|労基法|法令|法定|法律/
@@ -10,6 +12,7 @@ const shortNotice =
   /[0-9一二三四五六七八九十]+日(?:以[上内])?前.{0,5}(?:に)?(?:解雇の?)?予告|予告(?:の)?(?:日数|期間)(?:が|は|の)?(?:短|何日|足り|不足|[0-9一二三四五六七八九十]+日)/
 export const noticeTiming = (q: string) =>
   dismissed.test(q) &&
+  !businessReasonOnly(q) &&
   (sudden.test(q) ||
     shortNotice.test(q) ||
     /(?:たった今|急に|いきなり|突然).{0,15}来なくて(?:いい|よい)/.test(q)) &&
@@ -17,9 +20,10 @@ export const noticeTiming = (q: string) =>
 export const arbitraryDismissal = (q: string) =>
   dismissed.test(q) &&
   !/(?:制限|禁止).{0,35}(?:以外|除い)|解雇(?:制限|の?禁止)を除/.test(q) &&
-  /どのような場合でも|どんな(?:場合|理由|とき)でも|いつでも|自由に|どのような事情でも|無条件で|禁止される(?:時期|期間|場合)|制限される(?:時期|期間|場合)/.test(
-    q,
-  )
+  (forbiddenDismissal.test(q) ||
+    /どのような場合でも|どんな(?:場合|理由|とき)でも|いつでも|自由に|どのような事情でも|無条件で|禁止される(?:時期|期間|場合)|制限される(?:時期|期間|場合)/.test(
+      q,
+    ))
 const noCap =
   /無制限|青天井|何時間(?:で|して|させて)?も|いくらでも|制限(?:が|は)?な[いく]|上限(?:が|は)?な[いく]|際限なく/
 export const unlimitedWork = (q: string) =>
@@ -121,6 +125,15 @@ export function employmentIntents(s: string, topics: Map<string, string>, remove
   const offer = (id: string, evidence: RegExp) => {
     const cue = s.match(evidence)?.[0]
     if (cue && !topics.has(id)) topics.set(id, cue)
+  }
+  if (
+    /(?:労働時間|実働時間)(?:の上限|の原則|の最低基準)(?:と|や|、|,)法定休日(?:は|も|について)?(?:教えて|知りたい|[?。]|$)|法定休日(?:と|や|、|,)(?:労働時間|実働時間)の(?:上限|原則|最低基準)/.test(
+      s,
+    ) &&
+    !specialHours.test(s)
+  ) {
+    offer('hours', /労働時間|実働時間/)
+    offer('dayoff', /法定休日/)
   }
   const schedule = sharedSchedule(s)
   if (schedule && !specialHours.test(s)) {

@@ -1105,5 +1105,131 @@
     "sha256": "3442d64e2e954d2c425e32abe71f2f7a3de22d37d6c282fc3be44e0889c19497",
     "bytes": 155154,
     "checked": "2026-12-21"
+  },
+  "trialDismiss": {
+    "title": "埼玉県　試用期間中の解雇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1204-151.html",
+    "sha256": "7de0793679484b2c31fbfc9c8d796d61e7c5f0cee8b0182ae2fa21d918da7b13",
+    "bytes": 24408,
+    "checked": "2026-12-21"
+  },
+  "commonDues": {
+    "title": "埼玉県　賃金からの天引き",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html",
+    "sha256": "81e5be6a6e164c04aeb6b4483e7af8277370163f40136346dd947d3263e7f842",
+    "bytes": 23694,
+    "checked": "2026-12-21"
+  },
+  "paidTiming": {
+    "title": "埼玉県　年休の時季変更権",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-162.html",
+    "sha256": "fc586880a8912294f6eee512a2b0238751a9766b8a7e9449a31961aa2b6113ab",
+    "bytes": 24870,
+    "checked": "2026-12-21"
+  },
+  "paidReturn": {
+    "title": "埼玉県　定年再雇用と年次有給休暇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-163.html",
+    "sha256": "e5a584275304afb9ed2f831e576d97850661af4ceadf53498a2e4f03cd947912",
+    "bytes": 23536,
+    "checked": "2026-12-21"
+  },
+  "paidAttendance": {
+    "title": "埼玉県　年休取得と皆勤手当",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-164.html",
+    "sha256": "96df7491d07663ea01caa94e123fef9e0ece7bc87e71fc5f85830fac431cd1c0",
+    "bytes": 23443,
+    "checked": "2026-12-21"
+  },
+  "onCall": {
+    "title": "埼玉県　昼休みの電話番と休憩時間",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-165.html",
+    "sha256": "f171931e05888155bff430c603714adeb1e00cd5ff3a5d8d0227deba0aca8d50",
+    "bytes": 25100,
+    "checked": "2026-12-21"
+  },
+  "noDismiss": {
+    "title": "埼玉県　法律で禁止されている解雇",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-171.html",
+    "sha256": "0f3a4ad759e3b4eb0d823268ebced9c1adfb05cbf1f8fab4190e8b20efbb67f0",
+    "bytes": 25248,
+    "checked": "2026-12-21"
+  },
+  "serviceWorker": {
+    "title": "埼玉県　委託契約と退職の申入れ",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-174.html",
+    "sha256": "9d4660b4bd3ff08c602a705f190d3cef79de4b24dd9593ff09fce1ab4a715438",
+    "bytes": 25863,
+    "checked": "2026-12-21"
+  },
+  "partRules": {
+    "title": "埼玉県　パートタイム労働者と就業規則",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-188.html",
+    "sha256": "48e5316c94467fcc71307f4c76cf069df09b3ba2ad39e13f11089f32e3be6c7f",
+    "bytes": 24123,
+    "checked": "2026-12-21"
+  },
+  "fixedRenew": {
+    "title": "埼玉県　契約の更新と雇止め",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html",
+    "sha256": "92498ebe634a80176b5011e43e0c74bb2e531603923fabed1de309b4e201302e",
+    "bytes": 29285,
+    "checked": "2026-12-21"
+  },
+  "childLeave": {
+    "title": "埼玉県　育児休業制度と事業主の対応",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-193.html",
+    "sha256": "4b0b84d574e7bad1afbeb84c1e6ad75328c948818f9e82ecfbd2a17256d09ce2",
+    "bytes": 24483,
+    "checked": "2026-12-21"
+  },
+  "careEligibility": {
+    "title": "厚生労働省　介護休業の対象者と除外要件",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html",
+    "sha256": "0b72cc030db12d23993f1105ca248f999e836151f27be9e17110a79b40ae1e42",
+    "bytes": 23339,
+    "checked": "2026-12-21"
+  },
+  "worker": {
+    "title": "厚生労働省　労働者とは",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html",
+    "sha256": "650efe11abb77bbfa50bb2f8de3ed95839ce6919c71aa53ad0228a3ec13b930f",
+    "bytes": 58846,
+    "checked": "2026-12-21"
+  },
+  "paidSafeguard": {
+    "title": "厚生労働省　年次有給休暇の付与と不利益な取扱い",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html",
+    "sha256": "9ea82264fbfcf5ac7c9b34a5397f3126b5828f42c87ed7a1be7eb5e77bfbe205",
+    "bytes": 31541,
+    "checked": "2026-12-21"
+  },
+  "savingRules": {
+    "title": "厚生労働省　社内預金と給与からの控除",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q1.html",
+    "sha256": "5aca1f2dc2a5987c42aa30947973af6a6c2406157024c3a527d7c0c976728f9c",
+    "bytes": 17184,
+    "checked": "2026-12-21"
+  },
+  "earlyEnd": {
+    "title": "埼玉県　有期労働契約を期間途中で終了した場合の賃金",
+    "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-190.html",
+    "sha256": "65510210b38c737285d016debc85773bda4c21f8ac0c11bb0c43b4a0ced418d1",
+    "bytes": 25348,
+    "checked": "2026-12-21"
+  },
+  "leaveBuy": {
+    "title": "長野労働局　年次有給休暇に関する相談・退職時の取扱い（PDF 11頁）",
+    "url": "https://jsite.mhlw.go.jp/nagano-roudoukyoku/content/contents/roudoujyouken_handbook202602-19.pdf#page=11",
+    "sha256": "4be06dd7526153220a2ccd9f92045e6495412d1f8c7252934bb2aa7d57970c05",
+    "bytes": 987725,
+    "checked": "2026-12-21"
+  },
+  "fixedNotice": {
+    "title": "厚生労働省　有期雇用労働者の雇止めの事前予告（PDF 45頁）",
+    "url": "https://www.mhlw.go.jp/content/11901000/001211122.pdf#page=45",
+    "sha256": "8d906b75a726fc2c684512c14256b72cc0ef8d0846cf6b07c2a18ef541173760",
+    "bytes": 2460790,
+    "checked": "2026-12-21"
   }
 }

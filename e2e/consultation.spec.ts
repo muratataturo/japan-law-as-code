@@ -335,7 +335,7 @@ test('幅320pxで質問から読み取った条件を見直し、質問や入力
   ] as const) {
     await ask(page, q)
     await expect(page.locator('.ask-read button')).toHaveCount(rows)
-    await expect(page.locator('.ask-body h2')).toBeFocused()
+    await expect(page.locator('.ask-body h2[data-ask-focus]')).toBeFocused()
     await expect
       .poll(
         async () =>
@@ -343,7 +343,7 @@ test('幅320pxで質問から読み取った条件を見直し、質問や入力
             const bottom = document.querySelector('.rail')!.getBoundingClientRect().top
             return [
               ...document.querySelectorAll<HTMLElement>(
-                '.ask-body h2,.ask-read button,.ask-reply-row,.ask-options button',
+                '.ask-body h2[data-ask-focus],.ask-read button,.ask-reply-row,.ask-options button',
               ),
             ]
               .filter((el) => {
