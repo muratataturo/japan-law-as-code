@@ -340,7 +340,7 @@
   letter-spacing: 0.025em;
   line-height: 1.5;
 }
-.ask-body h2 {
+.ask-body h2:where(:not(.topic-note > h2)) {
   font-size: clamp(21px, 1.65vw, 27px);
   font-weight: 670;
   line-height: 1.65;
@@ -963,7 +963,7 @@
     border-radius: 14px;
     padding: 18px;
   }
-  .ask-body h2 {
+  .ask-body h2:where(:not(.topic-note > h2)) {
     font-size: 20px;
     margin: 14px 0 6px;
     line-height: 1.58;
@@ -1160,7 +1160,7 @@
   .ask-top h1 {
     font-size: 20px;
   }
-  .ask-body h2 {
+  .ask-body h2:where(:not(.topic-note > h2)) {
     font-size: 18px;
   }
   .ask-options.quick-answers button:has(small) {
