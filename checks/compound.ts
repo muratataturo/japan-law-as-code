@@ -1526,7 +1526,7 @@ export const divorceExamples: ConsultExample[] = [
     fields: { legalcare: { divorce: '2026-04-10', minors: null }, jointcare: { authority: null, act: null } },
   },
   {
-    question: '共同親権で単独行使できる？ 別件で財産分与の期限も知りたい。',
+    question: '共同親権で単独行使できる？ 併せて財産分与の期限も知りたい。',
     expected: ['jointcare', 'assetlimit'],
     fields: { jointcare: { act: null }, assetlimit: { divorce: null } },
   },

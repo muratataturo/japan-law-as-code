@@ -24,7 +24,7 @@ function eventDate(q: string, installment: boolean) {
       : /(?:離婚(?:の)?(?:成立日|した日|が成立した日)|離婚日|離婚したの)(?:は|が|:)?$/
     const suffix = installment
       ? /^(?:に)?(?:(?:養育費(?:債権)?(?:が|の)?)?(?:発生した|生じた|発生分|発生の|発生[。!?、]|発生$))/
-      : /^(?:に|付で)?(?:協議)?離婚(?:が成立|成立|し(?:ました|た|て|、|$)|[。!?、,]|$)/
+      : /^(?:に|付で)?(?:協議)?離婚(?:が成立|成立|済み?|し(?:ました|た|て|、|$)|[。!?、,]|$)/
     if (!prefix.test(head) && !suffix.test(tail)) continue
     if (installment && !/養育費/.test(head.split(/[。!?;]+/).at(-1)! + tail.split(/[。!?;]+/)[0])) continue
     if (

@@ -6,7 +6,7 @@ import { fieldError, validDate, type Rule, type Scalar, type Facts, type Field }
 import { minutes, yen } from '../router/inputs.ts'
 import { calendar } from './dates.ts'
 import { smallNumbers } from './numbers.ts'
-import { japanDay } from './options.ts'
+import { japanDay, optionsFor } from './options.ts'
 import { yenAmount } from './plan/salary-input.ts'
 import { parsePercent } from './percent.ts'
 
@@ -94,6 +94,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
+    if (key === 'divorce' || key === 'arose') {
+      const day = optionsFor(rule, key, facts, today).find((o) => o.label === s)?.value
+      if (typeof day === 'string') s = day
+    }
     if (key === 'divorce')
       s = s
         .replace(/^(?:離婚(?:成立)?日|離婚したの)(?:は|が|:)?/, '')

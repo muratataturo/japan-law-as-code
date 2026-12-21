@@ -7,6 +7,14 @@ import { begin } from '../src/consult/plan/index.ts'
 import { proposeFollowUp, extendConsult } from '../src/consult/plan/followup.ts'
 import { observe } from '../checks/external/score.ts'
 
+test('一つの入力で三つの相談が独立している場合、養育や所得等の事実を持ち越さない', () => {
+  const questions = ['18歳で喫煙できますか？', '共同親権で単独行使できる？', '財産分与の期限も知りたい。']
+  const actual = readRequests(questions[0] + ' 話は変わりますが、' + questions[1] + ' 別件で' + questions[2])
+  assert.deepEqual(
+    actual.map((x) => x.initial),
+    questions.map((q) => begin(q)),
+  )
+})
 test('各分野の質問を独立に組み合わせ、最初の条件・候補・保留を1件ずつの結果と照合する', () => {
   const rows = [...single.map((x) => x.question), ...compoundExamples.map((x) => x.question)]
   const other = [

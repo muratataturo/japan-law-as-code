@@ -510,7 +510,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'divorce-two',
-    question: '法定養育費の月額と、別件で養育費の先取特権の限度額を知りたい。',
+    question: '法定養育費の月額と、取決め済みの養育費の先取特権の限度額を比べたい。',
     cases: ['legalcare-one', 'carepriority-one'],
   },
 ]

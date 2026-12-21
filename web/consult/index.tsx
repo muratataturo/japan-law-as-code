@@ -317,7 +317,9 @@ function Single({
     !guides.length &&
     !weatherOnly
   const missing = canSearch ? missingDetails(text) : undefined
-  const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides)
+  const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides).filter(
+    (n) => context?.subject !== 'support' || !n.startsWith('通常の養育費'),
+  )
   const linkedText = lookup && !lookup.lookup && (
     <details className="linked-article" key={text}>
       <summary>質問で指定した条文を読む　{lookup.requests.length}件</summary>

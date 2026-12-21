@@ -183,9 +183,9 @@ export function japanDay(now = new Date()) {
 function dates(key: string, facts: Facts, today: string): Option[] {
   if (key === 'divorce' || key === 'arose')
     return [
-      { value: '2026-03-31', label: '2026年3月31日' },
-      { value: '2026-04-01', label: '2026年4月1日' },
-      { value: '2026-04-30', label: '2026年4月30日' },
+      { value: '2026-03-31', label: '施行前日' },
+      { value: '2026-04-01', label: '施行日' },
+      { value: '2026-04-30', label: '施行月末' },
     ]
   if (key === 'born' || key === 'workerBirth') return []
   if (key === 'coveredDay') {
