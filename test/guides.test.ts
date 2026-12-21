@@ -13,6 +13,21 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'leave-buy': '退職時、残った年休の買い取りは会社の義務ですか',
+  'renewal-notice': '雇止めの予告は何日前？',
+  'break-freedom': '職場の休憩時間に私用の電話をかけてもいいですか',
+  'trial-grounds': '試用期間中に本採用を拒否されたら？',
+  'economic-dismissal': '経営悪化を理由に解雇と言われた。辞めなければならない？',
+  'dismissal-bans': 'どんな解雇が禁止されていますか',
+  'leave-timing': '年休の希望日が同僚と重なったら取れない？',
+  'leave-renewal': '定年後に再雇用されたら年休を引き継げますか',
+  'work-relation': '業務委託ですが、会社から指揮命令されます。労働者に当たりますか',
+  'part-rules': 'パート用の就業規則は必要ですか',
+  'work-renewal': '有期契約で雇止めを通告されたら？',
+  'parent-refusal': '育休を申し出たら会社に制度がないと断られました',
+  'care-entry': '介護休業の対象者は？',
+  'fixed-pay': '有期契約の途中で解雇されたら残りの賃金を請求できる？',
+  'work-savings': '会社から社内預金を強制されました。断れますか',
   'family-adoption': '共同親権で養子縁組の承諾が片方から得られないときは',
   'family-waiver': '相続放棄の申述の方法は？',
   'family-limited': '限定承認は兄弟一人で申し立てられる？',
@@ -200,10 +215,12 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
     assert.ok(question, g.id)
     assert.deepEqual(
       guidesFor(question).map((x) => x.id),
-      [g.id],
+      ['economic-dismissal', 'dismissal-bans'].includes(g.id) ? ['dismissal-validity', g.id] : [g.id],
       question,
     )
     const selected: Record<string, string[]> = {
+      'dismissal-bans': ['protection'],
+      'parent-refusal': ['parententry'],
       'surcharge-branch': ['surcharge'],
       'pension-household': ['national'],
       'pension-coverage': ['national'],

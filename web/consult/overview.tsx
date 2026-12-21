@@ -27,16 +27,17 @@ export function TopicNote({
   related?: ReactNode
 }) {
   const info = overview(id)
+  const Heading = index === undefined ? 'h2' : 'h3'
   return (
     <div data-overview={id} className="topic-note">
-      <h3>
+      <Heading>
         {index !== undefined && (
           <span aria-hidden className="plan-no">
             {index + 1}
           </span>
         )}
         {info.name}
-      </h3>
+      </Heading>
       <Principle text={info.summary} />
       <details className="note-sources">
         <summary aria-label={info.name + 'の根拠'}>

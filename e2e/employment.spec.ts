@@ -58,3 +58,23 @@ test('一般の勤務時間・休日の頻度・協定の上限・割増率を�
   await checkA11y(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('現職で明示した16年間だけを月数にし、出勤率の分母を聞き返せる', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 })
+  await submit(page, 'この会社で16年間勤務しています。年休は何日付与されますか？')
+  const main = page.locator('main')
+  await expect(main).toContainText('192か月')
+  await expect(main).toContainText('働くことになっていた日は全部で何日')
+  await expect(page.getByRole('button', { name: '240日', exact: true })).toBeVisible()
+  await checkA11y(page)
+})
+
+test('社内に介護休業規定がないと言われた人を日数の入力に誘導しない', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 740 })
+  await submit(page, '母の介護休業を申し出たら、会社から制度がないと言われた。')
+  await expect(page.locator('.guide[open]')).toContainText('継続雇用1年未満')
+  await expect(page.locator('.guide[open]')).toContainText('労使協定')
+  await expect(page.locator('.guide a[href*="ryouritsu/kaigo/leave/"]')).toBeVisible()
+  await expect(page.locator('#consult-reply, .stage-question')).toHaveCount(0)
+  await checkA11y(page)
+})

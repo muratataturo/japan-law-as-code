@@ -32,6 +32,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.city.taito.lg.jp' ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||
+      u.hostname === 'www.pref.saitama.lg.jp' ||
       u.hostname === 'www.police.pref.chiba.jp' ||
       u.hostname === 'www.keishicho.metro.tokyo.lg.jp')
   )

@@ -1,3 +1,4 @@
+import { premiumOverview } from './employment-context.ts'
 import { employmentIntents, noticeTiming, unlimitedWork } from './work-questions.ts'
 import { workloadArticle, workloadGoal } from '../provision-questions.ts'
 
@@ -83,6 +84,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
     remove('workload')
   if (
     /(?:残業代|残業手当|割増賃金).{0,9}(?:計算|いくら|何円|払われ|金額|いくらもらえ)/.test(s) &&
+    !premiumOverview(s) &&
     !/割増率|何[%割倍]|何パーセント/.test(s)
   )
     remove('premium')

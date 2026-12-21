@@ -1,3 +1,12 @@
+import { scenarioAnswers, workScenarios } from './work-scenarios.ts'
+import {
+  onTrial,
+  businessDismissal,
+  commonDeduction,
+  minEntitlement,
+  lostLeavePay,
+  telephoneDuty,
+} from './plan/employment-context.ts'
 import type { Guidance } from './guides.ts'
 import {
   arbitraryDismissal,
@@ -61,9 +70,9 @@ export const employmentAdvice = {
     answer:
       '原則は、通貨で、本人に直接、全額を、毎月1回以上、一定の期日に支払うことです。額には最低賃金法による下限があります。',
     limit:
-      '法令に基づく控除、労使協定に基づく一定の控除、本人の同意を得た口座振込などには例外があります。賞与等では支払時期の扱いが異なります。',
+      '法令や書面の労使協定に基づく一定の控除には例外があります。共済掛金などを引かれている場合は協定の内容と明細を確認してください。本人の同意を得た口座振込や賞与等の支払時期にも例外があります。',
     refs: ['labor.24.1', 'labor.24.2', 'workrules.7_2.1', 'wage.4.1'],
-    sources: ['payRules'],
+    sources: ['payRules', 'commonDues'],
   },
   'yearly-salary': {
     title: '年俸制でも法定時間外の割増賃金は原則必要です',
@@ -102,12 +111,13 @@ export const employmentAdvice = {
     sources: ['halfLeave'],
   },
   'break-split': {
-    title: '分けた休憩も、仕事から離れて休めることが必要です',
+    title: '休憩には、仕事から離れて自由に過ごせる時間が必要です',
     answer:
       '労働時間の途中で休憩を分割することはできます。実際の労働時間が6時間を超えると計45分以上、8時間を超えると計60分以上が必要です。電話対応などで仕事から離れられない時間は休憩に数えません。',
-    limit: '各回の長さや待機の指示を確認します。一斉に与える原則と労使協定等による例外も別に確認します。',
+    limit:
+      '電話番のため拘束される手待ち時間は労働時間です。待機の指示や実際に仕事から離れられたかを確認します。一斉に与える原則と労使協定等による例外も別に確認します。',
     refs: ['labor.34'],
-    sources: ['pause'],
+    sources: ['pause', 'onCall'],
   },
   'minimum-setting': {
     title: '地域別最低賃金は審議会の意見を聴いて決めます',
@@ -135,16 +145,24 @@ export const employmentAdvice = {
     refs: ['elder.8.1', 'elder.9.1'],
     sources: ['pensionEmployer'],
   },
+  ...workScenarios,
 } satisfies Record<string, Guidance>
 export type EmploymentKey = keyof typeof employmentAdvice
 
 export function employmentAnswers(q: string) {
   const topics = new Set<EmploymentKey>()
   if (/外国法|海外勤務|外国の法律|国外で|海外の会社|国家公務員|地方公務員/.test(q)) return topics
+  scenarioAnswers(q, (id) => topics.add(id))
+  if (commonDeduction(q) || (minEntitlement.test(q) && !/保険料|助成金|給付金|補償|平均賃金/.test(q)))
+    topics.add('pay-method')
+  if (lostLeavePay(q)) topics.add('leave-wage')
+  if (telephoneDuty(q)) topics.add('break-split')
   if (changedShift(q)) topics.add('shift-change')
   const dismissal = /解雇|クビ|首に(?:され|なっ)/.test(q)
   if (dismissal && !/離職票|証明書|解雇予告除外認定/.test(q)) {
     if (
+      onTrial(q) ||
+      businessDismissal(q) ||
       arbitraryDismissal(q) ||
       /有効|無効|正当|不当|許され|自由に|合理的|解雇権|濫用|解雇されますか|解雇できる|クビにできる/.test(q)
     )
