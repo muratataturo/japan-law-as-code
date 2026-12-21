@@ -36,6 +36,7 @@
     "external:sample": "node scripts/sample-external.ts",
     "retrieval:download": "node scripts/retrieval-material.ts --download",
     "retrieval:replay": "node scripts/replay-retrieval.ts",
+    "retrieval:expanded": "node scripts/replay-expanded.ts",
     "external:second": "node scripts/sample-second.ts",
     "external:second:replay": "node scripts/replay-second.ts",
     "external:replay": "node scripts/replay-external.ts",

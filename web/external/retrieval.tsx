@@ -22,6 +22,9 @@ import report from '../../checks/retrieval/first.json' with { type: 'json' }
 import post from '../../checks/retrieval/diagnostics.json' with { type: 'json' }
 import plan from '../../checks/retrieval/plan.json' with { type: 'json' }
 import manifest from '../../data/articles.lock.json' with { type: 'json' }
+import expanded from '../../checks/retrieval/expanded.json' with { type: 'json' }
+import extra from '../../checks/retrieval/expanded.jsonl?raw'
+import type { ExpandedRow, Method } from '../../checks/retrieval/expanded.ts'
 import raw from '../../checks/retrieval/first.jsonl?raw'
 import marks from '../../checks/retrieval/witness.jsonl?raw'
 import {
@@ -41,13 +44,23 @@ const rows: LookupRow[] = raw
   .trim()
   .split('\n')
   .map((s) => JSON.parse(s))
+const after = extra
+  .trimEnd()
+  .split('\n')
+  .map((s) => JSON.parse(s) as ExpandedRow)
+const paired = new Map(after.map((r) => [r.id, r]))
+const afterScore = expanded.originalReferences
 const witnesses: WitnessRow[] = marks
   .trim()
   .split('\n')
   .map((s) => JSON.parse(s))
 const positions = new Map(witnesses.map((m) => [m.id, m.matches]))
 const names = new Map(manifest.entries.map((v) => [v.key, v]))
-const headings: Record<Condition, string> = {
+type View = Condition | Method
+const headings: Record<View, string> = {
+  same69: '69法令・再検査',
+  expanded146: '146法令・再検査',
+  bigram146: '146法令・BM25',
   bigram57: '57法令・BM25',
   candidate57: '57法令・新方式',
   bigram69: '69法令・BM25',
@@ -56,8 +69,11 @@ const headings: Record<Condition, string> = {
 const methods: Condition[] = ['candidate69', 'bigram69', 'candidate57', 'bigram57']
 const score = report.scores.candidate69
 const pct = (n: number, d: number) => (d ? ((100 * n) / d).toFixed(1) + '%' : '—')
-const rank = (r: LookupRow, k: Condition = 'candidate69') =>
-  r.results[k].findIndex((v) => r.references.includes(v)) + 1
+const compared: Method[] = ['same69', 'expanded146', 'bigram146']
+const values = (r: LookupRow, k: View): string[] =>
+  'same69' === k || k === 'expanded146' || k === 'bigram146' ? paired.get(r.id)![k] : r.results[k]
+const rank = (r: LookupRow, k: View = 'candidate69') =>
+  values(r, k).findIndex((v) => r.references.includes(v)) + 1
 const outcome = (r: LookupRow) =>
   !r.references.length ? 'none' : !rank(r) ? 'miss' : rank(r) === 1 ? 'first' : 'later'
 const legend = {
@@ -76,6 +92,8 @@ const filters: [string, string, (row: LookupRow) => boolean][] = [
   ]),
   ['gain', '新方式だけ一致', (r) => post.gained.includes(r.id)],
   ['loss', 'BM25だけ一致', (r) => post.lost.includes(r.id)],
+  ['expanded-loss', '収録拡大で圏外', (r) => expanded.corpus.lost.includes(r.id)],
+  ['expanded-change', '収録拡大で順位・候補が変化', (r) => expanded.corpus.changed.includes(r.id)],
   ['empty', '候補が空', (r) => !r.results.candidate69.length],
   ['unnumbered', '条番号の表記なし', (r) => !post.number.includes(r.id)],
   ['choice', '定型句だけの設問', (r) => post.choiceOnly.includes(r.id)],
@@ -161,6 +179,51 @@ function Overview({ pick }: { pick: (key: string) => void }) {
           <p>BM25は連続した2文字の出現頻度などを利用。新方式は見出し、法令名、同じ項での一致も使います。</p>
         </section>
       </div>
+      <section className="qa-expanded panel">
+        <div>
+          <h2>収録範囲を広げた後の再検査</h2>
+          <p>
+            初回と同じ140問、同じ照合先で比較しています。検索方法を更新した69法令では全問で候補と順序が同じでした。146法令では
+            {expanded.corpus.changed.length}問で順位や候補が変わりました。
+          </p>
+          <div className="qa-expanded-tools">
+            <button className="text-link" onClick={() => pick('expanded-loss')}>
+              上位5条から外れた{expanded.corpus.lost.length}問 <ChevronRight size={14} aria-hidden />
+            </button>
+            <button className="text-link" onClick={() => pick('expanded-change')}>
+              変化した{expanded.corpus.changed.length}問 <ChevronRight size={14} aria-hidden />
+            </button>
+            <button
+              className="text-link"
+              onClick={() => downloadJson({ report: expanded, initial: rows, rows: after }, 'law-search-146')}
+            >
+              <ArrowDownToLine size={14} aria-hidden />
+              再検査を保存
+            </button>
+          </div>
+        </div>
+        <div>
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">再検査</th>
+                <th scope="col">先頭</th>
+                <th scope="col">上位5条</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compared.map((k) => (
+                <tr key={k}>
+                  <th scope="row">{headings[k]}</th>
+                  <td>{afterScore[k].top1}問</td>
+                  <td>{afterScore[k].top5}問</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <External href={github('docs/retrieval-expanded.md')}>既知の質問での検査方法と限界</External>
+        </div>
+      </section>
       <details className="qa-method panel">
         <summary>
           <FileCheck2 size={18} />
@@ -348,7 +411,11 @@ function CheckMatch({ item, sample }: { item: Witness; sample?: Sample }) {
 }
 
 function Study({ row, sample }: { row: LookupRow; sample?: Sample }) {
-  const [method, select] = useState<Condition>('candidate69')
+  const [method, select] = useState<View>('candidate69')
+  const found = values(row, method)
+  const revised = paired.get(row.id)!
+  const changed = expanded.corpus.changed.includes(row.id)
+  const position = (k: View) => (rank(row, k) ? rank(row, k) + '位' : '圏外')
   const [show, setShow] = useState(false)
   const refs = positions.get(row.id)!
   const rating = rank(row, method)
@@ -390,25 +457,37 @@ function Study({ row, sample }: { row: LookupRow; sample?: Sample }) {
           )}
         </>
       )}
+      {changed && (
+        <div className="qa-change">
+          <strong>{row.references.length ? '収録範囲と最初の一致' : '候補が変化・照合先なし'}</strong>
+          {row.references.length > 0 && (
+            <span>
+              69法令　{position('same69')}　→　146法令　{position('expanded146')}
+            </span>
+          )}
+          <button
+            className="text-link"
+            onClick={() => select(method === 'expanded146' ? 'candidate69' : 'expanded146')}
+          >
+            {method === 'expanded146' ? '初回の候補に戻る' : '拡張後の候補を見る'}
+          </button>
+        </div>
+      )}
       <div className="qa-switch">
-        <h4>検索候補　{row.results[method].length}件</h4>
-        <select
-          aria-label="比較する検索方法"
-          value={method}
-          onChange={(e) => select(e.target.value as Condition)}
-        >
-          {methods.map((k) => (
+        <h4>検索候補　{found.length}件</h4>
+        <select aria-label="比較する検索方法" value={method} onChange={(e) => select(e.target.value as View)}>
+          {[...methods, ...compared].map((k) => (
             <option key={k} value={k}>
               {headings[k]}
             </option>
           ))}
         </select>
       </div>
-      {!row.results[method].length ? (
+      {!found.length ? (
         <p>この方法は候補を返しませんでした。</p>
       ) : (
         <ol>
-          {row.results[method].map((ref, i) => (
+          {found.map((ref, i) => (
             <li key={ref} className={row.references.includes(ref) ? 'is-match' : ''}>
               <b>{i + 1}位</b>
               <RefLink id={ref} />
@@ -437,6 +516,8 @@ function Study({ row, sample }: { row: LookupRow; sample?: Sample }) {
             downloadJson(
               {
                 version: report.candidate,
+                recheck: { version: expanded.pins.expanded, row: revised },
+                selected: method,
                 protocol: report.protocol,
                 source: report.source,
                 row,
@@ -473,6 +554,7 @@ export default function Retrieval({ initial }: { initial?: string }) {
             r.id,
             ...r.references.map(title),
             ...r.results.candidate69.map(title),
+            ...paired.get(r.id)!.expanded146.map(title),
             samples?.get(r.id)?.question ?? '',
           ].join(' '),
         ).includes(key)),
