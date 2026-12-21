@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useImperativeHandle, type Ref, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ChevronDown, ChevronLeft, ChevronRight, Download, ArrowUpRight } from 'lucide-react'
 import { topicRule } from '../../src/consult/plan/topics.ts'
 import type { Mark } from '../../checks/external/score.ts'
@@ -59,7 +59,9 @@ export function Entries({
   repeat = false,
   filters = repeat ? repeatFilters : firstFilters,
   badge,
+  filterRef,
 }: {
+  filterRef?: Ref<(label: string) => void>
   rows: Row[]
   details?: (r: Row) => ReactNode
   download: () => void
@@ -72,6 +74,17 @@ export function Entries({
     [filter, setFilter] = useState(0),
     [page, setPage] = useState(0)
   const list = useRef<HTMLDivElement>(null)
+  useImperativeHandle(filterRef, () => (label: string) => {
+    const index = filters.findIndex(([name]) => name === label)
+    if (index < 0) return
+    setQ('')
+    setPage(0)
+    setFilter(index)
+    requestAnimationFrame(() => {
+      list.current?.focus({ preventScroll: true })
+      list.current?.scrollIntoView({ block: 'start' })
+    })
+  })
   useEffect(() => {
     if (!initial) return
     const frame = requestAnimationFrame(() => {

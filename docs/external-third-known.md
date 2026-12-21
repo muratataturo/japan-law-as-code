@@ -1,6 +1,6 @@
 # 第3回の質問を修正後にもう一度試す
 
-[初見の記録](external-third-results.md)　·　[初見の全行](../checks/external/third-observed.jsonl)　·　[再検査の全行](../checks/external/third-known.jsonl)　·　[比較・案内本文・資料の指紋](../checks/external/third-known-report.json)
+[再検査の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/third-known)　·　[初見の記録](external-third-results.md)　·　[初見の全行](../checks/external/third-observed.jsonl)　·　[再検査の全行](../checks/external/third-known.jsonl)　·　[比較・案内本文・資料の指紋](../checks/external/third-known-report.json)
 
 **既知の設問での再検査です。** 第3回の失敗を調べてから、[道路](https://github.com/muratataturo/japan-law-as-code/pull/139)、[家事・税・個人情報](https://github.com/muratataturo/japan-law-as-code/pull/140)、[雇用](https://github.com/muratataturo/japan-law-as-code/pull/141)の処理を変更しました。新しい相談の成績は分かりません。期待値は実装担当のAIが採点前に設定しました。専門家による独立した正誤判定は受けていません。
 

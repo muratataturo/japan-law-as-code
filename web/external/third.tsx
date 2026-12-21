@@ -1,5 +1,5 @@
 import { ChevronDown, FileSearch, ArrowUpRight, Link2, Info, MoveRight } from 'lucide-react'
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import { Entries, names, type Filter } from './entries.tsx'
 import { Metrics } from './metrics.tsx'
 import { External, base, github, downloadJson } from '../ui.tsx'
@@ -11,6 +11,7 @@ import {
   type Graded3,
   type Advice3,
 } from '../../checks/external/third-report.ts'
+import type { Proofs3, Known3 } from '../../checks/external/third-known.ts'
 import type { Fraction } from '../../checks/external/score.ts'
 import plan from '../../checks/external/labels/plan.json' with { type: 'json' }
 import report from '../../checks/external/third-report.json' with { type: 'json' }
@@ -18,20 +19,24 @@ import raw from '../../checks/external/third-observed.jsonl?raw'
 import './repeat.css'
 import './second.css'
 import './third.css'
-const root = '#results/unknown/third'
-const all = raw
+export const root = '#results/unknown/third'
+export const knownRoot = root + '-known'
+export const originalRows = raw
   .trimEnd()
   .split('\n')
-  .map((s) => gradeThird(JSON.parse(s) as Attempt3))
+  .map((s) => JSON.parse(s) as Attempt3)
+const all = originalRows.map(gradeThird)
 const index = new Map(all.map((x) => [x.sample.id, x]))
 const item = (id: string) => index.get(id)!
-const route = (id: string) => root + '/' + item(id).sample.section + '/' + id
+export const route = (id: string, recheck = false) =>
+  (recheck ? knownRoot : root) + '/' + item(id).sample.section + '/' + id
 const advice: Advice3 = report.advice.candidate
-const choices = ['main', 'work', 'tax', 'family', 'privacy', 'road', 'pairs', 'two', 'mixed'] as const
-type Group = (typeof choices)[number]
-const title = (k: Group) => (k === 'main' ? '4分野の原問' : k === 'pairs' ? '合成をまとめて' : titles3[k])
+export const choices = ['main', 'work', 'tax', 'family', 'privacy', 'road', 'pairs', 'two', 'mixed'] as const
+export type Group = (typeof choices)[number]
+export const title = (k: Group) =>
+  k === 'main' ? '4分野の原問' : k === 'pairs' ? '合成をまとめて' : titles3[k]
 const summary = (k: Group) => (k === 'main' ? report.main : k === 'pairs' ? report.pairs : report.groups[k])
-const counts = (f: Fraction) => (f.total ? f.n + ' / ' + f.total : '該当なし')
+export const counts = (f: Fraction) => (f.total ? f.n + ' / ' + f.total : '該当なし')
 const filters: Filter[] = [
   ['すべて', () => true],
   ['計算対象', (x) => !!x.expected.length],
@@ -43,7 +48,7 @@ const filters: Filter[] = [
   ['値を採点', (x) => !!item(x.id).after.facts.length],
 ]
 const pairFilters: Filter[] = [filters[0], ['割り当て違い', (x) => x.assigned === false], filters[3]]
-const exampleIds: Record<Group, string[]> = {
+export const exampleIds: Record<Group, string[]> = {
   main: ['work-49', 'privacy-5', 'family-212'],
   family: ['family-140', 'family-159', 'family-212'],
   work: ['work-16', 'work-49', 'work-51'],
@@ -64,17 +69,42 @@ function reason(r: Graded3) {
   if (r.after.noDirect) return '計算・案内・条文なし'
   return r.after.article ? '条文照会' : '選択が一致'
 }
-function Detail({ r }: { r: Graded3 }) {
+export function Detail({
+  r,
+  review,
+}: {
+  r: Graded3
+  review?: { record: Known3; advice: Advice3; sources: Proofs3 }
+}) {
+  const compare = !!review
   const { sample: x, before, after } = r
   return (
     <>
       <p>
-        <strong>旧版の選択　{names(before.row.selected)}</strong>
+        <strong>
+          {compare ? '初見' : '旧版'}の選択　{names(before.row.selected)}
+        </strong>
       </p>
+      {review && (
+        <>
+          <p>初見の制度案内　{before.guides.selected.map((id) => advice[id].title).join('、') || 'なし'}</p>
+          {review.record.followups.map((f) => (
+            <div className="review-prompt" key={f.part}>
+              <strong>聞き返し</strong>
+              <p>{f.prompt}</p>
+              <ul>
+                {f.choices.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </>
+      )}
       {x.tag === 'paired' ? (
         <div className="faq-links">
           {x.parts.map((p, i) => (
-            <a className="text-link" key={p.id} href={route(p.id)}>
+            <a className="text-link" key={p.id} href={route(p.id, compare)}>
               原問{i + 1}　{p.title} <ArrowUpRight size={15} aria-hidden />
             </a>
           ))}
@@ -85,7 +115,7 @@ function Detail({ r }: { r: Graded3 }) {
             計算の対象範囲　{plan.definitions[x.tag]}。{x.note}
           </p>
           <p>
-            記録した位置　
+            出典での位置{'　'}
             {x.source.owner + '　' + (x.section === 'road' ? '資料の行番号 ' : '掲載順 ') + x.source.position}
           </p>
         </>
@@ -93,6 +123,11 @@ function Detail({ r }: { r: Graded3 }) {
       {after.facts.map((f) => (
         <div className="third-fact" key={f.topic + f.key}>
           <strong>事前指定した入力</strong>
+          {compare && (
+            <p>
+              初見　{before.facts.find((v) => v.topic === f.topic && v.key === f.key)?.actual ?? '未入力'}
+            </p>
+          )}
           <p>
             {names([f.topic])}　{f.key === 'months' ? '継続勤務（月数）' : f.key}　期待 {f.expected}　実際{' '}
             {f.actual ?? '未入力'}
@@ -101,20 +136,31 @@ function Detail({ r }: { r: Graded3 }) {
         </div>
       ))}
       <div className="faq-links">
-        <a href={route(x.id)} className="text-link">
+        <a href={route(x.id, compare)} className="text-link">
           <Link2 size={15} aria-hidden />行 {x.id} を開く
+        </a>
+        <a className="text-link" href={route(x.id, !compare)}>
+          {compare ? 'この行の初見記録' : '修正後の記録'}
+          <ArrowUpRight size={15} aria-hidden />
         </a>
         {x.tag !== 'paired' && <External href={x.source.url}>{x.source.owner}の出典</External>}
       </div>
       {after.noDirect && <p>計算・制度案内・条文照会のいずれもありません。聞き返しや候補の表示は別です。</p>}
       {[...new Set([...after.guides.selected, ...after.guides.missed])].map((id) => {
-        const g = advice[id]
+        const g = (review?.advice ?? advice)[id]
+        const added = review?.record.added.includes(id)
         const missing = after.guides.missed.includes(id),
           extra = after.guides.extra.includes(id)
         return (
           <div className="repeat-guide" key={id}>
             <strong className={missing || extra ? 'faq-error' : ''}>
-              {missing ? '期待した案内・表示なし' : extra ? '表示した案内・期待外' : '表示した案内・一致'}
+              {missing
+                ? '期待した案内・表示なし'
+                : added
+                  ? '追加した案内・正否は未評価'
+                  : extra
+                    ? '表示した案内・期待外'
+                    : '表示した案内・一致'}
             </strong>
             <h3>
               <FileSearch size={16} aria-hidden />
@@ -130,6 +176,26 @@ function Detail({ r }: { r: Graded3 }) {
                 </External>
               ))}
             </div>
+            {review && (
+              <details className="review-evidence">
+                <summary>
+                  資料の取得日と指紋
+                  <ChevronDown aria-hidden size={14} />
+                </summary>
+                {g.sources.map((s) => {
+                  const file = review.sources[s.url]
+                  return (
+                    <div key={s.url}>
+                      <strong>{file.title}</strong>
+                      <p>
+                        取得日 {file.checked}　{file.bytes.toLocaleString('ja')} バイト
+                      </p>
+                      <code>SHA-256　{file.sha256}</code>
+                    </div>
+                  )
+                })}
+              </details>
+            )}
           </div>
         )
       })}
@@ -188,9 +254,38 @@ function Breakdown({ group }: { group: Group }) {
     </>
   )
 }
+export function GroupSwitch({ k, basePath, children }: { k: Group; basePath: string; children: ReactNode }) {
+  const id = useId()
+  const stats = summary(k)
+  return (
+    <div className="third-switch">
+      <div>
+        <h2>
+          {title(k)} <span>{stats.after.size}問</span>
+        </h2>
+        <p>{children}</p>
+      </div>
+      <div>
+        <label htmlFor={id}>集計を切り替える</label>
+        <select
+          id={id}
+          value={k}
+          onChange={(e) => {
+            window.location.hash = basePath + '/' + e.currentTarget.value
+          }}
+        >
+          {choices.map((g) => (
+            <option key={g} value={g}>
+              {title(g)}　{summary(g).after.size}問
+            </option>
+          ))}
+        </select>
+      </div>
+    </div>
+  )
+}
 export default function Third({ group, initial }: { group?: string; initial?: string }) {
   const k = choices.find((x) => x === group) ?? 'main'
-  const id = useId()
   const stats = summary(k)
   const pairs = !!stats.after.pairsOrdered.total
   const list = all.filter((x) =>
@@ -235,39 +330,19 @@ export default function Third({ group, initial }: { group?: string; initial?: st
   }
   return (
     <>
-      <div className="third-switch">
-        <div>
-          <h2>
-            {title(k)} <span>{stats.after.size}問</span>
-          </h2>
-          <p>
-            {pairs
-              ? '元の質問を2つつないだ検査です。'
-              : k === 'road'
-                ? '過去の資料から重複を除外。道路管理の質問が中心で、交通ルールの計算対象は0問です。'
-                : k === 'main'
-                  ? '計算の対象は12問で、うち8問は部分対応です。法的な正答率は測っていません。'
-                  : '同じ計画の出典別集計です。計算の対象がない場合は未計測と表示します。'}
-          </p>
-        </div>
-        <div>
-          <label htmlFor={id}>集計を切り替える</label>
-          <select
-            id={id}
-            value={k}
-            onChange={(e) => {
-              window.location.hash = root + '/' + e.currentTarget.value
-            }}
-          >
-            {choices.map((g) => (
-              <option key={g} value={g}>
-                {title(g)}　{summary(g).after.size}問
-              </option>
-            ))}
-          </select>
-        </div>
-      </div>
+      <GroupSwitch k={k} basePath={root}>
+        {pairs
+          ? '元の質問を2つつないだ検査です。'
+          : k === 'road'
+            ? '過去の資料から重複を除外。道路管理の質問が中心で、交通ルールの計算対象は0問です。'
+            : k === 'main'
+              ? '計算の対象は12問で、うち8問は部分対応です。法的な正答率は測っていません。'
+              : '同じ計画の出典別集計です。計算の対象がない場合は未計測と表示します。'}
+      </GroupSwitch>
       <Breakdown group={k} />
+      <a className="text-link review-cross" href={knownRoot + '/' + k}>
+        同じ質問の修正後を見る <MoveRight size={16} aria-hidden />
+      </a>
       <div className="third-examples">
         {exampleIds[k].map((id) => (
           <a key={id} href={route(id)}>
