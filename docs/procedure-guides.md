@@ -96,3 +96,18 @@ node --test test/guides.test.ts test/pension-intent.test.ts
 [税務の用途の区別](https://github.com/muratataturo/japan-law-as-code/pull/113)を加えた時点では対象外の誤開始は7/493・18/208・0/630、対象の一致数と合成2群は前段と同じです。
 
 [審査請求や借地・借家などの区別](https://github.com/muratataturo/japan-law-as-code/pull/114)まで反映した時点で同じ対象外の誤開始は0/493・0/208・0/630です。対象の一致数と合成2群は前段と同じです。初回の分類を見た後に修正した結果で、対象外の質問に回答できたかどうかは測っていません。
+
+## 税の通知と制度の違い
+
+「納税通知書はいつ届く？」だけでは税目を決めず、[5通りから聞き返します](../src/consult/clarify.ts)。個人住民税の[普通徴収](https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html)と[給与からの特別徴収](https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/20120330144100.html)を分け、固定資産税・都市計画税、自動車税、軽自動車税も選べます。日程は横浜市や神奈川県の例で、相談者の居住地は仮定しません。年度・自治体による違いや配達日は要確認です。
+
+「年収5000万円の税金の内訳を知りたい。森林環境税の目的も教えて」なら、給与の試算で必要な条件を確認し、[制度の目的](https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html)も説明します。年収を計算したい人と、通知時期や制度だけを知りたい人を区別します。
+
+## 家庭裁判所と個人情報の質問
+
+- 「父の死から4年です。今から相続放棄できますか？」では、[申述手続](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html)を案内し、いつ相続開始を知ったかを確認します。死後の年数だけで受理の可否は決めません。受理証明書を求める人には熟慮期間の計算を始めません。
+- 「養子縁組で法定代理人の承諾が得られない。別件で未成年者の契約を取り消せますか？」は、[縁組の承諾](https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_08/index.html)と、契約の条件を分けます。
+- 「ネット通販を退会した。個人データを消してもらえる？」では、[個人情報保護法の通則編](https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/)の消去の努力義務と利用停止等の請求を区別します。商品を返品すると明示したときは、別に返品のルールを確認します。
+- 公立学校・自治体の病院は古いFAQに頼らず、[行政機関等編](https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/)・[自治体の病院運営](https://www.ppc.go.jp/all_faq_index/faq7-q1-1-2/)・[公立学校とPTAの資料](https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf#page=11)を参照します。
+
+[案内本文](../src/consult/case-guides.ts)、[質問の目的の区別](../src/consult/plan/case-context.ts)、[複合質問の往復検査](../test/case-questions.test.ts)、[画面と保存の検査](../e2e/case-questions.spec.ts)を公開しています。第3回の初見記録を確定した後の追加で、初見時に未実装だった案内を初回の正解に数えません。

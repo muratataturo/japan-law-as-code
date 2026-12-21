@@ -1,3 +1,4 @@
+import { distinguishCases } from './case-context.ts'
 import { increaseTax } from '../provision-questions.ts'
 
 // Background facts can name an otherwise supported procedure. Keep an
@@ -87,6 +88,7 @@ export function distinguishGoals(
     if (!withheld.includes(id)) withheld.push(id)
     if (message && !notices.includes(message)) notices.push(message)
   }
+  distinguishCases(contextual)
   // A first-person nonresident statement is a scope condition, even
   // when the amount of the salary is supplied in the next sentence.
   const foreign = lines.some(ownForeignStatus)

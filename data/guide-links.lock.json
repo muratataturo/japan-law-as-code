@@ -958,5 +958,152 @@
     "sha256": "531e5db057c7c91f07e4d99ad7dd34a90a63084ced38f6c3cc6e60fc4a83d3ad",
     "bytes": 19453,
     "checked": "2026-12-21"
+  },
+  "familyAsk": {
+    "title": "裁判所　家事事件Q&A",
+    "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html",
+    "sha256": "74089525e3f35bb93588dd38640cf61190f41b27048ef14f156a8befee509e12",
+    "bytes": 343223,
+    "checked": "2026-12-21"
+  },
+  "courtAbandon": {
+    "title": "裁判所　相続の放棄の申述",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html",
+    "sha256": "d714bfdb2b4bc66532a646bef947c2166cc2b141550d68fb90969c0491260116",
+    "bytes": 70198,
+    "checked": "2026-12-21"
+  },
+  "courtLimit": {
+    "title": "裁判所　相続の限定承認の申述",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html",
+    "sha256": "78ad900f3883a278be8b339bafc28ab6d0830f9ac04244ddb7af66e09adca280",
+    "bytes": 67091,
+    "checked": "2026-12-21"
+  },
+  "courtDivision": {
+    "title": "裁判所　遺産分割調停",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_12/index.html",
+    "sha256": "9ab8ea633f1cc3013647ac30dde3624f9fb561a7356c83ebad6de5062ede5629",
+    "bytes": 66312,
+    "checked": "2026-12-21"
+  },
+  "courtLost": {
+    "title": "裁判所　失踪宣告",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_06/index.html",
+    "sha256": "22ceda79505aaa3af820f11dcdc45cc9e3b96d91e96427356069f3f59d5383ac",
+    "bytes": 60690,
+    "checked": "2026-12-21"
+  },
+  "courtAdopt": {
+    "title": "裁判所　養子縁組許可",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_08/index.html",
+    "sha256": "3caa2bc17a557c2c6818fe976ac25d870bc2ea925ddfd5fa0934f4d345e6e8bd",
+    "bytes": 72914,
+    "checked": "2026-12-21"
+  },
+  "courtParent": {
+    "title": "裁判所　嫡出否認調停",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_15/index.html",
+    "sha256": "e344c83e802cb4d06aeee145ddab7ae3705a5fccfdf598896c517a3384ba2b77",
+    "bytes": 66419,
+    "checked": "2026-12-21"
+  },
+  "courtRelation": {
+    "title": "裁判所　親子関係不存在確認調停",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_16/index.html",
+    "sha256": "8acb54eee5722b0b43f0e61f8bee46e04e0a799323359b2cced53ced0b52c552",
+    "bytes": 56855,
+    "checked": "2026-12-21"
+  },
+  "courtPaternity": {
+    "title": "裁判所　認知調停",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_18/index.html",
+    "sha256": "08fa2a32288c52ceb54e19ec28c13293dbe7ac44ca050de4ed4ac720da466d53",
+    "bytes": 61754,
+    "checked": "2026-12-21"
+  },
+  "forestTax": {
+    "title": "林野庁　森林環境税及び森林環境譲与税",
+    "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html",
+    "sha256": "6d0dc59ecff2c42a215d7f2289c8f37bb51b66e60c0ddda537da170c9dc07316",
+    "bytes": 34246,
+    "checked": "2026-12-21"
+  },
+  "localTaxCity": {
+    "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html",
+    "sha256": "49023c51f9ceb1be45b2bd2630b3b55719394049ca2f1f28d06eb8331ed267c7",
+    "bytes": 125253,
+    "checked": "2026-12-21"
+  },
+  "privacyAct": {
+    "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+    "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
+    "sha256": "1982d396cd125a9f171c16de6b75242040647ee2c9676ff11da3ac9cb7ec85e0",
+    "bytes": 620298,
+    "checked": "2026-12-21"
+  },
+  "privacyCall": {
+    "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+    "url": "https://www.ppc.go.jp/personalinfo/pipldial/",
+    "sha256": "4033bebf50aa3a52ca1208cc0089062d2197e3908a9d5558dd8985ec0b0a55e1",
+    "bytes": 87439,
+    "checked": "2026-12-21"
+  },
+  "privacyPublic": {
+    "title": "個人情報保護委員会　個人情報保護法ガイドライン（行政機関等編）",
+    "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/",
+    "sha256": "ed623cf49625d5d6b279fc43219a222afb6182b7e12687deea77836389a9a0cf",
+    "bytes": 256192,
+    "checked": "2026-12-21"
+  },
+  "privacyMedical": {
+    "title": "個人情報保護委員会　行政機関等Q&A・自治体の病院運営（問1-1-2）",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-2/",
+    "sha256": "097bfbeac2341f65bf0e7dff0768c90d3980f5e8a83293868840c92cfaa16da0",
+    "bytes": 42629,
+    "checked": "2026-12-21"
+  },
+  "privacyDirectory": {
+    "title": "個人情報保護委員会　名簿作成・配布の注意点（問4-18）",
+    "url": "https://www.ppc.go.jp/all_faq_index/faq1-q4-18/",
+    "sha256": "2b244e46a3a11791f0bb2c8402bf4b2e37fdcc837b86b2b6df4ef830bc679161",
+    "bytes": 42343,
+    "checked": "2026-12-21"
+  },
+  "privacySchool": {
+    "title": "個人情報保護委員会　公立学校とPTAの間で個人情報をやりとりする際のポイント（11頁）",
+    "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf#page=11",
+    "sha256": "64ba6b6e56177fe5e871d365f54e2b4cc868a8296a6d3e12b33893c8c942beb3",
+    "bytes": 1613711,
+    "checked": "2026-12-21"
+  },
+  "auto": {
+    "title": "神奈川県　県税Q&A・自動車税の通知",
+    "url": "https://www.pref.kanagawa.jp/zei/kenzei/a001/b014/002.html",
+    "sha256": "2dc836bf5088bbc422756d5bc3d0d7b14557ed575182313b472e06be8f3a2b0f",
+    "bytes": 24714,
+    "checked": "2026-12-21"
+  },
+  "property": {
+    "title": "横浜市　令和8年度固定資産税・都市計画税納税通知書発送のお知らせ",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/koteishisan-toshikeikakuzei/nouzeituutishohassou.html",
+    "sha256": "ef8660125171cc6299cde871974fb1bdc0a550fcde37e35a016e4397d537790e",
+    "bytes": 59532,
+    "checked": "2026-12-21"
+  },
+  "kei": {
+    "title": "横浜市　軽自動車税の納期限と通知時期",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/somu-seimu/20221115141852767.html",
+    "sha256": "67b034ee0d86e788b3744826c10ba7febf024f2ac505c6167e0b4ba1536befa0",
+    "bytes": 57258,
+    "checked": "2026-12-21"
+  },
+  "taxdate": {
+    "title": "横浜市　個人住民税の特別徴収、令和8年度の発送日",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/20120330144100.html",
+    "sha256": "3442d64e2e954d2c425e32abe71f2f7a3de22d37d6c282fc3be44e0889c19497",
+    "bytes": 155154,
+    "checked": "2026-12-21"
   }
 }

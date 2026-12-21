@@ -2,6 +2,7 @@ import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
 import { unlimitedWork } from './plan/work-questions.ts'
+import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
@@ -52,6 +53,8 @@ export const guides: Guide[] = [
   ...provisionGuides,
   ...taxGuides,
   ...contextGuides,
+  ...caseGuides,
+  ...privacyGuides,
   ...Object.entries(pensionGuides).map(([id, g]) => ({
     ...g,
     pension: true as const,
@@ -310,6 +313,14 @@ export function guidesFor(text: string) {
         if (g.id.startsWith('appeal-')) return false
         if (g.topic.test(prev) && g.goal.test(line) && !g.excludeClause?.test(prev + line)) return true
       }
+      if (
+        i > 0 &&
+        caseContinuation(g.id, line) &&
+        g.topic.test(prev) &&
+        g.goal.test(prev + line) &&
+        !g.excludeClause?.test(prev + line)
+      )
+        return true
       if (!g.goal.test(line) || g.excludeClause?.test(line)) return false
       if (
         i > 0 &&
