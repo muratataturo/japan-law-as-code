@@ -1,22 +1,12 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, mkdirSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { pathToFileURL } from 'node:url'
-import { capture, loadRuntime, snapshot } from './external-runtime.ts'
+import { readThirdVersion } from './third-version.ts'
 import { digest } from '../checks/external/sampling.ts'
 import { thirdSections } from '../checks/external/third.ts'
-import {
-  groups3,
-  titles3,
-  pins3,
-  thirdReport,
-  type Attempt3,
-  type Reading3,
-  type Advice3,
-} from '../checks/external/third-report.ts'
+import { groups3, titles3, pins3, thirdReport, type Attempt3 } from '../checks/external/third-report.ts'
 import { thirdInputs } from './third-inputs.ts'
-import type { Trial3 } from '../checks/external/third-labels.ts'
 
 const args = process.argv.slice(2)
 assert(args.length === 0 || (args.length === 1 && args[0] === '--record'))
@@ -37,51 +27,9 @@ verify(pins3.labels, [
 ])
 const inputs = await thirdInputs()
 const tmp = resolve(mkdtempSync('.local/third-'))
-async function version(which: 'reference' | 'candidate') {
-  const dir = tmp + '/' + which
-  mkdirSync(dir)
-  const tar = dir + '/release.tar'
-  execFileSync('git', ['archive', '--format=tar', '-o', tar, pins3[which], 'src', 'data', 'checks'])
-  execFileSync('tar', ['-xf', tar, '-C', dir])
-  const runtime = await loadRuntime(dir)
-  const { readRequests }: typeof import('../src/consult/plan/requests.ts') = await import(
-    pathToFileURL(dir + '/src/consult/plan/requests.ts').href
-  )
-  const advice: Advice3 = {}
-  function run(item: Trial3, question: string): Reading3 {
-    const { observed, routes } = capture(runtime, advice, item.id, question)
-    if (which === 'candidate')
-      for (const id of item.guides) {
-        const g = runtime.guides.find((g) => g.id === id)
-        assert(g, id)
-        advice[g.id] = snapshot(runtime, g)
-      }
-    const fields: NonNullable<Reading3['fields']> = {}
-    // Only the predeclared scalar fields are retained. No free text or answers.
-    if (item.tag !== 'paired' && item.facts) {
-      const sessions = readRequests(question).flatMap(({ initial }) =>
-        initial.kind === 'choose'
-          ? []
-          : initial.kind === 'plan'
-            ? initial.plan.items.map((p) => p.session)
-            : [initial.session],
-      )
-      for (const [topic, values] of Object.entries(item.facts)) {
-        const matching = sessions.filter((s) => s.rule.id === topic)
-        if (matching.length !== 1) continue
-        for (const key of Object.keys(values)) {
-          const value = matching[0].facts[key]
-          if (value !== undefined) (fields[topic] ??= {})[key] = value
-        }
-      }
-    }
-    return { observed, routes, ...(Object.keys(fields).length ? { fields } : {}) }
-  }
-  return { run, advice }
-}
 try {
-  const reference = await version('reference'),
-    candidate = await version('candidate')
+  const reference = await readThirdVersion(tmp, pins3.reference, 'reference'),
+    candidate = await readThirdVersion(tmp, pins3.candidate, 'candidate')
   const attempts: Attempt3[] = inputs.map(({ question, ...x }) => ({
     ...x,
     reference: reference.run(x, question),

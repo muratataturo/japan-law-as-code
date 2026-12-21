@@ -1,0 +1,2733 @@
+{
+  "format": "jp-law-ask-third-known/v1",
+  "pins": {
+    "initial": "581b752b64c29b4c211c99b74abf91d8ee9e6293",
+    "before": "34986519cc19747b7f3d34a4e3c0ff2fe6cab3f4",
+    "after": "868b61d55810cfe8e022d6a8fe7f41b062b1115c"
+  },
+  "hashes": {
+    "initial": "103e6422088f4a16cf640297cb9da3a89aac72829680f4b15ee8fd298f68c653",
+    "recheck": "edf15e85eaa4aedcfffa17d97dbdb25da78e7dad79964f51924cf76e10ca7fb1"
+  },
+  "main": {
+    "before": {
+      "size": 357,
+      "inScopeExact": {
+        "n": 5,
+        "total": 12
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 20,
+        "total": 345
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 345
+      },
+      "noCandidate": {
+        "n": 325,
+        "total": 345
+      },
+      "abstainInScope": {
+        "n": 6,
+        "total": 12
+      },
+      "recoverable": {
+        "n": 5,
+        "total": 12
+      },
+      "coverage": {
+        "n": 26,
+        "total": 357
+      },
+      "exactWhenOpened": {
+        "n": 5,
+        "total": 26
+      },
+      "topicPrecision": {
+        "n": 5,
+        "total": 27
+      },
+      "topicRecall": {
+        "n": 5,
+        "total": 13
+      },
+      "topicF1": {
+        "n": 10,
+        "total": 40
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 1
+      },
+      "pairsOrdered": {
+        "n": 0,
+        "total": 0
+      },
+      "missed": 7,
+      "extra": 21,
+      "guidePrecision": {
+        "n": 0,
+        "total": 1
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 8
+      },
+      "missingGuide": 8,
+      "extraGuide": 1,
+      "article": 2,
+      "noDirectRoute": 329,
+      "outsideWithoutRoute": 323,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 1
+        },
+        "missing": 1,
+        "wrong": 0
+      }
+    },
+    "after": {
+      "size": 357,
+      "inScopeExact": {
+        "n": 12,
+        "total": 12
+      },
+      "multiExact": {
+        "n": 1,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 345
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 345
+      },
+      "noCandidate": {
+        "n": 345,
+        "total": 345
+      },
+      "abstainInScope": {
+        "n": 0,
+        "total": 12
+      },
+      "recoverable": {
+        "n": 12,
+        "total": 12
+      },
+      "coverage": {
+        "n": 12,
+        "total": 357
+      },
+      "exactWhenOpened": {
+        "n": 12,
+        "total": 12
+      },
+      "topicPrecision": {
+        "n": 13,
+        "total": 13
+      },
+      "topicRecall": {
+        "n": 13,
+        "total": 13
+      },
+      "topicF1": {
+        "n": 26,
+        "total": 26
+      },
+      "naturalMultiple": {
+        "n": 1,
+        "total": 1
+      },
+      "pairsOrdered": {
+        "n": 0,
+        "total": 0
+      },
+      "missed": 0,
+      "extra": 0,
+      "guidePrecision": {
+        "n": 8,
+        "total": 51
+      },
+      "guideRecall": {
+        "n": 8,
+        "total": 8
+      },
+      "missingGuide": 0,
+      "extraGuide": 43,
+      "article": 2,
+      "noDirectRoute": 302,
+      "outsideWithoutRoute": 302,
+      "factsExplicit": {
+        "exact": {
+          "n": 1,
+          "total": 1
+        },
+        "missing": 0,
+        "wrong": 0
+      }
+    },
+    "improved": 27,
+    "regressed": 0,
+    "extra": {
+      "recovered": 7,
+      "stopped": 20,
+      "newAdviceIds": 43,
+      "newAdviceRows": 43,
+      "oldUnmatched": 0,
+      "questions": 1,
+      "nothing": 301
+    }
+  },
+  "groups": {
+    "work": {
+      "before": {
+        "size": 61,
+        "inScopeExact": {
+          "n": 5,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 8,
+          "total": 51
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 51
+        },
+        "noCandidate": {
+          "n": 43,
+          "total": 51
+        },
+        "abstainInScope": {
+          "n": 4,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 10
+        },
+        "coverage": {
+          "n": 14,
+          "total": 61
+        },
+        "exactWhenOpened": {
+          "n": 5,
+          "total": 14
+        },
+        "topicPrecision": {
+          "n": 5,
+          "total": 15
+        },
+        "topicRecall": {
+          "n": 5,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 10,
+          "total": 26
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 1
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 5,
+        "extra": 9,
+        "guidePrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 8
+        },
+        "missingGuide": 8,
+        "extraGuide": 1,
+        "article": 1,
+        "noDirectRoute": 46,
+        "outsideWithoutRoute": 42,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "missing": 1,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 61,
+        "inScopeExact": {
+          "n": 10,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 51
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 51
+        },
+        "noCandidate": {
+          "n": 51,
+          "total": 51
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 10
+        },
+        "coverage": {
+          "n": 10,
+          "total": 61
+        },
+        "exactWhenOpened": {
+          "n": 10,
+          "total": 10
+        },
+        "topicPrecision": {
+          "n": 11,
+          "total": 11
+        },
+        "topicRecall": {
+          "n": 11,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 22,
+          "total": 22
+        },
+        "naturalMultiple": {
+          "n": 1,
+          "total": 1
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 8,
+          "total": 19
+        },
+        "guideRecall": {
+          "n": 8,
+          "total": 8
+        },
+        "missingGuide": 0,
+        "extraGuide": 11,
+        "article": 1,
+        "noDirectRoute": 39,
+        "outsideWithoutRoute": 39,
+        "factsExplicit": {
+          "exact": {
+            "n": 1,
+            "total": 1
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 13,
+      "regressed": 0,
+      "extra": {
+        "recovered": 5,
+        "stopped": 8,
+        "newAdviceIds": 11,
+        "newAdviceRows": 11,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 39
+      }
+    },
+    "tax": {
+      "before": {
+        "size": 48,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 48
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 48
+        },
+        "noCandidate": {
+          "n": 44,
+          "total": 48
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 4,
+          "total": 48
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 4
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 4,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 44,
+        "outsideWithoutRoute": 44,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 48,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 48
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 48
+        },
+        "noCandidate": {
+          "n": 48,
+          "total": 48
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 48
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 8
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 8,
+        "article": 0,
+        "noDirectRoute": 40,
+        "outsideWithoutRoute": 40,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 4,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 4,
+        "newAdviceIds": 8,
+        "newAdviceRows": 8,
+        "oldUnmatched": 0,
+        "questions": 1,
+        "nothing": 39
+      }
+    },
+    "family": {
+      "before": {
+        "size": 240,
+        "inScopeExact": {
+          "n": 0,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 7,
+          "total": 238
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 238
+        },
+        "noCandidate": {
+          "n": 231,
+          "total": 238
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 2
+        },
+        "coverage": {
+          "n": 7,
+          "total": 240
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 7
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 7
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 9
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 2,
+        "extra": 7,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 1,
+        "noDirectRoute": 232,
+        "outsideWithoutRoute": 230,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 240,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 238
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 238
+        },
+        "noCandidate": {
+          "n": 238,
+          "total": 238
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 2,
+          "total": 240
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 16
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 16,
+        "article": 1,
+        "noDirectRoute": 223,
+        "outsideWithoutRoute": 223,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 9,
+      "regressed": 0,
+      "extra": {
+        "recovered": 2,
+        "stopped": 7,
+        "newAdviceIds": 16,
+        "newAdviceRows": 16,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 223
+      }
+    },
+    "privacy": {
+      "before": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 7,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 1,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 1
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 1,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 7,
+        "outsideWithoutRoute": 7,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 8,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 8
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 8,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 1,
+        "newAdviceIds": 8,
+        "newAdviceRows": 8,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0
+      }
+    },
+    "road": {
+      "before": {
+        "size": 87,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 87
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 87
+        },
+        "noCandidate": {
+          "n": 87,
+          "total": 87
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 87
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 1
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 5
+        },
+        "missingGuide": 4,
+        "extraGuide": 1,
+        "article": 0,
+        "noDirectRoute": 86,
+        "outsideWithoutRoute": 86,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 87,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 87
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 87
+        },
+        "noCandidate": {
+          "n": 87,
+          "total": 87
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 87
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 4,
+          "total": 9
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 5
+        },
+        "missingGuide": 1,
+        "extraGuide": 5,
+        "article": 0,
+        "noDirectRoute": 78,
+        "outsideWithoutRoute": 78,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 0,
+        "newAdviceIds": 5,
+        "newAdviceRows": 5,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 78
+      }
+    },
+    "two": {
+      "before": {
+        "size": 1,
+        "inScopeExact": {
+          "n": 0,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 1
+        },
+        "coverage": {
+          "n": 1,
+          "total": 1
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 3
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 1
+        },
+        "missed": 1,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 1,
+        "inScopeExact": {
+          "n": 1,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 1
+        },
+        "coverage": {
+          "n": 1,
+          "total": 1
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 4
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 1,
+          "total": 1
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 1,
+        "stopped": 0,
+        "newAdviceIds": 0,
+        "newAdviceRows": 0,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0
+      }
+    },
+    "mixed": {
+      "before": {
+        "size": 3,
+        "inScopeExact": {
+          "n": 2,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 3
+        },
+        "coverage": {
+          "n": 2,
+          "total": 3
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 2,
+          "total": 3
+        },
+        "missed": 1,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 1,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 3,
+        "inScopeExact": {
+          "n": 3,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 3
+        },
+        "coverage": {
+          "n": 3,
+          "total": 3
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 6
+        },
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 3,
+          "total": 3
+        },
+        "missed": 0,
+        "extra": 0,
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "missingGuide": 0,
+        "extraGuide": 0,
+        "article": 0,
+        "noDirectRoute": 0,
+        "outsideWithoutRoute": 0,
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 1,
+        "stopped": 0,
+        "newAdviceIds": 0,
+        "newAdviceRows": 0,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0
+      }
+    }
+  },
+  "pairs": {
+    "before": {
+      "size": 4,
+      "inScopeExact": {
+        "n": 2,
+        "total": 4
+      },
+      "multiExact": {
+        "n": 0,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 1,
+        "total": 4
+      },
+      "recoverable": {
+        "n": 2,
+        "total": 4
+      },
+      "coverage": {
+        "n": 3,
+        "total": 4
+      },
+      "exactWhenOpened": {
+        "n": 2,
+        "total": 3
+      },
+      "topicPrecision": {
+        "n": 3,
+        "total": 3
+      },
+      "topicRecall": {
+        "n": 3,
+        "total": 5
+      },
+      "topicF1": {
+        "n": 6,
+        "total": 8
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 0
+      },
+      "pairsOrdered": {
+        "n": 2,
+        "total": 4
+      },
+      "missed": 2,
+      "extra": 0,
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 0
+      },
+      "missingGuide": 0,
+      "extraGuide": 0,
+      "article": 0,
+      "noDirectRoute": 1,
+      "outsideWithoutRoute": 0,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 0
+        },
+        "missing": 0,
+        "wrong": 0
+      }
+    },
+    "after": {
+      "size": 4,
+      "inScopeExact": {
+        "n": 4,
+        "total": 4
+      },
+      "multiExact": {
+        "n": 1,
+        "total": 1
+      },
+      "outOfScopeOpened": {
+        "n": 0,
+        "total": 0
+      },
+      "outOfScopeChoice": {
+        "n": 0,
+        "total": 0
+      },
+      "noCandidate": {
+        "n": 0,
+        "total": 0
+      },
+      "abstainInScope": {
+        "n": 0,
+        "total": 4
+      },
+      "recoverable": {
+        "n": 4,
+        "total": 4
+      },
+      "coverage": {
+        "n": 4,
+        "total": 4
+      },
+      "exactWhenOpened": {
+        "n": 4,
+        "total": 4
+      },
+      "topicPrecision": {
+        "n": 5,
+        "total": 5
+      },
+      "topicRecall": {
+        "n": 5,
+        "total": 5
+      },
+      "topicF1": {
+        "n": 10,
+        "total": 10
+      },
+      "naturalMultiple": {
+        "n": 0,
+        "total": 0
+      },
+      "pairsOrdered": {
+        "n": 4,
+        "total": 4
+      },
+      "missed": 0,
+      "extra": 0,
+      "guidePrecision": {
+        "n": 0,
+        "total": 0
+      },
+      "guideRecall": {
+        "n": 0,
+        "total": 0
+      },
+      "missingGuide": 0,
+      "extraGuide": 0,
+      "article": 0,
+      "noDirectRoute": 0,
+      "outsideWithoutRoute": 0,
+      "factsExplicit": {
+        "exact": {
+          "n": 0,
+          "total": 0
+        },
+        "missing": 0,
+        "wrong": 0
+      }
+    },
+    "improved": 2,
+    "regressed": 0,
+    "extra": {
+      "recovered": 2,
+      "stopped": 0,
+      "newAdviceIds": 0,
+      "newAdviceRows": 0,
+      "oldUnmatched": 0,
+      "questions": 0,
+      "nothing": 0
+    }
+  },
+  "introduced": [
+    "break-freedom",
+    "car-tax-post",
+    "care-entry",
+    "dismissal-bans",
+    "economic-dismissal",
+    "family-adoption",
+    "family-certificate",
+    "family-division",
+    "family-limited",
+    "family-missing",
+    "family-missing-divorce",
+    "family-missing-process",
+    "family-parentage",
+    "family-settlement",
+    "family-supervisor",
+    "family-waiver",
+    "fixed-pay",
+    "forest-purpose",
+    "leave-buy",
+    "leave-renewal",
+    "leave-timing",
+    "light-tax-post",
+    "local-green",
+    "local-tax-pension",
+    "local-tax-post",
+    "local-tax-salary",
+    "parent-refusal",
+    "part-rules",
+    "privacy-complaint",
+    "privacy-definition",
+    "privacy-delete",
+    "privacy-directory",
+    "privacy-dm",
+    "privacy-public",
+    "privacy-purpose",
+    "privacy-third",
+    "property-tax-post",
+    "renewal-notice",
+    "road-construction",
+    "road-info",
+    "road-maintenance",
+    "road-occupation",
+    "road-signal",
+    "road-use",
+    "trial-grounds",
+    "work-relation",
+    "work-renewal",
+    "work-savings"
+  ],
+  "advice": {
+    "dismissal-validity": {
+      "title": "予告や手当だけで解雇の有効性は決まりません",
+      "answer": "解雇には客観的に合理的な理由が必要です。それを欠き、社会通念上相当と認められない解雇は、解雇権の濫用として無効です。業務上のけがなどで療養のため休む期間や産前産後の法定休業と、それぞれの終了後30日間には、別の解雇制限もあります。",
+      "limit": "有期契約の途中では、やむを得ない事由が必要です。解雇に至った事情や他の禁止事由は個別に確認します。ここで確認できる制限期間や予告の日数だけでは、具体的な解雇の有効・無効は判定できません。",
+      "refs": [
+        "contract.16.1",
+        "contract.17.1",
+        "labor.19.1",
+        "labor.20.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "trial-grounds": {
+      "title": "試用期間中も、採用を打ち切る理由の確認が必要です",
+      "answer": "雇用契約が成立していれば、試用中でも理由なく解雇することはできません。採用時には把握できなかった事情や、適性・勤務状況などと就業規則・契約の条件を照らして確認します。",
+      "limit": "試用期間中の人でも、引き続き14日を超えて使用された場合、試用だけを理由に解雇予告の適用から外すことはできません。予告の要否と本採用拒否の有効性は別に確認します。",
+      "refs": [
+        "contract.16.1",
+        "labor.21",
+        "labor.20.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　試用期間中の解雇",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1204-151.html"
+        },
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "pay-method": {
+      "title": "賃金は原則として本人に全額を毎月一定の日に支払います",
+      "answer": "原則は、通貨で、本人に直接、全額を、毎月1回以上、一定の期日に支払うことです。額には最低賃金法による下限があります。",
+      "limit": "法令や書面の労使協定に基づく一定の控除には例外があります。共済掛金などを引かれている場合は協定の内容と明細を確認してください。本人の同意を得た口座振込や賞与等の支払時期にも例外があります。",
+      "refs": [
+        "labor.24.1",
+        "labor.24.2",
+        "workrules.7_2.1",
+        "wage.4.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「賃金の額と支払方法」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html"
+        },
+        {
+          "title": "埼玉県　賃金からの天引き",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html"
+        }
+      ]
+    },
+    "leave-wage": {
+      "title": "年休を取った日の賃金は就業規則などの定めを確認します",
+      "answer": "1日単位の年休では、平均賃金または所定労働時間働いた場合の通常の賃金が原則です。あらかじめ就業規則等で定めた方法を使い、その都度選びません。",
+      "limit": "書面の労使協定があれば、健康保険の標準報酬月額を30で割り法定の端数処理をした額を用いる方法もあります。ここでは個別の支給額は算出しません。",
+      "refs": [
+        "labor.39.9",
+        "labor.12.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「年次有給休暇を取得した日の賃金」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q5.html"
+        }
+      ]
+    },
+    "leave-timing": {
+      "title": "休みたい日が重なっても、先着順だけで年休を断れるとは限りません",
+      "answer": "年休は原則として本人の希望する時季に与えます。事業の正常な運営を妨げる場合には、使用者が別の時季に変更できます。",
+      "limit": "業務の内容や繁忙の程度、代替要員の確保など具体的な事情を確認します。年休をいつ取るかと、何日付与されるかを分けて考えます。",
+      "refs": [
+        "labor.39.5"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　年休の時季変更権",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-162.html"
+        }
+      ]
+    },
+    "leave-renewal": {
+      "title": "定年後の再雇用でも、勤務が実質的に続いていれば年休を引き継ぎます",
+      "answer": "定年の後に同じ会社で嘱託などとして引き続き働く場合、勤務実態に継続性があれば勤務年数を通算し、残っている有効な年休も引き継ぎます。",
+      "limit": "空白期間や勤務の実態から労働関係が途切れている場合などは扱いが異なります。残日数や時効、新しい勤務日数での付与日数は別の確認が必要です。",
+      "refs": [
+        "labor.39.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　定年再雇用と年次有給休暇",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-163.html"
+        }
+      ]
+    },
+    "leave-bonus": {
+      "title": "年休取得と皆勤手当・賞与・昇給の査定",
+      "answer": "厚生労働省は、年休を取ったことで金額や支給基準に差をつけ、取得を事実上抑える不利益な取扱いをしないよう説明しています。",
+      "limit": "年休を取ると皆勤手当を支払わないという扱いにも注意が必要です。具体的な査定や規程の効力は個別の確認が必要です。年休の付与基準は下記の条文、査定の考え方は厚生労働省の案内で確認できます。",
+      "refs": [
+        "labor.39.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「年休取得と賞与等の査定」",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html"
+        },
+        {
+          "title": "埼玉県　年休取得と皆勤手当",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-164.html"
+        },
+        {
+          "title": "厚生労働省　年次有給休暇の付与と不利益な取扱い",
+          "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html"
+        }
+      ]
+    },
+    "break-split": {
+      "title": "休憩には、仕事から離れて自由に過ごせる時間が必要です",
+      "answer": "労働時間の途中で休憩を分割することはできます。実際の労働時間が6時間を超えると計45分以上、8時間を超えると計60分以上が必要です。電話対応などで仕事から離れられない時間は休憩に数えません。",
+      "limit": "電話番のため拘束される手待ち時間は労働時間です。待機の指示や実際に仕事から離れられたかを確認します。一斉に与える原則と労使協定等による例外も別に確認します。",
+      "refs": [
+        "labor.34"
+      ],
+      "sources": [
+        {
+          "title": "山梨労働局「休憩？手待ち時間？？」",
+          "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html"
+        },
+        {
+          "title": "埼玉県　昼休みの電話番と休憩時間",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-165.html"
+        }
+      ]
+    },
+    "dismissal-bans": {
+      "title": "休業期間の制限に加え、解雇の理由にも禁止事項があります",
+      "answer": "例えば国籍・信条・社会的身分を理由とする解雇、労働組合への加入や正当な組合活動を理由とする解雇などは禁じられます。",
+      "limit": "すべての禁止事由を網羅していません。下の判定は業務上の療養や産前産後の休業に伴う制限期間を対象とします。理由による禁止事由は別に確認してください。",
+      "refs": [
+        "labor.19.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　法律で禁止されている解雇",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-171.html"
+        },
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "economic-dismissal": {
+      "title": "経営悪化による整理解雇には、削減の必要性や人選などの検討が必要です",
+      "answer": "裁判例では、人員を減らす必要性、解雇を避けるための努力、対象者を選んだ基準の合理性、説明や協議などの手続が重視されます。",
+      "limit": "経営状況だけでは解雇が有効か決められません。説明された理由や会社の対応、通知書、雇用契約などを整理して労働局等の相談窓口へ。",
+      "refs": [
+        "contract.16.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "work-relation": {
+      "title": "委託という契約名だけで、労働者に当たるかは決まりません",
+      "answer": "勤務実態、仕事の指示を断れるか、時間や場所の拘束、指揮監督の有無、報酬が労働の対価かなどを総合して判断します。契約書や実際の指示・勤務記録を照合してください。",
+      "limit": "期間を定めていない雇用なら、労働者からの解約申入れは原則2週間で効力を生じます。委託や有期雇用にも同じ期間が当てはまるとは限りません。契約の性質は個別に確認してください。",
+      "refs": [
+        "civil.627.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省　労働者とは",
+          "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html"
+        },
+        {
+          "title": "埼玉県　委託契約と退職の申入れ",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-174.html"
+        }
+      ]
+    },
+    "part-rules": {
+      "title": "パートにも、適用される就業規則を用意します",
+      "answer": "就業規則の作成義務は、パートなどを含めて常時10人以上の労働者を使う事業場が対象です。通常の就業規則をパートに適用しない場合は、パート用の規則を別に整えます。",
+      "limit": "共通の規則を適用できる場合もあります。対象者や適用範囲を書き分け、就業規則の作成・変更時の意見聴取や届出も確認してください。",
+      "refs": [
+        "labor.89.1",
+        "labor.90.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　パートタイム労働者と就業規則",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-188.html"
+        }
+      ]
+    },
+    "fixed-pay": {
+      "title": "有期雇用の途中で解雇された場合、残りの期間の賃金や損害は個別に確認します",
+      "answer": "期間満了前の解雇には、やむを得ない事由が必要です。その事由が使用者の過失によって生じた場合には、損害賠償が問題になります。",
+      "limit": "残期間の給与全額が一律に支払われるとは限りません。解雇の効力、損害の発生、配置転換などの対応を確認してください。契約更新の拒否とは場面が異なります。",
+      "refs": [
+        "contract.17.1",
+        "civil.628.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　有期労働契約を期間途中で終了した場合の賃金",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-190.html"
+        },
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "work-renewal": {
+      "title": "有期契約の雇止めと無期転換の申込みは別に確認します",
+      "answer": "反復更新で無期雇用と実質的に同じ場合や、更新を期待する合理的な理由がある場合は、満了までに更新を申し込むか、満了後遅滞なく再契約を申し込んでください。拒否に客観的に合理的な理由がなく、社会通念上も相当でないときは、従前と同じ条件で承諾したものとみなされます。",
+      "limit": "更新を望む場合は速やかに意思表示し、契約や更新時の説明の記録を残してください。同じ使用者との有期契約の通算が5年を超える場合などの無期転換には別途申込みが必要です。実際の雇止めの有効性はここでは判定しません。",
+      "refs": [
+        "contract.19.1",
+        "contract.18.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　契約の更新と雇止め",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html"
+        },
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "parent-refusal": {
+      "title": "会社に規定がなくても、育児休業を申し出られる場合があります",
+      "answer": "事業主は、法律上の要件を満たす人の申出を、社内制度がないという理由だけで拒めません。子の年齢、雇用契約と、労使協定での除外に該当するかを確認してください。",
+      "limit": "通常の育児休業の案内です。産後休業や出生時育児休業とは別です。申出の記録を残し、必要に応じて都道府県労働局の雇用環境・均等部（室）などに相談を。",
+      "refs": [
+        "familycare.5.1",
+        "familycare.6.1"
+      ],
+      "sources": [
+        {
+          "title": "埼玉県　育児休業制度と事業主の対応",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-193.html"
+        }
+      ]
+    },
+    "care-entry": {
+      "title": "介護休業は対象家族の状態、契約期間と労使協定を確認します",
+      "answer": "要介護状態の対象家族を介護する労働者が対象で、要件を満たせば会社に制度がないことだけでは拒めません。日々雇用は除かれます。有期雇用では開始予定日から93日経過後さらに6か月までに、契約が満了し更新されないことが明らかかを確認します。",
+      "limit": "継続雇用1年未満、申出から93日以内の雇用終了が明らか、週の所定労働日数が2日以下のいずれかに該当する人は、労使協定で除外される場合があります。入社後の月数だけで決まりません。",
+      "refs": [
+        "familycare.2.1",
+        "familycare.11.1",
+        "familycare.12.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省　介護休業の対象者と除外要件",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html"
+        }
+      ]
+    },
+    "local-green": {
+      "title": "横浜市の緑の保全と神奈川県の水源保全は、別の上乗せ課税です",
+      "answer": "横浜みどり税は横浜市が緑の保全や創出のために、水源環境保全税は神奈川県が水源環境の保全・再生のために、それぞれ行う超過課税です。",
+      "limit": "全国の森林環境税は国税です。課税される地域や税額の内訳は該当年度の市区町村の通知で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+        },
+        {
+          "title": "林野庁　森林環境税及び森林環境譲与税",
+          "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+        }
+      ]
+    },
+    "forest-purpose": {
+      "title": "森林環境税は全国の森林整備などを支える国税です",
+      "answer": "2024年度から、市町村が個人住民税の均等割とあわせて課税対象者1人につき年1,000円を徴収します。森林環境税は国税で、森林環境譲与税の仕組みを通じて自治体に配分されます。",
+      "limit": "横浜市の「横浜みどり税」は緑の保全と創出、神奈川県の「水源環境保全税」は水源環境の保全・再生が目的の地方税の上乗せです。お住まいの自治体での非課税要件や合計額は別に確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "林野庁　森林環境税及び森林環境譲与税",
+          "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+        },
+        {
+          "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+        }
+      ]
+    },
+    "local-tax-post": {
+      "title": "住民税の納税通知書は年度と自治体で発送日が変わります",
+      "answer": "個人住民税の通知は、市区町村の該当年度の案内で確認します。例えば横浜市の2026年度（令和8年度）の市民税・県民税・森林環境税の納税通知書は6月1日発送と案内されています。",
+      "limit": "横浜市のこの年度の例です。到着には数日かかることがあります。給与から特別徴収される場合の勤務先経由の通知や、他の自治体・年度にはこの日付を当てはめません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+        }
+      ]
+    },
+    "local-tax-pension": {
+      "title": "年金から引かれる住民税は、再計算で変わることがあります",
+      "answer": "退職などで給与からの徴収がなくなったり、計算の基礎となる情報が変わったりすると、年金からの徴収額も再計算されることがあります。横浜市では2026年度の徴収方法ごとの配分変更により、税額の合計が同じでも年金からの差し引きが変わる例があります。",
+      "limit": "横浜市の通知書の説明です。個別の変更理由は市区町村に確認してください。年金の所得税や社会保険料の天引きは別の制度です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+        }
+      ]
+    },
+    "family-adoption": {
+      "title": "15歳未満の普通養子縁組では、法定代理人が承諾します",
+      "answer": "15歳未満の子に代わる承諾は、原則として法定代理人全員で行います。ほかに監護すべき父母や親権停止中の父母がいれば、その人の同意も確認します。未成年者を養子にするには原則として家庭裁判所の許可も必要です。",
+      "limit": "本人や配偶者の子・孫などは許可の例外があります。子の利益のため特に必要なのに承諾や同意が得られないときは、親権行使者の指定や同意に代わる許可など、事情に応じた手続を家庭裁判所に相談してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　養子縁組許可",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_08/index.html"
+        },
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-waiver": {
+      "title": "相続放棄は家庭裁判所に申述します",
+      "answer": "通常は、自分が相続人になったことを知った時から3か月以内に、亡くなった方の最後の住所地を管轄する家庭裁判所へ申述します。申述書と戸籍などの必要書類は続柄によって異なります。",
+      "limit": "亡くなった日だけでは期間を決められません。財産がないと信じた相当の理由がある場合など、個別の事情で扱いが変わります。時間がたっているときは早めに家庭裁判所や弁護士に相談してください。受理の可否の判断は行いません。",
+      "refs": [
+        "civil.915.1",
+        "civil.938.1"
+      ],
+      "sources": [
+        {
+          "title": "裁判所　相続の放棄の申述",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html"
+        },
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-limited": {
+      "title": "財産の範囲で債務を引き継ぐ「限定承認」があります",
+      "answer": "相続で得た財産の範囲で負債を弁済する方法です。共同相続人が複数いるときは全員で申述します。原則は、自分のために相続が始まったことを知った時から3か月以内です。",
+      "limit": "被相続人の最後の住所地を管轄する家庭裁判所に、申述書・戸籍などを提出します。単純承認の有無や申述後の清算、個別の受理の見込みは専門家にも確認してください。",
+      "refs": [
+        "civil.915.1"
+      ],
+      "sources": [
+        {
+          "title": "裁判所　相続の限定承認の申述",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html"
+        },
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-division": {
+      "title": "遺産分割の話がまとまらない場合、家庭裁判所で調停を申し立てられます",
+      "answer": "共同相続人の一人または何人かが、ほかの相続人全員を相手に遺産分割調停を申し立てます。原則として相手方の一人の住所地を管轄する家庭裁判所か、当事者で合意した家庭裁判所が窓口です。",
+      "limit": "調停が不成立になると審判に移ります。実際の分け方は遺産の内容や各人の事情などで変わります。法定相続分の試算だけで結論は決まりません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　遺産分割調停",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_12/index.html"
+        },
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-parentage": {
+      "title": "離婚後の出生は、出生日と再婚の時期を確認します",
+      "answer": "離婚後300日以内に生まれた子は原則として元夫の子と推定されます。2024年4月1日以降に生まれ、母が出生時までに再婚した場合は再婚後の夫の子と推定されます。",
+      "limit": "推定が及ぶかで、嫡出否認、親子関係不存在確認、認知などの手続が変わります。申立人や期間に制限があるので、出生届の相談とあわせて早めに法務局や家庭裁判所で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　嫡出否認調停",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_15/index.html"
+        },
+        {
+          "title": "裁判所　親子関係不存在確認調停",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_16/index.html"
+        },
+        {
+          "title": "裁判所　認知調停",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_18/index.html"
+        }
+      ]
+    },
+    "family-supervisor": {
+      "title": "後見などの監督人の選任は家庭裁判所が決めます",
+      "answer": "裁判所の成年後見の案内では、監督人を選任するかどうかは家庭裁判所が決めるため、この選任に対する不服申立てはできないとされています。",
+      "limit": "後見等の開始の審判や、個別の職務に問題がある場合は別の相談です。届いた書面の審判の内容を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-missing": {
+      "title": "生死が分からず死亡届を出せないときは、失踪宣告の手続があります",
+      "answer": "生死が7年間分からない場合、または死亡につながる危難が去ってから1年間分からない場合、利害関係人は家庭裁判所に失踪宣告を申し立てることができます。",
+      "limit": "期間が過ぎても自動で死亡扱いにはなりません。宣告がされた場合、普通失踪では7年の満了時、危難失踪では危難が去った時に死亡したとみなされます。捜索や緊急通報とは別の制度です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　失踪宣告",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_06/index.html"
+        },
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-missing-divorce": {
+      "title": "行方不明の配偶者と離婚するときは離婚訴訟を確認します",
+      "answer": "相手の生死が不明で離婚を希望している場合、裁判所は行方不明の配偶者を相手とする離婚訴訟の手続を案内しています。",
+      "limit": "死亡したとみなす失踪宣告と、婚姻を解消する離婚は目的が異なります。訴訟の要件や必要な調査は個別に確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        },
+        {
+          "title": "裁判所　失踪宣告",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_06/index.html"
+        }
+      ]
+    },
+    "family-missing-process": {
+      "title": "失踪宣告の申立て後は調査や公告が行われます",
+      "answer": "家庭裁判所調査官が申立人や親族などから事情を聞くことがあります。その後、本人や生存を知っている人からの届出を求める公告が行われます。",
+      "limit": "裁判所の定める届出期間は通常3か月以上、危難失踪では1か月以上です。これは申立てから審判までの総日数ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        },
+        {
+          "title": "裁判所　失踪宣告",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_06/index.html"
+        }
+      ]
+    },
+    "family-certificate": {
+      "title": "相続放棄の受理証明書は、受理した家庭裁判所に申請します",
+      "answer": "放棄を申述したご本人は、受理した家庭裁判所に書類交付申請書を提出します。郵送する場合は返信用の郵便切手も用意します。",
+      "limit": "申請する方や裁判所によって本人確認書類などが異なるため、費用とあわせて申請先で確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        }
+      ]
+    },
+    "family-settlement": {
+      "title": "限定承認が受理されたら、公告と清算の手続を急いで確認します",
+      "answer": "限定承認者、共同相続では選任された相続財産清算人が清算を進めます。まず限定承認の事実と請求の申出について、官報公告の手続が必要です。",
+      "limit": "裁判所の案内では、公告は限定承認者が限定承認後5日以内、相続財産清算人が選任後10日以内です。債権者への個別対応や換価・弁済の手続も速やかに専門家に確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "裁判所　家事事件Q&A",
+          "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html"
+        },
+        {
+          "title": "裁判所　相続の限定承認の申述",
+          "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html"
+        }
+      ]
+    },
+    "privacy-definition": {
+      "title": "個人情報には、ほかの情報と照合して本人が分かる情報も含みます",
+      "answer": "生きている個人について、記載内容から誰のことか分かる情報が該当します。別の情報と容易に照合すれば特定できるものや、法令が定める個人識別符号を含むものも対象です。",
+      "limit": "名前を伏せただけで対象から外れるとは限りません。特定できるかどうかは、扱う側が利用できるほかの情報などにもよります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+        }
+      ]
+    },
+    "privacy-public": {
+      "title": "公立学校も自治体の病院も個人情報保護法の対象です",
+      "answer": "公立学校では原則として第5章の公的規律が適用されます。一方、自治体の機関が行う病院の運営業務には、開示請求等の規律を除き、第4章の民間規律が適用されます。",
+      "limit": "設置者、業務内容、開示や訂正など求める手続を分けて確認してください。学校とPTAも別の主体です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　公立学校とPTAの間で個人情報をやりとりする際のポイント（11頁）",
+          "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf#page=11"
+        },
+        {
+          "title": "個人情報保護委員会　行政機関等Q&A・自治体の病院運営（問1-1-2）",
+          "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-2/"
+        },
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（行政機関等編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/"
+        }
+      ]
+    },
+    "privacy-purpose": {
+      "title": "個人情報を渡す前に、何のために使うのか確認を",
+      "answer": "事業者が契約書や入力フォームなどで本人から直接個人情報を取得する場合、原則として事前に利用目的を明示する必要があります。何に使うのか、誰に伝わるのかを確認できます。",
+      "limit": "生命・身体・財産の保護のために緊急に必要な場合など例外があります。書面やフォームを使わない取得では、通知・公表の扱いも異なります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+        }
+      ]
+    },
+    "privacy-directory": {
+      "title": "会員名簿を配る場合、利用目的と配布先を先に示します",
+      "answer": "PTAや同窓会などが本人から書面で集める場合、まず利用目的を明示します。名簿を会員など本人以外に配るときは、原則として事前に本人の同意が必要です。",
+      "limit": "配布対象と掲載する項目を具体的に示して同意を得る方法があります。公立学校からPTAに情報を渡す手続は、PTAが直接集める場合とは異なります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　名簿作成・配布の注意点（問4-18）",
+          "url": "https://www.ppc.go.jp/all_faq_index/faq1-q4-18/"
+        },
+        {
+          "title": "個人情報保護委員会　公立学校とPTAの間で個人情報をやりとりする際のポイント（11頁）",
+          "url": "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf#page=11"
+        }
+      ]
+    },
+    "privacy-delete": {
+      "title": "退会後など不要になったデータは、事業者に消去を求められる場合があります",
+      "answer": "事業者には、利用の必要がなくなった個人データを遅滞なく消すよう努める義務があります。本人を識別できる保有個人データを使う必要がなくなった場合などは、本人から利用停止や消去を請求できます。",
+      "limit": "退会しただけで全データの即時削除が決まるわけではありません。法令上の保存、利用目的、請求の対象や代替措置を確認し、事業者の窓口に対象データと希望を伝えます。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+        },
+        {
+          "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+          "url": "https://www.ppc.go.jp/personalinfo/pipldial/"
+        }
+      ]
+    },
+    "privacy-dm": {
+      "title": "身に覚えのないダイレクトメールは、送付停止と利用目的の確認を",
+      "answer": "送付元の事業者を確認し、送付を止めてほしいと伝えます。自分の情報を何に使っているのか確認し、目的外利用や不正取得などがあれば、保有個人データの利用停止等を請求できる場合があります。",
+      "limit": "事業者名、届いた日、申し出の内容を控えてください。送付自体が違法か、必ず削除されるかは、この情報だけでは判断できません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+        },
+        {
+          "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+          "url": "https://www.ppc.go.jp/personalinfo/pipldial/"
+        }
+      ]
+    },
+    "privacy-third": {
+      "title": "事業者からの個人データの第三者提供には、原則として事前の本人同意が必要です",
+      "answer": "事業者が個人データを第三者に提供するときは、原則として事前に本人の同意を得ます。取得時に示した利用目的の範囲も確認します。",
+      "limit": "法令に基づく場合など例外があります。委託や共同利用では条件により第三者に当たらないこともあります。提供された情報や提供先、同意の内容を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+          "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/"
+        },
+        {
+          "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+          "url": "https://www.ppc.go.jp/personalinfo/pipldial/"
+        }
+      ]
+    },
+    "privacy-complaint": {
+      "title": "個人情報の取扱いは、事業者などの窓口と個人情報保護委員会に相談できます",
+      "answer": "まず取扱いの経緯と希望する対応を整理し、情報を扱う事業者・行政機関等に申し出ます。個人情報保護委員会の個人情報保護法相談ダイヤルでも、案内や助言を受けられます。",
+      "limit": "連絡先や受付時間は下の公式窓口で確認できます。個別の行為が違法かどうかを決めたり、必ず被害を回復したりする窓口ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+          "url": "https://www.ppc.go.jp/personalinfo/pipldial/"
+        }
+      ]
+    },
+    "road-office": {
+      "title": "道路の改善や設備の要望は、現地の道路管理者へ",
+      "answer": "案内標識やカーブミラーの設置、道路の騒音や振動、街路樹の剪定、街路灯の不具合は、場所を添えて道路管理者に相談できます。市町村道は市町村、国が管理する国道は国道事務所が窓口です。",
+      "limit": "国道を都道府県や政令市が管理する場合もあります。担当が分からないときは現地の市区町村に確認を。規制標識や信号機の要望は警察が窓口です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省「道の相談室」交通安全対策の相談先",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_06_06.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・振動、騒音、剪定、街路灯",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_06.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・案内標識の設置要望",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_04a_06.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・カーブミラーの設置",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_18.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・信号機と規制標識の相談",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_04b_02.html"
+        }
+      ]
+    },
+    "road-signal": {
+      "title": "信号機や規制標識の要望は警察へ",
+      "answer": "青信号の時間や信号機の見え方は警察庁の「信号機BOX」、規制標識・標示や交通規制への意見は「標識BOX」で相談先を確認できます。",
+      "limit": "行き先や距離を示す案内標識の設置要望は道路管理者へ。意見箱は緊急通報の窓口ではありません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "警察庁　信号機BOX",
+          "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/shinngoukibox/shingou/index.html"
+        },
+        {
+          "title": "警察庁　標識BOX",
+          "url": "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/hyoushikibox/hyousiki/index.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・信号機と規制標識の相談",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_04b_02.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・案内標識の設置要望",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_04a_06.html"
+        }
+      ]
+    },
+    "road-maintenance": {
+      "title": "草刈りや落下物の処理は、道路管理者が担当します",
+      "answer": "道路の維持作業はその道路の管理者が行います。依頼するときは、路線名や目印を伝えてください。国が管理する国道は国道事務所、市町村道は市町村が窓口です。",
+      "limit": "走行中に危険な落下物を見つけた場合は自分で拾いに行かず、安全な場所から道路緊急ダイヤル #9910 へ。事故の通報先は110番です。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省　道の相談室・草刈りと落下物処理",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_05.html"
+        },
+        {
+          "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+          "url": "https://www.mlit.go.jp/road/dia/"
+        }
+      ]
+    },
+    "road-construction": {
+      "title": "車の出入口を造るときは、工事前に道路管理者へ",
+      "answer": "乗り入れのため公道の歩道を切り下げたりガードレールを撤去したりする場合、原則として道路管理者に申請し、工事の承認を受けます。費用は承認を受けた側が負担します。",
+      "limit": "道路法24条・57条の工事の案内です。施工条件は現地の管理者に、道路上で行う工事の道路使用許可は所轄警察署にも確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省　道の相談室・乗り入れに伴う工事の申請と費用",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_07.html"
+        },
+        {
+          "title": "警視庁　道路使用許可の概要と対象",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html"
+        }
+      ]
+    },
+    "road-damage": {
+      "title": "道路の穴や落下物の連絡先は #9910 です",
+      "answer": "危険な場所に近づかず、安全な所から道路緊急ダイヤルへ。全国共通で24時間、通話は無料です。道路名、進行方向、近くの建物や距離標など、場所が分かる情報を伝えてください。",
+      "limit": "道路の異状を知らせる窓口です。交通事故の連絡は110番、けが人がいる場合は119番にも連絡します。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+          "url": "https://www.mlit.go.jp/road/dia/"
+        },
+        {
+          "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+          "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"
+        }
+      ]
+    },
+    "road-occupation": {
+      "title": "道路に物件を設けて継続して使う場合は占用許可を確認",
+      "answer": "道路法上の占用にあたる場合、事前に道路管理者の許可を受けます。占用の目的・期間・場所、物件の構造、工事方法などを申請書に記し、位置や構造の分かる図面などを添えます。",
+      "limit": "許可対象は法令で定められた物件に限られます。設置できるかは個別の審査によります。警察の道路使用許可も必要なことがあります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省　道路占用制度の概要",
+          "url": "https://www.mlit.go.jp/road/senyo/01.html"
+        },
+        {
+          "title": "国土交通省　道の相談室・道路占用の許可申請",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_09_01.html"
+        },
+        {
+          "title": "警視庁　道路使用許可の概要と対象",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html"
+        }
+      ]
+    },
+    "road-info": {
+      "title": "渋滞や通行規制の最新情報は JARTIC で確認できます",
+      "answer": "日本道路交通情報センター（JARTIC）が、道路の渋滞や通行規制の情報をウェブと電話で提供しています。下の国土交通省の案内から確認できます。",
+      "limit": "この画面は現在の規制や開通状況を取得していません。移動前に地域と更新時刻を確かめてください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国土交通省　道の相談室・渋滞と規制の情報",
+          "url": "https://www.mlit.go.jp/road/soudan/soudan_10d_02.html"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q2.html": {
+      "title": "厚生労働省「年休取得と賞与等の査定」",
+      "sha256": "c6a0574f524675a1328762e76b28361d22c90674e3700d471aa51d6a72449b22",
+      "checked": "2026-12-20",
+      "bytes": 17107
+    },
+    "https://www.mlit.go.jp/road/dia/": {
+      "title": "国土交通省「道路緊急ダイヤル（#9910）」",
+      "sha256": "859d6b31625c1da25763625a741be37dd0c39607cb955ebf257549e2180b3d36",
+      "checked": "2026-12-21",
+      "bytes": 5912
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_06_06.html": {
+      "title": "国土交通省「道の相談室」交通安全対策の相談先",
+      "sha256": "e8da40ea578989f2700d5619ddfbf931de5deab13f4356d69fc28adccfbceca8",
+      "checked": "2026-12-21",
+      "bytes": 7426
+    },
+    "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2": {
+      "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+      "sha256": "fc332d849b46d877f891dd0e66e442ffdc34ef2b50df84c9393827a39e4639c7",
+      "checked": "2026-12-21",
+      "bytes": 1289143
+    },
+    "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html": {
+      "title": "厚生労働省「労働契約の終了に関するルール」",
+      "sha256": "c3d773e60202b2a4ca99dfeb5157eba089dc49988b9760f7faed4ca6adbd3fe7",
+      "checked": "2026-12-21",
+      "bytes": 57696
+    },
+    "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q5.html": {
+      "title": "厚生労働省「年次有給休暇を取得した日の賃金」",
+      "sha256": "4ccece8cbc90c7dfb146cd627328a3760842cfa2eded317b94bedc915f75b986",
+      "checked": "2026-12-21",
+      "bytes": 19834
+    },
+    "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html": {
+      "title": "山梨労働局「休憩？手待ち時間？？」",
+      "sha256": "57ec98832569f72dc040b5fa4a24e130cc88d3f59589441d8066349a175d1d88",
+      "checked": "2026-12-21",
+      "bytes": 53244
+    },
+    "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html": {
+      "title": "厚生労働省「賃金の額と支払方法」",
+      "sha256": "0f85b6451d74fa2ffcefa622e041327fac5bc6c9ca90638542fe668fc55525a3",
+      "checked": "2026-12-21",
+      "bytes": 35360
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_04a_06.html": {
+      "title": "国土交通省　道の相談室・案内標識の設置要望",
+      "sha256": "c10d5648ac2dbd8be687a47fd910c5834ce6056b8eadc802aaad7ca1c02d3133",
+      "checked": "2026-12-21",
+      "bytes": 7131
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_04b_02.html": {
+      "title": "国土交通省　道の相談室・信号機と規制標識の相談",
+      "sha256": "0fd54fe1dbc2812541ff6e2a0306d6c7a04ad16013c4fdac2f7a52526d52506c",
+      "checked": "2026-12-21",
+      "bytes": 7030
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_08b_05.html": {
+      "title": "国土交通省　道の相談室・草刈りと落下物処理",
+      "sha256": "d7a210123670ab4969a466f23c2be15ff44712d930c48a935aa8f4835fd78f6e",
+      "checked": "2026-12-21",
+      "bytes": 7031
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_08b_06.html": {
+      "title": "国土交通省　道の相談室・振動、騒音、剪定、街路灯",
+      "sha256": "ddae7d5284ed9baf5baa2b431b5138e2bccb7ace58db49a1d9e62e2e6c564f06",
+      "checked": "2026-12-21",
+      "bytes": 7521
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_08b_07.html": {
+      "title": "国土交通省　道の相談室・乗り入れに伴う工事の申請と費用",
+      "sha256": "3150036051d3fbb9815923db2e8ccfca77a141f6bae7d95bc5010d4c475fe9b3",
+      "checked": "2026-12-21",
+      "bytes": 7602
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_08b_18.html": {
+      "title": "国土交通省　道の相談室・カーブミラーの設置",
+      "sha256": "7ed94ad3c92532341d57126951a5bd2d9313bfe6c8a1a74d28811ea783aea04d",
+      "checked": "2026-12-21",
+      "bytes": 7153
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_09_01.html": {
+      "title": "国土交通省　道の相談室・道路占用の許可申請",
+      "sha256": "6937adf58a8b7ed6a9cbe29e75951b5044b751216bb29f08a0ed9963541f2c8d",
+      "checked": "2026-12-21",
+      "bytes": 9214
+    },
+    "https://www.mlit.go.jp/road/soudan/soudan_10d_02.html": {
+      "title": "国土交通省　道の相談室・渋滞と規制の情報",
+      "sha256": "25a0af6be79eee06e33ce18790925ffe94a9e118d4048cd67f0f6804bcd24723",
+      "checked": "2026-12-21",
+      "bytes": 7526
+    },
+    "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/shinngoukibox/shingou/index.html": {
+      "title": "警察庁　信号機BOX",
+      "sha256": "d3299d8a96a5db1eacbfe67117eb73253ec3bfa3a55ec857a4001d8fe09a7266",
+      "checked": "2026-12-21",
+      "bytes": 4007
+    },
+    "https://www.npa.go.jp/bureau/traffic/seibi2/annzen-shisetu/hyoushiki-shingouki/hyoushikibox/hyousiki/index.html": {
+      "title": "警察庁　標識BOX",
+      "sha256": "3556c7253c0dab8f945720f377cd78af1c66df17e653fe75ae565062762eefee",
+      "checked": "2026-12-21",
+      "bytes": 4165
+    },
+    "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html": {
+      "title": "警視庁　道路使用許可の概要と対象",
+      "sha256": "34c9b42bc3efc835ce6a9e666d59dc319b1e4a06f0a422c1c384de93f5dc15b7",
+      "checked": "2026-12-21",
+      "bytes": 27066
+    },
+    "https://www.mlit.go.jp/road/senyo/01.html": {
+      "title": "国土交通省　道路占用制度の概要",
+      "sha256": "531e5db057c7c91f07e4d99ad7dd34a90a63084ced38f6c3cc6e60fc4a83d3ad",
+      "checked": "2026-12-21",
+      "bytes": 19453
+    },
+    "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html": {
+      "title": "裁判所　家事事件Q&A",
+      "sha256": "74089525e3f35bb93588dd38640cf61190f41b27048ef14f156a8befee509e12",
+      "checked": "2026-12-21",
+      "bytes": 343223
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html": {
+      "title": "裁判所　相続の放棄の申述",
+      "sha256": "d714bfdb2b4bc66532a646bef947c2166cc2b141550d68fb90969c0491260116",
+      "checked": "2026-12-21",
+      "bytes": 70198
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_14/index.html": {
+      "title": "裁判所　相続の限定承認の申述",
+      "sha256": "78ad900f3883a278be8b339bafc28ab6d0830f9ac04244ddb7af66e09adca280",
+      "checked": "2026-12-21",
+      "bytes": 67091
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_12/index.html": {
+      "title": "裁判所　遺産分割調停",
+      "sha256": "9ab8ea633f1cc3013647ac30dde3624f9fb561a7356c83ebad6de5062ede5629",
+      "checked": "2026-12-21",
+      "bytes": 66312
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_06/index.html": {
+      "title": "裁判所　失踪宣告",
+      "sha256": "22ceda79505aaa3af820f11dcdc45cc9e3b96d91e96427356069f3f59d5383ac",
+      "checked": "2026-12-21",
+      "bytes": 60690
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_08/index.html": {
+      "title": "裁判所　養子縁組許可",
+      "sha256": "3caa2bc17a557c2c6818fe976ac25d870bc2ea925ddfd5fa0934f4d345e6e8bd",
+      "checked": "2026-12-21",
+      "bytes": 72914
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_15/index.html": {
+      "title": "裁判所　嫡出否認調停",
+      "sha256": "e344c83e802cb4d06aeee145ddab7ae3705a5fccfdf598896c517a3384ba2b77",
+      "checked": "2026-12-21",
+      "bytes": 66419
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_16/index.html": {
+      "title": "裁判所　親子関係不存在確認調停",
+      "sha256": "8acb54eee5722b0b43f0e61f8bee46e04e0a799323359b2cced53ced0b52c552",
+      "checked": "2026-12-21",
+      "bytes": 56855
+    },
+    "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_18/index.html": {
+      "title": "裁判所　認知調停",
+      "sha256": "08fa2a32288c52ceb54e19ec28c13293dbe7ac44ca050de4ed4ac720da466d53",
+      "checked": "2026-12-21",
+      "bytes": 61754
+    },
+    "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html": {
+      "title": "林野庁　森林環境税及び森林環境譲与税",
+      "sha256": "6d0dc59ecff2c42a215d7f2289c8f37bb51b66e60c0ddda537da170c9dc07316",
+      "checked": "2026-12-21",
+      "bytes": 34246
+    },
+    "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html": {
+      "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+      "sha256": "49023c51f9ceb1be45b2bd2630b3b55719394049ca2f1f28d06eb8331ed267c7",
+      "checked": "2026-12-21",
+      "bytes": 125253
+    },
+    "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/": {
+      "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
+      "sha256": "1982d396cd125a9f171c16de6b75242040647ee2c9676ff11da3ac9cb7ec85e0",
+      "checked": "2026-12-21",
+      "bytes": 620298
+    },
+    "https://www.ppc.go.jp/personalinfo/pipldial/": {
+      "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
+      "sha256": "4033bebf50aa3a52ca1208cc0089062d2197e3908a9d5558dd8985ec0b0a55e1",
+      "checked": "2026-12-21",
+      "bytes": 87439
+    },
+    "https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/": {
+      "title": "個人情報保護委員会　個人情報保護法ガイドライン（行政機関等編）",
+      "sha256": "ed623cf49625d5d6b279fc43219a222afb6182b7e12687deea77836389a9a0cf",
+      "checked": "2026-12-21",
+      "bytes": 256192
+    },
+    "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-2/": {
+      "title": "個人情報保護委員会　行政機関等Q&A・自治体の病院運営（問1-1-2）",
+      "sha256": "097bfbeac2341f65bf0e7dff0768c90d3980f5e8a83293868840c92cfaa16da0",
+      "checked": "2026-12-21",
+      "bytes": 42629
+    },
+    "https://www.ppc.go.jp/all_faq_index/faq1-q4-18/": {
+      "title": "個人情報保護委員会　名簿作成・配布の注意点（問4-18）",
+      "sha256": "2b244e46a3a11791f0bb2c8402bf4b2e37fdcc837b86b2b6df4ef830bc679161",
+      "checked": "2026-12-21",
+      "bytes": 42343
+    },
+    "https://www.ppc.go.jp/files/pdf/202603_school_pta_pd_point.pdf#page=11": {
+      "title": "個人情報保護委員会　公立学校とPTAの間で個人情報をやりとりする際のポイント（11頁）",
+      "sha256": "64ba6b6e56177fe5e871d365f54e2b4cc868a8296a6d3e12b33893c8c942beb3",
+      "checked": "2026-12-21",
+      "bytes": 1613711
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1204-151.html": {
+      "title": "埼玉県　試用期間中の解雇",
+      "sha256": "7de0793679484b2c31fbfc9c8d796d61e7c5f0cee8b0182ae2fa21d918da7b13",
+      "checked": "2026-12-21",
+      "bytes": 24408
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html": {
+      "title": "埼玉県　賃金からの天引き",
+      "sha256": "81e5be6a6e164c04aeb6b4483e7af8277370163f40136346dd947d3263e7f842",
+      "checked": "2026-12-21",
+      "bytes": 23694
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-162.html": {
+      "title": "埼玉県　年休の時季変更権",
+      "sha256": "fc586880a8912294f6eee512a2b0238751a9766b8a7e9449a31961aa2b6113ab",
+      "checked": "2026-12-21",
+      "bytes": 24870
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-163.html": {
+      "title": "埼玉県　定年再雇用と年次有給休暇",
+      "sha256": "e5a584275304afb9ed2f831e576d97850661af4ceadf53498a2e4f03cd947912",
+      "checked": "2026-12-21",
+      "bytes": 23536
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-164.html": {
+      "title": "埼玉県　年休取得と皆勤手当",
+      "sha256": "96df7491d07663ea01caa94e123fef9e0ece7bc87e71fc5f85830fac431cd1c0",
+      "checked": "2026-12-21",
+      "bytes": 23443
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-165.html": {
+      "title": "埼玉県　昼休みの電話番と休憩時間",
+      "sha256": "f171931e05888155bff430c603714adeb1e00cd5ff3a5d8d0227deba0aca8d50",
+      "checked": "2026-12-21",
+      "bytes": 25100
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-171.html": {
+      "title": "埼玉県　法律で禁止されている解雇",
+      "sha256": "0f3a4ad759e3b4eb0d823268ebced9c1adfb05cbf1f8fab4190e8b20efbb67f0",
+      "checked": "2026-12-21",
+      "bytes": 25248
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-174.html": {
+      "title": "埼玉県　委託契約と退職の申入れ",
+      "sha256": "9d4660b4bd3ff08c602a705f190d3cef79de4b24dd9593ff09fce1ab4a715438",
+      "checked": "2026-12-21",
+      "bytes": 25863
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-188.html": {
+      "title": "埼玉県　パートタイム労働者と就業規則",
+      "sha256": "48e5316c94467fcc71307f4c76cf069df09b3ba2ad39e13f11089f32e3be6c7f",
+      "checked": "2026-12-21",
+      "bytes": 24123
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html": {
+      "title": "埼玉県　契約の更新と雇止め",
+      "sha256": "92498ebe634a80176b5011e43e0c74bb2e531603923fabed1de309b4e201302e",
+      "checked": "2026-12-21",
+      "bytes": 29285
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-193.html": {
+      "title": "埼玉県　育児休業制度と事業主の対応",
+      "sha256": "4b0b84d574e7bad1afbeb84c1e6ad75328c948818f9e82ecfbd2a17256d09ce2",
+      "checked": "2026-12-21",
+      "bytes": 24483
+    },
+    "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html": {
+      "title": "厚生労働省　介護休業の対象者と除外要件",
+      "sha256": "0b72cc030db12d23993f1105ca248f999e836151f27be9e17110a79b40ae1e42",
+      "checked": "2026-12-21",
+      "bytes": 23339
+    },
+    "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html": {
+      "title": "厚生労働省　労働者とは",
+      "sha256": "650efe11abb77bbfa50bb2f8de3ed95839ce6919c71aa53ad0228a3ec13b930f",
+      "checked": "2026-12-21",
+      "bytes": 58846
+    },
+    "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html": {
+      "title": "厚生労働省　年次有給休暇の付与と不利益な取扱い",
+      "sha256": "9ea82264fbfcf5ac7c9b34a5397f3126b5828f42c87ed7a1be7eb5e77bfbe205",
+      "checked": "2026-12-21",
+      "bytes": 31541
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-190.html": {
+      "title": "埼玉県　有期労働契約を期間途中で終了した場合の賃金",
+      "sha256": "65510210b38c737285d016debc85773bda4c21f8ac0c11bb0c43b4a0ced418d1",
+      "checked": "2026-12-21",
+      "bytes": 25348
+    }
+  }
+}
