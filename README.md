@@ -16,7 +16,7 @@
 
 [第3回の比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/third)・[初見結果](docs/external-third-results.md)では、別出典の357問で対象12問中5問が一致、対象外345問中20問で誤開始。自動選択した26問のうち5問で期待と一致しました。道路の参考群87問は計算の対象内がなく、期待した案内が0/5でした。[事前計画と採否](docs/external-third.md)も確認できます。
 
-[第3回と同じ設問での再検査](docs/external-third-known.md)では計算対象12問が一致し、対象外の誤開始は0/345でした。計算・案内・条文照会が出ない原問が302問残り、追加案内43件の正否も未評価です。初見の成績と分けて表示します。
+[同じ設問での比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/third-known)と[再検査の報告](docs/external-third-known.md)では計算対象12問が一致し、対象外の誤開始は0/345でした。計算・案内・条文照会が出ない原問が302問残り、追加案内43件の正否も未評価です。初見の成績と分けて表示します。
 
 ## 試せること
 

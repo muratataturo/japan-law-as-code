@@ -227,3 +227,8 @@
     margin: 0;
   }
 }
+.review-cross {
+  margin-top: 14px;
+  font-size: 14px;
+  min-height: 32px;
+}

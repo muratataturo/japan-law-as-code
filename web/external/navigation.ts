@@ -6,6 +6,10 @@ const pages = {
     '別の出典での初見評価',
     '労働・地方税・家事事件・個人情報の357問で、最初の計算の選択と案内を検査しました。',
   ],
+  'third-known': [
+    '第3回の再検査',
+    '修正に使った質問で、初見からの変化と、今も案内できない範囲を調べました。',
+  ],
   known: ['同じ質問で再検査', '2回の初見評価を終え、改善に使った質問を固定版で試し直しました。'],
   retrieval: ['条文検索の初回検査', '法令QAの140問で、質問文だけから出典の一部を含む条を探しました。'],
   try: ['手元の質問で試す', '期待するテーマを先に指定して、公開中の版が最初に選ぶテーマと比べます。'],
@@ -22,6 +26,7 @@ export function assessment(fragment: string) {
     ['second', '新しい588問', '/second'],
     ['known', '同じ質問で再検査', '/known'],
     ['third', '第3回 357問', '/third'],
+    ['third-known', '第3回の再検査', '/third-known'],
     ['retrieval', '条文検索 140問', '/retrieval'],
   ] as const
   return { key, name, id, child, title, description, links }

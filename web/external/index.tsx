@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const ThirdKnown = lazy(() => import('./third-known.tsx'))
 const Third = lazy(() => import('./third.tsx'))
 const Known = lazy(() => import('./known.tsx'))
 const Retrieval = lazy(() => import('./retrieval.tsx'))
@@ -57,7 +58,9 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
         </nav>
       )}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'third' ? (
+        {active === 'third-known' ? (
+          <ThirdKnown key={fragment} group={id} initial={child} />
+        ) : active === 'third' ? (
           <Third key={fragment} group={id} initial={child} />
         ) : active === 'known' ? (
           <Known key={fragment} group={id} initial={child} />
