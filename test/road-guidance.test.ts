@@ -66,7 +66,11 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
     for (const [action, id] of Object.entries(examples)) {
       const q = bike + 'で' + action
       assert.deepEqual(advice(q), [id], q)
-      assert.deepEqual(selected(q), id === 'bike-phone' ? ['drivephone'] : [], q)
+      assert.deepEqual(
+        selected(q),
+        id === 'bike-phone' ? ['drivephone'] : id === 'bike-turn' ? ['cycleturn'] : [],
+        q,
+      )
     }
   }
   for (const first of [
@@ -383,7 +387,8 @@ test('歩道という場所と通行の可否を分け、複数の用件を残�
     ['自転車で歩道を走っている。歩行者がいないなら徐行不要？', 'bike-walk'],
   ]
   for (const [ask, id] of variants) {
-    assert.deepEqual(selected(ask), [], ask)
+    const active: Record<string, string[]> = { 'bike-night': ['cyclelamp'], 'bike-crossing': ['cyclecross'] }
+    assert.deepEqual(selected(ask), active[id] ?? [], ask)
     assert.deepEqual(advice(ask), [id], ask)
   }
   const p = clarify('歩道を走行する際の注意点が知りたい')
@@ -401,7 +406,8 @@ test('歩道という場所と通行の可否を分け、複数の用件を残�
           : 'bike-night'
       for (const s of [part + extra, extra + part]) {
         const q = '自転車について。' + s
-        assert.deepEqual(selected(q), ['sidewalk'], q)
+        const expected = id === 'bike-night' ? ['sidewalk', 'cyclelamp'] : ['sidewalk']
+        assert.deepEqual(new Set(selected(q)), new Set(expected), q)
         assert.deepEqual(new Set(advice(q)), new Set([id, 'bike-lane']), q)
       }
     }

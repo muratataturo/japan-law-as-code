@@ -1398,6 +1398,185 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const cycleExamples: ConsultExample[] = [
+  {
+    question: '全長1.9m、幅60cmなら普通自転車？ 自転車はブレーキが両輪に必要？',
+    expected: ['cyclefit', 'cyclebrake'],
+    fields: {
+      cyclefit: {
+        longCm: 190,
+        wideCm: 60,
+        structure: null,
+      },
+      cyclebrake: {
+        braking: null,
+        performance: null,
+      },
+    },
+  },
+  {
+    question: '普通自転車になる寸法は？ 自転車道があると必ずそこを通行する？',
+    expected: ['cyclefit', 'cyclepath'],
+    fields: {
+      cyclefit: {
+        longCm: null,
+        wideCm: null,
+        structure: null,
+      },
+      cyclepath: {
+        way: null,
+        reason: null,
+      },
+    },
+  },
+  {
+    question: '夜間は街灯があっても自転車のライトは必要？ 自転車の反射板がない場合に尾灯は？',
+    expected: ['cyclelamp', 'cyclerear'],
+    fields: {
+      cyclelamp: {
+        phase: 'night',
+        sight: null,
+      },
+      cyclerear: {
+        rearUse: null,
+        reflector: 'absent',
+      },
+    },
+  },
+  {
+    question: '昼間も濃霧なら自転車は点灯する？ 自転車でブレーキは前輪だけでも走れる？',
+    expected: ['cyclelamp', 'cyclebrake'],
+    fields: {
+      cyclelamp: {
+        phase: 'day',
+        sight: null,
+      },
+      cyclebrake: {
+        braking: 'front',
+        performance: null,
+      },
+    },
+  },
+  {
+    question: '夜のトンネルで自転車の点灯義務は？ 普通自転車2台で並走できる？',
+    expected: ['cyclelamp', 'sidebyside'],
+    fields: {
+      cyclelamp: {
+        phase: 'night',
+        sight: null,
+      },
+      sidebyside: {
+        formation: 'pair',
+        permission: null,
+      },
+    },
+  },
+  {
+    question: '信号交差点で自転車はどう右折する？ 自転車で横断歩道を渡るときは降りるの？',
+    expected: ['cycleturn', 'cyclecross'],
+    fields: {
+      cycleturn: {
+        direction: 'right',
+        corner: null,
+      },
+      cyclecross: {
+        band: null,
+        interference: null,
+      },
+    },
+  },
+  {
+    question:
+      '普通自転車で自転車道のある道路から他の車道を横断したい。自転車横断帯が交差点にあるときは必ず通る？',
+    expected: ['cyclepath', 'cyclecross'],
+    fields: {
+      cyclepath: {
+        way: 'path',
+        reason: 'cross',
+      },
+      cyclecross: {
+        band: null,
+        interference: null,
+      },
+    },
+  },
+  {
+    question: '自転車道が工事で通れない。普通自転車でも交差点で左折するときは左側に寄せる？',
+    expected: ['cyclepath', 'cycleturn'],
+    fields: {
+      cyclepath: {
+        way: null,
+        reason: null,
+      },
+      cycleturn: {
+        direction: 'left',
+        corner: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万で税金の内訳は？ ブレーキがない自転車で公道を走ってもいい？',
+    expected: ['salary', 'cyclebrake'],
+    fields: {
+      cyclebrake: {
+        braking: 'none',
+        performance: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '自転車のヘルメットは義務？ 自転車の制動距離の基準は？ 夜道で自転車のライトは必要？',
+    expected: ['helmet', 'cyclebrake', 'cyclelamp'],
+    fields: {
+      helmet: {
+        role: null,
+      },
+      cyclebrake: {
+        braking: null,
+        performance: null,
+      },
+      cyclelamp: {
+        phase: 'night',
+        sight: null,
+      },
+    },
+  },
+  {
+    question: '車で直進、黄の点滅なら進める？ 夜間に自転車で尾灯なし、反射板は何色ならいい？',
+    expected: ['lightphase', 'cyclerear'],
+    fields: {
+      lightphase: {
+        traveler: 'car',
+        lamp: 'blinkAmber',
+      },
+      cyclerear: {
+        rearUse: 'off',
+        reflector: null,
+      },
+    },
+  },
+  {
+    question: '幅61センチの自転車は普通自転車？ 自転車で夜間の点灯は必要？ 自転車に反射器材がないと違反？',
+    expected: ['cyclefit', 'cyclelamp', 'cyclerear'],
+    fields: {
+      cyclefit: {
+        longCm: null,
+        wideCm: 61,
+        structure: null,
+      },
+      cyclelamp: {
+        phase: 'night',
+        sight: null,
+      },
+      cyclerear: {
+        rearUse: null,
+        reflector: null,
+      },
+    },
+  },
+]
+
 export const travelExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と、普通乗用車で走る生活道路の最高速度も知りたい。',
@@ -2009,6 +2188,7 @@ export const compoundExamples = [
   ...insuranceExamples,
   ...roadDutyExamples,
   ...travelExamples,
+  ...cycleExamples,
   ...divorceExamples,
   ...residentExamples,
 ]

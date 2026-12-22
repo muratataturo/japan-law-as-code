@@ -21,7 +21,7 @@
 
 判定対象を広げたときは、両回の更新履歴から法令IDを探し、[改正前後で確認した条・項数と指紋](selected-revisions.json)があることを要求します。検証時に保存した採用版と照合し、再取得時に旧版・採用版の両方を改正ID指定で取り直します。変更のある条文をそのまま引き継ぐことはできません。
 
-- [道路交通法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/335AC0000000105?response_format=json)では、第2回に版が変わった法令のうち、2026年7月21日版と12月18日版の採用42条107項が一致しました。
+- [道路交通法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/335AC0000000105?response_format=json)では、第2回に版が変わった法令のうち、2026年7月21日版と12月18日版の採用47条116項が一致しました。
 - [介護保険法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/409AC0000000123?response_format=json)では、最初の更新に含まれた2026年10月1日版と12月18日版について、[被保険者を定めた9条](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)の見出し、項番号、採用した本文が一致しました。
 
 ## 検査を再実行する

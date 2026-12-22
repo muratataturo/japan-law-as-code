@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 229,
-  "rows": 1782384,
+  "theorems": 244,
+  "rows": 1838487,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -172,7 +172,14 @@
     "drivephone": 25,
     "drivealcohol": 7,
     "hardbrake": 12,
-    "sidebyside": 15
+    "sidebyside": 15,
+    "cyclefit": 56000,
+    "cyclebrake": 20,
+    "cyclelamp": 15,
+    "cyclerear": 24,
+    "cyclepath": 16,
+    "cyclecross": 16,
+    "cycleturn": 12
   },
   "byRule": {
     "adult": 4383,
@@ -223,6 +230,13 @@
     "crossblind": 2,
     "crosspass": 400004,
     "crossyield": 4,
+    "cyclebrake": 20,
+    "cyclecross": 16,
+    "cyclefit": 56000,
+    "cyclelamp": 15,
+    "cyclepath": 16,
+    "cyclerear": 24,
+    "cycleturn": 12,
     "damages": 22,
     "dayoff": 37,
     "deathpay": 1028,
@@ -362,6 +376,6 @@
     "walkedge": 5,
     "workload": 102366
   },
-  "proofHash": "1ab8ed4621433404a2279a7caca19371974b6886af8d1e8bf4fb718dcdab6c0f",
-  "witnessHash": "37b75cfa7069fad134c2cfff9d7b93db3168fc8a9a5f26483dcd303f8fc6f863"
+  "proofHash": "6e166c1b07f9dc293fb72985e52f510a31df7d920cef7bb927bed8e4d0a8b6a2",
+  "witnessHash": "5f31e3fc3275f1f6968cfd6d5b2b9a57865de10f3976389443eefe9d9c6403cf"
 }

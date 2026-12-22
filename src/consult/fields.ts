@@ -1,5 +1,6 @@
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
+import { cycleReplies } from './cycle-inputs.ts'
 import { travelReplies } from './travel-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
 import type { Facts, Rule, Field, Scalar } from '../engine.ts'
@@ -27,6 +28,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(residentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(familyReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(cycleReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(travelReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(dutyReplies, rule.id + '.' + key)) return true
   return field.type !== 'choice' || key === 'prefecture' || ('yes' in field.choices && 'no' in field.choices)

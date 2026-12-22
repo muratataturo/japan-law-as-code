@@ -1,3 +1,4 @@
+import { cycleIds } from '../../router/cycle.ts'
 import { travelIds } from '../../router/travel.ts'
 import { dutyIds } from '../../router/road-duties.ts'
 import { sources } from '../salary/sources.ts'
@@ -734,6 +735,50 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  cyclefit: [
+    '普通自転車の車体は長さ190cm以下、幅60cm以下です。大きさのほかに、車輪や乗車装置などの構造と、ほかの車両をけん引していないことも確認します。',
+    'traffic.63_3.1',
+    'trafficRules.9_2_2.1',
+  ],
+  cyclebrake: [
+    '前輪と後輪の両方にブレーキが効く必要があります。乾いた平たんな舗装路で時速10kmから操作を始め、3m以内で円滑に停止できることも条件です。故障中は乗らず、販売店などで点検を受けてください。',
+    'traffic.63_9.1',
+    'trafficRules.9_3.1',
+  ],
+  cyclelamp: [
+    '日没から日出までは原則として点灯します。街灯の多い道路でも同じです。トンネルの照明による例外と、日中でも暗く視界が50m以下になる場合を分けて確認します。灯火の仕様は都道府県の規則も確認してください。',
+    'traffic.52.1',
+    'trafficOrder.18.1',
+    'trafficOrder.19.1',
+  ],
+  cyclerear: [
+    '夜間などは、法令に従って尾灯を点灯している場合を除き、基準に合う後方反射器材が必要です。反射光は赤色か橙色で、取り付けた状態で夜間に後方100mから所定の前照灯を当てたとき、容易に確認できることが条件です。',
+    'traffic.63_9.2',
+    'trafficRules.9_4.1',
+    'traffic.52.1',
+    'trafficOrder.19.1',
+  ],
+  cyclepath: [
+    '縁石や柵などで区画された自転車道があるとき、普通自転車は原則としてそこを通ります。ほかの車道の横断や、道路状況などでやむを得ない場合は例外です。普通自転車専用通行帯は別の区分です。',
+    'traffic.63_3.1',
+    'traffic.2.1',
+    'trafficRules.9_2_2.1',
+  ],
+  cyclecross: [
+    '付近に自転車横断帯があれば、そこを通ります。歩行者の正常な通行を妨げるおそれがある横断歩道では、乗ったまま渡らず、降りて押してください。他の車両の通行や信号も確認します。',
+    'traffic.63_6.1',
+    'traffic.63_7.1',
+    'traffic.25_2.1',
+    'traffic.7.1',
+  ],
+  cycleturn: [
+    '車道を走る自転車は、交差点や付近に自転車横断帯があればそこを進みます。ない場合は左側端に寄り、左折は左側端に沿って、右折は交差点の側端に沿って二段階で徐行します。信号がある右折では、向きを変えた先の信号にも従います。',
+    'traffic.34.1',
+    'traffic.34.3',
+    'traffic.63_7.1',
+    'traffic.7.1',
+    'traffic.36.4',
+  ],
   lightphase: [
     '直進する車や自転車は、赤の点滅では一時停止、黄の点滅では他の交通に注意して進みます。黄の点灯は、変わったときに近すぎて安全に止まれない場合を除き停止です。人の形の青点滅では横断を始められません。',
     'traffic.7.1',
@@ -1049,7 +1094,7 @@ export function showPrinciple(text: string, id: string) {
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
-  if (travelIds.has(id) || dutyIds.has(id) || wantsExplanation(text)) return true
+  if (cycleIds.has(id) || travelIds.has(id) || dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false
   if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true
   if (

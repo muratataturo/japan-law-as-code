@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { cycleIds, cycleRequests } from './cycle.ts'
 import { travelIds, travelRequests } from './travel.ts'
 import { dutyIds, dutyRequests } from './road-duties.ts'
 import { parentBenefitIds, parentBenefitPurposes } from './parent-benefits.ts'
@@ -62,6 +63,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const cycle = contextual ? cycleRequests(question.slice(0, 300)) : undefined
   const travel = contextual ? travelRequests(question.slice(0, 300)) : undefined
   const road = contextual ? dutyRequests(question.slice(0, 300)) : undefined
   const benefits = contextual
@@ -83,7 +85,12 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
-        benefits?.get(id) ?? travel?.get(id) ?? road?.get(id) ?? family?.get(id) ?? resident?.get(id)
+        benefits?.get(id) ??
+        cycle?.get(id) ??
+        travel?.get(id) ??
+        road?.get(id) ??
+        family?.get(id) ??
+        resident?.get(id)
       const spans = requested ? [requested] : contextual ? hintsFor(id, text) : []
       if (benefits && parentBenefitIds.has(id) && !requested && ruleTitles.get(id) !== text) terms.length = 0
       terms.unshift(...spans)
@@ -103,8 +110,16 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       if (resident && residentIds.has(x.id) && !resident.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (family && familyIds.has(x.id) && !family.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (cycle && cycleIds.has(x.id) && !cycle.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (travel && travelIds.has(x.id) && !travel.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (road && dutyIds.has(x.id) && !road.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (
+        x.id === 'sidewalk' &&
+        cycle?.size &&
+        !/(?<!横断)歩道(?!橋)|歩車道/.test(text) &&
+        !/自転車の通行場所|自転車はどこを/.test(text)
+      )
+        return false
       if (
         road?.has('bikefoot') &&
         x.id === 'sidewalk' &&

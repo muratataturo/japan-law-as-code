@@ -701,3 +701,25 @@ def main (args : List String) : IO Unit := do
   for x in [:5] do
     for y in [:3] do
       emit "sidebyside" [x,y,parallelRiding x y]
+  for l in [1:201] do
+    for w in [1:71] do
+      for k in [:4] do
+        emit "cyclefit" [l,w,k,cycleSize l w k]
+  for x in [:5] do
+    for y in [:4] do
+      emit "cyclebrake" [x,y,cycleStopping x y]
+  for x in [:3] do
+    for y in [:5] do
+      emit "cyclelamp" [x,y,cycleLighting x y]
+  for x in [:4] do
+    for y in [:6] do
+      emit "cyclerear" [x,y,cycleRear x y]
+  for x in [:4] do
+    for y in [:4] do
+      emit "cyclepath" [x,y,cycleWay x y]
+  for x in [:4] do
+    for y in [:4] do
+      emit "cyclecross" [x,y,cycleCrossing x y]
+  for x in [:3] do
+    for y in [:4] do
+      emit "cycleturn" [x,y,cycleCorner x y]

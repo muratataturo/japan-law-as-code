@@ -63,7 +63,7 @@
 | [配偶者と子が2人。遺産の分け方と相続税は？](docs/family.md) | 家族構成から法定相続分、基礎控除、相続税の総額を順に試算 |
 | [休憩時間のつじつまが合わない。時給だけでも確認できる？](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked) | 矛盾した条件の確定を止め、ほかのテーマを続行 |
 
-[複合質問の例と操作手順](docs/compound.md)　·　[604文の判定と111通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[複数の金額と省略の検査](docs/compound.md#複数の金額と省略の検査)　·　[表記を変えて照合する](docs/compound.md#表記と挨拶を変えて照合する)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
+[複合質問の例と操作手順](docs/compound.md)　·　[616文の判定と123通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[複数の金額と省略の検査](docs/compound.md#複数の金額と省略の検査)　·　[表記を変えて照合する](docs/compound.md#表記と挨拶を変えて照合する)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
 
 ## 手続を調べる
 
@@ -107,6 +107,8 @@
 
 ## 道路の質問をまとめて試す
 
+「自転車のブレーキは前輪だけでよい？ 夜道でライトは必要？」では、[ブレーキが効く車輪](https://muratataturo.github.io/japan-law-as-code/#case/cyclebrake-front)と[夜間の点灯](https://muratataturo.github.io/japan-law-as-code/#case/cyclelamp-street)を分けて確認します。寸法や通行方法も含めた[自転車7テーマの根拠と確認範囲](docs/road.md#自転車の車体と通行方法)をまとめました。
+
 「自転車で走りながらスマホの画面を注視してもいい？ 普通自転車2台で並走できる？」と[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)で尋ねると、使い方と並進の指定を別々に確認します。[回答・根拠と再生例](docs/road.md#信号や最高速度などを確認する)では、赤点滅、黄信号、生活道路の最高速度、同乗者のベルト、飲酒運転、急ブレーキも試せます。
 
 「歩道の陥没と防護柵の破損を見つけた。どこに相談？」では、[危険の通報と修繕の相談](docs/road-questions.md#危険の連絡と補修の依頼を分ける)を分けて表示します。国道・都道府県道・市町村道の選択を切り替えて窓口の違いを確認できます。
@@ -135,7 +137,7 @@
 
 [離婚後の養育費・財産分与・年金分割・共同親権](docs/divorce.md)を追加しました。2026年4月1日の改正前後の[民法768条2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2)を見比べ、[質問する](https://muratataturo.github.io/japan-law-as-code/#ask)で「2026年4月1日に離婚。子ども2人の法定養育費と、財産分与と年金分割はいつまで？」を試せます。
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、59法令から1153項を抜粋し、条件を限定した186ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、59法令から1168項を抜粋し、条件を限定した193ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 
@@ -153,22 +155,22 @@
 
 ## 根拠から検証する
 
-- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、1341事例・3,347問を一問ずつ読めます。判定・保留のログ1130件を直接計算と照合し、入力エラー211件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
+- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、1408事例・3,482問を一問ずつ読めます。判定・保留のログ1189件を直接計算と照合し、入力エラー219件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
 - [国税庁の設例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)にある課税所得700万円の本税を[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)で再計算できます。入力と計算手順、期待値、引用した各項、ハッシュを見比べてください。
 - [旧版との比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)では、同じ事実を保存時の記録と現在の再計算で比較します。旧ログ285件中、判定区分や数値が変わった1件について、[収録期間の延長と再現手順](data/refresh-2026-12-18.md)を記録しました。
 - [20件を資料と読み比べた記録](docs/review.md)では、出典から転記した内容と検査のために補った仮定を分けました。見直しで見つかった、株主総会の決議に関する引用先の修正も追えます。
-- [公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)で「照合を開始」を押すと、配信された1341件をブラウザ内で再計算します。
+- [公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)で「照合を開始」を押すと、配信された1408件をブラウザ内で再計算します。
 
 | 検査 | 規模 | 何を調べたか |
 | --- | ---: | --- |
-| [公開事例](docs/coverage.md) | 1341件 | 公的設例40件、公的資料に基づく207件、公表事例を再構成した33件、自作1061件 |
-| [生成した入力](checks/README.md) | 7,427,474件 | 各ルールの期待値と比較。入力エラー229,967件、欠落492件、個別確認241,770件を含む |
-| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 213種類中213種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
-| [Lean 4 と TypeScript](proofs/README.md) | 241定理 | [合計1,826,262行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[229定理・1,782,384行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
-| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作604文 | テーマ、給与年収102文、[193文の入力候補・保留484項目と注意書き38件](docs/compound.md#入力欄と注意書きの検査)を照合 |
-| [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の604文から作成した2,884通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
-| [相談の再現](docs/compound-replay.json) | 111通り | 187テーマを組み合わせ、251件の個別相談を計607問で確認。引き継ぎ・保留・入力エラーを含む |
-| [質問の分類](docs/classifier.md) | 合成591問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
+| [公開事例](docs/coverage.md) | 1408件 | 公的設例40件、公的資料に基づく214件、公表事例を再構成した33件、自作1121件 |
+| [生成した入力](checks/README.md) | 7,484,717件 | 各ルールの期待値と比較。入力エラー230,008件、欠落507件、個別確認253,203件を含む |
+| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 228種類中228種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
+| [Lean 4 と TypeScript](proofs/README.md) | 256定理 | [合計1,882,365行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[244定理・1,838,487行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
+| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作616文 | テーマ、給与年収103文、[205文の入力候補・保留536項目と注意書き38件](docs/compound.md#入力欄と注意書きの検査)を照合 |
+| [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の616文から作成した2,948通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
+| [相談の再現](docs/compound-replay.json) | 123通り | 194テーマを組み合わせ、277件の個別相談を計643問で確認。引き継ぎ・保留・入力エラーを含む |
+| [質問の分類](docs/classifier.md) | 合成612問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 
 件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
 

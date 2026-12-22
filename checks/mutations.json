@@ -8155,6 +8155,433 @@
     ]
   },
   {
+    "file": "cycle",
+    "title": "長さ190cmちょうどの普通自転車を外す",
+    "before": "longCm <= 190",
+    "after": "longCm < 190",
+    "caught": [
+      "cyclefit-limits"
+    ],
+    "differences": [
+      {
+        "id": "cyclefit-limits",
+        "rule": "cyclefit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ordinary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "幅60cmちょうどの普通自転車を外す",
+    "before": "wideCm <= 60",
+    "after": "wideCm < 60",
+    "caught": [
+      "cyclefit-limits"
+    ],
+    "differences": [
+      {
+        "id": "cyclefit-limits",
+        "rule": "cyclefit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ordinary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "他車をけん引していても構造さえ満たせば普通自転車とする",
+    "before": "size && structure === 'standard'",
+    "after": "size && structure !== 'body'",
+    "caught": [
+      "cyclefit-trailer"
+    ],
+    "differences": [
+      {
+        "id": "cyclefit-trailer",
+        "rule": "cyclefit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ordinary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "前輪だけでも前後輪を制動したとする",
+    "before": "braking === 'front' || braking === 'rear' || braking === 'none'",
+    "after": "braking === 'rear' || braking === 'none'",
+    "caught": [
+      "cyclebrake-front"
+    ],
+    "differences": [
+      {
+        "id": "cyclebrake-front",
+        "rule": "cyclebrake",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "meets",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "円滑でなくても距離だけで基準を満たす",
+    "before": "performance === 'far' || performance === 'uneven'",
+    "after": "performance === 'far'",
+    "caught": [
+      "cyclebrake-rough"
+    ],
+    "differences": [
+      {
+        "id": "cyclebrake-rough",
+        "rule": "cyclebrake",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "meets",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "暗く視界50m以下でも昼間なら点灯不要とする",
+    "before": "sight === 'poor' || (phase === 'night' && sight !== 'lit')",
+    "after": "phase === 'night' && sight !== 'lit'",
+    "caught": [
+      "cyclelamp-fog",
+      "cyclelamp-either"
+    ],
+    "differences": [
+      {
+        "id": "cyclelamp-fog",
+        "rule": "cyclelamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "cyclelamp-either",
+        "rule": "cyclelamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "要件を満たす照明のあるトンネルでも夜間の点灯義務を一律に課す",
+    "before": "phase === 'night' && sight !== 'lit'",
+    "after": "phase === 'night'",
+    "caught": [
+      "cyclelamp-lit"
+    ],
+    "differences": [
+      {
+        "id": "cyclelamp-lit",
+        "rule": "cyclelamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "規定に従い尾灯を点けていても反射器材を要求する",
+    "before": "const required = rearUse === 'off'",
+    "after": "const required = rearUse !== 'day'",
+    "caught": [
+      "cyclerear-on"
+    ],
+    "differences": [
+      {
+        "id": "cyclerear-on",
+        "rule": "cyclerear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "橙色の反射器材を不適合とする",
+    "before": "required && reflector !== 'red' && reflector !== 'orange'",
+    "after": "required && reflector !== 'red'",
+    "caught": [
+      "cyclerear-amber"
+    ],
+    "differences": [
+      {
+        "id": "cyclerear-amber",
+        "rule": "cyclerear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "専用通行帯と自転車道を同一視する",
+    "before": "way === 'path' && reason === 'normal'",
+    "after": "way !== 'none' && reason === 'normal'",
+    "caught": [
+      "cyclepath-lane"
+    ],
+    "differences": [
+      {
+        "id": "cyclepath-lane",
+        "rule": "cyclepath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "やむを得ない場合の例外を削除する",
+    "before": "way === 'path' && reason === 'normal'",
+    "after": "way === 'path' && reason !== 'cross'",
+    "caught": [
+      "cyclepath-work"
+    ],
+    "differences": [
+      {
+        "id": "cyclepath-work",
+        "rule": "cyclepath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "交差点の付近で自転車横断帯を使う義務を消す",
+    "before": "const designated = band !== 'zebra'",
+    "after": "const designated = band === 'near'",
+    "caught": [
+      "cyclecross-junction",
+      "cyclecross-car"
+    ],
+    "differences": [
+      {
+        "id": "cyclecross-junction",
+        "rule": "cyclecross",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "designated",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "cyclecross-car",
+        "rule": "cyclecross",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "designated",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "ほかの車両の正常な交通を妨げる横断を認める",
+    "before": "interference !== 'clear'",
+    "after": "interference === 'pedestrian'",
+    "caught": [
+      "cyclecross-car"
+    ],
+    "differences": [
+      {
+        "id": "cyclecross-car",
+        "rule": "cyclecross",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "blocked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "横断帯がある場合にも通常の二段階右折を課す",
+    "before": "direction === 'right' && !band",
+    "after": "direction === 'right'",
+    "caught": [
+      "cycleturn-band"
+    ],
+    "differences": [
+      {
+        "id": "cycleturn-band",
+        "rule": "cycleturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "twoStage",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cycle",
+    "title": "無信号の右折で次に対面する信号を要求する",
+    "before": "right && corner === 'signal'",
+    "after": "right",
+    "caught": [
+      "cycleturn-open"
+    ],
+    "differences": [
+      {
+        "id": "cycleturn-open",
+        "rule": "cycleturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "signalAgain",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "travel",
     "title": "歩行者にも赤点滅で一時停止を命じる",
     "before": "lamp === 'blinkRed' && !pedestrian",

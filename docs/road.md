@@ -30,6 +30,30 @@
 
 [原本とGit履歴の準備](external-sixth-sample.md#原本からの照合)後に `npm run -s external:sixth:practice -- --details` を実行すると、347件すべてについて初回と作業中の版を比較できます。原文は出力しません。`groups.road` は自転車の原問のみで、分子と分母の順です。`extra` に余分な判定と案内、`lost` に初回の集合一致が崩れたID、`all` に別件ごとの照合結果も入ります。今後の版の出力は上の表と異なる場合があります。
 
+## 自転車の車体と通行方法
+
+「普通自転車の条件は？」からは長さと幅を図で見ながら回答できます。「全長1.9m、幅61センチの自転車は普通自転車の範囲ですか」なら、数値を確認して構造が未確認のままでも寸法の超過を判定できます。長さと幅の一方だけが書かれたときは、もう一方を聞きます。1cm未満の端数は丸めずに確認を止めます。
+
+| 相談 | どこまで確かめるか | 試せる例 |
+| --- | --- | --- |
+| 普通自転車に該当する？ | 長さ190cm以下・幅60cm以下。車輪、座席、側車、制動装置の位置、突出部とけん引を別に確認 | [幅60cmと61cm](https://muratataturo.github.io/japan-law-as-code/#pair/cyclefit-limits/cyclefit-wide) |
+| ブレーキは片方でいい？ | 前輪と後輪の制動、規定の舗装路で時速10kmから3m以内に円滑に停止する性能。危険の有無や処罰を断定しない | [両輪と前輪だけ](https://muratataturo.github.io/japan-law-as-code/#pair/cyclebrake-both/cyclebrake-front) |
+| 日中もライトが必要？ | 一般道で日没・日出、トンネル内の照明、暗さと視界50m以下の条件。街灯だけから例外と決めない | [日中の明るい場所と濃霧](https://muratataturo.github.io/japan-law-as-code/#pair/cyclelamp-day/cyclelamp-fog) |
+| 尾灯があれば反射器材はいらない？ | 夜間等の尾灯の適法な点灯と後方の反射器材を区別。反射光の色が赤か橙でも、所定の条件で後方100mから見えるかを確認 | [尾灯の消灯と点灯](https://muratataturo.github.io/japan-law-as-code/#pair/cyclerear-dark/cyclerear-on) |
+| 自転車道以外の車道は使える？ | 自転車道と普通自転車専用通行帯を区別。横断と、やむを得ない事情の例外を確認 | [通常と横断](https://muratataturo.github.io/japan-law-as-code/#pair/cyclepath-usual/cyclepath-cross) |
+| 横断歩道で降りる必要がある？ | 自転車横断帯の位置、歩行者や他の車両等の正常な交通を妨げるおそれ。乗っていることだけで適否を判定しない | [横断歩道の状況を比べる](https://muratataturo.github.io/japan-law-as-code/#pair/cyclecross-clear/cyclecross-crowded) |
+| 自転車はどのように右折する？ | 通常の交差点を車道から進むときの方法。付近の横断帯、進路、対面する信号を確認 | [二段階右折の際の信号](https://muratataturo.github.io/japan-law-as-code/#pair/cycleturn-open/cycleturn-red) |
+
+[道路交通法](https://laws.e-gov.go.jp/law/335AC0000000105)25条の2・34条・52条・63条の3・63条の6・63条の7・63条の9などを、判定手順の該当箇所から開けます。点灯は[施行令](https://laws.e-gov.go.jp/law/335CO0000000270)18条・19条、寸法や装備は[施行規則](https://laws.e-gov.go.jp/law/335M50000002060)9条の2の2・9条の3・9条の4に照らしています。走る場所の都道府県公安委員会規則、電動アシストの出力特性、罰金の金額、事故の責任割合はこの7判定の範囲外です。ブレーキの異常が疑われるときは乗らず、点検を依頼してください。
+
+[警察庁のルールブック](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=14)と[教則](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=21)を基に条件を構成した7件を含め、[67件の事例](../src/examples/cycle.ts)を追加しました。計算42件、個別確認10件、情報不足7件、入力エラー8件です。[独立した判定表](../checks/cycle.ts)は入力の欠落や型違いを含む57,243件を比較します。[Leanとの比較](../proofs/README.md#交通の条件と例外)は56,103行です。[従来の1,341件](../checks/versions-cycle.json)で判定・数値・説明・適用範囲・基準日・引用の変更はありません。
+
+[口語84問と周辺の73問](../test/cycle.test.ts)は開発用です。初回は84問中10問で必要な判定が開かず、対象外73問中22問でこの7判定のいずれかが開きました。修正後はこの157問に加えて分類用21問、7ルールの見本とその全42通りの組み合わせも検査します。例として「止まれれば」の一部を一時停止の標識と読んだり、「自転車道を外れる」を道路の損傷と読んだりしないことを確かめました。
+
+### 第6回と同じ基準で再採点した場合
+
+[第6回の正解と予測](external-sixth-results.md)は変更していません。[この7判定を追加した版](https://github.com/muratataturo/japan-law-as-code/tree/00da8cd7c155687ea0898042e93d99e080135de4)を同じ98問で再検査すると、従来からの判定対象は31/31、案内対象は51/51でそれぞれ一致します。以前の期待値にない判定を始めたのは11/98で、うち5問では従来の案内に判定が加わり、両集合の完全一致は56/61です。この差を自動的に正解に数えません。以前は答えを用意できなかった37問のうち、31問には判定も案内もありません。別件の組でも同様に差が出ます。新しい設問に対する精度はこの再検査では測れません。
+
 ## 信号や最高速度などを確認する
 
 [相談する](https://muratataturo.github.io/japan-law-as-code/#ask)に質問を入れ、提案された条件を確認・訂正します。次の事例リンクから同じ入力、該当する条文、判断の手順までたどれます。
@@ -108,7 +132,7 @@
 
 ## 初回の道路交通・年齢ルールと法令版の照合
 
-同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した42条107項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
+同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した47条116項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
 
 - [64の追加事例](../src/examples/road.ts)は公的資料から作成した仮定と独自の境界値・異常値です。[以前の286事例の再実行](../checks/versions-road-2026-12-20.json)で判定、数値、文言、適用範囲、基準日、引用の差は0件でした。版を含めたログ全体のハッシュは変わります。
 - [Lean](../proofs/JapanLaw.lean)では今回12定理を追加し、[比較用の具体例](../proofs/Compare.lean)8,936行を増やしました。年齢・居場所などの事実を認定する工程や、自然文を読む工程は証明に含みません。

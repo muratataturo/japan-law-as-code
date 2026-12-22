@@ -113,7 +113,7 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
     const equipment = barrier.test(part)
     const roadSurface = surface.test(part)
     const reports =
-      hazard.test(part) ||
+      hazard.test(part.replace(/(?:自転車道|車道|歩道|道路)を外れ/g, '')) ||
       (equipment && broken.test(part) && (road || roadSurface || finding || repair.test(part))) ||
       (road && /落下物|障害物|倒木|穴ぼこ|陥没|崩落/.test(part)) ||
       (/穴ぼこ|ガードレール|マンホール/.test(part) && finding && broken.test(part)) ||

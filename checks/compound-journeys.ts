@@ -14,6 +14,67 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'bike-size-stop',
+    question: '全長1.9m、幅60cmなら普通自転車？ 自転車はブレーキが両輪に必要？',
+    cases: ['cyclefit-limits', 'cyclebrake-both'],
+  },
+  {
+    id: 'bike-size-path',
+    question: '普通自転車になる寸法は？ 自転車道があると必ずそこを通行する？',
+    cases: ['cyclefit-city', 'cyclepath-usual'],
+  },
+  {
+    id: 'bike-night-rear',
+    question: '夜間は街灯があっても自転車のライトは必要？ 自転車の反射板がない場合に尾灯は？',
+    cases: ['cyclelamp-street', 'cyclerear-on'],
+  },
+  {
+    id: 'bike-day-brake',
+    question: '昼間も濃霧なら自転車は点灯する？ 自転車でブレーキは前輪だけでも走れる？',
+    cases: ['cyclelamp-fog', 'cyclebrake-front'],
+  },
+  {
+    id: 'bike-light-parallel',
+    question: '夜のトンネルで自転車の点灯義務は？ 普通自転車2台で並走できる？',
+    cases: ['cyclelamp-lit', 'sidebyside-pair'],
+  },
+  {
+    id: 'bike-turn-cross',
+    question: '信号交差点で自転車はどう右折する？ 自転車で横断歩道を渡るときは降りるの？',
+    cases: ['cycleturn-red', 'cyclecross-crowded'],
+  },
+  {
+    id: 'bike-band-path',
+    question:
+      '普通自転車で自転車道のある道路から他の車道を横断したい。自転車横断帯が交差点にあるときは必ず通る？',
+    cases: ['cyclepath-cross', 'cyclecross-junction'],
+  },
+  {
+    id: 'bike-path-left',
+    question: '自転車道が工事で通れない。普通自転車でも交差点で左折するときは左側に寄せる？',
+    cases: ['cyclepath-work', 'cycleturn-left'],
+  },
+  {
+    id: 'bike-tax',
+    question: '年収5000万で税金の内訳は？ ブレーキがない自転車で公道を走ってもいい？',
+    cases: ['salary-50m', 'cyclebrake-fault'],
+  },
+  {
+    id: 'bike-family',
+    question: '自転車のヘルメットは義務？ 自転車の制動距離の基準は？ 夜道で自転車のライトは必要？',
+    cases: ['helmet-self', 'cyclebrake-over', 'cyclelamp-street'],
+  },
+  {
+    id: 'bike-signal-rear',
+    question: '車で直進、黄の点滅なら進める？ 夜間に自転車で尾灯なし、反射板は何色ならいい？',
+    cases: ['lightphase-blink-yellow', 'cyclerear-amber'],
+  },
+  {
+    id: 'bike-three',
+    question: '幅61センチの自転車は普通自転車？ 自転車で夜間の点灯は必要？ 自転車に反射器材がないと違反？',
+    cases: ['cyclefit-wide', 'cyclelamp-unknown', 'cyclerear-unverified'],
+  },
+  {
     id: 'road-pay',
     question: '年収5000万のそれぞれの税金と、普通乗用車で走る生活道路の最高速度も知りたい。',
     cases: ['salary-50m', 'speedlimit-marked'],

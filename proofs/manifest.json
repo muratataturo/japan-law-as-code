@@ -227,5 +227,20 @@
   ["alcohol_roles", ["drivealcohol"], "酒気帯び運転と提供・同乗を条項ごとに区別し、残酒不明を保留する"],
   ["brake_necessity", ["hardbrake"], "危険防止の必要性と急停止・急減速の禁止の対応"],
   ["parallel_only_pair", ["sidebyside"], "並進できる例外は指定のある普通自転車2台に限る"],
-  ["parallel_exclusion", ["sidebyside"], "3台以上などの除外と、車種不明でも指定なしなら禁止される場合"]
+  ["parallel_exclusion", ["sidebyside"], "3台以上などの除外と、車種不明でも指定なしなら禁止される場合"],
+  ["cycle_size_exact", ["cyclefit"], "普通自転車には長さと幅の両上限および構造とけん引の条件が必要十分"],
+  ["cycle_size_outside", ["cyclefit"], "構造が未確認でも寸法超過なら普通自転車から外れる"],
+  ["cycle_size_boundary", ["cyclefit"], "長さ190cmかつ幅60cmは上限内であり、1cmでも超えると対象外"],
+  ["cycle_stop_both", ["cyclebrake"], "前後輪の制動と規定の停止性能の両方を満たすときだけ制動基準に適合する"],
+  ["cycle_stop_failure", ["cyclebrake"], "片輪のみや3m超など一方の不適合だけで基準外と分かる"],
+  ["cycle_light_dark", ["cyclelamp"], "暗く視界50m以下の一般道では昼夜とも点灯し、照明要件を満たすトンネルでは例外となる"],
+  ["cycle_light_night", ["cyclelamp"], "暗い場所・例外の別と夜間の通行が点灯義務を決める"],
+  ["cycle_rear_exception", ["cyclerear"], "法令に従う尾灯点灯と夜間等に該当しない場合に反射器材の義務を課さない"],
+  ["cycle_rear_ban", ["cyclerear"], "尾灯をつけていない夜間等で未装備、色違い、性能不足の場合に運転禁止となる"],
+  ["cycle_way_only", ["cyclepath"], "普通自転車で自転車道の区画があり、横断・やむを得ない事情ともないとき通行が必要"],
+  ["cycle_way_lane", ["cyclepath"], "専用通行帯だけの道路を自転車道のある道路と取り違えない"],
+  ["cycle_cross_block", ["cyclecross"], "歩行者等を妨げるおそれがあれば自転車横断帯の有無にかかわらず乗車横断を禁じる"],
+  ["cycle_cross_route", ["cyclecross"], "横断帯の使用義務は交差点の内外を問わず付近の指定から決まる"],
+  ["cycle_corner_route", ["cycleturn"], "自転車横断帯のある交差点では左右の別より横断帯の経路を優先する"],
+  ["cycle_corner_signal", ["cycleturn"], "自転車横断帯がなく信号のある交差点で右折するときは次の方向の信号に従う"]
 ]

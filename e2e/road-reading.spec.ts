@@ -61,7 +61,10 @@ test('歩行者とすれ違えずベルを使う場合の二つの義務', async
 })
 test('横断帯がないときの歩行者との関係を条文まで追える', async ({ page }) => {
   await consult(page, '自転車横断帯がないときは、自転車に乗ったまま横断歩道を通っていいですか？')
+  await expect(page.locator('.topic-overview')).toContainText('乗ったまま渡らず、降りて押してください')
+  await page.locator('.topic-overview summary[aria-label$="の根拠"]').click()
   const guide = page.locator('.guide-list')
+  await guide.locator('summary').first().click()
   await expect(guide).toContainText('歩行者の通行を妨げるおそれ')
   await guide.locator('a[href="#laws/text/traffic/25_2/1"]').click()
   await expect(page).toHaveURL(/#laws\/text\/traffic\/25_2\/1$/)
