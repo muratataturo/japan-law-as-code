@@ -4,7 +4,7 @@ import { observe } from '../checks/external/score.ts'
 import { proposals } from '../src/consult/extract.ts'
 import { guidesFor } from '../src/consult/guides.ts'
 import { emergency } from '../src/consult/immediate.ts'
-import { getRule } from '../src/registry.ts'
+import { decide, getRule } from '../src/registry.ts'
 import { accidentIds } from '../src/router/accident.ts'
 
 function check(question: string, ids: string[] = [], guides: string[] = []) {
@@ -113,4 +113,18 @@ test('給付基礎日額は年収と区別し、別人、日数の幅、一部�
   ])
     assert.equal(facts(q).dailyBasis, undefined, q)
   assert.equal(facts('業務災害じゃなく通勤災害。休業給付は何日目から？').incident, undefined)
+})
+
+test('質問を省く欄がJSONに残っている場合も、不正値は入力エラーとして扱う', () => {
+  const cases = [
+    ['accdays', { incident: 'work', absence: 'full', lostDays: 3 }, { payment: 'count', dailyBasis: -100 }],
+    ['acccharge', { firstPayment: 'third' }, { careTotal: -10 }],
+  ] as const
+  for (const [id, enabled, stale] of cases) {
+    const rule = getRule(id)!
+    const hidden = rule.inactive?.(enabled)
+    assert.ok(Object.keys(stale).every((key) => hidden?.includes(key)))
+    assert.notEqual(decide(id, enabled).status, 'invalid')
+    assert.equal(decide(id, { ...enabled, ...stale }).status, 'invalid')
+  }
 })
