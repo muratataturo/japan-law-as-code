@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　179ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　186ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1276 件のうち、出典付きは 273 件です。公的設例 40 件、公的資料を基に設定した例 200 件、公表事例を再構成した例 33 件に分かれます。残り 1003 件は独自に作成しました。出典と補足資料は計 174 点です。
-- 収録した 1125 項のうち 577 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,427,186 件には、項目の欠落 479 件、入力エラー 229,934 件、個別確認 241,688 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 216 件です。TypeScript との比較は 1,782,142 行、延べ 2,023,426 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 204 種類中 204 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1341 件のうち、出典付きは 280 件です。公的設例 40 件、公的資料を基に設定した例 207 件、公表事例を再構成した例 33 件に分かれます。残り 1061 件は独自に作成しました。出典と補足資料は計 178 点です。
+- 収録した 1153 項のうち 597 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,427,474 件には、項目の欠落 492 件、入力エラー 229,967 件、個別確認 241,770 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 229 件です。TypeScript との比較は 1,782,384 行、延べ 2,023,668 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 213 種類中 213 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -183,6 +183,13 @@
 | [渋滞時の交差点・横断歩道等への進入](https://muratataturo.github.io/japan-law-as-code/#rule/jamblock) | [道路交通法第50条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.50.1) | [1 / 8](#jamblock) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/jamblock) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jamblock) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jamblock) |
 | [通学通園バスのそばを通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/schoolbus) | [道路交通法第71条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1) | [1 / 7](#schoolbus) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/schoolbus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/schoolbus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/schoolbus) |
 | [信号のない交差点の優先関係](https://muratataturo.github.io/japan-law-as-code/#rule/junction) | [道路交通法第36条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.36.1) | [1 / 9](#junction) | [25](https://muratataturo.github.io/japan-law-as-code/#results/rule/junction) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/junction) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/junction) |
+| [信号の色・点滅と進行の条件](https://muratataturo.github.io/japan-law-as-code/#rule/lightphase) | [道路交通法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.7.1) | [1 / 13](#lightphase) | [62](https://muratataturo.github.io/japan-law-as-code/#results/rule/lightphase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lightphase) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lightphase) |
+| [普通乗用車の最高速度](https://muratataturo.github.io/japan-law-as-code/#rule/speedlimit) | [道路交通法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.22.1) | [1 / 13](#speedlimit) | [111](https://muratataturo.github.io/japan-law-as-code/#results/rule/speedlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/speedlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/speedlimit) |
+| [シートベルトの着用義務と例外](https://muratataturo.github.io/japan-law-as-code/#rule/seatbelt) | [道路交通法第71条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71_3.1) | [1 / 9](#seatbelt) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/seatbelt) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/seatbelt) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/seatbelt) |
+| [運転中の通話と画面の注視](https://muratataturo.github.io/japan-law-as-code/#rule/drivephone) | [道路交通法第71条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1) | [1 / 8](#drivephone) | [32](https://muratataturo.github.io/japan-law-as-code/#results/rule/drivephone) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/drivephone) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/drivephone) |
+| [飲酒運転と車・酒の提供、同乗](https://muratataturo.github.io/japan-law-as-code/#rule/drivealcohol) | [道路交通法第65条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.65.1) | [1 / 8](#drivealcohol) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/drivealcohol) |
+| [急ブレーキの禁止と危険回避](https://muratataturo.github.io/japan-law-as-code/#rule/hardbrake) | [道路交通法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.24.1) | [1 / 7](#hardbrake) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hardbrake) |
+| [自転車で横に並んで走る条件](https://muratataturo.github.io/japan-law-as-code/#rule/sidebyside) | [道路交通法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.19.1) | [1 / 7](#sidebyside) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidebyside) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidebyside) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidebyside) |
 
 ### 刑事
 
@@ -2368,6 +2375,90 @@
 - 生成方法　優先道路・道幅と交差車両の方向の18組で進行妨害禁止と徐行を比較
 - 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/junction/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/junction/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/junction/19)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/junction/20)
 - Lean 照合 8 回　[junction_left](../proofs/JapanLaw.lean#L1632)
+
+### lightphase
+
+**信号の色・点滅と進行の条件**　[実装](../src/rules/travel.ts#L39)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+従う信号が分かっていて、停止位置を越える前の直進または横断を始める場面。警察官の指示、右左折、横断途中、踏切や交通の詰まりは別に確認します。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lightphase-cycle)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lightphase-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lightphase-malformed)
+- 出典付きの例　[自転車で車道を直進、赤の点滅](https://muratataturo.github.io/japan-law-as-code/#logs/public/lightphase-cycle)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=94)
+- 生成方法　施行令第2条の表。直進・横断開始の別と灯火・点滅・矢印、適用外の組合せ
+- 各区分の件数と先頭の入力　[計算結果 25](https://muratataturo.github.io/japan-law-as-code/#probe/lightphase/1)　[個別確認 30](https://muratataturo.github.io/japan-law-as-code/#probe/lightphase/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/lightphase/56)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/lightphase/57)
+- Lean 照合 55 回　[blink_red_vehicle](../proofs/JapanLaw.lean#L1761)　[flash_distinctions](../proofs/JapanLaw.lean#L1764)　[amber_exception](../proofs/JapanLaw.lean#L1768)
+
+### speedlimit
+
+**普通乗用車の最高速度**　[実装](../src/rules/travel.ts#L145)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+2026年9月1日以降の四輪の普通乗用車。けん引・緊急走行・他の車種は対象外です。指定のない道路は構造等から判定し、違反の認定や安全な実走速度の推定はしません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/speedlimit-local)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/speedlimit-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/speedlimit-malformed)
+- 出典付きの例　[速度指定がなく、中央線や車両通行帯、往復分離もない一般道](https://muratataturo.github.io/japan-law-as-code/#logs/public/speedlimit-local)　[参照資料](https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html)
+- 生成方法　普通乗用車に適用する11通りの指定速度、指定なしの道路別上限、指定不明・適用外の全組合せ
+- 各区分の件数と先頭の入力　[計算結果 83](https://muratataturo.github.io/japan-law-as-code/#probe/speedlimit/1)　[個別確認 21](https://muratataturo.github.io/japan-law-as-code/#probe/speedlimit/12)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/speedlimit/105)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/speedlimit/106)
+- Lean 照合 104 回　[speed_sign_first](../proofs/JapanLaw.lean#L1782)　[speed_default_roads](../proofs/JapanLaw.lean#L1786)
+
+### seatbelt
+
+**シートベルトの着用義務と例外**　[実装](../src/rules/travel.ts#L251)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+座席ベルトの備付義務がある普通乗用車。幼児のチャイルドシート、タクシーなどの業務上の例外、点数・罰則は別に確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/seatbelt-rear)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/seatbelt-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/seatbelt-malformed)
+- 出典付きの例　[一般道で後部座席の乗員に例外なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/seatbelt-rear)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/seatbelt.html)
+- 生成方法　運転者・前後の同乗者の義務と、後退・疾病・健康上の理由・妊娠のみの相違
+- 各区分の件数と先頭の入力　[計算結果 15](https://muratataturo.github.io/japan-law-as-code/#probe/seatbelt/1)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/seatbelt/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/seatbelt/25)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/seatbelt/26)
+- Lean 照合 24 回　[belt_backing](../proofs/JapanLaw.lean#L1796)　[belt_passenger](../proofs/JapanLaw.lean#L1800)
+
+### drivephone
+
+**運転中の通話と画面の注視**　[実装](../src/rules/travel.ts#L326)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+自動車・原付・自転車の運転者について道路交通法第71条第5号の5を確認します。手で保持する必要のある無線通話装置や通常のスマホ等が対象です。法定の安全装置、地域の規則や罰則は別です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivephone-call)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivephone-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivephone-malformed)
+- 出典付きの例　[車を走らせながら手持ちの携帯電話で通常の通話](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivephone-call)　[参照資料](https://www.npa.go.jp/bureau/traffic/keitai/info.html)
+- 生成方法　自動車・原付・自転車と停止時、通常通話・画面注視・緊急通話・保持のみ
+- 各区分の件数と先頭の入力　[計算結果 16](https://muratataturo.github.io/japan-law-as-code/#probe/drivephone/1)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/drivephone/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/drivephone/26)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/drivephone/27)
+- Lean 照合 25 回　[phone_scope](../proofs/JapanLaw.lean#L1807)　[phone_rescue](../proofs/JapanLaw.lean#L1810)
+
+### drivealcohol
+
+**飲酒運転と車・酒の提供、同乗**　[実装](../src/rules/travel.ts#L401)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.65.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路での車両等の運転と、その周りの行為の禁止を確認します。酒気が残るか、何時間で運転できるか、刑罰や行政処分は判定しません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivealcohol-driver)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivealcohol-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivealcohol-malformed)
+- 出典付きの例　[酒気を帯びて車を運転](https://muratataturo.github.io/japan-law-as-code/#logs/public/drivealcohol-driver)　[参照資料](https://www.npa.go.jp/bureau/traffic/insyu/info.html)
+- 生成方法　第65条各項の主体と行為の照合、残酒不明時の保留
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/drivealcohol/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/drivealcohol/6)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/drivealcohol/8)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/drivealcohol/9)
+- Lean 照合 7 回　[alcohol_roles](../proofs/JapanLaw.lean#L1816)
+
+### hardbrake
+
+**急ブレーキの禁止と危険回避**　[実装](../src/rules/travel.ts#L462)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.24.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+車両等の急な停止・急激な減速について、第24条の禁止だけを確認します。実際の危険や回避方法の適否、過失割合は判定しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/hardbrake-avoidable)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/hardbrake-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/hardbrake-malformed)
+- 出典付きの例　[回避の必要がない急停止](https://muratataturo.github.io/japan-law-as-code/#logs/public/hardbrake-avoidable)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=51)
+- 生成方法　急停止・急減速・通常の減速と危険防止の必要性の全組合せ
+- 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/hardbrake/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/hardbrake/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/hardbrake/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/hardbrake/14)
+- Lean 照合 12 回　[brake_necessity](../proofs/JapanLaw.lean#L1826)
+
+### sidebyside
+
+**自転車で横に並んで走る条件**　[実装](../src/rules/travel.ts#L515)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.19.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路で自転車同士が横に並んで走る場合の並進禁止と例外です。追越しの一瞬や押し歩き、走行場所の可否は別に確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidebyside-forbidden)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidebyside-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidebyside-malformed)
+- 出典付きの例　[指定のない道で普通自転車2台の並進](https://muratataturo.github.io/japan-law-as-code/#logs/public/sidebyside-forbidden)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=25)
+- 生成方法　第19条の原則と第63条の5の台数・自転車の種類・指定の例外。情報不足を一部含む
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/17)
+- Lean 照合 15 回　[parallel_only_pair](../proofs/JapanLaw.lean#L1836)　[parallel_exclusion](../proofs/JapanLaw.lean#L1839)
 
 ### legalcare
 

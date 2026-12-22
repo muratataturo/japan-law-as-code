@@ -38,8 +38,10 @@ export const signAdvice = {
     title: '「止まれ」は徐行だけでは足りません',
     answer:
       '交通整理のない交差点で一時停止の指定がある場合、車両は停止線の直前で完全に止まります。線がなければ交差点の直前です。交差する道路を通る車両などの進行も妨げないようにします。',
-    limit: supplements,
-    refs: ['traffic.43.1', 'roadSign.2.1'],
+    limit:
+      '赤の点滅信号でも車両は一時停止しますが、信号による指示です。歩行者はほかの交通に注意して進むことができます。' +
+      supplements,
+    refs: ['traffic.43.1', 'roadSign.2.1', 'traffic.7.1', 'trafficOrder.2.1'],
     sources: ['trafficSigns', 'trafficSupplements'],
   },
   'sign-slow': {
@@ -63,7 +65,7 @@ export const signAdvice = {
 export function signAnswers(q: string, add: (key: keyof typeof signAdvice) => unknown) {
   if (
     !/標識|規制の意味|標示の意味|マークの意味/.test(q) ||
-    !/意味|どんな規制|どのような規制|どのような交通規制|どういう|何を表|表すのは|標識(?:について|を教えて|の説明)|何の標識|何の指示|標識とは|何を示|違い|何キロ/.test(
+    !/意味|どんな規制|どのような規制|どのような交通規制|どういう|何を表|表すのは|標識(?:について|を教えて|の説明)|何の標識|何の指示|標識とは|何を示|違い|標識と同じ|点滅信号と同じ|何キロ/.test(
       q,
     ) ||
     /破損|標識がない|撤去|要望|設置(?:基準|場所|者|して|方法)|標識の管理|違反点数|反則金|罰金|標識を作|駐車違反/.test(

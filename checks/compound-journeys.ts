@@ -14,6 +14,47 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'road-pay',
+    question: '年収5000万のそれぞれの税金と、普通乗用車で走る生活道路の最高速度も知りたい。',
+    cases: ['salary-50m', 'speedlimit-marked'],
+  },
+  {
+    id: 'signal-belt',
+    question: '車が直進、黄の点滅なら進める？ 運転席のシートベルトは必要？',
+    cases: ['lightphase-blink-yellow', 'seatbelt-driver'],
+  },
+  {
+    id: 'signal-brake',
+    question: '歩行者は赤点滅で渡れる？ 車の急停止が禁止されるのはいつ？',
+    cases: ['lightphase-walker', 'hardbrake-safe'],
+  },
+  {
+    id: 'cycle-devices',
+    question: '自転車で走りながらスマホの画面を注視するのは違反？ 普通自転車2台で並走できる？',
+    cases: ['drivephone-gaze', 'sidebyside-pair'],
+  },
+  {
+    id: 'road-offer',
+    question: '飲酒運転をするおそれのある人に車を貸してもいい？ 後部座席でシートベルトは必要？',
+    cases: ['drivealcohol-offer', 'seatbelt-rear'],
+  },
+  {
+    id: 'road-morning',
+    question: 'お酒を飲んでから車を運転できる？ 運転中の携帯電話での通話は禁止？',
+    cases: ['drivealcohol-sleep', 'drivephone-call'],
+  },
+  {
+    id: 'cycle-group',
+    question: '自転車のヘルメットは義務？ 自転車3台で横に並んで走っていい？ 酒気を帯びて自転車に乗れる？',
+    cases: ['helmet-self', 'sidebyside-three', 'drivealcohol-cycle'],
+  },
+  {
+    id: 'road-centre',
+    question:
+      '一般道で中央線ありの普通乗用車、最高速度の指定なし、法定速度は？ 走行中の車でスマホを手に持って通話した。違反ですか？',
+    cases: ['speedlimit-center', 'drivephone-call'],
+  },
+  {
     id: 'pedestrian',
     question: '歩道のない道を歩くなら右と左のどちら？ 歩いて斜めに横断することはできますか？',
     cases: ['walkedge-right', 'footcross-diagonal'],

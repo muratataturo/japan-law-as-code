@@ -307,6 +307,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       'pension-coverage': ['national'],
       'road-walk': ['walkedge'],
       'bike-strip': ['bikestrip'],
+      'bike-phone': ['drivephone'],
       'road-crossing': ['crossyield'],
       'bike-passing': ['bikepass'],
       'dismissal-validity': ['protection'],

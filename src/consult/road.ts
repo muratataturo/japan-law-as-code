@@ -1,4 +1,6 @@
 import { needsPicture } from './missing-details.ts'
+import { travelIds } from '../router/travel.ts'
+import { travelFacts } from './travel-inputs.ts'
 import { dutyIds } from '../router/road-duties.ts'
 import { dutyFacts } from './road-duty-inputs.ts'
 import type { Facts } from '../engine.ts'
@@ -94,6 +96,11 @@ function ageIn(id: string, s: string, ids: string[]) {
 }
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
+  if (travelIds.has(id)) {
+    const plain = unambiguousText(text)
+    if (!plain || needsPicture(text)) return {}
+    return travelFacts(id, plain)
+  }
   if (dutyIds.has(id)) {
     const raw = unambiguousText(text)
     const plain = raw && unambiguousText(quantityWords(raw))

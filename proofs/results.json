@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 216,
-  "rows": 1782142,
+  "theorems": 229,
+  "rows": 1782384,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -165,7 +165,14 @@
     "round": 10001,
     "tax": 50001,
     "estate": 6948,
-    "window": 734
+    "window": 734,
+    "lightphase": 55,
+    "speedlimit": 104,
+    "seatbelt": 24,
+    "drivephone": 25,
+    "drivealcohol": 7,
+    "hardbrake": 12,
+    "sidebyside": 15
   },
   "byRule": {
     "adult": 4383,
@@ -221,6 +228,8 @@
     "deathpay": 1028,
     "designation": 861,
     "disabilitycredit": 252,
+    "drivealcohol": 7,
+    "drivephone": 25,
     "election": 13149,
     "emergency": 6,
     "estate": 56949,
@@ -240,6 +249,7 @@
     "giftadd": 35,
     "giftfile": 6,
     "giftperiod": 4380,
+    "hardbrake": 12,
     "helmet": 3,
     "holiday": 2191,
     "horn": 5,
@@ -272,6 +282,7 @@
     "legitime": 10955,
     "license": 1512,
     "lifeallowance": 1028,
+    "lightphase": 55,
     "mail-return": 367,
     "marriage": 22801,
     "maternity": 802,
@@ -322,13 +333,16 @@
     "ritualasset": 3,
     "schoolbus": 3,
     "schoolstart": 1461,
+    "seatbelt": 24,
     "seniorcover": 197,
     "seniorrate": 3,
     "shortpay": 13764,
     "shortshift": 1440,
     "sick": 27006,
+    "sidebyside": 15,
     "sidewalk": 1008,
     "slowzone": 8,
+    "speedlimit": 104,
     "splitlimit": 6836,
     "spousecap": 25981,
     "standardpay": 147,
@@ -348,6 +362,6 @@
     "walkedge": 5,
     "workload": 102366
   },
-  "proofHash": "da4b2048de03b74deda26324b71ce266155b1ac44f1de7166dc2fce0bc1fca3a",
-  "witnessHash": "b96fbf3a6ae2435bc200bb42d254085584857c65e3303b326fecf4a49f0e2f65"
+  "proofHash": "1ab8ed4621433404a2279a7caca19371974b6886af8d1e8bf4fb718dcdab6c0f",
+  "witnessHash": "37b75cfa7069fad134c2cfff9d7b93db3168fc8a9a5f26483dcd303f8fc6f863"
 }

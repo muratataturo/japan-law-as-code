@@ -1,17 +1,17 @@
 {
-  "engineId": "fa385e7e2a41b7c9ea8e5946c1178df9968dfb3f0959b724e9941ce569f9224f",
-  "overall": 7427186,
+  "engineId": "c6b0bdeae10653101becb75e9ecfc08146283433b2f8bcd1a544faa38fc97b78",
+  "overall": 7427474,
   "counts": {
     "unmet": 1665833,
     "met": 2854707,
-    "review": 241688,
-    "missing": 479,
-    "invalid": 229934,
-    "calculated": 2434545
+    "review": 241770,
+    "missing": 492,
+    "invalid": 229967,
+    "calculated": 2434705
   },
-  "examples": 1276,
-  "exampleDigest": "2497baa4f7be6b5fe739f0235a514501b8b3fc142a8123c60a6c67b8342f1649",
-  "scenariosHash": "88104ed84cdde374dac623bef4f6e548ae0c7d878bf129be4832d91579ce7d32",
+  "examples": 1341,
+  "exampleDigest": "cd15e8fbb2a62f937644cf6aad04c9b6e3154b2892da869697e6725933343d02",
+  "scenariosHash": "b9c0789908b991ff2c8e0d73064c4e6b367717bc912427f47029ff1f92bf9d84",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,182 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "lightphase",
+      "source": "checks/travel.ts",
+      "method": "施行令第2条の表。直進・横断開始の別と灯火・点滅・矢印、適用外の組合せ",
+      "rows": 62,
+      "counts": {
+        "calculated": 25,
+        "review": 30,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 8,
+        "missing": 56,
+        "invalid": 57
+      },
+      "sequenceHash": "3de8aaaf41b4c32f124dad6af429be710936230aa3b0e883df8eea35af2a0f92",
+      "refs": [
+        "traffic.7.1",
+        "trafficOrder.2.1",
+        "trafficOrder.2.3",
+        "trafficOrder.2.4",
+        "trafficOrder.2.5"
+      ]
+    },
+    {
+      "rule": "speedlimit",
+      "source": "checks/travel.ts",
+      "method": "普通乗用車に適用する11通りの指定速度、指定なしの道路別上限、指定不明・適用外の全組合せ",
+      "rows": 111,
+      "counts": {
+        "calculated": 83,
+        "review": 21,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12,
+        "missing": 105,
+        "invalid": 106
+      },
+      "sequenceHash": "20312370bf46ac66c2f7537a6811360344414304d146b2121065ee217d505406",
+      "refs": [
+        "traffic.22.1",
+        "traffic.70.1",
+        "trafficOrder.11.1",
+        "trafficOrder.12.1",
+        "trafficOrder.27.1",
+        "trafficOrder.27_2.1"
+      ]
+    },
+    {
+      "rule": "seatbelt",
+      "source": "checks/travel.ts",
+      "method": "運転者・前後の同乗者の義務と、後退・疾病・健康上の理由・妊娠のみの相違",
+      "rows": 31,
+      "counts": {
+        "calculated": 15,
+        "review": 9,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "e1115abccea07661215ca3f629bf40cd77731256c8c2eeee7026a7a695834351",
+      "refs": [
+        "traffic.71_3.1",
+        "traffic.71_3.2",
+        "traffic.71_3.3",
+        "trafficOrder.26_3_2.1",
+        "trafficOrder.26_3_2.2"
+      ]
+    },
+    {
+      "rule": "drivephone",
+      "source": "checks/travel.ts",
+      "method": "自動車・原付・自転車と停止時、通常通話・画面注視・緊急通話・保持のみ",
+      "rows": 32,
+      "counts": {
+        "calculated": 16,
+        "review": 9,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 26,
+        "invalid": 27
+      },
+      "sequenceHash": "68a215c58bdb9af53715522dad0a89341ff14479b85978a30038d28d67f59f2e",
+      "refs": [
+        "traffic.70.1",
+        "traffic.71.1"
+      ]
+    },
+    {
+      "rule": "drivealcohol",
+      "source": "checks/travel.ts",
+      "method": "第65条各項の主体と行為の照合、残酒不明時の保留",
+      "rows": 11,
+      "counts": {
+        "calculated": 5,
+        "review": 2,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "325e9015239e3c686325007c56f71f0e1a14ca1f67acf39cddc0f18a3a09ef0b",
+      "refs": [
+        "traffic.2.1",
+        "traffic.65.1",
+        "traffic.65.2",
+        "traffic.65.3",
+        "traffic.65.4"
+      ]
+    },
+    {
+      "rule": "hardbrake",
+      "source": "checks/travel.ts",
+      "method": "急停止・急減速・通常の減速と危険防止の必要性の全組合せ",
+      "rows": 19,
+      "counts": {
+        "calculated": 7,
+        "review": 5,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "043dcae5f77caa79427f64f08145019e90ebb329d15a0f07628af299dbd35b09",
+      "refs": [
+        "traffic.24.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "sidebyside",
+      "source": "checks/travel.ts",
+      "method": "第19条の原則と第63条の5の台数・自転車の種類・指定の例外。情報不足を一部含む",
+      "rows": 22,
+      "counts": {
+        "calculated": 9,
+        "review": 6,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 16,
+        "invalid": 17
+      },
+      "sequenceHash": "8f8f21c323bef7a6a87ebaa5233741a71c224fdd3be9f9cbb436b1baf968f2ba",
+      "refs": [
+        "traffic.19.1",
+        "traffic.2.1",
+        "traffic.63_3.1",
+        "traffic.63_5.1"
       ]
     },
     {

@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { travelIds, travelRequests } from './travel.ts'
 import { dutyIds, dutyRequests } from './road-duties.ts'
 import { parentBenefitIds, parentBenefitPurposes } from './parent-benefits.ts'
 import { excluded, hintsFor } from './language.ts'
@@ -61,6 +62,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const travel = contextual ? travelRequests(question.slice(0, 300)) : undefined
   const road = contextual ? dutyRequests(question.slice(0, 300)) : undefined
   const benefits = contextual
     ? parentBenefitPurposes(question.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
@@ -80,7 +82,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
           nearest = p
         }
       }
-      const requested = benefits?.get(id) ?? road?.get(id) ?? family?.get(id) ?? resident?.get(id)
+      const requested =
+        benefits?.get(id) ?? travel?.get(id) ?? road?.get(id) ?? family?.get(id) ?? resident?.get(id)
       const spans = requested ? [requested] : contextual ? hintsFor(id, text) : []
       if (benefits && parentBenefitIds.has(id) && !requested && ruleTitles.get(id) !== text) terms.length = 0
       terms.unshift(...spans)
@@ -100,6 +103,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       if (resident && residentIds.has(x.id) && !resident.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (family && familyIds.has(x.id) && !family.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (travel && travelIds.has(x.id) && !travel.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (road && dutyIds.has(x.id) && !road.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (
         road?.has('bikefoot') &&

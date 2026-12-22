@@ -23,6 +23,8 @@ type Unit =
   | '分'
   | '%'
   | '個'
+  | 'km/h'
+  | '項'
   | 'cm'
   | '条件'
   | '区分'
@@ -283,6 +285,17 @@ const amounts: Record<string, Row> = {
   assetlimit: { years: ['申立期間', '年'], ...periodBeforeAdjustment },
   splitlimit: { years: ['請求期間', '年'], ...periodBeforeAdjustment },
   jointcare: { single: ['単独で行使できる', '条件'] },
+  lightphase: {
+    blocked: ['信号による進行・横断開始の禁止', '条件'],
+    pause: ['赤点滅で一時停止が必要', '条件'],
+    caution: ['点滅で他の交通に注意して進行', '条件'],
+  },
+  speedlimit: { kph: ['この条件での最高速度', 'km/h'], posted: ['指定速度を適用', '条件'] },
+  seatbelt: { required: ['着用義務が適用される', '条件'], own: ['運転者本人の座席', '条件'] },
+  drivephone: { banned: ['第71条第5号の5による禁止', '条件'] },
+  drivealcohol: { banned: ['飲酒運転等の禁止', '条件'], paragraph: ['第65条の該当項', '項'] },
+  hardbrake: { banned: ['第24条による禁止', '条件'] },
+  sidebyside: { banned: ['自転車の並進禁止', '条件'] },
   walkedge: {
     path: ['歩道等を通る義務', '条件'],
     right: ['右側端を通る義務', '条件'],
@@ -452,6 +465,10 @@ export function metricValue(rule: string, key: string, val: unknown): string {
   switch (unit) {
     case '条件':
       return val === 1 ? 'はい' : val === 0 ? 'いいえ' : s
+    case '項':
+      return '第' + val + '項'
+    case 'km/h':
+      return format(val) + ' km/h'
     case '区分':
       return val ? '第' + val + '号' : '対象外'
     case '等級':
