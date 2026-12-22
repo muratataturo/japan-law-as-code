@@ -130,7 +130,7 @@ function Answer({ topic }: { topic: Guide }) {
         <p>{topic.answer.replace(taxYearCaption, '')}</p>
       </>
     )
-  if (topic.id === 'resident-threshold')
+  if (topic.id === 'resident-threshold' && !topic.view)
     return (
       <>
         <p>{thresholdIllustration.profile}</p>

@@ -1,5 +1,6 @@
 import type { Facts } from '../engine.ts'
 import { yen } from '../router/inputs.ts'
+import { anotherTaxpayer } from '../router/resident-notice.ts'
 import { residentIds, residentRequests } from '../router/resident.ts'
 import { calendar, normalizeDates } from './dates.ts'
 import { quantityWords } from './numbers.ts'
@@ -33,30 +34,89 @@ function amount(line: string, tag: RegExp) {
   return yen(hit[1])
 }
 
+// Read place phrases only as connective text. No location, address or
+// residence status is retained. In particular, delivery and registration
+// dates are not proof of when someone moved in.
+const locality =
+  /^(?:[\p{Script=Han}ヶヵ々ぁ-んァ-ヴA-Za-z]{1,13}(?:市|区|町|村|郡|都|道|府|県)(?:内|外)?|別の(?:市|自治体|市町村|市区町村)|新住所|市外|市内|他市|県外|県内|区内|区外|都内|実家|北海道|東北|関東|北陸|関西|九州|四国|沖縄|東京|名古屋|横浜|大阪|神戸|京都|仙台|福岡|札幌|[A-Z])$/u
+function placePhrase(text: string) {
+  return (
+    locality.test(text) &&
+    !/^(?:通知|納税|届|支払|退職|入社|以前|転職|申告|申請|会社|事業|土地|勤務|給与|引っ?越|転居|発送)|転出届|転入届|届いた|月末|時点|送付|郵送|課税|到着|新築|契約|決定|役所|役場|勤務先|の住所|私は|本人は/.test(
+      text,
+    )
+  )
+}
+function moveAfterDate(tail: string) {
+  const prefix =
+    /^(?:付け?で|に|から|より)?[、,]?([^。、,!?;()\d]{0,38}?)(?:引[きっ]?越|ひっこ[しす]|転居|転入(?!届)|住み始め|住所を移し)/u.exec(
+      tail,
+    )
+  if (
+    !prefix ||
+    !/^(?:(?:しました|した|して|しまして|し|する|す|た|ました|済み?|します)?(?:[、。!?;,)「」]|$|で(?:す|した)|が|ので|のに|時|とき|後|したら|ら|場合|なら|住民税|市民税|のため|のあと|とすると|なのに))/.test(
+      tail.slice(prefix[0].length),
+    )
+  )
+    return false
+  if (!prefix[1]) return true
+  const itinerary = /^(?:(.{1,16}?)(?:から|を))?(?:(.{1,16}?)(?:へ|に))?$/u.exec(prefix[1])
+  return (
+    !!itinerary &&
+    (!itinerary[1] || placePhrase(itinerary[1])) &&
+    (!itinerary[2] || placePhrase(itinerary[2]))
+  )
+}
 function moveFacts(q: string, f: Facts) {
+  if (
+    anotherTaxpayer(q) ||
+    /(?:転居|転入|引っ?越)(?:し)?(?:た)?(?:わけでは|事実は|予定は|つもりは|し(?:てい)?な)|もしも|仮定|(?:転居|引っ?越|転入|年度|\d日)(?:し)?(?:た)?(?:の)?(?:じゃない|ではない|ではありません|でなかった|じゃありません|していません|したのではない|しなかった|前に|より前に|より後に|する前に|の翌日|の前日|になるかも|かもしれない|つもり)|[2二]回以上|再度|転々|何度も/.test(
+      q,
+    )
+  )
+    return
   const fiscal = one([...q.matchAll(/(?<![\d.])((?:19|20)\d{2})年度/g)])
-  if (fiscal && Number(fiscal[1]) >= 1901 && !/(?:〜|~|から|まで|又は|または)\d{2,4}年度/.test(q))
+  if (
+    fiscal &&
+    Number(fiscal[1]) >= 1901 &&
+    !/(?:〜|~|又は|または|\d(?:年度?)?から|去年から|昨年から|前年度から)\d{2,4}年度|年度(?:から|〜|~|又は|または)(?:\d|来年|翌年度|翌々年度|次年度|今年度)/.test(
+      q,
+    )
+  )
     f.fiscal = Number(fiscal[1])
   const dates = [
     ...q.matchAll(/(?<![\d./-])(?:\d{4}年\d{1,2}月\d{1,2}日|\d{4}[-/]\d{1,2}[-/]\d{1,2})(?![\d./-])/g),
   ]
+  // Reject a second, less specific move too. It must not disappear when
+  // its month, suffix or description falls outside the calendar grammar.
+  const events = dates.filter((m) =>
+    /^(?:付け?で|に|から|より)?[、,]?[^。、,!?;()\d]{0,38}?(?:引[きっ]?越|ひっこ[しす]|転居|転入|住み始め|住所を移)/u.test(
+      q.slice(m.index! + m[0].length),
+    ),
+  )
+  if (events.length > 1) return
   const hit = one(
     dates.filter(
       (m) =>
-        /(?:転居日|引っ?越し日|転入日|新住所に移った日)(?:は|が|:)?$/.test(q.slice(0, m.index)) ||
-        /^(?:に|から|付で)?(?:他市に|別の市に|新住所に|市外へ|市外に|市内へ|市内に)?(?:引っ?越|転居|転入|住み始め)/.test(
-          q.slice(m.index! + m[0].length),
-        ),
+        (/(?:転居日|引っ?越し日|転入日|新住所に移った日)(?:は|が|:)?$/.test(q.slice(0, m.index)) &&
+          /^(?:です|でした|[、,。!?;]|$|で(?:す|した|、))/.test(q.slice(m.index! + m[0].length))) ||
+        moveAfterDate(q.slice(m.index! + m[0].length)),
     ),
   )
-  if (!hit || /予定|見込|頃|ごろ|転居前後|2回|何度|複数回|住民票だけ/.test(q)) return
+  if (
+    !hit ||
+    /予定|見込|頃|ごろ|転居前後|2回|何度|複数回|住民票だけ|仮住まい|住所を移していな|登録のみ|現住所と違う|転居していない|転居しない|転入届|転居届|引っ?越し届|住民票の異動|再転居|再び|もう一度|[2二]度|[2二]回|(?:から|に|にも|で|へ)?(?:また|さらに)(?:\d月|転居|転入|引っ?越)|移動しただけ|転居の相談|転出(?:届|の手続)|入居予定|つもり|もし|仮に|転居(?:する|しよう)と/.test(
+      q,
+    )
+  )
+    return
   const moved = calendar(hit[0], '')
   if (moved) f.moved = moved
 }
 function exitFacts(q: string, f: Facts) {
   const months = [
     ...q.matchAll(
-      /(?<!\d)(1[012]|0?[1-9])月(?:末(?:日)?|(?:[12]?\d|3[01])日)?(?:に|で|をもって|付で|の)?(?:退職|辞め|やめ|退社)|(?:退職月|退職したの)(?:は|が|:)?(1[012]|0?[1-9])月/g,
+      /(?<!\d)(1[012]|0?[1-9])月(?:末(?:日)?|(?:[12]?\d|3[01])日)?(?:に|で|をもって|付で|の)?(?:会社を|勤務先を)?(?:退職(?!金|所得|手当|一時金)|辞め|やめ|退社)|(?:退職月|退職したの)(?:は|が|:)?(1[012]|0?[1-9])月/g,
     ),
   ]
   const m = one(months)
@@ -163,7 +223,11 @@ export function residentFacts(id: string, question: string): Facts | undefined {
       ? amount(
           q,
           otherTax
-            ? /住民税(?:の)?(?:年税額|年額)/
+            ? id === 'resbill' &&
+              /普通徴収/.test(q) &&
+              !/固定資産|事業税|自動車税|消費税|保険料|ふるさと納税|所得税の?(?:通知|納付書)/.test(q)
+              ? /(?:住民税|納付書|住民税の通知書)(?:の)?(?:年税額|年額)/
+              : /住民税(?:の)?(?:年税額|年額)/
             : /(?:住民税の?|通知書(?:にある|の|記載の)?)?年税額|住民税(?:の)?年額/,
         )
       : undefined)

@@ -1,3 +1,4 @@
+import { taxList } from '../../router/tax-list.ts'
 import { filingIds } from '../../router/filing.ts'
 
 export function filingChoices(question: string) {
@@ -23,17 +24,20 @@ export function filingChoices(question: string) {
 }
 
 export function filingScope(s: string, topics: Map<string, string>, withheld: string[], notices: string[]) {
-  const picked = [...topics.keys()].filter((id) => filingIds.has(id))
   const drop = (id: string) => {
     if (topics.delete(id)) withheld.push(id)
   }
+  const list = taxList(s)
+  // A clause of its own may have lost the salary in an earlier sentence.
+  if (list?.nationalOnly) drop('townfile')
+  const picked = [...topics.keys()].filter((id) => filingIds.has(id))
   // Tax names used to identify a return are not an amount request.
   const amount =
     /各税|諸税|手取|課税所得|税(?:金|額|率|負担|引き?後|の内訳|の計算)|負担率|何税|何が引かれ|税.{0,8}(?:いくら|何円|内訳|試算|計算して|どのくらい|どれくらい)|(?:所得税|住民税|復興税|森林環境税)(?:[とや、・])(?:所得税|住民税|復興税|森林環境税)(?!の?(?:確定)?申告|を申告|の届出)/.test(
       s,
     )
   if (!picked.length && !/確定申告|所得税の?申告|年末調整/.test(s)) return
-  if (!amount) {
+  if (!amount && !list) {
     drop('salary')
     drop('income')
   }

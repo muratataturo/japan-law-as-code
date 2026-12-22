@@ -25,6 +25,7 @@ import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
 import { ResidentResult, ResidentNext, matchesResidentGuide } from './resident.tsx'
+import { hasTaxAgenda } from './tax-agenda.tsx'
 import { residentIds } from '../../src/router/resident.ts'
 import { directoryFor } from '../../src/consult/directory.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone, External } from '../ui.tsx'
@@ -476,32 +477,34 @@ function Single({
   const localPlan = plan?.items.length && plan.items.every((item) => residentIds.has(item.session.rule.id))
   const sectionTitle = urgent
     ? '緊急時の案内'
-    : localPlan
-      ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
-        plan.items.some((t) => t.session.rule.id === 'respay')
-        ? '住民税の払い方を比較'
-        : '住民税の相談'
-      : lookup?.lookup
-        ? '条文の確認'
-        : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-          ? '道路・交通の相談'
-          : guides.length &&
-              guides.every(
-                (g) =>
-                  'employment' in g ||
-                  [
-                    'hours-limits',
-                    'leave-bonus',
-                    'dismissal-exception',
-                    'leave-hours',
-                    'overtime-form',
-                    'work-rules',
-                  ].includes(g.id),
-              )
-            ? '仕事と賃金の相談'
-            : guides.length
-              ? '手続と制度の案内'
-              : 'テーマの確認'
+    : plan && hasTaxAgenda(plan)
+      ? '税金の相談'
+      : localPlan
+        ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
+          plan.items.some((t) => t.session.rule.id === 'respay')
+          ? '住民税の払い方を比較'
+          : '住民税の相談'
+        : lookup?.lookup
+          ? '条文の確認'
+          : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+            ? '道路・交通の相談'
+            : guides.length &&
+                guides.every(
+                  (g) =>
+                    'employment' in g ||
+                    [
+                      'hours-limits',
+                      'leave-bonus',
+                      'dismissal-exception',
+                      'leave-hours',
+                      'overtime-form',
+                      'work-rules',
+                    ].includes(g.id),
+                )
+              ? '仕事と賃金の相談'
+              : guides.length
+                ? '手続と制度の案内'
+                : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&

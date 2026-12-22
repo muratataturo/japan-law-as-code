@@ -8,6 +8,8 @@
 
 [第7回の労働・暮らし・道路交通375問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/seventh)では、必要な判定・案内がそろったのは **52/144問** です。[道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/seventh/road)は18/46問でした。両方とも想定していない231問にも13問で応答しました。別の相談を2つつないだ79組で、必要な応答が両方の相談に正しく割り当てられたのは16組です。対象版は `b461a17` です。開発側で事前に付けた期待値との比較で、個別の法的判断の正答率は測っていません。[結果と再現手順](docs/seventh-results.md)・[質問の選び方](docs/external-seventh.md)・[採点前の期待値](docs/seventh-labels.md)・[質問別の記録例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/seventh/life/cityY-2)
 
+[税金の複合相談](docs/seventh-local.md)では、年収5,000万円の税額・申告と転居後の納付先を一つの質問で試せます。第7回の生活分野の既知の33問では、一致が10問から24問になりました。
+
 [道路の相談の再検査](docs/seventh-road.md)では、修正に使った46問で一致が18問から44問になりました。これは既知の設問に対する結果です。免許手続や地域の保険など、当時扱えなかった102問は別に集計しています。
 
 [第6回の生活相談183問と自転車98問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/sixth)で、必要な判定を過不足なく選べたのは生活相談 **8/18問**、自転車 **16/31問** でした。判定か案内を用意できたうち両方の集合が一致したのは9/79問、33/61問です。[結果と再現手順](docs/external-sixth-results.md)・[選定記録](docs/external-sixth-sample.md)・[期待した応答](docs/external-sixth-labels.md)・[全件のログ](checks/external/sixth-observed.jsonl)を公開しています。

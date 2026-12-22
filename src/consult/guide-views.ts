@@ -1,4 +1,5 @@
 import { residentViews, type ResidentView } from './resident-views.ts'
+import { residentCaseViews } from './resident-case-views.ts'
 import { roadViews } from './road-views.ts'
 import { workViews } from './workplace-views.ts'
 import type { workplaceHelp } from './plan/workplace-help.ts'
@@ -6,7 +7,7 @@ import type { Guide } from './guides.ts'
 
 // The same allow-list controls visible content, JSON downloads and replay.
 // Keep prior IDs stable when adding a more specific question.
-export const guideViews = { ...residentViews, ...workViews, ...roadViews }
+export const guideViews = { ...residentViews, ...residentCaseViews, ...workViews, ...roadViews }
 export type GuideView = keyof typeof guideViews
 export function validGuideView(id: string, view: unknown): view is GuideView {
   return (

@@ -1170,5 +1170,29 @@
   "roadTicket": {
     "title": "警察庁「交通反則通告制度の概要」",
     "url": "https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf"
+  },
+  "taxFirstPay": {
+    "url": "https://www.city.minokamo.lg.jp/soshiki/20/2212.html",
+    "title": "美濃加茂市　就職・退職と市・県民税"
+  },
+  "taxPensionOnly": {
+    "url": "https://www.city.itabashi.tokyo.jp/faq/tetsuduki/zei/juminhyo/1000993.html",
+    "title": "板橋区　公的年金のみの場合の住民税申告"
+  },
+  "taxSeverance": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm",
+    "title": "国税庁　退職金を受け取ったとき（退職所得）"
+  },
+  "taxFamily": {
+    "url": "https://www.city.ogaki.lg.jp/0000001834.html",
+    "title": "大垣市　扶養と市・県民税、収入がない場合の申告"
+  },
+  "taxByCity": {
+    "url": "https://faq.city.kobe.lg.jp/faq/show/3498",
+    "title": "神戸市　市町村ごとの住民税の違い"
+  },
+  "taxPensionDisability": {
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/uketori/tsuchisho/gensen/20140421-05.html",
+    "title": "日本年金機構　障害年金・遺族年金と所得税"
   }
 }

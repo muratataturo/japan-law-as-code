@@ -1,9 +1,8 @@
 // An annual assessment, a yearly salary and an instalment are distinct amounts.
 // Identify a calculation only when the question requests a supported outcome.
+import { localTaxName as local, moveEvent as move, moveInquiry, leavingPayroll } from './resident-notice.ts'
 import { comparePension } from './resident-context.ts'
 export const residentIds = new Set(['resplace', 'resbill', 'respay', 'respension', 'resexit'])
-const local = /住民税|[市区町村][・、]?[都道府県]民税|[市区町村都道府県]民税/
-const move = /引[っき]?越|ひっこ[しす]|転出|転入|転居|住所(?:変更|を移)|市外に移|他の?市(?:区町村)?に移/
 const owner =
   /納付先|課税(?:先|地|する(?:のは|市|自治体))|納税地|(?:どこ|どちら|どっち|どの|前の市|旧住所|転居前|引っ?越し前|今の市|元の市|転居先).{0,14}(?:支払|払|納め|納付|課税)|(?:払う|納める|支払う|納付(?:先|する)|課税される|かかる).{0,6}(?:どこ|どちら|どっち|どの市|前の市|転居先)/
 const ordinary = /普通徴収|自分で納(?:め|付)|本人納付|納付書|[4四](?:回|期)(?:に分|で|分割)|第[1一]期/
@@ -11,7 +10,7 @@ const payroll = /給与|給料|会社の天引き|毎月の?天引き|12(?:か�
 const pension = /公的年金|年金から|年金の|年金[分天]|年金で|年金特別徴収/
 const retire = /退職(?:時|後|月|日|者|を|し|で|する|の場合|のとき|に|、|なら|$)|辞め|やめた|離職|退社|退職と/
 const grouped =
-  /(?:各期|各月|毎回|毎月|月々|月ごと|月に|ひと月|1回(?:当たり|あたり|分)|1期(?:当たり|あたり|分)|[1-4]期(?:目)?|1[02]月|[67]月).{0,14}(?:いくら|何円|金額|税額|高い|違う|安い|天引き額)|各期額|月割り?額|月額|分割額|初回(?:だけ|は).{0,6}(?:高|いくら)|(?:端数|月割り?).{0,10}(?:計算|分け|割り|どう|処理)|(?:計算|比較|比べ|内訳).{0,8}(?:各期|月ごと|毎月|月別)|(?:何円|いくら).{0,6}(?:ずつ|づつ)/
+  /(?:各期|各月|毎回|毎月|月々|月ごと|月に|ひと月|1回(?:当たり|あたり|分|ごと)|1期(?:当たり|あたり|分)|[1-4]期(?:目)?|1[02]月|[67]月).{0,14}(?:いくら|何円|金額|税額|高い|違う|安い|天引き額)|(?:各期|普通徴収|特別徴収)(?:分|時)?(?:の|ごとの)金額|各期額|月割り?額|月額|分割額|初回(?:だけ|は).{0,6}(?:高|いくら)|(?:端数|月割り?).{0,10}(?:計算|分け|割り|どう|処理)|(?:計算|比較|比べ|内訳).{0,8}(?:各期|月ごと|毎月|月別)|(?:何円|いくら).{0,6}(?:ずつ|づつ)/
 const split =
   /(?:[4四]期|[4四]回|12回|12か月|3回).{0,18}(?:いくら|何円|内訳|計算|分割|分け|比較|比べ|振り分け)|(?:年税額|年額).{0,10}[\d万][\d万,千百]*円?.{0,25}(?:分け|計算|何円|いくら|内訳|比較|比べ)/
 const lump =
@@ -44,6 +43,9 @@ export function residentRequests(question: string) {
   // goal. A separate request about a different tax or person stays isolated.
   const lines = input.split(/[。!?\n;]|(?:別件|それから|ところで)(?:で)?/)
   const read = new Set(lines)
+  const relocation = moveInquiry(input)
+  if (relocation?.kind === 'location') hits.set('resplace', relocation.cue)
+  if (leavingPayroll(input)) hits.set('resexit', input.match(retire)?.[0] ?? '退職')
   for (const [i, line] of lines.entries()) {
     const next = lines[i + 1]
     if (!line || !next || !local.test(line + next) || (local.test(line) && local.test(next))) continue
@@ -132,6 +134,7 @@ export function residentRequests(question: string) {
     )
       add('respension', pension)
   }
+  if (relocation?.kind === 'duplicates') hits.delete('resplace')
   return hits
 }
 
