@@ -20,7 +20,7 @@ if (action === 'download' && !existsSync(file)) {
   writeFileSync(file, data, { flag: 'wx' })
 }
 if (!existsSync(file)) throw Error('npm run external:municipal -- download を先に実行してください。')
-const column = councilQuestions(readFileSync(file))
+const column = councilQuestions(file)
 const gov = readFileSync(dir + '/data.jsonl')
 assert.equal(digest(gov), govArchive.sha256)
 const corpus = sampleCorpus(gov.toString('utf8'))

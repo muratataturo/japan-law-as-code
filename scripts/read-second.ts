@@ -18,7 +18,7 @@ export function readSecond(check = true) {
   const focus = focusCorpus(corpus)
   assert.deepEqual(corpus.protocol, auditSplit)
   assert.deepEqual(focus.plan, focusSplit)
-  const questions = councilQuestions(readFileSync('.local/external/kosodate.xlsx'))
+  const questions = councilQuestions()
   const cities = municipalCorpus(questions, [...Object.values(corpus.groups).flat(), ...focus.rows])
   assert.deepEqual(cities.plan, municipalSplit)
   const pages = new Map(
