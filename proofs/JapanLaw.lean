@@ -2363,4 +2363,140 @@ theorem strike_deficit (n a : Nat) :
   unfold strikeNeed
   repeat' first | omega | split
 
+
+-- Income-tax filing exceptions. Amounts are whole yen. A code of 0/1
+-- denotes the outcome of a specific statutory test, not total tax liability.
+-- Codes 2 and 3 are referral and incompatible facts, respectively.
+def payExemption (p m o s d : Nat) : Nat :=
+  if s > p ∨ (m = 0 ∧ s > 0) then 3
+  else if p > 20000000 then 0
+  else if m > 1 then 2
+  else if o > 200000 then 0
+  else if m = 0 ∨ s + o ≤ 200000 ∨ p ≤ 1500000 + d then 1 else 0
+
+def publicExemption (k p o : Nat) : Nat :=
+  if k ≥ 2 then 2 else if k = 0 ∧ p ≤ 4000000 ∧ o ≤ 200000 then 1 else 0
+
+def separateLocal (r i : Nat) : Nat :=
+  if r = 0 then 0 else if r ≥ 2 ∨ i ≥ 4 then 2
+  else if i ≥ 2 then 1 else 0
+
+def decemberAdjust (p j f : Nat) : Nat :=
+  if p > 20000000 ∨ j = 2 then 0 else if j ≥ 3 ∨ f ≥ 2 then 2
+  else if f = 0 then 1 else 0
+
+def donationRoute (r n a : Nat) : Nat :=
+  if r ≥ 4 then 2 else if r ≠ 0 ∨ n > 5 then 0
+  else if a = 0 then 1 else 2
+
+def miscBalance (s c : Nat) : Int := (s : Int) - (c : Int)
+
+def marchEnd (year : Nat) : Nat :=
+  if year = 2024 then 17 else if year = 2025 then 16 else 15
+
+theorem pay_one_limit (p o d : Nat) :
+    payExemption p 0 o 0 d = 1 ↔ p ≤ 20000000 ∧ o ≤ 200000 := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem pay_several_limits (p o s d : Nat) :
+    payExemption p 1 o s d = 1 ↔ s ≤ p ∧ p ≤ 20000000 ∧ o ≤ 200000 ∧ (s + o ≤ 200000 ∨ p - d ≤ 1500000) := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem pay_over_limit (p o s d m : Nat) :
+    payExemption p m o s d = 1 → p ≤ 20000000 := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem pay_no_extra (p o s d : Nat) :
+    payExemption p 1 o s d = 1 → o ≤ 200000 := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem pay_conflict (p o s d m : Nat) :
+    payExemption p m o s d = 3 ↔ p < s ∨ (m = 0 ∧ s > 0) := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem pay_small (p o s d : Nat) :
+    payExemption p 1 o s d = 1 ∨ o > 200000 ∨ p > 1500000 ∨ s > p := by
+  unfold payExemption
+  repeat' first | omega | split
+
+theorem public_limits (k p o : Nat) :
+    publicExemption k p o = 1 ↔ k = 0 ∧ p ≤ 4000000 ∧ o ≤ 200000 := by
+  unfold publicExemption
+  repeat' first | omega | split
+
+theorem public_without_source (p o : Nat) :
+    publicExemption 1 p o = 0 := by
+  unfold publicExemption
+  repeat' first | omega | split
+
+theorem local_deemed (i : Nat) :
+    separateLocal 0 i = 0 := by
+  unfold separateLocal
+  repeat' first | omega | split
+
+theorem local_other (r i : Nat) :
+    separateLocal r i = 1 ↔ r = 1 ∧ (i = 2 ∨ i = 3) := by
+  unfold separateLocal
+  repeat' first | omega | split
+
+theorem local_unknown (i : Nat) :
+    separateLocal 1 i = 2 ↔ 4 ≤ i := by
+  unfold separateLocal
+  repeat' first | omega | split
+
+theorem december_limits (p j f : Nat) :
+    decemberAdjust p j f = 1 ↔ p ≤ 20000000 ∧ j ≤ 1 ∧ f = 0 := by
+  unfold decemberAdjust
+  repeat' first | omega | split
+
+theorem december_secondary (p f : Nat) :
+    decemberAdjust p 2 f = 0 := by
+  unfold decemberAdjust
+  repeat' first | omega | split
+
+theorem donation_five (r n a : Nat) :
+    donationRoute r n a = 1 ↔ r = 0 ∧ n ≤ 5 ∧ a = 0 := by
+  unfold donationRoute
+  repeat' first | omega | split
+
+theorem donation_after_return (r n a : Nat) :
+    donationRoute r n a = 0 ∨ r = 0 ∨ r ≥ 4 := by
+  unfold donationRoute
+  repeat' first | omega | split
+
+theorem donation_unsure (n a : Nat) :
+    donationRoute 0 n a = 2 ↔ n ≤ 5 ∧ 0 < a := by
+  unfold donationRoute
+  repeat' first | omega | split
+
+theorem misc_negative (s c : Nat) :
+    miscBalance s c < 0 ↔ s < c := by
+  unfold miscBalance
+  repeat' first | omega | split
+
+theorem misc_boundary (s c : Nat) :
+    miscBalance s c ≤ 200000 ↔ s ≤ c + 200000 := by
+  unfold miscBalance
+  repeat' first | omega | split
+
+theorem misc_recover (s c : Nat) :
+    miscBalance s c + (c : Int) = (s : Int) := by
+  unfold miscBalance
+  repeat' first | omega | split
+
+theorem march_adjust (year : Nat) :
+    marchEnd year = 15 ↔ year ≠ 2024 ∧ year ≠ 2025 := by
+  unfold marchEnd
+  repeat' first | omega | split
+
+theorem march_weekends (year : Nat) :
+    marchEnd year = 17 ↔ year = 2024 := by
+  unfold marchEnd
+  repeat' first | omega | split
+
 end JapanLaw

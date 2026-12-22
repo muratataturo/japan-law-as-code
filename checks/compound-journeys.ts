@@ -14,6 +14,116 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'salary-tax-paper',
+    question: '2026年分の年収5000万円、所得税と住民税はいくら？ 年末調整と確定申告の要否、申告期限も教えて',
+    cases: ['salary-50m', 'yearadjust-fifty', 'payfile-fifty', 'fileday-2026'],
+  },
+  {
+    id: 'salary-filing-plain',
+    question: '年収5000万円のそれぞれの税金と確定申告が必要か教えて',
+    cases: ['salary-50m', 'payfile-fifty'],
+  },
+  {
+    id: 'filing-local-side',
+    question: '副業の所得20万円、会社の給与年収600万。所得税と住民税の申告は必要？',
+    cases: ['payfile-single', 'townfile-side'],
+  },
+  {
+    id: 'filing-split',
+    question:
+      '勤務先が2社です。給与収入の合計650万、年末調整されなかった給与15万円、ほかの所得の合計5万円。2026年分の確定申告の要否と申告期限を知りたい',
+    cases: ['payfile-many', 'fileday-2026'],
+  },
+  {
+    id: 'filing-split-boundary',
+    question:
+      '給与収入の合計180万円で2か所勤務。副業の所得20万円、従たる給与収入25万です。確定申告と住民税の申告は要る？',
+    cases: ['payfile-exception', 'townfile-side'],
+  },
+  {
+    id: 'filing-max',
+    question: '給与年収2000万、給与以外の所得20万円です。年末調整と確定申告の対象になる？',
+    cases: ['yearadjust-limit', 'payfile-salarymax'],
+  },
+  {
+    id: 'filing-one-yen',
+    question: '年収20,000,001円。年末調整と確定申告について知りたい',
+    cases: ['yearadjust-over', 'payfile-salaryover'],
+  },
+  {
+    id: 'pension-local-side',
+    question: '公的年金の年額400万円と年金以外の所得20万円。所得税と住民税の申告は必要ですか',
+    cases: ['pensionfile-both', 'townfile-side'],
+  },
+  {
+    id: 'pension-local-only',
+    question: '公的年金収入210万円だけです。所得税の申告と住民税の申告は要りますか',
+    cases: ['pensionfile-only', 'townfile-pension'],
+  },
+  {
+    id: 'pension-abroad',
+    question: '日本の源泉徴収対象外の外国の公的年金がある。令和8年分の確定申告の要否と提出期限は？',
+    cases: ['pensionfile-foreign', 'fileday-2026'],
+  },
+  {
+    id: 'pension-pay',
+    question: '会社員で公的年金ももらっています。所得税と住民税の申告が必要ですか？',
+    cases: ['payfile-uncertain', 'pensionfile-uncertain', 'townfile-various'],
+  },
+  {
+    id: 'side-expenses',
+    question:
+      '会社員で給与年収600万。副業で売上30万、必要経費10万のときの雑所得はいくら？ 所得税と住民税の申告が必要？',
+    cases: ['sideprofit-twenty', 'payfile-single', 'townfile-side'],
+  },
+  {
+    id: 'side-expense-over',
+    question: '給与年収500万円の会社員です。副業の売上30万円、経費99,999円です。所得と確定申告の要否は？',
+    cases: ['sideprofit-oneover', 'payfile-oneover'],
+  },
+  {
+    id: 'side-loss',
+    question: '副業が雑所得で売上12万、経費15万円。赤字は通算できる？ 2026年分の所得税の確定申告はいつまで？',
+    cases: ['sideprofit-loss', 'fileday-2026'],
+  },
+  {
+    id: 'adjust-missing',
+    question: '会社員で年収500万、扶養控除等申告書は未提出。年末調整の対象か、確定申告が必要か教えて',
+    cases: ['yearadjust-form', 'payfile-none'],
+  },
+  {
+    id: 'adjust-second',
+    question: '給与を2社から受けています。副業先でも年末調整できる？ 確定申告は必要ですか？',
+    cases: ['yearadjust-second', 'payfile-equal'],
+  },
+  {
+    id: 'donation-five',
+    question: '年収550万の会社員は年末調整の対象？ ふるさと納税を5自治体にしたらワンストップ特例を使える？',
+    cases: ['yearadjust-year', 'onestop-five'],
+  },
+  {
+    id: 'donation-six',
+    question: 'ふるさと納税で6団体。ワンストップ特例は使える？ 令和8年分の確定申告はいつから？',
+    cases: ['onestop-six', 'fileday-2026'],
+  },
+  {
+    id: 'donation-medical',
+    question:
+      '2026年分は医療費控除で確定申告します。ふるさと納税のワンストップ特例はどうなる？ 所得税の申告期限も知りたい',
+    cases: ['onestop-medical', 'fileday-2026'],
+  },
+  {
+    id: 'donation-town',
+    question:
+      '副業の所得がある。住民税の申告は必要？ ふるさと納税のワンストップ特例は住民税を申告すると使える？',
+    cases: ['townfile-side', 'onestop-local'],
+  },
+  {
+    id: 'donation-pay',
+    question: '年収5000万です。確定申告の要否とふるさと納税のワンストップ特例を確認したい',
+    cases: ['payfile-fifty', 'onestop-must'],
+  },
+  {
     id: 'clinic-start',
     question: '妊娠24週で、勤務中の妊婦健診は何週に1回？ 産前休業はいつからですか',
     cases: ['visitweeks-firsttwo', 'prenatal-single'],

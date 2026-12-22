@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 308,
-  "rows": 1923633,
+  "theorems": 329,
+  "rows": 1943019,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -202,7 +202,14 @@
     "equalpart": 45,
     "explainpart": 20,
     "unionharm": 20,
-    "strikevote": 26310
+    "strikevote": 26310,
+    "payfile": 18432,
+    "pensionfile": 324,
+    "townfile": 24,
+    "fileday": 20,
+    "yearadjust": 126,
+    "onestop": 140,
+    "sideprofit": 320
   },
   "byRule": {
     "adult": 4383,
@@ -284,6 +291,7 @@
     "familyhours": 36008,
     "familynight": 240,
     "feeding": 241,
+    "fileday": 20,
     "finalpay": 366,
     "flexdays": 367,
     "flexremote": 32,
@@ -344,6 +352,7 @@
     "notice": 3651,
     "nurseage": 1461,
     "nursecause": 9,
+    "onestop": 140,
     "overtime": 46264,
     "papaleave": 705,
     "parentend": 4383,
@@ -354,10 +363,12 @@
     "parentpublish": 1001,
     "paycycle": 24,
     "paydeduct": 18,
+    "payfile": 18432,
     "pedaluse": 15,
     "pensionbase": 19680,
     "pensiondue": 70,
     "pensionfee": 4,
+    "pensionfile": 324,
     "pensionpay": 71,
     "pensionstart": 25933,
     "pensionwork": 59040,
@@ -392,6 +403,7 @@
     "shortshift": 1440,
     "sick": 27006,
     "sidebyside": 15,
+    "sideprofit": 320,
     "sidewalk": 1008,
     "slowzone": 8,
     "smallage": 393,
@@ -410,6 +422,7 @@
     "surcharge": 7,
     "suspension": 60000,
     "tobacco": 126,
+    "townfile": 24,
     "unionharm": 20,
     "unmarked": 3,
     "visitweeks": 184,
@@ -420,8 +433,9 @@
     "wagecut": 28080,
     "walkedge": 5,
     "workload": 102366,
-    "workpenalty": 12
+    "workpenalty": 12,
+    "yearadjust": 126
   },
-  "proofHash": "269ead1b979845a5169588c2962354a5427bb6b4fc165a7c42074f9a9833d7c4",
-  "witnessHash": "28205163f365a5f20a2c51dd32ef21f7b3515ed2a2ff0d7bf8e25e1f27f4bf79"
+  "proofHash": "41eff5e619fad3f10052b4a91cf535cd69e890bf96c7dca7664586d9eb71c7be",
+  "witnessHash": "5339791db075032287540cc53fda589bb40e520b442e341b5209bf53af1c71cf"
 }

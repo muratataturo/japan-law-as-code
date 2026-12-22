@@ -108,7 +108,8 @@ test('1文の2つの年収と受け取った金額を分け、祝い金のとき
     .locator('#consult-input')
     .fill('年収5000万円の税金、申告が必要かと、親から結婚祝いにもらった300万円に贈与税がかかるか知りたい')
   await page.locator('#consult-input').press('Enter')
-  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await expect(page.locator('.plan-open')).toHaveCount(3)
+  await expect(page.locator('[data-topic=payfile]')).toHaveCount(1)
   await expect(page.locator('[data-topic=marriage]')).toHaveCount(0)
   const source = page.getByRole('link', { name: /贈与税がかからない場合/ })
   await expect(source).toHaveAttribute(

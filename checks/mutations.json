@@ -12872,5 +12872,1025 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "filing",
+    "title": "給与2,000万円ちょうどを特例から外す",
+    "before": "total > salaryLimit) {\n      step(\n        '給与収入の上限'",
+    "after": "total >= salaryLimit) {\n      step(\n        '給与収入の上限'",
+    "caught": [
+      "payfile-salarymax"
+    ],
+    "differences": [
+      {
+        "id": "payfile-salarymax",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "他の所得が20万円ちょうどでも制度を適用しない",
+    "before": "if (other > threshold) {",
+    "after": "if (other >= threshold) {",
+    "caught": [
+      "payfile-single",
+      "payfile-salarymax",
+      "payfile-exception",
+      "payfile-limitover",
+      "payfile-low"
+    ],
+    "differences": [
+      {
+        "id": "payfile-single",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "payfile-salarymax",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "payfile-exception",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "combined",
+            "expected": 450000,
+            "actual": null
+          },
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "payfile-limitover",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "combined",
+            "expected": 450000,
+            "actual": null
+          },
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "payfile-low",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "年末調整外の給与を20万円判定に合算しない",
+    "before": "const combined = second + other",
+    "after": "const combined = other",
+    "caught": [
+      "payfile-secondover",
+      "payfile-many",
+      "payfile-exception",
+      "payfile-limitover",
+      "payfile-equal",
+      "payfile-multiple"
+    ],
+    "differences": [
+      {
+        "id": "payfile-secondover",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "combined",
+            "expected": 200001,
+            "actual": 50000
+          },
+          {
+            "key": "limit",
+            "expected": 2300000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "payfile-many",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "combined",
+            "expected": 200000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "payfile-exception",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "combined",
+            "expected": 450000,
+            "actual": 200000
+          },
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "payfile-limitover",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "combined",
+            "expected": 450000,
+            "actual": 200000
+          },
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "payfile-equal",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "combined",
+            "expected": 200000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "payfile-multiple",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "combined",
+            "expected": 350000,
+            "actual": 0
+          },
+          {
+            "key": "limit",
+            "expected": 1500000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "指定の所得控除を給与収入の基準に加算しない",
+    "before": "const limit = lowIncomeBase + deductions",
+    "after": "const limit = lowIncomeBase",
+    "caught": [
+      "payfile-secondover",
+      "payfile-exception",
+      "payfile-limitover"
+    ],
+    "differences": [
+      {
+        "id": "payfile-secondover",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 2300000,
+            "actual": 1500000
+          }
+        ]
+      },
+      {
+        "id": "payfile-exception",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": 1500000
+          }
+        ]
+      },
+      {
+        "id": "payfile-limitover",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 1800000,
+            "actual": 1500000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "控除後150万円ちょうどを判定から外す",
+    "before": "ok = total <= limit",
+    "after": "ok = total < limit",
+    "caught": [
+      "payfile-exception"
+    ],
+    "differences": [
+      {
+        "id": "payfile-exception",
+        "rule": "payfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "従たる給与が年間の総額を1円超える誤りを見逃す",
+    "before": "&& second > total)",
+    "after": "&& second > total + 1)",
+    "caught": [
+      "payfile-contradiction"
+    ],
+    "differences": [
+      {
+        "id": "payfile-contradiction",
+        "rule": "payfile",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "公的年金等の年間収入400万円ちょうどで特例を外す",
+    "before": "if (annual > pensionLimit)",
+    "after": "if (annual >= pensionLimit)",
+    "caught": [
+      "pensionfile-both"
+    ],
+    "differences": [
+      {
+        "id": "pensionfile-both",
+        "rule": "pensionfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "年金以外の所得20万円ちょうどで制度を使えなくする",
+    "before": "const ok = other <= threshold",
+    "after": "const ok = other < threshold",
+    "caught": [
+      "pensionfile-both"
+    ],
+    "differences": [
+      {
+        "id": "pensionfile-both",
+        "rule": "pensionfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "所得税の申告済みと未確認を取り違える",
+    "before": "if (route === 'sent') {",
+    "after": "if (route === 'review') {",
+    "caught": [
+      "townfile-sent",
+      "townfile-pending"
+    ],
+    "differences": [
+      {
+        "id": "townfile-sent",
+        "rule": "townfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "separate",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "townfile-pending",
+        "rule": "townfile",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "副業の所得があっても給与だけの例外にする",
+    "before": "kind === 'onlypay' || kind === 'onlypension'",
+    "after": "kind === 'onlypay' || kind === 'onlypension' || kind === 'side'",
+    "caught": [
+      "townfile-side"
+    ],
+    "differences": [
+      {
+        "id": "townfile-side",
+        "rule": "townfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "separate",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "年末調整の上限を1円引き下げる",
+    "before": "total > salaryLimit) {\n      step('給与の上限'",
+    "after": "total >= salaryLimit) {\n      step('給与の上限'",
+    "caught": [
+      "yearadjust-limit"
+    ],
+    "differences": [
+      {
+        "id": "yearadjust-limit",
+        "rule": "yearadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "扶養控除等申告書が未提出のときだけ調整対象にする",
+    "before": "const ok = form === 'filed'",
+    "after": "const ok = form === 'missing'",
+    "caught": [
+      "yearadjust-year",
+      "yearadjust-join",
+      "yearadjust-limit",
+      "yearadjust-form"
+    ],
+    "differences": [
+      {
+        "id": "yearadjust-year",
+        "rule": "yearadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "yearadjust-join",
+        "rule": "yearadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "yearadjust-limit",
+        "rule": "yearadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "yearadjust-form",
+        "rule": "yearadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "5団体ちょうどでも寄附の申告特例を認めない",
+    "before": "if (n > municipalityLimit)",
+    "after": "if (n >= municipalityLimit)",
+    "caught": [
+      "onestop-five"
+    ],
+    "differences": [
+      {
+        "id": "onestop-five",
+        "rule": "onestop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "通知先の住所と申請の確認状態を逆にする",
+    "before": "if (state !== 'all')",
+    "after": "if (state === 'all')",
+    "caught": [
+      "onestop-one",
+      "onestop-five",
+      "onestop-change",
+      "onestop-pending"
+    ],
+    "differences": [
+      {
+        "id": "onestop-one",
+        "rule": "onestop",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "onestop-five",
+        "rule": "onestop",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "onestop-change",
+        "rule": "onestop",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "onestop-pending",
+        "rule": "onestop",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "確定申告をする場合にもワンストップの可否を未定とする",
+    "before": "if (route === 'review') {",
+    "after": "if (route === 'review' || route === 'income') {",
+    "caught": [
+      "onestop-medical"
+    ],
+    "differences": [
+      {
+        "id": "onestop-medical",
+        "rule": "onestop",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "必要経費を引かず雑所得を総収入と同じにする",
+    "before": "const amount = sales - costs",
+    "after": "const amount = sales",
+    "caught": [
+      "sideprofit-twenty",
+      "sideprofit-oneover",
+      "sideprofit-sales",
+      "sideprofit-equal",
+      "sideprofit-loss"
+    ],
+    "differences": [
+      {
+        "id": "sideprofit-twenty",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": 200000,
+            "actual": 300000
+          }
+        ]
+      },
+      {
+        "id": "sideprofit-oneover",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": 200001,
+            "actual": 300000
+          }
+        ]
+      },
+      {
+        "id": "sideprofit-sales",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": 370000,
+            "actual": 1000000
+          }
+        ]
+      },
+      {
+        "id": "sideprofit-equal",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": 0,
+            "actual": 150000
+          }
+        ]
+      },
+      {
+        "id": "sideprofit-loss",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": -30000,
+            "actual": 120000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "雑所得の赤字をゼロに切り上げる",
+    "before": "const amount = sales - costs",
+    "after": "const amount = Math.max(0, sales - costs)",
+    "caught": [
+      "sideprofit-loss"
+    ],
+    "differences": [
+      {
+        "id": "sideprofit-loss",
+        "rule": "sideprofit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "amount",
+            "expected": -30000,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "通常の申告開始日を1日早める",
+    "before": "first = y + 1 + '-02-16'",
+    "after": "first = y + 1 + '-02-15'",
+    "caught": [
+      "fileday-2022",
+      "fileday-2023",
+      "fileday-2024",
+      "fileday-2025",
+      "fileday-2026"
+    ],
+    "differences": [
+      {
+        "id": "fileday-2022",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2023-02-16",
+            "actual": "2023-02-15"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2023",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-02-16",
+            "actual": "2024-02-15"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2024",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2025-02-16",
+            "actual": "2025-02-15"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2025",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-02-16",
+            "actual": "2026-02-15"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2026",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2027-02-16",
+            "actual": "2027-02-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filing",
+    "title": "繰延べ前の申告期限を3月16日にする",
+    "before": "end = y + 1 + '-03-15'",
+    "after": "end = y + 1 + '-03-16'",
+    "caught": [
+      "fileday-2022",
+      "fileday-2023",
+      "fileday-2024",
+      "fileday-2025",
+      "fileday-2026"
+    ],
+    "differences": [
+      {
+        "id": "fileday-2022",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2023-03-15",
+            "actual": "2023-03-16"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2023-03-15",
+            "actual": "2023-03-16"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2023",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2024-03-15",
+            "actual": "2024-03-16"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2024-03-15",
+            "actual": "2024-03-18"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2024",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2025-03-15",
+            "actual": "2025-03-16"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2025",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-03-15",
+            "actual": "2026-03-16"
+          }
+        ]
+      },
+      {
+        "id": "fileday-2026",
+        "rule": "fileday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-03-15",
+            "actual": "2027-03-16"
+          },
+          {
+            "key": "adjusted",
+            "expected": "2027-03-15",
+            "actual": "2027-03-16"
+          }
+        ]
+      }
+    ]
   }
 ]

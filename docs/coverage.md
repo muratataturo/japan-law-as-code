@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　216ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　223ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1661 件のうち、出典付きは 353 件です。公的設例 40 件、公的資料を基に設定した例 273 件、公表事例を再構成した例 40 件に分かれます。残り 1308 件は独自に作成しました。出典と補足資料は計 207 点です。
-- 収録した 1257 項のうち 661 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,203,757 件には、項目の欠落 566 件、入力エラー 234,376 件、個別確認 261,129 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 308 件です。TypeScript との比較は 1,923,633 行、延べ 2,164,917 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 286 種類中 286 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1753 件のうち、出典付きは 396 件です。公的設例 40 件、公的資料を基に設定した例 316 件、公表事例を再構成した例 40 件に分かれます。残り 1357 件は独自に作成しました。出典と補足資料は計 223 点です。
+- 収録した 1377 項のうち 693 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,413,384 件には、項目の欠落 9,730 件、入力エラー 234,474 件、個別確認 282,192 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 329 件です。TypeScript との比較は 1,943,019 行、延べ 2,184,303 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 305 種類中 305 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -149,6 +149,13 @@
 | [準確定申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/lastreturn) | [所得税法第125条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.125.1) | [1 / 6](#lastreturn) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/lastreturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lastreturn) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lastreturn) |
 | [相続税の申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/estatefile) | [相続税法第27条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.27.1) | [1 / 6](#estatefile) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/estatefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estatefile) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estatefile) |
 | [贈与税の申告期間](https://muratataturo.github.io/japan-law-as-code/#rule/giftfile) | [相続税法第28条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.28.1) | [1 / 6](#giftfile) | [16](https://muratataturo.github.io/japan-law-as-code/#results/rule/giftfile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/giftfile) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/giftfile) |
+| [給与所得者の確定申告不要制度](https://muratataturo.github.io/japan-law-as-code/#rule/payfile) | [所得税法第121条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.121.1) | [13 / 23](#payfile) | [65,842](https://muratataturo.github.io/japan-law-as-code/#results/rule/payfile) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/payfile) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/payfile) |
+| [公的年金等の確定申告不要制度](https://muratataturo.github.io/japan-law-as-code/#rule/pensionfile) | [所得税法第121条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.121.3) | [6 / 11](#pensionfile) | [40,626](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionfile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionfile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionfile) |
+| [給与や副業がある人の住民税申告](https://muratataturo.github.io/japan-law-as-code/#rule/townfile) | [地方税法第317条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.317_2.1) | [2 / 10](#townfile) | [33](https://muratataturo.github.io/japan-law-as-code/#results/rule/townfile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/townfile) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/townfile) |
+| [12月の年末調整の対象](https://muratataturo.github.io/japan-law-as-code/#rule/yearadjust) | [所得税法第190条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.190.1) | [8 / 12](#yearadjust) | [36,034](https://muratataturo.github.io/japan-law-as-code/#results/rule/yearadjust) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/yearadjust) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/yearadjust) |
+| [ふるさと納税のワンストップ特例](https://muratataturo.github.io/japan-law-as-code/#rule/onestop) | [地方税法附則第7条第8項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.root_7.8) | [5 / 12](#onestop) | [50,018](https://muratataturo.github.io/japan-law-as-code/#results/rule/onestop) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/onestop) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/onestop) |
+| [副業の雑所得と必要経費](https://muratataturo.github.io/japan-law-as-code/#rule/sideprofit) | [所得税法第35条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.35.2) | [5 / 13](#sideprofit) | [17,041](https://muratataturo.github.io/japan-law-as-code/#results/rule/sideprofit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sideprofit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sideprofit) |
+| [所得税の確定申告期間と納期限](https://muratataturo.github.io/japan-law-as-code/#rule/fileday) | [所得税法第120条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.120.1) | [4 / 11](#fileday) | [33](https://muratataturo.github.io/japan-law-as-code/#results/rule/fileday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fileday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fileday) |
 
 ### 契約
 
@@ -2849,6 +2856,90 @@
 - 生成方法　組合員・代議員の各1～500人で賛成0人から総数の1人上まで全検査。反対者との大小を直接比較し、上限1000万人と棄権・別要件も確認。
 - 各区分の件数と先頭の入力　[条件を満たす 125,512](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/2)　[条件に届かない 126,010](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/252525)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/252531)　[入力エラー 1,013](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/3)
 - Lean 照合 26,310 回　[strike_majority_iff](../proofs/JapanLaw.lean#L2341)　[strike_conflict](../proofs/JapanLaw.lean#L2346)　[strike_even](../proofs/JapanLaw.lean#L2351)　[strike_odd](../proofs/JapanLaw.lean#L2356)　[strike_deficit](../proofs/JapanLaw.lean#L2361)
+
+### payfile
+
+**給与所得者の確定申告不要制度**　[実装](../src/rules/filing.ts#L94)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.121.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年分の日本の居住者について、所得税法121条1項の特例を確認します。勤務先の数と給与の源泉徴収を確認し、同族会社の役員等の例外、退職所得の精算、損失、申告分離課税等は別に扱います。実際の所得税額や申告義務の最終判断は対象外です。
+
+- 公開ログ 23件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/payfile-secondover)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/payfile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/payfile-contradiction)
+- 出典付きの例　[従たる給与との合計が20万円を1円超える](https://muratataturo.github.io/japan-law-as-code/#logs/public/payfile-secondover)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm)
+- 生成方法　年間2,000万円、他の所得20万円、控除後150万円の境界を別々に走査。2か所は他の所得を差し引いた残枠で照合し、控除を尋ねない分岐も検査。
+- 各区分の件数と先頭の入力　[計算結果 56,772](https://muratataturo.github.io/japan-law-as-code/#probe/payfile/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/payfile/65810)　[情報不足 9,042](https://muratataturo.github.io/japan-law-as-code/#probe/payfile/37299)　[入力エラー 26](https://muratataturo.github.io/japan-law-as-code/#probe/payfile/65812)
+- Lean 照合 18,432 回　[pay_one_limit](../proofs/JapanLaw.lean#L2397)　[pay_several_limits](../proofs/JapanLaw.lean#L2402)　[pay_over_limit](../proofs/JapanLaw.lean#L2407)　[pay_no_extra](../proofs/JapanLaw.lean#L2412)　[pay_conflict](../proofs/JapanLaw.lean#L2417)　[pay_small](../proofs/JapanLaw.lean#L2422)
+
+### pensionfile
+
+**公的年金等の確定申告不要制度**　[実装](../src/rules/filing.ts#L255)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.121.3)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年分の日本の居住者で公的年金等に係る雑所得がある場合の所得税法121条3項を扱います。遺族・障害年金などの非課税の給付、個人年金、損失などは別途確認してください。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfile-only)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfile-negative)
+- 出典付きの例　[公的年金の収入が年210万円、ほかの所得なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/pensionfile-only)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm)
+- 生成方法　400万円と20万円それぞれの両側を1円ずつ走査。国内の対象、対象外の外国分、分類不明も区別。
+- 各区分の件数と先頭の入力　[計算結果 40,502](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfile/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfile/40604)　[情報不足 104](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfile/202)　[入力エラー 18](https://muratataturo.github.io/japan-law-as-code/#probe/pensionfile/40606)
+- Lean 照合 324 回　[public_limits](../proofs/JapanLaw.lean#L2427)　[public_without_source](../proofs/JapanLaw.lean#L2432)
+
+### townfile
+
+**給与や副業がある人の住民税申告**　[実装](../src/rules/filing.ts#L333)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.317_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+2026年中の所得について、2027年1月1日の住所地で課税される一般の個人を想定します。申告済み内容に追加の控除等はなく、条例で申告が免除される人、政令の例外、分離課税や損失などは別に確認します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/townfile-side)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/townfile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/townfile-bad)
+- 出典付きの例　[副業所得が少額で税務署には申告しない](https://muratataturo.github.io/japan-law-as-code/#logs/public/townfile-side)　[参照資料](https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html)
+- 生成方法　所得税の提出状況4区分と所得・報告6区分を独立表で照合。支払報告未確認と申告済みを区別。
+- 各区分の件数と先頭の入力　[計算結果 10](https://muratataturo.github.io/japan-law-as-code/#probe/townfile/1)　[個別確認 14](https://muratataturo.github.io/japan-law-as-code/#probe/townfile/11)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/townfile/25)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/townfile/26)
+- Lean 照合 24 回　[local_deemed](../proofs/JapanLaw.lean#L2437)　[local_other](../proofs/JapanLaw.lean#L2442)　[local_unknown](../proofs/JapanLaw.lean#L2447)
+
+### yearadjust
+
+**12月の年末調整の対象**　[実装](../src/rules/filing.ts#L428)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.190.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年の12月に、居住者の主たる給与について行う通常の年末調整です。年の中途の調整、転職時の確認書類、国外への転勤、災害減免などは個別に確認します。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/yearadjust-year)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/yearadjust-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/yearadjust-invalid)
+- 出典付きの例　[12月まで勤務し申告書を提出済み](https://muratataturo.github.io/japan-law-as-code/#logs/public/yearadjust-year)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2665.htm)
+- 生成方法　12月調整の対象者と申告書の組合せ、給与上限の前後1,000円を各1円刻みで比較。
+- 各区分の件数と先頭の入力　[計算結果 25,008](https://muratataturo.github.io/japan-law-as-code/#probe/yearadjust/1)　[個別確認 11,011](https://muratataturo.github.io/japan-law-as-code/#probe/yearadjust/3)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/yearadjust/36020)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/yearadjust/36021)
+- Lean 照合 126 回　[december_limits](../proofs/JapanLaw.lean#L2452)　[december_secondary](../proofs/JapanLaw.lean#L2457)
+
+### onestop
+
+**ふるさと納税のワンストップ特例**　[実装](../src/rules/filing.ts#L531)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.root_7.8)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+2026年中の特例控除対象のふるさと納税について、申告の有無、寄附先の自治体の数、各団体への申請と翌年1月1日の住所を確認します。上限額、自己負担額、個別の申請の到着、寄附先の指定は確認しません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/onestop-one)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/onestop-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/onestop-none)
+- 出典付きの例　[同じ自治体に複数回寄附して全て申請](https://muratataturo.github.io/japan-law-as-code/#logs/public/onestop-one)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/furusato.htm)
+- 生成方法　寄附先を1〜2,500団体で全走査。申告と申請の状況を組み合わせ、5団体以内でも判断できない場合を含める。
+- 各区分の件数と先頭の入力　[計算結果 39,986](https://muratataturo.github.io/japan-law-as-code/#probe/onestop/1)　[個別確認 10,015](https://muratataturo.github.io/japan-law-as-code/#probe/onestop/2)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/onestop/50001)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/onestop/50003)
+- Lean 照合 140 回　[donation_five](../proofs/JapanLaw.lean#L2462)　[donation_after_return](../proofs/JapanLaw.lean#L2467)　[donation_unsure](../proofs/JapanLaw.lean#L2472)
+
+### sideprofit
+
+**副業の雑所得と必要経費**　[実装](../src/rules/filing.ts#L629)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.35.2)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年の総合課税の雑所得のうち、公的年金等以外を一括します。すでに判定した総収入金額と算入できる必要経費を使用します。所得区分、個別の経費性、家事按分、特別な計算や税額は別に確認します。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sideprofit-twenty)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sideprofit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sideprofit-negative)
+- 出典付きの例　[雑所得の総収入30万円で必要経費10万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/sideprofit-twenty)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm)
+- 生成方法　経費と結果から収入を逆算。赤字、ゼロ、20万円の直前と直後、他の所得区分を含める。
+- 各区分の件数と先頭の入力　[計算結果 17,019](https://muratataturo.github.io/japan-law-as-code/#probe/sideprofit/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/sideprofit/17020)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/sideprofit/17024)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/sideprofit/17025)
+- Lean 照合 320 回　[misc_negative](../proofs/JapanLaw.lean#L2477)　[misc_boundary](../proofs/JapanLaw.lean#L2482)　[misc_recover](../proofs/JapanLaw.lean#L2487)
+
+### fileday
+
+**所得税の確定申告期間と納期限**　[実装](../src/rules/filing.ts#L698)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.120.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+居住者の通常の所得税の確定申告期間と申告による納付期限を2022〜2026年分について計算します。還付のみの申告、振替納税の引落日、延長、準確定申告、出国などは対象外です。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fileday-2022)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fileday-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fileday-early)
+- 出典付きの例　[3月15日が土曜で2日繰り延べ](https://muratataturo.github.io/japan-law-as-code/#logs/public/fileday-2024)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1000.htm)
+- 生成方法　2022〜2026年分の原則の期間と繰延べ後の期限を暦表から照合。還付申告や延長は通常の期限を出さない。
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/1)　[個別確認 15](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/21)　[入力エラー 10](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/22)
+- Lean 照合 20 回　[march_adjust](../proofs/JapanLaw.lean#L2492)　[march_weekends](../proofs/JapanLaw.lean#L2497)
 
 ### legalcare
 

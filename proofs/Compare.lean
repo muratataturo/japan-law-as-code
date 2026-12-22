@@ -797,3 +797,30 @@ def main (args : List String) : IO Unit := do
     for n in [9999999,10000000] do
       for y in [0,4999999,5000000,5000001,9999999,10000000] do
         emit "strikevote" [k,n,y,strikeMajority k n y,strikeNeed n,strikeNeed n-y]
+  for p in [1,200000,1499999,1500000,1500001,1799999,1800000,1800001,19999999,20000000,20000001,50000000] do
+    for m in [:4] do
+      for o in [0,1,50000,100000,199999,200000,200001,500000] do
+        for s in [0,1,100000,150000,199999,200000,200001,1500001] do
+          for d in [0,1,299999,300000,300001,800000] do
+            let cond1 := m = 1 ∧ o ≤ 200000 ∧ 1500000 < p ∧ p ≤ 20000000 ∧ s ≤ p
+            emit "payfile" [p,m,o,s,d,payExemption p m o s d,if cond1 then s+o+1 else 0, if cond1 ∧ s+o>200000 then d+1500000 else 0]
+  for k in [:4] do
+    for p in [1,100000,1300000,3500000,3999998,3999999,4000000,4000001,4000002] do
+      for o in [0,1,2,50000,150000,199999,200000,200001,500000] do
+        emit "pensionfile" [k,p,o,publicExemption k p o,0,0]
+    for i in [:6] do
+      emit "townfile" [k,i,separateLocal k i,0,0]
+    for y in [2022:2027] do
+      emit "fileday" [k,y,if k=0 then 1 else 2,marchEnd y,0]
+  for p in [1,600000,19999999,20000000,20000001,30000000,50000000] do
+    for j in [:6] do
+      for f in [:3] do
+        emit "yearadjust" [p,j,f,decemberAdjust p j f,0,0]
+  for r in [:5] do
+    for n in [1,2,4,5,6,7,2500] do
+      for a in [:4] do
+        emit "onestop" [r,n,a,donationRoute r n a,0,0]
+    for s in [0,1,100000,199999,200000,200001,300000,10000000000] do
+      for c in [0,1,99999,100000,200000,200001,800000,10000000000] do
+        let diff := miscBalance s c
+        emit "sideprofit" [r,s,c,if r = 0 then 1 else 2,diff.natAbs,if diff < 0 then 1 else 0]

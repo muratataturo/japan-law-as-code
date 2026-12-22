@@ -1,3 +1,4 @@
+import { filingReplies } from './filing-inputs.ts'
 import { equalityReplies } from './equality-inputs.ts'
 import { protectionReplies } from './work-protection-inputs.ts'
 import { residentReplies } from './resident-inputs.ts'
@@ -31,6 +32,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(residentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(familyReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(filingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(equalityReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(protectionReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(mobilityReplies, rule.id + '.' + key)) return true
@@ -41,7 +43,8 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
 }
 
 export function entryFields(rule: Rule, facts: Facts): [string, Field][] {
-  const keys = Object.keys(rule.fields)
+  const inactive = rule.inactive?.(facts)
+  const keys = Object.keys(rule.fields).filter((k) => !inactive?.includes(k) || Object.hasOwn(facts, k))
   if (rule.id === 'period') {
     keys.splice(keys.indexOf('unit'), 1)
     keys.splice(keys.indexOf('amount'), 0, 'unit')
@@ -58,7 +61,12 @@ const dependent: Record<string, Record<string, string>> = {
 // A different unit or event changes the meaning of a previous answer.
 export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Scalar) {
   const facts = { ...previous }
-  const reset = previous[key] !== value ? dependent[rule.id]?.[key] : undefined
+  const reset =
+    rule.id === 'payfile' && key === 'filingCase' && value === 'one' && previous.filingCase !== value
+      ? 'secondPay'
+      : previous[key] !== value
+        ? dependent[rule.id]?.[key]
+        : undefined
   if (reset) delete facts[reset]
   if (value === undefined) delete facts[key]
   else facts[key] = value

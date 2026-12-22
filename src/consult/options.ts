@@ -115,6 +115,23 @@ const values: Record<string, Record<string, number[]>> = {
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
+  payfile: {
+    filingPay: [3000000, 6000000, 20000000, 20000001, 50000000],
+    filingOther: [0, 100000, 200000, 200001, 300000],
+    secondPay: [50000, 100000, 200000, 200001, 500000],
+    filingCredits: [0, 150000, 300000, 500000, 1000000],
+  },
+  pensionfile: {
+    filePension: [1200000, 2400000, 4000000, 4000001],
+    pensionOther: [0, 100000, 200000, 200001, 300000],
+  },
+  yearadjust: { adjustPay: [3000000, 6000000, 20000000, 20000001, 50000000] },
+  onestop: { recipients: [1, 3, 5, 6, 10] },
+  sideprofit: {
+    sideSales: [100000, 200000, 300000, 500000, 1000000],
+    sideCosts: [0, 30000, 50000, 100000, 200000],
+  },
+  fileday: { incomeYear: [2026, 2025, 2024, 2023, 2022] },
   visitweeks: { gestation: [12, 23, 24, 35, 36] },
   strikevote: { voteMembers: [10, 25, 50, 100], voteYes: [5, 10, 15, 51] },
   wagecut: {
@@ -244,7 +261,7 @@ export function formatValue(field: Field, value: Scalar) {
   if (field.type === 'choice')
     return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
   if (field.type === 'date' || typeof value !== 'number') return String(value)
-  if (field.unit === '年' || field.unit === '年度') return String(value) + field.unit
+  if (field.unit === '年' || field.unit === '年度' || field.unit === '年分') return String(value) + field.unit
   if (field.unit === 'cm') return (value / 100).toFixed(2).replace(/\.?0+$/, '') + 'm'
   if (field.unit === 'bp') return printPercent(value) + '%'
   if (field.unit === '分' && value >= 60)

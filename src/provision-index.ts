@@ -85,7 +85,7 @@ export function paragraphMatcher(query: string, catalog: CatalogRow[] = []) {
     if (!raw) return true
     // 本則第5条と改正附則第5条を区別する。附則の指定があるときだけ
     // 法令名に附則の改正番号を含めた表記と省略表記を受け付ける。
-    const appendix = normal(c.location).match(/^附則\([^)]+\)/)?.[0]
+    const appendix = normal(c.location).match(/^附則(?:\([^)]+\))?/)?.[0]
     const names = [c.law, ...(aliases.get(c.lawId) ?? [])].flatMap((name) =>
       appendix ? [name, name + '附則', name + appendix] : [name],
     )

@@ -336,6 +336,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'resident-filing': ['townfile'],
       'dismissal-bans': ['protection'],
       'parent-refusal': ['parententry'],
       'surcharge-branch': ['surcharge'],

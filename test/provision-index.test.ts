@@ -13,6 +13,11 @@ const catalog = parseCatalog(readFileSync('data/catalog.jsonl', 'utf8'))
 const keys = (q: string) =>
   [...paragraphs.values()].filter(paragraphMatcher(q, catalog)).map((p) => p.citation.key)
 
+test('地方税法本則と制定時の附則を分ける', () => {
+  assert.deepEqual(keys('地方税法 附則第7条第13項'), ['localTax.root_7.13'])
+  assert.ok(!keys('地方税法第7条').includes('localTax.root_7.13'))
+})
+
 test('索引は版・項・ルールを逆引きでき、本文を収録しただけの項を判定済みと数えない', () => {
   assert.equal(laws.size, lock.laws)
   assert.equal(paragraphs.size, lock.paragraphs)

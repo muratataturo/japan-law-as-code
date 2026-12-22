@@ -510,6 +510,11 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
         '死亡給付分',
       )
   }
+  if ((id === 'salary' || id === 'income') && topics?.has('fileday'))
+    text = text.replace(
+      /(?<!贈与税の|相続税の|住民税の|消費税の)(?:確定申告|申告|納付)(?:の)?(?:期限|期間)/g,
+      '暦の確認',
+    )
   if (id === 'salary' || id === 'income') text = salarySubject(text)
   // Do not turn the due date of a separately named pension payment into a tax filing question.
   if (['salary', 'income', 'gift', 'estate', 'allowance'].includes(id))

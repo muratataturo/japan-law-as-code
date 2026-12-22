@@ -1,3 +1,4 @@
+import { filingScope } from './filing.ts'
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
@@ -154,7 +155,6 @@ export function topicsFor(question: string): Intake {
       'salary',
       s.match(/年収|年俸/)?.[0] ?? s.match(/給与|住民税|税金|手取り|森林環境税/)?.[0] ?? '給与の税金',
     )
-    notices.push(...salaryWarnings(s))
   }
   if (
     !pay &&
@@ -272,6 +272,8 @@ export function topicsFor(question: string): Intake {
   pensionQuestions(s, topics, notices, withheld)
   reviewContext(s, topics, notices, withheld)
   distinguishGoals(s, topics, withheld, notices)
+  filingScope(s, topics, withheld, notices)
+  if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {
     if (!topics.has(id)) continue
@@ -309,8 +311,8 @@ export function topicsFor(question: string): Intake {
       end >= 0 &&
       // A negative question about the need for a licence is still a request.
       !(
-        id === 'pedaluse' &&
-        label === '免許' &&
+        (id === 'pedaluse' || ['payfile', 'pensionfile', 'townfile', 'yearadjust'].includes(id)) &&
+        (label === '免許' || /申告|調整/.test(label)) &&
         /^(?:は)?(?:不要|いらない)(?:です|なんです|なのでしょう|でしょう|の)?(?:か|[?？])/.test(
           s.slice(end + label.length),
         )

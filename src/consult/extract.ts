@@ -1,3 +1,4 @@
+import { filingFacts } from './filing-inputs.ts'
 import { equalityFacts } from './equality-inputs.ts'
 import { protectionFacts } from './work-protection-inputs.ts'
 import { mailedDismissal } from './plan/workplace-help.ts'
@@ -299,6 +300,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       }
     } else delete facts.givenYear
   }
+  filingFacts(rule, quantities, facts)
   equalityFacts(rule, quantities, facts)
   protectionFacts(rule, quantities, facts)
   workplaceFacts(rule, quantities, facts, today)

@@ -50,7 +50,11 @@ test('用語や納め方の質問を税額の計算に置き換えず、条件�
   for (const [view, questions] of Object.entries(situations)) {
     const expected = residentViews[view as ResidentView]
     for (const q of questions) {
-      assert.deepEqual(topics(q), [], q)
+      assert.deepEqual(
+        topics(q),
+        q === '副収入が二十万円以下なら所得税と住民税の申告は不要ですか' ? ['townfile'] : [],
+        q,
+      )
       const card = guidesFor(q).find((g) => g.view === view)
       assert.equal(card?.id, expected.id, q)
       assert.equal(card?.title, expected.title, q)

@@ -6,6 +6,7 @@ import { calendarNotice } from './calendar.ts'
 import { ceremonialNotice, loanNotice } from './family-transfer.ts'
 import type { GiftInput } from './gift.ts'
 import { isFamily, separateFamily, type FamilyInput } from './family.ts'
+import { filingChoices } from './filing.ts'
 import { pregnancyLeaveChoices } from './workplace.ts'
 import { inheritanceExemptionChoices } from './inheritance-tax.ts'
 import { sharing, unlink } from './share.ts'
@@ -108,7 +109,7 @@ export function begin(question: string) {
   const article = articleIntent(text)
   if (article?.lookup || needsPicture(text))
     return { kind: 'choose' as const, question: text, matches: [], notices: [] as string[] }
-  const alternatives = inheritanceExemptionChoices(text) ?? pregnancyLeaveChoices(text)
+  const alternatives = inheritanceExemptionChoices(text) ?? pregnancyLeaveChoices(text) ?? filingChoices(text)
   if (alternatives) return alternatives
   const { topics, notices, withheld } = topicsFor(text)
   const ids = topics.map((t) => t.id)

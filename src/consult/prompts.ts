@@ -571,6 +571,38 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  payfile: {
+    filingPay: 'すべての勤務先から受ける1年分の給与収入はいくらですか？',
+    filingCase: '何か所から給与を受け、どの給与が源泉徴収の対象ですか？',
+    filingOther: '給与と退職所得を除いた所得の合計はいくらですか？',
+    secondPay: '年末調整されなかった従たる給与の収入はいくらですか？',
+    filingCredits: '150万円の判定に加えられる所得控除の合計はいくらですか？',
+  },
+  pensionfile: {
+    pensionKind: '公的年金等はすべて日本で源泉徴収の対象ですか？',
+    filePension: '1年分の公的年金等の収入の合計はいくらですか？',
+    pensionOther: '公的年金等に係る雑所得以外の所得の合計はいくらですか？',
+  },
+  townfile: {
+    localReturn: '所得税の確定申告は済んでいますか？',
+    localIncome: '所得の内訳と、自治体への支払報告の状況を教えてください。',
+  },
+  yearadjust: {
+    adjustPay: '主な勤務先で年末調整する1年分の給与収入はいくらですか？',
+    adjustSituation: '年末の時点の勤務状況を教えてください。',
+    adjustForm: '主な勤務先へ扶養控除等申告書を提出しましたか？',
+  },
+  onestop: {
+    filingRoute: '寄附した年の分について、確定申告か住民税の申告をしますか？',
+    recipients: '同じ自治体を1つにまとめると、寄附先は全部で何団体ですか？',
+    noticeState: '各寄附先への申請と、住所などの変更手続は済みましたか？',
+  },
+  sideprofit: {
+    sideKind: '副業による所得の区分を選んでください。',
+    sideSales: '公的年金等を除いた雑所得の総収入はいくらですか？',
+    sideCosts: 'この収入から差し引ける必要経費の合計はいくらですか？',
+  },
+  fileday: { returnKind: 'どの申告について調べますか？', incomeYear: '何年分の所得を申告しますか？' },
   visitweeks: {
     visitAdvice: '妊娠中か出産後か、個別の指示があるかを確認します。',
     gestation: 'いま妊娠何週ですか？',
