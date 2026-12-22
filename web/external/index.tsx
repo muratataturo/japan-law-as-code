@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const Sixth = lazy(() => import('./sixth.tsx'))
 const FifthKnown = lazy(() => import('./fifth-known.tsx'))
 const Fifth = lazy(() => import('./fifth.tsx'))
 const FourthKnown = lazy(() => import('./fourth-known.tsx'))
@@ -71,12 +72,29 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
     study = active === 'retrieval',
     repeat = active === 'again'
   return (
-    <div className="faq">
+    <div className={active === 'sixth' ? 'faq faq-current' : 'faq'}>
       <div className="faq-back">
         <a className="text-link" href={local ? '#results/unknown' : '#results'}>
           <ArrowLeft size={16} />
           {local ? '初めて見る質問での評価' : '検証レポート'}
         </a>
+        {active === 'sixth' && (
+          <label className="s6-history">
+            <span className="sr-only">検査を切り替える</span>
+            <select
+              value="/sixth"
+              onChange={(e) => {
+                window.location.hash = '#results/unknown' + e.target.value
+              }}
+            >
+              {links.map(([page, label, suffix]) => (
+                <option key={page} value={suffix}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
       <div className="faq-heading">
         <div>
@@ -100,9 +118,11 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
           </a>
         )}
       </div>
-      {!local && <Sessions links={links} active={active} />}
+      {!local && active !== 'sixth' && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'fifth' ? (
+        {active === 'sixth' ? (
+          <Sixth key={fragment} group={id} initial={child} />
+        ) : active === 'fifth' ? (
           <Fifth key={fragment} group={id} initial={child} />
         ) : active === 'fifth-known' ? (
           <FifthKnown key={fragment} group={id} initial={child} />

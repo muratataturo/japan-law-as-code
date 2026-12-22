@@ -16,6 +16,8 @@ test('初回の5集合を切り替え、誤開始・不足から期待理由と�
   test.setTimeout(100000)
   await page.goto('./#results')
   await page.locator('.unknown-gate').click()
+  await expect(page.locator('.faq h1')).toHaveText('質問への応答を検証')
+  await page.getByLabel('検査を切り替える').selectOption('')
   await expect(page.locator('.faq h1')).toHaveText('初めて見る質問での評価')
   const tab = page.locator('.faq-tabs a'),
     cards = page.locator('.faq-percent b')
