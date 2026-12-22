@@ -6,11 +6,13 @@ import {
   fiscalRatePage,
   contactPages,
   contactDigest,
+  restoreContactCache,
   compareDownload,
   restoreBreakTemplate,
   restoreWageTemplate,
   withoutTrailingScript,
 } from './download-diff.ts'
+import { taxGuidePages, taxGuideDigest } from './city-guides.ts'
 import locations from '../data/guide-locations.json' with { type: 'json' }
 import links from '../data/guide-links.json' with { type: 'json' }
 
@@ -75,7 +77,7 @@ for (const [k, l] of Object.entries(links)) {
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
-    if (l.url === fiscalRatePage || contactPages.has(l.url))
+    if (l.url === fiscalRatePage || taxGuidePages.has(l.url) || contactPages.has(l.url))
       assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
     else assert.equal(row.bodySha256, undefined)
     assert.ok(row.bytes > 1000)
@@ -115,10 +117,13 @@ if (online || update || extend) {
     await Promise.all(
       rows.slice(start, start + 3).map(async ([k, l]) => {
         const data = await download(k, l.url)
-        const contact = contactDigest(l.url, data)
+        const comparison = restoreContactCache(l.url, data)
+        const contact = contactDigest(l.url, comparison)
+        const city = taxGuideDigest(l.url, data)
         if (contactPages.has(l.url)) assert.ok(contact, '広島市FAQの連絡先の形式を確認してください。')
         result[k] = {
           ...(contact ? { bodySha256: contact } : {}),
+          ...(city ? { bodySha256: city } : {}),
           ...l,
           sha256: createHash('sha256').update(data).digest('hex'),
           ...(l.url === fiscalRatePage ? { bodySha256: fiscalText(data) } : {}),
@@ -128,14 +133,16 @@ if (online || update || extend) {
         const previous = saved[k]
         const raw = previous?.sha256 === result[k].sha256 && previous.bytes === data.length
         const sameBody =
-          (l.url === fiscalRatePage || (contactPages.has(l.url) && previous?.bytes === data.length)) &&
+          (l.url === fiscalRatePage ||
+            taxGuidePages.has(l.url) ||
+            (contactPages.has(l.url) && previous?.bytes === comparison.length)) &&
           !!previous?.bodySha256 &&
           previous.bodySha256 === result[k].bodySha256
         if (sameBody && !raw)
           console.log(
             l.title +
               (contactPages.has(l.url)
-                ? '　連絡先リンクの2属性のみ差分。リンク先自体は未照合です。'
+                ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
                 : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
           )
         const variant =

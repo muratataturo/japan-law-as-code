@@ -162,6 +162,31 @@ export const contactPages: ReadonlySet<string> = new Set([
   'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html',
   'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html',
 ])
+// These five archived pages contain a separate per-delivery decimal cache
+// value. Only the last, exact script URL was observed to vary. One page also
+// switched between ns=1 and ns=2. Restore the archived values before the
+// secondary comparison, leaving the wire fingerprint and byte count intact.
+const cacheByPage = new Map([
+  [exitFaq, '1&cb=1084753417'],
+  ['https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html', '1&cb=773832327'],
+  ['https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html', '2&cb=1304103832'],
+  ['https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html', '1&cb=912468849'],
+  ['https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html', '1&cb=1677036289'],
+])
+export function restoreContactCache(url: string, bytes: Buffer) {
+  const saved = cacheByPage.get(url)
+  if (!saved) return bytes
+  const html = bytes.toString('latin1')
+  const tail =
+    /(<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=)([12])&cb=\d{1,12}(?=" async><\/script><\/body>\s*<\/html>\s*$)/
+  const token = tail.exec(html)
+  if (!token || (token[2] !== saved[0] && !saved.startsWith('2&'))) return bytes
+  if (html.split('/_Incapsula_Resource?').length !== 2) return bytes
+  return Buffer.from(
+    html.replace(tail, (_, prefix) => prefix + saved),
+    'latin1',
+  )
+}
 // Compare the public explanation, including the exact surrounding markup.
 // The two contact-link attributes are opaque, variable delivery data.
 // No link is followed and no address is read. Always retain the raw digest.

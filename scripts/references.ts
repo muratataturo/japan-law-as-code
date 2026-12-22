@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
+  restoreContactCache,
   exitFaq,
   restoreCityToken,
   deliveryOnly,
@@ -47,6 +48,11 @@ const variants = new Map<string, Fingerprint>()
 const breakTemplates = new Map<string, Fingerprint>()
 const lunchChanges: string[] = []
 const deliveries: string[] = []
+const comparisonSizes = new Map<string, number>()
+function sameDelivery(base: Row, other: Row) {
+  const bytes = comparisonSizes.get(other.url) ?? other.bytes
+  return deliveryOnly(base, { ...other, bytes })
+}
 const wageTemplates = new Map<string, Fingerprint>()
 const formatting: string[] = []
 const explained: string[] = []
@@ -165,7 +171,9 @@ async function inspect(ref: Ref): Promise<Row> {
     const original = restoreWageTemplate(ref.url, sample)
     if (original) wageTemplates.set(ref.url, original)
   }
-  const deliverySha256 = sample.length === bytes ? deliveryDigest(ref.url, sample) : undefined
+  const comparison = ref.url === exitFaq ? restoreContactCache(ref.url, sample) : sample
+  if (ref.url === exitFaq && sample.length === bytes) comparisonSizes.set(ref.url, comparison.length)
+  const deliverySha256 = sample.length === bytes ? deliveryDigest(ref.url, comparison) : undefined
   return { ...ref, type, bytes, sha256, htmlTitle, ...(deliverySha256 ? { deliverySha256 } : {}) }
 }
 async function scan() {
@@ -222,7 +230,7 @@ if (update) {
               result === 'wage-template' ||
               result === 'break-template' ||
               result === 'city-token' ||
-              deliveryOnly(base, row))),
+              sameDelivery(base, row))),
         '既存の出典の変更は個別に確認してください ' + row.url,
       )
       return { ...row, bytes: base.bytes, sha256: base.sha256 }
@@ -256,11 +264,11 @@ if (online) {
       breakTemplates.get(ref.url),
       cityTokens.get(ref.url),
     )
-    if (result !== 'identical' && deliveryOnly(ref, other)) {
+    if (result !== 'identical' && sameDelivery(ref, other)) {
       deliveries.push(ref.url)
       console.warn(
         ref.url === exitFaq
-          ? '広島市FAQの連絡先リンク2属性以外は一致。リンク先は未照合で、HTML全体には差分'
+          ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
           : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
         ref.url,
         other.sha256,
