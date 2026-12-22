@@ -238,6 +238,37 @@ def compareRoadDuties : IO Unit := do
       let x := junctionDuty (i == 0) (i == 1) (i == 2) (j == 0)
       emit "junction" [i, j, bit x.1, bit x.2]
 
+def familyLastDay (year month : Nat) : Nat :=
+  if month = 2 then
+    if (year % 4 = 0 ∧ year % 100 ≠ 0) ∨ year % 400 = 0 then 29 else 28
+  else if [4, 6, 9, 11].contains month then 30 else 31
+
+def compareDivorce : IO Unit := do
+  for y in [2008:2027] do
+    for m in [1:13] do
+      let last := familyLastDay y m
+      for d in [1:last+1] do
+        let date := y*10000+m*100+d
+        if 20080401 ≤ date ∧ date ≤ 20261218 then
+          let years := divorceYears date
+          let first := if d < last then date + 1 else
+            if m < 12 then y*10000+(m+1)*100+1 else (y+1)*10000+101
+          let endDay := divorceEndDay d last (familyLastDay (y+years) m)
+          let finish := (y+years)*10000+m*100+endDay
+          for name in ["assetlimit","splitlimit"] do
+            emit name [date, years, first, finish]
+  for num in [1:101] do
+    for date in [20260331,20260401,20261218] do
+      for fixed in [false,true] do
+        let amount := legalSupport date fixed num
+        emit "legalcare" [date, num, bit fixed, bit amount.isSome, amount.getD 0]
+      let cap := num*80000
+      for p in [1, cap-1, cap, cap+1, 99999999] do
+        let amount := priorityAmount 20250201 20250202 date p num
+        emit "carepriority" [date, num, p, bit amount.isSome, amount.getD 0]
+  for i in [:4] do
+    emit "jointcare" [i, bit (oneParent (i == 0) (i == 1) (i == 2))]
+
 def compareRoad : IO Unit := do
   for y in [:126] do
     emit "thresholds" [y, bit (oldEnough y 20), bit (oldEnough y 16), bit (oldEnough y 14)]
@@ -572,6 +603,7 @@ def main (args : List String) : IO Unit := do
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad
   compareRoadDuties
+  compareDivorce
   compareWork
   compareBenefits
   compareParenting

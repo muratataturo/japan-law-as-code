@@ -217,6 +217,43 @@ export function CopyButton({ value, label = 'コピー' }: { value: string; labe
     </button>
   )
 }
+export function PeriodChange({ id }: { id: string }) {
+  const c = cite(id)
+  if (!c.transition) return null
+  const { before, after } = c.transition
+  return (
+    <details className="period-change">
+      <summary>請求期間の改正　2年から5年へ</summary>
+      <p>離婚日などで適用する期間が変わります。改正附則と個別の例外も確認してください。</p>
+      {[before, after].map((p, i) => {
+        const term = i === 0 ? '二年' : '五年'
+        const text = i === 0 ? before.text : c.text
+        return (
+          <div key={p.revision}>
+            <strong>
+              {i === 0 ? '改正前' : '改正後'}　{p.asOf} 時点
+            </strong>
+            <p>
+              {text.split(term).map((s, j) => (
+                <span key={j}>
+                  {j > 0 && <mark>{term}</mark>}
+                  {s}
+                </span>
+              ))}
+            </p>
+            <External
+              href={'https://laws.e-gov.go.jp/law/' + c.lawId + '/' + p.revision.slice(c.lawId.length + 1)}
+            >
+              この日のe-Gov原文
+            </External>
+            <code>履歴ID　{p.revision}</code>
+            <code>SHA-256　{p.sha256}</code>
+          </div>
+        )
+      })}
+    </details>
+  )
+}
 export function Article({ id, close }: { id: string; close: () => void }) {
   const c = cite(id)
   return (
@@ -227,6 +264,7 @@ export function Article({ id, close }: { id: string; close: () => void }) {
           <span className="muted">法令基準日 {baseline}</span>
         </div>
         <blockquote>{c.text}</blockquote>
+        <PeriodChange id={id} />
         <p className="small muted">
           出典はデジタル庁「e-Gov
           法令検索」。項番号・ルビ等を整形した抜粋です。表の配置や前後の条項は原文で確認できます。

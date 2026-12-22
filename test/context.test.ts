@@ -18,6 +18,18 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
         else facts[key] = false
         const partial = decide(e.rule, facts)
         const label = [e.id, key, mode].join(' ')
+        // Only an established exclusion can make another otherwise-required field irrelevant.
+        if (
+          mode === 'missing' &&
+          ((e.id === 'legalcare-before' && key !== 'divorce') ||
+            (e.id === 'legalcare-settled' && ['care', 'minors'].includes(key)) ||
+            (e.id === 'carepriority-before' && key !== 'arose'))
+        ) {
+          assert.equal(full.status, 'unmet', label)
+          assert.deepEqual(partial, full, label)
+          assert.deepEqual(partial.values, { covers: 0 }, label)
+          continue
+        }
         assert.equal(partial.status, mode, label)
         assert.equal(partial.steps.length, 0, label)
         assert.deepEqual(partial.values, {}, label)

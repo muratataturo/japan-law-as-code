@@ -959,6 +959,20 @@
     "bytes": 19453,
     "checked": "2026-12-21"
   },
+  "splitOverview": {
+    "title": "日本年金機構　離婚時の年金分割",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/rikon/20140421-04.html",
+    "sha256": "796172752699c91c1892c95c51b4ff2519b61a6e704413c01776dd3f702b602c",
+    "bytes": 31692,
+    "checked": "2026-12-21"
+  },
+  "supportMediation": {
+    "title": "裁判所　養育費請求調停",
+    "url": "https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_07_07/index.html",
+    "sha256": "1b7c382ba0ec0d434e69d76ade94f89920d488fa3651be1ed91b51c1e638e6df",
+    "bytes": 62836,
+    "checked": "2026-12-21"
+  },
   "familyAsk": {
     "title": "裁判所　家事事件Q&A",
     "url": "https://www.courts.go.jp/saiban/qa/qa_kazi/index.html",

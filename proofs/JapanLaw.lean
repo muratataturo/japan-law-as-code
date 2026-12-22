@@ -1634,4 +1634,60 @@ theorem junction_left : ∀ a b w l : Bool,
     (x.1 = true → x.2 = true) ∧
     (x = (false, true) ↔ a = false ∧ b = false ∧ w = false ∧ l = true) := by decide
 
+-- 民法766条の3・308条の2、令和6年法律第33号附則3条、
+-- 令和7年法務省令第56号。年月日は YYYYMMDD、金額は円。
+-- 監護の継続、支払の例外がないこと、各期分の成立などは前提。
+def legalSupport (divorced : Nat) (settled : Bool) (children : Nat) : Option Nat :=
+  if divorced ≥ 20260401 ∧ settled = false then some (20000 * children) else none
+
+theorem statutory_support (d : Nat) (s : Bool) (n v : Nat) :
+    legalSupport d s n = some v ↔ 20260401 ≤ d ∧ s = false ∧ 20000 * n = v := by
+  unfold legalSupport
+  split <;> simp_all <;> omega
+
+theorem support_by_child (d n : Nat) (h : 20260401 ≤ d) :
+    legalSupport d false (n+1) = some (20000 * n + 20000) := by
+  simp [legalSupport, h, Nat.mul_succ]
+
+def securePortion (due children : Nat) := min due (80000 * children)
+def priorityAmount (_divorce _agreement accrued due children : Nat) : Option Nat :=
+  if accrued < 20260401 then none else some (securePortion due children)
+
+theorem priority_by_instalment (d a d' a' accrued due n : Nat) :
+    priorityAmount d a accrued due n = priorityAmount d' a' accrued due n ∧
+    (priorityAmount d a accrued due n = none ↔ accrued < 20260401) := by
+  unfold priorityAmount
+  split <;> simp <;> omega
+
+theorem security_cap (p n : Nat) :
+    securePortion p n ≤ p ∧ securePortion p n ≤ 80000 * n ∧
+    (securePortion p n = p ↔ p ≤ 80000 * n) ∧
+    (securePortion p n = 80000 * n ↔ 80000 * n ≤ p) := by
+  unfold securePortion
+  omega
+
+-- 民法768条、厚生年金保険法78条の2・施行規則78条の17。
+-- 例外・休日調整を含まない、離婚日の翌日からの期間。
+def divorceYears (d : Nat) := if d ≥ 20260401 then 5 else 2
+
+theorem old_divorce_period (d : Nat) :
+    (divorceYears d = 2 ↔ d < 20260401) ∧
+    (divorceYears d = 5 ↔ 20260401 ≤ d) := by
+  unfold divorceYears
+  split <;> omega
+
+def divorceEndDay (day last targetLast : Nat) :=
+  if day = last then targetLast else min day targetLast
+
+theorem divorce_month_end (last targetLast : Nat) :
+    divorceEndDay last last targetLast = targetLast := by
+  simp [divorceEndDay]
+
+-- 親権者双方、監護者等の別段の定めがない場合の民法824条の2。
+def oneParent (daily urgent unavailable : Bool) := daily || urgent || unavailable
+
+theorem joint_act_conditions : ∀ d u x : Bool,
+    (oneParent d u x = false ↔ d = false ∧ u = false ∧ x = false) ∧
+    (oneParent d u x = true ↔ d = true ∨ u = true ∨ x = true) := by decide
+
 end JapanLaw

@@ -17,6 +17,7 @@ for (const path of paths.sort())
     .update(readFileSync('src/' + path))
     .update('\0')
 hash.update('data/wages.json\0').update(readFileSync('data/wages.json')).update('\0')
+hash.update('data/family-transition.json\0').update(readFileSync('data/family-transition.json')).update('\0')
 export const engineId = hash.digest('hex')
 
 // Version composed calculations separately so archives for a single rule keep their identity.

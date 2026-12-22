@@ -1476,6 +1476,132 @@ export const roadDutyExamples: ConsultExample[] = [
     fields: { sidewalk: { age: null }, bikefoot: { situation: null } },
   },
 ]
+export const divorceExamples: ConsultExample[] = [
+  {
+    question: '2026年4月1日に離婚。財産分与と年金分割はいつまで？',
+    expected: ['assetlimit', 'splitlimit'],
+    fields: {
+      assetlimit: { divorce: '2026-04-01', applicability: null },
+      splitlimit: { divorce: '2026-04-01', applicability: null },
+    },
+  },
+  {
+    question: '令和8年3月31日に離婚しました。年金分割・財産分与の請求期限を教えて',
+    expected: ['splitlimit', 'assetlimit'],
+    fields: { assetlimit: { divorce: '2026-03-31' }, splitlimit: { divorce: '2026-03-31' } },
+  },
+  {
+    question: '子ども二人。離婚後の法定養育費と財産分与の期限は？',
+    expected: ['legalcare', 'assetlimit'],
+    fields: {
+      legalcare: { minors: 2, divorce: null, care: null, arrangement: null },
+      assetlimit: { divorce: null },
+    },
+  },
+  {
+    question:
+      '2026年3月31日に離婚。2026年4月1日に生じた子ども2人の養育費は月18万円。先取特権の上限と年金分割の期限は？',
+    expected: ['carepriority', 'splitlimit'],
+    fields: {
+      carepriority: { arose: '2026-04-01', beneficiaries: 2, due: 180000, applicability: null },
+      splitlimit: { divorce: '2026-03-31' },
+    },
+  },
+  {
+    question: '法定養育費と先取特権の上限の違いを知りたい。',
+    expected: ['legalcare', 'carepriority'],
+    fields: {
+      legalcare: { divorce: null, minors: null },
+      carepriority: { arose: null, due: null, beneficiaries: null },
+    },
+  },
+  {
+    question: '2026年6月30日に離婚。子1人の養育費の先取特権はいくらまで？ 財産分与の申立期間も。',
+    expected: ['carepriority', 'assetlimit'],
+    fields: { carepriority: { arose: null, beneficiaries: 1 }, assetlimit: { divorce: '2026-06-30' } },
+  },
+  {
+    question: '2026年4月10日に離婚。法定養育費の月額と、共同親権で1人で決められる条件を教えて。',
+    expected: ['legalcare', 'jointcare'],
+    fields: { legalcare: { divorce: '2026-04-10', minors: null }, jointcare: { authority: null, act: null } },
+  },
+  {
+    question: '共同親権で単独行使できる？ 併せて財産分与の期限も知りたい。',
+    expected: ['jointcare', 'assetlimit'],
+    fields: { jointcare: { act: null }, assetlimit: { divorce: null } },
+  },
+  {
+    question: '年収5000万のそれぞれの税金について教えて。法定養育費は月いくら？',
+    expected: ['salary', 'legalcare'],
+    fields: { legalcare: { minors: null, divorce: null }, salary: { profile: null } },
+    gross: 50000000,
+  },
+  {
+    question: '離婚時の合意分割はいつまでに請求する？ 離婚後の財産分与は何年以内？',
+    expected: ['splitlimit', 'assetlimit'],
+    fields: { splitlimit: { divorce: null }, assetlimit: { divorce: null } },
+  },
+  {
+    question: '養育費の取決めなし。子供2人の養育費はいくら？ 年金分割の請求期限は？',
+    expected: ['legalcare', 'splitlimit'],
+    fields: { legalcare: { minors: 2, care: null, arrangement: null }, splitlimit: { divorce: null } },
+  },
+  {
+    question: '令和八年四月一日に離婚した。財産分与と年金分割は何年以内？ 法定養育費はいくら？',
+    expected: ['assetlimit', 'splitlimit', 'legalcare'],
+    fields: {
+      assetlimit: { divorce: '2026-04-01' },
+      splitlimit: { divorce: '2026-04-01' },
+      legalcare: { divorce: '2026-04-01', arrangement: null },
+    },
+  },
+  {
+    question: '2026年4月1日に別居。財産分与の期限と年金分割の請求期間を教えて',
+    expected: ['assetlimit', 'splitlimit'],
+    fields: { assetlimit: { divorce: null }, splitlimit: { divorce: null } },
+  },
+  {
+    question: '2026年3月31日に離婚した。養育費の先取特権の上限、離婚の財産分与と年金分割の期限は？',
+    expected: ['carepriority', 'assetlimit', 'splitlimit'],
+    fields: {
+      carepriority: { arose: null },
+      assetlimit: { divorce: '2026-03-31' },
+      splitlimit: { divorce: '2026-03-31' },
+    },
+  },
+  {
+    question: '共同親権で単独で決められるの？ 養育費の先取特権の限度額と法定養育費の仕組みの違いは？',
+    expected: ['jointcare', 'carepriority', 'legalcare'],
+    fields: {
+      jointcare: { act: null },
+      legalcare: { minors: null },
+      carepriority: { beneficiaries: null, arose: null },
+    },
+  },
+  {
+    question: '財産分与の申立てはいつまで？ 子の法定養育費と年金分割の期限も知りたい',
+    expected: ['assetlimit', 'legalcare', 'splitlimit'],
+    fields: { assetlimit: { divorce: null }, legalcare: { minors: null }, splitlimit: { divorce: null } },
+  },
+  {
+    question:
+      '離婚成立日は2026年3月31日、養育費の発生日は2026年4月1日。財産分与の期限と養育費の先取特権の上限を知りたい',
+    expected: ['assetlimit', 'carepriority'],
+    fields: { assetlimit: { divorce: '2026-03-31' }, carepriority: { arose: '2026-04-01' } },
+  },
+  {
+    question:
+      '法定養育費の月額は？ 養育費の先取特権の上限は？ 財産分与と年金分割の期限、共同親権で単独行使できる場合も知りたい',
+    expected: ['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'],
+    fields: {
+      legalcare: { minors: null, care: null },
+      carepriority: { due: null },
+      assetlimit: { divorce: null },
+      splitlimit: { divorce: null },
+      jointcare: { authority: null },
+    },
+  },
+]
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
@@ -1488,4 +1614,5 @@ export const compoundExamples = [
   ...medicalExamples,
   ...insuranceExamples,
   ...roadDutyExamples,
+  ...divorceExamples,
 ]

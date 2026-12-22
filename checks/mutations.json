@@ -8153,5 +8153,699 @@
         ]
       }
     ]
+  },
+  {
+    "file": "familyChange",
+    "title": "施行日当日に離婚した場合も法定養育費を除外する",
+    "before": "if (divorce < reform)",
+    "after": "if (divorce <= reform)",
+    "caught": [
+      "legalcare-start",
+      "legalcare-one",
+      "legalcare-later",
+      "legalcare-refusal",
+      "legalcare-missing"
+    ],
+    "differences": [
+      {
+        "id": "legalcare-start",
+        "rule": "legalcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 40000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "legalcare-one",
+        "rule": "legalcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 20000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "legalcare-later",
+        "rule": "legalcare",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "legalcare-refusal",
+        "rule": "legalcare",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "legalcare-missing",
+        "rule": "legalcare",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "法定養育費を先取特権の上限と取り違える",
+    "before": "minors * 20_000",
+    "after": "minors * 80_000",
+    "caught": [
+      "legalcare-start",
+      "legalcare-one"
+    ],
+    "differences": [
+      {
+        "id": "legalcare-start",
+        "rule": "legalcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 40000,
+            "actual": 160000
+          }
+        ]
+      },
+      {
+        "id": "legalcare-one",
+        "rule": "legalcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 20000,
+            "actual": 80000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "定期金が上限に届かなくても先取特権を上限まで認める",
+    "before": "Math.min(due, cap)",
+    "after": "cap",
+    "caught": [
+      "carepriority-under",
+      "carepriority-one"
+    ],
+    "differences": [
+      {
+        "id": "carepriority-under",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secured",
+            "expected": 159999,
+            "actual": 160000
+          }
+        ]
+      },
+      {
+        "id": "carepriority-one",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secured",
+            "expected": 60000,
+            "actual": 80000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "先取特権の対象期を施行日の翌日からにする",
+    "before": "if (arose < reform)",
+    "after": "if (arose <= reform)",
+    "caught": [
+      "carepriority-start",
+      "carepriority-under",
+      "carepriority-equal",
+      "carepriority-over",
+      "carepriority-one",
+      "carepriority-partial"
+    ],
+    "differences": [
+      {
+        "id": "carepriority-start",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 160000,
+            "actual": null
+          },
+          {
+            "key": "secured",
+            "expected": 160000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "carepriority-under",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 160000,
+            "actual": null
+          },
+          {
+            "key": "secured",
+            "expected": 159999,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "carepriority-equal",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 160000,
+            "actual": null
+          },
+          {
+            "key": "secured",
+            "expected": 160000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "carepriority-over",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 80000,
+            "actual": null
+          },
+          {
+            "key": "secured",
+            "expected": 80000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "carepriority-one",
+        "rule": "carepriority",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 80000,
+            "actual": null
+          },
+          {
+            "key": "secured",
+            "expected": 60000,
+            "actual": null
+          },
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "carepriority-partial",
+        "rule": "carepriority",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "施行日成立の離婚にも改正前の2年を用いる",
+    "before": "day < reform ? 2 : 5",
+    "after": "day <= reform ? 2 : 5",
+    "caught": [
+      "assetlimit-start",
+      "splitlimit-start"
+    ],
+    "differences": [
+      {
+        "id": "assetlimit-start",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 2
+          },
+          {
+            "key": "end",
+            "expected": "2031-04-01",
+            "actual": "2028-04-01"
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-start",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 2
+          },
+          {
+            "key": "end",
+            "expected": "2031-04-01",
+            "actual": "2028-04-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "財産分与で特別事情の確認を逆にする",
+    "before": "if (applicability === 'review') return property.stop(step)",
+    "after": "if (applicability === 'standard') return property.stop(step)",
+    "caught": [
+      "assetlimit-start",
+      "assetlimit-before",
+      "assetlimit-leap",
+      "assetlimit-feb",
+      "assetlimit-year",
+      "assetlimit-special"
+    ],
+    "differences": [
+      {
+        "id": "assetlimit-start",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-04-02",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2031-04-01",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "assetlimit-before",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2028-03-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "assetlimit-leap",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2024-03-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-02-28",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "assetlimit-feb",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2024-02-29",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-02-28",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "assetlimit-year",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-01-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2027-12-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "assetlimit-special",
+        "rule": "assetlimit",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "年金分割で死亡や手続の特例を通常期間で処理する",
+    "before": "if (applicability === 'review') return pension.stop(step)",
+    "after": "if (applicability === 'standard') return pension.stop(step)",
+    "caught": [
+      "splitlimit-start",
+      "splitlimit-before",
+      "splitlimit-leap",
+      "splitlimit-feb",
+      "splitlimit-year",
+      "splitlimit-special"
+    ],
+    "differences": [
+      {
+        "id": "splitlimit-start",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-04-02",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2031-04-01",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-before",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2028-03-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-leap",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2024-03-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-02-28",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-feb",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2024-02-29",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-02-28",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-year",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": null
+          },
+          {
+            "key": "first",
+            "expected": "2026-01-01",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2027-12-31",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "splitlimit-special",
+        "rule": "splitlimit",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "familyChange",
+    "title": "子の利益のための急迫時も必ず共同での親権行使を求める",
+    "before": "if (f.act === 'major')",
+    "after": "if (f.act === 'major' || f.act === 'urgent')",
+    "caught": [
+      "jointcare-urgent"
+    ],
+    "differences": [
+      {
+        "id": "jointcare-urgent",
+        "rule": "jointcare",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "single",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

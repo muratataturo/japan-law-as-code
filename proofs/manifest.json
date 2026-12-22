@@ -200,5 +200,12 @@
   ["horn_disjoint", ["horn"], "警音器の使用義務と禁止は両立せず、義務がなく危険回避に不可欠なときはどちらも生じない"],
   ["blocked_locations", ["jamblock"], "対象区画で止まるおそれの有無で交差交通の妨害要件が異なる"],
   ["bus_requires_pickup", ["schoolbus"], "通学通園バスの特則で表示・乗降・点灯の条件を確認する"],
-  ["junction_left", ["junction"], "交差点の徐行義務があれば進行妨害禁止もあり、左方の車だけが理由になる組合せを特定する"]
+  ["junction_left", ["junction"], "交差点の徐行義務があれば進行妨害禁止もあり、左方の車だけが理由になる組合せを特定する"],
+  ["statutory_support", ["legalcare"], "施行日以降の離婚で分担の定めがないときだけ暫定額を返す"],
+  ["support_by_child", ["legalcare"], "対象の子が1人増えると丸1か月分は2万円増える"],
+  ["priority_by_instalment", ["carepriority"], "各期の発生日が基準で、離婚日と合意日には依存しない"],
+  ["security_cap", ["carepriority"], "対象額は当月の定期金と人数別の上限の両方以下で、少ない方と一致する"],
+  ["old_divorce_period", ["assetlimit", "splitlimit"], "離婚成立日が施行日前なら通常期間は2年で、当日以後は5年"],
+  ["divorce_month_end", ["assetlimit", "splitlimit"], "離婚成立日が月末なら、計算先の同じ月の末日を使う"],
+  ["joint_act_conditions", ["jointcare"], "共同での行使が原則で、日常・急迫・他方の行使不能のいずれかで単独行使を認める"]
 ]

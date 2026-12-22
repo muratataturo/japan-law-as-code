@@ -1,17 +1,17 @@
 {
-  "engineId": "706b71e04df2603f6e960e9a4904bb26c7321904a3334205be1f1cc55dd0dc1e",
-  "overall": 7163223,
+  "engineId": "50cb6a2b5440930ca2111b5474ca547f3f95d0bdda7280b9fee50af9a409252e",
+  "overall": 7197038,
   "counts": {
-    "unmet": 1663831,
+    "unmet": 1665831,
     "met": 2854707,
-    "review": 217518,
-    "missing": 446,
-    "invalid": 169838,
-    "calculated": 2256883
+    "review": 234400,
+    "missing": 460,
+    "invalid": 169881,
+    "calculated": 2271759
   },
-  "examples": 1188,
-  "exampleDigest": "d24ff5e18a3477525f1711966e3454a8acae1ac633cf485f2ecf61bae750483f",
-  "scenariosHash": "950674c46c6bb1347c25fab72e0d6286dfa7401633d2076094b6c137dee305c5",
+  "examples": 1235,
+  "exampleDigest": "d7ef357e3b4fa7d9b5017d73f3deb9434ad87be76d9f792baae7106ce3ffc773",
+  "scenariosHash": "2edbde1897f6c754e7e870232f65c4b67be934d6c1a4ce642b24fe2207deb75d",
   "results": [
     {
       "rule": "wage",
@@ -4374,6 +4374,157 @@
         "traffic.36.2",
         "traffic.36.3",
         "traffic.36.4"
+      ]
+    },
+    {
+      "rule": "legalcare",
+      "source": "checks/familyChange.ts",
+      "method": "子1〜100人、施行日・基準日の4時点、取決めと監護の全6通り。加算で月額を検査。",
+      "rows": 2416,
+      "counts": {
+        "unmet": 1000,
+        "calculated": 200,
+        "review": 1200,
+        "missing": 4,
+        "invalid": 12
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 601,
+        "review": 701,
+        "missing": 2401,
+        "invalid": 2402
+      },
+      "sequenceHash": "34cd30de6fdb07ca9f6a790fcac2ad61b994ef459a660adb69de41389003fe19",
+      "refs": [
+        "childSupport.2.1",
+        "childSupport.2.2",
+        "childSupport.2.3",
+        "civil.766.2",
+        "civil.766.3",
+        "civil.766_3.1",
+        "civil.766_3.2",
+        "civil.766_3.3",
+        "civil.771.1",
+        "civil.r6n33_3.2"
+      ]
+    },
+    {
+      "rule": "carepriority",
+      "source": "checks/familyChange.ts",
+      "method": "各月分の発生日4時点、子1〜100人と特例。金額の上下限と人数別上限の前後1円を比較。",
+      "rows": 4018,
+      "counts": {
+        "unmet": 1000,
+        "calculated": 1000,
+        "review": 2000,
+        "missing": 4,
+        "invalid": 14
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 1001,
+        "review": 1501,
+        "missing": 4001,
+        "invalid": 4002
+      },
+      "sequenceHash": "0698dc6298a2e97e313769cfcc00086316be290078d124e6fd7bb04101e85254",
+      "refs": [
+        "childSupport.1.1",
+        "civil.306.1",
+        "civil.308_2.1",
+        "civil.r6n33_3.1"
+      ]
+    },
+    {
+      "rule": "assetlimit",
+      "source": "checks/familyChange.ts",
+      "method": "2008年4月1日から基準日までの全離婚日。各月の末日を独立に調べ、年を進めて比較。通常・特例と範囲外を分離。",
+      "rows": 13682,
+      "counts": {
+        "calculated": 6836,
+        "review": 6838,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 13675,
+        "invalid": 13676
+      },
+      "sequenceHash": "a8f09e511dee32d5a7704da2b43fe311a0bfa783d1d7de5588765f7e0ce1a506",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "civil.768.2",
+        "civil.771.1",
+        "civil.r6n33_4.1"
+      ]
+    },
+    {
+      "rule": "splitlimit",
+      "source": "checks/familyChange.ts",
+      "method": "2008年4月1日から基準日までの全離婚日。各月の末日を独立に調べ、年を進めて比較。通常・特例と範囲外を分離。",
+      "rows": 13682,
+      "counts": {
+        "calculated": 6836,
+        "review": 6838,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 13675,
+        "invalid": 13676
+      },
+      "sequenceHash": "a8f09e511dee32d5a7704da2b43fe311a0bfa783d1d7de5588765f7e0ce1a506",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "employeePension.78_14.1",
+        "employeePension.78_2.1",
+        "employeePension.r7n74_10.1",
+        "employeeRules.78_17.1",
+        "employeeRules.78_17.2",
+        "employeeRules.78_17.3",
+        "employeeRules.78_3.1",
+        "employeeRules.78_3.2",
+        "employeeRules.78_3.3"
+      ]
+    },
+    {
+      "rule": "jointcare",
+      "source": "checks/familyChange.ts",
+      "method": "父母の親権・別段の指定と、日常行為・急迫・他方行使不能・通常・判断保留の全組合せ。",
+      "rows": 17,
+      "counts": {
+        "calculated": 4,
+        "review": 6,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 11,
+        "invalid": 12
+      },
+      "sequenceHash": "eaaf03a552d7690782fbedaf517606855a53efb62d1dc308e464b29add51192f",
+      "refs": [
+        "civil.819.1",
+        "civil.819.2",
+        "civil.819.7",
+        "civil.824_2.1",
+        "civil.824_2.2",
+        "civil.824_2.3",
+        "civil.824_3.1",
+        "civil.824_3.2"
       ]
     }
   ]

@@ -77,7 +77,13 @@ export async function walkConsult(page: Page, e: Example) {
     facts[key] = value
   }
   expect(e.status).not.toBe('invalid')
-  if (e.status !== 'review') expect(facts).toEqual(e.facts)
+  if (e.status === 'unmet' && rule.excludeCoverage?.(facts)) {
+    expect(e.facts).toMatchObject(facts)
+    const complete = await issue(rule.id, e.facts, engineId)
+    const early = await issue(rule.id, facts, engineId)
+    expect(early.record.decision).toEqual(complete.record.decision)
+    expect(early.record.decision.values).toEqual({ covers: 0 })
+  } else if (e.status !== 'review') expect(facts).toEqual(e.facts)
   const expected = await issue(rule.id, facts, engineId)
   expect(expected.record.decision.status).toBe(e.status)
   expect(expected.record.decision.values).toMatchObject(e.expected)

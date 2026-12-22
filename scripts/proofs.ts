@@ -751,6 +751,38 @@ function compare(line: string) {
       equal(d.values.check, z)
       break
     }
+    case 'assetlimit':
+    case 'splitlimit': {
+      const asDate = (n: number) => String(n).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+      const d = decide(kind, { divorce: asDate(x), applicability })
+      equal(d.status, 'calculated')
+      equal(d.values.years, y)
+      equal(d.values.first, asDate(z))
+      equal(d.values.end, asDate(u))
+      break
+    }
+    case 'legalcare':
+    case 'carepriority': {
+      const anchor = String(x).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+      const support = kind === 'legalcare'
+      const d = decide(
+        kind,
+        support
+          ? { divorce: anchor, minors: y, arrangement: z ? 'already' : 'none', care: 'standard' }
+          : { arose: anchor, beneficiaries: y, due: z, applicability },
+      )
+      equal(d.status, u ? 'calculated' : 'unmet')
+      equal(d.values.covers, u)
+      equal(d.values[support ? 'monthly' : 'secured'], u ? v : undefined)
+      if (!support) equal(d.values.cap, u ? 80000 * y : undefined)
+      break
+    }
+    case 'jointcare': {
+      const d = decide(kind, { authority: 'both', act: ['daily', 'urgent', 'unable', 'major'][x] })
+      equal(d.status, 'calculated')
+      equal(d.values.single, y)
+      break
+    }
     case 'junction': {
       const d = decide(kind, { road: ['priority', 'other', 'wider', 'equal'][x], side: ['left', 'right'][y] })
       equal(d.status, 'calculated')
@@ -1213,6 +1245,11 @@ try {
   assert.equal(counts.jamblock, 6)
   assert.equal(counts.schoolbus, 3)
   assert.equal(counts.junction, 4 * 2)
+  assert.equal(counts.legalcare, 600)
+  assert.equal(counts.carepriority, 1500)
+  assert.equal(counts.splitlimit, 6836)
+  assert.equal(counts.assetlimit, 6836)
+  assert.equal(counts.jointcare, 4)
   assert.equal(counts.childseat, 126 * 2)
   assert.equal(counts.stoptype, 3 * 2 * 5)
   assert.equal(counts.zone, 1201 * 4)

@@ -492,6 +492,30 @@ const prompts: Record<string, Record<string, string>> = {
     birthTimes: '産後パパ育休を合計何回に分けますか？',
     applicability: '対象期間や分割の申出を確認済みですか？',
   },
+  legalcare: {
+    divorce: '法律上、離婚が成立したのはいつですか？',
+    arrangement: '養育費の取決めや確定した審判はありますか？',
+    care: '主な監護を続け、支払の拒絶や免除などもない場合ですか？',
+    minors: '離婚時から引き続き主に監護している未成年の子は何人ですか？',
+  },
+  carepriority: {
+    arose: '確認したい月の養育費が生じた日はいつですか？',
+    applicability: '決まった額を毎月払う約束で、1か月分の全額が未払いですか？',
+    beneficiaries: 'その月の養育費で扶養される子は何人ですか？',
+    due: 'その子全員について取り決めた1か月分の総額はいくらですか？',
+  },
+  assetlimit: {
+    divorce: '法律上、離婚が成立したのはいつですか？',
+    applicability: '財産分与の協議はまとまらないか、できない状況ですか？',
+  },
+  splitlimit: {
+    divorce: '法律上、離婚が成立したのはいつですか？',
+    applicability: '当事者の死亡や割合をめぐる裁判など、個別に確認する事情はありますか？',
+  },
+  jointcare: {
+    authority: '現在、父母は双方とも親権者で、監護者の指定などはありませんか？',
+    act: '決めたいことは、次のどれに当たりますか？',
+  },
   walkedge: { route: '歩道や歩ける幅の路側帯と車道は分かれていますか？' },
   footcross: {
     place: '横断歩道の位置や、横断禁止の指定はどうなっていますか？',

@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 202,
-  "rows": 1683421,
+  "theorems": 209,
+  "rows": 1699197,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -28,6 +28,11 @@
     "jamblock": 6,
     "schoolbus": 3,
     "junction": 8,
+    "assetlimit": 6836,
+    "splitlimit": 6836,
+    "legalcare": 600,
+    "carepriority": 1500,
+    "jointcare": 4,
     "protection": 366,
     "finalpay": 366,
     "feeding": 241,
@@ -163,6 +168,7 @@
     "allowance": 101,
     "amendment": 1000,
     "appeal": 13146,
+    "assetlimit": 6836,
     "baby": 20,
     "benefitdays": 35,
     "benefitend": 4383,
@@ -186,6 +192,7 @@
     "careoptions": 605,
     "carepay": 1080,
     "carepension": 13149,
+    "carepriority": 1500,
     "carework": 527,
     "childage": 1827,
     "childamount": 29791,
@@ -243,6 +250,7 @@
     "jobqual": 338,
     "jobsenior": 15738,
     "jobwait": 1462,
+    "jointcare": 4,
     "junction": 8,
     "kosei": 131,
     "land": 303,
@@ -255,6 +263,7 @@
     "leavefile": 2191,
     "leavepay": 9720,
     "leavepremium": 14610,
+    "legalcare": 600,
     "legitime": 10955,
     "license": 1512,
     "lifeallowance": 1028,
@@ -310,6 +319,7 @@
     "sick": 27006,
     "sidewalk": 1008,
     "slowzone": 8,
+    "splitlimit": 6836,
     "spousecap": 25981,
     "standardpay": 147,
     "stock": 1000,
@@ -328,6 +338,6 @@
     "walkedge": 5,
     "workload": 102366
   },
-  "proofHash": "5c1dcc12e4efb8847d5f4a9b8805c157092f58de008a2b7306251fa7588d1aac",
-  "witnessHash": "202ab97f10b60e1589ebb7a0843dec1d5bdb0d146467a1e2e0354ec58298dab8"
+  "proofHash": "2e0dab5fe212e32c34b6ece5fd3165cecd35a919ae873868a1fcbbdbe4e823b7",
+  "witnessHash": "64fce231f00cc000d1bc18f54cf0d508dfc994637731fb093384b851fa3735d2"
 }

@@ -7,14 +7,15 @@
     "node": ">=24"
   },
   "scripts": {
-    "sources:check": "node scripts/sources.ts",
+    "sources:check": "node scripts/sources.ts && node scripts/transition.ts",
+    "sources:transition": "node scripts/transition.ts --online",
     "references:check": "node scripts/check-references.ts",
     "references:verify": "node scripts/check-references.ts --online",
     "references:refresh": "node scripts/references.ts --update",
     "revisions:check": "node scripts/check-revisions.ts",
     "revisions:verify": "node scripts/check-revisions.ts --online",
     "catalog:audit": "node scripts/sources.ts --audit-catalog",
-    "sources:verify": "node scripts/sources.ts --online",
+    "sources:verify": "node scripts/sources.ts --online && node scripts/transition.ts --online",
     "sources:refresh": "node scripts/sources.ts --refresh",
     "test": "node --test test/*.test.ts",
     "guide:verify": "node scripts/read-article.ts",

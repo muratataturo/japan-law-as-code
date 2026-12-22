@@ -65,7 +65,6 @@ const noticePatterns: [RegExp, string][] = [
     /消費税|固定資産税|自動車税|法人税|事業税|印紙税/,
     '消費税や資産・事業に関する税はこの試算に含まれません。',
   ],
-  [/養育費|財産分与|親権/, '養育費・財産分与・親権の判断は扱えません。'],
   [
     /^(?=.*(?:相続|贈与))(?=.*(?:土地|不動産|マンション|自宅))(?=.*(?:税|価額|評価|いくら|金額|得[?。]|得です))/,
     '不動産の評価額や特例の適用は判断できません。税務上の価額を確認してから入力してください。',
@@ -218,6 +217,24 @@ export function topicsFor(question: string): Intake {
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)
+  if (
+    /財産(?:の)?分与/.test(s) &&
+    (!topics.has('assetlimit') || /財産(?:の)?分与(?:の|は|を)?(?:何割|割合|いくら|金額|対象|税金)/.test(s))
+  )
+    notices.push('財産分与は家裁への申立期間を確認できます。分ける額・割合や個々の財産の扱いは判断しません。')
+  if (
+    /年金の?分割|[3三]号分割|合意分割/.test(s) &&
+    (!topics.has('splitlimit') || /分割(?:の|は|を)?(?:割合|対象|金額|いくら|何割)/.test(s))
+  )
+    notices.push(
+      '離婚時の年金分割は、通常の請求期間を確認できます。対象期間、分割額・割合や受給資格は別の問題です。',
+    )
+  if (/養育費/.test(s) && !topics.has('legalcare') && !topics.has('carepriority'))
+    notices.push(
+      '通常の養育費は事情により異なります。取決め前の法定養育費の月額と、取決め後の先取特権の上限は別々に確認できます。',
+    )
+  if (/親権/.test(s) && !topics.has('jointcare') && !/養子縁組|個人情報|開示請求/.test(s))
+    notices.push('既に父母双方が親権者の場合の行使方法を確認できます。どちらを親権者とするかは判定しません。')
   inheritanceTaxTopics(s, topics, notices, withheld)
   pensionQuestions(s, topics, notices, withheld)
   reviewContext(s, topics, notices, withheld)
