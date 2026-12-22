@@ -552,7 +552,7 @@ const prompts: Record<string, Record<string, string>> = {
   },
   bikefoot: { situation: '歩道に自転車の通行指定部分はありますか？ 歩行者を妨げますか？' },
   bikepass: { action: '進路を変えて自転車を追い越しますか？ 横の間隔は十分ですか？' },
-  crossyield: { state: '横断歩道を渡る人がいますか？' },
+  crossyield: { state: '信号・手信号のない横断歩道ですか？ 歩行者の状況を選んでください。' },
   crossblind: { signal: '停止車の脇を通るとき、信号などで歩行者等の横断は禁止されていますか？' },
   crosspass: {
     distance: '前車を抜く動作をするのは横断歩道などの手前何cmですか？',

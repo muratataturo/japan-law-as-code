@@ -1,3 +1,4 @@
+import { walkConduct } from './road-scenes.ts'
 import { explainDirection, humanSide } from './traffic-explanation.ts'
 
 // Match a manoeuvre and its setting in the same request. A crossing, a
@@ -70,7 +71,7 @@ function asksToStop(q: string, comparing: boolean) {
   // The text displayed on the sign is not itself a request for a decision.
   const rest = q.replace(/[「『]?(?:止まれ|とまれ)[」』]?/g, '')
   return (
-    /ところ|場所|運転|に乗|で走|通過|進入|見かけ|あった|標識の前|標識のある/.test(q) &&
+    /ところ|場所|運転|に乗|で走|通過|進入|見かけ|あった|標識の前|標識のある|標識(?:が|は)あ/.test(q) &&
     /止ま(?:る|り|ら|った|れ)|停まる|停止する/.test(rest)
   )
 }
@@ -105,7 +106,12 @@ export function dutyRequests(text: string) {
     /((?:横断歩道|自転車横断帯|停止車|停止している車|停車中の車)[^。!?;]{0,43})。(?:その)?(?=(?:横|わき|脇|側方)を(?:通|抜))/g,
     '$1、',
   )
-  for (const q of dutyClauses(together)) {
+  // Keep a rider with a governing condition separated by a comma.
+  const connected = together.replace(
+    /((?:一時停止の?標識|止まれの標識|歩道通行可|歩道を通ることができる)[^。!?;]{0,30}(?:なら|場合は?|場所で(?:も)?|ときは?|と違い))[、,](?=自転車[はもで])/g,
+    '$1',
+  )
+  for (const q of dutyClauses(connected)) {
     if (
       !q ||
       irrelevant.test(q) ||
@@ -159,12 +165,13 @@ export function dutyRequests(text: string) {
       cyclist &&
         !incidentalPath.test(q) &&
         (onSide.test(q) ||
+          (walkConduct.test(q) && /通行|通る|走行|自転車で|乗って|自転車[がは]|で走/.test(q)) ||
           /通行指定部分|徐行|歩行者.{0,10}(?:妨げ|よけ|避け|いたら|優先)|一時停止|走る位置|指定部分|時速|速度|何キロ/.test(
             q,
           )) &&
-        !/徐行の意味|徐行とは|歩道橋|路側帯|ベル|ど(?:れ|の|ちら|っち)の?信号|信号(?:機)?.{0,8}(?:従|守|見る)/.test(
-          q,
-        ),
+        (!/徐行の意味|徐行とは/.test(q) || /徐行(?:し|が義務|が必要)/.test(q)) &&
+        (!/ベル/.test(q) || /徐行|歩行者と(?:すれ違|ぶつか)|歩行者の通行を妨げ/.test(q)) &&
+        !/歩道橋|路側帯|ど(?:れ|の|ちら|っち)の?信号|信号(?:機)?.{0,8}(?:従|守|見る)/.test(q),
     )
     add(
       'bikepass',

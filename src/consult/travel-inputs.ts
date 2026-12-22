@@ -1,4 +1,5 @@
 import type { Facts } from '../engine.ts'
+import { elapsedAlcohol, straightAndTurn } from '../router/road-scenes.ts'
 import { travelClauses, travelRequests } from '../router/travel.ts'
 
 // Only one positive, local observation per field. A possible speed mentioned
@@ -23,13 +24,16 @@ export function travelFacts(id: string, plain: string): Facts {
     if (value) f[field] = value
   }
   if (id === 'lightphase') {
-    if (/警察官|手信号|専用|押して|すでに|途中|右折|左折|横断中|斜め|引き返/.test(s)) return f
+    const multi = straightAndTurn.test(s)
+    if (/警察官|手信号|押して|すでに|途中|横断中|斜め|引き返/.test(s)) return f
+    if (!multi && /専用|右折|左折/.test(s)) return f
+    if (/専用/.test(s) && !/歩行者用信号|人の形/.test(s)) return f
     const colors = s.match(/赤|黄|青/g) ?? []
     const person = /人(?:の形|形)|歩行者(?:用|信号)/.test(s)
     const cycle = /自転車|チャリ/.test(s)
     const walking = /歩行者(?!用|信号)|徒歩|歩いて/.test(s)
     const car = /(?<!転)(?:自動車|乗用車|普通車|車で直進|車が直進|車は直進)/.test(s)
-    if (Number(cycle) + Number(walking) + Number(car) === 1) {
+    if (!multi && Number(cycle) + Number(walking) + Number(car) === 1) {
       if (walking) f.traveler = 'walk'
       if (car && /直進/.test(s)) f.traveler = 'car'
       if (cycle && /車道/.test(s) && /直進/.test(s) && !person) f.traveler = 'cycle'
@@ -110,7 +114,11 @@ export function travelFacts(id: string, plain: string): Facts {
       )
     )
       return f
-    const moving = /走行中|運転しながら|走りながら|走ってい|走行時|走行しながら/.test(s)
+    const moving =
+      /走行中|運転しながら|走りながら|走ってい|走行時|走行しながら/.test(s) ||
+      (/(?:自転車|チャリ)(?:を運転|に乗る|をこぐ|を漕ぐ)/.test(s) &&
+        /(?:見|み|使い|電話し|通話し|操作し)ながら|運転中|運転を?して|運転時/.test(s) &&
+        !/乗る前|運転(?:の)?(?:前|後)|運転する人に|乗る人に|停ま|押して|降り/.test(s))
     const stopped = /完全(?:に)?停(?:止|車)(?:中|してい|した状態|してから)/.test(s)
     if (stopped && !moving && !/発進|動い/.test(s)) f.moving = 'stopped'
     if (moving && !stopped && !/信号待ち|一時停止|停車|止まっ|停止中/.test(s)) {
@@ -142,8 +150,19 @@ export function travelFacts(id: string, plain: string): Facts {
       )
     )
       return f
-    if (/翌朝|次の朝|明朝|仮眠|翌日|何時間|時間後|寝た|寝て|一晩|二日酔い|残って/.test(s)) f.scene = 'morning'
-    else if (/酒気を帯び(?:て|た)|酒気帯びで|酔ったまま|酒を飲みながら/.test(s) && !/何時間|抜け/.test(s))
+    if (
+      elapsedAlcohol.test(s) ||
+      /翌朝|次の朝|明朝|仮眠|翌日|何時間|時間後|寝た|寝て|一晩|二日酔い|残って/.test(s)
+    )
+      f.scene = 'morning'
+    else if (
+      /酒気を帯び(?:て|た)|酒気帯びで|酔ったまま|酒を飲みながら|(?:自転車|チャリ)(?:で|の|での|でも|なら|であれば|だったら)?飲酒運転/.test(
+        s,
+      ) &&
+      !/何時間|抜け|原動機付|原付|飲酒運転(?:防止|対策|の定義|とは)|飲酒運転に(?:当た|あた|なる|なり)|[車]を押/.test(
+        s,
+      )
+    )
       set('scene', one(s, { drive: /自動車|普通車|乗用車|(?<!転)車を運転/, cycle: /自転車|チャリ/ }))
   }
   if (id === 'hardbrake') {

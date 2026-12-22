@@ -1,9 +1,22 @@
 import type { Facts } from '../engine.ts'
 import { dutyClauses, dutyRequests } from '../router/road-duties.ts'
 
-// A proposed value is still shown for confirmation. Require a single local
-// context. E.g. distance to the crossing and distance to a hydrant are not
-// interchangeable, nor is a red pedestrian light a railway signal.
+// A different crossing or railway signal in another sentence cannot
+// answer the signal question. Keep the confirmation in those cases.
+export function plainCrossing(s: string) {
+  const q = s.normalize('NFKC').replace(/\s/g, '')
+  const none = /信号(?:機)?(?:の|が|は)?(?:ない|なし|無い)|無信号/
+  const parts = q.split(/[。!?;]|別件|それとは別/).filter((part) => part.includes('横断歩道'))
+  return (
+    parts.length === 1 &&
+    none.test(parts[0]) &&
+    !/別の|違う|踏切|他の|例外|かどうか|ないか|ないのか|ないとは|ないと思|ないはず|ないよう|違った|不明/.test(
+      parts[0],
+    ) &&
+    !/信号|警察官|誘導/.test(q.replace(none, ''))
+  )
+}
+
 export function dutyFacts(
   id: string,
   text: string,
@@ -16,11 +29,15 @@ export function dutyFacts(
       return distance !== undefined && distance <= 100000 ? { distance } : {}
     }
   }
-  const parts = dutyClauses(text).filter((s) => dutyRequests(s).has(id))
+  const local =
+    id === 'railstop' && !/別の|次の|手前と|二つ|2つ|両方|もう一|それぞれ|一方/.test(text)
+      ? text.replace(/(とき|場合|なら|たら|時|で)(は|にも?|には)?[、,](?=踏(?:み)?切)/g, '$1$2')
+      : text
+  const parts = dutyClauses(local).filter((s) => dutyRequests(s).has(id))
   if (parts.length !== 1) return {}
   const q = parts[0]
   if (
-    /かどうか|わから|分から|場合分け|比較|どっち|例外を除|なければ|とは言え|としたら|以外|でない|ではな|間違|かどう|か否|逆に|の反対|と違|なかった|だったらどう|かも知れ/.test(
+    /と思|違った|勘違い|思い違い|見間違い|実際は|かどうか|わから|分から|場合分け|比較|どっち|例外を除|(?<!停止し|止まら)なければ|とは言え|としたら|以外|でない|ではな|間違|かどう|か否|逆に|の反対|と違|なかった|だったらどう|かも知れ/.test(
       q,
     )
   )
@@ -49,17 +66,23 @@ export function dutyFacts(
         if (value !== undefined && value <= 100000) f.distance = value
       }
     }
-  } else if (id === 'crossyield' && /信号(?:機)?(?:の|が|は)?(?:ない|なし|無い)|無信号/.test(q)) {
-    if (/見えない|見えず|死角|見通しが悪|見えなく|いるか分か/.test(q)) f.state = 'hidden'
+  } else if (
+    id === 'crossyield' &&
+    !/手信号|警察官|誘導|自転車横断帯|赤|青|黄|押しボタン|点滅|横断しない|渡らない|横断歩道がない/.test(q) &&
+    (!/信号/.test(q) || plainCrossing(q))
+  ) {
+    if (plainCrossing(q) && /見えない|見えず|死角|見通しが悪|見えなく|いるか分か/.test(q)) f.state = 'hidden'
     else if (
       !/ない|いな|いるか|いません|ません|信号のある/.test(
-        q.replace(/信号(?:機)?(?:が|の|は)?(?:ない|無い|なし)/, ''),
+        q
+          .replace(/信号(?:機)?(?:が|の|は)?(?:ない|無い|なし)/, '')
+          .replace(/(?:止まら|停止し)なければならない/g, ''),
       )
     ) {
       if (/(?:人|歩行者)が(?:すでに|既に)?(?:渡っている|横断中|横断している)|横断中の歩行者がいる/.test(q))
         f.state = 'crossing'
       else if (
-        /(?:人|歩行者)が(?:横断し|渡り?|渡)ようとしてい(?:る|ます)|(?:渡ろう|横断しよう)としている(?:人|歩行者)がい(?:る|ます)|(?:人|歩行者)が渡ろうとしてい(?:る|ます)/.test(
+        /(?:人|歩行者)が(?:その|目の前の)?横断歩道を(?:横断し|渡ろ)うとしてい(?:る|ます)|(?:人|歩行者)が(?:横断し|渡り?|渡)ようとしてい(?:る|ます)|(?:渡ろう|横断しよう)としている(?:人|歩行者)がい(?:る|ます)|(?:人|歩行者)が渡ろうとしてい(?:る|ます)/.test(
           q,
         )
       )
@@ -76,8 +99,12 @@ export function dutyFacts(
     )
       f.signal = 'none'
     if (
-      /警報(?:機)?が鳴ってい(?:る|ます)|遮断機が(?:閉じ|降り|下り)(?:始め|てい)(?:る|ます)|警報中/.test(q) &&
-      !/鳴っていない|鳴り止|開い|上が|警報中でな/.test(q)
+      /警報(?:機)?が鳴(?:ってい(?:る|ます)|り始め(?:た|てい[るま]|る))|遮断機が(?:閉じ|降り|下り)(?:始め(?:る|ます|た|てい[るま])|てい(?:る|ます)|てき(?:た|まし))|警報中/.test(
+        q,
+      ) &&
+      !/鳴っていな|鳴っていま[せ]|鳴り止|開い|上が|警報中でな|閉じていな|始める(?:直)?前|始めたか|始めるまで|てくる前|始めていな|始めたらしい|始めたはず|止んだ|やんだ|解除|た後|過去|検査|故障/.test(
+        q,
+      )
     )
       f.condition = 'alarm'
   } else if (id === 'emergency') {

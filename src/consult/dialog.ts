@@ -1,3 +1,4 @@
+import { plainCrossing } from './road-duty-inputs.ts'
 import { replaceFact } from './fields.ts'
 import { assess, fieldError, type Facts, type Rule, type Scalar } from '../engine.ts'
 import { getRule } from '../registry.ts'
@@ -130,9 +131,17 @@ const priority: Record<string, string[]> = {
   cancellation: ['applicability'],
   'consumer-delay': ['applicability'],
 }
+export function confirmCrossing(session: Dialog) {
+  return (
+    session.rule.id === 'crossyield' && session.proposed.includes('state') && !plainCrossing(session.question)
+  )
+}
 export function progress(session: Dialog) {
   const { rule, facts, skipped, editing } = session
-  const decision = assess(rule, facts)
+  // Text can state the pedestrian's intent without establishing that
+  // the crossing is uncontrolled. Require an explicit in-scope choice.
+  const checkSignal = confirmCrossing(session)
+  const decision = assess(rule, checkSignal ? {} : facts)
   const fields = decision.fieldsToCheck ?? []
   const pending = fields.filter((k) => !skipped.includes(k))
   const preferred = priority[rule.id]?.find((k) => pending.includes(k))

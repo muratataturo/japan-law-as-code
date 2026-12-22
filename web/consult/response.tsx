@@ -20,7 +20,7 @@ import {
   Clock3,
 } from 'lucide-react'
 import { fieldError, type Scalar } from '../../src/engine.ts'
-import type { Dialog } from '../../src/consult/dialog.ts'
+import { confirmCrossing, type Dialog } from '../../src/consult/dialog.ts'
 import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
 import { readReply } from '../../src/consult/reply.ts'
 import { mayLeaveUnconfirmed, promptFor } from '../../src/consult/prompts.ts'
@@ -104,6 +104,7 @@ export function Response({
   const profile = pay && id === 'profile'
   const year =
     rule.id === 'period' && id === 'event' && !editing ? incompleteStart(session.question) : undefined
+  const signal = !editing && confirmCrossing(session)
   const options = year
     ? yearOptions(year.suffix, today)
     : optionsFor(rule, id, facts, today).filter(
@@ -119,12 +120,14 @@ export function Response({
       (field.type === 'date' && options.every((o) => o.label.length <= 3)))
   const optional = mayLeaveUnconfirmed(rule, id, facts)
   if (optional) options.sort((a, b) => Number(b.value === 'review') - Number(a.value === 'review'))
-  const help = optional
-    ? 'この項目は未確認でも判定できます。分からない場合は最初の選択肢で進めます。'
-    : guidance(session, id)
+  const help = signal
+    ? '信号や警察官の合図がある場合は、表示や指示を確認します。'
+    : optional
+      ? 'この項目は未確認でも判定できます。分からない場合は最初の選択肢で進めます。'
+      : guidance(session, id)
   const isChoice = field.type === 'choice'
   const place = id === 'prefecture' && isChoice
-  const typed = acceptsText(field, id, rule)
+  const typed = !signal && acceptsText(field, id, rule)
   const value = facts[id]
   const selected = value !== undefined
   const hasCalendar = field.type === 'date'
@@ -154,7 +157,11 @@ export function Response({
         </div>
       )}
       <h2 tabIndex={-1} data-ask-focus>
-        {offer ? '2つの年収を比べますか？' : (year?.prompt ?? promptFor(rule, id, facts))}
+        {signal
+          ? '信号や手信号はありますか？'
+          : offer
+            ? '2つの年収を比べますか？'
+            : (year?.prompt ?? promptFor(rule, id, facts))}
       </h2>
       {help && !offer && (
         <p className="ask-explain" id="ask-hint">
@@ -163,49 +170,66 @@ export function Response({
       )}
       {giftGuide && <GiftOffer question={session.question} open={giftGuide} />}
       {profile && <SalaryStart offer={offer} session={session} preview={preview} />}
-      {selected && (
+      {selected && !signal && (
         <p className="ask-current">
           {session.proposed.includes(id) ? '質問から読み取った値' : '現在の回答'}　
           <b>{formatValue(field, value)}</b>
         </p>
       )}
-      {options.length > 0 && (
-        <div
-          className={
-            'ask-options ' +
-            (isChoice && !place ? 'picker-answers' : 'quick-answers') +
-            (shortRow ? ' short-row' : '')
-          }
-          data-road-choice={roadChoice}
-          role="group"
-          aria-label={field.label + 'の選択肢'}
-        >
-          {options.map((o) => (
-            <button
-              type="button"
-              key={o.value}
-              className={optional && o.value === 'review' ? 'known-outcome' : undefined}
-              aria-pressed={value === o.value}
-              onClick={() => reply(o.value)}
-            >
-              {roadChoice ? (
-                <RoadChoice
-                  kind={roadChoice}
-                  value={String(o.value)}
-                  label={o.label}
-                  checked={value === o.value}
-                />
-              ) : (
-                <span>{o.label}</span>
-              )}
-              {hasCalendar && <small>{String(o.value).replaceAll('-', '/')}</small>}
-              {isChoice &&
-                !place &&
-                !roadChoice &&
-                (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
-            </button>
-          ))}
+      {signal ? (
+        <div className="ask-options picker-answers" role="group" aria-label="横断歩道の信号と手信号">
+          <button type="button" onClick={() => reply(value)}>
+            <span>どちらもない</span>
+            <ChevronRight size={17} />
+          </button>
+          <button type="button" onClick={() => reply('review')}>
+            <span>信号または手信号がある</span>
+            <ChevronRight size={17} />
+          </button>
+          <button type="button" onClick={() => edit(id)}>
+            <span>歩行者の状況を訂正する</span>
+            <ChevronRight size={17} />
+          </button>
         </div>
+      ) : (
+        options.length > 0 && (
+          <div
+            className={
+              'ask-options ' +
+              (isChoice && !place ? 'picker-answers' : 'quick-answers') +
+              (shortRow ? ' short-row' : '')
+            }
+            data-road-choice={roadChoice}
+            role="group"
+            aria-label={field.label + 'の選択肢'}
+          >
+            {options.map((o) => (
+              <button
+                type="button"
+                key={o.value}
+                className={optional && o.value === 'review' ? 'known-outcome' : undefined}
+                aria-pressed={value === o.value}
+                onClick={() => reply(o.value)}
+              >
+                {roadChoice ? (
+                  <RoadChoice
+                    kind={roadChoice}
+                    value={String(o.value)}
+                    label={o.label}
+                    checked={value === o.value}
+                  />
+                ) : (
+                  <span>{o.label}</span>
+                )}
+                {hasCalendar && <small>{String(o.value).replaceAll('-', '/')}</small>}
+                {isChoice &&
+                  !place &&
+                  !roadChoice &&
+                  (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
+              </button>
+            ))}
+          </div>
+        )
       )}
       {place && (
         <label className="ask-prefecture">
@@ -347,7 +371,7 @@ export function Response({
         )}
         <button type="button" className="plain" onClick={() => reply()}>
           <Clock3 size={15} />
-          {selected ? 'この項目を未入力に戻す' : 'わからないので後で答える'}
+          {selected && !signal ? 'この項目を未入力に戻す' : 'わからないので後で答える'}
         </button>
       </div>
       <div id="ask-input-refs" hidden={!reading} ref={sources}>

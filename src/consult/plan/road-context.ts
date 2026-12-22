@@ -1,3 +1,4 @@
+import { presupposedWalk, walkConduct } from '../../router/road-scenes.ts'
 import { explainDirection } from '../../router/traffic-explanation.ts'
 import { bicyclePurposes } from '../../router/bicycle.ts'
 
@@ -15,16 +16,24 @@ export function roadScope(q: string) {
   const purposes = bicyclePurposes(q)
   const riding = purposes.rider
   const route =
-    riding && either.test(q) && !unrelated.test(q) && !/(?:歩道|路側帯|横断歩道)(?:の|内の|上の)?どこ/.test(q)
+    riding &&
+    either.test(q) &&
+    !unrelated.test(q) &&
+    (!/路側帯|自転車横断帯/.test(q) || /(?<!横断)歩道.{0,10}(?:通行でき|走っても|通っても|走れる)/.test(q)) &&
+    !/(?:歩道|路側帯|横断歩道)(?:の|内の|上の)?どこ/.test(q)
   const path = sidewalk.test(q)
   const pedestrian =
+    (path && walkConduct.test(q)) ||
     /歩行者(?!用|専用|信号|[・と]自転車)|徐行|何キロ|速度|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(
       q
         .split(/[。!?；;]|別件で/)
         .filter((part) => !explainDirection(part))
         .join('。'),
     )
+  const single = q.split(/[。!?？]/).filter((part) => sidewalk.test(part))
+  const assumed = single.length === 1 && presupposedWalk(single[0])
   const allowed =
+    !assumed &&
     /通行(?:でき|して|可能|可)|走って(?:いい|も|大丈夫)|(?:走|通)(?:ってよい|れる|れます|ってはいけ|れない)|何歳|条件|場合|例外|乗っても|通っても|乗り入れ(?:て(?:も)?(?:いい|よい|良い)|られる|可能)/.test(
       q,
     )
@@ -42,9 +51,10 @@ export function roadScope(q: string) {
   const pathOnly =
     path &&
     !route &&
-    (purposes.incidental ||
+    (assumed ||
+      purposes.incidental ||
       (!purposes.permissionQuestion &&
         (pedestrian || procedure || incident || unrelated.test(q)) &&
         !allowed))
-  return { purposes, riding, route, path, pedestrian, allowed, pathOnly, earlier: earlier.test(q) }
+  return { purposes, riding, route, path, pedestrian, allowed, assumed, pathOnly, earlier: earlier.test(q) }
 }

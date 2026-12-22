@@ -1,0 +1,70 @@
+import { expect, test, type Page } from '@playwright/test'
+import { checkA11y } from './support.ts'
+async function consult(page: Page, text: string, width = 390) {
+  await page.setViewportSize({ width, height: 844 })
+  await page.goto('./#ask')
+  const box = page.locator('#consult-input')
+  await box.fill(text)
+  await box.press('Enter')
+}
+async function fit(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+}
+const q = '自転車で走行中、歩行者が横断歩道を渡ろうとしています。止まらないといけませんか？'
+const confirm = (page: Page) => page.getByRole('button', { name: 'この条件で判定する', exact: true })
+const signal = (page: Page) => page.getByRole('group', { name: '横断歩道の信号と手信号' })
+test('歩行者の意図を確認し、信号の有無を答えるまで判定しない', async ({ page }) => {
+  await consult(page, q, 320)
+  await expect(signal(page)).toBeVisible()
+  await expect(page.locator('[data-fact=state]')).toContainText('渡ろうとしている')
+  await expect(confirm(page)).toHaveCount(0)
+  await expect(page.locator('#consult-reply,.ask-result')).toHaveCount(0)
+  await checkA11y(page)
+  await signal(page).getByRole('button', { name: 'どちらもない' }).click()
+  await confirm(page).click()
+  await expect(page.locator('.ask-result h2')).toContainText('一時停止し')
+  await fit(page)
+})
+test('信号ありで無信号横断歩道の結論を出さない', async ({ page }) => {
+  await consult(page, q)
+  await signal(page).getByRole('button', { name: '信号または手信号がある' }).click()
+  await expect(page.locator('main')).toContainText('信号の表示や自転車横断帯')
+  await expect(confirm(page)).toHaveCount(0)
+  await expect(page.locator('.ask-result h2')).not.toContainText('一時停止し')
+  await fit(page)
+})
+test('手入力の訂正と取り消しでは、未確認の信号を確定しない', async ({ page }) => {
+  await consult(page, q)
+  await signal(page).getByRole('button', { name: '歩行者の状況を訂正する' }).click()
+  await expect(page.locator('.ask-options')).toContainText('渡っている')
+  await page.getByRole('button', { name: '変更をやめる' }).click()
+  await expect(signal(page)).toBeVisible()
+  await expect(confirm(page)).toHaveCount(0)
+  await fit(page)
+})
+test('図の補足欄と、本文で名指しした通行帯の案内を両方表示', async ({ page }) => {
+  await consult(page, '左図のような普通自転車専用通行帯を自転車で走る義務はありますか？', 320)
+  await expect(page.locator('.guide-list')).toContainText('いちばん左')
+  await expect(page.locator('.ev-details')).toBeVisible()
+  await expect(page.locator('main')).toContainText('画像を見て答えることはできません')
+  await expect(confirm(page)).toHaveCount(0)
+  await checkA11y(page)
+  await fit(page)
+})
+test('歩行者とすれ違えずベルを使う場合の二つの義務', async ({ page }) => {
+  await consult(page, '自転車で歩道を走行中、歩行者とすれ違えずベルを鳴らしてもいい？', 320)
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await expect(page.locator('.plan-open[data-topic=bikefoot]')).toBeVisible()
+  await expect(page.locator('.plan-open[data-topic=horn]')).toBeVisible()
+  await expect(page.locator('.guide-list')).toContainText('歩行者の通行を妨げるときは一時停止')
+  await fit(page)
+})
+test('横断帯がないときの歩行者との関係を条文まで追える', async ({ page }) => {
+  await consult(page, '自転車横断帯がないときは、自転車に乗ったまま横断歩道を通っていいですか？')
+  const guide = page.locator('.guide-list')
+  await expect(guide).toContainText('歩行者の通行を妨げるおそれ')
+  await guide.locator('a[href="#laws/text/traffic/25_2/1"]').click()
+  await expect(page).toHaveURL(/#laws\/text\/traffic\/25_2\/1$/)
+  await expect(page.locator('main')).toContainText('正常な交通を妨害')
+  await fit(page)
+})

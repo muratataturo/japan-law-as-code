@@ -1,3 +1,5 @@
+import { describedWalkSign } from '../router/road-scenes.ts'
+
 export type DetailPrompt = {
   title: string
   help: string
@@ -71,6 +73,7 @@ function absentContext(question: string, q: string): DetailPrompt | undefined {
   // Do not identify a sign from its shape, the page it came from or a neighbouring question.
   if (
     signPointer.test(q) &&
+    !describedWalkSign(q) &&
     !/止まれ|とまれ|一時停止の標識|車両進入禁止|徐行(?:の標識|と書|とあり|が書|です)|駐車禁止|車両通行止め|横断歩道の標識|最高速度|指定方向外|事故|通報|撤去|設置して|破損|海外|外国/.test(
       q,
     )
@@ -91,6 +94,7 @@ function absentContext(question: string, q: string): DetailPrompt | undefined {
       },
     }
   if (
+    !describedWalkSign(q) &&
     (figurePointer.test(q) || (/この信号|その信号/.test(q) && !/赤|青|黄|点滅|矢印/.test(q))) &&
     /交差点|信号|自転車|車道|優先道路|優先(?:です|なの|か)|一時停止|止まれ|道路標示|車両|進路|追い?越|歩道|車の通行/.test(
       q,
