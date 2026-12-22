@@ -32,7 +32,22 @@ function salaryRequest(s: string, whole: string) {
   const local = residentTax.test(s)
   if (contact.test(s) || inquiry.test(s)) return false
   if (local && /税(?:額)?の?計算(?:の)?(?:例|方法|仕方)/.test(s) && !otherGoal(s, true)) return true
-  if (local && bare.test(s)) return !otherGoal(whole, true)
+  if (local && bare.test(s)) {
+    // A separate, short "住民税は？" can ask about a salary whose profile
+    // requires review. Keep the scope warning, never assume standard relief.
+    const hasGross = /(?:年収|年俸|給与収入|年間の?給与)(?:が|は|:)?[0-9一二三四五六七八九十百千万億]/.test(
+      whole,
+    )
+    return (
+      !otherGoal(whole, true) ||
+      (hasGross &&
+        relief.test(whole) &&
+        !contact.test(whole) &&
+        !status.test(whole) &&
+        !paperwork.test(whole) &&
+        !inquiry.test(whole))
+    )
+  }
   if (quote.test(s) && (local || pay.test(s) || (/税額|税金/.test(s) && residentTax.test(whole)))) return true
   if (local && breakdown.test(s) && (list.test(s) || pay.test(whole))) return true
   if (otherGoal(s, local)) return false

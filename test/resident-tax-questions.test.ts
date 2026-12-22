@@ -171,3 +171,25 @@ test('前年の給与に試算年を当てはめない。別の退職時期を�
   assert.equal(salaryFacts(q).gross, 5000000)
   assert.ok(salaryScopeWarnings(q).some((t) => t.includes('年の指定')))
 })
+
+test('年収と住宅ローン控除の事情を先に書いた場合は、試算の範囲外と分かるようにする', () => {
+  for (const q of [
+    '年収5000万円で扶養と住宅ローン控除があります。住民税は？',
+    '住民税は？給与収入は600万で医療費控除がある',
+  ]) {
+    const b = begin(q)
+    assert.equal(b.kind, 'plan', q)
+    if (b.kind === 'plan') {
+      assert.deepEqual(
+        b.plan.items.map((p) => p.session.rule.id),
+        ['salary'],
+      )
+      assert.equal(b.plan.items[0].session.facts.profile, undefined)
+      assert.ok(
+        b.plan.notices.some((t) => t.includes('反映できません')),
+        q,
+      )
+    }
+  }
+  assert.deepEqual(observe('年収600万で住宅ローン控除の申告先は？住民税は？').selected, [])
+})
