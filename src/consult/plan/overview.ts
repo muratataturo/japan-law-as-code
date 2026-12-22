@@ -529,7 +529,7 @@ const notes: Record<string, Overview> = {
     'labor.36.11',
   ],
   premium: [
-    '法定時間外は25％以上、月60時間を超える部分は50％以上、法定休日は35％以上の割増が原則です。深夜労働が重なれば25％以上を加算します。',
+    '法定時間外は25％以上、月60時間を超える部分は50％以上、法定休日は35％以上の割増が原則です。通常22時から翌5時の間に実際に働いた部分は、深夜分として25％以上を加算します。',
     'labor.37.1',
     'premium.body.1',
     'labor.37.4',
@@ -970,6 +970,7 @@ export function overview(id: string) {
 // General questions can be answered without asking for personal facts. Keep a
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
+  if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false

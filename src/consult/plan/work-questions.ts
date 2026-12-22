@@ -1,3 +1,4 @@
+import { asksNightPay } from './night-work.ts'
 import { businessReasonOnly, forbiddenDismissal } from './employment-context.ts'
 
 // Match the requested decision, not every legal noun in the narrative.
@@ -31,6 +32,19 @@ export const unlimitedWork = (q: string) =>
   noCap.test(q) &&
   !/裁量労働|研究開発|高度プロ|適用除外/.test(q) &&
   (!/残業代|割増賃金/.test(q) || /上限|無制限|時間制限|何時間でも(?:いい|よい|働)/.test(q))
+// 勤務時間 can also mean office opening time or a contractual schedule.
+const workingLimit = (s: string) =>
+  s
+    .split(/[。!?;]|それと|別件/)
+    .some(
+      (q) =>
+        /働く時間(?:は|の|には)?(?:法定の?|法律上の?)?(?:上限|何時間まで|限度)|(?:勤務|実働)時間(?:の|は|の法定|の法律上の|に|にも|には|って)?(?:法定の?|法律上の?)?(?:上限|限度|何時間まで|制限)|(?:法律|労基法|労働基準法)(?:で|上|では).{0,10}(?:勤務|実働)時間.{0,10}何時間/.test(
+          q,
+        ) &&
+        !/時間外|所定外|残業の|所定勤務|総勤務|夜勤の|連続勤務|深夜勤務|休日勤務|運転手|自動車運転|育児|介護|未成年|高校生|公務員|教員|医師|留学|在留|許可|扶養|社会保険|契約の|契約上|契約書|就業規則の|シフト表|営業時間|求人|窓口|副業|兼業|変形|裁量労働|インターバル|フレックス|月の|年間|1か月/.test(
+          q,
+        ),
+    )
 const generalHours =
   /労働時間(?:について|の|に関する|って|は|に)?(?:の)?(?:基本(?:的な?)?|一般的な|通常の|普通の|原則の?)?(?:決まり|きまり|規定|ルール|原則|上限|何時間)|(?:労働時間|働かせて).{0,10}何時間まで|(?:1|一)日(?:の|に)?(?:実)?労働時間[もがはを]?[0-9一二三四五六七八九十]+時間(?:に|と|で|って).{0,30}(?:問題|違反|違法|大丈夫|いい|良い)/
 const specialHours =
@@ -146,6 +160,8 @@ export function employmentIntents(s: string, topics: Map<string, string>, remove
       if (subject && !topics.has(id)) topics.set(id, subject)
     }
   }
+  if (workingLimit(s)) offer('hours', /勤務時間|実働時間|働く時間/)
+  if (asksNightPay(s)) offer('premium', /深夜|夜勤/)
   if (noticeTiming(s)) offer('notice', dismissed)
   if (dismissed.test(s) && /(?:予告.{0,9}制限|制限.{0,9}予告)(?:期間|時期|はいつ)|解雇制限期間/.test(s))
     offer('protection', /制限/)

@@ -934,5 +934,13 @@
   "bikeKoshigaya": {
     "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
     "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+  },
+  "payGoods": {
+    "title": "厚生労働省　賃金の現物支給と労働協約",
+    "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_18.html"
+  },
+  "depositMeaning": {
+    "title": "厚生労働省　委託による貯蓄金の管理",
+    "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_35.html"
   }
 }

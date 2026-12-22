@@ -29,11 +29,11 @@ export const workScenarios = {
   'work-savings': {
     title: '会社は社内預金を強制できません',
     answer:
-      '社内預金は本人が任意で行うもので、会社が貯蓄金を管理するには労使協定などが必要です。賃金から積立金を引く場合には、賃金控除についての書面による労使協定も必要です。',
+      '社内預金は、本人の意思で勤務先にお金を預ける仕組みです。会社が貯蓄金を管理するには、労使協定の締結と届出などが必要です。賃金から積立金を引く場合には、賃金控除についての書面による労使協定も必要です。',
     limit:
       '給与明細、本人の申込み、協定や貯蓄金管理規程を確認し、強制された場合などは労働基準監督署等に相談してください。',
     refs: ['labor.18.1', 'labor.18.2', 'labor.24.1'],
-    sources: ['savingRules'],
+    sources: ['savingRules', 'depositMeaning'],
   },
   'trial-grounds': {
     title: '試用期間中も、採用を打ち切る理由の確認が必要です',
@@ -156,7 +156,19 @@ export const workScenarios = {
 
 export function scenarioAnswers(q: string, add: (id: keyof typeof workScenarios) => unknown) {
   if (fixedPay(q)) add('fixed-pay')
-  if (/社内預金|社内貯蓄|強制貯金/.test(q) && /給与|賃金|預け|貯蓄|天引き|控除|強制/.test(q))
+  if (
+    q
+      .split(/[。!?;]|それと|別件/)
+      .some(
+        (x) =>
+          /社内預金|社内貯蓄|強制貯金/.test(x) &&
+          (/給与|賃金|預け|貯蓄|天引き|控除|強制/.test(x) ||
+            /社内預金(?:制度)?(?:とは|って|の意味|の仕組み|について|を教|は何)/.test(x)) &&
+          !/金利|利息|利率|利子|利回り|税務|課税|確定申告|源泉徴収|預金保険|倒産|破産|保全措置|相続|時効|年率/.test(
+            x,
+          ),
+      )
+  )
     add('work-savings')
   if (onTrial(q)) add('trial-grounds')
   if (businessDismissal(q)) add('economic-dismissal')
