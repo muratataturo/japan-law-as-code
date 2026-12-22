@@ -355,3 +355,10 @@ test('未確認で結果が変わらない場合だけ案内し、語句から�
   assert.equal(readReply(getRule('cyclerear')!, 'reflector', {}, '赤色').kind, 'error')
   assert.equal(readReply(getRule('cyclebrake')!, 'performance', {}, '3m').kind, 'error')
 })
+
+test('信号の進行方向が複数なら信号の判定と右折の案内を併記し、右折を選んだと決めつけない', () => {
+  const q = '歩行者・自転車専用の歩行者用信号機で青信号なら自転車で右折か直進できますか？'
+  assert.deepEqual(observe(q).selected, ['lightphase'])
+  assert.deepEqual(new Set(guidesFor(q).map((g) => g.id)), new Set(['bike-signal', 'bike-turn']))
+  assert.deepEqual(roadFacts('cycleturn', q), {})
+})

@@ -1515,7 +1515,7 @@ export const cycleExamples: ConsultExample[] = [
     },
   },
   {
-    question: '年収5000万で税金の内訳は？ 別件で、ブレーキがない自転車で公道を走ってもいい？',
+    question: '年収5000万で税金の内訳は？ ブレーキがない自転車で公道を走ってもいい？',
     expected: ['salary', 'cyclebrake'],
     fields: {
       cyclebrake: {

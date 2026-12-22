@@ -4,6 +4,7 @@ import { journeys, parts } from '../checks/compound-journeys.ts'
 import { replayJourney } from '../checks/replay-journey.ts'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { verifyFile } from '../src/check-log.ts'
+import { readRequests } from '../src/consult/plan/requests.ts'
 import { rules } from '../src/registry.ts'
 
 test('複合質問から公開事例で回答し、全テーマの判定と引き継ぎ、未確定項目を照合する', async () => {
@@ -11,6 +12,9 @@ test('複合質問から公開事例で回答し、全テーマの判定と引�
   const seen = new Set<string>()
   const states = new Set<string>()
   for (const sample of journeys) {
+    const entries = readRequests(sample.question)
+    assert.equal(entries.length, 1, sample.id)
+    assert.equal(entries[0].initial.kind, 'plan', sample.id)
     const { turns, record } = await replayJourney(sample, engineId, consultId)
     assert.ok(turns.length >= 2)
     const cases = parts(sample)
