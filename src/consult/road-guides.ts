@@ -1,4 +1,4 @@
-import { outsideCyclePassing, unrelatedRoadUse } from '../router/road-duties.ts'
+import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
@@ -89,13 +89,12 @@ export const roadAdvice = {
     sources: ['bikeBook'],
   },
   'bike-stop': {
-    title: '「止まれ」は自転車にも適用されます',
+    title: '自転車に乗っているときは「止まれ」の指定に従います',
     answer:
-      '交通整理のない交差点で一時停止の指定があれば、停止線の直前で完全に止まります。線がなければ交差点の直前です。徐行だけでは足りません。',
-    limit:
-      '止まった後も左右などの安全を確認し、交差する道路の車両等の進行を妨げないようにします。信号や警察官の指示がある場合はその内容を確認します。',
-    refs: ['traffic.43.1'],
-    sources: ['bikeRisk', 'bikeRules'],
+      '乗車中、交通整理のない交差点で一時停止の指定があれば、停止線の直前で完全に止まります。線がなければ交差点の直前です。徐行だけでは足りません。止まった後も交差する車両などの進行を妨げないようにします。',
+    limit: pushingRule + '歩行者でも左右の安全を確認し、従うべき信号や警察官の指示を守ってください。',
+    refs: ['traffic.43.1', 'traffic.2.3'],
+    sources: ['bikeRisk', 'bikeRules', 'bikeTokyo'],
   },
   'road-crossing': {
     title: '横断しようとする歩行者がいれば手前で止まります',
@@ -269,12 +268,12 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
       q,
     )
   if (
-    /交通事故|(?:車|チャリ|走行中|バイク|歩行者|歩道|道路).{0,20}(?:事故|ぶつか|ぶつけ|衝突|はね[たら]|轢|ひかれ)/.test(
+    /交通事故|(?:車|チャリ|走行中|バイク|歩行者|歩道|道路).{0,20}(?:事故|接触(?:し|、|した|事故)|ぶつか|ぶつけ|衝突|はね[たら]|轢|ひかれ)/.test(
       q,
     ) &&
     (urgent ||
       (!later &&
-        /直後|通報|連絡|届け出|報告|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
+        /直後|通報|連絡|届け出|報告|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故|衝突|接触|ぶつか|ぶつけ).{0,120}(?:別れ|立ち去|走り去|現場を離れ|そのまま帰|そのまま行|けがはない|けががない|怪我はな|怪我がな|けがはなさ|けががなさ)|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
           q,
         )))
   )
@@ -322,7 +321,16 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   const rule = duty.test(q) || /[?？]$/.test(q)
   const ticketIssue = ticket.test(q) || police.test(q)
   const device = usesWhileRiding(q)
-  if (scope.route || p.general) add('bike-lane')
+  if (
+    scope.route ||
+    p.general ||
+    (scope.path &&
+      p.permissionQuestion &&
+      /車道.{0,16}(?:原則|通|走)|(?:原則|基本).{0,9}車道|(?:何|[0-9]+)(?:歳|才)(?:未満|以上|以下|まで|から)|年齢(?:制限|の条件)/.test(
+        q,
+      ))
+  )
+    add('bike-lane')
   else if (
     /逆走|右側通行|右側を?(?:走|通)|(?:車道|道路)の?右側/.test(q) &&
     !/歩道の右側|一方通行|右側を通過|側方通過/.test(q)

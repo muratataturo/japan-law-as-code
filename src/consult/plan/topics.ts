@@ -5,6 +5,7 @@ import { pensionQuestions } from './pension-context.ts'
 import { distinguishGoals } from './context-goals.ts'
 import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
+import { partialPremium } from './work-questions.ts'
 import { employmentScope } from './employment-context.ts'
 import { workTopics } from './workplace.ts'
 import { reviewContext } from './review-context.ts'
@@ -45,16 +46,15 @@ const supplements: Record<string, RegExp> = {
   repass: /再可決|再議決/,
   amendment: /改憲/,
 }
+const severanceNotice = '退職金や離職票の手続は対象外です。'
+const overtimeNotice = '残業代・割増賃金の金額は計算できません。法定の割増率は勤務の区分から確認できます。'
 const noticePatterns: [RegExp, string][] = [
-  [
-    /残業(?:代|手当)(?!の?割増率|は何[%割倍])|割増賃金(?!率|の率|は何[%割倍])|休日出勤手当/,
-    '残業代・割増賃金の金額は計算できません。法定の割増率は勤務の区分から確認できます。',
-  ],
+  [/残業(?:代|手当)(?!の?割増率|は何[%割倍])|割増賃金(?!率|の率|は何[%割倍])|休日出勤手当/, overtimeNotice],
   [
     /売上.{0,24}所得税|所得税.{0,24}売上/,
     '事業の売上から課税所得への換算はできません。事業の経費や所得控除などを反映済みの課税所得が必要です。',
   ],
-  [/(?<!死亡)退職金|離職票/, '退職金や離職票の手続は対象外です。'],
+  [/(?<!死亡)退職金|離職票/, severanceNotice],
   [
     /(?:失業(?:保険|手当|給付)|基本手当).{0,7}(?:日額|いくら|総額|金額|振り?込|給付制限)|給付制限期間/,
     '基本手当の日額や入金日、給付制限期間は対象外です。受給資格の月数、待期、所定給付日数を確認できます。',
@@ -217,10 +217,34 @@ export function topicsFor(question: string): Intake {
     topics.delete('income')
     withheld.push('income')
   }
+  if (/退職金|退職手当|退職所得/.test(s) && /所得税|税額|税金/.test(s))
+    notices.push(
+      '退職所得に関する税額は対象外です。退職金の総額を給与収入や課税所得として計算しないでください。',
+    )
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, withheld)
   parentingTopics(s, topics, notices, withheld)
   employmentScope(s, topics, withheld)
+  if (
+    !/離職票/.test(s) &&
+    notices.includes(severanceNotice) &&
+    (topics.has('finalpay') || /所得税|税額|税金/.test(s))
+  )
+    notices.splice(notices.indexOf(severanceNotice), 1)
+  if (topics.has('finalpay') && /退職金|退職手当/.test(s))
+    notices.push(
+      '通常の賃金について、請求後の支払期限を確認します。退職金の支給条件と支払日は退職金規程や雇用契約で別に確認してください。',
+    )
+  if (topics.has('careleave') && /記録|保存|保管/.test(s) && /義務|何年|期間/.test(s))
+    notices.push(
+      'ここで確認するのは介護休業を取れる日数と回数です。勤務先の記録の保存義務や保存年限は扱いません。',
+    )
+  if (topics.has('premium') && partialPremium(s) && notices.includes(overtimeNotice))
+    notices.splice(notices.indexOf(overtimeNotice), 1)
+  if (topics.has('premium') && partialPremium(s))
+    notices.push(
+      '時間帯と休日の種類から法定の割増率を確認します。未払額の確定には勤務記録と給与明細も必要です。',
+    )
   insuranceTopics(s, topics, notices, withheld)
   medicalTopics(s, topics, notices, withheld)
   successionTopics(s, topics, notices, withheld)

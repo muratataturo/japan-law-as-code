@@ -2,7 +2,7 @@
 // Identify a calculation only when the question requests a supported outcome.
 export const residentIds = new Set(['resplace', 'resbill', 'respay', 'respension', 'resexit'])
 const local = /住民税|[市区町村][・、]?[都道府県]民税|[市区町村都道府県]民税/
-const move = /引っ?越|引越し|ひっこし|転出|転入|転居|住所(?:変更|を移)|市外に移|他の?市(?:区町村)?に移/
+const move = /引[っき]?越|ひっこ[しす]|転出|転入|転居|住所(?:変更|を移)|市外に移|他の?市(?:区町村)?に移/
 const owner =
   /納付先|課税(?:先|地|する(?:のは|市|自治体))|納税地|(?:どこ|どちら|どっち|どの|前の市|旧住所|転居前|引っ?越し前|今の市|元の市|転居先).{0,14}(?:支払|払|納め|納付|課税)|(?:払う|納める|支払う|納付(?:先|する)|課税される|かかる).{0,6}(?:どこ|どちら|どっち|どの市|前の市|転居先)/
 const ordinary = /普通徴収|自分で納(?:め|付)|本人納付|納付書|[4四](?:回|期)(?:に分|で|分割)|第[1一]期/
@@ -18,6 +18,23 @@ const lump =
 const unrelated = /法人(?:住民税|の|市民税)|事業所税|固定資産税|軽自動車税|国外転出時課税|納付相談|納付猶予/
 const paperwork =
   /申告先|証明書|申告書|書き方|再発行|発行日|提出先|入手|異動届|問い合わせ|電話番号|用紙|送付先|申請先/
+// A bare "what happens to the local tax?" needs a concrete event. We
+// confirm a single domestic move or a final payroll before determining it.
+const generalChange =
+  /(?:どう(?:な|変わ|す)|どうしたら|どうやって(?:納め|払)|納め方|支払(?:い)?方|[都道府県市区町村住]民税(?:について|って|は|を教えて|の扱い)?$)/
+const specificGoal =
+  /年収|年俸|月給|給与収入|額面|いつ(?:まで|から|届)|なぜ|いくら|税率|税額|何円|計算|控除|減免|督促|払え|未納|通知書|[2二]通|所得|かかる|免除|申告|年金|非課税|給付|扶養|源泉|猶予|納期限|届出|取り消|払った|払済|納付済|支払済|特例|不要|いらな|無関係|関係な|ではな|じゃな|以外|除[いく]|死亡|亡く|相続|給料日/
+function overview(line: string, event: RegExp) {
+  return (
+    event.test(line) &&
+    local.test(line) &&
+    generalChange.test(line) &&
+    !specificGoal.test(line) &&
+    !/別件|転勤|単身赴任|家屋敷|退職金|退職所得|退職手当|外国|海外|国外|出国|入国|納税管理人|一時帰国|昨年|去年|一昨年|前年|翌年|来年|今年も/.test(
+      line,
+    )
+  )
+}
 export function residentRequests(question: string) {
   const hits = new Map<string, string>()
   const input = question.normalize('NFKC').replace(/\s/g, '')
@@ -39,8 +56,9 @@ export function residentRequests(question: string) {
     const context = local.test(line) ? line : next,
       detail = local.test(line) ? next : line
     if (
-      (move.test(detail) && owner.test(context)) ||
-      (retire.test(detail) && lump.test(context)) ||
+      (move.test(detail) && (owner.test(context) || (line === detail && overview(detail + context, move)))) ||
+      (retire.test(detail) &&
+        (lump.test(context) || (line === detail && overview(detail + '、' + context, retire)))) ||
       (/年税額|普通徴収|特別徴収|天引き|仮徴収|年金から/.test(context) &&
         (grouped.test(detail) || split.test(detail) || /本徴収(?:額|はいくら)/.test(detail))) ||
       (/年税額|普通徴収|特別徴収|天引き|仮徴収/.test(detail) &&
@@ -65,16 +83,18 @@ export function residentRequests(question: string) {
     }
     if (
       move.test(line) &&
-      owner.test(line) &&
-      !/二重|両方から|申告(?:する|の|は)|海外|外国|国外|住所不定|単身赴任/.test(line)
+      (owner.test(line) || overview(line, move)) &&
+      !/二重|両方から|申告(?:する|の|は)|海外|外国|国外|出国|入国|住所不定|単身赴任|家屋敷|納税管理人/.test(
+        line,
+      )
     )
       add('resplace', move)
     if (
       retire.test(line) &&
-      lump.test(line) &&
+      (lump.test(line) || (overview(line, retire) && !move.test(line))) &&
       !/退職(?:金|手当|所得)に(?:かかる|係る)|退職所得の住民税|退職金の住民税/.test(line)
     )
-      add('resexit', lump)
+      add('resexit', lump.test(line) ? lump : retire)
     if (
       /できない|できません|督促|差押|引かれない|引かれていない|引かれません|支払えない|納められない|ではなく|じゃなく|天引きされない|保育料|給付金|家賃|返済額|月額の?手取り/.test(
         line,

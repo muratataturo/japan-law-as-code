@@ -1665,5 +1665,19 @@
     "sha256": "6a4006ae257d198bfa82b45ee09f10e312df246115d7c73ae6572dd107c0999d",
     "bytes": 56602,
     "checked": "2026-12-22"
+  },
+  "twoMunicipalities": {
+    "title": "さいたま市　別の市からも納税通知書が届いた場合",
+    "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p002717.html",
+    "sha256": "0bea20b7664d0e7da1f3e5852620f949c68af2e0a212dfae1152c35d8829e87a",
+    "bytes": 33526,
+    "checked": "2026-12-22"
+  },
+  "twoNotices": {
+    "title": "さいたま市　同じ市で通知書が複数になる例",
+    "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p001722.html",
+    "sha256": "3d6260ab077dc62a4e5b83d0cd44dc1eb9aa6926b9a1d764dfbe1d0dc6700158",
+    "bytes": 33482,
+    "checked": "2026-12-22"
   }
 }

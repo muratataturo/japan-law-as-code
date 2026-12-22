@@ -28,6 +28,23 @@ const actor = /歩行者|徒歩|歩(?:き|いて|く|行中)|歩く人|人が(?:
 const noMark = subjects.unmarked
 const stopped =
   /(?:路上)?駐車(?:中|した|して|車)|停止(?:中|車|し(?:た|て)|の車)|[止停]ま(?:った|って|る)(?:いる|いた|る)?(?:前の|別の|他の)?(?:車|バス)|停車(?:中|した|して|車)/
+// A driver stopping for a pedestrian is not a second vehicle hiding
+// the crossing. Keep stopped vehicles and overtaking separate.
+const yielding =
+  /(?:一時)?停止し(?:て|た)(?=(?:[、,]?(?:歩行者|人(?:が|を)|横断|渡|先に|譲|待|ゆず|通過|確認)|[。!?]|$))/g
+export const incidentalPath = /歩道(?:よりも?車道|(?:の|が)ある(?:道路|道)の車道)/
+export const onSide = /車道寄り|車道(?:側|がわ)|車道より(?:を|に寄|で|の部分|の場所|の端)|歩道の中央より車道/
+export const pushingRule =
+  '二輪・三輪の自転車を降りて押して歩く人は、側車付きや他の車両をけん引する場合を除き、歩行者として扱われます。'
+export const pushingNotice = pushingRule + 'ここで確認するのは乗車中の一時停止です。'
+export function bicycleOnFoot(text: string) {
+  const push = /押し歩|押して|手押し|降りて(?:歩|通)|降りてから/.test(text) && bike.test(text)
+  const riding =
+    /(?:自転車|チャリ)(?:に乗(?:っ|る|り)|を運転|で走|の走行)|乗車中|乗った(?:時|とき|まま)|乗っている/.test(
+      text,
+    )
+  return { push, riding }
+}
 const over =
   /追い?[越抜ぬこ][しすいせさ]|追い?[越抜]|[抜ぬ](?:く|い|け|き)|側方|(?:脇|わき|横)を(?:通|すり)|前(?:方)?に出/
 const jam =
@@ -43,6 +60,20 @@ export const parkedAtCrossing =
 const parking = /駐停車|駐車|停車禁止|駐輪|停めて(?:も|いい)|[停止]める場所|何分(?:まで|間)|客待ち|客を降ろ/
 const ridingOther =
   /キック(?:ボード|スケーター)|オートバイ|自動二輪|原付|モペット|フル電動|手押し|押し歩|押して|自転車以外/
+
+function asksToStop(q: string, comparing: boolean) {
+  if (/交差点/.test(q)) return true
+  if (!/標識|標示/.test(q)) return false
+  if (comparing) return true
+  if (/止まれの意味|語源|何色|止まれに似|標識の値段/.test(q)) return false
+  if (ridingOther.test(q) && !/自転車(?:に乗|を運転|で走|の走行)/.test(q)) return false
+  // The text displayed on the sign is not itself a request for a decision.
+  const rest = q.replace(/[「『]?(?:止まれ|とまれ)[」』]?/g, '')
+  return (
+    /ところ|場所|運転|に乗|で走|通過|進入|見かけ|あった|標識の前|標識のある/.test(q) &&
+    /止ま(?:る|り|ら|った|れ)|停まる|停止する/.test(rest)
+  )
+}
 
 // Keep each manoeuvre with its own place when a question compares several.
 export function dutyClauses(s: string) {
@@ -68,7 +99,13 @@ export function dutyRequests(text: string) {
     return found
   const s = text.normalize('NFKC').replace(/\s/g, '')
   if (/海外|外国の|日本以外|米国|アメリカ|英国|イギリス|韓国|ドイツ|フランス|中国で/.test(s)) return found
-  for (const q of dutyClauses(s)) {
+  const { push, riding } = bicycleOnFoot(s)
+  // Keep a stopped vehicle next to the question about passing it.
+  const together = s.replace(
+    /((?:横断歩道|自転車横断帯|停止車|停止している車|停車中の車)[^。!?;]{0,43})。(?:その)?(?=(?:横|わき|脇|側方)を(?:通|抜))/g,
+    '$1、',
+  )
+  for (const q of dutyClauses(together)) {
     if (
       !q ||
       irrelevant.test(q) ||
@@ -95,7 +132,7 @@ export function dutyRequests(text: string) {
     const isUnmarked = noMark.test(q)
     const passing = over.test(q)
     const blocked = jam.test(q)
-    const carStopped = stopped.test(q)
+    const carStopped = stopped.test(q.replace(yielding, ''))
     const crossing = subjects.crossblind.test(q)
     add(
       'walkedge',
@@ -120,9 +157,11 @@ export function dutyRequests(text: string) {
     add(
       'bikefoot',
       cyclist &&
-        /通行指定部分|車道寄り|徐行|歩行者.{0,10}(?:妨げ|よけ|避け|いたら|優先)|一時停止|走る位置|指定部分|時速|速度|何キロ/.test(
-          q,
-        ) &&
+        !incidentalPath.test(q) &&
+        (onSide.test(q) ||
+          /通行指定部分|徐行|歩行者.{0,10}(?:妨げ|よけ|避け|いたら|優先)|一時停止|走る位置|指定部分|時速|速度|何キロ/.test(
+            q,
+          )) &&
         !/徐行の意味|徐行とは|歩道橋|路側帯|ベル|ど(?:れ|の|ちら|っち)の?信号|信号(?:機)?.{0,8}(?:従|守|見る)/.test(
           q,
         ),
@@ -167,13 +206,14 @@ export function dutyRequests(text: string) {
     add(
       'stopline',
       !rail &&
+        (!push || riding || /自動車|乗用車|トラック|タクシー/.test(q)) &&
         !/歩道|止まれもない|歩行者を妨げ/.test(q) &&
         !crossing &&
         !emergency &&
         !school &&
         !/赤点滅|点滅信号|環状交差点/.test(q) &&
         (/停止位置|停止線|どこ|位置|手前|直前|何m|何メートル|標識がない|指定なし/.test(q) ||
-          (stopSign && /交差点/.test(q))),
+          (stopSign && asksToStop(q, push && riding))),
     )
     add(
       'slowzone',

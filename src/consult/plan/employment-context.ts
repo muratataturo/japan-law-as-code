@@ -10,10 +10,11 @@ export const businessDismissal = (q: string) =>
   !fixedPay(q) &&
   (!/所得税|住民税|課税|損金|退職所得|相続税|法人税|確定申告/.test(q) ||
     /解雇(?:の|は|が)(?:有効|無効|正当)|解雇理由|整理解雇の(?:条件|要件)/.test(q)) &&
-  /整理解雇|リストラ|(?:経営|業績|業務|売上).{0,10}(?:悪化|不振|苦し|低迷)|人員削減|経営上の理由|赤字経営/.test(
+  /整理解雇|リストラ|(?:経営|業績|業務|売上).{0,10}(?:悪化|不振|苦し|低迷|悪い|落ち込|伸びない)|人員削減|経営上の理由|赤字経営/.test(
     q,
   ) &&
-  /解雇|クビ|辞めなければ|辞めさせ|退職しなければ/.test(q)
+  (/解雇|クビ|辞めなければ|辞めさせ|退職しなければ/.test(q) ||
+    /(?:辞め|退職し|退社し)てもら(?:う|います).{0,16}(?:言い渡|告げ|通告|命じ|通知|申し渡|一方的)/.test(q))
 export const businessReasonOnly = (q: string) =>
   businessDismissal(q) &&
   /理由|具体的な説明|辞めなければ|解雇されても|人選|退職しか/.test(q) &&
@@ -122,6 +123,24 @@ export function employmentScope(s: string, topics: Map<string, string>, withheld
     !/有給|有休|年次有給|年休(?:の|を|は|が|何)/.test(s)
   )
     drop('leave')
+  // Counting old absences and preserving company records require different
+  // evidence from a request for the statutory number of days.
+  if (
+    /介護休業/.test(s) &&
+    /記録.{0,26}(?:保存|保管|義務|必要)|(?:保存|保管)(?:期間|義務|しておく)|前職|前の(?:会社|勤務先|職場)|転職前|他社|別の会社|雇用主が変わ/.test(
+      s,
+    ) &&
+    !/(?:別に|ほかに|それと|あわせて|それぞれ).{0,24}介護休業.{0,12}(?:上限|何日|何回)/.test(s) &&
+    !s
+      .split(/[。!?;]/)
+      .some(
+        (part) =>
+          /介護休業.{0,10}(?:上限|何日|何回)/.test(part) &&
+          !/前職|前の(?:会社|勤務先|職場)|転職前|他社|別の会社|雇用主が変わ/.test(s) &&
+          !/記録|保存|保管/.test(part),
+      )
+  )
+    drop('careleave')
   if (/社内預金|社内貯蓄/.test(s) && !/法定利率|民法(?:第)?404条/.test(s)) drop('interest')
   if (
     /介護休業/.test(s) &&

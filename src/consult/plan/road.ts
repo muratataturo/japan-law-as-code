@@ -1,4 +1,7 @@
 import {
+  bicycleOnFoot,
+  pushingNotice,
+  incidentalPath,
   dutyClauses,
   dutyIds,
   dutyRequests,
@@ -39,6 +42,7 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     !dutyClauses(s).some((q) => !parkedAtCrossing.test(q) && /駐車|停車|停め|駐停車/.test(q))
   )
     topics.delete('nostop')
+  if (requests.has('stopline') && bicycleOnFoot(s).push) notices.push(pushingNotice)
   if (scope.route && !topics.has('sidewalk'))
     topics.set('sidewalk', s.match(/車道|どこを|道路/)?.[0] ?? '自転車')
   if (/自転車|チャリ/.test(s)) {
@@ -46,7 +50,12 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       const term = s.match(cues[id])?.[0]
       if (!term || topics.has(id)) continue
       if (/二輪車|オートバイ|バイク|自動二輪|原付|電動キック|自転車以外/.test(s)) continue
-      if (id === 'sidewalk' && !/通行|走れ|通れる|走る|走って|歩道は|歩道の|歩道[?。、]|歩道と/.test(s))
+      if (
+        id === 'sidewalk' &&
+        !/通行|走れ|通れる|通って(?:も|いい|よい|構わ)|走る|走って|歩道に乗り入れ|歩道は|歩道の|歩道[?。、]|歩道と/.test(
+          s,
+        )
+      )
         continue
       topics.set(id, term)
     }
@@ -55,7 +64,7 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     topics.has('sidewalk') &&
     dutyClauses(s)
       .filter((q) => /(?<!横断)歩道|車道/.test(q))
-      .every((q) => unrelatedRoadUse.test(q)) &&
+      .every((q) => unrelatedRoadUse.test(q) || incidentalPath.test(q)) &&
     !scope.route
   )
     topics.delete('sidewalk')

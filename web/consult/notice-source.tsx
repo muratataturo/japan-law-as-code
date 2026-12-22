@@ -1,3 +1,4 @@
+import { pushingNotice } from '../../src/router/road-duties.ts'
 import { estateNotices } from '../../src/consult/plan/inheritance-tax.ts'
 import { inheritanceGuides as guides } from '../../src/rules/inheritanceTax.ts'
 import { External } from '../ui.tsx'
@@ -23,6 +24,10 @@ const links = new Map<string, [string, string]>([
 ])
 
 export function NoticeSource({ text }: { text: string }) {
+  if (text === pushingNotice)
+    return (
+      <External href="https://laws.e-gov.go.jp/law/335AC0000000105#Mp-At_2">道路交通法 第2条第3項</External>
+    )
   if (text === estateNotices.credit)
     return (
       <>

@@ -1,5 +1,5 @@
 import { salarySubject } from './context-goals.ts'
-import { residentTax, separateTaxRequests } from './tax-questions.ts'
+import { partTimeEstimate, residentTax, separateTaxRequests } from './tax-questions.ts'
 import { familyTransfer } from './family-transfer.ts'
 import { yen } from '../../router/inputs.ts'
 import type { Facts } from '../../engine.ts'
@@ -24,6 +24,7 @@ export function salaryIntent(question: string) {
     return false
   if (/住民税(?:の|が|を)?(?:滞納|支払方法|納付方法|納付期限|通知書|納税証明)/.test(s) && !annual.test(s))
     return false
+  if (partTimeEstimate(s)) return true
   const context = annual.test(s) || /会社員|サラリーマン|月給|給与(?:明細|所得|額)?|給料/.test(s)
   if (
     specific.test(s) ||
@@ -64,7 +65,7 @@ export function yenAmount(input: string) {
 }
 
 const amount = String.raw`(?:[〇零一二三四五六七八九十百千万億\d]+(?:,[〇零一二三四五六七八九十百千万億\d]+)*)(?:円)?`
-const labels = String.raw`(?:額面年収|給与年収|額面で年間|年収|年俸|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
+const labels = String.raw`(?:(?:(?<!ア)パート(?:タイマー)?|(?:アル)?バイト)(?:の)?(?:給与|給料|収入|代)(?:が|は|の)?年(?:間|額)?|額面年収|給与年収|額面で年間|年収|年俸|(?:給料|給与|額面)(?:は|が|の)?年(?:額)?|給与収入|年間の?給与(?:収入|額)?|給与年額|年間支給額|給与の支払金額)`
 const insurance = String.raw`(?:(?:年間の?|年額)?(?:社会保険料(?:控除)?|社保(?:料|控除)?)(?:の)?(?:年額|年間|合計額|合計|総額|控除額)?)`
 const glue = String.raw`(?:が|は|:|=|の|で|として)?(?:税込み?|額面|年額)?`
 const lead =
@@ -298,6 +299,7 @@ export function salaryFacts(text: string): Facts {
   if (multipleAmounts(s) || salaryPair(text)) return {}
   const facts: Facts = {}
   if (
+    !/(?:娘|息子|子供|子ども|父|母|夫|妻|配偶者|彼女|友人)の(?:パート|(?:アル)?バイト)/.test(s) &&
     !rent.test(s) &&
     (!s.includes('額面で年間') ||
       (/給与|給料|会社員|サラリーマン|勤務先|パート|アルバイト/.test(s) &&

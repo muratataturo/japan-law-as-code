@@ -1,3 +1,4 @@
+import { bicycleOnFoot } from '../router/road-duties.ts'
 import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
@@ -25,7 +26,7 @@ export type Guidance = {
   refs: string[]
   sources: SourceKey[]
 }
-export type Guide = Guidance & { initialOffice?: number } & (
+export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -273,6 +274,17 @@ export const guides: Guide[] = [
   },
 ]
 export const guideLinks = { ...links, ...locations }
+// Exported views are fixed, named variants. The record never contains the question.
+export function onFootGuide(g: Guide): Guide {
+  if (g.id !== 'bike-stop') throw Error('この案内に押し歩きの説明はありません。')
+  return {
+    ...g,
+    view: 'on-foot',
+    title: '降りて押して歩くときは原則として歩行者です',
+    answer: g.limit,
+    limit: g.answer,
+  }
+}
 export function guidesFor(text: string) {
   if (!text.trim() || text.length > 300) return []
   const q = text.normalize('NFKC').replace(/\s/g, '')
@@ -348,7 +360,11 @@ export function guidesFor(text: string) {
       )
     })
   })
-  return matched.map((g) => (g.id === 'road-office' ? { ...g, initialOffice: initialOffice(q) } : g))
+  return matched.map((g) => {
+    if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
+    if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)
+    return g
+  })
 }
 export function resolveRef(ref: string) {
   const [key, num, n] = ref.split('.')
