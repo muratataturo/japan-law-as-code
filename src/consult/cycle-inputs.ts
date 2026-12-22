@@ -34,6 +34,13 @@ function dimensions(s: string, cm: Convert): Facts {
 // Never infer a compliant brake, reflector, tail lamp, unobstructed
 // crossing, or a legally unavoidable detour just from its colloquial name.
 export function cycleFacts(id: string, plain: string, cm: Convert): Facts {
+  // A user already in the measurement form may answer with the exact
+  // field label. No vehicle type is inferred for a free-standing question.
+  if (
+    id === 'cyclefit' &&
+    /^車体の(?:長さ|幅)(?:は|が|:|=)?\d[\d.a-zA-Zセンチメートル]*(?:です)?[。.]?$/.test(plain)
+  )
+    return dimensions(plain, cm)
   const parts = cycleClauses(plain).filter((q) => cycleRequests(q).has(id))
   if (parts.length !== 1) return {}
   const s = parts[0]
