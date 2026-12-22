@@ -81,7 +81,7 @@ test('手元の複合質問を複数選択で評価し、履歴も本文入り�
   await expect(run).toBeDisabled()
   for (const id of ['alcohol', 'tobacco']) {
     await search.fill(id)
-    const opt = page.locator('.faq-options button').filter({ hasText: id })
+    const opt = page.locator('.faq-options button').filter({ has: page.getByText(id, { exact: true }) })
     await opt.click()
     await expect(opt).toHaveAttribute('aria-pressed', 'true')
   }

@@ -41,7 +41,26 @@ export type Plan = {
   notices: string[]
   active?: string
 }
-export const isComplete = (p: Part) => p.confirmed || progress(p.session).stage === 'review'
+// A review triggered solely by inferred values has no submitted answer yet.
+// Keep the overview, next topic and exported receipt in sync.
+export const isComplete = (p: Part) =>
+  p.confirmed || (!!p.session.last && progress(p.session).stage === 'review')
+
+export function acknowledgeReview(plan: Plan): Plan {
+  const item = itemFor(plan)
+  const { session } = item
+  const last = session.proposed.at(-1)
+  if (
+    session.last ||
+    item.confirmed ||
+    !last ||
+    progress(session).stage !== 'review' ||
+    !session.proposed.every((key) => Object.hasOwn(session.facts, key))
+  )
+    throw Error('確認待ちの読み取り内容がありません。')
+  // This acknowledges the read-back only. The legal result remains under review.
+  return replace(plan, { ...item, session: { ...session, last, proposed: [] } })
+}
 const idOf = (p: Part) => p.session.rule.id
 export function planNotices(plan: Plan) {
   const ids = new Set(plan.items.map(idOf))

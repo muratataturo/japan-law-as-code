@@ -62,6 +62,8 @@ function peek(item: Part, plan: Plan) {
     }
   }
   if (isComplete(item)) return { title: decision.headline, text: decision.detail, action: '結果と根拠' }
+  if (stage === 'review')
+    return { title: '読み取りを確認', text: 'この条件では個別の確認が必要です。', action: '条件を見る' }
   if (stage === 'ready')
     return { title: '条件を確認', text: '内容を確認すると、結果を表示します。', action: '条件を見る' }
   if (decision.status === 'invalid') return { title: '入力の確認', text: decision.detail, action: '修正する' }
