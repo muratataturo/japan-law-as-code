@@ -1,0 +1,117 @@
+{
+  "format": "jp-law-ask-sixth/v1",
+  "candidate": "37cf5d710853e13b27b2ee873d889658d7aac742",
+  "reference": "b7431b78194cb8d58ca5f63422af7415f70a6422",
+  "asOf": "2026-12-18",
+  "labelsBy": "Codex",
+  "maxLength": 300,
+  "minSkeleton": 5,
+  "suffix": "この説明は正しいですか？",
+  "pairs": "jp-law-faq-pairs-v1",
+  "groups": [
+    "consult",
+    "road",
+    "two",
+    "mixed"
+  ],
+  "needsImage": [
+    "ish1-7",
+    "saitama-6",
+    "hyogo-11",
+    "hyogo-17"
+  ],
+  "sources": [
+    {
+      "id": "labor",
+      "owner": "長野県",
+      "title": "労働相談Q&A 質問一覧",
+      "count": 47,
+      "url": "https://www.pref.nagano.lg.jp/rodokoyo/sangyo/rodo/sodan/rodo/sodan/qa.html",
+      "terms": "https://www.pref.nagano.lg.jp/koho/kensei/koho/homepage/riyo.html"
+    },
+    {
+      "id": "tax",
+      "owner": "塩尻市",
+      "title": "市民税・県民税のQ&A",
+      "count": 111,
+      "url": "https://www.city.shiojiri.lg.jp/soshiki/3/3211.html",
+      "terms": "https://www.city.shiojiri.lg.jp/site/userguide/21522.html"
+    },
+    {
+      "id": "benefit",
+      "owner": "堺市",
+      "title": "児童手当に関するよくある質問",
+      "count": 25,
+      "url": "https://www.city.sakai.lg.jp/kosodate/hughug/kosodatekankyo/kosodate/20260331-jiteqa.html",
+      "terms": "https://www.city.sakai.lg.jp/aboutweb/linkchosakuken.html"
+    },
+    {
+      "id": "ish1",
+      "owner": "石川県警察",
+      "title": "自転車ルール・マナー問題集1",
+      "count": 10,
+      "url": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/documents/9df367f11038bb0b690e3e0b869d9785.pdf",
+      "terms": "https://www.pref.ishikawa.lg.jp/kenkei/p004/policy/index.html",
+      "pages": 1,
+      "listing": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/trafficsafety067.html"
+    },
+    {
+      "id": "ish2",
+      "owner": "石川県警察",
+      "title": "自転車ルール・マナー問題集2",
+      "count": 10,
+      "url": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/documents/02a5d1ff45c30906f7b6a495aee2436b.pdf",
+      "terms": "https://www.pref.ishikawa.lg.jp/kenkei/p004/policy/index.html",
+      "pages": 1,
+      "listing": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/trafficsafety067.html"
+    },
+    {
+      "id": "ish3",
+      "owner": "石川県警察",
+      "title": "自転車ルール・マナー問題集3",
+      "count": 10,
+      "url": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/documents/dda7204b7bf258ba7ad926895f5c7a9c.pdf",
+      "terms": "https://www.pref.ishikawa.lg.jp/kenkei/p004/policy/index.html",
+      "pages": 1,
+      "listing": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/trafficsafety067.html"
+    },
+    {
+      "id": "ish4",
+      "owner": "石川県警察",
+      "title": "自転車ルール・マナー問題集4",
+      "count": 10,
+      "url": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/documents/82362e5cc62734a2cae7a9a30a4a682e.pdf",
+      "terms": "https://www.pref.ishikawa.lg.jp/kenkei/p004/policy/index.html",
+      "pages": 1,
+      "listing": "https://www.pref.ishikawa.lg.jp/kenkei/p025/kotsu/jitensha/trafficsafety067.html"
+    },
+    {
+      "id": "hyogo",
+      "owner": "兵庫県警察",
+      "title": "自転車交通安全テスト 令和7年度",
+      "count": 30,
+      "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/charipro/data/koukou_test07.pdf",
+      "terms": "https://www.police.pref.hyogo.lg.jp/sonota/disclaimer.htm",
+      "pages": 2
+    },
+    {
+      "id": "saitama",
+      "owner": "埼玉県警察",
+      "title": "確認テスト 自転車の安全利用",
+      "count": 10,
+      "url": "https://www.police.pref.saitama.lg.jp/documents/17808/tesuto.pdf",
+      "terms": "https://www.police.pref.saitama.lg.jp/riyokiyaku.html",
+      "pages": 1
+    },
+    {
+      "id": "tottori",
+      "owner": "鳥取県",
+      "title": "自転車の交通ルールと安全な乗り方テスト",
+      "count": 25,
+      "url": "https://www.pref.tottori.lg.jp/secure/526937/%E8%87%AA%E8%BB%A2%E8%BB%8A%E3%81%AE%E4%BA%A4%E9%80%9A%E3%83%AB%E3%83%BC%E3%83%AB%E3%81%A8%E5%AE%89%E5%85%A8%E3%81%AA%E4%B9%97%E3%82%8A%E6%96%B9%E3%83%86%E3%82%B9%E3%83%88.pdf",
+      "terms": "https://www.pref.tottori.lg.jp/9314.htm",
+      "pages": 2,
+      "listing": "https://www.pref.tottori.lg.jp/148471.htm"
+    }
+  ]
+}
