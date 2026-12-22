@@ -47,3 +47,35 @@
 - 主集計から一部のみ対応の設問を除き、[固定済みの合成手順](../checks/external/pair.ts)で別件を連結します。違う判定2件、判定と対象外の組合せの2群です。合成は別に集計し、分割後の順序を含めて各件に判定、案内が正しく対応したかも測ります。入力値は原問でのみ採点します。
 
 これは最初の応答を測る検査です。法解釈や税額、最終結論の正しさ、聞き返しの後の解決率はこの試験だけでは分かりません。
+
+## 採点前の抽出
+
+[採否を含む全行の一覧](../checks/external/fourth.json)は[計画版](https://github.com/muratataturo/japan-law-as-code/tree/df40b5b1d496beadda8e1f3f249a0434ecbdaaa2)の後に作成しました。過去の質問3,381行（重なりを含む）、その1,346ページ、対象版の例1,179件と根拠346ページを照合しました。
+
+| 出典 | 抽出 | 以前と同じページ | 判定・案内の資料 | 今回内の重複 | 採用 |
+|---|---:|---:|---:|---:|---:|
+| 厚生労働省 | 35 | 16 | 2 | 0 | 17 |
+| 広島市 | 65 | 0 | 0 | 1 | 64 |
+| 越谷市 | 7 | 0 | 0 | 0 | 7 |
+| 宮城県警察 | 47 | 0 | 0 | 0 | 47 |
+| 主集計 | 154 | 16 | 2 | 1 | 135 |
+| 別枠の警視庁 | 8 | 0 | 0 | 0 | 8 |
+
+主集計のうち交通の内訳は14件です。広島市のうち、管理番号の直後に英字の d が一つ残るリンクでは、番号と一緒に末尾の d を除きました。第一回の抽出後、31ページを取得し直して同じ指紋を再現しました。
+
+## 再現手順
+
+履歴を含むGitリポジトリ、Node.js 24、Python 3を使います。前の回の取得済みファイルは再利用できます。原本は `.local/external` 内で処理し、質問や回答の本文をリポジトリには含めません。
+
+```sh
+npm ci
+npm run external:sample -- download
+npm run external:municipal -- download
+npm run external:second -- download
+npm run external:third -- download
+npm run external:fourth -- download
+npm run external:fourth
+VERIFY_FOURTH=1 node --test test/external-fourth.test.ts
+```
+
+[抽出処理](../checks/external/fourth.ts)がページの境界・目次の階層・番号・件数を確認します。掲載内容が変わったときは一覧の指紋と比較して不一致を報告します。第三者のサイトでの修正・削除により原本を取得できなくなる可能性があります。

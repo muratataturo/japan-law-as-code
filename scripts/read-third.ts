@@ -32,11 +32,15 @@ async function priorExamples() {
     readFileSync(name).equals(execFileSync('git', ['show', thirdProtocol + ':' + name])),
     '計画に変更があります。',
   )
+  return pinnedExamples(plan.candidate)
+}
+
+export async function pinnedExamples(candidate: string) {
   const dir = resolve(mkdtempSync(thirdDir + '/pinned-'))
   const tar = dir + '/fixed.tar'
   const uri = (file: string) => pathToFileURL(dir + '/' + file).href
   try {
-    execFileSync('git', ['archive', '--format=tar', '-o', tar, plan.candidate, 'src', 'checks', 'data'])
+    execFileSync('git', ['archive', '--format=tar', '-o', tar, candidate, 'src', 'checks', 'data'])
     execFileSync('tar', ['-xf', tar, '-C', dir])
     const q: typeof import('../checks/questions.ts') = await import(uri('checks/questions.ts'))
     const c: typeof import('../checks/compound.ts') = await import(uri('checks/compound.ts'))
@@ -96,5 +100,5 @@ export async function readThird(check = true) {
       JSON.parse(readFileSync(thirdFile, 'utf8')),
       '第3回の原問・抽出範囲・重複判定に変更があります。',
     )
-  return result
+  return { ...result, prior: [...earlier, ...entries] }
 }

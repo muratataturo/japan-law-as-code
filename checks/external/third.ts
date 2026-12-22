@@ -30,7 +30,7 @@ export function workPages(html: string) {
     throw Error('労働相談の掲載順または件数を確認してください。')
   return links
 }
-function clean(text: string) {
+export function clean(text: string) {
   const q = text
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<\/?(?:br|p|span|strong|a|b|em|u|font|sup|ul|li)\b[^<>]*>/gi, '')
@@ -99,7 +99,7 @@ type Bucket =
   | 'within-third'
   | 'selected'
 const key = (url: string) => pageKey(new URL(url))
-function bank(items: string[]) {
+export function bank(items: string[]) {
   const all = new Set(items.map(skeleton))
   const features = [...all].map(grams)
   return {
