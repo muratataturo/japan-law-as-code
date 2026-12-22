@@ -1679,5 +1679,47 @@
     "sha256": "3d6260ab077dc62a4e5b83d0cd44dc1eb9aa6926b9a1d764dfbe1d0dc6700158",
     "bytes": 33482,
     "checked": "2026-12-22"
+  },
+  "careOffice": {
+    "title": "東京都　仕事と介護の両立に関する質問と回答",
+    "url": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/faq",
+    "sha256": "11999a139b55d7976f34e1dfdab498c422e0b210aa28e9e935fbd75b1eb24b65",
+    "bytes": 56086,
+    "checked": "2026-12-22"
+  },
+  "careBusiness": {
+    "title": "厚生労働省　介護離職防止のための雇用環境整備、個別周知と意向確認",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/law-amendment/",
+    "sha256": "3a0510231f67da640fecb42eb62772a8a52ffd7239219fff28ac8460e92e12ed",
+    "bytes": 26392,
+    "checked": "2026-12-22"
+  },
+  "careShortLeave": {
+    "title": "厚生労働省　介護休暇の対象・時間単位と給与",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/",
+    "sha256": "61a5cae2c86e5a26598311457eb8bcc852e01a69a694782ecf1d3f5cd62b16f1",
+    "bytes": 21277,
+    "checked": "2026-12-22"
+  },
+  "careInsurance": {
+    "title": "厚生労働省　介護休業給付の対象と申請手続",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html",
+    "sha256": "d867507b8f458ed5b3a506fadee1ad9236a37b01a6647328414cd9f80b827d2f",
+    "bytes": 71244,
+    "checked": "2026-12-22"
+  },
+  "careCorporate": {
+    "title": "厚生労働省　仕事と介護の両立支援に向けた資料集案（介護保険の利用など）",
+    "url": "https://www.mhlw.go.jp/content/11909000/001512330.pdf",
+    "sha256": "5f7a438a4e08557a602af2244a985cea8a70bbed7dcf6adc7ddf39e00e57c115",
+    "bytes": 7149971,
+    "checked": "2026-12-22"
+  },
+  "careFee": {
+    "title": "厚生労働省　介護保険の加入・認定と利用者負担（1・3ページ）",
+    "url": "https://www.mhlw.go.jp/content/12300000/001564291.pdf",
+    "sha256": "edabfc3e74983fb5fd823164b0085e5008af198d1e499c935bf849396e6ad29c",
+    "bytes": 827251,
+    "checked": "2026-12-22"
   }
 }

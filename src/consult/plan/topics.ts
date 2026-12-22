@@ -237,7 +237,7 @@ export function topicsFor(question: string): Intake {
     )
   if (topics.has('careleave') && /記録|保存|保管/.test(s) && /義務|何年|期間/.test(s))
     notices.push(
-      'ここで確認するのは介護休業を取れる日数と回数です。勤務先の記録の保存義務や保存年限は扱いません。',
+      'ここで判定するのは介護休業を取れる日数と回数です。記録の保存義務は案内で確認し、個々の書類の保存期間は別に確認してください。',
     )
   if (topics.has('premium') && partialPremium(s) && notices.includes(overtimeNotice))
     notices.splice(notices.indexOf(overtimeNotice), 1)

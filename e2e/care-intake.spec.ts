@@ -1,0 +1,76 @@
+import { readFile } from 'node:fs/promises'
+import { expect, test, type Page } from '@playwright/test'
+import { checkA11y } from './support.ts'
+
+async function ask(page: Page, question: string, width = 390) {
+  await page.setViewportSize({ width, height: 844 })
+  await page.goto('./#ask')
+  await page.locator('#consult-input').fill(question)
+  await page.locator('#consult-input').press('Enter')
+}
+async function fits(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+}
+test('勤務先の変更だけでは前職の日数を引かない。案内本文・公的資料・条文を保存し照合できる', async ({
+  page,
+}) => {
+  await ask(page, '勤務先が変わり前に介護休業を取った。今の勤め先に引き継ぐ？', 320)
+  const options = page.getByRole('group', { name: '前提を選ぶ' })
+  await expect(options).toContainText('同じ会社で異動')
+  await expect(options).toContainText('引継ぎの有無が不明')
+  await fits(page)
+  await options.getByRole('button', { name: /別の会社に転職/ }).click()
+  const guide = page.locator('.guide[open]')
+  await expect(guide).toContainText('前職での取得日数は今の勤務先の枠から引きません')
+  await expect(guide).toContainText('第11条第2項')
+  await expect(guide).toContainText('東京都')
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '前提を選び直す' })).toBeVisible()
+  await fits(page)
+  await checkA11y(page)
+  const save = page.waitForEvent('download')
+  await guide.getByRole('button', { name: '案内と根拠を保存' }).click()
+  const path = await (await save).path()
+  const source = await readFile(path, 'utf8')
+  expect(source).not.toContain('勤務先が変わり前に')
+  expect(source).not.toContain('別の会社に転職したとき')
+  const log = JSON.parse(source)
+  expect(log.id).toBe('care-employer')
+  expect(log.references).toHaveLength(4)
+  expect(log.sources).toHaveLength(2)
+  await expect(guide).toContainText(log.guidance.answer)
+  await guide.getByRole('link', { name: '履歴でJSONを照合' }).click()
+  await page.locator('input[type=file]').setInputFiles(path)
+  await expect(page.locator('.import-result')).toContainText('案内文・資料情報と収録した根拠が一致')
+})
+test('給与と雇用保険給付を両方選ぶと、勤務先の規定と計算の前提が並ぶ', async ({ page }) => {
+  await ask(page, '介護休業中にもらえるお金は？')
+  const options = page.getByRole('group', { name: '前提を選ぶ' })
+  await options.getByRole('button', { name: /どちらも確認/ }).click()
+  await expect(page.locator('h1')).toContainText('介護休業給付金の金額')
+  await expect(page.locator('.guide[open]')).toContainText('就業規則や賃金規程')
+  await expect(page.locator('main')).toContainText('2026年8月改定額')
+  await fits(page)
+  await page.getByRole('button', { name: '前提を選び直す' }).click()
+  await options.getByRole('button', { name: /勤務先からの給与/ }).click()
+  await expect(page.locator('.guide[open]')).toContainText('実際に働いた時間の賃金')
+  await expect(page.locator('main')).not.toContainText('2026年8月改定額')
+})
+test('介護休暇と介護休業を比べ、年度と対象家族ごとの別の枠を確認できる', async ({ page }) => {
+  await ask(page, '介護のための休みは何日？', 360)
+  await page.getByRole('button', { name: /両方を比べる/ }).click()
+  await expect(page.locator('.plan-open[data-topic=careleave]')).toHaveCount(1)
+  await expect(page.locator('.plan-open[data-topic=carebreak]')).toHaveCount(1)
+  await expect(page.locator('main')).toContainText('通算93日')
+  await expect(page.locator('main')).toContainText('原則5労働日')
+  await fits(page)
+  await checkA11y(page)
+})
+test('給与の扱い、給付の申請先、申請期限を一度に聞くと案内2件と期限の入力だけを出す', async ({ page }) => {
+  await ask(page, '介護休業での給与受取と介護休業給付金の申請先と期限を教えて')
+  await expect(page.locator('.guide')).toHaveCount(2)
+  await expect(page.locator('main')).toContainText('勤務先の規定')
+  await expect(page.locator('main')).toContainText('ハローワーク')
+  await expect(page.locator('h1')).toContainText('申請期限')
+  await fits(page)
+})

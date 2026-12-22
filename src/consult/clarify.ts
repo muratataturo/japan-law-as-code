@@ -1,10 +1,11 @@
+import { careClarify } from './care-clarify.ts'
 import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
 import { changedShift } from './plan/work-questions.ts'
 import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
 export type Clarification = {
-  subject: 'road' | 'shift' | 'tax-notice' | 'support' | 'resident' | 'tax-collection' | 'slip'
+  subject: 'road' | 'shift' | 'tax-notice' | 'support' | 'resident' | 'tax-collection' | 'slip' | 'care-work'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -15,6 +16,8 @@ export type Clarification = {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const care = careClarify(q)
+  if (care) return care
   if (
     /^源泉徴収票/.test(q) &&
     /再発行|交付|なくし|紛失|発行|入手|どこでもら/.test(q) &&

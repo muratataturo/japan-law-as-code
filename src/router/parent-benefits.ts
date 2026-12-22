@@ -23,6 +23,24 @@ export const parentBenefitIds = new Set([
 export function parentBenefitPurposes(s: string) {
   const wants = new Map<string, string>()
   if (!/育児|育休|産休|産前|産後|出生後|介護休業|養育|時短/.test(s)) return wants
+  // A separate salary estimate or service bill can contain 税金 or いくら.
+  // Those words must not start taxation or calculation of the leave benefit.
+  if (/給付|手当/.test(s)) {
+    s = s
+      .replace(
+        /(教えて(?:ください)?|知りたい|お願い(?:します)?|計算して|ですか|ますか)(?=(?:あと|それと|それから|また)?(?:育児|育休|介護|産休|年収|年俸|給付金))/g,
+        '$1。',
+      )
+      .split(/[。!?;]|別件で/)
+      .filter(
+        (part) =>
+          /給付|育休|育児|介護休|手当|産休/.test(part) ||
+          (!/介護(?:保険(?:の)?)?サービス|訪問介護|デイサービス|介護保険の利用者負担/.test(part) &&
+            (!/(?:年収|年俸|給与収入|月給|課税所得|パート(?:の)?収入|(?:アル)?バイト代)/.test(part) ||
+              !/税金|所得税|住民税|手取り|税率|控除額|税額/.test(part))),
+      )
+      .join('。')
+  }
   const use = (id: string, re: RegExp, allowed = true) => {
     const match = allowed ? s.match(re)?.[0] : undefined
     if (match) wants.set(id, match)
@@ -80,7 +98,7 @@ export function parentBenefitPurposes(s: string) {
   const hasBirth = birth.test(s)
   const hasCare = care.test(s)
   if (!(hasChild || hasBirth || hasCare || hasShort || hasTop)) return wants
-  const entitled = /給付|育休(?:の)?手当|育児休業(?:の)?手当|介護休業(?:の)?手当/.test(s)
+  const entitled = /給付|育休(?:の)?手当|育児休業(?:の)?手当|介護休業(?:中)?(?:の)?手当/.test(s)
   if (!entitled && !hasTop) return wants
   const tax = /非課税|課税(?:され|対象|です|か)|所得税|税金|配偶者控除|所得に(?:含|入|算入)|合計所得/
   use(
@@ -89,7 +107,7 @@ export function parentBenefitPurposes(s: string) {
     entitled && !/住民税のみ|住民税の?納付|保険の扶養|税金から控除|年末調整の?書/.test(s),
   )
   const clock =
-    /申請(?:の|は)?(?:期限|締|いつ|時期)|申請は?何(?:日|か月)|いつまでに.{0,8}(?:申請|出す|提出)|提出期限|締め?切り?|給付(?:金)?の?期限/
+    /申請(?:先(?:と|や|・|、)|の|は)?(?:期限|締|いつ|時期)|いつ(?:誰が|どこに){1,2}申請|申請は?何(?:日|か月)|いつまでに.{0,8}(?:申請|出す|提出)|提出期限|締め?切り?|給付(?:金)?の?期限/
   const file =
     clock.test(s) &&
     !/(?:延長|2回目|二回目|次回|再申請|時効|資格確認だけ|保育園|保育所|必要書類|復職後の変更)/.test(s)
