@@ -66,7 +66,7 @@ export const medicalGuides = {
   },
   closed: {
     title: '協会けんぽ滋賀支部「年末年始の業務について」令和8年12月',
-    url: 'https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/1600.html',
+    url: 'https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/7543.html',
   },
   childAge: {
     title: '世田谷区「児童手当のご案内」年齢別の手当額',
