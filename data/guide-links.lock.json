@@ -1623,5 +1623,19 @@
     "sha256": "2cb7e1b8fb3ae8c7ec5423f0deb6225c6ebeac01ab8a72b23828d93eda1dff82",
     "bytes": 32884,
     "checked": "2026-12-22"
+  },
+  "bikeQuiz": {
+    "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html",
+    "sha256": "e023e18b927a36cbf6718472b43d57f3cca20db673656575373a0f215bcf8d08",
+    "bytes": 22826,
+    "checked": "2026-12-22"
+  },
+  "bikeKoshigaya": {
+    "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+    "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html",
+    "sha256": "03b24c8e1313422e31c1378a5828af58d06fa5d78fb9415940fe1c98621672ab",
+    "bytes": 41913,
+    "checked": "2026-12-22"
   }
 }

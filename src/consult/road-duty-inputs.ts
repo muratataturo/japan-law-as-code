@@ -191,7 +191,15 @@ export const dutyReplies: Record<string, Record<string, string[]>> = {
   'horn.use': {
     point: ['警笛鳴らせの指定場所'],
     danger: ['危険防止でやむを得ない'],
-    courtesy: ['あいさつ', '挨拶', '催促', 'どいてもらうため'],
+    courtesy: [
+      'あいさつ',
+      '挨拶',
+      '催促',
+      'どいてもらうため',
+      '道を譲らせるため',
+      'よけてもらうため',
+      '歩行者をよけさせるため',
+    ],
   },
   'jamblock.scene': {
     rail: ['踏切内で止まりそう'],

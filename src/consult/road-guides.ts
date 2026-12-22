@@ -1,6 +1,7 @@
 import { outsideCyclePassing, unrelatedRoadUse } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
+import { bicycleGuides } from './bicycle-guides.ts'
 import { roadScope } from './plan/road-context.ts'
 
 // Keep a short answer separate from a finding that a particular user broke
@@ -33,6 +34,7 @@ export const roadAdvice = {
     sources: ['roadReport', 'roadHoles', 'roadAccident'],
   },
   ...roadServices,
+  ...bicycleGuides,
   'bike-lane': {
     title: '自転車は車道の左側が原則です',
     answer:
@@ -304,20 +306,36 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !/自転車|バイク|車椅子|車いす|横断歩道|事故|賠償|通行止め|駐車|停車|危険箇所/.test(q)
   )
     add('road-walk')
-  if (!scope.riding || scope.earlier || special.test(q)) return result
+  if (!scope.riding || scope.earlier) return result
+  const p = scope.purposes
+  if (p.parking) add('bike-parking')
+  if (special.test(q) && !p.parking) return result
+  if (p.signal) add('bike-signal')
+  if (p.sign) add('bike-signs')
+  if (p.light) add('bike-night')
+  if (p.crossing) add('bike-crossing')
   const rule = duty.test(q) || /[?？]$/.test(q)
   const ticketIssue = ticket.test(q) || police.test(q)
   const device = usesWhileRiding(q)
-  if (scope.route) add('bike-lane')
+  if (scope.route || p.general) add('bike-lane')
   else if (
     /逆走|右側通行|右側を?(?:走|通)|(?:車道|道路)の?右側/.test(q) &&
     !/歩道の右側|一方通行|右側を通過|側方通過/.test(q)
-  )
+  ) {
+    if (/車道/.test(q) && /違反|構わない|許され|走っても|通っても|通行でき/.test(q)) add('bike-lane')
     add('bike-reverse')
-  else if (/車道.{0,10}(?:どっち|どちら|左側|左端)|左側通行|通行位置|走る場所/.test(q)) add('bike-lane')
+  } else if (/車道.{0,10}(?:どっち|どちら|左側|左端)|左側通行|通行位置|走る場所/.test(q)) add('bike-lane')
   if (/路側帯/.test(q) && !/駐車|停車|駐停車|自転車を押|手押し|押し歩|押して通|押して歩/.test(q))
     add('bike-strip')
-  if (scope.path && scope.pedestrian && !unrelatedRoadUse.test(q) && !/歩道橋|事故|賠償|違反点数/.test(q))
+  if (
+    scope.path &&
+    (p.attention ||
+      (scope.pedestrian &&
+        !p.incidental &&
+        (!/歩行者(?:が|は|も|の)?(?:いな|いませ|不在|ゼロ)/.test(q) || /徐行|速度|指定部分/.test(q)))) &&
+    !unrelatedRoadUse.test(q) &&
+    !/歩道橋|事故|賠償|違反点数/.test(q)
+  )
     add('bike-walk')
   if (/(?:二段階|2段階|交差点の?)?右折/.test(q) && !/自動車の右折|車の右折|右折車|巻き込/.test(q) && rule)
     add('bike-turn')

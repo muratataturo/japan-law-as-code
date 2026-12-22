@@ -926,5 +926,13 @@
   "pensionSlip": {
     "title": "日本年金機構　公的年金等の源泉徴収票の再交付",
     "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html"
+  },
+  "bikeQuiz": {
+    "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+  },
+  "bikeKoshigaya": {
+    "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+    "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
   }
 }
