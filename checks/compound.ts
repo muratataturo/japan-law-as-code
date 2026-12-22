@@ -1405,6 +1405,377 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const servicesExamples: ConsultExample[] = [
+  {
+    question:
+      'エステの契約期間は2か月で契約総額は5万1円。特定継続的役務の対象になる？中途解約はできる？サービス開始前の解約料も知りたい。',
+    expected: ['svcqual', 'svcquit', 'svcfee'],
+    fields: {
+      svcqual: {
+        service: 'esthetic',
+        period: 'middle',
+        contractPrice: 50001,
+        usage: null,
+      },
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+      svcfee: {
+        service: 'esthetic',
+        phase: 'before',
+        servicePrice: null,
+        supplied: null,
+        monthFee: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '学習塾を中途解約できますか？授業開始後。月謝は2万5千円、提供済みの対価は3万1千円です。解約料はいくら？',
+    expected: ['svcquit', 'svcfee'],
+    fields: {
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+      svcfee: {
+        service: 'cram',
+        phase: 'after',
+        servicePrice: null,
+        supplied: 31000,
+        monthFee: 25000,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '語学教室で契約期間は2か月、契約総額10万円。期間と金額の要件を満たす？教材も解約できる？',
+    expected: ['svcqual', 'svcgoods'],
+    fields: {
+      svcqual: {
+        service: 'language',
+        period: 'middle',
+        contractPrice: 100000,
+        usage: null,
+      },
+      svcgoods: {
+        withdrawal: null,
+        tie: null,
+        use: null,
+      },
+    },
+  },
+  {
+    question:
+      'パソコン教室の契約期間は6か月、契約総額は50001円です。対象になる？受講開始前の解約料も知りたい。',
+    expected: ['svcqual', 'svcfee'],
+    fields: {
+      svcqual: {
+        service: 'computer',
+        period: 'long',
+        contractPrice: 50001,
+        usage: null,
+      },
+      svcfee: {
+        service: 'computer',
+        phase: 'before',
+        servicePrice: null,
+        supplied: null,
+        monthFee: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '結婚相談所の契約期間は4か月で契約総額は49999円。特定継続的役務に当たる？中途解約はできる？',
+    expected: ['svcqual', 'svcquit'],
+    fields: {
+      svcqual: {
+        service: 'match',
+        period: 'long',
+        contractPrice: 49999,
+        usage: null,
+      },
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      'エステの中途解約は可能ですか。サービスの総額は15万円、提供済みの対価は5万円。サービス開始後の解約料はいくら？',
+    expected: ['svcquit', 'svcfee'],
+    fields: {
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+      svcfee: {
+        service: 'esthetic',
+        phase: 'after',
+        servicePrice: 150000,
+        supplied: 50000,
+        monthFee: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '語学教室で中途解約したい。受講開始後で、受講料総額は65000円、提供済みの対価は65001円。違約金は？',
+    expected: ['svcquit', 'svcfee'],
+    fields: {
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+      svcfee: {
+        service: 'language',
+        phase: 'after',
+        servicePrice: 65000,
+        supplied: 65001,
+        monthFee: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '特定継続的役務のエステです。クーリングオフをメールで通知したい。関連商品の化粧品を使ったら返品できない？',
+    expected: ['coolnotice', 'svcgoods'],
+    fields: {
+      coolnotice: {
+        saleKind: 'service',
+        channel: null,
+        applicability: null,
+      },
+      svcgoods: {
+        withdrawal: null,
+        tie: null,
+        use: null,
+      },
+    },
+  },
+  {
+    question: 'エステの関連商品を解除したい。特定継続的役務のクーリングオフ後の返送料は誰が負担する？',
+    expected: ['svcgoods', 'coolcost'],
+    fields: {
+      svcgoods: {
+        withdrawal: null,
+        tie: null,
+        use: null,
+      },
+      coolcost: {
+        saleKind: 'service',
+        object: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '業者が自宅に来てその場で商品を契約しました。訪問販売に当たる？クーリングオフの期限も教えて。',
+    expected: ['visitkind', 'cooling'],
+    fields: {
+      visitkind: {
+        place: 'home',
+        undertaking: null,
+        invitation: null,
+      },
+      cooling: {
+        method: null,
+        start: null,
+        sent: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '喫茶店で商品を買った。訪問販売の定義と少額取引の例外は？',
+    expected: ['visitkind', 'cashsale'],
+    fields: {
+      visitkind: {
+        place: null,
+        undertaking: null,
+        invitation: null,
+      },
+      cashsale: {
+        saleKind: null,
+        exchange: null,
+        salePrice: null,
+      },
+    },
+  },
+  {
+    question: '訪問販売の少額取引に該当する？代金総額は3000円です。クーリングオフの期間も確認したい。',
+    expected: ['cashsale', 'cooling'],
+    fields: {
+      cashsale: {
+        saleKind: null,
+        exchange: null,
+        salePrice: 3000,
+      },
+      cooling: {
+        method: null,
+        start: null,
+        sent: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '訪問販売でクーリングオフの通知を郵送した。通知の効力と商品の返送料を知りたい。',
+    expected: ['coolnotice', 'coolcost'],
+    fields: {
+      coolnotice: {
+        saleKind: 'door',
+        channel: 'paper',
+        applicability: null,
+      },
+      coolcost: {
+        saleKind: 'door',
+        object: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '電話勧誘販売でクーリングオフのメールを送信済みです。効力はいつ生じる？サービス料金は？',
+    expected: ['coolnotice', 'coolcost'],
+    fields: {
+      coolnotice: {
+        saleKind: 'phone',
+        channel: 'online',
+        applicability: null,
+      },
+      coolcost: {
+        saleKind: 'phone',
+        object: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '訪問販売でクーリング・オフは何日以内？電話で伝えただけで効力は生じますか？',
+    expected: ['cooling', 'coolnotice'],
+    fields: {
+      cooling: {
+        method: 'door',
+        start: null,
+        sent: null,
+        applicability: null,
+      },
+      coolnotice: {
+        saleKind: 'door',
+        channel: 'oral',
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '送り付け商法で返還請求を受けた場合と、訪問販売をクーリングオフした後の商品の返送料について教えて。',
+    expected: ['unordered', 'coolcost'],
+    fields: {
+      unordered: {
+        request: null,
+        purpose: null,
+        dispatch: null,
+      },
+      coolcost: {
+        saleKind: 'door',
+        object: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: 'キャッチセールスは訪問販売に当たる？クーリング・オフの期限と返送料の負担も知りたい。',
+    expected: ['visitkind', 'cooling', 'coolcost'],
+    fields: {
+      visitkind: {
+        place: null,
+        undertaking: null,
+        invitation: null,
+      },
+      cooling: {
+        method: null,
+        start: null,
+        sent: null,
+        applicability: null,
+      },
+      coolcost: {
+        saleKind: null,
+        object: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万円の税金と、英会話の中途解約料の上限を教えて。サービス開始前です。',
+    expected: ['salary', 'svcfee'],
+    fields: {
+      svcfee: {
+        service: 'language',
+        phase: 'before',
+        servicePrice: null,
+        supplied: null,
+        monthFee: null,
+        applicability: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '電話勧誘販売で代金総額は3001円。少額取引の例外は？クーリングオフはメールで通知できる？',
+    expected: ['cashsale', 'coolnotice'],
+    fields: {
+      cashsale: {
+        saleKind: null,
+        exchange: null,
+        salePrice: 3001,
+      },
+      coolnotice: {
+        saleKind: 'phone',
+        channel: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      'エステを中途解約できるか、解約料の上限と関連商品の解除も知りたい。提供開始後でサービスの総額は15万円、提供済みの対価は5万円です。',
+    expected: ['svcquit', 'svcfee', 'svcgoods'],
+    fields: {
+      svcquit: {
+        subject: null,
+        window: null,
+        applicability: null,
+      },
+      svcfee: {
+        service: 'esthetic',
+        phase: 'after',
+        servicePrice: 150000,
+        supplied: 50000,
+        monthFee: null,
+        applicability: null,
+      },
+      svcgoods: {
+        withdrawal: null,
+        tie: null,
+        use: null,
+      },
+    },
+  },
+]
+
 export const accidentExamples: ConsultExample[] = [
   {
     question: '自転車通勤で転倒して休業5日。通勤災害になる？ 休業給付は何日分でいくら？ 治療費は？',
@@ -3341,6 +3712,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...servicesExamples,
   ...accidentExamples,
   ...filingExamples,
   ...equalityExamples,

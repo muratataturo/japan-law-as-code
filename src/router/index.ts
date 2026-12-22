@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
 import { accidentIds, accidentRequests } from './accident.ts'
 import { filingIds, filingRequests } from './filing.ts'
 import { equalityIds, equalityRequests } from './equality.ts'
@@ -68,6 +69,10 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const services = contextual ? serviceRequests(question.slice(0, 300)) : undefined
+  const hiddenServices = services?.size
+    ? serviceOverlap(question.normalize('NFKC').replace(/\s/g, ''), services)
+    : undefined
   const accident = contextual ? accidentRequests(question.slice(0, 300)) : undefined
   const filing = contextual ? filingRequests(question.slice(0, 300)) : undefined
   const equality = contextual ? equalityRequests(question.slice(0, 300)) : undefined
@@ -95,6 +100,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        services?.get(id) ??
         accident?.get(id) ??
         filing?.get(id) ??
         equality?.get(id) ??
@@ -128,6 +134,9 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         !protections.has(x.id) &&
         text !== ruleTitles.get(x.id)
       )
+        return false
+      if (hiddenServices?.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (services && serviceIds.has(x.id) && !services.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (accident && accidentIds.has(x.id) && !accident.has(x.id) && text !== ruleTitles.get(x.id))
         return false

@@ -1,17 +1,17 @@
 {
-  "engineId": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
-  "overall": 8649612,
+  "engineId": "fa56c08bb295a1fb7cb6d5fc42cef8293df6bfdc70f211cf014a05f8f3c0a20d",
+  "overall": 8860269,
   "counts": {
-    "unmet": 1944523,
-    "met": 3100741,
-    "review": 289341,
-    "missing": 10478,
-    "invalid": 239008,
-    "calculated": 3065521
+    "unmet": 1989957,
+    "met": 3108612,
+    "review": 397117,
+    "missing": 10511,
+    "invalid": 239094,
+    "calculated": 3114978
   },
-  "examples": 1872,
-  "exampleDigest": "05a3ef21b2dd030750f94373de64d29739185173b236056a542380490e4f80bd",
-  "scenariosHash": "57b05b65ab73aa2307a0963de47fd4f3c9020f8c04d3035d53650817c0169110",
+  "examples": 1986,
+  "exampleDigest": "a94d5bf656e33ca0d782a5783f3f73d2738b1e03b220f73e74a5881dacaf62f2",
+  "scenariosHash": "ae3e478dfc13bbbecda95a9ad3f0916f1c627b5a51c63f1084de72602e354b6d",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,253 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "svcqual",
+      "source": "checks/services.ts",
+      "method": "施行令別表第四の各行で、1か月、2か月、5万円の両側と事業用・未確認を照合する。",
+      "rows": 39377,
+      "counts": {
+        "unmet": 15384,
+        "review": 22142,
+        "met": 1836,
+        "missing": 4,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "review": 821,
+        "met": 1236,
+        "missing": 39363,
+        "invalid": 39364
+      },
+      "sequenceHash": "507ec646a6e7487f4910e980c0c5c84ddad349ef04c0edc3fa6d926fb9702e60",
+      "refs": [
+        "sale.41.1",
+        "sale.41.2",
+        "sale.50.1",
+        "saleOrder.24.1",
+        "saleOrder.24.2",
+        "saleOrder.25.1"
+      ]
+    },
+    {
+      "rule": "svcquit",
+      "source": "checks/services.ts",
+      "method": "役務提供契約と権利販売の双方について通常期間中・経過後・終了後・特則を網羅する。",
+      "rows": 35,
+      "counts": {
+        "met": 2,
+        "review": 21,
+        "unmet": 2,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 2,
+        "unmet": 3,
+        "missing": 26,
+        "invalid": 27
+      },
+      "sequenceHash": "809085ef2378c6249a62e241f9b434dd23afd77123ca36176d598ee64a113947",
+      "refs": [
+        "sale.42.2",
+        "sale.42.3",
+        "sale.48.1",
+        "sale.49.1",
+        "sale.49.3",
+        "sale.49.7"
+      ]
+    },
+    {
+      "rule": "svcfee",
+      "source": "checks/services.ts",
+      "method": "別表第四の開始前と開始後、月額か割合か、定額上限の切替前後と1円未満、総額超過と未確認を独立計算する。",
+      "rows": 98952,
+      "counts": {
+        "calculated": 49448,
+        "review": 49472,
+        "invalid": 24,
+        "missing": 8
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "invalid": 7066,
+        "missing": 98926
+      },
+      "sequenceHash": "fda95729e2538446871c19245a826edcf737b55da94c1732efd37c6174648ac2",
+      "refs": [
+        "sale.49.2",
+        "saleOrder.30.1",
+        "saleOrder.31.1"
+      ]
+    },
+    {
+      "rule": "svcgoods",
+      "source": "checks/services.ts",
+      "method": "本体の解除理由、必要な指定品・無関係の購入、使用者と使用状況の全組合せ。",
+      "rows": 71,
+      "counts": {
+        "met": 9,
+        "unmet": 26,
+        "review": 26,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 5,
+        "missing": 62,
+        "invalid": 63
+      },
+      "sequenceHash": "4cef6f2a509e73962c93c3f2b478b13122a74b44895525c090db34c4f72b7e2d",
+      "refs": [
+        "sale.48.2",
+        "sale.49.5",
+        "saleOrder.29.1",
+        "saleOrder.29.2"
+      ]
+    },
+    {
+      "rule": "visitkind",
+      "source": "checks/services.ts",
+      "method": "販売場所ごとに申込み・成立・勧誘のみを変え、店頭のときに限り特定顧客を調べる。",
+      "rows": 58,
+      "counts": {
+        "met": 14,
+        "unmet": 11,
+        "review": 23,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 7,
+        "review": 10,
+        "missing": 49,
+        "invalid": 50
+      },
+      "sequenceHash": "0118daf7d778b8bc76d4957977c57e4c9cfcbd7a3a5f9dbb05e2bd3e1d3287da",
+      "refs": [
+        "sale.2.1",
+        "sale.26.1",
+        "sale.26.6"
+      ]
+    },
+    {
+      "rule": "cashsale",
+      "source": "checks/services.ts",
+      "method": "1円から6,000円までの総額と同時履行の有無を訪問販売と電話勧誘販売で比較する。",
+      "rows": 72013,
+      "counts": {
+        "met": 5998,
+        "unmet": 30003,
+        "review": 36000,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3000,
+        "review": 18001,
+        "missing": 72002,
+        "invalid": 72003
+      },
+      "sequenceHash": "7656058e4357dcdbc5377d3a9dcdb109dfb2ed87ff19c688dba8ead1ed287e88",
+      "refs": [
+        "sale.19.2",
+        "sale.26.5",
+        "sale.5.2",
+        "saleOrder.17.1"
+      ]
+    },
+    {
+      "rule": "coolnotice",
+      "source": "checks/services.ts",
+      "method": "取引別に書面・電磁的記録・口頭・未発信・不明を変え適用の未確認を分ける。",
+      "rows": 40,
+      "counts": {
+        "met": 6,
+        "review": 18,
+        "unmet": 6,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 2,
+        "unmet": 5,
+        "missing": 31,
+        "invalid": 32
+      },
+      "sequenceHash": "da279624ab9345bdfdba0f529e20a831f2d091af1b6d524074dc9e2fec9fb6cb",
+      "refs": [
+        "sale.24.1",
+        "sale.24.2",
+        "sale.48.1",
+        "sale.48.3",
+        "sale.9.1",
+        "sale.9.2"
+      ]
+    },
+    {
+      "rule": "coolcost",
+      "source": "checks/services.ts",
+      "method": "取引と解除対象の組合せから返還費用・対価・違約金の請求制限と個別確認を区別する。",
+      "rows": 40,
+      "counts": {
+        "calculated": 9,
+        "review": 21,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 31,
+        "invalid": 32
+      },
+      "sequenceHash": "0e127152b5b894d3e9e373a944b7d49ee9f6d3b4d463652ba1ff6950eda50f82",
+      "refs": [
+        "sale.24.3",
+        "sale.24.4",
+        "sale.24.5",
+        "sale.48.4",
+        "sale.48.5",
+        "sale.48.6",
+        "sale.9.3",
+        "sale.9.4",
+        "sale.9.5"
+      ]
+    },
+    {
+      "rule": "unordered",
+      "source": "checks/services.ts",
+      "method": "申込者等への別商品、契約成立の偽装、営業目的、誤配や贈答を区別する。",
+      "rows": 71,
+      "counts": {
+        "met": 6,
+        "review": 53,
+        "unmet": 2,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 2,
+        "unmet": 5,
+        "missing": 62,
+        "invalid": 63
+      },
+      "sequenceHash": "ce94da576249f64654801be0c339addfb2917f7fe9bfb8c5ef3e98d8f21bca8a",
+      "refs": [
+        "sale.59.1",
+        "sale.59.2",
+        "sale.59_2.1"
       ]
     },
     {

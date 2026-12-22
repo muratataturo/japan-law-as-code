@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 355,
-  "rows": 2083367,
+  "theorems": 381,
+  "rows": 2216771,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -219,7 +219,16 @@
     "accpay": 44804,
     "accassist": 5,
     "acccharge": 4575,
-    "accclaim": 10
+    "accclaim": 10,
+    "svcqual": 19680,
+    "svcfee": 41472,
+    "svcquit": 24,
+    "cashsale": 72000,
+    "coolnotice": 30,
+    "coolcost": 30,
+    "unordered": 60,
+    "svcgoods": 60,
+    "visitkind": 48
   },
   "byRule": {
     "accassist": 5,
@@ -264,6 +273,7 @@
     "carepension": 13149,
     "carepriority": 1500,
     "carework": 527,
+    "cashsale": 72000,
     "childage": 1827,
     "childamount": 29791,
     "childcare": 1095,
@@ -275,7 +285,9 @@
     "commuteway": 24,
     "consumer-delay": 100011,
     "conversion": 7260,
+    "coolcost": 30,
     "cooling": 734,
+    "coolnotice": 30,
     "copay": 7308,
     "court-day": 2191,
     "criminalage": 126,
@@ -441,10 +453,16 @@
     "supportpay": 1098,
     "surcharge": 7,
     "suspension": 60000,
+    "svcfee": 41472,
+    "svcgoods": 60,
+    "svcqual": 19680,
+    "svcquit": 24,
     "tobacco": 126,
     "townfile": 24,
     "unionharm": 20,
     "unmarked": 3,
+    "unordered": 60,
+    "visitkind": 48,
     "visitweeks": 184,
     "voluntary": 365,
     "wage": 85211,
@@ -456,6 +474,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "49d12e41c1bea59763975e06999b6aa17d1a3698775b70dd670f9160c194b70c",
-  "witnessHash": "e85c234d057b84294d4ba3c0a42976b3e2b0e925c9b45de0ef7761a0f212387a"
+  "proofHash": "feb8a295b9aee82dc56ba134df9062c90fe6c23c4b4176a239218423115e75d5",
+  "witnessHash": "d6296cb66fea440663fc18915b7035f70c13164ba030844dbbc60c9613d26489"
 }

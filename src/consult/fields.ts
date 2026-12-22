@@ -1,3 +1,4 @@
+import { serviceReplies } from './service-inputs.ts'
 import { accidentReplies } from './accident-inputs.ts'
 import { filingReplies } from './filing-inputs.ts'
 import { equalityReplies } from './equality-inputs.ts'
@@ -31,6 +32,8 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 }
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
+  if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(serviceReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(residentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(familyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(accidentReplies, rule.id + '.' + key)) return true
@@ -72,5 +75,13 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   if (reset) delete facts[reset]
   if (value === undefined) delete facts[key]
   else facts[key] = value
-  return { facts, reset }
+  // Service prices belong to a specific contract and a period of performance.
+  // Re-enter them if a material assumption is edited, including after a skip.
+  const changed = previous[key] !== value && previous[key] !== undefined
+  const cleared =
+    rule.id === 'svcfee' && changed && (key === 'service' || key === 'phase')
+      ? ['servicePrice', 'monthFee', 'supplied', 'applicability']
+      : []
+  for (const k of cleared) delete facts[k]
+  return { facts, reset, cleared }
 }

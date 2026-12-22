@@ -33,6 +33,14 @@ test('すべてのルールに通常の判定・情報不足・入力エラー�
   }
 })
 
+test('条件分岐で出ない欄を除いても、公開事例は同じ判定に到達できる', () => {
+  for (const e of examples) {
+    const inactive = getRule(e.rule)!.inactive?.(e.facts) ?? []
+    const active = Object.fromEntries(Object.entries(e.facts).filter(([key]) => !inactive.includes(key)))
+    assert.equal(decide(e.rule, active).status, e.status, e.id)
+  }
+})
+
 test('全設例は一意で、期待値・判定・条文が整合する', () => {
   assert.equal(new Set(examples.map((e) => e.id)).size, examples.length)
   for (const e of examples) {
@@ -74,8 +82,21 @@ test('未指定・不正な形式・未知の項目を暗黙に補完しない',
       assert.equal(decide(rule.id, raw).status, 'invalid')
     }
     for (const [key, field] of Object.entries(rule.fields)) {
+      // An optional amount can be mandatory on a different branch.
+      const required = examples.find(
+        (e) =>
+          e.rule === rule.id &&
+          ['met', 'unmet', 'calculated'].includes(e.status) &&
+          Object.hasOwn(e.facts, key) &&
+          !rule.inactive?.(e.facts).includes(key),
+      )
+      assert.ok(required, rule.id + '.' + key)
       for (const value of [null, undefined, ''])
-        assert.equal(decide(rule.id, { ...base, [key]: value }).status, 'missing', rule.id + ' ' + key)
+        assert.equal(
+          decide(rule.id, { ...required.facts, [key]: value }).status,
+          'missing',
+          rule.id + ' ' + key,
+        )
       const bad: unknown[] =
         field.type === 'integer'
           ? [field.min - 1, field.max + 1, 0.5, NaN, Infinity, '1', 1e25]

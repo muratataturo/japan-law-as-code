@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { parseDocument, parseSnapshot, type ElementNode, type Law } from './source-format.ts'
+import { verifySchedule } from './service-schedule.ts'
 import { articleVolumes } from './additional-volumes.ts'
 import { parseCatalog } from '../src/catalog.ts'
 import { find, render } from './law-text.ts'
@@ -38,6 +39,7 @@ function extract(data: unknown, law: Law) {
   assert.equal(rev.law_revision_id, law.revision)
   assert.equal(rev.amendment_enforcement_date, law.effectiveFrom)
   assert.equal(rev.repeal_status, 'None')
+  if (law.id === ledger.laws.saleOrder.id) verifySchedule(law.revision, law_full_text)
   const roots = [...find(law_full_text, 'MainProvision')]
   assert.equal(roots.length, 1)
   const main = roots[0]
@@ -84,6 +86,7 @@ if (update) {
   assert(online || local, '更新には --online または --from-files を指定します。')
   mkdirSync('data/articles', { recursive: true })
 }
+verifySchedule(ledger.laws.saleOrder.revision)
 let linked = 0
 for (const [key, law] of Object.entries(articleVolumes(ledger, catalog))) {
   const { id, title, revision, effectiveFrom } = law

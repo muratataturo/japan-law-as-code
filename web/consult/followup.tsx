@@ -29,6 +29,11 @@ function samples(plan: Plan) {
     if (n + delta <= 330000000) options.push('年収' + money(n + delta) + 'なら？')
   }
   const alternatives: [target: string, question: string, context?: string[]][] = [
+    ['svcqual', '特定継続的役務の期間と金額の条件は？', ['svcquit', 'svcfee', 'svcgoods']],
+    ['svcquit', '特定継続的役務を中途解約できる？', ['svcfee', 'svcqual', 'svcgoods']],
+    ['svcfee', '特定継続的役務の中途解約料の上限は？', ['svcquit', 'svcqual']],
+    ['coolnotice', 'クーリングオフの通知方法は？', ['coolcost', 'visitkind', 'cashsale']],
+    ['coolcost', 'クーリングオフの返送料は誰が負担する？', ['coolnotice', 'visitkind', 'cashsale']],
     ['gift', '親から500万円もらった分は？', ['salary', 'income', 'estate', 'allowance']],
     ['designation', '有給を年5日取る必要もありますか？', ['leave']],
     [

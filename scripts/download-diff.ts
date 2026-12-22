@@ -71,6 +71,11 @@ export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bun
 export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
 export const seniorPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html'
+export const injuryPortal =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousaihoken.html'
+export const strikePortal = 'https://www.mhlw.go.jp/stf/sougikouinituite.html'
+export const slidePortal =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/topics/rousainenkin-slideinfo.html'
 export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html'
 export const suspensionPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
@@ -78,6 +83,9 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   const care = url === careBenefitPage
   const period = url === benefitPeriodPage
   const spaces = new Map([
+    [injuryPortal, 122],
+    [strikePortal, 1],
+    [slidePortal, 61],
     [breakPage, 0],
     [suspensionPage, 0],
     [dismissGuide, 0],

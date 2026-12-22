@@ -1097,6 +1097,73 @@ const changes = [
   ],
   ['accident', '(awayDays ?? 0) >= 4', '(awayDays ?? 0) > 4', '休業4日を四半期報告へ誤分類'],
   ['accident', 'next = end === 12', 'next = end === 9', '報告月が翌年となる境界を1四半期早める'],
+  [
+    'services',
+    'contractPrice > 50_000',
+    'contractPrice >= 50_000',
+    '5万円ちょうどを特定継続的役務の金額要件に含める',
+  ],
+  ['services', 'row.months === 1', 'row.months === 2', '提供期間の1か月と2か月を逆にする'],
+  ['services', "if (usage === 'business')", "if (usage === 'private')", '営業用の契約の除外を反転する'],
+  [
+    'services',
+    "if (window === 'open')",
+    "if (window === 'elapsed')",
+    '通常8日間とその後の中途解約を逆にする',
+  ],
+  ['services', '{ ceiling: row.before }', '{ ceiling: row.limit }', '開始前の費用に開始後の定額上限を使う'],
+  ['services', 'supplied > servicePrice', 'supplied >= servicePrice', '残額ゼロを対価超過と扱う'],
+  [
+    'services',
+    'const remainder = servicePrice - supplied',
+    'const remainder = servicePrice',
+    '提供済みの対価を控除せず割合を掛ける',
+  ],
+  [
+    'services',
+    'Math.min(row.limit * 10, variable)',
+    'Math.max(row.limit * 10, variable)',
+    '解約料と上限の高い方を採る',
+  ],
+  ['services', 'variable = monthFee * 10', 'variable = monthFee * 20', '授業の1か月分を2か月分とする'],
+  [
+    'services',
+    'remainder * (row.percent / 10)',
+    'Math.floor(remainder * row.percent / 100) * 10',
+    '割合計算で1円未満を勝手に落とす',
+  ],
+  [
+    'services',
+    "if (use === 'consumed')",
+    "if (use === 'directed')",
+    '業者が使わせた指定消耗品と自分で使った場合を逆にする',
+  ],
+  ['services', "invitation === 'specific'", "invitation === 'none'", '店頭で特定顧客と一般客を逆にする'],
+  ['services', 'salePrice < 3000', 'salePrice <= 3000', '少額取引の例外に3,000円を含める'],
+  [
+    'services',
+    "channel === 'paper' || channel === 'online'",
+    "channel === 'paper' || channel === 'oral'",
+    '電子通知を排除して口頭のみを認める',
+  ],
+  [
+    'services',
+    "const work = object === 'work'",
+    "const work = object === 'goods'",
+    '撤回後の役務の対価と商品の返送負担を逆にする',
+  ],
+  [
+    'services',
+    "!fake && purpose === 'trade'",
+    "!fake && purpose === 'private'",
+    '無注文の送り付けの営業目的の例外を逆にする',
+  ],
+  [
+    'services',
+    "dispatch !== 'proposal'",
+    "dispatch !== 'wrong'",
+    '単なる誤配送にも送り付けの返還請求制限を適用する',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

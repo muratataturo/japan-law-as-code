@@ -1,4 +1,5 @@
 import { shopIssue } from '../../router/consumer-safety.ts'
+import { serviceScope } from '../../router/services.ts'
 import { accidentScope } from './accident.ts'
 import { filingScope } from './filing.ts'
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
@@ -117,6 +118,8 @@ export function topicsFor(question: string): Intake {
   const topics = new Map<string, string>()
   const notices = noticePatterns.filter(([pattern]) => pattern.test(s)).map(([, n]) => n)
   function add(id: string, trigger: string) {
+    if (id === 'cooling' && trigger === 'クーリングオフ')
+      trigger = s.match(/クーリング・?オフ/)?.[0] ?? trigger
     const current = topics.get(id)
     if (
       !current ||
@@ -293,6 +296,7 @@ export function topicsFor(question: string): Intake {
   distinguishGoals(s, topics, withheld, notices)
   filingScope(s, topics, withheld, notices)
   accidentScope(s, topics, withheld, notices)
+  serviceScope(s, topics, withheld)
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {

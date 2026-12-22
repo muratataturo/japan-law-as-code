@@ -134,6 +134,13 @@ const values: Record<string, Record<string, number[]>> = {
   fileday: { incomeYear: [2026, 2025, 2024, 2023, 2022] },
   accdays: { lostDays: [1, 3, 4, 5, 7, 14], dailyBasis: [4350, 6522, 10000, 15000] },
   accpay: { dailyBasis: [4350, 6522, 10000, 15000] },
+  svcqual: { contractPrice: [49999, 50000, 50001, 60000, 120000, 400000] },
+  svcfee: {
+    servicePrice: [60000, 120000, 200000, 300000, 500000],
+    supplied: [0, 10000, 20000, 30000, 50000, 100000],
+    monthFee: [10000, 15000, 20000, 30000, 50000],
+  },
+  cashsale: { salePrice: [1000, 2000, 2999, 3000, 3001, 5000] },
   accbase: { injuryMonth: [8, 9, 10, 11, 12], priorWages: [300000, 600000, 900000, 1200000] },
   acccharge: { careTotal: [100, 200, 3000, 10000] },
   injuryreport: { awayDays: [0, 1, 3, 4, 10], occurredMonth: [1, 3, 4, 7, 10, 12] },

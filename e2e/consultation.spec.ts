@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { batches } from './batches.ts'
 import { checkA11y } from './support.ts'
 import { rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -195,40 +196,51 @@ test('相談の開始・質問・結果・候補選択をアクセシビリテ�
   await checkA11y(page)
 })
 
-test('登録済みの全テーマの正常例で一問ずつ回答し、幅320pxの表示と判定を直接計算と照合する', async ({ page }) => {
-  test.setTimeout(270000)
-  await page.setViewportSize({ width: 320, height: 840 })
-  await page.goto('./#ask')
-  const errors: string[] = []
-  page.on('pageerror', (e) => errors.push(e.message))
-  for (const rule of rules) {
-    const e = examples.find((e) => e.rule === rule.id && ['met', 'unmet', 'calculated'].includes(e.status))!
-    const expected = await issue(rule.id, e.facts, engineId)
-    await ask(page, rule.name)
-    await expect(page.locator('.ask-topic')).toHaveText(rule.name)
-    const answered = new Set()
-    for (let index = 0; index < Object.keys(rule.fields).length; index++) {
-      const active = page.locator('.ask-list [aria-current="step"]')
-      const key = (await active.getAttribute('data-fact'))!
-      expect(answered.has(key), rule.id + ' ' + key).toBe(false)
-      answered.add(key)
-      const field = rule.fields[key]
-      const value = e.facts[key]
-      const text = formatValue(field, value)
-      await checkWidth(page)
-      if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(value))
-      else if (field.type === 'choice') await option(page, text).click()
-      else await reply(page, text)
-      await expect(facts(page, key), rule.id + ' ' + key).not.toHaveAttribute('aria-current', 'step')
-    }
-    await expect(headline(page)).toHaveCount(0)
-    await button(page, 'この条件で判定する').click()
-    await expect(headline(page), rule.id).toHaveText(expected.record.decision.headline)
-    await checkWidth(page)
-    await button(page, '新しい相談').click()
-  }
-  expect(errors).toEqual([])
-})
+for (const { rows: group, range } of batches(rules, 40)) {
+  test(
+    '登録済みの全テーマの正常例で一問ずつ回答し、幅320pxの表示と判定を直接計算と照合する' + range,
+    async ({ page }) => {
+      test.setTimeout(150000)
+      await page.setViewportSize({ width: 320, height: 840 })
+      await page.goto('./#ask')
+      const errors: string[] = []
+      page.on('pageerror', (e) => errors.push(e.message))
+      for (const rule of group) {
+        const e = examples.find(
+          (e) => e.rule === rule.id && ['met', 'unmet', 'calculated'].includes(e.status),
+        )!
+        const expected = await issue(rule.id, e.facts, engineId)
+        await ask(page, rule.name)
+        await expect(page.locator('.ask-topic')).toHaveText(rule.name)
+        const inactive = new Set(rule.inactive?.(e.facts) ?? [])
+        const needed = new Set(Object.keys(rule.fields).filter((key) => !inactive.has(key)))
+        const answered = new Set<string>()
+        for (let index = 0; index < needed.size; index++) {
+          const active = page.locator('.ask-list [aria-current="step"]')
+          const key = (await active.getAttribute('data-fact'))!
+          expect(needed.has(key), rule.id + ' ' + key).toBe(true)
+          expect(answered.has(key), rule.id + ' ' + key).toBe(false)
+          answered.add(key)
+          const field = rule.fields[key]
+          const value = e.facts[key]
+          const text = formatValue(field, value)
+          await checkWidth(page)
+          if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(value))
+          else if (field.type === 'choice') await option(page, text).click()
+          else await reply(page, text)
+          await expect(facts(page, key), rule.id + ' ' + key).not.toHaveAttribute('aria-current', 'step')
+        }
+        expect(answered, rule.id).toEqual(needed)
+        await expect(headline(page)).toHaveCount(0)
+        await button(page, 'この条件で判定する').click()
+        await expect(headline(page), rule.id).toHaveText(expected.record.decision.headline)
+        await checkWidth(page)
+        await button(page, '新しい相談').click()
+      }
+      expect(errors).toEqual([])
+    },
+  )
+}
 test('日本語変換中のEnterや長すぎる質問を送らず、回答を見直してから確定する', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 720 })
   await page.goto('./#ask')

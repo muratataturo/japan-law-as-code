@@ -1,3 +1,4 @@
+import { serviceFacts } from './service-inputs.ts'
 import { accidentFacts } from './accident-inputs.ts'
 import { filingFacts } from './filing-inputs.ts'
 import { equalityFacts } from './equality-inputs.ts'
@@ -336,5 +337,6 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       today,
     )
   if (rule.id === 'cooling') sale(rule, facts, s)
+  serviceFacts(rule, quantities, facts)
   return facts
 }
