@@ -19,6 +19,7 @@ test('初回結果から未入力の0円、参照条文、比較元と記録の�
   await page.setViewportSize({ width: 1372, height: 882 })
   await page.goto('./#ask')
   await page.getByRole('link', { name: '初見の質問での評価' }).click()
+  await page.getByLabel('検査を切り替える').selectOption('/sixth')
   await expect(page.locator('.s6-number strong')).toContainText('9 / 79問')
   await expect(page.locator('.s6-summary dd')).toHaveText(['8 / 18', '10 / 165', '0 / 1', '14 / 31'])
   await page.locator('.s6-method summary').click()

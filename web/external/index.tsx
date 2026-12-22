@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const Seventh = lazy(() => import('./seventh.tsx'))
 const Sixth = lazy(() => import('./sixth.tsx'))
 const FifthKnown = lazy(() => import('./fifth-known.tsx'))
 const Fifth = lazy(() => import('./fifth.tsx'))
@@ -68,21 +69,22 @@ function Sessions({ links, active }: Pick<ReturnType<typeof assessment>, 'links'
 
 export default function ExternalResults({ fragment }: { fragment: string }) {
   const { key: active, name: key, id, child, title, description, links } = assessment(fragment)
+  const current = active === 'sixth' || active === 'seventh'
   const local = active === 'try',
     study = active === 'retrieval',
     repeat = active === 'again'
   return (
-    <div className={active === 'sixth' ? 'faq faq-current' : 'faq'}>
+    <div className={current ? 'faq faq-current' + (active === 'seventh' ? ' faq-seventh' : '') : 'faq'}>
       <div className="faq-back">
         <a className="text-link" href={local ? '#results/unknown' : '#results'}>
           <ArrowLeft size={16} />
           {local ? '初めて見る質問での評価' : '検証レポート'}
         </a>
-        {active === 'sixth' && (
+        {current && (
           <label className="s6-history">
             <span className="sr-only">検査を切り替える</span>
             <select
-              value="/sixth"
+              value={'/' + active}
               onChange={(e) => {
                 window.location.hash = '#results/unknown' + e.target.value
               }}
@@ -118,9 +120,11 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
           </a>
         )}
       </div>
-      {!local && active !== 'sixth' && <Sessions links={links} active={active} />}
+      {!local && !current && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'sixth' ? (
+        {active === 'seventh' ? (
+          <Seventh key={fragment} group={id} initial={child} />
+        ) : active === 'sixth' ? (
           <Sixth key={fragment} group={id} initial={child} />
         ) : active === 'fifth' ? (
           <Fifth key={fragment} group={id} initial={child} />
