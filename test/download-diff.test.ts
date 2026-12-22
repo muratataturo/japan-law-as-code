@@ -1,3 +1,4 @@
+import { taxGuidePages, taxGuideDigest } from '../scripts/city-guides.ts'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
@@ -12,6 +13,7 @@ import {
   laborGuide,
   transitionGuide,
   restoreCityToken,
+  restoreContactCache,
   fiscalText,
   deliveryOnly,
   compareDownload,
@@ -335,4 +337,80 @@ test('広島市の退職FAQは連絡先表示に限って別の指紋を持ち�
   ]) {
     assert.equal(sample(html, other).deliverySha256, undefined)
   }
+})
+
+test('広島市5ページの既知の末尾タグに限り配信値を復元し、それ以外の全バイトを保つ', () => {
+  const script = (cache: string, ns = 1) =>
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=' +
+    ns +
+    '&cb=' +
+    cache +
+    '" async></script>'
+  const head = '本文 5月31日\n',
+    end = '</body>\r\n</html>\n'
+  const live = head + script('823') + end
+  const restored = (url: string, text: string) => restoreContactCache(url, Buffer.from(text)).toString()
+  const original = head + script('1084753417') + end
+  assert.equal(restored(exitFaq, live), original)
+  for (const url of contactPages) {
+    const pinned = restored(url, live)
+    assert.notEqual(pinned, live)
+    assert.equal(restored(url, head + script('7392104685') + end), pinned)
+    assert.equal(restored(url, pinned), pinned)
+    assert.equal(restored(url, head + script('823', 2) + end) === pinned, url.endsWith('/1002967.html'))
+    for (const text of [
+      live.replace('5月', '6月'),
+      live + '追記',
+      live.replace('src=', 'href='),
+      head + script('823', 3) + end,
+      head + script('22') + script('823') + end,
+      live.replace('ns=1', 'ns=1&extra=1'),
+      live.replace('cb=823', 'cb=1234567890123'),
+      live.replace('cb=823', 'cb=abc'),
+      live.replace('719d', '719e'),
+      live.replace(' async', ' defer'),
+      live.replace('</body>', '</body> '),
+      live.trim(),
+      head + end,
+    ])
+      assert.notEqual(restored(url, text), pinned)
+    assert.equal(restored(url + '?different', live), live)
+  }
+})
+
+test('住民税FAQ31件は所定の末尾タグだけが変わる場合に限り比較用の指紋を維持する', () => {
+  assert.equal(taxGuidePages.size, 31)
+  const tag =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=123" async></script>'
+  const article = '徴収の方法\n'
+  const end = '</body>\n</html>\n'
+  const plain = Buffer.from(article + end)
+  const sha = createHash('sha256').update(plain).digest('hex')
+  for (const url of taxGuidePages) {
+    assert.ok(!contactPages.has(url))
+    assert.equal(taxGuideDigest(url + '?v=2', plain), undefined)
+    const of = (s: string) => taxGuideDigest(url, Buffer.from(s))
+    assert.equal(of(article + end), sha)
+    for (const n of [1, 2, 3, 4]) {
+      assert.equal(of(article + tag.replace('ns=1&cb=123', 'ns=' + n + '&cb=0') + end), sha)
+    }
+    for (const change of [
+      tag + tag,
+      tag.replace('123"', '1234567890123"'),
+      tag.replace('ns=1', 'ns=5'),
+      tag.replace('&cb=', '&x=&cb='),
+      tag.replace('async', 'defer'),
+      tag.replace('src="/', 'src="//example.org/'),
+      tag + ' ',
+    ])
+      assert.notEqual(of(article + change + end), sha)
+    for (const s of [
+      article.trim() + tag + end,
+      tag + article + end,
+      article + tag + end.trim(),
+      '市' + article + tag + end,
+    ])
+      assert.notEqual(of(s), sha)
+  }
+  for (const u of contactPages) assert.equal(taxGuideDigest(u, plain), undefined)
 })
