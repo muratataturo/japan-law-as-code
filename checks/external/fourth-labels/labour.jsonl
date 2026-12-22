@@ -1,0 +1,17 @@
+{"id":"labour-1","title":"労働基準法による保護の適用範囲","tag":"vague","expected":[],"guides":[],"note":"特定の契約の労働者性を判定する依頼ではない"}
+{"id":"labour-3","title":"監督行政の調査方法","tag":"task","expected":[],"guides":[]}
+{"id":"labour-4","title":"雇い入れの際の労働条件の通知事項","tag":"issue","expected":[],"guides":[]}
+{"id":"labour-5","title":"採用広告と就労条件の不一致","tag":"issue","expected":[],"guides":[]}
+{"id":"labour-6","title":"期限付きの雇用契約を結べる長さ","tag":"issue","expected":[],"guides":[],"note":"更新や無期転換の通算期間とは異なる"}
+{"id":"labour-8","title":"雇用時にあらかじめ決めた不良品への制裁額","tag":"issue","expected":[],"guides":[]}
+{"id":"labour-9","title":"勤務時間に適用される一般の法定枠","tag":"in","expected":["hours"],"guides":[],"note":"通常の制度の原則を確認。延長の合意や時間外の上限までは明記されていない"}
+{"id":"labour-12","title":"勤務変更による休みと事後の休みの違い","tag":"issue","expected":[],"guides":["shift-swap"]}
+{"id":"labour-18","title":"自社製品で給与の一部を支給する場合","tag":"issue","expected":[],"guides":["pay-method"],"note":"原則の通貨払いの案内。物による支給の特例は別途確認が必要"}
+{"id":"labour-20","title":"同意がない場合の給与額の引き下げ","tag":"issue","expected":[],"guides":[]}
+{"id":"labour-25","title":"夜間勤務で生じる割増分の仕組み","tag":"in","expected":["premium"],"guides":[],"note":"質問の対象は深夜帯。全時間を深夜として扱わず、時間外や休日該当性を別に確認","facts":{"premium":{"night":"yes"}}}
+{"id":"labour-29","title":"急な解雇時に検討する金銭給付","tag":"in","expected":["notice"],"guides":["dismissal-days"],"note":"予告の不足分に対する手当を確認。突然という形容から予告ゼロとは確定しない"}
+{"id":"labour-33","title":"職場の法定帳簿等の電子保存","tag":"task","expected":[],"guides":[]}
+{"id":"labour-34","title":"自動車運転業務の労働時間の特則","tag":"scope","expected":[],"guides":[]}
+{"id":"labour-35","title":"勤務先が扱う任意の預金制度の概要","tag":"issue","expected":[],"guides":["work-savings"]}
+{"id":"labour-36","title":"勤務先に預けた貯金の最低利率","tag":"issue","expected":[],"guides":[]}
+{"id":"labour-37","title":"過去の技能実習制度改正による法適用の変化","tag":"scope","expected":[],"guides":[]}

@@ -1,0 +1,7 @@
+{"id":"cycle-1","title":"自転車が通る道路部分の原則と例外","tag":"in","expected":["sidewalk"],"guides":["bike-lane"],"note":"車道を通る原則と、普通自転車で歩道が使える条件を区別する"}
+{"id":"cycle-2","title":"自転車の歩道利用が認められる場合","tag":"in","expected":["sidewalk"],"guides":["bike-lane"],"note":"原則と例外の有無が主題。具体的な条件は聞き返して判定する"}
+{"id":"cycle-3","title":"歩道での走行に関する一般的な注意","tag":"vague","expected":[],"guides":[],"note":"交通手段と運転者の記載がないため、自転車と断定しない"}
+{"id":"cycle-4","title":"自転車と道路標識全般の関係","tag":"issue","expected":[],"guides":[],"note":"停止の標識だけに絞らない"}
+{"id":"cycle-5","title":"自転車利用者に適用される信号の種類","tag":"issue","expected":[],"guides":[]}
+{"id":"cycle-6","title":"傘とスマートフォンを使う自転車の運転","tag":"issue","expected":[],"guides":["bike-umbrella","bike-phone"],"note":"どちらも使い方と制限の案内を求める"}
+{"id":"cycle-7","title":"歩道に自転車を置く場合の短時間の扱い","tag":"scope","expected":[],"guides":[],"note":"自転車放置の規制や歩道での駐輪場所を問う。車庫等からの距離の問題ではない"}

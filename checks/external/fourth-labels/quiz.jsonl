@@ -1,0 +1,8 @@
+{"id":"quiz-1","title":"歩行者の有無と自転車が歩道を使える要件","tag":"in","expected":["sidewalk"],"guides":[],"note":"歩行者が見えないことだけで歩道へ進入できるか。通行中の安全義務とは別"}
+{"id":"quiz-2","title":"自転車が路側帯を使う際の進行方向","tag":"in","expected":["bikestrip"],"guides":["bike-strip"],"note":"図は入力しない。一般の通行方向に限る"}
+{"id":"quiz-3","title":"車道で自転車が右側を走る場合","tag":"issue","expected":[],"guides":["bike-lane","bike-reverse"],"note":"車道上の原則と逆向き通行の両方が関連する"}
+{"id":"quiz-4","title":"歩道の自転車が従う信号灯の区別","tag":"issue","expected":[],"guides":[]}
+{"id":"quiz-5","title":"自転車で交差点を渡る際に選ぶ通行部分","tag":"issue","expected":[],"guides":[]}
+{"id":"quiz-6","title":"周囲が明るい道路の夜間の無灯火","tag":"issue","expected":[],"guides":[]}
+{"id":"quiz-7","title":"傘、犬のリード、通話を伴う自転車運転","tag":"issue","expected":[],"guides":["bike-umbrella","bike-phone"],"note":"傘と通話の注意点だけに対応。犬の散歩中の行為は別途確認が必要"}
+{"id":"quiz-8","title":"自転車で歩行者をどかす目的の警音器","tag":"in","expected":["horn"],"guides":[],"note":"鳴らす目的は明記されるが法令上の義務や危険防止の必要性は未確認"}
