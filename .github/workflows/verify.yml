@@ -64,6 +64,32 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Prefer the Ubuntu archive for browser dependencies
+        # Some Azure endpoints serve .debs at a few KiB/s without timing out.
+        # APT handles fallback and still uses the runner's suites and keyrings.
+        shell: bash
+        run: |
+          set -euo pipefail
+          sources=/etc/apt/sources.list.d/ubuntu.sources
+          azure='^([[:space:]]*URIs:[[:space:]]+)https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]*)$'
+          # Hosted runners can already be using APT's local mirror list.
+          mirrors=/etc/apt/apt-mirrors.txt
+          primary='^https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)'
+          if [[ -f "$mirrors" ]] && grep -Eq "$primary" "$mirrors"; then
+            printf '%s\tpriority:%s\n' \
+              https://archive.ubuntu.com/ubuntu 1 \
+              https://azure.archive.ubuntu.com/ubuntu 2 \
+              | sudo tee "$mirrors"
+          elif [[ -f "$sources" ]] && grep -Eq "$azure" "$sources"; then
+            printf '%s\tpriority:%s\n' \
+              https://archive.ubuntu.com/ubuntu 1 \
+              https://azure.archive.ubuntu.com/ubuntu 2 \
+              | sudo tee /etc/apt/browser-mirrors.txt >/dev/null
+            sudo sed -E -i "s|$azure|\1mirror+file:/etc/apt/browser-mirrors.txt\2|" "$sources"
+            grep -F 'mirror+file:/etc/apt/browser-mirrors.txt' "$sources"
+          else
+            echo 'Existing APT settings retained (no default Azure mirror).'
+          fi
       - run: npx playwright install --with-deps ${{ matrix.browser }}
         env:
           PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT: '120000'
