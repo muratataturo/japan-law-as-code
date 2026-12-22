@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-21",
+  "checkedOn": "2026-12-22",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -151,8 +151,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 45665,
-      "sha256": "ad7ec525ec7fb22f76b8dc966c363cf566bcb476b2ccb98c51f909776e38ab92",
+      "bytes": 47284,
+      "sha256": "f44a2267ab4ae141bac824b4d89a54ac3cf5c13dcf6237a5213bd315c0d4b43e",
       "htmlTitle": "雇用保険の加入手続き"
     },
     {
@@ -849,8 +849,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 23865,
-      "sha256": "aed75461d3c38d24fabfc94d0ccd4f70a07836e6ac0b8debc4f90198bf0d861e",
+      "bytes": 23853,
+      "sha256": "28143bd95448a79ac162ebe99ef81e5283f9ff199e90b122ff4fff47b07ffdbc",
       "htmlTitle": "受験資格に係る年齢要件の引き下げ 警視庁"
     },
     {
@@ -863,8 +863,8 @@
       "rules": [],
       "fragments": [],
       "type": "text/html",
-      "bytes": 11148,
-      "sha256": "f87da08b4ed6e237fe407c9df14091ea503625751b464e2783885629a9cc5de2",
+      "bytes": 11147,
+      "sha256": "bfd706b059f359bc67487a431b5d18b80b4cdf0294d21b2dce653ac6674bbd08",
       "htmlTitle": "通信販売はクーリング・オフできません_国民生活センター"
     },
     {
@@ -901,8 +901,8 @@
       "rules": [],
       "fragments": [],
       "type": "text/html",
-      "bytes": 11161,
-      "sha256": "4a2845f60eb8f4a8dcd1f469d2e676dafad1ca7e8f506959ec1d8ff0b481f61d",
+      "bytes": 11160,
+      "sha256": "5c58b3ce8d6bfaba806957854872205265ce8517759f33d602bad66a5fe7b79e",
       "htmlTitle": "訪問購入_国民生活センター"
     },
     {
@@ -995,7 +995,7 @@
       "deliverySha256": "f7d2c8942ef29f6966ef4741b9754d879c0d5a5c83765a3a5bd06097fc98e975"
     },
     {
-      "url": "https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/1600.html",
+      "url": "https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/7543.html",
       "examples": [
         "voluntary-winter"
       ],
@@ -1005,9 +1005,9 @@
       "fragments": [],
       "type": "text/html",
       "bytes": 42325,
-      "sha256": "25147f2e0100563dc589540132f7ecf3f4759bf6f527fc838b71cebcd1279316",
+      "sha256": "ff5b161498d070e416201a46206ebeff4e314ca94667a8a1976c35cfe86ed920",
       "htmlTitle": "年末年始の業務について｜令和08年12月｜滋賀支部からのお知らせ｜滋賀支部｜都道府県支部｜協会けんぽ",
-      "deliverySha256": "3767eb270ecb8d2be38069fe36e2e50ff8dc2b9bd4c88bf532d1e4852e7228aa"
+      "deliverySha256": "5f9b52155ba23a956aa8a58d28c955f160e09f8f308a3ad1c79161206fb274a4"
     },
     {
       "url": "https://www.mext.go.jp/a_menu/shotou/shugaku/detail/1422233.htm",
@@ -2359,7 +2359,7 @@
       "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
     },
     {
-      "url": "https://www.pref.kagawa.lg.jp/documents/37027/5-1.pdf",
+      "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/350/5-1.pdf",
       "examples": [
         "leave-ehime"
       ],
@@ -2368,8 +2368,8 @@
         "#page=1"
       ],
       "type": "application/pdf",
-      "bytes": 110027,
-      "sha256": "00775ac28ac1227d2ea38df4018b25b669a6978b280955430b65b75bd4228cac"
+      "bytes": 135967,
+      "sha256": "9138794007e509e5d62643562a8b30e9b3aadce07e720725bf95a78c43fbb697"
     },
     {
       "url": "https://www.pref.kanagawa.jp/documents/13949/h28gaiyou.pdf",

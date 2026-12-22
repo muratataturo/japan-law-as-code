@@ -20,7 +20,7 @@
 ## 退職日の違いと年齢の境界
 
 - [9月30日に退職して、任意継続か国保かを比較](https://muratataturo.github.io/japan-law-as-code/#results/compound/health-options)する例では、どちらも10月1日を含めて数えます。[任意継続](https://www.kyoukaikenpo.or.jp/benefit/voluntary_continuation/index.html)は継続2か月以上が必要で、20日目の10月20日まで。[国保の届出](https://www.mhlw.go.jp/stf/newpage_21539.html)は14日目の10月14日を示します。加入先を選ぶ試算で、両方に加入する例ではありません。国保で窓口が閉まる場合は市区町村にご確認ください。
-- 任意継続は通常の土日・祝日の翌営業日を調べます。休日表の期間外や、確認していない年末年始には確定日を出しません。[2026年末の協会けんぽの休業案内](https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/1600.html)も参照します。
+- 任意継続は通常の土日・祝日の翌営業日を調べます。休日表の期間外や、確認していない年末年始には確定日を出しません。[2026年末の協会けんぽの休業案内](https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/7543.html)も参照します。
 - [医療費の窓口負担](https://muratataturo.github.io/japan-law-as-code/#results/compound/medical-age)は、[就学と70歳の年齢区分](https://www.city.inzai.lg.jp/0000019939.html)と[後期高齢者の所得区分](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html)を別々に確認します。自治体の助成や高額療養費の上限額は含めません。
 - [介護保険と後期高齢者医療](https://muratataturo.github.io/japan-law-as-code/#results/compound/care-age)では、[40歳・65歳](https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html)と[75歳・広域連合の認定](https://www.city.setagaya.lg.jp/02060/334.html)が主な境界です。生年月日から障害認定や要介護度を推定しません。
 
