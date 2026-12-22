@@ -480,6 +480,33 @@ export const journeys: Journey[] = [
     cases: ['shortpay-ten', 'carepension-two'],
   },
   {
+    id: 'resident-compare',
+    question: '住民税の普通徴収の各期額と給与天引きの月額を比較したい',
+    cases: ['resbill-first', 'respay-first'],
+    reuse: { respay: 'resbill' },
+  },
+  {
+    id: 'resident-salary',
+    question: '給与天引きの住民税の月額と普通徴収の第1期の金額を比べたい',
+    cases: ['respay-second', 'resbill-second'],
+    reuse: { resbill: 'respay' },
+  },
+  {
+    id: 'resident-move',
+    question: '転居した年の住民税はどちらの市に払う？ 普通徴収の住民税を4期に分けるといくら？',
+    cases: ['resplace-after', 'resbill-even'],
+  },
+  {
+    id: 'resident-exit',
+    question: '住民税の給与天引きの月額と、退職時の住民税の一括徴収を確認したい',
+    cases: ['respay-even', 'resexit-winter'],
+  },
+  {
+    id: 'resident-pension',
+    question: '住民税の年金からの本徴収額と普通徴収の各期額を知りたい',
+    cases: ['respension-ordinary', 'resbill-pension'],
+  },
+  {
     id: 'divorce-expiry',
     question: '離婚の財産分与と年金分割はいつまで？',
     cases: ['assetlimit-start', 'splitlimit-start'],

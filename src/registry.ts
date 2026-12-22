@@ -12,6 +12,7 @@ import { restrictionRules } from './rules/restrictions.ts'
 import { wageRules } from './rules/wages.ts'
 import { contractRules } from './rules/contracts.ts'
 import { voteRules } from './rules/votes.ts'
+import { residentRules } from './rules/resident.ts'
 import { taxRules } from './rules/tax.ts'
 import { interestRules } from './rules/interest.ts'
 import { calendarRules } from './rules/calendar.ts'
@@ -23,6 +24,7 @@ export const rules = [
   ...wageRules,
   ...calendarRules,
   ...taxRules,
+  ...residentRules,
   ...interestRules,
   ...contractRules,
   ...voteRules,

@@ -1602,6 +1602,182 @@ export const divorceExamples: ConsultExample[] = [
     },
   },
 ]
+export const residentExamples: ConsultExample[] = [
+  {
+    question: '住民税の普通徴収の各期額と給与天引きの月額を比較したい',
+    expected: ['resbill', 'respay'],
+    fields: {
+      resbill: {
+        annual: null,
+        applicability: null,
+      },
+      respay: {
+        annual: null,
+      },
+    },
+  },
+  {
+    question: '給与天引きの住民税の月額と普通徴収の第1期の金額を比べたい',
+    expected: ['respay', 'resbill'],
+    fields: {
+      respay: {
+        annual: null,
+      },
+      resbill: {
+        annual: null,
+      },
+    },
+  },
+  {
+    question: '転居した年の住民税はどちらの市に払う？ 普通徴収の住民税を4期に分けるといくら？',
+    expected: ['resplace', 'resbill'],
+    fields: {
+      resplace: {
+        fiscal: null,
+        moved: null,
+      },
+      resbill: {
+        annual: null,
+      },
+    },
+  },
+  {
+    question: '住民税の給与天引きの月額と、退職時の住民税の一括徴収を確認したい',
+    expected: ['respay', 'resexit'],
+    fields: {
+      respay: {
+        annual: null,
+      },
+      resexit: {
+        timing: null,
+        balance: null,
+        payable: null,
+      },
+    },
+  },
+  {
+    question: '住民税の年金からの本徴収額と普通徴収の各期額を知りたい',
+    expected: ['respension', 'resbill'],
+    fields: {
+      respension: {
+        annual: null,
+        provisional: null,
+      },
+      resbill: {
+        annual: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万の各税と、住民税の普通徴収と給与天引き月額を比較',
+    expected: ['salary', 'resbill', 'respay'],
+    fields: {
+      resbill: {
+        annual: null,
+      },
+      respay: {
+        annual: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '令和8年1月2日に転居。令和8年度の住民税はどっちに払う？ 住民税の年税額194500円で普通徴収の各期額は？',
+    expected: ['resplace', 'resbill'],
+    fields: {
+      resplace: {
+        moved: '2026-01-02',
+        fiscal: 2026,
+      },
+      resbill: {
+        annual: 194500,
+      },
+    },
+  },
+  {
+    question:
+      '4月末で退職したら住民税は一括徴収？残額は36000円、5月末までの給与は36001円。任意継続の申請期限も知りたい',
+    expected: ['resexit', 'voluntary'],
+    fields: {
+      resexit: {
+        balance: 36000,
+        payable: 36001,
+        timing: 'winter',
+      },
+      voluntary: {
+        retired: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万円で所得税と住民税を知りたい。3月に退職すると住民税は一括徴収される？',
+    expected: ['salary', 'resexit'],
+    fields: {
+      resexit: {
+        timing: 'winter',
+        balance: null,
+        payable: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '公的年金から住民税が10月にいくら引かれる？一緒に医療費の窓口負担割合を確認したい',
+    expected: ['respension', 'copay'],
+    fields: {
+      respension: {
+        annual: null,
+        provisional: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万円の手取りは？転居した年の住民税はどっちの市に払う？',
+    expected: ['salary', 'resplace'],
+    fields: {
+      resplace: {
+        moved: null,
+        fiscal: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '12月に退職、住民税は一括徴収の申出なし。給与天引きの住民税は6月と7月でいくら違う？',
+    expected: ['resexit', 'respay'],
+    fields: {
+      resexit: {
+        timing: 'absent',
+        balance: null,
+        payable: null,
+      },
+      respay: {
+        annual: null,
+      },
+    },
+  },
+  {
+    question: '住民税の年税額19万4500円を普通徴収で4回に分けたい。贈与税の基礎控除も教えて',
+    expected: ['resbill', 'gift'],
+    fields: {
+      resbill: {
+        annual: 194500,
+      },
+    },
+  },
+  {
+    question: '令和8年度の住民税、引っ越したらどの市で課税？転入届はいつまで？',
+    expected: ['resplace', 'movein'],
+    fields: {
+      resplace: {
+        fiscal: 2026,
+        moved: null,
+      },
+    },
+  },
+]
+
 export const compoundExamples = [
   ...spellingBaseline,
   ...sharedExamples,
@@ -1615,4 +1791,5 @@ export const compoundExamples = [
   ...insuranceExamples,
   ...roadDutyExamples,
   ...divorceExamples,
+  ...residentExamples,
 ]

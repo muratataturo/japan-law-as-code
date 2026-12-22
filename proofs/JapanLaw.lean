@@ -1690,4 +1690,58 @@ theorem joint_act_conditions : ∀ d u x : Bool,
     (oneParent d u x = false ↔ d = false ∧ u = false ∧ x = false) ∧
     (oneParent d u x = true ↔ d = true ∨ u = true ∨ x = true) := by decide
 
+-- 個人住民税。年月日は YYYYMMDD の自然数で与え、課税年度の元日と比較する。
+def newMunicipality (year moved : Nat) : Bool := decide (moved ≤ year * 10000 + 101)
+
+theorem january_first_address (y d : Nat) :
+    (newMunicipality y d = true ↔ d ≤ y * 10000 + 101) ∧
+    newMunicipality y (y * 10000 + 101) = true ∧
+    newMunicipality y (y * 10000 + 102) = false := by
+  simp [newMunicipality] <;> omega
+
+-- 地方税法20条の4の2。後続の各期額をひと組として取り分け、残りを初回に足す。
+def assessedParts (total periods unit : Nat) : Nat × Nat :=
+  let share := total / (periods * unit) * unit
+  (share + total % (periods * unit), share)
+
+theorem ordinary_four_parts (a : Nat) :
+    let p := assessedParts a 4 1000
+    p.1 + 3 * p.2 = a ∧ p.2 % 1000 = 0 ∧ p.2 ≤ p.1 ∧ p.1 < p.2 + 4000 := by
+  simp [assessedParts] <;> omega
+
+theorem wage_twelve_parts (a : Nat) :
+    let p := assessedParts a 12 100
+    p.1 + 11 * p.2 = a ∧ p.2 % 100 = 0 ∧ p.2 ≤ p.1 ∧ p.1 < p.2 + 1200 := by
+  simp [assessedParts] <;> omega
+
+def pensionParts (a paid : Nat) : Option (Nat × Nat) :=
+  if paid ≤ a then some (assessedParts (a - paid) 3 100) else none
+
+theorem pension_three_parts (a paid : Nat) (h : paid ≤ a) :
+    let p := assessedParts (a - paid) 3 100
+    pensionParts a paid = some p ∧ paid + p.1 + 2 * p.2 = a ∧
+    p.2 % 100 = 0 ∧ p.2 ≤ p.1 ∧ p.1 < p.2 + 300 := by
+  simp [pensionParts,h,assessedParts] <;> omega
+
+theorem pension_overpayment (a paid : Nat) :
+    pensionParts a paid = none ↔ a < paid := by
+  unfold pensionParts
+  split <;> simp_all <;> omega
+
+-- 通常の退職時の一括徴収義務。1〜4月、又は6〜12月の申出ありに限る。
+def lumpWindow (month : Nat) (asked : Bool) : Bool :=
+  decide ((1 ≤ month ∧ month ≤ 4) ∨ (6 ≤ month ∧ month ≤ 12 ∧ asked = true))
+def lumpOwed (month : Nat) (asked : Bool) (balance pay : Nat) : Bool :=
+  lumpWindow month asked && decide (balance < pay)
+
+theorem lump_strict (m balance pay : Nat) (asked : Bool) :
+    (lumpOwed m asked balance pay = true ↔ lumpWindow m asked = true ∧ balance < pay) ∧
+    lumpOwed m asked balance balance = false := by
+  simp [lumpOwed]
+
+theorem lump_months (m : Nat) (hm : 1 ≤ m) (hy : m ≤ 12) (asked : Bool) :
+    (lumpWindow m false = true ↔ m ≤ 4) ∧
+    (lumpWindow m true = true ↔ m ≠ 5) ∧ lumpWindow 5 asked = false := by
+  simp [lumpWindow] <;> omega
+
 end JapanLaw

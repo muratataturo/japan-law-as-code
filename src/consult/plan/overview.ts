@@ -320,6 +320,36 @@ const notes: Record<string, Overview> = {
     'civil.138.1',
     'civil.140.1',
   ],
+  resplace: [
+    '個人住民税は原則、その年度の1月1日現在に住所のある市区町村が、前年分の所得をもとに課税します。1月2日以降に市外へ引っ越しても、通常その年度の課税先は変わりません。',
+    'localTax.294.1',
+    'localTax.318.1',
+    'localTax.313.1',
+  ],
+  resbill: [
+    '普通徴収の通常の4期分割では、通知された年税額を4分し、各期の千円未満の端数をまとめて第1期に加えます。条例によって納期や扱いが異なります。',
+    'localTax.320.1',
+    'localTax.20_4_2.6',
+    'localTax.20_4_2.8',
+  ],
+  respay: [
+    '給与からの特別徴収は通常6月から翌5月まで。12回に分けた各回の百円未満の端数が6月に集まるため、最初だけ高くなることがあります。',
+    'localTax.321_5.1',
+    'localTax.20_4_2.6',
+    'localTax.20_4_2.8',
+  ],
+  respension: [
+    '年金からの特別徴収を継続する場合、年金分の年税額から4・6・8月の仮徴収済みの合計を引き、残額を10・12・翌2月の3回に分けます。',
+    'localTax.321_7_8.1',
+    'localTax.321_7_8.2',
+    'localTax.20_4_2.8',
+  ],
+  resexit: [
+    '退職の翌月以降の住民税を旧勤務先がまとめて引くには、5月末までに支払う給与・退職手当等が残額を超える必要があります。6〜12月の退職には本人の申出も必要です。1〜4月の退職では申出は不要です。',
+    'localTax.321_5.1',
+    'localTax.321_5.2',
+    'localTax.321_7.1',
+  ],
   moveout: [
     '別の市区町村へ移るときは、あらかじめ元の自治体に転出先や転出予定日などを届け出ます。転入届とは期限が異なります。',
     'resident.24.1',
@@ -971,6 +1001,7 @@ export function overview(id: string) {
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
+  if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false

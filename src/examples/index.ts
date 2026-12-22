@@ -5,6 +5,7 @@ import { successionExamples } from './succession.ts'
 import { medicalExamples } from './medical.ts'
 import { insuranceExamples } from './insurance.ts'
 import { workplaceExamples } from './workplace.ts'
+import {residentExamples} from './resident.ts'
 import { familyChangeExamples } from './familyChange.ts'
 import { roadDutyExamples } from './roadDuties.ts'
 import { roadExamples } from './road.ts'
@@ -21,6 +22,7 @@ export const examples = [
   ...laborExamples,
   ...calendarExamples,
   ...moneyExamples,
+  ...residentExamples,
   ...contractExamples,
   ...publishedExamples,
   ...wageExamples,

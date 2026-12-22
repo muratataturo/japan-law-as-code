@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 209,
-  "rows": 1699197,
+  "theorems": 216,
+  "rows": 1782142,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -33,6 +33,11 @@
     "legalcare": 600,
     "carepriority": 1500,
     "jointcare": 4,
+    "resplace": 995,
+    "respension": 50000,
+    "respay": 9989,
+    "resbill": 9961,
+    "resexit": 12000,
     "protection": 366,
     "finalpay": 366,
     "feeding": 241,
@@ -308,6 +313,11 @@
     "regulations": 365,
     "renounce": 2191,
     "repass": 3000,
+    "resbill": 9961,
+    "resexit": 12000,
+    "respay": 9989,
+    "respension": 50000,
+    "resplace": 995,
     "retirement": 125,
     "ritualasset": 3,
     "schoolbus": 3,
@@ -338,6 +348,6 @@
     "walkedge": 5,
     "workload": 102366
   },
-  "proofHash": "2e0dab5fe212e32c34b6ece5fd3165cecd35a919ae873868a1fcbbdbe4e823b7",
-  "witnessHash": "64fce231f00cc000d1bc18f54cf0d508dfc994637731fb093384b851fa3735d2"
+  "proofHash": "da4b2048de03b74deda26324b71ce266155b1ac44f1de7166dc2fce0bc1fca3a",
+  "witnessHash": "b96fbf3a6ae2435bc200bb42d254085584857c65e3303b326fecf4a49f0e2f65"
 }

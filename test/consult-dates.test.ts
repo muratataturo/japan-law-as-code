@@ -72,6 +72,11 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    [
+      'resplace',
+      '令和8年1月2日に転居。令和8年度の住民税はどこに払う？',
+      { moved: '2026-01-02', fiscal: 2026 },
+    ],
     ['legalcare', '令和8年4月1日に離婚しました。法定養育費の月額は？', { divorce: '2026-04-01' }],
     ['carepriority', '2026年4月2日に生じた養育費の先取特権の上限は？', { arose: '2026-04-02' }],
     ['assetlimit', '離婚成立日は2026-03-31。財産分与はいつまで？', { divorce: '2026-03-31' }],
@@ -225,7 +230,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 73)
+  assert.equal(checked.size, 74)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

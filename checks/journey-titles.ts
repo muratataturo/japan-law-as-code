@@ -1,4 +1,9 @@
 export const titles: Record<string, string> = {
+  'resident-compare': '同じ年税額を4期と12回で比較',
+  'resident-salary': '給与天引きから各期額を試す',
+  'resident-move': '転居後の課税先と第1期',
+  'resident-exit': '給与天引きから退職する月へ',
+  'resident-pension': '年金の本徴収と普通徴収の例',
   'divorce-expiry': '施行日以後の二つの期限',
   'divorce-old': '施行日前の離婚と経過措置',
   'divorce-support': '養育費と二つの請求期間',

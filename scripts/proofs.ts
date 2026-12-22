@@ -751,6 +751,50 @@ function compare(line: string) {
       equal(d.values.check, z)
       break
     }
+    case 'resplace': {
+      const moved = String(y).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
+      const r = decide(kind, { applicability, fiscal: x, moved })
+      equal(r.status, 'calculated')
+      equal(r.values.cutoff, String(x) + '-01-01')
+      equal(r.values.incomeYear, x - 1)
+      equal(r.values.current, z)
+      break
+    }
+    case 'resbill':
+    case 'respay': {
+      const r = decide(kind, { applicability, annual: x })
+      equal(r.status, 'calculated')
+      equal(r.values.first, y)
+      equal(r.values.later, z)
+      equal(r.values.periods, kind === 'resbill' ? 4 : 12)
+      equal(r.values.total, x)
+      break
+    }
+    case 'respension': {
+      const r = decide(kind, { applicability, annual: x, provisional: y })
+      equal(r.status, z ? 'calculated' : 'review')
+      if (z) {
+        equal(r.values.first, u)
+        equal(r.values.later, v)
+        equal(r.values.periods, 3)
+        equal(r.values.total, x - y)
+      } else equal(Object.keys(r.values).length, 0)
+      break
+    }
+    case 'resexit': {
+      const timing = x <= 4 ? 'winter' : x === 5 ? 'last' : y ? 'requested' : 'absent'
+      const r = decide(kind, { applicability, timing, balance: z, payable: u })
+      if (timing === 'last' || timing === 'absent') {
+        equal(v, 0)
+        equal(r.status, 'unmet')
+        equal(r.values.covers, 0)
+      } else {
+        equal(r.status, 'calculated')
+        equal(r.values.required, v)
+        equal(r.values.lump, v ? z : 0)
+      }
+      break
+    }
     case 'assetlimit':
     case 'splitlimit': {
       const asDate = (n: number) => String(n).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
@@ -1245,6 +1289,11 @@ try {
   assert.equal(counts.jamblock, 6)
   assert.equal(counts.schoolbus, 3)
   assert.equal(counts.junction, 4 * 2)
+  assert.equal(counts.resplace, 199 * 5)
+  assert.equal(counts.resbill, 10000 - 39)
+  assert.equal(counts.respay, 10000 - 11)
+  assert.equal(counts.respension, 10000 * 5)
+  assert.equal(counts.resexit, 12 * 2 * 100 * 5)
   assert.equal(counts.legalcare, 600)
   assert.equal(counts.carepriority, 1500)
   assert.equal(counts.splitlimit, 6836)

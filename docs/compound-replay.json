@@ -1,18 +1,18 @@
 {
   "format": "jp-law-compound-replay/v1",
-  "commit": "357e080a2b8e981db657ca4efc920fd6edd16f5d",
+  "commit": "e6afeb4520ee5e81a6ea55cbf67831bc1251861f",
   "base": "http://127.0.0.1:4173/",
-  "checkedAt": "2026-12-22T06:07:39.886Z",
+  "checkedAt": "2026-12-22T06:44:22.365Z",
   "browserName": "chromium",
   "browser": "159.0.8154.113",
-  "engineId": "6e52939a0f5af8d8fa69c1ce98cf0fd933e41b6be6e96e164fbb81e4b167f2eb",
-  "consultId": "4bec394408a516c628bd002ba070769365bf0e7336b194f575fe60a4e19a94aa",
+  "engineId": "fa385e7e2a41b7c9ea8e5946c1178df9968dfb3f0959b724e9941ce569f9224f",
+  "consultId": "2a05cef70253602fe26fb24af7e3752216e4819b40bb4b031ebd9a201208a59c",
   "summary": {
-    "questions": 98,
-    "topics": 175,
-    "parts": 224,
-    "turns": 570,
-    "links": 27,
+    "questions": 103,
+    "topics": 180,
+    "parts": 234,
+    "turns": 592,
+    "links": 29,
     "review": 4,
     "blocked": 1
   },
@@ -44,7 +44,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "c5112604f3a39b3e750481f39b39545e5001c2bd92208dbd6cb193b50cb99177"
+      "sha256": "c5ceb96c0fcd731733bd225431c8e12e7442663c75c9de0e325a46edb3fb2b6a"
     },
     {
       "id": "cycle-space",
@@ -80,7 +80,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "76a62647a50aefb9116587c3581816d3a2509b7bb2bb448dfe65d3e37d9fd06a"
+      "sha256": "45a7909113dc234f3b51533411c3a23f2feb4a7319e20afc6e843523edb283f9"
     },
     {
       "id": "crossing",
@@ -117,7 +117,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "1a308db46c0a9146f98169c3d85666e3153dabef53c4a5ecfae96459f8c42542"
+      "sha256": "8b9616f50820aeadd00790e97ec914b6afaeba937ff3f216cf72a119f41e46e7"
     },
     {
       "id": "without-lines",
@@ -144,7 +144,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "464a3fd4e8ca062960f95529c90665e9154a946efc6c01f1c353bff46c885b26"
+      "sha256": "3c4faff5344e2a206fd169c786646b7ce32392ea67abe1c1c284b71eb639ddac"
     },
     {
       "id": "priority-road",
@@ -171,7 +171,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "ed4a614ea2deb541ecfefe529c4c837b1bcd84ea0629d0fa39c8777a0f8d89e3"
+      "sha256": "44491597063ae9ff06a316cd99f67159ee7776b5fdee5791e2527909025ae8aa"
     },
     {
       "id": "do-not-block",
@@ -199,7 +199,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "29d2270df27544dda880a4be8419931488f492297894b05827de7d0123d9048c"
+      "sha256": "b0990893e9b1d847aec07a33e06da1de5fd1caa058e48b9b80fc7983368a6036"
     },
     {
       "id": "alert",
@@ -236,7 +236,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "8039b572d2c72e41c7e90c3e1a78c0e1b6bd48216187294e24a183275f9bd95e"
+      "sha256": "4c9a285b41c7154e9f6793cfe1b1c942bba82f2013a3de2f61a52b5e312f3a29"
     },
     {
       "id": "road-distances",
@@ -264,7 +264,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "959db105073b5f9f239a020067cd0d220c21792a742787e327743977899b8391"
+      "sha256": "804ca5ea441427aeae808db992379d2d0ee97715ec29614b5039e05f023fb9aa"
     },
     {
       "id": "shift",
@@ -311,7 +311,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "fbae878f766842907361804257bba45a79f29e4179f07398501d29784b6b53f3"
+      "sha256": "fee68ae17d207bc1199b15570db9b5055ca8ff281ab1cbe27201691c0004a53e"
     },
     {
       "id": "paid-days",
@@ -346,7 +346,7 @@
           "from": "leave"
         }
       ],
-      "sha256": "964b3c55ef83fb94001f5781839e84d4f05e3181f53f48424e42e2700057d485"
+      "sha256": "48e120f4591b0913370878dd25f1a090276802c2531f5bd648c3bd5f9f1847ec"
     },
     {
       "id": "contract",
@@ -376,7 +376,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "77dcab53d60aad1afcd458c2b6c07f4d00f6fbc6440028e1e71ca3f089fc5686"
+      "sha256": "14c1c1a715127d7ebc2f3a06f022ae2d57b3d655d0c410b1e7a48fad22d8faa6"
     },
     {
       "id": "birth",
@@ -406,7 +406,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "05232545b697e1280288f644b3c7eee0ee13da13d845d5528e89f22d2e970d56"
+      "sha256": "c6a9a680737e6a8957c649a2295f0a45de6cc8c4c225213118364207a23c40f6"
     },
     {
       "id": "wages",
@@ -441,7 +441,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "b9d705d5121b3dc55d384452eb1832f799b2ab21d68960543673291163319b74"
+      "sha256": "c8fe2261840f8f362279f6cc03461eea82602fb56d6cb94f6dfd6f0f96491ddb"
     },
     {
       "id": "commission",
@@ -479,7 +479,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "546d9eee075ca66b7a8b2b364aff42687072b004adf5a64c1e2ec29383b2941f"
+      "sha256": "de48900317e9b7d9c0eaf79eed7416aaf83df5d9cafe4de8774ecb11b863e9cf"
     },
     {
       "id": "vote",
@@ -509,7 +509,7 @@
           "from": "adult"
         }
       ],
-      "sha256": "7619a33a834a93b88de2793f3490a16c2a7a2dd9d8bb597ca854c2e578292655"
+      "sha256": "31e956e57a7affb778d3c58cf760a72042186af768326ab9f2cf29e2f9491749"
     },
     {
       "id": "marriage",
@@ -538,7 +538,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e5e74c397e325ee8f23af51dc52a6f527936c1af4a54838d56723bbf89226ac9"
+      "sha256": "b059782f253685bc6aef2c191d5757720dcf07a71924a421998d3402e54dae55"
     },
     {
       "id": "calendar",
@@ -569,7 +569,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "97c0b88d3a117443f308611de898779c560052918da8f6ae5c9059a9e0fb7bbd"
+      "sha256": "7005959c824959a3884e89526d0968e8fc37d7dff5fe84e1ece42342adb887a4"
     },
     {
       "id": "appeal",
@@ -599,7 +599,7 @@
           "from": "appeal"
         }
       ],
-      "sha256": "082e717d73bec0d152684785681fcfe2527dfa8a1cc49a565d427bf5800d804c"
+      "sha256": "cd6354d205d4c185b4a0b78c4d99e9fdcd49233c504188bdeb2040964cc8a38f"
     },
     {
       "id": "courts",
@@ -627,7 +627,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "c4553fa7e4158692db45452747d9bcb721bd9f6bb1f4ec6737b20edf0b81c8f1"
+      "sha256": "5d610598baa67a5c7caed655e3bf234b47b16ab9753dd8c066269a1c33c18b44"
     },
     {
       "id": "family",
@@ -674,7 +674,7 @@
           "from": "inheritance"
         }
       ],
-      "sha256": "6e782bc1b7888336f62c060720b0794d4dd1aa5cad6a61e9c7656f8c671c494d"
+      "sha256": "a632454a8777de54c5d37f81ae39899132a2d22758145ff892e4055dde6a9e3b"
     },
     {
       "id": "pay-gift",
@@ -705,7 +705,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "edf2ab9373f7c84eb53794a482453b07a2348a7ac70e68f9fbda6970d935f289"
+      "sha256": "671834083135017f007c7057dd5c1cfb68f1c9e6fa2321c3bb20fa41774b47b7"
     },
     {
       "id": "taxes",
@@ -763,7 +763,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "db20dbe889aa6e0a08c50be74f492bf99139c01a01a1231df36b0a1a16f2487a"
+      "sha256": "36bc3e8a2a4161c3fb4c64cc1cda1946c4327cbb26bf560c7f78f39e0968b97e"
     },
     {
       "id": "loan",
@@ -795,7 +795,7 @@
           "from": "interest"
         }
       ],
-      "sha256": "f9d0420f89a4ee3fc7b6c1b66ad13021488edc4645287a3d5c877a0d19fb92d0"
+      "sha256": "46c12b913f64e0b2eba845a29bd41e4d1c370df7ab206402a735387e4944446c"
     },
     {
       "id": "shop",
@@ -825,7 +825,7 @@
           "status": "met"
         }
       ],
-      "sha256": "23050b99f760043b5e02bce12dc6109f350a98f680185257f2036bcb029ff820"
+      "sha256": "543dccbdbfef2bdc16a9b0ca8f4533d5493af3a37175bfd35c90e8db43867a1f"
     },
     {
       "id": "online",
@@ -862,7 +862,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "2340e181237013ba68e52b00f1ef2d5653885c80d26a5938b248d93a4be989c6"
+      "sha256": "3620a016e73d68f67c627dc5f8922f08d8bb5552566072363f0676160a6a5209"
     },
     {
       "id": "housing",
@@ -892,7 +892,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "f873055b620f60a2fef56a3f30a0d9021dd2ba5573edd0d9217ea49fe38dee18"
+      "sha256": "b79234cc2d920c27c820ea4233269d0896af9574aeaae793ef191f6a6305d982"
     },
     {
       "id": "assembly",
@@ -934,7 +934,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e212e39e7e36be61a4bd7d2b74687657836f529cb6243124f37b0132d327ae6d"
+      "sha256": "32358b298e9d701da09516d7afc579f4e9a015301a57d0b759fc246f8948e5f7"
     },
     {
       "id": "votes",
@@ -966,7 +966,7 @@
           "status": "met"
         }
       ],
-      "sha256": "5b644e69fdee638bb324b50e073dcc12756bee76eafff76070018f5c9d92aa82"
+      "sha256": "4581befeff009cf9a3e5140184df0d2bbb8d7a259fdd0f1620cd9693035c524e"
     },
     {
       "id": "blocked",
@@ -998,7 +998,7 @@
           "status": "met"
         }
       ],
-      "sha256": "c8260e4f050f78d25ae09cd6e46a376c1a9dd3304460055c1663484dda4e270b"
+      "sha256": "1aecb1e2c77d10b71c59676d2f01c6df459e77f88d0f9f51722c92bcb53b9201"
     },
     {
       "id": "bike",
@@ -1036,7 +1036,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "e819825d8469e4b86dc70c3749138c1bf0f1db776b1e534915089493588ba73b"
+      "sha256": "b03cc8cecc9f2e3e4bb6709e90b6efeb6d785399ccbf815d3612932291903f38"
     },
     {
       "id": "driving",
@@ -1065,7 +1065,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "ef3d2e6a69e58a2f131667422889e9b916c00c39fa9dc06c7785975d9ccf2c83"
+      "sha256": "8fad1dba8008f3b90d94ba63d3f95008193f6daa1cb2b535ab9409845c641f4a"
     },
     {
       "id": "park",
@@ -1116,7 +1116,7 @@
           "status": "met"
         }
       ],
-      "sha256": "2048cb9046354cc5a7062b94962fefa1cb809354d540547695a50ec9e2338715"
+      "sha256": "4d11c6308366fcc1a2d6b3a00d092bb36a4d3e34dbe3f4762945b3ed2a1d6236"
     },
     {
       "id": "limits",
@@ -1152,7 +1152,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "836e9a9c2b0c2bde59ae471fa92c8ae2ba928ec2121b9ba58e0b6732b9228b50"
+      "sha256": "b3cdde4ca666b9274d4db3594a6f5b084d8b03da1ec30df93513375d24a1a5b8"
     },
     {
       "id": "school",
@@ -1181,7 +1181,7 @@
           "status": "review"
         }
       ],
-      "sha256": "c68fa6c458ea3d04e4a37f934a6aef06b100656cbeecdbf03f66e5e6726cd31d"
+      "sha256": "1338bc5e2ccda2c5c29ab1437046472c680e7585c8c95a4682b8627911821553"
     },
     {
       "id": "hours-days",
@@ -1222,7 +1222,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "449ebc7a3e4853d82a8349a4f2ff432f8338561a2e034c1147edf1fef0f42366"
+      "sha256": "e7815aeee442d58f5018ed338325603ae79553021359bc171fb086b53579981d"
     },
     {
       "id": "overtime",
@@ -1263,7 +1263,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "2ec4b4e9e51b7be298230ff402a2820cd99e7f67fa72b8ffc431897714ca45a0"
+      "sha256": "9f5ccc1862d77a5ac4a8119c59ee55f261a342a0248dc4c12586babb5bcdb653"
     },
     {
       "id": "dismissal",
@@ -1303,7 +1303,7 @@
           "status": "met"
         }
       ],
-      "sha256": "f833a69abcd6b4cd6733fe11d41cbb0edd2b6e14b0b08f885279b0cb75767ec4"
+      "sha256": "a678ade40eb1354e82a852d50ad2a11c8ce6ba6b7bcbec71002af99892069eb2"
     },
     {
       "id": "pay-days",
@@ -1332,7 +1332,7 @@
           "status": "met"
         }
       ],
-      "sha256": "b794074a054af122c2e0aac820c626dad9e352880c0c7bac6f0e6eb0b20193c5"
+      "sha256": "c9aa3ee69ac6e94170fee7e4a494a88d130101ee773ab891d35dee51ac6f1625"
     },
     {
       "id": "pregnancy",
@@ -1372,7 +1372,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e8d670c14c1fb157127ac30ad53564236cd3d24d8d2a3838ccf05d2acc9bab3d"
+      "sha256": "a29456e1cc0eaa2b329addeafe3fc39f862770b51ce3cfc4c9937d271f4e5f38"
     },
     {
       "id": "care",
@@ -1403,7 +1403,7 @@
           "status": "met"
         }
       ],
-      "sha256": "b9661053dfc66a491f9138686c4cb1bc11264976a34526cf098621e150f5c607"
+      "sha256": "73dcc1dce4cb2f2ac086c4f99e794835bbe34d9cd97571bf67b1903e944b4030"
     },
     {
       "id": "nursing",
@@ -1442,7 +1442,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "dc5dfb91709125fef7f4c5c3c840b4d7b99537f1eb0e5e15e065cf1c1f7cdc16"
+      "sha256": "d34d16f9d0850ab8fde1edbf72ed6b2eecbc10146efb02f43541797f0fd1336d"
     },
     {
       "id": "office",
@@ -1471,7 +1471,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "d5654afe4649ba914e310308ed10104bdab68a34d211de449a68335b53cd1bc6"
+      "sha256": "df0217d8890c52fc0dc78879d2f05431c25bc6cc8c9e48cc159d25ea633e07a3"
     },
     {
       "id": "membership",
@@ -1500,7 +1500,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7ba09fee28529e8a584853121b9b5fcba78f11e1ab3b7681c9c3b5a0eda78581"
+      "sha256": "3e968d59611d1a75ace7f061b83014bd7c578c0ed5fbb80a4940cc7396208b4b"
     },
     {
       "id": "oldage",
@@ -1531,7 +1531,7 @@
           "from": "pensionbase"
         }
       ],
-      "sha256": "be29d3a3b9a198a28ebb039c0bb3357d4b88e081571bdb7c693b38b0fa910c3d"
+      "sha256": "81ffc43df62c2b1beba901534820ed69db3be5230bbffe38014407b75b041c32"
     },
     {
       "id": "firstmonth",
@@ -1560,7 +1560,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "26acf00697d9a1ba93707ebfd94f1f633f99bef24c1fd3019769243735867136"
+      "sha256": "4dcabb8e08625f970611a510e9cc33d850348c5678a938233daeb816d6a285f9"
     },
     {
       "id": "premiums",
@@ -1589,7 +1589,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "839b8b90c667d3c62b95385290ec0a6d480c1403846ede3966e724d6411bdbf3"
+      "sha256": "4d4eac4c442f502c035ebd2c74f9fa0c38cb6bdbba636b8c3f3b7151d5f44848"
     },
     {
       "id": "unemployment",
@@ -1620,7 +1620,7 @@
           "status": "met"
         }
       ],
-      "sha256": "f2cff265262faa7dba8d53da5f22728931c306bb4b997dfadda1a679cb613263"
+      "sha256": "679953f6b1827cb493688710bfaf28beaf79fbe3782cdf2b37f71a28219bc0a6"
     },
     {
       "id": "allowances",
@@ -1660,7 +1660,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "18cd85d25bf7f1fafb2154aa8c02841e940fc07f098c8266bea5ac27bd4822e1"
+      "sha256": "25280e264867f24fa8e0045649953042dfe646fd8447aa71766544723ee66f16"
     },
     {
       "id": "older",
@@ -1691,7 +1691,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e415ce5601c030c8cdf96fb09a215deb7e27bd03af82074cad4a87402db16747"
+      "sha256": "1b16518e8fcad43020562737dad0c4cce85af860a270c24392d31b7dee14fbe5"
     },
     {
       "id": "health-grade",
@@ -1721,7 +1721,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "1bb039eb91c6fb59309a949773e85b25ec760155374a61792d01c78db1a4c268"
+      "sha256": "9380b97ea7ac87404b03bf466446092452ef48d0e4b00b8e415c2bc417839c03"
     },
     {
       "id": "health-time",
@@ -1751,7 +1751,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "75f9ea53fb7886f069cf600c6daf48e45f3501351312afebbbafe8474f0c2fa7"
+      "sha256": "3f503732b107a8954d59e5981a3c83456e0bd0c380d38015c7c77e9362778199"
     },
     {
       "id": "childbirth-pay",
@@ -1782,7 +1782,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "a9326dc82fdbe21376827f33b10d9ec42efcbd94ba89d0cb39cd3a71110e6e59"
+      "sha256": "1f461dc3d798c50d6b26c46a8543b9dac87a7c09c464fe157f1d7c23bb4f92ff"
     },
     {
       "id": "health-options",
@@ -1812,7 +1812,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "fe69059e21465da667d5c9bd2d4e52eaba485bf9ca81389be2e71b3b75de3be6"
+      "sha256": "ba10fb3517f58f0b0be2299c5a736c3ae3f4591063c72b53ebe6142cab9d2031"
     },
     {
       "id": "medical-age",
@@ -1841,7 +1841,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "81ff226055a23d7ed1600cd378c185e4070a087bd99b41ebc5209c8fb4ab2e27"
+      "sha256": "0fca488a42606d4323ba5db32552cad04c68387a797eda5ff4dfedc60686bd79"
     },
     {
       "id": "care-age",
@@ -1870,7 +1870,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "7238158d4abd71bb2ba941524de5aa23847d178459e23b129c1045864aa171c0"
+      "sha256": "62e5401bd03b0ee057270efc1d6571364837e74a1d468e170ca8a56b9bb6fd89"
     },
     {
       "id": "child-claim",
@@ -1900,7 +1900,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "9147f1360cc5d76791590db144f27692deda0d6a0070522479bb35fc77100581"
+      "sha256": "5ab803a43adf37e4481d15875d4f13fce4a8f9018bcf3030aefec9070cbe9308"
     },
     {
       "id": "child-siblings",
@@ -1931,7 +1931,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "f9b45c74649642b58ac8de777ebeb83ab8942a600b1628bce1708ebd00e56451"
+      "sha256": "58a4838870032fdf7a87dbe649da655ab1ba14a080c2ca1b06e76d3efe116667"
     },
     {
       "id": "estate-steps",
@@ -1991,7 +1991,7 @@
           "from": "renounce"
         }
       ],
-      "sha256": "c4356e28f4429219eb3b5949d121f42a73d3a46d53d81950a05c57402952868b"
+      "sha256": "039d2381f702f9f86f8ec7acb56cb24b60c50072e6e572e144fe7cabe7b641de"
     },
     {
       "id": "estate-claim",
@@ -2021,7 +2021,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "2172588ba9d0641c696d4062cb13714d668189cdfd7aeeb506e845d2d2a766dc"
+      "sha256": "48a72dd4fbd270284629006e4826c05b55c0c0a5712aae7e82dd96e3b8772b61"
     },
     {
       "id": "estate-filing",
@@ -2050,7 +2050,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "ae1e80e5233b02b5b4865c015343ee15b8ad6bb558b95fa75fd7d6bd2471b19d"
+      "sha256": "2c98bf18bf87fc740ee4a994db0eb4cf7ad54c6022aa499c8ed0fe9687bc0835"
     },
     {
       "id": "estate-title",
@@ -2080,7 +2080,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "0852be52b5c7f95b3110ac57349030d545898733f49bd7364e7255d80e8d729b"
+      "sha256": "892ae8eb1da8d7c3fdab9399e951e1fd2ce1c31e0cbb2fd69e76eb4bac4ac632"
     },
     {
       "id": "moving-time",
@@ -2120,7 +2120,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "35a56726cabebd33a6ccdbc59565252c758f7febd9eab7ed358d6a53b0400797"
+      "sha256": "f53816c072a25213be72a93200988278c4c87cfe2e694543904957e00a3f1320"
     },
     {
       "id": "address-days",
@@ -2159,7 +2159,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "e3f557306e55dce880184a2be5b03d6899c3df7037a782c37a1dbcf73cd0b60c"
+      "sha256": "9a604c6fe02126811d3f0d275f6dda87b8c3b748e9b2202a7c19329057f8110f"
     },
     {
       "id": "estate-coverage",
@@ -2192,7 +2192,7 @@
           "from": "lifeallowance"
         }
       ],
-      "sha256": "b5cc077f449f55b9105c78aef6c0dc1f825b1632c22af8c34ce2601b9512abc3"
+      "sha256": "998fa812756ea695b24e3b56fef10487f8c47772d2d6db37c77accf68a78b22d"
     },
     {
       "id": "estate-deduction",
@@ -2240,7 +2240,7 @@
           "from": "estateprice"
         }
       ],
-      "sha256": "5b504e826af08d011eb460c49103c6df1e7a8032d9bbce27ade0a01bae069f91"
+      "sha256": "5905754f9542894db3a5b98bee00cff783aec5480a14b57adffc98bf3eb01343"
     },
     {
       "id": "estate-credits",
@@ -2270,7 +2270,7 @@
           "from": "minorcredit"
         }
       ],
-      "sha256": "65d6408a4f386586bcecc921354ec3733dbadeec920af883c65bbda5dbf7aebe"
+      "sha256": "84a7d6a7f6a5fdf8a30c267cb9d977ed8264cf00c5efde1ea3c862129f5347c2"
     },
     {
       "id": "estate-spouse",
@@ -2301,7 +2301,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "e9dcd0d539489998eb73ec930e35806ba902d766bae5e0492da623c1dc5aa142"
+      "sha256": "9dd7003cb4870d0fcb01e182379c1da54438d43196f8a4d0ee0886603c285c74"
     },
     {
       "id": "estate-funeral",
@@ -2330,7 +2330,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "6927851a775fc8aef2d059ae558906693130dd58961ed23482a063f8c59467e7"
+      "sha256": "6460a5fb594ee8722454c9739945b82b8cc61a1ab4a108e0b593f4f291429fb2"
     },
     {
       "id": "estate-gifts",
@@ -2361,7 +2361,7 @@
           "from": "giftperiod"
         }
       ],
-      "sha256": "98fe7aedb910facf172692155655acd3d099d3902fa57dbf26b45242e0bdd571"
+      "sha256": "afdc4e2187bf4945c01641929f054274788eeb32f3fa4bbd403c7b340e8c6660"
     },
     {
       "id": "estate-salary",
@@ -2393,7 +2393,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "32e694bf237662d3aa7e6e61bbb188602d0ae40ad86f55de3a42c32c104552f2"
+      "sha256": "81167b7dcabb63b47099dbebf41366f507be878bc19f35b8fb7c7f7df06f8e47"
     },
     {
       "id": "estate-share",
@@ -2425,7 +2425,7 @@
           "from": "estateprice"
         }
       ],
-      "sha256": "5d68fb287b530326f7c34d1a0a0553b0e3ba4f2b0cd4c351866d3d2f351be33c"
+      "sha256": "7917cac28463f95d5efdf9dacc842cc000e11519c575cdbb0def5fd91570fdc9"
     },
     {
       "id": "school-age",
@@ -2451,7 +2451,7 @@
           "from": "schoolstart"
         }
       ],
-      "sha256": "32efb77d3b98795f1d3939fe98978de373240319de0e44caaa1ce0d983385e51"
+      "sha256": "3feae4e503408e0294e3feb55051f32ae1c5084b303d3e7ca615f7394b9a938b"
     },
     {
       "id": "nurse-reason",
@@ -2480,7 +2480,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "b30e2841911c4a7b08b73b9a8792b4fe2c0efbda107ce524ca67575f07228fe7"
+      "sha256": "fd07cec0d17263e0a577f26a6c0e157cc9d00d13947891d3582518066b2c7493"
     },
     {
       "id": "parent-contract",
@@ -2510,7 +2510,7 @@
           "status": "met"
         }
       ],
-      "sha256": "1b472d9d745e8cb6c17bdfdddf1c41b492d482eac92aa18561ecdc78fc85a429"
+      "sha256": "a6cd4bbf9aa814452dc2cef55167b03a31d726f0c020da4942205be9a95264be"
     },
     {
       "id": "parent-extension",
@@ -2543,7 +2543,7 @@
           "from": "parentend"
         }
       ],
-      "sha256": "ff2d8131aefc34ee87f74a528d84ce5091b5b93e120b5ef0057a52717e5c67ed"
+      "sha256": "7006d4ffea0efd171e29f96cfed44a372bf39ccf89037e65b27b0edd80136eb2"
     },
     {
       "id": "parent-request",
@@ -2575,7 +2575,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "a4796e87aa883e9fb9b55671220cc8741f6995918ecf4ecf0c6e996b0ec66807"
+      "sha256": "3b81c21bfb164678e105e3ccb48e698ff04cecc25a99d7bf74e23f38a3abf39f"
     },
     {
       "id": "parent-choice",
@@ -2604,7 +2604,7 @@
           "status": "met"
         }
       ],
-      "sha256": "4913d5aa00a6f9bc19bbfd712b846577b225127b5e6493149683eb857c8113ff"
+      "sha256": "477eb466716c49c5a935673f5a4ba78c5df17815af98e8837a3e76f709390f2f"
     },
     {
       "id": "parent-remote",
@@ -2633,7 +2633,7 @@
           "status": "unmet"
         }
       ],
-      "sha256": "5f42191dc04376893757f1fd71f905a99b588b717e8b6ca31a02becf7c0d435e"
+      "sha256": "88417e9a006aef1bcf409b7f1b24770212d2c0141a8c3f9e4f138694923042b1"
     },
     {
       "id": "parent-hours",
@@ -2676,7 +2676,7 @@
           "from": "familyexempt"
         }
       ],
-      "sha256": "c2302ba7c42fc183ac1f04028bcc1dbb02025f29c1128401c8dc50ea569c7bbe"
+      "sha256": "81e773c9d49f9547490aa9c3374f5c6aaabebadf1ae5f1aebaf63fc93680bfe5"
     },
     {
       "id": "parent-company",
@@ -2704,7 +2704,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "70a6969709e3aa2efbe831e6985f0d1e50678e124d01a65abe5504777f8f203b"
+      "sha256": "bf100c3b63434c58a510ddb9d818163444da80db675dce3d8d2889e7d9d7a9a6"
     },
     {
       "id": "care-work",
@@ -2735,7 +2735,7 @@
           "status": "met"
         }
       ],
-      "sha256": "e680f0d2b77bb9fcdbd5e0a1d3b256d64b939f8646cc72e21e76c551035f4fbb"
+      "sha256": "aca3bee068ac6b021bbc33fad873b59d760e5c9e473f34bb7a3f554f414fd40b"
     },
     {
       "id": "leave-and-pay-end",
@@ -2766,7 +2766,7 @@
           "from": "parentend"
         }
       ],
-      "sha256": "8267d614cb747520b5de177c5e55ccb1c0f9c964b6133285e1194ad59e7fb0c6"
+      "sha256": "c757b553168cea3f5a5c2276ab3ac55b06039d311c68ba7e513af5be7e082c78"
     },
     {
       "id": "leave-income",
@@ -2799,7 +2799,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "e2a29b53f939af83b28fbbbda26955e78d42d2a6def0afe84d35c6c6c524f7d7"
+      "sha256": "b30842227be6fb1596b05a9ae4dd9e9477ef9733a38b84fac944c59bbed3033c"
     },
     {
       "id": "leave-filing",
@@ -2829,7 +2829,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "22c37cde90a7b18c5d9a33b7a2e05129de7635c1c2c675fa589d3937a1c69450"
+      "sha256": "edfbb6fe7e288bcd53863a64861eb611ddc678a4a247f99a62816ccb7824c1e3"
     },
     {
       "id": "leave-unit",
@@ -2861,7 +2861,7 @@
           "status": "met"
         }
       ],
-      "sha256": "3a6ce8abb2665e6c0bdae1cbfa53b810af5729e06212378dd591b25a1a7c7c16"
+      "sha256": "f5658059ffe88eaa4cfe288a06317460ca09b0005430a6e25268577651888113"
     },
     {
       "id": "papa-support",
@@ -2894,7 +2894,7 @@
           "from": "birthpay"
         }
       ],
-      "sha256": "34759e090bfc00f9d9b7874774bb163ec68894cd036dbbb0ac4c16fc845594e8"
+      "sha256": "0c3d0718a7341b0615058de3ecd90bddaacd9ff86d2933aa4b3c25361e14ef40"
     },
     {
       "id": "papa-work",
@@ -2927,7 +2927,7 @@
           "from": "birthwork"
         }
       ],
-      "sha256": "8b66358c4e038191e1171bed5b192f62241ffc268edebd014781a778118d975c"
+      "sha256": "0e16e1f3bd89f10c251769ef0c9afd479e837dda93e6bb253b650e2761b89dfa"
     },
     {
       "id": "care-income",
@@ -2969,7 +2969,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7df3672a6ff1ad7ae4da2cc2f9207088406dd41ffe7eb953bc565411232015e7"
+      "sha256": "0d1c958558c7cc2849fa135f13893a959ccc0699541575e6569f616b012ccbab"
     },
     {
       "id": "short-income",
@@ -3000,7 +3000,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "7691524dcaa697a6e01492cc80a925ed7e3a8889f9f1547df7240d414678b440"
+      "sha256": "fe8b176dfecb1ae85ce5cf8d080f452c5315997b4a885b81ec4c67d93031f438"
     },
     {
       "id": "leave-premiums",
@@ -3031,7 +3031,7 @@
           "from": "leavepremium"
         }
       ],
-      "sha256": "e641de926331ff04e2db974d05cbe8ff6ce8f63825ddca3f1c670cbbc6dbb348"
+      "sha256": "067c9e4cb83b9279cc7a096fed336581bac47f1cffc10f404ff9f222d5eb99c1"
     },
     {
       "id": "mother-premiums",
@@ -3062,7 +3062,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "666ea7472573435348b6e0d23056a179796a4a5b15e2ccc5a56109e48ae71d5d"
+      "sha256": "66361d8e6e2572e148b7437c06687a716505e988372af1418271d799db99f19e"
     },
     {
       "id": "child-pension",
@@ -3093,7 +3093,156 @@
           "status": "calculated"
         }
       ],
-      "sha256": "57f5a885c90d8cb50816007bcfbf7ded96bb97a72bef870e5446d9581e95f925"
+      "sha256": "1294159365e730a977cb581f478201a15276aafe86876402c9d00362de32e6c4"
+    },
+    {
+      "id": "resident-compare",
+      "scenario": "97426d85bdbc4c5256b7ae2860969701bf94ec0e3b8647fb5a9fe65872e79dda",
+      "order": [
+        "resbill",
+        "respay"
+      ],
+      "turns": [
+        {
+          "example": "resbill-first",
+          "rule": "resbill",
+          "questions": [
+            "applicability",
+            "annual"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "respay-first",
+          "rule": "respay",
+          "questions": [
+            "applicability"
+          ],
+          "status": "calculated",
+          "from": "resbill"
+        }
+      ],
+      "sha256": "0b20e4eb847c7c730c725e7be4cfb16c6209acdeb5ac286ab2db028f82f7f3ab"
+    },
+    {
+      "id": "resident-salary",
+      "scenario": "aacdc152e815209774aa700b915a7b629ab6eae56499c93eb93fc5189d35f4a0",
+      "order": [
+        "respay",
+        "resbill"
+      ],
+      "turns": [
+        {
+          "example": "respay-second",
+          "rule": "respay",
+          "questions": [
+            "applicability",
+            "annual"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "resbill-second",
+          "rule": "resbill",
+          "questions": [
+            "applicability"
+          ],
+          "status": "calculated",
+          "from": "respay"
+        }
+      ],
+      "sha256": "ae1469306d9e456875acd445d624be524d1c8abea22b17ce5b03b8efc6d43d06"
+    },
+    {
+      "id": "resident-move",
+      "scenario": "1460d894ed8167431685d9296004b1d67fed73d3c00afde0065d5dff007f238b",
+      "order": [
+        "resplace",
+        "resbill"
+      ],
+      "turns": [
+        {
+          "example": "resplace-after",
+          "rule": "resplace",
+          "questions": [
+            "applicability",
+            "fiscal",
+            "moved"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "resbill-even",
+          "rule": "resbill",
+          "questions": [
+            "applicability",
+            "annual"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "880fb55d43bdb0117dc1fe73695266a58b77ab0cfea662050ad16810f76ececd"
+    },
+    {
+      "id": "resident-exit",
+      "scenario": "c2d52aedc78365176f1b88495d455c2a4d414e9b088a30d3009c57a9da1c75d7",
+      "order": [
+        "respay",
+        "resexit"
+      ],
+      "turns": [
+        {
+          "example": "respay-even",
+          "rule": "respay",
+          "questions": [
+            "applicability",
+            "annual"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "resexit-winter",
+          "rule": "resexit",
+          "questions": [
+            "applicability",
+            "timing",
+            "balance",
+            "payable"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "88a838b81e6bf25e8426156da6dfa6b7e2d0119f26d19cb453f57ad505d62ee4"
+    },
+    {
+      "id": "resident-pension",
+      "scenario": "6131315e5b0731296301c704ccc4395a272085f6668e1da1f3f37a17498b6226",
+      "order": [
+        "respension",
+        "resbill"
+      ],
+      "turns": [
+        {
+          "example": "respension-ordinary",
+          "rule": "respension",
+          "questions": [
+            "applicability",
+            "annual",
+            "provisional"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "resbill-pension",
+          "rule": "resbill",
+          "questions": [
+            "applicability",
+            "annual"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "a9c898d5852b7763d3a2efb27f828259fe918cfee709e9cb9168a6b6ea0f01d4"
     },
     {
       "id": "divorce-expiry",
@@ -3122,7 +3271,7 @@
           "from": "assetlimit"
         }
       ],
-      "sha256": "8311581901bd4903d8ccfa3b4cc3bd11ca5c47f2fbc3f0825de4f149ec33db14"
+      "sha256": "82e5e7967ba4d98695bbb19d05265ef83b05b53c9e5375992c0c3e0d99126b0c"
     },
     {
       "id": "divorce-old",
@@ -3151,7 +3300,7 @@
           "from": "splitlimit"
         }
       ],
-      "sha256": "980337696b79e8c026a614085d5a57771546f1ea50dc130b9f594e272a510d33"
+      "sha256": "f79f98e6afc5f96e98daf2e45ca5547ff61c1b0be3cc5452a52de7b92d4568d8"
     },
     {
       "id": "divorce-support",
@@ -3192,7 +3341,7 @@
           "from": "legalcare"
         }
       ],
-      "sha256": "1b76795d75bf889d9cbbea6feb5874cb8aa0f71e558c2ab0b4a36c097f687fea"
+      "sha256": "054520ac08cc578d56c7628c974ffec14a10848d5f1e38d3ca749583da58c30b"
     },
     {
       "id": "divorce-parent",
@@ -3223,7 +3372,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "971e875852871c987af6e097555ac9516b157e008bf18c5c534a7b3847dc6d75"
+      "sha256": "b2b5ebfa04c23c7ba3d8425cc10bf388cf3cb83c35b73d6ccd63ecdd062157b2"
     },
     {
       "id": "divorce-timing",
@@ -3252,7 +3401,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "55caed8b3003f2f4c7f9df6a731fd1b9ccf7f5119f01d64cab24d0f1ec7af526"
+      "sha256": "efc8964323e2239fa1dd76dcb7241e6a55adf1316e337111234b8e31bb2b48bf"
     },
     {
       "id": "divorce-two",
@@ -3285,7 +3434,7 @@
           "status": "calculated"
         }
       ],
-      "sha256": "b96c071cc70a12e38af3bab3b8bab8ef84dfc3316c64679775ea8608fd78f29f"
+      "sha256": "c64dddc676baf3798738ba242761f095c82eb190cfb69483735e46fab4e7dcde"
     }
   ]
 }

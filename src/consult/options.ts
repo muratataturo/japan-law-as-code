@@ -18,6 +18,11 @@ const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
   legalcare: { minors: [1, 2, 3, 4] },
+  resplace: { fiscal: [2025, 2026, 2027] },
+  resbill: { annual: [54000, 119500, 120000, 194500] },
+  respay: { annual: [119500, 120000, 194500, 240000] },
+  respension: { annual: [36000, 54000, 72000, 96000], provisional: [12000, 18000, 24000, 36000] },
+  resexit: { balance: [12000, 36000, 60000, 120000], payable: [0, 36000, 100000, 200000] },
   carepriority: { beneficiaries: [1, 2, 3, 4], due: [30000, 50000, 60000, 80000, 100000] },
   benefitqual: { insuredMonths: [6, 11, 12, 18, 24] },
   childwork: { workDays: [0, 3, 5, 10, 11], workMinutes: [0, 480, 2400, 4800, 4860] },
@@ -221,7 +226,7 @@ export function formatValue(field: Field, value: Scalar) {
   if (field.type === 'choice')
     return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
   if (field.type === 'date' || typeof value !== 'number') return String(value)
-  if (field.unit === '年') return String(value) + '年'
+  if (field.unit === '年' || field.unit === '年度') return String(value) + field.unit
   if (field.unit === 'cm') return (value / 100).toFixed(2).replace(/\.?0+$/, '') + 'm'
   if (field.unit === 'bp') return printPercent(value) + '%'
   if (field.unit === '分' && value >= 60)
@@ -282,6 +287,13 @@ function examples(rule: Rule, key: string, facts: Facts) {
 
 export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanDay()): Option[] {
   const f = entryField(rule, key, facts)
+  if (rule.id === 'resplace' && key === 'moved' && typeof facts.fiscal === 'number') {
+    const y = facts.fiscal
+    return [String(y - 1) + '-12-31', String(y) + '-01-01', String(y) + '-01-02'].map((value) => ({
+      value,
+      label: value,
+    }))
+  }
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {
     const keys =

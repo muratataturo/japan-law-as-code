@@ -413,6 +413,18 @@
       "htmlTitle": "住所変更（転入・転居・転出・世帯変更）などの届け出が遅れるとどうなるのですか(FAQID-2247～2249・2252）｜広島市公式ウェブサイト"
     },
     {
+      "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html",
+      "examples": [],
+      "rules": [
+        "resexit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48102,
+      "sha256": "28df26a8e58ce4c76037cd66db920dcfb5d4a0d84c8c1bffc1cad4d2b7168c42",
+      "htmlTitle": "退職したのですが、個人の市民税・県民税（住民税）の納付方法は、どのようになりますか（退職と住民税）。(FAQID-2577・2575・2565・2559）｜広島市公式ウェブサイト"
+    },
+    {
       "url": "https://www.city.inzai.lg.jp/0000019939.html",
       "examples": [
         "copay-first"
@@ -439,6 +451,27 @@
       "bytes": 27548,
       "sha256": "28b5212b7dfb334887e4b2a539d3cefed153ee12647bb967d44870e477efd7f1",
       "htmlTitle": "住所等変更登記が義務化されています｜固定資産税｜室蘭市"
+    },
+    {
+      "url": "https://www.city.niigata.lg.jp/kurashi/zei/siraberu/kojin/keisanrei.html",
+      "examples": [
+        "resbill-first",
+        "resbill-pension",
+        "resbill-second",
+        "respay-first",
+        "respay-second",
+        "respension-ordinary"
+      ],
+      "rules": [
+        "resbill",
+        "respay",
+        "respension"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34989,
+      "sha256": "fb4cba7eb7c047915aa567239033453a596a7ec557e81541972dc4b59028569e",
+      "htmlTitle": "計算例 新潟市"
     },
     {
       "url": "https://www.city.niigata.lg.jp/shisei/senkyo/keihatsu/quiz.html",
@@ -562,6 +595,20 @@
       "bytes": 52852,
       "sha256": "b921e846298e9e82e32285778700614d1723c79d0e5a005693e8b775ef67d838",
       "htmlTitle": "会社を退職して（又は被扶養者ではなくなったので）国民健康保険に加入したいのですが。 横浜市"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/somu-seimu/20211022132416063.html",
+      "examples": [
+        "resplace-after"
+      ],
+      "rules": [
+        "resplace"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 58404,
+      "sha256": "0e744f8eae3a313be64c07871d575066393b37aac25fafcf77b412e76e882315",
+      "htmlTitle": "年の中途で引越しをした場合、市民税・県民税はどちらの市区町村に納めればいいのですか？ 横浜市"
     },
     {
       "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/todokede-touroku/jyumin/tennyuu_shigai/mado.html",
@@ -2423,6 +2470,20 @@
       "type": "application/pdf",
       "bytes": 143802,
       "sha256": "80561d0274a2c6a6ad483d1dc84cf62b380b8902bc4a89616bd5164c2b9b8d0f"
+    },
+    {
+      "url": "https://www.pref.saitama.lg.jp/a0210/z-kurashiindex/z-kyuyo-tokucho-qa.html",
+      "examples": [
+        "resexit-winter"
+      ],
+      "rules": [
+        "resexit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31081,
+      "sha256": "c8fe8340c0c9d1c68ed771b83c19c033377a672bf8439d414963ee99131ce8d7",
+      "htmlTitle": "個人住民税の給与からの特別徴収制度に関するQ&amp;A - 埼玉県"
     },
     {
       "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2007-1207-187.html",

@@ -1,17 +1,17 @@
 {
-  "engineId": "6e52939a0f5af8d8fa69c1ce98cf0fd933e41b6be6e96e164fbb81e4b167f2eb",
-  "overall": 7197038,
+  "engineId": "fa385e7e2a41b7c9ea8e5946c1178df9968dfb3f0959b724e9941ce569f9224f",
+  "overall": 7427186,
   "counts": {
-    "unmet": 1665831,
+    "unmet": 1665833,
     "met": 2854707,
-    "review": 234400,
-    "missing": 460,
-    "invalid": 169881,
-    "calculated": 2271759
+    "review": 241688,
+    "missing": 479,
+    "invalid": 229934,
+    "calculated": 2434545
   },
-  "examples": 1235,
-  "exampleDigest": "b22e043c76e3aac16ab9864a729c36509fa8bb85c36416545e9d6c9f29310e28",
-  "scenariosHash": "2edbde1897f6c754e7e870232f65c4b67be934d6c1a4ce642b24fe2207deb75d",
+  "examples": 1276,
+  "exampleDigest": "2497baa4f7be6b5fe739f0235a514501b8b3fc142a8123c60a6c67b8342f1649",
+  "scenariosHash": "88104ed84cdde374dac623bef4f6e548ae0c7d878bf129be4832d91579ce7d32",
   "results": [
     {
       "rule": "wage",
@@ -4374,6 +4374,140 @@
         "traffic.36.2",
         "traffic.36.3",
         "traffic.36.4"
+      ]
+    },
+    {
+      "rule": "resplace",
+      "source": "checks/resident.ts",
+      "method": "1901〜2099年度について前年末、元日、1月2日、年度初日、年末を対照。2025〜2027年は年間の全日付も照合。",
+      "rows": 2094,
+      "counts": {
+        "calculated": 2078,
+        "invalid": 11,
+        "missing": 4,
+        "review": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2079,
+        "missing": 2080,
+        "review": 2081
+      },
+      "sequenceHash": "b021fe2ec720f46e844e5ceac00985e156595489249253d487bf5921d45d47c3",
+      "refs": [
+        "localTax.294.1",
+        "localTax.294.2",
+        "localTax.294.3",
+        "localTax.313.1",
+        "localTax.318.1",
+        "localTax.41.1"
+      ]
+    },
+    {
+      "rule": "resbill",
+      "source": "checks/resident.ts",
+      "method": "通知年額100円〜300万円を100円刻みで走査。回数×端数単位で割った余りを初回だけに加算し、小額・1円差・上限も検査。",
+      "rows": 60015,
+      "counts": {
+        "review": 40,
+        "invalid": 30008,
+        "calculated": 29964,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 2,
+        "calculated": 79,
+        "missing": 60005
+      },
+      "sequenceHash": "24f62154f35d662f8dad4b61813ae25e35d15db976e7f22dff72f62001a73689",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.320.1"
+      ]
+    },
+    {
+      "rule": "respay",
+      "source": "checks/resident.ts",
+      "method": "通知年額100円〜300万円を100円刻みで走査。回数×端数単位で割った余りを初回だけに加算し、小額・1円差・上限も検査。",
+      "rows": 60015,
+      "counts": {
+        "review": 12,
+        "invalid": 30008,
+        "calculated": 29992,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 2,
+        "calculated": 23,
+        "missing": 60005
+      },
+      "sequenceHash": "839ef64c73895502185f5c84e5b17148b761e86b86a2ebc48ff5a389d4aafca3",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.321_4.2",
+        "localTax.321_5.1",
+        "localTax.321_6.3"
+      ]
+    },
+    {
+      "rule": "respension",
+      "source": "checks/resident.ts",
+      "method": "仮徴収済み合計と年税額を別々に変え、過大徴収、残額0、端数を10月に寄せる場合を検査。",
+      "rows": 48001,
+      "counts": {
+        "calculated": 40752,
+        "review": 7233,
+        "invalid": 12,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "invalid": 47985,
+        "missing": 47986
+      },
+      "sequenceHash": "0bf5b4e7a9504086ede50826f82d5aeac8bb5b561f2f7c076bba89381ca2ef90",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.321_7_2.1",
+        "localTax.321_7_5.2",
+        "localTax.321_7_6.1",
+        "localTax.321_7_7.1",
+        "localTax.321_7_8.1",
+        "localTax.321_7_8.2",
+        "localTax.321_7_9.1"
+      ]
+    },
+    {
+      "rule": "resexit",
+      "source": "checks/resident.ts",
+      "method": "残額100〜100万円を100円刻みで設定。退職月・申出の別に5月末までの支払いを残額の1円前・同額・1円後で照合。",
+      "rows": 60023,
+      "counts": {
+        "calculated": 60000,
+        "unmet": 2,
+        "missing": 5,
+        "invalid": 14,
+        "review": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "unmet": 60001,
+        "missing": 60003,
+        "invalid": 60004,
+        "review": 60005
+      },
+      "sequenceHash": "e8bddbfc859d0a7f6f97fc174f695837e4003537328700714e96f02a3e4ac6d0",
+      "refs": [
+        "localTax.321_5.1",
+        "localTax.321_5.2",
+        "localTax.321_5.3",
+        "localTax.321_7.1"
       ]
     },
     {

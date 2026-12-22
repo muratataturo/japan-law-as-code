@@ -8155,6 +8155,618 @@
     ]
   },
   {
+    "file": "resident",
+    "title": "元日に新住所が確定した転居も旧住所で課税する",
+    "before": "moved <= cutoff",
+    "after": "moved < cutoff",
+    "caught": [
+      "resplace-on"
+    ],
+    "differences": [
+      {
+        "id": "resplace-on",
+        "rule": "resplace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "current",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "対象所得の年を前年から翌年に変える",
+    "before": "incomeYear: fiscal - 1",
+    "after": "incomeYear: fiscal + 1",
+    "caught": [
+      "resplace-after",
+      "resplace-on",
+      "resplace-prior",
+      "resplace-june"
+    ],
+    "differences": [
+      {
+        "id": "resplace-after",
+        "rule": "resplace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2027
+          }
+        ]
+      },
+      {
+        "id": "resplace-on",
+        "rule": "resplace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2027
+          }
+        ]
+      },
+      {
+        "id": "resplace-prior",
+        "rule": "resplace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2027
+          }
+        ]
+      },
+      {
+        "id": "resplace-june",
+        "rule": "resplace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2027
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "普通徴収を百円単位で丸める",
+    "before": "split(annual, 4, 1000",
+    "after": "split(annual, 4, 100",
+    "caught": [
+      "resbill-first",
+      "resbill-second",
+      "resbill-pension",
+      "resbill-edge"
+    ],
+    "differences": [
+      {
+        "id": "resbill-first",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 50500,
+            "actual": 48700
+          },
+          {
+            "key": "later",
+            "expected": 48000,
+            "actual": 48600
+          }
+        ]
+      },
+      {
+        "id": "resbill-second",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 32500,
+            "actual": 30100
+          },
+          {
+            "key": "later",
+            "expected": 29000,
+            "actual": 29800
+          }
+        ]
+      },
+      {
+        "id": "resbill-pension",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 15000,
+            "actual": 13500
+          },
+          {
+            "key": "later",
+            "expected": 13000,
+            "actual": 13500
+          }
+        ]
+      },
+      {
+        "id": "resbill-edge",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 32900,
+            "actual": 30200
+          },
+          {
+            "key": "later",
+            "expected": 29000,
+            "actual": 29900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "給与天引きを千円単位で丸める",
+    "before": "split(annual, 12, 100",
+    "after": "split(annual, 12, 1000",
+    "caught": [
+      "respay-first",
+      "respay-second",
+      "respay-edge"
+    ],
+    "differences": [
+      {
+        "id": "respay-first",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 16300,
+            "actual": 18500
+          },
+          {
+            "key": "later",
+            "expected": 16200,
+            "actual": 16000
+          }
+        ]
+      },
+      {
+        "id": "respay-second",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 10600,
+            "actual": 20500
+          },
+          {
+            "key": "later",
+            "expected": 9900,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "respay-edge",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 11000,
+            "actual": 20900
+          },
+          {
+            "key": "later",
+            "expected": 9900,
+            "actual": 9000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "各回の端数を初回に加算せず捨てる",
+    "before": "amount - later * (periods - 1)",
+    "after": "later",
+    "caught": [
+      "resbill-first",
+      "resbill-second",
+      "resbill-pension",
+      "resbill-edge",
+      "respay-first",
+      "respay-second",
+      "respay-edge",
+      "respension-round"
+    ],
+    "differences": [
+      {
+        "id": "resbill-first",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 50500,
+            "actual": 48000
+          }
+        ]
+      },
+      {
+        "id": "resbill-second",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 32500,
+            "actual": 29000
+          }
+        ]
+      },
+      {
+        "id": "resbill-pension",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 15000,
+            "actual": 13000
+          }
+        ]
+      },
+      {
+        "id": "resbill-edge",
+        "rule": "resbill",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 32900,
+            "actual": 29000
+          }
+        ]
+      },
+      {
+        "id": "respay-first",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 16300,
+            "actual": 16200
+          }
+        ]
+      },
+      {
+        "id": "respay-second",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 10600,
+            "actual": 9900
+          }
+        ]
+      },
+      {
+        "id": "respay-edge",
+        "rule": "respay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 11000,
+            "actual": 9900
+          }
+        ]
+      },
+      {
+        "id": "respension-round",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 10100,
+            "actual": 9900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "公的年金の仮徴収額を二重に取る",
+    "before": "annual - provisional",
+    "after": "annual + provisional",
+    "caught": [
+      "respension-ordinary",
+      "respension-round",
+      "respension-equal"
+    ],
+    "differences": [
+      {
+        "id": "respension-ordinary",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 10000,
+            "actual": 26000
+          },
+          {
+            "key": "later",
+            "expected": 10000,
+            "actual": 26000
+          },
+          {
+            "key": "total",
+            "expected": 30000,
+            "actual": 78000
+          }
+        ]
+      },
+      {
+        "id": "respension-round",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 10100,
+            "actual": 26100
+          },
+          {
+            "key": "later",
+            "expected": 9900,
+            "actual": 26000
+          },
+          {
+            "key": "total",
+            "expected": 29900,
+            "actual": 78100
+          }
+        ]
+      },
+      {
+        "id": "respension-equal",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 0,
+            "actual": 36000
+          },
+          {
+            "key": "later",
+            "expected": 0,
+            "actual": 36000
+          },
+          {
+            "key": "total",
+            "expected": 0,
+            "actual": 108000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "年税額と仮徴収が同額のときも精算不能にする",
+    "before": "provisional > annual",
+    "after": "provisional >= annual",
+    "caught": [
+      "respension-equal"
+    ],
+    "differences": [
+      {
+        "id": "respension-equal",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "later",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "periods",
+            "expected": 3,
+            "actual": null
+          },
+          {
+            "key": "total",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "5月末までの支払額と残額が同額でも一括徴収を義務付ける",
+    "before": "payable > balance",
+    "after": "payable >= balance",
+    "caught": [
+      "resexit-equal"
+    ],
+    "differences": [
+      {
+        "id": "resexit-equal",
+        "rule": "resexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "lump",
+            "expected": 0,
+            "actual": 36000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "resident",
+    "title": "申出の有無を反転させる",
+    "before": "if (timing === 'absent')",
+    "after": "if (timing === 'requested')",
+    "caught": [
+      "resexit-request",
+      "resexit-absent"
+    ],
+    "differences": [
+      {
+        "id": "resexit-request",
+        "rule": "resexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "lump",
+            "expected": 36000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "resexit-absent",
+        "rule": "resexit",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "familyChange",
     "title": "施行日当日に離婚した場合も法定養育費を除外する",
     "before": "if (divorce < reform)",
