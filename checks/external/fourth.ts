@@ -1,7 +1,29 @@
-import { digest, grams, pageKey, skeleton } from './sampling.ts'
-import { bank, clean, type Prior } from './third.ts'
+import { digest, grams, pageKey, skeleton, nearDuplicate } from './sampling.ts'
+import { type Prior } from './third.ts'
 import plan from './fourth-plan.json' with { type: 'json' }
 
+function clean(text: string) {
+  const question = text
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/gu, ' ')
+    .trim()
+  if (!question || /[<>]|&(?:\w+|#\w+);/i.test(question)) throw Error('質問が空欄か、文字参照が未処理です。')
+  return question
+}
+
+function bank(items: string[]) {
+  const seen = new Map([...new Set(items.map(skeleton))].map((s) => [s, grams(s)]))
+  return {
+    contains(s: string, g: Set<string>) {
+      if (seen.has(s)) return true
+      for (const prior of seen.values()) if (nearDuplicate(prior, g)) return true
+      return false
+    },
+    add(s: string, g: Set<string>) {
+      seen.set(s, g)
+    },
+  }
+}
 export const fourthProtocol = 'df40b5b1d496beadda8e1f3f249a0434ecbdaaa2'
 export const fourthSections = ['labour', 'city', 'cycle', 'police', 'quiz'] as const
 export type FourthSection = (typeof fourthSections)[number]

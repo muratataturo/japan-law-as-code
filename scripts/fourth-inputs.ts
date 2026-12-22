@@ -1,8 +1,39 @@
 import assert from 'node:assert/strict'
 import { readFourth } from './read-fourth.ts'
-import { pairsFrom } from './third-inputs.ts'
+import { pairQuestions } from '../checks/external/pair.ts'
+import type { Target3, Pair3 } from '../checks/external/third-labels.ts'
 import { readFourthLabels, type Trial4 } from '../checks/external/fourth-labels.ts'
 import plan from '../checks/external/fourth-plan.json' with { type: 'json' }
+
+const target = ({ id, title, expected, guides, facts }: Target3): Target3 => ({
+  id,
+  title,
+  expected,
+  guides,
+  ...(facts ? { facts } : {}),
+})
+function pairsFrom(pool: (Target3 & { question: string })[]): (Pair3 & { question: string })[] {
+  const byId = new Map(pool.map((x) => [x.id, x]))
+  return (['two', 'mixed'] as const).flatMap((section) =>
+    pairQuestions(pool, section).map((x) => {
+      const m = /^(two|mixed)-(\w+-\d+)-(\w+-\d+)$/.exec(x.id)
+      assert(m && m[1] === section)
+      const parts: Pair3['parts'] = [target(byId.get(m[2])!), target(byId.get(m[3])!)]
+      assert.deepEqual(
+        x.expected,
+        parts.flatMap((p) => p.expected),
+      )
+      return {
+        ...x,
+        section,
+        tag: 'paired' as const,
+        title: parts.map((p) => p.title).join(' ／ '),
+        guides: [...new Set(parts.flatMap((p) => p.guides))],
+        parts,
+      }
+    }),
+  )
+}
 
 export async function fourthInputs() {
   const { rows } = await readFourth()
