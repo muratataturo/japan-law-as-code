@@ -603,6 +603,46 @@ const prompts: Record<string, Record<string, string>> = {
     sideCosts: 'この収入から差し引ける必要経費の合計はいくらですか？',
   },
   fileday: { returnKind: 'どの申告について調べますか？', incomeYear: '何年分の所得を申告しますか？' },
+  acccover: {
+    workerCase: 'けがをしたときの勤務先と働き方について教えてください。',
+    injuryCause: 'けがの原因と業務や事業場の設備との関係はどれに当たりますか？',
+  },
+  commuteway: {
+    journey: 'どこからどこへ、何のために移動していましたか？',
+    stop: '事故が起きたとき、寄り道や経路を外れた理由はありましたか？',
+  },
+  accmed: {
+    incident: '業務災害と通勤災害のどちらとして治療費を確認しますか？',
+    careSite: '最初に受診した病院は労災指定ですか？ すでに健康保険を使った場合も選べます。',
+  },
+  accdays: {
+    incident: '業務災害と通勤災害のどちらとして休業分を確認しますか？',
+    absence: 'すべての日で、療養のため一日中働けず、賃金の支払いもありませんでしたか？',
+    lostDays: '同じ災害で、初日から通算して何日休みましたか？',
+    payment: '支給対象の日数に加えて金額も試算しますか？',
+    dailyBasis: '各日に共通する休業給付基礎日額はいくらですか？',
+  },
+  accpay: {
+    benefitDay: 'どの日の給付を確認しますか？',
+    dailyBasis: '算定された休業給付基礎日額はいくらですか？',
+  },
+  accbase: {
+    wageCase: '勤務先の数、賃金の締日、事故の時期は次のどれに当たりますか？',
+    injuryMonth: '2026年の何月に事故が起きましたか？',
+    priorWages: '事故月の前月末までの3か月分の対象賃金は合計いくらですか？',
+  },
+  acccharge: {
+    firstPayment: '同じ通勤災害で、療養給付と初回の休業給付を受けますか？',
+    workerHealth: '健康保険法上の日雇特例被保険者ですか？',
+    careTotal: 'この療養に実際にかかった費用の総額はいくらですか？',
+  },
+  accclaim: { claimType: 'どの労災給付の請求時効を確認しますか？' },
+  accassist: { difficulty: '労災の請求手続を進める上で、何に困っていますか？' },
+  injuryreport: {
+    reportCase: '事業者が報告する労働災害等の状況を教えてください。',
+    awayDays: '死傷病報告で数える休業日数は何日ですか？',
+    occurredMonth: 'その労働災害等は何月に起きましたか？',
+  },
   visitweeks: {
     visitAdvice: '妊娠中か出産後か、個別の指示があるかを確認します。',
     gestation: 'いま妊娠何週ですか？',

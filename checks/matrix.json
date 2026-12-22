@@ -1,17 +1,17 @@
 {
-  "engineId": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
-  "overall": 8413384,
+  "engineId": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
+  "overall": 8649612,
   "counts": {
-    "unmet": 1944506,
-    "met": 3100734,
-    "review": 282192,
-    "missing": 9730,
-    "invalid": 234474,
-    "calculated": 2841748
+    "unmet": 1944523,
+    "met": 3100741,
+    "review": 289341,
+    "missing": 10478,
+    "invalid": 239008,
+    "calculated": 3065521
   },
-  "examples": 1753,
-  "exampleDigest": "43810f0b112d9a5a1db8d8bd94ad38c95db2e69681cb87d79a1b6e3caa501300",
-  "scenariosHash": "bfcaae4985e848bf1bd7fd450424cc13ddd99d0804d1ea98d3901a22ae1ff123",
+  "examples": 1872,
+  "exampleDigest": "8649f7d09211992caf151d0f4a9ecdf918e1ba9e23e6a2b6ee69cead2fb414a6",
+  "scenariosHash": "57b05b65ab73aa2307a0963de47fd4f3c9020f8c04d3035d53650817c0169110",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,292 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "acccover",
+      "source": "checks/accident.ts",
+      "method": "就労区分と負傷原因を全組み合わせで照合。業務と設備、私的行為と不明を区別する。",
+      "rows": 20,
+      "counts": {
+        "met": 4,
+        "unmet": 2,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 4,
+        "missing": 14,
+        "invalid": 15
+      },
+      "sequenceHash": "44a7a327e8082dda43502ee343a6fd8d4978c7abff45d78a0ad598131477f5a1",
+      "refs": [
+        "labor.75.1",
+        "labor.9.1",
+        "workAccident.12_8.1",
+        "workAccident.3.1",
+        "workAccident.3.2",
+        "workAccident.7.1"
+      ]
+    },
+    {
+      "rule": "commuteway",
+      "source": "checks/accident.ts",
+      "method": "通勤との関係と事故時の状況の判定表。前提が決まれば寄り道の追加入力が要らない条件も確認。",
+      "rows": 33,
+      "counts": {
+        "met": 3,
+        "unmet": 15,
+        "review": 8,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 4,
+        "review": 6,
+        "missing": 27,
+        "invalid": 28
+      },
+      "sequenceHash": "97b700a01d7abcb99eec478ae209e01e3af40d53021507a261b5882ee5b8cabc",
+      "refs": [
+        "accidentRules.8.1",
+        "workAccident.7.2",
+        "workAccident.7.3"
+      ]
+    },
+    {
+      "rule": "accmed",
+      "source": "checks/accident.ts",
+      "method": "労災指定の有無と業務・通勤の4様式を照合。健康保険から切替えの場合は数値や様式を確定しない。",
+      "rows": 19,
+      "counts": {
+        "calculated": 4,
+        "review": 8,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "3be6766b3beb1ca90af786c3f101c010a07da4405dc536827b34b09ba6fadde4",
+      "refs": [
+        "accidentRules.11.1",
+        "accidentRules.12.1",
+        "accidentRules.12_2.1",
+        "accidentRules.18_5.1",
+        "accidentRules.18_6.1",
+        "accidentRules.44_2.1",
+        "health.55.1",
+        "workAccident.13.1",
+        "workAccident.13.3",
+        "workAccident.22.2",
+        "workAccident.22_2.3"
+      ]
+    },
+    {
+      "rule": "accdays",
+      "source": "checks/accident.ts",
+      "method": "全365日数、業務・通勤と前提不足、日数のみと金額試算。日ごとに待期か保険対象かを数え、日額の5通りの余りと上限まで検査。",
+      "rows": 14724,
+      "counts": {
+        "calculated": 8766,
+        "review": 5112,
+        "missing": 729,
+        "invalid": 117
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 14,
+        "missing": 121,
+        "invalid": 14601
+      },
+      "sequenceHash": "0f34d01efb657bd0785bd643d683a1af3e85a0246c85b7de3032fb6725064c99",
+      "refs": [
+        "accidentBenefit.3.1",
+        "accidentRules.13.1",
+        "accidentRules.18_7.1",
+        "labor.75.1",
+        "labor.76.1",
+        "labor.84.1",
+        "publicRound.2.1",
+        "workAccident.14.1",
+        "workAccident.14_2.1",
+        "workAccident.22_2.1",
+        "workAccident.22_2.2",
+        "workAccident.22_2.3",
+        "workAccident.8_2.1"
+      ]
+    },
+    {
+      "rule": "accpay",
+      "source": "checks/accident.ts",
+      "method": "4,350円から12万円まで1円刻みで、基礎日額を5で割った商と余りから60％と20％の合計を検算。待期中や一部就労を区別する。",
+      "rows": 120023,
+      "counts": {
+        "invalid": 4357,
+        "calculated": 115656,
+        "review": 8,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 4351,
+        "review": 120003,
+        "missing": 120015
+      },
+      "sequenceHash": "323fc73e7943a343647297f2e6798bb40b932056f36d76b0146f719bb2802fd1",
+      "refs": [
+        "accidentBenefit.3.1",
+        "accidentBenefit.3.2",
+        "labor.75.1",
+        "labor.76.1",
+        "publicRound.2.1",
+        "workAccident.14.1",
+        "workAccident.22_2.2",
+        "workAccident.8_2.1"
+      ]
+    },
+    {
+      "rule": "accbase",
+      "source": "checks/accident.ts",
+      "method": "2026年8～12月の直前3暦月の日数を暦から数え、最低保障額と公的設例の前後を1円刻みで再計算する。",
+      "rows": 50044,
+      "counts": {
+        "calculated": 50020,
+        "review": 2,
+        "invalid": 19,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 50021,
+        "invalid": 50023,
+        "missing": 50031
+      },
+      "sequenceHash": "0eabbfc82e1ae995fa02cd7741344c4a2dd52b0568f2cf8367e5d062509a01d7",
+      "refs": [
+        "accidentRules.9.1",
+        "accidentRules.9.2",
+        "accidentRules.9.3",
+        "accidentRules.9.4",
+        "labor.12.1",
+        "labor.12.2",
+        "labor.12.3",
+        "labor.12.4",
+        "workAccident.8.1",
+        "workAccident.8.2",
+        "workAccident.8.3",
+        "workAccident.8_2.1",
+        "workAccident.8_5.1"
+      ]
+    },
+    {
+      "rule": "acccharge",
+      "source": "checks/accident.ts",
+      "method": "日雇特例の100円、通常の200円と実費の境界を費用1〜500円で検査。第三者行為、負担済み、未受給なら個別の区分を尋ねない。",
+      "rows": 7514,
+      "counts": {
+        "calculated": 5501,
+        "review": 2001,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 1001,
+        "missing": 7503,
+        "invalid": 7504
+      },
+      "sequenceHash": "32c5469230d4a84c54eb6f59b468c62319d8b5543e79a96dce37f9bec9e274e2",
+      "refs": [
+        "accidentRules.44_2.1",
+        "accidentRules.44_2.2",
+        "accidentRules.44_2.3",
+        "health.3.2",
+        "workAccident.22_2.3",
+        "workAccident.31.2",
+        "workAccident.31.3"
+      ]
+    },
+    {
+      "rule": "accclaim",
+      "source": "checks/accident.ts",
+      "method": "同じ死亡日から数える遺族給付と葬祭料を含めて、請求の種類ごとの年数と起算点を照合。",
+      "rows": 14,
+      "counts": {
+        "calculated": 9,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 11,
+        "invalid": 12
+      },
+      "sequenceHash": "cd5a34abc994273e5f6b6c14b397ad61edcb03bc6ab7264d5b318a10d68338a4",
+      "refs": [
+        "workAccident.42.1"
+      ]
+    },
+    {
+      "rule": "accassist",
+      "source": "checks/accident.ts",
+      "method": "事業主の証明拒否、加入未手続、退職後の請求と、本人が手続できない場合の助力を区別。",
+      "rows": 9,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "8faf42646f31683d9995a74b7ccdadcb1bb03f4bf5db7c9fda43e3fc22b797a1",
+      "refs": [
+        "accidentRules.23.1",
+        "accidentRules.23.2",
+        "workAccident.12_5.1",
+        "workAccident.3.1",
+        "workAccident.31.1",
+        "workPremium.3.1",
+        "workPremium.4_2.1"
+      ]
+    },
+    {
+      "rule": "injuryreport",
+      "source": "checks/accident.ts",
+      "method": "12か月と休業0〜3,650日の組み合わせで報告の有無、遅滞なく報告、四半期の翌月末と年越しを確認。死亡時は日数を問わない。",
+      "rows": 43828,
+      "counts": {
+        "calculated": 43813,
+        "review": 1,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 43814,
+        "missing": 43815,
+        "invalid": 43816
+      },
+      "sequenceHash": "ff5bd5068cb909ac74140059aa36b2f2e94a19ac1af399d4be26808ea9ad6ce3",
+      "refs": [
+        "safety.100.1",
+        "safetyRules.97.1",
+        "safetyRules.97.2"
       ]
     },
     {

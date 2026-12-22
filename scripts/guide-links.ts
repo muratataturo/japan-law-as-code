@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  deliveryDigest,
   bellPage,
   bellPageDigest,
   fiscalText,
@@ -18,6 +19,7 @@ import { taxGuidePages, taxGuideDigest } from './city-guides.ts'
 import locations from '../data/guide-locations.json' with { type: 'json' }
 import links from '../data/guide-links.json' with { type: 'json' }
 
+const sickFaq = 'https://www.kyoukaikenpo.or.jp/electronic_application/faq/'
 const target = 'data/guide-links.lock.json'
 const online = process.argv.includes('--online')
 const update = process.argv.includes('--update')
@@ -74,7 +76,9 @@ for (const [key, source] of Object.entries(locations)) {
 }
 for (const [k, l] of Object.entries(links)) {
   const u = new URL(l.url)
-  const lawText = u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1'
+  const lawText =
+    u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1' ||
+    u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=00tc5754&dataType=1&pageNo=1'
   assert.ok(isPublisher(u) && !u.username && !u.password && (!u.search || lawText))
   assert.ok(l.title.trim() && !urls.has(u.href), k)
   urls.add(u.href)
@@ -83,7 +87,13 @@ for (const [k, l] of Object.entries(links)) {
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
-    if (l.url === bellPage || l.url === fiscalRatePage || taxGuidePages.has(l.url) || contactPages.has(l.url))
+    if (
+      l.url === sickFaq ||
+      l.url === bellPage ||
+      l.url === fiscalRatePage ||
+      taxGuidePages.has(l.url) ||
+      contactPages.has(l.url)
+    )
       assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
     else assert.equal(row.bodySha256, undefined)
     assert.ok(row.bytes > 1000)
@@ -125,11 +135,14 @@ if (online || update || extend) {
         const data = await download(k, l.url)
         const comparison = restoreContactCache(l.url, data)
         const contact = contactDigest(l.url, comparison)
+        const delivery = l.url === sickFaq ? deliveryDigest(l.url, data) : undefined
+        if (l.url === sickFaq) assert.ok(delivery, '協会けんぽFAQの配信タグの形式を確認してください。')
         const bell = bellPageDigest(l.url, data)
         if (l.url === bellPage) assert.ok(bell, '鳥取県のフォームの形式を確認してください。')
         const city = taxGuideDigest(l.url, data)
         if (contactPages.has(l.url)) assert.ok(contact, '広島市FAQの連絡先の形式を確認してください。')
         result[k] = {
+          ...(delivery ? { bodySha256: delivery } : {}),
           ...(bell ? { bodySha256: bell } : {}),
           ...(contact ? { bodySha256: contact } : {}),
           ...(city ? { bodySha256: city } : {}),
@@ -144,6 +157,7 @@ if (online || update || extend) {
         const sameBody =
           (l.url === fiscalRatePage ||
             taxGuidePages.has(l.url) ||
+            (l.url === sickFaq && previous?.bytes === data.length) ||
             (l.url === bellPage && previous?.bytes === data.length) ||
             (contactPages.has(l.url) && previous?.bytes === comparison.length)) &&
           !!previous?.bodySha256 &&
@@ -151,11 +165,13 @@ if (online || update || extend) {
         if (sameBody && !raw)
           console.log(
             l.title +
-              (l.url === bellPage
-                ? '　非表示フォームの指定した2つの値以外は全バイトが一致しました。'
-                : contactPages.has(l.url)
-                  ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
-                  : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
+              (l.url === sickFaq
+                ? '　配信ID・時刻以外は全バイトが一致しました。'
+                : l.url === bellPage
+                  ? '　非表示フォームの指定した2つの値以外は全バイトが一致しました。'
+                  : contactPages.has(l.url)
+                    ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
+                    : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
           )
         const variant =
           previous &&

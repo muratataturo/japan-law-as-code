@@ -2003,5 +2003,55 @@
     "sha256": "5d148f4aadf94312d441ff48e9f56fba71f84b3a7fd967db672d2b4005ca609b",
     "bytes": 17822,
     "checked": "2026-12-23"
+  },
+  "ambulance": {
+    "title": "総務省消防庁「119番緊急通報」",
+    "url": "https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/119.html",
+    "sha256": "4b88da1b27de96660bc2237c120316a154dc99476124b695d14fc40f42a9e277",
+    "bytes": 25932,
+    "checked": "2026-12-23"
+  },
+  "paidInjury": {
+    "title": "厚生労働省　休業給付の要件と「賃金を受けない日」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc5754&dataType=1&pageNo=1",
+    "sha256": "d5041d14033a6eb783e8035d96ad044c18c05184da64fc0a55fe882b7dc8c515",
+    "bytes": 26248,
+    "checked": "2026-12-23"
+  },
+  "injuryAfter": {
+    "title": "厚生労働省　労災保険で請求できる保険給付等、12～14頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf#page=13",
+    "sha256": "676d6b238ef2425b0c6f975a48ff60d6b4956ff1e7f4f31474d9c9ee3e7def61",
+    "bytes": 1202759,
+    "checked": "2026-12-23"
+  },
+  "sickWeb": {
+    "bodySha256": "b8a6dd6e69c4127254c373d3a2f447fdf5a05b9abd4172f74bffba9f5f1195cd",
+    "title": "協会けんぽ　傷病手当金と労災の休業補償給付",
+    "url": "https://www.kyoukaikenpo.or.jp/electronic_application/faq/",
+    "sha256": "f0af965c576e8ca6b158b77daf037b8546645f8cc456c2fa5a966f7d8011b0d3",
+    "bytes": 119387,
+    "checked": "2026-12-23"
+  },
+  "fareOffice": {
+    "title": "鹿児島労働局　労災の通院費・2km未満の例外",
+    "url": "https://jsite.mhlw.go.jp/kagoshima-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/rousai07.html",
+    "sha256": "dd60b9f7b27d9a81541ebe09ec3c40fbf7da8cedd39875688848dc7e1962df60",
+    "bytes": 42191,
+    "checked": "2026-12-23"
+  },
+  "fareFaq": {
+    "title": "厚生労働省　労災の通院費も支給されるか",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154467.html",
+    "sha256": "d3c546eefb14d98e0570bc9e630b4f57840d61bba64286e055bd1dcba82c5d19",
+    "bytes": 49887,
+    "checked": "2026-12-23"
+  },
+  "injuryFare": {
+    "title": "厚生労働省　労災保険で請求できる保険給付等、2頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf#page=3",
+    "sha256": "676d6b238ef2425b0c6f975a48ff60d6b4956ff1e7f4f31474d9c9ee3e7def61",
+    "bytes": 1202759,
+    "checked": "2026-12-23"
   }
 }

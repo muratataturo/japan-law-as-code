@@ -9,6 +9,9 @@ const classes = {
   substitute: '振替休日',
   bridge: '祝日に挟まれた休日',
   ordinary: '該当なし',
+  quarter: '四半期の翌月末日まで',
+  prompt: '遅滞なく',
+  none: '報告不要',
 } as Record<string, string>
 type Unit =
   | '円'
@@ -39,6 +42,7 @@ type Unit =
   | '十分の一円'
   | '時間額'
   | '日付'
+  | '月'
   | '月分'
   | '文字'
   | '持分'
@@ -301,6 +305,45 @@ const amounts: Record<string, Row> = {
     first: ['申告開始日', '日付'],
     end: ['休日調整前の末日', '日付'],
     adjusted: ['申告・納付期限', '日付'],
+  },
+  acccover: { related: ['業務との関係を満たす', '条件'] },
+  commuteway: { onRoute: ['通勤経路に該当', '条件'] },
+  accmed: { form: ['請求書の様式', '文字'], direct: ['病院経由で提出', '条件'] },
+  accdays: {
+    waiting: ['待期', '日'],
+    paid: ['労災保険の対象', '日分'],
+    company: ['会社の休業補償', '日分'],
+    benefit: ['1日分の保険給付', '円'],
+    addition: ['1日分の特別支給金', '円'],
+    perDay: ['1日分の合計', '円'],
+    subtotal: ['一部負担金などの調整前', '円'],
+  },
+  accpay: {
+    benefit: ['1日分の保険給付', '円'],
+    addition: ['1日分の特別支給金', '円'],
+    perDay: ['1日分の合計', '円'],
+  },
+  accbase: {
+    calendarDays: ['3か月間の暦日数', '日'],
+    rounded: ['端数切上げ後の額', '円'],
+    basis: ['給付基礎日額の目安', '円'],
+  },
+  acccharge: { deduction: ['一部負担金', '円'], limit: ['上限', '円'] },
+  accclaim: {
+    from: ['起算点', '文字'],
+    years: ['時効期間', '年'],
+    care: ['療養費の立替分', '年'],
+    absence: ['休業給付', '年'],
+    disability: ['障害給付', '年'],
+    survivors: ['遺族給付', '年'],
+    funeral: ['葬祭料・葬祭給付', '年'],
+    nursing: ['介護給付', '年'],
+  },
+  accassist: { support: ['事業主の助力義務', '条件'], claim: ['この事情があっても請求可能', '条件'] },
+  injuryreport: {
+    timing: ['報告時期', '分類'],
+    month: ['報告の期限月', '月'],
+    nextYear: ['翌年の報告期限', '条件'],
   },
   visitweeks: { weeks: ['1回の時間を確保する期間の上限', '週'] },
   pregend: { special: ['均等法9条4項の無効の特則が適用', '条件'] },

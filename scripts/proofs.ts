@@ -946,6 +946,151 @@ function compare(line: string) {
       }
       break
     }
+    case 'acccover':
+    case 'commuteway':
+    case 'accmed':
+    case 'accdays':
+    case 'accpay':
+    case 'accbase':
+    case 'acccharge':
+    case 'accclaim':
+    case 'accassist':
+    case 'injuryreport': {
+      const vectors = Object.entries(
+        {
+          acccover: { workerCase: 'employee part unsure', injuryCause: 'task site private unsure' },
+          commuteway: {
+            journey: 'ordinary business other unsure',
+            stop: 'direct minor returning during private unsure',
+          },
+          accmed: { incident: 'work commute unsure', careSite: 'designated other mistaken unsure' },
+          accdays: {
+            incident: 'work commute unsure',
+            absence: 'full part unsure',
+            lostDays: '',
+            payment: 'count amount',
+            dailyBasis: '',
+          },
+          accpay: { benefitDay: 'eligible waiting special unsure', dailyBasis: '' },
+          accbase: { wageCase: 'standard other unsure', injuryMonth: '', priorWages: '' },
+          acccharge: {
+            firstPayment: 'both outside third settled unsure',
+            workerHealth: 'regular special unsure',
+            careTotal: '',
+          },
+          accclaim: {
+            claimType: 'care absence disability survivors funeral nursing unsure death treatment all',
+          },
+          accassist: { difficulty: 'refused unregistered retired assistance unsure' },
+          injuryreport: { reportCase: 'death injury unsure', awayDays: '', occurredMonth: '' },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 8)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const [x, y, z, a, b, c, t] = raw.slice(vectors.length + 1).map(Number)
+      if (code === 2) {
+        equal(d.status, 'review')
+        assert.deepEqual(d.values, {}, line)
+      } else if (kind === 'acccover' || kind === 'commuteway') {
+        equal(d.status, code ? 'met' : 'unmet')
+        assert.deepEqual(d.values, kind === 'acccover' ? { related: code } : { onRoute: code }, line)
+      } else {
+        equal(d.status, 'calculated')
+        const display = (values: Record<string, number | string>) => assert.deepEqual(d.values, values, line)
+        switch (kind) {
+          case 'accmed':
+            display({
+              form: (
+                { 5: '第5号', 7: '第7号（1）', 163: '第16号の3', 165: '第16号の5（1）' } as Record<
+                  number,
+                  string
+                >
+              )[code],
+              direct: x,
+            })
+            break
+          case 'accdays':
+            display({
+              waiting: x,
+              paid: y,
+              company: z,
+              ...(t ? { benefit: a, addition: b, perDay: c, subtotal: t } : {}),
+            })
+            break
+          case 'accpay':
+            display({ benefit: x, addition: y, perDay: z })
+            break
+          case 'accbase':
+            display({ calendarDays: x, rounded: y, basis: z })
+            break
+          case 'acccharge':
+            display({ deduction: x, ...(code ? { limit: y } : {}) })
+            break
+          case 'accclaim':
+            if (code === 7) {
+              display({ funeral: b, survivors: a })
+              break
+            }
+            if (code === 8) {
+              display({ care: x, absence: y })
+              break
+            }
+            if (code === 9) {
+              display({ care: x, absence: y, disability: z, survivors: a, funeral: b, nursing: c })
+              break
+            }
+            display({
+              years: x,
+              from: [
+                '療養費を支出した日ごとの翌日',
+                '賃金を受けない日ごとの翌日',
+                '傷病が治った日（症状固定を含む）の翌日',
+                '被災労働者が亡くなった日の翌日',
+                '介護を受けた月の翌月1日',
+              ][y],
+            })
+            break
+          case 'accassist':
+            display(code ? { support: 1 } : { claim: 1 })
+            break
+          case 'injuryreport':
+            display(
+              code === 0
+                ? { timing: 'none' }
+                : code === 1
+                  ? { timing: 'prompt' }
+                  : { timing: 'quarter', month: x, nextYear: y },
+            )
+            break
+          default:
+            throw Error(line)
+        }
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -1763,6 +1908,16 @@ try {
   assert.equal(counts.onestop, 140)
   assert.equal(counts.sideprofit, 320)
   assert.equal(counts.fileday, 20)
+  assert.equal(counts.acccover, 12)
+  assert.equal(counts.commuteway, 24)
+  assert.equal(counts.accmed, 12)
+  assert.equal(counts.accdays, 3 * 3 * 365 * 2 * 10)
+  assert.equal(counts.accpay, 4 * 11201)
+  assert.equal(counts.accbase, 3 * 5 * 2 * 401)
+  assert.equal(counts.acccharge, 5 * 3 * 305)
+  assert.equal(counts.accclaim, 10)
+  assert.equal(counts.accassist, 5)
+  assert.equal(counts.injuryreport, 3 * 366 * 12)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

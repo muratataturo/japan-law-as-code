@@ -1,3 +1,4 @@
+import { accidentScope } from './accident.ts'
 import { filingScope } from './filing.ts'
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
@@ -273,6 +274,7 @@ export function topicsFor(question: string): Intake {
   reviewContext(s, topics, notices, withheld)
   distinguishGoals(s, topics, withheld, notices)
   filingScope(s, topics, withheld, notices)
+  accidentScope(s, topics, withheld, notices)
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {

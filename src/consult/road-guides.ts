@@ -1,3 +1,4 @@
+import { afterTransport } from './immediate.ts'
 import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
@@ -273,7 +274,8 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     practiceAnswers(q, add)
   const scope = roadScope(q)
   const urgent =
-    /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
+    !afterTransport(q) &&
+    /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今(?!年|月|日|週|後|回|度|まで).{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
       q,
     )
   const later =

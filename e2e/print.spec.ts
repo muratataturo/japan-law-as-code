@@ -6,62 +6,71 @@ import { issue } from '../src/receipt.ts'
 import { examples } from '../src/examples/index.ts'
 import { engineId } from '../scripts/engine-id.ts'
 
-test('印刷用の全事例で入力、判定手順、引用と照合用ハッシュを確認する', async ({ page }) => {
-  test.setTimeout(180_000)
-  await page.setViewportSize({ width: 676, height: 1010 })
-  await page.emulateMedia({ media: 'print' })
-  const sheet = page.locator('.print-sheet')
-  for (const e of examples) {
-    await page.goto('./#case/' + e.id)
-    const { record, sha256 } = await issue(e.rule, e.facts, engineId, e.id)
-    await expect(sheet.locator('code'), e.id).toHaveText(sha256)
-    const row = await sheet.evaluate((el) => ({
-      facts: [...el.querySelectorAll('tbody tr')].map((tr) => [
-        tr.querySelector('th')?.textContent,
-        tr.querySelector('td')?.textContent,
-      ]),
-      status: el.querySelector('.sheet-title span')?.textContent,
-      headline: el.querySelector('.sheet-outcome strong')?.textContent,
-      example: el.querySelector('.sheet-case')?.textContent,
-      steps: [...el.querySelectorAll('li')].map((x) => x.textContent),
-      links: [...el.querySelectorAll('p a')].map((x) => x.getAttribute('href')),
-      text: (el as HTMLElement).innerText,
-      overflow: document.documentElement.scrollWidth > innerWidth,
-    }))
-    expect(row.overflow, e.id).toBe(false)
-    expect(row.status, e.id).toBe(statusNames[record.decision.status])
-    const fields = Object.entries(getRule(e.rule)!.fields)
-    expect(
-      row.facts.map(([label]) => label),
-      e.id,
-    ).toEqual(fields.map(([, field]) => field.label))
-    for (const [i, [k, field]] of fields.entries()) {
-      const v = e.facts[k]
-      const shown = row.facts[i][1]!
-      if (v === undefined || v === '') expect(shown, e.id).toBe('未入力')
-      else if (field.type === 'choice') expect(shown, e.id).toBe(field.choices[v] ?? String(v))
-      else expect(shown.replaceAll(',', ''), e.id).toContain(String(v).replaceAll(',', ''))
+// Keep each print run short even on WebKit with tracing enabled. Wait for
+// the expected case via its hash and read the whole sheet in one round trip.
+for (const { rows: group, range } of batches(examples, 140)) {
+  test('印刷用の全事例で入力、判定手順、引用と照合用ハッシュを確認する' + range, async ({ page }) => {
+    test.setTimeout(180_000)
+    await page.setViewportSize({ width: 676, height: 1010 })
+    await page.emulateMedia({ media: 'print' })
+    const sheet = page.locator('.print-sheet')
+    for (const e of group) {
+      await page.goto('./#case/' + e.id)
+      const { record, sha256 } = await issue(e.rule, e.facts, engineId, e.id)
+      const row = await sheet.filter({ has: page.locator('code', { hasText: sha256 }) }).evaluate(
+        (el) => ({
+          hashes: [...el.querySelectorAll('code')].map((node) => node.textContent),
+          facts: [...el.querySelectorAll('tbody tr')].map((tr) => [
+            tr.querySelector('th')?.textContent,
+            tr.querySelector('td')?.textContent,
+          ]),
+          status: el.querySelector('.sheet-title span')?.textContent,
+          headline: el.querySelector('.sheet-outcome strong')?.textContent,
+          example: el.querySelector('.sheet-case')?.textContent,
+          steps: [...el.querySelectorAll('li')].map((x) => x.textContent),
+          links: [...el.querySelectorAll('p a')].map((x) => x.getAttribute('href')),
+          text: (el as HTMLElement).innerText,
+          overflow: document.documentElement.scrollWidth > innerWidth,
+        }),
+        undefined,
+        { timeout: 8000 },
+      )
+      expect(row.hashes, e.id).toEqual([sha256])
+      expect(row.overflow, e.id).toBe(false)
+      expect(row.status, e.id).toBe(statusNames[record.decision.status])
+      const fields = Object.entries(getRule(e.rule)!.fields)
+      expect(
+        row.facts.map(([label]) => label),
+        e.id,
+      ).toEqual(fields.map(([, field]) => field.label))
+      for (const [i, [k, field]] of fields.entries()) {
+        const v = e.facts[k]
+        const shown = row.facts[i][1]!
+        if (v === undefined || v === '') expect(shown, e.id).toBe('未入力')
+        else if (field.type === 'choice') expect(shown, e.id).toBe(field.choices[v] ?? String(v))
+        else expect(shown.replaceAll(',', ''), e.id).toContain(String(v).replaceAll(',', ''))
+      }
+      expect(row.headline, e.id).toBe(record.decision.headline)
+      expect(row.example, e.id).toContain(e.id)
+      expect(row.steps, e.id).toEqual(
+        record.decision.steps.map(
+          (s) =>
+            s.label +
+            '　' +
+            s.detail +
+            ' ' +
+            s.refs.map((k) => '[' + (record.decision.refs.indexOf(k) + 1) + ']').join(' '),
+        ),
+      )
+      for (const c of record.citations) {
+        expect(row.text, e.id).toContain(c.label)
+        expect(row.links, e.id).toContain(c.url)
+      }
+      if (e.source) expect(row.links, e.id).toContain(e.source.url)
     }
-    expect(row.headline, e.id).toBe(record.decision.headline)
-    expect(row.example, e.id).toContain(e.id)
-    expect(row.steps, e.id).toEqual(
-      record.decision.steps.map(
-        (s) =>
-          s.label +
-          '　' +
-          s.detail +
-          ' ' +
-          s.refs.map((k) => '[' + (record.decision.refs.indexOf(k) + 1) + ']').join(' '),
-      ),
-    )
-    for (const c of record.citations) {
-      expect(row.text, e.id).toContain(c.label)
-      expect(row.links, e.id).toContain(c.url)
-    }
-    if (e.source) expect(row.links, e.id).toContain(e.source.url)
-  }
-  await expect(page.locator('button:visible')).toHaveCount(0)
-})
+    await expect(page.locator('button:visible')).toHaveCount(0)
+  })
+}
 
 test('比較を印刷すると現在と固定のログを分け、編集した値に元の出典を付けない', async ({ page }) => {
   await page.goto('./#pair/break-eight/break-overtime')

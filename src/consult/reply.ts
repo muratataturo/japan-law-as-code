@@ -1,3 +1,4 @@
+import { accidentReplies } from './accident-inputs.ts'
 import { filingReplies } from './filing-inputs.ts'
 import { equalityReplies } from './equality-inputs.ts'
 import { protectionReplies } from './work-protection-inputs.ts'
@@ -96,6 +97,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      accidentReplies[rule.id + '.' + key] ??
       filingReplies[rule.id + '.' + key] ??
       equalityReplies[rule.id + '.' + key] ??
       protectionReplies[rule.id + '.' + key] ??

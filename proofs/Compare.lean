@@ -824,3 +824,43 @@ def main (args : List String) : IO Unit := do
       for c in [0,1,99999,100000,200000,200001,800000,10000000000] do
         let diff := miscBalance s c
         emit "sideprofit" [r,s,c,if r = 0 then 1 else 2,diff.natAbs,if diff < 0 then 1 else 0]
+  for w in [:3] do
+    for c in [:4] do
+      emit "acccover" [w,c,workCause w c,0,0,0,0,0,0,0]
+      emit "accmed" [w,c,treatmentPaper w c,if c = 0 then 1 else 0,0,0,0,0,0,0]
+    for a in [:3] do
+      for n in [1:366] do
+        for p in [:2] do
+          for b in [4350,4351,6521,6522,6523,6524,6525,9999,10000,10000000] do
+            let total := if p = 1 then insurancePart n * combinedLoss b else 0
+            emit "accdays" [w,a,n,p,b,lostWork w a,waitPart n,insurancePart n,
+              companyPart w n,replacement b,lossBonus b,combinedLoss b,total]
+    for m in [8:13] do
+      for start in [395650,400000] do
+        for n in [:401] do
+          let p := start + n
+          emit "accbase" [w,m,p,if w = 0 then 1 else 2,summerDays m,ceilingWage m p,
+            protectedWage m p,0,0,0,0]
+    for n in [:366] do
+      for m in [1:13] do
+        let endMonth := injuryMonthEnd m
+        emit "injuryreport" [w,n,m,injuryWhen w n,if endMonth = 13 then 1 else endMonth,
+          if endMonth = 13 then 1 else 0,0,0,0,0,0]
+  for j in [:4] do
+    for s in [:6] do
+      emit "commuteway" [j,s,journeyPoint j s,0,0,0,0,0,0,0]
+    for b in [4350:15551] do
+      let basis := if j = 0 then b else 0
+      emit "accpay" [j,b,dayBasis j,replacement basis,lossBonus basis,combinedLoss basis,0,0,0,0]
+  for k in [:5] do
+    emit "accassist" [k,companyHelp k,0,0,0,0,0,0,0]
+    for h in [:3] do
+      for c in [1:306] do
+        emit "acccharge" [k,h,c,chargePlan k h,if k = 0 then oneCharge h c else 0,
+          if h = 1 then 100 else 200,0,0,0,0,0]
+  for k in [:7] do
+    emit "accclaim" [k,if insuranceYears k = 0 then 2 else 1,insuranceYears k,
+      if k ≥ 4 then k-1 else k,0,0,0,0,0]
+  for k in [7:10] do
+    emit "accclaim" [k,k,insuranceYears 0,insuranceYears 1,insuranceYears 2,
+      insuranceYears 3,insuranceYears 4,insuranceYears 5,0]

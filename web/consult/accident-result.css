@@ -1,0 +1,371 @@
+.injury-summary,
+.injury-evidence {
+  --accent: #126554;
+  --teal: #187e74;
+  --tone: #385c55;
+  --ink: #153831;
+  --line: #d8e4df;
+  background: var(--white, #fff);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  margin: 16px 0;
+  border-radius: 16px;
+  text-align: left;
+  line-height: 1.6;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  container-type: inline-size;
+  overflow-wrap: anywhere;
+}
+.injury-summary {
+  padding: clamp(13px, 3%, 22px);
+}
+.injury-summary figcaption,
+.injury-form,
+.injury-evidence summary,
+.injury-path li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.injury-summary figcaption {
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.injury-summary svg,
+.injury-evidence summary svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  color: var(--accent);
+}
+.injury-summary b,
+.injury-summary strong,
+.injury-summary dd {
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.injury-summary ul,
+.injury-summary ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.injury-days {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 5px;
+}
+.injury-days li {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: #105845;
+  background: #dff3e9;
+  padding: 8px 0 7px;
+  min-height: 58px;
+  border-radius: 8px;
+  border-top: 4px solid #1d836b;
+}
+.injury-days li[data-first='true'] {
+  color: #67431b;
+  background: #fcf1dd;
+  border-color: #d29852;
+}
+.injury-days li span {
+  font-size: 12px;
+  text-align: center;
+}
+.injury-days b {
+  font-size: 14px;
+}
+.injury-caption,
+.injury-money-head,
+.injury-money dl > div,
+.injury-total,
+.injury-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+.injury-caption {
+  margin-top: 10px;
+  color: var(--tone);
+  font-size: 13px;
+}
+.injury-caption b {
+  color: var(--ink);
+  font-size: 16px;
+  margin-inline-start: 3px;
+}
+.injury-summary p {
+  font-size: 13px;
+  color: var(--tone);
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
+.injury-form {
+  font-size: 13px;
+  background: #f4f7f6;
+  border-radius: 8px;
+  padding: 9px 11px;
+  margin-top: 12px;
+}
+.injury-form strong {
+  margin: 0 4px;
+}
+.injury-form + .injury-money {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.injury-money-head {
+  color: var(--tone);
+  font-size: 13px;
+}
+.injury-money-head b {
+  font-size: 16px;
+  color: var(--ink);
+}
+.injury-rate {
+  display: flex;
+  background: #e9efed;
+  border-radius: 5px;
+  overflow: hidden;
+  margin: 7px 0 11px;
+  height: 10px;
+}
+.injury-rate i {
+  width: 20%;
+}
+.injury-rate i:first-child {
+  background: var(--accent);
+  width: 60%;
+  border-right: 2px solid #fff;
+}
+.injury-rate i:nth-child(2) {
+  background: #329da3;
+  border-right: 2px solid #fff;
+}
+.injury-money dl,
+.injury-money dd,
+.injury-money dt {
+  margin: 0;
+}
+.injury-money dl > div {
+  padding: 4px 0;
+}
+.injury-money dd {
+  font-size: 16px;
+}
+.injury-money dt {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.injury-money dt span {
+  font-size: 13px;
+  color: var(--tone);
+}
+.injury-rate + dl > div:not(:last-child) dt::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+  border-radius: 3px;
+}
+.injury-rate + dl > div:nth-child(2) dt::before {
+  background: #329da3;
+}
+.injury-money dl > div:last-child {
+  border-top: 1px solid var(--line);
+  margin-top: 7px;
+  padding-top: 10px;
+}
+.injury-money dl > div:last-child dd {
+  font-size: 19px;
+}
+.injury-total {
+  margin-top: 10px;
+  background: #e5f4ee;
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+.injury-total strong,
+.injury-line strong {
+  font-size: 20px;
+  font-weight: 750;
+  color: #105643;
+}
+.injury-summary .injury-path {
+  display: grid;
+  gap: 12px;
+}
+.injury-path li {
+  position: relative;
+  gap: 14px;
+}
+.injury-path svg {
+  height: 32px;
+  width: 32px;
+  background: #e5f4ee;
+  padding: 7px;
+  border-radius: 50%;
+}
+.injury-path li + li:before {
+  content: '';
+  position: absolute;
+  background: #a8c6b9;
+  left: 15px;
+  width: 2px;
+  height: 13px;
+  top: -12px;
+}
+.injury-summary small,
+.injury-evidence small {
+  display: block;
+  font-size: 12px;
+  color: var(--tone);
+  font-weight: 450;
+}
+.injury-line {
+  align-items: center;
+  gap: 12px;
+}
+.injury-line span {
+  flex: 1 1 160px;
+}
+.injury-line b {
+  display: block;
+  margin-top: 3px;
+}
+.injury-line strong {
+  padding: 6px 10px;
+  background: #e6f3ec;
+  border-radius: 9px;
+  font-size: 17px;
+}
+.injury-evidence details + details {
+  border-top: 1px solid var(--line);
+}
+.injury-evidence summary {
+  padding: 13px clamp(12px, 4%, 22px);
+  gap: 11px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 12px;
+}
+.injury-evidence summary::-webkit-details-marker {
+  display: none;
+}
+.injury-evidence summary:hover {
+  background: #f4f9f6;
+}
+.injury-evidence summary span {
+  flex: 1;
+}
+.injury-evidence .steps {
+  padding: 2px clamp(12px, 4%, 22px) 18px;
+}
+.injury-evidence .step-copy h3 {
+  font-size: 14px;
+  line-height: 1.55;
+}
+.injury-evidence .steps li {
+  gap: 10px;
+}
+.injury-evidence .step-copy p {
+  font-size: 13px;
+}
+.injury-evidence .ref-link {
+  font-size: 12px;
+  text-align: left;
+  min-height: 42px;
+}
+.injury-evidence details[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.injury-sources {
+  padding: 0 clamp(12px, 4%, 22px) 10px;
+}
+.injury-sources a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  line-height: 1.65;
+  padding: 9px 0;
+  color: var(--accent);
+  border-top: 1px solid var(--line);
+}
+.injury-sources a svg {
+  flex: none;
+}
+@container (max-width:335px) {
+  .injury-days:has(li:nth-child(6)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .injury-days:has(li:nth-child(6)) li {
+    min-height: 48px;
+    padding: 5px;
+  }
+  .injury-days:has(li:nth-child(6)) li:last-child span {
+    font-size: 11px;
+  }
+  .injury-evidence .steps li {
+    gap: 6px;
+  }
+  .injury-evidence .ref-link svg {
+    flex: none;
+  }
+}
+@media print {
+  .injury-summary,
+  .injury-evidence {
+    break-inside: avoid;
+  }
+  .injury-days li {
+    border: 1px solid currentColor;
+  }
+}
+.injury-claims,
+.injury-claims dt,
+.injury-claims dd {
+  margin: 0;
+}
+.injury-claims > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.injury-claims > div:last-child {
+  padding-bottom: 0;
+}
+.injury-claims dt {
+  flex: 1;
+  font-weight: 650;
+}
+.injury-claims small {
+  margin-top: 2px;
+}
+.injury-claims dd {
+  flex: none;
+  min-width: 3em;
+  font-size: 18px;
+  font-weight: 700;
+  color: #105643;
+  text-align: center;
+  background: #e6f3ec;
+  padding: 5px;
+  border-radius: 8px;
+}

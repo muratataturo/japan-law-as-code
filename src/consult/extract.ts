@@ -1,3 +1,4 @@
+import { accidentFacts } from './accident-inputs.ts'
 import { filingFacts } from './filing-inputs.ts'
 import { equalityFacts } from './equality-inputs.ts'
 import { protectionFacts } from './work-protection-inputs.ts'
@@ -300,6 +301,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       }
     } else delete facts.givenYear
   }
+  accidentFacts(rule, quantities, facts)
   filingFacts(rule, quantities, facts)
   equalityFacts(rule, quantities, facts)
   protectionFacts(rule, quantities, facts)
