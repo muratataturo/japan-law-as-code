@@ -104,7 +104,10 @@
   flex-wrap: wrap;
 }
 .shop-methods button {
-  min-height: 43px;
+  /* Inverting both text and background through the same intermediate
+     color makes the active method unreadable during the transition. */
+  transition-property: border-color, box-shadow;
+  min-height: 44px;
   padding: 6px clamp(7px, 2.5vw, 14px);
   font-weight: 650;
   font-size: 14px;
@@ -117,6 +120,8 @@
   background: var(--deep);
   border-color: var(--deep);
   color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .shop-methods button:hover {
   border-color: var(--deep);
