@@ -10,6 +10,7 @@ import {
   seniorPage,
   nhiPage,
   benefitPeriodPage,
+  careBenefitPage,
   breakPage,
   suspensionPage,
   restoreBreakTemplate,
@@ -138,6 +139,15 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.equal(period(alt, ''), undefined)
   assert.equal(period(alt + '&nbsp;'), undefined)
   assert.equal(period(alt, '\r\n\r\n', benefitPeriodPage + '?query'), undefined)
+  const care = (n = 38, text = alt, url = careBenefitPage) =>
+    restoreBreakTemplate(url, Buffer.from('\r\n\r\n' + text + '&nbsp;'.repeat(n)))
+  const careBase = fingerprint(Buffer.from('\r\n\r\n' + base + '&#160;'.repeat(38)))
+  assert.deepEqual(care(), careBase)
+  assert.equal(care(37), undefined)
+  assert.equal(care(39), undefined)
+  assert.equal(care(38, alt, benefitPeriodPage), undefined)
+  assert.equal(care(38, alt, careBenefitPage + '?other'), undefined)
+  assert.notDeepEqual(care(38, alt.replace('休憩', '介護')), careBase)
   const senior =
     alt.replace('<!--\r\n<?ra g="!MB" line="*"?>\r\n-->', '').replace('<!--\r\n<?ra break?>\r\n-->', '') +
     '&nbsp;'.repeat(11)
