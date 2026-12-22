@@ -5,6 +5,7 @@ import {
   arbitraryDismissal,
   unlimitedWork,
 } from './work-questions.ts'
+import { separateTaxRequests } from './tax-questions.ts'
 import { familyLoan } from './family-transfer.ts'
 import { salarySubject } from './context-goals.ts'
 import { pensionPurposes } from './pension-purposes.ts'
@@ -364,7 +365,7 @@ const limits: Record<string, Boundary> = {
   },
   salary: {
     purpose:
-      /(?:年収|年俸|年間の?給与).{0,21}(?:手取り|いくら(?:残|引)|税金|税額|住民税|所得税)|(?:給料|給与)(?:から|の)(?:手取り|税額)/,
+      /(?:年収|年俸|年間の?給与).{0,21}(?:手取り|いくら(?:残|引)|税金|税額|住民税|所得税)|(?:給料|給与)(?:から|の)(?:手取り|税額)|(?:住民税|^税額)(?:は|を|が)?(?:計算|試算|いくら|何円)/,
     elsewhere: any(
       fileOrRelief,
       taxability,
@@ -574,6 +575,8 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
     )
   )
     return { remove: true, message: guard.message }
+  if (['income', 'salary', 'gift', 'estate', 'allowance'].includes(id) && /税/.test(text))
+    text = separateTaxRequests(text)
   const separate = text.split(
     /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|基礎控除|非課税枠|の計算|の試算))(?:と|や|、|も)/,
   )

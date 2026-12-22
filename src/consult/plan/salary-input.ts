@@ -1,4 +1,5 @@
 import { salarySubject } from './context-goals.ts'
+import { residentTax, separateTaxRequests } from './tax-questions.ts'
 import { familyTransfer } from './family-transfer.ts'
 import { yen } from '../../router/inputs.ts'
 import type { Facts } from '../../engine.ts'
@@ -24,7 +25,11 @@ export function salaryIntent(question: string) {
   if (/住民税(?:の|が|を)?(?:滞納|支払方法|納付方法|納付期限|通知書|納税証明)/.test(s) && !annual.test(s))
     return false
   const context = annual.test(s) || /会社員|サラリーマン|月給|給与(?:明細|所得|額)?|給料/.test(s)
-  if (specific.test(s)) return true
+  if (
+    specific.test(s) ||
+    (residentTax.test(s) && !/法人/.test(s) && /いくら|何円|試算|計算|年収|年俸|内訳/.test(s))
+  )
+    return true
   if (
     annual.test(s) &&
     /(?:国(?:と|や)(?:自治体|都道府県|市区町村)|(?:自治体|都道府県|市区町村)(?:と|や)国)(?:に|へ)(?:それぞれ|各々)?(?:いくら|どのくらい|どれだけ)(?:払|支払|納め)/.test(
@@ -158,7 +163,7 @@ export function salaryScopeWarnings(text: string) {
     notices.push('給与年収と賞与は自動で合算しません。賞与を含んだ年額を確認してください。')
   if (
     !/台東区/.test(s) &&
-    /(?:[市区町村県府都道]に住|在住|住まい|住所は|居住地|引っ越|[市区町村]の住民税|住民税(?:は|が|も|を)?[一-龥]{1,10}[区市町村])/.test(
+    /(?:市県民税|[市町村県府道]民税|[市区町村県府都道]に住|在住|住まい|住所は|居住地|引っ越|[市区町村]の住民税|住民税(?:は|が|も|を)?[一-龥]{1,10}[区市町村])/.test(
       s,
     )
   )
@@ -261,6 +266,24 @@ export function salaryWarnings(text: string) {
   return notices
 }
 
+// A date on a separate question about the local tax cycle need not date a
+// labelled salary. Preserve the year warning and never strip an amount,
+// a premium, a separate earner, or a cue about the requested salary itself.
+function salaryYearContext(s: string) {
+  if (!/昨年|去年|前年/.test(s) || !residentTax.test(s)) return s
+  return separateTaxRequests(s)
+    .split(/([。;!?]|それから|それと)/)
+    .map((part) =>
+      residentTax.test(part) &&
+      /(?:昨年|去年|前年).{0,6}退職|(?:昨年|前年|去年)の所得/.test(part) &&
+      /課され|かかる|いつ|納税|課税年度|通知書|基準日/.test(part) &&
+      !/年収|給与|収入|給料|年俸|賞与|保険|社保|税金|所得税|手取り|いくら|試算|計算|[万億円]|\d/.test(part)
+        ? part.replace(/昨年|去年|前年/g, '過去の年')
+        : part,
+    )
+    .join('')
+}
+
 export function salaryFacts(text: string): Facts {
   if (text.length > 300) return {}
   const normalized = text.normalize('NFKC')
@@ -281,7 +304,8 @@ export function salaryFacts(text: string): Facts {
         !/年金|事業|不動産|家賃|配当|株|贈与/.test(s))) &&
     !otherYear.test(s) &&
     salaryMentions(s) === 1 &&
-    !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|副収入|売上|事業所得|個人事業|フリーランス|非居住者|年金収入|昨年|去年|前年/.test(
+    !/昨年|去年|前年/.test(salaryYearContext(s)) &&
+    !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|副収入|売上|事業所得|個人事業|フリーランス|非居住者|年金収入/.test(
       s,
     )
   ) {

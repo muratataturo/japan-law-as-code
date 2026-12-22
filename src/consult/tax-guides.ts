@@ -1,3 +1,4 @@
+import { residentTax } from './plan/tax-questions.ts'
 import type { Guide } from './guides.ts'
 
 // The question may be about tax liability, the reference year or procedure.
@@ -58,8 +59,9 @@ export const taxGuides: Guide[] = [
   },
   {
     id: 'tax-year-local',
-    topic: /住民税|市区?民税|区民税|市県民税/,
-    goal: /いつの|どの時点|何年(?:の|分)|どの年|基準(?:の?日|年)|前年|前の年|(?:今|現在).{0,9}(?:収入|働).{0,6}(?:ない|ません)|どの年度|何年度/,
+    topic: residentTax,
+    excludeClause: /台帳|証明書|交付開始|法人(?:市|住|県)民税/,
+    goal: /(?:昨年|前年|去年).{0,10}退職.{0,60}(?:今|翌)年|(?:新卒|入社|就職|新社会人).{0,48}(?:いつ|何月|何年|翌年|初年度)|いつの|どの時点|何年(?:の|分)|どの年|基準(?:の?日|年)|前年|前の年|(?:今|現在).{0,9}(?:収入|働).{0,6}(?:ない|ません)|どの年度|何年度/,
     title: '住民税の計算には前年の所得を使います',
     answer:
       '例えば2026年度の個人住民税は2025年1月から12月の所得を基に計算します。退職して今の収入がなくても、前年の所得によっては課税されます。',
@@ -70,6 +72,7 @@ export const taxGuides: Guide[] = [
   },
   {
     id: 'untaxed-income',
+    excludeClause: residentTax,
     topic: /非課税所得|所得税がかからない所得|所得税の?非課税/,
     goal: /非課税所得|とは|種類|具体例|ど[のう]|何が|何です/,
     title: '非課税所得は、所得税を課さないと決められた所得です',

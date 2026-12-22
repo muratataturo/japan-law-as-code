@@ -192,3 +192,20 @@ test('贈与の基礎控除の特例と本則を両方保存し、質問に入�
   await expect(page.locator('[data-fact]')).toHaveCount(0)
   await fits(page)
 })
+
+test('退職後の住民税の質問には年収を求めず、独立した年収の相談を添えたときだけ試算する', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  const cycle = '去年退職したのに、今年も住民税が課されるのはなぜ？'
+  await ask(page, cycle)
+  const guide = page.locator('.guide').filter({ hasText: '前年の所得' })
+  await expect(guide).toHaveCount(1)
+  await expect(page.locator('[data-fact]')).toHaveCount(0)
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await fits(page)
+  await page.reload()
+  await ask(page, cycle + '年収5000万のそれぞれの税金について教えて')
+  await expect(guide).toHaveCount(1)
+  await expect(page.locator('main')).toContainText(/5,000万|50,000,000/)
+  await expect(page.locator('main')).toContainText('年の指定')
+  await fits(page)
+})

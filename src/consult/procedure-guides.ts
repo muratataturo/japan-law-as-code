@@ -19,12 +19,13 @@ export function reviewContinuation(line: string, previous: string) {
   )
 }
 const board = /行政不服審査|審査庁|審査請求|審査会|諮問庁/
-const ordinary = /審査請求(?!人|料)|不服申(?:し)?立(?:て)?/
+const ordinary =
+  /審査請求(?!人|料)|不服申(?:し)?立(?:て)?|(?:住民税|市民税|区民税|町民税|村民税|県民税).{0,22}通知書.{0,25}不服/
 export const procedureGuides: Guide[] = [
   {
     id: 'appeal-address',
     topic: ordinary,
-    goal: /どこに|どちらに|誰に|請求先|宛先|提出先|窓口|審査請求書の?書き方|口頭で|手続き?の流れ|申請方法|請求方法/,
+    goal: /どこに|どちらに|誰に|請求先|宛先|提出先|窓口|審査請求書の?書き方|口頭で|手続き?の流れ|申請方法|請求方法|不服.{0,12}(?:どうす|どうした|どのように|どこへ)/,
     excludeClause: new RegExp(specialReview.source + '|主張書面|審査請求人|弁明書|反論書|意見書|資料の提出'),
     title: '処分通知書で申立先と期間を確認します',
     answer:
