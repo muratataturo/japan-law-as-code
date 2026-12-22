@@ -18,7 +18,7 @@ test('第7回の事前計画と出典別の件数、全387候補の指紋、除�
   )
   assert.equal(
     digest(readFileSync(seventhFile)),
-    'debc2a8f840ea3efbbc7a10dd6734236d2d12d62a201336d3eda26de41616118',
+    '85f4151a4d1039fd508bc39e73dcf58837f8af27100a338a4fa902208f2e030a',
   )
   assert.equal(sample.protocol, protocol7)
   assert.equal(sample.candidate, plan.candidate)
@@ -75,6 +75,13 @@ test('同じ段落の解答を入れず、別の2問が同じ見出しにあっ�
     ['設問0？', '設問1？', '設問2？', '設問3？'],
   )
   assert.throws(() => seventhListing('cityY', html.replace('A2', 'A3')))
+  const contract = '<p>Q1 例示された契約</p><p>Q2「別の例」</p>' + '<p>Q 相談</p>'.repeat(19)
+  assert.deepEqual(
+    seventhListing('contract', contract)
+      .slice(0, 2)
+      .map((x) => x.question),
+    ['例示された契約', '「別の例」'],
+  )
   const road = Array.from({ length: 11 }, (_, i) => 'Ｑ' + (i + 1) + '：相談' + i).join('<br>')
   assert.equal(seventhListing('sanroad', '<h4>' + road + '</h4>').at(-1)!.question, '相談10')
   assert.throws(() => seventhListing('sanroad', '<h4>' + road.replace('Ｑ2', 'Ｑ1') + '</h4>'))

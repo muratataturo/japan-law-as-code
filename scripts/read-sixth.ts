@@ -18,10 +18,7 @@ import plan from '../checks/external/sixth-plan.json' with { type: 'json' }
 export const sixthFile = 'checks/external/sixth.json'
 
 type Trace = { id: string; url: string; listing: string }
-export function verifyPrevious(
-  rows: (Trace & { question: string })[],
-  previous: (Trace & { sha256: string })[],
-) {
+function verifyPrevious(rows: (Trace & { question: string })[], previous: (Trace & { sha256: string })[]) {
   assert.equal(rows.length, previous.length)
   for (const [i, row] of rows.entries()) {
     const expected = previous[i]
@@ -34,7 +31,7 @@ export function verifyPrevious(
     )
   }
 }
-export async function history() {
+async function history() {
   const prior = historicalQuestions()
   const load = (url: string) => readFileSync(pagePath(url), 'utf8')
   for (const section of fourthSections) {

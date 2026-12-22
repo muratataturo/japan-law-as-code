@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import plan from './seventh-plan.json' with { type: 'json' }
-import { bank } from './sixth.ts'
+import { textBank } from './text-bank.ts'
 import { digest, pageKey, skeleton } from './sampling.ts'
 import type { Prior } from './third.ts'
 
@@ -24,7 +24,7 @@ const captions: Record<string, [string, RegExp]> = {
   cityF: ['h2', /^Q(\d+)[.．](.+)$/],
   cityY: ['p', /^Q(\d+)．(.+?)(?:A\1．.+)?$/],
   nursingS: ['h2', /^Ｑ：()(.+)$/],
-  contract: ['p', /^Q()(.+)$/],
+  contract: ['p', /^Q[1-3]?()(.+)$/],
   driveY: ['h2', /^Q()(.+)$/],
   gifu: ['h2', /^(\d+)\.(.+)$/],
   sanroad: ['h4', /^Ｑ(\d+)：(.+)$/],
@@ -124,6 +124,7 @@ export function sampleSeventh(
   const key = (value: string) => pageKey(new URL(value))
   const seen = new Set(prior.flatMap((r) => [key(r.url), key(r.listing ?? r.url)]))
   const refs = new Set(sources.map(key))
+  const bank = (texts: string[]) => textBank(texts, plan.suffix)
   const old = bank(prior.map((r) => r.question)),
     internal = bank(examples),
     used = bank([])

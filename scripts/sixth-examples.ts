@@ -34,8 +34,8 @@ export function literals(name: string, raw: string) {
   return found
 }
 
-export async function sixthExamples(candidate = plan.candidate) {
-  const { examples, sources } = await pinnedExamples(candidate)
+export async function sixthExamples() {
+  const { examples, sources } = await pinnedExamples(plan.candidate)
   const dir = resolve(mkdtempSync('.local/external/sixth-inputs-'))
   const values = new Set<string>()
   try {
@@ -46,7 +46,7 @@ export async function sixthExamples(candidate = plan.candidate) {
       '--format=tar',
       '-o',
       tar,
-      candidate,
+      plan.candidate,
       ...roots,
       'data/salary-sources.lock.json',
     ])

@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { history, verifyPrevious } from './read-sixth.ts'
-import { sixthExamples } from './sixth-examples.ts'
+import { throughFifth, verifyPrevious, projectTexts } from './comparison-inputs.ts'
 import { sixthPages } from './sixth-pages.ts'
 import { sixthListing } from '../checks/external/sixth.ts'
 import oldPlan from '../checks/external/sixth-plan.json' with { type: 'json' }
@@ -15,12 +14,12 @@ export const seventhFile = 'checks/external/seventh.json'
 
 async function collect(entries: Entry7[]) {
   assert.equal(plan.suffix, oldPlan.suffix)
-  const { prior, complete, questions } = await history()
+  const { prior, complete, questions } = await throughFifth()
   const pages = await sixthPages()
   const last = oldPlan.sources.flatMap((s) => sixthListing(s.id, pages.get(s.id)!))
   verifyPrevious(last, sixth.records)
   const old = [...prior, ...complete, ...questions, ...last]
-  const { examples, literals, sources } = await sixthExamples(plan.candidate)
+  const { examples, literals, sources } = await projectTexts(plan.candidate)
   const { records, groups } = sampleSeventh(entries, old, [...examples, ...literals], sources)
   const summarize = (list: unknown[]) => ({ count: list.length, sha256: digest(JSON.stringify(list)) })
   return {
