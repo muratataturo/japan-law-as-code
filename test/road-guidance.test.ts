@@ -95,7 +95,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
   assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
 })
 test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
-  assert.equal(Object.keys(roadAdvice).length, 39)
+  assert.equal(Object.keys(roadAdvice).length, 44)
   for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
     assert.deepEqual(advice(q), ['bike-capacity'])
   for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])
@@ -368,4 +368,73 @@ test('明示した道路の種類を初期表示する。曖昧な路線や高�
     const result = guidesFor(q)
     assert.equal(result.find((g) => g.id === 'road-office')?.initialOffice, expected, q)
   }
+})
+
+test('歩道という場所と通行の可否を分け、複数の用件を残す', () => {
+  const variants = [
+    ['自転車で歩道を進んでいるときはどの信号機に従えばいい？', 'bike-signal'],
+    ['歩道の車道寄りを自転車で走るときどの信号に従うか', 'bike-signal'],
+    ['歩道を進む自転車も歩行者・自転車専用の表示に従う？', 'bike-signal'],
+    ['歩道で自転車を運転中、夜でも街灯があれば無灯火でいいの？', 'bike-night'],
+    ['自転車で走るときも道路標示を守るの？', 'bike-signs'],
+    ['歩道に自転車をとめて数分だけ買い物してもいい？', 'bike-parking'],
+    ['自転車で交差点を渡るなら自転車横断帯を通る必要がある？', 'bike-crossing'],
+    ['歩道を走る自転車はどんなところに気をつける？', 'bike-walk'],
+    ['自転車で歩道を走っている。歩行者がいないなら徐行不要？', 'bike-walk'],
+  ]
+  for (const [ask, id] of variants) {
+    assert.deepEqual(selected(ask), [], ask)
+    assert.deepEqual(advice(ask), [id], ask)
+  }
+  const p = clarify('歩道を走行する際の注意点が知りたい')
+  assert.equal(p?.subject, 'road')
+  assert.deepEqual(advice(p!.options.find((x) => x.label === '自転車')!.question), ['bike-walk'])
+  const both = '自転車で歩道を通行していい？駐輪もできる？'
+  assert.deepEqual(selected(both), ['sidewalk'])
+  assert.deepEqual(advice(both), ['bike-parking'])
+  for (const part of ['歩道を走れる？', '歩道を走ることはできませんか？', '歩道を通行することは可能？']) {
+    for (const extra of ['どちらの信号を見ればいい？', '日没後はライトが必要？', '歩道に駐輪できる？']) {
+      const id = extra.includes('信号')
+        ? 'bike-signal'
+        : extra.includes('駐輪')
+          ? 'bike-parking'
+          : 'bike-night'
+      for (const s of [part + extra, extra + part]) {
+        const q = '自転車について。' + s
+        assert.deepEqual(selected(q), ['sidewalk'], q)
+        assert.deepEqual(new Set(advice(q)), new Set([id, 'bike-lane']), q)
+      }
+    }
+  }
+})
+test('追突・撤去・設備・他の運転者の相談から自転車の通行可否を導かない', () => {
+  for (const ask of [
+    '自転車で歩道を走行していたら自動車に追突されました。',
+    '自転車を歩道に数分だけ放置したら撤去されますか',
+    '自転車のライトを夜に修理してくれる店が知りたい',
+    '自転車で信号機の設置を要望できるの？',
+    '車の運転中、自転車横断帯を使う自転車に対してどちらが優先？',
+    '信号待ちの間に歩道で自転車のライトの電池を交換したい',
+    '自転車が通る場所に道路標識の設置を要望したい',
+    '自転車で歩道に置かれた荷物を運ぶ',
+    '自転車で歩道を走行中にスマホのベルを鳴らした',
+    '玄関のベルを鳴らして自転車を受け取る',
+    '自転車は何デシベルの音を鳴らしますか？',
+    '自転車にベルトを装着してから走行したい',
+    'イギリスで自転車に乗るときどの信号に従いますか？',
+  ]) {
+    assert.deepEqual(selected(ask), [], ask)
+    assert.deepEqual(
+      advice(ask).filter((x) => x.startsWith('bike-')),
+      [],
+      ask,
+    )
+  }
+})
+test('自転車の警音器を使う場面では義務も危険も推測しない', () => {
+  const q = '自転車で歩道を進むとき、ベルを鳴らして人によけてもらってよい？'
+  assert.deepEqual(selected(q), ['horn'])
+  assert.deepEqual(advice(q), [])
+  assert.deepEqual(roadFacts('horn', q), {})
+  assert.deepEqual(roadFacts('horn', '自転車のベルを鳴らす。急な危険を避けるためかもしれない'), {})
 })

@@ -1,9 +1,8 @@
+import { bicyclePurposes } from '../../router/bicycle.ts'
+
 // A general question about riding on the road often asks about exceptions
 // without using the word 歩道. A location, an accident or a lane direction
 // alone does not request the age-based sidewalk test.
-const bike = /自転車(?!道の整備)|チャリ|ママチャリ|ロードバイク|サイクリング/
-const motor =
-  /特定小型|キック(?:ボード|スケーター)|オートバイ|自動二輪|原付|モペット|ペダル付|フル電動|電動バイク|自転車以外/
 const either =
   /(?:道路|道|車道)(?:上)?(?:の|は|では|で|だと)?(?:どの部分|どこを|どこ(?:で|なら)(?:走|通))|(?:どの部分|どこを)(?:走|通)|(?:必ず|常に|絶対|例外|いつも|どんな(?:場合|とき)|いかなる).{0,15}車道|車道(?:走行|通行)?(?:しか|だけ|が原則|が基本|を?走らな|を?通らな|に?出な|を?走行しな|を?通行しな|を?走る必要|を?走るべき|を?通るべき|を?走るの?が(?:基本|原則)|.{0,12}例外)|車道と歩道|歩道と車道/
 const unrelated =
@@ -12,11 +11,15 @@ const sidewalk = /(?<!横断)歩道(?!橋)/
 const earlier =
   /(?:20(?:0\d|1\d|2[0-5])|19\d\d|令和[元1-7一二三四五六七]|平成\d+)年|(?:2026|令和[8八])年(?:0?[1-3]|[一二三])月|(?:改正|施行)前/
 export function roadScope(q: string) {
-  const riding = bike.test(q) && !motor.test(q)
+  const purposes = bicyclePurposes(q)
+  const riding = purposes.rider
   const route =
     riding && either.test(q) && !unrelated.test(q) && !/(?:歩道|路側帯|横断歩道)(?:の|内の|上の)?どこ/.test(q)
   const path = sidewalk.test(q)
-  const pedestrian = /歩行者|徐行|何キロ|速度|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(q)
+  const pedestrian =
+    /歩行者(?!用|専用|信号|[・と]自転車)|徐行|何キロ|速度|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(
+      q,
+    )
   const allowed =
     /通行(?:でき|して|可能|可)|走って(?:いい|も|大丈夫)|(?:走|通)(?:ってよい|れる|れます|ってはいけ|れない)|何歳|条件|場合|例外|乗っても|通っても/.test(
       q,
@@ -32,6 +35,12 @@ export function roadScope(q: string) {
     )
   const incident =
     /歩道(?:に|へ)(?:乗り上げ|乗り入れ[たて])|歩道通行違反|歩道を?(?:走って|通行して)い?たら/.test(q)
-  const pathOnly = path && !route && (pedestrian || procedure || incident || unrelated.test(q)) && !allowed
-  return { riding, route, path, pedestrian, allowed, pathOnly, earlier: earlier.test(q) }
+  const pathOnly =
+    path &&
+    !route &&
+    (purposes.incidental ||
+      (!purposes.permissionQuestion &&
+        (pedestrian || procedure || incident || unrelated.test(q)) &&
+        !allowed))
+  return { purposes, riding, route, path, pedestrian, allowed, pathOnly, earlier: earlier.test(q) }
 }

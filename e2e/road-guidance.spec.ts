@@ -138,3 +138,21 @@ test('通報先を先に示し、選択した道路ごとの相談先と保存�
   await page.locator('input[type=file]').setInputFiles(path)
   await expect(page.locator('.guide-view')).toContainText('収録した根拠が一致')
 })
+
+test('自転車の信号・灯火・駐輪をまとめて案内し、歩道通行の年齢を聞かない', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 })
+  await submit(
+    page,
+    '自転車で歩道を通行中、どの信号に従う？夜のライトは必要？買い物で少し歩道に駐輪していい？',
+  )
+  await expect(page.locator('.guide')).toHaveCount(3)
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await page.getByRole('button', { name: 'すべて開く', exact: true }).click()
+  const cards = page.locator('.guide-list')
+  await expect(cards).toContainText('歩道から横断歩道')
+  await expect(cards).toContainText('日没から日出')
+  await expect(cards).toContainText('駐輪場を利用')
+  await expect(cards.locator('a[href="#laws/text/trafficOrder/2/4"]')).toBeVisible()
+  await checkA11y(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})

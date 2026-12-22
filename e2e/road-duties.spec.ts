@@ -84,3 +84,12 @@ test('緊急車両への対応で一方通行かだけを答えても寄せる�
   await respond(page, '一方通行で左に寄ると妨げる')
   await decide(page, '交差点を避け、右側に寄って一時停止します')
 })
+
+test('歩道でベルを鳴らすときは理由を確認し、単なる催促を区別する', async ({ page }) => {
+  await submit(page, '自転車で歩道を走っているとき、ベルを鳴らしていいですか？', 320)
+  await expect(page.locator('body')).toContainText('危険防止')
+  await expect(page.locator('#consult-reply')).toBeVisible()
+  await respond(page, '道を譲らせるため')
+  await decide(page, '警音器を鳴らしてはいけません')
+  await expect(page.locator('.ask-result')).toContainText('減速や停止')
+})

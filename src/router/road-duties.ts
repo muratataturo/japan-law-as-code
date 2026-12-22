@@ -74,8 +74,9 @@ export function dutyRequests(text: string) {
       (parking.test(q) && !parkedAtCrossing.test(q))
     )
       continue
+    const riderBell = bike.test(q) && !ridingOther.test(q) && q.match(/(?<!デシ)ベル(?!ト|ギー)/)
     const add = (id: string, ok: boolean) => {
-      const match = ok && q.match(subjects[id])
+      const match = ok && (q.match(subjects[id]) ?? (id === 'horn' && riderBell))
       if (match && !found.has(id)) {
         const cue = actionCues[id]
         found.set(id, (cue && q.match(cue)?.[0]) || match[0])
@@ -114,7 +115,9 @@ export function dutyRequests(text: string) {
         /通行指定部分|車道寄り|徐行|歩行者.{0,10}(?:妨げ|よけ|避け|いたら|優先)|一時停止|走る位置|指定部分|時速|速度|何キロ/.test(
           q,
         ) &&
-        !/徐行の意味|徐行とは|歩道橋|路側帯|ベル/.test(q),
+        !/徐行の意味|徐行とは|歩道橋|路側帯|ベル|ど(?:れ|の|ちら|っち)の?信号|信号(?:機)?.{0,8}(?:従|守|見る)/.test(
+          q,
+        ),
     )
     add(
       'bikepass',
@@ -193,8 +196,9 @@ export function dutyRequests(text: string) {
     )
     add(
       'horn',
-      !/鳴らない|車検|交換|取り付け|音量|工事|壊れ|故障|鉄道|列車|駅員|サッカー|審判|登山/.test(q) &&
-        /警笛(?:鳴らせ|区間)|鳴ら|ならす|使用|使[うえっ]|合図|違反|禁止/.test(q),
+      !/鳴らない|鳴らさず|鳴らさな|鳴らなかった|玄関|呼び鈴|携帯電話の|スマホの|アプリ|目覚まし|チャイム|車検|交換|取り付け|音量|工事|壊れ|故障|鉄道|列車|駅員|サッカー|審判|登山/.test(
+        q,
+      ) && /警笛(?:鳴らせ|区間)|鳴ら|ならす|使用|使[うえっ]|合図|違反|禁止/.test(q),
     )
     add(
       'jamblock',

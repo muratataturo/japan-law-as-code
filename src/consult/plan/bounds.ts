@@ -1,3 +1,4 @@
+import { pathRequest } from '../../router/bicycle.ts'
 import {
   rulesThreshold,
   daysRequired,
@@ -238,7 +239,7 @@ const limits: Record<string, Boundary> = {
       'チャイルドシートの義務を年齢と免除事情から確認します。製品選び、取付方法、補助制度や罰則は対象外です。',
   },
   sidewalk: {
-    purpose: /通行でき|通れる|走れる|走っていい|何歳|条件|歩道通行可/,
+    purpose: /通行でき|通れる|走れる|(?:通行し|走行し|走っ|通っ)ても?(?:いい|よい)|何歳|条件|歩道通行可/,
     elsewhere:
       /事故|損害賠償|過失割合|整備|計画|整備事業|工事|駐輪|放置|撤去|苦情|通報|歩道橋|反則金額|通行区分違反の罰/,
     message: '普通自転車の歩道通行の条件を確認できます。事故の責任や道路整備などは扱いません。',
@@ -580,6 +581,8 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
   const separate = text.split(
     /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|基礎控除|非課税枠|の計算|の試算))(?:と|や|、|も)/,
   )
-  const remove = !separate.some((x) => guard.purpose.test(x) && !guard.elsewhere.test(x))
+  const remove = !separate.some(
+    (x) => (guard.purpose.test(x) || (id === 'sidewalk' && pathRequest.test(x))) && !guard.elsewhere.test(x),
+  )
   return { remove, message: guard.message }
 }
