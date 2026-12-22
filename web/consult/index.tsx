@@ -443,7 +443,8 @@ function Single({
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
-    clarify(previous.question)?.options.some((option) => option.question === text)
+    (clarify(previous.question)?.options.some((option) => option.question === text) ||
+      (!!missingDetails(previous.question)?.retain && text.startsWith(previous.question + '\n補足　')))
   const fromResult =
     (previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id) ||
     (previous?.kind === 'plan' &&

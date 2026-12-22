@@ -1721,5 +1721,47 @@
     "sha256": "edabfc3e74983fb5fd823164b0085e5008af198d1e499c935bf849396e6ad29c",
     "bytes": 827251,
     "checked": "2026-12-22"
+  },
+  "laborDesk": {
+    "title": "厚生労働省　総合労働相談コーナーと案内の範囲",
+    "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html",
+    "sha256": "b33f9b60a24171e7260463cc11edd56f42544959b3c05085910c7e845484d19a",
+    "bytes": 212463,
+    "checked": "2026-12-22"
+  },
+  "workHotline": {
+    "title": "厚生労働省委託事業　労働条件相談ほっとラインの対象と利用方法",
+    "url": "https://www.check-roudou.mhlw.go.jp/lp/hotline/",
+    "sha256": "3c49996745832120e30d9d829d99c49a5c6ae757c2ad1c40d912dec098ed3c78",
+    "bytes": 56394,
+    "checked": "2026-12-22"
+  },
+  "osakaLabor": {
+    "title": "大阪労働局　総合労働相談コーナーの相談方法と匿名での利用",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/roudoukyoku/kanren_shisetsu/corner.html",
+    "sha256": "49a1c90794a1744400d406ddc0d36c5c47611962affb053acbf859729380138f",
+    "bytes": 46012,
+    "checked": "2026-12-22"
+  },
+  "trafficSigns": {
+    "title": "国土交通省　道路標識一覧（規制標識303・329・330など）",
+    "url": "https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf",
+    "sha256": "ea44489d2449ec7577efe8d31f8f939db79184602078695936d4664408d81853",
+    "bytes": 1098123,
+    "checked": "2026-12-22"
+  },
+  "trafficSupplements": {
+    "title": "警視庁　運転の基本ルールと補助標識の例（5ページ）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/torikumi/kotsu_joho/foreigner.files/basic_rules_for_drivers.pdf",
+    "sha256": "5afba2462869d6d5b82afe389cfbaa3a213c4e589664cdfdf373a11e78d37005",
+    "bytes": 557627,
+    "checked": "2026-12-22"
+  },
+  "oneWayCycle": {
+    "title": "警察庁・国土交通省　自転車の規制と車両進入禁止の意味（121ページ）",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/kisei/kisei20240625.pdf",
+    "sha256": "81286d002543d7aa3d539163853c85526f0c0a7e45848274758524702f5632d5",
+    "bytes": 14684411,
+    "checked": "2026-12-22"
   }
 }

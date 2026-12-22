@@ -1,3 +1,4 @@
+import { needsPicture } from './missing-details.ts'
 import { dutyIds } from '../router/road-duties.ts'
 import { dutyFacts } from './road-duty-inputs.ts'
 import type { Facts } from '../engine.ts'
@@ -96,7 +97,21 @@ export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts
   if (dutyIds.has(id)) {
     const raw = unambiguousText(text)
     const plain = raw && unambiguousText(quantityWords(raw))
-    return plain ? dutyFacts(id, plain, centimeters) : {}
+    if (!plain) return {}
+    // One diagram question may repeat 横断歩道 in the description.
+    // Keep a single distance tied to this crossing, never pick between two.
+    if (id === 'crosspass' && ids.length === 1 && text.includes('\n補足　')) {
+      const [base, detail, extra] = text.split('\n補足　')
+      if (extra !== undefined || !detail || !needsPicture(base)) return {}
+      const compact = plain.replace(/[。!?;]+/g, '')
+      if (
+        !/横断歩道|自転車横断帯/.test(compact) ||
+        /交差点の手前|別の|比較|(?:まで|から)の距離|それぞれ/.test(compact)
+      )
+        return {}
+      return dutyFacts(id, compact, centimeters)
+    }
+    return dutyFacts(id, plain, centimeters)
   }
   const age = Object.hasOwn(ageTargets, id)
   const area = Object.hasOwn(locations, id)

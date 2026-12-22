@@ -1,3 +1,4 @@
+import { missingDetails } from '../../src/consult/missing-details.ts'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowLeft, Check, Layers2, Pencil } from 'lucide-react'
 import { clarify } from '../../src/consult/clarify.ts'
@@ -22,6 +23,7 @@ function title(s: Screen): [string, string] {
     const check = (!guides.length || guides.some((g) => g.id === 'shift-change')) && clarify(s.question)
     if (check) return ['前提を選ぶ', '選択待ち']
     if (guides.length) return ['制度と手続の案内', '案内' + guides.length + '件']
+    if (!s.matches.length && missingDetails(s.question)) return ['質問の補足', '補足待ち']
     return [s.matches.length ? 'テーマの候補' : '範囲を確認', s.matches.length ? '選択待ち' : '未判定']
   }
   return s.kind === 'requests' ? [s.cases.length + '件の相談', '別件'] : ['質問の編集', '編集中']

@@ -1,14 +1,18 @@
-import { useRef, useState } from 'react'
-import { ArrowRight } from 'lucide-react'
-import { missingDetails } from '../../src/consult/missing-details.ts'
+import { useId, useRef, useState } from 'react'
+import { ArrowRight, Check, Plus } from 'lucide-react'
+import { checkDetail, detailQuestion, type DetailPrompt } from '../../src/consult/missing-details.ts'
+import './more-details.css'
 
-type Prompt = NonNullable<ReturnType<typeof missingDetails>>
-export function MoreDetails({ prompt, send }: { prompt: Prompt; send: (s: string) => void }) {
+export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: string) => void }) {
   const [text, setText] = useState('')
   const box = useRef<HTMLTextAreaElement>(null)
-  const valid = !!text.trim() && text.length <= 300 && !missingDetails(text)
+  const id = useId()
+  const question = detailQuestion(prompt, text)
+  const error = checkDetail(prompt, text)
+  const valid = !!question && !error
+  const retained = prompt.retain
   function commit() {
-    if (valid) send(text.trim())
+    if (valid) send(question)
   }
   return (
     <form
@@ -18,46 +22,73 @@ export function MoreDetails({ prompt, send }: { prompt: Prompt; send: (s: string
         commit()
       }}
     >
-      <label>
-        {prompt.label}
-        <textarea
-          value={text}
-          ref={box}
-          rows={3}
-          aria-invalid={text.length > 300}
-          placeholder={'例　' + prompt.example}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
-              e.preventDefault()
-              commit()
-            }
-          }}
-        />
-      </label>
+      {!!retained?.choices.length && (
+        <div className="detail-choices" role="group" aria-label="補足の候補">
+          {retained.choices.map(({ detail, label }) => {
+            const selected = text === detail
+            const Icon = selected ? Check : Plus
+            return (
+              <button
+                key={label}
+                type="button"
+                aria-pressed={selected}
+                onClick={() => setText(selected ? '' : detail)}
+              >
+                <Icon size={15} aria-hidden="true" />
+                <span>{label}</span>
+              </button>
+            )
+          })}
+        </div>
+      )}
+      <label htmlFor={id}>{prompt.label}</label>
+      <textarea
+        id={id}
+        value={text}
+        ref={box}
+        rows={retained ? 2 : 3}
+        aria-invalid={!!error}
+        aria-describedby={id + '-help'}
+        placeholder={'例　' + prompt.example}
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+            e.preventDefault()
+            commit()
+          }
+        }}
+      />
+      <span role="status" id={id + '-help'}>
+        {error}
+      </span>
+      {retained && valid && (
+        <div className="detail-preview">
+          <strong>補足した質問</strong>
+          <p>{question}</p>
+        </div>
+      )}
       <div className="ev-box-bottom">
-        <button
-          type="button"
-          className="plain"
-          onClick={() => {
-            setText(prompt.example)
-            box.current?.focus()
-          }}
-        >
-          例文を入れる
-        </button>
+        {retained ? (
+          <span className={question.length > 300 ? 'too-long' : ''}>
+            {question.length || retained.question.length} / 300字
+          </span>
+        ) : (
+          <button
+            type="button"
+            className="plain"
+            onClick={() => {
+              setText(prompt.example)
+              box.current?.focus()
+            }}
+          >
+            例文を入れる
+          </button>
+        )}
         <button className="button primary" type="submit" disabled={!valid}>
-          続ける
-          <ArrowRight size={15} />
+          {retained ? '補足して続ける' : '続ける'}
+          <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>
-      <span role="status">
-        {text.length > 300
-          ? '300文字以内で入力してください。'
-          : text.trim() && !valid
-            ? '具体的な条件や行為を補ってください。'
-            : ''}
-      </span>
     </form>
   )
 }
