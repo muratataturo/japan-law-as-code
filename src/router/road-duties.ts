@@ -1,3 +1,4 @@
+import { asksToRing, bellEquipment } from './cycle-practice.ts'
 import { walkConduct } from './road-scenes.ts'
 import { explainDirection, humanSide } from './traffic-explanation.ts'
 
@@ -251,9 +252,11 @@ export function dutyRequests(text: string) {
     )
     add(
       'horn',
-      !/鳴らない|鳴らさず|鳴らさな|鳴らなかった|玄関|呼び鈴|携帯電話の|スマホの|アプリ|目覚まし|チャイム|車検|交換|取り付け|音量|工事|壊れ|故障|鉄道|列車|駅員|サッカー|審判|登山/.test(
-        q,
-      ) && /警笛(?:鳴らせ|区間)|鳴ら|ならす|使用|使[うえっ]|合図|違反|禁止/.test(q),
+      (!bellEquipment.test(q) || asksToRing.test(q)) &&
+        !/鳴らない|鳴らさず|鳴らさな|鳴らなかった|玄関|呼び鈴|携帯電話の|スマホの|アプリ|目覚まし|チャイム|車検|交換|取り付け|音量|工事|壊れ|故障|鉄道|列車|駅員|サッカー|審判|登山/.test(
+          q,
+        ) &&
+        /警笛(?:鳴らせ|区間)|鳴ら|ならす|使用|使[うえっ]|合図|違反|禁止/.test(q),
     )
     add(
       'jamblock',

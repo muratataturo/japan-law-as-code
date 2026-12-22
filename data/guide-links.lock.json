@@ -1806,5 +1806,34 @@
     "sha256": "81286d002543d7aa3d539163853c85526f0c0a7e45848274758524702f5632d5",
     "bytes": 14684411,
     "checked": "2026-12-22"
+  },
+  "cycleHandbook": {
+    "title": "警察庁「交通の方法に関する教則」自転車の安全、交差点と点灯（21〜27・56・68ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-22"
+  },
+  "cycleFitHelmet": {
+    "title": "警察庁「自転車の交通安全教育ガイドライン」正しいヘルメットの着用（小学校低学年向け資料5ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_elementary_low.pdf#page=5",
+    "sha256": "2609adc8df814216a9c1c6b491ebe8d76f54103a1fdcdc5af0fe1a1efe03dc07",
+    "bytes": 2405392,
+    "checked": "2026-12-22"
+  },
+  "cycleBellTottori": {
+    "bodySha256": "3d1cb351e4758577673da19ffda2c370a9935fcacb88708c30ba5a8c28d0cc82",
+    "title": "鳥取県「自転車の通行方法等に関する主なルール」警音器の備付け",
+    "url": "https://www.pref.tottori.lg.jp/item/259702.htm",
+    "sha256": "cf8e4391189dd6c7d14cfbcdf89b01499e3b9c0f0855f5f2a63ef1af6cd88691",
+    "bytes": 26971,
+    "checked": "2026-12-22"
+  },
+  "cycleLeftTruck": {
+    "title": "埼玉県警察「自転車の交通ルール」解答・解説（1〜3ページ）",
+    "url": "https://www.police.pref.saitama.lg.jp/documents/17808/kaisetu.pdf",
+    "sha256": "4f267e234660e0444b49c2656cf1ce2922c733168b9de178de3bc15565dd8170",
+    "bytes": 15631,
+    "checked": "2026-12-22"
   }
 }

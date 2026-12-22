@@ -83,6 +83,8 @@ node --test test/guides.test.ts test/pension-intent.test.ts
 
 [財務省の財政融資資金の説明](https://www.mof.go.jp/faq/filp/05ac.htm)は、配信ごとに末尾のスクリプトタグの数字が変わることがあります。取得ファイルのSHA-256と、[その形式のタグだけを末尾から除いた全バイトのSHA-256](../scripts/download-diff.ts)を記録し、後者だけの一致は区別して報告します。
 
+[鳥取県の自転車のページ](https://www.pref.tottori.lg.jp/item/259702.htm)では、取得ごとに変わる非表示欄の値（`__VIEWSTATE` と `__EVENTVALIDATION`）が各1個あり、記録時と同じ形式・長さのときだけ、値を置き換えたSHA-256も比較します。元のファイルの指紋とバイト数は別に残します。本文やフォーム構造の差は受け入れません。`npm run guides:verify -- --strict` は置き換え前の差も失敗にします。
+
 [掲載箇所のみを確認した資料](../data/guide-locations.json)は、所管機関のURL・問番号やページ・確認日を記録します。配信ファイルの照合件数には含めません。相談画面と履歴に「未照合」と表示します。根拠を保存した後の照合で、掲載箇所の改変や架空のファイル指紋の追加も検出します。
 
 ## 初回評価を見た後の回帰試験

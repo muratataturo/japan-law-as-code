@@ -107,6 +107,8 @@
 
 ## 道路の質問をまとめて試す
 
+「自転車に車検は必要？ ベルは必要？ ヘルメットのかぶり方は？」で[3件の案内を一度に確認](docs/road-questions.md#自転車の装備と交差点)できます。「交差点で右折するときはどこに寄ればいい？」では自転車か普通乗用車かを先に選びます。
+
 「自転車のブレーキは前輪だけでよい？ 夜道でライトは必要？」では、[ブレーキが効く車輪](https://muratataturo.github.io/japan-law-as-code/#case/cyclebrake-front)と[夜間の点灯](https://muratataturo.github.io/japan-law-as-code/#case/cyclelamp-street)を分けて確認します。寸法や通行方法も含めた[自転車7テーマの根拠と確認範囲](docs/road.md#自転車の車体と通行方法)をまとめました。
 
 「自転車で走りながらスマホの画面を注視してもいい？ 普通自転車2台で並走できる？」と[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)で尋ねると、使い方と並進の指定を別々に確認します。[回答・根拠と再生例](docs/road.md#信号や最高速度などを確認する)では、赤点滅、黄信号、生活道路の最高速度、同乗者のベルト、飲酒運転、急ブレーキも試せます。

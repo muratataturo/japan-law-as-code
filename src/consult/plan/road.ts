@@ -11,6 +11,7 @@ import {
   parkedAtCrossing,
   unrelatedRoadUse,
 } from '../../router/road-duties.ts'
+import { helmetFit } from '../../router/cycle-practice.ts'
 import { roadScope } from './road-context.ts'
 
 // Scope language ("自転車", "年齢") may occur once for several requests.
@@ -96,6 +97,13 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       topics.set(id, term)
     }
   }
+  if (
+    helmetFit.test(s) &&
+    !/着用義務|努力義務|かぶ(?:らないと|るべき)|義務|義務化|強制|違反|かぶらなく|被らなく|かぶる必要|着用の必要|免除|未着用/.test(
+      s,
+    )
+  )
+    topics.delete('helmet')
   if (
     topics.has('sidewalk') &&
     dutyClauses(s)
