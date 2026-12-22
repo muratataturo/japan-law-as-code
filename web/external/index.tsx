@@ -1,7 +1,8 @@
-import { lazy, Suspense } from 'react'
-import { ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
+import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const Fourth = lazy(() => import('./fourth.tsx'))
 const ThirdKnown = lazy(() => import('./third-known.tsx'))
 const Third = lazy(() => import('./third.tsx'))
 const Known = lazy(() => import('./known.tsx'))
@@ -9,6 +10,58 @@ const Retrieval = lazy(() => import('./retrieval.tsx'))
 const Second = lazy(() => import('./second.tsx'))
 const Local = lazy(() => import('./local.tsx'))
 const Published = lazy(() => import('./published.tsx'))
+function Sessions({ links, active }: Pick<ReturnType<typeof assessment>, 'links'> & { active: string }) {
+  const rail = useRef<HTMLDivElement>(null)
+  const [overflow, set] = useState({ left: false, right: false })
+  function measure() {
+    const el = rail.current
+    if (!el) return
+    set({ left: el.scrollLeft > 1, right: el.scrollWidth - el.clientWidth - el.scrollLeft > 1 })
+  }
+  useLayoutEffect(() => {
+    const el = rail.current
+    if (!el) return
+    function reveal() {
+      const selected = el!.querySelector<HTMLElement>('[aria-current]')
+      if (selected) el!.scrollLeft = selected.offsetLeft - (el!.clientWidth - selected.offsetWidth) / 2
+      measure()
+    }
+    reveal()
+    const observer = new ResizeObserver(reveal)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [active])
+  const step = (sign: number) => {
+    const el = rail.current
+    if (el) el.scrollLeft += sign * el.clientWidth * 0.77
+  }
+  return (
+    <nav className="faq-rounds" aria-label="測定時点">
+      <div className="faq-sessions" ref={rail} onScroll={measure}>
+        {links.map(([page, label, suffix]) => (
+          <a
+            key={label}
+            href={'#results/unknown' + suffix}
+            aria-current={page === active ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </div>
+      {overflow.left && (
+        <button type="button" className="faq-left" aria-label="前の検査を表示" onClick={() => step(-1)}>
+          <ChevronLeft size={17} />
+        </button>
+      )}
+      {overflow.right && (
+        <button type="button" className="faq-right" aria-label="次の検査を表示" onClick={() => step(1)}>
+          <ChevronRight size={17} />
+        </button>
+      )}
+    </nav>
+  )
+}
+
 export default function ExternalResults({ fragment }: { fragment: string }) {
   const { key: active, name: key, id, child, title, description, links } = assessment(fragment)
   const local = active === 'try',
@@ -44,21 +97,11 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
           </a>
         )}
       </div>
-      {!local && (
-        <nav className="faq-sessions" aria-label="測定時点">
-          {links.map(([page, label, suffix]) => (
-            <a
-              key={label}
-              href={'#results/unknown' + suffix}
-              aria-current={page === active ? 'page' : undefined}
-            >
-              {label}
-            </a>
-          ))}
-        </nav>
-      )}
+      {!local && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'third-known' ? (
+        {active === 'fourth' ? (
+          <Fourth key={fragment} group={id} initial={child} />
+        ) : active === 'third-known' ? (
           <ThirdKnown key={fragment} group={id} initial={child} />
         ) : active === 'third' ? (
           <Third key={fragment} group={id} initial={child} />
