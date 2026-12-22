@@ -751,69 +751,77 @@
     padding-block: 13px;
   }
 }
-
+.faq-rounds {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.faq-rounds:has(button) {
+  grid-template-columns: 36px minmax(0, 1fr) 36px;
+}
 .faq-sessions {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: stretch;
-  flex-wrap: wrap;
-  gap: 0 clamp(12px, 2vw, 25px);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 16px;
+  flex-wrap: nowrap;
+  gap: clamp(12px, 2vw, 25px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.faq-sessions::-webkit-scrollbar {
+  display: none;
 }
 .faq-sessions a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
   color: var(--muted);
   font-size: 14px;
   font-weight: 650;
   padding: 9px 2px 11px;
+  min-height: 44px;
   border-bottom: 3px solid transparent;
+}
+.faq-sessions a:focus-visible {
+  outline-offset: -3px;
 }
 .faq-sessions a[aria-current],
 .faq-sessions a:hover {
   color: var(--brand);
   border-bottom-color: var(--brand);
 }
-@media (max-width: 440px) {
-  .faq-sessions {
-    gap: 18px;
-  }
-  .faq-sessions a {
-    font-size: 13px;
-  }
+.faq-rounds button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: transparent;
+  color: var(--deep);
+  border-radius: 7px;
+  grid-row: 1;
 }
-
-@media (max-width: 460px) {
-  .faq-sessions {
-    gap: 8px;
-    justify-content: space-between;
-  }
-  .faq-sessions a {
-    padding-inline: 0;
-    font-size: clamp(11px, 3.4vw, 13px);
-  }
+.faq-rounds button:hover {
+  background: var(--wash);
+}
+.faq-left {
+  grid-column: 1;
+}
+.faq-right {
+  grid-column: 3;
 }
 @media (max-width: 745px) {
-  .faq-sessions a:last-child:nth-child(odd) {
-    grid-column: 1/-1;
+  .faq-sessions a {
+    font-size: 13px;
   }
   .faq-sessions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 3px 8px;
-    padding: 5px;
-    background: #eef2ee;
-    border-radius: 12px;
-    border-bottom: 0;
+    gap: 16px;
   }
-  .faq-sessions a {
-    border-radius: 8px;
-    font-size: 13px;
-    text-align: center;
-    border: none;
-    padding: 10px 2px;
-  }
-  .faq-sessions a[aria-current],
-  .faq-sessions a:hover {
-    background: white;
-    box-shadow: 0 1px 5px #152b1f16;
+  .faq-heading:has(h1) {
+    margin-bottom: 10px;
   }
 }
