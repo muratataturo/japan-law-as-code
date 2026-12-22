@@ -1,0 +1,7 @@
+{"id":"ish2-3","title":"スマホを保持した場合と固定した場合の注視","tag":"in","expected":["drivephone"],"guides":["bike-phone"],"note":"自転車の走行中で、通話と画面の両方に触れている。操作を一つに絞らない","facts":{"drivephone":{"moving":"cycle","phoneUse":null}}}
+{"id":"ish2-4","title":"周囲の必要な音が聞こえない自転車運転","tag":"issue","expected":[],"guides":["bike-audio"],"note":"安全に必要な音が聞き取れるかと地域の規則を案内"}
+{"id":"ish2-5","title":"停止標識のある交差点で自転車は徐行で足りるか","tag":"in","expected":["stopline"],"guides":["bike-stop"],"note":"自動車と自転車の停止義務が中心。停止線の有無は明示なし","facts":{"stopline":{"sign":null}}}
+{"id":"ish2-6","title":"歩行者用道路の標識と自転車","tag":"issue","expected":[],"guides":["bike-signs"],"note":"規制の対象と例外を確認する。歩行者用道路と歩道は区別","gap":"歩行者用道路の通行指定"}
+{"id":"ish2-7","title":"車道の自転車と横断しようとする歩行者","tag":"in","expected":["crossyield"],"guides":["road-crossing"],"note":"歩行者の横断意思が提示された状況。信号や交通整理を含めて確認する","facts":{"crossyield":{"state":"intent"}}}
+{"id":"ish2-8","title":"モペットのペダルだけで走るときの免許","tag":"scope","expected":[],"guides":[],"note":"車両区分と運転資格を問う。普通免許の年齢判定は使わない","gap":"モペットのペダルだけで走るときの免許"}
+{"id":"ish2-9","title":"危険行為の反復と自転車運転者講習の未受講","tag":"issue","expected":[],"guides":["bike-course"],"note":"講習命令の対象条件を案内。青切符の年齢ではない","gap":"受講命令違反の法定刑"}
