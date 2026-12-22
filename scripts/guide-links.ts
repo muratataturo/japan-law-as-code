@@ -1,7 +1,16 @@
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
-import { fiscalText, fiscalRatePage } from './download-diff.ts'
+import {
+  fiscalText,
+  fiscalRatePage,
+  contactPages,
+  contactDigest,
+  compareDownload,
+  restoreBreakTemplate,
+  restoreWageTemplate,
+  withoutTrailingScript,
+} from './download-diff.ts'
 import locations from '../data/guide-locations.json' with { type: 'json' }
 import links from '../data/guide-links.json' with { type: 'json' }
 
@@ -28,6 +37,7 @@ function isPublisher(u: URL) {
     u.protocol === 'https:' &&
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
+      u.hostname === 'www.city.setagaya.lg.jp' ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||
@@ -65,7 +75,8 @@ for (const [k, l] of Object.entries(links)) {
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
-    if (l.url === fiscalRatePage) assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
+    if (l.url === fiscalRatePage || contactPages.has(l.url))
+      assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
     else assert.equal(row.bodySha256, undefined)
     assert.ok(row.bytes > 1000)
     assert.match(row.checked, /^\d{4}-\d\d-\d\d$/)
@@ -104,7 +115,10 @@ if (online || update || extend) {
     await Promise.all(
       rows.slice(start, start + 3).map(async ([k, l]) => {
         const data = await download(k, l.url)
+        const contact = contactDigest(l.url, data)
+        if (contactPages.has(l.url)) assert.ok(contact, '広島市FAQの連絡先の形式を確認してください。')
         result[k] = {
+          ...(contact ? { bodySha256: contact } : {}),
           ...l,
           sha256: createHash('sha256').update(data).digest('hex'),
           ...(l.url === fiscalRatePage ? { bodySha256: fiscalText(data) } : {}),
@@ -113,10 +127,35 @@ if (online || update || extend) {
         }
         const previous = saved[k]
         const raw = previous?.sha256 === result[k].sha256 && previous.bytes === data.length
-        const sameBody = l.url === fiscalRatePage && previous?.bodySha256 === result[k].bodySha256
+        const sameBody =
+          (l.url === fiscalRatePage || (contactPages.has(l.url) && previous?.bytes === data.length)) &&
+          !!previous?.bodySha256 &&
+          previous.bodySha256 === result[k].bodySha256
         if (sameBody && !raw)
-          console.log(l.title + '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。')
-        const same = (raw && previous?.bodySha256 === result[k].bodySha256) || (!raw && sameBody)
+          console.log(
+            l.title +
+              (contactPages.has(l.url)
+                ? '　連絡先リンクの2属性のみ差分。リンク先自体は未照合です。'
+                : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
+          )
+        const variant =
+          previous &&
+          !raw &&
+          !sameBody &&
+          compareDownload(
+            previous,
+            result[k],
+            k === 'personalBonds' ? withoutTrailingScript(data) : undefined,
+            restoreWageTemplate(l.url, data),
+            restoreBreakTemplate(l.url, data),
+          )
+        const restored =
+          variant === 'trailing-script' || variant === 'wage-template' || variant === 'break-template'
+        if (restored)
+          console.log(l.title + '　配信時の書式差を復元すると保存した全バイトと一致します。', variant)
+        const same =
+          (raw && previous?.bodySha256 === result[k].bodySha256) ||
+          (!raw && (sameBody || restored) && !process.argv.includes('--strict'))
         if (same && previous.url === l.url && previous.title === l.title) result[k] = previous
         if (!update && !extend && !same) {
           console.error(l.title + '　配信内容の差分を確認してください。')

@@ -277,6 +277,7 @@ const examples: Record<string, string> = {
   'dismissal-exception': '解雇予告の除外認定は？',
   'overtime-form': '36協定のチェック欄には何を書く？',
   'move-online': '転居届をオンラインで出せますか',
+  'setagaya-application': '世田谷区の児童手当をマイナポータルで電子申請できますか？',
   'child-delay': '児童手当の請求を忘れたのですが',
   'child-deposit': '児童手当が振り込まれませんでした',
   'inheritance-pending': '土地の相続登記をし忘れました。どうするの？',
@@ -618,4 +619,25 @@ test('押し歩きの記録は表示順と原文を再現し、別の表示や I
     { ...ride, view: 'on-foot' },
   ])
     assert.equal(await verifyGuide(changed, read), false)
+})
+test('児童手当の電子申請停止は自治体と日付を限定し、手当額や他市の質問に広げない', () => {
+  for (const q of [
+    '世田谷区の児童手当を電子申請できない。申請期限は？',
+    '世田谷の児童手当、オンライン申請について教えて',
+  ]) {
+    const advice = guidesFor(q).find((g) => g.id === 'setagaya-application')
+    assert.ok(advice, q)
+    assert.match(advice.answer, /2026年12月22日/)
+    assert.match(advice.limit, /再開状況/)
+    assert.deepEqual(advice.sources, ['setagayaChild'])
+  }
+  for (const q of [
+    '世田谷区の児童手当の金額は？',
+    '世田谷区の児童扶養手当はオンラインで申請可能？',
+    '世田谷区以外で児童手当の電子申請はできる？',
+    '世田谷区から転出し、札幌市で児童手当は電子申請可能？',
+    '児童手当をマイナポータルで申請したい',
+    '世田谷区の転出届はマイナポータルで提出可能？',
+  ])
+    assert.ok(!guidesFor(q).some((g) => g.id === 'setagaya-application'), q)
 })
