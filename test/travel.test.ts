@@ -12,7 +12,8 @@ import { observe } from '../checks/external/score.ts'
 import { decide, getRule } from '../src/registry.ts'
 import { single } from '../checks/questions.ts'
 import { overview, showPrinciple } from '../src/consult/plan/overview.ts'
-import { begin } from '../src/consult/plan/index.ts'
+import { confirmedInputs } from '../src/consult/plan/record.ts'
+import { begin, focusTopic, isComplete, acknowledgeReview } from '../src/consult/plan/index.ts'
 
 // Phrases added during implementation. These do not measure unseen accuracy.
 const informal: Record<string, string[]> = {
@@ -338,4 +339,22 @@ test('7テーマの全42順で単独の入力候補を保つ', () => {
           q,
         )
     }
+})
+
+test('質問から推測した要確認の条件は、明示的に確認した後だけ記録する', () => {
+  const entry = begin('お酒を飲んだ翌朝、車を運転できる？ 運転中の携帯電話での通話は禁止？')
+  assert.ok(entry.kind === 'plan')
+  const pending = focusTopic(entry.plan, 'drivealcohol')
+  assert.equal(isComplete(pending.items[0]), false)
+  assert.deepEqual(confirmedInputs(pending), [{ id: 'drivealcohol' }, { id: 'drivephone' }])
+  assert.throws(() => acknowledgeReview(focusTopic(pending, 'drivephone')))
+  const read = acknowledgeReview(pending)
+  assert.equal(isComplete(read.items[0]), true)
+  assert.equal(read.items[0].confirmed, false)
+  assert.equal(isComplete(pending.items[0]), false)
+  assert.deepEqual(confirmedInputs(read), [
+    { id: 'drivealcohol', facts: { scene: 'morning' } },
+    { id: 'drivephone' },
+  ])
+  assert.throws(() => acknowledgeReview(read))
 })
