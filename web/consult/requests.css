@@ -34,7 +34,9 @@
   gap: 9px;
   max-height: 222px;
   overflow: auto;
-  padding: 3px;
+  /* Leave room for the keyboard focus outline at each scroll edge. */
+  padding: 6px;
+  margin-inline: -3px;
 }
 .ask-cases [role='group'] button {
   display: grid;

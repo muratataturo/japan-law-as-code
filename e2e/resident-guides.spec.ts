@@ -1,0 +1,92 @@
+import { expect, test, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
+import { checkA11y } from './support.ts'
+async function ask(page: Page, question: string) {
+  await page.goto('./#ask')
+  await page.locator('#consult-input').fill(question)
+  await page.locator('#consult-input').press('Enter')
+}
+async function fits(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+}
+test('住民税の目的を選び、条例による違いと根拠を確認して記録を照合する', async ({ page }) => {
+  test.setTimeout(100000)
+  await page.setViewportSize({ width: 320, height: 770 })
+  await ask(page, '住民税について教えて')
+  const options = page.getByRole('group', { name: '前提を選ぶ' })
+  await expect(options.getByRole('button')).toHaveCount(6)
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await fits(page)
+  await checkA11y(page)
+  await options.getByRole('button', { name: /払い方を知りたい/ }).click()
+  const g = page.locator('.guide[open]')
+  await expect(g).toContainText('翌年1月')
+  await expect(g).toContainText('10月・12月')
+  await expect(g.locator('a[href="#laws/text/localTax/320/1"]')).toHaveCount(1)
+  await expect(g.getByRole('link', { name: /広島市/ })).toHaveAttribute('href', /city\.hiroshima\.lg\.jp/)
+  await fits(page)
+  const save = page.waitForEvent('download')
+  await g.getByRole('button', { name: '案内と根拠を保存' }).click()
+  const file = await (await save).path()
+  const raw = await readFile(file, 'utf8')
+  expect(raw).not.toContain('住民税について教えて')
+  expect(
+    JSON.parse(raw).references.some((r: { requestedArticle: string }) => r.requestedArticle === '320'),
+  ).toBeTruthy()
+  await g.getByRole('link', { name: '履歴でJSONを照合' }).click()
+  await page.locator('input[type=file]').setInputFiles(file)
+  await expect(page.locator('.import-result')).toContainText('案内文・資料情報と収録した根拠が一致')
+  await fits(page)
+})
+test('源泉徴収票の種類と特別徴収の支払元を選択して相談できる', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 811 })
+  const options = page.getByRole('group', { name: '前提を選ぶ' })
+  await ask(page, '源泉徴収票を再発行してほしい')
+  await options.getByRole('button', { name: /公的年金/ }).click()
+  const g = page.locator('.guide[open]')
+  await expect(g).toContainText('ねんきんネット')
+  await expect(g.locator('a[href="#laws/text/income/226/3"]')).toHaveCount(1)
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await fits(page)
+  await page.reload()
+  await ask(page, '住民税の特別徴収とは？')
+  await options.getByRole('button', { name: /公的年金から/ }).click()
+  await expect(g).toContainText('4月1日に65歳以上')
+  await expect(g.locator('a[href="#laws/text/localTax/321_7_2/1"]')).toHaveCount(1)
+  await fits(page)
+})
+test('非課税の給与の例は対象の年・自治体・扶養条件・国税との違いを同じ案内に残す', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await ask(page, '住民税と所得税がかかるのは年収いくらから？')
+  const guide = page.locator('.guide[open]')
+  await expect(guide.locator('.tax-exemption dd strong')).toHaveText(['119万円以下', '178万円以下'])
+  await expect(guide).toContainText('119万円')
+  await expect(guide).toContainText('178万円')
+  await expect(guide).toContainText('2027年度')
+  await expect(guide).toContainText('扶養親族')
+  await expect(guide.getByRole('link', { name: /国税庁/ })).toHaveCount(2)
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await fits(page)
+  await checkA11y(page)
+})
+
+test('別件の切り替えでも、制度案内と聞き返し、条件の入力が必要な計算を区別する', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 })
+  await ask(
+    page,
+    '年収5000万のそれぞれの税金について教えて。別件で、住民税の申告期限を教えて。別件で、源泉徴収票を紛失した',
+  )
+  const list = page.getByRole('group', { name: '別件の切り替え' }).getByRole('button')
+  await expect(list).toHaveCount(3)
+  await expect(list.nth(0)).toContainText('条件を確認')
+  await expect(list.nth(1)).toContainText('案内1件')
+  await expect(list.nth(2)).toContainText('選択待ち')
+  await list.nth(1).click()
+  await expect(page.locator('.guide[open]')).toContainText('3月15日')
+  await fits(page)
+  await list.nth(2).click()
+  await expect(page.getByRole('group', { name: '前提を選ぶ' })).toBeVisible()
+  await list.nth(0).click()
+  await expect(page.locator('[data-fact="gross"]')).toContainText('5,000万円')
+  await fits(page)
+})

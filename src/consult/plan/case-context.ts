@@ -25,7 +25,7 @@ export const cityNotice = /住民税|市民税|区民税|町民税|村民税|県
 export const taxTypes =
   /所得税|法人税|相続税|贈与税|消費税|事業税|国民健康保険税|自動車税|固定資産税|都市計画税|取得税|特別徴収|軽自動車|ふるさと納税|国税|関税/
 export const pensionDeduction =
-  /年金(?:から|の|で).{0,14}(?:差[し]?引|引かれ|天引|特別徴収)|(?:差[し]?引|特別徴収|天引).{0,13}年金/
+  /年金(?:から|の|で).{0,14}(?:差[し]?引|引かれ|天引|特別徴収|徴収額)|(?:差[し]?引|特別徴収|天引).{0,13}年金/
 
 type Suppress = (id: string, outside: (s: string) => boolean, request: RegExp, message?: string) => void
 export function distinguishCases(contextual: Suppress) {

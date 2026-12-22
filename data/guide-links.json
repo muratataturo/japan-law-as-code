@@ -758,5 +758,173 @@
   "roadTunnel": {
     "title": "国土交通省 関東地方整備局　道路構造物の点検方法",
     "url": "https://www.ktr.mlit.go.jp/chiba/chiba00142.html"
+  },
+  "residentWho": {
+    "title": "広島市　個人住民税を負担する人と税の区分",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006253.html"
+  },
+  "residentStudent": {
+    "title": "広島市　学生と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006248.html"
+  },
+  "residentFlat": {
+    "title": "広島市　均等割の考え方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html"
+  },
+  "residentRatio": {
+    "title": "広島市　所得割の考え方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html"
+  },
+  "residentExempt": {
+    "title": "広島市　個人住民税の非課税所得",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html"
+  },
+  "residentMedical": {
+    "title": "広島市　住民税の医療費控除",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006242.html"
+  },
+  "residentSeparate": {
+    "title": "広島市　別居家族と住民税の所得控除",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006231.html"
+  },
+  "residentDirect": {
+    "title": "広島市　普通徴収の納期と支払方法",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028117/1003138.html"
+  },
+  "residentSalary": {
+    "title": "広島市　給与からの特別徴収",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html"
+  },
+  "residentAnnuity": {
+    "title": "広島市　住民税の特別徴収に用いる年金",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html"
+  },
+  "residentPension": {
+    "title": "広島市　年金から特別徴収する要件と選択の可否",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html"
+  },
+  "residentYounger": {
+    "title": "広島市　65歳未満の年金と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html"
+  },
+  "residentStatement": {
+    "title": "広島市　所得証明書に記載される情報",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006239.html"
+  },
+  "residentStatementArea": {
+    "title": "広島市　市外転出後の所得証明書の交付元",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006258.html"
+  },
+  "residentStatementTime": {
+    "title": "広島市　新しい年度の所得証明書の交付開始日",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028122/1006249.html"
+  },
+  "residentDividend": {
+    "title": "広島市　上場株式等の住民税の課税方式",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1015363.html"
+  },
+  "residentFiling": {
+    "title": "広島市　個人住民税の申告が必要な場合",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006233.html"
+  },
+  "residentOffice": {
+    "title": "広島市　住民税の申告を受け付ける窓口",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006234.html"
+  },
+  "residentTerm": {
+    "title": "広島市　住民税の申告期限",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006243.html"
+  },
+  "residentExit": {
+    "title": "広島市　退職後の住民税の納め方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html"
+  },
+  "residentTemporary": {
+    "title": "広島市　単身赴任者の住民税の課税地",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002950.html"
+  },
+  "residentLumpSum": {
+    "title": "広島市　退職手当と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html"
+  },
+  "residentPaid": {
+    "title": "広島市　市外転出後の住民税の納付",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002935.html"
+  },
+  "residentMoving": {
+    "title": "広島市　引っ越し前の市町村からの納税通知書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002936.html"
+  },
+  "residentDeath": {
+    "title": "広島市　年の途中に亡くなった場合の個人住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001689/1002958.html"
+  },
+  "residentAssessment": {
+    "title": "広島市　個人住民税の決定内容の確認と審査請求",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1006255.html"
+  },
+  "residentEnquiry": {
+    "title": "広島市　住民税の相談内容別の連絡先",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1002283.html"
+  },
+  "exemptPay": {
+    "title": "国税庁 No.1410　給与所得控除",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+  },
+  "incomeBasic": {
+    "title": "国税庁 No.1199　基礎控除",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+  },
+  "reformLocal": {
+    "title": "横浜市　令和8年度税制改正と令和9年度の個人住民税",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html"
+  },
+  "nationalEnquiry": {
+    "title": "国税庁　税についての相談窓口",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm"
+  },
+  "residentForms": {
+    "title": "広島市　住民税の申告書の配布先とダウンロード",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036097/1006238.html"
+  },
+  "residentCommuting": {
+    "title": "広島市　個人住民税と通勤手当の扱い",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html"
+  },
+  "residentSalaryPaper": {
+    "title": "広島市　給与所得の源泉徴収票の交付先",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html"
+  },
+  "residentIncomeRecord": {
+    "title": "広島市　収入や所得を証明する書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006246.html"
+  },
+  "residentRevision": {
+    "title": "広島市　特別徴収税額変更通知書の摘要欄",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006270.html"
+  },
+  "incomeReservation": {
+    "title": "高松国税局　税務署での面接相談の事前予約",
+    "url": "https://www.nta.go.jp/about/organization/takamatsu/location/pdf/01.pdf#page=1"
+  },
+  "residentRetiredPaper": {
+    "title": "広島市　退職所得を証明する書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html"
+  },
+  "residentNoJob": {
+    "title": "広島市　無職であることを示す書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006247.html"
+  },
+  "residentNontaxable": {
+    "title": "広島市　非課税の場合の証明書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1015362.html"
+  },
+  "residentNoIncome": {
+    "title": "広島市　前年に収入がなかった場合の所得証明書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006236.html"
+  },
+  "pensionSlip": {
+    "title": "日本年金機構　公的年金等の源泉徴収票の再交付",
+    "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html"
   }
 }

@@ -1329,5 +1329,299 @@
     "sha256": "824fd49401e2bd63c44b400d52537adee6a970ca06adffa321658c7bd9bf30b7",
     "bytes": 10964,
     "checked": "2026-12-22"
+  },
+  "residentWho": {
+    "title": "広島市　個人住民税を負担する人と税の区分",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006253.html",
+    "sha256": "f7056fbd19a49bbd150a4f264e860826c1b75f21344ca0b29d2d64922fb4fa5a",
+    "bytes": 48592,
+    "checked": "2026-12-22"
+  },
+  "residentStudent": {
+    "title": "広島市　学生と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006248.html",
+    "sha256": "41a23ec9eac520ae3fbc66be7f8e825e3817c0659d4a63a557cbacfd5b91e3f2",
+    "bytes": 46278,
+    "checked": "2026-12-22"
+  },
+  "residentFlat": {
+    "title": "広島市　均等割の考え方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html",
+    "sha256": "a35b81bddbdfe3cc313b8a00a3084e13683b7dcaa1b14360fce1c2978bcfed33",
+    "bytes": 46901,
+    "checked": "2026-12-22"
+  },
+  "residentRatio": {
+    "title": "広島市　所得割の考え方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html",
+    "sha256": "7f6b596022b5ef69d717bcf3ef62768f06ac66ad90c46e4c0d9cd654312a0eca",
+    "bytes": 47509,
+    "checked": "2026-12-22"
+  },
+  "residentExempt": {
+    "title": "広島市　個人住民税の非課税所得",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html",
+    "sha256": "864344d84b1564b64d837ec4f3e4ec6d1bf1401a72b5401f59593ddbd5b6a16a",
+    "bytes": 46468,
+    "checked": "2026-12-22"
+  },
+  "residentMedical": {
+    "title": "広島市　住民税の医療費控除",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006242.html",
+    "sha256": "d9733a9009cbb4d171db07944dfbb32c6fdbaf4bd491ff99f4de9f36881dc162",
+    "bytes": 47781,
+    "checked": "2026-12-22"
+  },
+  "residentSeparate": {
+    "title": "広島市　別居家族と住民税の所得控除",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006231.html",
+    "sha256": "2a32d35086e763bb568546f82e3082f929d9b494e85d378bbfddd9c751cc9fd1",
+    "bytes": 49177,
+    "checked": "2026-12-22"
+  },
+  "residentDirect": {
+    "title": "広島市　普通徴収の納期と支払方法",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028117/1003138.html",
+    "sha256": "a83ba308d2bbed4404e3f7655a94330a43c84f6907e3033cbd9135ca91fdef59",
+    "bytes": 46858,
+    "checked": "2026-12-22"
+  },
+  "residentSalary": {
+    "title": "広島市　給与からの特別徴収",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html",
+    "sha256": "a40d9de7e438c1fda984e713e1b21d13825180cd909705db43468e3a346ce782",
+    "bytes": 49254,
+    "checked": "2026-12-22"
+  },
+  "residentAnnuity": {
+    "title": "広島市　住民税の特別徴収に用いる年金",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html",
+    "sha256": "c60c1f902e7e41538bff02e98567467b5827dc42e3c124ddb68894d39df30196",
+    "bytes": 49796,
+    "checked": "2026-12-22"
+  },
+  "residentPension": {
+    "title": "広島市　年金から特別徴収する要件と選択の可否",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html",
+    "sha256": "a66b10a1725abfc1316d2d7bb7982163a5d9404faabb6739f39ab587565f89b4",
+    "bytes": 49701,
+    "checked": "2026-12-22"
+  },
+  "residentYounger": {
+    "title": "広島市　65歳未満の年金と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html",
+    "sha256": "cdba40535af7e3a01eeb4a91f7d3123585210d687f8782b709a32e5161aac4a9",
+    "bytes": 47777,
+    "checked": "2026-12-22"
+  },
+  "residentStatement": {
+    "title": "広島市　所得証明書に記載される情報",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006239.html",
+    "sha256": "9972e8725a801324afe3e429e417640055032bca37d75d8b3ee430af2ed6f127",
+    "bytes": 50110,
+    "checked": "2026-12-22"
+  },
+  "residentStatementArea": {
+    "title": "広島市　市外転出後の所得証明書の交付元",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006258.html",
+    "sha256": "f57fe9b4352cac58c9a71087c3e708c0751cdad1f4a1160b015cc0ea293a8a38",
+    "bytes": 48247,
+    "checked": "2026-12-22"
+  },
+  "residentStatementTime": {
+    "title": "広島市　新しい年度の所得証明書の交付開始日",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028122/1006249.html",
+    "sha256": "4c2aa89edfce477b502a5954a1957d954be9c0206172e07643d0b6657afe6af2",
+    "bytes": 46860,
+    "checked": "2026-12-22"
+  },
+  "residentDividend": {
+    "title": "広島市　上場株式等の住民税の課税方式",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1015363.html",
+    "sha256": "721be63af38a58865c80ce1e660f04471742684fc1756b813061b36d1a28e2b0",
+    "bytes": 45756,
+    "checked": "2026-12-22"
+  },
+  "residentFiling": {
+    "title": "広島市　個人住民税の申告が必要な場合",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006233.html",
+    "sha256": "ae7df7b7b957ca74e4ce8499dde262f257842e87d668923bbad50f14c9ce27a0",
+    "bytes": 47708,
+    "checked": "2026-12-22"
+  },
+  "residentOffice": {
+    "title": "広島市　住民税の申告を受け付ける窓口",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006234.html",
+    "sha256": "aeb7703a15745667b86d9bce918369f8d9f0561dc96c740245bb5dfea6214bef",
+    "bytes": 46423,
+    "checked": "2026-12-22"
+  },
+  "residentTerm": {
+    "title": "広島市　住民税の申告期限",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006243.html",
+    "sha256": "6f71be96af28ccde04ecd8947c2c69b38f0481e01f61fc482db700b88a6ee9bf",
+    "bytes": 46011,
+    "checked": "2026-12-22"
+  },
+  "residentExit": {
+    "title": "広島市　退職後の住民税の納め方",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html",
+    "sha256": "efec70a3bf0c33fe7ed4c195a8da7f29487177941bbf9630f736873b6b6b526a",
+    "bytes": 48102,
+    "checked": "2026-12-22"
+  },
+  "residentTemporary": {
+    "title": "広島市　単身赴任者の住民税の課税地",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002950.html",
+    "sha256": "10647d563015901538cdcc98a8020e56658a0aa8470f15d2e91c7c08b02e9f7f",
+    "bytes": 47011,
+    "checked": "2026-12-22"
+  },
+  "residentLumpSum": {
+    "title": "広島市　退職手当と住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html",
+    "sha256": "89b81ad01c7dd9f86cde6b6b40718649bc873bb829e83363279417b9da7a819c",
+    "bytes": 46058,
+    "checked": "2026-12-22"
+  },
+  "residentPaid": {
+    "title": "広島市　市外転出後の住民税の納付",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002935.html",
+    "sha256": "a86caa307717fbfc8ddc375bfc4beac1a9f224aab4c3b7364ec53c6b2c7c5b53",
+    "bytes": 46959,
+    "checked": "2026-12-22"
+  },
+  "residentMoving": {
+    "title": "広島市　引っ越し前の市町村からの納税通知書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002936.html",
+    "sha256": "a0b9a7cae237a1fcdbc1bfece4f0f7f1d9c7c6f5fea884675aaeeb0b50033cac",
+    "bytes": 47410,
+    "checked": "2026-12-22"
+  },
+  "residentDeath": {
+    "title": "広島市　年の途中に亡くなった場合の個人住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/life/1001689/1002958.html",
+    "sha256": "8ff799a477209b62c259329c43eb993acd1fa522111c8abe08af486154a7f9f8",
+    "bytes": 45237,
+    "checked": "2026-12-22"
+  },
+  "residentAssessment": {
+    "title": "広島市　個人住民税の決定内容の確認と審査請求",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1006255.html",
+    "sha256": "977ea7b768e258ea4a03c49723d59b258004e9e84a5d18b326f055bbfe615be8",
+    "bytes": 47704,
+    "checked": "2026-12-22"
+  },
+  "residentEnquiry": {
+    "title": "広島市　住民税の相談内容別の連絡先",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1002283.html",
+    "sha256": "552ac7f9f554aaf26181c331948c480d88786e04a25283a4e2f242bcc88888e9",
+    "bytes": 47418,
+    "checked": "2026-12-22"
+  },
+  "exemptPay": {
+    "title": "国税庁 No.1410　給与所得控除",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm",
+    "sha256": "df763b0259059e8810ffe27385cf2a326b0bee008b7a62f2a67b66b9500d9a41",
+    "bytes": 34615,
+    "checked": "2026-12-22"
+  },
+  "incomeBasic": {
+    "title": "国税庁 No.1199　基礎控除",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm",
+    "sha256": "140b1193b880c852fbb2cdd8414149b8cdaeb7924361c7cae648a2e010c82741",
+    "bytes": 17932,
+    "checked": "2026-12-22"
+  },
+  "reformLocal": {
+    "title": "横浜市　令和8年度税制改正と令和9年度の個人住民税",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html",
+    "sha256": "abcd293104acbd1a9d59f6458c8e45a8e62b90ad9c29b4e443108a5f2b63f730",
+    "bytes": 68276,
+    "checked": "2026-12-22"
+  },
+  "nationalEnquiry": {
+    "title": "国税庁　税についての相談窓口",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm",
+    "sha256": "872fdc423199e99faf1809af0412e9f780eea09e458f86c416df0b10c0332e55",
+    "bytes": 42144,
+    "checked": "2026-12-22"
+  },
+  "residentForms": {
+    "title": "広島市　住民税の申告書の配布先とダウンロード",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036097/1006238.html",
+    "sha256": "b23c1041b854fc49c14ce7d68e412d46b24529d640cedc6bcb65f49896e5c474",
+    "bytes": 46437,
+    "checked": "2026-12-22"
+  },
+  "residentCommuting": {
+    "title": "広島市　個人住民税と通勤手当の扱い",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html",
+    "sha256": "05288d5a566751db824c384c4ff0e5d3dbe980bed0ae202693aa51c3a5d603dc",
+    "bytes": 46573,
+    "checked": "2026-12-22"
+  },
+  "residentSalaryPaper": {
+    "title": "広島市　給与所得の源泉徴収票の交付先",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html",
+    "sha256": "364a190466e727e4888ab1510b1d06479ddc0052fcba025e3389734dba655415",
+    "bytes": 44563,
+    "checked": "2026-12-22"
+  },
+  "residentIncomeRecord": {
+    "title": "広島市　収入や所得を証明する書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006246.html",
+    "sha256": "d04a74590710e1c00bf8acfc8336695bac8d4bf863dcd22876cafb77fe6ca0e2",
+    "bytes": 49595,
+    "checked": "2026-12-22"
+  },
+  "residentRevision": {
+    "title": "広島市　特別徴収税額変更通知書の摘要欄",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006270.html",
+    "sha256": "14675886afa9fa3b6d10ba6a4080b3e9071f7d81438789ed56546684214fd6cd",
+    "bytes": 47755,
+    "checked": "2026-12-22"
+  },
+  "incomeReservation": {
+    "title": "高松国税局　税務署での面接相談の事前予約",
+    "url": "https://www.nta.go.jp/about/organization/takamatsu/location/pdf/01.pdf#page=1",
+    "sha256": "550f706435d850e209b4ca64bf62b7269445629f31e898ae3a373cf21d68dd26",
+    "bytes": 249054,
+    "checked": "2026-12-22"
+  },
+  "residentRetiredPaper": {
+    "title": "広島市　退職所得を証明する書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html",
+    "sha256": "2abc941e827f7ecf3c5081b11e1bd4975647f6b5f865fb4415c54078bcc4cb88",
+    "bytes": 46373,
+    "checked": "2026-12-22"
+  },
+  "residentNoJob": {
+    "title": "広島市　無職であることを示す書類",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006247.html",
+    "sha256": "7076eeb40228088bf3e8217038c619c13eec9bdaf586166204c902460c35c940",
+    "bytes": 46325,
+    "checked": "2026-12-22"
+  },
+  "residentNontaxable": {
+    "title": "広島市　非課税の場合の証明書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1015362.html",
+    "sha256": "9f1a4b84c0dcd39eb11a40d4ff553b5be434671a0dcd0530ff29403242b60782",
+    "bytes": 50282,
+    "checked": "2026-12-22"
+  },
+  "residentNoIncome": {
+    "title": "広島市　前年に収入がなかった場合の所得証明書",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006236.html",
+    "sha256": "f3653f4d425e75d3f7058fdd00d7be4fead8a7798cd46b35ab83df5a529b86f3",
+    "bytes": 47078,
+    "checked": "2026-12-22"
+  },
+  "pensionSlip": {
+    "title": "日本年金機構　公的年金等の源泉徴収票の再交付",
+    "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html",
+    "sha256": "2cb7e1b8fb3ae8c7ec5423f0deb6225c6ebeac01ab8a72b23828d93eda1dff82",
+    "bytes": 32884,
+    "checked": "2026-12-22"
   }
 }

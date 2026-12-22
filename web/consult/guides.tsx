@@ -4,6 +4,7 @@ import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
 import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
+import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import './guides.css'
 
@@ -26,6 +27,26 @@ function RoadOffice({ initial = 0 }: { initial?: number }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if (topic.id === 'resident-threshold')
+    return (
+      <>
+        <p>{thresholdIllustration.profile}</p>
+        <dl className="tax-exemption" aria-label="年収の目安と対象年">
+          {thresholdIllustration.rows.map((r) => (
+            <div key={r.name}>
+              <dt>
+                <b>{r.name}</b>
+                <span>{r.period}</span>
+              </dt>
+              <dd>
+                <strong>{r.amount}</strong>
+                <span>{r.why}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    )
   return topic.id === 'road-office' ? (
     <RoadOffice key={topic.initialOffice} initial={topic.initialOffice} />
   ) : (

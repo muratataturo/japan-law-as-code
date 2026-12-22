@@ -1,5 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowLeft, Check, Layers2, Pencil } from 'lucide-react'
+import { clarify } from '../../src/consult/clarify.ts'
+import { guidesFor } from '../../src/consult/guides.ts'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { isComplete } from '../../src/consult/plan/index.ts'
 import { readRequests } from '../../src/consult/plan/requests.ts'
@@ -16,6 +18,10 @@ function title(s: Screen): [string, string] {
   }
   if (s.kind === 'choose') {
     if (articleIntent(s.question)?.lookup) return ['条文の確認', '条文を読む']
+    const guides = guidesFor(s.question)
+    const check = (!guides.length || guides.some((g) => g.id === 'shift-change')) && clarify(s.question)
+    if (check) return ['前提を選ぶ', '選択待ち']
+    if (guides.length) return ['制度と手続の案内', '案内' + guides.length + '件']
     return [s.matches.length ? 'テーマの候補' : '範囲を確認', s.matches.length ? '選択待ち' : '未判定']
   }
   return s.kind === 'requests' ? [s.cases.length + '件の相談', '別件'] : ['質問の編集', '編集中']
