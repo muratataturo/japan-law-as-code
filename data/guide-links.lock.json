@@ -51,9 +51,16 @@
   "moving": {
     "title": "デジタル庁「オンラインの引越し手続」",
     "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01",
-    "sha256": "58743a613aedda553dd6f8a691321034d784986212edba3700b3890d2c8726a0",
+    "sha256": "4cc6b3ae514a2d4f8e10d0fb760842a77e53c812395b3e023f161f3061aab9fd",
     "bytes": 60871,
-    "checked": "2026-12-20"
+    "checked": "2026-12-22"
+  },
+  "setagayaChild": {
+    "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
+    "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
+    "sha256": "34094407c748b99414f157f94a8291afb1675e1c869d4e06c587217403d0aadc",
+    "bytes": 49631,
+    "checked": "2026-12-22"
   },
   "late": {
     "title": "こども家庭庁「児童手当制度のご案内」",
@@ -570,9 +577,9 @@
   "bikeTokyo": {
     "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html",
-    "sha256": "576a42bbedfc631b1b48e297a1c41a7c880ca2380ce340ccceede7db9fef750a",
-    "bytes": 52071,
-    "checked": "2026-12-21"
+    "sha256": "21e3b3795b9d9d9584da2514d24ef0107e86ca4dedb52473f5c8aa9e5d81aedb",
+    "bytes": 52015,
+    "checked": "2026-12-22"
   },
   "dismiss": {
     "title": "厚生労働省「労働契約の終了に関するルール」",
@@ -948,9 +955,9 @@
   "roadEvent": {
     "title": "警視庁　道路使用許可の概要と対象",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/road_permission.html",
-    "sha256": "34c9b42bc3efc835ce6a9e666d59dc319b1e4a06f0a422c1c384de93f5dc15b7",
-    "bytes": 27066,
-    "checked": "2026-12-21"
+    "sha256": "cf07c966606197fc466aab58633c35c3065c0ed33ac203b9c233335cdbe8002e",
+    "bytes": 27099,
+    "checked": "2026-12-22"
   },
   "roadUse": {
     "title": "国土交通省　道路占用制度の概要",
@@ -1039,9 +1046,9 @@
   "forestTax": {
     "title": "林野庁　森林環境税及び森林環境譲与税",
     "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html",
-    "sha256": "6d0dc59ecff2c42a215d7f2289c8f37bb51b66e60c0ddda537da170c9dc07316",
-    "bytes": 34246,
-    "checked": "2026-12-21"
+    "sha256": "2111a0b3f92edab714c20aab1def617625e7c15eb183440f027613507d28ab0a",
+    "bytes": 34251,
+    "checked": "2026-12-22"
   },
   "localTaxCity": {
     "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
@@ -1389,9 +1396,10 @@
   "residentSalary": {
     "title": "広島市　給与からの特別徴収",
     "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html",
-    "sha256": "a40d9de7e438c1fda984e713e1b21d13825180cd909705db43468e3a346ce782",
+    "sha256": "ed1de561e337f9dedd94cf5264566e77f51d4ce00448fac023a3743e9595aaf5",
     "bytes": 49254,
-    "checked": "2026-12-22"
+    "checked": "2026-12-22",
+    "bodySha256": "5f81e1bba3a374ba16512024f380ad7974ad52d966926ca3c80c210a31e676d3"
   },
   "residentAnnuity": {
     "title": "広島市　住民税の特別徴収に用いる年金",
@@ -1466,9 +1474,10 @@
   "residentExit": {
     "title": "広島市　退職後の住民税の納め方",
     "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html",
-    "sha256": "efec70a3bf0c33fe7ed4c195a8da7f29487177941bbf9630f736873b6b6b526a",
+    "sha256": "dcea502cc17053a348bf95bc3b36185a310640fda356cff7888125206bd78792",
     "bytes": 48102,
-    "checked": "2026-12-22"
+    "checked": "2026-12-22",
+    "bodySha256": "1376dfcc5e9d38e2cfa32b0610985638e88aeb2544715fe9cb4baebfbe818638"
   },
   "residentTemporary": {
     "title": "広島市　単身赴任者の住民税の課税地",
@@ -1480,9 +1489,10 @@
   "residentLumpSum": {
     "title": "広島市　退職手当と住民税",
     "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html",
-    "sha256": "89b81ad01c7dd9f86cde6b6b40718649bc873bb829e83363279417b9da7a819c",
+    "sha256": "f251b6f40ed6a6aad18c1349c91fd9456062d51d216ea54e258dbde8aa0f09d1",
     "bytes": 46058,
-    "checked": "2026-12-22"
+    "checked": "2026-12-22",
+    "bodySha256": "2780a9f97fb9b3db084a0dbc41c2bfce989a6b920111faa2c4647485b0115651"
   },
   "residentPaid": {
     "title": "広島市　市外転出後の住民税の納付",
@@ -1564,9 +1574,10 @@
   "residentSalaryPaper": {
     "title": "広島市　給与所得の源泉徴収票の交付先",
     "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html",
-    "sha256": "364a190466e727e4888ab1510b1d06479ddc0052fcba025e3389734dba655415",
+    "sha256": "02ea8227509a36fc886a334e65b3faf6b61fcb6386036d604569877ab7a2852c",
     "bytes": 44563,
-    "checked": "2026-12-22"
+    "checked": "2026-12-22",
+    "bodySha256": "1d31934accf7e21f86cf52cdd108fc3aec4817e21cfa62e86d1e4ff6f4154432"
   },
   "residentIncomeRecord": {
     "title": "広島市　収入や所得を証明する書類",
@@ -1592,9 +1603,10 @@
   "residentRetiredPaper": {
     "title": "広島市　退職所得を証明する書類",
     "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html",
-    "sha256": "2abc941e827f7ecf3c5081b11e1bd4975647f6b5f865fb4415c54078bcc4cb88",
+    "sha256": "7f72573ed51d7b22cccde6f9662d4b076b232db44b2b9a6f597909e9edb41e35",
     "bytes": 46373,
-    "checked": "2026-12-22"
+    "checked": "2026-12-22",
+    "bodySha256": "d787ec61a2b784a74eafc82ad60cb3d11a3fa348ab6c57676580fcd07bf44ead"
   },
   "residentNoJob": {
     "title": "広島市　無職であることを示す書類",

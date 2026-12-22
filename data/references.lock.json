@@ -421,8 +421,9 @@
       "fragments": [],
       "type": "text/html",
       "bytes": 48102,
-      "sha256": "28df26a8e58ce4c76037cd66db920dcfb5d4a0d84c8c1bffc1cad4d2b7168c42",
-      "htmlTitle": "退職したのですが、個人の市民税・県民税（住民税）の納付方法は、どのようになりますか（退職と住民税）。(FAQID-2577・2575・2565・2559）｜広島市公式ウェブサイト"
+      "sha256": "dcea502cc17053a348bf95bc3b36185a310640fda356cff7888125206bd78792",
+      "htmlTitle": "退職したのですが、個人の市民税・県民税（住民税）の納付方法は、どのようになりますか（退職と住民税）。(FAQID-2577・2575・2565・2559）｜広島市公式ウェブサイト",
+      "deliverySha256": "1376dfcc5e9d38e2cfa32b0610985638e88aeb2544715fe9cb4baebfbe818638"
     },
     {
       "url": "https://www.city.inzai.lg.jp/0000019939.html",
@@ -565,8 +566,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 46671,
-      "sha256": "0771e100e870feb71e713428f5fd2a31566b268208eefa1785c11bdb1b7d3e62",
+      "bytes": 49631,
+      "sha256": "34094407c748b99414f157f94a8291afb1675e1c869d4e06c587217403d0aadc",
       "htmlTitle": "児童手当のご案内 | 世田谷区公式ホームページ"
     },
     {

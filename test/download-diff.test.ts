@@ -3,6 +3,14 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
   deliveryDigest,
+  exitFaq,
+  contactPages,
+  contactDigest,
+  pensionGuide,
+  workerGuide,
+  dismissGuide,
+  laborGuide,
+  transitionGuide,
   restoreCityToken,
   fiscalText,
   deliveryOnly,
@@ -86,6 +94,17 @@ test('賃金換算の2つのHTMLで既知のコメントと空白の表記だけ
     restoreWageTemplate(childcarePage, Buffer.from(benefit.replace('1,080', '1,081'))),
     fingerprint(Buffer.from(expected)),
   )
+  for (const [url, amount] of [
+    [transitionGuide, 2],
+    [careBenefitPage, 38],
+  ] as const) {
+    const source = '\r\n\r\n' + alt.replace('&#160;', '&#160;'.repeat(amount))
+    const expected = fingerprint(Buffer.from('\r\n\r\n' + ref.replace('&nbsp;', '&nbsp;'.repeat(amount))))
+    assert.deepEqual(restoreWageTemplate(url, Buffer.from(source)), expected)
+    assert.equal(restoreWageTemplate(url, Buffer.from(source + '&#160;')), undefined)
+    assert.notDeepEqual(restoreWageTemplate(url, Buffer.from(source.replace('1,080', '1,180'))), expected)
+    assert.equal(restoreWageTemplate(url + '?test', Buffer.from(source)), undefined)
+  }
   assert.equal(restoreWageTemplate(hoursPage, Buffer.from(alt)), undefined)
   assert.equal(restoreWageTemplate(conversionPage, Buffer.from(hoursAlt)), undefined)
 })
@@ -121,6 +140,27 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.equal(check(alt.replace('休憩', '休業'), suspensionPage), 'changed')
   assert.equal(check(alt, suspensionPage + '?other'), 'changed')
   assert.equal(check(alt, conversionPage), 'changed')
+  for (const [url, count, prefix] of [
+    [dismissGuide, 0, ''],
+    [workerGuide, 8, ''],
+    [laborGuide, 120, '\r\n\r\n'],
+  ] as const) {
+    const sample = Buffer.from(prefix + alt + '&nbsp;'.repeat(count))
+    const expected = fingerprint(Buffer.from(prefix + base + '&#160;'.repeat(count)))
+    assert.deepEqual(restoreBreakTemplate(url, sample), expected)
+    assert.equal(restoreBreakTemplate(url + '?test', sample), undefined)
+    assert.notDeepEqual(
+      restoreBreakTemplate(url, Buffer.from(prefix + alt.replace('休憩', '退職') + '&nbsp;'.repeat(count))),
+      expected,
+    )
+  }
+  const seniorInfo = fingerprint(Buffer.from(base + '&#160;'.repeat(29)))
+  const guide = (n: number, msg = alt) =>
+    restoreBreakTemplate(pensionGuide, Buffer.from(msg + '&nbsp;'.repeat(n)))
+  assert.deepEqual(guide(29), seniorInfo)
+  assert.equal(guide(28), undefined)
+  assert.equal(guide(30), undefined)
+  assert.notDeepEqual(guide(29, alt.replace('休憩', '退職')), seniorInfo)
   const nhi = Buffer.from(alt + '&nbsp;')
   const nhiBase = fingerprint(Buffer.from(base + '&#160;'))
   assert.deepEqual(restoreBreakTemplate(nhiPage, nhi), nhiBase)
@@ -242,5 +282,57 @@ test('広島市の2件は保存時の末尾のcbだけを復元する。本文�
       assert.equal(match(other), 'changed')
     for (const page of [root + '1001858.html', url + '?x=1', url.replace('.lg.jp', '.lg.jp.example.org')])
       assert.equal(match(fresh, page), 'changed')
+  }
+})
+test('広島市の退職FAQは連絡先表示に限って別の指紋を持ち、リンク以外の全バイトを比較する', () => {
+  const link = (a: string, b: string) =>
+    '<a href="/cdn-cgi/l/email-protection#' +
+    a +
+    '" class="mail"><span class="__cf_email__" data-cfemail="' +
+    b +
+    '">[email&#160;protected]</span></a>'
+  const a = 'a'.repeat(62),
+    b = 'b'.repeat(62)
+  const wrap = (s: string) => '<article>給与から12回</article>' + s + '<footer>案内</footer>'
+  const sample = (html: string, url = exitFaq) => ({
+    ...fingerprint(Buffer.from(html)),
+    deliverySha256: deliveryDigest(url, Buffer.from(html)),
+  })
+  const first = sample(wrap(link(a, b))),
+    second = sample(wrap(link(b, a)))
+  assert.equal(contactPages.size, 5)
+  for (const url of contactPages) {
+    const page = (s: string) => contactDigest(url, Buffer.from(s))
+    assert.ok(page(wrap(link(a, b))))
+    assert.equal(page(wrap(link(a, b))), page(wrap(link(b, a))))
+    assert.notEqual(page(wrap(link(a, b))), page(wrap(link(a, b)).replace('12回', '11回')))
+    assert.equal(contactDigest(url + '?other', Buffer.from(wrap(link(a, b)))), undefined)
+  }
+  assert.ok(first.deliverySha256)
+  assert.notEqual(first.sha256, second.sha256)
+  assert.ok(deliveryOnly(first, second))
+  const html = wrap(link(b, a))
+  for (const changed of [
+    html.replace('12回', '11回'),
+    html.replace('案内', '変更'),
+    html.replace('mail"', 'link"'),
+    html.replace('protected', 'protecTed'),
+    html.replace('data-cfemail', 'data-cfvalue'),
+    html.replace('#' + b, '#' + b.slice(1)),
+    html.replace(a, 'G' + a.slice(1)),
+    html.replace('href="/', 'href="https://example.org/'),
+    html + '\r',
+    link(a, b) + html,
+    html.replace('span', 'mark'),
+    html.replace('data-cfemail', 'onclick="x" data-cfemail'),
+    html + '<script></script>',
+  ])
+    assert.ok(!deliveryOnly(first, sample(changed)))
+  for (const other of [
+    exitFaq + '?test',
+    exitFaq.replace('1002962', '1002963'),
+    exitFaq.replace('www.city.hiroshima.lg.jp', 'example.org'),
+  ]) {
+    assert.equal(sample(html, other).deliverySha256, undefined)
   }
 })

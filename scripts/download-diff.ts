@@ -23,17 +23,35 @@ export const conversionPage =
 export const hoursPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html'
 export const childcarePage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html'
+export const transitionGuide =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/tp120903-1.html'
+export const workerGuide =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/keiyaku/index02.html'
+export const dismissGuide =
+  'https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html'
+export const laborGuide = 'https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html'
+export const pensionGuide =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koureisha/topics/newpage_55003.html'
 export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
-  if (url !== conversionPage && url !== hoursPage && url !== childcarePage) return
+  const blanks = new Map([
+    [conversionPage, 1],
+    [hoursPage, 0],
+    [childcarePage, 240],
+    [transitionGuide, 2],
+    [careBenefitPage, 38],
+  ]).get(url)
+  if (blanks === undefined) return
   const html = bytes.toString('latin1')
   const gap = '<!--\r\n\r\n-->'
   const br = '<!---->'
   const space = '&#160;'
   if (
-    !html.startsWith(url === childcarePage ? '\r\n\r\n' + gap : gap) ||
+    !html.startsWith(
+      [childcarePage, transitionGuide, careBenefitPage].includes(url) ? '\r\n\r\n' + gap : gap,
+    ) ||
     html.split(gap).length !== 7 ||
     html.split(br).length !== 6 ||
-    html.split(space).length !== (url === hoursPage ? 1 : url === childcarePage ? 241 : 2)
+    html.split(space).length !== blanks + 1
   )
     return
   const restored = html
@@ -47,7 +65,7 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// Only these six pages use this rendering. All other bytes must reproduce the pinned file.
+// Only these pages use this rendering. All other bytes must reproduce the pinned file.
 export const careBenefitPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html'
 export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00030.html'
 export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
@@ -59,15 +77,26 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   const senior = url === seniorPage
   const care = url === careBenefitPage
   const period = url === benefitPeriodPage
-  const spaces = care ? 38 : senior ? 11 : period || url === nhiPage ? 1 : 0
-  if (url !== breakPage && url !== suspensionPage && !spaces) return
+  const spaces = new Map([
+    [breakPage, 0],
+    [suspensionPage, 0],
+    [dismissGuide, 0],
+    [pensionGuide, 29],
+    [workerGuide, 8],
+    [laborGuide, 120],
+    [careBenefitPage, 38],
+    [seniorPage, 11],
+    [benefitPeriodPage, 1],
+    [nhiPage, 1],
+  ]).get(url)
+  if (spaces === undefined) return
   const text = bytes.toString('latin1')
   const header =
     '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->'
   const mobile = '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->'
   const br = '<!--\r\n<?ra break?>\r\n-->'
   if (
-    !text.startsWith(care || period ? '\r\n\r\n' + header : header) ||
+    !text.startsWith(care || period || url === laborGuide ? '\r\n\r\n' + header : header) ||
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||
@@ -124,9 +153,38 @@ export function compareDownload(
   return 'changed'
 }
 
+export const exitFaq = 'https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html'
+
+export const contactPages: ReadonlySet<string> = new Set([
+  exitFaq,
+  'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html',
+  'https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html',
+  'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html',
+  'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html',
+])
+// Compare the public explanation, including the exact surrounding markup.
+// The two contact-link attributes are opaque, variable delivery data.
+// No link is followed and no address is read. Always retain the raw digest.
+export function contactDigest(url: string, bytes: Buffer) {
+  if (!contactPages.has(url)) return
+  const html = bytes.toString('latin1')
+  const contact =
+    /<a href="\/cdn-cgi\/l\/email-protection#[0-9a-f]{62}" class="mail"><span class="__cf_email__" data-cfemail="[0-9a-f]{62}">\[email&#160;protected\]<\/span><\/a>/g
+  const hits = [...html.matchAll(contact)]
+  if (
+    hits.length !== 1 ||
+    html.split('data-cfemail=').length !== 2 ||
+    html.split('/cdn-cgi/l/email-protection#').length !== 2
+  )
+    return
+  const stable = html.replace(contact, (tag) => tag.replace(/[0-9a-f]{62}/g, '#'.repeat(62)))
+  return createHash('sha256').update(stable, 'latin1').digest('hex')
+}
+
 // 協会けんぽの配信ごとに変わる2値だけを同じ長さの印で置換する。
 // 配信スクリプトの他の箇所、改行、本文を含む全バイトを比較する。実行や外部アクセスはしない。
 export function deliveryDigest(url: string, bytes: Buffer) {
+  if (url === exitFaq) return contactDigest(url, bytes)
   if (new URL(url).origin !== 'https://www.kyoukaikenpo.or.jp') return
   const s = bytes.toString('latin1')
   const pattern = /window\.__CF\$cv\$params=\{r:'([0-9a-f]{16})',t:'[a-zA-Z0-9+/=]{16}'\}/g
