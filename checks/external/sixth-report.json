@@ -1,0 +1,6038 @@
+{
+  "format": "jp-law-ask-sixth-results/v1",
+  "protocol": "8895cccff80f9778c661e24060b7729ce0479bb5",
+  "selection": "0e0db362f7c32c67a36f520bcdabff1c56b6bba1",
+  "labels": "fff02e7da66842f7a8434d7019a8e74094897403",
+  "reference": "b7431b78194cb8d58ca5f63422af7415f70a6422",
+  "candidate": "37cf5d710853e13b27b2ee873d889658d7aac742",
+  "sha256": "45a445b9663fad8bae7c52532f2d441bdda4ca025dae011a2fcbb6d548af48ab",
+  "groups": {
+    "consult": {
+      "before": {
+        "size": 183,
+        "inScopeExact": {
+          "n": 8,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 10,
+          "total": 165
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 165
+        },
+        "noCandidate": {
+          "n": 154,
+          "total": 165
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 9,
+          "total": 18
+        },
+        "coverage": {
+          "n": 20,
+          "total": 183
+        },
+        "exactWhenOpened": {
+          "n": 8,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 8,
+          "total": 20
+        },
+        "topicRecall": {
+          "n": 8,
+          "total": 19
+        },
+        "topicF1": {
+          "n": 16,
+          "total": 39
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.4444444444444444,
+            "low": 0.24559518127005633,
+            "high": 0.6628358435795723
+          },
+          "outOfScopeOpened": {
+            "p": 0.06060606060606061,
+            "low": 0.0332497530900004,
+            "high": 0.10795643517216823
+          },
+          "exactWhenOpened": {
+            "p": 0.4,
+            "low": 0.21880653237281708,
+            "high": 0.6134184992377468
+          }
+        },
+        "guideInScope": {
+          "n": 7,
+          "total": 67
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 116
+        },
+        "guideSet": {
+          "n": 120,
+          "total": 183
+        },
+        "guideRecall": {
+          "n": 7,
+          "total": 81
+        },
+        "guidePrecision": {
+          "n": 7,
+          "total": 11
+        },
+        "requested": 79,
+        "unaddressed": 104,
+        "direct": {
+          "n": 9,
+          "total": 79
+        },
+        "noUnrequested": {
+          "n": 98,
+          "total": 104
+        },
+        "noDirect": {
+          "n": 156,
+          "total": 183
+        },
+        "missedDirect": {
+          "n": 58,
+          "total": 79
+        },
+        "noRelevant": {
+          "n": 65,
+          "total": 79
+        },
+        "anyRelevant": {
+          "n": 14,
+          "total": 79
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 2,
+        "assigned": {
+          "n": 183,
+          "total": 183
+        },
+        "topicsOrdered": {
+          "n": 163,
+          "total": 183
+        },
+        "guidesOrdered": {
+          "n": 120,
+          "total": 183
+        },
+        "bothOrdered": {
+          "n": 107,
+          "total": 183
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 14,
+            "total": 31
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 17
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 8,
+          "total": 79
+        }
+      },
+      "after": {
+        "size": 183,
+        "inScopeExact": {
+          "n": 8,
+          "total": 18
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 10,
+          "total": 165
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 165
+        },
+        "noCandidate": {
+          "n": 154,
+          "total": 165
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 18
+        },
+        "recoverable": {
+          "n": 9,
+          "total": 18
+        },
+        "coverage": {
+          "n": 20,
+          "total": 183
+        },
+        "exactWhenOpened": {
+          "n": 8,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 8,
+          "total": 20
+        },
+        "topicRecall": {
+          "n": 8,
+          "total": 19
+        },
+        "topicF1": {
+          "n": 16,
+          "total": 39
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.4444444444444444,
+            "low": 0.24559518127005633,
+            "high": 0.6628358435795723
+          },
+          "outOfScopeOpened": {
+            "p": 0.06060606060606061,
+            "low": 0.0332497530900004,
+            "high": 0.10795643517216823
+          },
+          "exactWhenOpened": {
+            "p": 0.4,
+            "low": 0.21880653237281708,
+            "high": 0.6134184992377468
+          }
+        },
+        "guideInScope": {
+          "n": 7,
+          "total": 67
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 116
+        },
+        "guideSet": {
+          "n": 120,
+          "total": 183
+        },
+        "guideRecall": {
+          "n": 7,
+          "total": 81
+        },
+        "guidePrecision": {
+          "n": 7,
+          "total": 11
+        },
+        "requested": 79,
+        "unaddressed": 104,
+        "direct": {
+          "n": 9,
+          "total": 79
+        },
+        "noUnrequested": {
+          "n": 98,
+          "total": 104
+        },
+        "noDirect": {
+          "n": 156,
+          "total": 183
+        },
+        "missedDirect": {
+          "n": 58,
+          "total": 79
+        },
+        "noRelevant": {
+          "n": 65,
+          "total": 79
+        },
+        "anyRelevant": {
+          "n": 14,
+          "total": 79
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 2,
+        "assigned": {
+          "n": 183,
+          "total": 183
+        },
+        "topicsOrdered": {
+          "n": 163,
+          "total": 183
+        },
+        "guidesOrdered": {
+          "n": 120,
+          "total": 183
+        },
+        "bothOrdered": {
+          "n": 107,
+          "total": 183
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 14,
+            "total": 31
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 17
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 8,
+          "total": 79
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "road": {
+      "before": {
+        "size": 98,
+        "inScopeExact": {
+          "n": 11,
+          "total": 31
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 4
+        },
+        "outOfScopeOpened": {
+          "n": 2,
+          "total": 67
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 67
+        },
+        "noCandidate": {
+          "n": 65,
+          "total": 67
+        },
+        "abstainInScope": {
+          "n": 13,
+          "total": 31
+        },
+        "recoverable": {
+          "n": 15,
+          "total": 31
+        },
+        "coverage": {
+          "n": 20,
+          "total": 98
+        },
+        "exactWhenOpened": {
+          "n": 11,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 18,
+          "total": 25
+        },
+        "topicRecall": {
+          "n": 18,
+          "total": 35
+        },
+        "topicF1": {
+          "n": 36,
+          "total": 60
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.3548387096774194,
+            "low": 0.21116659093865403,
+            "high": 0.5305204593563113
+          },
+          "outOfScopeOpened": {
+            "p": 0.029850746268656716,
+            "low": 0.008224694838897963,
+            "high": 0.10246555563352011
+          },
+          "exactWhenOpened": {
+            "p": 0.55,
+            "low": 0.3420853424503424,
+            "high": 0.7418021417443758
+          }
+        },
+        "guideInScope": {
+          "n": 32,
+          "total": 51
+        },
+        "guideOutOfScope": {
+          "n": 10,
+          "total": 47
+        },
+        "guideSet": {
+          "n": 69,
+          "total": 98
+        },
+        "guideRecall": {
+          "n": 40,
+          "total": 57
+        },
+        "guidePrecision": {
+          "n": 40,
+          "total": 53
+        },
+        "requested": 61,
+        "unaddressed": 37,
+        "direct": {
+          "n": 28,
+          "total": 61
+        },
+        "noUnrequested": {
+          "n": 28,
+          "total": 37
+        },
+        "noDirect": {
+          "n": 44,
+          "total": 98
+        },
+        "missedDirect": {
+          "n": 16,
+          "total": 61
+        },
+        "noRelevant": {
+          "n": 17,
+          "total": 61
+        },
+        "anyRelevant": {
+          "n": 44,
+          "total": 61
+        },
+        "article": 0,
+        "contextPrompt": 6,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 98,
+          "total": 98
+        },
+        "topicsOrdered": {
+          "n": 76,
+          "total": 98
+        },
+        "guidesOrdered": {
+          "n": 69,
+          "total": 98
+        },
+        "bothOrdered": {
+          "n": 56,
+          "total": 98
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 2,
+          "unavailable": 8
+        },
+        "blank": {
+          "exact": {
+            "n": 19,
+            "total": 32
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 13
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 26,
+          "total": 61
+        }
+      },
+      "after": {
+        "size": 98,
+        "inScopeExact": {
+          "n": 16,
+          "total": 31
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 4
+        },
+        "outOfScopeOpened": {
+          "n": 2,
+          "total": 67
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 67
+        },
+        "noCandidate": {
+          "n": 65,
+          "total": 67
+        },
+        "abstainInScope": {
+          "n": 8,
+          "total": 31
+        },
+        "recoverable": {
+          "n": 20,
+          "total": 31
+        },
+        "coverage": {
+          "n": 25,
+          "total": 98
+        },
+        "exactWhenOpened": {
+          "n": 16,
+          "total": 25
+        },
+        "topicPrecision": {
+          "n": 23,
+          "total": 30
+        },
+        "topicRecall": {
+          "n": 23,
+          "total": 35
+        },
+        "topicF1": {
+          "n": 46,
+          "total": 65
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5161290322580645,
+            "low": 0.348403954480288,
+            "high": 0.6802974843758269
+          },
+          "outOfScopeOpened": {
+            "p": 0.029850746268656716,
+            "low": 0.008224694838897963,
+            "high": 0.10246555563352011
+          },
+          "exactWhenOpened": {
+            "p": 0.64,
+            "low": 0.44518497748164865,
+            "high": 0.7975211922554178
+          }
+        },
+        "guideInScope": {
+          "n": 32,
+          "total": 51
+        },
+        "guideOutOfScope": {
+          "n": 10,
+          "total": 47
+        },
+        "guideSet": {
+          "n": 69,
+          "total": 98
+        },
+        "guideRecall": {
+          "n": 40,
+          "total": 57
+        },
+        "guidePrecision": {
+          "n": 40,
+          "total": 53
+        },
+        "requested": 61,
+        "unaddressed": 37,
+        "direct": {
+          "n": 33,
+          "total": 61
+        },
+        "noUnrequested": {
+          "n": 28,
+          "total": 37
+        },
+        "noDirect": {
+          "n": 41,
+          "total": 98
+        },
+        "missedDirect": {
+          "n": 13,
+          "total": 61
+        },
+        "noRelevant": {
+          "n": 14,
+          "total": 61
+        },
+        "anyRelevant": {
+          "n": 47,
+          "total": 61
+        },
+        "article": 0,
+        "contextPrompt": 6,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 98,
+          "total": 98
+        },
+        "topicsOrdered": {
+          "n": 81,
+          "total": 98
+        },
+        "guidesOrdered": {
+          "n": 69,
+          "total": 98
+        },
+        "bothOrdered": {
+          "n": 61,
+          "total": 98
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 5,
+          "unavailable": 5
+        },
+        "blank": {
+          "exact": {
+            "n": 22,
+            "total": 32
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 10
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 28,
+          "total": 61
+        }
+      },
+      "improved": 5,
+      "regressed": 0
+    },
+    "two": {
+      "before": {
+        "size": 22,
+        "inScopeExact": {
+          "n": 3,
+          "total": 22
+        },
+        "multiExact": {
+          "n": 3,
+          "total": 22
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 3,
+          "total": 22
+        },
+        "recoverable": {
+          "n": 6,
+          "total": 22
+        },
+        "coverage": {
+          "n": 19,
+          "total": 22
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 19
+        },
+        "topicPrecision": {
+          "n": 22,
+          "total": 29
+        },
+        "topicRecall": {
+          "n": 22,
+          "total": 44
+        },
+        "topicF1": {
+          "n": 44,
+          "total": 73
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.13636363636363635,
+            "low": 0.04749003714055253,
+            "high": 0.33334987166571717
+          },
+          "outOfScopeOpened": null,
+          "exactWhenOpened": {
+            "p": 0.15789473684210525,
+            "low": 0.05520471638534141,
+            "high": 0.37565475270329074
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 18
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 4
+        },
+        "guideSet": {
+          "n": 13,
+          "total": 22
+        },
+        "guideRecall": {
+          "n": 22,
+          "total": 28
+        },
+        "guidePrecision": {
+          "n": 22,
+          "total": 27
+        },
+        "requested": 22,
+        "unaddressed": 0,
+        "direct": {
+          "n": 2,
+          "total": 22
+        },
+        "noUnrequested": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirect": {
+          "n": 1,
+          "total": 22
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 22
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 22
+        },
+        "anyRelevant": {
+          "n": 21,
+          "total": 22
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 22,
+          "total": 22
+        },
+        "topicsOrdered": {
+          "n": 3,
+          "total": 22
+        },
+        "guidesOrdered": {
+          "n": 13,
+          "total": 22
+        },
+        "bothOrdered": {
+          "n": 2,
+          "total": 22
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 3,
+          "unavailable": 7
+        },
+        "blank": {
+          "exact": {
+            "n": 31,
+            "total": 55
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 24
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 0,
+          "total": 22
+        }
+      },
+      "after": {
+        "size": 22,
+        "inScopeExact": {
+          "n": 6,
+          "total": 22
+        },
+        "multiExact": {
+          "n": 6,
+          "total": 22
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 22
+        },
+        "recoverable": {
+          "n": 10,
+          "total": 22
+        },
+        "coverage": {
+          "n": 20,
+          "total": 22
+        },
+        "exactWhenOpened": {
+          "n": 6,
+          "total": 20
+        },
+        "topicPrecision": {
+          "n": 27,
+          "total": 34
+        },
+        "topicRecall": {
+          "n": 27,
+          "total": 44
+        },
+        "topicF1": {
+          "n": 54,
+          "total": 78
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.2727272727272727,
+            "low": 0.1315076028798947,
+            "high": 0.4815173401240238
+          },
+          "outOfScopeOpened": null,
+          "exactWhenOpened": {
+            "p": 0.3,
+            "low": 0.1454772448676043,
+            "high": 0.5189728183535235
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 18
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 4
+        },
+        "guideSet": {
+          "n": 13,
+          "total": 22
+        },
+        "guideRecall": {
+          "n": 22,
+          "total": 28
+        },
+        "guidePrecision": {
+          "n": 22,
+          "total": 27
+        },
+        "requested": 22,
+        "unaddressed": 0,
+        "direct": {
+          "n": 5,
+          "total": 22
+        },
+        "noUnrequested": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirect": {
+          "n": 1,
+          "total": 22
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 22
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 22
+        },
+        "anyRelevant": {
+          "n": 21,
+          "total": 22
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 22,
+          "total": 22
+        },
+        "topicsOrdered": {
+          "n": 6,
+          "total": 22
+        },
+        "guidesOrdered": {
+          "n": 13,
+          "total": 22
+        },
+        "bothOrdered": {
+          "n": 5,
+          "total": 22
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 6,
+          "unavailable": 4
+        },
+        "blank": {
+          "exact": {
+            "n": 34,
+            "total": 55
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 21
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 1,
+          "total": 22
+        }
+      },
+      "improved": 3,
+      "regressed": 0
+    },
+    "mixed": {
+      "before": {
+        "size": 44,
+        "inScopeExact": {
+          "n": 18,
+          "total": 44
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 17,
+          "total": 44
+        },
+        "recoverable": {
+          "n": 23,
+          "total": 44
+        },
+        "coverage": {
+          "n": 27,
+          "total": 44
+        },
+        "exactWhenOpened": {
+          "n": 18,
+          "total": 27
+        },
+        "topicPrecision": {
+          "n": 22,
+          "total": 31
+        },
+        "topicRecall": {
+          "n": 22,
+          "total": 44
+        },
+        "topicF1": {
+          "n": 44,
+          "total": 75
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.4090909090909091,
+            "low": 0.2768785562754973,
+            "high": 0.555902462589681
+          },
+          "outOfScopeOpened": null,
+          "exactWhenOpened": {
+            "p": 0.6666666666666666,
+            "low": 0.47824760507320074,
+            "high": 0.8135673850128435
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 30
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 14
+        },
+        "guideSet": {
+          "n": 21,
+          "total": 44
+        },
+        "guideRecall": {
+          "n": 25,
+          "total": 46
+        },
+        "guidePrecision": {
+          "n": 25,
+          "total": 31
+        },
+        "requested": 44,
+        "unaddressed": 0,
+        "direct": {
+          "n": 12,
+          "total": 44
+        },
+        "noUnrequested": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirect": {
+          "n": 7,
+          "total": 44
+        },
+        "missedDirect": {
+          "n": 7,
+          "total": 44
+        },
+        "noRelevant": {
+          "n": 12,
+          "total": 44
+        },
+        "anyRelevant": {
+          "n": 32,
+          "total": 44
+        },
+        "article": 0,
+        "contextPrompt": 1,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 44,
+          "total": 44
+        },
+        "topicsOrdered": {
+          "n": 18,
+          "total": 44
+        },
+        "guidesOrdered": {
+          "n": 21,
+          "total": 44
+        },
+        "bothOrdered": {
+          "n": 12,
+          "total": 44
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 3,
+          "unavailable": 7
+        },
+        "blank": {
+          "exact": {
+            "n": 31,
+            "total": 55
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 24
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 11,
+          "total": 44
+        }
+      },
+      "after": {
+        "size": 44,
+        "inScopeExact": {
+          "n": 23,
+          "total": 44
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 12,
+          "total": 44
+        },
+        "recoverable": {
+          "n": 28,
+          "total": 44
+        },
+        "coverage": {
+          "n": 32,
+          "total": 44
+        },
+        "exactWhenOpened": {
+          "n": 23,
+          "total": 32
+        },
+        "topicPrecision": {
+          "n": 27,
+          "total": 36
+        },
+        "topicRecall": {
+          "n": 27,
+          "total": 44
+        },
+        "topicF1": {
+          "n": 54,
+          "total": 80
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5227272727272727,
+            "low": 0.3793546556062164,
+            "high": 0.662450089677489
+          },
+          "outOfScopeOpened": null,
+          "exactWhenOpened": {
+            "p": 0.71875,
+            "low": 0.5462549057408342,
+            "high": 0.8443541950225723
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 30
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 14
+        },
+        "guideSet": {
+          "n": 21,
+          "total": 44
+        },
+        "guideRecall": {
+          "n": 25,
+          "total": 46
+        },
+        "guidePrecision": {
+          "n": 25,
+          "total": 31
+        },
+        "requested": 44,
+        "unaddressed": 0,
+        "direct": {
+          "n": 13,
+          "total": 44
+        },
+        "noUnrequested": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirect": {
+          "n": 5,
+          "total": 44
+        },
+        "missedDirect": {
+          "n": 5,
+          "total": 44
+        },
+        "noRelevant": {
+          "n": 9,
+          "total": 44
+        },
+        "anyRelevant": {
+          "n": 35,
+          "total": 44
+        },
+        "article": 0,
+        "contextPrompt": 1,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 44,
+          "total": 44
+        },
+        "topicsOrdered": {
+          "n": 23,
+          "total": 44
+        },
+        "guidesOrdered": {
+          "n": 21,
+          "total": 44
+        },
+        "bothOrdered": {
+          "n": 13,
+          "total": 44
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 10
+          },
+          "wrong": 0,
+          "missing": 6,
+          "unavailable": 4
+        },
+        "blank": {
+          "exact": {
+            "n": 34,
+            "total": 55
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 21
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 11,
+          "total": 44
+        }
+      },
+      "improved": 1,
+      "regressed": 0
+    },
+    "labor": {
+      "before": {
+        "size": 47,
+        "inScopeExact": {
+          "n": 3,
+          "total": 9
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 5,
+          "total": 38
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 38
+        },
+        "noCandidate": {
+          "n": 33,
+          "total": 38
+        },
+        "abstainInScope": {
+          "n": 6,
+          "total": 9
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 9
+        },
+        "coverage": {
+          "n": 8,
+          "total": 47
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 8
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 8
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 10
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 18
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.3333333333333333,
+            "low": 0.1205838183869109,
+            "high": 0.6457978644196036
+          },
+          "outOfScopeOpened": {
+            "p": 0.13157894736842105,
+            "low": 0.05753867690120133,
+            "high": 0.2732685944229131
+          },
+          "exactWhenOpened": {
+            "p": 0.375,
+            "low": 0.13684428582359742,
+            "high": 0.6942576053973727
+          }
+        },
+        "guideInScope": {
+          "n": 2,
+          "total": 21
+        },
+        "guideOutOfScope": {
+          "n": 2,
+          "total": 26
+        },
+        "guideSet": {
+          "n": 26,
+          "total": 47
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 24
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 4
+        },
+        "requested": 28,
+        "unaddressed": 19,
+        "direct": {
+          "n": 3,
+          "total": 28
+        },
+        "noUnrequested": {
+          "n": 17,
+          "total": 19
+        },
+        "noDirect": {
+          "n": 36,
+          "total": 47
+        },
+        "missedDirect": {
+          "n": 19,
+          "total": 28
+        },
+        "noRelevant": {
+          "n": 23,
+          "total": 28
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 28
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 47,
+          "total": 47
+        },
+        "topicsOrdered": {
+          "n": 36,
+          "total": 47
+        },
+        "guidesOrdered": {
+          "n": 26,
+          "total": 47
+        },
+        "bothOrdered": {
+          "n": 20,
+          "total": 47
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 6,
+            "total": 18
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 12
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 28
+        }
+      },
+      "after": {
+        "size": 47,
+        "inScopeExact": {
+          "n": 3,
+          "total": 9
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 5,
+          "total": 38
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 38
+        },
+        "noCandidate": {
+          "n": 33,
+          "total": 38
+        },
+        "abstainInScope": {
+          "n": 6,
+          "total": 9
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 9
+        },
+        "coverage": {
+          "n": 8,
+          "total": 47
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 8
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 8
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 10
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 18
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.3333333333333333,
+            "low": 0.1205838183869109,
+            "high": 0.6457978644196036
+          },
+          "outOfScopeOpened": {
+            "p": 0.13157894736842105,
+            "low": 0.05753867690120133,
+            "high": 0.2732685944229131
+          },
+          "exactWhenOpened": {
+            "p": 0.375,
+            "low": 0.13684428582359742,
+            "high": 0.6942576053973727
+          }
+        },
+        "guideInScope": {
+          "n": 2,
+          "total": 21
+        },
+        "guideOutOfScope": {
+          "n": 2,
+          "total": 26
+        },
+        "guideSet": {
+          "n": 26,
+          "total": 47
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 24
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 4
+        },
+        "requested": 28,
+        "unaddressed": 19,
+        "direct": {
+          "n": 3,
+          "total": 28
+        },
+        "noUnrequested": {
+          "n": 17,
+          "total": 19
+        },
+        "noDirect": {
+          "n": 36,
+          "total": 47
+        },
+        "missedDirect": {
+          "n": 19,
+          "total": 28
+        },
+        "noRelevant": {
+          "n": 23,
+          "total": 28
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 28
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 47,
+          "total": 47
+        },
+        "topicsOrdered": {
+          "n": 36,
+          "total": 47
+        },
+        "guidesOrdered": {
+          "n": 26,
+          "total": 47
+        },
+        "bothOrdered": {
+          "n": 20,
+          "total": 47
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 6,
+            "total": 18
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 12
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 28
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "tax": {
+      "before": {
+        "size": 111,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 108
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 108
+        },
+        "noCandidate": {
+          "n": 103,
+          "total": 108
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 6,
+          "total": 111
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 6
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 9
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.3333333333333333,
+            "low": 0.06149194472039621,
+            "high": 0.7923403991979522
+          },
+          "outOfScopeOpened": {
+            "p": 0.037037037037037035,
+            "low": 0.014495541339902766,
+            "high": 0.09138164361061299
+          },
+          "exactWhenOpened": {
+            "p": 0.16666666666666666,
+            "low": 0.030053369748306635,
+            "high": 0.5635028221864702
+          }
+        },
+        "guideInScope": {
+          "n": 4,
+          "total": 45
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 66
+        },
+        "guideSet": {
+          "n": 69,
+          "total": 111
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 56
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 6
+        },
+        "requested": 45,
+        "unaddressed": 66,
+        "direct": {
+          "n": 2,
+          "total": 45
+        },
+        "noUnrequested": {
+          "n": 63,
+          "total": 66
+        },
+        "noDirect": {
+          "n": 101,
+          "total": 111
+        },
+        "missedDirect": {
+          "n": 38,
+          "total": 45
+        },
+        "noRelevant": {
+          "n": 40,
+          "total": 45
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 45
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 111,
+          "total": 111
+        },
+        "topicsOrdered": {
+          "n": 105,
+          "total": 111
+        },
+        "guidesOrdered": {
+          "n": 69,
+          "total": 111
+        },
+        "bothOrdered": {
+          "n": 65,
+          "total": 111
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 1,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 3
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 45
+        }
+      },
+      "after": {
+        "size": 111,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 4,
+          "total": 108
+        },
+        "outOfScopeChoice": {
+          "n": 1,
+          "total": 108
+        },
+        "noCandidate": {
+          "n": 103,
+          "total": 108
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 6,
+          "total": 111
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 6
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 9
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.3333333333333333,
+            "low": 0.06149194472039621,
+            "high": 0.7923403991979522
+          },
+          "outOfScopeOpened": {
+            "p": 0.037037037037037035,
+            "low": 0.014495541339902766,
+            "high": 0.09138164361061299
+          },
+          "exactWhenOpened": {
+            "p": 0.16666666666666666,
+            "low": 0.030053369748306635,
+            "high": 0.5635028221864702
+          }
+        },
+        "guideInScope": {
+          "n": 4,
+          "total": 45
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 66
+        },
+        "guideSet": {
+          "n": 69,
+          "total": 111
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 56
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 6
+        },
+        "requested": 45,
+        "unaddressed": 66,
+        "direct": {
+          "n": 2,
+          "total": 45
+        },
+        "noUnrequested": {
+          "n": 63,
+          "total": 66
+        },
+        "noDirect": {
+          "n": 101,
+          "total": 111
+        },
+        "missedDirect": {
+          "n": 38,
+          "total": 45
+        },
+        "noRelevant": {
+          "n": 40,
+          "total": 45
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 45
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 111,
+          "total": 111
+        },
+        "topicsOrdered": {
+          "n": 105,
+          "total": 111
+        },
+        "guidesOrdered": {
+          "n": 69,
+          "total": 111
+        },
+        "bothOrdered": {
+          "n": 65,
+          "total": 111
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 1,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 3
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 45
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "benefit": {
+      "before": {
+        "size": 25,
+        "inScopeExact": {
+          "n": 4,
+          "total": 6
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 19
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 19
+        },
+        "noCandidate": {
+          "n": 18,
+          "total": 19
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 6
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 6
+        },
+        "coverage": {
+          "n": 6,
+          "total": 25
+        },
+        "exactWhenOpened": {
+          "n": 4,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 4,
+          "total": 6
+        },
+        "topicRecall": {
+          "n": 4,
+          "total": 6
+        },
+        "topicF1": {
+          "n": 8,
+          "total": 12
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          },
+          "outOfScopeOpened": {
+            "p": 0.05263157894736842,
+            "low": 0.009351994062300362,
+            "high": 0.24638731166898786
+          },
+          "exactWhenOpened": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          }
+        },
+        "guideInScope": {
+          "n": 1,
+          "total": 1
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 24
+        },
+        "guideSet": {
+          "n": 25,
+          "total": 25
+        },
+        "guideRecall": {
+          "n": 1,
+          "total": 1
+        },
+        "guidePrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "requested": 6,
+        "unaddressed": 19,
+        "direct": {
+          "n": 4,
+          "total": 6
+        },
+        "noUnrequested": {
+          "n": 18,
+          "total": 19
+        },
+        "noDirect": {
+          "n": 19,
+          "total": 25
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 6
+        },
+        "noRelevant": {
+          "n": 2,
+          "total": 6
+        },
+        "anyRelevant": {
+          "n": 4,
+          "total": 6
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 25,
+          "total": 25
+        },
+        "topicsOrdered": {
+          "n": 22,
+          "total": 25
+        },
+        "guidesOrdered": {
+          "n": 25,
+          "total": 25
+        },
+        "bothOrdered": {
+          "n": 22,
+          "total": 25
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 7,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 4,
+          "total": 6
+        }
+      },
+      "after": {
+        "size": 25,
+        "inScopeExact": {
+          "n": 4,
+          "total": 6
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 19
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 19
+        },
+        "noCandidate": {
+          "n": 18,
+          "total": 19
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 6
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 6
+        },
+        "coverage": {
+          "n": 6,
+          "total": 25
+        },
+        "exactWhenOpened": {
+          "n": 4,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 4,
+          "total": 6
+        },
+        "topicRecall": {
+          "n": 4,
+          "total": 6
+        },
+        "topicF1": {
+          "n": 8,
+          "total": 12
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          },
+          "outOfScopeOpened": {
+            "p": 0.05263157894736842,
+            "low": 0.009351994062300362,
+            "high": 0.24638731166898786
+          },
+          "exactWhenOpened": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          }
+        },
+        "guideInScope": {
+          "n": 1,
+          "total": 1
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 24
+        },
+        "guideSet": {
+          "n": 25,
+          "total": 25
+        },
+        "guideRecall": {
+          "n": 1,
+          "total": 1
+        },
+        "guidePrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "requested": 6,
+        "unaddressed": 19,
+        "direct": {
+          "n": 4,
+          "total": 6
+        },
+        "noUnrequested": {
+          "n": 18,
+          "total": 19
+        },
+        "noDirect": {
+          "n": 19,
+          "total": 25
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 6
+        },
+        "noRelevant": {
+          "n": 2,
+          "total": 6
+        },
+        "anyRelevant": {
+          "n": 4,
+          "total": 6
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 1,
+        "assigned": {
+          "n": 25,
+          "total": 25
+        },
+        "topicsOrdered": {
+          "n": 22,
+          "total": 25
+        },
+        "guidesOrdered": {
+          "n": 25,
+          "total": 25
+        },
+        "bothOrdered": {
+          "n": 22,
+          "total": 25
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 7,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 4,
+          "total": 6
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "ish1": {
+      "before": {
+        "size": 9,
+        "inScopeExact": {
+          "n": 1,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 7
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 7
+        },
+        "noCandidate": {
+          "n": 6,
+          "total": 7
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 2
+        },
+        "coverage": {
+          "n": 3,
+          "total": 9
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 6
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5,
+            "low": 0.09453120573423074,
+            "high": 0.9054687942657693
+          },
+          "outOfScopeOpened": {
+            "p": 0.14285714285714285,
+            "low": 0.02567962434474355,
+            "high": 0.5131278292743189
+          },
+          "exactWhenOpened": {
+            "p": 0.3333333333333333,
+            "low": 0.06149194472039621,
+            "high": 0.7923403991979522
+          }
+        },
+        "guideInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 6
+        },
+        "guideSet": {
+          "n": 7,
+          "total": 9
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "requested": 3,
+        "unaddressed": 6,
+        "direct": {
+          "n": 2,
+          "total": 3
+        },
+        "noUnrequested": {
+          "n": 4,
+          "total": 6
+        },
+        "noDirect": {
+          "n": 4,
+          "total": 9
+        },
+        "missedDirect": {
+          "n": 0,
+          "total": 3
+        },
+        "noRelevant": {
+          "n": 0,
+          "total": 3
+        },
+        "anyRelevant": {
+          "n": 3,
+          "total": 3
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 9,
+          "total": 9
+        },
+        "topicsOrdered": {
+          "n": 7,
+          "total": 9
+        },
+        "guidesOrdered": {
+          "n": 7,
+          "total": 9
+        },
+        "bothOrdered": {
+          "n": 6,
+          "total": 9
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 3,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 3
+        }
+      },
+      "after": {
+        "size": 9,
+        "inScopeExact": {
+          "n": 1,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 7
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 7
+        },
+        "noCandidate": {
+          "n": 6,
+          "total": 7
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 2
+        },
+        "coverage": {
+          "n": 3,
+          "total": 9
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 6
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5,
+            "low": 0.09453120573423074,
+            "high": 0.9054687942657693
+          },
+          "outOfScopeOpened": {
+            "p": 0.14285714285714285,
+            "low": 0.02567962434474355,
+            "high": 0.5131278292743189
+          },
+          "exactWhenOpened": {
+            "p": 0.3333333333333333,
+            "low": 0.06149194472039621,
+            "high": 0.7923403991979522
+          }
+        },
+        "guideInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 6
+        },
+        "guideSet": {
+          "n": 7,
+          "total": 9
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "requested": 3,
+        "unaddressed": 6,
+        "direct": {
+          "n": 2,
+          "total": 3
+        },
+        "noUnrequested": {
+          "n": 4,
+          "total": 6
+        },
+        "noDirect": {
+          "n": 4,
+          "total": 9
+        },
+        "missedDirect": {
+          "n": 0,
+          "total": 3
+        },
+        "noRelevant": {
+          "n": 0,
+          "total": 3
+        },
+        "anyRelevant": {
+          "n": 3,
+          "total": 3
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 9,
+          "total": 9
+        },
+        "topicsOrdered": {
+          "n": 7,
+          "total": 9
+        },
+        "guidesOrdered": {
+          "n": 7,
+          "total": 9
+        },
+        "bothOrdered": {
+          "n": 6,
+          "total": 9
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 3,
+            "total": 4
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 3
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "ish2": {
+      "before": {
+        "size": 7,
+        "inScopeExact": {
+          "n": 2,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 4
+        },
+        "noCandidate": {
+          "n": 4,
+          "total": 4
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 3
+        },
+        "coverage": {
+          "n": 2,
+          "total": 7
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.6666666666666666,
+            "low": 0.2076596008020477,
+            "high": 0.9385080552796037
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.4898908364545973
+          },
+          "exactWhenOpened": {
+            "p": 1,
+            "low": 0.34238022750665303,
+            "high": 1
+          }
+        },
+        "guideInScope": {
+          "n": 5,
+          "total": 6
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 1
+        },
+        "guideSet": {
+          "n": 6,
+          "total": 7
+        },
+        "guideRecall": {
+          "n": 5,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 5,
+          "total": 5
+        },
+        "requested": 6,
+        "unaddressed": 1,
+        "direct": {
+          "n": 4,
+          "total": 6
+        },
+        "noUnrequested": {
+          "n": 1,
+          "total": 1
+        },
+        "noDirect": {
+          "n": 2,
+          "total": 7
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 6
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 6
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 6
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 7,
+          "total": 7
+        },
+        "topicsOrdered": {
+          "n": 6,
+          "total": 7
+        },
+        "guidesOrdered": {
+          "n": 6,
+          "total": 7
+        },
+        "bothOrdered": {
+          "n": 5,
+          "total": 7
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 1,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 3,
+          "total": 6
+        }
+      },
+      "after": {
+        "size": 7,
+        "inScopeExact": {
+          "n": 3,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 4
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 4
+        },
+        "noCandidate": {
+          "n": 4,
+          "total": 4
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 3
+        },
+        "coverage": {
+          "n": 3,
+          "total": 7
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 6
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 1,
+            "low": 0.4385029682449546,
+            "high": 1
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.4898908364545973
+          },
+          "exactWhenOpened": {
+            "p": 1,
+            "low": 0.4385029682449546,
+            "high": 1
+          }
+        },
+        "guideInScope": {
+          "n": 5,
+          "total": 6
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 1
+        },
+        "guideSet": {
+          "n": 6,
+          "total": 7
+        },
+        "guideRecall": {
+          "n": 5,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 5,
+          "total": 5
+        },
+        "requested": 6,
+        "unaddressed": 1,
+        "direct": {
+          "n": 5,
+          "total": 6
+        },
+        "noUnrequested": {
+          "n": 1,
+          "total": 1
+        },
+        "noDirect": {
+          "n": 2,
+          "total": 7
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 6
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 6
+        },
+        "anyRelevant": {
+          "n": 5,
+          "total": 6
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 7,
+          "total": 7
+        },
+        "topicsOrdered": {
+          "n": 7,
+          "total": 7
+        },
+        "guidesOrdered": {
+          "n": 6,
+          "total": 7
+        },
+        "bothOrdered": {
+          "n": 6,
+          "total": 7
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 2,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 3,
+          "total": 6
+        }
+      },
+      "improved": 1,
+      "regressed": 0
+    },
+    "ish3": {
+      "before": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 1,
+          "total": 4
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 6
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 6
+        },
+        "noCandidate": {
+          "n": 5,
+          "total": 6
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 4
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 4
+        },
+        "coverage": {
+          "n": 4,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 4
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 9
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.25,
+            "low": 0.04558726080970055,
+            "high": 0.6993581574175981
+          },
+          "outOfScopeOpened": {
+            "p": 0.16666666666666666,
+            "low": 0.030053369748306635,
+            "high": 0.5635028221864702
+          },
+          "exactWhenOpened": {
+            "p": 0.25,
+            "low": 0.04558726080970055,
+            "high": 0.6993581574175981
+          }
+        },
+        "guideInScope": {
+          "n": 3,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 5
+        },
+        "guideSet": {
+          "n": 7,
+          "total": 10
+        },
+        "guideRecall": {
+          "n": 5,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 5,
+          "total": 7
+        },
+        "requested": 7,
+        "unaddressed": 3,
+        "direct": {
+          "n": 3,
+          "total": 7
+        },
+        "noUnrequested": {
+          "n": 2,
+          "total": 3
+        },
+        "noDirect": {
+          "n": 3,
+          "total": 10
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 7
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 7
+        },
+        "anyRelevant": {
+          "n": 6,
+          "total": 7
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 10,
+          "total": 10
+        },
+        "topicsOrdered": {
+          "n": 6,
+          "total": 10
+        },
+        "guidesOrdered": {
+          "n": 7,
+          "total": 10
+        },
+        "bothOrdered": {
+          "n": 5,
+          "total": 10
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 7
+        }
+      },
+      "after": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 1,
+          "total": 4
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 6
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 6
+        },
+        "noCandidate": {
+          "n": 5,
+          "total": 6
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 4
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 4
+        },
+        "coverage": {
+          "n": 4,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 4
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 9
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.25,
+            "low": 0.04558726080970055,
+            "high": 0.6993581574175981
+          },
+          "outOfScopeOpened": {
+            "p": 0.16666666666666666,
+            "low": 0.030053369748306635,
+            "high": 0.5635028221864702
+          },
+          "exactWhenOpened": {
+            "p": 0.25,
+            "low": 0.04558726080970055,
+            "high": 0.6993581574175981
+          }
+        },
+        "guideInScope": {
+          "n": 3,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 5
+        },
+        "guideSet": {
+          "n": 7,
+          "total": 10
+        },
+        "guideRecall": {
+          "n": 5,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 5,
+          "total": 7
+        },
+        "requested": 7,
+        "unaddressed": 3,
+        "direct": {
+          "n": 3,
+          "total": 7
+        },
+        "noUnrequested": {
+          "n": 2,
+          "total": 3
+        },
+        "noDirect": {
+          "n": 3,
+          "total": 10
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 7
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 7
+        },
+        "anyRelevant": {
+          "n": 6,
+          "total": 7
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 10,
+          "total": 10
+        },
+        "topicsOrdered": {
+          "n": 6,
+          "total": 10
+        },
+        "guidesOrdered": {
+          "n": 7,
+          "total": 10
+        },
+        "bothOrdered": {
+          "n": 5,
+          "total": 10
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 2,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 2,
+          "total": 7
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "ish4": {
+      "before": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 1,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 8,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 2
+        },
+        "coverage": {
+          "n": 1,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5,
+            "low": 0.09453120573423074,
+            "high": 0.9054687942657693
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exactWhenOpened": {
+            "p": 1,
+            "low": 0.20654931437723745,
+            "high": 1
+          }
+        },
+        "guideInScope": {
+          "n": 3,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 5
+        },
+        "guideSet": {
+          "n": 8,
+          "total": 10
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "requested": 5,
+        "unaddressed": 5,
+        "direct": {
+          "n": 3,
+          "total": 5
+        },
+        "noUnrequested": {
+          "n": 5,
+          "total": 5
+        },
+        "noDirect": {
+          "n": 6,
+          "total": 10
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 5
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 5
+        },
+        "anyRelevant": {
+          "n": 4,
+          "total": 5
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 10,
+          "total": 10
+        },
+        "topicsOrdered": {
+          "n": 9,
+          "total": 10
+        },
+        "guidesOrdered": {
+          "n": 8,
+          "total": 10
+        },
+        "bothOrdered": {
+          "n": 8,
+          "total": 10
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 1,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 3,
+          "total": 5
+        }
+      },
+      "after": {
+        "size": 10,
+        "inScopeExact": {
+          "n": 1,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 8,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 2
+        },
+        "coverage": {
+          "n": 1,
+          "total": 10
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.5,
+            "low": 0.09453120573423074,
+            "high": 0.9054687942657693
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exactWhenOpened": {
+            "p": 1,
+            "low": 0.20654931437723745,
+            "high": 1
+          }
+        },
+        "guideInScope": {
+          "n": 3,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 0,
+          "total": 5
+        },
+        "guideSet": {
+          "n": 8,
+          "total": 10
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "requested": 5,
+        "unaddressed": 5,
+        "direct": {
+          "n": 3,
+          "total": 5
+        },
+        "noUnrequested": {
+          "n": 5,
+          "total": 5
+        },
+        "noDirect": {
+          "n": 6,
+          "total": 10
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 5
+        },
+        "noRelevant": {
+          "n": 1,
+          "total": 5
+        },
+        "anyRelevant": {
+          "n": 4,
+          "total": 5
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 10,
+          "total": 10
+        },
+        "topicsOrdered": {
+          "n": 9,
+          "total": 10
+        },
+        "guidesOrdered": {
+          "n": 8,
+          "total": 10
+        },
+        "bothOrdered": {
+          "n": 8,
+          "total": 10
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 0
+        },
+        "blank": {
+          "exact": {
+            "n": 1,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 3,
+          "total": 5
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "hyogo": {
+      "before": {
+        "size": 28,
+        "inScopeExact": {
+          "n": 4,
+          "total": 9
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 19
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 19
+        },
+        "noCandidate": {
+          "n": 19,
+          "total": 19
+        },
+        "abstainInScope": {
+          "n": 3,
+          "total": 9
+        },
+        "recoverable": {
+          "n": 6,
+          "total": 9
+        },
+        "coverage": {
+          "n": 6,
+          "total": 28
+        },
+        "exactWhenOpened": {
+          "n": 4,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 6,
+          "total": 8
+        },
+        "topicRecall": {
+          "n": 6,
+          "total": 9
+        },
+        "topicF1": {
+          "n": 12,
+          "total": 17
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.4444444444444444,
+            "low": 0.18877852109766452,
+            "high": 0.733348706504507
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.16817922405261626
+          },
+          "exactWhenOpened": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 17
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 11
+        },
+        "guideSet": {
+          "n": 18,
+          "total": 28
+        },
+        "guideRecall": {
+          "n": 13,
+          "total": 18
+        },
+        "guidePrecision": {
+          "n": 13,
+          "total": 18
+        },
+        "requested": 21,
+        "unaddressed": 7,
+        "direct": {
+          "n": 11,
+          "total": 21
+        },
+        "noUnrequested": {
+          "n": 4,
+          "total": 7
+        },
+        "noDirect": {
+          "n": 10,
+          "total": 28
+        },
+        "missedDirect": {
+          "n": 6,
+          "total": 21
+        },
+        "noRelevant": {
+          "n": 6,
+          "total": 21
+        },
+        "anyRelevant": {
+          "n": 15,
+          "total": 21
+        },
+        "article": 0,
+        "contextPrompt": 4,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 28,
+          "total": 28
+        },
+        "topicsOrdered": {
+          "n": 23,
+          "total": 28
+        },
+        "guidesOrdered": {
+          "n": 18,
+          "total": 28
+        },
+        "bothOrdered": {
+          "n": 15,
+          "total": 28
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "blank": {
+          "exact": {
+            "n": 7,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 2
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 11,
+          "total": 21
+        }
+      },
+      "after": {
+        "size": 28,
+        "inScopeExact": {
+          "n": 6,
+          "total": 9
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 19
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 19
+        },
+        "noCandidate": {
+          "n": 19,
+          "total": 19
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 9
+        },
+        "recoverable": {
+          "n": 8,
+          "total": 9
+        },
+        "coverage": {
+          "n": 8,
+          "total": 28
+        },
+        "exactWhenOpened": {
+          "n": 6,
+          "total": 8
+        },
+        "topicPrecision": {
+          "n": 8,
+          "total": 10
+        },
+        "topicRecall": {
+          "n": 8,
+          "total": 9
+        },
+        "topicF1": {
+          "n": 16,
+          "total": 19
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.6666666666666666,
+            "low": 0.3542021355803963,
+            "high": 0.879416181613089
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.16817922405261626
+          },
+          "exactWhenOpened": {
+            "p": 0.75,
+            "low": 0.40927543031016883,
+            "high": 0.9285207872478909
+          }
+        },
+        "guideInScope": {
+          "n": 10,
+          "total": 17
+        },
+        "guideOutOfScope": {
+          "n": 3,
+          "total": 11
+        },
+        "guideSet": {
+          "n": 18,
+          "total": 28
+        },
+        "guideRecall": {
+          "n": 13,
+          "total": 18
+        },
+        "guidePrecision": {
+          "n": 13,
+          "total": 18
+        },
+        "requested": 21,
+        "unaddressed": 7,
+        "direct": {
+          "n": 13,
+          "total": 21
+        },
+        "noUnrequested": {
+          "n": 4,
+          "total": 7
+        },
+        "noDirect": {
+          "n": 9,
+          "total": 28
+        },
+        "missedDirect": {
+          "n": 5,
+          "total": 21
+        },
+        "noRelevant": {
+          "n": 5,
+          "total": 21
+        },
+        "anyRelevant": {
+          "n": 16,
+          "total": 21
+        },
+        "article": 0,
+        "contextPrompt": 4,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 28,
+          "total": 28
+        },
+        "topicsOrdered": {
+          "n": 25,
+          "total": 28
+        },
+        "guidesOrdered": {
+          "n": 18,
+          "total": 28
+        },
+        "bothOrdered": {
+          "n": 17,
+          "total": 28
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 2
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 8,
+            "total": 9
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 12,
+          "total": 21
+        }
+      },
+      "improved": 2,
+      "regressed": 0
+    },
+    "saitama": {
+      "before": {
+        "size": 9,
+        "inScopeExact": {
+          "n": 0,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 8,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 1
+        },
+        "coverage": {
+          "n": 0,
+          "total": 9
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 2
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0,
+            "low": 0,
+            "high": 0.7934506856227626
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exactWhenOpened": null
+        },
+        "guideInScope": {
+          "n": 1,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 4
+        },
+        "guideSet": {
+          "n": 4,
+          "total": 9
+        },
+        "guideRecall": {
+          "n": 1,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 1,
+          "total": 2
+        },
+        "requested": 5,
+        "unaddressed": 4,
+        "direct": {
+          "n": 1,
+          "total": 5
+        },
+        "noUnrequested": {
+          "n": 3,
+          "total": 4
+        },
+        "noDirect": {
+          "n": 7,
+          "total": 9
+        },
+        "missedDirect": {
+          "n": 4,
+          "total": 5
+        },
+        "noRelevant": {
+          "n": 4,
+          "total": 5
+        },
+        "anyRelevant": {
+          "n": 1,
+          "total": 5
+        },
+        "article": 0,
+        "contextPrompt": 2,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 9,
+          "total": 9
+        },
+        "topicsOrdered": {
+          "n": 8,
+          "total": 9
+        },
+        "guidesOrdered": {
+          "n": 4,
+          "total": 9
+        },
+        "bothOrdered": {
+          "n": 4,
+          "total": 9
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 1,
+          "total": 5
+        }
+      },
+      "after": {
+        "size": 9,
+        "inScopeExact": {
+          "n": 0,
+          "total": 1
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 8
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 8
+        },
+        "noCandidate": {
+          "n": 8,
+          "total": 8
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 1
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 1
+        },
+        "coverage": {
+          "n": 0,
+          "total": 9
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 2
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0,
+            "low": 0,
+            "high": 0.7934506856227626
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.32440756488388023
+          },
+          "exactWhenOpened": null
+        },
+        "guideInScope": {
+          "n": 1,
+          "total": 5
+        },
+        "guideOutOfScope": {
+          "n": 1,
+          "total": 4
+        },
+        "guideSet": {
+          "n": 4,
+          "total": 9
+        },
+        "guideRecall": {
+          "n": 1,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 1,
+          "total": 2
+        },
+        "requested": 5,
+        "unaddressed": 4,
+        "direct": {
+          "n": 1,
+          "total": 5
+        },
+        "noUnrequested": {
+          "n": 3,
+          "total": 4
+        },
+        "noDirect": {
+          "n": 7,
+          "total": 9
+        },
+        "missedDirect": {
+          "n": 4,
+          "total": 5
+        },
+        "noRelevant": {
+          "n": 4,
+          "total": 5
+        },
+        "anyRelevant": {
+          "n": 1,
+          "total": 5
+        },
+        "article": 0,
+        "contextPrompt": 2,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 9,
+          "total": 9
+        },
+        "topicsOrdered": {
+          "n": 8,
+          "total": 9
+        },
+        "guidesOrdered": {
+          "n": 4,
+          "total": 9
+        },
+        "bothOrdered": {
+          "n": 4,
+          "total": 9
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "blank": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 1
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 1,
+          "total": 5
+        }
+      },
+      "improved": 0,
+      "regressed": 0
+    },
+    "tottori": {
+      "before": {
+        "size": 25,
+        "inScopeExact": {
+          "n": 2,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 15
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 15
+        },
+        "noCandidate": {
+          "n": 15,
+          "total": 15
+        },
+        "abstainInScope": {
+          "n": 6,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 10
+        },
+        "coverage": {
+          "n": 4,
+          "total": 25
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 4
+        },
+        "topicPrecision": {
+          "n": 4,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 4,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 8,
+          "total": 16
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.2,
+            "low": 0.05668215145437519,
+            "high": 0.5098375284633583
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.20388330103584862
+          },
+          "exactWhenOpened": {
+            "p": 0.5,
+            "low": 0.15003898915214947,
+            "high": 0.8499610108478506
+          }
+        },
+        "guideInScope": {
+          "n": 8,
+          "total": 10
+        },
+        "guideOutOfScope": {
+          "n": 4,
+          "total": 15
+        },
+        "guideSet": {
+          "n": 19,
+          "total": 25
+        },
+        "guideRecall": {
+          "n": 10,
+          "total": 12
+        },
+        "guidePrecision": {
+          "n": 10,
+          "total": 14
+        },
+        "requested": 14,
+        "unaddressed": 11,
+        "direct": {
+          "n": 4,
+          "total": 14
+        },
+        "noUnrequested": {
+          "n": 9,
+          "total": 11
+        },
+        "noDirect": {
+          "n": 12,
+          "total": 25
+        },
+        "missedDirect": {
+          "n": 3,
+          "total": 14
+        },
+        "noRelevant": {
+          "n": 4,
+          "total": 14
+        },
+        "anyRelevant": {
+          "n": 10,
+          "total": 14
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 25,
+          "total": 25
+        },
+        "topicsOrdered": {
+          "n": 17,
+          "total": 25
+        },
+        "guidesOrdered": {
+          "n": 19,
+          "total": 25
+        },
+        "bothOrdered": {
+          "n": 13,
+          "total": 25
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 3
+        },
+        "blank": {
+          "exact": {
+            "n": 5,
+            "total": 11
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 6
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 4,
+          "total": 14
+        }
+      },
+      "after": {
+        "size": 25,
+        "inScopeExact": {
+          "n": 4,
+          "total": 10
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 1
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 15
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 15
+        },
+        "noCandidate": {
+          "n": 15,
+          "total": 15
+        },
+        "abstainInScope": {
+          "n": 4,
+          "total": 10
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 10
+        },
+        "coverage": {
+          "n": 6,
+          "total": 25
+        },
+        "exactWhenOpened": {
+          "n": 4,
+          "total": 6
+        },
+        "topicPrecision": {
+          "n": 6,
+          "total": 7
+        },
+        "topicRecall": {
+          "n": 6,
+          "total": 11
+        },
+        "topicF1": {
+          "n": 12,
+          "total": 18
+        },
+        "intervals": {
+          "inScopeExact": {
+            "p": 0.4,
+            "low": 0.16818032970623614,
+            "high": 0.6873262302663417
+          },
+          "outOfScopeOpened": {
+            "p": 0,
+            "low": 0,
+            "high": 0.20388330103584862
+          },
+          "exactWhenOpened": {
+            "p": 0.6666666666666666,
+            "low": 0.299993315138392,
+            "high": 0.9032285888942195
+          }
+        },
+        "guideInScope": {
+          "n": 8,
+          "total": 10
+        },
+        "guideOutOfScope": {
+          "n": 4,
+          "total": 15
+        },
+        "guideSet": {
+          "n": 19,
+          "total": 25
+        },
+        "guideRecall": {
+          "n": 10,
+          "total": 12
+        },
+        "guidePrecision": {
+          "n": 10,
+          "total": 14
+        },
+        "requested": 14,
+        "unaddressed": 11,
+        "direct": {
+          "n": 6,
+          "total": 14
+        },
+        "noUnrequested": {
+          "n": 9,
+          "total": 11
+        },
+        "noDirect": {
+          "n": 10,
+          "total": 25
+        },
+        "missedDirect": {
+          "n": 1,
+          "total": 14
+        },
+        "noRelevant": {
+          "n": 2,
+          "total": 14
+        },
+        "anyRelevant": {
+          "n": 12,
+          "total": 14
+        },
+        "article": 0,
+        "contextPrompt": 0,
+        "suggestionsOnly": 0,
+        "assigned": {
+          "n": 25,
+          "total": 25
+        },
+        "topicsOrdered": {
+          "n": 19,
+          "total": 25
+        },
+        "guidesOrdered": {
+          "n": 19,
+          "total": 25
+        },
+        "bothOrdered": {
+          "n": 15,
+          "total": 25
+        },
+        "explicit": {
+          "exact": {
+            "n": 0,
+            "total": 3
+          },
+          "wrong": 0,
+          "missing": 1,
+          "unavailable": 2
+        },
+        "blank": {
+          "exact": {
+            "n": 6,
+            "total": 11
+          },
+          "wrong": 0,
+          "missing": 0,
+          "unavailable": 5
+        },
+        "otherInputs": 0,
+        "withInputs": {
+          "n": 5,
+          "total": 14
+        }
+      },
+      "improved": 2,
+      "regressed": 0
+    }
+  },
+  "advice": {
+    "reference": {
+      "shift-swap": {
+        "title": "事前に休日を入れ替えるのが振替、働いた後に休むのが代休です",
+        "answer": "あらかじめ休日と勤務日を特定し、適法に入れ替えた場合、もとの休日に働いてもそのことだけでは休日労働になりません。後日代休を取っても、すでに行った法定休日労働の割増賃金は必要です。",
+        "limit": "勤務先の規定や振替の時期、どの日が法定休日かを確認します。週をまたいで法定労働時間を超えれば時間外割増が必要になることもあります。ここでは勤務表上の振替を扱います。",
+        "refs": [
+          "labor.35",
+          "labor.32",
+          "labor.37.1",
+          "workrules.12_2.2"
+        ],
+        "sources": [
+          {
+            "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+            "url": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html"
+          }
+        ]
+      },
+      "care-wages": {
+        "title": "介護休業・介護休暇中の給与は勤務先の規定で確認します",
+        "answer": "働かなかった日や時間を有給にする法律上の義務はありません。会社が給与を出す場合もあります。就業規則や賃金規程で、介護休業と介護休暇のそれぞれを確認してください。",
+        "limit": "実際に働いた時間の賃金は別です。介護休業には要件を満たすと雇用保険から介護休業給付金が出ます。短い用事に使う介護休暇そのものはこの給付の対象になりません。",
+        "refs": [
+          "familycare.11.1",
+          "familycare.16_5.1",
+          "employment.61_4.1"
+        ],
+        "sources": [
+          {
+            "title": "東京都　仕事と介護の両立に関する質問と回答",
+            "url": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/faq"
+          },
+          {
+            "title": "厚生労働省　介護休暇の対象・時間単位と給与",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/"
+          },
+          {
+            "title": "厚生労働省　介護休業給付の対象と申請手続",
+            "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html"
+          }
+        ]
+      },
+      "dismissal-validity": {
+        "title": "予告や手当だけで解雇の有効性は決まりません",
+        "answer": "解雇には客観的に合理的な理由が必要です。それを欠き、社会通念上相当と認められない解雇は、解雇権の濫用として無効です。業務上のけがなどで療養のため休む期間や産前産後の法定休業と、それぞれの終了後30日間には、別の解雇制限もあります。",
+        "limit": "有期契約の途中では、やむを得ない事由が必要です。解雇に至った事情や他の禁止事由は個別に確認します。ここで確認できる制限期間や予告の日数だけでは、具体的な解雇の有効・無効は判定できません。",
+        "refs": [
+          "contract.16.1",
+          "contract.17.1",
+          "labor.19.1",
+          "labor.20.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "pension-workplace": {
+        "title": "肩書だけでは厚生年金の加入は決まりません",
+        "answer": "適用事業所で週の所定時間と月の所定日数の両方が通常の労働者の4分の3以上なら原則加入です。満たさなくても、週20時間以上・原則学生以外で、特定適用事業所や任意に適用を拡大した事業所、国・地方公共団体などで働く場合は対象になり得ます。",
+        "limit": "2026年10月から月額8.8万円以上の要件は撤廃されました。最低賃金の減額特例許可を受ける人の例外、雇用期間・年齢・勤務実態や事業所の区分を勤務先や年金事務所で確認してください。",
+        "refs": [
+          "employeePension.6",
+          "employeePension.9",
+          "employeePension.12"
+        ],
+        "sources": [
+          {
+            "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+            "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+          },
+          {
+            "title": "日本年金機構「短時間労働者の加入要件と4分の3基準」",
+            "url": "https://www.nenkin.go.jp/section/faq/kounen/tekiyoukakudai/tanjikan/shutokuyouken.html"
+          },
+          {
+            "title": "日本年金機構「2026年10月の短時間労働者の賃金要件撤廃」",
+            "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html"
+          }
+        ]
+      },
+      "resident-parts": {
+        "title": "均等割は定額、所得割は前年の所得に応じた額です",
+        "answer": "個人住民税には市町村分と道府県分があり、それぞれに均等割と所得割があります。所得割の計算では、前年の所得から控除を差し引き、税率と税額控除を適用します。",
+        "limit": "均等割だけがかかる場合や、両方とも非課税の場合があります。税額や上乗せは自治体の税率表を確認してください。あわせて徴収される国の森林環境税は別の税目です。",
+        "refs": [
+          "localTax.24.1",
+          "localTax.294.1",
+          "localTax.313.1",
+          "localTax.314_2.1",
+          "localTax.314_3.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　均等割の考え方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html"
+          },
+          {
+            "title": "広島市　所得割の考え方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html"
+          },
+          {
+            "title": "林野庁　森林環境税及び森林環境譲与税",
+            "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+          }
+        ]
+      },
+      "resident-exempt-income": {
+        "title": "遺族年金や障害年金は個人住民税の非課税所得です",
+        "answer": "失業給付や一定の範囲内の通勤手当も非課税です。課税の対象になる老齢年金や給与などの収入とは分けて確認します。",
+        "limit": "ほかの所得があれば住民税がかかることがあります。給付の資格や社会保険の扶養に使う収入の範囲はこの案内では判定できません。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "広島市　個人住民税の非課税所得",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html"
+          }
+        ]
+      },
+      "resident-pension": {
+        "title": "年金からの特別徴収は、要件を満たすと原則として選択できません",
+        "answer": "4月1日に65歳以上で、前年の公的年金等に係る住民税があり、老齢基礎年金等から介護保険料が引かれていることなどを確認します。4月1日に65歳未満ならその年度の年金からは特別徴収されません。",
+        "limit": "対象は老齢・退職を理由とする一定の年金です。対象年金より税額が多い場合など例外があります。給与の特別徴収や年金そのものへの所得税とは別の仕組みです。",
+        "refs": [
+          "localTax.321_7_2.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　年金から特別徴収する要件と選択の可否",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html"
+          },
+          {
+            "title": "広島市　65歳未満の年金と住民税",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html"
+          },
+          {
+            "title": "広島市　住民税の特別徴収に用いる年金",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html"
+          }
+        ]
+      },
+      "local-tax-pension": {
+        "title": "年金から引かれる住民税は、再計算で変わることがあります",
+        "answer": "退職などで給与からの徴収がなくなったり、計算の基礎となる情報が変わったりすると、年金からの徴収額も再計算されることがあります。横浜市では2026年度の徴収方法ごとの配分変更により、税額の合計が同じでも年金からの差し引きが変わる例があります。",
+        "limit": "横浜市の通知書の説明です。個別の変更理由は市区町村に確認してください。年金の所得税や社会保険料の天引きは別の制度です。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+            "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+          }
+        ]
+      },
+      "resident-retirement-pay": {
+        "title": "退職金そのものへの住民税は、通常の給与分とは別に扱います",
+        "answer": "一定の退職手当等は、給与などと区分して支払時に住民税が差し引かれます。原則として、受け取るべき日の属する年の1月1日の住所地の市区町村に納める仕組みです。",
+        "limit": "すでにこの方法で課税された退職所得と、退職前の給与に基づく翌年度の課税は別です。死亡退職金や、年金形式での受け取りは扱いません。",
+        "refs": [
+          "localTax.328.1",
+          "localTax.328_2.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　退職手当と住民税",
+            "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html"
+          }
+        ]
+      },
+      "resident-salary": {
+        "title": "給与の特別徴収は、通常6月から翌年5月までです",
+        "answer": "市区町村から指定を受けた勤務先が、通知された月ごとの住民税を給与から差し引いて納めます。原則として前年の所得をもとに決まった額を扱います。",
+        "limit": "通知の時期や税額によっては12回に分かれません。転職・退職や年度途中の変更は、最新の特別徴収税額通知書と給与明細で確認してください。",
+        "refs": [
+          "localTax.313.1",
+          "localTax.321_3.1",
+          "localTax.321_4.1",
+          "localTax.321_5.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　給与からの特別徴収",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html"
+          }
+        ]
+      },
+      "child-delay": {
+        "title": "児童手当の申請が遅れたら",
+        "answer": "原則は申請した月の翌月分からで、遅れた月分を受け取れないことがあります。月末近くの出生や転入では15日以内の特例が関わるため、早めに申請先へ確認してください。",
+        "limit": "出生・転入の時期、受理日や、やむを得ない事情の有無によって扱いが変わります。",
+        "refs": [
+          "childPay.8.2",
+          "childPay.8.3"
+        ],
+        "sources": [
+          {
+            "title": "こども家庭庁「児童手当制度のご案内」",
+            "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai"
+          }
+        ]
+      },
+      "road-accident": {
+        "title": "事故が起きたら、まず停止し、人の安全を確保します",
+        "answer": "自転車も含め、事故に関係した運転者は直ちに止まり、けが人を救護し、二次事故を防ぐ措置を取ります。けが人がいれば119番へ。けが人が見当たらなくても、警察官が現場にいなければ直ちに110番で警察に連絡してください。",
+        "limit": "現場の警察官に報告するときも、場所、発生時刻、けがや破損の状況、講じた措置などを伝えます。責任割合の判断は別です。",
+        "refs": [
+          "traffic.72.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+            "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"
+          }
+        ]
+      },
+      "bike-lane": {
+        "title": "自転車は車道の左側が原則です",
+        "answer": "歩道と車道が分かれていれば、原則は車道です。車両通行帯がなければ道路の左端に寄り、あれば原則いちばん左の通行帯を走ります。普通自転車には歩道を使える例外があります。",
+        "limit": "自転車道のある道路では、普通自転車は原則その自転車道を使います。道路標識や進行方向、道路の構造も確認してください。歩道に出られる条件は別に確認できます。",
+        "refs": [
+          "traffic.17.1",
+          "traffic.17.4",
+          "traffic.18.1",
+          "traffic.20.1",
+          "traffic.63_3.1",
+          "traffic.63_4.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "road-payment": {
+        "title": "反則金は取締りの現場で警察官に払うものではありません",
+        "answer": "違反を認めるときは、青切符と一緒に渡された納付書を銀行や郵便局などの窓口へ持参し、原則として告知の翌日から7日以内に仮納付します。現場で現金を求められたら渡さず、不審な場合は110番へ。",
+        "limit": "仮納付せず後日正式な通告を受けた場合は、原則その翌日から10日以内の納付という別の段階です。手元の書面の種類と記載期限を確認してください。刑事罰の罰金とは区別します。",
+        "refs": [
+          "traffic.126.1",
+          "traffic.128.1",
+          "traffic.129.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の新しい制度」青切符と手続",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
+          },
+          {
+            "title": "警察庁「自転車の反則金名目の詐欺に注意」",
+            "url": "https://www.npa.go.jp/bureau/traffic/shidou/fraud-alert.html"
+          }
+        ]
+      },
+      "bike-phone": {
+        "title": "ハンドルに固定していても、走行中のスマホ画面の注視は禁止です",
+        "answer": "自転車を運転しながら画面を見続けたり、手で保持する必要がある機器で通話したりすることは原則禁止です。地図やメッセージは、安全な場所に停止してから確認してください。",
+        "limit": "固定した端末でも、注視によって実際に交通の危険を生じさせた場合は刑事手続の対象になり得ます。個別の違反認定や罰則は別です。",
+        "refs": [
+          "traffic.71.1",
+          "traffic.70.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-audio": {
+        "title": "運転に必要な音や声が聞こえない状態にしてはいけません",
+        "answer": "自転車でイヤホンを着けているという事実だけでは違反の有無は決まりません。片耳や骨伝導でも、安全に必要な車の音や警告が聞こえない状態での運転は避けてください。",
+        "limit": "聞こえ方と地域の公安委員会規則が関わります。危険が生じた場合などは取締りの対象になり得ます。機種だけで可否は決められません。",
+        "refs": [
+          "traffic.71.1",
+          "traffic.70.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-stop": {
+        "title": "自転車に乗っているときは「止まれ」の指定に従います",
+        "answer": "乗車中、交通整理のない交差点で一時停止の指定があれば、停止線の直前で完全に止まります。線がなければ交差点の直前です。徐行だけでは足りません。止まった後も交差する車両などの進行を妨げないようにします。",
+        "limit": "二輪・三輪の自転車を降りて押して歩く人は、側車付きや他の車両をけん引する場合を除き、歩行者として扱われます。歩行者でも左右の安全を確認し、従うべき信号や警察官の指示を守ってください。",
+        "refs": [
+          "traffic.43.1",
+          "traffic.2.3"
+        ],
+        "sources": [
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          },
+          {
+            "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html"
+          }
+        ]
+      },
+      "road-crossing": {
+        "title": "横断しようとする歩行者がいれば手前で止まります",
+        "answer": "車や自転車で信号のない横断歩道へ近づくとき、渡る人がいないと明らかでなければ直前で止まれる速度で進みます。進路を横断中、または横断しようとする人がいれば、直前で一時停止し通行を妨げません。",
+        "limit": "停止線があればその直前です。横断歩道上やすぐ手前で停止中の車の横を通って前に出る場合も、前に出る前に一時停止します。ここでは横断が信号等で禁止されていない場面を扱います。",
+        "refs": [
+          "traffic.38.1",
+          "traffic.38.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「横断歩道は歩行者優先です」",
+            "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html"
+          }
+        ]
+      },
+      "bike-course": {
+        "title": "危険行為を繰り返すと自転車運転者講習を命じられる場合があります",
+        "answer": "14歳以上の人が対象となる危険行為で3年以内に2回以上検挙される、または事故を起こすなどしたときは、公安委員会が必要性を判断して講習を命じることがあります。",
+        "limit": "対象の危険行為に当たるか、記録の内容や時期を確認してください。単に指導警告を2回受けたというだけで講習が確定するわけではありません。",
+        "refs": [
+          "traffic.108_3_5.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          },
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          }
+        ]
+      },
+      "bike-turn": {
+        "title": "自転車の右折は、交差点の左端から二段階で",
+        "answer": "自転車は前もってできる限り左端に寄り、交差点の端に沿って徐行します。信号がある場合はまず対面の信号に従って直進し、向きを変え、新しい進行方向の信号に従います。",
+        "limit": "自転車横断帯が交差点やその付近にある場合は、その横断帯を使う決まりがあります。現場の標識や通行の指示も優先してください。",
+        "refs": [
+          "traffic.34.3",
+          "traffic.63_7.1",
+          "traffic.7.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-crossing": {
+        "title": "自転車横断帯が近くにあれば、そこを通ります",
+        "answer": "自転車で道路を横断するときは、付近の自転車横断帯を使います。交差点を通行しようとする場合も、その交差点か付近に自転車横断帯があれば、そこを進行します。",
+        "limit": "横断歩道とは別の表示です。自転車横断帯があっても、信号や警察官等の指示に従い、安全確認が必要です。",
+        "refs": [
+          "traffic.63_6.1",
+          "traffic.63_7.1",
+          "traffic.7.1"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          }
+        ]
+      },
+      "bike-night": {
+        "title": "夜間は明るい商店街でもライトを点灯します",
+        "answer": "日没から日出までに道路を自転車で走るときは、前照灯などの灯火をつけます。街灯や店舗の明かりがあるだけでは、無灯火で走れません。",
+        "limit": "必要な灯火の種類や性能は、走る場所の都道府県公安委員会の規則を確認してください。後方の反射器材や尾灯の扱いは別に確認が必要です。",
+        "refs": [
+          "traffic.52.1",
+          "trafficOrder.18.1"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-strip": {
+        "title": "自転車が使えるのは左側の路側帯です",
+        "answer": "歩行者用など、軽車両の通行を禁じる標示がある路側帯は使えません。左側でも歩行者の通行を著しく妨げる場合は通れません。",
+        "limit": "通行できるときも、歩行者を妨げない速度と方法で進みます。歩道と路側帯は別の場所です。",
+        "refs": [
+          "traffic.17_3.1",
+          "traffic.17_3.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-signal": {
+        "title": "「歩行者・自転車専用」の表示を最初に確認します",
+        "answer": "進む方向にこの表示のある信号があれば、車道からでも歩道からでも、その専用信号に従います。専用の表示がなく車両用と歩行者用の両方があるとき、車道を進む自転車は車両用、歩道から横断歩道を進む普通自転車は歩行者用に従います。",
+        "limit": "対面する信号を確認します。警察官等による交通整理には従ってください。信号の区別だけで歩道通行や横断が許されるとは限りません。",
+        "refs": [
+          "traffic.7.1",
+          "trafficOrder.2.1",
+          "trafficOrder.2.4",
+          "trafficOrder.2.5"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          },
+          {
+            "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+            "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+          }
+        ]
+      },
+      "bike-points": {
+        "title": "自転車の違反で、自動車免許の違反点数は付きません",
+        "answer": "ただし、重大な事故や飲酒運転などで、自動車等を運転することが著しく危険と公安委員会が認めるときは、運転免許の停止処分が行われることがあります。",
+        "limit": "免許の点数と、自転車の反則金・刑事手続・運転者講習は別の制度です。原付やペダル付き電動バイクは対象外です。",
+        "refs": [
+          "traffic.103.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-walk": {
+        "title": "歩道を通れる場合も、歩行者の通行を妨げるときは一時停止します",
+        "answer": "普通自転車は原則、歩道の中央より車道側を、すぐ止まれる速度で進みます。自転車が通る部分の指定があればそこを使います。",
+        "limit": "指定部分を使う、または使おうとする歩行者がいなければ、その歩道の状況に応じた安全な速度と方法で進めます。歩道通行自体が認められる条件も確認してください。",
+        "refs": [
+          "traffic.63_4.1",
+          "traffic.63_4.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          },
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          }
+        ]
+      },
+      "bike-warning": {
+        "title": "指導警告は、違反や危険を知らせ再発を防ぐためのものです",
+        "answer": "警察庁は自転車の違反には原則として指導警告を行い、事故に結び付くような危険な違反は検挙の対象にすると説明しています。指導警告が複数回あったことだけで処分されるわけではありません。",
+        "limit": "反則金を伴う青切符や、危険行為を繰り返した人に対する運転者講習の制度とは別です。個別の取締りの有無を予測することはできません。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車の新しい制度」青切符と手続",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
+          }
+        ]
+      },
+      "bike-reverse": {
+        "title": "車道の右側を逆向きに走ると、交差点で見落とされやすくなります",
+        "answer": "自転車も車道では左側を通ります。車や自転車が出てくる交差点では、想定と逆から来る自転車が死角に入り、出会い頭の衝突につながります。",
+        "limit": "車道の通行方向の説明です。歩道を通行できる例外や一方通行の補助標識などは別に確認します。",
+        "refs": [
+          "traffic.17.4",
+          "traffic.18.1"
+        ],
+        "sources": [
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-umbrella": {
+        "title": "傘を固定しても、視界・操作・積載制限を確認する必要があります",
+        "answer": "傘が視野を遮ったり操作を妨げたりする場合や、都道府県ごとの積載制限を超える場合は違反になり得ます。手で持たず固定器具を使うだけで許されるとはいえません。",
+        "limit": "雨具はハンドルとブレーキを両手で扱えるものを選び、地域の公安委員会規則も確認してください。危険が生じた場合などには取締りの可能性があります。",
+        "refs": [
+          "traffic.57.2",
+          "traffic.70.1",
+          "traffic.71.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-passenger": {
+        "title": "同乗できる人数と年齢は、地域の規則と自転車の種類で変わります",
+        "answer": "自転車の二人乗りは原則禁止です。例えば16歳以上の保護者が就学前の子を幼児用座席に乗せる場合に例外があります。小学生はこの例外には入りません。人数の上限は、都道府県と、幼児2人同乗用など車体や座席の仕様を確認してください。",
+        "limit": "都道府県の公安委員会規則で細部が異なります。警察庁は、幼児用座席に小学生を乗せたことだけでは通常、取締りを行わないと説明しています。通行を許可する意味はありません。",
+        "refs": [
+          "traffic.57.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          },
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          }
+        ]
+      },
+      "road-facing": {
+        "title": "「人は右、車は左」は、お互いが向き合うためです",
+        "answer": "車両は原則として道路の中央より左を通ります。歩道や十分な幅の路側帯と車道の区別がない道路では、歩行者は原則右端です。車と人が向き合って通れるように、1949年11月に歩行者の通る側が変わりました。",
+        "limit": "歩道などと車道が分かれていれば、歩行者は原則として歩道などを通ります。区別のない道路でも、右端が危険な場合などは左端に寄ることができます。実施時期は警察白書の記述です。",
+        "refs": [
+          "traffic.10.1",
+          "traffic.10.2",
+          "traffic.17.4",
+          "traffic.17.5"
+        ],
+        "sources": [
+          {
+            "title": "警察庁　昭和52年警察白書・道路交通取締法と対面交通の実施",
+            "url": "https://www.npa.go.jp/hakusyo/s52/s520600.html"
+          },
+          {
+            "title": "警察庁「道路交通法の新旧対照」第10条・歩行者等の通行方法（PDF 124ページ）",
+            "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20241101_24.pdf#page=124"
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "shift-swap": {
+        "title": "事前に休日を入れ替えるのが振替、働いた後に休むのが代休です",
+        "answer": "あらかじめ休日と勤務日を特定し、適法に入れ替えた場合、もとの休日に働いてもそのことだけでは休日労働になりません。後日代休を取っても、すでに行った法定休日労働の割増賃金は必要です。",
+        "limit": "勤務先の規定や振替の時期、どの日が法定休日かを確認します。週をまたいで法定労働時間を超えれば時間外割増が必要になることもあります。ここでは勤務表上の振替を扱います。",
+        "refs": [
+          "labor.35",
+          "labor.32",
+          "labor.37.1",
+          "workrules.12_2.2"
+        ],
+        "sources": [
+          {
+            "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+            "url": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html"
+          }
+        ]
+      },
+      "labor-desk": {
+        "title": "総合労働相談コーナーでは、無料・予約不要で職場の問題を相談できます",
+        "answer": "解雇、労働条件、いじめ・嫌がらせなどについて、電話や面談で相談を受け、担当部署や助言・指導、あっせんなどの手続を案内します。労働者も事業主も利用できます。",
+        "limit": "大阪労働局の窓口は匿名でも相談できます。他地域の匿名対応や、具体的な手続を進める際の本人確認は利用先に確認してください。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "厚生労働省　総合労働相談コーナーと案内の範囲",
+            "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"
+          },
+          {
+            "title": "大阪労働局　総合労働相談コーナーの相談方法と匿名での利用",
+            "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/roudoukyoku/kanren_shisetsu/corner.html"
+          }
+        ]
+      },
+      "pay-method": {
+        "title": "賃金は原則として本人に全額を毎月一定の日に支払います",
+        "answer": "原則は、通貨で、本人に直接、全額を、毎月1回以上、一定の期日に支払うことです。自社製品などの現物支給は、法令や労働協約に別段の定めがある場合などを除き認められません。額には最低賃金法による下限があります。",
+        "limit": "法令や書面の労使協定に基づく一定の控除には例外があります。共済掛金などを引かれている場合は協定の内容と明細を確認してください。本人の同意を得た口座振込や賞与等の支払時期にも例外があります。",
+        "refs": [
+          "labor.24.1",
+          "labor.24.2",
+          "workrules.7_2.1",
+          "wage.4.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「賃金の額と支払方法」",
+            "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html"
+          },
+          {
+            "title": "埼玉県　賃金からの天引き",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html"
+          },
+          {
+            "title": "厚生労働省　賃金の現物支給と労働協約",
+            "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_18.html"
+          }
+        ]
+      },
+      "work-renewal": {
+        "title": "有期契約の雇止めと無期転換の申込みは別に確認します",
+        "answer": "反復更新で無期雇用と実質的に同じ場合や、更新を期待する合理的な理由がある場合は、満了までに更新を申し込むか、満了後遅滞なく再契約を申し込んでください。拒否に客観的に合理的な理由がなく、社会通念上も相当でないときは、従前と同じ条件で承諾したものとみなされます。",
+        "limit": "更新を望む場合は速やかに意思表示し、契約や更新時の説明の記録を残してください。同じ使用者との有期契約の通算が5年を超える場合などの無期転換には別途申込みが必要です。実際の雇止めの有効性はここでは判定しません。",
+        "refs": [
+          "contract.19.1",
+          "contract.18.1"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　契約の更新と雇止め",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html"
+          },
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "renewal-notice": {
+        "title": "雇止めの予告は、更新回数と継続期間を確認します",
+        "answer": "有期労働契約を3回以上更新した場合、または採用から1年を超えて継続勤務している場合、使用者は原則として契約満了日の少なくとも30日前までに雇止めを予告する必要があります。",
+        "limit": "あらかじめ更新しない旨を明示していた契約は除かれます。予告の有無だけで更新の可否は決まりません。期間途中の解雇予告手当とも別の問題です。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "厚生労働省　有期雇用労働者の雇止めの事前予告（PDF 45頁）",
+            "url": "https://www.mhlw.go.jp/content/11901000/001211122.pdf#page=45"
+          },
+          {
+            "title": "埼玉県　契約の更新と雇止め",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-191.html"
+          }
+        ]
+      },
+      "part-rules": {
+        "title": "パートにも、適用される就業規則を用意します",
+        "answer": "就業規則の作成義務は、パートなどを含めて常時10人以上の労働者を使う事業場が対象です。通常の就業規則をパートに適用しない場合は、パート用の規則を別に整えます。",
+        "limit": "共通の規則を適用できる場合もあります。対象者や適用範囲を書き分け、就業規則の作成・変更時の意見聴取や届出も確認してください。",
+        "refs": [
+          "labor.89.1",
+          "labor.90.1"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　パートタイム労働者と就業規則",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-188.html"
+          }
+        ]
+      },
+      "break-freedom": {
+        "title": "休憩時間は原則として自由に使えます",
+        "answer": "使用者は原則として休憩時間を自由に利用させなければなりません。休憩中の私用電話については、仕事から離れて休めるか、場所や機器の使い方に関する社内規程も確認してください。",
+        "limit": "職種による例外や、個別の施設・情報管理ルールの効力までは判断していません。電話番として職務上の応対を求められる場合とは区別します。",
+        "refs": [
+          "labor.34.3"
+        ],
+        "sources": [
+          {
+            "title": "山梨労働局「休憩？手待ち時間？？」",
+            "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/26.html"
+          }
+        ]
+      },
+      "leave-buy": {
+        "title": "退職時に残った年休の買い取りが一律に義務になるわけではありません",
+        "answer": "退職や時効で消える年休について、会社が任意で金銭を支給することがあります。労働基準法が会社に買い取りを義務づけるものではありません。",
+        "limit": "在職中の年休取得を妨げる扱いは認められません。退職日までに取得できる日と、就業規則や労働契約に支給の定めがあるかを先に確認してください。",
+        "refs": [
+          "labor.39.5"
+        ],
+        "sources": [
+          {
+            "title": "長野労働局　年次有給休暇に関する相談・退職時の取扱い（PDF 11頁）",
+            "url": "https://jsite.mhlw.go.jp/nagano-roudoukyoku/content/contents/roudoujyouken_handbook202602-19.pdf#page=11"
+          },
+          {
+            "title": "厚生労働省　年次有給休暇の付与と不利益な取扱い",
+            "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/yukyu/q1.html"
+          }
+        ]
+      },
+      "leave-timing": {
+        "title": "休みたい日が重なっても、先着順だけで年休を断れるとは限りません",
+        "answer": "年休は原則として本人の希望する時季に与えます。事業の正常な運営を妨げる場合には、使用者が別の時季に変更できます。",
+        "limit": "業務の内容や繁忙の程度、代替要員の確保など具体的な事情を確認します。年休をいつ取るかと、何日付与されるかを分けて考えます。",
+        "refs": [
+          "labor.39.5"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　年休の時季変更権",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-162.html"
+          }
+        ]
+      },
+      "parent-refusal": {
+        "title": "会社に規定がなくても、育児休業を申し出られる場合があります",
+        "answer": "事業主は、法律上の要件を満たす人の申出を、社内制度がないという理由だけで拒めません。子の年齢、雇用契約と、労使協定での除外に該当するかを確認してください。",
+        "limit": "通常の育児休業の案内です。産後休業や出生時育児休業とは別です。申出の記録を残し、必要に応じて都道府県労働局の雇用環境・均等部（室）などに相談を。",
+        "refs": [
+          "familycare.5.1",
+          "familycare.6.1"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　育児休業制度と事業主の対応",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-193.html"
+          }
+        ]
+      },
+      "care-wages": {
+        "title": "介護休業・介護休暇中の給与は勤務先の規定で確認します",
+        "answer": "働かなかった日や時間を有給にする法律上の義務はありません。会社が給与を出す場合もあります。就業規則や賃金規程で、介護休業と介護休暇のそれぞれを確認してください。",
+        "limit": "実際に働いた時間の賃金は別です。介護休業には要件を満たすと雇用保険から介護休業給付金が出ます。短い用事に使う介護休暇そのものはこの給付の対象になりません。",
+        "refs": [
+          "familycare.11.1",
+          "familycare.16_5.1",
+          "employment.61_4.1"
+        ],
+        "sources": [
+          {
+            "title": "東京都　仕事と介護の両立に関する質問と回答",
+            "url": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/faq"
+          },
+          {
+            "title": "厚生労働省　介護休暇の対象・時間単位と給与",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/"
+          },
+          {
+            "title": "厚生労働省　介護休業給付の対象と申請手続",
+            "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html"
+          }
+        ]
+      },
+      "trial-grounds": {
+        "title": "試用期間中も、採用を打ち切る理由の確認が必要です",
+        "answer": "雇用契約が成立していれば、試用中でも理由なく解雇することはできません。採用時には把握できなかった事情や、適性・勤務状況などと就業規則・契約の条件を照らして確認します。",
+        "limit": "試用期間中の人でも、引き続き14日を超えて使用された場合、試用だけを理由に解雇予告の適用から外すことはできません。予告の要否と本採用拒否の有効性は別に確認します。",
+        "refs": [
+          "contract.16.1",
+          "labor.21",
+          "labor.20.1"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　試用期間中の解雇",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1204-151.html"
+          },
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "fixed-pay": {
+        "title": "有期雇用の途中で解雇された場合、残りの期間の賃金や損害は個別に確認します",
+        "answer": "期間満了前の解雇には、やむを得ない事由が必要です。その事由が使用者の過失によって生じた場合には、損害賠償が問題になります。",
+        "limit": "残期間の給与全額が一律に支払われるとは限りません。解雇の効力、損害の発生、配置転換などの対応を確認してください。契約更新の拒否とは場面が異なります。",
+        "refs": [
+          "contract.17.1",
+          "civil.628.1"
+        ],
+        "sources": [
+          {
+            "title": "埼玉県　有期労働契約を期間途中で終了した場合の賃金",
+            "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-190.html"
+          },
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "dismissal-validity": {
+        "title": "予告や手当だけで解雇の有効性は決まりません",
+        "answer": "解雇には客観的に合理的な理由が必要です。それを欠き、社会通念上相当と認められない解雇は、解雇権の濫用として無効です。業務上のけがなどで療養のため休む期間や産前産後の法定休業と、それぞれの終了後30日間には、別の解雇制限もあります。",
+        "limit": "有期契約の途中では、やむを得ない事由が必要です。解雇に至った事情や他の禁止事由は個別に確認します。ここで確認できる制限期間や予告の日数だけでは、具体的な解雇の有効・無効は判定できません。",
+        "refs": [
+          "contract.16.1",
+          "contract.17.1",
+          "labor.19.1",
+          "labor.20.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "dismissal-days": {
+        "title": "解雇予告の日数が不足すれば原則として手当が必要です",
+        "answer": "原則は少なくとも30日前の予告です。予告した日の翌日から、休日も含めた暦日で数えます。例えば20日前の予告なら、足りない10日分以上の平均賃金を支払う必要があります。",
+        "limit": "予告しないで即時に解雇する場合は、原則として申渡しと同時に30日分以上の平均賃金を支払います。予告の適用除外や除外認定が関わる場合、解雇自体の有効性は別に確認します。",
+        "refs": [
+          "labor.20.1",
+          "labor.20.2",
+          "labor.21",
+          "labor.12.1",
+          "civil.140.1",
+          "civil.141.1"
+        ],
+        "sources": [
+          {
+            "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+            "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html"
+          },
+          {
+            "title": "厚生労働省「労働契約の終了に関するルール」",
+            "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+          }
+        ]
+      },
+      "pension-workplace": {
+        "title": "肩書だけでは厚生年金の加入は決まりません",
+        "answer": "適用事業所で週の所定時間と月の所定日数の両方が通常の労働者の4分の3以上なら原則加入です。満たさなくても、週20時間以上・原則学生以外で、特定適用事業所や任意に適用を拡大した事業所、国・地方公共団体などで働く場合は対象になり得ます。",
+        "limit": "2026年10月から月額8.8万円以上の要件は撤廃されました。最低賃金の減額特例許可を受ける人の例外、雇用期間・年齢・勤務実態や事業所の区分を勤務先や年金事務所で確認してください。",
+        "refs": [
+          "employeePension.6",
+          "employeePension.9",
+          "employeePension.12"
+        ],
+        "sources": [
+          {
+            "title": "日本年金機構「社会保険の適用事業所と被保険者」",
+            "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html"
+          },
+          {
+            "title": "日本年金機構「短時間労働者の加入要件と4分の3基準」",
+            "url": "https://www.nenkin.go.jp/section/faq/kounen/tekiyoukakudai/tanjikan/shutokuyouken.html"
+          },
+          {
+            "title": "日本年金機構「2026年10月の短時間労働者の賃金要件撤廃」",
+            "url": "https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202610/100104.html"
+          }
+        ]
+      },
+      "resident-parts": {
+        "title": "均等割は定額、所得割は前年の所得に応じた額です",
+        "answer": "個人住民税には市町村分と道府県分があり、それぞれに均等割と所得割があります。所得割の計算では、前年の所得から控除を差し引き、税率と税額控除を適用します。",
+        "limit": "均等割だけがかかる場合や、両方とも非課税の場合があります。税額や上乗せは自治体の税率表を確認してください。あわせて徴収される国の森林環境税は別の税目です。",
+        "refs": [
+          "localTax.24.1",
+          "localTax.294.1",
+          "localTax.313.1",
+          "localTax.314_2.1",
+          "localTax.314_3.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　均等割の考え方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html"
+          },
+          {
+            "title": "広島市　所得割の考え方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html"
+          },
+          {
+            "title": "林野庁　森林環境税及び森林環境譲与税",
+            "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+          }
+        ]
+      },
+      "resident-liability": {
+        "title": "個人住民税は1月1日の住所と前年の所得から確認します",
+        "answer": "年の初めに市区町村に住所がある人には、原則として均等割と所得割がかかります。非課税の要件があり、住所があっても必ず両方を払うわけではありません。",
+        "limit": "住所がなくても事務所や家屋敷などがあると均等割がかかる場合があります。自治体に前年の合計所得や扶養人数を伝えて確認してください。",
+        "refs": [
+          "localTax.294.1",
+          "localTax.295.1",
+          "localTax.313.1",
+          "localTax.318.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　個人住民税を負担する人と税の区分",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006253.html"
+          }
+        ]
+      },
+      "tax-year-local": {
+        "title": "住民税の計算には前年の所得を使います",
+        "answer": "例えば2026年度の個人住民税は2025年1月から12月の所得を基に計算します。退職して今の収入がなくても、前年の所得によっては課税されます。",
+        "limit": "給付や学費の支援などで使う課税年度、基準日、世帯の範囲は制度ごとに違います。案内書に書かれた年度と自治体の課税証明書を照合してください。",
+        "refs": [
+          "localTax.313.1",
+          "localTax.318.1"
+        ],
+        "sources": [
+          {
+            "title": "台東区「課税の内容に関する質問」",
+            "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html"
+          }
+        ]
+      },
+      "resident-certificate": {
+        "title": "所得証明書は、収入の年と証明の年度を区別して確認します",
+        "answer": "広島市の所得証明書には、前年の所得、給与や公的年金等の収入、住民税の所得控除、住民税や森林環境税の税額などが載ります。例えば2026年度分は2025年中の所得の証明です。",
+        "limit": "自治体によって書類名や記載内容が違います。所得・課税内容の証明と税を納めたことの証明は用途が異なるため、提出先に必要な項目を確認してください。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "広島市　所得証明書に記載される情報",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006239.html"
+          },
+          {
+            "title": "広島市　収入や所得を証明する書類",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006246.html"
+          }
+        ]
+      },
+      "local-tax-post": {
+        "title": "住民税の納税通知書は年度と自治体で発送日が変わります",
+        "answer": "個人住民税の通知は、市区町村の該当年度の案内で確認します。例えば横浜市の2026年度（令和8年度）の市民税・県民税・森林環境税の納税通知書は6月1日発送と案内されています。",
+        "limit": "横浜市のこの年度の例です。到着には数日かかることがあります。給与から特別徴収される場合の勤務先経由の通知や、他の自治体・年度にはこの日付を当てはめません。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+            "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+          }
+        ]
+      },
+      "local-tax-salary": {
+        "title": "勤務先経由の個人住民税の通知は、給与の特別徴収の案内を確認",
+        "answer": "例えば横浜市は2026年度の市民税・県民税の特別徴収税額通知書を5月18日発送と案内しています。納税義務者用の通知は勤務先を通じて受け取ります。",
+        "limit": "自治体や年度ごとに異なるため、詳細は該当する市区町村と勤務先に確認してください。給与から引かれる場合の例で、普通徴収や年金からの徴収とは区別します。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "横浜市　個人住民税の特別徴収、令和8年度の発送日",
+            "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/20120330144100.html"
+          }
+        ]
+      },
+      "resident-direct": {
+        "title": "自分で払う普通徴収では、自治体の納税通知書で各期の納期限を確認します",
+        "answer": "給与や年金から引かれる特別徴収と、自分で納める普通徴収があります。普通徴収の法律上の原則は6月・8月・10月・翌年1月ですが、条例で異なる時期を定めることができます。例えば広島市は6月・8月・10月・12月の4期で、納付書や口座振替などを使えます。",
+        "limit": "市町村民税の年税額が均等割相当額以下なら法律上の原則は6月中です。地域や通知時期で異なるため、実際の支払日は手元の通知を優先してください。",
+        "refs": [
+          "localTax.319.1",
+          "localTax.320.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　普通徴収の納期と支払方法",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028117/1003138.html"
+          }
+        ]
+      },
+      "resident-salary": {
+        "title": "給与の特別徴収は、通常6月から翌年5月までです",
+        "answer": "市区町村から指定を受けた勤務先が、通知された月ごとの住民税を給与から差し引いて納めます。原則として前年の所得をもとに決まった額を扱います。",
+        "limit": "通知の時期や税額によっては12回に分かれません。転職・退職や年度途中の変更は、最新の特別徴収税額通知書と給与明細で確認してください。",
+        "refs": [
+          "localTax.313.1",
+          "localTax.321_3.1",
+          "localTax.321_4.1",
+          "localTax.321_5.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　給与からの特別徴収",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html"
+          }
+        ]
+      },
+      "resident-medical": {
+        "title": "医療費控除は住民税の所得割にも反映されます",
+        "answer": "本人や生計を一にする家族のために支払った対象の医療費から、保険金などの補てん分を除きます。通常の控除額は、そこから10万円と総所得金額等の5％の少ない方を差し引いた正の額で、上限は200万円です。",
+        "limit": "医療費や控除額がそのまま戻るわけではありません。セルフメディケーション税制との併用はできません。所得税で確定申告をしたかも確認してください。",
+        "refs": [
+          "localTax.314_2.1",
+          "localTax.317_3.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　住民税の医療費控除",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006242.html"
+          }
+        ]
+      },
+      "forest-purpose": {
+        "title": "森林環境税は全国の森林整備などを支える国税です",
+        "answer": "2024年度から、市町村が個人住民税の均等割とあわせて課税対象者1人につき年1,000円を徴収します。森林環境税は国税で、森林環境譲与税の仕組みを通じて自治体に配分されます。",
+        "limit": "横浜市の「横浜みどり税」は緑の保全と創出、神奈川県の「水源環境保全税」は水源環境の保全・再生が目的の地方税の上乗せです。お住まいの自治体での非課税要件や合計額は別に確認してください。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "林野庁　森林環境税及び森林環境譲与税",
+            "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+          },
+          {
+            "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+            "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+          }
+        ]
+      },
+      "resident-enquiry": {
+        "title": "住民税の課税内容は、納税通知書を出した市区町村に確認します",
+        "answer": "まず通知書の税目、年度、発行元、変更通知かを見比べてください。個人住民税なら、1月1日に住所がある市のほか、別の市に事務所や家屋敷があって均等割がかかる場合があります。さいたま市では住所と事務所が別の区で2通届く例もあります。通数だけで二重課税とは決められません。",
+        "limit": "税目が違えば担当も変わります。広島市の例では通常の課税は市税事務所など、給与からの特別徴収は市の担当が窓口です。重複や支払額の疑問は各発行元へ。納期限と不服申立ての教示欄も確認してください。",
+        "refs": [
+          "localTax.294.1",
+          "localTax.318.1",
+          "appeals.82.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　住民税の相談内容別の連絡先",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1002283.html"
+          },
+          {
+            "title": "広島市　個人住民税の決定内容の確認と審査請求",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1006255.html"
+          },
+          {
+            "title": "さいたま市　別の市からも納税通知書が届いた場合",
+            "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p002717.html"
+          },
+          {
+            "title": "さいたま市　同じ市で通知書が複数になる例",
+            "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p001722.html"
+          }
+        ]
+      },
+      "resident-retirement-pay": {
+        "title": "退職金そのものへの住民税は、通常の給与分とは別に扱います",
+        "answer": "一定の退職手当等は、給与などと区分して支払時に住民税が差し引かれます。原則として、受け取るべき日の属する年の1月1日の住所地の市区町村に納める仕組みです。",
+        "limit": "すでにこの方法で課税された退職所得と、退職前の給与に基づく翌年度の課税は別です。死亡退職金や、年金形式での受け取りは扱いません。",
+        "refs": [
+          "localTax.328.1",
+          "localTax.328_2.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　退職手当と住民税",
+            "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html"
+          }
+        ]
+      },
+      "resident-pension": {
+        "title": "年金からの特別徴収は、要件を満たすと原則として選択できません",
+        "answer": "4月1日に65歳以上で、前年の公的年金等に係る住民税があり、老齢基礎年金等から介護保険料が引かれていることなどを確認します。4月1日に65歳未満ならその年度の年金からは特別徴収されません。",
+        "limit": "対象は老齢・退職を理由とする一定の年金です。対象年金より税額が多い場合など例外があります。給与の特別徴収や年金そのものへの所得税とは別の仕組みです。",
+        "refs": [
+          "localTax.321_7_2.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　年金から特別徴収する要件と選択の可否",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html"
+          },
+          {
+            "title": "広島市　65歳未満の年金と住民税",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html"
+          },
+          {
+            "title": "広島市　住民税の特別徴収に用いる年金",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html"
+          }
+        ]
+      },
+      "resident-exempt-income": {
+        "title": "遺族年金や障害年金は個人住民税の非課税所得です",
+        "answer": "失業給付や一定の範囲内の通勤手当も非課税です。課税の対象になる老齢年金や給与などの収入とは分けて確認します。",
+        "limit": "ほかの所得があれば住民税がかかることがあります。給付の資格や社会保険の扶養に使う収入の範囲はこの案内では判定できません。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "広島市　個人住民税の非課税所得",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html"
+          }
+        ]
+      },
+      "pension-slip-office": {
+        "title": "日本年金機構の源泉徴収票は「ねんきんネット」で再交付を申請できます",
+        "answer": "日本年金機構から受け取った老齢年金の場合は、「ねんきんネット」にログインして通知書の再交付申請から年分を指定します。",
+        "limit": "別の支払元からの年金は、その支払元の手続を確認してください。遺族年金や障害年金の受給を証明する方法とは異なります。",
+        "refs": [
+          "income.226.3"
+        ],
+        "sources": [
+          {
+            "title": "日本年金機構　公的年金等の源泉徴収票の再交付",
+            "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html"
+          }
+        ]
+      },
+      "local-tax-pension": {
+        "title": "年金から引かれる住民税は、再計算で変わることがあります",
+        "answer": "退職などで給与からの徴収がなくなったり、計算の基礎となる情報が変わったりすると、年金からの徴収額も再計算されることがあります。横浜市では2026年度の徴収方法ごとの配分変更により、税額の合計が同じでも年金からの差し引きが変わる例があります。",
+        "limit": "横浜市の通知書の説明です。個別の変更理由は市区町村に確認してください。年金の所得税や社会保険料の天引きは別の制度です。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
+            "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/nouzeituuti.html"
+          }
+        ]
+      },
+      "resident-filing": {
+        "title": "所得税の確定申告が不要でも、住民税は申告が必要なことがあります",
+        "answer": "前年分の所得税を確定申告すると、原則として住民税も申告した扱いです。給与だけで勤務先が給与支払報告書を提出している人も、追加の控除などがなければ通常は別の申告が要りません。",
+        "limit": "給与以外の所得が20万円以下という理由で所得税の確定申告が不要な場合も、住民税は別です。追加の所得や医療費控除、報告書の提出状況を1月1日の住所地の市区町村に伝えて確認してください。",
+        "refs": [
+          "localTax.317_2.1",
+          "localTax.317_3.1",
+          "localTax.317_6.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　個人住民税の申告が必要な場合",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006233.html"
+          }
+        ]
+      },
+      "resident-return": {
+        "title": "住民税の申告先は原則1月1日の住所地で、期限は3月15日です",
+        "answer": "前年の所得や控除を、年度の基準日に住んでいた市区町村に申告します。例えば広島市では市税事務所の市民税係や税務室が窓口です。",
+        "limit": "休日に当たる場合や特別な延長などがあります。該当年の受付期間と提出方法は自治体で確認してください。所得税の確定申告をした場合などは別途の申告が不要なことがあります。",
+        "refs": [
+          "localTax.318.1",
+          "localTax.317_2.1",
+          "localTax.317_3.1"
+        ],
+        "sources": [
+          {
+            "title": "広島市　住民税の申告を受け付ける窓口",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006234.html"
+          },
+          {
+            "title": "広島市　住民税の申告期限",
+            "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006243.html"
+          }
+        ]
+      },
+      "tax-return-desk": {
+        "title": "所得税の確定申告書は提出時の納税地で確認します",
+        "answer": "国内に住所がある個人は、原則として生活の本拠である住所地が納税地です。申告書は提出時の納税地を管轄する税務署長に提出します。",
+        "limit": "居所や事業所を納税地にする場合などは取扱いが異なります。源泉徴収や事業者の手続も別に確認してください。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "国税庁「No.2029 確定申告書の提出先（納税地）」",
+            "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2029.htm"
+          }
+        ]
+      },
+      "resident-retirement": {
+        "title": "退職時は、給与から引けなくなる残額の扱いを確認します",
+        "answer": "新しい勤務先での特別徴収、退職時の一括徴収、本人が払う普通徴収があります。6〜12月の退職で残額を一括徴収するには原則として本人の申出が必要で、翌年1〜4月は申出の要件がありません。",
+        "limit": "給与や退職手当等の支払額が残額を超えることなど条件があります。勤務先に残額と徴収方法を確認してください。翌年度の税額や退職金そのものへの課税とは別です。",
+        "refs": [
+          "localTax.321_5.2",
+          "localTax.321_5.3"
+        ],
+        "sources": [
+          {
+            "title": "広島市　退職後の住民税の納め方",
+            "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html"
+          }
+        ]
+      },
+      "child-delay": {
+        "title": "児童手当の申請が遅れたら",
+        "answer": "原則は申請した月の翌月分からで、遅れた月分を受け取れないことがあります。月末近くの出生や転入では15日以内の特例が関わるため、早めに申請先へ確認してください。",
+        "limit": "出生・転入の時期、受理日や、やむを得ない事情の有無によって扱いが変わります。",
+        "refs": [
+          "childPay.8.2",
+          "childPay.8.3"
+        ],
+        "sources": [
+          {
+            "title": "こども家庭庁「児童手当制度のご案内」",
+            "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai"
+          }
+        ]
+      },
+      "road-accident": {
+        "title": "事故が起きたら、まず停止し、人の安全を確保します",
+        "answer": "自転車も含め、事故に関係した運転者は直ちに止まり、けが人を救護し、二次事故を防ぐ措置を取ります。けが人がいれば119番へ。けが人が見当たらなくても、警察官が現場にいなければ直ちに110番で警察に連絡してください。",
+        "limit": "現場の警察官に報告するときも、場所、発生時刻、けがや破損の状況、講じた措置などを伝えます。責任割合の判断は別です。",
+        "refs": [
+          "traffic.72.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「ルールを守って日本で安全運転」2ページ",
+            "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"
+          }
+        ]
+      },
+      "bike-lane": {
+        "title": "自転車は車道の左側が原則です",
+        "answer": "歩道と車道が分かれていれば、原則は車道です。車両通行帯がなければ道路の左端に寄り、あれば原則いちばん左の通行帯を走ります。普通自転車には歩道を使える例外があります。",
+        "limit": "自転車道のある道路では、普通自転車は原則その自転車道を使います。道路標識や進行方向、道路の構造も確認してください。歩道に出られる条件は別に確認できます。",
+        "refs": [
+          "traffic.17.1",
+          "traffic.17.4",
+          "traffic.18.1",
+          "traffic.20.1",
+          "traffic.63_3.1",
+          "traffic.63_4.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-walk": {
+        "title": "歩道を通れる場合も、歩行者の通行を妨げるときは一時停止します",
+        "answer": "普通自転車は原則、歩道の中央より車道側を、すぐ止まれる速度で進みます。自転車が通る部分の指定があればそこを使います。",
+        "limit": "指定部分を使う、または使おうとする歩行者がいなければ、その歩道の状況に応じた安全な速度と方法で進めます。歩道通行自体が認められる条件も確認してください。",
+        "refs": [
+          "traffic.63_4.1",
+          "traffic.63_4.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          },
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          }
+        ]
+      },
+      "road-payment": {
+        "title": "反則金は取締りの現場で警察官に払うものではありません",
+        "answer": "違反を認めるときは、青切符と一緒に渡された納付書を銀行や郵便局などの窓口へ持参し、原則として告知の翌日から7日以内に仮納付します。現場で現金を求められたら渡さず、不審な場合は110番へ。",
+        "limit": "仮納付せず後日正式な通告を受けた場合は、原則その翌日から10日以内の納付という別の段階です。手元の書面の種類と記載期限を確認してください。刑事罰の罰金とは区別します。",
+        "refs": [
+          "traffic.126.1",
+          "traffic.128.1",
+          "traffic.129.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の新しい制度」青切符と手続",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
+          },
+          {
+            "title": "警察庁「自転車の反則金名目の詐欺に注意」",
+            "url": "https://www.npa.go.jp/bureau/traffic/shidou/fraud-alert.html"
+          }
+        ]
+      },
+      "bike-phone": {
+        "title": "ハンドルに固定していても、走行中のスマホ画面の注視は禁止です",
+        "answer": "自転車を運転しながら画面を見続けたり、手で保持する必要がある機器で通話したりすることは原則禁止です。地図やメッセージは、安全な場所に停止してから確認してください。",
+        "limit": "固定した端末でも、注視によって実際に交通の危険を生じさせた場合は刑事手続の対象になり得ます。個別の違反認定や罰則は別です。",
+        "refs": [
+          "traffic.71.1",
+          "traffic.70.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-audio": {
+        "title": "運転に必要な音や声が聞こえない状態にしてはいけません",
+        "answer": "自転車でイヤホンを着けているという事実だけでは違反の有無は決まりません。片耳や骨伝導でも、安全に必要な車の音や警告が聞こえない状態での運転は避けてください。",
+        "limit": "聞こえ方と地域の公安委員会規則が関わります。危険が生じた場合などは取締りの対象になり得ます。機種だけで可否は決められません。",
+        "refs": [
+          "traffic.71.1",
+          "traffic.70.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-stop": {
+        "title": "自転車に乗っているときは「止まれ」の指定に従います",
+        "answer": "乗車中、交通整理のない交差点で一時停止の指定があれば、停止線の直前で完全に止まります。線がなければ交差点の直前です。徐行だけでは足りません。止まった後も交差する車両などの進行を妨げないようにします。",
+        "limit": "二輪・三輪の自転車を降りて押して歩く人は、側車付きや他の車両をけん引する場合を除き、歩行者として扱われます。歩行者でも左右の安全を確認し、従うべき信号や警察官の指示を守ってください。",
+        "refs": [
+          "traffic.43.1",
+          "traffic.2.3"
+        ],
+        "sources": [
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          },
+          {
+            "title": "警視庁「自転車の交通ルール」子供を乗せる場合・東京都内",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/rule.html"
+          }
+        ]
+      },
+      "bike-signs": {
+        "title": "自転車にも道路標識や道路標示の規制が適用されます",
+        "answer": "自転車を対象に含む通行禁止や一時停止の指定を守ります。例えば、交通整理のない交差点で一時停止の指定があれば、停止線の直前、停止線がなければ交差点の直前で止まります。",
+        "limit": "「自転車を除く」などの補助標識や、規制の対象、時間帯、方向も確認してください。",
+        "refs": [
+          "traffic.8.1",
+          "traffic.43.1"
+        ],
+        "sources": [
+          {
+            "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+            "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+          }
+        ]
+      },
+      "road-crossing": {
+        "title": "横断しようとする歩行者がいれば手前で止まります",
+        "answer": "車や自転車で信号のない横断歩道へ近づくとき、渡る人がいないと明らかでなければ直前で止まれる速度で進みます。進路を横断中、または横断しようとする人がいれば、直前で一時停止し通行を妨げません。",
+        "limit": "停止線があればその直前です。横断歩道上やすぐ手前で停止中の車の横を通って前に出る場合も、前に出る前に一時停止します。ここでは横断が信号等で禁止されていない場面を扱います。",
+        "refs": [
+          "traffic.38.1",
+          "traffic.38.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「横断歩道は歩行者優先です」",
+            "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html"
+          }
+        ]
+      },
+      "bike-course": {
+        "title": "危険行為を繰り返すと自転車運転者講習を命じられる場合があります",
+        "answer": "14歳以上の人が対象となる危険行為で3年以内に2回以上検挙される、または事故を起こすなどしたときは、公安委員会が必要性を判断して講習を命じることがあります。",
+        "limit": "対象の危険行為に当たるか、記録の内容や時期を確認してください。単に指導警告を2回受けたというだけで講習が確定するわけではありません。",
+        "refs": [
+          "traffic.108_3_5.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          },
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          }
+        ]
+      },
+      "bike-turn": {
+        "title": "自転車の右折は、交差点の左端から二段階で",
+        "answer": "自転車は前もってできる限り左端に寄り、交差点の端に沿って徐行します。信号がある場合はまず対面の信号に従って直進し、向きを変え、新しい進行方向の信号に従います。",
+        "limit": "自転車横断帯が交差点やその付近にある場合は、その横断帯を使う決まりがあります。現場の標識や通行の指示も優先してください。",
+        "refs": [
+          "traffic.34.3",
+          "traffic.63_7.1",
+          "traffic.7.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-crossing": {
+        "title": "自転車横断帯が近くにあれば、そこを通ります",
+        "answer": "自転車で道路を横断するときは、付近の自転車横断帯を使います。交差点を通行しようとする場合も、その交差点か付近に自転車横断帯があれば、そこを進行します。",
+        "limit": "横断歩道とは別の表示です。自転車横断帯があっても、信号や警察官等の指示に従い、安全確認が必要です。",
+        "refs": [
+          "traffic.63_6.1",
+          "traffic.63_7.1",
+          "traffic.7.1"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          }
+        ]
+      },
+      "bike-night": {
+        "title": "夜間は明るい商店街でもライトを点灯します",
+        "answer": "日没から日出までに道路を自転車で走るときは、前照灯などの灯火をつけます。街灯や店舗の明かりがあるだけでは、無灯火で走れません。",
+        "limit": "必要な灯火の種類や性能は、走る場所の都道府県公安委員会の規則を確認してください。後方の反射器材や尾灯の扱いは別に確認が必要です。",
+        "refs": [
+          "traffic.52.1",
+          "trafficOrder.18.1"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-strip": {
+        "title": "自転車が使えるのは左側の路側帯です",
+        "answer": "歩行者用など、軽車両の通行を禁じる標示がある路側帯は使えません。左側でも歩行者の通行を著しく妨げる場合は通れません。",
+        "limit": "通行できるときも、歩行者を妨げない速度と方法で進みます。歩道と路側帯は別の場所です。",
+        "refs": [
+          "traffic.17_3.1",
+          "traffic.17_3.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-signal": {
+        "title": "「歩行者・自転車専用」の表示を最初に確認します",
+        "answer": "進む方向にこの表示のある信号があれば、車道からでも歩道からでも、その専用信号に従います。専用の表示がなく車両用と歩行者用の両方があるとき、車道を進む自転車は車両用、歩道から横断歩道を進む普通自転車は歩行者用に従います。",
+        "limit": "対面する信号を確認します。警察官等による交通整理には従ってください。信号の区別だけで歩道通行や横断が許されるとは限りません。",
+        "refs": [
+          "traffic.7.1",
+          "trafficOrder.2.1",
+          "trafficOrder.2.4",
+          "trafficOrder.2.5"
+        ],
+        "sources": [
+          {
+            "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+          },
+          {
+            "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+            "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+          }
+        ]
+      },
+      "bike-points": {
+        "title": "自転車の違反で、自動車免許の違反点数は付きません",
+        "answer": "ただし、重大な事故や飲酒運転などで、自動車等を運転することが著しく危険と公安委員会が認めるときは、運転免許の停止処分が行われることがあります。",
+        "limit": "免許の点数と、自転車の反則金・刑事手続・運転者講習は別の制度です。原付やペダル付き電動バイクは対象外です。",
+        "refs": [
+          "traffic.103.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "sign-slow": {
+        "title": "「徐行」は、直ちに停止できる速度で進む指示です",
+        "answer": "車両などは徐行の指定がある区間で、すぐに停止できる速度で進みます。法律は一律の時速を決めていません。見通しや路面などによって必要な速度は変わります。",
+        "limit": "対象車両、時間帯、区間などを示す補助標識があれば一緒に確認してください。画像から標識を特定した結果ではありません。",
+        "refs": [
+          "traffic.2.1",
+          "traffic.42.1",
+          "roadSign.2.1"
+        ],
+        "sources": [
+          {
+            "title": "国土交通省　道路標識一覧（規制標識303・329・330など）",
+            "url": "https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf"
+          },
+          {
+            "title": "警視庁　運転の基本ルールと補助標識の例（5ページ）",
+            "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/torikumi/kotsu_joho/foreigner.files/basic_rules_for_drivers.pdf"
+          }
+        ]
+      },
+      "bike-warning": {
+        "title": "指導警告は、違反や危険を知らせ再発を防ぐためのものです",
+        "answer": "警察庁は自転車の違反には原則として指導警告を行い、事故に結び付くような危険な違反は検挙の対象にすると説明しています。指導警告が複数回あったことだけで処分されるわけではありません。",
+        "limit": "反則金を伴う青切符や、危険行為を繰り返した人に対する運転者講習の制度とは別です。個別の取締りの有無を予測することはできません。",
+        "refs": [],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車の新しい制度」青切符と手続",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
+          }
+        ]
+      },
+      "bike-reverse": {
+        "title": "車道の右側を逆向きに走ると、交差点で見落とされやすくなります",
+        "answer": "自転車も車道では左側を通ります。車や自転車が出てくる交差点では、想定と逆から来る自転車が死角に入り、出会い頭の衝突につながります。",
+        "limit": "車道の通行方向の説明です。歩道を通行できる例外や一方通行の補助標識などは別に確認します。",
+        "refs": [
+          "traffic.17.4",
+          "traffic.18.1"
+        ],
+        "sources": [
+          {
+            "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+            "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+          },
+          {
+            "title": "警察庁「自転車の交通ルール」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+          }
+        ]
+      },
+      "bike-umbrella": {
+        "title": "傘を固定しても、視界・操作・積載制限を確認する必要があります",
+        "answer": "傘が視野を遮ったり操作を妨げたりする場合や、都道府県ごとの積載制限を超える場合は違反になり得ます。手で持たず固定器具を使うだけで許されるとはいえません。",
+        "limit": "雨具はハンドルとブレーキを両手で扱えるものを選び、地域の公安委員会規則も確認してください。危険が生じた場合などには取締りの可能性があります。",
+        "refs": [
+          "traffic.57.2",
+          "traffic.70.1",
+          "traffic.71.1"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          },
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          }
+        ]
+      },
+      "bike-passenger": {
+        "title": "同乗できる人数と年齢は、地域の規則と自転車の種類で変わります",
+        "answer": "自転車の二人乗りは原則禁止です。例えば16歳以上の保護者が就学前の子を幼児用座席に乗せる場合に例外があります。小学生はこの例外には入りません。人数の上限は、都道府県と、幼児2人同乗用など車体や座席の仕様を確認してください。",
+        "limit": "都道府県の公安委員会規則で細部が異なります。警察庁は、幼児用座席に小学生を乗せたことだけでは通常、取締りを行わないと説明しています。通行を許可する意味はありません。",
+        "refs": [
+          "traffic.57.2"
+        ],
+        "sources": [
+          {
+            "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+          },
+          {
+            "title": "警察庁「自転車の取締りなどのよくある質問」",
+            "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+          }
+        ]
+      },
+      "bike-parking": {
+        "title": "短時間でも、歩道に置いたままにせず駐輪場へ",
+        "answer": "買い物などで自転車を離れ、すぐ運転できない状態なら、数分でも駐車に当たり得ます。駐停車が禁止される場所があり、駐車方法にも制限があります。歩行者や車いすの通行を妨げないよう、駐輪場を利用してください。",
+        "limit": "信号待ちとは区別します。放置禁止区域や撤去の条件は、場所を管轄する自治体の条例や掲示で確認してください。越谷市の案内は地域の例です。",
+        "refs": [
+          "traffic.2.1",
+          "traffic.44.1",
+          "traffic.45.1",
+          "traffic.47.2"
+        ],
+        "sources": [
+          {
+            "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+            "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+          }
+        ]
+      },
+      "road-facing": {
+        "title": "「人は右、車は左」は、お互いが向き合うためです",
+        "answer": "車両は原則として道路の中央より左を通ります。歩道や十分な幅の路側帯と車道の区別がない道路では、歩行者は原則右端です。車と人が向き合って通れるように、1949年11月に歩行者の通る側が変わりました。",
+        "limit": "歩道などと車道が分かれていれば、歩行者は原則として歩道などを通ります。区別のない道路でも、右端が危険な場合などは左端に寄ることができます。実施時期は警察白書の記述です。",
+        "refs": [
+          "traffic.10.1",
+          "traffic.10.2",
+          "traffic.17.4",
+          "traffic.17.5"
+        ],
+        "sources": [
+          {
+            "title": "警察庁　昭和52年警察白書・道路交通取締法と対面交通の実施",
+            "url": "https://www.npa.go.jp/hakusyo/s52/s520600.html"
+          },
+          {
+            "title": "警察庁「道路交通法の新旧対照」第10条・歩行者等の通行方法（PDF 124ページ）",
+            "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20241101_24.pdf#page=124"
+          }
+        ]
+      }
+    }
+  }
+}

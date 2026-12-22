@@ -6,6 +6,8 @@
 
 ## 初めて見る質問での検査
 
+[第6回の生活相談183問と自転車98問](docs/external-sixth-results.md)で、必要な判定を過不足なく選べたのは生活相談 **8/18問**、自転車 **16/31問** でした。判定か案内を用意できたうち両方の集合が一致したのは9/79問、33/61問です。[選定記録](docs/external-sixth-sample.md)・[期待した応答](docs/external-sixth-labels.md)・[全件のログ](checks/external/sixth-observed.jsonl)を公開しています。
+
 [第5回の相談40問と交通28問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth)では、必要な判定を過不足なく選べたのは相談 **2/7問**、交通 **1/5問** でした。判定が不要な設問での誤開始は相談3/33問、交通0/23問です。判定と案内の両方を事前の期待通りに提示できたのは、どちらかが必要な相談5/13問、交通4/10問です。[採点前の計画・結果・再現手順](docs/external-fifth.md)で、初見の時点の取りこぼしと対象外の内訳を公開しています。
 
 [同じ設問での再検査](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth-known)では、必要な判定・案内と一致したのは相談13/13問、交通10/10問です。全68問のうち **45問は個別の案内なし** です。修正に使った設問での結果として、[初見との差と再現手順](docs/external-fifth-known.md)を分けて記録しています。
