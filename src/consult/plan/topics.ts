@@ -1,3 +1,4 @@
+import { shopIssue } from '../../router/consumer-safety.ts'
 import { accidentScope } from './accident.ts'
 import { filingScope } from './filing.ts'
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
@@ -219,6 +220,16 @@ export function topicsFor(question: string): Intake {
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
   const withheld: string[] = skipSalary ? ['salary'] : []
+  // A delivery that has not happened supplies no receipt date. Damage or
+  // a different product is not automatically a change-of-mind return.
+  if (shopIssue(s)) {
+    topics.delete('mail-return')
+    withheld.push('mail-return')
+    if (!/訪問販売|電話勧誘販売|継続的役務|連鎖販売|訪問購入|業務提供誘引/.test(s)) {
+      topics.delete('cooling')
+      withheld.push('cooling')
+    }
+  }
   for (const id of residentCases(s).stop) {
     topics.delete(id)
     if (!withheld.includes(id)) withheld.push(id)

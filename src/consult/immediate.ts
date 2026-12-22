@@ -1,3 +1,5 @@
+import { paymentWarning } from '../router/consumer-safety.ts'
+
 // Emergency information must be usable before we ask for facts about work,
 // accident coverage, wages, photographs or a particular article.
 const collision =
@@ -14,6 +16,9 @@ export function afterTransport(q: string) {
 }
 
 export function emergency(question: string) {
+  return physicalEmergency(question) ?? paymentWarning(question)
+}
+function physicalEmergency(question: string) {
   const q = question.normalize('NFKC').replace(/\s/g, '')
   if (!q || question.length > 300 || /海外で|国外で|米国で|外国で|日本国外/.test(q)) return
   const current = now.test(q)

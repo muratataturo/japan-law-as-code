@@ -1,3 +1,4 @@
+import { emergency } from '../../src/consult/immediate.ts'
 import { missingDetails, needsPicture } from '../../src/consult/missing-details.ts'
 import { useEffect, useRef, type ReactNode } from 'react'
 import { ArrowLeft, Check, Layers2, Pencil } from 'lucide-react'
@@ -18,6 +19,9 @@ function title(s: Screen): [string, string] {
     return [topics.join('・'), s.plan.items.every(isComplete) ? '確認済み' : '条件を確認']
   }
   if (s.kind === 'choose') {
+    const priority = emergency(s.question)
+    if (priority)
+      return [priority.startsWith('fraud-') ? '送金や不審な連絡への対応' : '救護・緊急通報', '先に確認']
     if (articleIntent(s.question)?.lookup) return ['条文の確認', '条文を読む']
     const guides = guidesFor(s.question)
     const check = (!guides.length || guides.some((g) => g.id === 'shift-change')) && clarify(s.question)
@@ -35,9 +39,19 @@ function quote(s: Screen): string {
   if (s.kind === 'entry') return s.text
   return s.question
 }
+function firstPriority(cases: Conversation[]) {
+  const urgent = cases.map(({ current }) =>
+    current.kind === 'choose' ? emergency(current.question) : undefined,
+  )
+  const injury = urgent.findIndex((id) => id === 'road-accident' || id === 'emergency-119')
+  return injury >= 0 ? injury : Math.max(0, urgent.findIndex(Boolean))
+}
+
 export function openQuestions(text: string): Screen {
   const cases = readRequests(text).map(({ initial }) => ({ current: initial, past: [] }))
-  return cases.length === 1 ? cases[0].current : { kind: 'requests', question: text, cases, index: 0 }
+  return cases.length === 1
+    ? cases[0].current
+    : { kind: 'requests', question: text, cases, index: firstPriority(cases) }
 }
 export function addIndependent(conversation: Conversation, text: string): Group {
   const { current } = conversation
@@ -46,7 +60,7 @@ export function addIndependent(conversation: Conversation, text: string): Group 
     kind: 'requests',
     question: quote(current) + '。別件で、' + text,
     cases: [conversation, ...cases],
-    index: 1,
+    index: 1 + firstPriority(cases),
   }
 }
 export function GroupView({
@@ -132,7 +146,11 @@ export function GroupView({
                 <span className="case-number">{i + 1}</span>
                 <span className="case-label">
                   <b>{label}</b>
-                  <span>{quote(current)}</span>
+                  <span>
+                    {current.kind === 'choose' && emergency(current.question)?.startsWith('fraud-')
+                      ? '質問文は開いた後で確認できます'
+                      : quote(current)}
+                  </span>
                 </span>
                 <span className="case-state">
                   {state === '確認済み' && <Check size={13} />}

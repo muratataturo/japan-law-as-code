@@ -2130,5 +2130,110 @@
     "sha256": "56bdbef373d66f7e81eece5581a21e2c28bf583fa3f75777d887d0e87d62a645",
     "bytes": 24434,
     "checked": "2026-12-23"
+  },
+  "fraudATM": {
+    "title": "警察庁　還付金詐欺の手口と対策",
+    "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/refund/",
+    "sha256": "1fa17db14d6d79a3a6bcbede4e4484e26adff9821fa49966d23233cffc5034e7",
+    "bytes": 28072,
+    "checked": "2026-12-23"
+  },
+  "fraudBank": {
+    "title": "金融庁　振り込め詐欺等の被害にあわれた方へ",
+    "url": "https://www.fsa.go.jp/policy/kyuusai/furikome/index.html",
+    "sha256": "d45723dc357bb26737042f5b6018d467c99b03de45a80c0c9fa43692f399c7b9",
+    "bytes": 51277,
+    "checked": "2026-12-23"
+  },
+  "fraudPhone": {
+    "title": "警察庁　緊急通報と警察相談専用電話の使い分け",
+    "url": "https://www.npa.go.jp/goiken_index.html",
+    "sha256": "6422231390525a212828185a17a75e8050255d0f6d1714e902c67aa06a574397",
+    "bytes": 9419,
+    "checked": "2026-12-23"
+  },
+  "fraudApp": {
+    "title": "国民生活センター　コード決済アプリの返金詐欺",
+    "url": "https://www.kokusen.go.jp/mimamori/mj_mailmag/mj-shinsen494.html",
+    "sha256": "be658b922363772fc6b073678194ba662f04170473b0977b7105e2d6fcb3d73c",
+    "bytes": 11271,
+    "checked": "2026-12-23"
+  },
+  "buyerHelp": {
+    "title": "消費者庁　消費者ホットライン188",
+    "url": "https://www.caa.go.jp/policies/policy/local_cooperation/local_consumer_administration/hotline/",
+    "sha256": "dc96edb0355b1c18734fa30bea0d0249c5a23f9b22dc64d5fe50ef0a283ec125",
+    "bytes": 49047,
+    "checked": "2026-12-23"
+  },
+  "shopTrouble": {
+    "title": "国民生活センター　悪質通販サイトの被害と支払方法ごとの相談先",
+    "url": "https://www.kokusen.go.jp/news/data/n-20241211_1.html",
+    "sha256": "692de42c4e032d9a75d53728396d353375b7d183f4562ad7e06ba8d6bd281d82",
+    "bytes": 17936,
+    "checked": "2026-12-23"
+  },
+  "shopTerms": {
+    "title": "消費者庁　通信販売の返品特約と契約の解除",
+    "url": "https://www.no-trouble.caa.go.jp/what/mailorder/",
+    "sha256": "612d6d13c7fcc063468482f52a43891151cab71e5e5c5b7da18eac87e5a62d2b",
+    "bytes": 61914,
+    "checked": "2026-12-23"
+  },
+  "shopQuality": {
+    "title": "国民生活センター　通信販売の返品と商品自体の不具合",
+    "url": "https://www.cht.kokusen.go.jp/ja/faq/000015.html",
+    "sha256": "d6b2eca7e48a27f8128e881e11c21057d3ed435b3ce9d846d6a92aff0535dd83",
+    "bytes": 18125,
+    "checked": "2026-12-23"
+  },
+  "ntaSMS": {
+    "title": "国税庁　不審なショートメッセージやメールへの注意",
+    "url": "https://www.e-tax.nta.go.jp/topics/2022/topics_20220815.htm",
+    "sha256": "57eac2219722c5c4fb754f13ae095431249b859a091ca711665e4efa40619a1f",
+    "bytes": 18887,
+    "checked": "2026-12-23"
+  },
+  "phishing": {
+    "title": "警察庁　フィッシング対策と被害時の連絡先",
+    "url": "https://www.npa.go.jp/bureau/cyber/countermeasures/phishing.html",
+    "sha256": "0d80852802b925df681cd5e5b890f2bd3ed90aebc7ff44caabed81ef55339e9d",
+    "bytes": 21160,
+    "checked": "2026-12-23"
+  },
+  "fraudStore": {
+    "title": "警察庁　偽ショッピングサイトへの対応と記録の保存",
+    "url": "https://www.npa.go.jp/bureau/cyber/countermeasures/fake-shop.html",
+    "sha256": "d226586cfc40234dfee975eb57649ad71a92671d8833830aae29bf568d9f23ac",
+    "bytes": 16419,
+    "checked": "2026-12-23"
+  },
+  "phonePolice2": {
+    "title": "警察庁　ニセ警察詐欺に注意",
+    "url": "https://www.npa.go.jp/bureau/safetylife/sos47/assets/img/new-topics/detail/250428/02/06.pdf",
+    "sha256": "168ac258eb4822c361fcb99bb59754390e9757954984cb443e49d28ec74844cb",
+    "bytes": 262845,
+    "checked": "2026-12-23"
+  },
+  "cardFaq": {
+    "title": "日本クレジット協会　クレジットカードの明細に覚えのない請求がある場合",
+    "url": "https://www.j-credit.or.jp/customer/5countermeasures-creditcard_fraud/creditcard-usage-details_confirm/Points_to_check_usage-details.html",
+    "sha256": "beff624ebd62a37a7c0cd781ccee16782e1cb56054c59eefac4c601265825109",
+    "bytes": 64251,
+    "checked": "2026-12-23"
+  },
+  "unwanted": {
+    "title": "消費者庁　売買契約に基づかないで送付された商品に関するQ&A",
+    "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms202_210629_04.pdf",
+    "sha256": "04316516597418c2c2e59837cfe96da6d109ab24b54395b783362e93e66eeaf2",
+    "bytes": 83321,
+    "checked": "2026-12-23"
+  },
+  "unwanted3": {
+    "title": "国民生活センター　海産物の電話勧誘販売・送り付けへの対応",
+    "url": "https://www.kokusen.go.jp/news/data/n-20220714_1.html",
+    "sha256": "baf2358149a77e3dcfa69e6f97392c6d0c81b923313f5bd46720d4286ead7841",
+    "bytes": 17178,
+    "checked": "2026-12-23"
   }
 }

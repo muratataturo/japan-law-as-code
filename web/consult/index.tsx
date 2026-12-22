@@ -20,6 +20,7 @@ import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { clarify } from '../../src/consult/clarify.ts'
+import { StopPayment } from './consumer-help.tsx'
 import { emergency } from '../../src/consult/immediate.ts'
 import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
@@ -361,6 +362,7 @@ function Single({
           ? (part?.session.question ?? current.plan.question)
           : current.session.question
   const urgent = current.kind === 'choose' && emergency(text)
+  const safety = urgent && urgent.startsWith('fraud-')
   const lookup = current.kind === 'entry' || urgent ? undefined : articleIntent(text)
   const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
   const context =
@@ -475,36 +477,38 @@ function Single({
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const localPlan = plan?.items.length && plan.items.every((item) => residentIds.has(item.session.rule.id))
-  const sectionTitle = urgent
-    ? '緊急時の案内'
-    : plan && hasTaxAgenda(plan)
-      ? '税金の相談'
-      : localPlan
-        ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
-          plan.items.some((t) => t.session.rule.id === 'respay')
-          ? '住民税の払い方を比較'
-          : '住民税の相談'
-        : lookup?.lookup
-          ? '条文の確認'
-          : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-            ? '道路・交通の相談'
-            : guides.length &&
-                guides.every(
-                  (g) =>
-                    'employment' in g ||
-                    [
-                      'hours-limits',
-                      'leave-bonus',
-                      'dismissal-exception',
-                      'leave-hours',
-                      'overtime-form',
-                      'work-rules',
-                    ].includes(g.id),
-                )
-              ? '仕事と賃金の相談'
-              : guides.length
-                ? '手続と制度の案内'
-                : 'テーマの確認'
+  const sectionTitle = safety
+    ? 'お金と情報を守る'
+    : urgent
+      ? '緊急時の案内'
+      : plan && hasTaxAgenda(plan)
+        ? '税金の相談'
+        : localPlan
+          ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
+            plan.items.some((t) => t.session.rule.id === 'respay')
+            ? '住民税の払い方を比較'
+            : '住民税の相談'
+          : lookup?.lookup
+            ? '条文の確認'
+            : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+              ? '道路・交通の相談'
+              : guides.length &&
+                  guides.every(
+                    (g) =>
+                      'employment' in g ||
+                      [
+                        'hours-limits',
+                        'leave-bonus',
+                        'dismissal-exception',
+                        'leave-hours',
+                        'overtime-form',
+                        'work-rules',
+                      ].includes(g.id),
+                  )
+                ? '仕事と賃金の相談'
+                : guides.length
+                  ? '手続と制度の案内'
+                  : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
@@ -758,12 +762,21 @@ function Single({
             </div>
           ) : current.kind === 'choose' ? (
             <div className="ask-topic-list">
-              <QuestionQuote text={current.question} edit={rewrite} />
+              {safety ? (
+                <details className="protection-question">
+                  <summary>質問文を確認・編集</summary>
+                  <QuestionQuote text={current.question} edit={rewrite} />
+                </details>
+              ) : (
+                <QuestionQuote text={current.question} edit={rewrite} />
+              )}
               {linkedText}
               <div className="ask-body">
-                <Nameplate />
+                {!safety && <Nameplate />}
                 <h2 tabIndex={-1} data-ask-focus>
-                  {urgent ? (
+                  {safety ? (
+                    <StopPayment id={urgent} />
+                  ) : urgent ? (
                     urgent === 'emergency-119' ? (
                       '救急の通報は119番です'
                     ) : (
