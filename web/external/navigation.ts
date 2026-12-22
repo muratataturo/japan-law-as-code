@@ -10,6 +10,10 @@ const pages = {
     '初見の質問での判定と案内',
     '第5回　相談40問と交通28問。質問を読んだ直後に、どの判定と案内を開くかを検査しました。',
   ],
+  'fifth-known': [
+    '第5回の再検査',
+    '初見で取りこぼした質問をもとに修正し、同じ68問を再検査しました。新しい質問への精度は測っていません。',
+  ],
   fourth: ['初見の質問での判定と案内', '第4回　公式FAQの135問で、最初に選んだ判定と案内を検査しました。'],
   'fourth-known': [
     '第4回の再検査',
@@ -39,6 +43,7 @@ export function assessment(fragment: string) {
     ['fourth', '第4回 135問', '/fourth'],
     ['fourth-known', '第4回の再検査', '/fourth-known'],
     ['fifth', '第5回 68問', '/fifth'],
+    ['fifth-known', '第5回の再検査', '/fifth-known'],
     ['retrieval', '条文検索 140問', '/retrieval'],
   ] as const
   return { key, name, id, child, title, description, links }

@@ -19,14 +19,16 @@ import report from '../../checks/external/fifth-report.json' with { type: 'json'
 import './fourth.css'
 import './fifth.css'
 
-const root = '#results/unknown/fifth'
-const originals: Attempt5[] = raw
+import type { Known5 } from '../../checks/external/fifth-known.ts'
+import type recheck from '../../checks/external/fifth-known-report.json'
+const basePath = '#results/unknown/fifth'
+export const originals: Attempt5[] = raw
   .trimEnd()
   .split('\n')
   .map((line) => JSON.parse(line))
-const all = originals.map(gradeFifth)
-const byId = new Map(all.map((r) => [r.sample.id, r]))
-const advice: Guides = report.advice
+const blind = originals.map(gradeFifth)
+const blindById = new Map(blind.map((r) => [r.sample.id, r]))
+type Review = { rows: Known5[]; byId: ReadonlyMap<string, Known5>; report: typeof recheck; advice: Guides }
 const pageSize = 8
 const sections: [Group5, string][] = [
   ['primary', '相談'],
@@ -48,11 +50,13 @@ function Scale({
   label,
   value,
   previous,
+  previousName,
   caution,
 }: {
   label: string
   value: Fraction
   previous: Fraction
+  previousName: string
   caution: boolean
 }) {
   return (
@@ -70,11 +74,23 @@ function Scale({
       <div className="fifth-track" aria-hidden>
         <span style={{ width: (value.total ? (value.n / value.total) * 100 : 0) + '%' }} />
       </div>
-      <small>旧版 {display(previous)}</small>
+      <small>
+        {previousName} {display(previous)}
+      </small>
     </div>
   )
 }
-function Scores({ before, after, paired }: { before: Metrics; after: Metrics; paired: boolean }) {
+function Scores({
+  before,
+  after,
+  paired,
+  retry,
+}: {
+  before: Metrics
+  after: Metrics
+  paired: boolean
+  retry: boolean
+}) {
   const rows: [
     string,
     keyof Pick<
@@ -105,13 +121,16 @@ function Scores({ before, after, paired }: { before: Metrics; after: Metrics; pa
           label={label}
           value={after[k]}
           previous={before[k]}
+          previousName={retry ? '初見' : '旧版'}
           caution={k === 'outOfScopeOpened'}
         />
       ))}
     </div>
   )
 }
-function Method({ source }: { source: (typeof report.groups)['primary'] }) {
+function Method({ source, known }: { source: (typeof report.groups)['primary']; known?: Review }) {
+  const beforeTitle = known ? '初見' : '旧版'
+  const afterTitle = known ? '再検査' : '対象版'
   const { before, after } = source
   const metrics: [string, (r: Metrics) => string][] = [
     ['必要な判定と案内が両方一致', (r) => display(r.directExact)],
@@ -137,8 +156,8 @@ function Method({ source }: { source: (typeof report.groups)['primary'] }) {
         <thead>
           <tr>
             <th scope="col">検査した内容</th>
-            <th scope="col">旧版</th>
-            <th scope="col">対象版</th>
+            <th scope="col">{beforeTitle}</th>
+            <th scope="col">{afterTitle}</th>
           </tr>
         </thead>
         <tbody>
@@ -152,12 +171,14 @@ function Method({ source }: { source: (typeof report.groups)['primary'] }) {
         </tbody>
       </table>
       <p>
-        実装を担当したAIが出力を見る前に期待値を記録しました。サイトから取得した少数の設問で、利用者全体の正答率や法的結論の正しさは測れません。
+        実装を担当したAIが初見の出力を見る前に期待値を記録しました。
+        {known && '再検査では、初見で使った設問と期待値を固定し、同じ設問を使って直した版を比べています。'}
+        サイトから取得した少数の設問で、利用者全体の正答率や法的結論の正しさは測れません。
       </p>
       <div className="fresh-links">
         {[
-          ['旧版', pins5.reference],
-          ['対象版', pins5.candidate],
+          [beforeTitle, known?.report.pins.before ?? pins5.reference],
+          [afterTitle, known?.report.pins.after ?? pins5.candidate],
           ['事前の期待値', pins5.labels],
         ].map(([label, hash]) => (
           <External
@@ -167,13 +188,19 @@ function Method({ source }: { source: (typeof report.groups)['primary'] }) {
             {label} {hash.slice(0, 7)}
           </External>
         ))}
-        <External href={github('docs/external-fifth.md')}>出典と再現手順</External>
-        <External href={github('checks/external/fifth-observed.jsonl')}>全件の記録</External>
+        <External href={github(known ? 'docs/external-fifth-known.md' : 'docs/external-fifth.md')}>
+          出典と再現手順
+        </External>
+        <External
+          href={github(known ? 'checks/external/fifth-known.jsonl' : 'checks/external/fifth-observed.jsonl')}
+        >
+          全件の記録
+        </External>
       </div>
     </details>
   )
 }
-function searchTerms(r: Graded5) {
+function searchTerms(r: Graded5, advice: Guides) {
   const { sample: s, after: a } = r
   const ids = [...new Set([...s.guides, ...a.guides.selected])]
   return normal(
@@ -192,9 +219,21 @@ function searchTerms(r: Graded5) {
     ].join(' '),
   )
 }
-export default function Fifth({ group, initial }: { group?: string; initial?: string }) {
+export default function Fifth({
+  group,
+  initial,
+  known,
+}: {
+  group?: string
+  initial?: string
+  known?: Review
+}) {
+  const root = basePath + (known ? '-known' : '')
+  const all: (Known5 | Graded5)[] = known?.rows ?? blind
+  const byId = known?.byId ?? blindById
+  const advice = known?.advice ?? report.advice
   const selected: Group5 = groups5.find((x) => x === group) ?? 'primary'
-  const data = report.groups[selected]
+  const data = known?.report.groups[selected] ?? report.groups[selected]
   const inside = all.filter((r) => inGroup5(r.sample, selected))
   const start = inside.findIndex((r) => r.sample.id === initial)
   const category: Group5 =
@@ -218,7 +257,7 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
   const [opened, setOpen] = useState(start < 0 ? '' : initial)
   const head = useRef<HTMLHeadingElement>(null)
   const q = normal(query)
-  const filtered = inside.filter((r) => !q || searchTerms(r).includes(q))
+  const filtered = inside.filter((r) => !q || searchTerms(r, advice).includes(q))
   const rows = filtered.filter(filters[tab][1])
   const from = page * pageSize
   function reset(next = 0) {
@@ -238,6 +277,12 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
     return () => cancelAnimationFrame(t)
   }, [initial, start])
   const { after: a } = data
+  const extra = known?.report.groups[selected].extra
+  function unresolved() {
+    setQuery('')
+    setTab(4)
+    go(0)
+  }
   const note =
     category === 'road'
       ? '正誤26問と標識2問。図を使わず、最初の案内と判定を検査しました。'
@@ -246,7 +291,21 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
         : '相談を2件ずつつないだ合成問です。各件の割り当てと順序を調べます。'
   return (
     <div className="fresh fifth">
-      <section className="fresh-summary" aria-label="第5回の初見結果">
+      <section className="fresh-summary" aria-label={known ? '第5回の再検査結果' : '第5回の初見結果'}>
+        <div className="fifth-phase">
+          <strong>{extra ? '初見からの変化' : '初見の記録'}</strong>
+          <span>
+            {extra
+              ? (a.directExact.total
+                  ? '必要な判定・案内に一致　' + data.before.directExact.n + '問 → ' + a.directExact.n + '問'
+                  : '判定・案内を求める設問なし') +
+                (extra.stopped ? '　誤開始を' + extra.stopped + '問解消' : '')
+              : '改善に着手する前の記録です。'}
+          </span>
+          <a href={basePath + (known ? '' : '-known') + '/' + selected}>
+            {known ? '初見の結果へ' : '修正後の結果へ'} <ArrowUpRight size={15} aria-hidden />
+          </a>
+        </div>
         <div className="fifth-head">
           <nav aria-label="第5回の設問群">
             {sections.map(([key, label]) => (
@@ -275,10 +334,10 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
             </label>
           )}
         </div>
-        <Scores paired={paired} before={data.before} after={a} />
+        <Scores retry={!!known} paired={paired} before={data.before} after={a} />
         <div className="fifth-insight">
           <b>
-            {paired ? '設問と判定・案内の対応' : '判定と案内の両方が一致'}　{' '}
+            {paired ? '設問と判定・案内の対応' : '必要な判定・案内に一致'}　{' '}
             {display(paired ? a.bothOrdered : a.directExact)}
           </b>
           <span>
@@ -286,7 +345,30 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
             {note}
           </span>
         </div>
-        <Method source={data} />
+        {!paired && (
+          <div className="fifth-gap">
+            <div>
+              <b>
+                直接案内できなかった質問　{a.noDirectRoute} / {a.size}
+              </b>
+              <p>
+                判定・案内・条文が出なかった総数です。
+                {extra &&
+                  extra.remaining.none > 0 &&
+                  extra.remaining.none + '問は個別の聞き返しや候補もありません。'}
+                {a.missedDirect > 0 &&
+                  'うち' + a.missedDirect + '問は事前に必要な判定・案内を指定していました。'}
+              </p>
+            </div>
+            {!!a.noDirectRoute && (
+              <button type="button" onClick={unresolved}>
+                未案内の{a.noDirectRoute}問を見る
+                <ChevronDown size={15} aria-hidden />
+              </button>
+            )}
+          </div>
+        )}
+        <Method source={data} known={known} />
       </section>
       <section className="fresh-notes" aria-labelledby="fifth-records">
         <div className="fresh-title">
@@ -353,6 +435,7 @@ export default function Fifth({ group, initial }: { group?: string; initial?: st
             onToggle={() => setOpen(opened === r.sample.id ? '' : r.sample.id)}
             index={byId}
             advice={advice}
+            meta={known?.report}
             fifth={{ title: titles5[r.sample.section], root, pins: pins5 }}
           />
         ))}
