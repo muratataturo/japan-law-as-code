@@ -1,0 +1,200 @@
+{
+  "format": "jp-law-ask-seventh-plan/v1",
+  "date": "2026-12-23",
+  "asOf": "2026-12-18",
+  "candidate": "b461a179bf3d0f50013660bc7a566aa049639c13",
+  "reference": "37cf5d710853e13b27b2ee873d889658d7aac742",
+  "suffix": "この説明は正しいですか？",
+  "minSkeleton": 5,
+  "maxLength": 300,
+  "needsImage": [
+    "hyo-3",
+    "hyo-4",
+    "hyo-5",
+    "hyo-6"
+  ],
+  "sources": [
+    {
+      "id": "hiro",
+      "group": "work",
+      "owner": "広島県",
+      "title": "労働相談Ｑ＆Ａ・相談見出し",
+      "count": 107,
+      "url": "https://www.pref.hiroshima.lg.jp/site/work2/wn500846.html",
+      "terms": "https://www.pref.hiroshima.lg.jp/soshiki/19/1173052529569.html"
+    },
+    {
+      "id": "tokyoAcc",
+      "group": "work",
+      "owner": "東京都産業労働局",
+      "title": "どうなる？こんなトラブル！ 労働問題に関するQ＆A・詳細版の項目名",
+      "count": 50,
+      "url": "https://www.hataraku.metro.tokyo.lg.jp/sodan/sodan/qa/troubleqa/index.html",
+      "terms": "https://www.hataraku.metro.tokyo.lg.jp/policy.html"
+    },
+    {
+      "id": "cityT",
+      "group": "life",
+      "owner": "新潟市",
+      "title": "個人市民税に関するよくある質問",
+      "count": 13,
+      "url": "https://www.city.niigata.lg.jp/kurashi/zei/siraberu/kojin/kozinnshiminnzeiqa.html",
+      "terms": "https://www.city.niigata.lg.jp/homepage/hp_policy.html"
+    },
+    {
+      "id": "cityF",
+      "group": "life",
+      "owner": "富士宮市",
+      "title": "市民税・県民税Q＆A",
+      "count": 13,
+      "url": "https://www.city.fujinomiya.lg.jp/1020400000/p000316.html",
+      "terms": "https://www.city.fujinomiya.lg.jp/info/p003779.html"
+    },
+    {
+      "id": "cityY",
+      "group": "life",
+      "owner": "山陽小野田市",
+      "title": "個人市民税Q＆A",
+      "count": 3,
+      "url": "https://www.city.sanyo-onoda.lg.jp/soshiki/4/shiminqa.html",
+      "terms": "https://www.city.sanyo-onoda.lg.jp/soshiki/81/chosakun.html"
+    },
+    {
+      "id": "nursingS",
+      "group": "life",
+      "owner": "新宿区",
+      "title": "介護保険についてのよくある質問",
+      "count": 7,
+      "url": "https://www.city.shinjuku.lg.jp/fukushi/file07_10_00002.html",
+      "terms": "https://www.city.shinjuku.lg.jp/kusei/about.html"
+    },
+    {
+      "id": "nursing",
+      "group": "life",
+      "owner": "柏崎市",
+      "title": "介護保険料についてのよくあるご質問",
+      "count": 14,
+      "url": "https://www.city.kashiwazaki.lg.jp/material/files/group/21/faqkaigohokenryou.pdf",
+      "terms": "https://www.city.kashiwazaki.lg.jp/shiseijoho/koho/homepageunei/18263.html",
+      "pages": 4
+    },
+    {
+      "id": "contract",
+      "group": "life",
+      "owner": "羽咋市",
+      "title": "消費生活相談事例Q＆A",
+      "count": 21,
+      "url": "https://www.city.hakui.lg.jp/soshiki/sangyoukensetsubu/syoukoukankouka/1/13869.html",
+      "home": "https://www.city.hakui.lg.jp/"
+    },
+    {
+      "id": "driveY",
+      "group": "road",
+      "owner": "山口県警察",
+      "title": "交通指導取り締まりＱ＆Ａ",
+      "count": 10,
+      "url": "https://www.pref.yamaguchi.lg.jp/site/police/10088.html",
+      "terms": "https://www.pref.yamaguchi.lg.jp/site/police/10108.html"
+    },
+    {
+      "id": "osakaIndex",
+      "group": "road",
+      "owner": "大阪府警察",
+      "title": "交通事故を防ぐには・質問29〜41",
+      "count": 13,
+      "url": "https://www.police.pref.osaka.lg.jp/sogo/oshirase/koho/kidscorner/guidance/question/kotsujiko/index.html",
+      "terms": "https://www.police.pref.osaka.lg.jp/3790.html"
+    },
+    {
+      "id": "gifu",
+      "group": "road",
+      "owner": "岐阜市",
+      "title": "道路の維持に関するご質問",
+      "count": 11,
+      "url": "https://www.city.gifu.lg.jp/kurashi/douro/1002472/1002476/1002480.html",
+      "terms": "https://www.city.gifu.lg.jp/info/kouhou/1008373/site/1011572.html"
+    },
+    {
+      "id": "sanroad",
+      "group": "road",
+      "owner": "山陽小野田市",
+      "title": "よくある質問・要望と回答（土木課）",
+      "count": 11,
+      "url": "https://www.city.sanyo-onoda.lg.jp/soshiki/25/doboku-qa.html",
+      "terms": "https://www.city.sanyo-onoda.lg.jp/soshiki/81/chosakun.html"
+    },
+    {
+      "id": "tokyo",
+      "group": "road",
+      "owner": "東京都建設局 南多摩東部建設事務所",
+      "title": "よくある質問とその回答（道路）",
+      "count": 6,
+      "url": "https://www.kensetsu.metro.tokyo.lg.jp/jimusho/nantou/kanri/kanri-faq-douro",
+      "terms": "https://www.kensetsu.metro.tokyo.lg.jp/policy"
+    },
+    {
+      "id": "shimane",
+      "group": "road",
+      "owner": "島根県警察",
+      "title": "自転車の交通安全・Q&A",
+      "count": 3,
+      "url": "https://www.pref.shimane.lg.jp/police/02_traffic_safety/bicycle/",
+      "terms": "https://www.pref.shimane.lg.jp/cl.html"
+    },
+    {
+      "id": "oki",
+      "group": "road",
+      "owner": "沖縄県警察",
+      "title": "運転免許に関するよくある質問",
+      "count": 24,
+      "url": "https://www.police.pref.okinawa.jp/docs/2025120300036/",
+      "terms": "https://www.police.pref.okinawa.jp/docs/2015021600069/"
+    },
+    {
+      "id": "shiga",
+      "group": "road",
+      "owner": "滋賀県警察",
+      "title": "更新Ｑ＆Ａ",
+      "count": 9,
+      "url": "https://www.pref.shiga.lg.jp/police/pa24/16045.html",
+      "terms": "https://www.pref.shiga.lg.jp/ab00/9916.html"
+    },
+    {
+      "id": "tochi",
+      "group": "road",
+      "owner": "栃木県",
+      "title": "自転車条例Ｑ＆Ａ",
+      "count": 31,
+      "url": "https://www.pref.tochigi.lg.jp/c03/qa.html",
+      "terms": "https://www.pref.tochigi.lg.jp/kensei/kouhou/hp/chosakuken/index.html"
+    },
+    {
+      "id": "sai",
+      "group": "road",
+      "owner": "埼玉県",
+      "title": "自転車保険の加入義務化・よくある質問",
+      "count": 25,
+      "url": "https://www.pref.saitama.lg.jp/a0311/jitensya/kaisei.html",
+      "terms": "https://www.pref.saitama.lg.jp/a0301/tyosaku-rinku.html"
+    },
+    {
+      "id": "hyo",
+      "group": "road",
+      "owner": "兵庫県警察",
+      "title": "中学生チャリプロ 自転車交通安全テスト（令和8年度）",
+      "count": 15,
+      "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/charipro/data/tyuugaku_test07.pdf",
+      "terms": "https://www.police.pref.hyogo.lg.jp/sonota/disclaimer.htm",
+      "pages": 1
+    }
+  ],
+  "labelsBy": "Codex",
+  "pairs": "jp-law-faq-pairs-v1",
+  "groups": [
+    "work",
+    "life",
+    "road",
+    "two",
+    "mixed"
+  ]
+}
