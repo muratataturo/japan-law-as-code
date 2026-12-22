@@ -72,13 +72,23 @@ jobs:
           set -euo pipefail
           sources=/etc/apt/sources.list.d/ubuntu.sources
           azure='^([[:space:]]*URIs:[[:space:]]+)https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]*)$'
-          if [[ -f "$sources" ]] && grep -Eq "$azure" "$sources"; then
+          # Hosted runners can already be using APT's local mirror list.
+          mirrors=/etc/apt/apt-mirrors.txt
+          primary='^https?://azure\.archive\.ubuntu\.com/ubuntu/?([[:space:]]|$)'
+          if [[ -f "$mirrors" ]] && grep -Eq "$primary" "$mirrors"; then
+            printf '%s\tpriority:%s\n' \
+              https://archive.ubuntu.com/ubuntu 1 \
+              https://azure.archive.ubuntu.com/ubuntu 2 \
+              | sudo tee "$mirrors"
+          elif [[ -f "$sources" ]] && grep -Eq "$azure" "$sources"; then
             printf '%s\tpriority:%s\n' \
               https://archive.ubuntu.com/ubuntu 1 \
               https://azure.archive.ubuntu.com/ubuntu 2 \
               | sudo tee /etc/apt/browser-mirrors.txt >/dev/null
             sudo sed -E -i "s|$azure|\1mirror+file:/etc/apt/browser-mirrors.txt\2|" "$sources"
             grep -F 'mirror+file:/etc/apt/browser-mirrors.txt' "$sources"
+          else
+            echo 'Existing APT settings retained (no default Azure mirror).'
           fi
       - run: npx playwright install --with-deps ${{ matrix.browser }}
         env:
