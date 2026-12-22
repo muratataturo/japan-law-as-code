@@ -20,6 +20,8 @@
 
 [同じ設問での比較画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/third-known)と[再検査の報告](docs/external-third-known.md)では計算対象12問が一致し、対象外の誤開始は0/345でした。計算・案内・条文照会が出ない原問が302問残り、追加案内43件の正否も未評価です。初見の成績と分けて表示します。
 
+[第4回の再検査](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fourth-known)（[再現手順](docs/external-fourth-known.md)）では、判定が必要な5問が一致し、誤開始は0/130でした。直接の判定・案内・条文の表示がない80問と、追加した案内42件の未採点も表示します。修正に使った設問です。
+
 ## 試せること
 
 [民法709条と710条を読み比べる](docs/articles.md)こともできます。**146法令・63,287項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
