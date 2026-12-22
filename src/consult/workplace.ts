@@ -1,4 +1,5 @@
 import type { Facts, Rule } from '../engine.ts'
+import { careIntent } from './plan/care-context.ts'
 import { proposesNight } from './plan/night-work.ts'
 import { readReply } from './reply.ts'
 
@@ -60,6 +61,14 @@ const duration: Record<string, [RegExp, string, string]> = {
 
 export function workplaceFacts(rule: Rule, s: string, facts: Facts, today: string) {
   const id = rule.id
+  if (id === 'careleave') {
+    const intent = careIntent(s)
+    if (intent?.record || intent?.transfer || intent?.unclear) {
+      delete facts.careDays
+      delete facts.careTimes
+      return
+    }
+  }
   if (id === 'premium' && proposesNight(s)) facts.night = 'yes'
   if (
     !Object.hasOwn(labels, id) &&

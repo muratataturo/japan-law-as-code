@@ -578,6 +578,13 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
     return { remove: true, message: guard.message }
   if (['income', 'salary', 'gift', 'estate', 'allowance'].includes(id) && /税/.test(text))
     text = separateTaxRequests(text)
+  // "休暇を3日取得済み。あと何日？" forms one question even when a
+  // different benefit is requested in the following sentence.
+  if (id === 'carebreak' || id === 'careleave')
+    text = text.replace(
+      /(介護休(?:業|暇)[^。!?;]{0,36}(?:取得済み?|使った|休んだ|利用した|消化済み?))[。!](?=(?:あと|残り)(?:は)?何(?:日|回)(?!分))/g,
+      '$1 ',
+    )
   const separate = text.split(
     /[。!?;]|それと|それから|、(?:また|あと|一方)|(?<=(?:何日|何分|いくら|年齢|総額|期間|期限|税率|金額|いつまで|手取り|差引額|税金|日数|基礎控除|非課税枠|の計算|の試算))(?:と|や|、|も)/,
   )

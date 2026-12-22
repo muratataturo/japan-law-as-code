@@ -958,5 +958,29 @@
   "twoNotices": {
     "title": "さいたま市　同じ市で通知書が複数になる例",
     "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p001722.html"
+  },
+  "careOffice": {
+    "title": "東京都　仕事と介護の両立に関する質問と回答",
+    "url": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/faq"
+  },
+  "careBusiness": {
+    "title": "厚生労働省　介護離職防止のための雇用環境整備、個別周知と意向確認",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/law-amendment/"
+  },
+  "careShortLeave": {
+    "title": "厚生労働省　介護休暇の対象・時間単位と給与",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/shorttime-leave/"
+  },
+  "careInsurance": {
+    "title": "厚生労働省　介護休業給付の対象と申請手続",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html"
+  },
+  "careCorporate": {
+    "title": "厚生労働省　仕事と介護の両立支援に向けた資料集案（介護保険の利用など）",
+    "url": "https://www.mhlw.go.jp/content/11909000/001512330.pdf"
+  },
+  "careFee": {
+    "title": "厚生労働省　介護保険の加入・認定と利用者負担（1・3ページ）",
+    "url": "https://www.mhlw.go.jp/content/12300000/001564291.pdf"
   }
 }

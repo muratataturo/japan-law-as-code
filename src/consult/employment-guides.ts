@@ -7,6 +7,7 @@ import {
   lostLeavePay,
   telephoneDuty,
 } from './plan/employment-context.ts'
+import { careAdvice, careAnswers } from './care-guides.ts'
 import type { Guidance } from './guides.ts'
 import {
   arbitraryDismissal,
@@ -20,6 +21,7 @@ import {
 } from './plan/work-questions.ts'
 
 export const employmentAdvice = {
+  ...careAdvice,
   'shift-change': {
     title: 'シフトが確定した時点と、変更前後の勤務時間を確認します',
     answer:
@@ -153,6 +155,7 @@ export function employmentAnswers(q: string) {
   const topics = new Set<EmploymentKey>()
   if (/外国法|海外勤務|外国の法律|国外で|海外の会社|国家公務員|地方公務員/.test(q)) return topics
   scenarioAnswers(q, (id) => topics.add(id))
+  careAnswers(q, (id) => topics.add(id))
   if (commonDeduction(q) || (minEntitlement.test(q) && !/保険料|助成金|給付金|補償|平均賃金/.test(q)))
     topics.add('pay-method')
   if (lostLeavePay(q)) topics.add('leave-wage')

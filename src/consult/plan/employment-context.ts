@@ -1,3 +1,11 @@
+import {
+  requestedCarePeriods,
+  careBenefitIntent,
+  careIntent,
+  careMoneyChoice,
+  careCount,
+  recordAndCount,
+} from './care-context.ts'
 // Separate eligibility and working conditions from requests for a count,
 // rate or time limit. These predicates also select the short, cited reply.
 export const fixedPay = (s: string) =>
@@ -123,24 +131,48 @@ export function employmentScope(s: string, topics: Map<string, string>, withheld
     !/有給|有休|年次有給|年休(?:の|を|は|が|何)/.test(s)
   )
     drop('leave')
-  // Counting old absences and preserving company records require different
-  // evidence from a request for the statutory number of days.
+  const care = careIntent(s)
+  const benefit = careBenefitIntent(s)
+  if (benefit?.notThisUnit) drop('benefitdays')
+  if (benefit?.amount) {
+    add('carepay', /介護休業/)
+    if (!careCount(s)) drop('careleave')
+  }
   if (
-    /介護休業/.test(s) &&
-    /記録.{0,26}(?:保存|保管|義務|必要)|(?:保存|保管)(?:期間|義務|しておく)|前職|前の(?:会社|勤務先|職場)|転職前|他社|別の会社|雇用主が変わ/.test(
-      s,
-    ) &&
-    !/(?:別に|ほかに|それと|あわせて|それぞれ).{0,24}介護休業.{0,12}(?:上限|何日|何回)/.test(s) &&
-    !s
-      .split(/[。!?;]/)
-      .some(
-        (part) =>
-          /介護休業.{0,10}(?:上限|何日|何回)/.test(part) &&
-          !/前職|前の(?:会社|勤務先|職場)|転職前|他社|別の会社|雇用主が変わ/.test(s) &&
-          !/記録|保存|保管/.test(part),
-      )
-  )
+    /(?:介護休業|介護休暇).{0,31}(?:書類をもら|書類が欲し|保存年限|交付してほし|証明書の発行)/.test(s) &&
+    !careCount(s)
+  ) {
     drop('careleave')
+    drop('carebreak')
+  }
+  if (care) {
+    if (care.transfer || care.unclear || careMoneyChoice(s) || (care.record && !recordAndCount(s)))
+      drop('careleave')
+    if (care.wages && /有給と無給|無給と有給|有給か無給/.test(s) && !/年休|年次有給|有給休暇/.test(s))
+      drop('leave')
+    if (
+      care.relatedQuestion ||
+      care.wages ||
+      care.status ||
+      care.purpose ||
+      care.business ||
+      care.balance ||
+      care.shortEntry ||
+      care.leaveEntry
+    ) {
+      const wanted = requestedCarePeriods(s)
+      if (care.leave) {
+        if (!wanted.careleave) drop('careleave')
+        else if (!care.transfer && !care.unclear && (!care.record || recordAndCount(s)))
+          add('careleave', /介護休業/)
+      }
+      if (care.short) {
+        if (!wanted.carebreak) drop('carebreak')
+        else add('carebreak', /介護休暇/)
+      }
+    }
+    if (care.business && !/早期|40歳|40才|四十歳/.test(s)) drop('careinfo')
+  }
   if (/社内預金|社内貯蓄/.test(s) && !/法定利率|民法(?:第)?404条/.test(s)) drop('interest')
   if (
     /介護休業/.test(s) &&
