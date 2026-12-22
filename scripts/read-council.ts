@@ -3,8 +3,13 @@ import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { council } from '../checks/external/municipal.ts'
 import { digest } from '../checks/external/sampling.ts'
-export function councilQuestions(file = '.local/external/kosodate.xlsx'): [number, string][] {
-  assert.equal(digest(readFileSync(file)), council.sha256, '自治体FAQの原本が記録と異なります。')
+const original = '.local/external/kosodate.xlsx'
+export function councilQuestions(input: string | Uint8Array = original): [number, string][] {
+  // The frozen third-round runner passes the bytes of this very file.
+  // Python independently checks the pinned digest on its input.
+  const file = typeof input === 'string' ? input : original
+  const bytes = typeof input === 'string' ? readFileSync(input) : input
+  assert.equal(digest(bytes), council.sha256, '自治体FAQの原本が記録と異なります。')
 
   // Only Python's standard ZIP and XML readers are needed to decode the pinned
   // workbook. Read column C by reference, omit phonetic guides and answers.

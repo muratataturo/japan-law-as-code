@@ -62,7 +62,7 @@ export async function readThird(check = true) {
   const corpus = sampleCorpus(raw.toString('utf8'))
   const focus = focusCorpus(corpus)
   const previous = [...Object.values(corpus.groups).flat(), ...focus.rows]
-  const cities = municipalCorpus(councilQuestions(), previous)
+  const cities = municipalCorpus(councilQuestions(readFileSync('.local/external/kosodate.xlsx')), previous)
   const earlier = [
     ...previous,
     ...cities.rows.map((r) => ({ question: r.question, url: council.source })),
