@@ -1,3 +1,4 @@
+import { workProtectionRequests } from '../../router/work-protection.ts'
 import { nonWagePremium } from './night-work.ts'
 import { premiumOverview } from './employment-context.ts'
 import { employmentIntents, noticeTiming, unlimitedWork } from './work-questions.ts'
@@ -28,6 +29,9 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
   const remove = (id: string) => {
     if (topics.delete(id)) withheld.push(id)
   }
+  // Recheck the whole request. The preceding sentence may identify the tax
+  // whose collection is being described as a deduction from pay.
+  if (topics.has('paydeduct') && !workProtectionRequests(s).has('paydeduct')) remove('paydeduct')
   employmentIntents(s, topics, remove)
   if (nonWagePremium(s)) remove('premium')
   if (/(?:産前産後|産前と産後|産前・産後)(?:の)?(?:休暇|休業|働|制限|期間|の違い|何日)/.test(s)) {

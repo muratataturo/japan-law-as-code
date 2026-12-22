@@ -1,3 +1,4 @@
+import { workProtectionIds } from '../../router/work-protection.ts'
 import { mobilityIds } from '../../router/mobility.ts'
 import { cycleIds } from '../../router/cycle.ts'
 import { travelIds } from '../../router/travel.ts'
@@ -736,6 +737,37 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  wagecut: [
+    '就業規則による減給の制裁は、1件で平均賃金1日分の半額まで、同じ支払期の合計で賃金総額の10分の1までです。懲戒自体の有効性は別に確認します。',
+    'labor.91.1',
+    'labor.12.1',
+    'contract.15.1',
+  ],
+  workpenalty: [
+    '労働契約に違反したときの違約金や損害賠償額を、使用者があらかじめ決めておくことは禁止されています。発生後の実損の責任や給与からの控除は別の問題です。',
+    'labor.16.1',
+    'labor.24.1',
+  ],
+  paydeduct: [
+    '賃金は全額払いが原則です。一部を控除するには、法令上の根拠や、事業場の過半数組合または過半数代表者との書面協定に対象の費目があるかを確認します。',
+    'labor.24.1',
+  ],
+  paycycle: [
+    '通常の賃金は毎月1回以上、一定の日を決めて支払います。臨時の賃金や賞与、一定の手当などには例外があります。',
+    'labor.24.2',
+    'workrules.8.1',
+  ],
+  exitproof: [
+    '退職者が請求した使用期間・業務の種類・地位・賃金・退職の事由は、会社が遅滞なく証明します。請求のない事項を記載することはできません。',
+    'labor.22.1',
+    'labor.22.3',
+  ],
+  dismissproof: [
+    '解雇予告の日から退職日までに解雇理由の証明を請求すれば、会社は遅滞なく交付します。解雇以外の事由で退職した日以降は、この請求に対する義務はありません。',
+    'labor.22.2',
+    'labor.22.1',
+    'labor.22.3',
+  ],
   assistlimit: [
     '一般の二輪では時速10kmまで人力の2倍が上限です。そこから徐々に下がり、時速24km以上では補助できません。所定のリヤカーをけん引する三輪・四輪には特例があります。',
     'trafficRules.1_3.1',
@@ -1129,6 +1161,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    workProtectionIds.has(id) ||
     mobilityIds.has(id) ||
     cycleIds.has(id) ||
     travelIds.has(id) ||

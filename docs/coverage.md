@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　199ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　205ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1482 件のうち、出典付きは 294 件です。公的設例 40 件、公的資料を基に設定した例 221 件、公表事例を再構成した例 33 件に分かれます。残り 1188 件は独自に作成しました。出典と補足資料は計 184 点です。
-- 収録した 1193 項のうち 620 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,674,158 件には、項目の欠落 524 件、入力エラー 230,064 件、個別確認 260,729 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 265 件です。TypeScript との比較は 1,868,705 行、延べ 2,109,989 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 246 種類中 246 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1557 件のうち、出典付きは 317 件です。公的設例 40 件、公的資料を基に設定した例 239 件、公表事例を再構成した例 38 件に分かれます。残り 1240 件は独自に作成しました。出典と補足資料は計 193 点です。
+- 収録した 1204 項のうち 629 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,950,679 件には、項目の欠落 539 件、入力エラー 233,303 件、個別確認 260,784 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 283 件です。TypeScript との比較は 1,896,876 行、延べ 2,138,160 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 263 種類中 263 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -64,6 +64,12 @@
 | [育児休業の取得状況を公表する義務](https://muratataturo.github.io/japan-law-as-code/#rule/parentpublish) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第22条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.22_2.1) | [1 / 4](#parentpublish) | [10,009](https://muratataturo.github.io/japan-law-as-code/#results/rule/parentpublish) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parentpublish) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parentpublish) |
 | [介護のための短時間勤務等の期間と回数](https://muratataturo.github.io/japan-law-as-code/#rule/careoptions) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第23条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.3) | [1 / 6](#careoptions) | [14,428](https://muratataturo.github.io/japan-law-as-code/#results/rule/careoptions) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careoptions) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careoptions) |
 | [40歳の介護制度の情報提供期間](https://muratataturo.github.io/japan-law-as-code/#rule/careinfo) | [育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律施行規則第69条の13第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.69_13.1) | [1 / 6](#careinfo) | [87,671](https://muratataturo.github.io/japan-law-as-code/#results/rule/careinfo) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careinfo) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careinfo) |
+| [懲戒による減給の上限](https://muratataturo.github.io/japan-law-as-code/#rule/wagecut) | [労働基準法第91条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.91.1) | [4 / 20](#wagecut) | [276,395](https://muratataturo.github.io/japan-law-as-code/#results/rule/wagecut) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wagecut) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wagecut) |
+| [労働契約の違約金と賠償予定](https://muratataturo.github.io/japan-law-as-code/#rule/workpenalty) | [労働基準法第16条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.16.1) | [3 / 9](#workpenalty) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/workpenalty) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/workpenalty) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/workpenalty) |
+| [賃金の全額払いと控除](https://muratataturo.github.io/japan-law-as-code/#rule/paydeduct) | [労働基準法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.24.1) | [4 / 11](#paydeduct) | [25](https://muratataturo.github.io/japan-law-as-code/#results/rule/paydeduct) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paydeduct) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paydeduct) |
+| [賃金の毎月払いと一定期日](https://muratataturo.github.io/japan-law-as-code/#rule/paycycle) | [労働基準法第24条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.24.2) | [5 / 12](#paycycle) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/paycycle) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paycycle) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paycycle) |
+| [退職証明書に記載する事項](https://muratataturo.github.io/japan-law-as-code/#rule/exitproof) | [労働基準法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.1) | [4 / 13](#exitproof) | [28](https://muratataturo.github.io/japan-law-as-code/#results/rule/exitproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/exitproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/exitproof) |
+| [解雇予告後の理由の証明](https://muratataturo.github.io/japan-law-as-code/#rule/dismissproof) | [労働基準法第22条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.2) | [3 / 10](#dismissproof) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/dismissproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/dismissproof) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/dismissproof) |
 
 ### 暮らし
 
@@ -2628,6 +2634,78 @@
 - 生成方法　車両区分3通りと、ペダル・動力・惰性・押し歩き・不明の5通りを照合。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/1)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/17)
 - Lean 照合 15 回　[pedal_human](../proofs/JapanLaw.lean#L2068)　[pedal_license](../proofs/JapanLaw.lean#L2072)　[pedal_special](../proofs/JapanLaw.lean#L2077)　[pedal_hold](../proofs/JapanLaw.lean#L2082)
+
+### wagecut
+
+**懲戒による減給の上限**　[実装](../src/rules/workProtection.ts#L63)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.91.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+就業規則に基づく減給の制裁で、同じ賃金支払期の各事案と合計を把握している場合の金額だけを比較します。平均賃金は労基法12条により別途確定した整数円に限定します。
+
+- 公開ログ 20件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wagecut-standard)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wagecut-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wagecut-inverted)
+- 出典付きの例　[1件で両方の上限内](https://muratataturo.github.io/japan-law-as-code/#logs/public/wagecut-standard)　[参照資料](https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/shurouchu/tingin.html)
+- 生成方法　整数除算の別計算。平均賃金1～30,000円の各1円と賃金総額の末尾0～9で両方の限度の前後各1円を交差。ゼロの組合せ・上端・範囲外も検査。
+- 各区分の件数と先頭の入力　[条件を満たす 120,514](https://muratataturo.github.io/japan-law-as-code/#probe/wagecut/10)　[条件に届かない 152,659](https://muratataturo.github.io/japan-law-as-code/#probe/wagecut/4)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/wagecut/276368)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/wagecut/276372)　[入力エラー 3,213](https://muratataturo.github.io/japan-law-as-code/#probe/wagecut/1)
+- Lean 照合 28,080 回　[sanction_whole_yen](../proofs/JapanLaw.lean#L2095)　[sanction_valid_iff](../proofs/JapanLaw.lean#L2098)　[sanction_over_iff](../proofs/JapanLaw.lean#L2104)　[sanction_impossible_iff](../proofs/JapanLaw.lean#L2109)　[sanction_next_yen](../proofs/JapanLaw.lean#L2114)
+
+### workpenalty
+
+**労働契約の違約金と賠償予定**　[実装](../src/rules/workProtection.ts#L166)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.16.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+労働契約の不履行を理由とする違約金や損害賠償額の予定の禁止だけを確認します。実際の賠償責任や請求額、研修費用の返還、懲戒の有効性は対象外です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/workpenalty-fixed)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/workpenalty-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/workpenalty-bad)
+- 出典付きの例　[不良品1個ごとに定額を負担する約束](https://muratataturo.github.io/japan-law-as-code/#logs/public/workpenalty-fixed)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q6.html)
+- 生成方法　労働契約に対する違約金・定額賠償・発生後の実損を区別。別契約・未確認を保留。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/workpenalty/1)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/workpenalty/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/workpenalty/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/workpenalty/14)
+- Lean 照合 12 回　[penalty_ban](../proofs/JapanLaw.lean#L2120)　[penalty_actual](../proofs/JapanLaw.lean#L2125)
+
+### paydeduct
+
+**賃金の全額払いと控除**　[実装](../src/rules/workProtection.ts#L218)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.24.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+通常の賃金の一部を控除する制度上の根拠だけを確認します。債権の存在、金額、実際の協定の効力、個別合意での相殺や差押えは判定しません。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/paydeduct-tax)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/paydeduct-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/paydeduct-bad)
+- 出典付きの例　[過半数組合との協定に共済掛金を明記](https://muratataturo.github.io/japan-law-as-code/#logs/public/paydeduct-dues)　[参照資料](https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html)
+- 生成方法　賃金の一部控除と他の処理につき、法令・組合・代表者・協定の対象外・慣行・未確認の6通りを照合。
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/paydeduct/1)　[個別確認 13](https://muratataturo.github.io/japan-law-as-code/#probe/paydeduct/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/paydeduct/19)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/paydeduct/20)
+- Lean 照合 18 回　[deduction_basis](../proofs/JapanLaw.lean#L2133)　[deduction_outside](../proofs/JapanLaw.lean#L2138)
+
+### paycycle
+
+**賃金の毎月払いと一定期日**　[実装](../src/rules/workProtection.ts#L275)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.24.2)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+毎月払いと一定期日払いの二つの原則を扱います。実際の遅れ、休日による支払日の繰上げ・繰下げ、退職時の清算と個別の契約違反は対象外です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/paycycle-fixed)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/paycycle-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/paycycle-value)
+- 出典付きの例　[2か月分まとめて翌月の末日に支給](https://muratataturo.github.io/japan-law-as-code/#logs/public/paycycle-skip)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html)
+- 生成方法　毎月・一定期日の2要件を独立に確認し、臨時・賞与等の例外と未確認を含む全24通りを検査。
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/1)　[条件に届かない 4](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/2)　[計算結果 12](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/7)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/25)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/paycycle/26)
+- Lean 照合 24 回　[pay_dates_both](../proofs/JapanLaw.lean#L2152)　[pay_dates_exempt](../proofs/JapanLaw.lean#L2156)　[pay_dates_monthly](../proofs/JapanLaw.lean#L2160)　[pay_dates_fixed](../proofs/JapanLaw.lean#L2165)
+
+### exitproof
+
+**退職証明書に記載する事項**　[実装](../src/rules/workProtection.ts#L364)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+労働者本人の請求による労基法22条1項の退職証明書について、1項目ずつ記載の義務・禁止を確認します。期限内であることを前提とし、離職票や源泉徴収票、在職証明書は扱いません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/exitproof-period)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/exitproof-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/exitproof-bad)
+- 出典付きの例　[自己都合退職で勤務期間を証明](https://muratataturo.github.io/japan-law-as-code/#logs/public/exitproof-period)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q9.html)
+- 生成方法　退職時の法定5事項・その他・不明について請求の有無を全列挙。その他でも請求外の事項は記載不可。
+- 各区分の件数と先頭の入力　[計算結果 11](https://muratataturo.github.io/japan-law-as-code/#probe/exitproof/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/exitproof/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/exitproof/22)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/exitproof/23)
+- Lean 照合 21 回　[exit_must_certify](../proofs/JapanLaw.lean#L2173)　[exit_no_extra](../proofs/JapanLaw.lean#L2178)
+
+### dismissproof
+
+**解雇予告後の理由の証明**　[実装](../src/rules/workProtection.ts#L422)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.2)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+労基法20条1項の解雇予告を受け、その予告日から退職日までの間に理由の証明を請求する場合です。解雇の効力、請求の時効、退職後の新規請求は別に確認します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/dismissproof-before)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/dismissproof-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/dismissproof-contradiction)
+- 出典付きの例　[解雇予告を受けて在職中に理由を請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/dismissproof-before)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q5.html)
+- 生成方法　予告期間内の請求と退職事由を交差。退職後に初請求かつ在職中の組合せは矛盾として扱う。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/1)　[個別確認 12](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/17)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/5)
+- Lean 照合 16 回　[reason_due](../proofs/JapanLaw.lean#L2188)　[reason_other_departure](../proofs/JapanLaw.lean#L2193)　[reason_timing_conflict](../proofs/JapanLaw.lean#L2198)
 
 ### legalcare
 

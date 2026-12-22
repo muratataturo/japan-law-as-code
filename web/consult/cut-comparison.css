@@ -1,0 +1,93 @@
+.cut-comparison {
+  margin: 14px 0;
+  padding: clamp(12px, 2.6%, 20px);
+  border: 1px solid #d4e1dc;
+  border-radius: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #193831;
+  background: #fff;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.cut-comparison figcaption,
+.cut-comparison-line,
+.cut-comparison-base {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+}
+.cut-comparison figcaption {
+  font-size: 15px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e4ece7;
+}
+.cut-comparison figcaption span,
+.cut-comparison-base,
+.cut-comparison small {
+  color: #50645e;
+  font-size: 13px;
+}
+.cut-comparison ul {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+  gap: 20px;
+}
+.cut-comparison li {
+  --meter: #09755c;
+  --pale: #eaf7f0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.cut-comparison li.is-over {
+  --meter: #a33919;
+  --pale: #fff1e8;
+}
+.cut-comparison-line > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 9px;
+}
+.cut-comparison-line b {
+  font-size: 18px;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+}
+.cut-difference {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 7px;
+  color: var(--meter);
+  background: var(--pale);
+  padding: 2px 8px;
+  gap: 5px;
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 650;
+}
+.cut-comparison li > svg {
+  display: block;
+  width: 100%;
+  color: var(--meter);
+  margin: 7px 0;
+}
+.cut-comparison-base strong {
+  font-weight: 650;
+  color: #193831;
+}
+.cut-comparison small {
+  display: block;
+}
+@media (forced-colors: active) {
+  .cut-comparison line {
+    stroke: CanvasText;
+  }
+  .cut-difference {
+    border: 1px solid CanvasText;
+  }
+}

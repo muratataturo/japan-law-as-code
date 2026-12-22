@@ -11016,5 +11016,944 @@
         ]
       }
     ]
+  },
+  {
+    "file": "workProtection",
+    "title": "1件の減給がちょうど半額でも上限超過にする",
+    "before": "largestCut * 2 <= avgDaily",
+    "after": "largestCut * 2 < avgDaily",
+    "caught": [
+      "wagecut-equal"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-equal",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "支払期の合計が10分の1と等しい場合を外す",
+    "before": "allCuts * 10 <= grossPeriod",
+    "after": "allCuts * 10 < grossPeriod",
+    "caught": [
+      "wagecut-equal"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-equal",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "1件と総額の一方だけで上限内とする",
+    "before": "byEvent && byPeriod",
+    "after": "byEvent || byPeriod",
+    "caught": [
+      "wagecut-one",
+      "wagecut-period",
+      "wagecut-oneevent"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-one",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "wagecut-period",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "wagecut-oneevent",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "1件の上限を1円未満切り上げる",
+    "before": "Math.floor(avgDaily / 2)",
+    "after": "Math.ceil(avgDaily / 2)",
+    "caught": [
+      "wagecut-odd",
+      "wagecut-round",
+      "wagecut-min"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-odd",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 5000,
+            "actual": 5001
+          }
+        ]
+      },
+      {
+        "id": "wagecut-round",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 5000,
+            "actual": 5001
+          },
+          {
+            "key": "singleOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "wagecut-min",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "singleOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "総額の上限を1円未満切り上げる",
+    "before": "Math.floor(grossPeriod / 10)",
+    "after": "Math.ceil(grossPeriod / 10)",
+    "caught": [
+      "wagecut-odd",
+      "wagecut-round",
+      "wagecut-oneevent",
+      "wagecut-min"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-odd",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 20000,
+            "actual": 20001
+          }
+        ]
+      },
+      {
+        "id": "wagecut-round",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 20000,
+            "actual": 20001
+          },
+          {
+            "key": "totalOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "wagecut-oneevent",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 4999,
+            "actual": 5000
+          },
+          {
+            "key": "totalOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "wagecut-min",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "totalOver",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "1件だけの減給を矛盾とする",
+    "before": "largestCut > allCuts",
+    "after": "largestCut >= allCuts",
+    "caught": [
+      "wagecut-standard",
+      "wagecut-one",
+      "wagecut-oneevent",
+      "wagecut-zero",
+      "wagecut-min",
+      "wagecut-max"
+    ],
+    "differences": [
+      {
+        "id": "wagecut-standard",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 20000,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "wagecut-one",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 20000,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "wagecut-oneevent",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 7500,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 4999,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "wagecut-zero",
+        "rule": "wagecut",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 16000,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "wagecut-min",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "wagecut-max",
+        "rule": "wagecut",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "singleLimit",
+            "expected": 50000000,
+            "actual": null
+          },
+          {
+            "key": "totalLimit",
+            "expected": 100000000,
+            "actual": null
+          },
+          {
+            "key": "singleOver",
+            "expected": 950000000,
+            "actual": null
+          },
+          {
+            "key": "totalOver",
+            "expected": 900000000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "損害賠償の額の予定を見逃す",
+    "before": "damageTerm !== 'actual'",
+    "after": "damageTerm === 'fine'",
+    "caught": [
+      "workpenalty-fixed"
+    ],
+    "differences": [
+      {
+        "id": "workpenalty-fixed",
+        "rule": "workpenalty",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "別の契約にまで違約金の禁止を広げる",
+    "before": "breach !== 'labor'",
+    "after": "breach === 'review'",
+    "caught": [
+      "workpenalty-training",
+      "workpenalty-other"
+    ],
+    "differences": [
+      {
+        "id": "workpenalty-training",
+        "rule": "workpenalty",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "workpenalty-other",
+        "rule": "workpenalty",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "過半数代表の協定と対象外の控除を逆にする",
+    "before": "deductBasis === 'representative'",
+    "after": "deductBasis === 'outside'",
+    "caught": [
+      "paydeduct-representative",
+      "paydeduct-scope"
+    ],
+    "differences": [
+      {
+        "id": "paydeduct-representative",
+        "rule": "paydeduct",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "paydeduct-scope",
+        "rule": "paydeduct",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "法令を根拠とする控除の例外を落とす",
+    "before": "legal || agreed",
+    "after": "agreed",
+    "caught": [
+      "paydeduct-tax"
+    ],
+    "differences": [
+      {
+        "id": "paydeduct-tax",
+        "rule": "paydeduct",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "支払いがない月と日付の幅を取り違える",
+    "before": "payPattern !== 'skip'",
+    "after": "payPattern !== 'window'",
+    "caught": [
+      "paycycle-skip",
+      "paycycle-window"
+    ],
+    "differences": [
+      {
+        "id": "paycycle-skip",
+        "rule": "paycycle",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "paycycle-window",
+        "rule": "paycycle",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "monthly",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "第何曜日や日付の幅も一定期日とする",
+    "before": "payPattern === 'fixed' || payPattern === 'skip'",
+    "after": "payPattern !== 'neither'",
+    "caught": [
+      "paycycle-window",
+      "paycycle-friday"
+    ],
+    "differences": [
+      {
+        "id": "paycycle-window",
+        "rule": "paycycle",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fixed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "paycycle-friday",
+        "rule": "paycycle",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fixed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "省令の賞与相当手当を通常賃金として扱う",
+    "before": "payNature !== 'ordinary'",
+    "after": "payNature === 'bonus'",
+    "caught": [
+      "paycycle-award",
+      "paycycle-other"
+    ],
+    "differences": [
+      {
+        "id": "paycycle-award",
+        "rule": "paycycle",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "paycycle-other",
+        "rule": "paycycle",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "請求していない事項を退職証明書に含める",
+    "before": "if (itemRequest === 'no')",
+    "after": "if (itemRequest === 'yes')",
+    "caught": [
+      "exitproof-period",
+      "exitproof-duties",
+      "exitproof-role",
+      "exitproof-wage",
+      "exitproof-cause",
+      "exitproof-omit",
+      "exitproof-pay",
+      "exitproof-other",
+      "exitproof-outside"
+    ],
+    "differences": [
+      {
+        "id": "exitproof-period",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exitproof-duties",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exitproof-role",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exitproof-wage",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exitproof-cause",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exitproof-omit",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "exitproof-pay",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "exitproof-other",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "exitproof-outside",
+        "rule": "exitproof",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "退職事由と法定外の証明を取り違える",
+    "before": "if (exitField === 'other')",
+    "after": "if (exitField === 'cause')",
+    "caught": [
+      "exitproof-cause",
+      "exitproof-outside"
+    ],
+    "differences": [
+      {
+        "id": "exitproof-cause",
+        "rule": "exitproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "exitproof-outside",
+        "rule": "exitproof",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "解雇と別の事由での退職を取り違える",
+    "before": "proofExit !== 'different'",
+    "after": "proofExit !== 'dismissed'",
+    "caught": [
+      "dismissproof-after",
+      "dismissproof-different"
+    ],
+    "differences": [
+      {
+        "id": "dismissproof-after",
+        "rule": "dismissproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "dismissproof-different",
+        "rule": "dismissproof",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "workProtection",
+    "title": "退職後の請求と現在の在職状況の矛盾を見逃す",
+    "before": "proofTiming === 'after' && proofExit === 'pending'",
+    "after": "proofTiming === 'after' && proofExit === 'dismissed'",
+    "caught": [
+      "dismissproof-post",
+      "dismissproof-contradiction"
+    ],
+    "differences": [
+      {
+        "id": "dismissproof-post",
+        "rule": "dismissproof",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "dismissproof-contradiction",
+        "rule": "dismissproof",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
   }
 ]

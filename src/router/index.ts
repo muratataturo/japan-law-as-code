@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { workProtectionIds, workProtectionRequests } from './work-protection.ts'
 import { mobilityIds, mobilityRequests, separateMotor } from './mobility.ts'
 import { cycleIds, cycleRequests } from './cycle.ts'
 import { travelIds, travelRequests } from './travel.ts'
@@ -64,6 +65,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const protections = contextual ? workProtectionRequests(question.slice(0, 300)) : undefined
   const mobility = contextual ? mobilityRequests(question.slice(0, 300)) : undefined
   const cycle = contextual ? cycleRequests(question.slice(0, 300)) : undefined
   const travel = contextual ? travelRequests(question.slice(0, 300)) : undefined
@@ -87,6 +89,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        protections?.get(id) ??
         benefits?.get(id) ??
         mobility?.get(id) ??
         cycle?.get(id) ??
@@ -110,6 +113,13 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
     })
     .filter((x) => {
+      if (
+        protections &&
+        workProtectionIds.has(x.id) &&
+        !protections.has(x.id) &&
+        text !== ruleTitles.get(x.id)
+      )
+        return false
       if (resident && residentIds.has(x.id) && !resident.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (family && familyIds.has(x.id) && !family.has(x.id) && text !== ruleTitles.get(x.id)) return false

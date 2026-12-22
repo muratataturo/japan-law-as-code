@@ -1,17 +1,17 @@
 {
-  "engineId": "9d7e8d39b455602bf77c41acb85dc6ec52dea3382508d7f053bb455007683be5",
-  "overall": 7674158,
+  "engineId": "d2e3f0055aa969a7434a644afed1d270f67a2b2979986179d0f37b946a583d84",
+  "overall": 7950679,
   "counts": {
-    "unmet": 1665833,
-    "met": 2854707,
-    "review": 260729,
-    "missing": 524,
-    "invalid": 230064,
-    "calculated": 2662301
+    "unmet": 1818496,
+    "met": 2975222,
+    "review": 260784,
+    "missing": 539,
+    "invalid": 233303,
+    "calculated": 2662335
   },
-  "examples": 1482,
-  "exampleDigest": "2cf9535aa71a704f2d647ba77f8d18fad7e3bac5b5c79bc524ba3f2967f77a7d",
-  "scenariosHash": "052b972f5f62d2815a019962cb6e4a042bd4986b103509c54a6ff508fad6923d",
+  "examples": 1557,
+  "exampleDigest": "3324b19f0409f92089e1e9cff062a082b1b60c8cddc5de2ba1e0129863e24d42",
+  "scenariosHash": "ee32405592ec318e509b0ee7c25c5a371a89b26df3537ee84edca8e774a6992b",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,153 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "wagecut",
+      "source": "checks/workProtection.ts",
+      "method": "整数除算の別計算。平均賃金1～30,000円の各1円と賃金総額の末尾0～9で両方の限度の前後各1円を交差。ゼロの組合せ・上端・範囲外も検査。",
+      "rows": 276395,
+      "counts": {
+        "invalid": 3213,
+        "unmet": 152659,
+        "met": 120514,
+        "review": 4,
+        "missing": 5
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "unmet": 4,
+        "met": 10,
+        "review": 276368,
+        "missing": 276372
+      },
+      "sequenceHash": "63fe4b3fb678e54cfe6a53f3bb5a24c2d19ab65005dee8c525cf584e6433dc91",
+      "refs": [
+        "contract.15.1",
+        "labor.12.1",
+        "labor.89.1",
+        "labor.91.1"
+      ]
+    },
+    {
+      "rule": "workpenalty",
+      "source": "checks/workProtection.ts",
+      "method": "労働契約に対する違約金・定額賠償・発生後の実損を区別。別契約・未確認を保留。",
+      "rows": 19,
+      "counts": {
+        "calculated": 3,
+        "review": 9,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "1221d7015d792494299e68eb5a4c088a6d41804cf2ca2eac0de8d51711e19d07",
+      "refs": [
+        "labor.16.1",
+        "labor.24.1"
+      ]
+    },
+    {
+      "rule": "paydeduct",
+      "source": "checks/workProtection.ts",
+      "method": "賃金の一部控除と他の処理につき、法令・組合・代表者・協定の対象外・慣行・未確認の6通りを照合。",
+      "rows": 25,
+      "counts": {
+        "calculated": 5,
+        "review": 13,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 19,
+        "invalid": 20
+      },
+      "sequenceHash": "f858d23b44ed58c89004a7c5b35568bd887760289b6dbf383c72abf84e22b444",
+      "refs": [
+        "labor.24.1"
+      ]
+    },
+    {
+      "rule": "paycycle",
+      "source": "checks/workProtection.ts",
+      "method": "毎月・一定期日の2要件を独立に確認し、臨時・賞与等の例外と未確認を含む全24通りを検査。",
+      "rows": 31,
+      "counts": {
+        "met": 1,
+        "unmet": 4,
+        "review": 7,
+        "calculated": 12,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 6,
+        "calculated": 7,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "b29f0a2b90b1d8240f77b821e00297ca45ac655075a568e5c3fefbdf051e3a00",
+      "refs": [
+        "labor.24.2",
+        "workrules.8.1"
+      ]
+    },
+    {
+      "rule": "exitproof",
+      "source": "checks/workProtection.ts",
+      "method": "退職時の法定5事項・その他・不明について請求の有無を全列挙。その他でも請求外の事項は記載不可。",
+      "rows": 28,
+      "counts": {
+        "calculated": 11,
+        "review": 10,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 22,
+        "invalid": 23
+      },
+      "sequenceHash": "97bfa161fa2469430d030471dc75b00945cc1333c2b034c485a196f9007b8307",
+      "refs": [
+        "labor.22.1",
+        "labor.22.3"
+      ]
+    },
+    {
+      "rule": "dismissproof",
+      "source": "checks/workProtection.ts",
+      "method": "予告期間内の請求と退職事由を交差。退職後に初請求かつ在職中の組合せは矛盾として扱う。",
+      "rows": 23,
+      "counts": {
+        "calculated": 3,
+        "review": 12,
+        "invalid": 6,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "invalid": 5,
+        "missing": 17
+      },
+      "sequenceHash": "f4996a9fba55a553bf706aedf26b77cbea0cc7a117b30d5149e17036059cd0c0",
+      "refs": [
+        "labor.20.1",
+        "labor.22.1",
+        "labor.22.2",
+        "labor.22.3"
       ]
     },
     {

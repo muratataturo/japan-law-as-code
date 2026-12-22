@@ -1,3 +1,4 @@
+import { protectionReplies } from './work-protection-inputs.ts'
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
 import { mobilityReplies, measurement } from './mobility-inputs.ts'
@@ -93,6 +94,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      protectionReplies[rule.id + '.' + key] ??
       mobilityReplies[rule.id + '.' + key] ??
       cycleReplies[rule.id + '.' + key] ??
       travelReplies[rule.id + '.' + key] ??

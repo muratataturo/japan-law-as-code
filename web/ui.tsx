@@ -54,7 +54,7 @@ export function statusTone(value: Status) {
         ? 'red'
         : 'amber'
 }
-export function StatusBadge({ value }: { value: Status }) {
+export function StatusBadge({ value, label }: { value: Status; label?: string }) {
   const Icon = {
     met: CircleCheckBig,
     calculated: Check,
@@ -67,7 +67,7 @@ export function StatusBadge({ value }: { value: Status }) {
   return (
     <span className={'badge ' + statusTone(value)}>
       <Icon size={15} />
-      {statusNames[value]}
+      {label ?? statusNames[value]}
     </span>
   )
 }
