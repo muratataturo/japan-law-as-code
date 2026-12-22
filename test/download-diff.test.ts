@@ -9,6 +9,7 @@ import {
   compareDownload,
   seniorPage,
   nhiPage,
+  benefitPeriodPage,
   breakPage,
   suspensionPage,
   restoreBreakTemplate,
@@ -129,6 +130,14 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
     nhiBase,
   )
   assert.equal(restoreBreakTemplate(nhiPage + '?other', nhi), undefined)
+  const period = (text = alt, prefix = '\r\n\r\n', key = benefitPeriodPage) =>
+    restoreBreakTemplate(key, Buffer.from(prefix + text + '&nbsp;'))
+  const periodBase = fingerprint(Buffer.from('\r\n\r\n' + base + '&#160;'))
+  assert.deepEqual(period(), periodBase)
+  assert.notDeepEqual(period(alt.replace('時間', '時効')), periodBase)
+  assert.equal(period(alt, ''), undefined)
+  assert.equal(period(alt + '&nbsp;'), undefined)
+  assert.equal(period(alt, '\r\n\r\n', benefitPeriodPage + '?query'), undefined)
   const senior =
     alt.replace('<!--\r\n<?ra g="!MB" line="*"?>\r\n-->', '').replace('<!--\r\n<?ra break?>\r\n-->', '') +
     '&nbsp;'.repeat(11)

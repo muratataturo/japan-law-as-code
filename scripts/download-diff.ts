@@ -47,7 +47,8 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// Only these four pages use this rendering. All other bytes must reproduce the pinned file.
+// Only these five pages use this rendering. All other bytes must reproduce the pinned file.
+export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00030.html'
 export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
 export const seniorPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/newpage_21060.html'
@@ -55,7 +56,8 @@ export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou
 export const suspensionPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
   const senior = url === seniorPage
-  const nhi = url === nhiPage
+  const period = url === benefitPeriodPage
+  const nhi = url === nhiPage || period
   if (url !== breakPage && url !== suspensionPage && !senior && !nhi) return
   const text = bytes.toString('latin1')
   const header =
@@ -63,7 +65,7 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   const mobile = '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->'
   const br = '<!--\r\n<?ra break?>\r\n-->'
   if (
-    !text.startsWith(header) ||
+    !text.startsWith(period ? '\r\n\r\n' + header : header) ||
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||

@@ -76,7 +76,7 @@ export const publishedExamples = [
     { grant: 5, band: 3 },
     {
       title: '愛媛県労働委員会｜年次有給休暇（香川県掲載）',
-      url: 'https://www.pref.kagawa.lg.jp/documents/37027/5-1.pdf#page=1',
+      url: 'https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/350/5-1.pdf#page=1',
       note: '公表の労働時間・日数を用い、初回の基準日と出勤率8割（75日中60日）を仮定。比例付与表と照合します。',
     },
   ),
@@ -255,7 +255,7 @@ export const publishedExamples = [
     {
       title: '国民生活センター｜訪問購入・最近の事例',
       url: 'https://www.kokusen.go.jp/soudan_topics/data/doorstep_purchase.html',
-      note: '来訪した買取業者がアクセサリーを持ち去ったとする相談。契約の成立や適式書面の受領が不明なので日付を補いません。',
+      note: '来訪した買取業者がアクセサリーを持ち去ったとする相談。書面も代金も受け取っていないとの申告です。契約の成立を確認できず、受領日を補いません。',
     },
   ),
   e(
