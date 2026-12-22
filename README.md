@@ -91,6 +91,8 @@
 
 ## 道路の質問をまとめて試す
 
+「歩道の陥没と防護柵の破損を見つけた。どこに相談？」では、[危険の通報と修繕の相談](docs/road-questions.md#危険の連絡と補修の依頼を分ける)を分けて表示します。国道・都道府県道・市町村道の選択を切り替えて窓口の違いを確認できます。
+
 [横断歩道での歩行者優先・停止車・走行車の3つをまとめて確認する](https://muratataturo.github.io/japan-law-as-code/#results/compound/crossing)と、[30mの境界](docs/road.md)を試せます。踏切、緊急車両、警音器、通学通園バスなども条件別に確認できます。
 
 [「自転車の歩道通行とヘルメット、青切符の年齢を教えて」](https://muratataturo.github.io/japan-law-as-code/#results/compound/bike)では、3つの論点を分けて確認できます。[車庫や横断歩道、駐車・停車の比較](https://muratataturo.github.io/japan-law-as-code/#results/compound/park)では、場所による禁止と停止の目的を分けます。どちらも例ごとに仮定した場面です。

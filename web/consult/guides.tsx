@@ -1,10 +1,46 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { BookOpenText, ChevronDown, Download, Check } from 'lucide-react'
 import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
 import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
+import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import './guides.css'
+
+function RoadOffice({ initial = 0 }: { initial?: number }) {
+  const [selected, pick] = useState(initial)
+  return (
+    <div className="road-office">
+      <p>{officeNote}</p>
+      <div role="group" aria-label="道路の種類">
+        {roadOffices.map(({ label }, index) => (
+          <button key={label} type="button" aria-pressed={selected === index} onClick={() => pick(index)}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite" aria-atomic="true">
+        {roadOffices[selected].detail}
+      </p>
+    </div>
+  )
+}
+function Answer({ topic }: { topic: Guide }) {
+  return topic.id === 'road-office' ? (
+    <RoadOffice key={topic.initialOffice} initial={topic.initialOffice} />
+  ) : (
+    <p>{topic.answer}</p>
+  )
+}
+function SourceGroup({ label, show, children }: { label: string; show: boolean; children: ReactNode }) {
+  if (!show) return <>{children}</>
+  return (
+    <div className="guide-source-group" role="group" aria-label={label}>
+      <span aria-hidden="true">{label}</span>
+      {children}
+    </div>
+  )
+}
 function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) {
   const [state, status] = useState<'waiting' | 'done' | 'failed'>()
   async function save() {
@@ -19,26 +55,30 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
   }
   return (
     <div className="guide-basis">
-      {!preview && <p>{topic.answer}</p>}
+      {!preview && <Answer topic={topic} />}
       <p className="guide-limit">{topic.limit}</p>
-      <div className="guide-links">
-        {topic.refs.map((ref) => {
-          const { title, volume, num, paragraph } = resolveRef(ref)
-          return (
-            <a key={ref} href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}>
-              {title}
-            </a>
-          )
-        })}
-        {topic.sources.map((s) => {
-          const ref = guideLinks[s]
-          return (
-            <External key={s} href={ref.url}>
-              {ref.title}
-              {'locator' in ref ? '　' + ref.locator : ''}
-            </External>
-          )
-        })}
+      <div className={'guide-links' + (topic.refs.length >= 3 ? ' guide-links-long' : '')}>
+        <SourceGroup label="根拠となる条文" show={topic.refs.length >= 3}>
+          {topic.refs.map((ref) => {
+            const { title, volume, num, paragraph } = resolveRef(ref)
+            return (
+              <a key={ref} href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}>
+                {title}
+              </a>
+            )
+          })}
+        </SourceGroup>
+        <SourceGroup label="公的機関の案内" show={topic.refs.length >= 3 && topic.sources.length > 0}>
+          {topic.sources.map((s) => {
+            const ref = guideLinks[s]
+            return (
+              <External key={s} href={ref.url}>
+                {ref.title}
+                {'locator' in ref ? '　' + ref.locator : ''}
+              </External>
+            )
+          })}
+        </SourceGroup>
       </div>
       {topic.sources.some((s) => 'locator' in guideLinks[s]) && (
         <p className="guide-limit">掲載箇所を記録しました。リンク先の配信ファイルは未照合です。</p>
@@ -72,7 +112,7 @@ function GuidePreview({ topic }: { topic: Guide }) {
         <BookOpenText size={16} />
         {topic.title}
       </strong>
-      <p>{topic.answer}</p>
+      <Answer topic={topic} />
       <details>
         <summary>
           <span>注意点と根拠</span>

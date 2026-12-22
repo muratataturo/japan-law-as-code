@@ -1245,5 +1245,89 @@
     "sha256": "8d906b75a726fc2c684512c14256b72cc0ef8d0846cf6b07c2a18ef541173760",
     "bytes": 2460790,
     "checked": "2026-12-21"
+  },
+  "roadHoles": {
+    "title": "国土交通省　穴・防護柵破損の通報",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_13.html",
+    "sha256": "ccd1d533c8959159e8e448abbfe5257d118c025978b1cbfe574371344d5699fe",
+    "bytes": 7065,
+    "checked": "2026-12-22"
+  },
+  "roadCircle": {
+    "title": "国土交通省　ラウンドアバウトの通行方法",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_07.html",
+    "sha256": "975e3901034d74ed9b5a5742fdad8437dd87d13efed8bf7add3a69fb8304929d",
+    "bytes": 8287,
+    "checked": "2026-12-22"
+  },
+  "roadQuiet": {
+    "title": "国土交通省　自動車の騒音を減らす道路整備",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_07_02.html",
+    "sha256": "2d998fb7b2dd06c91a25f78135fdcb8f54a9a54bd5ffd4fdb495a0c107b38a6c",
+    "bytes": 7216,
+    "checked": "2026-12-22"
+  },
+  "roadZone": {
+    "title": "国土交通省　生活道路の速度抑制策",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_01.html",
+    "sha256": "d62ad1f22f543fac3a4057e20e96cd447db77153a21f56827754f510c3c86015",
+    "bytes": 8906,
+    "checked": "2026-12-22"
+  },
+  "roadSchool": {
+    "title": "国土交通省　通学路の合同点検と安全対策",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_05a_03.html",
+    "sha256": "c7759336fe71c96075db439b6590f7e5621578430df7859c2aa93ea8e67f5cd0",
+    "bytes": 7903,
+    "checked": "2026-12-22"
+  },
+  "roadRural": {
+    "title": "国土交通省　公図の赤道の管理",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_10.html",
+    "sha256": "6aa6266fa35c1bf9b0d554e605dc82ec7ea4d6acd53af3429e18e3303c40d158",
+    "bytes": 7586,
+    "checked": "2026-12-22"
+  },
+  "roadSpecial": {
+    "title": "国土交通省 関東地方整備局　重さ指定道路・高さ指定道路",
+    "url": "https://www.ktr.mlit.go.jp/road/sinsei/road_sinsei00000023.html",
+    "sha256": "75e956a83d90a79ec17af4a00fee71f3324181972b76cddd0bb542b2ec96b09c",
+    "bytes": 17151,
+    "checked": "2026-12-22"
+  },
+  "roadBarrier": {
+    "title": "国土交通省　開かずの踏切の基準",
+    "url": "https://www.mlit.go.jp/road/sisaku/fumikiri/fu_02.html",
+    "sha256": "19cfce19c2d6514bb46f7687d4724867be519286c7b44e39ad6095b62e3edf53",
+    "bytes": 10553,
+    "checked": "2026-12-22"
+  },
+  "roadStation": {
+    "title": "国土交通省　道の駅への要望の窓口",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_03_06.html",
+    "sha256": "08b8d2b04aaf4304fdb21c08097f11bbbffe57555348bbbb635cd033e8486c0f",
+    "bytes": 7498,
+    "checked": "2026-12-22"
+  },
+  "roadShop": {
+    "title": "国土交通省　道の駅での物品販売の相談",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_03_07.html",
+    "sha256": "42f06c78517c359be7fdf88fd77c7efe73a50295784894d8141493793f70e191",
+    "bytes": 6863,
+    "checked": "2026-12-22"
+  },
+  "roadChecks": {
+    "title": "国土交通省　橋やトンネルの点検と道路メンテナンス年報",
+    "url": "https://www.mlit.go.jp/report/press/road01_hh_002135.html",
+    "sha256": "dd0e0c5d60e799b88e5062841a6bfb563cb9778f715f21d85370435c9ebc3197",
+    "bytes": 11627,
+    "checked": "2026-12-22"
+  },
+  "roadTunnel": {
+    "title": "国土交通省 関東地方整備局　道路構造物の点検方法",
+    "url": "https://www.ktr.mlit.go.jp/chiba/chiba00142.html",
+    "sha256": "824fd49401e2bd63c44b400d52537adee6a970ca06adffa321658c7bd9bf30b7",
+    "bytes": 10964,
+    "checked": "2026-12-22"
   }
 }

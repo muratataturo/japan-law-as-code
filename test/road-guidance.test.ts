@@ -95,7 +95,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
   assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
 })
 test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
-  assert.equal(Object.keys(roadAdvice).length, 30)
+  assert.equal(Object.keys(roadAdvice).length, 39)
   for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
     assert.deepEqual(advice(q), ['bike-capacity'])
   for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])
@@ -268,4 +268,104 @@ test('同じ道路の名詞でも維持担当と通報を分け、緊急通報�
     '道路にある信号のどこで一時停止？',
   ])
     assert.deepEqual(advice(q), [], q)
+})
+
+test('道路の種類、管理者への依頼、通報、事故を区別し、私道や補償の判断に置き換えない', () => {
+  const groups: [string[], string[]][] = [
+    [
+      ['road-damage', 'road-office'],
+      [
+        'ガードレールの損傷と路面の陥没を見つけた。どこに相談？',
+        '県道の舗装に穴が開いた。補修をお願いする担当課は？',
+        '歩道が陥没しています。道路管理者の連絡先も教えて',
+        '歩道の段差を直してもらうにはどこへ？',
+        '道路の穴と防護柵の破損をどこに連絡する？',
+        '穴ぼことガードレールの破損を見かけた。連絡先を教えて',
+      ],
+    ],
+    [
+      ['road-damage'],
+      [
+        '歩道の穴とマンホールの破損を通報したい',
+        '市道に穴ぼこがある。別件で車の修理を依頼したい',
+        '路面の陥没を通報。自分の車の修理については後で聞きたい',
+      ],
+    ],
+    [
+      ['road-office'],
+      [
+        '国道の管理者はどこで調べられますか',
+        '県道の管理担当は誰ですか',
+        '市道の補修をどこに頼めばいい？',
+        '市道の管理者が分からない。誰に聞けばいい？',
+        '府道を管理するのは誰？',
+      ],
+    ],
+    [
+      ['road-accident', 'road-damage', 'road-office'],
+      ['道路の陥没で交通事故を起こした。警察への報告と修繕の依頼先は？'],
+    ],
+    [['road-school', 'road-zone'], ['通学路の安全対策と生活道路のスピード対策を教えて']],
+    [['road-quiet', 'road-office'], ['国道の騒音対策と街路樹の相談先を知りたい']],
+    [['road-circle'], ['ラウンドアバウトでは進入時に徐行が必要ですか']],
+    [
+      [],
+      [
+        '駅前のロータリーで家族を待ってもいい？',
+        '私道の陥没の修繕を頼みたい',
+        '駐車場内のガードレールが壊れた。修理代の補償先は？',
+        '国道の穴で車が破損した。修理代を請求したい',
+        '市道に穴がある。タイヤの修理代の弁償を求めたい',
+        '都会の道路で車を修理したい',
+        '赤道を通る国は誰が管理するの？',
+        '地下鉄のトンネルの点検を見たい',
+        '国道の車両の点検時期は？',
+        '駐車場に開いた穴を補修したい',
+        '駅前の自転車修理はどこ？',
+        '鉄道の駅で野菜を販売したい',
+        '旅行中に海外の国道に穴を見つけた',
+        '通学路で信号機を見た',
+        '自宅の穴を補修したい',
+        '道路管理者に損害賠償を請求できますか？',
+        'ガードレールが壊れた。補償や損害賠償を相談したい',
+      ],
+    ],
+  ]
+  for (const [ids, texts] of groups)
+    for (const q of texts) {
+      assert.deepEqual(advice(q), ids, q)
+      assert.deepEqual(selected(q), [], q)
+    }
+})
+test('通行・維持・工事の案内は条項と公式の窓口を別々に示す', () => {
+  assert.deepEqual(roadAdvice['road-office'].refs, [
+    'roadlaw.13.1',
+    'roadlaw.15.1',
+    'roadlaw.16.1',
+    'roadlaw.17.1',
+    'roadlaw.42.1',
+  ])
+  assert.deepEqual(roadAdvice['road-construction'].refs, ['roadlaw.24.1', 'roadlaw.57.1', 'traffic.77.1'])
+  assert.deepEqual(roadAdvice['road-circle'].refs, ['traffic.4.3', 'traffic.35_2', 'traffic.37_2'])
+  assert.ok(roadAdvice['road-damage'].sources.includes('roadReport'))
+  assert.equal(roadAdvice['road-damage'].refs.length, 0)
+})
+
+test('明示した道路の種類を初期表示する。曖昧な路線や高速道路で断定せず、前の選択を持ち越さない', () => {
+  for (const [words, expected] of [
+    ['国道１号', 1],
+    ['都道１２３号', 2],
+    ['県道', 2],
+    ['府道', 2],
+    ['市道', 3],
+    ['村道', 3],
+    ['国道か市道', 0],
+    ['国道かどうか不明な道', 0],
+    ['道路', 0],
+    ['高速自動車国道', 0],
+  ] as const) {
+    const q = words + 'のカーブミラーを設置してほしい'
+    const result = guidesFor(q)
+    assert.equal(result.find((g) => g.id === 'road-office')?.initialOffice, expected, q)
+  }
 })
