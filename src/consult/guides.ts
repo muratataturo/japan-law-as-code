@@ -8,6 +8,7 @@ import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
+import { residentGuides } from './resident-guides.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
 import { provisionGuides } from './provision-guides.ts'
@@ -52,6 +53,7 @@ export const guides: Guide[] = [
   ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
+  ...residentGuides,
   ...contextGuides,
   ...caseGuides,
   ...privacyGuides,

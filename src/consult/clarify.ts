@@ -4,7 +4,7 @@ import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
 export type Clarification = {
-  subject: 'road' | 'shift' | 'tax-notice' | 'support'
+  subject: 'road' | 'shift' | 'tax-notice' | 'support' | 'resident' | 'tax-collection' | 'slip'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -15,6 +15,95 @@ export type Clarification = {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^源泉徴収票/.test(q) &&
+    /再発行|交付|なくし|紛失|発行|入手|どこでもら/.test(q) &&
+    !/給与|給料|年金|退職|義務|死亡|法定調書|書面|提出|しない|されない|くれない|もらえない|拒否|期限|いつまで/.test(
+      q,
+    )
+  ) {
+    return {
+      subject: 'slip',
+      prompt: '何の源泉徴収票が必要ですか？',
+      detail: '支払ったところが交付します。受け取ったお金の種類を選ぶと、発行元と手続を確認できます。',
+      options: [
+        {
+          label: '給与',
+          hint: '勤務先に依頼する場合',
+          question: '給与の源泉徴収票の再発行はどこでできますか',
+        },
+        {
+          label: '退職金',
+          hint: '退職所得の証明が必要な場合',
+          question: '退職所得の源泉徴収票はどこで発行しますか',
+        },
+        {
+          label: '公的年金',
+          hint: '日本年金機構が支払った老齢年金',
+          question: '公的年金の源泉徴収票を紛失しました。再交付できますか',
+        },
+      ],
+    }
+  }
+  if (
+    /^(?:個人の?)?(?:住民税|市県民税|[市区町村]民税)(?:について|のこと|のことについて|に関して|の相談|に関する相談|って)(?:が|を)?(?:知りたい|教えて|教えてください|聞きたい|相談したい|相談|質問)?(?:ですか?|のですが)?[。!?]*$/.test(
+      q,
+    )
+  ) {
+    return {
+      subject: 'resident',
+      prompt: '住民税の何を知りたいですか？',
+      detail: '給与から税額を試算するときだけ金額をお聞きします。制度や手続はそのまま確認できます。',
+      options: [
+        {
+          label: '税額を試算したい',
+          hint: '給与の所得税と住民税の内訳',
+          question: '給与年収から所得税と住民税を試算したい',
+        },
+        {
+          label: '自分にかかるか知りたい',
+          hint: 'どの年の所得と住所を見るか',
+          question: '個人住民税の納税義務者は誰ですか？',
+        },
+        {
+          label: '申告が必要か確認したい',
+          hint: '確定申告や勤務先の報告との関係',
+          question: '住民税の申告はどんな場合に必要ですか？',
+        },
+        {
+          label: '払い方を知りたい',
+          hint: '納付書、給与や年金からの天引き',
+          question: '住民税の納付方法は？',
+        },
+        {
+          label: '問い合わせ先を探したい',
+          hint: '通知を受け取ったときの確認先',
+          question: '住民税の問い合わせ先を教えて',
+        },
+      ],
+    }
+  }
+  if (
+    /^(?:個人の?)?(?:住民税の?)?(?:特別徴収|天引き)(?:って|とは|について|の仕組み)(?:何|なに|教えて|教えてください|知りたい)?(?:ですか?)?[。!?]*$/.test(
+      q,
+    )
+  ) {
+    return {
+      subject: 'tax-collection',
+      prompt: '住民税を何から差し引く場合ですか？',
+      detail:
+        '給与と公的年金では対象や納め方が変わります。住民税以外なら「別の状況」で税や保険料の名前を補ってください。',
+      options: [
+        { label: '給与から', hint: '勤務先が毎月差し引く場合', question: '給与からの住民税の特別徴収とは？' },
+        {
+          label: '公的年金から',
+          hint: '年齢などの対象条件',
+          question: '住民税は公的年金から特別徴収される？',
+        },
+        { label: '自分で支払う場合', hint: '納付書などを使う普通徴収', question: '住民税の普通徴収とは？' },
+      ],
+    }
+  }
   if (
     noticeMail.test(q) &&
     taxMail.test(q) &&
