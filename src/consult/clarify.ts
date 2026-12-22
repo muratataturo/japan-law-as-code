@@ -13,11 +13,107 @@ export type Clarification = {
   options: ContextOption[]
 }
 
+function paymentClarify(q: string): Clarification | undefined {
+  if (
+    /^(?:その|この|具体的な|主な)?(?:計算(?:の)?方法|計算の仕方|どうやって計算する|どう計算すればいい)(?:は|を|について|が)?(?:知りたい|教えて(?:ください)?|どう(?:なっている|なりますか)|何)?(?:ですか?)?[。!?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'resident',
+      prompt: '何を計算したいですか？',
+      detail:
+        '同じ「所得」でも、年収と控除後の金額では計算が異なります。別の内容なら下の欄で対象を教えてください。',
+      options: [
+        {
+          label: '年収から税金と手取り',
+          hint: '給与の総額が分かる',
+          question: '給与年収から所得税と住民税、手取りを計算したい',
+        },
+        {
+          label: '所得税の速算',
+          hint: '控除後の課税所得が分かる',
+          question: '課税所得から所得税を計算したい',
+        },
+        {
+          label: '住民税の分割額',
+          hint: '納税通知書の年税額が分かる',
+          question: '住民税を普通徴収で4回に分けると各期の金額はいくら？',
+        },
+        {
+          label: '勤務時間と休憩',
+          hint: '1日の実働時間が分かる',
+          question: '実働時間から休憩の最低時間を計算したい',
+        },
+      ],
+    }
+  if (
+    /^(?:税金の|市役所から|区役所から|役所から|自治体から|自宅に)?(?:納税通知書|納付書)(?:が|は|を)?(?:届い(?:た|てる|ています)|届きました|来た|きた|送られてきた|受け取った)(?:[。!?、])?(?:けど|けれど|のは|が|んですが|のですが)?(?:なぜ|理由は|どうして|どうすれば|どうしたら|どうしよう|金額が分からない)?(?:ですか?|いいですか)?[。!?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'tax-notice',
+      prompt: '書類の税目や状況を確認できますか？',
+      detail: '書類の名前だけでは税金の種類や金額を確認できません。通知書の番号や氏名の入力は不要です。',
+      options: [
+        { label: '住民税の支払い', hint: '普通徴収の納付書がある', question: '個人住民税の普通徴収とは？' },
+        {
+          label: '住民税が給与天引きと重なった',
+          hint: '自宅にも納付書が届いた',
+          question: '住民税は給与天引きですが、自宅にも納付書が届いた',
+        },
+        {
+          label: '退職後に住民税が届いた',
+          hint: '何年の所得が対象か',
+          question: '退職したのに住民税の通知書が届いたのはなぜ？',
+        },
+        {
+          label: '税目が分からない',
+          hint: '書類の確認箇所を知る',
+          question: '納付書の税目が分かりません。どこを確認しますか？',
+        },
+      ],
+    }
+  if (
+    /^(?:給与と)?(?:副業|副収入|ダブルワーク)(?:の|分の)?(?:住民税|給与の税金)(?:は|の払い方|を自分で払う方法)?[。!?]*$/.test(
+      q,
+    ) ||
+    /^(?:副業|副収入|ダブルワーク)(?:の|は|では|分の|を始めたら|がある時に|があるとき)?(?:どうやって)?(?:税金|申告|税金の申告|税金の手続き?|税金の払い方)(?:を|は|が|の)?(?:払う|納める|必要|どうする|どうなる|どうしたらいい|どうすれば|知りたい|教えて)?(?:の|ですか|なの|なのか)?[。!?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'resident',
+      prompt: '副業について何を確認したいですか？',
+      detail: '所得税の確定申告と住民税の手続、勤務先での天引きを分けて考えます。',
+      options: [
+        {
+          label: '申告が必要か',
+          hint: '副業の20万円の目安を確認',
+          question: '副業の所得が20万円以下でも申告は必要？',
+        },
+        {
+          label: '副業の住民税を自分で払う',
+          hint: '給与か、それ以外の所得かを確認',
+          question: '副業分の住民税を自分で納めたい',
+        },
+        {
+          label: '所得税の申告先',
+          hint: '住所地と管轄の税務署',
+          question: '所得税の確定申告書の提出先はどこですか？',
+        },
+      ],
+    }
+}
+
 // A short copied question often loses the section heading. Never infer
 // its subject from a source, a previous question or a neighbouring case.
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const tax = paymentClarify(q)
+  if (tax) return tax
   const mobility = mobilityClarify(q, text)
   if (mobility) return mobility
   if (separateMotor(q)) return

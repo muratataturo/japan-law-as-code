@@ -4,6 +4,7 @@ import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
 import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
+import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import './guides.css'
@@ -26,7 +27,56 @@ function RoadOffice({ initial = 0 }: { initial?: number }) {
     </div>
   )
 }
+function SideIncome() {
+  const [answer, select] = useState<number>()
+  return (
+    <div className="side-income">
+      <p>副業では、どのように受け取っていますか？</p>
+      <div role="group" aria-label="副業の所得区分">
+        {sideIncomeChoices.map((c, i) => (
+          <button key={c.label} type="button" aria-pressed={answer === i} onClick={() => select(i)}>
+            <span aria-hidden="true">{answer === i ? <Check size={15} /> : i + 1}</span>
+            <span>
+              <b>{c.label}</b>
+              <small>{c.hint}</small>
+            </span>
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {answer !== undefined && <p>{sideIncomeChoices[answer].detail}</p>}
+      </div>
+      <small>選び直せます。保存する案内には3通りすべての説明が入ります。</small>
+    </div>
+  )
+}
+
 function Answer({ topic }: { topic: Guide }) {
+  if (topic.view === 'side-collection') return <SideIncome />
+  if (topic.view === 'tax-compare')
+    return (
+      <>
+        <div className="tax-years">
+          <b>{taxYears.base}</b>
+          <dl aria-label="同じ給与に対する税金の対象年">
+            <div>
+              <dt>所得税</dt>
+              <dd>{taxYears.income}</dd>
+            </div>
+            <div>
+              <dt>住民税</dt>
+              <dd>{taxYears.local}</dd>
+            </div>
+          </dl>
+          <p>
+            住民税の給与天引きは通常
+            <br />
+            <strong>{taxYears.payroll}</strong>
+          </p>
+        </div>
+        <p>{topic.answer.replace(taxYearCaption, '')}</p>
+      </>
+    )
   if (topic.id === 'resident-threshold')
     return (
       <>
@@ -165,7 +215,14 @@ export function GuideList({
       </div>
     )
   const overview =
-    items.length > 1 && items.every((g) => 'road' in g || 'employment' in g || g.id === 'hours-limits')
+    items.length > 1 &&
+    items.every(
+      (g) =>
+        'road' in g ||
+        'employment' in g ||
+        g.id === 'hours-limits' ||
+        /^(resident-|tax-|local-tax-)/.test(g.id),
+    )
   const panels = () => Array.from(list.current?.querySelectorAll<HTMLDetailsElement>('details.guide') ?? [])
   const update = () => setAllShown(panels().every((d) => d.open))
   function toggleAll() {
@@ -185,8 +242,12 @@ export function GuideList({
       {items.map((g) => (
         <details
           className="guide"
-          key={g.id}
-          open={overview ? g.id === 'road-accident' || g.id === 'road-damage' : expanded || undefined}
+          key={g.id + (g.view ?? '')}
+          open={
+            overview
+              ? g.id === 'road-accident' || g.id === 'road-damage' || g.view === 'tax-compare'
+              : expanded || undefined
+          }
           onToggle={overview ? update : undefined}
         >
           <summary>

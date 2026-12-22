@@ -1,3 +1,4 @@
+import { compareLocalRate, difference, sidePay } from '../../router/resident-context.ts'
 import { onlyResidentProcedure } from '../../router/resident.ts'
 
 // A tax named on a document, a question about liability and a request for an
@@ -44,7 +45,33 @@ function otherGoal(line: string, local: boolean) {
 }
 function salaryRequest(s: string, whole: string) {
   const local = residentTax.test(s)
+  const hasEarnings =
+    /(?:年収|給与収入|年俸|額面|年給|年間の?給与)(?:が|は|:)?[0-9一二三四五六七八九十百千]/.test(whole)
   if (contact.test(s) || inquiry.test(s)) return false
+  if (
+    (local &&
+      !hasEarnings &&
+      difference.test(s) &&
+      !/金額|年収|手取り|税額|何円|いくら|贈与|相続|試算|概算|内訳/.test(s)) ||
+    compareLocalRate(s) ||
+    sidePay.test(s) ||
+    /退職金|退職所得|退職手当|年金からの特別徴収|家屋敷課税/.test(s)
+  )
+    return false
+  if (
+    local &&
+    !/年収|給与収入|手取り|税額|年額|いくら|何円/.test(s) &&
+    /市民税.{0,10}県民税.{0,6}(?:は違う|違い)|いつ.{0,12}課税|従業員|社員|事業主|納める|世帯単位/.test(s)
+  )
+    return false
+  if (
+    local &&
+    !/いくら|年収|試算|税額|内訳|手取り/.test(s) &&
+    ((!hasEarnings && /かかる(?:の|か)?$/.test(s)) ||
+      /(?:住民税|[市区町村都道府県]民税)(?:って|とは)(?:何|どう|どの)/.test(s) ||
+      /(?:市|区|町|村)県民税.{0,4}(?:どんな|どういう)/.test(s))
+  )
+    return false
   if (partTimeEstimate(s)) return true
   if (
     local &&
@@ -102,7 +129,10 @@ export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
   if (kind === 'salary' && onlyResidentProcedure(text)) return true
   const local = residentTax.test(text)
   // Split coordinated goals, not the names in a list of taxes or a number.
-  const clauses = separateTaxRequests(text)
+  const clauses = text
+    .split(/[。!?;]/)
+    .map((s) => (compareLocalRate(s) ? s : separateTaxRequests(s)))
+    .join('。')
     .split(/[。!?;]|それと|それから|、(?:あと|また|一方|別に)|(?:別件|別の質問)(?:で)?[、,]?/)
     .filter(Boolean)
   // A gross severance payment is not the taxable base for the general
@@ -112,6 +142,13 @@ export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
     kind === 'income' &&
     severance.test(text) &&
     !clauses.some((s) => !severance.test(s) && (base.test(s) || incomeTax.test(s)))
+  )
+    return true
+  if (kind === 'income' && clauses.some(compareLocalRate)) return false
+  if (
+    kind === 'income' &&
+    !clauses.some((s) => base.test(s) || incomeGoal.test(s)) &&
+    /総合課税|副業|申告と所得税の申告|税務署|所得税.{0,12}(?:申告|控除)|退職した場合/.test(text)
   )
     return true
   if (!local && (!incomeTax.test(text) || !otherGoal(text, false))) return false

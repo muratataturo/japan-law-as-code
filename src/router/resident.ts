@@ -1,5 +1,6 @@
 // An annual assessment, a yearly salary and an instalment are distinct amounts.
 // Identify a calculation only when the question requests a supported outcome.
+import { comparePension } from './resident-context.ts'
 export const residentIds = new Set(['resplace', 'resbill', 'respay', 'respension', 'resexit'])
 const local = /住民税|[市区町村][・、]?[都道府県]民税|[市区町村都道府県]民税/
 const move = /引[っき]?越|ひっこ[しす]|転出|転入|転居|住所(?:変更|を移)|市外に移|他の?市(?:区町村)?に移/
@@ -124,7 +125,9 @@ export function residentRequests(question: string) {
     if (
       pensionGoal &&
       /仮徴収|本徴収|10月|12月|翌2月|後半3回/.test(line) &&
-      (amount || /本徴収(?:の?額|.{0,9}(?:いくら|何円|計算|金額))|仮徴収.{0,12}(?:引|除|残額)/.test(line)) &&
+      (amount ||
+        comparePension(line) ||
+        /本徴収(?:の?額|.{0,9}(?:いくら|何円|計算|金額))|仮徴収.{0,12}(?:引|除|残額)/.test(line)) &&
       !/介護保険料|国民健康保険料|年金分割|中止|停止/.test(line)
     )
       add('respension', pension)

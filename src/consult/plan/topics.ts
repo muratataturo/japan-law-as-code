@@ -17,6 +17,7 @@ import { calendarTopics } from './calendar.ts'
 import { loanLanguage, membership, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
+import { compareLocalRate } from '../../router/resident-context.ts'
 import { salary } from '../salary/model.ts'
 import { salaryIntent, salaryWarnings } from './salary-input.ts'
 
@@ -141,6 +142,7 @@ export function topicsFor(question: string): Intake {
     const tax = s.match(/(?:相続|遺産).{0,18}?(?:税金|税額)/)
     if (tax && !/課税所得|給与|年収|贈与税/.test(tax[0])) add('estate', tax[0])
   }
+  if (!pay && s.split(/[。!?;]/).some(compareLocalRate)) add('income', '所得税')
   if (pay) {
     if (
       !/(?<!非)(?:課税所得|課税総所得|所得控除後)(?:金額)?(?:が|は|:)?(?:別に)?[0-9千百十万一二三四五六七八九]/.test(
