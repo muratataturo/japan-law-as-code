@@ -7,6 +7,7 @@ import type { Advice3 } from '../../checks/external/third-report.ts'
 import { pins4, titles4, type Graded4, type Grade4 } from '../../checks/external/fourth-report.ts'
 
 import type { Graded5, pins5 } from '../../checks/external/fifth-report.ts'
+import type { Known5 } from '../../checks/external/fifth-known.ts'
 import type { Known4 } from '../../checks/external/fourth-known.ts'
 import type { Proofs3 } from '../../checks/external/third-known.ts'
 export type Replay4Info = {
@@ -175,7 +176,7 @@ export function Row4({
   index,
   onToggle,
 }: {
-  item: Graded4 | Known4 | Graded5
+  item: Graded4 | Known4 | Graded5 | Known5
   fifth?: { title: string; root: string; pins: typeof pins5 }
   meta?: Replay4Info
   opened: boolean
@@ -212,7 +213,8 @@ export function Row4({
       {
         ...(meta && re
           ? {
-              format: 'jp-law-ask-fourth-known-item/v1',
+              format: fifth ? 'jp-law-ask-fifth-known-item/v1' : 'jp-law-ask-fourth-known-item/v1',
+              ...(fifth ? { originalPins: fifth.pins } : {}),
               pins: meta.pins,
               hashes: meta.hashes,
               followups: re.followups,
@@ -230,7 +232,7 @@ export function Row4({
           candidate: Object.fromEntries(records.map((key) => [key, advice.candidate[key]])),
         },
       },
-      (meta ? 'fourth-known-' : fifth ? 'fifth-' : 'fourth-') + id,
+      (fifth ? 'fifth-' : 'fourth-') + (meta ? 'known-' : '') + id,
     )
   const tone = re
     ? re.added.length
@@ -275,6 +277,12 @@ export function Row4({
                   </p>
                 )}
                 {re.recovered && <p>初見で不足した「{names(before.row.missed)}」を選びました。</p>}
+                {fifth && !!before.guides.missed.length && after.guides.exact && (
+                  <p>初見で不足した案内を{before.guides.missed.length}件表示できました。</p>
+                )}
+                {fifth && after.noDirect && !re.followups.length && !after.row.suggestions.length && (
+                  <p>個別の判定、案内、条文、聞き返しのいずれも出ませんでした。</p>
+                )}
                 {!!re.added.length && (
                   <p>新しい案内が{re.added.length}件あります。事前の期待になく、内容の正しさは未採点です。</p>
                 )}
@@ -293,7 +301,9 @@ export function Row4({
                     車と歩行者の通行方向の理由を尋ねています。自転車を前提にした聞き返しは、質問とずれています。
                   </p>
                 )}
-                <a href={fourthRoot + '/' + sample.section + '/' + id}>同じ質問の初見記録を見る</a>
+                <a href={(fifth ? '#results/unknown/fifth' : fourthRoot) + '/' + sample.section + '/' + id}>
+                  同じ質問の初見記録を見る
+                </a>
               </div>
             )}
             <div className="fresh-compare">

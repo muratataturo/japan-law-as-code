@@ -111,3 +111,7 @@ VERIFY_FIFTH=1 node --test test/fifth-targets.test.ts
 npm run external:fifth:replay
 VERIFY_FIFTH=1 node --test test/external-fifth.test.ts test/fifth-*.test.ts
 ```
+
+## 初見結果を読んだ後の変更
+
+[同じ設問での再検査](external-fifth-known.md)で、修正後に案内できた質問と、直接の案内が出ないまま残った質問を分けて確認できます。上の初見の集計はそのまま残します。

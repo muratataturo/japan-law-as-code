@@ -8,6 +8,8 @@
 
 [第5回の相談40問と交通28問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth)では、必要な判定を過不足なく選べたのは相談 **2/7問**、交通 **1/5問** でした。判定が不要な設問での誤開始は相談3/33問、交通0/23問です。判定と案内の両方を事前の期待通りに提示できたのは、どちらかが必要な相談5/13問、交通4/10問です。[採点前の計画・結果・再現手順](docs/external-fifth.md)で、初見の時点の取りこぼしと対象外の内訳を公開しています。
 
+[同じ設問での再検査](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth-known)では、必要な判定・案内と一致したのは相談13/13問、交通10/10問です。全68問のうち **45問は個別の案内なし** です。修正に使った設問での結果として、[初見との差と再現手順](docs/external-fifth-known.md)を分けて記録しています。
+
 [第4回の公式FAQ 135問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fourth)（[結果と再現手順](docs/external-fourth-results.md)）では、判定対象5問中3問で一致し、対象外130問中25問で誤開始しました。24問は住民税などの質問です。[交通安全14問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fourth/traffic)の内訳と、別集計の交通クイズ8問、合成7組も追えます。
 
 [法令QA 140問での条文検索](https://muratataturo.github.io/japan-law-as-code/#results/unknown/retrieval)（[一致箇所と再現手順](docs/retrieval-results.md)）は上位5条で95問、検査時と同じ69法令で比較用の検索は73問。[146法令に拡張した時点の再検査](docs/retrieval-expanded.md)では上位5条で93問、比較用の検索は70問です。条文の一部と原文が一致した問数です。法的な結論の正答率は測っていません。

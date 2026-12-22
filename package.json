@@ -46,6 +46,7 @@
     "external:third": "node scripts/sample-third.ts",
     "external:fifth": "node scripts/sample-fifth.ts",
     "external:fifth:replay": "node scripts/replay-fifth.ts",
+    "external:fifth:known": "node scripts/replay-fifth-known.ts",
     "external:fourth": "node scripts/sample-fourth.ts",
     "external:fourth:replay": "node scripts/replay-fourth.ts",
     "external:fourth:known": "node scripts/replay-fourth-known.ts",
