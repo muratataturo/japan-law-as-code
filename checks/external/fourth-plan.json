@@ -1,0 +1,100 @@
+{
+  "format": "jp-law-ask-fourth/v1",
+  "candidate": "d7cc0f99850a6f68eb73f167eed47d18498accf1",
+  "reference": "34986519cc19747b7f3d34a4e3c0ff2fe6cab3f4",
+  "asOf": "2026-12-18",
+  "labelsBy": "Codex",
+  "maxLength": 300,
+  "minSkeleton": 5,
+  "primary": [
+    "labour",
+    "city",
+    "cycle",
+    "police"
+  ],
+  "subgroups": [
+    "traffic",
+    "quiz",
+    "two",
+    "mixed"
+  ],
+  "sources": [
+    {
+      "id": "labour",
+      "owner": "厚生労働省",
+      "title": "労働基準法に関するQ＆A",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_kijyunhou.html",
+      "terms": "https://www.mhlw.go.jp/chosakuken/index.html",
+      "selector": "/bunya/roudoukijun/faq_kijyunhou_<number>.html",
+      "count": 35
+    },
+    {
+      "id": "city",
+      "owner": "広島市",
+      "title": "個人市民税・県民税（住民税） よくある質問と回答",
+      "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/index.html",
+      "terms": "https://www.city.hiroshima.lg.jp/about/1010662.html",
+      "selector": "main list articles in outline order, including cross-category links",
+      "directories": 27,
+      "count": 65
+    },
+    {
+      "id": "cycle",
+      "owner": "越谷市",
+      "title": "自転車安全利用Q＆A",
+      "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html",
+      "terms": "https://www.city.koshigaya.saitama.jp/aboutweb/tyosakuken.html",
+      "selector": "span.faq_title_text",
+      "count": 7
+    },
+    {
+      "id": "police",
+      "owner": "宮城県警察",
+      "title": "宮城県警察Q＆A",
+      "url": "https://www.police.pref.miyagi.jp/koho/kids/qa/question.html",
+      "terms": "https://www.police.pref.miyagi.jp/koho/privacy/privacy.html",
+      "selector": "h3.sttl02 starting with Q<number>.",
+      "trafficHeading": "交通安全",
+      "count": 47
+    },
+    {
+      "id": "quiz",
+      "owner": "警視庁",
+      "title": "自転車の通行方法等に関する○×クイズ",
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html",
+      "terms": "https://www.keishicho.metro.tokyo.lg.jp/about/kenri_link.html",
+      "selector": "h2 starting with Q<number>",
+      "count": 8
+    }
+  ],
+  "quizSuffix": "この説明は正しいですか？",
+  "exclusions": [
+    "length",
+    "prior-page",
+    "reference-page",
+    "prior-text",
+    "internal-text",
+    "within-fourth"
+  ],
+  "deduplication": "pageKey, skeleton, grams, nearDuplicate @ candidate",
+  "syntheticPairs": "jp-law-faq-pairs-v1",
+  "measures": [
+    "inScopeExact",
+    "exactWhenOpened",
+    "outOfScopeOpened",
+    "topicPrecision",
+    "topicRecall",
+    "guidePrecision",
+    "guideRecall",
+    "factsExplicit",
+    "naturalMultiple",
+    "pairsOrdered",
+    "pairedGuidesOrdered",
+    "noDirectRoute",
+    "directExact",
+    "noUnrequestedRoute",
+    "article",
+    "improved",
+    "regressed"
+  ]
+}

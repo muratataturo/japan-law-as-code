@@ -45,7 +45,7 @@ export function prompts() {
   assert.deepEqual(corpus.protocol, auditSplit)
   const focus = focusCorpus(corpus)
   assert.deepEqual(focus.plan, focusSplit)
-  const column = councilQuestions(readFileSync('.local/external/kosodate.xlsx'))
+  const column = councilQuestions()
   const municipal = municipalCorpus(column, [...Object.values(corpus.groups).flat(), ...focus.rows])
   assert.deepEqual(municipal.plan, municipalSplit)
   const strata = focus.plan.manifest.flatMap((g) => Array<string>(g.selected).fill(g.area))
