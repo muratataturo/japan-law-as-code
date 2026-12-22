@@ -1,3 +1,4 @@
+import { signalCycle } from './road-views.ts'
 import type { Guidance } from './guides.ts'
 import { explainDirection } from '../router/traffic-explanation.ts'
 export const trafficBackground = {
@@ -50,13 +51,20 @@ export function trafficExplanations(q: string, add: (id: keyof typeof trafficBac
     )
       add('road-zebra')
     if (
+      signalCycle.test(part) &&
+      !/電車|列車|鉄道|信号処理|デジタル|電気信号|無線|故障|横断禁止|違反|設置予定|罰金|カメラの信号/.test(
+        part,
+      )
+    )
+      add('road-control')
+    if (
       /交通管制センター/.test(part) &&
       /どんな|どのような|どの様な|役割|業務|仕事|何を|とは|って何|仕組み/.test(part) &&
       !/求人|採用|勤務|年収|個人情報|開示|電話番号|見学|場所|所在地|行き方/.test(part)
     )
       add('road-control')
     if (
-      /信号機|交通信号|三色信号/.test(part) &&
+      /信号機|交通信号|三色信号|信号の(?:色|三色|3色)/.test(part) &&
       (/始まり|はじまり|歴史|由来|起源|最初の交通信号|日本初|日本で初めて/.test(part) ||
         (/なぜ|なんで|どうして|何故|理由/.test(part) &&
           ((/赤/.test(part) && /黄/.test(part) && /青/.test(part)) || /[3三]色/.test(part)))) &&

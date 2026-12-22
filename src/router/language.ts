@@ -320,6 +320,20 @@ export function hintsFor(id: string, text: string) {
   return (hints[id] ?? []).flatMap((pattern) => text.match(pattern)?.slice(0, 1) ?? [])
 }
 export function excluded(id: string, text: string) {
+  if (
+    id === 'blueticket' &&
+    /交通反則(?:通告|告知)制度/.test(text) &&
+    /制度の(?:概要|流れ|意味|仕組み|説明|内容)|制度とは|署名|押印/.test(text) &&
+    !/年齢|何歳|歳|高校生|未成年|以下|対象年|以上/.test(text)
+  )
+    return true
+  if (
+    id === 'childseat' &&
+    /取[り]?締|検挙|取締り|警察の指導/.test(text) &&
+    /なぜ|どうして|何故|目的|理由|基準|件数|統計|場所|重点地区/.test(text) &&
+    !/何歳|何才|[0-9一二三四五六七八九]歳|必要|義務|年齢|いつまで|例外|着用すべき/.test(text)
+  )
+    return true
   if (['nurseage', 'nursecause', 'childcare'].includes(id)) {
     const { active, count, age, reason } = nursingPurposes(text)
     if (

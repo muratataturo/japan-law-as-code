@@ -2053,5 +2053,40 @@
     "sha256": "676d6b238ef2425b0c6f975a48ff60d6b4956ff1e7f4f31474d9c9ee3e7def61",
     "bytes": 1202759,
     "checked": "2026-12-23"
+  },
+  "roadClock": {
+    "title": "神奈川県警察「交通管制センター紹介」",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/jutai/mesf3020.html",
+    "sha256": "a417ca566876d7f0cfc4c01c4a2f682ab39a329fd31ee33a69d80bfd0577791d",
+    "bytes": 28928,
+    "checked": "2026-12-23"
+  },
+  "roadDitches": {
+    "title": "国土交通省 佐賀国道事務所「道路の維持管理修繕」",
+    "url": "https://www.qsr.mlit.go.jp/sakoku/works/roadiji/",
+    "sha256": "d3ef9f4ca768b76454b3a43b69e5f766138bd7fdaff96781bb499390013b17b2",
+    "bytes": 9756,
+    "checked": "2026-12-23"
+  },
+  "roadClean": {
+    "title": "国土交通省 横浜国道事務所「維持・修繕」",
+    "url": "https://www.ktr.mlit.go.jp/yokohama/yokokoku_index061.html",
+    "sha256": "375f1e316fe9791d954a5c31a86c2285525366b45c27dbb7785920f76dc0207b",
+    "bytes": 11188,
+    "checked": "2026-12-23"
+  },
+  "roadSnow": {
+    "title": "国土交通省「積雪時の除雪や通行止め等の基準」",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_16.html",
+    "sha256": "01112d03c658b2c709163bef120a0f68e43c58706676e2f94457e5a8849594dd",
+    "bytes": 7348,
+    "checked": "2026-12-23"
+  },
+  "roadTicket": {
+    "title": "警察庁「交通反則通告制度の概要」",
+    "url": "https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf",
+    "sha256": "4d60a5c386413a0cd2f743fb4258eee63665df3cc89e43a832cebc737778bc25",
+    "bytes": 103181,
+    "checked": "2026-12-23"
   }
 }

@@ -318,6 +318,12 @@ export function clarify(text: string): Clarification | undefined {
     )
   )
     return
+  if (
+    /取[り]?締|検挙/.test(q) &&
+    /目的|理由|何故|どうして|なぜ|統計|件数|実績/.test(q) &&
+    !/本人確認|身分証|危険行為|警告/.test(q)
+  )
+    return
   const path = context.path && /通れ|通行|通って|走れ|走って|走行|歩道は|歩道を/.test(q)
   const riding =
     /指導警告|指導取締|逆走|右側通行|二段階右折|路側帯|取[り]?締.{0,26}(?:身分証|本人確認)|(?:身分証|本人確認).{0,26}取[り]?締/.test(
