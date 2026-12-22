@@ -1,0 +1,6 @@
+{"id":"junior-1","title":"交通量の多い道とキックボードの利用","tag":"vague","expected":[],"guides":[],"note":"玩具か原動機付きか未確定。自転車の通行区分は流用しない"}
+{"id":"junior-2","title":"自転車に乗る場合と押す場合の停止標識","tag":"mixed","expected":["stopline"],"guides":["bike-stop"],"note":"乗車時の停止義務を扱う。押し歩きの法的な扱いは別に確認する"}
+{"id":"junior-3","title":"子どもが自転車で歩道へ入れる条件","tag":"in","expected":["sidewalk"],"guides":["bike-lane"],"note":"一般の車道通行と年少者の例外。年齢の範囲を満年齢に変換しない"}
+{"id":"junior-4","title":"自転車同士で横に並んで走る場合","tag":"issue","expected":[],"guides":[],"note":"横並びの禁止と例外について案内が必要"}
+{"id":"junior-5","title":"歩道を走る自転車と対向する歩行者","tag":"in","expected":["bikefoot"],"guides":["bike-walk"],"note":"走行位置と安全義務を確認。妨げになったかは決めつけない"}
+{"id":"junior-6","title":"図中の三差路を青で曲がる方法","tag":"vague","expected":[],"guides":[],"note":"図も車種も入力されない。自転車や特定の曲がり方を仮定しない"}

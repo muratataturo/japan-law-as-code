@@ -1,0 +1,15 @@
+{"id":"care-1","title":"相談を受ける分野の制限","tag":"vague","expected":[],"guides":[],"note":"相談機関が分からない"}
+{"id":"care-2","title":"希望者が利用できる支援の範囲","tag":"vague","expected":[],"guides":[],"note":"何に対する支援かが分からない"}
+{"id":"care-3","title":"実名を出さずに相談できるか","tag":"task","expected":[],"guides":[],"note":"どの窓口かを確認する必要がある"}
+{"id":"care-4","title":"相談後の手続の要否","tag":"vague","expected":[],"guides":[],"note":"何の相談かが省かれている"}
+{"id":"care-5","title":"短時間の相談の受け付け","tag":"task","expected":[],"guides":[],"note":"利用する窓口と受付条件が必要"}
+{"id":"care-6","title":"介護をしながら働き続けるための選択肢","tag":"vague","expected":[],"guides":[],"note":"制度全体の比較。目的を聞く前に個別の休業日数を判定しない"}
+{"id":"care-7","title":"介護で休業した間の給与の有無","tag":"issue","expected":[],"guides":[],"note":"休業中の会社からの給与を扱う。保険給付額の計算とは区別する"}
+{"id":"care-8","title":"短時間勤務での介護休業の利用資格","tag":"issue","expected":[],"guides":["care-entry"],"note":"雇用形態と契約条件の入口。取得日数を求めていない"}
+{"id":"care-9","title":"介護サービスの利用開始と利用料","tag":"task","expected":[],"guides":[],"note":"手続と本人負担の双方が必要。加入区分だけでは回答できない"}
+{"id":"care-10","title":"急な欠勤が引き起こす職場の悩み","tag":"vague","expected":[],"guides":[],"note":"事情が不明なので介護を仮定しない"}
+{"id":"care-11","title":"介護中の従業員の離職を避ける取組","tag":"task","expected":[],"guides":[],"note":"個別の請求期間よりも会社の支援策が必要"}
+{"id":"care-12","title":"介護休業の利用記録を保存する義務","tag":"issue","expected":[],"guides":[],"note":"雇用主の記録保存。日数や回数は記録項目なので判定しない"}
+{"id":"care-13","title":"転職前に取った介護休業と通算","tag":"issue","expected":[],"guides":[],"note":"異なる雇用主の期間の扱いを先に判断する必要がある"}
+{"id":"care-14","title":"短期の介護休暇を取る日の給与","tag":"issue","expected":[],"guides":[],"note":"休暇の有給・無給を尋ねており、取得日数や休業給付は対象外"}
+{"id":"care-15","title":"介護離職対策を始める担当者の情報源","tag":"task","expected":[],"guides":[],"note":"事業主用の研修や資料の紹介が必要"}

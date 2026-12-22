@@ -1,0 +1,69 @@
+{
+  "protocol": "ec4a1ae74621fa14aa4370cdf6ad1e5760ae602f",
+  "selection": "4e76d8c277bca2c2a121797fd82c8a3ee9af41d8",
+  "datasets": {
+    "saitama": {
+      "questions": 13,
+      "calculable": 4,
+      "multiple": 0,
+      "mixed": 1,
+      "guided": 6,
+      "withFacts": 0,
+      "sha256": "b5d15e1e87ce0991320c0f88123a58fab821bc60fa2f00658b55d7359fccdf91"
+    },
+    "labor": {
+      "questions": 12,
+      "calculable": 3,
+      "multiple": 0,
+      "mixed": 2,
+      "guided": 2,
+      "withFacts": 0,
+      "sha256": "eec14274e7085509257899111b31daf59367a80c42ef58798f5c70c7389d1c69"
+    },
+    "care": {
+      "questions": 15,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 1,
+      "withFacts": 0,
+      "sha256": "cae52c5696d8dca93d33daf6d9d18be44d46449071789b547864decb420a8ff6"
+    },
+    "junior": {
+      "questions": 6,
+      "calculable": 3,
+      "multiple": 0,
+      "mixed": 1,
+      "guided": 3,
+      "withFacts": 0,
+      "sha256": "ee1d6ba9d18dca789fd246347d46a35111bbf1a23f5b15daec60beb41eeebe94"
+    },
+    "teen": {
+      "questions": 6,
+      "calculable": 1,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 4,
+      "withFacts": 1,
+      "sha256": "d7829dcbbb62aa84f7b765e4aa9b015b9c2154432940a80a8e220f519b0ad4f9"
+    },
+    "adult": {
+      "questions": 6,
+      "calculable": 1,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 2,
+      "withFacts": 0,
+      "sha256": "2d464260a6c7b14c17403d9354a1fd6cc2f38325e13dd4d52dc0474fe13db703"
+    },
+    "hokkaido": {
+      "questions": 10,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 1,
+      "withFacts": 0,
+      "sha256": "418dd5043a2c2bb40d658bd40e3264e66f37f8813e5a9b51415d44cfce62ad3f"
+    }
+  }
+}

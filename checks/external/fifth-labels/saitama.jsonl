@@ -1,0 +1,13 @@
+{"id":"saitama-1","title":"給与水準別の寄附控除の限度額","tag":"issue","expected":[],"guides":[],"note":"自治体への寄附上限を求める計算には対応しない"}
+{"id":"saitama-2","title":"寄附への返礼と申告義務","tag":"issue","expected":[],"guides":[],"note":"経済的利益の扱いと申告要件の両方が必要"}
+{"id":"saitama-3","title":"短時間勤務の給与にかかる税負担","tag":"in","expected":["salary"],"guides":[],"note":"給与としての税額を確認する。学生、扶養状況、他の収入は推定しない"}
+{"id":"saitama-4","title":"離職後の住民税の納め方と残額","tag":"mixed","expected":["resexit"],"guides":["resident-retirement"],"note":"天引きの残額をまとめる条件と納付方法を扱う。翌年度の負担や退職所得の計算は別"}
+{"id":"saitama-5","title":"一人暮らしの給与所得者の住民税額","tag":"in","expected":["salary"],"guides":[],"note":"単身だけで扶養や所得控除は決めず、対応する年度と地域も確認する"}
+{"id":"saitama-7","title":"公的年金から生じる住民税の年額","tag":"issue","expected":[],"guides":[],"note":"年税額の算定であり、通知済み年額を徴収月に配分する話ではない"}
+{"id":"saitama-8","title":"転居が課税する市町村に与える影響","tag":"in","expected":["resplace"],"guides":["resident-location"],"note":"転居日、課税年度、住所の一致を確認する"}
+{"id":"saitama-9","title":"死亡後に残る個人住民税の負担","tag":"issue","expected":[],"guides":["resident-death"],"note":"死亡時期とその年度の課税関係を案内。納税義務の承継額は未計算"}
+{"id":"saitama-10","title":"出国に伴う個人住民税の処理","tag":"scope","expected":[],"guides":[],"note":"国内の転居に限定した判定を始めず、海外転出時の手続を区別する"}
+{"id":"saitama-11","title":"複数自治体からの課税通知の確認","tag":"task","expected":[],"guides":["resident-enquiry"],"note":"発行元と課税年度を確かめる手順を案内。二重課税かの結論は出せない"}
+{"id":"saitama-12","title":"同じ市から課税通知が複数届いた事情","tag":"task","expected":[],"guides":["resident-enquiry"],"note":"発行元と年度を確認。複数通知を発行した理由の照会が残る"}
+{"id":"saitama-13","title":"自家発電による収入の地方税申告","tag":"issue","expected":[],"guides":["resident-filing"],"note":"地方税の追加申告を確認する入口まで。所得区分と収支による個別判定はできない"}
+{"id":"saitama-14","title":"給与外の少額所得に申告が必要か","tag":"vague","expected":[],"guides":[],"note":"税目や給与以外の所得の種類がない。目次から住民税を補わない"}
