@@ -2669,4 +2669,188 @@ theorem injury_next_year (m : Nat) :
   unfold injuryMonthEnd
   repeat' first | omega | split
 
+-- Codes 0 and 1 distinguish the two outcomes of a test. A 2 keeps
+-- the case for review. Fee code 3 marks contradictory amounts.
+-- Period classes 0,1,2 mean at most one month, over one through two,
+-- and over two. No duration is derived from payment instalments.
+def qualifiesTerm (s p t u : Nat) : Nat :=
+  if s ≥ 7 ∨ p ≥ 3 ∨ u ≥ 2 then 2 else
+    if u = 0 ∧ t > 50000 ∧ (p = 2 ∨ p = 1 ∧ s < 2) then 1 else 0
+
+def continuingExit (s w a : Nat) : Nat :=
+  if s > 1 ∨ w > 1 ∨ a ≠ 0 then 2 else if w = 0 then 1 else 0
+
+def exitCheck (s p total used a : Nat) : Nat :=
+  if s ≥ 7 ∨ p ≥ 2 ∨ a ≠ 0 then 2 else
+    if p = 1 ∧ s ≠ 3 ∧ s ≠ 4 ∧ total < used then 3 else 1
+
+def earlyExitCap (s : Nat) : Nat :=
+  if s = 4 then 11000 else if s = 2 ∨ s = 5 then 15000 else
+    if s = 6 then 30000 else 20000
+
+-- Work in tenths of a yen. These are statutory maxima before late
+-- interest. The function never rounds a settlement or calculates a refund.
+def lateExitCap (s remaining monthly : Nat) : Nat :=
+  if s = 0 then min 200000 remaining else
+    if s = 3 then min 500000 (10 * monthly) else
+    if s = 4 then min 200000 (10 * monthly) else
+    if s = 6 then min 200000 (2 * remaining) else min 500000 (2 * remaining)
+
+def lateExitTotal (s total used monthly : Nat) : Nat :=
+  10 * used + lateExitCap s (total - used) monthly
+
+def relatedExit (w t u : Nat) : Nat :=
+  if w > 2 then 2 else if w = 2 ∨ t = 1 then 0 else
+    if t > 1 then 2 else if w = 1 then 1 else
+      if u ≥ 4 then 2 else if u = 2 then 0 else 1
+
+def visitContract (p o i : Nat) : Nat :=
+  if p ≥ 3 ∨ o ≥ 3 then 2 else if o = 2 then 0 else
+    if p < 2 then 1 else if i > 1 then 2 else i
+
+def lowExchange (k e amount : Nat) : Nat :=
+  if k ≥ 2 ∨ e ≥ 3 then 2 else if e = 0 ∧ amount < 3000 then 1 else 0
+
+def sentWithdrawal (k c a : Nat) : Nat :=
+  if k ≥ 3 ∨ c ≥ 4 ∨ a ≠ 0 then 2 else if c ≤ 1 then 1 else 0
+
+-- 0 is no return cost, 1 is no service charge on effective withdrawal.
+def costOfWithdrawal (k item a : Nat) : Nat :=
+  if k ≥ 3 ∨ item ≥ 4 ∨ a ≠ 0 ∨ k = 2 ∧ item = 0 ∨ k < 2 ∧ item = 3 then 2 else
+  if item = 1 then 1 else 0
+
+def oneSidedOffer (r p d : Nat) : Nat :=
+  if r ≥ 3 ∨ d ≠ 0 then 2 else if r = 2 then 1 else
+    if p ≥ 2 then 2 else if p = 0 then 1 else 0
+
+theorem continuous_exact (s p t u : Nat) :
+    qualifiesTerm s p t u = 1 ↔ s < 7 ∧ (p = 2 ∨ p = 1 ∧ s < 2) ∧ t > 50000 ∧ u = 0 := by
+  unfold qualifiesTerm
+  repeat' first | omega | split
+
+theorem continuous_threshold (s p t u : Nat) :
+    qualifiesTerm s p t u = 1 → 50000 < t ∧ 0 < p := by
+  unfold qualifiesTerm
+  repeat' first | omega | split
+
+theorem unknown_term (s t u : Nat) :
+    qualifiesTerm s 3 t u = 2 := by
+  unfold qualifiesTerm
+  repeat' first | omega | split
+
+theorem ongoing_contract (s w a : Nat) :
+    continuingExit s w a = 1 ↔ s ≤ 1 ∧ w = 0 ∧ a = 0 := by
+  unfold continuingExit
+  repeat' first | omega | split
+
+theorem unclear_term_end (s w a : Nat) :
+    continuingExit s w a = 2 ↔ s ≥ 2 ∨ w ≥ 2 ∨ a ≥ 1 := by
+  unfold continuingExit
+  repeat' first | omega | split
+
+theorem early_exit_bounds (s : Nat) :
+    earlyExitCap s ≥ 11000 ∧ earlyExitCap s ≤ 30000 := by
+  unfold earlyExitCap
+  repeat' first | omega | split
+
+theorem late_exit_esthetic (r m : Nat) :
+    lateExitCap 0 r m = min r 200000 := by
+  unfold lateExitCap
+  repeat' first | omega | split
+
+theorem late_exit_tutor (r m : Nat) :
+    lateExitCap 3 r m = 10 * min m 50000 := by
+  unfold lateExitCap
+  repeat' first | omega | split
+
+theorem late_exit_school (r m : Nat) :
+    lateExitCap 4 r m = 10 * min m 20000 := by
+  unfold lateExitCap
+  repeat' first | omega | split
+
+theorem late_exit_match (r m : Nat) :
+    lateExitCap 6 r m = min (2 * r) 200000 := by
+  unfold lateExitCap
+  repeat' first | omega | split
+
+theorem late_exit_fifth (s r m : Nat) :
+    lateExitCap s r m = min (2 * r) 500000 ∨ (s = 0 ∨ s = 3 ∨ s = 4 ∨ s = 6) := by
+  unfold lateExitCap
+  repeat' first | omega | split
+
+theorem late_exit_bound (s t u m : Nat) :
+    lateExitTotal s t u m ≥ 10 * u ∧ lateExitTotal s t u m ≤ 10 * u + 500000 := by
+  unfold lateExitTotal lateExitCap
+  repeat' first | omega | split
+
+theorem inconsistent_fees (s p t u a : Nat) :
+    exitCheck s p t u a = 3 ↔ s < 7 ∧ s ≠ 3 ∧ s ≠ 4 ∧ p = 1 ∧ a = 0 ∧ u > t := by
+  unfold exitCheck
+  repeat' first | omega | split
+
+theorem related_midterm (u : Nat) :
+    relatedExit 1 0 u = 1 := by
+  unfold relatedExit
+  repeat' first | omega | split
+
+theorem provider_directed (u : Nat) :
+    relatedExit 0 0 u = 0 ↔ u = 2 := by
+  unfold relatedExit
+  repeat' first | omega | split
+
+theorem underlying_required (w t u : Nat) :
+    relatedExit w t u = 1 → w < 2 ∧ t = 0 := by
+  unfold relatedExit
+  repeat' first | omega | split
+
+theorem agreed_venue (p o i : Nat) :
+    visitContract p o i = 1 ↔ o < 2 ∧ (p < 2 ∨ p = 2 ∧ i = 1) := by
+  unfold visitContract
+  repeat' first | omega | split
+
+theorem negotiation_alone (p i : Nat) :
+    visitContract p 2 i ≠ 1 := by
+  unfold visitContract
+  repeat' first | omega | split
+
+theorem small_exchange_iff (k e t : Nat) :
+    lowExchange k e t = 1 ↔ k < 2 ∧ e = 0 ∧ t ≤ 2999 := by
+  unfold lowExchange
+  repeat' first | omega | split
+
+theorem at_least_three_thousand (k e n : Nat) :
+    lowExchange k e (3000+n) ≠ 1 := by
+  unfold lowExchange
+  repeat' first | omega | split
+
+theorem dispatch_takes_effect (k c a : Nat) :
+    sentWithdrawal k c a = 1 ↔ k ≤ 2 ∧ (c = 0 ∨ c = 1) ∧ a = 0 := by
+  unfold sentWithdrawal
+  repeat' first | omega | split
+
+theorem no_service_charge (k i a : Nat) :
+    costOfWithdrawal k i a = 1 ↔ k < 3 ∧ i = 1 ∧ a = 0 := by
+  unfold costOfWithdrawal
+  repeat' first | omega | split
+
+theorem return_costs (k i a : Nat) :
+    costOfWithdrawal k i a = 0 ↔ k < 3 ∧ a = 0 ∧ (i = 2 ∨ i = 0 ∧ k < 2 ∨ i = 3 ∧ k = 2) := by
+  unfold costOfWithdrawal
+  repeat' first | omega | split
+
+theorem false_contract (p : Nat) :
+    oneSidedOffer 2 p 0 = 1 := by
+  unfold oneSidedOffer
+  repeat' first | omega | split
+
+theorem sale_offer_exclusion (r p d : Nat) :
+    oneSidedOffer r p d = 0 ↔ r < 2 ∧ p = 1 ∧ d = 0 := by
+  unfold oneSidedOffer
+  repeat' first | omega | split
+
+theorem misdelivery_review (r p d : Nat) :
+    oneSidedOffer r p d ≤ 1 → d = 0 ∧ r < 3 := by
+  unfold oneSidedOffer
+  repeat' first | omega | split
+
 end JapanLaw

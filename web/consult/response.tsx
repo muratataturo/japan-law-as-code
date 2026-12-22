@@ -5,6 +5,8 @@ import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
 import { CycleMeasure } from './cycle-sketch.tsx'
+import { ServiceSchedule } from './service-result.tsx'
+import { serviceReplies } from '../../src/consult/service-inputs.ts'
 import { VisitSchedule } from './workplace-result.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityReplies } from '../../src/consult/mobility-inputs.ts'
@@ -34,7 +36,9 @@ function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
+    if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
+      serviceReplies[rule.id + '.' + id] ??
       mobilityReplies[rule.id + '.' + id] ??
       cycleReplies[rule.id + '.' + id] ??
       dutyReplies[rule.id + '.' + id] ??
@@ -190,6 +194,14 @@ export function Response({
           {help}
         </p>
       )}
+      {((['svcqual', 'svcfee', 'svcquit'].includes(rule.id) &&
+        ['service', 'subject', 'applicability'].includes(id)) ||
+        (rule.id === 'cooling' &&
+          ((facts.method === 'service' && id === 'applicability') ||
+            (id === 'method' &&
+              /エステ|美容医療|学習塾|語学|家庭教師|結婚相談所|パソコン教室|特定継続/.test(
+                session.question ?? '',
+              ))))) && <ServiceSchedule facts={facts} />}
       {rule.id === 'visitweeks' && id === 'gestation' && facts.visitAdvice === 'regular' && (
         <VisitSchedule week={interpreter.kind === 'answer' ? interpreter.value : undefined} preview />
       )}

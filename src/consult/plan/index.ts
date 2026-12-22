@@ -65,6 +65,43 @@ export function acknowledgeReview(plan: Plan): Plan {
   return replace(plan, { ...item, session: { ...session, last, proposed: [] } })
 }
 const idOf = (p: Part) => p.session.rule.id
+// Independent questions in a plan may concern different transactions. Expose
+// conflicting assumptions without changing a separately entered answer.
+export function contractWarnings(plan: Plan, active?: string) {
+  const concerns = (...targets: string[]) =>
+    active ? targets.includes(active) : plan.items.some((row) => targets.includes(idOf(row)))
+  const prior = (id: string) => plan.items.find((row) => idOf(row) === id && isComplete(row))
+  const messages: string[] = []
+  const qualified = prior('svcqual')
+  if (
+    qualified &&
+    concerns('svcquit', 'svcfee', 'svcgoods', 'cooling', 'coolnotice', 'coolcost') &&
+    progress(qualified.session).decision.status !== 'met'
+  )
+    messages.push(
+      '期間・金額などの確認で特定継続的役務の対象と判断できていません。同じ契約にこの制度の解除・請求上限の結果は使えません。別契約や訪問販売などの可能性は個別に確認してください。',
+    )
+  const quit = prior('svcquit')
+  if (
+    quit &&
+    concerns('svcfee') &&
+    (quit.session.facts.subject !== 'direct' || progress(quit.session).decision.status !== 'met')
+  )
+    messages.push(
+      '中途解約の確認では、対象の役務提供契約で49条1項の条件がそろっていません。同じ契約なら中途解約料の試算を使わず、契約の種類や期間を再確認してください。',
+    )
+  const small = prior('cashsale')
+  if (
+    small &&
+    concerns('cooling', 'coolnotice', 'coolcost') &&
+    progress(small.session).decision.values.exempt === 1
+  )
+    messages.push(
+      '少額取引の例外に該当しました。同じ取引に訪問販売・電話勧誘販売のクーリング・オフの期間や効果は適用できません。',
+    )
+  return messages
+}
+
 export function planNotices(plan: Plan) {
   const ids = new Set(plan.items.map(idOf))
   const pendingGift = plan.items.some((item) => idOf(item) === 'gift' && !isComplete(item))
@@ -78,6 +115,7 @@ export function planNotices(plan: Plan) {
       ((n !== debtNotice && n !== annualRateNotice) || ids.has('interest') || ids.has('damages')) &&
       ((n !== ceremonialNotice && n !== loanNotice && n !== differentRecipientNotice) || ids.has('gift')),
   )
+  notes.push(...contractWarnings(plan))
   if (ids.has('period') && ids.has('court-day')) notes.push(calendarNotice)
   if (!ids.has('salary') || !ids.has('income')) return notes
   return [

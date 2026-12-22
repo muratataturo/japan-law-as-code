@@ -1,3 +1,4 @@
+import { serviceReplies, periodReply } from './service-inputs.ts'
 import { accidentReplies } from './accident-inputs.ts'
 import { filingReplies } from './filing-inputs.ts'
 import { equalityReplies } from './equality-inputs.ts'
@@ -96,7 +97,9 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
+    if (v === undefined && rule.id === 'svcqual' && key === 'period') v = periodReply(s)
     const replies =
+      serviceReplies[rule.id + '.' + key] ??
       accidentReplies[rule.id + '.' + key] ??
       filingReplies[rule.id + '.' + key] ??
       equalityReplies[rule.id + '.' + key] ??

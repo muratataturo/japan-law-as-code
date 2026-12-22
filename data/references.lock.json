@@ -451,6 +451,21 @@
       "sha256": "51017f6802e8f7c9ead80c6b24730f3eb147b7532d612079e5d350cf060641b8"
     },
     {
+      "url": "https://www.caa.go.jp/policies/policy/consumer_transaction/specified_commercial_transactions/assets/consumer_transaction_cms202_210629_04.pdf",
+      "examples": [
+        "unordered-unknown"
+      ],
+      "rules": [
+        "unordered"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 83321,
+      "sha256": "04316516597418c2c2e59837cfe96da6d109ab24b54395b783362e93e66eeaf2"
+    },
+    {
       "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/",
       "examples": [
         "childage-first",
@@ -1198,6 +1213,20 @@
       "bytes": 11147,
       "sha256": "bfd706b059f359bc67487a431b5d18b80b4cdf0294d21b2dce653ac6674bbd08",
       "htmlTitle": "通信販売はクーリング・オフできません_国民生活センター"
+    },
+    {
+      "url": "https://www.kokusen.go.jp/news/data/n-20220714_1.html",
+      "examples": [
+        "unordered-refused"
+      ],
+      "rules": [
+        "unordered"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17178,
+      "sha256": "baf2358149a77e3dcfa69e6f97392c6d0c81b923313f5bd46720d4286ead7841",
+      "htmlTitle": "急増！海産物の電話勧誘販売・送り付けトラブル－「新型コロナウイルスの影響で収入が減って困っている」という電話に注意！－_国民生活センター"
     },
     {
       "url": "https://www.kokusen.go.jp/pdf/n-20210812_2.pdf",
@@ -2522,6 +2551,104 @@
       "sha256": "876834678eb71b4408eabcd569edece148d84637a35637ed2afa0e4047c4246e"
     },
     {
+      "url": "https://www.no-trouble.caa.go.jp/qa/continuousservices.html",
+      "examples": [
+        "svcgoods-teach",
+        "svcqual-course",
+        "svcqual-five",
+        "svcqual-one",
+        "svcquit-course"
+      ],
+      "rules": [
+        "svcfee",
+        "svcgoods",
+        "svcqual",
+        "svcquit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 85694,
+      "sha256": "9d00077d0c77bdd0dc45eb18ba89ecadc05a9d39c23d3a8193bf2acfdfe5efe9",
+      "htmlTitle": "特定継続的役務提供Q＆A｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/qa/coolingoff.html",
+      "examples": [
+        "coolnotice-form",
+        "coolnotice-mail"
+      ],
+      "rules": [
+        "coolnotice"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26857,
+      "sha256": "5669868837f0a916589734f40fc1b0d63166d54b9d8ee4016a29656680854b75",
+      "htmlTitle": "特定商取引法における電磁的記録によるクーリング・オフに関するQ＆A｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/what/continuousservices/index.html",
+      "examples": [
+        "coolcost-lesson",
+        "coolcost-service",
+        "svcfee-cram",
+        "svcfee-postcomputer",
+        "svcfee-postesthetic",
+        "svcfee-postlanguage",
+        "svcfee-postmatch",
+        "svcfee-postmedical",
+        "svcfee-precomputer",
+        "svcfee-precram",
+        "svcfee-preesthetic",
+        "svcfee-prelanguage",
+        "svcfee-prematch",
+        "svcfee-premedical",
+        "svcfee-pretutor",
+        "svcfee-tutor",
+        "svcgoods-middle",
+        "svcgoods-new",
+        "svcqual-over",
+        "svcqual-two",
+        "svcquit-future"
+      ],
+      "rules": [
+        "coolcost",
+        "coolnotice",
+        "svcfee",
+        "svcgoods",
+        "svcqual",
+        "svcquit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 56829,
+      "sha256": "458042632c4bde30226b28b6cde5ed35f8f1e391cebdc67ffe49d6ac364258ce",
+      "htmlTitle": "特定継続的役務提供｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/what/doortodoorsales/",
+      "examples": [
+        "cashsale-below",
+        "cashsale-exact",
+        "coolcost-goods",
+        "coolnotice-paper",
+        "visitkind-cafe",
+        "visitkind-home",
+        "visitkind-street"
+      ],
+      "rules": [
+        "cashsale",
+        "coolcost",
+        "coolnotice",
+        "visitkind"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 47272,
+      "sha256": "4bf22920e6fb425ed24d1945b250aa6a5508f4de62a88273f837599928f62d69",
+      "htmlTitle": "訪問販売｜特定商取引法ガイド"
+    },
+    {
       "url": "https://www.no-trouble.caa.go.jp/what/mailorder/",
       "examples": [
         "mail-return-no-terms"
@@ -2535,6 +2662,23 @@
       "bytes": 61914,
       "sha256": "612d6d13c7fcc063468482f52a43891151cab71e5e5c5b7da18eac87e5a62d2b",
       "htmlTitle": "通信販売｜特定商取引法ガイド"
+    },
+    {
+      "url": "https://www.no-trouble.caa.go.jp/what/telemarketing/",
+      "examples": [
+        "cashsale-above",
+        "coolcost-phone"
+      ],
+      "rules": [
+        "cashsale",
+        "coolcost",
+        "coolnotice"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46486,
+      "sha256": "1e3bf3a97e9ab9472d03f941912d37cf1f7140af3498a2c014d6147ff6a68b5d",
+      "htmlTitle": "電話勧誘販売｜特定商取引法ガイド"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf",

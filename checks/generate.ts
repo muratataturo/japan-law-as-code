@@ -2,14 +2,16 @@ import type { Facts, Rule, Status } from '../src/engine.ts'
 import type { Probe, Suite } from './scenarios.ts'
 import { suites } from './scenarios.ts'
 
-export type InputShape = { fields: Rule['fields']; initial: Facts }
+export type InputShape = { fields: Rule['fields']; initial: Facts; activeExamples?: Record<string, Facts> }
 export type Generated = { facts: Facts; status: Status; expected: Facts }
 export function walk(suite: Suite, shape: InputShape, probe: Probe) {
   suite.generate(probe)
-  const { fields, initial } = shape
+  const { fields, initial, activeExamples } = shape
   // Apply the same input contract to every rule, even to rules with small domains.
   for (const [key, field] of Object.entries(fields)) {
-    const copy = { ...initial }
+    // Mutually exclusive branches may have no single fully active example.
+    const base = activeExamples?.[key] ?? initial
+    const copy = { ...base }
     delete copy[key]
     probe(copy, 'missing')
     const bad =
@@ -18,7 +20,7 @@ export function walk(suite: Suite, shape: InputShape, probe: Probe) {
         : field.type === 'date'
           ? ['2025-02-29', '2026-11-31', '2026-2-3']
           : ['not-a-choice', 'constructor']
-    for (const value of bad) probe({ ...initial, [key]: value }, 'invalid')
+    for (const value of bad) probe({ ...base, [key]: value }, 'invalid')
   }
   probe({ ...initial, extra: 1 }, 'invalid')
 }

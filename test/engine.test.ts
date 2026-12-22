@@ -74,8 +74,21 @@ test('未指定・不正な形式・未知の項目を暗黙に補完しない',
       assert.equal(decide(rule.id, raw).status, 'invalid')
     }
     for (const [key, field] of Object.entries(rule.fields)) {
+      // An optional amount can be mandatory on a different branch.
+      const required = examples.find(
+        (e) =>
+          e.rule === rule.id &&
+          ['met', 'unmet', 'calculated'].includes(e.status) &&
+          Object.hasOwn(e.facts, key) &&
+          !rule.inactive?.(e.facts).includes(key),
+      )
+      assert.ok(required, rule.id + '.' + key)
       for (const value of [null, undefined, ''])
-        assert.equal(decide(rule.id, { ...base, [key]: value }).status, 'missing', rule.id + ' ' + key)
+        assert.equal(
+          decide(rule.id, { ...required.facts, [key]: value }).status,
+          'missing',
+          rule.id + ' ' + key,
+        )
       const bad: unknown[] =
         field.type === 'integer'
           ? [field.min - 1, field.max + 1, 0.5, NaN, Infinity, '1', 1e25]

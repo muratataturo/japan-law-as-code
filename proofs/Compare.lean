@@ -864,3 +864,34 @@ def main (args : List String) : IO Unit := do
   for k in [7:10] do
     emit "accclaim" [k,k,insuranceYears 0,insuranceYears 1,insuranceYears 2,
       insuranceYears 3,insuranceYears 4,insuranceYears 5,0]
+  for s in [:8] do
+    for p in [:4] do
+      for u in [:3] do
+        for n in [49900:50101] do
+          emit "svcqual" [s,p,n,u,qualifiesTerm s p n u,0,0]
+        for n in [0,1,10,100000000] do
+          emit "svcqual" [s,p,n,u,qualifiesTerm s p n u,0,0]
+    for p in [:3] do
+      for a in [:2] do
+        for t in [0,1,49999,50000,50001,100000,100001,200000,200001,250000,250001,100000000] do
+          for u in [0,1,2,10000,10001,200000,200001,100000000] do
+            for m in [0,1,19999,20000,20001,49999,50000,50001,100000000] do
+              let x := if p = 0 then 0 else lateExitCap s (t-u) m
+              let z := if p = 0 then 10 * earlyExitCap s else lateExitTotal s t u m
+              emit "svcfee" [s,p,t,u,m,a,exitCheck s p t u a,x,z]
+  for c in [:3] do
+    for v in [:4] do
+      for a in [:2] do
+        emit "svcquit" [c,v,a,continuingExit c v a,0,0]
+      for price in [1:6001] do
+        emit "cashsale" [c,v,price,lowExchange c v price,0,0]
+    for i in [:5] do
+      for a in [:2] do
+        emit "coolnotice" [c,i,a,sentWithdrawal c i a,0,0]
+        emit "coolcost" [c,i,a,costOfWithdrawal c i a,0,0]
+      for v in [:4] do
+        emit "unordered" [i,c,v,oneSidedOffer i c v,0,0]
+        emit "svcgoods" [v,c,i,relatedExit v c i,0,0]
+    for p in [:4] do
+      for o in [:4] do
+        emit "visitkind" [p,o,c,visitContract p o c,0,0]

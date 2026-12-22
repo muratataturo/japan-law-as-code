@@ -14,6 +14,114 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'svc-all',
+    question:
+      'エステの契約期間は2か月で契約総額は5万1円。特定継続的役務の対象になる？中途解約はできる？サービス開始前の解約料も知りたい。',
+    cases: ['svcqual-over', 'svcquit-future', 'svcfee-preesthetic'],
+  },
+  {
+    id: 'svc-course',
+    question:
+      '学習塾を中途解約できますか？授業開始後。月謝は2万5千円、提供済みの対価は3万1千円です。解約料はいくら？',
+    cases: ['svcquit-future', 'svcfee-cram'],
+  },
+  {
+    id: 'svc-book',
+    question: '語学教室で契約期間は2か月、契約総額10万円。期間と金額の要件を満たす？教材も解約できる？',
+    cases: ['svcqual-two', 'svcgoods-teach'],
+  },
+  {
+    id: 'svc-pre',
+    question:
+      'パソコン教室の契約期間は6か月、契約総額は50001円です。対象になる？受講開始前の解約料も知りたい。',
+    cases: ['svcqual-pc', 'svcfee-precomputer'],
+  },
+  {
+    id: 'svc-right',
+    question: '結婚相談所の契約期間は4か月で契約総額は49999円。特定継続的役務に当たる？中途解約はできる？',
+    cases: ['svcqual-match', 'svcquit-unclear'],
+  },
+  {
+    id: 'svc-price',
+    question:
+      'エステの中途解約は可能ですか。サービスの総額は15万円、提供済みの対価は5万円。サービス開始後の解約料はいくら？',
+    cases: ['svcquit-future', 'svcfee-postesthetic'],
+  },
+  {
+    id: 'svc-error',
+    question:
+      '語学教室で中途解約したい。受講開始後で、受講料総額は65000円、提供済みの対価は65001円。違約金は？',
+    cases: ['svcquit-future', 'svcfee-inverted'],
+  },
+  {
+    id: 'svc-usage',
+    question:
+      '特定継続的役務のエステです。クーリングオフをメールで通知したい。関連商品の化粧品を使ったら返品できない？',
+    cases: ['coolnotice-form', 'svcgoods-own'],
+  },
+  {
+    id: 'svc-goods',
+    question: 'エステの関連商品を解除したい。特定継続的役務のクーリングオフ後の返送料は誰が負担する？',
+    cases: ['svcgoods-new', 'coolcost-service'],
+  },
+  {
+    id: 'svc-home',
+    question: '業者が自宅に来てその場で商品を契約しました。訪問販売に当たる？クーリングオフの期限も教えて。',
+    cases: ['visitkind-home', 'cooling-last'],
+  },
+  {
+    id: 'svc-shop',
+    question: '喫茶店で商品を買った。訪問販売の定義と少額取引の例外は？',
+    cases: ['visitkind-cafe', 'cashsale-below'],
+  },
+  {
+    id: 'svc-deadline',
+    question: '訪問販売の少額取引に該当する？代金総額は3000円です。クーリングオフの期間も確認したい。',
+    cases: ['cashsale-exact', 'cooling-last'],
+  },
+  {
+    id: 'svc-post',
+    question: '訪問販売でクーリングオフの通知を郵送した。通知の効力と商品の返送料を知りたい。',
+    cases: ['coolnotice-paper', 'coolcost-goods'],
+  },
+  {
+    id: 'svc-mail',
+    question: '電話勧誘販売でクーリングオフのメールを送信済みです。効力はいつ生じる？サービス料金は？',
+    cases: ['coolnotice-mail', 'coolcost-work'],
+  },
+  {
+    id: 'svc-sent',
+    question: '訪問販売でクーリング・オフは何日以内？電話で伝えただけで効力は生じますか？',
+    cases: ['cooling-last', 'coolnotice-verbal'],
+  },
+  {
+    id: 'svc-parcel',
+    question:
+      '送り付け商法で返還請求を受けた場合と、訪問販売をクーリングオフした後の商品の返送料について教えて。',
+    cases: ['unordered-extra', 'coolcost-goods'],
+  },
+  {
+    id: 'svc-method',
+    question: 'キャッチセールスは訪問販売に当たる？クーリング・オフの期限と返送料の負担も知りたい。',
+    cases: ['visitkind-street', 'cooling-last', 'coolcost-goods'],
+  },
+  {
+    id: 'svc-fee-tax',
+    question: '年収5000万円の税金と、英会話の中途解約料の上限を教えて。サービス開始前です。',
+    cases: ['salary-50m', 'svcfee-prelanguage'],
+  },
+  {
+    id: 'svc-cash',
+    question: '電話勧誘販売で代金総額は3001円。少額取引の例外は？クーリングオフはメールで通知できる？',
+    cases: ['cashsale-above', 'coolnotice-mail'],
+  },
+  {
+    id: 'svc-complex',
+    question:
+      'エステを中途解約できるか、解約料の上限と関連商品の解除も知りたい。提供開始後でサービスの総額は15万円、提供済みの対価は5万円です。',
+    cases: ['svcquit-future', 'svcfee-postesthetic', 'svcgoods-middle'],
+  },
+  {
     id: 'commute-five',
     question: '自転車通勤で転倒して休業5日。通勤災害になる？ 休業給付は何日分でいくら？ 治療費は？',
     cases: ['commuteway-cycle', 'accdays-bike', 'accmed-commute'],

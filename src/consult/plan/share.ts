@@ -4,6 +4,13 @@ import type { Plan } from './index.ts'
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
   [
+    'svcqual',
+    'svcfee',
+    ['service'],
+    '同じ契約のサービスの種類だけを引き継ぎます。関連商品等を含む契約総額と役務の対価は別々に確認します。',
+  ],
+  ['coolnotice', 'coolcost', ['saleKind'], '同じ取引のクーリング・オフを確認するとき'],
+  [
     'resbill',
     'respay',
     ['annual'],

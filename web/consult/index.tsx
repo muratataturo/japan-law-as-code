@@ -43,6 +43,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { ServiceResult } from './service-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityIds } from '../../src/router/mobility.ts'
@@ -60,6 +61,7 @@ import {
   canPreviewSalary,
   confirm,
   createPlan,
+  contractWarnings,
   editFact,
   focusTopic,
   includeTopic,
@@ -300,6 +302,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
       {accidentIds.has(rule.id) ? (
         <AccidentAnswer key={rule.id} rule={rule} facts={session.facts} decision={decision} open={open} />
@@ -906,6 +909,12 @@ function Single({
                   {plan && <PlanLink plan={plan} board={() => update(focusTopic(plan))} />}
                   {session.question && <QuestionQuote text={session.question} edit={rewrite} />}
                   {linkedText}
+                  {plan &&
+                    contractWarnings(plan, session.rule.id).map((text) => (
+                      <div key={text} className="plan-notices" role="note">
+                        <p>{text}</p>
+                      </div>
+                    ))}
                   <div className="ask-body">
                     <div className="ask-byline">
                       <Nameplate />

@@ -24,6 +24,9 @@ import {
   nhiPage,
   benefitPeriodPage,
   careBenefitPage,
+  injuryPortal,
+  strikePortal,
+  slidePortal,
   breakPage,
   suspensionPage,
   restoreBreakTemplate,
@@ -146,6 +149,9 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.equal(check(alt, suspensionPage + '?other'), 'changed')
   assert.equal(check(alt, conversionPage), 'changed')
   for (const [url, count, prefix] of [
+    [injuryPortal, 122, ''],
+    [strikePortal, 1, ''],
+    [slidePortal, 61, ''],
     [dismissGuide, 0, ''],
     [workerGuide, 8, ''],
     [laborGuide, 120, '\r\n\r\n'],

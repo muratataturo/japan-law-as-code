@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　233ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　242ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1872 件のうち、出典付きは 440 件です。公的設例 42 件、公的資料を基に設定した例 353 件、公表事例を再構成した例 45 件に分かれます。残り 1432 件は独自に作成しました。出典と補足資料は計 242 点です。
-- 収録した 1475 項のうち 750 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,649,612 件には、項目の欠落 10,478 件、入力エラー 239,008 件、個別確認 289,341 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 355 件です。TypeScript との比較は 2,083,367 行、延べ 2,324,651 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 325 種類中 325 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1986 件のうち、出典付きは 479 件です。公的設例 42 件、公的資料を基に設定した例 390 件、公表事例を再構成した例 47 件に分かれます。残り 1507 件は独自に作成しました。出典と補足資料は計 249 点です。
+- 収録した 1521 項のうち 786 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,860,269 件には、項目の欠落 10,511 件、入力エラー 239,094 件、個別確認 397,117 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 381 件です。TypeScript との比較は 2,216,771 行、延べ 2,458,055 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 342 種類中 342 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -180,6 +180,15 @@
 | [未成年者の同意](https://muratataturo.github.io/japan-law-as-code/#rule/minor) | [民法第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.5.1) | [3 / 8](#minor) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/minor) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/minor) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/minor) |
 | [普通借地権の期間](https://muratataturo.github.io/japan-law-as-code/#rule/land) | [借地借家法第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.3.1) | [3 / 9](#land) | [3,012](https://muratataturo.github.io/japan-law-as-code/#results/rule/land) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/land) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/land) |
 | [建物賃貸借の期間](https://muratataturo.github.io/japan-law-as-code/#rule/building) | [借地借家法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lease.29.1) | [3 / 9](#building) | [3,609](https://muratataturo.github.io/japan-law-as-code/#results/rule/building) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/building) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/building) |
+| [継続サービスの期間と金額](https://muratataturo.github.io/japan-law-as-code/#rule/svcqual) | [特定商取引に関する法律第41条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.41.1) | [5 / 15](#svcqual) | [39,377](https://muratataturo.github.io/japan-law-as-code/#results/rule/svcqual) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/svcqual) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/svcqual) |
+| [継続サービスの中途解約の可否](https://muratataturo.github.io/japan-law-as-code/#rule/svcquit) | [特定商取引に関する法律第49条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.49.1) | [2 / 10](#svcquit) | [35](https://muratataturo.github.io/japan-law-as-code/#results/rule/svcquit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/svcquit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/svcquit) |
+| [継続サービスの解約料の上限](https://muratataturo.github.io/japan-law-as-code/#rule/svcfee) | [特定商取引に関する法律第49条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.49.2) | [14 / 24](#svcfee) | [98,952](https://muratataturo.github.io/japan-law-as-code/#results/rule/svcfee) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/svcfee) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/svcfee) |
+| [継続サービスの関連商品の解除](https://muratataturo.github.io/japan-law-as-code/#rule/svcgoods) | [特定商取引に関する法律第48条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.48.2) | [3 / 12](#svcgoods) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/svcgoods) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/svcgoods) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/svcgoods) |
+| [訪問販売の取引場所](https://muratataturo.github.io/japan-law-as-code/#rule/visitkind) | [特定商取引に関する法律第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.2.1) | [3 / 10](#visitkind) | [58](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitkind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitkind) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitkind) |
+| [少額の現金取引の例外](https://muratataturo.github.io/japan-law-as-code/#rule/cashsale) | [特定商取引に関する法律第26条第5項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.26.5) | [3 / 10](#cashsale) | [72,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/cashsale) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cashsale) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cashsale) |
+| [クーリング・オフの通知方法](https://muratataturo.github.io/japan-law-as-code/#rule/coolnotice) | [特定商取引に関する法律第9条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.2) | [3 / 9](#coolnotice) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolnotice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolnotice) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolnotice) |
+| [クーリング・オフ後の費用](https://muratataturo.github.io/japan-law-as-code/#rule/coolcost) | [特定商取引に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4) | [4 / 12](#coolcost) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolcost) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolcost) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolcost) |
+| [一方的に届いた商品の返還請求](https://muratataturo.github.io/japan-law-as-code/#rule/unordered) | [特定商取引に関する法律第59条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1) | [2 / 12](#unordered) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/unordered) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unordered) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unordered) |
 
 ### 会社
 
@@ -778,6 +787,114 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### svcqual
+
+**継続サービスの期間と金額**　[実装](../src/rules/services.ts#L57)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.41.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+国内の消費者と民間の業者の間で、別表第四の役務を提供する契約を扱います。役務を受ける権利の販売、契約変更、期間の通算、記載のない期間、団体の構成員や従業員向けは個別に確認してください。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcqual-one)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcqual-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcqual-negative)
+- 出典付きの例　[エステで6万円、契約期間がちょうど1か月](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcqual-one)　[参照資料](https://www.no-trouble.caa.go.jp/qa/continuousservices.html)
+- 生成方法　施行令別表第四の各行で、1か月、2か月、5万円の両側と事業用・未確認を照合する。
+- 各区分の件数と先頭の入力　[条件を満たす 1,836](https://muratataturo.github.io/japan-law-as-code/#probe/svcqual/1236)　[条件に届かない 15,384](https://muratataturo.github.io/japan-law-as-code/#probe/svcqual/1)　[個別確認 22,142](https://muratataturo.github.io/japan-law-as-code/#probe/svcqual/821)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/svcqual/39363)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/svcqual/39364)
+- Lean 照合 19,680 回　[continuous_exact](../proofs/JapanLaw.lean#L2726)　[continuous_threshold](../proofs/JapanLaw.lean#L2731)　[unknown_term](../proofs/JapanLaw.lean#L2736)
+
+### svcquit
+
+**継続サービスの中途解約の可否**　[実装](../src/rules/services.ts#L151)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.49.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+特定継続的役務の対象と確認した契約。法定書面を受け取った日を含む8日を過ぎた後に、契約が続いている場合を扱います。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcquit-future)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcquit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcquit-mistake)
+- 出典付きの例　[エステの法定書面受領から1か月、契約中](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcquit-future)　[参照資料](https://www.no-trouble.caa.go.jp/what/continuousservices/index.html)
+- 生成方法　役務提供契約と権利販売の双方について通常期間中・経過後・終了後・特則を網羅する。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/svcquit/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/svcquit/3)　[個別確認 21](https://muratataturo.github.io/japan-law-as-code/#probe/svcquit/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/svcquit/26)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/svcquit/27)
+- Lean 照合 24 回　[ongoing_contract](../proofs/JapanLaw.lean#L2741)　[unclear_term_end](../proofs/JapanLaw.lean#L2746)
+
+### svcfee
+
+**継続サービスの解約料の上限**　[実装](../src/rules/services.ts#L221)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.49.2)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+特定継続的役務提供契約を49条1項で中途解約した場合の、法定利率による遅延損害金を含めない上限です。役務を受ける権利の販売、関連商品、返金額、現実の債務額は別です。
+
+- 公開ログ 24件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcfee-preesthetic)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcfee-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcfee-inverted)
+- 出典付きの例　[エステの提供開始前の解約](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcfee-preesthetic)　[参照資料](https://www.no-trouble.caa.go.jp/what/continuousservices/index.html)
+- 生成方法　別表第四の開始前と開始後、月額か割合か、定額上限の切替前後と1円未満、総額超過と未確認を独立計算する。
+- 各区分の件数と先頭の入力　[計算結果 49,448](https://muratataturo.github.io/japan-law-as-code/#probe/svcfee/1)　[個別確認 49,472](https://muratataturo.github.io/japan-law-as-code/#probe/svcfee/2)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/svcfee/98926)　[入力エラー 24](https://muratataturo.github.io/japan-law-as-code/#probe/svcfee/7066)
+- Lean 照合 41,472 回　[early_exit_bounds](../proofs/JapanLaw.lean#L2751)　[late_exit_esthetic](../proofs/JapanLaw.lean#L2756)　[late_exit_tutor](../proofs/JapanLaw.lean#L2761)　[late_exit_school](../proofs/JapanLaw.lean#L2766)　[late_exit_match](../proofs/JapanLaw.lean#L2771)　[late_exit_fifth](../proofs/JapanLaw.lean#L2776)　[late_exit_bound](../proofs/JapanLaw.lean#L2781)　[inconsistent_fees](../proofs/JapanLaw.lean#L2786)
+
+### svcgoods
+
+**継続サービスの関連商品の解除**　[実装](../src/rules/services.ts#L350)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.48.2)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+本体の契約を既に適法に解除したとき、必要な関連商品の解除を申し出ることができるかを扱います。商品の指定や販売者との関係を確認してください。自動での契約消滅や全額返金は判定しません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcgoods-teach)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcgoods-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcgoods-invalid)
+- 出典付きの例　[語学教室と業者が販売した指定教材を解除](https://muratataturo.github.io/japan-law-as-code/#logs/public/svcgoods-teach)　[参照資料](https://www.no-trouble.caa.go.jp/qa/continuousservices.html)
+- 生成方法　本体の解除理由、必要な指定品・無関係の購入、使用者と使用状況の全組合せ。
+- 各区分の件数と先頭の入力　[条件を満たす 9](https://muratataturo.github.io/japan-law-as-code/#probe/svcgoods/1)　[条件に届かない 26](https://muratataturo.github.io/japan-law-as-code/#probe/svcgoods/3)　[個別確認 26](https://muratataturo.github.io/japan-law-as-code/#probe/svcgoods/5)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/svcgoods/62)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/svcgoods/63)
+- Lean 照合 60 回　[related_midterm](../proofs/JapanLaw.lean#L2791)　[provider_directed](../proofs/JapanLaw.lean#L2796)　[underlying_required](../proofs/JapanLaw.lean#L2801)
+
+### visitkind
+
+**訪問販売の取引場所**　[実装](../src/rules/services.ts#L443)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+販売業者から商品を買う場合の取引場所・特定顧客の確認です。注文を受けた場所と契約の場所が違うとき、通信販売・電話勧誘販売との区別は個別に確認してください。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitkind-home)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitkind-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitkind-invalid)
+- 出典付きの例　[自宅を訪れた販売員とその場で契約](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitkind-home)　[参照資料](https://www.no-trouble.caa.go.jp/what/doortodoorsales/)
+- 生成方法　販売場所ごとに申込み・成立・勧誘のみを変え、店頭のときに限り特定顧客を調べる。
+- 各区分の件数と先頭の入力　[条件を満たす 14](https://muratataturo.github.io/japan-law-as-code/#probe/visitkind/1)　[条件に届かない 11](https://muratataturo.github.io/japan-law-as-code/#probe/visitkind/7)　[個別確認 23](https://muratataturo.github.io/japan-law-as-code/#probe/visitkind/10)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/visitkind/49)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/visitkind/50)
+- Lean 照合 48 回　[agreed_venue](../proofs/JapanLaw.lean#L2806)　[negotiation_alone](../proofs/JapanLaw.lean#L2811)
+
+### cashsale
+
+**少額の現金取引の例外**　[実装](../src/rules/services.ts#L513)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.26.5)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+訪問販売は5条1項各号、電話勧誘販売は19条1項2号の状況に該当する場合の少額の例外だけを調べます。事前の申込みや決済の扱いに疑問がある場合は個別確認です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cashsale-below)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cashsale-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cashsale-negative)
+- 出典付きの例　[訪問販売で契約時に商品と現金2,999円を交換](https://muratataturo.github.io/japan-law-as-code/#logs/public/cashsale-below)　[参照資料](https://www.no-trouble.caa.go.jp/what/doortodoorsales/)
+- 生成方法　1円から6,000円までの総額と同時履行の有無を訪問販売と電話勧誘販売で比較する。
+- 各区分の件数と先頭の入力　[条件を満たす 5,998](https://muratataturo.github.io/japan-law-as-code/#probe/cashsale/1)　[条件に届かない 30,003](https://muratataturo.github.io/japan-law-as-code/#probe/cashsale/3000)　[個別確認 36,000](https://muratataturo.github.io/japan-law-as-code/#probe/cashsale/18001)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/cashsale/72002)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/cashsale/72003)
+- Lean 照合 72,000 回　[small_exchange_iff](../proofs/JapanLaw.lean#L2816)　[at_least_three_thousand](../proofs/JapanLaw.lean#L2821)
+
+### coolnotice
+
+**クーリング・オフの通知方法**　[実装](../src/rules/services.ts#L574)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.2)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+対象契約が特定され、期間内に正しい相手へ撤回・解除の意思を通知する場合。書面や電磁的記録の内容・送信先・発信の証拠が争われるときは個別に確認してください。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolnotice-paper)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolnotice-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolnotice-invalid)
+- 出典付きの例　[訪問販売で通知を郵送](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolnotice-paper)　[参照資料](https://www.no-trouble.caa.go.jp/what/doortodoorsales/)
+- 生成方法　取引別に書面・電磁的記録・口頭・未発信・不明を変え適用の未確認を分ける。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/coolnotice/1)　[条件に届かない 6](https://muratataturo.github.io/japan-law-as-code/#probe/coolnotice/5)　[個別確認 18](https://muratataturo.github.io/japan-law-as-code/#probe/coolnotice/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/coolnotice/31)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/coolnotice/32)
+- Lean 照合 30 回　[dispatch_takes_effect](../proofs/JapanLaw.lean#L2826)
+
+### coolcost
+
+**クーリング・オフ後の費用**　[実装](../src/rules/services.ts#L620)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+訪問販売・電話勧誘販売・特定継続的役務提供で、対象部分のクーリング・オフが有効に行われた場合を扱います。自己都合の通信販売や中途解約の精算は別です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolcost-goods)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolcost-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolcost-invalid)
+- 出典付きの例　[訪問販売で受け取った商品の返送費用](https://muratataturo.github.io/japan-law-as-code/#logs/public/coolcost-goods)　[参照資料](https://www.no-trouble.caa.go.jp/what/doortodoorsales/)
+- 生成方法　取引と解除対象の組合せから返還費用・対価・違約金の請求制限と個別確認を区別する。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/coolcost/1)　[個別確認 21](https://muratataturo.github.io/japan-law-as-code/#probe/coolcost/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/coolcost/31)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/coolcost/32)
+- Lean 照合 30 回　[no_service_charge](../proofs/JapanLaw.lean#L2831)　[return_costs](../proofs/JapanLaw.lean#L2836)
+
+### unordered
+
+**一方的に届いた商品の返還請求**　[実装](../src/rules/services.ts#L683)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064)　[一覧へ](#ルールから探す)
+
+現在の特定商取引法59条・59条の2による販売業者の返還請求制限だけを確認します。誤配、二重発送、贈答、契約済みの商品や契約の存否が不明な場合に、処分の可否は判定しません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/unordered-refused)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/unordered-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/unordered-invalid)
+- 出典付きの例　[電話で断った海産物が代引きで送られた](https://muratataturo.github.io/japan-law-as-code/#logs/public/unordered-refused)　[参照資料](https://www.kokusen.go.jp/news/data/n-20220714_1.html)
+- 生成方法　申込者等への別商品、契約成立の偽装、営業目的、誤配や贈答を区別する。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/unordered/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/unordered/5)　[個別確認 53](https://muratataturo.github.io/japan-law-as-code/#probe/unordered/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/unordered/62)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/unordered/63)
+- Lean 照合 60 回　[false_contract](../proofs/JapanLaw.lean#L2841)　[sale_offer_exclusion](../proofs/JapanLaw.lean#L2846)　[misdelivery_review](../proofs/JapanLaw.lean#L2851)
 
 ### quorum
 

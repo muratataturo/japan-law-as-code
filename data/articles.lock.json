@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 151,
-    "articles": 26739,
-    "paragraphs": 65551,
+    "laws": 152,
+    "articles": 26782,
+    "paragraphs": 65623,
     "ranges": 134,
-    "withLayout": 416
+    "withLayout": 418
   },
   "entries": [
     {
@@ -2348,6 +2348,24 @@
       "withLayout": 0,
       "sha256": "3b168163a986e5fdbc1814f1e47fdc946c9e774fd586eb5e74c35463f96eb671",
       "bytes": 76956
+    },
+    {
+      "key": "saleOrder",
+      "id": "351CO0000000295",
+      "title": "特定商取引に関する法律施行令",
+      "revision": "351CO0000000295_20260601_508CO0000000173",
+      "effectiveFrom": "2026-06-01",
+      "aliases": [
+        "特定商取引法施行令",
+        "訪問販売、通信販売、マルチ販売等法施行令",
+        "訪販、通販、マルチ等法施行令"
+      ],
+      "articles": 43,
+      "paragraphs": 72,
+      "ranges": 0,
+      "withLayout": 2,
+      "sha256": "18133bbfb06bebdf13c6211193309f3ed6ecc05110ea5463ca834cce45c13783",
+      "bytes": 63705
     }
   ]
 }

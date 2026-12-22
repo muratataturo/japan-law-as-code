@@ -6,6 +6,9 @@ import {
   exitFaq,
   restoreCityToken,
   deliveryOnly,
+  injuryPortal,
+  strikePortal,
+  slidePortal,
   seniorPage,
   suspensionPage,
   childcarePage,
@@ -323,16 +326,18 @@ if (online) {
     } else if (result === 'break-template') {
       lunchChanges.push(ref.url)
       console.warn(
-        ref.url === seniorPage
-          ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
-          : ref.url === careBenefitPage
-            ? '介護休業給付のFAQのHTMLに差分。既知のコメント11か所と空白文字参照38か所を戻すと全バイトが一致'
-            : ref.url === benefitPeriodPage
-              ? '雇用保険給付の時効案内のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
-              : ref.url === nhiPage
-                ? '国民健康保険の加入資格のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
-                : (ref.url === suspensionPage ? '休業手当' : '昼当番') +
-                  'のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
+        [injuryPortal, strikePortal, slidePortal].includes(ref.url)
+          ? '厚生労働省のHTMLに差分。指定したページの端末向けコメントと空白の表記を復元すると全バイトが一致'
+          : ref.url === seniorPage
+            ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
+            : ref.url === careBenefitPage
+              ? '介護休業給付のFAQのHTMLに差分。既知のコメント11か所と空白文字参照38か所を戻すと全バイトが一致'
+              : ref.url === benefitPeriodPage
+                ? '雇用保険給付の時効案内のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
+                : ref.url === nhiPage
+                  ? '国民健康保険の加入資格のHTMLに差分。既知のコメント11か所と空白文字参照1か所を戻すと全バイトが一致'
+                  : (ref.url === suspensionPage ? '休業手当' : '昼当番') +
+                    'のFAQのHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致',
         ref.url,
         other.sha256,
       )

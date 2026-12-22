@@ -15593,5 +15593,1208 @@
         ]
       }
     ]
+  },
+  {
+    "file": "services",
+    "title": "5万円ちょうどを特定継続的役務の金額要件に含める",
+    "before": "contractPrice > 50_000",
+    "after": "contractPrice >= 50_000",
+    "caught": [
+      "svcqual-five"
+    ],
+    "differences": [
+      {
+        "id": "svcqual-five",
+        "rule": "svcqual",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "提供期間の1か月と2か月を逆にする",
+    "before": "row.months === 1",
+    "after": "row.months === 2",
+    "caught": [
+      "svcqual-over",
+      "svcqual-two"
+    ],
+    "differences": [
+      {
+        "id": "svcqual-over",
+        "rule": "svcqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcqual-two",
+        "rule": "svcqual",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "営業用の契約の除外を反転する",
+    "before": "if (usage === 'business')",
+    "after": "if (usage === 'private')",
+    "caught": [
+      "svcqual-over",
+      "svcqual-course",
+      "svcqual-dual",
+      "svcqual-pc",
+      "svcqual-trade"
+    ],
+    "differences": [
+      {
+        "id": "svcqual-over",
+        "rule": "svcqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcqual-course",
+        "rule": "svcqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcqual-dual",
+        "rule": "svcqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcqual-pc",
+        "rule": "svcqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcqual-trade",
+        "rule": "svcqual",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covered",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "通常8日間とその後の中途解約を逆にする",
+    "before": "if (window === 'open')",
+    "after": "if (window === 'elapsed')",
+    "caught": [
+      "svcquit-future",
+      "svcquit-course",
+      "svcquit-eight",
+      "svcquit-right"
+    ],
+    "differences": [
+      {
+        "id": "svcquit-future",
+        "rule": "svcquit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "later",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcquit-course",
+        "rule": "svcquit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "later",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "svcquit-eight",
+        "rule": "svcquit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "later",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "svcquit-right",
+        "rule": "svcquit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "later",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "開始前の費用に開始後の定額上限を使う",
+    "before": "{ ceiling: row.before }",
+    "after": "{ ceiling: row.limit }",
+    "caught": [
+      "svcfee-premedical",
+      "svcfee-prelanguage",
+      "svcfee-pretutor",
+      "svcfee-precram",
+      "svcfee-precomputer",
+      "svcfee-prematch"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-premedical",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 20000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-prelanguage",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 15000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-pretutor",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 20000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-precram",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 11000,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-precomputer",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 15000,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-prematch",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ceiling",
+            "expected": 30000,
+            "actual": 20000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "残額ゼロを対価超過と扱う",
+    "before": "supplied > servicePrice",
+    "after": "supplied >= servicePrice",
+    "caught": [
+      "svcfee-all"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-all",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "ceiling",
+            "expected": 200000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "提供済みの対価を控除せず割合を掛ける",
+    "before": "const remainder = servicePrice - supplied",
+    "after": "const remainder = servicePrice",
+    "caught": [
+      "svcfee-postesthetic",
+      "svcfee-postlanguage",
+      "svcfee-fraction",
+      "svcfee-rest",
+      "svcfee-all"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-postesthetic",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 10000,
+            "actual": 15000
+          },
+          {
+            "key": "ceiling",
+            "expected": 60000,
+            "actual": 65000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-postlanguage",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 40000,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 90000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-fraction",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 10000.1,
+            "actual": 13000.1
+          },
+          {
+            "key": "ceiling",
+            "expected": 40000.1,
+            "actual": 43000.1
+          }
+        ]
+      },
+      {
+        "id": "svcfee-rest",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0.2,
+            "actual": 10040.2
+          },
+          {
+            "key": "ceiling",
+            "expected": 50200.2,
+            "actual": 60240.2
+          }
+        ]
+      },
+      {
+        "id": "svcfee-all",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0,
+            "actual": 40000
+          },
+          {
+            "key": "ceiling",
+            "expected": 200000,
+            "actual": 240000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "解約料と上限の高い方を採る",
+    "before": "Math.min(row.limit * 10, variable)",
+    "after": "Math.max(row.limit * 10, variable)",
+    "caught": [
+      "svcfee-postesthetic",
+      "svcfee-postmedical",
+      "svcfee-postlanguage",
+      "svcfee-postmatch",
+      "svcfee-cram",
+      "svcfee-tutor",
+      "svcfee-fraction",
+      "svcfee-rest",
+      "svcfee-all",
+      "svcfee-next"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-postesthetic",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 10000,
+            "actual": 20000
+          },
+          {
+            "key": "ceiling",
+            "expected": 60000,
+            "actual": 70000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-postmedical",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 50000,
+            "actual": 60000
+          },
+          {
+            "key": "ceiling",
+            "expected": 100000,
+            "actual": 110000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-postlanguage",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 40000,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 90000,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-postmatch",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 20000,
+            "actual": 40000
+          },
+          {
+            "key": "ceiling",
+            "expected": 70000,
+            "actual": 90000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-cram",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 20000,
+            "actual": 25000
+          },
+          {
+            "key": "ceiling",
+            "expected": 51000,
+            "actual": 56000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-tutor",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 49000,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 83000,
+            "actual": 84000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-fraction",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 10000.1,
+            "actual": 20000
+          },
+          {
+            "key": "ceiling",
+            "expected": 40000.1,
+            "actual": 50000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-rest",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0.2,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 50200.2,
+            "actual": 100200
+          }
+        ]
+      },
+      {
+        "id": "svcfee-all",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 200000,
+            "actual": 250000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-next",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 20000,
+            "actual": 20000.1
+          },
+          {
+            "key": "ceiling",
+            "expected": 70000,
+            "actual": 70000.1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "授業の1か月分を2か月分とする",
+    "before": "variable = monthFee * 10",
+    "after": "variable = monthFee * 20",
+    "caught": [
+      "svcfee-tutor"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-tutor",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 49000,
+            "actual": 50000
+          },
+          {
+            "key": "ceiling",
+            "expected": 83000,
+            "actual": 84000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "割合計算で1円未満を勝手に落とす",
+    "before": "remainder * (row.percent / 10)",
+    "after": "Math.floor(remainder * row.percent / 100) * 10",
+    "caught": [
+      "svcfee-fraction",
+      "svcfee-rest"
+    ],
+    "differences": [
+      {
+        "id": "svcfee-fraction",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 10000.1,
+            "actual": 10000
+          },
+          {
+            "key": "ceiling",
+            "expected": 40000.1,
+            "actual": 40000
+          }
+        ]
+      },
+      {
+        "id": "svcfee-rest",
+        "rule": "svcfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "damage",
+            "expected": 0.2,
+            "actual": 0
+          },
+          {
+            "key": "ceiling",
+            "expected": 50200.2,
+            "actual": 50200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "業者が使わせた指定消耗品と自分で使った場合を逆にする",
+    "before": "if (use === 'consumed')",
+    "after": "if (use === 'directed')",
+    "caught": [
+      "svcgoods-own",
+      "svcgoods-directed"
+    ],
+    "differences": [
+      {
+        "id": "svcgoods-own",
+        "rule": "svcgoods",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "linked",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "svcgoods-directed",
+        "rule": "svcgoods",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "linked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "店頭で特定顧客と一般客を逆にする",
+    "before": "invitation === 'specific'",
+    "after": "invitation === 'none'",
+    "caught": [
+      "visitkind-street",
+      "visitkind-shop"
+    ],
+    "differences": [
+      {
+        "id": "visitkind-street",
+        "rule": "visitkind",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "visit",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "visitkind-shop",
+        "rule": "visitkind",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "visit",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "少額取引の例外に3,000円を含める",
+    "before": "salePrice < 3000",
+    "after": "salePrice <= 3000",
+    "caught": [
+      "cashsale-exact"
+    ],
+    "differences": [
+      {
+        "id": "cashsale-exact",
+        "rule": "cashsale",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "電子通知を排除して口頭のみを認める",
+    "before": "channel === 'paper' || channel === 'online'",
+    "after": "channel === 'paper' || channel === 'oral'",
+    "caught": [
+      "coolnotice-mail",
+      "coolnotice-form",
+      "coolnotice-verbal"
+    ],
+    "differences": [
+      {
+        "id": "coolnotice-mail",
+        "rule": "coolnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sent",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "coolnotice-form",
+        "rule": "coolnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sent",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "coolnotice-verbal",
+        "rule": "coolnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "sent",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "撤回後の役務の対価と商品の返送負担を逆にする",
+    "before": "const work = object === 'work'",
+    "after": "const work = object === 'goods'",
+    "caught": [
+      "coolcost-goods",
+      "coolcost-phone",
+      "coolcost-work",
+      "coolcost-lesson"
+    ],
+    "differences": [
+      {
+        "id": "coolcost-goods",
+        "rule": "coolcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "returnCost",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "coolcost-phone",
+        "rule": "coolcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "returnCost",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "coolcost-work",
+        "rule": "coolcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "serviceCharge",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "coolcost-lesson",
+        "rule": "coolcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "serviceCharge",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "無注文の送り付けの営業目的の例外を逆にする",
+    "before": "!fake && purpose === 'trade'",
+    "after": "!fake && purpose === 'private'",
+    "caught": [
+      "unordered-refused",
+      "unordered-unknown",
+      "unordered-extra",
+      "unordered-trade"
+    ],
+    "differences": [
+      {
+        "id": "unordered-refused",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "unordered-unknown",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "unordered-extra",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "unordered-trade",
+        "rule": "unordered",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "services",
+    "title": "単なる誤配送にも送り付けの返還請求制限を適用する",
+    "before": "dispatch !== 'proposal'",
+    "after": "dispatch !== 'wrong'",
+    "caught": [
+      "unordered-refused",
+      "unordered-unknown",
+      "unordered-extra",
+      "unordered-false",
+      "unordered-trade",
+      "unordered-misdelivered"
+    ],
+    "differences": [
+      {
+        "id": "unordered-refused",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "unordered-unknown",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "unordered-extra",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "unordered-false",
+        "rule": "unordered",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "unordered-trade",
+        "rule": "unordered",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "unordered-misdelivered",
+        "rule": "unordered",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
   }
 ]

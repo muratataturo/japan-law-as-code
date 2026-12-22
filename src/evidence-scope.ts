@@ -30,7 +30,7 @@ const groups: Record<string, [string, string]> = {
   ],
   consumer: [
     '契約・買い物・債務',
-    'civil age consumer sale loan installment fairDisplay defects protection insolvency civilRehabilitation interest execution',
+    'civil age consumer sale saleOrder loan installment fairDisplay defects protection insolvency civilRehabilitation interest execution',
   ],
   housing: [
     '住まい・土地',

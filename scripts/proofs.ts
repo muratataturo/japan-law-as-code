@@ -1091,6 +1091,117 @@ function compare(line: string) {
       }
       break
     }
+    case 'svcqual':
+    case 'svcquit':
+    case 'svcfee':
+    case 'svcgoods':
+    case 'visitkind':
+    case 'cashsale':
+    case 'coolnotice':
+    case 'coolcost':
+    case 'unordered': {
+      const vectors = Object.entries(
+        {
+          svcqual: {
+            service: 'esthetic medical language tutor cram computer match other',
+            period: 'brief middle long unclear',
+            contractPrice: '',
+            usage: 'private business unclear',
+          },
+          svcquit: {
+            subject: 'direct right unclear',
+            window: 'elapsed open ended unclear',
+            applicability: 'standard review',
+          },
+          svcfee: {
+            service: 'esthetic medical language tutor cram computer match other',
+            phase: 'before after unclear',
+            servicePrice: '',
+            supplied: '',
+            monthFee: '',
+            applicability: 'standard review',
+          },
+          svcgoods: {
+            withdrawal: 'cool middle neither unclear',
+            tie: 'required separate unclear',
+            use: 'unused normal consumed directed unclear',
+          },
+          visitkind: {
+            place: 'home public store unclear',
+            undertaking: 'ordered agreed discussion unclear',
+            invitation: 'none specific unclear',
+          },
+          cashsale: { saleKind: 'door phone other', exchange: 'both delayed partial unclear', salePrice: '' },
+          coolnotice: {
+            saleKind: 'door phone service',
+            channel: 'paper online oral draft unclear',
+            applicability: 'standard review',
+          },
+          coolcost: {
+            saleKind: 'door phone service',
+            object: 'goods work right linked unclear',
+            applicability: 'standard review',
+          },
+          unordered: {
+            request: 'none extra falseOrder contracted unclear',
+            purpose: 'private trade unclear',
+            dispatch: 'proposal wrong other unclear',
+          },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 3)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const [cost, total] = raw.slice(vectors.length + 1).map(Number)
+      const check = (result: Record<string, number>) => assert.deepEqual(d.values, result, line)
+      if (code === 2 || code === 3) {
+        equal(d.status, code === 2 ? 'review' : 'invalid')
+        check({})
+      } else if (kind === 'svcfee') {
+        equal(d.status, 'calculated')
+        check(
+          inputs.phase === 'before' ? { ceiling: total / 10 } : { damage: cost / 10, ceiling: total / 10 },
+        )
+      } else if (kind === 'coolcost') {
+        equal(d.status, 'calculated')
+        check(code === 1 ? { penalty: 0, serviceCharge: 0 } : { penalty: 0, returnCost: 0 })
+      } else {
+        const key = {
+          svcqual: 'covered',
+          svcquit: 'later',
+          svcgoods: 'linked',
+          visitkind: 'visit',
+          cashsale: 'exempt',
+          coolnotice: 'sent',
+          unordered: 'barred',
+        }[kind]
+        equal(d.status, code ? 'met' : 'unmet')
+        check({ [key]: code })
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -1918,6 +2029,15 @@ try {
   assert.equal(counts.accclaim, 10)
   assert.equal(counts.accassist, 5)
   assert.equal(counts.injuryreport, 3 * 366 * 12)
+  assert.equal(counts.svcqual, 8 * 4 * 3 * 205)
+  assert.equal(counts.svcquit, 24)
+  assert.equal(counts.svcfee, 8 * 3 * 2 * 12 * 8 * 9)
+  assert.equal(counts.svcgoods, 60)
+  assert.equal(counts.visitkind, 48)
+  assert.equal(counts.cashsale, 3 * 4 * 6000)
+  assert.equal(counts.coolnotice, 30)
+  assert.equal(counts.coolcost, 30)
+  assert.equal(counts.unordered, 60)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

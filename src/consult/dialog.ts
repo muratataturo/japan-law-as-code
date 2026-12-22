@@ -163,8 +163,8 @@ export function answer(session: Dialog, key: string, value?: Scalar): Dialog {
   const { rule } = session
   if (!Object.hasOwn(rule.fields, key)) throw Error('Unknown field')
   if (value !== undefined && fieldError(rule.fields[key], value)) throw Error('Invalid answer')
-  const { facts, reset } = replaceFact(rule, session.facts, key, value)
-  const discard = new Set([key, reset])
+  const { facts, reset, cleared } = replaceFact(rule, session.facts, key, value)
+  const discard = new Set([key, reset, ...cleared])
   const skipped = session.skipped.filter((k) => !discard.has(k))
   if (value === undefined) skipped.push(key)
   return {

@@ -1,0 +1,237 @@
+.course-sheet,
+.course-guide {
+  --sea: #0c6a58;
+  --cloud: #f1f8f5;
+  --rule: #dbe6e2;
+  --muted: #47645d;
+  --ink: #163831;
+  border: 1px solid var(--rule);
+  background: #fff;
+  border-radius: 16px;
+  color: var(--ink);
+  line-height: 1.65;
+  text-align: left;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+.course-sheet,
+.course-body {
+  padding: clamp(14px, 3.6%, 23px);
+}
+.course-body {
+  border-top: 1px solid var(--rule);
+}
+.course-guide summary,
+.course-sheet figcaption,
+.course-body h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--sea);
+  font-weight: 700;
+  line-height: 1.55;
+}
+.course-guide summary {
+  padding: 13px 16px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: 15px;
+}
+.course-guide summary::-webkit-details-marker {
+  display: none;
+}
+.course-guide summary:hover {
+  background: var(--cloud);
+}
+.course-guide summary svg {
+  flex: none;
+}
+.course-guide summary svg:last-child,
+.course-sheet figcaption span,
+.course-body h3 small {
+  margin-left: auto;
+}
+.course-guide[open] > summary svg:last-child,
+.course-law[open] summary svg {
+  transform: rotate(180deg);
+}
+.course-guide .course-law summary {
+  padding: 9px 0;
+  margin: 5px 0;
+  border-radius: 5px;
+}
+.course-body h3,
+.course-sheet figcaption {
+  flex-wrap: wrap;
+  color: var(--ink);
+  font-size: 16px;
+  margin: 0 0 12px;
+  letter-spacing: 0;
+}
+.course-body h3 small,
+.course-sheet figcaption span,
+.course-body > small {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.course-body > small {
+  display: block;
+  margin-top: 9px;
+}
+.course-tabs {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 0 0 17px;
+}
+.course-tabs button {
+  transition: none;
+  border-radius: 9px;
+  min-height: 38px;
+  line-height: 1.4;
+  padding: 7px 11px;
+  border: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  background: white;
+}
+.course-tabs button:hover {
+  background: var(--cloud);
+  border-color: var(--sea);
+}
+.course-tabs button[aria-pressed='true'] {
+  background: var(--sea);
+  color: white;
+  border-color: var(--sea);
+}
+.course-body p,
+.course-sheet p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.68;
+  margin: 9px 0 0;
+}
+.course-record {
+  margin: 12px 0 0;
+  padding: 0;
+}
+.course-record div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 14px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+}
+.course-record dt {
+  color: var(--muted);
+}
+.course-record dd {
+  margin: 0 0 0 auto;
+  font-weight: 700;
+  text-align: right;
+}
+.course-law dl {
+  font-size: 13px;
+  text-align: left;
+}
+.course-law dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+.course-law dd {
+  margin: 4px 0 12px;
+}
+.course-law .external,
+.course-body .external {
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.course-law .external {
+  margin-bottom: 10px;
+}
+.course-compare {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 19px minmax(0, 1fr);
+  gap: 8px;
+  color: var(--muted);
+  text-align: center;
+}
+.course-compare div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 3px;
+  background: #f6f8f7;
+  border-radius: 11px;
+  border: 1px solid transparent;
+}
+.course-compare div[data-chosen='true'] {
+  background: var(--cloud);
+  border-color: #9fcbbf;
+  color: var(--sea);
+}
+.course-compare strong {
+  font-size: clamp(14px, 4.8cqi, 19px);
+  line-height: 1.3;
+  font-weight: 700;
+}
+.course-compare small {
+  font-size: 12px;
+}
+.course-compare + p {
+  text-align: center;
+}
+.course-sheet .course-record div:last-child dd {
+  font-size: 20px;
+}
+.course-record dt i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 8px;
+  border-radius: 3px;
+}
+.course-record div:first-child dt i,
+.course-bar {
+  background: #a6c7bd;
+}
+.course-record div:nth-child(2) dt i,
+.course-bar span {
+  background: var(--sea);
+}
+.course-bar {
+  height: 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  justify-content: end;
+}
+@container (max-width:310px) {
+  .course-compare {
+    gap: 4px;
+  }
+  .course-compare small {
+    font-size: 11px;
+  }
+  .course-sheet .course-record div:last-child dd {
+    font-size: 17px;
+  }
+  .course-record div {
+    gap: 3px 8px;
+  }
+  .course-guide summary {
+    padding: 11px 10px;
+    font-size: 13px;
+  }
+}
