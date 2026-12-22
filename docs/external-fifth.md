@@ -78,3 +78,36 @@ VERIFY_FIFTH=1 node --test test/external-fifth.test.ts
 ```sh
 VERIFY_FIFTH=1 node --test test/fifth-targets.test.ts
 ```
+
+## 初見での結果
+
+[第5回の検査画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth)で出典を選ぶと、記録ごとに要旨、[事前の期待値](https://github.com/muratataturo/japan-law-as-code/tree/c0c01d889a01d0f450bc0ab72b0fd1b1cee5e60b/checks/external/fifth-labels)、2版の出力、案内の根拠を開けます。記録をJSONで保存できます。
+
+| 指標 | 相談・旧版 | 相談・対象版 | 交通・旧版 | 交通・対象版 |
+|---|---:|---:|---:|---:|
+| 必要な判定が過不足なく一致 | 2/7 | 2/7 | 1/5 | 1/5 |
+| 判定を求めない設問で開始 | 3/33 | 3/33 | 0/23 | 0/23 |
+| 判定を始めたうち判定が一致 | 2/5 | 2/5 | 1/2 | 1/1 |
+| 必要な案内を提示 | 2/9 | 5/9 | 4/10 | 6/10 |
+| 提示した案内のうち期待通り | 2/2 | 5/5 | 4/4 | 6/6 |
+| 判定か案内が必要で両集合が一致 | 3/13 | 5/13 | 2/10 | 4/10 |
+
+**判定を始めなかったために、役立つ判定を逃した例があります。** 交通の対象版で開始した1問は一致しましたが、残る4問を拾えていません。相談では3問で不要な判定を開始しました。介護の15問には判定を始めるべき正例がないため、判定の取りこぼし率は評価できません。
+
+| 検査画面で開く例 | 何が起きたか |
+|---|---|
+| [住民税と転居](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/saitama/saitama-8) | 転居の案内は出たものの、日付で課税先を分ける判定には進めなかった |
+| [会社が残す介護休業の記録](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/care/care-12) | 会社の保存義務を問う設問で、本人の取得上限を判定し始めた |
+| [自転車の通行と路側帯](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/teen/teen-2) | 右側という条件を読み取り、判定と案内を両方表示した |
+| [横断中の人や待つ人の優先](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/adult/adult-2) | 案内は表示。歩行者の状況を確認する判定が不足した |
+
+相談40問のうち31問、交通28問のうち22問で、判定・案内・条文表示のいずれも出ませんでした。この中には対象外とした質問も含まれます。直接の応答を期待していたのに何も出なかったのは相談7問と交通4問です。事前指定した入力値は交通1件のみで、対象版ではその1件で一致しました。
+
+別件の合成では、対象版で[両方に判定が必要](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/two)なときは順序を含めた判定一致が0/2組、案内も含む一致が0/2組でした。[一方だけに判定が必要](https://muratataturo.github.io/japan-law-as-code/#results/unknown/fifth/mixed)なときは判定一致が2/4組、案内も含む一致が1/4組です。いずれも原問とは分けて集計しています。
+
+原本の準備後、以下で両版を履歴から別々に展開し、[全74行](../checks/external/fifth-observed.jsonl)と[集計・根拠](../checks/external/fifth-report.json)を再現できます。初見の記録は上書きしません。質問の本文は個別の出典からローカルで読み込む設計です。
+
+```sh
+npm run external:fifth:replay
+VERIFY_FIFTH=1 node --test test/external-fifth.test.ts test/fifth-*.test.ts
+```

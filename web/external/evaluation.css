@@ -303,7 +303,7 @@
 .faq-filter button b {
   font-size: 12px;
 }
-.faq button[aria-pressed]:hover {
+.faq button[aria-pressed='false']:hover {
   background: var(--wash);
 }
 .faq button[aria-pressed='true'] {

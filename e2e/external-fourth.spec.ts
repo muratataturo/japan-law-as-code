@@ -36,7 +36,7 @@ test('第4回で誤開始と取りこぼしを分けて調べ、照合用の結�
   await page.getByRole('button', { name: /判定不足/ }).click()
   await expect(page.locator('.fresh-count [role=status]')).toContainText('2件')
   await page.getByRole('button', { name: /夜間勤務/ }).click()
-  await expect(chosen).toContainText(/night.*未取得/)
+  await expect(chosen).toContainText(/深夜帯.*深夜に該当.*未取得/)
   await fits(page)
   await checkA11y(page)
 })

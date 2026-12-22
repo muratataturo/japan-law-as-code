@@ -1,10 +1,12 @@
 import { ChevronDown, Download, Link2 } from 'lucide-react'
+import { topicRule } from '../../src/consult/plan/topics.ts'
 import { names } from './entries.tsx'
 import { External, downloadJson } from '../ui.tsx'
 import { resolveRef } from '../../src/consult/guides.ts'
 import type { Advice3 } from '../../checks/external/third-report.ts'
 import { pins4, titles4, type Graded4, type Grade4 } from '../../checks/external/fourth-report.ts'
 
+import type { Graded5, pins5 } from '../../checks/external/fifth-report.ts'
 import type { Known4 } from '../../checks/external/fourth-known.ts'
 import type { Proofs3 } from '../../checks/external/third-known.ts'
 export type Replay4Info = {
@@ -137,23 +139,59 @@ function Sources({
   )
 }
 
+function FactReading({ fact: f }: { fact: Grade4['facts'][number] }) {
+  const field = topicRule(f.topic)?.fields[f.key]
+  const render = (value: unknown) => {
+    if (value === undefined) return '未取得'
+    const raw = String(value)
+    return field?.type === 'choice' && Object.hasOwn(field.choices, raw) ? field.choices[raw] : raw
+  }
+  return (
+    <p className="fresh-reason">
+      <strong>入力欄　{field?.label ?? f.key}</strong>
+      <br />
+      期待　{render(f.wanted)}
+      <br />
+      読取　{render(f.actual)}
+    </p>
+  )
+}
+
+function directSource(sample: Graded4['sample'] | Graded5['sample']) {
+  if (sample.tag === 'paired') return
+  if (sample.section === 'hokkaido')
+    return { url: 'https://www.police.pref.hokkaido.lg.jp/', title: '北海道警察のトップへ' }
+  return {
+    url: sample.source.url,
+    title: (sample.section === 'cycle' ? '越谷市公式ホームページ' : sample.source.owner) + 'で原問を見る',
+  }
+}
 export function Row4({
   item,
   meta,
+  fifth,
   opened,
   advice,
   index,
   onToggle,
 }: {
-  item: Graded4 | Known4
+  item: Graded4 | Known4 | Graded5
+  fifth?: { title: string; root: string; pins: typeof pins5 }
   meta?: Replay4Info
   opened: boolean
   advice: Guides
-  index: Map<string, Graded4>
+  index: ReadonlyMap<string, Graded4 | Graded5>
   onToggle: () => void
 }) {
   const { sample, after, before } = item
   const { id, title } = sample
+  const entryLink = (row: Graded4 | Graded5) =>
+    (fifth?.root ?? ('added' in row ? retryRoot : fourthRoot)) +
+    '/' +
+    row.sample.section +
+    '/' +
+    row.sample.id
+  const origin = directSource(sample)
   const re = 'added' in item ? item : undefined
   const status = re?.recovered
     ? '判定を追加'
@@ -183,14 +221,16 @@ export function Row4({
                 records.flatMap((k) => advice.candidate[k].sources.map((s) => [s.url, meta.sources[s.url]])),
               ),
             }
-          : { format: 'jp-law-ask-fourth-item/v1', ...pins4 }),
+          : fifth
+            ? { format: 'jp-law-ask-fifth-item/v1', ...fifth.pins }
+            : { format: 'jp-law-ask-fourth-item/v1', ...pins4 }),
         observation: sample,
         guides: {
           reference: Object.fromEntries(before.guides.selected.map((key) => [key, advice.reference[key]])),
           candidate: Object.fromEntries(records.map((key) => [key, advice.candidate[key]])),
         },
       },
-      (meta ? 'fourth-known-' : 'fourth-') + id,
+      (meta ? 'fourth-known-' : fifth ? 'fifth-' : 'fourth-') + id,
     )
   const tone = re
     ? re.added.length
@@ -212,7 +252,11 @@ export function Row4({
           <span className={'fresh-state ' + tone}>{status}</span>
           <span className="fresh-text">
             <small>
-              {titles4[sample.section]}　{sample.id}
+              {fifth?.title ??
+                (Object.hasOwn(titles4, sample.section)
+                  ? titles4[sample.section as keyof typeof titles4]
+                  : sample.section)}
+              　{sample.id}
             </small>
             {title}
           </span>
@@ -275,10 +319,7 @@ export function Row4({
               </p>
             )}
             {after.facts.map((f) => (
-              <p key={f.topic + f.key} className="fresh-reason">
-                入力欄　{f.topic} / {f.key}　期待 {String(f.wanted)}　読取{' '}
-                {f.actual === undefined ? '未取得' : String(f.actual)}
-              </p>
+              <FactReading fact={f} key={f.topic + f.key} />
             ))}
             {!direct && (
               <div className="fresh-parts">
@@ -292,7 +333,7 @@ export function Row4({
                     p = ours.observed.parts?.[i]
                   return (
                     <div key={part.id}>
-                      <a href={link4(index.get(part.id)!)}>
+                      <a href={entryLink(index.get(part.id)!)}>
                         {i + 1}件目　{part.title}
                       </a>
                       <div className="fresh-compare">
@@ -332,7 +373,7 @@ export function Row4({
                 <ChevronDown size={15} />
               </summary>
               <Output
-                caption={(meta?.pins.before ?? pins4.reference).slice(0, 7)}
+                caption={(meta?.pins.before ?? fifth?.pins.reference ?? pins4.reference).slice(0, 7)}
                 topics={before.row.selected}
                 guides={before.guides.selected}
                 advice={advice.reference}
@@ -349,12 +390,8 @@ export function Row4({
               )}
             </details>
             <div className="fresh-links fresh-actions">
-              {direct && (
-                <External href={sample.source.url}>
-                  {sample.section === 'cycle' ? '越谷市公式ホームページ' : sample.source.owner}で原問を見る
-                </External>
-              )}
-              <a href={link4(item)}>
+              {origin && <External href={origin.url}>{origin.title}</External>}
+              <a href={entryLink(item)}>
                 <Link2 size={15} />
                 この記録
               </a>
