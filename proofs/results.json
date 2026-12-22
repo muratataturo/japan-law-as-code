@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 381,
-  "rows": 2216771,
+  "theorems": 393,
+  "rows": 2217106,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -228,7 +228,16 @@
     "coolcost": 30,
     "unordered": 60,
     "svcgoods": 60,
-    "visitkind": 48
+    "visitkind": 48,
+    "crashcase": 45,
+    "crashaid": 45,
+    "crashreport": 12,
+    "crashwait": 16,
+    "crashresume": 90,
+    "crashride": 16,
+    "crashcert": 60,
+    "crashyears": 15,
+    "crashnet": 36
   },
   "byRule": {
     "accassist": 5,
@@ -290,6 +299,15 @@
     "coolnotice": 30,
     "copay": 7308,
     "court-day": 2191,
+    "crashaid": 45,
+    "crashcase": 45,
+    "crashcert": 60,
+    "crashnet": 36,
+    "crashreport": 12,
+    "crashresume": 90,
+    "crashride": 16,
+    "crashwait": 16,
+    "crashyears": 15,
     "criminalage": 126,
     "crossblind": 2,
     "crosspass": 400004,
@@ -474,6 +492,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "feb8a295b9aee82dc56ba134df9062c90fe6c23c4b4176a239218423115e75d5",
-  "witnessHash": "d6296cb66fea440663fc18915b7035f70c13164ba030844dbbc60c9613d26489"
+  "proofHash": "bce3ab380427eb9a89a69aae29848c4c5f00f86d8273a70386b1b15816c4994c",
+  "witnessHash": "b880106d2e5350b15cd2778844adacb998654871deee7cdc47acd0f4c52a0216"
 }

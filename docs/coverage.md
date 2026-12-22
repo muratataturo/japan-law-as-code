@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　242ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　251ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1986 件のうち、出典付きは 479 件です。公的設例 42 件、公的資料を基に設定した例 390 件、公表事例を再構成した例 47 件に分かれます。残り 1507 件は独自に作成しました。出典と補足資料は計 249 点です。
-- 収録した 1521 項のうち 786 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,860,269 件には、項目の欠落 10,511 件、入力エラー 239,094 件、個別確認 397,117 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 381 件です。TypeScript との比較は 2,216,771 行、延べ 2,458,055 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 342 種類中 342 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2086 件のうち、出典付きは 512 件です。公的設例 42 件、公的資料を基に設定した例 419 件、公表事例を再構成した例 51 件に分かれます。残り 1574 件は独自に作成しました。出典と補足資料は計 255 点です。
+- 収録した 1535 項のうち 795 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,860,692 件には、項目の欠落 10,534 件、入力エラー 239,149 件、個別確認 397,278 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 393 件です。TypeScript との比較は 2,217,106 行、延べ 2,458,390 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 358 種類中 358 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -190,16 +190,19 @@
 | [クーリング・オフ後の費用](https://muratataturo.github.io/japan-law-as-code/#rule/coolcost) | [特定商取引に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4) | [4 / 12](#coolcost) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolcost) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolcost) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolcost) |
 | [一方的に届いた商品の返還請求](https://muratataturo.github.io/japan-law-as-code/#rule/unordered) | [特定商取引に関する法律第59条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1) | [2 / 12](#unordered) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/unordered) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unordered) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unordered) |
 
-### 会社
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [株主総会の決議](https://muratataturo.github.io/japan-law-as-code/#rule/stock) | [会社法第309条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.1) | [4 / 9](#stock) | [353,722](https://muratataturo.github.io/japan-law-as-code/#results/rule/stock) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stock) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stock) |
-
 ### 道路交通
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [接触のない事故と物の損壊](https://muratataturo.github.io/japan-law-as-code/#rule/crashcase) | [道路交通法第67条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.67.2) | [4 / 12](#crashcase) | [56](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashcase) |
+| [交通事故での停止と救護](https://muratataturo.github.io/japan-law-as-code/#rule/crashaid) | [道路交通法第72条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.1) | [4 / 12](#crashaid) | [57](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashaid) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashaid) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashaid) |
+| [交通事故の報告者と報告先](https://muratataturo.github.io/japan-law-as-code/#rule/crashreport) | [道路交通法第72条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.1) | [4 / 10](#crashreport) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashreport) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashreport) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashreport) |
+| [事故現場の待機命令と警察官の指示](https://muratataturo.github.io/japan-law-as-code/#rule/crashwait) | [道路交通法第72条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.2) | [2 / 10](#crashwait) | [24](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashwait) |
+| [業務中の事故と他の乗務員への対応の引継ぎ](https://muratataturo.github.io/japan-law-as-code/#rule/crashresume) | [道路交通法第72条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.4) | [2 / 13](#crashresume) | [102](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashresume) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashresume) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashresume) |
+| [事故の同乗者による妨害の禁止](https://muratataturo.github.io/japan-law-as-code/#rule/crashride) | [道路交通法第73条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.73.1) | [2 / 9](#crashride) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashride) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashride) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashride) |
+| [交通事故証明書を申請できる人](https://muratataturo.github.io/japan-law-as-code/#rule/crashcert) | [自動車安全運転センター法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1) | [6 / 13](#crashcert) | [72](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashcert) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashcert) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashcert) |
+| [交通事故証明書を申請できる期間](https://muratataturo.github.io/japan-law-as-code/#rule/crashyears) | [自動車安全運転センター法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1) | [4 / 11](#crashyears) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashyears) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashyears) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashyears) |
+| [交通事故証明書のネット申請](https://muratataturo.github.io/japan-law-as-code/#rule/crashnet) | [自動車安全運転センター法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1) | [5 / 10](#crashnet) | [48](https://muratataturo.github.io/japan-law-as-code/#results/rule/crashnet) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crashnet) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crashnet) |
 | [チャイルドシートの使用義務](https://muratataturo.github.io/japan-law-as-code/#rule/childseat) | [道路交通法第71条の3第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71_3.3) | [1 / 6](#childseat) | [387](https://muratataturo.github.io/japan-law-as-code/#results/rule/childseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childseat) |
 | [普通自転車の歩道通行](https://muratataturo.github.io/japan-law-as-code/#rule/sidewalk) | [道路交通法第63条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_4.1) | [1 / 8](#sidewalk) | [1,902](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidewalk) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidewalk) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidewalk) |
 | [自転車のヘルメット](https://muratataturo.github.io/japan-law-as-code/#rule/helmet) | [道路交通法第63条の11第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_11.1) | [1 / 5](#helmet) | [7](https://muratataturo.github.io/japan-law-as-code/#results/rule/helmet) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/helmet) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/helmet) |
@@ -246,6 +249,12 @@
 | [特定小型原付の運転年齢](https://muratataturo.github.io/japan-law-as-code/#rule/smallage) | [道路交通法第64条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.64_2.1) | [1 / 9](#smallage) | [402](https://muratataturo.github.io/japan-law-as-code/#results/rule/smallage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/smallage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/smallage) |
 | [特定小型原付の歩道通行](https://muratataturo.github.io/japan-law-as-code/#rule/smallwalk) | [道路交通法第17条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17_2.1) | [1 / 13](#smallwalk) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/smallwalk) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/smallwalk) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/smallwalk) |
 | [モペットのペダル走行と運転免許](https://muratataturo.github.io/japan-law-as-code/#rule/pedaluse) | [道路交通法第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1) | [2 / 10](#pedaluse) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/pedaluse) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pedaluse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pedaluse) |
+
+### 会社
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [株主総会の決議](https://muratataturo.github.io/japan-law-as-code/#rule/stock) | [会社法第309条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/company.309.1) | [4 / 9](#stock) | [353,722](https://muratataturo.github.io/japan-law-as-code/#results/rule/stock) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stock) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stock) |
 
 ### 刑事
 
@@ -787,6 +796,114 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### crashcase
+
+**接触のない事故と物の損壊**　[実装](../src/rules/incident.ts#L68)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.67.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。車両等の交通による死傷・物の損壊の有無を確認します。危険運転の違法性は判定しません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcase-bike)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcase-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcase-invalid)
+- 出典付きの例　[接触を避けた自転車の転倒でけが、交通との因果関係あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcase-turn)　[参照資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=1)
+- 生成方法　車両等、被害と因果関係を直積で比較。接触の有無を死傷・物損の要件に追加しない。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/crashcase/1)　[条件に届かない 16](https://muratataturo.github.io/japan-law-as-code/#probe/crashcase/10)　[個別確認 24](https://muratataturo.github.io/japan-law-as-code/#probe/crashcase/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashcase/47)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashcase/48)
+- Lean 照合 45 回　[damage_requires_cause](../proofs/JapanLaw.lean#L2883)　[damage_uncertain_cause](../proofs/JapanLaw.lean#L2888)
+
+### crashaid
+
+**交通事故での停止と救護**　[実装](../src/rules/incident.ts#L132)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。道路交通法上の交通事故が発生し、当該車両等に関係する人の72条1項前段の原則を確認します。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashaid-driver)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashaid-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashaid-invalid)
+- 出典付きの例　[車の運転中に相手が軽いけがをした](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashaid-driver)　[参照資料](https://www.police.pref.osaka.lg.jp/kotsu/14604.html)
+- 生成方法　5種類の立場に対し義務の対象と確認待ちを区別。けが人が不明でも停止等を求める。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/crashaid/1)　[条件に届かない 19](https://muratataturo.github.io/japan-law-as-code/#probe/crashaid/19)　[個別確認 22](https://muratataturo.github.io/japan-law-as-code/#probe/crashaid/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashaid/48)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashaid/49)
+- Lean 照合 45 回　[road_help_by_crew](../proofs/JapanLaw.lean#L2893)
+
+### crashreport
+
+**交通事故の報告者と報告先**　[実装](../src/rules/incident.ts#L201)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。交通事故が発生した場合の警察への報告です。保険会社や勤務先への連絡、消防への通報は別に必要になり得ます。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashreport-scene)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashreport-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashreport-invalid)
+- 出典付きの例　[当事者だけで話し合い、まだ警察官がいない](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashreport-away)　[参照資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=1)
+- 生成方法　運転者の状態4種と警察官の所在3種について、報告する人と相手を独立に照合。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/crashreport/1)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/crashreport/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crashreport/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/crashreport/14)
+- Lean 照合 12 回　[road_report_by_driver](../proofs/JapanLaw.lean#L2898)　[road_report_by_crew](../proofs/JapanLaw.lean#L2903)
+
+### crashwait
+
+**事故現場の待機命令と警察官の指示**　[実装](../src/rules/incident.ts#L258)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。警察官の権限についての確認です。必要な措置が終わったか、帰ってよいかは自動判定しません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashwait-arrive)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashwait-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashwait-invalid)
+- 出典付きの例　[警察署で受理し、報告者に到着まで待つよう命ずる](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashwait-arrive)　[参照資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=2)
+- 生成方法　待機命令は報告者、現場指示は運転者等。警察官の判断が不明なら保留。
+- 各区分の件数と先頭の入力　[条件を満たす 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashwait/1)　[条件に届かない 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashwait/2)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/crashwait/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crashwait/18)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/crashwait/19)
+- Lean 照合 16 回　[road_wait_for_order](../proofs/JapanLaw.lean#L2908)
+
+### crashresume
+
+**業務中の事故と他の乗務員への対応の引継ぎ**　[実装](../src/rules/incident.ts#L308)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.72.4)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。72条4項の条件の確認に限定します。運転者が現に運転を再開してよいかは判定しません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashresume-rescue)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashresume-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashresume-invalid)
+- 出典付きの例　[業務上の継続が必要な緊急自動車、他の乗務員に報告させた](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashresume-rescue)　[参照資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=2)
+- 生成方法　対象車両、業務上の必要性、実施者と担当を組み合わせる。一般乗客への依頼を除外。
+- 各区分の件数と先頭の入力　[条件を満たす 8](https://muratataturo.github.io/japan-law-as-code/#probe/crashresume/1)　[条件に届かない 45](https://muratataturo.github.io/japan-law-as-code/#probe/crashresume/3)　[個別確認 39](https://muratataturo.github.io/japan-law-as-code/#probe/crashresume/5)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashresume/93)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashresume/94)
+- Lean 照合 90 回　[road_continuation_needs_crew](../proofs/JapanLaw.lean#L2913)
+
+### crashride
+
+**事故の同乗者による妨害の禁止**　[実装](../src/rules/incident.ts#L376)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.73.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。当該車両等の運転者等以外の乗車者について、73条の禁止の範囲を確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashride-aid)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashride-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashride-invalid)
+- 出典付きの例　[乗客が乗務員の救護を妨げる](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashride-aid)　[参照資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=2)
+- 生成方法　一般同乗者、乗務員、車外、関係不明のそれぞれで妨害対象を確認。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/crashride/1)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashride/3)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashride/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crashride/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/crashride/18)
+- Lean 照合 16 回　[passenger_cannot_obstruct](../proofs/JapanLaw.lean#L2918)
+
+### crashcert
+
+**交通事故証明書を申請できる人**　[実装](../src/rules/incident.ts#L426)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/350AC0000000057/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+自動車安全運転センターの交通事故証明書です。交付対象者、任意の代理申請の委任状、警察への届出だけを確認します。期間・本人確認・必要資料・過失割合や保険の給付決定は別です。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcert-victim)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcert-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcert-invalid)
+- 出典付きの例　[被害者本人、警察に届出済み](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashcert-victim)　[参照資料](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx)
+- 生成方法　加害者・被害者・正当な利益が認められた人を区別し、委任状と届出を組み合わせる。
+- 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/crashcert/1)　[条件に届かない 28](https://muratataturo.github.io/japan-law-as-code/#probe/crashcert/2)　[個別確認 28](https://muratataturo.github.io/japan-law-as-code/#probe/crashcert/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashcert/63)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashcert/64)
+- Lean 照合 60 回　[incident_requires_filing](../proofs/JapanLaw.lean#L2923)
+
+### crashyears
+
+**交通事故証明書を申請できる期間**　[実装](../src/rules/incident.ts#L501)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/350AC0000000057/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+自動車安全運転センターが公表する原則の経過期間です。法律に年数の定めがあるという意味ではありません。保険請求や損害賠償請求の時効は扱いません。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashyears-injure)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashyears-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashyears-invalid)
+- 出典付きの例　[人身事故の発生から4年](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashyears-injure)　[参照資料](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx)
+- 生成方法　人身と物件の原則の期間を区間別の表で検査。区分変更や境目の日に確定しない。
+- 各区分の件数と先頭の入力　[条件を満たす 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashyears/1)　[条件に届かない 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashyears/3)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/crashyears/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crashyears/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/crashyears/17)
+- Lean 照合 15 回　[incident_different_periods](../proofs/JapanLaw.lean#L2928)　[incident_reserve_at_boundary](../proofs/JapanLaw.lean#L2933)
+
+### crashnet
+
+**交通事故証明書のネット申請**　[実装](../src/rules/incident.ts#L558)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenter.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/350AC0000000057/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+自動車安全運転センターのインターネット申請に必要な本人・届出・住所の3条件のみ。交付の可否や代理人の窓口申請は別です。住所や氏名は入力しません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashnet-same)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashnet-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashnet-invalid)
+- 出典付きの例　[当事者本人が届出当時の住所に引き続き居住](https://muratataturo.github.io/japan-law-as-code/#logs/public/crashnet-same)　[参照資料](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx)
+- 生成方法　ネット申請の当事者・届出・住所を全組み合わせで確認。代理人と転居を除く。
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/crashnet/1)　[条件に届かない 24](https://muratataturo.github.io/japan-law-as-code/#probe/crashnet/2)　[個別確認 13](https://muratataturo.github.io/japan-law-as-code/#probe/crashnet/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/crashnet/39)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crashnet/40)
+- Lean 照合 36 回　[online_incident_party](../proofs/JapanLaw.lean#L2938)
 
 ### svcqual
 

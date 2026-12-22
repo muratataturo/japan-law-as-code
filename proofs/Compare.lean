@@ -895,3 +895,35 @@ def main (args : List String) : IO Unit := do
     for p in [:4] do
       for o in [:4] do
         emit "visitkind" [p,o,c,visitContract p o c,0,0]
+  for a in [:3] do
+    for b in [:5] do
+      for c in [:3] do
+        emit "crashcase" [a,b,c,roadDamage a b c]
+  for a in [:5] do
+    for b in [:3] do
+      for c in [:3] do
+        emit "crashaid" [a,b,c,roadHelp a b c]
+  for a in [:4] do
+    for b in [:3] do
+      emit "crashreport" [a,b,roadReport a b]
+  for a in [:4] do
+    for b in [:4] do
+      emit "crashwait" [a,b,roadDirection a b]
+  for a in [:6] do
+    for b in [:3] do
+      for c in [:5] do
+        emit "crashresume" [a,b,c,roadContinue a b c]
+  for a in [:4] do
+    for b in [:4] do
+      emit "crashride" [a,b,stopPassenger a b]
+  for a in [:5] do
+    for b in [:4] do
+      for c in [:3] do
+        emit "crashcert" [a,b,c,incidentApplication a b c]
+  for a in [:3] do
+    for b in [:5] do
+      emit "crashyears" [a,b,incidentTime a b]
+  for a in [:4] do
+    for b in [:3] do
+      for c in [:3] do
+        emit "crashnet" [a,b,c,incidentOnline a b c]

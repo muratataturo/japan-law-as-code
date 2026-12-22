@@ -1,3 +1,10 @@
+import { firstActions, reportText } from '../rules/incident.ts'
+import {
+  incidentStatement,
+  incidentInformation,
+  certificateQuery,
+  incidentNonQuestion,
+} from '../router/incident.ts'
 import { afterTransport } from './immediate.ts'
 import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
@@ -18,12 +25,37 @@ import { roadScope } from './plan/road-context.ts'
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
   ...signAdvice,
+  'incident-cost': {
+    title: '交通事故証明書の交付手数料と支払い',
+    answer:
+      '交付手数料は1通1,000円です。ネット申請では払込手数料が1通143円加わり、合わせて1,143円です。金融機関によっては別途費用があります。',
+    limit:
+      'ネット申請の支払いは7日以内です。期限を過ぎると自動で取り消されます。ゆうちょ銀行・郵便局からの申込みには別途払込料金がかかります。交付機関の案内を申請時にも確認してください。',
+    refs: ['safetyCenter.29.1', 'safetyCenterRules.10.1'],
+    sources: ['incidentOffice'],
+  },
+  'incident-window': {
+    title: '交通事故証明書を受け取る場所と時期',
+    answer:
+      '最寄りの自動車安全運転センター事務所で申請できます。本部では受け付けません。事故地と同じ都道府県の窓口に警察の資料が届いていれば原則その日に交付されます。',
+    limit:
+      '資料が未着の場合や他の都道府県で起きた事故の場合は後日郵送です。警察への届出が前提です。ネット申請は受取方法と条件が異なります。',
+    refs: ['safetyCenter.29.1', 'safetyCenterRules.10.1'],
+    sources: ['incidentOffice'],
+  },
+  'incident-post': {
+    title: '交通事故証明書が届く時期と問い合わせ先',
+    answer:
+      'ネット申請では入金確認後に郵送され、届くまで10日ほどかかる場合があります。申請日からの日数ではありません。問い合わせ先は事故が起きた都道府県の自動車安全運転センター事務所です。',
+    limit:
+      '北海道は取扱警察署の方面を確認してください。窓口や郵便局での申請にはこの日数を当てはめません。この画面で個別の入金や配送状況は照会できません。',
+    refs: ['safetyCenter.29.1', 'safetyCenterRules.10.1'],
+    sources: ['incidentOffice'],
+  },
   'road-accident': {
     title: '事故が起きたら、まず停止し、人の安全を確保します',
-    answer:
-      '自転車も含め、事故に関係した運転者は直ちに止まり、けが人を救護し、二次事故を防ぐ措置を取ります。けが人がいれば119番へ。けが人が見当たらなくても、警察官が現場にいなければ直ちに110番で警察に連絡してください。',
-    limit:
-      '現場の警察官に報告するときも、場所、発生時刻、けがや破損の状況、講じた措置などを伝えます。責任割合の判断は別です。',
+    answer: firstActions.map(([label, note]) => label + '　' + note).join('\n'),
+    limit: '警察に伝えること\n' + reportText + '\n責任割合の判断は別です。',
     refs: ['traffic.72.1'],
     sources: ['roadAccident'],
   },
@@ -275,22 +307,28 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (!separateMotor(q) || /^(?:普通)?自転車(?:が|は|も|って).{0,18}(?:原動機付自転車|原付)/.test(q))
     practiceAnswers(q, add)
   const scope = roadScope(q)
+  for (const item of incidentInformation(q)) add(item)
+  if (!incidentNonQuestion.test(q) && incidentStatement(q)) add('road-accident')
   const urgent =
     !afterTransport(q) &&
+    !(certificateQuery(q) && !/救護|110番|119番|たった今|けが人|報告先/.test(q)) &&
     /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今(?!年|月|日|週|後|回|度|まで).{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
       q,
     )
   const later =
-    /労災|保険(?:会社|金|者|手続|給付)|事故証明|病院の費用|健保|レセプト|通院費|後遺障害|照会|示談|損害賠償|過失割合|個人情報|保険組合|加害者に連絡|相手に連絡/.test(
+    certificateQuery(q) ||
+    /労災|保険(?:会社|金|者|手続|給付)|事故(?:の)?証明|病院の費用|健保|レセプト|通院費|後遺障害|照会|示談|損害賠償|過失割合|個人情報|保険組合|加害者に連絡|相手に連絡/.test(
       q,
     )
   if (
-    /交通事故|(?:車|チャリ|走行中|バイク|歩行者|歩道|道路).{0,20}(?:事故|接触(?:し|、|した|事故)|ぶつか|ぶつけ|衝突|はね[たら]|轢|ひかれ)/.test(
+    !incidentNonQuestion.test(q) &&
+    !/(?<!路面)電車(?:内|で|の|事故)|列車事故|事故報告書|医療事故|交通事故の統計/.test(q) &&
+    /交通事故|当て逃げ|ひき逃げ|(?:車|チャリ|走行中|バイク|歩行者|歩道|道路).{0,20}(?:事故|接触(?:し|、|した|事故)|ぶつか|ぶつけ|衝突|はね[たら]|轢|ひかれ)/.test(
       q,
     ) &&
     (urgent ||
       (!later &&
-        /直後|通報|連絡|届け?出|報告|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故|衝突|接触|ぶつか|ぶつけ).{0,120}(?:別れ|立ち去|走り去|現場を離れ|そのまま帰|謝(?:罪し|って).{0,15}(?:帰|立ち去)|そのまま行|けがはない|けががない|怪我はな|怪我がな|けがはなさ|けががなさ)|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
+        /直後|通報|連絡|届け?出|報告|警察(?:いる|要る|必要|に行く|を呼)|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故|衝突|接触|ぶつか|ぶつけ).{0,120}(?:別れ|立ち去|走り去|現場を離れ|そのまま帰|謝(?:罪し|って).{0,15}(?:帰|立ち去)|そのまま行|けがはない|けががない|怪我はな|怪我がな|けがはなさ|けががなさ)|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
           q,
         )))
   )

@@ -1164,6 +1164,82 @@ const changes = [
     "dispatch !== 'wrong'",
     '単なる誤配送にも送り付けの返還請求制限を適用する',
   ],
+  [
+    'incident',
+    "if (traffic === 'walk' || loss === 'none')",
+    "if (traffic === 'walk' || loss === 'property')",
+    '物損だけだと交通事故から除く',
+  ],
+  [
+    'incident',
+    "!cause || cause === 'disputed'",
+    "!cause || cause !== 'direct'",
+    '直接接触がない事故を一律に保留する',
+  ],
+  [
+    'incident',
+    "if (rider === 'outside' || rider === 'passenger')",
+    "if (rider === 'outside' || rider === 'crew')",
+    '乗客とその他の乗務員を取り違える',
+  ],
+  [
+    'incident',
+    "setting !== 'standard' || !victim",
+    "setting !== 'standard' || victim === 'property'",
+    '物損事故の停止と危険防止を保留する',
+  ],
+  ['incident', "crew: +(operator === 'unable')", "crew: +(operator === 'able')", '報告者を誤って入れ替える'],
+  [
+    'incident',
+    "scene: +(police === 'there')",
+    "scene: +(police === 'absent')",
+    '現場の警察官への報告を逆にする',
+  ],
+  [
+    'incident',
+    "!wait && party === 'crew'",
+    "wait && party === 'crew'",
+    '待機命令と現場での指示の対象者を取り違える',
+  ],
+  [
+    'incident',
+    "duty === 'other' || engaged === 'waiting'",
+    "duty === 'other' || engaged === 'necessary'",
+    '業務継続の必要性を逆に扱う',
+  ],
+  [
+    'incident',
+    "substitute === 'aid' || substitute === 'call'",
+    "substitute === 'aid' || substitute === 'passenger'",
+    '乗客への引継ぎで特例を認める',
+  ],
+  [
+    'incident',
+    "onboard === 'passenger' && obstruct !== 'none'",
+    "onboard === 'crew' && obstruct !== 'none'",
+    '同乗者に対する妨害禁止の対象を誤る',
+  ],
+  ['incident', "if (delegate === 'no')", "if (delegate === 'letter')", '委任状を持つ代理人の申請を拒む'],
+  ['incident', "request: +(filed === 'yes')", "request: +(filed === 'no')", '警察に届けていない申請を認める'],
+  [
+    'incident',
+    "accidentType === 'injury' && elapsed === 'mid'",
+    "accidentType === 'property' && elapsed === 'mid'",
+    '3年経過後の人身と物件の扱いを逆にする',
+  ],
+  [
+    'incident',
+    'certificateLimits[accidentType]',
+    "accidentType === 'injury' ? 3 : 5",
+    '交付できないとされる原則の年数を逆にする',
+  ],
+  [
+    'incident',
+    "if (requester !== 'party')",
+    "if (requester === 'party')",
+    'ネット申請で当事者本人が申請できなくなる',
+  ],
+  ['incident', "web: +(delivery === 'same')", "web: +(delivery === 'changed')", '住所の一致を逆に判定する'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

@@ -266,7 +266,7 @@ test('乗った状態と押し歩きのどちらを先に説明するかを分�
   ]) {
     const [a] = guidesFor(q)
     assert.equal(a.id, 'road-accident')
-    assert.match(a.answer, /直ちに止まり.*救護.*警察/)
+    assert.match(a.answer, /直ちに止まり.*救護.*警察/s)
   }
 })
 test('二重課税を断定せず、年度、税目、発行元の照合と公的案内を提示する', () => {

@@ -1202,6 +1202,101 @@ function compare(line: string) {
       }
       break
     }
+    case 'crashcase':
+    case 'crashaid':
+    case 'crashreport':
+    case 'crashwait':
+    case 'crashresume':
+    case 'crashride':
+    case 'crashcert':
+    case 'crashyears':
+    case 'crashnet': {
+      const vectors = Object.entries(
+        {
+          crashcase: {
+            traffic: 'vehicle walk unclear',
+            loss: 'injury property both none unclear',
+            cause: 'direct indirect disputed',
+          },
+          crashaid: {
+            rider: 'driver crew passenger outside unclear',
+            setting: 'standard special unclear',
+            victim: 'injury property unclear',
+          },
+          crashreport: { operator: 'able unable unknown special', police: 'there absent uncertain' },
+          crashwait: { order: 'remain direct none unclear', party: 'report crew passenger unclear' },
+          crashresume: {
+            duty: 'rescue patient bus rail other unclear',
+            engaged: 'necessary waiting unclear',
+            substitute: 'aid call no passenger unclear',
+          },
+          crashride: { onboard: 'passenger crew outside unclear', obstruct: 'aid call none unclear' },
+          crashcert: {
+            applicant: 'driver victim interest no unclear',
+            delegate: 'own letter no unclear',
+            filed: 'yes no unclear',
+          },
+          crashyears: {
+            accidentType: 'injury property unclear',
+            elapsed: 'under3 mid expired boundary unclear',
+          },
+          crashnet: {
+            requester: 'party proxy other unclear',
+            filed: 'yes no unclear',
+            delivery: 'same changed unclear',
+          },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 1)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const check = (result: Record<string, number>) => assert.deepEqual(d.values, result, line)
+      if (code === 2) {
+        equal(d.status, 'review')
+        check({})
+      } else if (kind === 'crashreport') {
+        equal(d.status, 'calculated')
+        check({ crew: +(code >= 3), scene: +(code === 0 || code === 3) })
+      } else {
+        equal(d.status, code === 1 ? 'met' : 'unmet')
+        if (kind === 'crashyears') check({ within: code, years: Number(raw[0]) === 0 ? 5 : 3 })
+        else
+          check({
+            [{
+              crashcase: 'incident',
+              crashaid: 'act',
+              crashwait: 'authority',
+              crashresume: 'handover',
+              crashride: 'barred',
+              crashcert: 'request',
+              crashnet: 'web',
+            }[kind]]: code,
+          })
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -2038,6 +2133,15 @@ try {
   assert.equal(counts.coolnotice, 30)
   assert.equal(counts.coolcost, 30)
   assert.equal(counts.unordered, 60)
+  assert.equal(counts.crashcase, 45)
+  assert.equal(counts.crashaid, 45)
+  assert.equal(counts.crashreport, 12)
+  assert.equal(counts.crashwait, 16)
+  assert.equal(counts.crashresume, 90)
+  assert.equal(counts.crashride, 16)
+  assert.equal(counts.crashcert, 60)
+  assert.equal(counts.crashyears, 15)
+  assert.equal(counts.crashnet, 36)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

@@ -379,5 +379,17 @@
   ["return_costs", ["coolcost"], "引渡し対象の種類と移転済みの権利を確認する"],
   ["false_contract", ["unordered"], "契約成立の偽装を59条の2として独立に扱う"],
   ["sale_offer_exclusion", ["unordered"], "契約を偽った場合と通常の申込みの営業目的を区別する"],
-  ["misdelivery_review", ["unordered"], "誤配や贈答の可能性や既存契約があれば判断しない"]
+  ["misdelivery_review", ["unordered"], "誤配や贈答の可能性や既存契約があれば判断しない"],
+  ["damage_requires_cause", ["crashcase"], "車両等の交通と死傷・物損の因果関係を確認できれば直接接触を要しない"],
+  ["damage_uncertain_cause", ["crashcase"], "車両等と被害の因果関係が争われるとき、被害なしと確定した場合以外は留保する"],
+  ["road_help_by_crew", ["crashaid"], "通常の運転者と乗務員には物損だけでも現場措置が必要になる"],
+  ["road_report_by_driver", ["crashreport"], "報告できる運転者が現場の警察官の有無に応じて報告する"],
+  ["road_report_by_crew", ["crashreport"], "報告先が決まる場合に他の乗務員が代わるのは運転者が報告できないときに限る"],
+  ["road_wait_for_order", ["crashwait"], "待機命令の対象を報告者に絞り、現場での指示と区別する"],
+  ["road_continuation_needs_crew", ["crashresume"], "業務継続の特例には対象の業務、必要性、他の乗務員への引継ぎがそろう"],
+  ["passenger_cannot_obstruct", ["crashride"], "乗務員以外の同乗者が措置又は報告を妨げると禁止に該当する"],
+  ["incident_requires_filing", ["crashcert"], "証明書の申請条件には申請資格、本人又は委任状、警察への届出がそろう"],
+  ["incident_different_periods", ["crashyears"], "人身と物件の交付期間の差は3年経過後で5年経過前の区分に現れる"],
+  ["incident_reserve_at_boundary", ["crashyears"], "満年の境界は機械的に交付可能と決めない"],
+  ["online_incident_party", ["crashnet"], "ネット申請の確認は当事者本人、警察への届出、住所の一致がそろった場合に限る"]
 ]

@@ -1,17 +1,17 @@
 {
-  "engineId": "fa56c08bb295a1fb7cb6d5fc42cef8293df6bfdc70f211cf014a05f8f3c0a20d",
-  "overall": 8860269,
+  "engineId": "edc44a716aac5bfb35a95262ea9d6df24293655dee1f8234aee0a8728a4f52a0",
+  "overall": 8860692,
   "counts": {
-    "unmet": 1989957,
-    "met": 3108612,
-    "review": 397117,
-    "missing": 10511,
-    "invalid": 239094,
-    "calculated": 3114978
+    "unmet": 1990102,
+    "met": 3108647,
+    "review": 397278,
+    "missing": 10534,
+    "invalid": 239149,
+    "calculated": 3114982
   },
-  "examples": 1986,
-  "exampleDigest": "a94d5bf656e33ca0d782a5783f3f73d2738b1e03b220f73e74a5881dacaf62f2",
-  "scenariosHash": "ae3e478dfc13bbbecda95a9ad3f0916f1c627b5a51c63f1084de72602e354b6d",
+  "examples": 2086,
+  "exampleDigest": "0529a3454d4d679c3ad79a6ce3b0b8bdff4687b9dd4013b00d45a72a87f518d2",
+  "scenariosHash": "760b41ff01d9c4bec2060c357221ba6279d02c64534a8ea4a59b4de270bfc623",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,234 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "crashcase",
+      "source": "checks/incident.ts",
+      "method": "車両等、被害と因果関係を直積で比較。接触の有無を死傷・物損の要件に追加しない。",
+      "rows": 56,
+      "counts": {
+        "met": 6,
+        "review": 24,
+        "unmet": 16,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 3,
+        "unmet": 10,
+        "missing": 47,
+        "invalid": 48
+      },
+      "sequenceHash": "02f8769926fa68f99172dcab2e70b84aa091ca84c7d2525d7f176400cda09532",
+      "refs": [
+        "traffic.2.1",
+        "traffic.67.2",
+        "traffic.72.1"
+      ]
+    },
+    {
+      "rule": "crashaid",
+      "source": "checks/incident.ts",
+      "method": "5種類の立場に対し義務の対象と確認待ちを区別。けが人が不明でも停止等を求める。",
+      "rows": 57,
+      "counts": {
+        "met": 6,
+        "review": 22,
+        "unmet": 19,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 4,
+        "unmet": 19,
+        "missing": 48,
+        "invalid": 49
+      },
+      "sequenceHash": "1db4834367556783118fa876197fa59411b2c713de7087f55af5ede396fe1f31",
+      "refs": [
+        "traffic.72.1",
+        "traffic.72.4",
+        "traffic.73.1"
+      ]
+    },
+    {
+      "rule": "crashreport",
+      "source": "checks/incident.ts",
+      "method": "運転者の状態4種と警察官の所在3種について、報告する人と相手を独立に照合。",
+      "rows": 19,
+      "counts": {
+        "calculated": 4,
+        "review": 8,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "f0b7e408ac37d8e0beabab7e3afe681c7f591d7b338f285084996eb406a7da78",
+      "refs": [
+        "traffic.67.2",
+        "traffic.72.1",
+        "traffic.72.4"
+      ]
+    },
+    {
+      "rule": "crashwait",
+      "source": "checks/incident.ts",
+      "method": "待機命令は報告者、現場指示は運転者等。警察官の判断が不明なら保留。",
+      "rows": 24,
+      "counts": {
+        "met": 3,
+        "unmet": 3,
+        "review": 11,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 4,
+        "missing": 18,
+        "invalid": 19
+      },
+      "sequenceHash": "73e6de288521dd10df070f8a5734fa4d712c56cf047bba0773b191eff32693c0",
+      "refs": [
+        "traffic.72.1",
+        "traffic.72.2",
+        "traffic.72.3"
+      ]
+    },
+    {
+      "rule": "crashresume",
+      "source": "checks/incident.ts",
+      "method": "対象車両、業務上の必要性、実施者と担当を組み合わせる。一般乗客への依頼を除外。",
+      "rows": 102,
+      "counts": {
+        "met": 8,
+        "unmet": 45,
+        "review": 39,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 5,
+        "missing": 93,
+        "invalid": 94
+      },
+      "sequenceHash": "a66080428da695dee2dfbbea5ebe1ff8f250d5af5f6b382e86da6bb65ea47a91",
+      "refs": [
+        "traffic.72.1",
+        "traffic.72.4"
+      ]
+    },
+    {
+      "rule": "crashride",
+      "source": "checks/incident.ts",
+      "method": "一般同乗者、乗務員、車外、関係不明のそれぞれで妨害対象を確認。",
+      "rows": 23,
+      "counts": {
+        "met": 2,
+        "unmet": 7,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 4,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "11c561274068744ff3dcea04e740e61e83de0747df5b8305ec4f00a604444869",
+      "refs": [
+        "traffic.72.1",
+        "traffic.73.1"
+      ]
+    },
+    {
+      "rule": "crashcert",
+      "source": "checks/incident.ts",
+      "method": "加害者・被害者・正当な利益が認められた人を区別し、委任状と届出を組み合わせる。",
+      "rows": 72,
+      "counts": {
+        "met": 6,
+        "unmet": 28,
+        "review": 28,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 63,
+        "invalid": 64
+      },
+      "sequenceHash": "79eec2a76da4a933326c96a948ddce6813f9badd5bcb76b1de4fe85c76e7a7d0",
+      "refs": [
+        "safetyCenter.2.1",
+        "safetyCenter.29.1",
+        "safetyCenterRules.10.1"
+      ]
+    },
+    {
+      "rule": "crashyears",
+      "source": "checks/incident.ts",
+      "method": "人身と物件の原則の期間を区間別の表で検査。区分変更や境目の日に確定しない。",
+      "rows": 22,
+      "counts": {
+        "met": 3,
+        "unmet": 3,
+        "review": 9,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 4,
+        "missing": 16,
+        "invalid": 17
+      },
+      "sequenceHash": "69da9991b448c0a946fa67438cee25fcbea11d3ad3aed34da3305089156f9eb9",
+      "refs": [
+        "safetyCenter.29.1",
+        "safetyCenterRules.10.1"
+      ]
+    },
+    {
+      "rule": "crashnet",
+      "source": "checks/incident.ts",
+      "method": "ネット申請の当事者・届出・住所を全組み合わせで確認。代理人と転居を除く。",
+      "rows": 48,
+      "counts": {
+        "met": 1,
+        "unmet": 24,
+        "review": 13,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 39,
+        "invalid": 40
+      },
+      "sequenceHash": "704cc9c1a0a6f37c91a24ffcc5e9c8a6ace39610e8c367b2f04f68d2091fe9b2",
+      "refs": [
+        "safetyCenter.29.1",
+        "safetyCenterRules.10.1"
       ]
     },
     {

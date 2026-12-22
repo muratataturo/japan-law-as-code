@@ -1,3 +1,4 @@
+import { IncidentActions, ReportList } from './incident-result.tsx'
 import { ConsumerHelp } from './consumer-help.tsx'
 import { workLists, checklistText, type WorkList } from '../../src/consult/workplace-views.ts'
 import { useRef, useState, type ReactNode } from 'react'
@@ -77,6 +78,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if (topic.id === 'road-accident') return <IncidentActions />
   if ('consumer' in topic) return <ConsumerHelp key={topic.id} id={topic.id} />
   if (topic.view && Object.hasOwn(workLists, topic.view)) {
     const name = topic.view as WorkList
@@ -182,7 +184,14 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
   return (
     <div className="guide-basis">
       {!preview && <Answer topic={topic} />}
-      <p className="guide-limit">{topic.limit}</p>
+      {topic.id === 'road-accident' ? (
+        <>
+          <ReportList />
+          <p className="guide-limit">責任割合の判断は別です。</p>
+        </>
+      ) : (
+        <p className="guide-limit">{topic.limit}</p>
+      )}
       <div className={'guide-links' + (topic.refs.length >= 3 ? ' guide-links-long' : '')}>
         <SourceGroup label="根拠となる条文" show={topic.refs.length >= 3}>
           {topic.refs.map((ref) => {
@@ -235,6 +244,21 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
 // In a mixed question the answer stays readable while the next input
 // and its choices remain in reach. Keep every link and the receipt here.
 function GuidePreview({ topic }: { topic: Guide }) {
+  if (topic.id === 'road-accident')
+    return (
+      <details className="guide aid-brief" data-guide={topic.id}>
+        <summary>
+          <BookOpenText size={16} aria-hidden="true" />
+          <span>
+            直ちに停止し、救護と安全確保を
+            <br />
+            救急は119番、警察は110番
+          </span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </summary>
+        <Basis topic={topic} />
+      </details>
+    )
   const list = topic.view && Object.hasOwn(workLists, topic.view) ? (topic.view as WorkList) : undefined
   return (
     <article className="guide guide-brief">

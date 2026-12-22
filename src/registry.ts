@@ -20,6 +20,7 @@ import { taxRules } from './rules/tax.ts'
 import { interestRules } from './rules/interest.ts'
 import { calendarRules } from './rules/calendar.ts'
 import { assess } from './engine.ts'
+import { incidentRules } from './rules/incident.ts'
 import { serviceRules } from './rules/services.ts'
 import { accidentRules } from './rules/accident.ts'
 import { filingRules } from './rules/filing.ts'
@@ -35,6 +36,7 @@ export const rules = [
   ...residentRules,
   ...interestRules,
   ...contractRules,
+  ...incidentRules,
   ...serviceRules,
   ...voteRules,
   ...roadRules,
