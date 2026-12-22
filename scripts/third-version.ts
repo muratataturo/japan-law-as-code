@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { capture, loadRuntime, snapshot } from './external-runtime.ts'
-import type { Trial3 } from '../checks/external/third-labels.ts'
+import type { Label3, Pair3 } from '../checks/external/third-labels.ts'
 import type { Reading3, Advice3 } from '../checks/external/third-report.ts'
 
 // Use exactly the same observation code and field whitelist for the blind
@@ -19,7 +19,7 @@ export async function readThirdVersion(tmp: string, commit: string, which: 'refe
     pathToFileURL(dir + '/src/consult/plan/requests.ts').href
   )
   const advice: Advice3 = {}
-  function run(item: Trial3, question: string): Reading3 {
+  function run(item: Label3 | Pair3, question: string): Reading3 {
     const { observed, routes } = capture(runtime, advice, item.id, question)
     if (which === 'candidate')
       for (const id of item.guides) {
