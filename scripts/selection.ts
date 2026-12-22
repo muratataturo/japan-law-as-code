@@ -60,4 +60,5 @@ export const selection = {
   publicRound: ['325AC0000000061', '1 2 7'],
   adminHoliday: ['363AC0000000091', '1 2'],
   childSupport: ['507M60000010056', '1 2'],
+  localTax: ['325AC0000000226', '20_4_2 41 294 313 318 320 321_4 321_5 321_6 321_7 321_7_2 321_7_5 321_7_6 321_7_7 321_7_8 321_7_9'],
 } as const satisfies Record<string, readonly [lawId: string, articles: string]>
