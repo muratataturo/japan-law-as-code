@@ -88,6 +88,34 @@ const amounts: Record<string, Row> = {
   movein: periodBeforeAdjustment,
   movewithin: periodBeforeAdjustment,
   household: periodBeforeAdjustment,
+  resplace: {
+    cutoff: ['課税の基準日', '日付'],
+    incomeYear: ['対象所得の年', '年'],
+    current: ['転居先が課税', '条件'],
+  },
+  resbill: {
+    first: ['第1期', '円'],
+    later: ['第2〜4期の各期', '円'],
+    periods: ['納期の数', '回'],
+    total: ['普通徴収の合計', '円'],
+  },
+  respay: {
+    first: ['6月', '円'],
+    later: ['7月〜翌5月の各月', '円'],
+    periods: ['徴収回数', '回'],
+    total: ['給与天引きの合計', '円'],
+  },
+  respension: {
+    first: ['10月', '円'],
+    later: ['12月・翌2月の各回', '円'],
+    periods: ['本徴収の回数', '回'],
+    total: ['本徴収の合計', '円'],
+  },
+  resexit: {
+    covers: ['一括徴収義務の対象', '条件'],
+    required: ['一括徴収義務あり', '条件'],
+    lump: ['一括徴収が必要な額', '円'],
+  },
   moveout: { advance: ['転出前の届出', '条件'] },
   break: { required: ['必要な休憩', '分'], shortfall: ['不足時間', '分'] },
   leave: { grant: ['付与日数', '日'], band: ['付与区分', '付与'] },
@@ -414,6 +442,7 @@ const format = (n: number) => n.toLocaleString('ja-JP')
 export function metricValue(rule: string, key: string, val: unknown): string {
   const unit = metricUnit(rule, key)
   const s = String(val)
+  if (rule === 'resplace' && key === 'incomeYear') return s + '年'
   if (unit === '持分' && s === '1') return '全部（1）'
   if (unit === '分類') return Object.hasOwn(classes, s) ? classes[s] : s
   if (unit === '時間額' && /^\d+ 円$/.test(s)) return format(Number.parseInt(s, 10)) + '円'

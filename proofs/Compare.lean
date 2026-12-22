@@ -243,6 +243,29 @@ def familyLastDay (year month : Nat) : Nat :=
     if (year % 4 = 0 ∧ year % 100 ≠ 0) ∨ year % 400 = 0 then 29 else 28
   else if [4, 6, 9, 11].contains month then 30 else 31
 
+def compareResident : IO Unit := do
+  for y in [1901:2100] do
+    for d in [(y-1)*10000+1231, y*10000+101, y*10000+102, y*10000+401, y*10000+1231] do
+      emit "resplace" [y,d,bit (newMunicipality y d)]
+  for x in [1:10001] do
+    let a := x * 100
+    if x ≥ 40 then
+      let p := assessedParts a 4 1000
+      emit "resbill" [a,p.1,p.2]
+    if x ≥ 12 then
+      let p := assessedParts a 12 100
+      emit "respay" [a,p.1,p.2]
+    for paid in [0,a / 200 * 100,a-100,a,a+100] do
+      let p := pensionParts a paid
+      let r := p.getD (0,0)
+      emit "respension" [a,paid,bit p.isSome,r.1,r.2]
+  for m in [1:13] do
+    for asked in [false,true] do
+      for t in [1:101] do
+        let b := t*100
+        for pay in [0,b-1,b,b+1,b*2] do
+          emit "resexit" [m,bit asked,b,pay,bit (lumpOwed m asked b pay)]
+
 def compareDivorce : IO Unit := do
   for y in [2008:2027] do
     for m in [1:13] do
@@ -604,6 +627,7 @@ def main (args : List String) : IO Unit := do
   compareRoad
   compareRoadDuties
   compareDivorce
+  compareResident
   compareWork
   compareBenefits
   compareParenting

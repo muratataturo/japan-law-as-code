@@ -23,6 +23,7 @@ import { clarify } from '../../src/consult/clarify.ts'
 import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
+import { ResidentResult, ResidentNext } from './resident.tsx'
 import { directoryFor } from '../../src/consult/directory.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone, External } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
@@ -244,6 +245,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <ResidentResult decision={decision} facts={session.facts} />
       <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
       {rule.id === 'cooling' && session.facts.method === 'online' && (
         <button className="button soft ask-follow" onClick={() => change('mail-return')}>
@@ -721,6 +723,7 @@ function Single({
                   </>
                 )}
                 <GuideList items={guides} expanded={!context} />
+                {!context && !missing && <ResidentNext guides={guides} choose={choose} />}
                 {!!helpNotices.length && (
                   <div className="plan-notices">
                     {helpNotices.map((text) => (

@@ -1,3 +1,4 @@
+import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
 import { centimeters } from './road.ts'
@@ -87,7 +88,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
-    const replies = dutyReplies[rule.id + '.' + key] ?? familyReplies[rule.id + '.' + key]
+    const replies =
+      dutyReplies[rule.id + '.' + key] ??
+      familyReplies[rule.id + '.' + key] ??
+      residentReplies[rule.id + '.' + key]
     if (!v && replies)
       v = Object.keys(replies).find(
         (choice) => Object.hasOwn(field.choices, choice) && replies[choice].includes(s),
@@ -98,6 +102,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       const day = optionsFor(rule, key, facts, today).find((o) => o.label === s)?.value
       if (typeof day === 'string') s = day
     }
+    if (rule.id === 'resplace' && key === 'moved')
+      s = s
+        .replace(/^(?:転居日|引っ?越し日)(?:は|が|:)?/, '')
+        .replace(/(?:に)?(?:引っ?越し|転居)(?:した|しました)$/, '')
     if (key === 'divorce')
       s = s
         .replace(/^(?:離婚(?:成立)?日|離婚したの)(?:は|が|:)?/, '')
@@ -131,6 +139,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     }
     if (unit === '円' && s === 'ゼロ') s = '0'
     s = smallNumbers(s)
+    if (rule.id === 'resplace' && key === 'fiscal')
+      s = s.replace(/^(?:令和|[rR])([1-9]\d?)(?:年度?)?$/, (_, y) => String(Number(y) + 2018) + '年度')
     if (rule.id === 'giftfile' && key === 'givenYear')
       s = s.replace(/^令和([1-9]\d?)年$/, (_, year) => String(Number(year) + 2018) + '年')
     if (rule.id === 'jobcover' && key === 'weekly')

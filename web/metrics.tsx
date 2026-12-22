@@ -1,6 +1,7 @@
 import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
+import { ResidentResult } from './consult/resident.tsx'
 import { figureFor } from './visuals.tsx'
 import { decide, getRule } from '../src/registry.ts'
 
@@ -85,6 +86,11 @@ export function Metrics({ decision: d, facts }: { decision: Decision; facts: Fac
       </div>
     )
   }
+  if (
+    d.status === 'calculated' &&
+    ['resbill', 'respay', 'respension', 'resplace', 'resexit'].includes(d.rule)
+  )
+    return <ResidentResult decision={d} facts={facts} />
   const art = figureFor({ decision: d, facts })
   if (art) return art
   const values = Object.entries(d.values)

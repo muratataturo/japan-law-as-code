@@ -1,3 +1,5 @@
+import { onlyResidentProcedure } from '../../router/resident.ts'
+
 // A tax named on a document, a question about liability and a request for an
 // estimate all contain the same noun. Bind calculation requests to a clause
 // so a question about an office can coexist with an independent estimate.
@@ -78,6 +80,7 @@ export function separateTaxRequests(text: string) {
   })
 }
 export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
+  if (kind === 'salary' && onlyResidentProcedure(text)) return true
   const local = residentTax.test(text)
   if (!local && (!incomeTax.test(text) || !otherGoal(text, false))) return false
   // Split coordinated goals, not the names in a list of taxes or a number.

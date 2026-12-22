@@ -207,5 +207,12 @@
   ["security_cap", ["carepriority"], "対象額は当月の定期金と人数別の上限の両方以下で、少ない方と一致する"],
   ["old_divorce_period", ["assetlimit", "splitlimit"], "離婚成立日が施行日前なら通常期間は2年で、当日以後は5年"],
   ["divorce_month_end", ["assetlimit", "splitlimit"], "離婚成立日が月末なら、計算先の同じ月の末日を使う"],
-  ["joint_act_conditions", ["jointcare"], "共同での行使が原則で、日常・急迫・他方の行使不能のいずれかで単独行使を認める"]
+  ["joint_act_conditions", ["jointcare"], "共同での行使が原則で、日常・急迫・他方の行使不能のいずれかで単独行使を認める"],
+  ["january_first_address", ["resplace"], "年度の元日を含めて転居済みなら転居先、1月2日なら旧住所を用いる"],
+  ["ordinary_four_parts", ["resbill"], "初回と後続3期の合計は通知額、後続各期は千円単位で初回との差は4千円未満"],
+  ["wage_twelve_parts", ["respay"], "6月と後続11回の合計は通知額、後続各月は百円単位で初回との差は1,200円未満"],
+  ["pension_three_parts", ["respension"], "仮徴収額と本徴収3回の合計は年税額、後続は百円単位で初回との差は300円未満"],
+  ["pension_overpayment", ["respension"], "年税額を超えて仮徴収した場合に限り通常の本徴収計算をしない"],
+  ["lump_strict", ["resexit"], "一括徴収の支払条件は残額を厳密に上回る場合に限り、同額では満たさない"],
+  ["lump_months", ["resexit"], "申出なしは1〜4月だけ対象、申出ありでも5月は除く"]
 ]

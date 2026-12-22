@@ -3,6 +3,12 @@ import type { Plan } from './index.ts'
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  [
+    'resbill',
+    'respay',
+    ['annual'],
+    '同じ年税額で普通徴収と給与天引きを比べる場合だけ使います。両方から徴収される場合や年収は使えません。',
+  ],
   ['legalcare', 'assetlimit', ['divorce'], '同じ離婚について確認する場合。監護や協議の条件は別に伺います。'],
   ['legalcare', 'splitlimit', ['divorce'], '同じ離婚について確認する場合。分割の特別な事情は別に伺います。'],
   [

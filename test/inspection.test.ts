@@ -44,7 +44,15 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       if (row.status === 'review') reviewed++
       if (row.status === 'missing') missing++
       if (res.omitted.length) {
-        if (['legalcare-before', 'legalcare-settled', 'carepriority-before'].includes(row.id))
+        if (
+          [
+            'legalcare-before',
+            'legalcare-settled',
+            'carepriority-before',
+            'resexit-absent',
+            'resexit-may',
+          ].includes(row.id)
+        )
           assert.equal(row.status, 'unmet')
         else assert.equal(row.status, 'review')
         early++

@@ -1,0 +1,219 @@
+.municipal-card {
+  container-type: inline-size;
+  margin: 14px 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+  padding: clamp(13px, 2.3vw, 22px);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  text-align: left;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.municipal-card header,
+.municipal-lines > div,
+.municipal-card li,
+.municipal-sum,
+.municipal-card summary,
+.municipal-next button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.municipal-card header {
+  font-size: 14px;
+  font-weight: 650;
+}
+.municipal-card header span,
+.municipal-lines dt,
+.municipal-sum span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.municipal-card header b {
+  font-size: clamp(18px, 5cqi, 24px);
+  letter-spacing: -0.025em;
+  color: var(--deep);
+  line-height: 1.35;
+}
+.municipal-card p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+.municipal-strip {
+  display: flex;
+  gap: 4px;
+  margin: 16px 0 10px;
+}
+.municipal-strip span {
+  height: 8px;
+  flex: 1;
+  background: #afcec4;
+  border-radius: 3px;
+}
+.municipal-strip span:first-child {
+  background: var(--brand);
+}
+.municipal-lines {
+  margin: 9px 0 3px;
+}
+.municipal-lines > div {
+  padding: 9px 0;
+  line-height: 1.45;
+}
+.municipal-lines > div + div {
+  border-top: 1px solid var(--fine);
+}
+.municipal-lines dt {
+  font-size: 14px;
+  font-weight: 600;
+}
+.municipal-lines dt i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #afcec4;
+  flex: none;
+}
+.municipal-lines > div:first-child i {
+  background: var(--brand);
+}
+.municipal-lines small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.municipal-lines dd {
+  font-weight: 650;
+  font-size: 16px;
+  margin: 0 0 0 auto;
+}
+.municipal-card .municipal-note {
+  background: #f0f6f2;
+  border-radius: 9px;
+  padding: 9px 12px;
+  color: var(--deep);
+  margin: 6px 0 0;
+}
+.municipal-card details {
+  margin-top: 8px;
+}
+.municipal-card summary {
+  cursor: pointer;
+  list-style: none;
+  color: var(--brand);
+  font-weight: 600;
+  padding: 9px 0 0;
+  font-size: 14px;
+  min-height: 36px;
+}
+.municipal-card summary::-webkit-details-marker {
+  display: none;
+}
+.municipal-card details[open] summary svg {
+  transform: rotate(180deg);
+}
+.municipal-card ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  padding: 0;
+  gap: 0 22px;
+  margin: 12px 0 0;
+}
+.municipal-card li {
+  border-top: 1px solid var(--fine);
+  font-size: 13px;
+  padding: 7px 0;
+  color: var(--text);
+}
+.municipal-card li:first-child {
+  color: var(--deep);
+  font-weight: 700;
+}
+.municipal-sum {
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  padding-top: 10px;
+  color: var(--deep);
+}
+.municipal-move {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 0;
+}
+.municipal-move > div {
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  color: var(--muted);
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+}
+.municipal-move [data-active='true'] {
+  background: var(--wash);
+  color: var(--deep);
+}
+.municipal-move [data-active='true'] strong {
+  font-size: 16px;
+}
+.municipal-next {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+.municipal-next button {
+  text-align: left;
+  border-radius: 10px;
+  color: var(--deep);
+  background: var(--wash);
+  border: 1px solid #cfdfd5;
+  min-height: 44px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  flex-wrap: nowrap;
+}
+.municipal-next button:hover {
+  background: #dceee5;
+}
+.municipal-next button svg {
+  flex: none;
+}
+@container (max-width:369px) {
+  .municipal-card ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .municipal-lines small {
+    font-size: 11px;
+  }
+  .municipal-lines dt {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .municipal-lines dd {
+    font-size: 15px;
+  }
+  .municipal-move {
+    gap: 5px;
+  }
+  .municipal-move > div {
+    padding: 9px 4px;
+  }
+  .municipal-move [data-active='true'] strong {
+    font-size: 14px;
+  }
+}
