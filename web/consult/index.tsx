@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { ArticleAnswer } from './read-article.tsx'
 import { EvidenceSearch } from '../related-articles.tsx'
-import { missingDetails } from '../../src/consult/missing-details.ts'
+import { missingDetails, needsPicture } from '../../src/consult/missing-details.ts'
 import { MoreDetails } from './more-details.tsx'
 import {
   ArrowLeft,
@@ -320,7 +320,10 @@ function Single({
     !current.matches.length &&
     !guides.length &&
     !weatherOnly
-  const missing = canSearch ? missingDetails(text) : undefined
+  const missing =
+    canSearch || (current.kind === 'choose' && !lookup && !!guides.length && needsPicture(text))
+      ? missingDetails(text)
+      : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides).filter(
     (n) => context?.subject !== 'support' || !n.startsWith('通常の養育費'),
   )

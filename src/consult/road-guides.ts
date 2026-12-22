@@ -1,3 +1,4 @@
+import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
@@ -263,7 +264,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   signAnswers(q, add)
   const scope = roadScope(q)
   const urgent =
-    /救護|110番|119番|警察(?:に|へ|を)?(?:呼|通報|連絡|報告)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
+    /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
       q,
     )
   const later =
@@ -276,14 +277,19 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     ) &&
     (urgent ||
       (!later &&
-        /直後|通報|連絡|届け出|報告|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故|衝突|接触|ぶつか|ぶつけ).{0,120}(?:別れ|立ち去|走り去|現場を離れ|そのまま帰|そのまま行|けがはない|けががない|怪我はな|怪我がな|けがはなさ|けががなさ)|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
+        /直後|通報|連絡|届け?出|報告|警察を?呼|救急|どうする|どうすれ|何をす|まず何|(?:事故|衝突|接触|ぶつか|ぶつけ).{0,120}(?:別れ|立ち去|走り去|現場を離れ|そのまま帰|謝(?:罪し|って).{0,15}(?:帰|立ち去)|そのまま行|けがはない|けががない|怪我はな|怪我がな|けがはなさ|けががなさ)|(?:事故(?:を?起こし|に[あ遭][っい])|ぶつけ|はね|轢[いき]|衝突し)(?:た|ました)[。!?]?$/.test(
           q,
         )))
   )
     add('road-accident')
   roadServiceAnswers(q, add)
   trafficExplanations(q, add)
-  if (!scope.earlier && ticket.test(q) && pay.test(q) && !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q))
+  if (
+    !scope.earlier &&
+    ticket.test(q) &&
+    pay.test(q.replace(/納付の?対象/g, '')) &&
+    !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q)
+  )
     add('road-payment')
   if (
     /横断歩道/.test(q) &&
@@ -318,6 +324,9 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (p.parking) add('bike-parking')
   if (special.test(q) && !p.parking) return result
   if (p.signal) add('bike-signal')
+  const named = textOnlyRoadGuides(q)
+  if (named.has('bike-lane')) add('bike-lane')
+  if (named.has('bike-reverse')) add('bike-reverse')
   if (p.sign) add('bike-signs')
   if (p.light) add('bike-night')
   if (p.crossing) add('bike-crossing')
@@ -326,9 +335,11 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   const device = usesWhileRiding(q)
   if (
     scope.route ||
-    p.general ||
+    (p.general && !scope.assumed) ||
     (scope.path &&
       p.permissionQuestion &&
+      !scope.assumed &&
+      !/(?:歳|才)(?:未満|以上|以下)の(?:子|方|人)/.test(q) &&
       /車道.{0,16}(?:原則|通|走)|(?:原則|基本).{0,9}車道|(?:何|[0-9]+)(?:歳|才)(?:未満|以上|以下|まで|から)|年齢(?:制限|の条件)/.test(
         q,
       ))
@@ -346,11 +357,14 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (
     scope.path &&
     (p.attention ||
+      (walkConduct.test(q) &&
+        !/同士|どうし/.test(q) &&
+        /徐行|歩行者と(?:すれ違|ぶつか)|歩道の[左右]側端|歩道を自由に|通行指定部分/.test(q)) ||
       (scope.pedestrian &&
         !p.incidental &&
         (!/歩行者(?:が|は|も|の)?(?:いな|いませ|不在|ゼロ)/.test(q) || /徐行|速度|指定部分/.test(q)))) &&
     !unrelatedRoadUse.test(q) &&
-    !/歩道橋|事故|賠償|違反点数/.test(q)
+    !/歩道橋|事故|賠償|違反点数|自転車(?:同士|どうし).{0,18}(?:行き違|すれ違)/.test(q)
   )
     add('bike-walk')
   if (/(?:二段階|2段階|交差点の?)?右折/.test(q) && !/自動車の右折|車の右折|右折車|巻き込/.test(q) && rule)
@@ -368,6 +382,20 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     (/注視|通話|画面|地図|ナビ|取り?付け|操作|使用|見[るて]|ながら|固定/.test(q) || rule)
   )
     add('bike-phone')
+  if (
+    scope.path &&
+    /徐行(?:しなければ|が必要|する義務|すべき)/.test(q) &&
+    /徐行とは|徐行の意味|どの程度の速度/.test(q)
+  )
+    add('sign-slow')
+  if (
+    /(?:音楽|大音量|耳を[ふ塞]さ).{0,25}(?:聞こえな|聞き取れな)|(?:聞こえな|聞き取れな).{0,25}(?:音楽|大音量)/.test(
+      q,
+    ) &&
+    /自転車を運転|自転車で走|走行中/.test(q) &&
+    !/故障|修理|製品|購入/.test(q)
+  )
+    add('bike-audio')
   if (device && /イヤホン|イヤフォン|ヘッドホン|骨伝導/.test(q) && rule) add('bike-audio')
   if (device && /傘|かさ差し/.test(q) && !/傘立て|傘を拾|傘を買/.test(q) && rule) add('bike-umbrella')
   if (
@@ -406,6 +434,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   )
     add('bike-area')
   if (
+    !/命令.{0,12}(?:従わ|無視|違反)|受けなかった|未受講|処罰/.test(q) &&
     /自転車運転者講習|講習(?:命令|を受け|の対象|の条件)|危険行為(?:を|が|の)?(?:繰り返|反復|2回|二回)/.test(q)
   )
     add('bike-course')
@@ -414,6 +443,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
       q,
     ) &&
     !result.has('bike-area') &&
+    !/(?:小|中|高)(?:学|校)生(?:で|に)?も(?:交通)?取(?:り)?締/.test(q) &&
     !result.has('bike-identity') &&
     !result.has('bike-points')
   )

@@ -1,3 +1,5 @@
+import { elapsedAlcohol, explicitWalkSign, straightAndTurn } from '../router/road-scenes.ts'
+import { travelClauses, travelRequests } from '../router/travel.ts'
 import { needsPicture } from './missing-details.ts'
 import { travelIds } from '../router/travel.ts'
 import { travelFacts } from './travel-inputs.ts'
@@ -97,8 +99,27 @@ function ageIn(id: string, s: string, ids: string[]) {
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
   if (travelIds.has(id)) {
-    const plain = unambiguousText(text)
-    if (!plain || needsPicture(text)) return {}
+    if (needsPicture(text)) return {}
+    // Alternatives between directions say nothing about which movement
+    // applies, but can still describe exactly one signal colour.
+    const plain = unambiguousText(
+      id === 'lightphase' && straightAndTurn.test(text)
+        ? text.replace(/(直進|右折|左折)(又は|または|もしくは)(?=直進|右折|左折)/g, '$1・')
+        : text,
+    )
+    if (!plain) {
+      // An elapsed-time question can only open the non-decisive review path.
+      const local = travelClauses(text).filter((p) => travelRequests(p).has(id))
+      if (
+        id === 'drivealcohol' &&
+        text.length <= 300 &&
+        local.length === 1 &&
+        elapsedAlcohol.test(local[0]) &&
+        !/貸|提供|同乗|友人|代行|乗せ|渡|飲ませ/.test(local[0])
+      )
+        return { scene: 'morning' }
+      return {}
+    }
     return travelFacts(id, plain)
   }
   if (dutyIds.has(id)) {
@@ -135,7 +156,17 @@ export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts
     const infant = [...s.matchAll(/生後(\d{1,2})(?:か|カ|ヶ|箇)月(?!から|まで|ぐらい|ごろ|半)/g)]
     if (infant.length === 1 && Number(infant[0][1]) < 12 && !/妊娠|予定|別の子/.test(s)) return { age: 0 }
   }
-  if (age) return ageIn(id, s, ids)
+  if (age) {
+    const a = ageIn(id, s, ids)
+    if (
+      id === 'sidewalk' &&
+      !needsPicture(text) &&
+      explicitWalkSign(s) &&
+      s.split(/[。!?;]/).filter((p) => /(?<!横断)歩道/.test(p)).length === 1
+    )
+      return { ...a, ground: 'sign' }
+    return a
+  }
   const stated =
     /^(基準となる位置からの距離|駐車後に車の右側に残る道路の幅)(?:は|が|:)?(.+?)(?:です)?[。!?]?$/.exec(s)
   if (stated && area === (stated[1] === '基準となる位置からの距離')) {

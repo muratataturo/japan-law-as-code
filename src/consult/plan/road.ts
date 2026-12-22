@@ -1,3 +1,4 @@
+import { explicitWalkSign } from '../../router/road-scenes.ts'
 import { travelIds, travelRequests, travelClauses } from '../../router/travel.ts'
 import {
   bicycleOnFoot,
@@ -82,6 +83,7 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       if (/二輪車|オートバイ|バイク|自動二輪|原付|電動キック|自転車以外/.test(s)) continue
       if (
         id === 'sidewalk' &&
+        !explicitWalkSign(s) &&
         !/通行|走れ|通れる|通って(?:も|いい|よい|構わ)|走る|走って|歩道に乗り入れ|歩道は|歩道の|歩道[?。、]|歩道と/.test(
           s,
         )
@@ -106,7 +108,13 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     topics.delete('slowzone')
   )
     withheld.push('slowzone')
-  if (scope.pathOnly && topics.delete('sidewalk')) withheld.push('sidewalk')
+  if (
+    (scope.pathOnly ||
+      (!scope.riding && /キック|原動機付|原付|特定小型|モペッ?ド/.test(s)) ||
+      (/自転車横断帯/.test(s) && scope.purposes.crossing && !scope.purposes.permissionQuestion)) &&
+    topics.delete('sidewalk')
+  )
+    withheld.push('sidewalk')
   if (
     requests.has('bikefoot') &&
     !dutyClauses(s).some((q) => {

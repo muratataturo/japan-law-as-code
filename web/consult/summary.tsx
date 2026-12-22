@@ -1,6 +1,6 @@
 import { entryFields } from '../../src/consult/fields.ts'
 import { Check, CheckCheck, ChevronRight, BookOpenText, Pencil, Clock3 } from 'lucide-react'
-import type { Dialog } from '../../src/consult/dialog.ts'
+import { confirmCrossing, type Dialog } from '../../src/consult/dialog.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import { fieldError } from '../../src/engine.ts'
 
@@ -19,7 +19,10 @@ export function Summary({
 }) {
   const { rule, proposed, facts, skipped } = session
   const fields = entryFields(rule, facts)
-  const count = fields.filter(([key, f]) => facts[key] !== undefined && !fieldError(f, facts[key])).length
+  const signal = confirmCrossing(session)
+  const count = signal
+    ? 0
+    : fields.filter(([key, f]) => facts[key] !== undefined && !fieldError(f, facts[key])).length
   return (
     <div className="ask-overview">
       <section tabIndex={-1} aria-label="相談の条件" className="ask-facts">
@@ -40,7 +43,7 @@ export function Summary({
             const pending = skipped.includes(key)
             const current = active === key
             const has = value !== undefined
-            const completed = has && !fieldError(field, value)
+            const completed = !signal && has && !fieldError(field, value)
             return (
               <button
                 key={key}
@@ -54,7 +57,7 @@ export function Summary({
                 <span>
                   <span className="ask-list-key">
                     {field.label}
-                    {proposed.includes(key) && <small>質問から</small>}
+                    {proposed.includes(key) && <small>{signal ? '信号を確認' : '質問から'}</small>}
                     {origins?.[key] && <small>引き継ぎ</small>}
                   </span>
                   <b>
