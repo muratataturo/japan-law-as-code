@@ -1,0 +1,79 @@
+{
+  "format": "jp-law-ask-fifth/v1",
+  "candidate": "5809a9add65caeb6e75d969ccb2e71291a458e57",
+  "reference": "d7cc0f99850a6f68eb73f167eed47d18498accf1",
+  "asOf": "2026-12-18",
+  "labelsBy": "Codex",
+  "maxLength": 300,
+  "minSkeleton": 5,
+  "primary": [
+    "saitama",
+    "labor",
+    "care"
+  ],
+  "road": [
+    "junior",
+    "teen",
+    "adult",
+    "hokkaido"
+  ],
+  "suffix": "この説明は正しいですか？",
+  "sources": [
+    {
+      "id": "saitama",
+      "owner": "さいたま市",
+      "title": "個人市民税・県民税のＱ＆Ａの見出しリンク全文",
+      "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/index.html",
+      "count": 14,
+      "terms": "https://www.city.saitama.lg.jp/006/014/007/p032557.html"
+    },
+    {
+      "id": "labor",
+      "owner": "四国四県労働委員会（愛媛県掲載）",
+      "title": "問番号の直後にある太字の相談文",
+      "url": "https://www.pref.ehime.jp/page/2582.html",
+      "count": 12,
+      "terms": "https://www.pref.ehime.jp/page/14959.html"
+    },
+    {
+      "id": "care",
+      "owner": "東京都",
+      "title": "介護と仕事の両立に関するよくある質問の質問欄",
+      "url": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/faq",
+      "count": 15,
+      "terms": "https://www.kaigo-ryouritsu.metro.tokyo.lg.jp/policy/"
+    },
+    {
+      "id": "junior",
+      "owner": "伊勢市",
+      "title": "交通安全クイズ 小学校高学年向け",
+      "url": "https://www.city.ise.mie.jp/kosodate/gyosei/manabu_dekakeru/quiz/kotsu/1010934.html",
+      "count": 6,
+      "terms": "https://www.city.ise.mie.jp/about/1003515.html"
+    },
+    {
+      "id": "teen",
+      "owner": "伊勢市",
+      "title": "交通安全クイズ 中学生・高校生向け",
+      "url": "https://www.city.ise.mie.jp/kurashi/koutsu/anzen/quiz/1010935.html",
+      "count": 6,
+      "terms": "https://www.city.ise.mie.jp/about/1003515.html"
+    },
+    {
+      "id": "adult",
+      "owner": "伊勢市",
+      "title": "交通安全クイズ 成人向け",
+      "url": "https://www.city.ise.mie.jp/kurashi/koutsu/anzen/quiz/1010936.html",
+      "count": 6,
+      "terms": "https://www.city.ise.mie.jp/about/1003515.html"
+    },
+    {
+      "id": "hokkaido",
+      "owner": "北海道警察",
+      "title": "日本の交通ルール〇×問題10問の各出題ページ",
+      "url": "https://www.police.pref.hokkaido.lg.jp/foreign/japanese-quiz/quizoo/quizoo-{n}-1.html",
+      "count": 10,
+      "terms": "https://www.police.pref.hokkaido.lg.jp/policy/site_policy.html"
+    }
+  ]
+}
