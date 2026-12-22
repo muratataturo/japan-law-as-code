@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { residentViews } from '../src/consult/resident-views.ts'
+import { guideViews } from '../src/consult/guide-views.ts'
 import { guides, guideLinks, guidesFor } from '../src/consult/guides.ts'
 import { guideRecord, verifyGuide } from '../src/guide-record.ts'
 import { verifyArticle } from '../src/article-record.ts'
@@ -324,7 +324,7 @@ async function read(v: VolumeEntry) {
 test('手続の案内を再現する。窓口や書類だけなら個別計算を始めず、遅れた申請には開始月・期限の確認を添える', async () => {
   assert.equal(new Set(guides.map((g) => g.id)).size, guides.length)
   assert.deepEqual(
-    new Set([...guides, ...Object.values(residentViews)].flatMap((g) => g.sources)),
+    new Set([...guides, ...Object.values(guideViews)].flatMap((g) => g.sources)),
     new Set(Object.keys(guideLinks)),
   )
   for (const g of guides) {
@@ -686,14 +686,14 @@ test('児童手当の電子申請停止は自治体と日付を限定し、手�
     assert.ok(!guidesFor(q).some((g) => g.id === 'setagaya-application'), q)
 })
 
-test('住民税などの説明と出典を全種類復元する。表示の差し替えや任意のID・URLを拒む', async () => {
+test('住民税・労働相談などの説明と出典を全種類復元する。表示の差し替えや任意のID・URLを拒む', async () => {
   const cache = new Map<string, ReturnType<typeof read>>()
   const fetchLocal = (v: VolumeEntry) => {
     if (!cache.has(v.sha256)) cache.set(v.sha256, read(v))
     return cache.get(v.sha256)!
   }
-  for (const view of Object.keys(residentViews) as (keyof typeof residentViews)[]) {
-    const { id, title, answer, limit, sources, refs } = residentViews[view]
+  for (const view of Object.keys(guideViews) as (keyof typeof guideViews)[]) {
+    const { id, title, answer, limit, sources, refs } = guideViews[view]
     const data = await guideRecord(id, fetchLocal, view)
     const plain = await guideRecord(id, fetchLocal)
     assert.equal(data.id, id)
@@ -723,7 +723,7 @@ test('住民税などの説明と出典を全種類復元する。表示の差�
         guidance: { ...data.guidance, [k]: data.guidance[k] + '。' },
       })),
       { ...data, sources: [{ ...data.sources[0], url: 'https://example.org' }, ...data.sources.slice(1)] },
-      { ...data, references: data.references.slice(1) },
+      { ...data, references: data.references.length ? data.references.slice(1) : [{}] },
     ])
       assert.equal(await verifyGuide(bad, fetchLocal), false, view)
     await assert.rejects(guideRecord('bike-stop', fetchLocal, view))

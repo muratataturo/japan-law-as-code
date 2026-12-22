@@ -59,6 +59,24 @@ const duration: Record<string, [RegExp, string, string]> = {
   papaleave: [/産後パパ育休|出生時育児休業|パパ育休/, 'birthDays', 'birthTimes'],
 }
 
+// A statement that no allowance was paid proposes zero for this payment
+// only. Do not infer the reason for the closure or a full day of leave.
+function noAllowance(s: string) {
+  if (
+    !/休業|会社(?:の)?都合.{0,14}休ま/.test(s) ||
+    /円|万円|%|割|部分休業|一部|半日|短縮|育[児休]|介護|傷病|労災|通勤|出産|雇用保険|生活保護|解雇予告|まだ|今後|予定|仮に|もし|見込|はず|未定|かも|知人|同僚|去年|以前|前回|先月|ときは|場合|なくても|なら|としたら|支給日|でしょうか|ですか|かどうか|わからな|不明|とは限ら|という噂|と聞き|ときき|ないわけ|出るか|別の会社|上司は|別の手当|仮定|たとえば|例えば/.test(
+      s,
+    )
+  )
+    return false
+  const none =
+    /(?:休業手当(?:て)?(?:が|は|を|も)?(?:全く|一切|全然|何も|まったく)?|(?:何も|一切|まったく|全く|全然)(?:休業)?手当(?:て)?(?:が|も|を)?)(?:支払われ(?:ない|なかった|ません)|払われ(?:ない|なかった|ません)|もらえ(?:なかった|ていない|ていません|ません)|支給され(?:ない|なかった|ません|ていない|ていません)|出(?:ない|なかった|ません)|なし|ゼロ|不支給)(?:でした)?(?=$|[。!、]|ので|のですが|んですが|けど|けれど|ですが|でした)/g
+  const hits = [...s.matchAll(none)]
+  return (
+    hits.length === 1 &&
+    !/手当|支給済|入金され|支払われた|受け取った|支払った|後で支払/.test(s.replace(none, ''))
+  )
+}
 export function workplaceFacts(rule: Rule, s: string, facts: Facts, today: string) {
   const id = rule.id
   if (id === 'careleave') {
@@ -84,6 +102,7 @@ export function workplaceFacts(rule: Rule, s: string, facts: Facts, today: strin
     for (const k of Object.keys(facts)) delete facts[k]
     return
   }
+  if (id === 'suspension' && !('paid' in facts) && noAllowance(s)) facts.paid = 0
   const apply = (key: string, quantity: string) => {
     const r = readReply(rule, key, {}, quantity, today)
     if (r.kind === 'answer') {
