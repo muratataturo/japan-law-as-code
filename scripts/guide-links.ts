@@ -44,6 +44,7 @@ function isPublisher(u: URL) {
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
       u.hostname === 'www.city.setagaya.lg.jp' ||
+      u.hostname === 'www.jsdc.or.jp' ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||

@@ -2853,4 +2853,91 @@ theorem misdelivery_review (r p d : Nat) :
   unfold oneSidedOffer
   repeat' first | omega | split
 
+def roadDamage (t l c : Nat) : Nat :=
+  if t ≥ 2 ∨ l ≥ 4 then 2 else if t = 1 ∨ l = 3 then 0 else if c ≥ 2 then 2 else 1
+
+def roadHelp (r s v : Nat) : Nat :=
+  if r ≥ 4 then 2 else if r ≥ 2 then 0 else if s = 0 ∧ v ≤ 2 then 1 else 2
+
+def roadReport (o p : Nat) : Nat :=
+  if o ≥ 2 ∨ p ≥ 2 then 2 else 3 * o + p
+
+def roadDirection (o p : Nat) : Nat :=
+  if o ≥ 2 ∨ p ≥ 3 then 2 else if p = 0 ∨ (o = 1 ∧ p = 1) then 1 else 0
+
+def roadContinue (d e s : Nat) : Nat :=
+  if d ≥ 5 then 2 else if d = 4 ∨ e = 1 then 0 else if e ≥ 2 ∨ s ≥ 4 then 2 else if s ≤ 1 then 1 else 0
+
+def stopPassenger (r o : Nat) : Nat :=
+  if r ≥ 3 ∨ o ≥ 3 then 2 else if r = 0 ∧ o < 2 then 1 else 0
+
+def incidentApplication (a d f : Nat) : Nat :=
+  if a ≥ 4 then 2 else if a = 3 then 0 else if d ≥ 3 then 2 else if d = 2 then 0 else if f ≥ 2 then 2 else if f = 0 then 1 else 0
+
+def incidentTime (a t : Nat) : Nat :=
+  if a ≥ 2 ∨ t ≥ 3 then 2 else if t = 0 ∨ (a = 0 ∧ t = 1) then 1 else 0
+
+def incidentOnline (r f d : Nat) : Nat :=
+  if r ≥ 3 then 2 else if r > 0 then 0 else if f ≥ 2 then 2 else if f = 1 then 0 else if d ≥ 2 then 2 else if d = 0 then 1 else 0
+
+theorem damage_requires_cause (t l c : Nat) :
+    roadDamage t l c = 1 ↔ t = 0 ∧ l < 3 ∧ c ≤ 1 := by
+  unfold roadDamage
+  repeat' first | omega | split
+
+theorem damage_uncertain_cause (l c : Nat) :
+    roadDamage 0 l (c + 2) = 2 ↔ l ≠ 3 := by
+  unfold roadDamage
+  repeat' first | omega | split
+
+theorem road_help_by_crew (r s v : Nat) :
+    roadHelp r s v = 1 ↔ r < 2 ∧ s = 0 ∧ v ≤ 2 := by
+  unfold roadHelp
+  repeat' first | omega | split
+
+theorem road_report_by_driver (o p : Nat) :
+    roadReport o p ≤ 1 ↔ o = 0 ∧ p < 2 := by
+  unfold roadReport
+  repeat' first | omega | split
+
+theorem road_report_by_crew (o p : Nat) :
+    roadReport o p ≥ 3 ↔ o = 1 ∧ p < 2 := by
+  unfold roadReport
+  repeat' first | omega | split
+
+theorem road_wait_for_order (o p : Nat) :
+    roadDirection o p = 1 ↔ (p = 0 ∧ o < 2) ∨ (p = 1 ∧ o = 1) := by
+  unfold roadDirection
+  repeat' first | omega | split
+
+theorem road_continuation_needs_crew (d e s : Nat) :
+    roadContinue d e s = 1 ↔ d < 4 ∧ e = 0 ∧ s ≤ 1 := by
+  unfold roadContinue
+  repeat' first | omega | split
+
+theorem passenger_cannot_obstruct (r o : Nat) :
+    stopPassenger r o = 1 ↔ r = 0 ∧ o ≤ 1 := by
+  unfold stopPassenger
+  repeat' first | omega | split
+
+theorem incident_requires_filing (a d f : Nat) :
+    incidentApplication a d f = 1 ↔ a < 3 ∧ d < 2 ∧ f = 0 := by
+  unfold incidentApplication
+  repeat' first | omega | split
+
+theorem incident_different_periods (t : Nat) :
+    incidentTime 0 t = 1 ∧ incidentTime 1 t = 0 ↔ t = 1 := by
+  unfold incidentTime
+  repeat' first | omega | split
+
+theorem incident_reserve_at_boundary (a : Nat) :
+    incidentTime a 3 = 2 := by
+  unfold incidentTime
+  repeat' first | omega | split
+
+theorem online_incident_party (r f d : Nat) :
+    incidentOnline r f d = 1 ↔ r = 0 ∧ f = 0 ∧ d = 0 := by
+  unfold incidentOnline
+  repeat' first | omega | split
+
 end JapanLaw

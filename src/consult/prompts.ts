@@ -626,6 +626,44 @@ const prompts: Record<string, Record<string, string>> = {
     benefitDay: 'どの日の給付を確認しますか？',
     dailyBasis: '算定された休業給付基礎日額はいくらですか？',
   },
+  crashcase: {
+    traffic: '道路でどんな交通が関係しましたか？',
+    loss: 'けがや物の破損はありますか？',
+    cause: '走行と被害の関係を確認できていますか？',
+  },
+  crashaid: {
+    rider: '事故に関係した車両でどんな立場でしたか？',
+    setting: '通常の車両ですか、業務継続の特例を確認する車両ですか？',
+    victim: 'けが人はいますか？ 不明なら救護・通報を優先してください。',
+  },
+  crashreport: { operator: '運転者が警察に報告できる状態ですか？', police: '現場に警察官はいますか？' },
+  crashwait: {
+    order: '警察官は何のために、どこで指示や命令を出しますか？',
+    party: 'その指示や命令を受けるのは誰ですか？',
+  },
+  crashresume: {
+    duty: '事故に関係した車両と業務を教えてください。',
+    engaged: 'その業務のために引き続き運転する必要がありますか？',
+    substitute: '他の乗務員はどの対応を引き受けましたか？',
+  },
+  crashride: {
+    onboard: '事故車両の乗客ですか、乗務員ですか？',
+    obstruct: '運転者等のどの行動を妨げますか？',
+  },
+  crashcert: {
+    applicant: '事故証明の交付を受ける本人は、どの立場ですか？',
+    delegate: '誰が申請の手続をしますか？',
+    filed: '事故を警察に届け出ましたか？',
+  },
+  crashyears: {
+    accidentType: '事故は人身・物件のどちらで扱われていますか？',
+    elapsed: '事故の発生からどのくらい経ちましたか？',
+  },
+  crashnet: {
+    requester: '誰がネットで申請しますか？',
+    filed: '事故を警察に届け出ましたか？',
+    delivery: '警察に届け出た事故当時の住所に今も住んでいますか？',
+  },
   svcqual: {
     service: 'サービスの種類を選んでください。内容が対象に含まれるか不明なら「その他」を選べます。',
     period: 'サービスを利用できる契約期間はどれですか？',

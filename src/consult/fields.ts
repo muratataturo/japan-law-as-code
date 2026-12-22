@@ -1,3 +1,4 @@
+import { incidentReplies } from './incident-inputs.ts'
 import { serviceReplies } from './service-inputs.ts'
 import { accidentReplies } from './accident-inputs.ts'
 import { filingReplies } from './filing-inputs.ts'
@@ -33,6 +34,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(incidentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(serviceReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(residentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(familyReplies, rule.id + '.' + key)) return true

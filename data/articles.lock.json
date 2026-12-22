@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 152,
-    "articles": 26782,
-    "paragraphs": 65623,
+    "laws": 154,
+    "articles": 26842,
+    "paragraphs": 65706,
     "ranges": 134,
-    "withLayout": 418
+    "withLayout": 419
   },
   "entries": [
     {
@@ -2366,6 +2366,34 @@
       "withLayout": 2,
       "sha256": "18133bbfb06bebdf13c6211193309f3ed6ecc05110ea5463ca834cce45c13783",
       "bytes": 63705
+    },
+    {
+      "key": "safetyCenter",
+      "id": "350AC0000000057",
+      "title": "自動車安全運転センター法",
+      "revision": "350AC0000000057_20250601_504AC0000000068",
+      "effectiveFrom": "2025-06-01",
+      "aliases": [],
+      "articles": 45,
+      "paragraphs": 67,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "644cfad31f3b5f454685e675cfd1af69a8d7e69c1e8199ecedd1976b58f478d6",
+      "bytes": 18487
+    },
+    {
+      "key": "safetyCenterRules",
+      "id": "350M50000002053",
+      "title": "自動車安全運転センター法施行規則",
+      "revision": "350M50000002053_20190701_501M60000002012",
+      "effectiveFrom": "2019-07-01",
+      "aliases": [],
+      "articles": 15,
+      "paragraphs": 16,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "21957e63639fabb91b7e1297b7e368117e47be89ec26fdfac2f9220cd49f3019",
+      "bytes": 8229
     }
   ]
 }

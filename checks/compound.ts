@@ -1405,6 +1405,391 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const incidentExamples: ConsultExample[] = [
+  {
+    question: '自転車を避けた人が転んだ場合は非接触事故ですか。救護義務と警察への報告先も知りたい。',
+    expected: ['crashcase', 'crashaid', 'crashreport'],
+    fields: {
+      crashcase: {
+        traffic: null,
+        loss: null,
+        cause: null,
+      },
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '車で塀をこすった物損だけでも交通事故に当たる？停止義務と報告義務は？',
+    expected: ['crashcase', 'crashaid', 'crashreport'],
+    fields: {
+      crashcase: {
+        traffic: null,
+        loss: null,
+        cause: null,
+      },
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: 'バイクの非接触事故で相手が転倒。事故扱いの基準と報告事項を教えて。現場に警察官がいます。',
+    expected: ['crashcase', 'crashreport'],
+    fields: {
+      crashcase: {
+        traffic: null,
+        loss: null,
+        cause: null,
+      },
+      crashreport: {
+        operator: null,
+        police: 'there',
+      },
+    },
+  },
+  {
+    question: 'バスの交通事故で運転者以外の乗務員にも救護義務と報告義務はある？現場に警察官はいません。',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: 'absent',
+      },
+    },
+  },
+  {
+    question: '自転車の物損事故で危険防止と警察への報告は必要？',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '交通事故の報告事項と警察官の待機命令について確認したい。',
+    expected: ['crashreport', 'crashwait'],
+    fields: {
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+      crashwait: {
+        order: null,
+        party: null,
+      },
+    },
+  },
+  {
+    question: '交通事故の現場に警察官がいます。報告先と警察官の指示の対象は？',
+    expected: ['crashwait', 'crashreport'],
+    fields: {
+      crashwait: {
+        order: null,
+        party: null,
+      },
+      crashreport: {
+        operator: null,
+        police: 'there',
+      },
+    },
+  },
+  {
+    question: '交通事故でタクシーの乗客に救護義務もある？ほかの人の救護を妨げた場合は禁止される？',
+    expected: ['crashaid', 'crashride'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashride: {
+        onboard: null,
+        obstruct: null,
+      },
+    },
+  },
+  {
+    question: '交通事故で同乗者が報告を止めるのは禁止？警察への報告先も知りたい。',
+    expected: ['crashride', 'crashreport'],
+    fields: {
+      crashride: {
+        onboard: null,
+        obstruct: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '交通事故の同乗者による救護の妨害と警察の指示の対象を確認したい。',
+    expected: ['crashride', 'crashwait'],
+    fields: {
+      crashride: {
+        onboard: null,
+        obstruct: null,
+      },
+      crashwait: {
+        order: null,
+        party: null,
+      },
+    },
+  },
+  {
+    question: '乗合バスの交通事故です。運転を続けられる条件と報告者を教えて。',
+    expected: ['crashresume', 'crashreport'],
+    fields: {
+      crashresume: {
+        duty: null,
+        engaged: null,
+        substitute: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '路面電車の事故後、救護義務と業務継続の特例を知りたい。',
+    expected: ['crashaid', 'crashresume'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashresume: {
+        duty: null,
+        engaged: null,
+        substitute: null,
+      },
+    },
+  },
+  {
+    question: '救急車の交通事故後の運転の継続と警察官の指示について教えて。',
+    expected: ['crashresume', 'crashwait'],
+    fields: {
+      crashresume: {
+        duty: null,
+        engaged: null,
+        substitute: null,
+      },
+      crashwait: {
+        order: null,
+        party: null,
+      },
+    },
+  },
+  {
+    question: '4年前の人身事故です。警察に届出済み。交通事故証明書を申請できる人と交付期限を教えて。',
+    expected: ['crashyears', 'crashcert'],
+    fields: {
+      crashyears: {
+        accidentType: 'injury',
+        elapsed: 'mid',
+      },
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: 'yes',
+      },
+    },
+  },
+  {
+    question: '警察に届け出ていない交通事故の証明書は窓口でもネット申請でも取れないの？',
+    expected: ['crashcert', 'crashnet'],
+    fields: {
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: 'no',
+      },
+      crashnet: {
+        requester: null,
+        filed: 'no',
+        delivery: null,
+      },
+    },
+  },
+  {
+    question:
+      '2年前の物件事故です。私は当事者です。警察に届出済み。交通事故証明書は転居後にネットで取れる？期限も教えて。',
+    expected: ['crashyears', 'crashnet'],
+    fields: {
+      crashyears: {
+        accidentType: 'property',
+        elapsed: 'under3',
+      },
+      crashnet: {
+        requester: 'party',
+        filed: 'yes',
+        delivery: null,
+      },
+    },
+  },
+  {
+    question: '家族の交通事故証明書を代理で申請したい。委任状があればオンラインでも申請できる？',
+    expected: ['crashcert', 'crashnet'],
+    fields: {
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+      crashnet: {
+        requester: null,
+        filed: null,
+        delivery: null,
+      },
+    },
+  },
+  {
+    question: '物損事故から4年経過。交通事故証明書を取るための委任状と期限は？',
+    expected: ['crashyears', 'crashcert'],
+    fields: {
+      crashyears: {
+        accidentType: 'property',
+        elapsed: 'mid',
+      },
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+    },
+  },
+  {
+    question: '6年前の人身事故で交通事故証明書はネットで取れる？何年まで申請できる？',
+    expected: ['crashyears', 'crashnet'],
+    fields: {
+      crashyears: {
+        accidentType: 'injury',
+        elapsed: 'expired',
+      },
+      crashnet: {
+        requester: null,
+        filed: null,
+        delivery: null,
+      },
+    },
+  },
+  {
+    question: '3年前の物損事故で交通事故証明書を申請できる人と期限は？',
+    expected: ['crashyears', 'crashcert'],
+    fields: {
+      crashyears: {
+        accidentType: 'property',
+        elapsed: null,
+      },
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+    },
+  },
+  {
+    question: '交通事故証明書は正当な利益がある人も申請可能？ネットでの申請は？',
+    expected: ['crashcert', 'crashnet'],
+    fields: {
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+      crashnet: {
+        requester: null,
+        filed: null,
+        delivery: null,
+      },
+    },
+  },
+  {
+    question:
+      '人身事故から4年経過。私は被害者です。警察に届出済み。交通事故証明書の交付対象、ネット申請、期限を教えて。',
+    expected: ['crashyears', 'crashcert', 'crashnet'],
+    fields: {
+      crashyears: {
+        accidentType: 'injury',
+        elapsed: 'mid',
+      },
+      crashcert: {
+        applicant: 'victim',
+        delegate: null,
+        filed: 'yes',
+      },
+      crashnet: {
+        requester: 'party',
+        filed: 'yes',
+        delivery: null,
+      },
+    },
+  },
+  {
+    question: '交通事故で警察への報告先と後日交通事故証明書を申請できる人を知りたい。',
+    expected: ['crashcert', 'crashreport'],
+    fields: {
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '1年前の人身事故。交通事故証明書を窓口で申請できる？ネットでの申請方法と交付期限も知りたい。',
+    expected: ['crashyears', 'crashcert', 'crashnet'],
+    fields: {
+      crashyears: {
+        accidentType: 'injury',
+        elapsed: 'under3',
+      },
+      crashcert: {
+        applicant: null,
+        delegate: null,
+        filed: null,
+      },
+      crashnet: {
+        requester: null,
+        filed: null,
+        delivery: null,
+      },
+    },
+  },
+]
+
 export const servicesExamples: ConsultExample[] = [
   {
     question:
@@ -3712,6 +4097,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...incidentExamples,
   ...servicesExamples,
   ...accidentExamples,
   ...filingExamples,

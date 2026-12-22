@@ -16796,5 +16796,1069 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "incident",
+    "title": "物損だけだと交通事故から除く",
+    "before": "if (traffic === 'walk' || loss === 'none')",
+    "after": "if (traffic === 'walk' || loss === 'property')",
+    "caught": [
+      "crashcase-scrape",
+      "crashcase-none"
+    ],
+    "differences": [
+      {
+        "id": "crashcase-scrape",
+        "rule": "crashcase",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "incident",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcase-none",
+        "rule": "crashcase",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "incident",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "直接接触がない事故を一律に保留する",
+    "before": "!cause || cause === 'disputed'",
+    "after": "!cause || cause !== 'direct'",
+    "caught": [
+      "crashcase-turn",
+      "crashcase-both"
+    ],
+    "differences": [
+      {
+        "id": "crashcase-turn",
+        "rule": "crashcase",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "incident",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashcase-both",
+        "rule": "crashcase",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "incident",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "乗客とその他の乗務員を取り違える",
+    "before": "if (rider === 'outside' || rider === 'passenger')",
+    "after": "if (rider === 'outside' || rider === 'crew')",
+    "caught": [
+      "crashaid-crew",
+      "crashaid-crewprop",
+      "crashaid-passenger",
+      "crashaid-context"
+    ],
+    "differences": [
+      {
+        "id": "crashaid-crew",
+        "rule": "crashaid",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "act",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashaid-crewprop",
+        "rule": "crashaid",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "act",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashaid-passenger",
+        "rule": "crashaid",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "act",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashaid-context",
+        "rule": "crashaid",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "物損事故の停止と危険防止を保留する",
+    "before": "setting !== 'standard' || !victim",
+    "after": "setting !== 'standard' || victim === 'property'",
+    "caught": [
+      "crashaid-bike",
+      "crashaid-crewprop"
+    ],
+    "differences": [
+      {
+        "id": "crashaid-bike",
+        "rule": "crashaid",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "act",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashaid-crewprop",
+        "rule": "crashaid",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "act",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "報告者を誤って入れ替える",
+    "before": "crew: +(operator === 'unable')",
+    "after": "crew: +(operator === 'able')",
+    "caught": [
+      "crashreport-scene",
+      "crashreport-away",
+      "crashreport-bike",
+      "crashreport-crew",
+      "crashreport-nearest"
+    ],
+    "differences": [
+      {
+        "id": "crashreport-scene",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "crew",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "crashreport-away",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "crew",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "crashreport-bike",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "crew",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "crashreport-crew",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "crew",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashreport-nearest",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "crew",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "現場の警察官への報告を逆にする",
+    "before": "scene: +(police === 'there')",
+    "after": "scene: +(police === 'absent')",
+    "caught": [
+      "crashreport-scene",
+      "crashreport-away",
+      "crashreport-bike",
+      "crashreport-crew",
+      "crashreport-nearest"
+    ],
+    "differences": [
+      {
+        "id": "crashreport-scene",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "scene",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashreport-away",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "scene",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "crashreport-bike",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "scene",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "crashreport-crew",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "scene",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashreport-nearest",
+        "rule": "crashreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "scene",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "待機命令と現場での指示の対象者を取り違える",
+    "before": "!wait && party === 'crew'",
+    "after": "wait && party === 'crew'",
+    "caught": [
+      "crashwait-crew",
+      "crashwait-other"
+    ],
+    "differences": [
+      {
+        "id": "crashwait-crew",
+        "rule": "crashwait",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "authority",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashwait-other",
+        "rule": "crashwait",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "authority",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "業務継続の必要性を逆に扱う",
+    "before": "duty === 'other' || engaged === 'waiting'",
+    "after": "duty === 'other' || engaged === 'necessary'",
+    "caught": [
+      "crashresume-rescue",
+      "crashresume-patient",
+      "crashresume-bus",
+      "crashresume-rail",
+      "crashresume-delay",
+      "crashresume-undefined"
+    ],
+    "differences": [
+      {
+        "id": "crashresume-rescue",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-patient",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-bus",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-rail",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-delay",
+        "rule": "crashresume",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashresume-undefined",
+        "rule": "crashresume",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "乗客への引継ぎで特例を認める",
+    "before": "substitute === 'aid' || substitute === 'call'",
+    "after": "substitute === 'aid' || substitute === 'passenger'",
+    "caught": [
+      "crashresume-rescue",
+      "crashresume-bus",
+      "crashresume-rider"
+    ],
+    "differences": [
+      {
+        "id": "crashresume-rescue",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-bus",
+        "rule": "crashresume",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashresume-rider",
+        "rule": "crashresume",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "handover",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "同乗者に対する妨害禁止の対象を誤る",
+    "before": "onboard === 'passenger' && obstruct !== 'none'",
+    "after": "onboard === 'crew' && obstruct !== 'none'",
+    "caught": [
+      "crashride-aid",
+      "crashride-stop",
+      "crashride-crew"
+    ],
+    "differences": [
+      {
+        "id": "crashride-aid",
+        "rule": "crashride",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashride-stop",
+        "rule": "crashride",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashride-crew",
+        "rule": "crashride",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "barred",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "委任状を持つ代理人の申請を拒む",
+    "before": "if (delegate === 'no')",
+    "after": "if (delegate === 'letter')",
+    "caught": [
+      "crashcert-insurance",
+      "crashcert-proxy",
+      "crashcert-noletter"
+    ],
+    "differences": [
+      {
+        "id": "crashcert-insurance",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-proxy",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-noletter",
+        "rule": "crashcert",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "警察に届けていない申請を認める",
+    "before": "request: +(filed === 'yes')",
+    "after": "request: +(filed === 'no')",
+    "caught": [
+      "crashcert-victim",
+      "crashcert-driver",
+      "crashcert-kin",
+      "crashcert-insurance",
+      "crashcert-proxy",
+      "crashcert-nofile"
+    ],
+    "differences": [
+      {
+        "id": "crashcert-victim",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-driver",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-kin",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-insurance",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-proxy",
+        "rule": "crashcert",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashcert-nofile",
+        "rule": "crashcert",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "request",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "3年経過後の人身と物件の扱いを逆にする",
+    "before": "accidentType === 'injury' && elapsed === 'mid'",
+    "after": "accidentType === 'property' && elapsed === 'mid'",
+    "caught": [
+      "crashyears-injure",
+      "crashyears-three"
+    ],
+    "differences": [
+      {
+        "id": "crashyears-injure",
+        "rule": "crashyears",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashyears-three",
+        "rule": "crashyears",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "交付できないとされる原則の年数を逆にする",
+    "before": "certificateLimits[accidentType]",
+    "after": "accidentType === 'injury' ? 3 : 5",
+    "caught": [
+      "crashyears-injure",
+      "crashyears-five",
+      "crashyears-property",
+      "crashyears-three",
+      "crashyears-older",
+      "crashyears-first"
+    ],
+    "differences": [
+      {
+        "id": "crashyears-injure",
+        "rule": "crashyears",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "crashyears-five",
+        "rule": "crashyears",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "crashyears-property",
+        "rule": "crashyears",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "crashyears-three",
+        "rule": "crashyears",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "crashyears-older",
+        "rule": "crashyears",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "crashyears-first",
+        "rule": "crashyears",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "ネット申請で当事者本人が申請できなくなる",
+    "before": "if (requester !== 'party')",
+    "after": "if (requester === 'party')",
+    "caught": [
+      "crashnet-same",
+      "crashnet-agent",
+      "crashnet-interest",
+      "crashnet-file",
+      "crashnet-address"
+    ],
+    "differences": [
+      {
+        "id": "crashnet-same",
+        "rule": "crashnet",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "web",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashnet-agent",
+        "rule": "crashnet",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "web",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashnet-interest",
+        "rule": "crashnet",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "web",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "crashnet-file",
+        "rule": "crashnet",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "crashnet-address",
+        "rule": "crashnet",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "incident",
+    "title": "住所の一致を逆に判定する",
+    "before": "web: +(delivery === 'same')",
+    "after": "web: +(delivery === 'changed')",
+    "caught": [
+      "crashnet-same",
+      "crashnet-changed"
+    ],
+    "differences": [
+      {
+        "id": "crashnet-same",
+        "rule": "crashnet",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "web",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "crashnet-changed",
+        "rule": "crashnet",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "web",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

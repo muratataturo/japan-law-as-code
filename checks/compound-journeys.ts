@@ -14,6 +14,128 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'inc-turn',
+    question: '自転車を避けた人が転んだ場合は非接触事故ですか。救護義務と警察への報告先も知りたい。',
+    cases: ['crashcase-turn', 'crashaid-driver', 'crashreport-away'],
+  },
+  {
+    id: 'inc-wall',
+    question: '車で塀をこすった物損だけでも交通事故に当たる？停止義務と報告義務は？',
+    cases: ['crashcase-scrape', 'crashaid-bike', 'crashreport-away'],
+  },
+  {
+    id: 'inc-doubt',
+    question: 'バイクの非接触事故で相手が転倒。事故扱いの基準と報告事項を教えて。現場に警察官がいます。',
+    cases: ['crashcase-cause', 'crashreport-scene'],
+  },
+  {
+    id: 'inc-crew',
+    question: 'バスの交通事故で運転者以外の乗務員にも救護義務と報告義務はある？現場に警察官はいません。',
+    cases: ['crashaid-crew', 'crashreport-nearest'],
+  },
+  {
+    id: 'inc-bike',
+    question: '自転車の物損事故で危険防止と警察への報告は必要？',
+    cases: ['crashaid-bike', 'crashreport-bike'],
+  },
+  {
+    id: 'inc-wait',
+    question: '交通事故の報告事項と警察官の待機命令について確認したい。',
+    cases: ['crashreport-away', 'crashwait-arrive'],
+  },
+  {
+    id: 'inc-scene',
+    question: '交通事故の現場に警察官がいます。報告先と警察官の指示の対象は？',
+    cases: ['crashwait-crew', 'crashreport-scene'],
+  },
+  {
+    id: 'inc-aid',
+    question: '交通事故でタクシーの乗客に救護義務もある？ほかの人の救護を妨げた場合は禁止される？',
+    cases: ['crashaid-passenger', 'crashride-aid'],
+  },
+  {
+    id: 'inc-ban',
+    question: '交通事故で同乗者が報告を止めるのは禁止？警察への報告先も知りたい。',
+    cases: ['crashride-stop', 'crashreport-away'],
+  },
+  {
+    id: 'inc-pass',
+    question: '交通事故の同乗者による救護の妨害と警察の指示の対象を確認したい。',
+    cases: ['crashride-aid', 'crashwait-passenger'],
+  },
+  {
+    id: 'inc-bus',
+    question: '乗合バスの交通事故です。運転を続けられる条件と報告者を教えて。',
+    cases: ['crashresume-bus', 'crashreport-exception'],
+  },
+  {
+    id: 'inc-rail',
+    question: '路面電車の事故後、救護義務と業務継続の特例を知りたい。',
+    cases: ['crashaid-bus', 'crashresume-rail'],
+  },
+  {
+    id: 'inc-rescue',
+    question: '救急車の交通事故後の運転の継続と警察官の指示について教えて。',
+    cases: ['crashresume-rescue', 'crashwait-direct'],
+  },
+  {
+    id: 'inc-proof',
+    question: '4年前の人身事故です。警察に届出済み。交通事故証明書を申請できる人と交付期限を教えて。',
+    cases: ['crashyears-injure', 'crashcert-victim'],
+  },
+  {
+    id: 'inc-no',
+    question: '警察に届け出ていない交通事故の証明書は窓口でもネット申請でも取れないの？',
+    cases: ['crashcert-nofile', 'crashnet-nofile'],
+  },
+  {
+    id: 'inc-addr',
+    question:
+      '2年前の物件事故です。私は当事者です。警察に届出済み。交通事故証明書は転居後にネットで取れる？期限も教えて。',
+    cases: ['crashyears-property', 'crashnet-changed'],
+  },
+  {
+    id: 'inc-survey',
+    question: '家族の交通事故証明書を代理で申請したい。委任状があればオンラインでも申請できる？',
+    cases: ['crashcert-proxy', 'crashnet-agent'],
+  },
+  {
+    id: 'inc-window',
+    question: '物損事故から4年経過。交通事故証明書を取るための委任状と期限は？',
+    cases: ['crashyears-three', 'crashcert-noletter'],
+  },
+  {
+    id: 'inc-old',
+    question: '6年前の人身事故で交通事故証明書はネットで取れる？何年まで申請できる？',
+    cases: ['crashyears-five', 'crashnet-same'],
+  },
+  {
+    id: 'inc-edge',
+    question: '3年前の物損事故で交通事故証明書を申請できる人と期限は？',
+    cases: ['crashyears-border', 'crashcert-driver'],
+  },
+  {
+    id: 'inc-interest',
+    question: '交通事故証明書は正当な利益がある人も申請可能？ネットでの申請は？',
+    cases: ['crashcert-kin', 'crashnet-interest'],
+  },
+  {
+    id: 'inc-all',
+    question:
+      '人身事故から4年経過。私は被害者です。警察に届出済み。交通事故証明書の交付対象、ネット申請、期限を教えて。',
+    cases: ['crashyears-injure', 'crashcert-victim', 'crashnet-same'],
+  },
+  {
+    id: 'inc-steps',
+    question: '交通事故で警察への報告先と後日交通事故証明書を申請できる人を知りたい。',
+    cases: ['crashcert-driver', 'crashreport-away'],
+  },
+  {
+    id: 'inc-move',
+    question: '1年前の人身事故。交通事故証明書を窓口で申請できる？ネットでの申請方法と交付期限も知りたい。',
+    cases: ['crashyears-first', 'crashcert-victim', 'crashnet-same'],
+  },
+  {
     id: 'svc-all',
     question:
       'エステの契約期間は2か月で契約総額は5万1円。特定継続的役務の対象になる？中途解約はできる？サービス開始前の解約料も知りたい。',

@@ -43,6 +43,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { IncidentResult } from './incident-result.tsx'
 import { ServiceResult } from './service-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
 import { AssistChart } from './assist-chart.tsx'
@@ -302,6 +303,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
       {accidentIds.has(rule.id) ? (
@@ -937,6 +939,7 @@ function Single({
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||
+                            (session.rule.id.startsWith('crash') && g.id === 'road-accident') ||
                             contextGuides.includes(g),
                         )
                       }

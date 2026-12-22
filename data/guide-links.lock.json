@@ -560,6 +560,13 @@
     "bytes": 13973,
     "checked": "2026-12-21"
   },
+  "incidentOffice": {
+    "title": "自動車安全運転センター　交通事故証明書の申請方法と申請できる人",
+    "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx",
+    "sha256": "b3a2c1c68d07d8e446f76859da7787aa620db1c4b595fc999fe253caa5cc827d",
+    "bytes": 123651,
+    "checked": "2026-12-23"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",

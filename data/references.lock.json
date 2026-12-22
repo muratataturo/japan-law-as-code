@@ -1170,6 +1170,53 @@
       "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当の所定給付日数"
     },
     {
+      "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx",
+      "examples": [
+        "crashcert-driver",
+        "crashcert-insurance",
+        "crashcert-kin",
+        "crashcert-nofile",
+        "crashcert-noletter",
+        "crashcert-victim",
+        "crashnet-changed",
+        "crashnet-nofile",
+        "crashnet-same",
+        "crashyears-five",
+        "crashyears-injure",
+        "crashyears-property",
+        "crashyears-three"
+      ],
+      "rules": [
+        "crashcert",
+        "crashnet",
+        "crashyears"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 122591,
+      "sha256": "fcf852fd58448c166e33c6780669dd0b47737793a3bfebe5e076c19c78e317c9",
+      "htmlTitle": "申請方法｜自動車安全運転センター"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/jiken_jiko/110/110_110.html",
+      "examples": [
+        "crashaid-uncertain"
+      ],
+      "rules": [
+        "crashaid",
+        "crashcase",
+        "crashreport",
+        "crashresume",
+        "crashride",
+        "crashwait"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15580,
+      "sha256": "d2181421e94af488b85eab43ae6d5f3035d9508682bf0776953d7fd999e24a4c",
+      "htmlTitle": "こんなときこそ110番 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html",
       "examples": [
         "assistcheck-double",
@@ -3557,6 +3604,80 @@
       "sha256": "770023bc0364364ac0f5c687e235a37a57c864d4bfce473b1f3b43b2eec5a269"
     },
     {
+      "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/data/tyugaku_s.pdf",
+      "examples": [
+        "crashaid-bike",
+        "crashcase-bike",
+        "crashreport-bike"
+      ],
+      "rules": [
+        "crashaid",
+        "crashcase",
+        "crashreport",
+        "crashresume",
+        "crashride",
+        "crashwait"
+      ],
+      "fragments": [
+        "#page=13"
+      ],
+      "type": "application/pdf",
+      "bytes": 3352780,
+      "sha256": "ca8ecea314651e6073253eabcf1605662d94e1333bc72abce52ad4ce05157b57"
+    },
+    {
+      "url": "https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf",
+      "examples": [
+        "crashaid-crew",
+        "crashcase-scrape",
+        "crashcase-turn",
+        "crashreport-away",
+        "crashreport-crew",
+        "crashreport-scene",
+        "crashresume-rescue",
+        "crashride-aid",
+        "crashwait-arrive"
+      ],
+      "rules": [
+        "crashaid",
+        "crashcase",
+        "crashreport",
+        "crashresume",
+        "crashride",
+        "crashwait"
+      ],
+      "fragments": [
+        "#page=1",
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 1673620,
+      "sha256": "1ada41b93cd3678985080bcde56b67fa87985a5b9a64f77b52ab5022d4296786"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/kotsu/14604.html",
+      "examples": [
+        "crashaid-driver",
+        "crashcase-maybe",
+        "crashresume-patient",
+        "crashride-stop",
+        "crashwait-direct"
+      ],
+      "rules": [
+        "crashaid",
+        "crashcase",
+        "crashreport",
+        "crashresume",
+        "crashride",
+        "crashwait"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46384,
+      "sha256": "4eed17af48f37dc5282505311cf9d8fbdae9ee1d08c3941cbdad58793d7d91b2",
+      "htmlTitle": "交通事故を起こしたら／大阪府警本部"
+    },
+    {
       "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/21011.html",
       "examples": [
         "stoptype-load"
@@ -3692,6 +3813,23 @@
       "bytes": 23694,
       "sha256": "81e5be6a6e164c04aeb6b4483e7af8277370163f40136346dd947d3263e7f842",
       "htmlTitle": "給料からの天引きについて - 埼玉県"
+    },
+    {
+      "url": "https://www.shinsei.jsdc.or.jp/",
+      "examples": [
+        "crashnet-agent",
+        "crashnet-interest"
+      ],
+      "rules": [
+        "crashcert",
+        "crashnet",
+        "crashyears"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 7698,
+      "sha256": "a20730c4047ff42c4b13478c9a7577dd161b716df39f673646e210e2bd193169",
+      "htmlTitle": "交通事故証明書の申請方法など | 自動車安全運転センター"
     },
     {
       "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_kousei.htm",

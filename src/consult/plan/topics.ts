@@ -1,4 +1,5 @@
 import { shopIssue } from '../../router/consumer-safety.ts'
+import { incidentStatement, incidentNotice, certificateInquiryOnly, proofIds } from '../../router/incident.ts'
 import { serviceScope } from '../../router/services.ts'
 import { accidentScope } from './accident.ts'
 import { filingScope } from './filing.ts'
@@ -297,6 +298,12 @@ export function topicsFor(question: string): Intake {
   filingScope(s, topics, withheld, notices)
   accidentScope(s, topics, withheld, notices)
   serviceScope(s, topics, withheld)
+  const incidentLimit = incidentNotice(s)
+  if (incidentLimit) notices.push(incidentLimit)
+  if (certificateInquiryOnly(s)) for (const id of proofIds) if (topics.delete(id)) withheld.push(id)
+  if (incidentStatement(s)) {
+    for (const id of ['crashreport', 'crashaid']) if (topics.delete(id)) withheld.push(id)
+  }
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {

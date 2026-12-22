@@ -34,8 +34,11 @@
       "54",
       "64",
       "65",
+      "67",
       "70",
       "71",
+      "72",
+      "73",
       "84",
       "88",
       "96",
@@ -57,8 +60,8 @@
       "71_4",
       "75_4"
     ],
-    "paragraphs": 136,
-    "articlesSha256": "785fe50fb4d128d02c5349e0d6222f7b531c00e978de15dc7d8c7ef535b96af8"
+    "paragraphs": 145,
+    "articlesSha256": "383556961c79920b214bd2c18613452ea19adb63c311de0714b32eb1d9761a54"
   },
   {
     "name": "nursingInsurance",
