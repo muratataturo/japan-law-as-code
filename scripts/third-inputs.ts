@@ -20,8 +20,15 @@ export async function thirdInputs() {
     return { ...x, question: rows[i].question }
   })
   const pool = originals.filter((x) => x.section !== 'road' && x.tag !== 'mixed')
+  const pairs = pairsFrom(pool)
+  const all: (Trial3 & { question: string })[] = [...originals, ...pairs]
+  assert.equal(all.length, new Set(all.map((x) => x.id)).size)
+  return all
+}
+
+export function pairsFrom(pool: (Target3 & { question: string })[]): (Pair3 & { question: string })[] {
   const byId = new Map(pool.map((x) => [x.id, x]))
-  const pairs = (['two', 'mixed'] as const).flatMap((section) =>
+  return (['two', 'mixed'] as const).flatMap((section) =>
     pairQuestions(pool, section).map((x) => {
       const m = /^(two|mixed)-(\w+-\d+)-(\w+-\d+)$/.exec(x.id)
       assert(m && m[1] === section)
@@ -40,7 +47,4 @@ export async function thirdInputs() {
       }
     }),
   )
-  const all: (Trial3 & { question: string })[] = [...originals, ...pairs]
-  assert.equal(all.length, new Set(all.map((x) => x.id)).size)
-  return all
 }

@@ -1,0 +1,52 @@
+{
+  "by": "Codex",
+  "protocol": "df40b5b1d496beadda8e1f3f249a0434ecbdaaa2",
+  "selection": "edc197636c01ca10b1fcac78218abaa626be335a",
+  "datasets": {
+    "labour": {
+      "questions": 17,
+      "calculable": 3,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 4,
+      "withFacts": 1,
+      "sha256": "e179991c9fbbddef00bc9e35f74992cdbcaa6d5524facc393771cb6f3054b309"
+    },
+    "city": {
+      "questions": 64,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 4,
+      "withFacts": 0,
+      "sha256": "7ed40404db076e0cc69b498d07e3e23b491e49b5fd152acc8242ade4b858d7e1"
+    },
+    "cycle": {
+      "questions": 7,
+      "calculable": 2,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 3,
+      "withFacts": 0,
+      "sha256": "e2d81e6c88b11ef1dcbd2ecaf398bfb3db3ae48cdbcea8c92afd1241bc907d6e"
+    },
+    "police": {
+      "questions": 47,
+      "calculable": 0,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 0,
+      "withFacts": 0,
+      "sha256": "251cbd8c06ebf5711581205c41ae1288a4333b4bdbfc6230477a2432b783bf49"
+    },
+    "quiz": {
+      "questions": 8,
+      "calculable": 3,
+      "multiple": 0,
+      "mixed": 0,
+      "guided": 3,
+      "withFacts": 0,
+      "sha256": "1043baf3fad7774f2640a1d1afd12c490b36c6f8d86006eeee98297986115edb"
+    }
+  }
+}
