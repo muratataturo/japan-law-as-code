@@ -152,4 +152,26 @@
       margin-block: 8pt 4pt;
     }
   }
+  /* Several distinct laws need a complete list of URLs below the comparison.
+     Reduce vertical spacing on these sheets without shrinking text or clipping sources. */
+  .print-sheet:has(.sheet-law + .sheet-law + .sheet-law + .sheet-law) {
+    font-size: 9.75pt;
+    line-height: 1.31;
+    & h3 {
+      margin-block: 5pt 2pt;
+      padding-bottom: 1pt;
+    }
+    & table {
+      font-size: 9.5pt;
+    }
+    & :is(th, td) {
+      padding-block: 1.5pt;
+    }
+    & :is(.sheet-source, .sheet-law, li + li) {
+      margin-top: 2pt;
+    }
+    & .sheet-verify {
+      margin-top: 6pt;
+    }
+  }
 }
