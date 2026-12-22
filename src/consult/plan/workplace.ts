@@ -1,3 +1,4 @@
+import { nonWagePremium } from './night-work.ts'
 import { premiumOverview } from './employment-context.ts'
 import { employmentIntents, noticeTiming, unlimitedWork } from './work-questions.ts'
 import { workloadArticle, workloadGoal } from '../provision-questions.ts'
@@ -28,6 +29,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
     if (topics.delete(id)) withheld.push(id)
   }
   employmentIntents(s, topics, remove)
+  if (nonWagePremium(s)) remove('premium')
   if (/(?:産前産後|産前と産後|産前・産後)(?:の)?(?:休暇|休業|働|制限|期間|の違い|何日)/.test(s)) {
     topics.set('prenatal', '産前')
     topics.set('postpartum', '産後')

@@ -826,6 +826,7 @@ function Single({
                     {principle && (
                       <Overview
                         ids={[session.rule.id]}
+                        question={session.question}
                         expanded
                         open={setArticle}
                         related={related.length ? <GuideList items={related} /> : undefined}

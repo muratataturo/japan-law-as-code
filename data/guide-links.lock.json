@@ -1637,5 +1637,19 @@
     "sha256": "03b24c8e1313422e31c1378a5828af58d06fa5d78fb9415940fe1c98621672ab",
     "bytes": 41913,
     "checked": "2026-12-22"
+  },
+  "payGoods": {
+    "title": "厚生労働省　賃金の現物支給と労働協約",
+    "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_18.html",
+    "sha256": "e288e1ec0fc6db6f5248de75f117ba949de6429a883bbd363c41699473f4ea58",
+    "bytes": 7371,
+    "checked": "2026-12-22"
+  },
+  "depositMeaning": {
+    "title": "厚生労働省　委託による貯蓄金の管理",
+    "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_35.html",
+    "sha256": "cfc648478e041dbfb373629868ce716e5dc9ab0ae689b786ad5339b3eca979db",
+    "bytes": 6731,
+    "checked": "2026-12-22"
   }
 }

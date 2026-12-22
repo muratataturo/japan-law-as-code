@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { BookOpen, ChevronDown, Scale } from 'lucide-react'
+import { NightHours } from './night-hours.tsx'
 import { overview } from '../../src/consult/plan/overview.ts'
 import { asOf } from '../../src/source.ts'
 import { External } from '../ui.tsx'
@@ -7,7 +8,7 @@ import './overview.css'
 
 // Emphasis only. Keep the exact words, comparators and units of the reviewed text.
 const magnitude =
-  /((?:[0-9][0-9,]*(?:\.[0-9]+)?(?:(?:億(?:[0-9,]+万)?|万)(?:[0-9][0-9,]*(?=円))?)?(?:円|日間?|か月|箇月|時間|労働日|週間|週|年(?!度)|分の[0-9]+|分|歳|割|人|倍|回|%|m|cm)(?:以上|以下|以内|未満|超|まで)?|翌月末日|努力義務))/g
+  /((?:[0-9][0-9,]*(?:\.[0-9]+)?(?:(?:億(?:[0-9,]+万)?|万)(?:[0-9][0-9,]*(?=円))?)?(?:円|日間?|か月|箇月|時間|労働日|週間|週|年(?!度)|分の[0-9]+|分|歳|割|人|倍|回|%|％|m|cm)(?:以上|以下|以内|未満|超|まで)?|翌月末日|努力義務))/g
 function Principle({ text }: { text: string }) {
   return <p>{text.split(magnitude).map((part, n) => (n % 2 ? <strong key={n}>{part}</strong> : part))}</p>
 }
@@ -19,12 +20,14 @@ export function TopicNote({
   index,
   children,
   related,
+  question,
 }: {
   id: string
   open: Open
   index?: number
   children?: ReactNode
   related?: ReactNode
+  question?: string
 }) {
   const info = overview(id)
   const Heading = index === undefined ? 'h2' : 'h3'
@@ -38,6 +41,7 @@ export function TopicNote({
         )}
         {info.name}
       </Heading>
+      {id === 'premium' && question && <NightHours question={question} />}
       <Principle text={info.summary} />
       <details className="note-sources">
         <summary aria-label={info.name + 'の根拠'}>
@@ -77,11 +81,13 @@ export function Overview({
   expanded,
   open,
   related,
+  question,
 }: {
   ids: string[]
   expanded: boolean
   open: Open
   related?: ReactNode
+  question?: string
 }) {
   return (
     <details className="topic-overview" open={expanded}>
@@ -94,7 +100,13 @@ export function Overview({
       </summary>
       <div className="topic-notes">
         {ids.map((id) => (
-          <TopicNote key={id} id={id} open={open} related={ids.length === 1 ? related : undefined} />
+          <TopicNote
+            key={id}
+            id={id}
+            question={question}
+            open={open}
+            related={ids.length === 1 ? related : undefined}
+          />
         ))}
         <p className="topic-date">
           {asOf.replaceAll('-', '.')} 時点の原則です。

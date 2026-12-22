@@ -1,4 +1,5 @@
 import type { Facts, Rule } from '../engine.ts'
+import { proposesNight } from './plan/night-work.ts'
 import { readReply } from './reply.ts'
 
 // Explicit quantities are editable proposals. Never guess a statutory qualification,
@@ -59,6 +60,7 @@ const duration: Record<string, [RegExp, string, string]> = {
 
 export function workplaceFacts(rule: Rule, s: string, facts: Facts, today: string) {
   const id = rule.id
+  if (id === 'premium' && proposesNight(s)) facts.night = 'yes'
   if (
     !Object.hasOwn(labels, id) &&
     !Object.hasOwn(duration, id) &&

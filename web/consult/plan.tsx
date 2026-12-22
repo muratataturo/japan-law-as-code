@@ -199,7 +199,7 @@ export function PlanBoard({
       {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
-      {started && <Overview ids={ids} open={open} expanded={false} />}
+      {started && <Overview ids={ids} question={plan.question} open={open} expanded={false} />}
       <FamilyPanel plan={plan} edit={family} />
       {!started && (
         <div className="principle-mode">
@@ -215,7 +215,13 @@ export function PlanBoard({
             const { rule } = item.session
             const { title } = peek(item, plan)
             return (
-              <TopicNote key={rule.id} id={rule.id} index={i} open={open}>
+              <TopicNote
+                key={rule.id}
+                id={rule.id}
+                question={item.session.question || plan.question}
+                index={i}
+                open={open}
+              >
                 <ReadCandidates item={item} />
                 <button
                   type="button"
