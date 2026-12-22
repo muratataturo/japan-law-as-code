@@ -1,0 +1,235 @@
+{
+  "protocol": "72b0419a297505abe0904e040b03261b8bea3b0c",
+  "selection": "a90ee63592ccb5386b0dd43b4d07aebe96c9e637",
+  "datasets": {
+    "hiro": {
+      "questions": 107,
+      "calculable": 25,
+      "multiple": 0,
+      "guided": 26,
+      "unaddressed": 63,
+      "gaps": 88,
+      "explicit": 2,
+      "blank": 62,
+      "sha256": "ba3b9c1339fab56b6066a3648045ef61a0105bc7a1cb46c4d531a6e3ed97fff6"
+    },
+    "tokyoAcc": {
+      "questions": 48,
+      "calculable": 13,
+      "multiple": 2,
+      "guided": 9,
+      "unaddressed": 27,
+      "gaps": 40,
+      "explicit": 1,
+      "blank": 35,
+      "sha256": "6aa6dbb636b9eed757de16c411c93795559bc6c993dcc485498170d31860c2f3"
+    },
+    "cityT": {
+      "questions": 13,
+      "calculable": 2,
+      "multiple": 0,
+      "guided": 11,
+      "unaddressed": 1,
+      "gaps": 9,
+      "explicit": 2,
+      "blank": 4,
+      "sha256": "12c2980413360a1f851378710b0f9ad25e47d9d267b000b8d31bf1afbd7aac57"
+    },
+    "cityF": {
+      "questions": 13,
+      "calculable": 2,
+      "multiple": 0,
+      "guided": 11,
+      "unaddressed": 2,
+      "gaps": 8,
+      "explicit": 0,
+      "blank": 7,
+      "sha256": "4c54f100cd1a5ac4d833b75b35a60d6a5004d3f15692d1e590a0b6a341311e8a"
+    },
+    "cityY": {
+      "questions": 4,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 3,
+      "unaddressed": 1,
+      "gaps": 2,
+      "explicit": 2,
+      "blank": 1,
+      "sha256": "ee480019294fceb9195cb392d751e9d942b6f1cd71c12b9d58b53f8f5e66545d"
+    },
+    "nursingS": {
+      "questions": 7,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 1,
+      "unaddressed": 5,
+      "gaps": 7,
+      "explicit": 0,
+      "blank": 2,
+      "sha256": "0e691266e6f54fc8cc847b9a1d6a0f40f479d8dc077daa19ef19422621b1efd0"
+    },
+    "nursing": {
+      "questions": 14,
+      "calculable": 3,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 11,
+      "gaps": 14,
+      "explicit": 1,
+      "blank": 5,
+      "sha256": "c47a7621cd9ba8e5c21a1fe331f252b1ea556a02e5496a1d0aa10a48be836049"
+    },
+    "contract": {
+      "questions": 21,
+      "calculable": 2,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 19,
+      "gaps": 21,
+      "explicit": 1,
+      "blank": 7,
+      "sha256": "ed846bfacaba80abc1cc08084526ea357b471d554171c3631d262f97bf6ef788"
+    },
+    "driveY": {
+      "questions": 10,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 3,
+      "unaddressed": 7,
+      "gaps": 8,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "8cd2d3191b728d17c2edc06d40f14a84148b18c602829193d70d70a6104dac84"
+    },
+    "osakaIndex": {
+      "questions": 13,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 6,
+      "unaddressed": 6,
+      "gaps": 9,
+      "explicit": 0,
+      "blank": 3,
+      "sha256": "44aba98a4fe429320eb009ca6b737dd5070d8dc0a7ece71e2b50334429838382"
+    },
+    "gifu": {
+      "questions": 11,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 10,
+      "unaddressed": 1,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "c860aa6549859807b6cc8d3cb76db6a9d5d9431546c0eb2279d6b3ee1e7e9d21"
+    },
+    "sanroad": {
+      "questions": 11,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 10,
+      "unaddressed": 1,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "18cf7397bf52cdbab1208cd3caaf121c67b706cb2ca0f80d27c4d81fa20381b5"
+    },
+    "tokyo": {
+      "questions": 6,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 5,
+      "unaddressed": 1,
+      "gaps": 3,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "743b61425a87a38014ed60e925a57c4ca73fd82dc0e7e49ba3946c0daecbd78f"
+    },
+    "shimane": {
+      "questions": 0,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 0,
+      "gaps": 0,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "oki": {
+      "questions": 24,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 24,
+      "gaps": 24,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "63fb862ee19121bcaf552ec1217f481c1f523ed919cf4f634df60a9e3e901f5b"
+    },
+    "shiga": {
+      "questions": 9,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 9,
+      "gaps": 9,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "fd380ac7fa3cb341d7df20ac34eb49e776099f45601525be0a4a33a9856c568a"
+    },
+    "tochi": {
+      "questions": 31,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 1,
+      "unaddressed": 29,
+      "gaps": 30,
+      "explicit": 0,
+      "blank": 1,
+      "sha256": "197f9b502075c4d661c22c3c16bd27d3e969ac0dbb767c9e8aa3cb7a4bbd3439"
+    },
+    "sai": {
+      "questions": 24,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 24,
+      "gaps": 24,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "dfbfe52e16864c9681637c5a8cb9e588100a5f1e6eefd0c84d9a46e6649cc6b5"
+    },
+    "hyo": {
+      "questions": 9,
+      "calculable": 4,
+      "multiple": 0,
+      "guided": 6,
+      "unaddressed": 0,
+      "gaps": 2,
+      "explicit": 2,
+      "blank": 4,
+      "sha256": "df06f1bbf73a62d4f44dfe7ab73c6243c2b9cafcb5450f205a06bf7db7693420"
+    }
+  },
+  "total": {
+    "questions": 375,
+    "calculable": 55,
+    "multiple": 2,
+    "guided": 102,
+    "unaddressed": 231,
+    "gaps": 306,
+    "explicit": 11,
+    "blank": 131
+  },
+  "pairs": {
+    "two": {
+      "size": 26,
+      "sha256": "725806c6b9d662e70dc3e5f3cb8251bc709acfb3d86da33805349811fecc04ff"
+    },
+    "mixed": {
+      "size": 53,
+      "sha256": "187ba75863f0870e74c505f7d6155af7342e34f16ba5bd08c4f4f554909b70fb"
+    }
+  }
+}

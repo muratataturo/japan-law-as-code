@@ -1,0 +1,11 @@
+{"id":"sanroad-1","area":"道路の維持・設備","title":"舗装にできた穴の通報","tag":"task","expected":[],"guides":["road-damage"],"note":"道路の異常を安全に通報する手段を示す。"}
+{"id":"sanroad-2","area":"道路の維持・設備","title":"道路の草の除去を頼みたい","tag":"task","expected":[],"guides":["road-maintenance"],"note":"道路管理者による維持作業の依頼先を示す。"}
+{"id":"sanroad-3","area":"道路の維持・設備","title":"通行空間に張り出す樹木の除去","tag":"task","expected":[],"guides":["road-maintenance"],"note":"維持作業の相談先を案内できる。木の所有者は不明。","gap":"民有地から張り出した枝の対応"}
+{"id":"sanroad-4","area":"道路の維持・設備","title":"排水設備のふたの損傷","tag":"task","expected":[],"guides":["road-damage"],"note":"歩行時や通行時に危険な破損を知らせる窓口を提示する。","gap":"設備の所有者の特定"}
+{"id":"sanroad-5","area":"道路の維持・設備","title":"市が管理する道路の排水溝にふたを求める","tag":"task","expected":[],"guides":["road-office"],"note":"市町村道の設備要望の相談先を示す。"}
+{"id":"sanroad-6","area":"道路の維持・設備","title":"道路照明が点灯しない場合の連絡","tag":"task","expected":[],"guides":["road-office"],"note":"道路照明の補修の連絡先を案内する。","gap":"街路灯の種類別の連絡先"}
+{"id":"sanroad-7","area":"道路の維持・設備","title":"道路照明の省エネ化の方針","tag":"task","expected":[],"guides":[],"note":"改修の予定や自治体の施策は掲載された助言の範囲外。","gap":"LED化の計画"}
+{"id":"sanroad-8","area":"道路の維持・設備","title":"交差点などへの反射鏡の設置要望","tag":"task","expected":[],"guides":["road-office"],"note":"道路付属設備を設置したい場合の相談先を示せる。"}
+{"id":"sanroad-9","area":"道路の維持・設備","title":"反射鏡の破損と角度のずれ","tag":"task","expected":[],"guides":["road-office"],"note":"道路設備の修繕先と場所の伝え方が分かる。"}
+{"id":"sanroad-10","area":"道路の維持・設備","title":"地域の制限速度の見直しを要求","tag":"task","expected":[],"guides":["road-signal"],"note":"速度規制の要望先を示す。個々の車の速度制限を計算しない。"}
+{"id":"sanroad-11","area":"道路の維持・設備","title":"薄くなった歩行者用の横断標示の再塗装","tag":"task","expected":[],"guides":["road-signal"],"note":"横断歩道の標示に関する要望先が該当する。"}

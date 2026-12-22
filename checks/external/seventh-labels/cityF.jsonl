@@ -1,0 +1,13 @@
+{"id":"cityF-1","area":"住民税の課税地・徴収","title":"自治体による個人住民税額の違い","tag":"issue","expected":[],"guides":[],"note":"地域間の税率や独自課税の差を比較する必要がある。","gap":"自治体ごとの税額差"}
+{"id":"cityF-2","area":"住民税の課税地・徴収","title":"市外に移った後も転居前の市から届く通知","tag":"in","expected":["resplace"],"guides":["resident-location"],"note":"転居の年月日、通知の年度、住所の実態を追加確認する。","facts":{"resplace":{"fiscal":null,"moved":null,"applicability":null}}}
+{"id":"cityF-3","area":"住民税の課税地・徴収","title":"年の途中に会社を辞める人の住民税納付","tag":"in","expected":["resexit"],"guides":["resident-retirement"],"note":"退職時期や残額と支払見込みで徴収方法を確認する。","facts":{"resexit":{"timing":null,"payable":null,"balance":null,"applicability":null}}}
+{"id":"cityF-4","area":"住民税の課税地・徴収","title":"自治体が異なる納税通知の理由","tag":"vague","expected":[],"guides":["resident-enquiry"],"note":"税目、年度、発行元や事業所の有無の確認が必要。引越しを仮定しない。","gap":"二通届いた具体的理由"}
+{"id":"cityF-5","area":"住民税の課税地・徴収","title":"給与天引きと自宅への通知の併存","tag":"issue","expected":[],"guides":["resident-direct","resident-salary"],"note":"普通徴収と給与の特別徴収を区別する。月割額の相談ではない。","gap":"両方で徴収される対象所得の確認"}
+{"id":"cityF-6","area":"住民税の課税地・徴収","title":"扶養内で働いた本人への住民税の通知","tag":"issue","expected":[],"guides":["resident-threshold"],"note":"本人の課税の目安を示す。扶養の判定と本人の税額の区別が必要。","gap":"扶養の要件と個別の非課税限度"}
+{"id":"cityF-7","area":"住民税の課税地・徴収","title":"年金受給開始に伴う住民税の手続","tag":"task","expected":[],"guides":["resident-pension","resident-filing"],"note":"年金特別徴収と住民税申告は別に案内する。","gap":"受給開始時に必要な提出書類"}
+{"id":"cityF-8","area":"住民税の課税地・徴収","title":"アルバイトをする学生の住民税負担","tag":"issue","expected":[],"guides":["resident-student"],"note":"学生に適用される課税や控除の確認事項を案内する。"}
+{"id":"cityF-9","area":"申告・所得控除","title":"障害のある本人が利用できる税の軽減","tag":"vague","expected":[],"guides":[],"note":"税目を特定できない。相続時の税額控除に限定しない。","gap":"障害者に対する各税の控除"}
+{"id":"cityF-10","area":"申告・所得控除","title":"退職一時金にかかる各税の概要","tag":"issue","expected":[],"guides":["resident-retirement-pay"],"note":"退職金の住民税の特徴を案内する。","gap":"退職所得への所得税と源泉徴収"}
+{"id":"cityF-11","area":"住民税の課税地・徴収","title":"今は無収入の人に課税された理由","tag":"issue","expected":[],"guides":["tax-year-local"],"note":"前年の所得をもとにする仕組みが質問に対応する。"}
+{"id":"cityF-12","area":"住民税の課税地・徴収","title":"働き始めて2年目に始まった税の天引き","tag":"issue","expected":[],"guides":["tax-year-local","resident-salary"],"note":"前年の所得と会社による特別徴収の開始時期を説明できる。"}
+{"id":"cityF-13","area":"申告・所得控除","title":"失業時の給付と障害・遺族の年金の課税","tag":"issue","expected":[],"guides":["resident-exempt-income","untaxed-income"],"note":"複数の給付の非課税範囲を住民税と所得税に分けて案内する。","gap":"各給付に対する所得税の全範囲"}
