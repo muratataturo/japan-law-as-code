@@ -1026,5 +1026,29 @@
   "cycleLeftTruck": {
     "title": "埼玉県警察「自転車の交通ルール」解答・解説（1〜3ページ）",
     "url": "https://www.police.pref.saitama.lg.jp/documents/17808/kaisetu.pdf"
+  },
+  "smallMotor": {
+    "title": "警察庁「特定小型原動機付自転車に関する交通ルール等について」",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html"
+  },
+  "smallModels": {
+    "title": "国土交通省「特定小型原動機付自転車について」性能等確認制度",
+    "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000058.html"
+  },
+  "pedalNotice": {
+    "title": "警察庁「ペダル付き電動バイクの運転に関する解釈及び留意事項について」",
+    "url": "https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf"
+  },
+  "assistType": {
+    "title": "警察庁「駆動補助機付自転車に係る型式認定品について」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/katashiki.html"
+  },
+  "assistTest": {
+    "title": "国民生活センター「道路交通法の基準に適合しない電動アシスト自転車に注意！」",
+    "url": "https://www.kokusen.go.jp/pdf/n-20231025_1_lf.pdf"
+  },
+  "pedalPolice": {
+    "title": "警視庁「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html"
   }
 }

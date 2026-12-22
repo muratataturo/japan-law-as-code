@@ -1,3 +1,4 @@
+import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
 import { textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { needsPicture } from './missing-details.ts'
 import { bicycleOnFoot } from '../router/road-duties.ts'
@@ -306,7 +307,9 @@ export function guidesFor(text: string) {
   // A caption can name a legal concept without identifying a picture.
   // Explain the named concept, never start a decision from the image.
   if (needsPicture(text)) {
-    const allowed = textOnlyRoadGuides(text)
+    const q = text.normalize('NFKC').replace(/\s/g, '')
+    const allowed = separateMotor(q) ? new Set<string>() : textOnlyRoadGuides(text)
+    for (const id of mobilityAnswers(q)) allowed.add(id)
     return guides.filter((g) => allowed.has(g.id))
   }
   const q = text.normalize('NFKC').replace(/\s/g, '')
