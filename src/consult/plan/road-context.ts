@@ -1,3 +1,4 @@
+import { explainDirection } from '../../router/traffic-explanation.ts'
 import { bicyclePurposes } from '../../router/bicycle.ts'
 
 // A general question about riding on the road often asks about exceptions
@@ -18,7 +19,10 @@ export function roadScope(q: string) {
   const path = sidewalk.test(q)
   const pedestrian =
     /歩行者(?!用|専用|信号|[・と]自転車)|徐行|何キロ|速度|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(
-      q,
+      q
+        .split(/[。!?；;]|別件で/)
+        .filter((part) => !explainDirection(part))
+        .join('。'),
     )
   const allowed =
     /通行(?:でき|して|可能|可)|走って(?:いい|も|大丈夫)|(?:走|通)(?:ってよい|れる|れます|ってはいけ|れない)|何歳|条件|場合|例外|乗っても|通っても/.test(

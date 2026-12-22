@@ -1,3 +1,5 @@
+import { explainDirection, humanSide } from './traffic-explanation.ts'
+
 // Match a manoeuvre and its setting in the same request. A crossing, a
 // bicycle or a siren in the background does not by itself identify a rule.
 const subjects: Record<string, RegExp> = {
@@ -76,7 +78,12 @@ export function dutyRequests(text: string) {
       continue
     const riderBell = bike.test(q) && !ridingOther.test(q) && q.match(/(?<!デシ)ベル(?!ト|ギー)/)
     const add = (id: string, ok: boolean) => {
-      const match = ok && (q.match(subjects[id]) ?? (id === 'horn' && riderBell))
+      const match =
+        ok &&
+        (q.match(subjects[id]) ??
+          (id === 'walkedge' && /歩道|路側帯|道路|道で/.test(q)
+            ? q.match(humanSide)
+            : id === 'horn' && riderBell))
       if (match && !found.has(id)) {
         const cue = actionCues[id]
         found.set(id, (cue && q.match(cue)?.[0]) || match[0])
@@ -93,6 +100,7 @@ export function dutyRequests(text: string) {
     add(
       'walkedge',
       !cyclist &&
+        !explainDirection(q) &&
         !/自転車|バイク|横断歩道|車椅子|車いす|歩行者天国|歩道橋|マラソン|集団|行列/.test(q) &&
         /歩道|路側帯|道(?:路)?の?(?:右|左|どちら|どっち)|通行位置|右側通行|左側通行/.test(q) &&
         /右|左|端|どこ|どっち|どちら|どの側|通行位置|歩く側|工事|やむを得ず/.test(q),

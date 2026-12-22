@@ -1651,5 +1651,19 @@
     "sha256": "cfc648478e041dbfb373629868ce716e5dc9ab0ae689b786ad5339b3eca979db",
     "bytes": 6731,
     "checked": "2026-12-22"
+  },
+  "trafficStart": {
+    "title": "警察庁　昭和52年警察白書・道路交通取締法と対面交通の実施",
+    "url": "https://www.npa.go.jp/hakusyo/s52/s520600.html",
+    "sha256": "64d9f1278177e4c40541583d3d23fa80aae905ad66a82f40542a3c9951bce20e",
+    "bytes": 96066,
+    "checked": "2026-12-22"
+  },
+  "trafficSchool": {
+    "title": "宮城県警察　交通のしくみと歩行者の安全（Q27～32）",
+    "url": "https://www.police.pref.miyagi.jp/koho/kids/qa/question.html",
+    "sha256": "6a4006ae257d198bfa82b45ee09f10e312df246115d7c73ae6572dd107c0999d",
+    "bytes": 56602,
+    "checked": "2026-12-22"
   }
 }

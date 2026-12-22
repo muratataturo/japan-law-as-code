@@ -156,3 +156,16 @@ test('自転車の信号・灯火・駐輪をまとめて案内し、歩道通�
   await checkA11y(page)
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
 })
+
+test('交通の理由を聞かれたときは現在の義務と制度の経緯を分けて案内する', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 820 })
+  await submit(page, '車が左で歩行者が右側通行なのはどうして？')
+  await expect(page.locator('#consult-reply')).toHaveCount(0)
+  await expect(page.getByRole('group', { name: '前提を選ぶ' })).toHaveCount(0)
+  await expect(page.locator('.guide[open]')).toContainText('1949年11月')
+  await expect(page.locator('.guide[open]')).toContainText('歩道などと車道')
+  await expect(page.locator('a[href="#laws/text/traffic/10/1"]').first()).toBeVisible()
+  await expect(page.locator('a[href*="npa.go.jp/hakusyo/s52"]')).toBeVisible()
+  await checkA11y(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+})

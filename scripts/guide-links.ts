@@ -31,6 +31,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||
+      u.hostname === 'www.police.pref.miyagi.jp' ||
       u.hostname === 'www.city.taito.lg.jp' ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||
