@@ -122,7 +122,7 @@ function forms(q: string) {
   const plain = q.endsWith(plan.suffix) ? q.slice(0, -plan.suffix.length) : q
   return [...new Set([skeleton(plain), skeleton(q)])]
 }
-function bank(texts: string[]) {
+export function bank(texts: string[]) {
   const seen = new Set<string>()
   const index = new Map<string, Set<string>[]>()
   function add(q: string) {
