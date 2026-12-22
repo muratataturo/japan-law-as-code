@@ -2499,4 +2499,174 @@ theorem march_weekends (year : Nat) :
   unfold marchEnd
   repeat' first | omega | split
 
+-- A holding code of 2 refers fact-sensitive cases to a human.
+-- These are conditions on explicit inputs, not proofs of real-world causation.
+def workCause (w c : Nat) : Nat :=
+  if w >= 2 ∨ c >= 3 then 2 else if c < 2 then 1 else 0
+
+def journeyPoint (j s : Nat) : Nat :=
+  if j >= 3 then 2 else if j ≠ 0 then 0 else
+    if s >= 5 then 2 else if s ≤ 2 then 1 else 0
+
+def treatmentPaper (j s : Nat) : Nat :=
+  if j >= 2 ∨ s >= 2 then 2 else if j = 0 then 5 + 2 * s else 163 + 2 * s
+
+def lostWork (i a : Nat) : Nat := if i ≥ 2 ∨ a ≠ 0 then 2 else 1
+def waitPart (n : Nat) : Nat := min 3 n
+def insurancePart (n : Nat) : Nat := n - 3
+def companyPart (i n : Nat) : Nat := if i = 0 then waitPart n else 0
+def replacement (b : Nat) : Nat := 3 * b / 5
+def lossBonus (b : Nat) : Nat := b / 5
+def combinedLoss (b : Nat) : Nat := replacement b + lossBonus b
+def dayBasis (d : Nat) : Nat := if d = 0 then 1 else if d = 1 then 0 else 2
+
+def summerDays (m : Nat) : Nat := if m < 12 then 92 else 91
+def ceilingWage (m p : Nat) : Nat :=
+  if m < 12 then (p+91) / 92 else (p+90) / 91
+def protectedWage (m p : Nat) : Nat := max 4350 (ceilingWage m p)
+
+def chargePlan (r h : Nat) : Nat :=
+  if r ≥ 4 then 2 else if r > 0 then 0 else if h ≥ 2 then 2 else 1
+def oneCharge (h c : Nat) : Nat := min c (if h = 1 then 100 else 200)
+
+def insuranceYears (k : Nat) : Nat :=
+  if k ≥ 6 then 0 else if k = 2 ∨ k = 3 then 5 else 2
+def companyHelp (k : Nat) : Nat := if k ≥ 4 then 2 else if k = 3 then 1 else 0
+-- 0 = no injury report, 1 = without delay, 2 = review, 3 = quarterly.
+def injuryWhen (k n : Nat) : Nat :=
+  if k ≥ 2 then 2 else if k = 0 ∨ n ≥ 4 then 1 else if n = 0 then 0 else 3
+def injuryMonthEnd (m : Nat) : Nat := 3 * ((m+2) / 3) + 1
+
+theorem job_sites (w c : Nat) :
+    workCause w c = 1 ↔ w ≤ 1 ∧ c ≤ 1 := by
+  unfold workCause
+  repeat' first | omega | split
+
+theorem job_private (w c : Nat) :
+    workCause w c = 0 ↔ w < 2 ∧ c = 2 := by
+  unfold workCause
+  repeat' first | omega | split
+
+theorem journey_kept (j s : Nat) :
+    journeyPoint j s = 1 ↔ j = 0 ∧ s ≤ 2 := by
+  unfold journeyPoint
+  repeat' first | omega | split
+
+theorem journey_return (s : Nat) :
+    journeyPoint 0 s = 0 ↔ s = 3 ∨ s = 4 := by
+  unfold journeyPoint
+  repeat' first | omega | split
+
+theorem paper_outside (j s : Nat) :
+    treatmentPaper j s = 2 ↔ j ≥ 2 ∨ s ≥ 2 := by
+  unfold treatmentPaper
+  repeat' first | omega | split
+
+theorem paper_distinct (j s : Nat) :
+    treatmentPaper j s = 165 ↔ j = 1 ∧ s = 1 := by
+  unfold treatmentPaper
+  repeat' first | omega | split
+
+theorem loss_holds (i a : Nat) :
+    lostWork i a = 1 ↔ i < 2 ∧ a = 0 := by
+  unfold lostWork
+  repeat' first | omega | split
+
+theorem waiting_partition (n : Nat) :
+    waitPart n + insurancePart n = n := by
+  unfold waitPart insurancePart
+  repeat' first | omega | split
+
+theorem loss_starts (n : Nat) :
+    insurancePart n > 0 ↔ n ≥ 4 := by
+  unfold insurancePart
+  repeat' first | omega | split
+
+theorem employer_wait (i n : Nat) :
+    companyPart i n > 0 ↔ i = 0 ∧ n > 0 := by
+  unfold companyPart waitPart
+  repeat' first | omega | split
+
+theorem loss_one_day (d : Nat) :
+    dayBasis d = 1 ↔ d = 0 := by
+  unfold dayBasis
+  repeat' first | omega | split
+
+theorem loss_scale (b : Nat) :
+    combinedLoss (b+5) = combinedLoss b + 4 := by
+  unfold combinedLoss replacement lossBonus
+  rw [Nat.mul_add, Nat.add_mul_div_right (3*b) 3 (by decide : 0 < 5),
+    Nat.add_div_right b (by decide : 0 < 5)]
+  omega
+
+theorem loss_floor (b : Nat) :
+    combinedLoss b ≤ b * 4 / 5 ∧ b * 4 / 5 ≤ combinedLoss b + 1 := by
+  unfold combinedLoss replacement lossBonus
+  repeat' first | omega | split
+
+theorem base_days (m : Nat) :
+    summerDays m = 91 ↔ m ≥ 12 := by
+  unfold summerDays
+  repeat' first | omega | split
+
+theorem base_ceiling_summer (p : Nat) :
+    ceilingWage 8 p * 92 ≥ p ∧ ceilingWage 8 p * 92 < p + 92 := by
+  unfold ceilingWage
+  repeat' first | omega | split
+
+theorem base_ceiling_winter (p : Nat) :
+    ceilingWage 12 p * 91 ≥ p ∧ ceilingWage 12 p * 91 < p + 91 := by
+  unfold ceilingWage
+  repeat' first | omega | split
+
+theorem base_floor (m p : Nat) :
+    protectedWage m p = 4350 ↔ p ≤ 4350 * summerDays m := by
+  unfold protectedWage ceilingWage summerDays
+  repeat' first | omega | split
+
+theorem charge_exempt (r h : Nat) :
+    chargePlan r h = 0 ↔ 1 ≤ r ∧ r ≤ 3 := by
+  unfold chargePlan
+  repeat' first | omega | split
+
+theorem charge_minimum (h c : Nat) :
+    oneCharge h c ≤ c ∧ oneCharge h c ≤ 200 := by
+  unfold oneCharge
+  repeat' first | omega | split
+
+theorem charge_day_worker (c : Nat) :
+    oneCharge 1 c = 100 ↔ 100 ≤ c := by
+  unfold oneCharge
+  repeat' first | omega | split
+
+theorem claim_longer (k : Nat) :
+    insuranceYears k = 5 ↔ k = 2 ∨ k = 3 := by
+  unfold insuranceYears
+  repeat' first | omega | split
+
+theorem procedural_help (k : Nat) :
+    companyHelp k = 0 ↔ k < 3 := by
+  unfold companyHelp
+  repeat' first | omega | split
+
+theorem injury_quarter (k n : Nat) :
+    injuryWhen k n = 3 ↔ k = 1 ∧ 1 ≤ n ∧ n ≤ 3 := by
+  unfold injuryWhen
+  repeat' first | omega | split
+
+theorem injury_urgent (k n : Nat) :
+    injuryWhen k n = 1 ↔ k = 0 ∨ (k = 1 ∧ n ≥ 4) := by
+  unfold injuryWhen
+  repeat' first | omega | split
+
+theorem injury_month (m : Nat) :
+    injuryMonthEnd m > m ∧ injuryMonthEnd m ≤ m + 3 := by
+  unfold injuryMonthEnd
+  repeat' first | omega | split
+
+theorem injury_next_year (m : Nat) :
+    injuryMonthEnd m > 12 ↔ m ≥ 10 := by
+  unfold injuryMonthEnd
+  repeat' first | omega | split
+
 end JapanLaw

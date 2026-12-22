@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 329,
-  "rows": 1943019,
+  "theorems": 355,
+  "rows": 2083367,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -209,9 +209,27 @@
     "fileday": 20,
     "yearadjust": 126,
     "onestop": 140,
-    "sideprofit": 320
+    "sideprofit": 320,
+    "acccover": 12,
+    "accmed": 12,
+    "accdays": 65700,
+    "accbase": 12030,
+    "injuryreport": 13176,
+    "commuteway": 24,
+    "accpay": 44804,
+    "accassist": 5,
+    "acccharge": 4575,
+    "accclaim": 10
   },
   "byRule": {
+    "accassist": 5,
+    "accbase": 12030,
+    "acccharge": 4575,
+    "accclaim": 10,
+    "acccover": 12,
+    "accdays": 65700,
+    "accmed": 12,
+    "accpay": 44804,
     "adult": 4383,
     "alcohol": 126,
     "allowance": 101,
@@ -254,6 +272,7 @@
     "childseat": 252,
     "childwork": 144,
     "clearance": 1201,
+    "commuteway": 24,
     "consumer-delay": 100011,
     "conversion": 7260,
     "cooling": 734,
@@ -310,6 +329,7 @@
     "household": 2191,
     "income": 50001,
     "inheritance": 40600,
+    "injuryreport": 13176,
     "interest": 11,
     "jamblock": 6,
     "jobcover": 25207,
@@ -436,6 +456,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "41eff5e619fad3f10052b4a91cf535cd69e890bf96c7dca7664586d9eb71c7be",
-  "witnessHash": "5339791db075032287540cc53fda589bb40e520b442e341b5209bf53af1c71cf"
+  "proofHash": "49d12e41c1bea59763975e06999b6aa17d1a3698775b70dd670f9160c194b70c",
+  "witnessHash": "e85c234d057b84294d4ba3c0a42976b3e2b0e925c9b45de0ef7761a0f212387a"
 }

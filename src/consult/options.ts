@@ -132,6 +132,11 @@ const values: Record<string, Record<string, number[]>> = {
     sideCosts: [0, 30000, 50000, 100000, 200000],
   },
   fileday: { incomeYear: [2026, 2025, 2024, 2023, 2022] },
+  accdays: { lostDays: [1, 3, 4, 5, 7, 14], dailyBasis: [4350, 6522, 10000, 15000] },
+  accpay: { dailyBasis: [4350, 6522, 10000, 15000] },
+  accbase: { injuryMonth: [8, 9, 10, 11, 12], priorWages: [300000, 600000, 900000, 1200000] },
+  acccharge: { careTotal: [100, 200, 3000, 10000] },
+  injuryreport: { awayDays: [0, 1, 3, 4, 10], occurredMonth: [1, 3, 4, 7, 10, 12] },
   visitweeks: { gestation: [12, 23, 24, 35, 36] },
   strikevote: { voteMembers: [10, 25, 50, 100], voteYes: [5, 10, 15, 51] },
   wagecut: {

@@ -96,6 +96,10 @@ export const additionalVolumes = {
   citizenship: '325AC0000000147',
   // Append to keep the order of the archived 69- and 146-volume retrieval studies.
   equalityRules: '361M50002000002',
+  safetyRules: '347M50002000032',
+  accidentBenefit: '349M50002000030',
+  accidentRules: '330M50002000022',
+  workPremium: '344AC0000000084',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

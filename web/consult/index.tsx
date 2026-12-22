@@ -20,6 +20,7 @@ import { rules, getRule } from '../../src/registry.ts'
 import type { Facts, Scalar } from '../../src/engine.ts'
 import { answer, ask, progress, selectTopic, start, type Dialog } from '../../src/consult/dialog.ts'
 import { clarify } from '../../src/consult/clarify.ts'
+import { emergency } from '../../src/consult/immediate.ts'
 import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
@@ -36,6 +37,8 @@ import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
 import { TriangleAlert } from 'lucide-react'
+import { accidentIds } from '../../src/router/accident.ts'
+import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
@@ -296,7 +299,11 @@ function Closing({
         <CutComparison facts={session.facts} values={decision.values} />
       )}
       <ResidentResult decision={decision} facts={session.facts} />
-      <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
+      {accidentIds.has(rule.id) ? (
+        <AccidentAnswer key={rule.id} rule={rule} facts={session.facts} decision={decision} open={open} />
+      ) : (
+        <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
+      )}
       {rule.id === 'cooling' && session.facts.method === 'online' && (
         <button className="button soft ask-follow" onClick={() => change('mail-return')}>
           通信販売の返品を確認する
@@ -352,7 +359,8 @@ function Single({
         : current.kind === 'plan'
           ? (part?.session.question ?? current.plan.question)
           : current.session.question
-  const lookup = current.kind === 'entry' ? undefined : articleIntent(text)
+  const urgent = current.kind === 'choose' && emergency(text)
+  const lookup = current.kind === 'entry' || urgent ? undefined : articleIntent(text)
   const guides = current.kind === 'entry' || lookup?.lookup ? [] : guidesFor(text)
   const context =
     current.kind === 'choose' &&
@@ -369,7 +377,7 @@ function Single({
     !guides.length &&
     !weatherOnly
   const missing =
-    canSearch || (current.kind === 'choose' && !lookup && !!guides.length && needsPicture(text))
+    canSearch || (!urgent && current.kind === 'choose' && !lookup && !!guides.length && needsPicture(text))
       ? missingDetails(text)
       : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides).filter(
@@ -466,32 +474,34 @@ function Single({
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const localPlan = plan?.items.length && plan.items.every((item) => residentIds.has(item.session.rule.id))
-  const sectionTitle = localPlan
-    ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
-      plan.items.some((t) => t.session.rule.id === 'respay')
-      ? '住民税の払い方を比較'
-      : '住民税の相談'
-    : lookup?.lookup
-      ? '条文の確認'
-      : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-        ? '道路・交通の相談'
-        : guides.length &&
-            guides.every(
-              (g) =>
-                'employment' in g ||
-                [
-                  'hours-limits',
-                  'leave-bonus',
-                  'dismissal-exception',
-                  'leave-hours',
-                  'overtime-form',
-                  'work-rules',
-                ].includes(g.id),
-            )
-          ? '仕事と賃金の相談'
-          : guides.length
-            ? '手続と制度の案内'
-            : 'テーマの確認'
+  const sectionTitle = urgent
+    ? '緊急時の案内'
+    : localPlan
+      ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
+        plan.items.some((t) => t.session.rule.id === 'respay')
+        ? '住民税の払い方を比較'
+        : '住民税の相談'
+      : lookup?.lookup
+        ? '条文の確認'
+        : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+          ? '道路・交通の相談'
+          : guides.length &&
+              guides.every(
+                (g) =>
+                  'employment' in g ||
+                  [
+                    'hours-limits',
+                    'leave-bonus',
+                    'dismissal-exception',
+                    'leave-hours',
+                    'overtime-form',
+                    'work-rules',
+                  ].includes(g.id),
+              )
+            ? '仕事と賃金の相談'
+            : guides.length
+              ? '手続と制度の案内'
+              : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
@@ -750,7 +760,18 @@ function Single({
               <div className="ask-body">
                 <Nameplate />
                 <h2 tabIndex={-1} data-ask-focus>
-                  {missing?.title ??
+                  {urgent ? (
+                    urgent === 'emergency-119' ? (
+                      '救急の通報は119番です'
+                    ) : (
+                      <>
+                        けが人の救急は119番
+                        <br />
+                        交通事故の通報は110番
+                      </>
+                    )
+                  ) : (
+                    (missing?.title ??
                     context?.prompt ??
                     (current.matches.length
                       ? 'どのテーマから確認しますか？'
@@ -762,7 +783,8 @@ function Single({
                             ? '質問文から条文を探せます'
                             : canSearch
                               ? 'この質問はまだ自動で判定できません'
-                              : '対応するテーマを特定できませんでした')}
+                              : '対応するテーマを特定できませんでした'))
+                  )}
                 </h2>
                 {context && (
                   <>
@@ -823,10 +845,12 @@ function Single({
                     open={setArticle}
                   />
                 ) : null}
-                {!context && !missing && !current.matches.length && <Directory text={current.question} />}
-                <div className="ask-options picker-answers">
-                  {!context &&
-                    current.matches.map((m) => {
+                {!urgent && !context && !missing && !current.matches.length && (
+                  <Directory text={current.question} />
+                )}
+                {!context && current.matches.length > 0 && (
+                  <div className="ask-options picker-answers">
+                    {current.matches.map((m) => {
                       const rule = getRule(m.id)!
                       return (
                         <button key={m.id} onClick={() => choose(m.id)}>
@@ -838,7 +862,8 @@ function Single({
                         </button>
                       )
                     })}
-                </div>
+                  </div>
+                )}
                 <div className="ask-footer-links">
                   <button className="plain" onClick={() => setPicker(true)}>
                     <ListFilter size={16} />

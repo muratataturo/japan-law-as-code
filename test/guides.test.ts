@@ -172,6 +172,11 @@ const examples: Record<string, string> = {
   'minimum-setting': '最低賃金はどう決まる？',
   'minimum-industry': '産業別最低賃金が適用される業種は？',
   'continued-employment': '継続雇用制度を作らないと60歳の定年は無効？',
+  'injury-fare': '労災で病院までの交通費は片道ちょうど2kmだとどうなる？',
+  'injury-sick': '労災の休業補償給付と傷病手当金は併給できる？',
+  'injury-after': '労災の治療後に後遺障害が残りました。手続きは？',
+  'injury-paid': '労災で休業補償給付を受けるとき、有給休暇の扱いは？',
+  'emergency-119': '通勤中の事故で救急車を呼びたい。今はどうすればいい？',
   'road-accident': '自転車と車がぶつかった直後、けが人がいます。警察への報告は？',
   'road-walk': '徒歩のとき、歩道のない道路の右と左のどちらを歩く？',
   'road-damage': '国道の路面に穴が開いている。どこに連絡？',
@@ -336,6 +341,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'injury-paid': ['accdays'],
       'resident-filing': ['townfile'],
       'dismissal-bans': ['protection'],
       'parent-refusal': ['parententry'],

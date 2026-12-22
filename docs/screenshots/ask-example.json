@@ -1,8 +1,8 @@
 {
   "format": "jp-law-consult/v1",
-  "engine": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
+  "engine": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
   "consult": "2a05cef70253602fe26fb24af7e3752216e4819b40bb4b031ebd9a201208a59c",
-  "ledger": "678a36e34bb862886e413823e7ca3e4ed0a47cc234eb5d87c0d7fcd2f99ffe77",
+  "ledger": "e346597af805112daf26e761fe46ca42dd1a90cddaa09d7055322dffdfd6f8ee",
   "inputs": [
     {
       "id": "salary",
@@ -221,8 +221,8 @@
       "income": {
         "record": {
           "format": "jp-law-receipt/v1",
-          "engine": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
-          "ledger": "678a36e34bb862886e413823e7ca3e4ed0a47cc234eb5d87c0d7fcd2f99ffe77",
+          "engine": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
+          "ledger": "e346597af805112daf26e761fe46ca42dd1a90cddaa09d7055322dffdfd6f8ee",
           "facts": {
             "taxable": 46550000,
             "applicability": "standard"
@@ -466,7 +466,7 @@
             }
           ]
         },
-        "sha256": "9f8c1db3e39129f97b28f111d8f260ccb3ca9ddfc66f2bdc70c8d2f3ed99c8a0"
+        "sha256": "f9254eff3baa15fe0780e5ecbce234f8f271605ba46d0ee55d65ed520ae9650b"
       }
     },
     {
@@ -513,8 +513,8 @@
       "receipt": {
         "record": {
           "format": "jp-law-receipt/v1",
-          "engine": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
-          "ledger": "678a36e34bb862886e413823e7ca3e4ed0a47cc234eb5d87c0d7fcd2f99ffe77",
+          "engine": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
+          "ledger": "e346597af805112daf26e761fe46ca42dd1a90cddaa09d7055322dffdfd6f8ee",
           "facts": {
             "general": 0,
             "preferred": 5000000,
@@ -628,7 +628,7 @@
             }
           ]
         },
-        "sha256": "c75f40d2854f804fbafee43f16fa2201e757a7b9b27c0bac3d3f2ab825396cd6"
+        "sha256": "d8ab9f693257b651079a8818ca43840810f7e6833aaf358438c2cfb52d71f52a"
       }
     }
   ],
@@ -794,8 +794,8 @@
     "income": {
       "record": {
         "format": "jp-law-receipt/v1",
-        "engine": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
-        "ledger": "678a36e34bb862886e413823e7ca3e4ed0a47cc234eb5d87c0d7fcd2f99ffe77",
+        "engine": "b1397091dd371f7ef600dbcedbeb20e1766de4cf5c6cd3f7421f3a90de0efc85",
+        "ledger": "e346597af805112daf26e761fe46ca42dd1a90cddaa09d7055322dffdfd6f8ee",
         "facts": {
           "taxable": 56550000,
           "applicability": "standard"
@@ -1039,7 +1039,7 @@
           }
         ]
       },
-      "sha256": "05491c902c8f5c002f0f1ed3ab33861f09140c79d568dc981a3938852270c38c"
+      "sha256": "4d5bfc6a98e9b551ba121de37aa9d24c696e9fbab5b01cf9873ed2e899476288"
     }
   },
   "gift": {
@@ -1064,5 +1064,5 @@
       }
     }
   },
-  "sha256": "3d9eb557e102dd99f6797c763d26ea887d665478786672e1a832773c90736dc4"
+  "sha256": "93ade9ab3def7ff386bfa37087fa3ee5ed6646d3d0e4ce266396ff314fe4ce4c"
 }

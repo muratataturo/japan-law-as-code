@@ -1,3 +1,4 @@
+import { accidentIds } from '../../router/accident.ts'
 import { filingIds } from '../../router/filing.ts'
 import { equalityIds } from '../../router/equality.ts'
 import { workProtectionIds } from '../../router/work-protection.ts'
@@ -778,6 +779,67 @@ const notes: Record<string, Overview> = {
     'income.128.1',
     'income.122.1',
   ],
+  acccover: [
+    '労災保険の適用事業で雇われて働いていれば、パートやアルバイトも対象です。けがの原因が業務や事業場の設備などに結び付くかを確認します。',
+    'labor.9.1',
+    'workAccident.3.1',
+    'workAccident.7.1',
+  ],
+  commuteway: [
+    '自宅と職場の往復は就業との関係、経路と方法、事故の地点で判断します。日用品の購入などで最小限の寄り道をした場合でも、寄り道の最中と経路に戻った後を区別します。',
+    'workAccident.7.2',
+    'workAccident.7.3',
+    'accidentRules.8.1',
+  ],
+  accmed: [
+    '労災指定の病院では必要な療養を原則として窓口負担なく受けます。指定外でやむを得ず受診した場合は費用を立て替えて請求します。すでに健康保険を使ったら、病院に切り替えを相談してください。',
+    'workAccident.13.1',
+    'workAccident.13.3',
+    'workAccident.22.2',
+    'health.55.1',
+  ],
+  accdays: [
+    '全日働けず無給なら、休業の最初の3日は待期で、保険給付は4日目からです。待期中、業務災害では会社が平均賃金の60％を補償します。通勤災害には同じ補償義務はありません。',
+    'workAccident.14.1',
+    'workAccident.22_2.2',
+    'labor.76.1',
+  ],
+  accpay: [
+    '通常の無給の全休では、休業4日目から保険給付が基礎日額の60％、休業特別支給金が20％です。円未満の端数は別々に処理します。',
+    'workAccident.14.1',
+    'workAccident.22_2.2',
+    'accidentBenefit.3.1',
+    'publicRound.2.1',
+  ],
+  accbase: [
+    '月末締めの通常の月給制では、直前3か月の対象賃金を暦日数で割った平均賃金を基にします。給付基礎日額は1円未満を切り上げ、最低保障や特例も確認します。',
+    'labor.12.1',
+    'labor.12.2',
+    'workAccident.8.1',
+    'workAccident.8_5.1',
+    'accidentRules.9.1',
+  ],
+  acccharge: [
+    '通勤災害では原則として一度だけ、初回の休業給付から200円までの一部負担金を引きます。第三者行為や、休業給付を受けない場合などは除きます。',
+    'workAccident.22_2.3',
+    'accidentRules.44_2.1',
+    'accidentRules.44_2.2',
+  ],
+  accclaim: [
+    '労災給付は種類によって原則2年または5年で時効になります。休業給付は賃金を受けない日ごとに、療養費の立替分は費用を支出した日ごとに、その翌日から数えます。',
+    'workAccident.42.1',
+  ],
+  accassist: [
+    '会社が証明を拒んだ場合も本人から労基署へ請求できます。強制適用事業の届出漏れや、事故後の退職と、労災の認定は別に確認します。',
+    'accidentRules.23.2',
+    'workPremium.3.1',
+    'workAccident.12_5.1',
+  ],
+  injuryreport: [
+    '対象となる労働災害等で死亡または休業4日以上なら遅滞なく、休業1〜3日なら四半期ごとに翌月末日までに会社が報告します。本人の保険給付請求とは別の手続です。',
+    'safetyRules.97.1',
+    'safetyRules.97.2',
+  ],
   visitweeks: [
     '妊娠23週までは4週間、24〜35週は2週間、36週から出産までは1週間以内ごとに1回、健診等に必要な時間を確保します。医師・助産師の別の指示があればその指示に従います。',
     'equality.17.1',
@@ -1265,6 +1327,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    accidentIds.has(id) ||
     filingIds.has(id) ||
     equalityIds.has(id) ||
     workProtectionIds.has(id) ||

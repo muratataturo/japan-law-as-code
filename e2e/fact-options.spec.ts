@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
+import { openingAnswers, enterAnswers } from './conditional-fixture.ts'
 import { rules } from '../src/registry.ts'
 import { checkA11y } from './support.ts'
 
@@ -168,9 +169,19 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
       await fact(page, 'filingCase').selectOption('one')
       await expect(fact(page, 'secondPay')).toHaveCount(0)
       await expect(fact(page, 'filingCredits')).toHaveCount(0)
+    } else if (rule.inactive) {
+      const inactive = rule.inactive
+      await inspect(expected.filter((k) => !inactive({}).includes(k)))
+      for (const k of expected) {
+        if (seen.includes(k)) continue
+        const prior = openingAnswers(rule, k)
+        await enterAnswers(page, rule, prior)
+        await inspect(expected.filter((name) => !inactive(prior).includes(name)))
+        await enterAnswers(page, rule, prior, true)
+      }
     } else await inspect(expected)
     expect(seen, rule.id).toEqual(expected)
     groups += seen.length
   }
-  expect(groups).toBe(278)
+  expect(groups).toBe(286)
 })

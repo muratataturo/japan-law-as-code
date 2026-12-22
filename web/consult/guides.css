@@ -446,3 +446,18 @@
   font-size: 0.77rem;
   line-height: 1.55;
 }
+
+.guide:is([data-guide='road-accident'], [data-guide='emergency-119']) {
+  border-color: #ecd5bc;
+  background: #fff9ef;
+}
+.guide:is([data-guide='road-accident'], [data-guide='emergency-119']) summary {
+  color: #823c15;
+}
+.guide:is([data-guide='road-accident'], [data-guide='emergency-119']) summary:hover {
+  background: #fcefd8;
+}
+
+.guide summary span {
+  text-wrap: balance;
+}

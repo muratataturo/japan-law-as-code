@@ -18,11 +18,11 @@ const groups: Record<string, [string, string]> = {
   ],
   work: [
     '仕事・雇用',
-    'labor workrules wage wageOrder premium contract employment employmentRules workAccident safety tempWork laborTribunal equality equalityRules partTime employmentMeasures union freeWork wageSecurity employmentSecurity familycare childcareRule elder jobReview',
+    'labor workrules wage wageOrder premium contract employment employmentRules workAccident accidentRules accidentBenefit workPremium safety safetyRules tempWork laborTribunal equality equalityRules partTime employmentMeasures union freeWork wageSecurity employmentSecurity familycare childcareRule elder jobReview',
   ],
   insurance: [
     '年金・社会保険・福祉',
-    'pension pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident',
+    'pension pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident accidentRules accidentBenefit workPremium',
   ],
   tax: [
     '税金',

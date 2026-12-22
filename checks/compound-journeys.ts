@@ -14,6 +14,118 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'commute-five',
+    question: '自転車通勤で転倒して休業5日。通勤災害になる？ 休業給付は何日分でいくら？ 治療費は？',
+    cases: ['commuteway-cycle', 'accdays-bike', 'accmed-commute'],
+  },
+  {
+    id: 'commute-receipt',
+    question:
+      '通勤途中に日用品を買った帰りの転倒は労災になる？ 指定病院での手続と休業給付の一部負担金も教えて',
+    cases: ['commuteway-after', 'accmed-commute', 'acccharge-first'],
+  },
+  {
+    id: 'work-rest',
+    question: '仕事中に骨折したら労災を申請できますか？ 5日休んだら最初の3日は誰が補償する？',
+    cases: ['acccover-task', 'accdays-five'],
+  },
+  {
+    id: 'work-delivery',
+    question: 'バイト中に自転車で配達していて転んだ。労災は使えますか？ 病院では健康保険を使える？',
+    cases: ['acccover-delivery', 'accmed-work'],
+  },
+  {
+    id: 'work-skip',
+    question: '業務災害で会社が労災の証明を拒否。労災の治療費の手続と休業補償給付の請求期限は？',
+    cases: ['accassist-refused', 'accmed-work', 'accclaim-absence'],
+  },
+  {
+    id: 'work-without',
+    question: '労災未加入の会社でも申請できる？ 労災で4日休んだら何日分もらえる？',
+    cases: ['accassist-unregistered', 'accdays-four'],
+  },
+  {
+    id: 'commute-deny',
+    question: '自転車通勤で映画館に寄り道した後の転倒は通勤災害？ 自転車のヘルメットの義務も教えて',
+    cases: ['commuteway-movie', 'helmet-self'],
+  },
+  {
+    id: 'work-claim',
+    question: '業務災害で受診した指定外の病院の治療費はどうすればいい？ 立て替えた治療費の時効も教えて',
+    cases: ['accmed-cash', 'accclaim-care'],
+  },
+  {
+    id: 'work-benefit',
+    question: '労災の給付基礎日額の計算方法と休業補償給付は1日いくらか教えて。直前3か月の賃金総額60万円',
+    cases: ['accbase-official', 'accpay-official'],
+  },
+  {
+    id: 'work-four',
+    question: '業務災害で休業4日。休業補償給付は何日分？ 労働者死傷病報告はいつまで？',
+    cases: ['accdays-four', 'injuryreport-four'],
+  },
+  {
+    id: 'work-three',
+    question: '業務災害で3日休んだ場合の休業給付と、会社の死傷病報告の期限を教えて',
+    cases: ['accdays-three', 'injuryreport-three'],
+  },
+  {
+    id: 'work-keeper',
+    question: '労災で休業中の解雇制限は？ 労災の休業補償給付は何日目から？',
+    cases: ['protection-during', 'accdays-four'],
+  },
+  {
+    id: 'commute-cash',
+    question: '通勤災害で治療費を立て替えた。請求方法は？ 休業給付の一部負担金はいくら？',
+    cases: ['accmed-way', 'acccharge-day'],
+  },
+  {
+    id: 'commute-third',
+    question:
+      '通勤災害で休業5日。休業給付は何日分でいくら？ 第三者による事故の一部負担金も確認したい。休業給付基礎日額6522円',
+    cases: ['accdays-bike', 'acccharge-third'],
+  },
+  {
+    id: 'acc-both',
+    question: '労災の休業補償給付はいくら、いつまでに請求できる？',
+    cases: ['accpay-official', 'accclaim-absence'],
+  },
+  {
+    id: 'acc-missing',
+    question: '退職後に労災を請求できる？ 障害補償給付の時効はいつから？',
+    cases: ['accassist-retired', 'accclaim-disability'],
+  },
+  {
+    id: 'commute-option',
+    question: '買い物に寄った帰りのけがは通勤災害に当たる？ 会社が事業主証明を拒否したら？',
+    cases: ['commuteway-during', 'accassist-refused'],
+  },
+  {
+    id: 'work-paybyday',
+    question: '配達中のけがは労災扱い？ 休業補償給付と特別支給金の日額はいくら？',
+    cases: ['acccover-delivery', 'accpay-round'],
+  },
+  {
+    id: 'acc-report',
+    question: '労災で本人が手続できない。会社の助力と死傷病報告の時期は？',
+    cases: ['accassist-unable', 'injuryreport-one'],
+  },
+  {
+    id: 'acc-part',
+    question: '業務災害で半日勤務の日も休業給付はいくら？ すでに健康保険を使った治療費は？',
+    cases: ['accpay-half', 'accmed-switch'],
+  },
+  {
+    id: 'acc-close',
+    question: '労働災害で死亡した場合、会社の死傷病報告の時期と葬祭料の請求期限は？',
+    cases: ['injuryreport-fatal', 'accclaim-funeral'],
+  },
+  {
+    id: 'acc-salary',
+    question: '年収5000万の税金の内訳は？ あわせて、通勤災害の治療費の手続と休業給付の一部負担金も教えて',
+    cases: ['salary-50m', 'accmed-commute', 'acccharge-first'],
+  },
+  {
     id: 'salary-tax-paper',
     question: '2026年分の年収5000万円、所得税と住民税はいくら？ 年末調整と確定申告の要否、申告期限も教えて',
     cases: ['salary-50m', 'yearadjust-fifty', 'payfile-fifty', 'fileday-2026'],

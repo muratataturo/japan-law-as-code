@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　223ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　233ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1753 件のうち、出典付きは 396 件です。公的設例 40 件、公的資料を基に設定した例 316 件、公表事例を再構成した例 40 件に分かれます。残り 1357 件は独自に作成しました。出典と補足資料は計 223 点です。
-- 収録した 1377 項のうち 693 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,413,384 件には、項目の欠落 9,730 件、入力エラー 234,474 件、個別確認 282,192 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 329 件です。TypeScript との比較は 1,943,019 行、延べ 2,184,303 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 305 種類中 305 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1872 件のうち、出典付きは 440 件です。公的設例 42 件、公的資料を基に設定した例 353 件、公表事例を再構成した例 45 件に分かれます。残り 1432 件は独自に作成しました。出典と補足資料は計 242 点です。
+- 収録した 1475 項のうち 750 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,649,612 件には、項目の欠落 10,478 件、入力エラー 239,008 件、個別確認 289,341 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 355 件です。TypeScript との比較は 2,083,367 行、延べ 2,324,651 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 325 種類中 325 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -81,6 +81,16 @@
 | [組合加入などを理由とする不利益取扱い](https://muratataturo.github.io/japan-law-as-code/#rule/unionharm) | [労働組合法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1) | [1 / 8](#unionharm) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/unionharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unionharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unionharm) |
 | [労働組合との団体交渉の拒否](https://muratataturo.github.io/japan-law-as-code/#rule/bargain) | [労働組合法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1) | [1 / 7](#bargain) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/bargain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bargain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bargain) |
 | [ストライキの直接無記名投票と過半数](https://muratataturo.github.io/japan-law-as-code/#rule/strikevote) | [労働組合法第5条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.5.2) | [4 / 13](#strikevote) | [252,544](https://muratataturo.github.io/japan-law-as-code/#results/rule/strikevote) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/strikevote) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/strikevote) |
+| [仕事中のけがと労災の適用](https://muratataturo.github.io/japan-law-as-code/#rule/acccover) | [労働者災害補償保険法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.7.1) | [5 / 9](#acccover) | [20](https://muratataturo.github.io/japan-law-as-code/#results/rule/acccover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/acccover) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/acccover) |
+| [通勤災害の経路と寄り道](https://muratataturo.github.io/japan-law-as-code/#rule/commuteway) | [労働者災害補償保険法第7条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.7.2) | [6 / 12](#commuteway) | [33](https://muratataturo.github.io/japan-law-as-code/#results/rule/commuteway) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/commuteway) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/commuteway) |
+| [労災の治療費と病院への手続](https://muratataturo.github.io/japan-law-as-code/#rule/accmed) | [労働者災害補償保険法第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.13.1) | [5 / 10](#accmed) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/accmed) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accmed) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accmed) |
+| [労災の待期と休業日数](https://muratataturo.github.io/japan-law-as-code/#rule/accdays) | [労働者災害補償保険法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.14.1) | [6 / 18](#accdays) | [14,724](https://muratataturo.github.io/japan-law-as-code/#results/rule/accdays) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accdays) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accdays) |
+| [労災の休業給付と特別支給金の日額](https://muratataturo.github.io/japan-law-as-code/#rule/accpay) | [労働者災害補償保険法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.14.1) | [3 / 11](#accpay) | [120,023](https://muratataturo.github.io/japan-law-as-code/#results/rule/accpay) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accpay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accpay) |
+| [月末締めの労災給付基礎日額](https://muratataturo.github.io/japan-law-as-code/#rule/accbase) | [労働者災害補償保険法第8条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.8.1) | [3 / 12](#accbase) | [50,044](https://muratataturo.github.io/japan-law-as-code/#results/rule/accbase) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accbase) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accbase) |
+| [通勤災害の一部負担金](https://muratataturo.github.io/japan-law-as-code/#rule/acccharge) | [労働者災害補償保険法第22条の2第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.22_2.3) | [2 / 13](#acccharge) | [7,514](https://muratataturo.github.io/japan-law-as-code/#results/rule/acccharge) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/acccharge) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/acccharge) |
+| [労災給付の請求時効](https://muratataturo.github.io/japan-law-as-code/#rule/accclaim) | [労働者災害補償保険法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.42.1) | [8 / 12](#accclaim) | [14](https://muratataturo.github.io/japan-law-as-code/#results/rule/accclaim) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accclaim) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accclaim) |
+| [労災申請と事業主の協力](https://muratataturo.github.io/japan-law-as-code/#rule/accassist) | [労働者災害補償保険法施行規則第23条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/accidentRules.23.2) | [3 / 7](#accassist) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/accassist) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/accassist) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/accassist) |
+| [労働者死傷病報告の時期](https://muratataturo.github.io/japan-law-as-code/#rule/injuryreport) | [労働安全衛生規則第97条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.97.1) | [3 / 15](#injuryreport) | [43,828](https://muratataturo.github.io/japan-law-as-code/#results/rule/injuryreport) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/injuryreport) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/injuryreport) |
 
 ### 暮らし
 
@@ -2940,6 +2950,126 @@
 - 生成方法　2022〜2026年分の原則の期間と繰延べ後の期限を暦表から照合。還付申告や延長は通常の期限を出さない。
 - 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/1)　[個別確認 15](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/21)　[入力エラー 10](https://muratataturo.github.io/japan-law-as-code/#probe/fileday/22)
 - Lean 照合 20 回　[march_adjust](../proofs/JapanLaw.lean#L2492)　[march_weekends](../proofs/JapanLaw.lean#L2497)
+
+### acccover
+
+**仕事中のけがと労災の適用**　[実装](../src/rules/accident.ts#L804)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+労災保険が適用される民間の事業で働く労働者の負傷について、業務との関係を確認します。疾病、複数業務要因、特別加入、公務災害、任意適用事業や損害賠償は個別に確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccover-delivery)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccover-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccover-invalid)
+- 出典付きの例　[アルバイトの自転車での配達中に転倒](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccover-delivery)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q7.html)
+- 生成方法　就労区分と負傷原因を全組み合わせで照合。業務と設備、私的行為と不明を区別する。
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/acccover/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/acccover/3)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/acccover/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/acccover/14)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/acccover/15)
+- Lean 照合 12 回　[job_sites](../proofs/JapanLaw.lean#L2540)　[job_private](../proofs/JapanLaw.lean#L2545)
+
+### commuteway
+
+**通勤災害の経路と寄り道**　[実装](../src/rules/accident.ts#L104)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.7.2)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+就業に伴う移動で、事故の時点が労災保険法の通勤に含まれるかを整理します。住居・就業場所の特定、労働者性、通勤との因果関係、実際の給付認定は別に確認します。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/commuteway-station)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/commuteway-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/commuteway-invalid)
+- 出典付きの例　[アルバイト先へ向かう途中で転倒](https://muratataturo.github.io/japan-law-as-code/#logs/public/commuteway-station)　[参照資料](https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q10.html)
+- 生成方法　通勤との関係と事故時の状況の判定表。前提が決まれば寄り道の追加入力が要らない条件も確認。
+- 各区分の件数と先頭の入力　[条件を満たす 3](https://muratataturo.github.io/japan-law-as-code/#probe/commuteway/1)　[条件に届かない 15](https://muratataturo.github.io/japan-law-as-code/#probe/commuteway/4)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/commuteway/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/commuteway/27)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/commuteway/28)
+- Lean 照合 24 回　[journey_kept](../proofs/JapanLaw.lean#L2550)　[journey_return](../proofs/JapanLaw.lean#L2555)
+
+### accmed
+
+**労災の治療費と病院への手続**　[実装](../src/rules/accident.ts#L191)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.13.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+業務・通勤災害によるけがで病院や診療所に初めてかかる場合です。転医、薬局、施術所、訪問看護、交通費、第三者との精算は別に確認します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accmed-work)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accmed-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accmed-invalid)
+- 出典付きの例　[仕事中のけがで指定病院へ](https://muratataturo.github.io/japan-law-as-code/#logs/public/accmed-work)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousaihoken.html)
+- 生成方法　労災指定の有無と業務・通勤の4様式を照合。健康保険から切替えの場合は数値や様式を確定しない。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/accmed/1)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/accmed/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/accmed/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/accmed/14)
+- Lean 照合 12 回　[paper_outside](../proofs/JapanLaw.lean#L2560)　[paper_distinct](../proofs/JapanLaw.lean#L2565)
+
+### accdays
+
+**労災の待期と休業日数**　[実装](../src/rules/accident.ts#L289)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+一つの災害で最初の休業日から数えます。療養のため丸一日働けず、賃金を受けない日が対象です。複数就業、部分就労、有給、年金との調整、支給制限等がある場合は個別に確認します。給付額は全日同じ日額の試算です。
+
+- 公開ログ 18件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accdays-five)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accdays-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accdays-invalid)
+- 出典付きの例　[業務災害で初日から全休5日、基礎日額1万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/accdays-five)　[参照資料](https://www.mhlw.go.jp/content/11200000/001743836.pdf)
+- 生成方法　全365日数、業務・通勤と前提不足、日数のみと金額試算。日ごとに待期か保険対象かを数え、日額の5通りの余りと上限まで検査。
+- 各区分の件数と先頭の入力　[計算結果 8,766](https://muratataturo.github.io/japan-law-as-code/#probe/accdays/1)　[個別確認 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/accdays/14)　[情報不足 729](https://muratataturo.github.io/japan-law-as-code/#probe/accdays/121)　[入力エラー 117](https://muratataturo.github.io/japan-law-as-code/#probe/accdays/14601)
+- Lean 照合 65,700 回　[loss_holds](../proofs/JapanLaw.lean#L2570)　[waiting_partition](../proofs/JapanLaw.lean#L2575)　[loss_starts](../proofs/JapanLaw.lean#L2580)　[employer_wait](../proofs/JapanLaw.lean#L2585)　[loss_scale](../proofs/JapanLaw.lean#L2595)　[loss_floor](../proofs/JapanLaw.lean#L2602)
+
+### accpay
+
+**労災の休業給付と特別支給金の日額**　[実装](../src/rules/accident.ts#L392)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.14.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+2026年8月以降の業務・通勤災害の休業1日当たり。療養のため丸一日働けず、賃金を受けない日が対象です。複数就業、部分就労、有給、年金との調整、支給制限等がある場合は個別に確認します。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accpay-official)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accpay-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accpay-invalid)
+- 出典付きの例　[厚労省の例にある基礎日額6,522円](https://muratataturo.github.io/japan-law-as-code/#logs/public/accpay-official)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154476.html)
+- 生成方法　4,350円から12万円まで1円刻みで、基礎日額を5で割った商と余りから60％と20％の合計を検算。待期中や一部就労を区別する。
+- 各区分の件数と先頭の入力　[計算結果 115,656](https://muratataturo.github.io/japan-law-as-code/#probe/accpay/4351)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/accpay/120003)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/accpay/120015)　[入力エラー 4,357](https://muratataturo.github.io/japan-law-as-code/#probe/accpay/1)
+- Lean 照合 44,804 回　[loss_one_day](../proofs/JapanLaw.lean#L2590)　[loss_scale](../proofs/JapanLaw.lean#L2595)　[loss_floor](../proofs/JapanLaw.lean#L2602)
+
+### accbase
+
+**月末締めの労災給付基礎日額**　[実装](../src/rules/accident.ts#L442)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.8.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+2026年8月1日から基準日までに起きた業務・通勤事故で、直前3か月を通じ月給制・月末締めの1社勤務。除外期間、休業歴、賃金の特例、スライドや年齢別調整等は対象外です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accbase-official)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accbase-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accbase-invalid)
+- 出典付きの例　[月給20万円、月末締めで10月に事故](https://muratataturo.github.io/japan-law-as-code/#logs/public/accbase-official)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154476.html)
+- 生成方法　2026年8～12月の直前3暦月の日数を暦から数え、最低保障額と公的設例の前後を1円刻みで再計算する。
+- 各区分の件数と先頭の入力　[計算結果 50,020](https://muratataturo.github.io/japan-law-as-code/#probe/accbase/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/accbase/50021)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/accbase/50031)　[入力エラー 19](https://muratataturo.github.io/japan-law-as-code/#probe/accbase/50023)
+- Lean 照合 12,030 回　[base_days](../proofs/JapanLaw.lean#L2607)　[base_ceiling_summer](../proofs/JapanLaw.lean#L2612)　[base_ceiling_winter](../proofs/JapanLaw.lean#L2617)　[base_floor](../proofs/JapanLaw.lean#L2622)
+
+### acccharge
+
+**通勤災害の一部負担金**　[実装](../src/rules/accident.ts#L513)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.22_2.3)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+同一の通勤災害による療養給付についての一部負担金です。治療費の窓口精算、第三者との示談、損害賠償や休業給付全体の額とは分けて確認します。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccharge-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccharge-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccharge-invalid)
+- 出典付きの例　[通勤災害で初回の休業給付から控除](https://muratataturo.github.io/japan-law-as-code/#logs/public/acccharge-first)　[参照資料](https://www.mhlw.go.jp/content/11200000/001628619.pdf)
+- 生成方法　日雇特例の100円、通常の200円と実費の境界を費用1〜500円で検査。第三者行為、負担済み、未受給なら個別の区分を尋ねない。
+- 各区分の件数と先頭の入力　[計算結果 5,501](https://muratataturo.github.io/japan-law-as-code/#probe/acccharge/1)　[個別確認 2,001](https://muratataturo.github.io/japan-law-as-code/#probe/acccharge/1001)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/acccharge/7503)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/acccharge/7504)
+- Lean 照合 4,575 回　[charge_exempt](../proofs/JapanLaw.lean#L2627)　[charge_minimum](../proofs/JapanLaw.lean#L2632)　[charge_day_worker](../proofs/JapanLaw.lean#L2637)
+
+### accclaim
+
+**労災給付の請求時効**　[実装](../src/rules/accident.ts#L600)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/workAccident.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000050/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+請求権の種類ごとの一般的な期間と起算点です。請求済み、時効の完成猶予・更新、給付間の関係、期間末日の特例や個別の請求可否は扱いません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accclaim-care)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accclaim-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accclaim-invalid)
+- 出典付きの例　[立て替えた治療費ごとに数える](https://muratataturo.github.io/japan-law-as-code/#logs/public/accclaim-care)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154480.html)
+- 生成方法　同じ死亡日から数える遺族給付と葬祭料を含めて、請求の種類ごとの年数と起算点を照合。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/accclaim/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/accclaim/7)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/accclaim/11)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/accclaim/12)
+- Lean 照合 10 回　[claim_longer](../proofs/JapanLaw.lean#L2642)
+
+### accassist
+
+**労災申請と事業主の協力**　[実装](../src/rules/accident.ts#L674)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/accidentRules.23.2)　[e-Gov](https://laws.e-gov.go.jp/law/330M50002000022/20261130_508M60000100160)　[一覧へ](#ルールから探す)
+
+強制適用事業で働く民間の労働者の手続です。労働者性、任意適用、特別加入、通勤や業務との因果関係、給付決定は別に確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/accassist-refused)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/accassist-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/accassist-invalid)
+- 出典付きの例　[会社が認めず証明を拒んだ](https://muratataturo.github.io/japan-law-as-code/#logs/public/accassist-refused)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154453.html)
+- 生成方法　事業主の証明拒否、加入未手続、退職後の請求と、本人が手続できない場合の助力を区別。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/accassist/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/accassist/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/accassist/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/accassist/7)
+- Lean 照合 5 回　[procedural_help](../proofs/JapanLaw.lean#L2647)
+
+### injuryreport
+
+**労働者死傷病報告の時期**　[実装](../src/rules/accident.ts#L742)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.97.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+事業者が労働安全衛生規則97条に基づき行う報告です。就業中のけがなど対象に該当し、休業日数が確定している場合。通常の通勤中の事故、別の事故報告・労災申請、遅れての休業、休業の見込みが変わる場合は別に確認します。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/injuryreport-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/injuryreport-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/injuryreport-invalid)
+- 出典付きの例　[3月の業務上のけがで3日休業](https://muratataturo.github.io/japan-law-as-code/#logs/public/injuryreport-three)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html)
+- 生成方法　12か月と休業0〜3,650日の組み合わせで報告の有無、遅滞なく報告、四半期の翌月末と年越しを確認。死亡時は日数を問わない。
+- 各区分の件数と先頭の入力　[計算結果 43,813](https://muratataturo.github.io/japan-law-as-code/#probe/injuryreport/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/injuryreport/43814)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/injuryreport/43815)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/injuryreport/43816)
+- Lean 照合 13,176 回　[injury_quarter](../proofs/JapanLaw.lean#L2652)　[injury_urgent](../proofs/JapanLaw.lean#L2657)　[injury_month](../proofs/JapanLaw.lean#L2662)　[injury_next_year](../proofs/JapanLaw.lean#L2667)
 
 ### legalcare
 

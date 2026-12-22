@@ -1,3 +1,4 @@
+import { batches } from './batches.ts'
 import { expect, test } from '@playwright/test'
 import { checkA11y } from './support.ts'
 import { readFileSync } from 'node:fs'
@@ -78,24 +79,28 @@ test('320px幅で時給、期間、異常、未入力、保留を比較できる
   await checkA11y(page)
 })
 
-test('全ルールで通常の入力と入力不足を左右に並べ、入れ替え後も両方の見出しと事例リンクを照合', async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 320, height: 820 })
-  for (const { id } of rules) {
-    const a = examples.find((e) => e.rule === id && ['met', 'unmet', 'calculated'].includes(e.status))!
-    const b = examples.find((e) => e.rule === id && e.status === 'missing')!
-    await page.goto('./#pair/' + a.id + '/' + b.id)
-    const before = decide(id, a.facts)
-    const after = decide(id, b.facts)
-    const cells = page.locator('.facts-table .conclusions td')
-    const source = page.locator('.comparison-caption a')
-    await expect(source, id).toHaveAttribute('href', '#case/' + a.id)
-    await expect(cells, id).toHaveText([before.headline, after.headline])
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(320)
-    await page.getByRole('button', { name: /入れ替え（固定した条件/ }).click()
-    await expect(source, id).toHaveAttribute('href', '#case/' + b.id)
-    await expect(cells, id).toHaveText([after.headline, before.headline])
-    expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(320)
-  }
-})
+// Keep the 320px swap checks in small, individually replayable groups.
+for (const { rows: group, range } of batches(rules, 45)) {
+  test(
+    '全ルールで通常の入力と入力不足を左右に並べ、入れ替え後も両方の見出しと事例リンクを照合' + range,
+    async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 820 })
+      for (const { id } of group) {
+        const a = examples.find((e) => e.rule === id && ['met', 'unmet', 'calculated'].includes(e.status))!
+        const b = examples.find((e) => e.rule === id && e.status === 'missing')!
+        await page.goto('./#pair/' + a.id + '/' + b.id)
+        const before = decide(id, a.facts)
+        const after = decide(id, b.facts)
+        const cells = page.locator('.facts-table .conclusions td')
+        const source = page.locator('.comparison-caption a')
+        await expect(source, id).toHaveAttribute('href', '#case/' + a.id)
+        await expect(cells, id).toHaveText([before.headline, after.headline])
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(320)
+        await page.getByRole('button', { name: /入れ替え（固定した条件/ }).click()
+        await expect(source, id).toHaveAttribute('href', '#case/' + b.id)
+        await expect(cells, id).toHaveText([after.headline, before.headline])
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), id).toBe(320)
+      }
+    },
+  )
+}

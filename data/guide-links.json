@@ -1122,5 +1122,33 @@
   "workInvite": {
     "title": "厚生労働省　退職勧奨と本人の意思",
     "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q8.html"
+  },
+  "ambulance": {
+    "title": "総務省消防庁「119番緊急通報」",
+    "url": "https://www.fdma.go.jp/mission/enrichment/kyukyumusen_kinkyutuhou/119.html"
+  },
+  "paidInjury": {
+    "title": "厚生労働省　休業給付の要件と「賃金を受けない日」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc5754&dataType=1&pageNo=1"
+  },
+  "injuryAfter": {
+    "title": "厚生労働省　労災保険で請求できる保険給付等、12～14頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf#page=13"
+  },
+  "sickWeb": {
+    "title": "協会けんぽ　傷病手当金と労災の休業補償給付",
+    "url": "https://www.kyoukaikenpo.or.jp/electronic_application/faq/"
+  },
+  "fareOffice": {
+    "title": "鹿児島労働局　労災の通院費・2km未満の例外",
+    "url": "https://jsite.mhlw.go.jp/kagoshima-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/rousai07.html"
+  },
+  "fareFaq": {
+    "title": "厚生労働省　労災の通院費も支給されるか",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154467.html"
+  },
+  "injuryFare": {
+    "title": "厚生労働省　労災保険で請求できる保険給付等、2頁",
+    "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf#page=3"
   }
 }

@@ -27,6 +27,20 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/ishikawa-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/hourei_seido/kyufu/kyufu02.html",
+      "examples": [
+        "acccharge-day"
+      ],
+      "rules": [
+        "acccharge"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 45101,
+      "sha256": "b46b8e4c87dbedf494fd70b5cd9de1577b69bb154293d700d984deeffcfd51ba",
+      "htmlTitle": "労災保険給付の内容 | 石川労働局"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/kagawa-hellowork/content/contents/002134852.pdf",
       "examples": [],
       "rules": [
@@ -199,6 +213,39 @@
       "sha256": "651a1723aebe7295ae3d0af8cde338b18702ab6d50b1a0cee727d4802a184cae"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/ro-gyoum.html",
+      "examples": [
+        "acccover-private",
+        "acccover-site",
+        "acccover-task"
+      ],
+      "rules": [
+        "acccover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46051,
+      "sha256": "8e1f1fb5159e1f8617b10110f31939e077a8103ce92d89d9388d436a4b29139d",
+      "htmlTitle": "業務災害について｜東京労働局"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/tokyo-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/tuukin.html",
+      "examples": [
+        "commuteway-after",
+        "commuteway-cycle",
+        "commuteway-during",
+        "commuteway-juice"
+      ],
+      "rules": [
+        "commuteway"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48180,
+      "sha256": "e17655026d92cd21634e1ba1aa691fa600cdab4e15b9c8f2091d8e61fec4c07d",
+      "htmlTitle": "通勤災害について｜東京労働局"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/tottori-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_85811/rodojyoken_ruru/seibetu_sabetu_kinshi.html",
       "examples": [
         "sexbias-hiring",
@@ -214,6 +261,18 @@
       "bytes": 46708,
       "sha256": "b7f1a1c513a327a08201c3ae1115469419de51354f3e4adc52b2e22fcf015dbe",
       "htmlTitle": "性別による差別の禁止"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/tottori-roudoukyoku/oyakudachi/yokuaru_soudanjirei/22situmon_rodohoken.html",
+      "examples": [],
+      "rules": [
+        "commuteway"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 42883,
+      "sha256": "b87e95c8edcb5c975ef660f02229d4b315ee4240ca898b0064e725b5eecd7ea7",
+      "htmlTitle": "労働保険に関する相談"
     },
     {
       "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/29.html",
@@ -528,6 +587,35 @@
       "bytes": 10547,
       "sha256": "cfb52f6a94f5ce989262eea9b6c6092e580640e87ee98422e00c0c90b8319bf4",
       "htmlTitle": "アルバイトで10時間休憩なし！問題ないですか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q10.html",
+      "examples": [
+        "commuteway-movie",
+        "commuteway-station"
+      ],
+      "rules": [
+        "commuteway"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19861,
+      "sha256": "ace6b4326565d8263c835270fbcd54ca7caa5aa5bfc23b42de70801939b766d3",
+      "htmlTitle": "アルバイト先に向かう途中の転倒。労災は適用されますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q7.html",
+      "examples": [
+        "acccover-delivery"
+      ],
+      "rules": [
+        "acccover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18368,
+      "sha256": "abb9b1296173a12eedc3f6b3bb1d5d0c2371a0ec88c75f4ecd54d3f99f49c579",
+      "htmlTitle": "アルバイト中、自転車で配達の途中に事故で骨折。労災は適用されますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
       "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q1.html",
@@ -1365,6 +1453,41 @@
       "sha256": "cb24710396fc98f30cfb1e10089a68d84ceaf07ab80e2d7bdd979875c029c1b0"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/11200000/001628619.pdf",
+      "examples": [
+        "accassist-retired",
+        "acccharge-first",
+        "accclaim-disability",
+        "accclaim-nursing"
+      ],
+      "rules": [
+        "accassist",
+        "acccharge",
+        "accclaim"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 495512,
+      "sha256": "83a426beb8a9d8dc5a4bf9799648c40b147a0351fecf54f9d2bd278f5a002c7f"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf",
+      "examples": [
+        "accdays-five",
+        "accdays-threeway",
+        "accpay-waiting"
+      ],
+      "rules": [
+        "accclaim",
+        "accdays",
+        "accmed"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 1202759,
+      "sha256": "676d6b238ef2425b0c6f975a48ff60d6b4956ff1e7f4f31474d9c9ee3e7def61"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/11200000/001753406.pdf",
       "examples": [
         "wage-okinawa",
@@ -1426,6 +1549,19 @@
       "type": "application/pdf",
       "bytes": 1184544,
       "sha256": "ea0ddeee8756ba375e327210c60637675d9ccbbd976be479854df7de16405e7f"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/file/06-Seisakujouhou-11200000-Roudoukijunkyoku/PDF_7.pdf",
+      "examples": [
+        "accmed-switch"
+      ],
+      "rules": [
+        "accmed"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 545015,
+      "sha256": "075330031b3ad4fe2bfffabc259840d13cba03644f00f71b4082b19306aa6d2a"
     },
     {
       "url": "https://www.mhlw.go.jp/roudou-navi/data/column/02.html",
@@ -1683,6 +1819,20 @@
       "htmlTitle": "短時間勤務等の措置｜介護休業制度特設サイト｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/hoken/tokusetusaito/operation.html",
+      "examples": [
+        "acccover-temp"
+      ],
+      "rules": [
+        "acccover"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 6749,
+      "sha256": "2411c09fee374e4f16dd2f137460bd1554c1cb8103b571e6a5c4881eb3bef16c",
+      "htmlTitle": "成立手続きについて | 労働保険特設サイト | 厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/stf/newpage_21539.html",
       "examples": [],
       "rules": [
@@ -1693,6 +1843,89 @@
       "bytes": 103675,
       "sha256": "ce8dc0f6d5446f490a27df764dd665eeb31110a21d904702f7e72087f12cec6c",
       "htmlTitle": "国民健康保険の加入資格"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154445.html",
+      "examples": [
+        "accassist-unregistered"
+      ],
+      "rules": [
+        "accassist"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 49794,
+      "sha256": "7136ca385bec4c71729d340e7ecffbd6ce43f33227d4978d6253a7c638de5a09",
+      "htmlTitle": "１－４ 労働者が業務中に負傷しましたが、事業主が労災保険の加入手続を行っていませんでした。労災保険給付を受け取ることはできるのでしょうか。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154453.html",
+      "examples": [
+        "accassist-refused"
+      ],
+      "rules": [
+        "accassist"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50094,
+      "sha256": "c1b7bf51d448d99d85e931f83dca81b6d9dafd7f474b992b4b27715f305db90e",
+      "htmlTitle": "１－５ 労働者が業務中に傷病を負いましたが、会社（事業主）が責任を認めません。労災保険の給付は受けられるのでしょうか。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154475.html",
+      "examples": [
+        "accdays-first",
+        "accdays-four",
+        "accdays-three"
+      ],
+      "rules": [
+        "accdays",
+        "accpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 49448,
+      "sha256": "12f0acf49bd9ab59c54b0013129bdc14cd7eb83a2c3f1586664c8932963415e3",
+      "htmlTitle": "３－４ １日でも会社を休んだら休業（補償）等給付をもらえるのですか。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154476.html",
+      "examples": [
+        "accbase-official",
+        "accdays-bike",
+        "accpay-half",
+        "accpay-official"
+      ],
+      "rules": [
+        "accbase",
+        "accdays",
+        "accpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 51035,
+      "sha256": "ac78174da15604f53b3c7ce72144700b7031f3d255a27de7bdbdfe6ef24eed5f",
+      "htmlTitle": "３－５ 休業（補償）等給付の計算方法を教えてください。｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154480.html",
+      "examples": [
+        "accclaim-absence",
+        "accclaim-care",
+        "accclaim-death",
+        "accclaim-funeral",
+        "accclaim-survivors",
+        "accclaim-two"
+      ],
+      "rules": [
+        "accclaim"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50703,
+      "sha256": "6e9220a5ce2389a35a6e10b626decc51c6eaae9cb20c39f8a1bfd0f853eb4a48",
+      "htmlTitle": "７－５ 労災保険の各種給付の請求はいつまでできますか。｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html",
@@ -1776,6 +2009,22 @@
       "htmlTitle": "最低賃金額以上かどうかを確認する方法｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html",
+      "examples": [
+        "injuryreport-fatal",
+        "injuryreport-four",
+        "injuryreport-three"
+      ],
+      "rules": [
+        "injuryreport"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52273,
+      "sha256": "195c0ccbe7e0b3fbe26a26ce2ce922f7a4b3274d484a0ab4579e70dfd5729afd",
+      "htmlTitle": "労働者死傷病報告の報告事項が改正され、電子申請が義務化されました(令和７年１月１日施行)｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html",
       "examples": [
         "dayoff-one",
@@ -1790,6 +2039,39 @@
       "bytes": 58168,
       "sha256": "dd1c172c3a02f0dd94d9038703dc359aad2a32474ff5c023a83a740e2c34b77d",
       "htmlTitle": "労働時間・休日 ｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/topics/rousainenkin-slideinfo.html",
+      "examples": [
+        "accbase-same"
+      ],
+      "rules": [
+        "accbase",
+        "accpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 67271,
+      "sha256": "b2fd5ec06b093e2852e4485409cabb0e833874885819bbd987087a41c9169da2",
+      "htmlTitle": "労災年金給付等に係るスライド率等について ｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousaihoken.html",
+      "examples": [
+        "accmed-cash",
+        "accmed-commute",
+        "accmed-way",
+        "accmed-work"
+      ],
+      "rules": [
+        "accdays",
+        "accmed"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 142534,
+      "sha256": "a28795b7c092c8f5d3081b967365068175318419c18efc96d75ffc6e41662e39",
+      "htmlTitle": "主要様式ダウンロードコーナー（労災保険給付関係主要様式） ｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html",
@@ -1823,6 +2105,20 @@
       "bytes": 52245,
       "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
       "htmlTitle": "争議行為について｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=75ac1190&dataType=0&pageNo=1",
+      "examples": [
+        "accbase-floor"
+      ],
+      "rules": [
+        "accbase"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 5492,
+      "sha256": "15977b4f387a0e90273eaf6bb1ab569a3e173b4df8daa2a107b2fbce344aa867",
+      "htmlTitle": "・令和八年八月一日以後の労働者災害補償保険法施行規則第九条第一項第五号に規定する自動変更対象額(◆令和08年07月24日厚生労働省告示第271号)"
     },
     {
       "url": "https://www.mhlw.go.jp/web_magazine/series/20260820.html",

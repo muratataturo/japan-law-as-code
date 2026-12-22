@@ -13892,5 +13892,1706 @@
         ]
       }
     ]
+  },
+  {
+    "file": "accident",
+    "title": "業務中の私的行為を誤って逆に扱う",
+    "before": "if (injuryCause === 'private')",
+    "after": "if (injuryCause !== 'private')",
+    "caught": [
+      "acccover-delivery",
+      "acccover-task",
+      "acccover-site",
+      "acccover-private",
+      "acccover-temp"
+    ],
+    "differences": [
+      {
+        "id": "acccover-delivery",
+        "rule": "acccover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "related",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "acccover-task",
+        "rule": "acccover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "related",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "acccover-site",
+        "rule": "acccover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "related",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "acccover-private",
+        "rule": "acccover",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "related",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "acccover-temp",
+        "rule": "acccover",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "related",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "例外行為中と経路復帰後を入れ替える",
+    "before": "stop === 'during'",
+    "after": "stop === 'returning'",
+    "caught": [
+      "commuteway-during",
+      "commuteway-after"
+    ],
+    "differences": [
+      {
+        "id": "commuteway-during",
+        "rule": "commuteway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "onRoute",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "commuteway-after",
+        "rule": "commuteway",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "onRoute",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "ささいな行為と私的な逸脱を入れ替える",
+    "before": "inside || stop === 'private'",
+    "after": "inside || stop === 'minor'",
+    "caught": [
+      "commuteway-juice",
+      "commuteway-movie"
+    ],
+    "differences": [
+      {
+        "id": "commuteway-juice",
+        "rule": "commuteway",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "onRoute",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "commuteway-movie",
+        "rule": "commuteway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "onRoute",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "指定病院の療養と費用の精算を入れ替える",
+    "before": "const direct = careSite === 'designated'",
+    "after": "const direct = careSite !== 'designated'",
+    "caught": [
+      "accmed-work",
+      "accmed-commute",
+      "accmed-cash",
+      "accmed-way"
+    ],
+    "differences": [
+      {
+        "id": "accmed-work",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第5号",
+            "actual": "第7号（1）"
+          },
+          {
+            "key": "direct",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accmed-commute",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第16号の3",
+            "actual": "第16号の5（1）"
+          },
+          {
+            "key": "direct",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accmed-cash",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第7号（1）",
+            "actual": "第5号"
+          },
+          {
+            "key": "direct",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "accmed-way",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第16号の5（1）",
+            "actual": "第16号の3"
+          },
+          {
+            "key": "direct",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "通勤と業務の費用請求の様式を入れ替える",
+    "before": "'第16号の5（1）' : '第7号（1）'",
+    "after": "'第7号（1）' : '第16号の5（1）'",
+    "caught": [
+      "accmed-cash",
+      "accmed-way"
+    ],
+    "differences": [
+      {
+        "id": "accmed-cash",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第7号（1）",
+            "actual": "第16号の5（1）"
+          }
+        ]
+      },
+      {
+        "id": "accmed-way",
+        "rule": "accmed",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "form",
+            "expected": "第16号の5（1）",
+            "actual": "第7号（1）"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "待期を2日に短縮する",
+    "before": "const waitingDays = 3",
+    "after": "const waitingDays = 2",
+    "caught": [
+      "accdays-five",
+      "accdays-bike",
+      "accdays-three",
+      "accdays-threeway",
+      "accdays-four",
+      "accdays-week",
+      "accdays-floor",
+      "accdays-many"
+    ],
+    "differences": [
+      {
+        "id": "accdays-five",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "subtotal",
+            "expected": 16000,
+            "actual": 24000
+          }
+        ]
+      },
+      {
+        "id": "accdays-bike",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "subtotal",
+            "expected": 10434,
+            "actual": 15651
+          }
+        ]
+      },
+      {
+        "id": "accdays-three",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": null
+          },
+          {
+            "key": "paid",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "accdays-threeway",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": null
+          },
+          {
+            "key": "paid",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "company",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "accdays-four",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "accdays-week",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "subtotal",
+            "expected": 5217,
+            "actual": 10434
+          }
+        ]
+      },
+      {
+        "id": "accdays-many",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waiting",
+            "expected": 3,
+            "actual": 2
+          },
+          {
+            "key": "paid",
+            "expected": 362,
+            "actual": 363
+          },
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "待期中の補償義務の区分を取り違える",
+    "before": "company = incident === 'work' ? waiting : 0",
+    "after": "company = incident === 'commute' ? waiting : 0",
+    "caught": [
+      "accdays-five",
+      "accdays-bike",
+      "accdays-first",
+      "accdays-two",
+      "accdays-three",
+      "accdays-threeway",
+      "accdays-four",
+      "accdays-week",
+      "accdays-floor",
+      "accdays-many"
+    ],
+    "differences": [
+      {
+        "id": "accdays-five",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accdays-bike",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 0,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "accdays-first",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accdays-two",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 0,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "accdays-three",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accdays-threeway",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 0,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "accdays-four",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accdays-week",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 0,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "accdays-many",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "company",
+            "expected": 3,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "待期の3日にも保険から支給する",
+    "before": "amounts.perDay * paid",
+    "after": "amounts.perDay * lostDays",
+    "caught": [
+      "accdays-five",
+      "accdays-bike",
+      "accdays-floor"
+    ],
+    "differences": [
+      {
+        "id": "accdays-five",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "subtotal",
+            "expected": 16000,
+            "actual": 40000
+          }
+        ]
+      },
+      {
+        "id": "accdays-bike",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "subtotal",
+            "expected": 10434,
+            "actual": 26085
+          }
+        ]
+      },
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "subtotal",
+            "expected": 5217,
+            "actual": 20868
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "保険給付だけを四捨五入する",
+    "before": "Math.floor((basis * 60) / 100)",
+    "after": "Math.round((basis * 60) / 100)",
+    "caught": [
+      "accdays-floor",
+      "accpay-split"
+    ],
+    "differences": [
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "benefit",
+            "expected": 3913,
+            "actual": 3914
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5218
+          },
+          {
+            "key": "subtotal",
+            "expected": 5217,
+            "actual": 5218
+          }
+        ]
+      },
+      {
+        "id": "accpay-split",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "benefit",
+            "expected": 3913,
+            "actual": 3914
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5218
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "休業特別支給金を25％に変更",
+    "before": "Math.floor((basis * 20) / 100)",
+    "after": "Math.floor((basis * 25) / 100)",
+    "caught": [
+      "accdays-five",
+      "accdays-bike",
+      "accdays-floor",
+      "accpay-official",
+      "accpay-split",
+      "accpay-low",
+      "accpay-round",
+      "accpay-whole"
+    ],
+    "differences": [
+      {
+        "id": "accdays-five",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2000,
+            "actual": 2500
+          },
+          {
+            "key": "perDay",
+            "expected": 8000,
+            "actual": 8500
+          },
+          {
+            "key": "subtotal",
+            "expected": 16000,
+            "actual": 17000
+          }
+        ]
+      },
+      {
+        "id": "accdays-bike",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 1304,
+            "actual": 1630
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5543
+          },
+          {
+            "key": "subtotal",
+            "expected": 10434,
+            "actual": 11086
+          }
+        ]
+      },
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 1304,
+            "actual": 1630
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5543
+          },
+          {
+            "key": "subtotal",
+            "expected": 5217,
+            "actual": 5543
+          }
+        ]
+      },
+      {
+        "id": "accpay-official",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 1304,
+            "actual": 1630
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5543
+          }
+        ]
+      },
+      {
+        "id": "accpay-split",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 1304,
+            "actual": 1630
+          },
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5543
+          }
+        ]
+      },
+      {
+        "id": "accpay-low",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 870,
+            "actual": 1087
+          },
+          {
+            "key": "perDay",
+            "expected": 3480,
+            "actual": 3697
+          }
+        ]
+      },
+      {
+        "id": "accpay-round",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2000,
+            "actual": 2500
+          },
+          {
+            "key": "perDay",
+            "expected": 8000,
+            "actual": 8500
+          }
+        ]
+      },
+      {
+        "id": "accpay-whole",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 1999,
+            "actual": 2499
+          },
+          {
+            "key": "perDay",
+            "expected": 7998,
+            "actual": 8498
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "保険給付と特別支給金の端数を一度しか落とさない",
+    "before": "perDay: benefit + addition",
+    "after": "perDay: Math.floor((basis * 80) / 100)",
+    "caught": [
+      "accdays-floor",
+      "accpay-split",
+      "accpay-whole"
+    ],
+    "differences": [
+      {
+        "id": "accdays-floor",
+        "rule": "accdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5218
+          },
+          {
+            "key": "subtotal",
+            "expected": 5217,
+            "actual": 5218
+          }
+        ]
+      },
+      {
+        "id": "accpay-split",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "perDay",
+            "expected": 5217,
+            "actual": 5218
+          }
+        ]
+      },
+      {
+        "id": "accpay-whole",
+        "rule": "accpay",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "perDay",
+            "expected": 7998,
+            "actual": 7999
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "12月の事故に誤った暦日数を使用",
+    "before": "injuryMonth === 12 ? 91 : 92",
+    "after": "injuryMonth === 12 ? 92 : 91",
+    "caught": [
+      "accbase-official",
+      "accbase-floor",
+      "accbase-same",
+      "accbase-over",
+      "accbase-last",
+      "accbase-exact"
+    ],
+    "differences": [
+      {
+        "id": "accbase-official",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 92,
+            "actual": 91
+          },
+          {
+            "key": "rounded",
+            "expected": 6522,
+            "actual": 6594
+          },
+          {
+            "key": "basis",
+            "expected": 6522,
+            "actual": 6594
+          }
+        ]
+      },
+      {
+        "id": "accbase-floor",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 92,
+            "actual": 91
+          },
+          {
+            "key": "rounded",
+            "expected": 3261,
+            "actual": 3297
+          }
+        ]
+      },
+      {
+        "id": "accbase-same",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 92,
+            "actual": 91
+          },
+          {
+            "key": "rounded",
+            "expected": 4350,
+            "actual": 4398
+          },
+          {
+            "key": "basis",
+            "expected": 4350,
+            "actual": 4398
+          }
+        ]
+      },
+      {
+        "id": "accbase-over",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 92,
+            "actual": 91
+          },
+          {
+            "key": "rounded",
+            "expected": 4351,
+            "actual": 4398
+          },
+          {
+            "key": "basis",
+            "expected": 4351,
+            "actual": 4398
+          }
+        ]
+      },
+      {
+        "id": "accbase-last",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 91,
+            "actual": 92
+          },
+          {
+            "key": "rounded",
+            "expected": 6594,
+            "actual": 6522
+          },
+          {
+            "key": "basis",
+            "expected": 6594,
+            "actual": 6522
+          }
+        ]
+      },
+      {
+        "id": "accbase-exact",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "calendarDays",
+            "expected": 91,
+            "actual": 92
+          },
+          {
+            "key": "rounded",
+            "expected": 10000,
+            "actual": 9892
+          },
+          {
+            "key": "basis",
+            "expected": 10000,
+            "actual": 9892
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "給付基礎日額を切り捨てる",
+    "before": "Math.ceil(priorWages / calendarDays)",
+    "after": "Math.floor(priorWages / calendarDays)",
+    "caught": [
+      "accbase-official",
+      "accbase-floor",
+      "accbase-over",
+      "accbase-last"
+    ],
+    "differences": [
+      {
+        "id": "accbase-official",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rounded",
+            "expected": 6522,
+            "actual": 6521
+          },
+          {
+            "key": "basis",
+            "expected": 6522,
+            "actual": 6521
+          }
+        ]
+      },
+      {
+        "id": "accbase-floor",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rounded",
+            "expected": 3261,
+            "actual": 3260
+          }
+        ]
+      },
+      {
+        "id": "accbase-over",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rounded",
+            "expected": 4351,
+            "actual": 4350
+          },
+          {
+            "key": "basis",
+            "expected": 4351,
+            "actual": 4350
+          }
+        ]
+      },
+      {
+        "id": "accbase-last",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rounded",
+            "expected": 6594,
+            "actual": 6593
+          },
+          {
+            "key": "basis",
+            "expected": 6594,
+            "actual": 6593
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "8月からの自動変更対象額を改定前に戻す",
+    "before": "const protectionFloor = 4350",
+    "after": "const protectionFloor = 4180",
+    "caught": [
+      "accpay-invalid",
+      "accbase-floor"
+    ],
+    "differences": [
+      {
+        "id": "accpay-invalid",
+        "rule": "accpay",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "accbase-floor",
+        "rule": "accbase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "basis",
+            "expected": 4350,
+            "actual": 4180
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "実費より大きな一部負担金を課す",
+    "before": "Math.min(limit, careTotal)",
+    "after": "Math.max(limit, careTotal)",
+    "caught": [
+      "acccharge-first",
+      "acccharge-day",
+      "acccharge-small",
+      "acccharge-low"
+    ],
+    "differences": [
+      {
+        "id": "acccharge-first",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 200,
+            "actual": 5000
+          }
+        ]
+      },
+      {
+        "id": "acccharge-day",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 100,
+            "actual": 5000
+          }
+        ]
+      },
+      {
+        "id": "acccharge-small",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 199,
+            "actual": 200
+          }
+        ]
+      },
+      {
+        "id": "acccharge-low",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 99,
+            "actual": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "日雇特例被保険者の上限を無視",
+    "before": "workerHealth === 'special' ? 100 : 200",
+    "after": "workerHealth === 'special' ? 200 : 200",
+    "caught": [
+      "acccharge-day",
+      "acccharge-low"
+    ],
+    "differences": [
+      {
+        "id": "acccharge-day",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 100,
+            "actual": 200
+          },
+          {
+            "key": "limit",
+            "expected": 100,
+            "actual": 200
+          }
+        ]
+      },
+      {
+        "id": "acccharge-low",
+        "rule": "acccharge",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": 100,
+            "actual": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "葬祭料の時効を遺族給付と混同",
+    "before": "'被災労働者が亡くなった日の翌日', 2",
+    "after": "'被災労働者が亡くなった日の翌日', 5",
+    "caught": [
+      "accclaim-funeral",
+      "accclaim-death",
+      "accclaim-all"
+    ],
+    "differences": [
+      {
+        "id": "accclaim-funeral",
+        "rule": "accclaim",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "accclaim-death",
+        "rule": "accclaim",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "funeral",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "accclaim-all",
+        "rule": "accclaim",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "funeral",
+            "expected": 2,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "請求の可否と手続助力を混同",
+    "before": "if (difficulty === 'assistance')",
+    "after": "if (difficulty === 'refused')",
+    "caught": [
+      "accassist-refused",
+      "accassist-unable"
+    ],
+    "differences": [
+      {
+        "id": "accassist-refused",
+        "rule": "accassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "claim",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "accassist-unable",
+        "rule": "accassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "support",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "休業4日を四半期報告へ誤分類",
+    "before": "(awayDays ?? 0) >= 4",
+    "after": "(awayDays ?? 0) > 4",
+    "caught": [
+      "injuryreport-four"
+    ],
+    "differences": [
+      {
+        "id": "injuryreport-four",
+        "rule": "injuryreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "timing",
+            "expected": "prompt",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "accident",
+    "title": "報告月が翌年となる境界を1四半期早める",
+    "before": "next = end === 12",
+    "after": "next = end === 9",
+    "caught": [
+      "injuryreport-july",
+      "injuryreport-sept",
+      "injuryreport-oct",
+      "injuryreport-dec"
+    ],
+    "differences": [
+      {
+        "id": "injuryreport-july",
+        "rule": "injuryreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "month",
+            "expected": 10,
+            "actual": 1
+          },
+          {
+            "key": "nextYear",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "injuryreport-sept",
+        "rule": "injuryreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "month",
+            "expected": 10,
+            "actual": 1
+          },
+          {
+            "key": "nextYear",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "injuryreport-oct",
+        "rule": "injuryreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "month",
+            "expected": 1,
+            "actual": 13
+          },
+          {
+            "key": "nextYear",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "injuryreport-dec",
+        "rule": "injuryreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "month",
+            "expected": 1,
+            "actual": 13
+          },
+          {
+            "key": "nextYear",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

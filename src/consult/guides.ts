@@ -1,3 +1,5 @@
+import { injuryGuides, injurySick } from './injury-guides.ts'
+import { emergency } from './immediate.ts'
 import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
 import { textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { needsPicture } from './missing-details.ts'
@@ -51,12 +53,25 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  {
+    id: 'emergency-119',
+    topic: /救急車|119/,
+    goal: /呼びたい|通報/,
+    title: '救急車を呼ぶときの伝え方',
+    answer:
+      '安全な場所から電話で「救急です」と伝え、指令員の質問に沿って、場所、何が起きたか、けが人の様子を知らせてください。住所が分からなければ近くの建物や交差点が目印になります。',
+    limit:
+      'この画面からは通報できません。電話がつながらないときは、周りの人や近くの店に119番通報を頼むか、公衆電話を使ってください。',
+    refs: [],
+    sources: ['ambulance'],
+  },
   ...Object.entries(employmentAdvice).map(([id, g]) => ({
     ...g,
     id: id as EmploymentKey,
     employment: true as const,
   })),
   ...Object.entries(roadAdvice).map(([id, g]) => ({ ...g, id: id as RoadGuideKey, road: true as const })),
+  ...injuryGuides,
   ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
@@ -307,6 +322,8 @@ export function onFootGuide(g: Guide): Guide {
 }
 export function guidesFor(text: string) {
   if (!text.trim() || text.length > 300) return []
+  const alert = emergency(text)
+  if (alert) return guides.filter((g) => g.id === alert)
   // A caption can name a legal concept without identifying a picture.
   // Explain the named concept, never start a decision from the image.
   if (needsPicture(text)) {
@@ -330,6 +347,8 @@ export function guidesFor(text: string) {
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
   const matched = guides.filter((g) => {
+    if (g.id === 'emergency-119') return false
+    if (g.id === 'injury-sick') return injurySick(q)
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
@@ -362,7 +381,8 @@ export function guidesFor(text: string) {
       }
       if (
         i > 0 &&
-        caseContinuation(g.id, line) &&
+        (caseContinuation(g.id, line) ||
+          (g.id.startsWith('injury-') && g.goal.test(line) && !/[別他]件|一方で|別の人/.test(line))) &&
         g.topic.test(prev) &&
         g.goal.test(prev + line) &&
         !g.excludeClause?.test(prev + line)

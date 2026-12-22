@@ -276,6 +276,7 @@ export function GuideList({
       {items.map((g) => (
         <details
           className="guide"
+          data-guide={g.id}
           key={g.id + (g.view ?? '')}
           open={
             overview
