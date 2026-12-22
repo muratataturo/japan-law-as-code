@@ -1,3 +1,4 @@
+import { splitMissingSubject } from '../missing-details.ts'
 import { begin } from './index.ts'
 
 export type Initial = ReturnType<typeof begin>
@@ -71,5 +72,7 @@ export function separateFollowUp(text: string) {
   if ((body !== q || splitRequests(q).length > 1) && substantive(body)) return body
 }
 export function readRequests(question: string): Request[] {
-  return splitRequests(question).map((q) => ({ question: q, initial: begin(q) }))
+  return splitRequests(question)
+    .flatMap(splitMissingSubject)
+    .map((q) => ({ question: q, initial: begin(q) }))
 }

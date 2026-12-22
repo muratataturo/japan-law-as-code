@@ -68,6 +68,14 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     !scope.route
   )
     topics.delete('sidewalk')
+  if (
+    /徐行/.test(s) &&
+    /標識/.test(s) &&
+    /意味|どういう|何を示す|何を表す|標識とは|何キロ/.test(s) &&
+    !/交差点|坂道|カーブ|曲がり角|見通し|必要|義務|どこで|場所/.test(s) &&
+    topics.delete('slowzone')
+  )
+    withheld.push('slowzone')
   if (scope.pathOnly && topics.delete('sidewalk')) withheld.push('sidewalk')
   if (
     requests.has('bikefoot') &&

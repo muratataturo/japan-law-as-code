@@ -1,3 +1,4 @@
+import { needsPicture } from '../missing-details.ts'
 import { articleIntent } from '../articles.ts'
 import { differentRecipientNotice } from './shared.ts'
 import type { TaxChoice } from './tax-sum.ts'
@@ -85,7 +86,7 @@ export function createPlan(question: string, ids: string[], notices: string[] = 
 export function begin(question: string) {
   const text = question.trim()
   const article = articleIntent(text)
-  if (article?.lookup)
+  if (article?.lookup || needsPicture(text))
     return { kind: 'choose' as const, question: text, matches: [], notices: [] as string[] }
   const alternatives = inheritanceExemptionChoices(text)
   if (alternatives) return alternatives

@@ -1,3 +1,4 @@
+import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
@@ -9,6 +10,7 @@ import { roadScope } from './plan/road-context.ts'
 // Keep a short answer separate from a finding that a particular user broke
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
+  ...signAdvice,
   'road-accident': {
     title: '事故が起きたら、まず停止し、人の安全を確保します',
     answer:
@@ -258,6 +260,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   const result = new Set<RoadGuideKey>()
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
+  signAnswers(q, add)
   const scope = roadScope(q)
   const urgent =
     /救護|110番|119番|警察(?:に|へ|を)?(?:呼|通報|連絡|報告)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(

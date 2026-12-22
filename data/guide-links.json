@@ -982,5 +982,29 @@
   "careFee": {
     "title": "厚生労働省　介護保険の加入・認定と利用者負担（1・3ページ）",
     "url": "https://www.mhlw.go.jp/content/12300000/001564291.pdf"
+  },
+  "laborDesk": {
+    "title": "厚生労働省　総合労働相談コーナーと案内の範囲",
+    "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"
+  },
+  "workHotline": {
+    "title": "厚生労働省委託事業　労働条件相談ほっとラインの対象と利用方法",
+    "url": "https://www.check-roudou.mhlw.go.jp/lp/hotline/"
+  },
+  "osakaLabor": {
+    "title": "大阪労働局　総合労働相談コーナーの相談方法と匿名での利用",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/roudoukyoku/kanren_shisetsu/corner.html"
+  },
+  "trafficSigns": {
+    "title": "国土交通省　道路標識一覧（規制標識303・329・330など）",
+    "url": "https://www.mlit.go.jp/road/sign/sign/douro/ichiran.pdf"
+  },
+  "trafficSupplements": {
+    "title": "警視庁　運転の基本ルールと補助標識の例（5ページ）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/torikumi/kotsu_joho/foreigner.files/basic_rules_for_drivers.pdf"
+  },
+  "oneWayCycle": {
+    "title": "警察庁・国土交通省　自転車の規制と車両進入禁止の意味（121ページ）",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/kisei/kisei20240625.pdf"
   }
 }

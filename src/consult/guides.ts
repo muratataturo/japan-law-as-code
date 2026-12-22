@@ -1,3 +1,4 @@
+import { needsPicture } from './missing-details.ts'
 import { bicycleOnFoot } from '../router/road-duties.ts'
 import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
@@ -286,7 +287,7 @@ export function onFootGuide(g: Guide): Guide {
   }
 }
 export function guidesFor(text: string) {
-  if (!text.trim() || text.length > 300) return []
+  if (!text.trim() || text.length > 300 || needsPicture(text)) return []
   const q = text.normalize('NFKC').replace(/\s/g, '')
   // An inline definition such as （以下「対象」という。） stays attached
   // to the remainder of the sentence. Do not turn it into a new request.
