@@ -33,6 +33,14 @@ test('すべてのルールに通常の判定・情報不足・入力エラー�
   }
 })
 
+test('条件分岐で出ない欄を除いても、公開事例は同じ判定に到達できる', () => {
+  for (const e of examples) {
+    const inactive = getRule(e.rule)!.inactive?.(e.facts) ?? []
+    const active = Object.fromEntries(Object.entries(e.facts).filter(([key]) => !inactive.includes(key)))
+    assert.equal(decide(e.rule, active).status, e.status, e.id)
+  }
+})
+
 test('全設例は一意で、期待値・判定・条文が整合する', () => {
   assert.equal(new Set(examples.map((e) => e.id)).size, examples.length)
   for (const e of examples) {

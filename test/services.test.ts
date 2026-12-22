@@ -61,6 +61,10 @@ test('別表第四の行順で、期間、開始前、開始後の上限を独�
   }
 })
 test('端数を保存し、権利販売、不整合、評価未確定で精算額を作らない', () => {
+  assert.equal(
+    decide('svcfee', { service: 'match', phase: 'before', servicePrice: -1, ...eligible }).status,
+    'invalid',
+  )
   assert.deepEqual(decide('svcfee', { ...esthetic, supplied: 35000, servicePrice: 55001 }).values, {
     damage: 2000.1,
     ceiling: 37000.1,

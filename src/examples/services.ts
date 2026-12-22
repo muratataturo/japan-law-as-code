@@ -470,9 +470,9 @@ export const servicesExamples = [
   e(
     'svcfee',
     'negative',
-    '開始前の分岐に負の総額を指定',
+    '開始後に負の総額を指定',
     'invalid',
-    { service: 'match', phase: 'before', servicePrice: -1, applicability: 'standard' },
+    { service: 'match', phase: 'after', servicePrice: -1, supplied: 0, applicability: 'standard' },
     'invalid',
     {},
   ),
