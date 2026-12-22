@@ -8,6 +8,7 @@ import { parentingTopics } from './parenting.ts'
 import { employmentScope } from './employment-context.ts'
 import { workTopics } from './workplace.ts'
 import { reviewContext } from './review-context.ts'
+import { taxMentionOnly } from './tax-questions.ts'
 import { roadTopics } from './road.ts'
 import { outsidePurpose } from './bounds.ts'
 import { grantLanguage } from './shared.ts'
@@ -103,7 +104,9 @@ export function topicsFor(question: string): Intake {
   const s = question.normalize('NFKC').replace(/\s/g, '')
   const named = namedTopics(s)
   if (named) return { topics: named, notices: [] }
-  const pay = salaryIntent(question)
+  const hasSalary = salaryIntent(question)
+  const skipSalary = hasSalary && taxMentionOnly(s, 'salary')
+  const pay = hasSalary && !skipSalary
   const topics = new Map<string, string>()
   const notices = noticePatterns.filter(([pattern]) => pattern.test(s)).map(([, n]) => n)
   function add(id: string, trigger: string) {
@@ -209,7 +212,11 @@ export function topicsFor(question: string): Intake {
     const i = s.indexOf(rule.name)
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
-  const withheld: string[] = []
+  const withheld: string[] = skipSalary ? ['salary'] : []
+  if (topics.has('income') && taxMentionOnly(s, 'income')) {
+    topics.delete('income')
+    withheld.push('income')
+  }
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, withheld)
   parentingTopics(s, topics, notices, withheld)

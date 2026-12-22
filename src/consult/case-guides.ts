@@ -371,7 +371,7 @@ export const caseGuides: Guide[] = [
     title: '森林環境税は全国の森林整備などを支える国税です',
     topic: /森林環境税/,
     goal: forestPurpose,
-    excludeClause: /入湯税|法人の森林|法人市民税/,
+    excludeClause: /入湯税|法人の森林|法人市民税|台帳|証明書/,
     answer:
       '2024年度から、市町村が個人住民税の均等割とあわせて課税対象者1人につき年1,000円を徴収します。森林環境税は国税で、森林環境譲与税の仕組みを通じて自治体に配分されます。',
     limit:
