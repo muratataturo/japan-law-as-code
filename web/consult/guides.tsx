@@ -1,3 +1,4 @@
+import { workLists, checklistText, type WorkList } from '../../src/consult/workplace-views.ts'
 import { useRef, useState, type ReactNode } from 'react'
 import { BookOpenText, ChevronDown, Download, Check } from 'lucide-react'
 import { type Guide, guideLinks, resolveRef } from '../../src/consult/guides.ts'
@@ -51,7 +52,38 @@ function SideIncome() {
   )
 }
 
+function WorkPreparation({ name }: { name: WorkList }) {
+  const [marked, mark] = useState<number[]>([])
+  const { heading, items } = workLists[name]
+  return (
+    <fieldset className="work-list">
+      <legend>{heading}</legend>
+      <div>
+        {items.map((item, i) => (
+          <label key={item}>
+            <input
+              type="checkbox"
+              checked={marked.includes(i)}
+              onChange={(e) => mark(e.target.checked ? [...marked, i] : marked.filter((n) => n !== i))}
+            />
+            <span>{item}</span>
+          </label>
+        ))}
+      </div>
+      <small>チェックは任意で、保存されません。</small>
+    </fieldset>
+  )
+}
 function Answer({ topic }: { topic: Guide }) {
+  if (topic.view && Object.hasOwn(workLists, topic.view)) {
+    const name = topic.view as WorkList
+    return (
+      <>
+        <p>{topic.answer.replace(checklistText(name), '')}</p>
+        <WorkPreparation key={name} name={name} />
+      </>
+    )
+  }
   if (topic.view === 'side-collection') return <SideIncome />
   if (topic.view === 'tax-compare')
     return (
@@ -177,19 +209,21 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
 // In a mixed question the answer stays readable while the next input
 // and its choices remain in reach. Keep every link and the receipt here.
 function GuidePreview({ topic }: { topic: Guide }) {
+  const list = topic.view && Object.hasOwn(workLists, topic.view) ? (topic.view as WorkList) : undefined
   return (
     <article className="guide guide-brief">
       <strong>
         <BookOpenText size={16} />
         {topic.title}
       </strong>
-      <Answer topic={topic} />
+      {list ? <p>{topic.answer.replace(checklistText(list), '')}</p> : <Answer topic={topic} />}
       <details>
         <summary>
-          <span>注意点と根拠</span>
+          <span>{list ? '確認リストと根拠' : '注意点と根拠'}</span>
           <small>{topic.refs.length + topic.sources.length}件</small>
           <ChevronDown size={16} />
         </summary>
+        {list && <WorkPreparation key={list} name={list} />}
         <Basis topic={topic} preview />
       </details>
     </article>
@@ -211,7 +245,7 @@ export function GuideList({
   if (preview && expanded && items.length === 1)
     return (
       <div className="guide-list">
-        <GuidePreview key={items[0].id} topic={items[0]} />
+        <GuidePreview key={items[0].id + (items[0].view ?? '')} topic={items[0]} />
       </div>
     )
   const overview =

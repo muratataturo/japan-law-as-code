@@ -1,3 +1,4 @@
+import { mailedDismissal } from './plan/workplace-help.ts'
 import { fieldError, type Facts, type Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
 import { medicalFacts, childLabels } from './medical.ts'
@@ -237,6 +238,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   // In an ISO date followed by a duration, the final digit before から belongs to
   // the day. Keep ordinary numeric ranges subject to the shared ambiguity guard.
   if (question.length > 300) return {}
+  // The sender's dispatch date is not evidence of receipt.
+  if (rule.id === 'notice' && mailedDismissal(question.normalize('NFKC').replace(/\s/g, ''))) return {}
   const resident = residentFacts(rule.id, question)
   if (resident) return resident
   const family = familyFacts(rule.id, question)

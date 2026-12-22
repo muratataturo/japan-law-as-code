@@ -1,3 +1,4 @@
+import { workplaceHelp } from './plan/workplace-help.ts'
 import { workDesks, deskAnswers } from './named-subjects.ts'
 import { scenarioAnswers, workScenarios } from './work-scenarios.ts'
 import {
@@ -153,9 +154,25 @@ export const employmentAdvice = {
 } satisfies Record<string, Guidance>
 export type EmploymentKey = keyof typeof employmentAdvice
 
-export function employmentAnswers(q: string) {
+export function employmentAnswers(q: string, help = workplaceHelp(q)) {
   const topics = new Set<EmploymentKey>()
   if (/外国法|海外勤務|外国の法律|国外で|海外の会社|国家公務員|地方公務員/.test(q)) return topics
+  if (help.penalty) topics.add('pay-method')
+  if (help.actualHarm || help.transfer || help.minimum || help.pressure) topics.add('labor-desk')
+  if (help.trialExit) topics.add('trial-grounds')
+  if (help.midTerm) topics.add('fixed-pay')
+  if (help.discipline) topics.add('dismissal-validity')
+  if (help.mailed) topics.add('dismissal-days')
+  if (help.requestedLeave) topics.add('leave-timing')
+  if (help.saleLeave) topics.add('leave-buy')
+  if (help.breakOutside) topics.add('break-freedom')
+  if (help.fixedHours) topics.add('part-rules')
+  if (help.parentPressure) topics.add('parent-refusal')
+  if (help.substitute) topics.add('shift-swap')
+  if (help.renew) {
+    topics.add('work-renewal')
+    topics.add('renewal-notice')
+  }
   scenarioAnswers(q, (id) => topics.add(id))
   careAnswers(q, (id) => topics.add(id))
   deskAnswers(q, (id) => topics.add(id))
@@ -186,6 +203,7 @@ export function employmentAnswers(q: string) {
     /代休.{0,16}(?:休日手当|割増賃金|休日労働|休日出勤)|休日(?:出勤|労働).{0,14}代休/.test(q)
   )
     topics.add('shift-swap')
+  if (help.compensation) topics.delete('dismissal-validity')
   if (postedRules.test(q)) topics.add('work-access')
   if (
     /(?:給料|賃金|給与)(?:の|は|を|の?額や|の?金額や)?(?:支払[い]?方法|払い方|支払い?の原則|支払い?の?5原則|現金で|振り?込(?:み|んで)|全額払い|直接払い|毎月)/.test(

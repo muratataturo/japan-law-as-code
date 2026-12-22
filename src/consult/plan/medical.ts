@@ -174,7 +174,8 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     else if (application.test(s) || /振込|振り?込|いつまでに/.test(s)) drop('childage')
     const missedDeposit =
       /(?:振り?込まれ|入金され|支給され|届い|振り?込んでくれ)(?:て(?:い|おり)?)?(?:い?な[いかく]|ません|ず|いません)|未(?:入金|振込|支給)|振込が(?:ない|ありません)|振込先の変更/
-    const payMonth = /(?:もら|貰|受け取)える(?:のは)?(?:何月|月(?!額|分))|いつもらえる/
+    const payMonth =
+      /(?:振り?込(?:み)?|支払(?:い)?|支給|入金)(?:予定|する)?日(?:は|が|って|を)?(?:何日|何月|いつ|教えて|知りたい|と(?:金額|月額|いくら|額)|$|[。!?])|(?:もら|貰|受け取)える(?:のは)?(?:何月|月(?!額|分))|いつもらえる/
     if (
       (payMonth.test(s) ||
         /いつ(?:振り?込|支払|もらえる|支給)|(?:支給|振り?込|支払|入金)(?:み|い|は|月)?(?:いつ|何月|月|何回)|年に何回|支払期月/.test(
@@ -196,6 +197,18 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
       !topics.has('childage')
     )
       add('childrequest', child)
+    const olderChild =
+      /大学生(?:年代|でない|ではない|でなくても|に限)|学生(?:でない|ではない|でなくても)|18歳.{0,8}22歳|高校卒業後|(?:19|2[0-2])歳|進学していない|進学していません/.test(
+        s,
+      ) &&
+      /加算|数え|含(?:め|ま)|カウント|対象に(?:なる|なり)|多子|何人目|第[3三]子/.test(s) &&
+      !/所得制限|世帯主変更|受給者変更/.test(s)
+    if (olderChild) add('childage', child)
+    if (
+      (olderChild || /額改定.{0,20}(?:持ち物|書類|持参|添付|必要なもの|必要な物|持っていく)/.test(s)) &&
+      !/月額|いくら|何円|金額|支給額|計算|総額|試算/.test(s)
+    )
+      drop('childamount')
     if (/3歳で減|3歳にな/.test(s) && !/申請|請求/.test(s)) drop('childrequest')
     if (
       forms.test(s) ||

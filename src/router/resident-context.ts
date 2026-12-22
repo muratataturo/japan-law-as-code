@@ -55,6 +55,14 @@ export function compareLocalRate(q: string) {
     )
   )
 }
+export function payrollCorrection(s: string) {
+  return (
+    personal.test(s) &&
+    /ミス|過大|間違|誤[りっ]|引きすぎ|多く引かれ|誤徴収/.test(s) &&
+    (withholding.test(s) || /給与明細/.test(s)) &&
+    !/保険料|年金|確定申告|給与支払報告|源泉徴収票/.test(s)
+  )
+}
 export function comparePension(q: string) {
   return (
     personal.test(q) &&
@@ -182,6 +190,7 @@ export function residentContext(s: string) {
         skip('resident-salary', 'resident-direct')
       }
     }
+    if (payrollCorrection(s)) add('resident-enquiry')
     if (pension && !/源泉徴収票|遺族年金|障害年金|介護|国保/.test(s)) {
       if (comparePension(s)) add('local-tax-pension')
       else if (

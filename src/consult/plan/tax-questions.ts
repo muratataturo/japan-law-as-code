@@ -1,4 +1,4 @@
-import { compareLocalRate, difference, sidePay } from '../../router/resident-context.ts'
+import { compareLocalRate, difference, payrollCorrection, sidePay } from '../../router/resident-context.ts'
 import { onlyResidentProcedure } from '../../router/resident.ts'
 
 // A tax named on a document, a question about liability and a request for an
@@ -53,6 +53,7 @@ function salaryRequest(s: string, whole: string) {
       !hasEarnings &&
       difference.test(s) &&
       !/金額|年収|手取り|税額|何円|いくら|贈与|相続|試算|概算|内訳/.test(s)) ||
+    (payrollCorrection(s) && !/年収|手取り|いくら|何円|計算/.test(s)) ||
     compareLocalRate(s) ||
     sidePay.test(s) ||
     /退職金|退職所得|退職手当|年金からの特別徴収|家屋敷課税/.test(s)

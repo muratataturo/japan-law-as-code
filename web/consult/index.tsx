@@ -855,7 +855,13 @@ function Single({
                       items={separate}
                       preview={
                         session.rule.id === 'salary' ||
-                        separate.some((g) => 'pension' in g || contextGuides.includes(g))
+                        separate.some(
+                          (g) =>
+                            'pension' in g ||
+                            g.view?.startsWith('work-') ||
+                            g.id === 'shift-swap' ||
+                            contextGuides.includes(g),
+                        )
                       }
                       expanded={
                         !last &&
@@ -869,7 +875,7 @@ function Single({
                       <Overview
                         ids={[session.rule.id]}
                         question={session.question}
-                        expanded
+                        expanded={!separate.some(g=>g.view?.startsWith('work-'))}
                         open={setArticle}
                         related={related.length ? <GuideList items={related} /> : undefined}
                       />

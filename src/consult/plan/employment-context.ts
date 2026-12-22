@@ -1,3 +1,4 @@
+import { workplaceHelp } from './workplace-help.ts'
 import {
   requestedCarePeriods,
   careBenefitIntent,
@@ -234,6 +235,34 @@ export function employmentScope(s: string, topics: Map<string, string>, withheld
     )
   )
     drop('break')
+  const help = workplaceHelp(s)
+  if (
+    (help.trialExit || help.midTerm) &&
+    !/民法|満了日は|いつまで|何日まで|何か月後|何日後|何ヶ月後|初日算入|期限を計算/.test(s)
+  )
+    drop('period')
+  if (help.minimum && !/いくら|何円|時給(?:が|は)?[0-9]|計算|確認したい|最低額|違反ですか/.test(s))
+    drop('wage')
+  if (
+    (help.saleLeave || help.requestedLeave || help.careWage) &&
+    !/付与日数|比例付与|何日付与|何日(?:もらえ|取れ)|(?:年休|有給休暇|有休)(?:を|は|が|も)?何日/.test(s)
+  )
+    drop('leave')
+  if (help.fixedHours && !/何人|人数|常時|人以上|作成義務/.test(s)) drop('regulations')
+  if (
+    help.parentPressure &&
+    !/産後.{0,10}(?:何日|何週|いつ|仕事|復職|就業|働)|出産後.{0,9}(?:働|何週|復職|就業)/.test(s)
+  )
+    drop('postpartum')
+  if (help.conversion) add('conversion', /無期/)
+  if (help.overLimit) add('familyexempt', /残業|所定外労働/)
+  if (help.mailed) add('notice', /解雇|クビ/)
+  if (help.substitute) add('premium', /休日出勤手当|休日手当|割り?増|上乗せ/)
+  if (help.sick) add('sick', /休職|会社を休|仕事を休|無給|休業|欠勤/)
+  if (help.jobLoss) {
+    add('jobqual', /失業(?:保険|手当|給付)|基本手当/)
+    add('jobdays', /失業(?:保険|手当|給付)|基本手当/)
+  }
   if (serviceWork(s) && !/年収|給与収入|手取り|給与の税|給与所得税を計算|住民税(?:は|を)?いくら/.test(s))
     drop('salary')
   if (partRules(s) && !/何人|人数|常時|人以上|従業員\d|労働者\d|事業場ごと|作成義務の基準/.test(s))

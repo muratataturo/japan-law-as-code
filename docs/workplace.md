@@ -80,3 +80,36 @@ npm run prove
 | 介護休業の規定がないと断られた。何日まで休める？ | [取得の条件](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/kaigo/leave/index.html)と労使協定による除外を確認します。日数・回数も聞かれた場合だけ、同じ家族の取得予定などを追加で確認します |
 
 [質問の切り分け](../src/consult/plan/employment-context.ts)・[説明の根拠](../src/consult/work-scenarios.ts)・[賃金と休憩の説明](../src/consult/employment-guides.ts)・[12組の順序を両方試す検査](../test/work-scenarios.test.ts)・[ブラウザでの確認](../e2e/employment.spec.ts)で追跡できます。第3回の外部設問は改善の材料として使ったため、同じ設問での再検査と初見の成績を区別します。
+
+## 困りごとから相談する
+
+[質問を入力する](https://muratataturo.github.io/japan-law-as-code/#ask)と、手続や窓口を知りたい場合は根拠のある案内を表示します。個別の判定に進む場合は、不足している条件を確認します。
+
+| 入力例 | 最初に確かめること |
+| --- | --- |
+| 仕事でミスをして、修理代を給料から引かれた | [あらかじめ決めた違約金・賠償額](https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q6.html)、[実際の損害と天引き](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/koyou/q8.html)を分けます。明細や会社の説明を確認するリストを表示します。 |
+| 職場でいじめを受けた。社内では話しにくい | [外部の相談窓口](https://www.no-harassment.mhlw.go.jp/inquiry-counter/)と[メモの例](https://www.no-harassment.mhlw.go.jp/worry/)を表示します。記録がそろう前でも相談できます。 |
+| 時給が最低賃金を下回る。どこに相談すればいい？ | [勤務先を管轄する監督署など](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43880.html)を案内します。金額も聞かれたら、別途、賃金の比較を始めます。 |
+| 退職届を書けと言われた。試用期間の満了時で困っている | [退職勧奨](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q8.html)に応じるか、解雇が告げられたかを分けて確認します。 |
+| 解雇通知書を30日前に発送したが返送された。予告手当はどうなる？ | [通知の到達が問題になる例](https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/kantoku/dl/syugyo_03.pdf#page=7)を表示します。発送日や無断欠勤の日数は予告日数に使いません。 |
+| 休憩中の外出に許可は必要？ | [休憩の自由利用と許可制・届出制の考え方](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q1.html)を案内します。休憩時間が何分かを確認する質問を添えると計算にも進めます。 |
+| 代休を取ったら休日出勤手当は出ない？ | 振替休日と代休の違いを示し、法定休日か、深夜だったかを確認します。 |
+| 育児中に残業を免除してもらえる？ | [所定外労働の制限](https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/unscheduled/)を確認します。時間外労働の上限や残業代とは別の制度です。 |
+| 休職中の給与がなく手術後の生活費が心配 | [協会けんぽの傷病手当金](https://www.kyoukaikenpo.or.jp/faq/benefit/002/index.html)について、業務外の傷病か、加入や給与などの条件を確認します。 |
+| 児童手当の支給月と金額を知りたい | [支給月と月額](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai)を分けて確認します。個別の入金日は支給元の案内を確認してください。 |
+
+天引き・ハラスメント・解雇通知のリストは、自分の手元で確認するために使えます。チェックの有無は判定に影響しません。「案内と根拠を保存」には説明と項目を収め、相談文やチェック状態を入れません。個人名、勤務先、診断書、給与明細を送る必要はありません。
+
+### 検査の読み方
+
+[第6回の外部質問](external-sixth-results.md)で使った長野県の労働相談47問と堺市の児童手当25問を、改善後にもう一度検査しました。既存の判定・案内が必要な労働28問と児童手当6問で、必要な項目の組み合わせに一致しました。労働の対象外19問のうち1問で、社会保険の質問に厚生年金の案内も出ました。採点基準は変えず、追加の案内として記録します。
+
+生活相談全体の再検査では、税を含む183問のうち従来の判定や案内の対象が79問です。79問で期待した組み合わせに一致し、候補にしない値も含む32項目を照合しました。設問を確認した上での改修で、初めて受ける質問の精度は別に測る必要があります。個々の相談への結論、判決や有効性の正しさはこの集計では評価していません。
+
+[照合の準備](external-sixth-sample.md#原本からの照合)後、次のコマンドで現在の応答を確認できます。後の版では項目の追加により数値が変わります。
+
+```sh
+npm run -s external:sixth:practice -- --details
+node --test test/workplace-help.test.ts test/guides.test.ts
+npm run e2e -- e2e/workplace-help.spec.ts
+```

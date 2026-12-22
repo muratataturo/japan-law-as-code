@@ -1086,5 +1086,41 @@
   "taxSlipSample": {
     "title": "横浜市　納税通知書・納付書兼納付済通知書の様式（PDF）",
     "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/shizeikanren/shizei-yoshiki-yoko.files/0017_20251001.pdf"
+  },
+  "workPenalty": {
+    "title": "厚生労働省　不良品と損害賠償の予定、賃金からの控除",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q6.html"
+  },
+  "workOffset": {
+    "title": "厚生労働省　実損害と賃金の相殺、控除の例外",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/koyou/q8.html"
+  },
+  "workRuleEffect": {
+    "title": "厚生労働省　就業規則と懲戒処分の周知に関する裁判例",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/shogu/kisoku.html"
+  },
+  "workMinimum": {
+    "title": "厚生労働省　最低賃金制度と最低額未満の合意の効力",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43880.html"
+  },
+  "workHarassment": {
+    "title": "厚生労働省　職場のハラスメントの相談先",
+    "url": "https://www.no-harassment.mhlw.go.jp/inquiry-counter/"
+  },
+  "workMemo": {
+    "title": "厚生労働省　ハラスメントに悩む人の記録と相談",
+    "url": "https://www.no-harassment.mhlw.go.jp/worry/"
+  },
+  "workDelivery": {
+    "title": "厚生労働省　契約の更新・解除、解雇の意思表示と到達（PDF 7枚目、本文10頁）",
+    "url": "https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/kantoku/dl/syugyo_03.pdf"
+  },
+  "workOut": {
+    "title": "厚生労働省　休憩中の外出と許可制・届出制",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q1.html"
+  },
+  "workInvite": {
+    "title": "厚生労働省　退職勧奨と本人の意思",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q8.html"
   }
 }

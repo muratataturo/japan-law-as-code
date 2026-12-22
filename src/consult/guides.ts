@@ -12,7 +12,8 @@ import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
-import { residentDetail, type ResidentView } from './resident-views.ts'
+import { residentDetail, workerDetail, type GuideView } from './guide-views.ts'
+import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { residentGuides } from './resident-guides.ts'
 import { taxGuides } from './tax-guides.ts'
@@ -31,7 +32,7 @@ export type Guidance = {
   refs: string[]
   sources: SourceKey[]
 }
-export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | ResidentView } & (
+export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | GuideView } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -326,7 +327,8 @@ export function guidesFor(text: string) {
   const phrases = residentPhrases(lines)
   const resident = phrases.map(residentContext)
   const road = roadAnswers(q)
-  const employment = employmentAnswers(q)
+  const work = workplaceHelp(q)
+  const employment = employmentAnswers(q, work)
   const matched = guides.filter((g) => {
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
@@ -392,6 +394,7 @@ export function guidesFor(text: string) {
     })
   })
   return matched.map((g) => {
+    if ('employment' in g) return workerDetail(g, work)
     if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
     if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)
     if (!g.id.startsWith('resident-') || !('topic' in g)) return g

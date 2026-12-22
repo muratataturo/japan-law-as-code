@@ -1940,5 +1940,68 @@
     "sha256": "9fdc32be5790f5965ef786289a40d9d6de9f406686e8db60de1122d1ec632f3f",
     "bytes": 193864,
     "checked": "2026-12-22"
+  },
+  "workPenalty": {
+    "title": "厚生労働省　不良品と損害賠償の予定、賃金からの控除",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q6.html",
+    "sha256": "1276d6c5795906d34232bd17b802b98be30d3d3a68852027a95c54325fbe95db",
+    "bytes": 16984,
+    "checked": "2026-12-23"
+  },
+  "workOffset": {
+    "title": "厚生労働省　実損害と賃金の相殺、控除の例外",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/koyou/q8.html",
+    "sha256": "26782ea6565bc1ec4b16cafd7ad2224539800d8f0b135f82555067e72b3372af",
+    "bytes": 22999,
+    "checked": "2026-12-23"
+  },
+  "workRuleEffect": {
+    "title": "厚生労働省　就業規則と懲戒処分の周知に関する裁判例",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/shogu/kisoku.html",
+    "sha256": "980fab2977fff73ca84cfb5c1fe5e39d0a6a87d17b628e5bcee142b2ccf94668",
+    "bytes": 12571,
+    "checked": "2026-12-23"
+  },
+  "workMinimum": {
+    "title": "厚生労働省　最低賃金制度と最低額未満の合意の効力",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43880.html",
+    "sha256": "dc3fa77776ba6ccd42a55988c7ddf79a61f8ea03e27fd441af111d3771f56485",
+    "bytes": 51070,
+    "checked": "2026-12-23"
+  },
+  "workHarassment": {
+    "title": "厚生労働省　職場のハラスメントの相談先",
+    "url": "https://www.no-harassment.mhlw.go.jp/inquiry-counter/",
+    "sha256": "06ae4a25cb3e6ded90338d56e13e80e7bbdc4752427529f481bbf9490b0688e7",
+    "bytes": 414505,
+    "checked": "2026-12-23"
+  },
+  "workMemo": {
+    "title": "厚生労働省　ハラスメントに悩む人の記録と相談",
+    "url": "https://www.no-harassment.mhlw.go.jp/worry/",
+    "sha256": "d63f123690b23ab9967a95137b535cee8c28446bb4165e42786b5d9e622ed863",
+    "bytes": 472453,
+    "checked": "2026-12-23"
+  },
+  "workDelivery": {
+    "title": "厚生労働省　契約の更新・解除、解雇の意思表示と到達（PDF 7枚目、本文10頁）",
+    "url": "https://www.mhlw.go.jp/new-info/kobetu/roudou/gyousei/kantoku/dl/syugyo_03.pdf",
+    "sha256": "3a4e31173923247ed745fbc772aa3462dca1bb34fd518ad52dbba6eeb1919a01",
+    "bytes": 1033315,
+    "checked": "2026-12-23"
+  },
+  "workOut": {
+    "title": "厚生労働省　休憩中の外出と許可制・届出制",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q1.html",
+    "sha256": "4ad1ce5266577a1652ca049a908bcbf060a33e39cd3d58692a01b03d0f8abdf1",
+    "bytes": 14637,
+    "checked": "2026-12-23"
+  },
+  "workInvite": {
+    "title": "厚生労働省　退職勧奨と本人の意思",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/kaiko/q8.html",
+    "sha256": "5d148f4aadf94312d441ff48e9f56fba71f84b3a7fd967db672d2b4005ca609b",
+    "bytes": 17822,
+    "checked": "2026-12-23"
   }
 }

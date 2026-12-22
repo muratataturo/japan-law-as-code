@@ -1,4 +1,4 @@
-import type { Guidance, Guide } from './guides.ts'
+import type { Guidance } from './guides.ts'
 import { sidePay, difference } from '../router/resident-context.ts'
 
 export const taxYears = {
@@ -143,22 +143,3 @@ export const residentViews = {
   },
 } satisfies Record<string, View>
 export type ResidentView = keyof typeof residentViews
-export function validResidentView(id: string, view: unknown): view is ResidentView {
-  return (
-    typeof view === 'string' &&
-    Object.hasOwn(residentViews, view) &&
-    residentViews[view as ResidentView].id === id
-  )
-}
-export function useResidentView(guide: Guide, view: ResidentView): Guide {
-  if (!validResidentView(guide.id, view)) throw Error('この案内には指定された説明がありません。')
-  const { title, answer, limit, sources, refs } = residentViews[view]
-  return { ...guide, title, answer, limit, sources, refs, view }
-}
-export function residentDetail(guide: Guide, lines: string[]) {
-  for (const k of Object.keys(residentViews) as ResidentView[]) {
-    if (guide.id === residentViews[k].id && lines.some((s) => residentViews[k].when(s)))
-      return useResidentView(guide, k)
-  }
-  return guide
-}

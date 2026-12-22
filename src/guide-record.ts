@@ -1,15 +1,14 @@
 import { articleRecord, identical, selectArticle } from './article-record.ts'
 import { guides, resolveRef, guideLinks, onFootGuide, type Guide } from './consult/guides.ts'
 import type { ArticleText, VolumeEntry } from './law-volume.ts'
-import { useResidentView, validResidentView } from './consult/resident-views.ts'
+import { useGuideView, validGuideView } from './consult/guide-views.ts'
 import { asOf } from './source.ts'
 
 type Load = (v: VolumeEntry) => Promise<ArticleText[]>
 export async function guideRecord(id: string, read: Load, view?: Guide['view']) {
   const base = guides.find((g) => g.id === id)
   if (!base) throw Error('案内が見つかりません。')
-  const guide =
-    view === 'on-foot' ? onFootGuide(base) : view !== undefined ? useResidentView(base, view) : base
+  const guide = view === 'on-foot' ? onFootGuide(base) : view !== undefined ? useGuideView(base, view) : base
   const { title, answer, limit } = guide
   const references = await Promise.all(
     guide.refs.map(async (ref) => {
@@ -40,7 +39,7 @@ export async function verifyGuide(raw: unknown, read: Load) {
   if (
     data.view !== undefined &&
     !(data.view === 'on-foot' && data.id === 'bike-stop') &&
-    !validResidentView(data.id!, data.view)
+    !validGuideView(data.id!, data.view)
   )
     return false
   // Rebuild only from local identifiers. User-supplied URLs, file names and data
