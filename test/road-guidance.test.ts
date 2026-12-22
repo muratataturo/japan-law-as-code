@@ -95,7 +95,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
   assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
 })
 test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
-  assert.equal(Object.keys(roadAdvice).length, 44)
+  assert.equal(Object.keys(roadAdvice).length, 48)
   for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
     assert.deepEqual(advice(q), ['bike-capacity'])
   for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])
@@ -437,4 +437,68 @@ test('自転車の警音器を使う場面では義務も危険も推測しな�
   assert.deepEqual(advice(q), [])
   assert.deepEqual(roadFacts('horn', q), {})
   assert.deepEqual(roadFacts('horn', '自転車のベルを鳴らす。急な危険を避けるためかもしれない'), {})
+})
+
+test('通行方向の理由、横断歩道の定義、管制の仕組みを具体的な通行義務と区別する', () => {
+  const prompts = [
+    ['どうして人は右側で車は左側を通るの？', 'road-facing'],
+    ['日本の車は左側。歩行者はなぜ右側通行？', 'road-facing'],
+    ['対面交通とは何ですか', 'road-facing'],
+    ['歩行者はいつから右側通行になったのですか', 'road-facing'],
+    ['横断歩道って何ですか。由来も知りたい', 'road-zebra'],
+    ['横断歩道の歴史について教えて', 'road-zebra'],
+    ['なぜ信号機は三色なの？', 'road-signal-origin'],
+    ['交通管制センターでは具体的に何をするの？', 'road-control'],
+  ]
+  for (const [q, id] of prompts) {
+    assert.deepEqual(advice(q), [id], q)
+    assert.deepEqual(selected(q), [], q)
+    assert.equal(clarify(q), undefined, q)
+  }
+  for (const q of [
+    '歩道がある道では人は右側通行なの？',
+    '歩く人は道路の左側？右側？',
+    '歩道がない場所で歩行者はどっちを歩く？',
+  ]) {
+    assert.deepEqual(selected(q), ['walkedge'], q)
+    assert.deepEqual(advice(q), ['road-walk'], q)
+  }
+  const stop = '横断歩道とは何メートル離れて停めればいい？'
+  assert.deepEqual(advice(stop), [])
+  assert.deepEqual(selected(stop), ['nostop'])
+  assert.deepEqual(advice('自転車の右側通行はなぜ危険？'), ['bike-reverse'])
+  for (const q of [
+    '自転車で歩道を通れる場合は？別件で歩行者はなぜ右側通行？',
+    '歩行者はなぜ右側通行？それと自転車で歩道を通れる場合は？',
+  ]) {
+    assert.deepEqual(selected(q), ['sidewalk'])
+    assert.deepEqual(new Set(advice(q)), new Set(['road-facing', 'bike-lane']))
+  }
+  for (const q of [
+    '横断歩道って何色？',
+    '横断歩道とは何が違うの？',
+    '交通管制センターの求人にはどんな仕事があるの？',
+    '信号機の点滅が始まるのは何時？',
+    '左側通行の国があるのはなぜ？',
+    '対面通行区間の渋滞はどうして起こるの？',
+  ]) {
+    assert.deepEqual(advice(q), [], q)
+    assert.deepEqual(selected(q), [], q)
+    assert.equal(clarify(q), undefined, q)
+  }
+})
+
+test('規制の通行止めと車を止める質問を混ぜない', () => {
+  for (const q of [
+    'この横断歩道はいつから通行止め？',
+    '交差点付近の通行止めはいつまで？',
+    '踏切の通行止めの解除予定は？',
+    '車庫の入口の前が通行止めです。いつまで？',
+  ]) {
+    assert.deepEqual(advice(q), ['road-info'], q)
+    assert.deepEqual(selected(q), [], q)
+  }
+  const mixed = '交差点の通行止めはいつまで？別件で横断歩道のそばに車を止めてもいいですか？'
+  assert.deepEqual(advice(mixed), ['road-info'])
+  assert.deepEqual(selected(mixed), ['nostop'])
 })

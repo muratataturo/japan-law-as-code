@@ -942,5 +942,13 @@
   "depositMeaning": {
     "title": "厚生労働省　委託による貯蓄金の管理",
     "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_35.html"
+  },
+  "trafficStart": {
+    "title": "警察庁　昭和52年警察白書・道路交通取締法と対面交通の実施",
+    "url": "https://www.npa.go.jp/hakusyo/s52/s520600.html"
+  },
+  "trafficSchool": {
+    "title": "宮城県警察　交通のしくみと歩行者の安全（Q27～32）",
+    "url": "https://www.police.pref.miyagi.jp/koho/kids/qa/question.html"
   }
 }

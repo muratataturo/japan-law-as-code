@@ -2,6 +2,8 @@ import { outsideCyclePassing, unrelatedRoadUse } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
+import { humanSide } from '../router/traffic-explanation.ts'
+import { trafficBackground, trafficExplanations } from './traffic-explanations.ts'
 import { roadScope } from './plan/road-context.ts'
 
 // Keep a short answer separate from a finding that a particular user broke
@@ -34,6 +36,7 @@ export const roadAdvice = {
     sources: ['roadReport', 'roadHoles', 'roadAccident'],
   },
   ...roadServices,
+  ...trafficBackground,
   ...bicycleGuides,
   'bike-lane': {
     title: '自転車は車道の左側が原則です',
@@ -277,6 +280,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   )
     add('road-accident')
   roadServiceAnswers(q, add)
+  trafficExplanations(q, add)
   if (!scope.earlier && ticket.test(q) && pay.test(q) && !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q))
     add('road-payment')
   if (
@@ -301,7 +305,8 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     add('bike-passing')
   if (
     !scope.riding &&
-    /徒歩|歩行者|歩いて|歩く(?:とき|場合|時)/.test(q) &&
+    (/徒歩|歩行者|歩いて|歩く(?:とき|場合|時)|歩く人/.test(q) || humanSide.test(q)) &&
+    (!result.has('road-facing') || /歩道|路側帯/.test(q)) &&
     /(?<!横断)歩道(?!橋)|路側帯|道路の?(?:どちら|どっち|右|左)|通行位置/.test(q) &&
     !/自転車|バイク|車椅子|車いす|横断歩道|事故|賠償|通行止め|駐車|停車|危険箇所/.test(q)
   )
