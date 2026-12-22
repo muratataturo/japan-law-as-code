@@ -55,6 +55,10 @@ function isPublisher(u: URL) {
       u.hostname === 'www.kokusen.go.jp' ||
       u.hostname === 'www.city.osaka.lg.jp' ||
       u.hostname === 'www.police.pref.kanagawa.jp' ||
+      u.hostname === 'www.city.minokamo.lg.jp' ||
+      u.hostname === 'www.city.itabashi.tokyo.jp' ||
+      u.hostname === 'www.city.ogaki.lg.jp' ||
+      u.hostname === 'faq.city.kobe.lg.jp' ||
       u.hostname === 'www.city.taito.lg.jp' ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||

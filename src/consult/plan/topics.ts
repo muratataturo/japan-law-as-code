@@ -19,6 +19,8 @@ import { calendarTopics } from './calendar.ts'
 import { loanLanguage, membership, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
+import { taxList } from '../../router/tax-list.ts'
+import { residentCases } from '../../router/resident-cases.ts'
 import { compareLocalRate } from '../../router/resident-context.ts'
 import { salary } from '../salary/model.ts'
 import { salaryIntent, salaryWarnings } from './salary-input.ts'
@@ -108,7 +110,8 @@ export function topicsFor(question: string): Intake {
   const named = namedTopics(s)
   if (named) return { topics: named, notices: [] }
   const hasSalary = salaryIntent(question)
-  const skipSalary = hasSalary && taxMentionOnly(s, 'salary')
+  const list = taxList(s)
+  const skipSalary = hasSalary && !list && taxMentionOnly(s, 'salary')
   const pay = hasSalary && !skipSalary
   const topics = new Map<string, string>()
   const notices = noticePatterns.filter(([pattern]) => pattern.test(s)).map(([, n]) => n)
@@ -216,6 +219,10 @@ export function topicsFor(question: string): Intake {
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
   const withheld: string[] = skipSalary ? ['salary'] : []
+  for (const id of residentCases(s).stop) {
+    topics.delete(id)
+    if (!withheld.includes(id)) withheld.push(id)
+  }
   if (topics.has('income') && taxMentionOnly(s, 'income')) {
     topics.delete('income')
     withheld.push('income')
@@ -299,7 +306,11 @@ export function topicsFor(question: string): Intake {
     }
   }
   for (const [id, label] of topics) {
-    const reason = outsidePurpose(s, id, topics)
+    const listedSalary =
+      id === 'salary' &&
+      list &&
+      (topics.has('resplace') || topics.has('payfile') || topics.has('townfile') || topics.has('yearadjust'))
+    const reason = listedSalary ? undefined : outsidePurpose(s, id, topics)
     if (reason) {
       if (!notices.includes(reason.message)) notices.push(reason.message)
       if (reason.remove) {
@@ -327,6 +338,10 @@ export function topicsFor(question: string): Intake {
       topics.delete(id)
     }
   }
+  if (topics.has('resplace') && topics.has('salary'))
+    notices.push(
+      '給与の試算は2026年分の所得税と2027年度の住民税です。転居後の納付先は、通知書にある年度の1月1日を基準に別に確認します。',
+    )
   const at = (label: string) => (s.includes(label) ? s.indexOf(label) : s.length)
   return {
     ...(withheld.length ? { withheld } : {}),

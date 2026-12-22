@@ -7,6 +7,7 @@ import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
 import { BenefitComparison } from './death-benefits.tsx'
 import { Deadlines, deadlineIndex } from './deadlines.tsx'
 import { ResidentComparison } from './resident.tsx'
+import { TaxAgenda, hasTaxAgenda } from './tax-agenda.tsx'
 import { TaxSumPanel } from './tax-sum.tsx'
 import { Overview, TopicNote } from './overview.tsx'
 import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
@@ -174,7 +175,9 @@ export function PlanBoard({
                   ? '手続きと期限'
                   : explain && difference
                     ? '制度の違い'
-                    : 'テーマ別の要点'}
+                    : hasTaxAgenda(plan)
+                      ? '確認する税金と手続き'
+                      : 'テーマ別の要点'}
         </h2>
         <span>
           {done} / {total} 確認済み
@@ -183,6 +186,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <TaxAgenda plan={plan} choose={choose} />
       {deadlines && <Deadlines rows={deadlines} choose={choose} />}
       {(focus || started) && (
         <SchoolCalendar key={'school-' + plan.question} plan={plan} update={update} open={open} />

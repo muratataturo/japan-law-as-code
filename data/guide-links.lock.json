@@ -2088,5 +2088,47 @@
     "sha256": "4d60a5c386413a0cd2f743fb4258eee63665df3cc89e43a832cebc737778bc25",
     "bytes": 103181,
     "checked": "2026-12-23"
+  },
+  "taxFirstPay": {
+    "url": "https://www.city.minokamo.lg.jp/soshiki/20/2212.html",
+    "title": "美濃加茂市　就職・退職と市・県民税",
+    "sha256": "db660c8b44021692661e280c320a5be0e2b193ab831b4e9404a3dbec91d7aeb8",
+    "bytes": 19316,
+    "checked": "2026-12-23"
+  },
+  "taxPensionOnly": {
+    "url": "https://www.city.itabashi.tokyo.jp/faq/tetsuduki/zei/juminhyo/1000993.html",
+    "title": "板橋区　公的年金のみの場合の住民税申告",
+    "sha256": "43b63228394bad552037c09a2b1382bd1eb936fe7bbef367b59d71c94cb41a20",
+    "bytes": 28664,
+    "checked": "2026-12-23"
+  },
+  "taxSeverance": {
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1420.htm",
+    "title": "国税庁　退職金を受け取ったとき（退職所得）",
+    "sha256": "daef0c400c24bbe4b4b5414d8462b175126e3b5ac42f7fdced6b3bc50b5d8fb9",
+    "bytes": 22332,
+    "checked": "2026-12-23"
+  },
+  "taxFamily": {
+    "url": "https://www.city.ogaki.lg.jp/0000001834.html",
+    "title": "大垣市　扶養と市・県民税、収入がない場合の申告",
+    "sha256": "a0099a0db9554e5708e184b99c30ef7218f9480cd2b5363e4f0261aab4e5646f",
+    "bytes": 35765,
+    "checked": "2026-12-23"
+  },
+  "taxByCity": {
+    "url": "https://faq.city.kobe.lg.jp/faq/show/3498",
+    "title": "神戸市　市町村ごとの住民税の違い",
+    "sha256": "9cfaec150e959ad021052102b3e57c83750f3ff5e2c2ac87968a1bd9a174dd5f",
+    "bytes": 30289,
+    "checked": "2026-12-23"
+  },
+  "taxPensionDisability": {
+    "url": "https://www.nenkin.go.jp/section/faq/jukyu/uketori/tsuchisho/gensen/20140421-05.html",
+    "title": "日本年金機構　障害年金・遺族年金と所得税",
+    "sha256": "56bdbef373d66f7e81eece5581a21e2c28bf583fa3f75777d887d0e87d62a645",
+    "bytes": 24434,
+    "checked": "2026-12-23"
   }
 }

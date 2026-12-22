@@ -1,6 +1,8 @@
 // A return can be a condition of another procedure rather than the
 // requested result. In particular filing with the tax office, the municipality
 // and applying for a donation exception are three different decisions.
+import { taxList } from './tax-list.ts'
+
 export const filingIds = new Set([
   'payfile',
   'pensionfile',
@@ -42,6 +44,15 @@ export function filingRequests(raw: string) {
   const found = new Map<string, string>()
   if (!/申告|申請|年末調整|ワンストップ|ふるさと|納期|所得税|経費|雑所得|副業|副収入|20万円?ルール/.test(s))
     return found
+  const list = taxList(s)
+  if (list && !skip.test(s)) {
+    if (list.national)
+      found.set(
+        'payfile',
+        s.match(/確定申告|所得税の申告/)?.[0] ?? (list.municipal && s.includes('所得税') ? '所得税' : '申告'),
+      )
+    if (list.municipal) found.set('townfile', s.match(/住民税の?申告/)?.[0] ?? '住民税')
+  }
   const parts = s
     .split(
       /[。?!;]+|(?<=(?:要否|申告|必要か|必要性|期限|内訳|税額|できるか|いるか|納付|できるのか|対象か)と)、/,
@@ -72,7 +83,9 @@ export function filingRequests(raw: string) {
       )
     if (wantsDate && (!formal || /申告期間|申告期限/.test(q))) add('fileday', nationalDue)
     const required = exempt.test(q)
+    const returnList = list?.nationalOnly && dual.test(q)
     const local =
+      !returnList &&
       town.test(q) &&
       (localAsk.test(q) ||
         (dual.test(q) &&
@@ -131,7 +144,16 @@ export function filingRequests(raw: string) {
     const salary = pay.test(ctx) && (!nonPay.test(ctx) || /給与|会社員|勤務先/.test(ctx))
     const pens = pension.test(ctx) && !/遺族年金|障害年金|個人年金|年金保険料/.test(q)
     const bare = request && !local && !/年末調整|扶養控除等申告|青色申告|白色申告/.test(q) && (salary || pens)
-    const ask = inc.test(q) || bare || /20万円?ルール/.test(q)
+    const ask =
+      inc.test(q) ||
+      bare ||
+      (local &&
+        dual.test(q) &&
+        required &&
+        request &&
+        !/住民税(?:の)?申告先|住民税の?申告書|手続|方法|課税の違い|計算方法|申告方法/.test(q) &&
+        /(?:所得税[・や、]住民税|住民税[・や、]所得税)(?:の|は|も)?申告/.test(q)) ||
+      /20万円?ルール/.test(q)
     const returnAsCondition =
       /(?:確定申告|所得税の申告)(?:は|を)?(?:済|した|をした|して|する(?:場合|予定|と|なら|ので|ため)|しない(?:場合|と|ので|予定)|不要(?:です|だ|であ|なら|なので|のとき)|後)/.test(
         q,

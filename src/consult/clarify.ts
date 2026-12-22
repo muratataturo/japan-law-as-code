@@ -1,3 +1,4 @@
+import { moveInquiry } from '../router/resident-notice.ts'
 import { mobilityClarify, separateMotor } from '../router/mobility.ts'
 import { careClarify } from './care-clarify.ts'
 import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
@@ -14,6 +15,30 @@ export type Clarification = {
 }
 
 function paymentClarify(q: string): Clarification | undefined {
+  if (moveInquiry(q)?.kind === 'ask')
+    return {
+      subject: 'tax-notice',
+      prompt: '転居後に届いた通知書の税目はどれですか？',
+      detail:
+        '転居前の市区町村から届いても、税目によって理由が異なります。通知書に書かれた税目だけ確認してください。氏名、住所や通知書番号の入力は不要です。',
+      options: [
+        {
+          label: '個人住民税',
+          hint: '市区町村民税・道府県民税など',
+          question: '個人住民税の通知書です。' + q,
+        },
+        {
+          label: '固定資産税',
+          hint: '土地・家屋がある自治体を確認（横浜市の例）',
+          question: '固定資産税の納税通知書はいつ届くの？',
+        },
+        {
+          label: '税目が分からない',
+          hint: '書類の確認箇所を見る',
+          question: '納付書の税目が分かりません。どこを確認しますか？',
+        },
+      ],
+    }
   if (
     /^(?:その|この|具体的な|主な)?(?:計算(?:の)?方法|計算の仕方|どうやって計算する|どう計算すればいい)(?:は|を|について|が)?(?:知りたい|教えて(?:ください)?|どう(?:なっている|なりますか)|何)?(?:ですか?)?[。!?]*$/.test(
       q,

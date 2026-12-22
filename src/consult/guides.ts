@@ -9,6 +9,8 @@ import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
 import { unlimitedWork } from './plan/work-questions.ts'
 import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
+import { residentCases } from '../router/resident-cases.ts'
+import { residentCaseView } from './resident-case-views.ts'
 import { initialOffice } from './road-infrastructure.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
@@ -344,6 +346,7 @@ export function guidesFor(text: string) {
   const pension = pensionContext(q).tags
   const phrases = residentPhrases(lines)
   const resident = phrases.map(residentContext)
+  const cases = residentCases(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
@@ -365,6 +368,8 @@ export function guidesFor(text: string) {
     if (g.id === 'hours-limits' && unlimitedWork(q)) return true
     if (g.id === 'leave-hours' && employment.has('leave-count')) return false
     if (g.exclude?.test(q)) return false
+    if (cases.skip.has(g.id)) return false
+    if (cases.add.has(g.id)) return true
     return lines.some((line, i) => {
       if (resident[i].avoid.has(g.id)) return false
       if (resident[i].answers.has(g.id)) return true
@@ -431,6 +436,8 @@ export function guidesFor(text: string) {
       const view = selectRoadView(g.id, q)
       if (view) return useGuideView(g, view)
     }
+    const selected = residentCaseView(g.id, cases.add, q)
+    if (selected) return useGuideView(g, selected)
     if (!g.id.startsWith('resident-') || !('topic' in g)) return g
     return residentDetail(
       g,

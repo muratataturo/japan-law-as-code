@@ -369,6 +369,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       'inheritance-pending': ['landheir'],
       'child-delay': ['childrequest'],
       'resident-location': ['resplace'],
+      'resident-retirement': ['resexit'],
       'pension-transition': ['national'],
       'pension-spouse': ['national'],
       'pension-disabled': ['national'],

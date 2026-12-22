@@ -1,0 +1,90 @@
+.tax-agenda {
+  container-type: inline-size;
+  margin: 14px 0 16px;
+}
+.tax-agenda ol {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+.tax-agenda li {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+.tax-agenda button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  height: 100%;
+  gap: clamp(4px, 1.8cqi, 10px);
+  padding: 9px clamp(6px, 2.6cqi, 13px);
+  font-size: clamp(13px, 4.3cqi, 15px);
+  line-height: 1.45;
+  color: #114d41;
+  background: #f4f9f6;
+  border: 1px solid #c6dfd3;
+  border-radius: 11px;
+}
+.tax-agenda button:is(:hover, :focus-visible) {
+  border-color: #177059;
+  background: #e6f4eb;
+}
+.tax-agenda button b {
+  flex: 1;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.tax-agenda button > svg {
+  flex: none;
+}
+.tax-agenda span {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: #dfeee5;
+}
+.tax-agenda .is-checked {
+  background: white;
+}
+.tax-agenda .is-checked span {
+  background: #166551;
+  color: white;
+}
+@container (min-width:460px) {
+  .tax-agenda ol {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (min-width:640px) {
+  .tax-agenda ol:not(:has(> li:nth-child(5))):has(> li:nth-child(4)),
+  .tax-agenda ol:has(> li:nth-child(7)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@container (max-width:291px) {
+  .tax-agenda button > svg {
+    display: none;
+  }
+  .tax-agenda span {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+}
+@media print {
+  .tax-agenda {
+    display: none;
+  }
+}
