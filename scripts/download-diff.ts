@@ -47,7 +47,8 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// Only these five pages use this rendering. All other bytes must reproduce the pinned file.
+// Only these six pages use this rendering. All other bytes must reproduce the pinned file.
+export const careBenefitPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html'
 export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00030.html'
 export const nhiPage = 'https://www.mhlw.go.jp/stf/newpage_21539.html'
 export const seniorPage =
@@ -56,26 +57,26 @@ export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou
 export const suspensionPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
   const senior = url === seniorPage
+  const care = url === careBenefitPage
   const period = url === benefitPeriodPage
-  const nhi = url === nhiPage || period
-  if (url !== breakPage && url !== suspensionPage && !senior && !nhi) return
+  const spaces = care ? 38 : senior ? 11 : period || url === nhiPage ? 1 : 0
+  if (url !== breakPage && url !== suspensionPage && !spaces) return
   const text = bytes.toString('latin1')
   const header =
     '<!--\r\n<?xml version="1.0" encoding="UTF-8"?>\r\n<?ra-page viewport="auto" image-convert="no" g="SP" ?>\r\n-->'
   const mobile = '<!--\r\n<?ra g="!MB" line="*"?>\r\n-->'
   const br = '<!--\r\n<?ra break?>\r\n-->'
   if (
-    !text.startsWith(period ? '\r\n\r\n' + header : header) ||
+    !text.startsWith(care || period ? '\r\n\r\n' + header : header) ||
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||
-    (senior && text.split('&nbsp;').length !== 12) ||
-    (nhi && text.split('&nbsp;').length !== 2)
+    (spaces > 0 && text.split('&nbsp;').length !== spaces + 1)
   )
     return
   const gap = '<!--\r\n\r\n-->'
   const raw = Buffer.from(
-    (senior || nhi ? text.replaceAll('&nbsp;', '&#160;') : text)
+    (spaces ? text.replaceAll('&nbsp;', '&#160;') : text)
       .replace(header, gap)
       .replaceAll(mobile, gap)
       .replaceAll(br, '<!---->'),
