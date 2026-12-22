@@ -1,13 +1,13 @@
 import { articleRecord, identical, selectArticle } from './article-record.ts'
-import { guides, resolveRef, guideLinks } from './consult/guides.ts'
+import { guides, resolveRef, guideLinks, onFootGuide, type Guide } from './consult/guides.ts'
 import type { ArticleText, VolumeEntry } from './law-volume.ts'
 import { asOf } from './source.ts'
 
 type Load = (v: VolumeEntry) => Promise<ArticleText[]>
-export async function guideRecord(id: string, read: Load) {
+export async function guideRecord(id: string, read: Load, view?: Guide['view']) {
   const guide = guides.find((g) => g.id === id)
   if (!guide) throw Error('案内が見つかりません。')
-  const { title, answer, limit } = guide
+  const { title, answer, limit } = view === 'on-foot' ? onFootGuide(guide) : guide
   const references = await Promise.all(
     guide.refs.map(async (ref) => {
       const { volume, num, paragraph, title } = resolveRef(ref)
@@ -21,6 +21,7 @@ export async function guideRecord(id: string, read: Load) {
   return {
     format: 'jp-law-guide/v1' as const,
     id,
+    ...(view ? { view } : {}),
     asOf,
     guidance,
     sources: guide.sources.map((k) => guideLinks[k]),
@@ -33,7 +34,8 @@ export async function verifyGuide(raw: unknown, read: Load) {
   const data = raw as Partial<GuideRecord>
   if (data.format !== 'jp-law-guide/v1' || data.asOf !== asOf || !guides.some((g) => g.id === data.id))
     return false
+  if (data.view !== undefined && !(data.view === 'on-foot' && data.id === 'bike-stop')) return false
   // Rebuild only from local identifiers. User-supplied URLs, file names and data
   // must not influence what gets fetched, read or rendered in the viewer.
-  return identical(await guideRecord(data.id!, read), raw)
+  return identical(await guideRecord(data.id!, read, data.view), raw)
 }

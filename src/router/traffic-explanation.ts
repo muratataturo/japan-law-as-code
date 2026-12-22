@@ -11,6 +11,14 @@ export const humanSide =
 export function explainDirection(part: string) {
   if (otherContexts.test(part) || !walkingSide.test(part)) return false
   if (/対面交通/.test(part) && /とは|意味|って何|どんな|なぜ|いつ/.test(part)) return true
+  if (
+    vehicles.test(part) &&
+    !/違反|反則|罰金|標識|歩行者|駐車|追越|自動二輪|例外|緊急/.test(part) &&
+    /(?:自動車|クルマ|車)(?:の通行|の原則)?(?:は|が|も|って|の)?(?:通常|基本的に|原則(?:として)?)?(?:道路の)?(?:左|右)(?:側通行|側を通|側を走)/.test(
+      part,
+    )
+  )
+    return true
   if (!reasons.test(part)) return false
   return (
     users.test(part) ||

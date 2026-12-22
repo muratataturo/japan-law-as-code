@@ -585,3 +585,19 @@ test('掲載箇所だけを確認した資料にハッシュを加えたり出�
     assert.equal(await verifyGuide(value, read), false)
   }
 })
+
+test('押し歩きの記録は表示順と原文を再現し、別の表示や ID への差し替えを拒む', async () => {
+  const [g] = guidesFor('自転車を押して歩きます。止まれの標識があるところでは止まる義務がある？')
+  const log = await guideRecord(g.id, read, g.view)
+  assert.deepEqual(log.guidance, { title: g.title, answer: g.answer, limit: g.limit })
+  assert.equal(await verifyGuide(JSON.parse(JSON.stringify(log)), read), true)
+  const ride = await guideRecord(g.id, read)
+  for (const changed of [
+    { ...log, id: 'bike-walk' },
+    { ...log, view: 'ride' },
+    { ...log, view: undefined },
+    { ...log, guidance: ride.guidance },
+    { ...ride, view: 'on-foot' },
+  ])
+    assert.equal(await verifyGuide(changed, read), false)
+})

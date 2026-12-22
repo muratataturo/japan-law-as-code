@@ -1,3 +1,4 @@
+import { onSide, incidentalPath } from './road-duties.ts'
 // A sidewalk may describe a location for a different manoeuvre. Keep
 // distinct requests, including "歩道を走れる？ 信号はどちら？".
 const cycle = /自転車(?!道の整備)|チャリ|ロードバイク|クロスバイク|サイクリング/
@@ -46,7 +47,13 @@ export function bicyclePurposes(text: string) {
       park.test(q) &&
       !notParking.test(q)
     const noted =
-      sidewalk && focus.test(q) && !bySignal && !parked && !hasBell && !byLamp && !/事故|通学路の整備/.test(q)
+      sidewalk &&
+      (focus.test(q) || (onSide.test(q) && !incidentalPath.test(q))) &&
+      !bySignal &&
+      !parked &&
+      !hasBell &&
+      !byLamp &&
+      !/事故|通学路の整備/.test(q)
     if (parked && !streetFurniture.test(q)) parking = true
     if (
       bySignal &&

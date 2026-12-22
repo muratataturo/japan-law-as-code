@@ -5,6 +5,18 @@ import { onlyResidentProcedure } from '../../router/resident.ts'
 // so a question about an office can coexist with an independent estimate.
 export const residentTax = /住民税|市県民税|[市区町村都道府県]民税|市[・、]県民税|森林環境税/
 const incomeTax = /所得税|(?<!非)課税所得|所得控除後|累進税率/
+// Work type by itself never supplies an annual amount or dependent status.
+export const partTimePay =
+  /(?:(?<!ア)パート(?:タイマー)?|(?:アル)?バイト)(?:先)?(?:で稼いだ|で得た|の)?(?:お金|収入|年収|代|賃金|給料|給与)|(?<!ア)パート(?:タイマー)?の(?:所得税|住民税|税金)/
+export function partTimeEstimate(s: string) {
+  return (
+    partTimePay.test(s) &&
+    /(?:手取り|所得税|住民税|税金|税額|税負担)/.test(s) &&
+    !/源泉徴収|還付|年末調整|控除|課税所得|申告|非課税|手続|いくらから|何万円?から|いつから|いくらまで|必要|対象か|課税され|何月|相談窓口/.test(
+      s,
+    )
+  )
+}
 const pay = /年収|年俸|給与|給料|額面|手取り|手元に|税引き?後/
 const contact =
   /問(?:い?合わ?せ|いあわせ)|連絡先|窓口|電話番号|どこに.{0,6}相談|担当(?:課|部|部署)|パンフ|冊子|手引|資料.{0,5}(?:配布|入手|欲し|ほし)/
@@ -33,6 +45,7 @@ function otherGoal(line: string, local: boolean) {
 function salaryRequest(s: string, whole: string) {
   const local = residentTax.test(s)
   if (contact.test(s) || inquiry.test(s)) return false
+  if (partTimeEstimate(s)) return true
   if (
     local &&
     /(?:天引き|特別徴収|引かれ)(?:され)?(?:てい|し)?(?:ます|ました|る|た|ない)?[。!?]?$/.test(s) &&
@@ -88,11 +101,20 @@ export function separateTaxRequests(text: string) {
 export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
   if (kind === 'salary' && onlyResidentProcedure(text)) return true
   const local = residentTax.test(text)
-  if (!local && (!incomeTax.test(text) || !otherGoal(text, false))) return false
   // Split coordinated goals, not the names in a list of taxes or a number.
   const clauses = separateTaxRequests(text)
     .split(/[。!?;]|それと|それから|、(?:あと|また|一方|別に)|(?:別件|別の質問)(?:で)?[、,]?/)
     .filter(Boolean)
+  // A gross severance payment is not the taxable base for the general
+  // rate schedule. Keep separate requests with their own base.
+  const severance = /退職金|退職手当|退職所得/
+  if (
+    kind === 'income' &&
+    severance.test(text) &&
+    !clauses.some((s) => !severance.test(s) && (base.test(s) || incomeTax.test(s)))
+  )
+    return true
+  if (!local && (!incomeTax.test(text) || !otherGoal(text, false))) return false
   if (kind === 'income') {
     return !clauses.some(
       (s) =>

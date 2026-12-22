@@ -85,6 +85,38 @@ const premiumGoal =
 export const annualPremium = (s: string) => /年俸/.test(s) && extraPay.test(s)
 const premiumOutside =
   /計算|いくら|何円|金額|未払|時効|基礎額|みなし|固定残業|込みの|含めた|請求|不払|税金|課税|源泉|手取り|社会保険|判例|支払日|支払時期|支払(?:い|う)?方法|分割|免除申請|支払調書/
+const shortfall =
+  /一部しか|全額.{0,5}(?:もらえ|払われ|出てい|支給されてい)(?:ず|な)|足りない|一部(?:が|を)?(?:不足|不払|未払)|半分しか|満額.{0,6}(?:もらえ|出てい|払われ)/
+// A severance payment scheduled on payday is not unpaid ordinary pay.
+const missingPay =
+  /未払|不払|未精算|(?:払(?:われ|ってくれ|ってもらえ)|支給され|振り?込まれ|入金され|もらえ|貰え|受け取れ|払わ)(?:てい|て|ておら)?(?:な|ず|ません)/
+const salaryOwed =
+  /(?:給料|給与|賃金|月給|バイト代)(?!支払日|日|明細|計算|台帳|所得|振込日|振り込み日|の支払日|の支給日)/
+function missingAfterExit(s: string) {
+  return s
+    .replace(
+      /(?:未払(?:い)?|不払(?:い)?|未精算)(?:で(?:は|も)?|じゃ)(?:ない|な[くか]|ありません)|(?:もらえ|払われ|受け取れ)ない(?:わけ|訳)?(?:では|じゃ)ない/g,
+      '',
+    )
+    .split(/[。!?;、,]|別件で/)
+    .some(
+      (clause) =>
+        salaryOwed.test(clause) &&
+        missingPay.test(clause) &&
+        (!/退職金|退職手当/.test(clause) ||
+          /(?:給料|給与|賃金|バイト代)(?:と|も|や|及び)退職(?:金|手当)|退職(?:金|手当)(?:と|も|や|及び)(?:給料|給与|賃金|バイト代)/.test(
+            clause,
+          )) &&
+        !/辞めさせて|休ませて|退職させて|認めて|もらえないと聞|支払われている/.test(clause),
+    )
+}
+const afterWork =
+  /退職(?!金|手当|所得|勧奨|相談|届|願)|辞め(?:た|て|ました|る(?:時|とき|際))|離職(?:後|した|しました)|退社(?:後|した|しました)/
+export const partialPremium = (s: string) =>
+  extraPay.test(s) &&
+  shortfall.test(s) &&
+  /夜間|深夜|休日|夜勤|時間外|残業/.test(s) &&
+  !/いくら|何円|額を計算|請求|時効|労働審判|固定残業|みなし|税金|基礎賃金/.test(s)
 const poorPay = /(?:給料|時給|賃金|給与|バイト代)(?:が|も|は|を)?(?:安[いく]|低[いく]|少な[いく])/
 const minimumAmount =
   /(?:給料|時給|賃金|給与)(?:の)?(?:額|金額|水準|下限).{0,25}(?:法律|労働基準法|労基法|規制|最低限|法的な制限)/
@@ -161,6 +193,13 @@ export function employmentIntents(s: string, topics: Map<string, string>, remove
     }
   }
   if (workingLimit(s)) offer('hours', /勤務時間|実働時間|働く時間/)
+  if (
+    afterWork.test(s) &&
+    missingAfterExit(s) &&
+    !/退職金だけ|退職金のみ|時効|請求先|相談先|請求書|源泉徴収|離職票|立替払|未払賃金の計算/.test(s)
+  )
+    offer('finalpay', salaryOwed)
+  if (partialPremium(s)) offer('premium', extraPay)
   if (asksNightPay(s)) offer('premium', /深夜|夜勤/)
   if (noticeTiming(s)) offer('notice', dismissed)
   if (dismissed.test(s) && /(?:予告.{0,9}制限|制限.{0,9}予告)(?:期間|時期|はいつ)|解雇制限期間/.test(s))
@@ -212,6 +251,13 @@ export function employmentIntents(s: string, topics: Map<string, string>, remove
     !/(?:祝日法|国民の祝日|カレンダー|[0-9]+月[0-9]+日).{0,12}(?:休日|祝日)|(?:祝日|休日)はいつ/.test(s)
   )
     remove('holiday')
+  if (
+    /就業規則/.test(s) &&
+    /退職願|退職届|退職の?(?:承認|承諾|手続|許可)|辞める(?:際|時|手続)|会社の(?:承認|承諾)/.test(s) &&
+    !rulesThreshold.test(s) &&
+    !/作成義務|届出義務|作らなければ|作成が必要/.test(s)
+  )
+    remove('regulations')
   if (postedRules.test(s) && !rulesThreshold.test(s) && !/作らなければ|作成が必要/.test(s))
     remove('regulations')
   if (/休業手当/.test(s) && /支援策|支援制度|補助金/.test(s) && !/最低|何割|何%/.test(s)) remove('suspension')

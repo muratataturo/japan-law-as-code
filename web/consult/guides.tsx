@@ -67,7 +67,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
   async function save() {
     status('waiting')
     try {
-      const data = await guideRecord(topic.id, loadVolume)
+      const data = await guideRecord(topic.id, loadVolume, topic.view)
       downloadJson(data, 'guide-' + topic.id)
       status('done')
     } catch {

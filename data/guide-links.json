@@ -950,5 +950,13 @@
   "trafficSchool": {
     "title": "宮城県警察　交通のしくみと歩行者の安全（Q27～32）",
     "url": "https://www.police.pref.miyagi.jp/koho/kids/qa/question.html"
+  },
+  "twoMunicipalities": {
+    "title": "さいたま市　別の市からも納税通知書が届いた場合",
+    "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p002717.html"
+  },
+  "twoNotices": {
+    "title": "さいたま市　同じ市で通知書が複数になる例",
+    "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p001722.html"
   }
 }
