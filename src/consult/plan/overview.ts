@@ -1,3 +1,4 @@
+import { filingIds } from '../../router/filing.ts'
 import { equalityIds } from '../../router/equality.ts'
 import { workProtectionIds } from '../../router/work-protection.ts'
 import { mobilityIds } from '../../router/mobility.ts'
@@ -738,6 +739,45 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  payfile: [
+    '給与収入が年2,000万円以下で、1か所の給与がすべて源泉徴収の対象なら、給与・退職所得以外の所得が20万円以下の場合に申告を省ける特例があります。2か所以上は年末調整されない給与や所得控除も確認します。',
+    'income.121.1',
+    'income.120.1',
+    'income.195.1',
+  ],
+  pensionfile: [
+    '公的年金等の収入の合計が400万円以下で、すべて日本で源泉徴収の対象になり、それ以外の所得が20万円以下なら申告を省ける特例があります。住民税は別に確認します。',
+    'income.121.3',
+    'income.120.1',
+  ],
+  townfile: [
+    '所得税の20万円の特例を住民税にそのまま使うことはできません。対象の所得を含めて確定申告を済ませたか、給与や公的年金等の支払報告があるかを確認します。',
+    'localTax.317_2.1',
+    'localTax.317_3.1',
+  ],
+  yearadjust: [
+    '主な勤務先で年末まで働き、扶養控除等申告書を提出している人が基本です。対象の給与収入が年2,000万円を超えると対象外です。',
+    'income.190.1',
+    'income.194.1',
+  ],
+  onestop: [
+    '申告不要の人でも寄附先が6団体以上なら特例は使えません。5団体以内でも所得税・住民税の申告をすると特例は無効になり、寄附分も申告する必要があります。',
+    'localTax.root_7.8',
+    'localTax.root_7.9',
+    'localTax.root_7.13',
+  ],
+  sideprofit: [
+    '公的年金等以外の雑所得は、総収入から算入できる必要経費を引いて求めます。赤字を給与から引くことはできません。',
+    'income.35.2',
+    'income.37.1',
+    'income.69.1',
+  ],
+  fileday: [
+    '所得税の通常の申告期間は所得が生じた翌年の2月16日から3月15日まで。末日が休日等の場合の繰り下げも確認します。還付だけの申告は別扱いです。',
+    'income.120.1',
+    'income.128.1',
+    'income.122.1',
+  ],
   visitweeks: [
     '妊娠23週までは4週間、24〜35週は2週間、36週から出産までは1週間以内ごとに1回、健診等に必要な時間を確保します。医師・助産師の別の指示があればその指示に従います。',
     'equality.17.1',
@@ -1225,6 +1265,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    filingIds.has(id) ||
     equalityIds.has(id) ||
     workProtectionIds.has(id) ||
     mobilityIds.has(id) ||

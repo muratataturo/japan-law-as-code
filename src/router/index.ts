@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { filingIds, filingRequests } from './filing.ts'
 import { equalityIds, equalityRequests } from './equality.ts'
 import { workProtectionIds, workProtectionRequests } from './work-protection.ts'
 import { mobilityIds, mobilityRequests, separateMotor } from './mobility.ts'
@@ -66,6 +67,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const filing = contextual ? filingRequests(question.slice(0, 300)) : undefined
   const equality = contextual ? equalityRequests(question.slice(0, 300)) : undefined
   const protections = contextual ? workProtectionRequests(question.slice(0, 300)) : undefined
   const mobility = contextual ? mobilityRequests(question.slice(0, 300)) : undefined
@@ -91,6 +93,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        filing?.get(id) ??
         equality?.get(id) ??
         protections?.get(id) ??
         benefits?.get(id) ??
@@ -123,6 +126,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         text !== ruleTitles.get(x.id)
       )
         return false
+      if (filing && filingIds.has(x.id) && !filing.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (equality && equalityIds.has(x.id) && !equality.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (resident && residentIds.has(x.id) && !resident.has(x.id) && text !== ruleTitles.get(x.id))

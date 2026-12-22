@@ -860,6 +860,92 @@ function compare(line: string) {
       }
       break
     }
+    case 'payfile':
+    case 'pensionfile':
+    case 'townfile':
+    case 'yearadjust':
+    case 'onestop':
+    case 'sideprofit':
+    case 'fileday': {
+      const vectors = Object.entries(
+        {
+          payfile: {
+            filingPay: '',
+            filingCase: 'one many special review',
+            filingOther: '',
+            secondPay: '',
+            filingCredits: '',
+          },
+          pensionfile: { pensionKind: 'source abroad unusual review', filePension: '', pensionOther: '' },
+          townfile: {
+            localReturn: 'sent none exception review',
+            localIncome: 'onlypay onlypension side various unreported review',
+          },
+          yearadjust: {
+            adjustPay: '',
+            adjustSituation: 'year joined separate retired disaster review',
+            adjustForm: 'filed missing review',
+          },
+          onestop: {
+            filingRoute: 'none income local must review',
+            recipients: '',
+            noticeState: 'all missing mismatch review',
+          },
+          sideprofit: { sideKind: 'ordinary payroll business mixed review', sideSales: '', sideCosts: '' },
+          fileday: { returnKind: 'ordinary refund special review', incomeYear: '' },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 3)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const x = Number(raw[vectors.length + 1]),
+        y = Number(raw[vectors.length + 2])
+      if (code === 2 || code === 3) {
+        equal(d.status, code === 2 ? 'review' : 'invalid')
+        assert.deepEqual(d.values, {}, line)
+      } else {
+        equal(d.status, 'calculated')
+        if (kind === 'fileday') {
+          const calendar = Number(inputs.incomeYear) + 1
+          assert.deepEqual(
+            d.values,
+            { first: calendar + '-02-16', end: calendar + '-03-15', adjusted: calendar + '-03-' + x },
+            line,
+          )
+        } else if (kind === 'sideprofit') {
+          assert.deepEqual(d.values, { amount: y ? -x : x }, line)
+        } else if (kind === 'townfile') assert.deepEqual(d.values, { separate: code }, line)
+        else
+          assert.deepEqual(
+            d.values,
+            { eligible: code, ...(x ? { combined: x - 1 } : {}), ...(y ? { limit: y } : {}) },
+            line,
+          )
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -1670,6 +1756,13 @@ try {
   assert.equal(counts.unionharm, 20)
   assert.equal(counts.bargain, 12)
   assert.equal(counts.strikevote, 5 * (5050 + 2 * 100 + 2 * 6))
+  assert.equal(counts.payfile, 18432)
+  assert.equal(counts.pensionfile, 324)
+  assert.equal(counts.townfile, 24)
+  assert.equal(counts.yearadjust, 126)
+  assert.equal(counts.onestop, 140)
+  assert.equal(counts.sideprofit, 320)
+  assert.equal(counts.fileday, 20)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

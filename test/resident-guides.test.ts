@@ -32,7 +32,11 @@ test('住民税と特別徴収の曖昧な質問で、選択後だけ該当す�
       assert.equal(c.options.length, expected.length)
       for (const [i, { question }] of c.options.entries()) {
         assert.equal(clarify(question), undefined, question)
-        assert.deepEqual([...ids(question), ...observe(question).selected], [expected[i]], question)
+        assert.deepEqual(
+          [...ids(question), ...observe(question).selected],
+          expected[i] === 'resident-filing' ? ['resident-filing', 'townfile'] : [expected[i]],
+          question,
+        )
       }
     }
   for (const q of [

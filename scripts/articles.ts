@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { supplement } from '../src/source.ts'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
@@ -104,7 +105,7 @@ for (const [key, law] of Object.entries(articleVolumes(ledger, catalog))) {
   // Catalog links for additional acts open the first article directly.
   if (!Object.hasOwn(ledger.laws, key)) assert.equal(articles[0]?.num, '1', key)
   for (const [num, ref] of Object.entries(law.articles)) {
-    if (num.startsWith('r')) continue
+    if (supplement(num)) continue
     const match = articles.find((a) => a.num === num)
     assert(match, law.title + ' ' + num)
     assert.equal(match.caption, ref.caption)

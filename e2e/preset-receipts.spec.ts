@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { openingAnswers, enterAnswers } from './conditional-fixture.ts'
 import { optionsFor } from '../src/consult/options.ts'
 import { readReply } from '../src/consult/reply.ts'
 import type { Facts, Rule } from '../src/engine.ts'
@@ -22,11 +23,18 @@ async function checkForm(page: Page, rule: Rule) {
   await verify({})
   for (const [key, field] of Object.entries(rule.fields)) {
     await test.step(field.label, async () => {
+      const prior = openingAnswers(rule, key)
+      if (Object.keys(prior).length) {
+        await expect(page.locator('#fact-' + key)).toHaveCount(0)
+        await enterAnswers(page, rule, prior)
+        await verify(prior)
+      }
       const input = page.locator('#fact-' + key)
       const group = page.locator('[data-picks="' + key + '"]')
       const buttons = group.locator('button')
       await expect(input).toHaveValue('')
-      const choices = field.type === 'choice' && key !== 'prefecture' ? [] : optionsFor(rule, key, {}, asOf)
+      const choices =
+        field.type === 'choice' && key !== 'prefecture' ? [] : optionsFor(rule, key, prior, asOf)
       await expect(buttons).toHaveCount(choices.length)
       for (const [index, { value, label }] of choices.entries()) {
         const button = buttons.nth(index)
@@ -36,7 +44,7 @@ async function checkForm(page: Page, rule: Rule) {
         // Read exactly what the user sees using the short-reply path, including
         // 万円, ％, hours and relative dates. An internal option value alone
         // would not catch a correct value paired with a misleading label.
-        expect(readReply(rule, key, {}, shown, asOf), shown).toEqual({ kind: 'answer', value })
+        expect(readReply(rule, key, prior, shown, asOf), shown).toEqual({ kind: 'answer', value })
         if (field.type === 'date')
           await expect(button.locator('small')).toHaveText(String(value).replaceAll('-', '/'))
         await button.tap()
@@ -44,14 +52,14 @@ async function checkForm(page: Page, rule: Rule) {
         await expect(group.locator('[aria-pressed=true]')).toHaveCount(1)
         const display = field.type === 'integer' && field.unit === 'bp' ? Number(value) / 100 : value
         await expect(input).toHaveValue(String(display))
-        await verify({ [key]: value })
+        await verify({ ...prior, [key]: value })
       }
       if (field.type === 'choice') {
         await expect(input.locator('option')).toHaveCount(Object.keys(field.choices).length + 1)
         for (const [value, label] of Object.entries(field.choices)) {
           await input.selectOption({ label })
           await expect(input).toHaveValue(value)
-          await verify({ [key]: value })
+          await verify({ ...prior, [key]: value })
         }
         await input.selectOption('')
       } else {
@@ -59,13 +67,18 @@ async function checkForm(page: Page, rule: Rule) {
         if (key === 'born' || key === 'workerBirth') {
           await expect(group).toHaveCount(0)
           await input.fill('2000-02-29')
-          await verify({ [key]: '2000-02-29' })
+          await verify({ ...prior, [key]: '2000-02-29' })
         } else expect(choices.length).toBeGreaterThan(0)
         await input.fill('')
       }
       await expect(input).toHaveValue('')
       await expect(group.locator('[aria-pressed=true]')).toHaveCount(0)
-      await verify({})
+      await verify(prior)
+      if (Object.keys(prior).length) {
+        await enterAnswers(page, rule, prior, true)
+        await expect(input).toHaveCount(0)
+        await verify({})
+      }
     })
   }
 }

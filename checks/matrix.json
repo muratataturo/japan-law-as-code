@@ -1,17 +1,17 @@
 {
-  "engineId": "faec61a71d1cfcf7a54ab2a5a2610402413bc7c636a53448a14e74b848bbe7d8",
-  "overall": 8203757,
+  "engineId": "d6d4d32febd4b50962c13ba6c98ff9d413bb0c8a8dc2634705e10b56406a77ce",
+  "overall": 8413384,
   "counts": {
     "unmet": 1944506,
     "met": 3100734,
-    "review": 261129,
-    "missing": 566,
-    "invalid": 234376,
-    "calculated": 2662446
+    "review": 282192,
+    "missing": 9730,
+    "invalid": 234474,
+    "calculated": 2841748
   },
-  "examples": 1661,
-  "exampleDigest": "3c32b3a3301f5782536f851bbba0e6ff625aec8ac8afebf08b97008444c0a598",
-  "scenariosHash": "4cfccbb3a055e597d1e7e120606b5026170a9dc015e0530e00e4e656a6b62b87",
+  "examples": 1753,
+  "exampleDigest": "43810f0b112d9a5a1db8d8bd94ad38c95db2e69681cb87d79a1b6e3caa501300",
+  "scenariosHash": "bfcaae4985e848bf1bd7fd450424cc13ddd99d0804d1ea98d3901a22ae1ff123",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,195 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "payfile",
+      "source": "checks/filing.ts",
+      "method": "年間2,000万円、他の所得20万円、控除後150万円の境界を別々に走査。2か所は他の所得を差し引いた残枠で照合し、控除を尋ねない分岐も検査。",
+      "rows": 65842,
+      "counts": {
+        "calculated": 56772,
+        "missing": 9042,
+        "review": 2,
+        "invalid": 26
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 37299,
+        "review": 65810,
+        "invalid": 65812
+      },
+      "sequenceHash": "4b345a5257a22a7331ada7d339926e7bbb47c048d64947b8372f88df202f72fb",
+      "refs": [
+        "income.120.1",
+        "income.121.1",
+        "income.183.1",
+        "income.190.1",
+        "income.195.1",
+        "income.28.1"
+      ]
+    },
+    {
+      "rule": "pensionfile",
+      "source": "checks/filing.ts",
+      "method": "400万円と20万円それぞれの両側を1円ずつ走査。国内の対象、対象外の外国分、分類不明も区別。",
+      "rows": 40626,
+      "counts": {
+        "calculated": 40502,
+        "missing": 104,
+        "review": 2,
+        "invalid": 18
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 202,
+        "review": 40604,
+        "invalid": 40606
+      },
+      "sequenceHash": "1911cd8fe1681dd07d084743c46a303287f2538a5776aed4fd632fe4ee6ab0d7",
+      "refs": [
+        "income.121.3",
+        "income.203_2.1",
+        "income.203_7.1",
+        "income.28.2",
+        "income.35.2",
+        "income.35.3"
+      ]
+    },
+    {
+      "rule": "townfile",
+      "source": "checks/filing.ts",
+      "method": "所得税の提出状況4区分と所得・報告6区分を独立表で照合。支払報告未確認と申告済みを区別。",
+      "rows": 33,
+      "counts": {
+        "calculated": 10,
+        "review": 14,
+        "missing": 3,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 11,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "5508c2916f362c7435311b10db6264e2f7bde4589cbd60709382a718d912d55c",
+      "refs": [
+        "income.121.1",
+        "income.121.3",
+        "localTax.317_2.1",
+        "localTax.317_3.1",
+        "localTax.317_6.1",
+        "localTax.317_6.4",
+        "localTax.45_2.1",
+        "localTax.45_3.1"
+      ]
+    },
+    {
+      "rule": "yearadjust",
+      "source": "checks/filing.ts",
+      "method": "12月調整の対象者と申告書の組合せ、給与上限の前後1,000円を各1円刻みで比較。",
+      "rows": 36034,
+      "counts": {
+        "calculated": 25008,
+        "review": 11011,
+        "missing": 4,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 36020,
+        "invalid": 36021
+      },
+      "sequenceHash": "07d23bd5cfb19c4a3c75d19a41cac53744b4c1c0b6965abee74ebdacad318b67",
+      "refs": [
+        "income.190.1",
+        "income.194.1",
+        "income.195.1"
+      ]
+    },
+    {
+      "rule": "onestop",
+      "source": "checks/filing.ts",
+      "method": "寄附先を1〜2,500団体で全走査。申告と申請の状況を組み合わせ、5団体以内でも判断できない場合を含める。",
+      "rows": 50018,
+      "counts": {
+        "calculated": 39986,
+        "review": 10015,
+        "missing": 4,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 50001,
+        "invalid": 50003
+      },
+      "sequenceHash": "3050e887e77918c59177fe1a1b7531486547ea1d39b33a23064ea1c1019fcd1a",
+      "refs": [
+        "localTax.317_3.1",
+        "localTax.root_7.10",
+        "localTax.root_7.11",
+        "localTax.root_7.12",
+        "localTax.root_7.13",
+        "localTax.root_7.2",
+        "localTax.root_7.6",
+        "localTax.root_7.8",
+        "localTax.root_7.9"
+      ]
+    },
+    {
+      "rule": "sideprofit",
+      "source": "checks/filing.ts",
+      "method": "経費と結果から収入を逆算。赤字、ゼロ、20万円の直前と直後、他の所得区分を含める。",
+      "rows": 17041,
+      "counts": {
+        "calculated": 17019,
+        "review": 4,
+        "missing": 4,
+        "invalid": 14
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 17020,
+        "missing": 17024,
+        "invalid": 17025
+      },
+      "sequenceHash": "f2a52c044d6a7b159f21346f17d049d4b9d52055e705c90fb158f21c9f032013",
+      "refs": [
+        "income.28.2",
+        "income.35.2",
+        "income.36.1",
+        "income.37.1",
+        "income.69.1"
+      ]
+    },
+    {
+      "rule": "fileday",
+      "source": "checks/filing.ts",
+      "method": "2022〜2026年分の原則の期間と繰延べ後の期限を暦表から照合。還付申告や延長は通常の期限を出さない。",
+      "rows": 33,
+      "counts": {
+        "calculated": 5,
+        "review": 15,
+        "missing": 3,
+        "invalid": 10
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 21,
+        "invalid": 22
+      },
+      "sequenceHash": "459b35f164cdb6a3c748beba65b9eda38b6bf09058ba35a96ab09eb694b3489b",
+      "refs": [
+        "income.120.1",
+        "income.122.1",
+        "income.128.1",
+        "tax.10.2",
+        "taxOrder.2.2"
       ]
     },
     {

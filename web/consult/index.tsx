@@ -36,6 +36,7 @@ import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
 import { TriangleAlert } from 'lucide-react'
+import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
 import { AssistChart } from './assist-chart.tsx'
@@ -277,6 +278,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <FilingResult facts={session.facts} decision={decision} />
       {(rule.id === 'assistlimit' || rule.id === 'assistcheck') && decision.status === 'calculated' && (
         <AssistChart
           key={String(session.facts.assistSpeed) + String(session.facts.assistKind)}

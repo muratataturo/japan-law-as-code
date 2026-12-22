@@ -693,6 +693,21 @@
       "htmlTitle": "大阪市：令和6年4月1日から相続登記の申請が義務化されました （…&gt;固定資産税&gt;土地）"
     },
     {
+      "url": "https://www.city.saitama.lg.jp/001/153/004/002/001/002/p094059.html",
+      "examples": [
+        "townfile-sent",
+        "townfile-side"
+      ],
+      "rules": [
+        "townfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 38842,
+      "sha256": "01b0bcfc69aed5a97e9f2d9a636bd749dd350e3a2c958806a52de33a82dfe78c",
+      "htmlTitle": "さいたま市／副業の所得が20万円以下の場合でも申告は必要ですか？"
+    },
+    {
       "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html",
       "examples": [
         "carecover-forty"
@@ -2538,6 +2553,20 @@
       "sha256": "7242549fdb26e2ef698097dffe043a842778ddc41bb95ded27f43f83ccd65ae1"
     },
     {
+      "url": "https://www.nta.go.jp/publication/pamph/koho/kurashi/html/02_1.htm",
+      "examples": [
+        "payfile-oneover"
+      ],
+      "rules": [
+        "payfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17986,
+      "sha256": "2044e6daead821ce172a877e26a94a1c68efe794a2112a1c4073b46058714216",
+      "htmlTitle": "給与所得者と税｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/060.pdf",
       "examples": [],
       "rules": [
@@ -2549,6 +2578,118 @@
       "type": "application/pdf",
       "bytes": 8103173,
       "sha256": "ff80bb9bee5fcd977a0688e275b94128c657b1d8fa23d90ae4eab3d5e6c8656c"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/keisubetsu/furusato.htm",
+      "examples": [
+        "onestop-five",
+        "onestop-must",
+        "onestop-one"
+      ],
+      "rules": [
+        "onestop"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 38150,
+      "sha256": "fe0951a58274bb0572f676a9b20ddf689f58488a381195a77fb92a71e0beae12",
+      "htmlTitle": "ふるさと納税をされた方へ｜令和8年分 確定申告特集"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/shinkoku-nagare/shinkoku-nagare.htm",
+      "examples": [
+        "payfile-many",
+        "payfile-secondover",
+        "pensionfile-both"
+      ],
+      "rules": [
+        "payfile",
+        "pensionfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46972,
+      "sha256": "55ac587066d4fb75538cbc370b6a7bc3294788bab7cd17159bf4101823beb288",
+      "htmlTitle": "申告が必要かなどを調べる｜令和8年分 確定申告特集"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2520.htm",
+      "examples": [
+        "sideprofit-job",
+        "yearadjust-second"
+      ],
+      "rules": [
+        "payfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16511,
+      "sha256": "ca76da2d36442be0c10ea9832c7b793171a6d935d48bb9c4b52a14facd7103f8",
+      "htmlTitle": "No.2520 2か所以上から給与をもらっている人の源泉徴収｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2665.htm",
+      "examples": [
+        "yearadjust-disaster",
+        "yearadjust-form",
+        "yearadjust-limit",
+        "yearadjust-over",
+        "yearadjust-retired",
+        "yearadjust-year"
+      ],
+      "rules": [
+        "yearadjust"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15847,
+      "sha256": "867e89fd452679ac488e5b7fa81b5d7cf7af58d35d894479c7e80320fffabb2e",
+      "htmlTitle": "No.2665 年末調整の対象となる人｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2668.htm",
+      "examples": [
+        "yearadjust-join"
+      ],
+      "rules": [
+        "yearadjust"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14160,
+      "sha256": "d08a0e72797568f4ef9cbf5c3550c5ee780217fc979517d30ffc96057c5d5033",
+      "htmlTitle": "No.2668 年末調整の対象となる給与｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1000.htm",
+      "examples": [
+        "fileday-2024",
+        "fileday-2025",
+        "fileday-2026"
+      ],
+      "rules": [
+        "fileday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27049,
+      "sha256": "9e21d8bb0a2d209620d147c16db9349759a60ee67044bc34aed846dcd3843bd7",
+      "htmlTitle": "No.1000 所得税のしくみ｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1155.htm",
+      "examples": [
+        "onestop-medical",
+        "onestop-six"
+      ],
+      "rules": [
+        "onestop"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20508,
+      "sha256": "6f2ea6b344610274ed0a03bb8dea32d75ed1e6a6d4e2416c4694c0bfadd5d979",
+      "htmlTitle": "No.1155 ふるさと納税(寄附金控除)｜国税庁"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1191_qa.htm",
@@ -2565,6 +2706,93 @@
       "htmlTitle": "No.1191&emsp;配偶者控除｜国税庁"
     },
     {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm",
+      "examples": [
+        "sideprofit-oneover",
+        "sideprofit-twenty"
+      ],
+      "rules": [
+        "sideprofit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20260,
+      "sha256": "c3be3c0c45cdea739aad71f7ed2618af960c393013a6d9cc4e068910a1092d9c",
+      "htmlTitle": "No.1500 雑所得｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm",
+      "examples": [
+        "pensionfile-foreign",
+        "pensionfile-only",
+        "pensionfile-other"
+      ],
+      "rules": [
+        "pensionfile",
+        "townfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19985,
+      "sha256": "b1462536b3908406ac41af713c78cd69032b56ddad75bfeb26ff00afe2bca850",
+      "htmlTitle": "No.1600 公的年金等の課税関係｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+      "examples": [
+        "payfile-exception",
+        "payfile-fifty",
+        "payfile-limitover",
+        "payfile-low",
+        "payfile-otherover",
+        "payfile-salarymax",
+        "payfile-salaryover",
+        "payfile-single",
+        "payfile-special"
+      ],
+      "rules": [
+        "payfile",
+        "townfile",
+        "yearadjust"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17785,
+      "sha256": "68ad70cadf7276e27ac84c26ff4b56e5af0d96513581465d89f2601bd6567ee5",
+      "htmlTitle": "No.1900 給与所得者で確定申告が必要な人｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1906.htm",
+      "examples": [
+        "sideprofit-sales"
+      ],
+      "rules": [
+        "sideprofit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15844,
+      "sha256": "a2395da63b16393ade2d8d6949d826b0ac8d7fe90a35c980ab9bf3cc78c6dcb0",
+      "htmlTitle": "No.1906 給与所得者がネットオークション等により副収入を得た場合｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "examples": [
+        "payfile-none",
+        "pensionfile-domestic",
+        "pensionfile-over"
+      ],
+      "rules": [
+        "fileday",
+        "pensionfile"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19345,
+      "sha256": "edc9d0d3da6a76c7389084a6fb9c4c21dc31181d0100a950c41b757a6a2c01fb",
+      "htmlTitle": "No.2020 確定申告｜国税庁"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
       "examples": [
         "lastreturn-apr"
@@ -2577,6 +2805,34 @@
       "bytes": 19011,
       "sha256": "1bb82145d2a371a7122e5ab3137ef12ea9a38a516341dc2fccbd421ad1ddfa00",
       "htmlTitle": "No.2022 納税者が死亡したときの確定申告(準確定申告)｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2030.htm",
+      "examples": [
+        "fileday-refund"
+      ],
+      "rules": [
+        "fileday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21303,
+      "sha256": "92cee1cfbb17307970ff231837c533c66980e64437f468d4df81945da86e24fe",
+      "htmlTitle": "No.2030 還付申告｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2250.htm",
+      "examples": [
+        "sideprofit-loss"
+      ],
+      "rules": [
+        "sideprofit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19079,
+      "sha256": "81cabb299948105ab58cd3623334a3e339d479efada49adbb756cfae4a832130",
+      "htmlTitle": "No.2250 損益通算｜国税庁"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm",

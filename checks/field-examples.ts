@@ -5,7 +5,7 @@ import type { ConsultExample } from './compound.ts'
 export const fieldExamples: ConsultExample[] = [
   {
     question: '法人役員です。年収5000万の所得税と住民税の負担率、手取り、確定申告が必要か教えて。',
-    expected: ['salary'],
+    expected: ['salary', 'payfile'],
     gross: 50000000,
     fields: { salary: { insurance: null } },
     warnings: ['年間の参考額'],

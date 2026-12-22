@@ -191,7 +191,7 @@ const legitime = rule({
 
 const taxGuides = [g.tax]
 const nationalHolidayRefs = ['holiday.2.1', 'holiday.3.1', 'holiday.3.2', 'holiday.3.3']
-function taxPeriod(first: string, end: string, step: StepFn, caption: string) {
+export function taxPeriod(first: string, end: string, step: StepFn, caption: string) {
   let adjusted = end
   while (true) {
     const h = holidayOn(adjusted)

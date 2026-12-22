@@ -1,3 +1,4 @@
+import { filingReplies } from './filing-inputs.ts'
 import { equalityReplies } from './equality-inputs.ts'
 import { protectionReplies } from './work-protection-inputs.ts'
 import { residentReplies } from './resident-inputs.ts'
@@ -95,6 +96,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      filingReplies[rule.id + '.' + key] ??
       equalityReplies[rule.id + '.' + key] ??
       protectionReplies[rule.id + '.' + key] ??
       mobilityReplies[rule.id + '.' + key] ??
@@ -154,6 +156,12 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     s = smallNumbers(s)
     if (rule.id === 'resplace' && key === 'fiscal')
       s = s.replace(/^(?:令和|[rR])([1-9]\d?)(?:年度?)?$/, (_, y) => String(Number(y) + 2018) + '年度')
+    if (rule.id === 'fileday' && key === 'incomeYear')
+      s = s
+        .replace(/^(?:令和|[rR])([1-9]\d?)(?:年(?:分)?)?$/, (_, y) => String(Number(y) + 2018) + '年分')
+        .replace(/^(\d{4})年$/, '$1年分')
+    if (rule.id === 'onestop' && key === 'recipients')
+      s = s.replace(/(?:つの)?(?:自治体|市区町村|市町村)$/, '団体')
     if (rule.id === 'giftfile' && key === 'givenYear')
       s = s.replace(/^令和([1-9]\d?)年$/, (_, year) => String(Number(year) + 2018) + '年')
     if (rule.id === 'jobcover' && key === 'weekly')

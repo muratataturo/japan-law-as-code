@@ -55,14 +55,13 @@ export const salaryQuestions: [string, number][] = [
   ['年収700万円の所得税は？', 7000000],
   ['年収1000万で給料から何が引かれますか？', 10000000],
   ['2026年分の給与収入が300万円なら税引き後は？', 3000000],
-  ['年俸3,000万円。確定申告と税金について教えて', 30000000],
   ['給与年収は5千万円、手取りと税の内訳は？', 50000000],
 ]
 
 // Colloquial, partial and cross-domain requests; synthetic cases with explicit expected coverage.
 export const spoken: [string, string[]][] = [
   ['給料が年5000万だと税金もろもろいくら引かれる？社会保険込みで', ['salary']],
-  ['年収800万円で所得税・住民税・手取り、確定申告が必要かも知りたい', ['salary']],
+  ['年収800万円で所得税・住民税・手取り、確定申告が必要かも知りたい', ['salary', 'payfile']],
   ['年収5,000万円、横浜市住まいです。税金の内訳が知りたい', ['salary']],
   ['会社員です。年間5千万稼いだら税と社会保険、いくら残る？', ['salary']],
   ['年収5000万円と年収6000万円、税金と手取りはどれだけ変わる？', ['salary']],
@@ -146,7 +145,10 @@ export const spoken: [string, string[]][] = [
     ['election', 'marriage', 'adult'],
   ],
   ['子供が生まれたときの届け出と産休明けに働き始められる日を知りたい', ['registry', 'postpartum']],
-  ['年収800万で給与以外の副収入50万。確定申告は？会社の休みも年5日取る必要ある？', ['salary', 'designation']],
+  [
+    '年収800万で給与以外の副収入50万。確定申告は？会社の休みも年5日取る必要ある？',
+    ['payfile', 'designation'],
+  ],
   ['父が亡くなった。死亡届と相続放棄の期限、相続税の控除額も知りたい', ['registry', 'renounce', 'allowance']],
   ['売上5000万円の所得税と消費税、全部でいくら？', ['income']],
   ['年収500万と700万の税負担と家に残るお金を比較したい', ['salary']],
@@ -174,12 +176,12 @@ export const contextExamples: ConsultExample[] = [
   },
   {
     question: '給与年収は5000万円。住民税、所得税、復興税の内訳と確定申告について知りたい',
-    expected: ['salary'],
+    expected: ['salary', 'payfile'],
     gross: 50000000,
   },
   {
     question: '年収5000万円の税金、申告が必要かと、親から結婚祝いにもらった300万円に贈与税がかかるか知りたい',
-    expected: ['salary', 'gift'],
+    expected: ['salary', 'payfile', 'gift'],
     gross: 50000000,
   },
   {
@@ -302,6 +304,11 @@ export const contextExamples: ConsultExample[] = [
 
 // Preserve the 270 original texts for the first spelling comparison.
 export const spellingBaseline: ConsultExample[] = [
+  {
+    question: '年俸3,000万円。確定申告と税金について教えて',
+    gross: 30000000,
+    expected: ['salary', 'payfile'],
+  },
   ...salaryQuestions.map(([question, gross]) => ({ question, gross, expected: ['salary'] })),
   ...[...groups, ...spoken].map(([question, expected]) => ({ question, expected })),
   // Realistic variations. null means the amount must stay unanswered.
@@ -450,7 +457,7 @@ export const spellingBaseline: ConsultExample[] = [
   },
   {
     question: '給与年収は520万です。確定申告と、家賃収入の税金を一緒に知りたい',
-    expected: ['salary'],
+    expected: ['salary', 'payfile'],
     gross: null,
   },
   { question: '会社員で額面年収500万〜600万、税金は合わせていくら？', expected: ['salary'], gross: null },
@@ -1398,6 +1405,375 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const filingExamples: ConsultExample[] = [
+  {
+    question: '2026年分の年収5000万円、所得税と住民税はいくら？ 年末調整と確定申告の要否、申告期限も教えて',
+    expected: ['salary', 'yearadjust', 'payfile', 'fileday'],
+    fields: {
+      yearadjust: {
+        adjustPay: 50000000,
+        adjustSituation: null,
+        adjustForm: null,
+      },
+      payfile: {
+        filingPay: 50000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円のそれぞれの税金と確定申告が必要か教えて',
+    expected: ['salary', 'payfile'],
+    fields: {
+      payfile: {
+        filingPay: 50000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '副業の所得20万円、会社の給与年収600万。所得税と住民税の申告は必要？',
+    expected: ['payfile', 'townfile'],
+    fields: {
+      payfile: {
+        filingPay: 6000000,
+        filingCase: null,
+        filingOther: 200000,
+        secondPay: null,
+        filingCredits: null,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question:
+      '勤務先が2社です。給与収入の合計650万、年末調整されなかった給与15万円、ほかの所得の合計5万円。2026年分の確定申告の要否と申告期限を知りたい',
+    expected: ['payfile', 'fileday'],
+    fields: {
+      payfile: {
+        filingPay: 6500000,
+        filingCase: null,
+        filingOther: 50000,
+        secondPay: 150000,
+        filingCredits: null,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+  },
+  {
+    question:
+      '給与収入の合計180万円で2か所勤務。副業の所得20万円、従たる給与収入25万です。確定申告と住民税の申告は要る？',
+    expected: ['payfile', 'townfile'],
+    fields: {
+      payfile: {
+        filingPay: 1800000,
+        filingCase: null,
+        filingOther: 200000,
+        secondPay: 250000,
+        filingCredits: null,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question: '給与年収2000万、給与以外の所得20万円です。年末調整と確定申告の対象になる？',
+    expected: ['yearadjust', 'payfile'],
+    fields: {
+      yearadjust: {
+        adjustPay: 20000000,
+        adjustSituation: null,
+        adjustForm: null,
+      },
+      payfile: {
+        filingPay: 20000000,
+        filingCase: null,
+        filingOther: 200000,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+  },
+  {
+    question: '年収20,000,001円。年末調整と確定申告について知りたい',
+    expected: ['yearadjust', 'payfile'],
+    fields: {
+      yearadjust: {
+        adjustPay: 20000001,
+        adjustSituation: null,
+        adjustForm: null,
+      },
+      payfile: {
+        filingPay: 20000001,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+  },
+  {
+    question: '公的年金の年額400万円と年金以外の所得20万円。所得税と住民税の申告は必要ですか',
+    expected: ['pensionfile', 'townfile'],
+    fields: {
+      pensionfile: {
+        pensionKind: null,
+        filePension: 4000000,
+        pensionOther: 200000,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question: '公的年金収入210万円だけです。所得税の申告と住民税の申告は要りますか',
+    expected: ['pensionfile', 'townfile'],
+    fields: {
+      pensionfile: {
+        pensionKind: null,
+        filePension: 2100000,
+        pensionOther: null,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question: '日本の源泉徴収対象外の外国の公的年金がある。令和8年分の確定申告の要否と提出期限は？',
+    expected: ['pensionfile', 'fileday'],
+    fields: {
+      pensionfile: {
+        pensionKind: 'abroad',
+        filePension: null,
+        pensionOther: null,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+  },
+  {
+    question: '会社員で公的年金ももらっています。所得税と住民税の申告が必要ですか？',
+    expected: ['payfile', 'pensionfile', 'townfile'],
+    fields: {
+      payfile: {
+        filingPay: null,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+      pensionfile: {
+        pensionKind: null,
+        filePension: null,
+        pensionOther: null,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question:
+      '会社員で給与年収600万。副業で売上30万、必要経費10万のときの雑所得はいくら？ 所得税と住民税の申告が必要？',
+    expected: ['sideprofit', 'payfile', 'townfile'],
+    fields: {
+      sideprofit: {
+        sideKind: null,
+        sideSales: 300000,
+        sideCosts: 100000,
+      },
+      payfile: {
+        filingPay: 6000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+    },
+  },
+  {
+    question: '給与年収500万円の会社員です。副業の売上30万円、経費99,999円です。所得と確定申告の要否は？',
+    expected: ['sideprofit', 'payfile'],
+    fields: {
+      sideprofit: {
+        sideKind: null,
+        sideSales: 300000,
+        sideCosts: 99999,
+      },
+      payfile: {
+        filingPay: 5000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+  },
+  {
+    question: '副業が雑所得で売上12万、経費15万円。赤字は通算できる？ 2026年分の所得税の確定申告はいつまで？',
+    expected: ['sideprofit', 'fileday'],
+    fields: {
+      sideprofit: {
+        sideKind: null,
+        sideSales: 120000,
+        sideCosts: 150000,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+  },
+  {
+    question: '会社員で年収500万、扶養控除等申告書は未提出。年末調整の対象か、確定申告が必要か教えて',
+    expected: ['yearadjust', 'payfile'],
+    fields: {
+      yearadjust: {
+        adjustPay: 5000000,
+        adjustSituation: null,
+        adjustForm: 'missing',
+      },
+      payfile: {
+        filingPay: 5000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+  },
+  {
+    question: '給与を2社から受けています。副業先でも年末調整できる？ 確定申告は必要ですか？',
+    expected: ['yearadjust', 'payfile'],
+    fields: {
+      yearadjust: {
+        adjustPay: null,
+        adjustSituation: null,
+        adjustForm: null,
+      },
+      payfile: {
+        filingPay: null,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+    },
+  },
+  {
+    question: '年収550万の会社員は年末調整の対象？ ふるさと納税を5自治体にしたらワンストップ特例を使える？',
+    expected: ['yearadjust', 'onestop'],
+    fields: {
+      yearadjust: {
+        adjustPay: 5500000,
+        adjustSituation: null,
+        adjustForm: null,
+      },
+      onestop: {
+        filingRoute: null,
+        recipients: 5,
+        noticeState: null,
+      },
+    },
+  },
+  {
+    question: 'ふるさと納税で6団体。ワンストップ特例は使える？ 令和8年分の確定申告はいつから？',
+    expected: ['onestop', 'fileday'],
+    fields: {
+      onestop: {
+        filingRoute: null,
+        recipients: 6,
+        noticeState: null,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+  },
+  {
+    question:
+      '2026年分は医療費控除で確定申告します。ふるさと納税のワンストップ特例はどうなる？ 所得税の申告期限も知りたい',
+    expected: ['onestop', 'fileday'],
+    fields: {
+      onestop: {
+        filingRoute: 'income',
+        recipients: null,
+        noticeState: null,
+      },
+      fileday: {
+        returnKind: null,
+        incomeYear: 2026,
+      },
+    },
+  },
+  {
+    question:
+      '副業の所得がある。住民税の申告は必要？ ふるさと納税のワンストップ特例は住民税を申告すると使える？',
+    expected: ['townfile', 'onestop'],
+    fields: {
+      townfile: {
+        localReturn: null,
+        localIncome: null,
+      },
+      onestop: {
+        filingRoute: null,
+        recipients: null,
+        noticeState: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万です。確定申告の要否とふるさと納税のワンストップ特例を確認したい',
+    expected: ['payfile', 'onestop'],
+    fields: {
+      payfile: {
+        filingPay: 50000000,
+        filingCase: null,
+        filingOther: null,
+        secondPay: null,
+        filingCredits: null,
+      },
+      onestop: {
+        filingRoute: null,
+        recipients: null,
+        noticeState: null,
+      },
+    },
+  },
+]
+
 export const equalityExamples: ConsultExample[] = [
   {
     question: '妊娠24週で、勤務中の妊婦健診は何週に1回？ 産前休業はいつからですか',
@@ -2616,6 +2992,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...filingExamples,
   ...equalityExamples,
   ...workProtectionExamples,
   ...mobilityExamples,

@@ -75,6 +75,8 @@ type RuleSpec<F extends Fields> = {
 type Exclusion = { headline: string; detail: string; refs: [string, ...string[]] }
 type Hold = { detail: string; reason: string; refs: [string, ...string[]] }
 export type Rule = Omit<RuleSpec<Fields>, 'run' | 'incompleteReview' | 'inputRefs' | 'excludeCoverage'> & {
+  // Only conditional rules can omit a field. Supplied values still pass validation.
+  inactive?: (facts: Readonly<Facts>) => readonly string[]
   excludeCoverage?: (facts: Facts) => Exclusion | undefined
   inputRefs?: (facts: Facts) => [string, ...string[]]
   run: (facts: Facts, step: StepFn) => Outcome
@@ -95,6 +97,21 @@ export function rule<const F extends Fields>(spec: RuleSpec<F>): Rule {
     run: (facts, step) => spec.run(facts as Input<F>, step),
   }
 }
+// A conditional rule must handle an absent value explicitly even in run().
+// In particular, inactive money fields never become numeric zero by default.
+export function conditionalRule<const F extends Fields>(
+  spec: Omit<RuleSpec<F>, 'run'> & {
+    inactive: (facts: Readonly<Partial<Input<F>>>) => readonly (keyof F & string)[]
+    run: (facts: Readonly<Partial<Input<F>>>, step: StepFn) => Outcome
+  },
+): Rule {
+  const { inactive, run, ...common } = spec
+  return {
+    ...rule<F>({ ...common, run: (facts, step) => run(facts, step) }),
+    inactive: (facts) => inactive(facts as Partial<Input<F>>),
+  }
+}
+
 export function result(status: Status, headline: string, detail: string, values: Facts = {}): Outcome {
   return { status, headline, detail, values }
 }
@@ -144,8 +161,7 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
   )
     return finish(result('invalid', '入力形式を確認してください', '項目名と値の組を一つ入力してください。'))
   const input = raw as Record<string, unknown>
-  const missing: string[] = []
-  const absentKeys: string[] = []
+  const absent: string[] = []
   const wrongKeys: string[] = []
   const errors: string[] = []
   for (const key of Object.keys(input))
@@ -153,8 +169,7 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
   for (const [key, field] of Object.entries(rule.fields)) {
     const value = input[key]
     if (!Object.hasOwn(input, key) || value === undefined || value === null || value === '') {
-      missing.push(field.label)
-      absentKeys.push(key)
+      absent.push(key)
     } else {
       const message = fieldError(field, value)
       if (message) {
@@ -176,7 +191,10 @@ export function assess(rule: Rule | undefined, raw: unknown): Decision {
     step('この制度の対象外となる理由', exclusion.detail, ...exclusion.refs)
     return finish(result('unmet', exclusion.headline, exclusion.detail, { covers: 0 }))
   }
-  if (missing.length) {
+  const inactive = rule.inactive?.(facts)
+  const absentKeys = inactive ? absent.filter((k) => !inactive.includes(k)) : absent
+  if (absentKeys.length) {
+    const missing = absentKeys.map((k) => rule.fields[k].label)
     const hold = rule.incompleteReview?.(facts)
     if (hold) {
       step('数値を補わず個別確認', hold.reason, ...hold.refs)

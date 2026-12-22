@@ -120,35 +120,57 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
     const expected = Object.entries(rule.fields)
       .filter(([k, f]) => k === 'prefecture' || (f.type !== 'choice' && k !== 'born' && k !== 'workerBirth'))
       .map(([k]) => k)
-    const observed = await page.locator('.input-card').evaluate((card) => {
-      const ids = Array.from(card.querySelectorAll<HTMLElement>('[data-picks]'), (el) => el.dataset.picks)
-      const problems = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-picks] button'))
-        .filter((el) => {
-          const control = document.getElementById(
-            el.getAttribute('aria-controls') || '',
-          ) as HTMLInputElement | null
-          return (
-            !control ||
-            control.value !== '' ||
-            el.getAttribute('aria-pressed') !== 'false' ||
-            el.scrollWidth > el.clientWidth + 1 ||
-            el.getBoundingClientRect().height < 40 ||
-            el.getBoundingClientRect().width < 44
-          )
-        })
-        .map((el) => el.textContent)
-      return {
-        ids,
-        problems,
-        gap: card.parentElement!.parentElement!.clientWidth - card.clientWidth - 2,
-        overflow: document.documentElement.scrollWidth - innerWidth,
-      }
-    })
-    expect(observed.ids, rule.id).toEqual(expected)
-    expect(observed.problems, rule.id).toEqual([])
-    expect(observed.gap, rule.id).toBeLessThanOrEqual(1)
-    expect(observed.overflow, rule.id).toBeLessThanOrEqual(0)
-    groups += expected.length
+    const seen: string[] = []
+    async function inspect(visible: string[]) {
+      const observed = await page.locator('.input-card').evaluate((card, previous) => {
+        const ids = Array.from(card.querySelectorAll<HTMLElement>('[data-picks]'), (el) => el.dataset.picks)
+        const problems = Array.from(card.querySelectorAll<HTMLButtonElement>('[data-picks] button'))
+          .filter((el) => {
+            const key = el.closest<HTMLElement>('[data-picks]')?.dataset.picks
+            if (key && previous.includes(key)) return false
+            const control = document.getElementById(
+              el.getAttribute('aria-controls') || '',
+            ) as HTMLInputElement | null
+            return (
+              !control ||
+              control.value !== '' ||
+              el.getAttribute('aria-pressed') !== 'false' ||
+              el.scrollWidth > el.clientWidth + 1 ||
+              el.getBoundingClientRect().height < 40 ||
+              el.getBoundingClientRect().width < 44
+            )
+          })
+          .map((el) => el.textContent)
+        return {
+          ids,
+          problems,
+          gap: card.parentElement!.parentElement!.clientWidth - card.clientWidth - 2,
+          overflow: document.documentElement.scrollWidth - innerWidth,
+        }
+      }, seen)
+      expect(observed.ids, rule.id).toEqual(visible)
+      for (const key of visible) if (!seen.includes(key)) seen.push(key)
+      expect(observed.problems, rule.id).toEqual([])
+      expect(observed.gap, rule.id).toBeLessThanOrEqual(1)
+      expect(observed.overflow, rule.id).toBeLessThanOrEqual(0)
+    }
+    if (rule.id === 'payfile') {
+      // One employer never needs the additional two amounts. Open each
+      // question by supplying the previous answers, checking it while empty.
+      const opening = ['filingPay', 'filingOther']
+      await inspect(opening)
+      await fact(page, 'filingPay').fill('1800000')
+      await fact(page, 'filingCase').selectOption('many')
+      await fact(page, 'filingOther').fill('200000')
+      await inspect([...opening, 'secondPay'])
+      await fact(page, 'secondPay').fill('250000')
+      await inspect(expected)
+      await fact(page, 'filingCase').selectOption('one')
+      await expect(fact(page, 'secondPay')).toHaveCount(0)
+      await expect(fact(page, 'filingCredits')).toHaveCount(0)
+    } else await inspect(expected)
+    expect(seen, rule.id).toEqual(expected)
+    groups += seen.length
   }
-  expect(groups).toBe(267)
+  expect(groups).toBe(278)
 })

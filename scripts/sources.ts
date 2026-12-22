@@ -50,6 +50,10 @@ async function catalog() {
     .join('')
 }
 
+// The original supplementary provisions are included even when the much
+// larger set of amendments is omitted. Match them only when explicitly named.
+const amended = (num: string) => supplement(num)?.descriptor !== undefined
+
 function extract(raw: unknown, id: string, numbers: string): Law {
   const { law_info: info, revision_info: rev, law_full_text: tree } = parseDocument(raw)
   assert.equal(info.law_id, id)
@@ -63,7 +67,7 @@ function extract(raw: unknown, id: string, numbers: string): Law {
     const roots = appendix
       ? [...find(tree, 'SupplProvision')].filter((s) => s.attr.AmendLawNum === appendix.descriptor)
       : [main]
-    assert.equal(roots.length, 1, rev.law_title + ' ' + num + ' 本則・改正附則')
+    assert.equal(roots.length, 1, rev.law_title + ' ' + num + ' 本則・附則')
     const matches =
       num === 'body'
         ? [main]
@@ -139,7 +143,7 @@ for (const [name, [id, numbers]] of Object.entries(selection)) {
       'law_data/' +
       ref +
       'response_format=json&omit_amendment_suppl_provision=' +
-      !numbers.split(' ').some(supplement)
+      !numbers.split(' ').some(amended)
     const fetched = extract(await get(url), id, numbers)
     if (refresh) data.laws[name] = fetched
     else assert.deepEqual(fetched, data.laws[name], name + ' changed, review before refreshing')
@@ -166,7 +170,7 @@ for (const row of checkSelectedRevisions(followup.entries, data)) {
       'law_data/' +
         revision +
         '?response_format=json&omit_amendment_suppl_provision=' +
-        !row.articles.some(supplement),
+        !row.articles.some(amended),
     )
     const version = extract(raw, pinned.id, row.articles.join(' '))
     assert.equal(version.revision, revision)

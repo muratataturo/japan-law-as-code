@@ -11,7 +11,6 @@ const cases: [string, string[]][] = [
     'salary',
     [
       '年収5000万のそれぞれの税金について教えて',
-      '年収は5000万円。住民税の額と所得税の内訳と確定申告について',
       '住民税の問合せ先は？ 給与は年収5000万なので税金を試算して',
       '住民税はどこに払う？年収500万の手取りも調べたい',
       'どこに払うかと、年収680万の住民税はいくらか両方聞きたい',
@@ -54,7 +53,6 @@ const cases: [string, string[]][] = [
       '上場株式の配当は所得税と別の申告方式に出来ますか',
       '住民税がかかり始めるのは何月',
       'どんな人が住民税を払う必要がありますか',
-      '年収400万だと住民税の申告は必要？',
       '住民税の計算用のパンフはありますか',
       '年収400万円で、所得税の相談窓口を探しています',
       '住民税と所得税の違いを知りたい',
@@ -66,6 +64,11 @@ const cases: [string, string[]][] = [
 ]
 
 test('住民税や所得税の手続、課税方法、課税の有無は給与の試算と区別する', () => {
+  assert.deepEqual(observe('年収は5000万円。住民税の額と所得税の内訳と確定申告について').selected, [
+    'salary',
+    'payfile',
+  ])
+  assert.deepEqual(observe('年収400万だと住民税の申告は必要？').selected, ['townfile'])
   for (const [expect, rows] of cases)
     for (const question of rows)
       assert.deepEqual(observe(question).selected, expect ? [expect] : [], question)
