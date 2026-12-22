@@ -33,6 +33,12 @@ function otherGoal(line: string, local: boolean) {
 function salaryRequest(s: string, whole: string) {
   const local = residentTax.test(s)
   if (contact.test(s) || inquiry.test(s)) return false
+  if (
+    local &&
+    /(?:天引き|特別徴収|引かれ)(?:され)?(?:てい|し)?(?:ます|ました|る|た|ない)?[。!?]?$/.test(s) &&
+    !/年収|年俸|所得税|税金|税額|手取り|計算|何円|いくら|内訳|月額/.test(s)
+  )
+    return false
   if (local && /税(?:額)?の?計算(?:の)?(?:例|方法|仕方)/.test(s) && !otherGoal(s, true)) return true
   if (local && bare.test(s)) {
     // A separate, short "住民税は？" can ask about a salary whose profile

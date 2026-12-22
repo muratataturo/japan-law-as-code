@@ -23,7 +23,8 @@ import { clarify } from '../../src/consult/clarify.ts'
 import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
 import { GuideList } from './guides.tsx'
-import { ResidentResult, ResidentNext } from './resident.tsx'
+import { ResidentResult, ResidentNext, matchesResidentGuide } from './resident.tsx'
+import { residentIds } from '../../src/router/resident.ts'
 import { directoryFor } from '../../src/consult/directory.ts'
 import { duration, Article, RulePicker, StatusBadge, statusTone, External } from '../ui.tsx'
 import { RecordPanel } from './record.tsx'
@@ -412,27 +413,33 @@ function Single({
     canGuideGift(text)
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
-  const sectionTitle = lookup?.lookup
-    ? '条文の確認'
-    : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-      ? '道路・交通の相談'
-      : guides.length &&
-          guides.every(
-            (g) =>
-              'employment' in g ||
-              [
-                'hours-limits',
-                'leave-bonus',
-                'dismissal-exception',
-                'leave-hours',
-                'overtime-form',
-                'work-rules',
-              ].includes(g.id),
-          )
-        ? '仕事と賃金の相談'
-        : guides.length
-          ? '手続と制度の案内'
-          : 'テーマの確認'
+  const localPlan = plan?.items.length && plan.items.every((item) => residentIds.has(item.session.rule.id))
+  const sectionTitle = localPlan
+    ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
+      plan.items.some((t) => t.session.rule.id === 'respay')
+      ? '住民税の払い方を比較'
+      : '住民税の相談'
+    : lookup?.lookup
+      ? '条文の確認'
+      : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+        ? '道路・交通の相談'
+        : guides.length &&
+            guides.every(
+              (g) =>
+                'employment' in g ||
+                [
+                  'hours-limits',
+                  'leave-bonus',
+                  'dismissal-exception',
+                  'leave-hours',
+                  'overtime-form',
+                  'work-rules',
+                ].includes(g.id),
+            )
+          ? '仕事と賃金の相談'
+          : guides.length
+            ? '手続と制度の案内'
+            : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
@@ -473,8 +480,11 @@ function Single({
     !session.last &&
     !session.editing &&
     showPrinciple(session.question, session.rule.id)
-  const related =
-    duty && principle ? guides.filter((g) => 'road' in g && g.refs.includes(session.rule.primary)) : []
+  const related = !principle
+    ? []
+    : duty
+      ? guides.filter((g) => 'road' in g && g.refs.includes(session.rule.primary))
+      : guides.filter((g) => matchesResidentGuide(g.id, session.rule.id))
   const separate = related.length ? guides.filter((g) => !related.includes(g)) : guides
   const last = session?.last
   const recent =
@@ -605,7 +615,7 @@ function Single({
                   onClick={() => setPicker(true)}
                   aria-label={title + '・テーマを変更'}
                 >
-                  {title}
+                  <span>{title}</span>
                   <ChevronDown size={20} />
                 </button>
               </h1>
@@ -823,6 +833,7 @@ function Single({
                         !last &&
                         !shown &&
                         !session.editing &&
+                        !residentIds.has(session.rule.id) &&
                         !(duty && separate.length === 1 && separate[0].refs.includes(session.rule.primary))
                       }
                     />

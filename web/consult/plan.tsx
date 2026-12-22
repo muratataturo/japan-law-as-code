@@ -6,6 +6,7 @@ import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightb
 import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
 import { BenefitComparison } from './death-benefits.tsx'
 import { Deadlines, deadlineIndex } from './deadlines.tsx'
+import { ResidentComparison } from './resident.tsx'
 import { TaxSumPanel } from './tax-sum.tsx'
 import { Overview, TopicNote } from './overview.tsx'
 import { comparison, wantsExplanation } from '../../src/consult/plan/overview.ts'
@@ -197,6 +198,7 @@ export function PlanBoard({
         <LeaveDates key={'leave-' + plan.question} plan={plan} update={update} open={open} />
       )}
       {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
+      <ResidentComparison plan={plan} choose={choose} />
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
       {started && <Overview ids={ids} question={plan.question} open={open} expanded={false} />}

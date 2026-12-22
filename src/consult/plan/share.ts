@@ -7,7 +7,7 @@ const shared: [string, string, string[], string][] = [
     'resbill',
     'respay',
     ['annual'],
-    '同じ年税額で普通徴収と給与天引きを比べる場合だけ使います。両方から徴収される場合や年収は使えません。',
+    '両方から徴収される場合や年収は使えません。同じ年税額で二つの納め方を比べるとき',
   ],
   ['legalcare', 'assetlimit', ['divorce'], '同じ離婚について確認する場合。監護や協議の条件は別に伺います。'],
   ['legalcare', 'splitlimit', ['divorce'], '同じ離婚について確認する場合。分割の特別な事情は別に伺います。'],

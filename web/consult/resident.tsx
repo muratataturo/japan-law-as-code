@@ -1,4 +1,6 @@
 import { ArrowRight, CalendarDays, Check, ChevronDown, MapPin } from 'lucide-react'
+import type { Plan } from '../../src/consult/plan/index.ts'
+import { progress } from '../../src/consult/dialog.ts'
 import type { Decision, Facts } from '../../src/engine.ts'
 import { displayDate } from '../../src/rules/dates.ts'
 import './resident.css'
@@ -108,8 +110,8 @@ export function ResidentResult({ decision: d, facts }: Props) {
         </p>
       )}
       <div className="municipal-strip" aria-hidden>
-        {schedule.labels.map((month, i) => (
-          <span key={month} data-first={!i} />
+        {schedule.labels.map((month) => (
+          <span key={month} />
         ))}
       </div>
       <dl className="municipal-lines">
@@ -133,7 +135,7 @@ export function ResidentResult({ decision: d, facts }: Props) {
       <p className="municipal-note">
         {extra > 0 ? (
           <>
-            <b>{yen(extra)}</b>の端数を{schedule.labels[0]}にまとめています。
+            端数<b>{yen(extra)}</b>は{schedule.labels[0]}に含みます。
           </>
         ) : (
           '端数はなく、全回同じ金額です。'
@@ -184,5 +186,73 @@ export function ResidentNext({ guides, choose }: { guides: { id: string }[]; cho
         </button>
       ))}
     </div>
+  )
+}
+
+export function matchesResidentGuide(guide: string, rule: string) {
+  return Object.hasOwn(links, guide) && links[guide][0] === rule
+}
+
+export function ResidentComparison({ plan, choose }: { plan: Plan; choose: (id: string) => void }) {
+  const rows = (['resbill', 'respay'] as const).flatMap((id) => {
+    const item = plan.items.find((i) => i.session.rule.id === id)
+    if (!item?.confirmed || item.session.editing) return []
+    const d = progress(item.session).decision
+    const { first, later, total } = d.values
+    if (
+      d.status !== 'calculated' ||
+      typeof first !== 'number' ||
+      typeof later !== 'number' ||
+      typeof total !== 'number'
+    )
+      return []
+    return [{ id, first, later, total, scheme: periods[id] }]
+  })
+  if (rows.length !== 2) return null
+  const same = rows[0].total === rows[1].total
+  return (
+    <section className="municipal-card" aria-label="普通徴収と給与天引きの比較">
+      <header>
+        <span>
+          <CalendarDays size={16} aria-hidden />
+          納め方による違い
+        </span>
+        {same && <b>年額 {yen(rows[0].total)}</b>}
+      </header>
+      <div className="municipal-pair">
+        {rows.map(({ id, scheme, first, later, total }) => (
+          <div key={id}>
+            <strong>
+              {scheme.name} · {scheme.labels.length}回
+            </strong>
+            <dl className="municipal-lines">
+              <div>
+                <dt>{scheme.labels[0]}</dt>
+                <dd>{yen(first)}</dd>
+              </div>
+              <div>
+                <dt>{scheme.rest}</dt>
+                <dd>各 {yen(later)}</dd>
+              </div>
+              {!same && (
+                <div>
+                  <dt>年額</dt>
+                  <dd>{yen(total)}</dd>
+                </div>
+              )}
+            </dl>
+            <button className="text-link" type="button" onClick={() => choose(id)}>
+              {scheme.name}の根拠
+              <ArrowRight size={14} />
+            </button>
+          </div>
+        ))}
+      </div>
+      <p>
+        {same
+          ? '同じ年税額を別々の方法で分けた例です。2つを足す必要はありません。'
+          : '比較した年税額が違います。納め方だけで比較するには、同じ年税額にそろえてください。'}
+      </p>
+    </section>
   )
 }

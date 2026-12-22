@@ -25,7 +25,7 @@ function amount(line: string, tag: RegExp) {
   const hit = one(matches)
   if (
     !hit ||
-    /(?:前(?:年|年度|回)|昨年|旧|毎月|月額|1回|一回|月々|概算|一人|1人|所得税|事業税|自動車税|固定資産税|給与収入|給料|年金収入|年収|見込|仮定|予想|約|ほぼ).{0,6}$/.test(
+    /(?:前(?:年|年度|回)|昨年|旧|毎月|月額|1回|一回|月々|概算|一人|1人|所得税|事業税|自動車税|固定資産税|給与収入|給料|年金収入|年収|見込|仮定|予想|約|ほぼ)[^。!?;、]{0,6}$/.test(
       line.slice(0, hit.index),
     )
   )
@@ -70,7 +70,12 @@ function exitFacts(q: string, f: Facts) {
   ) {
     const month = Number(m[1] || m[2])
     const invalidDay = q.match(/(?<!\d)(\d{4})年(\d{1,2})月(\d{1,2})日/g)?.some((date) => !calendar(date, ''))
-    if (!invalidDay) {
+    const alt =
+      (q.includes('申出あり') && q.includes('申出なし')) ||
+      /申(?:し)?出.{0,32}(?:ときと|場合と|場合や|比較|または|あるとき|ないとき).{0,15}申(?:し)?出/.test(q)
+    const date = m[0].match(/^(\d{1,2})月(\d{1,2})日/)
+    const looseInvalid = date && !calendar('2024年' + date[1] + '月' + date[2] + '日', '')
+    if (!invalidDay && !looseInvalid && !alt) {
       if (month <= 4) f.timing = 'winter'
       else if (month === 5) f.timing = 'last'
       else if (
@@ -90,13 +95,19 @@ function exitFacts(q: string, f: Facts) {
   if (f.timing === 'last' || f.timing === 'absent') return
   const balance = amount(
     q,
-    /(?:住民税(?:の)?|翌月以降(?:の)?)?(?:未徴収(?:税)?額|未徴収分|住民税の残(?:り|額)|残りの住民税)|残額/,
+    /(?:住民税(?:の)?|翌月以降(?:の)?)?(?:未徴収(?:税)?額|未徴収分|住民税の残(?:り|額)|残りの住民税)|(?:^|[。!?、,;]|住民税(?:の)?|翌月以降(?:の)?)残額/,
   )
   const payable = amount(
     q,
     /5月(?:31日|末)まで(?:に|の)?(?:支払われる|支払う)?(?:支払(?:い)?(?:予定)?額|給与(?:・退職手当等|と退職金)?(?:の合計)?|退職手当等)/,
   )
-  if (balance !== undefined && balance > 0) f.balance = balance
+  if (
+    balance !== undefined &&
+    balance > 0 &&
+    (!/ローン|返済|借入|借金|債務|違約金|預金|貯金|クレジット|ふるさと納税/.test(q) ||
+      /住民税の?(?:残額|残り|未徴収)|残りの住民税/.test(q))
+  )
+    f.balance = balance
   if (payable !== undefined) f.payable = payable
 }
 
@@ -110,7 +121,7 @@ export function residentFacts(id: string, question: string): Facts | undefined {
   const q = normalizeDates(s)
   if (
     !q ||
-    /ではなく|じゃなく|訂正|不確か|取り?消|未定|だいたい|およそ|仮に|別の人|違う人|夫と妻|各人|合算|訂正|変更前|変更後|更正|差引前|[~〜→]/.test(
+    /ではなく|じゃなく|訂正|不確か|取り?消|未定|だいたい|およそ|仮に|別の人|違う人|夫と妻|各人|合算|変更前|変更後|更正|差引前|[~〜→]/.test(
       q,
     )
   )
@@ -123,9 +134,8 @@ export function residentFacts(id: string, question: string): Facts | undefined {
     exitFacts(q, f)
     return f
   }
-  const channels = [...residentRequests(q).keys()].filter((k) =>
-    ['respay', 'resbill', 'respension'].includes(k),
-  )
+  const requests = residentRequests(q)
+  const channels = [...requests.keys()].filter((k) => ['respay', 'resbill', 'respension'].includes(k))
   const incompatible = channels.length > 1 || /併用|年金と給与|給与と年金|普通徴収と特別徴収/.test(q)
   const explicit =
     id === 'respay'
@@ -133,10 +143,29 @@ export function residentFacts(id: string, question: string): Facts | undefined {
       : id === 'resbill'
         ? /普通徴収(?:分)?の?(?:住民税の?)?年税額/
         : /(?:年金特別徴収|年金分|公的年金分)の?(?:住民税の?)?年税額/
+  // With one shared figure for a comparison propose it once. The other
+  // collection method still needs a deliberate reuse action or its own figure.
+  const first = [...channels].sort((a, b) => q.indexOf(requests.get(a)!) - q.indexOf(requests.get(b)!))[0]
+  const common =
+    channels.length === 2 &&
+    channels.includes('resbill') &&
+    channels.includes('respay') &&
+    first === id &&
+    /同じ|比較|比べ/.test(q) &&
+    !/併用|別々|異なる|分ずつ|年金/.test(q) &&
+    /(?:住民税の?|同じ|通知書の?)年税額(?:は|が|:)?[\d,億万千百]+円/.test(q) &&
+    [...q.matchAll(/年税額/g)].length === 1 &&
+    !/(?:給与|普通徴収|天引き)(?:分)?の?(?:住民税の?)?年税額/.test(q)
+  const otherTax = /固定資産税|事業税|自動車税|消費税|所得税|保険料|ふるさと納税|ローン/.test(q)
   const annual =
     amount(q, explicit) ??
-    (!incompatible
-      ? amount(q, /(?:住民税の?|通知書(?:にある|の|記載の)?)?年税額|住民税(?:の)?年額/)
+    (!incompatible || common
+      ? amount(
+          q,
+          otherTax
+            ? /住民税(?:の)?(?:年税額|年額)/
+            : /(?:住民税の?|通知書(?:にある|の|記載の)?)?年税額|住民税(?:の)?年額/,
+        )
       : undefined)
   if (annual !== undefined && annual > 0) f.annual = annual
   if (id === 'respension') {
