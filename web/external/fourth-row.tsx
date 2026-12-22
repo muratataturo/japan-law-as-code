@@ -5,9 +5,18 @@ import { resolveRef } from '../../src/consult/guides.ts'
 import type { Advice3 } from '../../checks/external/third-report.ts'
 import { pins4, titles4, type Graded4, type Grade4 } from '../../checks/external/fourth-report.ts'
 
-type Guides = { candidate: Advice3; reference: Advice3 }
+import type { Known4 } from '../../checks/external/fourth-known.ts'
+import type { Proofs3 } from '../../checks/external/third-known.ts'
+export type Replay4Info = {
+  pins: { before: string; after: string; initial: string }
+  hashes: { initial: string; recheck: string }
+  sources: Proofs3
+}
+export type Guides = { candidate: Advice3; reference: Advice3 }
 export const fourthRoot = '#results/unknown/fourth'
-export const link4 = (x: Graded4) => fourthRoot + '/' + x.sample.section + '/' + x.sample.id
+export const retryRoot = fourthRoot + '-known'
+export const link4 = (x: Graded4) =>
+  ('added' in x ? retryRoot : fourthRoot) + '/' + x.sample.section + '/' + x.sample.id
 export function state4(a: Grade4) {
   if (a.row.extra.length && !a.row.expected.length) return '誤開始'
   if (a.row.missed.length) return '判定不足'
@@ -63,7 +72,17 @@ function Output({
     </div>
   )
 }
-function Sources({ ids, advice, provided }: { ids: string[]; advice: Advice3; provided: string[] }) {
+function Sources({
+  ids,
+  advice,
+  provided,
+  proofs,
+}: {
+  ids: string[]
+  advice: Advice3
+  provided: string[]
+  proofs?: Proofs3
+}) {
   return (
     <>
       {ids.map((id) => {
@@ -96,6 +115,21 @@ function Sources({ ids, advice, provided }: { ids: string[]; advice: Advice3; pr
                 </External>
               ))}
             </div>
+            {proofs && (
+              <div className="check-proofs">
+                {g.sources.map((s) => {
+                  const proof = proofs[s.url]
+                  return (
+                    <div key={s.url}>
+                      <span>
+                        {s.title}　{proof.checked}取得　{proof.bytes.toLocaleString('ja-JP')} バイト
+                      </span>
+                      <code>SHA-256　{proof.sha256}</code>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
           </details>
         )
       })}
@@ -105,12 +139,14 @@ function Sources({ ids, advice, provided }: { ids: string[]; advice: Advice3; pr
 
 export function Row4({
   item,
+  meta,
   opened,
   advice,
   index,
   onToggle,
 }: {
-  item: Graded4
+  item: Graded4 | Known4
+  meta?: Replay4Info
   opened: boolean
   advice: Guides
   index: Map<string, Graded4>
@@ -118,25 +154,57 @@ export function Row4({
 }) {
   const { sample, after, before } = item
   const { id, title } = sample
-  const status = state4(after)
+  const re = 'added' in item ? item : undefined
+  const status = re?.recovered
+    ? '判定を追加'
+    : re?.added.length
+      ? '追加案内'
+      : re?.followups.length
+        ? '聞き返し'
+        : re?.stopped
+          ? '誤開始を解消'
+          : re?.after.noDirect
+            ? '回答なし'
+            : state4(after)
   const ours = sample.candidate
   const records = [...new Set([...after.guides.selected, ...sample.guides])]
   const direct = sample.tag !== 'paired'
   const save = () =>
     downloadJson(
       {
-        format: 'jp-law-ask-fourth-item/v1',
-        ...pins4,
+        ...(meta && re
+          ? {
+              format: 'jp-law-ask-fourth-known-item/v1',
+              pins: meta.pins,
+              hashes: meta.hashes,
+              followups: re.followups,
+              ungraded: re.added,
+              proofs: Object.fromEntries(
+                records.flatMap((k) => advice.candidate[k].sources.map((s) => [s.url, meta.sources[s.url]])),
+              ),
+            }
+          : { format: 'jp-law-ask-fourth-item/v1', ...pins4 }),
         observation: sample,
         guides: {
           reference: Object.fromEntries(before.guides.selected.map((key) => [key, advice.reference[key]])),
           candidate: Object.fromEntries(records.map((key) => [key, advice.candidate[key]])),
         },
       },
-      'fourth-' + id,
+      (meta ? 'fourth-known-' : 'fourth-') + id,
     )
-  const tone =
-    status === '一致' ? 'ok' : status === '対象外' ? 'quiet' : status === '案内の差' ? 'warn' : 'bad'
+  const tone = re
+    ? re.added.length
+      ? 'warn'
+      : re.recovered || re.stopped || (after.direct && after.requested)
+        ? 'ok'
+        : 'quiet'
+    : status === '一致'
+      ? 'ok'
+      : status === '対象外'
+        ? 'quiet'
+        : status === '案内の差'
+          ? 'warn'
+          : 'bad'
   return (
     <article className={'fresh-entry' + (opened ? ' raised' : '')}>
       <h3>
@@ -154,6 +222,36 @@ export function Row4({
       <div className="fresh-entry-body" id={'detail-' + id} hidden={!opened}>
         {opened && (
           <>
+            {re && (
+              <div className="review-delta">
+                {re.stopped && (
+                  <p>
+                    初見では「{names(before.row.selected)}
+                    」を誤って始めました。再検査ではこの判定を始めていません。
+                  </p>
+                )}
+                {re.recovered && <p>初見で不足した「{names(before.row.missed)}」を選びました。</p>}
+                {!!re.added.length && (
+                  <p>新しい案内が{re.added.length}件あります。事前の期待になく、内容の正しさは未採点です。</p>
+                )}
+                {re.followups.map((x) => (
+                  <div key={x.part}>
+                    <strong>{x.prompt}</strong>
+                    <div>
+                      {x.choices.map((c) => (
+                        <span key={c}>{c}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+                {sample.id === 'police-31' && (
+                  <p>
+                    車と歩行者の通行方向の理由を尋ねています。自転車を前提にした聞き返しは、質問とずれています。
+                  </p>
+                )}
+                <a href={fourthRoot + '/' + sample.section + '/' + id}>同じ質問の初見記録を見る</a>
+              </div>
+            )}
             <div className="fresh-compare">
               <Output
                 caption="事前の期待"
@@ -162,7 +260,7 @@ export function Row4({
                 advice={advice.candidate}
               />
               <Output
-                caption="対象版の結果"
+                caption={re ? '再検査の結果' : '対象版の結果'}
                 topics={after.row.selected}
                 guides={after.guides.selected}
                 advice={advice.candidate}
@@ -206,7 +304,7 @@ export function Row4({
                         />
                         {r && p ? (
                           <Output
-                            caption="対象版の結果"
+                            caption={re ? '再検査の結果' : '対象版の結果'}
                             topics={p.selected}
                             guides={r.guides}
                             advice={advice.candidate}
@@ -222,14 +320,19 @@ export function Row4({
                 })}
               </div>
             )}
-            <Sources ids={records} advice={advice.candidate} provided={after.guides.selected} />
+            <Sources
+              ids={records}
+              advice={advice.candidate}
+              provided={after.guides.selected}
+              proofs={meta?.sources}
+            />
             <details className="fresh-source">
               <summary>
-                旧版の結果と照合情報
+                {meta ? '初見' : '旧版'}の結果と照合情報
                 <ChevronDown size={15} />
               </summary>
               <Output
-                caption={pins4.reference.slice(0, 7)}
+                caption={(meta?.pins.before ?? pins4.reference).slice(0, 7)}
                 topics={before.row.selected}
                 guides={before.guides.selected}
                 advice={advice.reference}

@@ -1,0 +1,3056 @@
+{
+  "format": "jp-law-ask-fourth-known/v1",
+  "pins": {
+    "initial": "f7fa9776201a704ab573ff95bf3b738218b1ffc4",
+    "before": "d7cc0f99850a6f68eb73f167eed47d18498accf1",
+    "after": "e245a5de004a405553bf4b8ab24c34d4aa7b4f12"
+  },
+  "hashes": {
+    "initial": "053976f8cf43e6d40ea19310c99d943f44d180d2732b9a52b9cd36023cee54c1",
+    "recheck": "c7feb7d3cf38e3b7b813ba8470baeead7795d5abfc96e591b69efdb213d86b90"
+  },
+  "groups": {
+    "primary": {
+      "before": {
+        "size": 135,
+        "inScopeExact": {
+          "n": 3,
+          "total": 5
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 25,
+          "total": 130
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 130
+        },
+        "noCandidate": {
+          "n": 105,
+          "total": 130
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 5
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 5
+        },
+        "coverage": {
+          "n": 28,
+          "total": 135
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 28
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 28
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 5
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 33
+        },
+        "guidePrecision": {
+          "n": 6,
+          "total": 10
+        },
+        "guideRecall": {
+          "n": 6,
+          "total": 12
+        },
+        "guideExact": {
+          "n": 5,
+          "total": 11
+        },
+        "noDirectRoute": 101,
+        "missedDirect": 6,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 5,
+          "total": 13
+        },
+        "noUnrequestedRoute": {
+          "n": 95,
+          "total": 122
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "missing": 1,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 135,
+        "inScopeExact": {
+          "n": 5,
+          "total": 5
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 130
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 130
+        },
+        "noCandidate": {
+          "n": 130,
+          "total": 130
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 5
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 5
+        },
+        "coverage": {
+          "n": 5,
+          "total": 135
+        },
+        "exactWhenOpened": {
+          "n": 5,
+          "total": 5
+        },
+        "topicPrecision": {
+          "n": 5,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 5,
+          "total": 5
+        },
+        "topicF1": {
+          "n": 10,
+          "total": 10
+        },
+        "guidePrecision": {
+          "n": 12,
+          "total": 54
+        },
+        "guideRecall": {
+          "n": 12,
+          "total": 12
+        },
+        "guideExact": {
+          "n": 11,
+          "total": 11
+        },
+        "noDirectRoute": 80,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 13,
+          "total": 13
+        },
+        "noUnrequestedRoute": {
+          "n": 80,
+          "total": 122
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 1,
+            "total": 1
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 27,
+      "regressed": 0,
+      "extra": {
+        "recovered": 2,
+        "stopped": 25,
+        "newAdviceIds": 42,
+        "newAdviceRows": 42,
+        "oldUnmatched": 0,
+        "questions": 3,
+        "nothing": 77,
+        "originalPrecision": {
+          "n": 12,
+          "total": 12
+        },
+        "originalExtras": [],
+        "choices": 3,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 73
+      }
+    },
+    "traffic": {
+      "before": {
+        "size": 14,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 12
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 12
+        },
+        "noCandidate": {
+          "n": 11,
+          "total": 12
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 3,
+          "total": 14
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "guidePrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "guideRecall": {
+          "n": 3,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 3
+        },
+        "noDirectRoute": 10,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 2,
+          "total": 3
+        },
+        "noUnrequestedRoute": {
+          "n": 10,
+          "total": 11
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 14,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 12
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 12
+        },
+        "noCandidate": {
+          "n": 12,
+          "total": 12
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 2,
+          "total": 14
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 4
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 7
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 3,
+          "total": 3
+        },
+        "noDirectRoute": 8,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 3,
+          "total": 3
+        },
+        "noUnrequestedRoute": {
+          "n": 8,
+          "total": 11
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 1,
+        "newAdviceIds": 3,
+        "newAdviceRows": 3,
+        "oldUnmatched": 0,
+        "questions": 2,
+        "nothing": 6,
+        "originalPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "originalExtras": [],
+        "choices": 2,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 8
+      }
+    },
+    "labour": {
+      "before": {
+        "size": 17,
+        "inScopeExact": {
+          "n": 1,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 14
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 14
+        },
+        "noCandidate": {
+          "n": 14,
+          "total": 14
+        },
+        "abstainInScope": {
+          "n": 2,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 3
+        },
+        "coverage": {
+          "n": 1,
+          "total": 17
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 1
+        },
+        "topicPrecision": {
+          "n": 1,
+          "total": 1
+        },
+        "topicRecall": {
+          "n": 1,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 2,
+          "total": 4
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 4
+        },
+        "noDirectRoute": 15,
+        "missedDirect": 4,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 2,
+          "total": 6
+        },
+        "noUnrequestedRoute": {
+          "n": 11,
+          "total": 11
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 1
+          },
+          "missing": 1,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 17,
+        "inScopeExact": {
+          "n": 3,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 14
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 14
+        },
+        "noCandidate": {
+          "n": 14,
+          "total": 14
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 3
+        },
+        "coverage": {
+          "n": 3,
+          "total": 17
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 4,
+          "total": 4
+        },
+        "noDirectRoute": 11,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 6,
+          "total": 6
+        },
+        "noUnrequestedRoute": {
+          "n": 11,
+          "total": 11
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 1,
+            "total": 1
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 2,
+      "regressed": 0,
+      "extra": {
+        "recovered": 2,
+        "stopped": 0,
+        "newAdviceIds": 0,
+        "newAdviceRows": 0,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 11,
+        "originalPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "originalExtras": [],
+        "choices": 0,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 11
+      }
+    },
+    "city": {
+      "before": {
+        "size": 64,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 24,
+          "total": 64
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 64
+        },
+        "noCandidate": {
+          "n": 40,
+          "total": 64
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 24,
+          "total": 64
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 24
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 24
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 24
+        },
+        "guidePrecision": {
+          "n": 1,
+          "total": 5
+        },
+        "guideRecall": {
+          "n": 1,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 1,
+          "total": 4
+        },
+        "noDirectRoute": 36,
+        "missedDirect": 2,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 1,
+          "total": 4
+        },
+        "noUnrequestedRoute": {
+          "n": 34,
+          "total": 60
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 64,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 64
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 64
+        },
+        "noCandidate": {
+          "n": 64,
+          "total": 64
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 64
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 43
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 4,
+          "total": 4
+        },
+        "noDirectRoute": 21,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 4,
+          "total": 4
+        },
+        "noUnrequestedRoute": {
+          "n": 21,
+          "total": 60
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 24,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 24,
+        "newAdviceIds": 39,
+        "newAdviceRows": 39,
+        "oldUnmatched": 0,
+        "questions": 1,
+        "nothing": 20,
+        "originalPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "originalExtras": [],
+        "choices": 1,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 14
+      }
+    },
+    "cycle": {
+      "before": {
+        "size": 7,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 5
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 5
+        },
+        "noCandidate": {
+          "n": 4,
+          "total": 5
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 3,
+          "total": 7
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 5
+        },
+        "guidePrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "guideRecall": {
+          "n": 3,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 3
+        },
+        "noDirectRoute": 3,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 2,
+          "total": 3
+        },
+        "noUnrequestedRoute": {
+          "n": 3,
+          "total": 4
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 7,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 5
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 5
+        },
+        "noCandidate": {
+          "n": 5,
+          "total": 5
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 2,
+          "total": 7
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 2
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 4
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 7
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 3,
+          "total": 3
+        },
+        "noDirectRoute": 1,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 3,
+          "total": 3
+        },
+        "noUnrequestedRoute": {
+          "n": 1,
+          "total": 4
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 1,
+        "newAdviceIds": 3,
+        "newAdviceRows": 3,
+        "oldUnmatched": 0,
+        "questions": 1,
+        "nothing": 0,
+        "originalPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "originalExtras": [],
+        "choices": 1,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 1
+      }
+    },
+    "police": {
+      "before": {
+        "size": 47,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 47
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 47
+        },
+        "noCandidate": {
+          "n": 47,
+          "total": 47
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 47
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "guideExact": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirectRoute": 47,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 0,
+          "total": 0
+        },
+        "noUnrequestedRoute": {
+          "n": 47,
+          "total": 47
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 47,
+        "inScopeExact": {
+          "n": 0,
+          "total": 0
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 47
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 47
+        },
+        "noCandidate": {
+          "n": 47,
+          "total": 47
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 0
+        },
+        "recoverable": {
+          "n": 0,
+          "total": 0
+        },
+        "coverage": {
+          "n": 0,
+          "total": 47
+        },
+        "exactWhenOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "topicPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "topicRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "topicF1": {
+          "n": 0,
+          "total": 0
+        },
+        "guidePrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "guideRecall": {
+          "n": 0,
+          "total": 0
+        },
+        "guideExact": {
+          "n": 0,
+          "total": 0
+        },
+        "noDirectRoute": 47,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 0,
+          "total": 0
+        },
+        "noUnrequestedRoute": {
+          "n": 47,
+          "total": 47
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 0,
+      "regressed": 0,
+      "extra": {
+        "recovered": 0,
+        "stopped": 0,
+        "newAdviceIds": 0,
+        "newAdviceRows": 0,
+        "oldUnmatched": 0,
+        "questions": 1,
+        "nothing": 46,
+        "originalPrecision": {
+          "n": 0,
+          "total": 0
+        },
+        "originalExtras": [],
+        "choices": 1,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 47
+      }
+    },
+    "quiz": {
+      "before": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 2,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 1,
+          "total": 5
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 5
+        },
+        "noCandidate": {
+          "n": 4,
+          "total": 5
+        },
+        "abstainInScope": {
+          "n": 1,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 3
+        },
+        "coverage": {
+          "n": 3,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 2,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 4,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 7
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 5
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 3
+        },
+        "noDirectRoute": 2,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 2,
+          "total": 5
+        },
+        "noUnrequestedRoute": {
+          "n": 2,
+          "total": 3
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 8,
+        "inScopeExact": {
+          "n": 3,
+          "total": 3
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 5
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 5
+        },
+        "noCandidate": {
+          "n": 5,
+          "total": 5
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 3
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 3
+        },
+        "coverage": {
+          "n": 3,
+          "total": 8
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 3
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 3
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 6
+        },
+        "guidePrecision": {
+          "n": 5,
+          "total": 8
+        },
+        "guideRecall": {
+          "n": 5,
+          "total": 5
+        },
+        "guideExact": {
+          "n": 3,
+          "total": 3
+        },
+        "noDirectRoute": 0,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "pairedGuidesOrdered": {
+          "n": 0,
+          "total": 0
+        },
+        "directExact": {
+          "n": 5,
+          "total": 5
+        },
+        "noUnrequestedRoute": {
+          "n": 0,
+          "total": 3
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 2,
+      "regressed": 0,
+      "extra": {
+        "recovered": 1,
+        "stopped": 1,
+        "newAdviceIds": 3,
+        "newAdviceRows": 3,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0,
+        "originalPrecision": {
+          "n": 5,
+          "total": 5
+        },
+        "originalExtras": [],
+        "choices": 0,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 0
+      }
+    },
+    "two": {
+      "before": {
+        "size": 2,
+        "inScopeExact": {
+          "n": 1,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 1,
+          "total": 2
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 1,
+          "total": 2
+        },
+        "coverage": {
+          "n": 2,
+          "total": 2
+        },
+        "exactWhenOpened": {
+          "n": 1,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 4
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 7
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 3
+        },
+        "guideExact": {
+          "n": 1,
+          "total": 2
+        },
+        "noDirectRoute": 0,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 1,
+          "total": 2
+        },
+        "pairedGuidesOrdered": {
+          "n": 1,
+          "total": 2
+        },
+        "directExact": {
+          "n": 0,
+          "total": 2
+        },
+        "noUnrequestedRoute": {
+          "n": 0,
+          "total": 0
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 2,
+        "inScopeExact": {
+          "n": 2,
+          "total": 2
+        },
+        "multiExact": {
+          "n": 2,
+          "total": 2
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 2
+        },
+        "recoverable": {
+          "n": 2,
+          "total": 2
+        },
+        "coverage": {
+          "n": 2,
+          "total": 2
+        },
+        "exactWhenOpened": {
+          "n": 2,
+          "total": 2
+        },
+        "topicPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "topicRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "topicF1": {
+          "n": 8,
+          "total": 8
+        },
+        "guidePrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "guideRecall": {
+          "n": 3,
+          "total": 3
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 2
+        },
+        "noDirectRoute": 0,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 2,
+          "total": 2
+        },
+        "pairedGuidesOrdered": {
+          "n": 2,
+          "total": 2
+        },
+        "directExact": {
+          "n": 2,
+          "total": 2
+        },
+        "noUnrequestedRoute": {
+          "n": 0,
+          "total": 0
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 1,
+      "regressed": 0,
+      "extra": {
+        "recovered": 1,
+        "stopped": 0,
+        "newAdviceIds": 0,
+        "newAdviceRows": 0,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0,
+        "originalPrecision": {
+          "n": 3,
+          "total": 3
+        },
+        "originalExtras": [],
+        "choices": 0,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 0
+      }
+    },
+    "mixed": {
+      "before": {
+        "size": 5,
+        "inScopeExact": {
+          "n": 3,
+          "total": 5
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 5
+        },
+        "recoverable": {
+          "n": 3,
+          "total": 5
+        },
+        "coverage": {
+          "n": 5,
+          "total": 5
+        },
+        "exactWhenOpened": {
+          "n": 3,
+          "total": 5
+        },
+        "topicPrecision": {
+          "n": 3,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 3,
+          "total": 5
+        },
+        "topicF1": {
+          "n": 6,
+          "total": 10
+        },
+        "guidePrecision": {
+          "n": 2,
+          "total": 2
+        },
+        "guideRecall": {
+          "n": 2,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 2,
+          "total": 4
+        },
+        "noDirectRoute": 0,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 3,
+          "total": 5
+        },
+        "pairedGuidesOrdered": {
+          "n": 3,
+          "total": 5
+        },
+        "directExact": {
+          "n": 2,
+          "total": 5
+        },
+        "noUnrequestedRoute": {
+          "n": 0,
+          "total": 0
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "after": {
+        "size": 5,
+        "inScopeExact": {
+          "n": 5,
+          "total": 5
+        },
+        "multiExact": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeOpened": {
+          "n": 0,
+          "total": 0
+        },
+        "outOfScopeChoice": {
+          "n": 0,
+          "total": 0
+        },
+        "noCandidate": {
+          "n": 0,
+          "total": 0
+        },
+        "abstainInScope": {
+          "n": 0,
+          "total": 5
+        },
+        "recoverable": {
+          "n": 5,
+          "total": 5
+        },
+        "coverage": {
+          "n": 5,
+          "total": 5
+        },
+        "exactWhenOpened": {
+          "n": 5,
+          "total": 5
+        },
+        "topicPrecision": {
+          "n": 5,
+          "total": 5
+        },
+        "topicRecall": {
+          "n": 5,
+          "total": 5
+        },
+        "topicF1": {
+          "n": 10,
+          "total": 10
+        },
+        "guidePrecision": {
+          "n": 4,
+          "total": 5
+        },
+        "guideRecall": {
+          "n": 4,
+          "total": 4
+        },
+        "guideExact": {
+          "n": 3,
+          "total": 4
+        },
+        "noDirectRoute": 0,
+        "missedDirect": 0,
+        "article": 0,
+        "naturalMultiple": {
+          "n": 0,
+          "total": 0
+        },
+        "pairsOrdered": {
+          "n": 5,
+          "total": 5
+        },
+        "pairedGuidesOrdered": {
+          "n": 4,
+          "total": 5
+        },
+        "directExact": {
+          "n": 4,
+          "total": 5
+        },
+        "noUnrequestedRoute": {
+          "n": 0,
+          "total": 0
+        },
+        "factsExplicit": {
+          "exact": {
+            "n": 0,
+            "total": 0
+          },
+          "missing": 0,
+          "wrong": 0
+        }
+      },
+      "improved": 2,
+      "regressed": 0,
+      "extra": {
+        "recovered": 2,
+        "stopped": 0,
+        "newAdviceIds": 1,
+        "newAdviceRows": 1,
+        "oldUnmatched": 0,
+        "questions": 0,
+        "nothing": 0,
+        "originalPrecision": {
+          "n": 4,
+          "total": 4
+        },
+        "originalExtras": [],
+        "choices": 0,
+        "prompts": 0,
+        "suggestions": 0,
+        "noDirectUnchanged": 0
+      }
+    }
+  },
+  "introduced": [
+    "bike-crossing",
+    "bike-night",
+    "bike-parking",
+    "bike-signal",
+    "bike-signs",
+    "income-enquiry",
+    "pension-slip-office",
+    "resident-certificate",
+    "resident-certificate-place",
+    "resident-certificate-time",
+    "resident-commuting",
+    "resident-death",
+    "resident-direct",
+    "resident-dividend",
+    "resident-enquiry",
+    "resident-exempt-income",
+    "resident-filing",
+    "resident-form",
+    "resident-liability",
+    "resident-location",
+    "resident-medical",
+    "resident-parts",
+    "resident-pension",
+    "resident-retirement",
+    "resident-retirement-pay",
+    "resident-return",
+    "resident-revision",
+    "resident-salary",
+    "resident-separate",
+    "resident-student",
+    "resident-temporary",
+    "resident-threshold",
+    "resident-zero",
+    "retirement-slip-office",
+    "salary-slip-office"
+  ],
+  "advice": {
+    "shift-swap": {
+      "title": "事前に休日を入れ替えるのが振替、働いた後に休むのが代休です",
+      "answer": "あらかじめ休日と勤務日を特定し、適法に入れ替えた場合、もとの休日に働いてもそのことだけでは休日労働になりません。後日代休を取っても、すでに行った法定休日労働の割増賃金は必要です。",
+      "limit": "勤務先の規定や振替の時期、どの日が法定休日かを確認します。週をまたいで法定労働時間を超えれば時間外割増が必要になることもあります。ここでは勤務表上の振替を扱います。",
+      "refs": [
+        "labor.35",
+        "labor.32",
+        "labor.37.1",
+        "workrules.12_2.2"
+      ],
+      "sources": [
+        {
+          "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+          "url": "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html"
+        }
+      ]
+    },
+    "pay-method": {
+      "title": "賃金は原則として本人に全額を毎月一定の日に支払います",
+      "answer": "原則は、通貨で、本人に直接、全額を、毎月1回以上、一定の期日に支払うことです。自社製品などの現物支給は、法令や労働協約に別段の定めがある場合などを除き認められません。額には最低賃金法による下限があります。",
+      "limit": "法令や書面の労使協定に基づく一定の控除には例外があります。共済掛金などを引かれている場合は協定の内容と明細を確認してください。本人の同意を得た口座振込や賞与等の支払時期にも例外があります。",
+      "refs": [
+        "labor.24.1",
+        "labor.24.2",
+        "workrules.7_2.1",
+        "wage.4.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「賃金の額と支払方法」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html"
+        },
+        {
+          "title": "埼玉県　賃金からの天引き",
+          "url": "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html"
+        },
+        {
+          "title": "厚生労働省　賃金の現物支給と労働協約",
+          "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_18.html"
+        }
+      ]
+    },
+    "dismissal-days": {
+      "title": "解雇予告の日数が不足すれば原則として手当が必要です",
+      "answer": "原則は少なくとも30日前の予告です。予告した日の翌日から、休日も含めた暦日で数えます。例えば20日前の予告なら、足りない10日分以上の平均賃金を支払う必要があります。",
+      "limit": "予告しないで即時に解雇する場合は、原則として申渡しと同時に30日分以上の平均賃金を支払います。予告の適用除外や除外認定が関わる場合、解雇自体の有効性は別に確認します。",
+      "refs": [
+        "labor.20.1",
+        "labor.20.2",
+        "labor.21",
+        "labor.12.1",
+        "civil.140.1",
+        "civil.141.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html"
+        },
+        {
+          "title": "厚生労働省「労働契約の終了に関するルール」",
+          "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html"
+        }
+      ]
+    },
+    "work-savings": {
+      "title": "会社は社内預金を強制できません",
+      "answer": "社内預金は、本人の意思で勤務先にお金を預ける仕組みです。会社が貯蓄金を管理するには、労使協定の締結と届出などが必要です。賃金から積立金を引く場合には、賃金控除についての書面による労使協定も必要です。",
+      "limit": "給与明細、本人の申込み、協定や貯蓄金管理規程を確認し、強制された場合などは労働基準監督署等に相談してください。",
+      "refs": [
+        "labor.18.1",
+        "labor.18.2",
+        "labor.24.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省　社内預金と給与からの控除",
+          "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q1.html"
+        },
+        {
+          "title": "厚生労働省　委託による貯蓄金の管理",
+          "url": "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_35.html"
+        }
+      ]
+    },
+    "resident-liability": {
+      "title": "個人住民税は1月1日の住所と前年の所得から確認します",
+      "answer": "年の初めに市区町村に住所がある人には、原則として均等割と所得割がかかります。非課税の要件があり、住所があっても必ず両方を払うわけではありません。",
+      "limit": "住所がなくても事務所や家屋敷などがあると均等割がかかる場合があります。自治体に前年の合計所得や扶養人数を伝えて確認してください。",
+      "refs": [
+        "localTax.294.1",
+        "localTax.295.1",
+        "localTax.313.1",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　個人住民税を負担する人と税の区分",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006253.html"
+        }
+      ]
+    },
+    "resident-student": {
+      "title": "学生でもアルバイトなどの所得に住民税がかかることがあります",
+      "answer": "前年中の給与を所得に換算して、住所地の非課税基準を確認します。年齢、所得、学校の種類などによっては未成年者の非課税や勤労学生控除を検討できます。",
+      "limit": "勤労学生控除は所得割を計算する際の控除です。本人の課税、親の扶養控除、健康保険の扶養は別々に確認します。参照先の金額には年度による違いがあります。",
+      "refs": [
+        "localTax.295.1",
+        "localTax.314_2.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　学生と住民税",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006248.html"
+        },
+        {
+          "title": "横浜市　令和8年度税制改正と令和9年度の個人住民税",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html"
+        }
+      ]
+    },
+    "resident-threshold": {
+      "title": "税額が0円になる給与年収の目安",
+      "answer": "2026年中の給与だけで、扶養親族等のいない国内居住の成人の例です。\n個人住民税（2027年度・横浜市）は年収119万円以下なら税額0円。給与所得控除74万円を引いた所得が45万円以下です。\n所得税（2026年分・国税）は年収178万円以下なら税額0円。給与所得控除74万円と基礎控除104万円で課税所得が残りません。",
+      "limit": "これを超えても他の控除で税額が0円の場合があります。地域、年度、家族構成や障害などで扱いは変わります。",
+      "refs": [
+        "localTax.313.1"
+      ],
+      "sources": [
+        {
+          "title": "横浜市　令和8年度税制改正と令和9年度の個人住民税",
+          "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html"
+        },
+        {
+          "title": "国税庁 No.1410　給与所得控除",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm"
+        },
+        {
+          "title": "国税庁 No.1199　基礎控除",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm"
+        }
+      ]
+    },
+    "resident-parts": {
+      "title": "均等割は定額、所得割は前年の所得に応じた額です",
+      "answer": "個人住民税には市町村分と道府県分があり、それぞれに均等割と所得割があります。所得割の計算では、前年の所得から控除を差し引き、税率と税額控除を適用します。",
+      "limit": "均等割だけがかかる場合や、両方とも非課税の場合があります。税額や上乗せは自治体の税率表を確認してください。あわせて徴収される国の森林環境税は別の税目です。",
+      "refs": [
+        "localTax.24.1",
+        "localTax.294.1",
+        "localTax.313.1",
+        "localTax.314_2.1",
+        "localTax.314_3.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　均等割の考え方",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html"
+        },
+        {
+          "title": "広島市　所得割の考え方",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html"
+        },
+        {
+          "title": "林野庁　森林環境税及び森林環境譲与税",
+          "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html"
+        }
+      ]
+    },
+    "resident-exempt-income": {
+      "title": "遺族年金や障害年金は個人住民税の非課税所得です",
+      "answer": "失業給付や一定の範囲内の通勤手当も非課税です。課税の対象になる老齢年金や給与などの収入とは分けて確認します。",
+      "limit": "ほかの所得があれば住民税がかかることがあります。給付の資格や社会保険の扶養に使う収入の範囲はこの案内では判定できません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　個人住民税の非課税所得",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html"
+        }
+      ]
+    },
+    "resident-commuting": {
+      "title": "通勤手当は、非課税限度額を超えた部分が給与として課税されます",
+      "answer": "個人住民税では、給与として受けた通勤手当のうち一定の範囲は課税対象から外れます。勤務先の明細で課税分と非課税分を確認してください。",
+      "limit": "限度額は交通手段や距離などで異なります。社会保険の報酬や最低賃金の比較に使う金額は別に確認します。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　個人住民税と通勤手当の扱い",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html"
+        }
+      ]
+    },
+    "resident-medical": {
+      "title": "医療費控除は住民税の所得割にも反映されます",
+      "answer": "本人や生計を一にする家族のために支払った対象の医療費から、保険金などの補てん分を除きます。通常の控除額は、そこから10万円と総所得金額等の5％の少ない方を差し引いた正の額で、上限は200万円です。",
+      "limit": "医療費や控除額がそのまま戻るわけではありません。セルフメディケーション税制との併用はできません。所得税で確定申告をしたかも確認してください。",
+      "refs": [
+        "localTax.314_2.1",
+        "localTax.317_3.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　住民税の医療費控除",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006242.html"
+        }
+      ]
+    },
+    "resident-separate": {
+      "title": "別居だけで扶養控除や配偶者控除の対象外にはなりません",
+      "answer": "個人住民税では、生計を一にしているかを確認します。生活費や学費の負担の実態を整理してください。配偶者や扶養親族自身の所得など、ほかの条件もあります。",
+      "limit": "住所が別でも適用の可能性があるという説明です。海外に住む親族の書類、所得要件や個別の控除額は申告先で確認してください。",
+      "refs": [
+        "localTax.314_2.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　別居家族と住民税の所得控除",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006231.html"
+        }
+      ]
+    },
+    "resident-direct": {
+      "title": "自分で払う普通徴収では、自治体の納税通知書で各期の納期限を確認します",
+      "answer": "給与や年金から引かれる特別徴収と、自分で納める普通徴収があります。普通徴収の法律上の原則は6月・8月・10月・翌年1月ですが、条例で異なる時期を定めることができます。例えば広島市は6月・8月・10月・12月の4期で、納付書や口座振替などを使えます。",
+      "limit": "市町村民税の年税額が均等割相当額以下なら法律上の原則は6月中です。地域や通知時期で異なるため、実際の支払日は手元の通知を優先してください。",
+      "refs": [
+        "localTax.319.1",
+        "localTax.320.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　普通徴収の納期と支払方法",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028117/1003138.html"
+        }
+      ]
+    },
+    "resident-salary": {
+      "title": "給与の特別徴収は、通常6月から翌年5月までです",
+      "answer": "市区町村から指定を受けた勤務先が、通知された月ごとの住民税を給与から差し引いて納めます。原則として前年の所得をもとに決まった額を扱います。",
+      "limit": "通知の時期や税額によっては12回に分かれません。転職・退職や年度途中の変更は、最新の特別徴収税額通知書と給与明細で確認してください。",
+      "refs": [
+        "localTax.313.1",
+        "localTax.321_3.1",
+        "localTax.321_4.1",
+        "localTax.321_5.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　給与からの特別徴収",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html"
+        }
+      ]
+    },
+    "resident-revision": {
+      "title": "勤務先経由の住民税の変更通知は、まず摘要欄を確認します",
+      "answer": "広島市では、給与から差し引く税額の変更理由を、本人向けの変更通知書の摘要欄に記載しています。通知と給与明細で変更月も見比べてください。",
+      "limit": "様式は自治体によって違います。理由が読み取れない場合は、本人から通知の発行元に問い合わせてください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　特別徴収税額変更通知書の摘要欄",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006270.html"
+        }
+      ]
+    },
+    "resident-pension": {
+      "title": "年金からの特別徴収は、要件を満たすと原則として選択できません",
+      "answer": "4月1日に65歳以上で、前年の公的年金等に係る住民税があり、老齢基礎年金等から介護保険料が引かれていることなどを確認します。4月1日に65歳未満ならその年度の年金からは特別徴収されません。",
+      "limit": "対象は老齢・退職を理由とする一定の年金です。対象年金より税額が多い場合など例外があります。給与の特別徴収や年金そのものへの所得税とは別の仕組みです。",
+      "refs": [
+        "localTax.321_7_2.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　年金から特別徴収する要件と選択の可否",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html"
+        },
+        {
+          "title": "広島市　65歳未満の年金と住民税",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html"
+        },
+        {
+          "title": "広島市　住民税の特別徴収に用いる年金",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html"
+        }
+      ]
+    },
+    "resident-certificate": {
+      "title": "所得証明書は、収入の年と証明の年度を区別して確認します",
+      "answer": "広島市の所得証明書には、前年の所得、給与や公的年金等の収入、住民税の所得控除、住民税や森林環境税の税額などが載ります。例えば2026年度分は2025年中の所得の証明です。",
+      "limit": "自治体によって書類名や記載内容が違います。所得・課税内容の証明と税を納めたことの証明は用途が異なるため、提出先に必要な項目を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　所得証明書に記載される情報",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006239.html"
+        },
+        {
+          "title": "広島市　収入や所得を証明する書類",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006246.html"
+        }
+      ]
+    },
+    "resident-certificate-place": {
+      "title": "転居後も、必要な年度の1月1日に住んでいた市区町村を確認します",
+      "answer": "例えば2026年度の所得証明書なら、2026年1月1日の住所地が窓口の目安です。その後の転入先では前年分の所得を証明できないことがあります。",
+      "limit": "住民票と生活の本拠が違う場合などは、実際の課税先を確認してください。郵送やコンビニ交付の可否、必要書類は発行自治体によって異なります。",
+      "refs": [
+        "localTax.294.2",
+        "localTax.294.3",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　市外転出後の所得証明書の交付元",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006258.html"
+        }
+      ]
+    },
+    "retirement-slip-office": {
+      "title": "退職所得を証明するには、退職金の支払元に源泉徴収票を依頼します",
+      "answer": "退職金については、支払った会社などが交付する「退職所得の源泉徴収票」を確認してください。給与所得の源泉徴収票とは別の書類です。",
+      "limit": "退職した事実や在籍期間を示す退職証明書とも異なります。手続に使える書類と対象の年は提出先に確認してください。",
+      "refs": [
+        "income.226.2"
+      ],
+      "sources": [
+        {
+          "title": "広島市　退職所得を証明する書類",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html"
+        }
+      ]
+    },
+    "resident-zero": {
+      "title": "無職、所得が0円、住民税が0円はそれぞれ別の事実です",
+      "answer": "広島市では無職・無収入・非課税という名称の証明書を発行していません。必要な欄が0円の所得証明書や、以前の勤務先の退職証明が代わりになるかを提出先に確認します。",
+      "limit": "他の市区町村では非課税証明書を発行することもあります。所得の申告が必要な場合もあるため、必要な年度と証明項目を発行元に伝えてください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　無職であることを示す書類",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006247.html"
+        },
+        {
+          "title": "広島市　前年に収入がなかった場合の所得証明書",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006236.html"
+        },
+        {
+          "title": "広島市　非課税の場合の証明書",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1015362.html"
+        }
+      ]
+    },
+    "resident-certificate-time": {
+      "title": "新年度の証明は、自治体と徴収方法によって交付開始日が違います",
+      "answer": "広島市の例では通常は6月初旬の納税通知書発送日以降です。給与天引きだけの人は5月中旬の税額通知書発送日以降に請求でき、コンビニ交付は6月初旬からです。",
+      "limit": "前年中の所得の証明には翌年度の書類を使います。他の自治体や別の年度については、発行元が公表する交付開始日を確認してください。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　新しい年度の所得証明書の交付開始日",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028122/1006249.html"
+        }
+      ]
+    },
+    "resident-dividend": {
+      "title": "特定配当等の課税方式は、住民税と所得税で別々に選べなくなりました",
+      "answer": "2024年度の個人住民税（2023年分の所得税）から、住民税を特別徴収された特定配当等や特定株式等譲渡所得には、所得税と異なる方式を選べません。",
+      "limit": "一般の配当のすべてに当てはめず、証券会社の年間取引報告書等で所得の種類と徴収の有無を確認してください。どの申告方法が有利かは判定していません。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "広島市　上場株式等の住民税の課税方式",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1015363.html"
+        }
+      ]
+    },
+    "resident-filing": {
+      "title": "所得税の確定申告が不要でも、住民税は申告が必要なことがあります",
+      "answer": "前年分の所得税を確定申告すると、原則として住民税も申告した扱いです。給与だけで勤務先が給与支払報告書を提出している人も、追加の控除などがなければ通常は別の申告が要りません。",
+      "limit": "給与以外の所得が20万円以下という理由で所得税の確定申告が不要な場合も、住民税は別です。追加の所得や医療費控除、報告書の提出状況を1月1日の住所地の市区町村に伝えて確認してください。",
+      "refs": [
+        "localTax.317_2.1",
+        "localTax.317_3.1",
+        "localTax.317_6.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　個人住民税の申告が必要な場合",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006233.html"
+        }
+      ]
+    },
+    "resident-return": {
+      "title": "住民税の申告先は原則1月1日の住所地で、期限は3月15日です",
+      "answer": "前年の所得や控除を、年度の基準日に住んでいた市区町村に申告します。例えば広島市では市税事務所の市民税係や税務室が窓口です。",
+      "limit": "休日に当たる場合や特別な延長などがあります。該当年の受付期間と提出方法は自治体で確認してください。所得税の確定申告をした場合などは別途の申告が不要なことがあります。",
+      "refs": [
+        "localTax.318.1",
+        "localTax.317_2.1",
+        "localTax.317_3.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　住民税の申告を受け付ける窓口",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006234.html"
+        },
+        {
+          "title": "広島市　住民税の申告期限",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006243.html"
+        }
+      ]
+    },
+    "resident-form": {
+      "title": "申告書は提出先の自治体で該当年度の様式を探します",
+      "answer": "例えば広島市では市税事務所の市民税係や税務室で住民税の申告書を受け取れます。市の公式ページからダウンロードして印刷する方法もあります。",
+      "limit": "住所地と申告する年度を確認してください。国税庁の所得税の確定申告書とは様式が違います。",
+      "refs": [
+        "localTax.317_2.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　住民税の申告書の配布先とダウンロード",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036097/1006238.html"
+        }
+      ]
+    },
+    "resident-retirement": {
+      "title": "退職時は、給与から引けなくなる残額の扱いを確認します",
+      "answer": "新しい勤務先での特別徴収、退職時の一括徴収、本人が払う普通徴収があります。6〜12月の退職で残額を一括徴収するには原則として本人の申出が必要で、翌年1〜4月は申出の要件がありません。",
+      "limit": "給与や退職手当等の支払額が残額を超えることなど条件があります。勤務先に残額と徴収方法を確認してください。翌年度の税額や退職金そのものへの課税とは別です。",
+      "refs": [
+        "localTax.321_5.2",
+        "localTax.321_5.3"
+      ],
+      "sources": [
+        {
+          "title": "広島市　退職後の住民税の納め方",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html"
+        }
+      ]
+    },
+    "tax-year-local": {
+      "title": "住民税の計算には前年の所得を使います",
+      "answer": "例えば2026年度の個人住民税は2025年1月から12月の所得を基に計算します。退職して今の収入がなくても、前年の所得によっては課税されます。",
+      "limit": "給付や学費の支援などで使う課税年度、基準日、世帯の範囲は制度ごとに違います。案内書に書かれた年度と自治体の課税証明書を照合してください。",
+      "refs": [
+        "localTax.313.1",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "台東区「課税の内容に関する質問」",
+          "url": "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html"
+        }
+      ]
+    },
+    "resident-temporary": {
+      "title": "単身赴任中は1月1日に生活の本拠がどこかを確認します",
+      "answer": "赴任先で普段の生活をしている場合と、毎週末を家族の住所地で過ごすなど生活の中心がそちらにある場合とで、課税する自治体が変わることがあります。",
+      "limit": "住民票と実態の両方を自治体に伝えてください。別の自治体に家屋敷などがあると、その所在地で均等割がかかることもあります。",
+      "refs": [
+        "localTax.294.1",
+        "localTax.294.2",
+        "localTax.294.3",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　単身赴任者の住民税の課税地",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002950.html"
+        }
+      ]
+    },
+    "resident-retirement-pay": {
+      "title": "退職金そのものへの住民税は、通常の給与分とは別に扱います",
+      "answer": "一定の退職手当等は、給与などと区分して支払時に住民税が差し引かれます。原則として、受け取るべき日の属する年の1月1日の住所地の市区町村に納める仕組みです。",
+      "limit": "すでにこの方法で課税された退職所得と、退職前の給与に基づく翌年度の課税は別です。死亡退職金や、年金形式での受け取りは扱いません。",
+      "refs": [
+        "localTax.328.1",
+        "localTax.328_2.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　退職手当と住民税",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html"
+        }
+      ]
+    },
+    "resident-location": {
+      "title": "年の途中で転居しても、その年度の住所地の基準は1月1日です",
+      "answer": "例えば2026年3月に引っ越した場合、2026年度分は原則として2026年1月1日時点の住所地から課税されます。以前住んでいた市区町村から通知が来ることがあります。",
+      "limit": "広島市の例では転出後も元の納付書を使えます。通知が重複する場合や、生活の本拠と住民票が異なる場合は、通知した自治体に確認してください。",
+      "refs": [
+        "localTax.294.1",
+        "localTax.294.2",
+        "localTax.294.3",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　引っ越し前の市町村からの納税通知書",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002936.html"
+        },
+        {
+          "title": "広島市　市外転出後の住民税の納付",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002935.html"
+        }
+      ]
+    },
+    "resident-death": {
+      "title": "1月1日に存命だった場合、その後に亡くなってもその年度の課税は残り得ます",
+      "answer": "個人住民税は原則1月1日の住所と前年の所得をもとに決まります。亡くなった後に本人の納税通知が届いたら、まず対象年度と金額を確認します。",
+      "limit": "相続による納税義務の承継も問題になります。誰がいくら支払うかは、相続人や相続の状況を発行元に伝えて確認してください。",
+      "refs": [
+        "localTax.9.1",
+        "localTax.313.1",
+        "localTax.318.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　年の途中に亡くなった場合の個人住民税",
+          "url": "https://www.city.hiroshima.lg.jp/faq/life/1001689/1002958.html"
+        }
+      ]
+    },
+    "appeal-address": {
+      "title": "処分通知書で申立先と期間を確認します",
+      "answer": "一般の行政処分では、審査請求書を指定の行政庁に提出します。審査請求先と処分をした庁が違うときは、処分をした庁を経由することもできます。通知書の「教示」の欄が手掛かりです。",
+      "limit": "不服申立てができる処分か、特別の手続がないかを確認してください。口頭で請求できるのは他の法律や条例に定めがある場合です。",
+      "refs": [
+        "appeals.4.1",
+        "appeals.19.1",
+        "appeals.21.1",
+        "appeals.82.1"
+      ],
+      "sources": [
+        {
+          "title": "厚生労働省「行政不服審査法」",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1"
+        }
+      ]
+    },
+    "resident-enquiry": {
+      "title": "住民税の課税内容は、納税通知書を出した市区町村に確認します",
+      "answer": "通知書があれば発行元と課税年度を確認してください。広島市の例では通常の課税は住所地を担当する市税事務所など、給与の特別徴収は市の特別徴収担当が窓口です。",
+      "limit": "口座振替や還付は別の担当になることがあります。不服申立てには期限があるため、相談だけで済ませず通知書の教示欄も確認してください。",
+      "refs": [
+        "localTax.318.1",
+        "appeals.82.1"
+      ],
+      "sources": [
+        {
+          "title": "広島市　住民税の相談内容別の連絡先",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1002283.html"
+        },
+        {
+          "title": "広島市　個人住民税の決定内容の確認と審査請求",
+          "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1006255.html"
+        }
+      ]
+    },
+    "income-enquiry": {
+      "title": "所得税の一般的な相談は国税庁の電話相談センターで受け付けます",
+      "answer": "国税庁の「税についての相談窓口」から国税相談専用ダイヤルの案内を確認できます。所得税を選んで相談してください。個別の書類や申告内容は所轄税務署に確認します。",
+      "limit": "税務署で面接相談を希望する場合は事前予約が必要です。市区町村が扱う住民税の窓口とは異なります。",
+      "refs": [],
+      "sources": [
+        {
+          "title": "国税庁　税についての相談窓口",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm"
+        },
+        {
+          "title": "国税庁「No.2029 確定申告書の提出先（納税地）」",
+          "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2029.htm"
+        },
+        {
+          "title": "高松国税局　税務署での面接相談の事前予約",
+          "url": "https://www.nta.go.jp/about/organization/takamatsu/location/pdf/01.pdf#page=1"
+        }
+      ]
+    },
+    "bike-lane": {
+      "title": "自転車は車道の左側が原則です",
+      "answer": "歩道と車道が分かれていれば、原則は車道です。車両通行帯がなければ道路の左端に寄り、あれば原則いちばん左の通行帯を走ります。普通自転車には歩道を使える例外があります。",
+      "limit": "自転車道のある道路では、普通自転車は原則その自転車道を使います。道路標識や進行方向、道路の構造も確認してください。歩道に出られる条件は別に確認できます。",
+      "refs": [
+        "traffic.17.1",
+        "traffic.17.4",
+        "traffic.18.1",
+        "traffic.20.1",
+        "traffic.63_3.1",
+        "traffic.63_4.1"
+      ],
+      "sources": [
+        {
+          "title": "警察庁「自転車の交通ルール」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+        }
+      ]
+    },
+    "bike-signs": {
+      "title": "自転車にも道路標識や道路標示の規制が適用されます",
+      "answer": "自転車を対象に含む通行禁止や一時停止の指定を守ります。例えば、交通整理のない交差点で一時停止の指定があれば、停止線の直前、停止線がなければ交差点の直前で止まります。",
+      "limit": "「自転車を除く」などの補助標識や、規制の対象、時間帯、方向も確認してください。",
+      "refs": [
+        "traffic.8.1",
+        "traffic.43.1"
+      ],
+      "sources": [
+        {
+          "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+          "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+        }
+      ]
+    },
+    "bike-signal": {
+      "title": "「歩行者・自転車専用」の表示を最初に確認します",
+      "answer": "進む方向にこの表示のある信号があれば、車道からでも歩道からでも、その専用信号に従います。専用の表示がなく車両用と歩行者用の両方があるとき、車道を進む自転車は車両用、歩道から横断歩道を進む普通自転車は歩行者用に従います。",
+      "limit": "対面する信号を確認します。警察官等による交通整理には従ってください。信号の区別だけで歩道通行や横断が許されるとは限りません。",
+      "refs": [
+        "traffic.7.1",
+        "trafficOrder.2.1",
+        "trafficOrder.2.4",
+        "trafficOrder.2.5"
+      ],
+      "sources": [
+        {
+          "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+        },
+        {
+          "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+          "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+        }
+      ]
+    },
+    "bike-phone": {
+      "title": "ハンドルに固定していても、走行中のスマホ画面の注視は禁止です",
+      "answer": "自転車を運転しながら画面を見続けたり、手で保持する必要がある機器で通話したりすることは原則禁止です。地図やメッセージは、安全な場所に停止してから確認してください。",
+      "limit": "固定した端末でも、注視によって実際に交通の危険を生じさせた場合は刑事手続の対象になり得ます。個別の違反認定や罰則は別です。",
+      "refs": [
+        "traffic.71.1",
+        "traffic.70.1"
+      ],
+      "sources": [
+        {
+          "title": "警察庁「自転車の取締りなどのよくある質問」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+        },
+        {
+          "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+        }
+      ]
+    },
+    "bike-umbrella": {
+      "title": "傘を固定しても、視界・操作・積載制限を確認する必要があります",
+      "answer": "傘が視野を遮ったり操作を妨げたりする場合や、都道府県ごとの積載制限を超える場合は違反になり得ます。手で持たず固定器具を使うだけで許されるとはいえません。",
+      "limit": "雨具はハンドルとブレーキを両手で扱えるものを選び、地域の公安委員会規則も確認してください。危険が生じた場合などには取締りの可能性があります。",
+      "refs": [
+        "traffic.57.2",
+        "traffic.70.1",
+        "traffic.71.1"
+      ],
+      "sources": [
+        {
+          "title": "警察庁「自転車の取締りなどのよくある質問」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
+        },
+        {
+          "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf"
+        }
+      ]
+    },
+    "bike-parking": {
+      "title": "短時間でも、歩道に置いたままにせず駐輪場へ",
+      "answer": "買い物などで自転車を離れ、すぐ運転できない状態なら、数分でも駐車に当たり得ます。駐停車が禁止される場所があり、駐車方法にも制限があります。歩行者や車いすの通行を妨げないよう、駐輪場を利用してください。",
+      "limit": "信号待ちとは区別します。放置禁止区域や撤去の条件は、場所を管轄する自治体の条例や掲示で確認してください。越谷市の案内は地域の例です。",
+      "refs": [
+        "traffic.2.1",
+        "traffic.44.1",
+        "traffic.45.1",
+        "traffic.47.2"
+      ],
+      "sources": [
+        {
+          "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+          "url": "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html"
+        }
+      ]
+    },
+    "bike-strip": {
+      "title": "自転車が使えるのは左側の路側帯です",
+      "answer": "歩行者用など、軽車両の通行を禁じる標示がある路側帯は使えません。左側でも歩行者の通行を著しく妨げる場合は通れません。",
+      "limit": "通行できるときも、歩行者を妨げない速度と方法で進みます。歩道と路側帯は別の場所です。",
+      "refs": [
+        "traffic.17_3.1",
+        "traffic.17_3.2"
+      ],
+      "sources": [
+        {
+          "title": "警察庁「自転車の交通ルール」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+        }
+      ]
+    },
+    "bike-reverse": {
+      "title": "車道の右側を逆向きに走ると、交差点で見落とされやすくなります",
+      "answer": "自転車も車道では左側を通ります。車や自転車が出てくる交差点では、想定と逆から来る自転車が死角に入り、出会い頭の衝突につながります。",
+      "limit": "車道の通行方向の説明です。歩道を通行できる例外や一方通行の補助標識などは別に確認します。",
+      "refs": [
+        "traffic.17.4",
+        "traffic.18.1"
+      ],
+      "sources": [
+        {
+          "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+          "url": "https://www.police.pref.chiba.jp/faq/bicycle.html"
+        },
+        {
+          "title": "警察庁「自転車の交通ルール」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+        }
+      ]
+    },
+    "bike-crossing": {
+      "title": "自転車横断帯が近くにあれば、そこを通ります",
+      "answer": "自転車で道路を横断するときは、付近の自転車横断帯を使います。交差点を通行しようとする場合も、その交差点か付近に自転車横断帯があれば、そこを進行します。",
+      "limit": "横断歩道とは別の表示です。自転車横断帯があっても、信号や警察官等の指示に従い、安全確認が必要です。",
+      "refs": [
+        "traffic.63_6.1",
+        "traffic.63_7.1",
+        "traffic.7.1"
+      ],
+      "sources": [
+        {
+          "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+        }
+      ]
+    },
+    "bike-night": {
+      "title": "夜間は明るい商店街でもライトを点灯します",
+      "answer": "日没から日出までに道路を自転車で走るときは、前照灯などの灯火をつけます。街灯や店舗の明かりがあるだけでは、無灯火で走れません。",
+      "limit": "必要な灯火の種類や性能は、走る場所の都道府県公安委員会の規則を確認してください。後方の反射器材や尾灯の扱いは別に確認が必要です。",
+      "refs": [
+        "traffic.52.1",
+        "trafficOrder.18.1"
+      ],
+      "sources": [
+        {
+          "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+          "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html"
+        },
+        {
+          "title": "警察庁「自転車の交通ルール」",
+          "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "https://www.city.taito.lg.jp/benri/qa/zeikin/jyuuminzei/20230111133803406.html": {
+      "title": "台東区「課税の内容に関する質問」",
+      "sha256": "1a66b5076588cb4ee7010d9892c512383b5ea3f6a89b3238ce50b196bc4dccc6",
+      "checked": "2026-12-20",
+      "bytes": 22371
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2029.htm": {
+      "title": "国税庁「No.2029 確定申告書の提出先（納税地）」",
+      "sha256": "2ecad6425d3ce9d2245543104479520306baeb35ad90553a1008bbe71c85b1e2",
+      "checked": "2026-12-20",
+      "bytes": 14646
+    },
+    "https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1": {
+      "title": "厚生労働省「行政不服審査法」",
+      "sha256": "abf1b577180acd01f1d5a36aa892715e93e335bdf0654687503e03d0175893aa",
+      "checked": "2026-12-20",
+      "bytes": 145310
+    },
+    "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html": {
+      "title": "警察庁「自転車の取締りなどのよくある質問」",
+      "sha256": "02af2976322cf9031914f9cfbf72de2bcdf12b0edf7150f8db9b5ad1bb0aae87",
+      "checked": "2026-12-21",
+      "bytes": 21350
+    },
+    "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html": {
+      "title": "警察庁「自転車の交通ルール」",
+      "sha256": "ec2632a7bffbf6a2b107fea1c5a32bbbf5efbdc52f66e167f0637da0e1614778",
+      "checked": "2026-12-21",
+      "bytes": 23697
+    },
+    "https://www.police.pref.chiba.jp/faq/bicycle.html": {
+      "title": "千葉県警察「自転車の通行ルール」逆走と一時停止",
+      "sha256": "3c5bb6abe4cef256563e23cbe9aa372f8ac959b80539994bc9ba30d92bff3b2d",
+      "checked": "2026-12-21",
+      "bytes": 34350
+    },
+    "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf": {
+      "title": "警察庁「自転車ルールブック」講習・通行方法・禁止事項",
+      "sha256": "51b481f2c6311c708217f06b081d7372008fb0655997a53f26c03b8696990879",
+      "checked": "2026-12-21",
+      "bytes": 19668666
+    },
+    "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/keiyakushuryo_rule.html": {
+      "title": "厚生労働省「労働契約の終了に関するルール」",
+      "sha256": "c3d773e60202b2a4ca99dfeb5157eba089dc49988b9760f7faed4ca6adbd3fe7",
+      "checked": "2026-12-21",
+      "bytes": 57696
+    },
+    "https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q4.html": {
+      "title": "厚生労働省「解雇予告期間・予告手当の計算と支払時期」",
+      "sha256": "6e5c72ee580642a4d1a5a217f505c00eac11af34ff1749878dccfeb2d2b72db8",
+      "checked": "2026-12-21",
+      "bytes": 10195
+    },
+    "https://jsite.mhlw.go.jp/tochigi-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/roukijou/soudan_jirei/q_and_a5/q_and_a5_r.html": {
+      "title": "栃木労働局「休日に関する相談事例・振替休日と代休」",
+      "sha256": "1c0d4b57de0de0e68585692661b49026b44575403a991be0943cb7915f0c0dc6",
+      "checked": "2026-12-21",
+      "bytes": 26306
+    },
+    "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html": {
+      "title": "厚生労働省「賃金の額と支払方法」",
+      "sha256": "0f85b6451d74fa2ffcefa622e041327fac5bc6c9ca90638542fe668fc55525a3",
+      "checked": "2026-12-21",
+      "bytes": 35360
+    },
+    "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html": {
+      "title": "林野庁　森林環境税及び森林環境譲与税",
+      "sha256": "6d0dc59ecff2c42a215d7f2289c8f37bb51b66e60c0ddda537da170c9dc07316",
+      "checked": "2026-12-21",
+      "bytes": 34246
+    },
+    "https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html": {
+      "title": "埼玉県　賃金からの天引き",
+      "sha256": "81e5be6a6e164c04aeb6b4483e7af8277370163f40136346dd947d3263e7f842",
+      "checked": "2026-12-21",
+      "bytes": 23694
+    },
+    "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q1.html": {
+      "title": "厚生労働省　社内預金と給与からの控除",
+      "sha256": "5aca1f2dc2a5987c42aa30947973af6a6c2406157024c3a527d7c0c976728f9c",
+      "checked": "2026-12-21",
+      "bytes": 17184
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006253.html": {
+      "title": "広島市　個人住民税を負担する人と税の区分",
+      "sha256": "f7056fbd19a49bbd150a4f264e860826c1b75f21344ca0b29d2d64922fb4fa5a",
+      "checked": "2026-12-22",
+      "bytes": 48592
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028110/1006248.html": {
+      "title": "広島市　学生と住民税",
+      "sha256": "41a23ec9eac520ae3fbc66be7f8e825e3817c0659d4a63a557cbacfd5b91e3f2",
+      "checked": "2026-12-22",
+      "bytes": 46278
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028111/1006244.html": {
+      "title": "広島市　均等割の考え方",
+      "sha256": "a35b81bddbdfe3cc313b8a00a3084e13683b7dcaa1b14360fce1c2978bcfed33",
+      "checked": "2026-12-22",
+      "bytes": 46901
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006251.html": {
+      "title": "広島市　所得割の考え方",
+      "sha256": "7f6b596022b5ef69d717bcf3ef62768f06ac66ad90c46e4c0d9cd654312a0eca",
+      "checked": "2026-12-22",
+      "bytes": 47509
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006252.html": {
+      "title": "広島市　個人住民税の非課税所得",
+      "sha256": "864344d84b1564b64d837ec4f3e4ec6d1bf1401a72b5401f59593ddbd5b6a16a",
+      "checked": "2026-12-22",
+      "bytes": 46468
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006242.html": {
+      "title": "広島市　住民税の医療費控除",
+      "sha256": "d9733a9009cbb4d171db07944dfbb32c6fdbaf4bd491ff99f4de9f36881dc162",
+      "checked": "2026-12-22",
+      "bytes": 47781
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028114/1006231.html": {
+      "title": "広島市　別居家族と住民税の所得控除",
+      "sha256": "2a32d35086e763bb568546f82e3082f929d9b494e85d378bbfddd9c751cc9fd1",
+      "checked": "2026-12-22",
+      "bytes": 49177
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028117/1003138.html": {
+      "title": "広島市　普通徴収の納期と支払方法",
+      "sha256": "a83ba308d2bbed4404e3f7655a94330a43c84f6907e3033cbd9135ca91fdef59",
+      "checked": "2026-12-22",
+      "bytes": 46858
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html": {
+      "title": "広島市　給与からの特別徴収",
+      "sha256": "a40d9de7e438c1fda984e713e1b21d13825180cd909705db43468e3a346ce782",
+      "checked": "2026-12-22",
+      "bytes": 49254
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006274.html": {
+      "title": "広島市　住民税の特別徴収に用いる年金",
+      "sha256": "c60c1f902e7e41538bff02e98567467b5827dc42e3c124ddb68894d39df30196",
+      "checked": "2026-12-22",
+      "bytes": 49796
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006266.html": {
+      "title": "広島市　年金から特別徴収する要件と選択の可否",
+      "sha256": "a66b10a1725abfc1316d2d7bb7982163a5d9404faabb6739f39ab587565f89b4",
+      "checked": "2026-12-22",
+      "bytes": 49701
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028119/1006265.html": {
+      "title": "広島市　65歳未満の年金と住民税",
+      "sha256": "cdba40535af7e3a01eeb4a91f7d3123585210d687f8782b709a32e5161aac4a9",
+      "checked": "2026-12-22",
+      "bytes": 47777
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006239.html": {
+      "title": "広島市　所得証明書に記載される情報",
+      "sha256": "9972e8725a801324afe3e429e417640055032bca37d75d8b3ee430af2ed6f127",
+      "checked": "2026-12-22",
+      "bytes": 50110
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006258.html": {
+      "title": "広島市　市外転出後の所得証明書の交付元",
+      "sha256": "f57fe9b4352cac58c9a71087c3e708c0751cdad1f4a1160b015cc0ea293a8a38",
+      "checked": "2026-12-22",
+      "bytes": 48247
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028122/1006249.html": {
+      "title": "広島市　新しい年度の所得証明書の交付開始日",
+      "sha256": "4c2aa89edfce477b502a5954a1957d954be9c0206172e07643d0b6657afe6af2",
+      "checked": "2026-12-22",
+      "bytes": 46860
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1015363.html": {
+      "title": "広島市　上場株式等の住民税の課税方式",
+      "sha256": "721be63af38a58865c80ce1e660f04471742684fc1756b813061b36d1a28e2b0",
+      "checked": "2026-12-22",
+      "bytes": 45756
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006233.html": {
+      "title": "広島市　個人住民税の申告が必要な場合",
+      "sha256": "ae7df7b7b957ca74e4ce8499dde262f257842e87d668923bbad50f14c9ce27a0",
+      "checked": "2026-12-22",
+      "bytes": 47708
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006234.html": {
+      "title": "広島市　住民税の申告を受け付ける窓口",
+      "sha256": "aeb7703a15745667b86d9bce918369f8d9f0561dc96c740245bb5dfea6214bef",
+      "checked": "2026-12-22",
+      "bytes": 46423
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1028124/1006243.html": {
+      "title": "広島市　住民税の申告期限",
+      "sha256": "6f71be96af28ccde04ecd8947c2c69b38f0481e01f61fc482db700b88a6ee9bf",
+      "checked": "2026-12-22",
+      "bytes": 46011
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002962.html": {
+      "title": "広島市　退職後の住民税の納め方",
+      "sha256": "efec70a3bf0c33fe7ed4c195a8da7f29487177941bbf9630f736873b6b6b526a",
+      "checked": "2026-12-22",
+      "bytes": 48102
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002950.html": {
+      "title": "広島市　単身赴任者の住民税の課税地",
+      "sha256": "10647d563015901538cdcc98a8020e56658a0aa8470f15d2e91c7c08b02e9f7f",
+      "checked": "2026-12-22",
+      "bytes": 47011
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html": {
+      "title": "広島市　退職手当と住民税",
+      "sha256": "89b81ad01c7dd9f86cde6b6b40718649bc873bb829e83363279417b9da7a819c",
+      "checked": "2026-12-22",
+      "bytes": 46058
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002935.html": {
+      "title": "広島市　市外転出後の住民税の納付",
+      "sha256": "a86caa307717fbfc8ddc375bfc4beac1a9f224aab4c3b7364ec53c6b2c7c5b53",
+      "checked": "2026-12-22",
+      "bytes": 46959
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001688/1028218/1002936.html": {
+      "title": "広島市　引っ越し前の市町村からの納税通知書",
+      "sha256": "a0b9a7cae237a1fcdbc1bfece4f0f7f1d9c7c6f5fea884675aaeeb0b50033cac",
+      "checked": "2026-12-22",
+      "bytes": 47410
+    },
+    "https://www.city.hiroshima.lg.jp/faq/life/1001689/1002958.html": {
+      "title": "広島市　年の途中に亡くなった場合の個人住民税",
+      "sha256": "8ff799a477209b62c259329c43eb993acd1fa522111c8abe08af486154a7f9f8",
+      "checked": "2026-12-22",
+      "bytes": 45237
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1006255.html": {
+      "title": "広島市　個人住民税の決定内容の確認と審査請求",
+      "sha256": "977ea7b768e258ea4a03c49723d59b258004e9e84a5d18b326f055bbfe615be8",
+      "checked": "2026-12-22",
+      "bytes": 47704
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028128/1002283.html": {
+      "title": "広島市　住民税の相談内容別の連絡先",
+      "sha256": "552ac7f9f554aaf26181c331948c480d88786e04a25283a4e2f242bcc88888e9",
+      "checked": "2026-12-22",
+      "bytes": 47418
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1410.htm": {
+      "title": "国税庁 No.1410　給与所得控除",
+      "sha256": "df763b0259059e8810ffe27385cf2a326b0bee008b7a62f2a67b66b9500d9a41",
+      "checked": "2026-12-22",
+      "bytes": 34615
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1199.htm": {
+      "title": "国税庁 No.1199　基礎控除",
+      "sha256": "140b1193b880c852fbb2cdd8414149b8cdaeb7924361c7cae648a2e010c82741",
+      "checked": "2026-12-22",
+      "bytes": 17932
+    },
+    "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/R8kaiseisitsumon.html": {
+      "title": "横浜市　令和8年度税制改正と令和9年度の個人住民税",
+      "sha256": "abcd293104acbd1a9d59f6458c8e45a8e62b90ad9c29b4e443108a5f2b63f730",
+      "checked": "2026-12-22",
+      "bytes": 68276
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/shirabekata/9200.htm": {
+      "title": "国税庁　税についての相談窓口",
+      "sha256": "872fdc423199e99faf1809af0412e9f780eea09e458f86c416df0b10c0332e55",
+      "checked": "2026-12-22",
+      "bytes": 42144
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036097/1006238.html": {
+      "title": "広島市　住民税の申告書の配布先とダウンロード",
+      "sha256": "b23c1041b854fc49c14ce7d68e412d46b24529d640cedc6bcb65f49896e5c474",
+      "checked": "2026-12-22",
+      "bytes": 46437
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028112/1028113/1006241.html": {
+      "title": "広島市　個人住民税と通勤手当の扱い",
+      "sha256": "05288d5a566751db824c384c4ff0e5d3dbe980bed0ae202693aa51c3a5d603dc",
+      "checked": "2026-12-22",
+      "bytes": 46573
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006246.html": {
+      "title": "広島市　収入や所得を証明する書類",
+      "sha256": "d04a74590710e1c00bf8acfc8336695bac8d4bf863dcd22876cafb77fe6ca0e2",
+      "checked": "2026-12-22",
+      "bytes": 49595
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006270.html": {
+      "title": "広島市　特別徴収税額変更通知書の摘要欄",
+      "sha256": "14675886afa9fa3b6d10ba6a4080b3e9071f7d81438789ed56546684214fd6cd",
+      "checked": "2026-12-22",
+      "bytes": 47755
+    },
+    "https://www.nta.go.jp/about/organization/takamatsu/location/pdf/01.pdf#page=1": {
+      "title": "高松国税局　税務署での面接相談の事前予約",
+      "sha256": "550f706435d850e209b4ca64bf62b7269445629f31e898ae3a373cf21d68dd26",
+      "checked": "2026-12-22",
+      "bytes": 249054
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html": {
+      "title": "広島市　退職所得を証明する書類",
+      "sha256": "2abc941e827f7ecf3c5081b11e1bd4975647f6b5f865fb4415c54078bcc4cb88",
+      "checked": "2026-12-22",
+      "bytes": 46373
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006247.html": {
+      "title": "広島市　無職であることを示す書類",
+      "sha256": "7076eeb40228088bf3e8217038c619c13eec9bdaf586166204c902460c35c940",
+      "checked": "2026-12-22",
+      "bytes": 46325
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1015362.html": {
+      "title": "広島市　非課税の場合の証明書",
+      "sha256": "9f1a4b84c0dcd39eb11a40d4ff553b5be434671a0dcd0530ff29403242b60782",
+      "checked": "2026-12-22",
+      "bytes": 50282
+    },
+    "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1006236.html": {
+      "title": "広島市　前年に収入がなかった場合の所得証明書",
+      "sha256": "f3653f4d425e75d3f7058fdd00d7be4fead8a7798cd46b35ab83df5a529b86f3",
+      "checked": "2026-12-22",
+      "bytes": 47078
+    },
+    "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html": {
+      "title": "警視庁　自転車の交通ルールに関するクイズと解説",
+      "sha256": "e023e18b927a36cbf6718472b43d57f3cca20db673656575373a0f215bcf8d08",
+      "checked": "2026-12-22",
+      "bytes": 22826
+    },
+    "https://www.city.koshigaya.saitama.jp/anzen_anshin/seikatsubouhan/doroanzen/jitensyaanzen_qa.html": {
+      "title": "越谷市　自転車の安全利用と駐輪に関するQ&A",
+      "sha256": "03b24c8e1313422e31c1378a5828af58d06fa5d78fb9415940fe1c98621672ab",
+      "checked": "2026-12-22",
+      "bytes": 41913
+    },
+    "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_18.html": {
+      "title": "厚生労働省　賃金の現物支給と労働協約",
+      "sha256": "e288e1ec0fc6db6f5248de75f117ba949de6429a883bbd363c41699473f4ea58",
+      "checked": "2026-12-22",
+      "bytes": 7371
+    },
+    "https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_35.html": {
+      "title": "厚生労働省　委託による貯蓄金の管理",
+      "sha256": "cfc648478e041dbfb373629868ce716e5dc9ab0ae689b786ad5339b3eca979db",
+      "checked": "2026-12-22",
+      "bytes": 6731
+    }
+  }
+}

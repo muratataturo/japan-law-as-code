@@ -22,10 +22,13 @@ export type Proofs3 = Record<string, FileProof3>
 function allowed(value: object, keys: string[]) {
   if (Object.keys(value).some((k) => !keys.includes(k))) throw Error('再検査に指定外の列があります。')
 }
-export function replayRows(initial: Attempt3[], readings: Retry3[]) {
+export function replayRows<T extends { id: string; reference: Reading3; candidate: Reading3 }>(
+  initial: T[],
+  readings: Retry3[],
+) {
   if (initial.length !== readings.length) throw Error('初見と再検査の行数が一致しません。')
   if (new Set(initial.map((x) => x.id)).size !== initial.length) throw Error('設問IDに重複があります。')
-  return initial.map(({ reference: _, candidate, ...sample }, i): Attempt3 => {
+  return initial.map((sample, i): T => {
     const { id, followups, ...next } = readings[i]
     allowed(next, ['observed', 'routes', 'fields'])
     allowed(next.observed, ['mode', 'selected', 'suggestions', 'parts'])
@@ -51,7 +54,7 @@ export function replayRows(initial: Attempt3[], readings: Retry3[]) {
         throw Error('聞き返しの記録が選択結果と対応しません。')
       seen.add(x.part)
     }
-    return { ...sample, reference: candidate, candidate: next }
+    return { ...sample, reference: sample.candidate, candidate: next }
   })
 }
 export type Known3 = Graded3 & {
@@ -80,7 +83,10 @@ export function reviewRows(initial: Attempt3[], readings: Retry3[], introduced: 
     }
   })
 }
-export function knownDetails(rows: Known3[]) {
+type Detail = Pick<Known3, 'recovered' | 'stopped' | 'added' | 'followups'> & {
+  after: Pick<Known3['after'], 'guides' | 'row' | 'noDirect'>
+}
+export function knownDetails(rows: Detail[]) {
   return {
     recovered: rows.filter((r) => r.recovered).length,
     stopped: rows.filter((r) => r.stopped).length,
@@ -103,6 +109,29 @@ export function knownReport3(
   if (initial.length !== 448 || Object.values(hashes).some((x) => !/^[a-f0-9]{64}$/.test(x)))
     throw Error('記録の件数または指紋が不正です。')
   const rows = reviewRows(initial, readings, introduced)
+  checkSources(rows, advice, sources)
+  const measure = (part: Known3[]) => {
+    const strict = compareThird(part)
+    return { ...strict, extra: knownDetails(part) }
+  }
+  return {
+    format: 'jp-law-ask-third-known/v1',
+    pins: recheck3,
+    hashes,
+    main: measure(rows.filter(original3)),
+    groups: Object.fromEntries(groups3.map((k) => [k, measure(rows.filter((x) => x.sample.section === k))])),
+    pairs: measure(rows.filter((x) => x.sample.tag === 'paired')),
+    introduced,
+    advice,
+    sources,
+  }
+}
+
+export function checkSources(
+  rows: { sample: { guides: string[] }; after: { guides: { selected: string[] } } }[],
+  advice: Advice3,
+  sources: Proofs3,
+) {
   const used = new Set(Object.values(advice).flatMap((a) => a.sources.map((s) => s.url)))
   if (
     Object.keys(sources).length !== used.size ||
@@ -125,19 +154,4 @@ export function knownReport3(
   const ids = new Set(rows.flatMap((r) => [...r.after.guides.selected, ...r.sample.guides]))
   if (ids.size !== Object.keys(advice).length || [...ids].some((k) => !Object.hasOwn(advice, k)))
     throw Error('再検査の案内本文が選択結果と違います。')
-  const measure = (part: Known3[]) => {
-    const strict = compareThird(part)
-    return { ...strict, extra: knownDetails(part) }
-  }
-  return {
-    format: 'jp-law-ask-third-known/v1',
-    pins: recheck3,
-    hashes,
-    main: measure(rows.filter(original3)),
-    groups: Object.fromEntries(groups3.map((k) => [k, measure(rows.filter((x) => x.sample.section === k))])),
-    pairs: measure(rows.filter((x) => x.sample.tag === 'paired')),
-    introduced,
-    advice,
-    sources,
-  }
 }

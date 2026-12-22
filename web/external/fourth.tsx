@@ -14,17 +14,27 @@ import {
 import type { Group4 } from '../../checks/external/fourth-labels.ts'
 import type { Fraction } from '../../checks/external/score.ts'
 import raw from '../../checks/external/fourth-observed.jsonl?raw'
-import report from '../../checks/external/fourth-report.json' with { type: 'json' }
-import { Row4, link4, fourthRoot, state4 } from './fourth-row.tsx'
+import firstReport from '../../checks/external/fourth-report.json' with { type: 'json' }
+import type { Known4, knownReport4 } from '../../checks/external/fourth-known.ts'
+import { Row4, link4, fourthRoot, retryRoot, state4, type Replay4Info, type Guides } from './fourth-row.tsx'
 import './fourth.css'
 
-const all: Graded4[] = raw
+export const original4: Attempt4[] = raw
   .trimEnd()
   .split('\n')
-  .map((line) => gradeFourth(JSON.parse(line) as Attempt4))
-const index = new Map(all.map((r) => [r.sample.id, r]))
+  .map((line) => JSON.parse(line))
+const firstData = { all: original4.map(gradeFourth), groups: firstReport.groups, advice: firstReport.advice }
 const pageSize = 8
-const tabs = [
+type Item4 = Known4 | Graded4
+const reviewTabs = [
+  { name: 'すべて', take: () => true },
+  { name: '誤開始を解消', take: (x: Item4) => 'stopped' in x && x.stopped },
+  { name: '判定を追加', take: (x: Item4) => 'recovered' in x && x.recovered },
+  { name: '追加案内', take: (x: Item4) => 'added' in x && !!x.added.length },
+  { name: '聞き返し', take: (x: Item4) => 'followups' in x && !!x.followups.length },
+  { name: '直接の回答なし', take: (x: Item4) => x.after.noDirect },
+]
+const originalTabs = [
   { name: 'すべて', take: () => true },
   { name: '誤開始', take: ({ after: a }: Graded4) => !a.row.expected.length && a.row.selected.length > 0 },
   { name: '判定不足', take: ({ after: a }: Graded4) => !!a.row.missed.length },
@@ -33,9 +43,20 @@ const tabs = [
   { name: '期待あり', take: ({ after: a }: Graded4) => a.requested },
 ]
 const formatted = (r: Fraction) => (r.total ? r.n + ' / ' + r.total : '対象なし')
-type GroupReport = (typeof report.groups)['primary']
-function Metrics4({ data, paired }: { data: GroupReport; paired: boolean }) {
+type GroupReport = (typeof firstReport.groups)['primary']
+type RedoGroups = ReturnType<typeof knownReport4>['groups']
+type Dataset4 = {
+  all: Item4[]
+  groups: Record<Group4, GroupReport> | RedoGroups
+  advice: Guides
+  meta?: Replay4Info
+}
+function Metrics4({ data, paired, meta }: { data: GroupReport; paired: boolean; meta?: Replay4Info }) {
   const { before: b, after: a } = data
+  const origin = meta ? '初見' : '旧版',
+    current = meta ? '再検査' : '対象版'
+  const previous = meta?.pins.before ?? pins4.reference,
+    commit = meta?.pins.after ?? pins4.candidate
   const metrics: [string, Fraction, Fraction, string][] = [
     paired
       ? ['順番も含めて判定が一致', a.pairsOrdered, b.pairsOrdered, '別件を正しく分けた組数']
@@ -55,7 +76,9 @@ function Metrics4({ data, paired }: { data: GroupReport; paired: boolean }) {
               <div className="fresh-ratio">
                 <b>{now.n}</b>
                 <span>/ {now.total}</span>
-                <small>旧版 {formatted(prev)}</small>
+                <small>
+                  {origin} {formatted(prev)}
+                </small>
               </div>
             ) : (
               <div className="fresh-ratio empty-ratio">対象なし</div>
@@ -75,12 +98,14 @@ function Metrics4({ data, paired }: { data: GroupReport; paired: boolean }) {
           判定は自動で始まった項目の集合で比較します。候補や確認質問は自動開始に含めません。案内は事前に直接役立つと指定したものと比べており、追加の案内すべてが誤りとは限りません。
         </p>
         <table>
-          <caption>対象版と旧版の件数</caption>
+          <caption>
+            {current}と{origin}の件数
+          </caption>
           <thead>
             <tr>
               <th scope="col">検査項目</th>
-              <th scope="col">旧版</th>
-              <th scope="col">対象版</th>
+              <th scope="col">{origin}</th>
+              <th scope="col">{current}</th>
             </tr>
           </thead>
           <tbody>
@@ -107,14 +132,26 @@ function Metrics4({ data, paired }: { data: GroupReport; paired: boolean }) {
           {a.missedDirect}件です。選択肢や聞き返しの先の回答、個別の法解釈や最終金額は採点していません。
         </p>
         <p>
-          出典を選んだ実装担当のAIが、対象版の回答を見る前に期待値を作成しました。専門家の独立評価ではありません。件数の少ない内訳を、任意の質問への正答率として扱うことはできません。
+          出典を選んだ実装担当のAIが、初見評価の回答を見る前に期待値を作成しました。専門家の独立評価ではありません。件数の少ない内訳を、任意の質問への正答率として扱うことはできません。
         </p>
         <div className="fresh-links">
-          <External href={base + '/tree/' + pins4.reference}>旧版 {pins4.reference.slice(0, 7)}</External>
-          <External href={base + '/tree/' + pins4.candidate}>対象版 {pins4.candidate.slice(0, 7)}</External>
+          <External href={base + '/tree/' + previous}>
+            {origin} {previous.slice(0, 7)}
+          </External>
+          <External href={base + '/tree/' + commit}>
+            {current} {commit.slice(0, 7)}
+          </External>
           <External href={github('docs/external-fourth.md')}>出典と事前計画</External>
-          <External href={github('checks/external/fourth-observed.jsonl')}>全件の記録</External>
-          <External href={github('docs/external-fourth-results.md')}>集計と再実行手順</External>
+          <External
+            href={github(
+              meta ? 'checks/external/fourth-known.jsonl' : 'checks/external/fourth-observed.jsonl',
+            )}
+          >
+            全件の記録
+          </External>
+          <External href={github(meta ? 'docs/external-fourth-known.md' : 'docs/external-fourth-results.md')}>
+            集計と再実行手順
+          </External>
         </div>
       </details>
     </>
@@ -130,10 +167,25 @@ function context4(group: Group4) {
   return '公式FAQ 135問に含まれる出典別の内訳です。'
 }
 
-export default function Fourth({ group, initial }: { group?: string; initial?: string }) {
+export default function Fourth(props: { group?: string; initial?: string }) {
+  return <FourthReview {...props} dataset={firstData} />
+}
+export function FourthReview({
+  group,
+  initial,
+  dataset: report,
+}: {
+  group?: string
+  initial?: string
+  dataset: Dataset4
+}) {
+  const { all, meta } = report
+  const index = useMemo(() => new Map<string, Item4>(all.map((r) => [r.sample.id, r])), [all])
+  const tabs = meta ? reviewTabs : originalTabs
+  const root = meta ? retryRoot : fourthRoot
   const selected = groups4.find((g) => g === group) ?? 'primary'
   const data = report.groups[selected]
-  const groupRows = useMemo(() => all.filter((x) => inGroup4(x.sample, selected)), [selected])
+  const groupRows = useMemo(() => all.filter((x) => inGroup4(x.sample, selected)), [selected, all])
   const start = groupRows.findIndex((x) => x.sample.id === initial)
   const [expanded, setExpanded] = useState(start >= 0 ? initial : undefined)
   const [page, next] = useState(start >= 0 ? Math.floor(start / pageSize) : 0)
@@ -154,13 +206,14 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
               names(x.sample.expected),
               names(x.after.row.selected),
               state4(x.after),
-              ...x.sample.guides.map(
+              ...('followups' in x ? x.followups.flatMap((f) => [f.prompt, ...f.choices]) : []),
+              ...[...x.sample.guides, ...x.after.guides.selected].map(
                 (k) => report.advice.candidate[k as keyof typeof report.advice.candidate]?.title,
               ),
             ].join(' '),
           ).includes(q)),
     )
-  }, [tab, query, groupRows])
+  }, [tab, query, groupRows, tabs, report])
   const reset = () => {
     next(0)
     setExpanded(undefined)
@@ -179,7 +232,7 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
     return () => cancelAnimationFrame(t)
   }, [start, initial])
   const first = page * pageSize
-  const warning = selected === 'primary' && index.get('city-64')
+  const warning = !meta && selected === 'primary' && index.get('city-64')
   return (
     <div className="fresh">
       <section className="fresh-summary" aria-label="今回の採点">
@@ -189,7 +242,7 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
             <select
               value={selected}
               onChange={(e) => {
-                window.location.hash = fourthRoot + '/' + e.currentTarget.value
+                window.location.hash = root + '/' + e.currentTarget.value
               }}
             >
               <optgroup label="主集計と内訳">
@@ -211,9 +264,28 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
           </label>
           <p>{context4(selected)}</p>
         </div>
-        <h2 className="fresh-head">{titles4[selected]}の検査結果</h2>
-        <Metrics4 data={data} paired={selected === 'two' || selected === 'mixed'} />
+        <h2 className="fresh-head">
+          {titles4[selected]}の{meta ? '再検査' : '検査結果'}
+        </h2>
+        {meta && (
+          <p className="review-context">
+            修正に使った既知の設問です。初見での正答率には含めません。{' '}
+            <a href={fourthRoot + '/' + selected}>初見の結果へ</a>
+          </p>
+        )}
+        <Metrics4 meta={meta} data={data} paired={selected === 'two' || selected === 'mixed'} />
       </section>
+      {meta && 'extra' in data ? (
+        <RoutesAfter data={data} group={selected} />
+      ) : (
+        !meta && (
+          <div className="review-to">
+            <a href={retryRoot + '/' + selected}>
+              同じ設問を修正後の版で再検査した結果 <ArrowRight size={15} />
+            </a>
+          </div>
+        )
+      )}
       {warning && (
         <aside className="fresh-callout">
           <div>
@@ -297,6 +369,7 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
           <Row4
             key={r.sample.id}
             item={r}
+            meta={meta}
             opened={expanded === r.sample.id}
             index={index}
             advice={report.advice}
@@ -320,5 +393,58 @@ export default function Fourth({ group, initial }: { group?: string; initial?: s
         )}
       </section>
     </div>
+  )
+}
+
+function RoutesAfter({ data, group }: { data: RedoGroups['primary']; group: Group4 }) {
+  const { after: a, extra: e } = data
+  const rows = [
+    { text: '直接の表示あり', count: a.size - a.noDirectRoute },
+    { text: '聞き返し・候補のみ', count: e.choices + e.prompts + e.suggestions },
+    { text: '判定・案内・候補なし', count: e.nothing },
+  ]
+  return (
+    <section className="route-review" aria-labelledby="route-review-title">
+      <header>
+        <h2 id="route-review-title">最初の応答の内訳</h2>
+        <p>
+          全{a.size}
+          {group === 'two' || group === 'mixed' ? '組' : '問'}
+        </p>
+      </header>
+      <div className="route-strip" aria-hidden>
+        {rows.map((r) => (
+          <i key={r.text} style={{ width: (r.count * 100) / a.size + '%' }} />
+        ))}
+      </div>
+      <dl>
+        {rows.map((r) => (
+          <div key={r.text}>
+            <dt>{r.text}</dt>
+            <dd>{r.count}</dd>
+          </div>
+        ))}
+      </dl>
+      <p>直接の表示には判定の開始・案内・条文を含みます。相談が解決した割合は測っていません。</p>
+      {a.guidePrecision.total > 0 && (
+        <div className="new-guidance">
+          <strong>事前の期待と一致した案内　{formatted(a.guidePrecision)}</strong>
+          <p>
+            {e.newAdviceIds ? (
+              <>初見後の追加案内{e.newAdviceIds}件も分母に含めました。追加案内の内容は未採点です。</>
+            ) : (
+              '初見後の追加案内はありません。'
+            )}
+            {e.oldUnmatched > 0 && 'このほか、事前の期待にない案内が' + e.oldUnmatched + '件あります。'}
+          </p>
+        </div>
+      )}
+      {(group === 'primary' || group === 'police') && (
+        <p>
+          聞き返しの中には質問に合わないものがあります。{' '}
+          <a href={retryRoot + '/police/police-31'}>通行方向の例を見る</a>
+        </p>
+      )}
+    </section>
   )
 }

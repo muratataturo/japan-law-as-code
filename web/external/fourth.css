@@ -548,3 +548,145 @@
     gap: 5px 12px;
   }
 }
+
+/* Keep follow-ups and ungraded additions visible alongside exact scores. */
+.route-review {
+  margin: 16px 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: var(--fresh-gap);
+  background: white;
+  color: var(--ink);
+}
+.route-review header,
+.route-review dl,
+.route-review dl div,
+.route-review dt,
+.review-to a {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.route-review header,
+.route-review dl {
+  justify-content: space-between;
+}
+.route-review h2 {
+  font-size: 17px;
+  font-weight: 680;
+  margin: 0;
+}
+.route-review p,
+.review-context,
+.review-delta,
+.check-proofs {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #415851;
+  margin: 7px 0 0;
+}
+.route-review header p {
+  margin: 0;
+}
+.route-strip {
+  margin: 17px 0 8px;
+  display: flex;
+  overflow: hidden;
+  height: 13px;
+  border-radius: 10px;
+}
+.route-review dl {
+  margin: 12px 0 0;
+}
+.route-review dl div,
+.route-strip i {
+  --hue: #16705c;
+}
+.route-review dl div:nth-child(2),
+.route-strip i:nth-child(2) {
+  --hue: #b47229;
+}
+.route-review dl div:nth-child(3),
+.route-strip i:nth-child(3) {
+  --hue: #c1ceca;
+}
+.route-strip i,
+.route-review dt:before {
+  background: var(--hue);
+}
+.route-review dt:before {
+  content: '';
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+}
+.route-review dt {
+  font-size: 13px;
+}
+.route-review dd {
+  font-size: 18px;
+  font-weight: 680;
+  margin: 0;
+}
+.new-guidance {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: #f4f7f5;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.new-guidance p {
+  margin: 3px 0 0;
+}
+.review-to a,
+.route-review a,
+.review-delta a,
+.review-context a {
+  color: var(--brand);
+  font-weight: 660;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.review-to a {
+  min-height: 44px;
+  width: fit-content;
+  margin: 4px 0;
+  font-size: 14px;
+}
+.review-delta {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: #f7f9f8;
+  border-radius: 12px;
+}
+.review-delta p {
+  margin: 0 0 6px;
+}
+.review-delta span {
+  font-size: 12px;
+  display: inline-block;
+  padding: 3px 9px;
+  margin: 6px 6px 8px 0;
+  color: var(--deep);
+  background: #e2eeea;
+  border-radius: 6px;
+}
+.check-proofs > div {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.check-proofs code {
+  display: block;
+}
+@media (max-width: 760px) {
+  .route-review dl {
+    display: grid;
+    gap: 3px;
+  }
+  .route-review dl div {
+    justify-content: space-between;
+  }
+}

@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const FourthKnown = lazy(() => import('./fourth-known.tsx'))
 const Fourth = lazy(() => import('./fourth.tsx'))
 const ThirdKnown = lazy(() => import('./third-known.tsx'))
 const Third = lazy(() => import('./third.tsx'))
@@ -99,7 +100,9 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
       </div>
       {!local && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'fourth' ? (
+        {active === 'fourth-known' ? (
+          <FourthKnown key={fragment} group={id} initial={child} />
+        ) : active === 'fourth' ? (
           <Fourth key={fragment} group={id} initial={child} />
         ) : active === 'third-known' ? (
           <ThirdKnown key={fragment} group={id} initial={child} />
