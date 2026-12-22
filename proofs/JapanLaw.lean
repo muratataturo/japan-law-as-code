@@ -2200,4 +2200,167 @@ theorem reason_timing_conflict (t x : Nat) :
   unfold reasonRequest
   repeat' first | omega | split
 
+-- Shorter hours at work, equality, workplace conduct and union activity.
+-- Zero always means that the scope or facts must be checked by a person.
+def appointmentWeeks (advice w : Nat) : Nat :=
+  if advice ≠ 0 then 0 else if w < 24 then 4 else if w < 36 then 2 else 1
+
+def maternityRule (stage proof : Nat) : Nat :=
+  if 3 ≤ stage ∨ 3 ≤ proof then 0 else if stage < 2 ∧ proof < 2 then 2 else 1
+
+def sexArticle (phase ground : Nat) : Nat :=
+  if ground ≠ 0 ∨ 4 ≤ phase then 0 else if phase = 0 then 5 else 6
+
+-- Codes for each element are yes, no, unknown. A positive result is one
+-- plus the number established. No unknown answer is interpreted as "no".
+def environmentCount (rel scope harm : Nat) : Nat :=
+  if rel < 2 ∧ scope < 2 ∧ harm < 2 then 4 - (rel + scope + harm) else 0
+
+def reportedHarm (kind act link : Nat) : Nat :=
+  if link = 0 ∧ kind < 5 ∧ act ≤ 1 ∧ (act = 1 ∨ kind ≠ 3) then 1 else 0
+
+def equalPart (part duties changes : Nat) : Nat :=
+  if 3 ≤ part ∨ 2 ≤ duties ∨ 2 ≤ changes then 0
+  else if duties + changes = 0 then 2 else 1
+
+def explanationLaw (part moment : Nat) : Nat :=
+  if part < 3 ∧ moment < 3 then moment + 1 else 0
+
+def unionLoss (activity reason : Nat) : Nat :=
+  if reason ≠ 0 ∨ 4 ≤ activity then 0 else if activity < 3 then 1 else 4
+
+def bargainLoss (party reason : Nat) : Nat :=
+  if party = 0 ∧ reason < 2 then 2 - reason else 0
+
+def strikeNeed (voters : Nat) : Nat := (voters + 2) / 2
+
+def strikeMajority (method voters yes : Nat) : Nat :=
+  if method ≥ 2 then 0 else if voters < yes then 3
+  else if voters < 2 * yes then 2 else 1
+
+theorem appointment_four (a w : Nat) :
+    appointmentWeeks a w = 4 ↔ a = 0 ∧ w ≤ 23 := by
+  unfold appointmentWeeks
+  repeat' first | omega | split
+
+theorem appointment_two (a w : Nat) :
+    appointmentWeeks a w = 2 ↔ a = 0 ∧ 24 ≤ w ∧ w ≤ 35 := by
+  unfold appointmentWeeks
+  repeat' first | omega | split
+
+theorem appointment_one (a w : Nat) :
+    appointmentWeeks a w = 1 ↔ a = 0 ∧ 36 ≤ w := by
+  unfold appointmentWeeks
+  repeat' first | omega | split
+
+theorem appointment_hold (a w : Nat) :
+    appointmentWeeks a w = 0 ↔ a ≠ 0 := by
+  unfold appointmentWeeks
+  repeat' first | omega | split
+
+theorem maternity_void (t p : Nat) :
+    maternityRule t p = 2 ↔ (t = 0 ∨ t = 1) ∧ (p = 0 ∨ p = 1) := by
+  unfold maternityRule
+  repeat' first | omega | split
+
+theorem maternity_other (t p : Nat) :
+    maternityRule t p = 1 ↔ (t = 2 ∧ p ≤ 2) ∨ (p = 2 ∧ t ≤ 2) := by
+  unfold maternityRule
+  repeat' first | omega | split
+
+theorem sex_hiring (p g : Nat) :
+    sexArticle p g = 5 ↔ p = 0 ∧ g = 0 := by
+  unfold sexArticle
+  repeat' first | omega | split
+
+theorem sex_treatment (p g : Nat) :
+    sexArticle p g = 6 ↔ (p = 1 ∨ p = 2 ∨ p = 3) ∧ g = 0 := by
+  unfold sexArticle
+  repeat' first | omega | split
+
+theorem environment_complete (a b c : Nat) :
+    environmentCount a b c = 4 ↔ a = 0 ∧ b = 0 ∧ c = 0 := by
+  unfold environmentCount
+  repeat' first | omega | split
+
+theorem environment_hold (a b c : Nat) :
+    environmentCount a b c = 0 ↔ a ≥ 2 ∨ b ≥ 2 ∨ c ≥ 2 := by
+  unfold environmentCount
+  repeat' first | omega | split
+
+theorem report_ban (k a r : Nat) :
+    reportedHarm k a r = 1 ↔ k ≤ 4 ∧ r = 0 ∧ ((a = 0 ∧ k ≠ 3) ∨ a = 1) := by
+  unfold reportedHarm
+  repeat' first | omega | split
+
+theorem report_job (a r : Nat) :
+    reportedHarm 3 a r = 1 ↔ a = 1 ∧ r = 0 := by
+  unfold reportedHarm
+  repeat' first | omega | split
+
+theorem part_equivalent (p d c : Nat) :
+    equalPart p d c = 2 ↔ p ≤ 2 ∧ d = 0 ∧ c = 0 := by
+  unfold equalPart
+  repeat' first | omega | split
+
+theorem part_check (p d c : Nat) :
+    equalPart p d c = 0 ↔ 3 ≤ p ∨ d ≥ 2 ∨ c ≥ 2 := by
+  unfold equalPart
+  repeat' first | omega | split
+
+theorem part_explain (p m : Nat) :
+    explanationLaw p m = 2 ↔ p ≤ 2 ∧ m = 1 := by
+  unfold explanationLaw
+  repeat' first | omega | split
+
+theorem part_no_penalty (p m : Nat) :
+    explanationLaw p m = 3 ↔ p ≤ 2 ∧ m = 2 := by
+  unfold explanationLaw
+  repeat' first | omega | split
+
+theorem union_membership (a r : Nat) :
+    unionLoss a r = 1 ↔ a ≤ 2 ∧ r = 0 := by
+  unfold unionLoss
+  repeat' first | omega | split
+
+theorem union_petition (a r : Nat) :
+    unionLoss a r = 4 ↔ a = 3 ∧ r = 0 := by
+  unfold unionLoss
+  repeat' first | omega | split
+
+theorem bargain_ban (p r : Nat) :
+    bargainLoss p r = 2 ↔ p = 0 ∧ r = 0 := by
+  unfold bargainLoss
+  repeat' first | omega | split
+
+theorem bargain_hold (p r : Nat) :
+    bargainLoss p r = 0 ↔ p ≠ 0 ∨ 2 ≤ r := by
+  unfold bargainLoss
+  repeat' first | omega | split
+
+theorem strike_majority_iff (m n a : Nat) :
+    strikeMajority m n a = 2 ↔ m ≤ 1 ∧ a ≤ n ∧ strikeNeed n ≤ a := by
+  unfold strikeMajority strikeNeed
+  repeat' first | omega | split
+
+theorem strike_conflict (m n a : Nat) :
+    strikeMajority m n a = 3 ↔ m ≤ 1 ∧ n < a := by
+  unfold strikeMajority
+  repeat' first | omega | split
+
+theorem strike_even (n : Nat) :
+    strikeNeed (2 * n) = n + 1 := by
+  unfold strikeNeed
+  repeat' first | omega | split
+
+theorem strike_odd (n : Nat) :
+    strikeNeed (2 * n + 1) = n + 1 := by
+  unfold strikeNeed
+  repeat' first | omega | split
+
+theorem strike_deficit (n a : Nat) :
+    strikeNeed n - a = 0 ↔ n < 2 * a := by
+  unfold strikeNeed
+  repeat' first | omega | split
+
 end JapanLaw

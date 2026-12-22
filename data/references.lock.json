@@ -128,6 +128,20 @@
       "sha256": "924a0718c498fb6e01903d1cdd464f47e2ee359d4fd9b69431415aa2ba954181"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/hourei_seido_tetsuzuki/koyou_kintou/hourei_seido/danjo_kintou.html",
+      "examples": [],
+      "rules": [
+        "pregend",
+        "reportharm",
+        "sexbias"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 45153,
+      "sha256": "fe813873d6e6b1d72cb8434f38d8394c89c9451574fbc45afcf144ce1fc5b2da",
+      "htmlTitle": "男女雇用機会均等法 ｜ 大阪労働局"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
       "examples": [
         "finalpay-seven"
@@ -183,6 +197,23 @@
       "type": "application/pdf",
       "bytes": 7664866,
       "sha256": "651a1723aebe7295ae3d0af8cde338b18702ab6d50b1a0cee727d4802a184cae"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/tottori-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_85811/rodojyoken_ruru/seibetu_sabetu_kinshi.html",
+      "examples": [
+        "sexbias-hiring",
+        "sexbias-promote",
+        "sexbias-renew",
+        "sexbias-type"
+      ],
+      "rules": [
+        "sexbias"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46708,
+      "sha256": "b7f1a1c513a327a08201c3ae1115469419de51354f3e4adc52b2e22fcf015dbe",
+      "htmlTitle": "性別による差別の禁止"
     },
     {
       "url": "https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/29.html",
@@ -251,6 +282,42 @@
       "bytes": 68294,
       "sha256": "0b903f4ecd3127d1bf0e917a679d0c2570709c04f3db86fb354aaa18c5802b7a",
       "htmlTitle": "あなたの賃金を比較チェック｜最低賃金制度"
+    },
+    {
+      "url": "https://www.bosei-navi.mhlw.go.jp/faq/faq06.html",
+      "examples": [
+        "pregend-pregnant",
+        "pregend-proved",
+        "pregend-soon"
+      ],
+      "rules": [
+        "pregend"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 28114,
+      "sha256": "344b38701f727bd9f26a46658a4c4efb374635342b6722fbdf767ac338d84c26",
+      "htmlTitle": "妊娠・出産等を理由とする不利益取扱いの禁止｜母性健康管理に関するQ&A｜働く女性の心とからだの応援サイト（厚生労働省）"
+    },
+    {
+      "url": "https://www.bosei-navi.mhlw.go.jp/glossary/base03.html",
+      "examples": [
+        "visitweeks-after",
+        "visitweeks-direction",
+        "visitweeks-early",
+        "visitweeks-firstone",
+        "visitweeks-firsttwo",
+        "visitweeks-lastfour",
+        "visitweeks-lasttwo"
+      ],
+      "rules": [
+        "visitweeks"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 32401,
+      "sha256": "0d84f82028917af01bdc64f47f7d481f7370691e8d2ef5c17f845d65dec81d50",
+      "htmlTitle": "妊産婦のための保健指導又は健康診査を受けるための時間の確保｜母性健康管理に関する用語辞典｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
       "url": "https://www.bosei-navi.mhlw.go.jp/glossary/returntowork01.html",
@@ -1226,6 +1293,34 @@
       "sha256": "aea45d21873a2c54834d954453c57e1b1ff3503e0d1bc3be19c4e01f6c576852"
     },
     {
+      "url": "https://www.mhlw.go.jp/churoi/meirei_db/mei/m12277.html",
+      "examples": [
+        "unionharm-travel"
+      ],
+      "rules": [
+        "unionharm"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18849,
+      "sha256": "867e729419954eb5f96c4c68a3617dec5e1754fd29164716c5f9bb787d60f4f7",
+      "htmlTitle": "愛知県労委令和元年（不）第9号 不当労働行為審査事件(概要情報)"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/churoi/meirei_db/mei/m12727.html",
+      "examples": [
+        "bargain-osaka"
+      ],
+      "rules": [
+        "bargain"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 6097,
+      "sha256": "f4d8f37919cb709770d5f6b28f8a964835e206b8eef56ef73f8af232c799576a",
+      "htmlTitle": "大阪府労委令和7年（不）第45号 不当労働行為審査事件(概要情報)"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/000350327.pdf",
       "examples": [
         "designation-combined",
@@ -1316,6 +1411,21 @@
       "type": "application/pdf",
       "bytes": 1184544,
       "sha256": "ea0ddeee8756ba375e327210c60637675d9ccbbd976be479854df7de16405e7f"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/roudou-navi/data/column/02.html",
+      "examples": [
+        "reportharm-customer",
+        "reportharm-job"
+      ],
+      "rules": [
+        "reportharm"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 203207,
+      "sha256": "cbb912df7a0f7595e3c451d6f1f8fc1c5c39c2dc1358a80260dd9b75e3db29aa",
+      "htmlTitle": "カスハラ、求職者等セクハラへの対策が義務化！―労働施策総合推進法、男女雇用機会均等法の改正にどう対応する？― | みんなの労働ナビ ｜ 厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/data/dl/toriatsukai_youryou_q.pdf",
@@ -1683,6 +1793,37 @@
       "htmlTitle": "労働条件・職場環境に関するルール ｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/stf/sougikouinituite.html",
+      "examples": [
+        "strikevote-delegates",
+        "strikevote-half",
+        "strikevote-one",
+        "strikevote-strict"
+      ],
+      "rules": [
+        "strikevote"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52245,
+      "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
+      "htmlTitle": "争議行為について｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web_magazine/series/20260820.html",
+      "examples": [
+        "customercheck-legitimate"
+      ],
+      "rules": [
+        "customercheck"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26975,
+      "sha256": "e1d5b780fa731089686d02c07e07a73c3c451c3c02dfeb464b62e63ffa27bd4b",
+      "htmlTitle": "従業員を守るために ― カスタマーハラスメント対策の新ルール｜厚生労働省 Webマガジン"
+    },
+    {
       "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000058.html",
       "examples": [],
       "rules": [
@@ -1999,6 +2140,55 @@
       "type": "application/pdf",
       "bytes": 954363,
       "sha256": "083e337f1f5bbd2ff1bbf4b8627b6f508db91a979b2852bc65622f16ece01968"
+    },
+    {
+      "url": "https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_jp/1power/",
+      "examples": [
+        "reportharm-power",
+        "reportharm-witness"
+      ],
+      "rules": [
+        "powercheck",
+        "reportharm"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 417872,
+      "sha256": "e2ec1b6740eeb537156bdf3755ad6fe3bd103a8dd61e50977d724f5cd9921268",
+      "htmlTitle": "1 職場におけるパワーハラスメントとは | あかるい職場応援団",
+      "deliverySha256": "77e01ac8246ad554ef37b1fd9c56dc0af878d30de2cc2c63f98e7945308875bd"
+    },
+    {
+      "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/customer-hara/",
+      "examples": [
+        "customercheck-client"
+      ],
+      "rules": [
+        "customercheck"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 455844,
+      "sha256": "2f156932537a903ea6d4a6cdbc587647a28a625cf20366532efd810d283b7191",
+      "htmlTitle": "カスタマーハラスメントとは | あかるい職場応援団",
+      "deliverySha256": "8d124dcbd25d7e409549ed7a5c6e860b7a54c678151ff9c1ee729bf8d12c1dea"
+    },
+    {
+      "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/",
+      "examples": [
+        "powercheck-proper",
+        "powercheck-three",
+        "powercheck-unsure"
+      ],
+      "rules": [
+        "powercheck"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 502101,
+      "sha256": "b91ab60775c2b0ef6c8651103a3f0efb0507e3f5fa428751faab5c4fe6ab18a6",
+      "htmlTitle": "パワーハラスメントとは | あかるい職場応援団",
+      "deliverySha256": "27db3ca754ee10d3b413d59ecfcf019732628cbb5b92745bbdabe667c50d3c11"
     },
     {
       "url": "https://www.no-trouble.caa.go.jp/pdf/20230607_1.pdf",
@@ -2892,6 +3082,41 @@
       "bytes": 22999,
       "sha256": "26782ea6565bc1ec4b16cafd7ad2224539800d8f0b135f82555067e72b3372af",
       "htmlTitle": "緊張感を持って仕事に臨めるように、不良品1個に付き材料費相当額の100円を給料から天引きすると内規に定めていますが問題ありませんか？また、その定めに従い実際に徴収した場合はどうでしょうか？｜事業者・労務管理担当の方のQ&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q2.html",
+      "examples": [
+        "equalpart-duties",
+        "equalpart-fixed",
+        "equalpart-short",
+        "equalpart-transfer"
+      ],
+      "rules": [
+        "equalpart",
+        "explainpart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17346,
+      "sha256": "68542ce711979f0fbc4536db40f35f3637510177a85ac4a892b51dfa1d125961",
+      "htmlTitle": "パートタイム労働者・有期雇用労働者の待遇については正社員の処遇と合わせなければなりませんか。｜事業者・労務管理担当の方のQ&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q5.html",
+      "examples": [
+        "explainpart-ask",
+        "explainpart-fixed",
+        "explainpart-hire"
+      ],
+      "rules": [
+        "equalpart",
+        "explainpart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16639,
+      "sha256": "782383cdd7a080c081d0aa7ba3a3625e0ac24aeb10a4d3a2a3fb1b40bd2cfe4f",
+      "htmlTitle": "事業主はパートタイム労働者、有期雇用労働者から、同一企業内の正社員との待遇差の内容や理由について、説明を求められた場合には説明しなければならないと聞きました。この点を教えてください。｜事業者・労務管理担当の方のQ&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
     },
     {
       "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q1.html",

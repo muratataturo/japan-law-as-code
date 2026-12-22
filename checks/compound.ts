@@ -1398,6 +1398,278 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const equalityExamples: ConsultExample[] = [
+  {
+    question: '妊娠24週で、勤務中の妊婦健診は何週に1回？ 産前休業はいつからですか',
+    expected: ['visitweeks', 'prenatal'],
+    fields: {
+      visitweeks: {
+        visitAdvice: null,
+        gestation: 24,
+      },
+      prenatal: {
+        pregnancy: null,
+      },
+    },
+  },
+  {
+    question: '妊娠36週で妊婦健診の時間は？ 妊娠中に解雇されたらどうなる？',
+    expected: ['visitweeks', 'pregend'],
+    fields: {
+      visitweeks: {
+        visitAdvice: null,
+        gestation: 36,
+      },
+      pregend: {
+        maternityStage: 'pregnant',
+        otherProof: null,
+      },
+    },
+  },
+  {
+    question: '医師から別の指示があれば妊婦健診の時間はどうなる？ 双子です。産前休業はいつから？',
+    expected: ['visitweeks', 'prenatal'],
+    fields: {
+      visitweeks: {
+        visitAdvice: null,
+        gestation: null,
+      },
+      prenatal: {
+        pregnancy: 'multiple',
+      },
+    },
+  },
+  {
+    question: '妊娠中に解雇された。解雇予告手当についても教えて。',
+    expected: ['pregend', 'notice'],
+    fields: {
+      pregend: {
+        maternityStage: 'pregnant',
+        otherProof: null,
+      },
+      notice: {
+        notice: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '産後3か月で解雇された。均等法の特則と産後休業に関する解雇制限を両方確認したい',
+    expected: ['pregend', 'protection'],
+    fields: {
+      pregend: {
+        maternityStage: null,
+        otherProof: null,
+      },
+      protection: {
+        reason: null,
+        applicability: null,
+        elapsed: null,
+      },
+    },
+  },
+  {
+    question: '上司の叱責はどこからパワハラですか？ 取引先からの暴言はカスハラに該当する？',
+    expected: ['powercheck', 'customercheck'],
+    fields: {
+      powercheck: {
+        powerRelation: null,
+        powerRange: null,
+        powerImpact: null,
+      },
+      customercheck: {
+        clientRelation: null,
+        clientRange: null,
+        clientImpact: null,
+      },
+    },
+  },
+  {
+    question: '上司の暴言はパワハラ？ 相談したら仕返しされそうです',
+    expected: ['powercheck', 'reportharm'],
+    fields: {
+      powercheck: {
+        powerRelation: null,
+        powerRange: null,
+        powerImpact: null,
+      },
+      reportharm: {
+        reportTopic: 'power',
+        reportAction: null,
+        reportConsequence: null,
+      },
+    },
+  },
+  {
+    question: 'カスハラの要件は？ カスハラを相談したら降格になった場合は？',
+    expected: ['customercheck', 'reportharm'],
+    fields: {
+      customercheck: {
+        clientRelation: null,
+        clientRange: null,
+        clientImpact: null,
+      },
+      reportharm: {
+        reportTopic: 'customer',
+        reportAction: null,
+        reportConsequence: null,
+      },
+    },
+  },
+  {
+    question: 'お客様の注文はカスハラにあたりますか。会社に相談した後で異動になった場合は？',
+    expected: ['customercheck', 'reportharm'],
+    fields: {
+      customercheck: {
+        clientRelation: null,
+        clientRange: null,
+        clientImpact: null,
+      },
+      reportharm: {
+        reportTopic: 'customer',
+        reportAction: null,
+        reportConsequence: null,
+      },
+    },
+  },
+  {
+    question: 'パートで仕事内容が正社員と同じです。均等待遇の条件と待遇差の説明を求める権利を教えて',
+    expected: ['equalpart', 'explainpart'],
+    fields: {
+      equalpart: {
+        shortKind: null,
+        sameDuties: null,
+        sameRange: null,
+      },
+      explainpart: {
+        shortKind: null,
+        explainWhen: null,
+      },
+    },
+  },
+  {
+    question:
+      '契約社員です。正社員との待遇の違いについて説明を求められますか？ 性別で契約の更新を決めるのは？',
+    expected: ['explainpart', 'sexbias'],
+    fields: {
+      explainpart: {
+        shortKind: null,
+        explainWhen: null,
+      },
+      sexbias: {
+        jobPhase: 'end',
+        jobGround: null,
+      },
+    },
+  },
+  {
+    question: '男性のみ募集は性差別になりますか。パートと正社員の均等待遇は？',
+    expected: ['sexbias', 'equalpart'],
+    fields: {
+      sexbias: {
+        jobPhase: 'hire',
+        jobGround: null,
+      },
+      equalpart: {
+        shortKind: null,
+        sameDuties: null,
+        sameRange: null,
+      },
+    },
+  },
+  {
+    question: '会社が団交を拒否。さらに、労働組合への加入を理由に不利益を受けた',
+    expected: ['bargain', 'unionharm'],
+    fields: {
+      bargain: {
+        bargainingParty: null,
+        bargainingReason: null,
+      },
+      unionharm: {
+        unionActivity: null,
+        unionHarm: null,
+      },
+    },
+  },
+  {
+    question: '労働組合を作ろうとしたら解雇されました。会社が団体交渉にも応じない。',
+    expected: ['unionharm', 'bargain'],
+    fields: {
+      unionharm: {
+        unionActivity: null,
+        unionHarm: null,
+      },
+      bargain: {
+        bargainingParty: null,
+        bargainingReason: null,
+      },
+    },
+  },
+  {
+    question: '会社が団体交渉を拒否。労組のストライキ決議で100人全員が投票し、51人が賛成。過半数ですか？',
+    expected: ['bargain', 'strikevote'],
+    fields: {
+      bargain: {
+        bargainingParty: null,
+        bargainingReason: null,
+      },
+      strikevote: {
+        voteMethod: null,
+        voteMembers: 100,
+        voteYes: 51,
+      },
+    },
+  },
+  {
+    question: '労組のストライキ決議で100人全員が投票し、50人賛成。公職選挙の投票は何歳から？',
+    expected: ['strikevote', 'election'],
+    fields: {
+      strikevote: {
+        voteMethod: null,
+        voteMembers: 100,
+        voteYes: 50,
+      },
+      election: {
+        born: null,
+        post: null,
+        on: null,
+      },
+    },
+  },
+  {
+    question:
+      '年収5000万円の税金をそれぞれ教えて。契約社員の同一労働同一賃金の条件は？ 正社員との待遇差の説明も求められる？',
+    expected: ['salary', 'equalpart', 'explainpart'],
+    fields: {
+      equalpart: {
+        shortKind: null,
+        sameDuties: null,
+        sameRange: null,
+      },
+      explainpart: {
+        shortKind: null,
+        explainWhen: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '就活セクハラの調査に協力した従業員を解雇できる？ 募集で女性だけに限定するのは？',
+    expected: ['reportharm', 'sexbias'],
+    fields: {
+      reportharm: {
+        reportTopic: 'job',
+        reportAction: null,
+        reportConsequence: null,
+      },
+      sexbias: {
+        jobPhase: null,
+        jobGround: null,
+      },
+    },
+  },
+]
+
 export const workProtectionExamples: ConsultExample[] = [
   {
     question:
@@ -2344,6 +2616,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...equalityExamples,
   ...workProtectionExamples,
   ...mobilityExamples,
   ...divorceExamples,

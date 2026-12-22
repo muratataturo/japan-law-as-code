@@ -14,6 +14,98 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'clinic-start',
+    question: '妊娠24週で、勤務中の妊婦健診は何週に1回？ 産前休業はいつからですか',
+    cases: ['visitweeks-firsttwo', 'prenatal-single'],
+  },
+  {
+    id: 'clinic-end',
+    question: '妊娠36週で妊婦健診の時間は？ 妊娠中に解雇されたらどうなる？',
+    cases: ['visitweeks-firstone', 'pregend-pregnant'],
+  },
+  {
+    id: 'clinic-advice',
+    question: '医師から別の指示があれば妊婦健診の時間はどうなる？ 双子です。産前休業はいつから？',
+    cases: ['visitweeks-direction', 'prenatal-twins'],
+  },
+  {
+    id: 'maternity-dismiss',
+    question: '妊娠中に解雇された。解雇予告手当についても教えて。',
+    cases: ['pregend-pregnant', 'notice-twenty'],
+  },
+  {
+    id: 'maternity-after',
+    question: '産後3か月で解雇された。均等法の特則と産後休業に関する解雇制限を両方確認したい',
+    cases: ['pregend-soon', 'protection-next'],
+  },
+  {
+    id: 'workplace-clients',
+    question: '上司の叱責はどこからパワハラですか？ 取引先からの暴言はカスハラに該当する？',
+    cases: ['powercheck-three', 'customercheck-legitimate'],
+  },
+  {
+    id: 'power-report',
+    question: '上司の暴言はパワハラ？ 相談したら仕返しされそうです',
+    cases: ['powercheck-three', 'reportharm-power'],
+  },
+  {
+    id: 'client-report',
+    question: 'カスハラの要件は？ カスハラを相談したら降格になった場合は？',
+    cases: ['customercheck-client', 'reportharm-customer'],
+  },
+  {
+    id: 'client-timing',
+    question: 'お客様の注文はカスハラにあたりますか。会社に相談した後で異動になった場合は？',
+    cases: ['customercheck-unknown', 'reportharm-time'],
+  },
+  {
+    id: 'workplace-equal',
+    question: 'パートで仕事内容が正社員と同じです。均等待遇の条件と待遇差の説明を求める権利を教えて',
+    cases: ['equalpart-short', 'explainpart-ask'],
+  },
+  {
+    id: 'fixed-treatment',
+    question:
+      '契約社員です。正社員との待遇の違いについて説明を求められますか？ 性別で契約の更新を決めるのは？',
+    cases: ['explainpart-fixed', 'sexbias-renew'],
+  },
+  {
+    id: 'job-posting',
+    question: '男性のみ募集は性差別になりますか。パートと正社員の均等待遇は？',
+    cases: ['sexbias-hiring', 'equalpart-transfer'],
+  },
+  {
+    id: 'union-bargain',
+    question: '会社が団交を拒否。さらに、労働組合への加入を理由に不利益を受けた',
+    cases: ['bargain-osaka', 'unionharm-travel'],
+  },
+  {
+    id: 'union-organize',
+    question: '労働組合を作ろうとしたら解雇されました。会社が団体交渉にも応じない。',
+    cases: ['unionharm-organize', 'bargain-dispute'],
+  },
+  {
+    id: 'union-majority',
+    question: '会社が団体交渉を拒否。労組のストライキ決議で100人全員が投票し、51人が賛成。過半数ですか？',
+    cases: ['bargain-osaka', 'strikevote-one'],
+  },
+  {
+    id: 'vote-separate',
+    question: '労組のストライキ決議で100人全員が投票し、50人賛成。公職選挙の投票は何歳から？',
+    cases: ['strikevote-half', 'election-eve'],
+  },
+  {
+    id: 'work-and-tax',
+    question:
+      '年収5000万円の税金をそれぞれ教えて。契約社員の同一労働同一賃金の条件は？ 正社員との待遇差の説明も求められる？',
+    cases: ['salary-50m', 'equalpart-fixed', 'explainpart-fixed'],
+  },
+  {
+    id: 'job-witness',
+    question: '就活セクハラの調査に協力した従業員を解雇できる？ 募集で女性だけに限定するのは？',
+    cases: ['reportharm-job', 'sexbias-hiring'],
+  },
+  {
     id: 'sanction-limits',
     question:
       '仕事のミスに対する違約金は契約で決められる？ 懲戒の減給は平均賃金1万円、賃金総額20万円、減給最大5001円、減給合計2万1円で上限内？',

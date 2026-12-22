@@ -25,7 +25,7 @@ const focus: Record<string, RegExp> = {
   carebreak: /介護休暇/,
   papaleave: /産後パパ育休|パパ育休|出生時の?育児休業/,
 }
-export function workTopics(s: string, topics: Map<string, string>, withheld: string[]) {
+export function workTopics(s: string, topics: Map<string, string>, withheld: string[], notices: string[]) {
   const remove = (id: string) => {
     if (topics.delete(id)) withheld.push(id)
   }
@@ -33,6 +33,34 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
   // whose collection is being described as a deduction from pay.
   if (topics.has('paydeduct') && !workProtectionRequests(s).has('paydeduct')) remove('paydeduct')
   employmentIntents(s, topics, remove)
+  // The harassment checks use the rules in force from 1 October 2026.
+  // A dated past incident must not silently inherit the current requirements.
+  if (
+    (topics.has('customercheck') || topics.has('reportharm')) &&
+    /昨年|去年|一昨年|おととし|施行前|改正前|一年前|[1-9]年(?:前に|前の)|(?:平成\d+|令和(?:元|0?[1-7])|19\d{2}|20(?:[01]\d|2[0-5]))年|(?:2026|令和0?8)(?:年|[-/.])0?[1-9](?:月|[-/.])|(?:2026|令和0?8)年10月(?:1日)?(?:より前|の前|以前)/.test(
+      s,
+    )
+  ) {
+    remove('customercheck')
+    remove('reportharm')
+    notices.push(
+      'カスハラの3要素と相談を理由にした不利益の判定は2026年10月1日以降の制度です。当時のルールや経過措置を確認してください。',
+    )
+  }
+  // A vote within a union or an elapsed number of months since birth
+  // is often context. Keep independent questions on elections and leave.
+  if (
+    topics.has('strikevote') &&
+    !/選挙権|被選挙|国政|国会|公職|選挙で投票|選挙は|衆議院|参議院|知事選|市長選|投票は何歳/.test(s)
+  )
+    remove('election')
+  if (
+    (topics.has('pregend') || /妊婦(?:健診|検診)/.test(s)) &&
+    !/(?:産後(?!パパ)|出産後)(?:の)?(?:休業|休み|休暇|就業|仕事|勤務|働|何日|何週|復職|いつ|労働)|復帰(?:は|でき)|産前産後|産前と産後/.test(
+      s,
+    )
+  )
+    remove('postpartum')
   if (nonWagePremium(s)) remove('premium')
   if (/(?:産前産後|産前と産後|産前・産後)(?:の)?(?:休暇|休業|働|制限|期間|の違い|何日)/.test(s)) {
     topics.set('prenatal', '産前')
@@ -54,7 +82,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
       s,
     )
   ) {
-    if (/産前産後休業|産後休業中|産休明け|産休中/.test(s)) {
+    if (/産前産後休業|産後休業(?:中|に関する解雇|の解雇|時の解雇)|産休明け|産休中/.test(s)) {
       remove('postpartum')
       remove('prenatal')
     }
@@ -111,5 +139,29 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
     if (!topics.has(id)) continue
     const cue = s.match(re)?.[0]
     if (cue) topics.set(id, cue)
+  }
+}
+
+export function pregnancyLeaveChoices(question: string) {
+  const q = question.normalize('NFKC').replace(/[\s。、?!]/g, '')
+  if (
+    question.length > 300 ||
+    !/^(?:会社で|今|いま|現在)?妊娠(?:中|(?:第)?\d{1,2}週(?:目)?)?(?:です|ですが|で|なので|なんだけど|だと|の場合|のとき|したら|中に)?(?:仕事|会社|勤務)?(?:を|は|の)?(?:(?:どれくらい|どのくらい|どれぐらい|いつから|何日|何週間?|何回)?(?:休める|休めます|休めますか|休めるの|休みが取れる)|(?:休み|休暇)(?:は|を)(?:いつから|何日|何週間?|どのくらい|どれくらい|取れる|取れますか))$/.test(
+      q,
+    )
+  )
+    return
+  return {
+    kind: 'choose' as const,
+    question,
+    matches: ['visitweeks', 'prenatal', 'postpartum'].map((id) => ({
+      id,
+      score: 0,
+      terms: [],
+      direct: false,
+    })),
+    notices: [
+      'どの休みについて知りたいですか？ 健診に必要な時間、出産前の休業、出産後の就業制限で扱いが違います。',
+    ],
   }
 }

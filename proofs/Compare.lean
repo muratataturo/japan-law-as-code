@@ -767,3 +767,33 @@ def main (args : List String) : IO Unit := do
   for k in [:7] do
     for r in [:3] do
       emit "exitproof" [k,r,exitItem k r]
+  for a in [:4] do
+    for w in [:46] do
+      emit "visitweeks" [a,w,appointmentWeeks a w]
+    for b in [:4] do
+      emit "pregend" [a,b,maternityRule a b]
+  for k in [:6] do
+    for m in [:4] do
+      emit "sexbias" [k,m,sexArticle k m]
+      for r in [:3] do
+        emit "reportharm" [k,m,r,reportedHarm k m r]
+  for a in [:3] do
+    for b in [:3] do
+      for c in [:3] do
+        emit "powercheck" [a,b,c,environmentCount a b c]
+        emit "customercheck" [a,b,c,environmentCount a b c]
+    for r in [:4] do
+      emit "bargain" [a,r,bargainLoss a r]
+  for k in [:5] do
+    for d in [:3] do
+      for c in [:3] do
+        emit "equalpart" [k,d,c,equalPart k d c]
+    for m in [:4] do
+      emit "explainpart" [k,m,explanationLaw k m]
+      emit "unionharm" [k,m,unionLoss k m]
+    for n in [1:101] do
+      for y in [:n+2] do
+        emit "strikevote" [k,n,y,strikeMajority k n y,strikeNeed n,strikeNeed n-y]
+    for n in [9999999,10000000] do
+      for y in [0,4999999,5000000,5000001,9999999,10000000] do
+        emit "strikevote" [k,n,y,strikeMajority k n y,strikeNeed n,strikeNeed n-y]

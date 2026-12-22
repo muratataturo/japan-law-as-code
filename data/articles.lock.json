@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 146,
-    "articles": 25375,
-    "paragraphs": 63287,
+    "laws": 147,
+    "articles": 25394,
+    "paragraphs": 63317,
     "ranges": 125,
-    "withLayout": 389
+    "withLayout": 390
   },
   "entries": [
     {
@@ -2270,6 +2270,22 @@
       "withLayout": 0,
       "sha256": "0bd096fda0679cea1ebf9a55e6a0468e89abedfed2c5d829f36025e0ef0ce303",
       "bytes": 12084
+    },
+    {
+      "key": "equalityRules",
+      "id": "361M50002000002",
+      "title": "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律施行規則",
+      "revision": "361M50002000002_20261001_508M60000100018",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "男女雇用機会均等法施行規則"
+      ],
+      "articles": 19,
+      "paragraphs": 30,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "435228d27f3971188c6b1a589fc915e1d15d5340865f98023874d40f50321a39",
+      "bytes": 15380
     }
   ]
 }

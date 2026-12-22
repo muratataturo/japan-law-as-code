@@ -18,6 +18,23 @@
 
 [第2回の測定](external-second-results.md)後に気付いた採点上の揺れがあります。年俸制で残業代を支払う必要があるかについて、初回の8106・8178は計算対象外、第2回のgov-8238は割増率の対象と採点しました。元の期待値を保存し、現在の案内は[年俸制でも適用される割増賃金の原則](https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q4.html)を説明します。率を直接聞かれた場合に勤務区分を質問します。したがって、義務だけを聞くgov-8238では元の期待と不一致が残ります。
 
+## 健診と職場での扱いを確認する
+
+「妊娠24週で、どれくらい休める？」と[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)と、休みの種類を選べます。健診なら「妊娠24週」を引き継ぎ、医師や助産師の別の指示があるかを聞きます。通常の間隔は[23週](https://muratataturo.github.io/japan-law-as-code/#case/visitweeks-lastfour)で4週間以内に1回、[24週](https://muratataturo.github.io/japan-law-as-code/#case/visitweeks-firsttwo)で2週間以内に1回、[36週](https://muratataturo.github.io/japan-law-as-code/#case/visitweeks-firstone)からは1週間以内に1回です。必要な通院時間を確保するための規定で、診療の指示や有給の判断は扱いません。[別の指示](https://muratataturo.github.io/japan-law-as-code/#case/visitweeks-direction)があれば週数を聞かずに保留します。[20週と分かっている場合](https://muratataturo.github.io/japan-law-as-code/#case/visitweeks-directedweek)も同じです。
+
+| 試す質問 | 確認する違い |
+| --- | --- |
+| [妊娠中に解雇された。予告手当も確認したい](https://muratataturo.github.io/japan-law-as-code/#results/compound/maternity-dismiss) | 均等法9条4項の特則と予告期間の計算。解雇制限は産前産後の休業時期を別途確認 |
+| [上司の叱責と取引先からの暴言は？](https://muratataturo.github.io/japan-law-as-code/#results/compound/workplace-clients) | 言動をした相手と許容範囲の違い。どちらも不明な要素があれば保留 |
+| [カスハラを社内で相談したら異動に](https://muratataturo.github.io/japan-law-as-code/#results/compound/client-timing) | 相談の後に起きたか、相談したこと自体が理由か。事実関係が不明でも相談先を表示 |
+| [パートが正社員と同じ仕事なら？](https://muratataturo.github.io/japan-law-as-code/#results/compound/workplace-equal) | 職務と責任、将来の配置変更の範囲がそろう場合の均等待遇と、待遇差の説明を求める権利 |
+| [団交を拒否され、組合に入って不利益を受けた](https://muratataturo.github.io/japan-law-as-code/#results/compound/union-bargain) | 交渉の申入れと拒否の理由、加入や活動と不利益との関係 |
+| [ストの決議と公職選挙の投票年齢は？](https://muratataturo.github.io/japan-law-as-code/#results/compound/vote-separate) | 組合員全員による直接無記名の投票と、公職選挙の資格。棄権、無効票、特別多数決などは保留 |
+
+カスハラの3要素とハラスメント相談を理由にした不利益取扱いは2026年10月1日以降の制度を対象としています。改正前の日付を読み取った場合は現行制度の判定を保留します。職場での言動がどの要素に当たるかや個々の解雇の最終的な効力は自動で認定しません。
+
+[104件の事例](../src/examples/equality.ts)のうち、公的資料に基づく仮定例は34件です。公表事例の再構成は、[愛知県労委の出張業務の例](https://muratataturo.github.io/japan-law-as-code/#case/unionharm-travel)と[大阪府労委の団交拒否の例](https://muratataturo.github.io/japan-law-as-code/#case/bargain-osaka)の2件です。記載された事実のうち、判定に使う部分を「出典」で確認できます。残り68件は独自例です。[独立の期待表](../checks/equality.ts)で253,078件、[入力の検査](../test/equality.test.ts)で不明点や似た質問、[画面の検査](../e2e/equality.spec.ts)で聞き返しから根拠とログまでを照合します。
+
 ## 賃金と証明書を確認する
 
 「平均賃金1万円、賃金総額20万円、減給最大5001円、減給合計2万1円。減給の上限は？」と[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)に入力します。4つの金額を確認し、就業規則による制裁で各事案の金額が確定した場合を選びます。

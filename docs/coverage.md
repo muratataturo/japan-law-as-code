@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　205ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　216ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1557 件のうち、出典付きは 317 件です。公的設例 40 件、公的資料を基に設定した例 239 件、公表事例を再構成した例 38 件に分かれます。残り 1240 件は独自に作成しました。出典と補足資料は計 193 点です。
-- 収録した 1204 項のうち 629 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,950,679 件には、項目の欠落 539 件、入力エラー 233,303 件、個別確認 260,784 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 283 件です。TypeScript との比較は 1,896,876 行、延べ 2,138,160 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 263 種類中 263 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1661 件のうち、出典付きは 353 件です。公的設例 40 件、公的資料を基に設定した例 273 件、公表事例を再構成した例 40 件に分かれます。残り 1308 件は独自に作成しました。出典と補足資料は計 207 点です。
+- 収録した 1257 項のうち 661 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,203,757 件には、項目の欠落 566 件、入力エラー 234,376 件、個別確認 261,129 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 308 件です。TypeScript との比較は 1,923,633 行、延べ 2,164,917 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 286 種類中 286 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -70,6 +70,17 @@
 | [賃金の毎月払いと一定期日](https://muratataturo.github.io/japan-law-as-code/#rule/paycycle) | [労働基準法第24条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.24.2) | [5 / 12](#paycycle) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/paycycle) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paycycle) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paycycle) |
 | [退職証明書に記載する事項](https://muratataturo.github.io/japan-law-as-code/#rule/exitproof) | [労働基準法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.1) | [4 / 13](#exitproof) | [28](https://muratataturo.github.io/japan-law-as-code/#results/rule/exitproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/exitproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/exitproof) |
 | [解雇予告後の理由の証明](https://muratataturo.github.io/japan-law-as-code/#rule/dismissproof) | [労働基準法第22条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.22.2) | [3 / 10](#dismissproof) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/dismissproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/dismissproof) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/dismissproof) |
+| [妊婦健診のための通院時間](https://muratataturo.github.io/japan-law-as-code/#rule/visitweeks) | [雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第17条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.17.1) | [7 / 12](#visitweeks) | [196](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitweeks) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitweeks) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitweeks) |
+| [妊娠中・出産後の解雇の特則](https://muratataturo.github.io/japan-law-as-code/#rule/pregend) | [雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.9.4) | [3 / 8](#pregend) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/pregend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pregend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pregend) |
+| [募集・配置などの性別による差別](https://muratataturo.github.io/japan-law-as-code/#rule/sexbias) | [雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.5.1) | [4 / 10](#sexbias) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/sexbias) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sexbias) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sexbias) |
+| [職場のパワハラに当たる3要素](https://muratataturo.github.io/japan-law-as-code/#rule/powercheck) | [労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律第31条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.31.1) | [3 / 9](#powercheck) | [37](https://muratataturo.github.io/japan-law-as-code/#results/rule/powercheck) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/powercheck) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/powercheck) |
+| [職場のカスハラに当たる3要素](https://muratataturo.github.io/japan-law-as-code/#rule/customercheck) | [労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律第33条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.33.1) | [2 / 8](#customercheck) | [37](https://muratataturo.github.io/japan-law-as-code/#results/rule/customercheck) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/customercheck) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/customercheck) |
+| [ハラスメント相談・事実の説明と不利益取扱い](https://muratataturo.github.io/japan-law-as-code/#rule/reportharm) | [労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律第31条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.31.2) | [4 / 12](#reportharm) | [82](https://muratataturo.github.io/japan-law-as-code/#results/rule/reportharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/reportharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/reportharm) |
+| [パート・有期の均等待遇](https://muratataturo.github.io/japan-law-as-code/#rule/equalpart) | [短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/partTime.9.1) | [4 / 9](#equalpart) | [55](https://muratataturo.github.io/japan-law-as-code/#results/rule/equalpart) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/equalpart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/equalpart) |
+| [パート・有期の待遇差の説明](https://muratataturo.github.io/japan-law-as-code/#rule/explainpart) | [短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律第14条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/partTime.14.2) | [3 / 8](#explainpart) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/explainpart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/explainpart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/explainpart) |
+| [組合加入などを理由とする不利益取扱い](https://muratataturo.github.io/japan-law-as-code/#rule/unionharm) | [労働組合法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1) | [1 / 8](#unionharm) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/unionharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unionharm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unionharm) |
+| [労働組合との団体交渉の拒否](https://muratataturo.github.io/japan-law-as-code/#rule/bargain) | [労働組合法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1) | [1 / 7](#bargain) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/bargain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bargain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bargain) |
+| [ストライキの直接無記名投票と過半数](https://muratataturo.github.io/japan-law-as-code/#rule/strikevote) | [労働組合法第5条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.5.2) | [4 / 13](#strikevote) | [252,544](https://muratataturo.github.io/japan-law-as-code/#results/rule/strikevote) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/strikevote) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/strikevote) |
 
 ### 暮らし
 
@@ -2706,6 +2717,138 @@
 - 生成方法　予告期間内の請求と退職事由を交差。退職後に初請求かつ在職中の組合せは矛盾として扱う。
 - 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/1)　[個別確認 12](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/17)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/dismissproof/5)
 - Lean 照合 16 回　[reason_due](../proofs/JapanLaw.lean#L2188)　[reason_other_departure](../proofs/JapanLaw.lean#L2193)　[reason_timing_conflict](../proofs/JapanLaw.lean#L2198)
+
+### visitweeks
+
+**妊婦健診のための通院時間**　[実装](../src/rules/equality.ts#L95)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/347AC0000000113/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+一般の事業所で雇用される女性が母子保健法上の健診・保健指導に行くために必要な時間です。時間数や賃金の扱い、医療上の受診の要否は判定しません。出産後1年以内は医師・助産師の指示を確認します。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitweeks-early)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitweeks-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitweeks-out)
+- 出典付きの例　[妊娠初期の健診](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitweeks-early)　[参照資料](https://www.bosei-navi.mhlw.go.jp/glossary/base03.html)
+- 生成方法　第2条の5の表から作った3区分（0～23週、24～35週、36～45週）。全週と別指示・産後・不明を比較。
+- 各区分の件数と先頭の入力　[計算結果 46](https://muratataturo.github.io/japan-law-as-code/#probe/visitweeks/1)　[個別確認 141](https://muratataturo.github.io/japan-law-as-code/#probe/visitweeks/47)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/visitweeks/188)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/visitweeks/189)
+- Lean 照合 184 回　[appointment_four](../proofs/JapanLaw.lean#L2241)　[appointment_two](../proofs/JapanLaw.lean#L2246)　[appointment_one](../proofs/JapanLaw.lean#L2251)　[appointment_hold](../proofs/JapanLaw.lean#L2256)
+
+### pregend
+
+**妊娠中・出産後の解雇の特則**　[実装](../src/rules/equality.ts#L163)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.9.4)　[e-Gov](https://laws.e-gov.go.jp/law/347AC0000000113/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+民間で雇用されている女性労働者への解雇を対象に、男女雇用機会均等法9条4項だけを確認します。雇止めや退職勧奨、解雇の最終的な効力、証拠の評価は対象外です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pregend-pregnant)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pregend-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pregend-bad)
+- 出典付きの例　[妊娠中の解雇で事業主の証明なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/pregend-pregnant)　[参照資料](https://www.bosei-navi.mhlw.go.jp/faq/faq06.html)
+- 生成方法　9条4項の期間と事業主の証明の有無。証明が不明な場合を含む16組。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/pregend/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/pregend/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pregend/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/pregend/18)
+- Lean 照合 16 回　[maternity_void](../proofs/JapanLaw.lean#L2261)　[maternity_other](../proofs/JapanLaw.lean#L2266)
+
+### sexbias
+
+**募集・配置などの性別による差別**　[実装](../src/rules/equality.ts#L230)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/equality.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/347AC0000000113/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+一般の民間事業主の募集・採用と、均等法6条が挙げる主な雇用上の扱いです。職務の性質上の例外、積極的改善措置、間接差別、賃金そのものや個別の違法性は別に確認します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sexbias-hiring)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sexbias-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sexbias-bad)
+- 出典付きの例　[通常の募集で一方の性だけを採用候補にする](https://muratataturo.github.io/japan-law-as-code/#logs/public/sexbias-hiring)　[参照資料](https://jsite.mhlw.go.jp/tottori-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_85811/rodojyoken_ruru/seibetu_sabetu_kinshi.html)
+- 生成方法　募集・採用、配置、職種変更、退職や更新と、直接差別か他の検討が必要かを照合。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/sexbias/1)　[個別確認 20](https://muratataturo.github.io/japan-law-as-code/#probe/sexbias/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sexbias/25)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/sexbias/26)
+- Lean 照合 24 回　[sex_hiring](../proofs/JapanLaw.lean#L2271)　[sex_treatment](../proofs/JapanLaw.lean#L2276)
+
+### powercheck
+
+**職場のパワハラに当たる3要素**　[実装](../src/rules/equality.ts#L319)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.31.1)　[e-Gov](https://laws.e-gov.go.jp/law/341AC0000000132/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+基準日時点の民間の職場で、事業主に雇用される労働者について、入力した3要素のそろい方を確認します。個々の発言の評価、法的責任や慰謝料の有無は個別に確認してください。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/powercheck-three)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/powercheck-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/powercheck-bad)
+- 出典付きの例　[上司の言動について3要素を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/powercheck-three)　[参照資料](https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/)
+- 生成方法　3要素それぞれについて確認・否定・未確認を組み合わせた27通り。確認数と全項目がそろう場合の両方を照合。
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/powercheck/1)　[個別確認 19](https://muratataturo.github.io/japan-law-as-code/#probe/powercheck/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/powercheck/28)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/powercheck/29)
+- Lean 照合 27 回　[environment_complete](../proofs/JapanLaw.lean#L2281)　[environment_hold](../proofs/JapanLaw.lean#L2286)
+
+### customercheck
+
+**職場のカスハラに当たる3要素**　[実装](../src/rules/equality.ts#L349)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.33.1)　[e-Gov](https://laws.e-gov.go.jp/law/341AC0000000132/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+基準日時点の民間の職場で、事業主に雇用される労働者について、入力した3要素のそろい方を確認します。個々の発言の評価、法的責任や慰謝料の有無は個別に確認してください。2026年10月1日施行の制度です。正当な申入れや合理的配慮の求めを一律に扱いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/customercheck-client)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/customercheck-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/customercheck-bad)
+- 出典付きの例　[取引先からの言動で3要素がそろう](https://muratataturo.github.io/japan-law-as-code/#logs/public/customercheck-client)　[参照資料](https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/customer-hara/)
+- 生成方法　3要素それぞれについて確認・否定・未確認を組み合わせた27通り。確認数と全項目がそろう場合の両方を照合。
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/customercheck/1)　[個別確認 19](https://muratataturo.github.io/japan-law-as-code/#probe/customercheck/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/customercheck/28)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/customercheck/29)
+- Lean 照合 27 回　[environment_complete](../proofs/JapanLaw.lean#L2281)　[environment_hold](../proofs/JapanLaw.lean#L2286)
+
+### reportharm
+
+**ハラスメント相談・事実の説明と不利益取扱い**　[実装](../src/rules/equality.ts#L386)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentMeasures.31.2)　[e-Gov](https://laws.e-gov.go.jp/law/341AC0000000132/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+2026年10月1日以降の各制度による雇用中の労働者の保護を扱います。求職者本人の採否、社外機関への通報、事実認定や解雇の最終的な効力は別に確認します。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/reportharm-power)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/reportharm-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/reportharm-bad)
+- 出典付きの例　[職場のパワハラ相談を理由に不利益](https://muratataturo.github.io/japan-law-as-code/#logs/public/reportharm-power)　[参照資料](https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_jp/1power/)
+- 生成方法　相談類型6通り、相談や事実説明の立場4通り、不利益との因果関係3通り。求職者等からの相談は協力した労働者だけを抽出。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/reportharm/1)　[個別確認 63](https://muratataturo.github.io/japan-law-as-code/#probe/reportharm/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/reportharm/73)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/reportharm/74)
+- Lean 照合 72 回　[report_ban](../proofs/JapanLaw.lean#L2291)　[report_job](../proofs/JapanLaw.lean#L2296)
+
+### equalpart
+
+**パート・有期の均等待遇**　[実装](../src/rules/equality.ts#L484)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/partTime.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/405AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+パートタイム・有期雇用労働法上の短時間・有期雇用労働者について確認します。公務員や船員、派遣先の比較、具体的な金額や契約の効力の判断は対象外です。対比する通常の労働者が特定できている前提です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/equalpart-short)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/equalpart-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/equalpart-bad)
+- 出典付きの例　[短時間で職務も変更の範囲も同じ](https://muratataturo.github.io/japan-law-as-code/#logs/public/equalpart-short)　[参照資料](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q2.html)
+- 生成方法　雇用区分5通りと、職務内容・変更範囲の同一性各3通り。通常の労働者と同視できるかを9条の表で照合。
+- 各区分の件数と先頭の入力　[計算結果 12](https://muratataturo.github.io/japan-law-as-code/#probe/equalpart/1)　[個別確認 33](https://muratataturo.github.io/japan-law-as-code/#probe/equalpart/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/equalpart/46)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/equalpart/47)
+- Lean 照合 45 回　[part_equivalent](../proofs/JapanLaw.lean#L2301)　[part_check](../proofs/JapanLaw.lean#L2306)
+
+### explainpart
+
+**パート・有期の待遇差の説明**　[実装](../src/rules/equality.ts#L560)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/partTime.14.2)　[e-Gov](https://laws.e-gov.go.jp/law/405AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+
+パートタイム・有期雇用労働法上の短時間・有期雇用労働者について確認します。公務員や船員、派遣先の比較、具体的な金額や契約の効力の判断は対象外です。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/explainpart-hire)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/explainpart-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/explainpart-bad)
+- 出典付きの例　[短時間労働者を雇い入れた時点](https://muratataturo.github.io/japan-law-as-code/#logs/public/explainpart-hire)　[参照資料](https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q5.html)
+- 生成方法　短時間、有期、両方、対象外、未確認に対して14条の説明と不利益取扱い禁止を区別。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/explainpart/1)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/explainpart/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/explainpart/21)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/explainpart/22)
+- Lean 照合 20 回　[part_explain](../proofs/JapanLaw.lean#L2311)　[part_no_penalty](../proofs/JapanLaw.lean#L2316)
+
+### unionharm
+
+**組合加入などを理由とする不利益取扱い**　[実装](../src/rules/equality.ts#L624)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+一般の民間企業と労働組合法上の労働組合を前提に、不当労働行為のうち指定した類型を確認します。争いのある事実、使用者性・組合資格や救済の可否は労働委員会などで確認してください。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/unionharm-travel)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/unionharm-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/unionharm-bad)
+- 出典付きの例　[加入と組合活動を理由に出張を外され手当減](https://muratataturo.github.io/japan-law-as-code/#logs/public/unionharm-travel)　[参照資料](https://www.mhlw.go.jp/churoi/meirei_db/mei/m12277.html)
+- 生成方法　加入、結成の試み、正当な行為、救済申立てと不利益の理由との組合せを1号・4号・保留に分類。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/unionharm/1)　[個別確認 16](https://muratataturo.github.io/japan-law-as-code/#probe/unionharm/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/unionharm/21)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/unionharm/22)
+- Lean 照合 20 回　[union_membership](../proofs/JapanLaw.lean#L2321)　[union_petition](../proofs/JapanLaw.lean#L2326)
+
+### bargain
+
+**労働組合との団体交渉の拒否**　[実装](../src/rules/equality.ts#L678)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+一般の民間企業と労働組合法上の労働組合を前提に、不当労働行為のうち指定した類型を確認します。争いのある事実、使用者性・組合資格や救済の可否は労働委員会などで確認してください。交渉の対象事項、拒否理由の正当性や不誠実な対応の事実認定はしません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/bargain-osaka)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/bargain-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/bargain-bad)
+- 出典付きの例　[会社が労組からの団体交渉の申入れを拒否](https://muratataturo.github.io/japan-law-as-code/#logs/public/bargain-osaka)　[参照資料](https://www.mhlw.go.jp/churoi/meirei_db/mei/m12727.html)
+- 生成方法　労働者の代表者との団体交渉について、拒否理由の確認状態と組み合わせる。
+- 各区分の件数と先頭の入力　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/bargain/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/bargain/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/bargain/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/bargain/14)
+- Lean 照合 12 回　[bargain_ban](../proofs/JapanLaw.lean#L2331)　[bargain_hold](../proofs/JapanLaw.lean#L2336)
+
+### strikevote
+
+**ストライキの直接無記名投票と過半数**　[実装](../src/rules/equality.ts#L728)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/union.5.2)　[e-Gov](https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046)　[一覧へ](#ルールから探す)
+
+労働組合法5条2項8号で規約に定める最低限の多数条件です。全員が投票し全票有効、規約が過半数と定めた場合に限ります。争議行為の適法性や手続全体の有効性は扱いません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/strikevote-half)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/strikevote-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/strikevote-contradiction)
+- 出典付きの例　[組合員100人で賛成50人](https://muratataturo.github.io/japan-law-as-code/#logs/public/strikevote-half)　[参照資料](https://www.mhlw.go.jp/stf/sougikouinituite.html)
+- 生成方法　組合員・代議員の各1～500人で賛成0人から総数の1人上まで全検査。反対者との大小を直接比較し、上限1000万人と棄権・別要件も確認。
+- 各区分の件数と先頭の入力　[条件を満たす 125,512](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/2)　[条件に届かない 126,010](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/252525)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/252531)　[入力エラー 1,013](https://muratataturo.github.io/japan-law-as-code/#probe/strikevote/3)
+- Lean 照合 26,310 回　[strike_majority_iff](../proofs/JapanLaw.lean#L2341)　[strike_conflict](../proofs/JapanLaw.lean#L2346)　[strike_even](../proofs/JapanLaw.lean#L2351)　[strike_odd](../proofs/JapanLaw.lean#L2356)　[strike_deficit](../proofs/JapanLaw.lean#L2361)
 
 ### legalcare
 

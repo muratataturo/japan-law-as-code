@@ -1,3 +1,4 @@
+import { equalityIds } from '../../router/equality.ts'
 import { workProtectionIds } from '../../router/work-protection.ts'
 import { mobilityIds } from '../../router/mobility.ts'
 import { cycleIds } from '../../router/cycle.ts'
@@ -737,6 +738,69 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  visitweeks: [
+    '妊娠23週までは4週間、24〜35週は2週間、36週から出産までは1週間以内ごとに1回、健診等に必要な時間を確保します。医師・助産師の別の指示があればその指示に従います。',
+    'equality.17.1',
+    'equalityRules.2_5.1',
+    'equality.18.1',
+  ],
+  pregend: [
+    '妊娠中と出産後1年を経過する前の解雇には、妊娠・出産等が理由ではないと事業主が証明しない限り無効とする特則があります。産前産後休業中とその後30日の解雇制限は別に確認します。',
+    'equality.9.4',
+    'equality.9.3',
+    'labor.19.1',
+  ],
+  sexbias: [
+    '募集・採用では性別にかかわらず均等な機会が必要です。配置・昇進・職種の変更・解雇・契約更新などでの性別による差別は禁止されます。職務の性質や格差の改善措置などは別に確認します。',
+    'equality.5.1',
+    'equality.6.1',
+    'equality.7.1',
+    'equality.8.1',
+  ],
+  powercheck: [
+    '職場での優越的な関係、業務上必要かつ相当な範囲を超えた言動、就業環境への害の3つを確認します。該当するか分からないままでも相談できます。',
+    'employmentMeasures.31.1',
+    'employmentMeasures.31.2',
+  ],
+  customercheck: [
+    '顧客等との関係、業務の性質などに照らして許容範囲を超える言動、就業環境への害を確認します。正当な申入れが直ちにカスハラになるわけではありません。2026年10月1日施行の規定です。',
+    'employmentMeasures.33.1',
+    'employmentMeasures.33.2',
+  ],
+  reportharm: [
+    '職場のハラスメントについて会社に相談したり、会社の対応に協力して事実を述べたりしたことを理由に、不利益に扱うことは禁止されています。求職活動等の相談では事実を述べた労働者の保護を確認します。',
+    'employmentMeasures.31.2',
+    'employmentMeasures.33.2',
+    'equality.11.2',
+    'equality.13.2',
+    'equality.15.2',
+  ],
+  equalpart: [
+    '業務内容と責任の程度、今後の職務や配置の変更範囲を比較します。通常の労働者と同視できない場合にも、待遇ごとに不合理な違いがないかを確認します。',
+    'partTime.9.1',
+    'partTime.8.1',
+  ],
+  explainpart: [
+    '短時間・有期雇用労働者は通常の労働者との待遇の相違や理由、決定時に考慮した事項などについて説明を求められます。求めたことを理由に不利益に扱うことは禁止です。',
+    'partTime.14.1',
+    'partTime.14.2',
+    'partTime.14.3',
+  ],
+  unionharm: [
+    '労組への加入や結成の試み、正当な組合活動、労働委員会への救済申立てを理由に不利益に扱うことは禁止されています。申立てには期間制限があります。',
+    'union.7.1',
+    'union.27.1',
+    'union.27.2',
+  ],
+  bargain: [
+    '使用者は、雇用する労働者の代表者との団体交渉を正当な理由なく拒めません。誰とのどの交渉を拒んだか、拒否の理由と経緯を確認します。',
+    'union.7.1',
+    'union.27.1',
+  ],
+  strikevote: [
+    'ストの開始に必要な規約の最低条件は、組合員または直接無記名で選ばれた代議員の直接無記名投票での過半数です。規約がより厳しい多数を求める場合もあります。',
+    'union.5.2',
+  ],
   wagecut: [
     '就業規則による減給の制裁は、1件で平均賃金1日分の半額まで、同じ支払期の合計で賃金総額の10分の1までです。懲戒自体の有効性は別に確認します。',
     'labor.91.1',
@@ -1161,6 +1225,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    equalityIds.has(id) ||
     workProtectionIds.has(id) ||
     mobilityIds.has(id) ||
     cycleIds.has(id) ||

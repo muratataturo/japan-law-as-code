@@ -1,17 +1,17 @@
 {
-  "engineId": "d2e3f0055aa969a7434a644afed1d270f67a2b2979986179d0f37b946a583d84",
-  "overall": 7950679,
+  "engineId": "faec61a71d1cfcf7a54ab2a5a2610402413bc7c636a53448a14e74b848bbe7d8",
+  "overall": 8203757,
   "counts": {
-    "unmet": 1818496,
-    "met": 2975222,
-    "review": 260784,
-    "missing": 539,
-    "invalid": 233303,
-    "calculated": 2662335
+    "unmet": 1944506,
+    "met": 3100734,
+    "review": 261129,
+    "missing": 566,
+    "invalid": 234376,
+    "calculated": 2662446
   },
-  "examples": 1557,
-  "exampleDigest": "3324b19f0409f92089e1e9cff062a082b1b60c8cddc5de2ba1e0129863e24d42",
-  "scenariosHash": "ee32405592ec318e509b0ee7c25c5a371a89b26df3537ee84edca8e774a6992b",
+  "examples": 1661,
+  "exampleDigest": "3c32b3a3301f5782536f851bbba0e6ff625aec8ac8afebf08b97008444c0a598",
+  "scenariosHash": "4cfccbb3a055e597d1e7e120606b5026170a9dc015e0530e00e4e656a6b62b87",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,283 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "visitweeks",
+      "source": "checks/equality.ts",
+      "method": "第2条の5の表から作った3区分（0～23週、24～35週、36～45週）。全週と別指示・産後・不明を比較。",
+      "rows": 196,
+      "counts": {
+        "calculated": 46,
+        "review": 141,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 47,
+        "missing": 188,
+        "invalid": 189
+      },
+      "sequenceHash": "fa0dc6e97e5dfb17a0fde6b4b9f244a2c3e68aba91252a376ce7aa47435614f7",
+      "refs": [
+        "equality.17.1",
+        "equality.18.1",
+        "equalityRules.2_5.1"
+      ]
+    },
+    {
+      "rule": "pregend",
+      "source": "checks/equality.ts",
+      "method": "9条4項の期間と事業主の証明の有無。証明が不明な場合を含む16組。",
+      "rows": 23,
+      "counts": {
+        "calculated": 9,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "b179f97005dab9a3cc05756527f4b5608ab62c4c62b867d29f64ca48d89f9706",
+      "refs": [
+        "contract.16.1",
+        "equality.9.3",
+        "equality.9.4",
+        "labor.19.1"
+      ]
+    },
+    {
+      "rule": "sexbias",
+      "source": "checks/equality.ts",
+      "method": "募集・採用、配置、職種変更、退職や更新と、直接差別か他の検討が必要かを照合。",
+      "rows": 31,
+      "counts": {
+        "calculated": 4,
+        "review": 20,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "80989a7fe9331a67d9bb683c59b57571b624cb4e0a757373651315a8c8f288a8",
+      "refs": [
+        "equality.5.1",
+        "equality.6.1",
+        "equality.7.1",
+        "equality.8.1"
+      ]
+    },
+    {
+      "rule": "powercheck",
+      "source": "checks/equality.ts",
+      "method": "3要素それぞれについて確認・否定・未確認を組み合わせた27通り。確認数と全項目がそろう場合の両方を照合。",
+      "rows": 37,
+      "counts": {
+        "calculated": 8,
+        "review": 19,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 28,
+        "invalid": 29
+      },
+      "sequenceHash": "d011b68d0ad64186f6de2c15d96f41c31c48723caef319c76686e7560ea17d5d",
+      "refs": [
+        "employmentMeasures.31.1",
+        "employmentMeasures.31.2"
+      ]
+    },
+    {
+      "rule": "customercheck",
+      "source": "checks/equality.ts",
+      "method": "3要素それぞれについて確認・否定・未確認を組み合わせた27通り。確認数と全項目がそろう場合の両方を照合。",
+      "rows": 37,
+      "counts": {
+        "calculated": 8,
+        "review": 19,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 28,
+        "invalid": 29
+      },
+      "sequenceHash": "cba6f2a8ff5ef04ff949a57adcd5875c89008e1f349e68459ba2fc562e186533",
+      "refs": [
+        "employmentMeasures.33.1",
+        "employmentMeasures.33.2"
+      ]
+    },
+    {
+      "rule": "reportharm",
+      "source": "checks/equality.ts",
+      "method": "相談類型6通り、相談や事実説明の立場4通り、不利益との因果関係3通り。求職者等からの相談は協力した労働者だけを抽出。",
+      "rows": 82,
+      "counts": {
+        "calculated": 9,
+        "review": 63,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 73,
+        "invalid": 74
+      },
+      "sequenceHash": "645cf64600b1fc96276da7e0c1a92a53e1187310bcab12c4129beca5ca8aece6",
+      "refs": [
+        "employmentMeasures.31.1",
+        "employmentMeasures.31.2",
+        "employmentMeasures.33.1",
+        "employmentMeasures.33.2",
+        "equality.11.1",
+        "equality.11.2",
+        "equality.13.1",
+        "equality.13.2",
+        "equality.15.1",
+        "equality.15.2"
+      ]
+    },
+    {
+      "rule": "equalpart",
+      "source": "checks/equality.ts",
+      "method": "雇用区分5通りと、職務内容・変更範囲の同一性各3通り。通常の労働者と同視できるかを9条の表で照合。",
+      "rows": 55,
+      "counts": {
+        "calculated": 12,
+        "review": 33,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 46,
+        "invalid": 47
+      },
+      "sequenceHash": "b1313e73fca1f6334bcf23f075149a4a05b5c34a1373c6c93d228e77dd516819",
+      "refs": [
+        "partTime.14.2",
+        "partTime.2.1",
+        "partTime.2.2",
+        "partTime.29.1",
+        "partTime.8.1",
+        "partTime.9.1"
+      ]
+    },
+    {
+      "rule": "explainpart",
+      "source": "checks/equality.ts",
+      "method": "短時間、有期、両方、対象外、未確認に対して14条の説明と不利益取扱い禁止を区別。",
+      "rows": 27,
+      "counts": {
+        "calculated": 9,
+        "review": 11,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 21,
+        "invalid": 22
+      },
+      "sequenceHash": "c2cf102c63084d3894b98bb5adf956f09606703069833fc0749e2fdbd7a80b4c",
+      "refs": [
+        "partTime.14.1",
+        "partTime.14.2",
+        "partTime.14.3",
+        "partTime.2.1",
+        "partTime.2.2",
+        "partTime.29.1"
+      ]
+    },
+    {
+      "rule": "unionharm",
+      "source": "checks/equality.ts",
+      "method": "加入、結成の試み、正当な行為、救済申立てと不利益の理由との組合せを1号・4号・保留に分類。",
+      "rows": 27,
+      "counts": {
+        "calculated": 4,
+        "review": 16,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 21,
+        "invalid": 22
+      },
+      "sequenceHash": "614eefd17a38a4b60514eec8338e890189c6e5932eeb88b823adf6293bdcd811",
+      "refs": [
+        "union.27.1",
+        "union.27.2",
+        "union.7.1"
+      ]
+    },
+    {
+      "rule": "bargain",
+      "source": "checks/equality.ts",
+      "method": "労働者の代表者との団体交渉について、拒否理由の確認状態と組み合わせる。",
+      "rows": 19,
+      "counts": {
+        "calculated": 2,
+        "review": 10,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "86dc626abb8be3d0e5435dc6eec3b884aba638bed9932511ccb0869ea8cc21c1",
+      "refs": [
+        "union.27.1",
+        "union.27.2",
+        "union.7.1"
+      ]
+    },
+    {
+      "rule": "strikevote",
+      "source": "checks/equality.ts",
+      "method": "組合員・代議員の各1～500人で賛成0人から総数の1人上まで全検査。反対者との大小を直接比較し、上限1000万人と棄権・別要件も確認。",
+      "rows": 252544,
+      "counts": {
+        "unmet": 126010,
+        "met": 125512,
+        "invalid": 1013,
+        "review": 6,
+        "missing": 3
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 3,
+        "review": 252525,
+        "missing": 252531
+      },
+      "sequenceHash": "f9f3193f31cdf3028191145e86a4944f03081bc8c83be66bc21bed51f6edc119",
+      "refs": [
+        "union.5.2"
       ]
     },
     {

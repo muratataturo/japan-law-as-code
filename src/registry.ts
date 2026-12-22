@@ -20,6 +20,7 @@ import { taxRules } from './rules/tax.ts'
 import { interestRules } from './rules/interest.ts'
 import { calendarRules } from './rules/calendar.ts'
 import { assess } from './engine.ts'
+import { equalityRules } from './rules/equality.ts'
 import { workProtectionRules } from './rules/workProtection.ts'
 import { laborRules } from './rules/labor.ts'
 
@@ -47,6 +48,7 @@ export const rules = [
   ...cycleRules,
   ...mobilityRules,
   ...workProtectionRules,
+  ...equalityRules,
   ...familyChangeRules,
 ]
 const index = new Map(rules.map((rule) => [rule.id, rule]))

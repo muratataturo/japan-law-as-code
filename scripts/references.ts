@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
+  workFontPages,
   restoreContactCache,
   exitFaq,
   restoreCityToken,
@@ -104,10 +105,12 @@ function checkLock(value: unknown): asserts value is { checkedOn: string; docume
   assert.ok('documents' in value && Array.isArray(value.documents) && value.documents.length === refs.length)
   value.documents.forEach((row, index) => {
     const { type, bytes, sha256, htmlTitle, deliverySha256, ...rest } = row
-    if (refs[index].url === exitFaq) assert.ok(deliverySha256)
+    if (refs[index].url === exitFaq || workFontPages.has(refs[index].url)) assert.ok(deliverySha256)
     if (deliverySha256 !== undefined) {
       assert.ok(
-        refs[index].url === exitFaq || new URL(refs[index].url).origin === 'https://www.kyoukaikenpo.or.jp',
+        refs[index].url === exitFaq ||
+          workFontPages.has(refs[index].url) ||
+          new URL(refs[index].url).origin === 'https://www.kyoukaikenpo.or.jp',
       )
       assert.equal(type, 'text/html')
       assert.match(deliverySha256, /^[a-f0-9]{64}$/)
@@ -269,7 +272,9 @@ if (online) {
       console.warn(
         ref.url === exitFaq
           ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
-          : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
+          : workFontPages.has(ref.url)
+            ? '厚生労働省のフォント定義484件の順序以外は一致。HTML全体には差分'
+            : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
         ref.url,
         other.sha256,
       )

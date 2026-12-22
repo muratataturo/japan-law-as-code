@@ -17,7 +17,11 @@ const rows: ExpandedRow[] = raw
   .split('\n')
   .map((s) => JSON.parse(s))
 const slices = { old: new Set<string>(), all: new Set<string>() }
-for (const [i, v] of manifest.entries.entries()) {
+// The historical comparison used 69 and 146 volumes. Later additions
+// cannot retroactively make an out-of-corpus citation valid.
+const atEvaluation = manifest.entries.slice(0, 146)
+assert.equal(atEvaluation.at(-1)?.key, 'citizenship')
+for (const [i, v] of atEvaluation.entries()) {
   for (const a of parseVolume(readFileSync(volumePath(v), 'utf8'))) {
     const id = v.key + '/' + a.num
     slices.all.add(id)

@@ -224,7 +224,7 @@ export function topicsFor(question: string): Intake {
       '退職所得に関する税額は対象外です。退職金の総額を給与収入や課税所得として計算しないでください。',
     )
   roadTopics(s, topics, notices, withheld)
-  workTopics(s, topics, withheld)
+  workTopics(s, topics, withheld, notices)
   parentingTopics(s, topics, notices, withheld)
   employmentScope(s, topics, withheld)
   if (
