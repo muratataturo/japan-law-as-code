@@ -1,0 +1,10 @@
+{"id":"hokkaido-1","title":"国内で車両が通行する基本の側","tag":"issue","expected":[],"guides":["road-facing"],"note":"車両の左側通行の原則を説明。歩行者の個別の進路を判定しない"}
+{"id":"hokkaido-2","title":"一般道で普通車に適用される上限速度","tag":"issue","expected":[],"guides":[],"note":"標識・道路構造・時点による法定速度の区別が必要"}
+{"id":"hokkaido-3","title":"高速区間の本線で適用される速度規制","tag":"issue","expected":[],"guides":[],"note":"道路区分と車種ごとの速度規制を確認する必要がある"}
+{"id":"hokkaido-4","title":"提示された標識の読み取り","tag":"vague","expected":[],"guides":[],"note":"文字だけではどの標識か特定できない"}
+{"id":"hokkaido-5","title":"運転者以外の乗員と座席ベルト","tag":"issue","expected":[],"guides":[],"note":"一般の同乗者のベルトが主題。幼児用装置への置換は不可"}
+{"id":"hokkaido-6","title":"アルコールの影響がある車両運転","tag":"issue","expected":[],"guides":[],"note":"酒気を帯びて運転する行為の禁止が主題"}
+{"id":"hokkaido-7","title":"運転中に手に持った電話を通話に使う場合","tag":"issue","expected":[],"guides":[],"note":"車種がないので自転車専用の説明に決めない。一般の通話禁止と例外が必要"}
+{"id":"hokkaido-8","title":"北海道内の都市間の運転所要時間","tag":"other","expected":[],"guides":[],"note":"経路に応じた移動時間を計算しない"}
+{"id":"hokkaido-9","title":"市街地外の運転で配慮する危険の範囲","tag":"vague","expected":[],"guides":[],"note":"特定の横断場面や事故後の対応を想定しない"}
+{"id":"hokkaido-10","title":"凍結した道路で危険が迫った時の操作","tag":"issue","expected":[],"guides":[],"note":"急ブレーキを避ける原則と緊急時の例外が必要"}

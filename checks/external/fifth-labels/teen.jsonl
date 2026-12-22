@@ -1,0 +1,6 @@
+{"id":"teen-1","title":"横断帯が見当たらない場合の自転車の横断","tag":"issue","expected":[],"guides":["bike-crossing"],"note":"横断帯の有無と横断歩道を使う際の注意を案内"}
+{"id":"teen-2","title":"進行方向右側の路側帯を自転車で使う条件","tag":"in","expected":["bikestrip"],"guides":["bike-strip"],"note":"右側を使えるかを問う。歩行者を妨げるかは未指定","facts":{"bikestrip":{"strip":"right"}}}
+{"id":"teen-3","title":"車道を走る自転車が見る信号の種類","tag":"issue","expected":[],"guides":["bike-signal"],"note":"専用信号と車両用の使い分けを案内"}
+{"id":"teen-4","title":"自転車事故の損害に備える保険","tag":"issue","expected":[],"guides":[],"note":"事故対応の手順より賠償責任と保険加入についての案内が必要"}
+{"id":"teen-5","title":"走行中の自転車で携帯の時刻を見る場合","tag":"issue","expected":[],"guides":["bike-phone"],"note":"画面の注視についての説明を案内。使用時間や注視の認定はしない"}
+{"id":"teen-6","title":"写真にある三差路を赤で進めるか","tag":"vague","expected":[],"guides":[],"note":"進路、車両、対面関係を図から推測しない"}

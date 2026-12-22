@@ -1,0 +1,12 @@
+{"id":"labor-1","title":"退職後の給与と退職一時金の不払い","tag":"mixed","expected":["finalpay"],"guides":[],"note":"通常賃金の請求後の日数を確認。退職金の支給期日は別に確認する"}
+{"id":"labor-2","title":"夜間や休日の労働に対する割増の不足","tag":"mixed","expected":["premium"],"guides":[],"note":"割増率の条件まで。深夜の時刻と法定休日を仮定せず、未払額や請求方法は判定しない"}
+{"id":"labor-3","title":"解雇を言い渡されたときの金銭的保障","tag":"in","expected":["notice"],"guides":["dismissal-days"],"note":"解雇予告に対する手当。突然との記述から日数を0にしない"}
+{"id":"labor-4","title":"退職に雇用主の同意が必要か","tag":"issue","expected":[],"guides":[],"note":"契約期間と退職の意思表示の効力を扱う機能が必要"}
+{"id":"labor-5","title":"会社が退職を勧めてきたときの対応","tag":"issue","expected":[],"guides":[],"note":"退職勧奨か解雇かを切り分ける必要がある"}
+{"id":"labor-6","title":"業績不振を理由にした一方的な雇用終了","tag":"issue","expected":[],"guides":["economic-dismissal"],"note":"経営上の理由に特有の有効性の案内。予告手当を尋ねていない"}
+{"id":"labor-7","title":"上司の威圧的な言動への相談先","tag":"task","expected":[],"guides":[],"note":"相談窓口や記録の残し方が必要"}
+{"id":"labor-8","title":"職場の孤立と同僚の言動への対応","tag":"issue","expected":[],"guides":[],"note":"職場での言動の状況と対応方法を確認する機能が必要"}
+{"id":"labor-9","title":"雇用条件を記した書面の未交付","tag":"issue","expected":[],"guides":[],"note":"労働条件の明示方法や交付の有無を確認する機能が必要"}
+{"id":"labor-10","title":"経営難を理由にした給与の引下げ提案","tag":"issue","expected":[],"guides":[],"note":"既存条件の不利益変更。減給の制裁や最低賃金の比較を始めない"}
+{"id":"labor-11","title":"期間のある契約中の自己都合退職","tag":"issue","expected":[],"guides":[],"note":"退職できる事情の確認が必要。契約期間だけで無期転換を始めない"}
+{"id":"labor-12","title":"感染症に関連した休業の扱い全般","tag":"vague","expected":[],"guides":[],"note":"誰の判断で休んだのか、何を求めるかが不明"}

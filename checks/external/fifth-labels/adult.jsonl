@@ -1,0 +1,6 @@
+{"id":"adult-1","title":"交差点での衝突後に現場で取る措置","tag":"issue","expected":[],"guides":["road-accident"],"note":"負傷が見えない場合を含む事故後の安全確保と報告を案内"}
+{"id":"adult-2","title":"横断中の人や渡る意思がある人への優先","tag":"in","expected":["crossyield"],"guides":["road-crossing"],"note":"接近と停止を確認。横断中と横断しようとする条件の両方があり単一の状態は入れない"}
+{"id":"adult-3","title":"交差点とその直前での追越しの規制","tag":"issue","expected":[],"guides":[],"note":"図にある交差点の種類が不明。横断歩道前の30mのルールと混同しない"}
+{"id":"adult-4","title":"酒席の後で車内に泊まり翌朝に運転","tag":"issue","expected":[],"guides":[],"note":"残るアルコールと運転の可否。睡眠時間だけでは決められない"}
+{"id":"adult-5","title":"図中の標識が表す規制内容","tag":"vague","expected":[],"guides":[],"note":"標識が見えず具体的規制を識別できない"}
+{"id":"adult-6","title":"免許を要しない電動モビリティの区分","tag":"issue","expected":[],"guides":[],"note":"車両区分、構造要件、運転資格の説明が必要"}
