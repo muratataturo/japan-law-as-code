@@ -17,6 +17,7 @@ export default defineConfig({
         codeSplitting: {
           groups: [
             { name: 'vendor', test: /node_modules/ },
+            { name: 'sixth-records', test: /checks\/external\/sixth-observed\.jsonl/ },
             { name: 'provisions', test: /data\/provisions\.json$/ },
           ],
         },

@@ -54,3 +54,13 @@ npm run external:sixth:replay
 ```
 
 登録した2コミットを別々に展開し、同じ入力を与えます。再生で出力を上書きしません。347行のSHA-256は `45a445b9663fad8bae7c52532f2d441bdda4ca025dae011a2fcbb6d548af48ab` です。
+
+## 画面から記録を追う
+
+[第6回の検証画面](https://muratataturo.github.io/japan-law-as-code/#results/unknown/sixth)では、相談・自転車・別件2群を切り替えられます。グラフの凡例を選ぶと該当する記録に移ります。モバイルは「記録を絞り込む」で一覧へ移動できます。
+
+- [休業手当の支給額を読み取れなかった例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/sixth/labor/labor-2)で、期待した0円と未入力、次に尋ねる項目、関連条文を比較できます。
+- [地図アプリと自転車の例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/sixth/hyogo/hyogo-19)では、追加前の判定、追加後の不足、参照した公的資料をたどれます。
+- 記録のリンクアイコンを選ぶとその記録を直接開くURLになります。「1件の記録を保存」で、対象コミット、採点項目、出題位置、初回の応答と案内をJSONで保存できます。
+
+ブラウザで全347件の順番・出題元・指紋・入力欄・表示幅を照合するには、ブラウザをセットアップした環境で `npm run build` と `npm run e2e -- e2e/external-sixth` を実行します。
