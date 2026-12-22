@@ -356,6 +356,11 @@ footer {
   font-weight: 600;
 }
 .button {
+  /* A reused button can switch from white outline to green filled in one
+     render. Cross-fading foreground and background loses contrast midway. */
+  transition:
+    border-color 0.14s,
+    box-shadow 0.14s;
   border: 1px solid transparent;
   min-height: 42px;
   padding: 9px 16px;

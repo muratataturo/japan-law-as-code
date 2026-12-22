@@ -5,7 +5,7 @@ type Convert = (token: string) => number | undefined
 
 // Label and unit are mandatory in a free-form question. The dedicated
 // follow-up accepts a bare integer because it explicitly asks for cm.
-function dimensions(s: string, cm: Convert): Facts {
+export function dimensions(s: string, cm: Convert): Facts {
   if (
     /積載|荷物|箱|身長|道路幅|道幅|タイヤ|サドル|かご|カゴ|荷台|キャリア|数台|2台|二台|別の自転車|他の自転車|友人|知人|何(?:セ|c)|[±+−-]|[～〜~]|数センチ|足らず|弱|強|台ずつ|そうですか|四捨五入/.test(
       s,

@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { mobilityIds, mobilityRequests, separateMotor } from './mobility.ts'
 import { cycleIds, cycleRequests } from './cycle.ts'
 import { travelIds, travelRequests } from './travel.ts'
 import { dutyIds, dutyRequests } from './road-duties.ts'
@@ -63,6 +64,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const q = vector(text)
   const resident = contextual ? residentRequests(question.slice(0, 300)) : undefined
   const family = contextual ? familyRequests(question.slice(0, 300)) : undefined
+  const mobility = contextual ? mobilityRequests(question.slice(0, 300)) : undefined
   const cycle = contextual ? cycleRequests(question.slice(0, 300)) : undefined
   const travel = contextual ? travelRequests(question.slice(0, 300)) : undefined
   const road = contextual ? dutyRequests(question.slice(0, 300)) : undefined
@@ -86,6 +88,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
       const requested =
         benefits?.get(id) ??
+        mobility?.get(id) ??
         cycle?.get(id) ??
         travel?.get(id) ??
         road?.get(id) ??
@@ -110,6 +113,14 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       if (resident && residentIds.has(x.id) && !resident.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (family && familyIds.has(x.id) && !family.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (
+        mobility &&
+        (cycleIds.has(x.id) || ['sidewalk', 'helmet', 'bikefoot', 'blueticket'].includes(x.id)) &&
+        separateMotor(question.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
+      )
+        return false
+      if (mobility && mobilityIds.has(x.id) && !mobility.has(x.id) && text !== ruleTitles.get(x.id))
+        return false
       if (cycle && cycleIds.has(x.id) && !cycle.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (travel && travelIds.has(x.id) && !travel.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (road && dutyIds.has(x.id) && !road.has(x.id) && text !== ruleTitles.get(x.id)) return false

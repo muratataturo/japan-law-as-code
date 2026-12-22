@@ -115,6 +115,15 @@ const values: Record<string, Record<string, number[]>> = {
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
+  assistlimit: { assistSpeed: [9, 10, 17, 24] },
+  assistcheck: { assistSpeed: [9, 10, 17, 24], assistPercent: [0, 100, 150, 200] },
+  smallmotor: {
+    motorLength: [170, 180, 190, 191],
+    motorWidth: [45, 55, 60, 61],
+    motorWatts: [250, 350, 600, 601],
+    motorTop: [15, 19, 20, 21],
+  },
+  smallage: { riderAge: [14, 15, 16, 18] },
   cyclefit: { longCm: [170, 180, 190, 191], wideCm: [55, 59, 60, 61] },
   sidewalk: { age: [12, 13, 18, 69, 70] },
   blueticket: { age: [14, 15, 16, 17, 18] },
@@ -308,10 +317,16 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
     .map((value) => ({
       value,
       label:
-        rule.id === 'cyclefit'
-          ? value + 'cm'
-          : rule.id === 'break' && key === 'rest'
-            ? value + '分'
-            : formatValue(f, value),
+        f.unit === '%'
+          ? value + '%'
+          : f.unit === 'km/h'
+            ? '時速' + value + 'km'
+            : f.unit === 'W'
+              ? value + 'W'
+              : rule.id === 'cyclefit' || rule.id === 'smallmotor'
+                ? value + 'cm'
+                : rule.id === 'break' && key === 'rest'
+                  ? value + '分'
+                  : formatValue(f, value),
     }))
 }

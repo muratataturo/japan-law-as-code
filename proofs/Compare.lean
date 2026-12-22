@@ -723,3 +723,27 @@ def main (args : List String) : IO Unit := do
   for x in [:3] do
     for y in [:4] do
       emit "cycleturn" [x,y,cycleCorner x y]
+  -- Zero represents a hold. Add one to the limit in fourteenths to keep zero assist distinct.
+  for speed in [1:201] do
+    for kind in [:3] do
+      let c := ((assist14 speed kind).map Nat.succ).getD 0
+      emit "assistlimit" [speed,kind,c]
+      if speed ≤ 25 then
+        for percent in [:302] do
+          emit "assistcheck" [speed,kind,percent,c,assistVerdict speed kind percent]
+  for l in [1,115,189,190,191,9999] do
+    for w in [1,46,59,60,61,9999] do
+      for r in [1,300,599,600,601,1000000] do
+        for v in [1,10,19,20,21,999] do
+          for g in [:5] do
+            emit "smallmotor" [l,w,r,v,g,smallStructure l w r v g]
+  for x in [:3] do
+    for y in [:131] do
+      emit "smallage" [x,y,smallRider x y]
+  for s in [:4] do
+    for b in [:5] do
+      for p in [:4] do
+        emit "smallwalk" [s,b,p,smallSide s b p]
+  for k in [:3] do
+    for m in [:5] do
+      emit "pedaluse" [k,m,pedalDuty k m]

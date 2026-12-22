@@ -1,4 +1,12 @@
 export const titles: Record<string, string> = {
+  'kick-walk': '16歳の運転と歩道の速度設定',
+  'kick-size': '車体の要件と15歳の運転',
+  'kick-device': '車両区分と表示灯の点滅',
+  'assist-tax': '年収5,000万円の税目と補助力の上限',
+  'assist-brake': '補助比率の計測と両輪の制動',
+  'pedal-tax': 'ペダル走行の免許と給与の税金',
+  'pedal-break': 'モペットの惰性走行と仕事の休憩',
+  'assist-night': '境界付近の補助力と夜の点灯',
   'bike-size-stop': '車体の大きさと前後のブレーキ',
   'bike-size-path': '普通自転車の条件と自転車道の原則',
   'bike-night-rear': '夜間の前照灯と後方反射器材',

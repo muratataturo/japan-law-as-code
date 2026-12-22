@@ -752,6 +752,82 @@ function compare(line: string) {
       break
     }
 
+    case 'assistlimit':
+    case 'assistcheck': {
+      const reading = kind === 'assistcheck'
+      equal(raw.length, reading ? 5 : 3)
+      const f = getRule(kind)!.fields.assistKind
+      assert.ok(f.type === 'choice')
+      const kinds = ['ordinary', 'trailer', 'review']
+      assert.deepEqual(Object.keys(f.choices), kinds)
+      const d = decide(kind, {
+        assistSpeed: x,
+        assistKind: kinds[y],
+        ...(reading ? { assistPercent: z } : {}),
+      })
+      const limitCode = reading ? u : z
+      equal(d.status, limitCode === 0 ? 'review' : 'calculated')
+      if (!limitCode) {
+        if (reading) equal(v, 0)
+        assert.deepEqual(d.values, {})
+      } else {
+        const fraction = /^(\d+)(?:\/(\d+))?倍$/.exec(String(d.values.limit))
+        assert.ok(fraction, line)
+        const a = Number(fraction[1]),
+          b = Number(fraction[2] ?? 1)
+        assert.ok(b > 0)
+        equal(a * 14, (limitCode - 1) * b)
+        if (reading) equal(d.values.within, v - 1)
+      }
+      break
+    }
+    case 'smallmotor':
+    case 'smallage':
+    case 'smallwalk':
+    case 'pedaluse': {
+      const sets = {
+        smallmotor: {
+          motorLength: '',
+          motorWidth: '',
+          motorWatts: '',
+          motorTop: '',
+          motorGear: 'ready change manual absent review',
+        },
+        smallage: { smallClass: 'small other review', riderAge: '' },
+        smallwalk: {
+          slowMode: 'limited faster dark review',
+          safeBody: 'ready tow remote hard review',
+          walkPermit: 'yes no directed review',
+        },
+        pedaluse: { pedalClass: 'licensed small review', pedalMotion: 'human motor coast push review' },
+      }[kind]
+      const inputs = Object.entries(sets)
+      equal(raw.length, inputs.length + 1)
+      const facts = Object.fromEntries(
+        inputs.map(([key, labels], i) => {
+          const f = getRule(kind)!.fields[key]
+          if (!labels) {
+            assert.equal(f.type, 'integer')
+            return [key, Number(raw[i])]
+          }
+          const values = labels.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), values)
+          return [key, values[Number(raw[i])]]
+        }),
+      )
+      const code = Number(raw.at(-1))
+      const d = decide(kind, facts)
+      equal(d.status, code === 0 ? 'review' : 'calculated')
+      const outputs = {
+        smallmotor: { qualifies: code - 1 },
+        smallage: { eligible: code - 1 },
+        smallwalk: { permitted: code - 1 },
+        pedaluse: { driving: 1, licensed: code - 1 },
+      }
+      assert.deepEqual(d.values, code === 0 ? {} : outputs[kind], line)
+      break
+    }
     case 'cyclefit': {
       const f = getRule(kind)!.fields.structure
       assert.ok(f.type === 'choice')
@@ -1393,6 +1469,12 @@ try {
   assert.equal(counts.drivealcohol, 7)
   assert.equal(counts.hardbrake, 12)
   assert.equal(counts.sidebyside, 15)
+  assert.equal(counts.assistlimit, 200 * 3)
+  assert.equal(counts.assistcheck, 25 * 3 * 302)
+  assert.equal(counts.smallmotor, 6 ** 4 * 5)
+  assert.equal(counts.smallage, 3 * 131)
+  assert.equal(counts.smallwalk, 4 * 5 * 4)
+  assert.equal(counts.pedaluse, 3 * 5)
   assert.equal(counts.cyclefit, 200 * 70 * 4)
   assert.equal(counts.cyclebrake, 5 * 4)
   assert.equal(counts.cyclelamp, 3 * 5)

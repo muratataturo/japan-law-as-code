@@ -888,6 +888,23 @@
       "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当の所定給付日数"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html",
+      "examples": [
+        "assistcheck-double",
+        "assistlimit-ordinary"
+      ],
+      "rules": [
+        "assistcheck",
+        "assistlimit",
+        "pedaluse"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23384,
+      "sha256": "ce0e7c9d38926e8353bafbf82be024625045b2367b89d94cf36b738f7288b2b9",
+      "htmlTitle": "「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
       "examples": [
         "license-exam"
@@ -1553,6 +1570,18 @@
       "htmlTitle": "労働時間・休日 ｜厚生労働省"
     },
     {
+      "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000058.html",
+      "examples": [],
+      "rules": [
+        "smallmotor"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14936,
+      "sha256": "759a5e61a277b299af20a365a8279d0d4c5b1c1e39f3b0bfa1be8779ad10d4c4",
+      "htmlTitle": "物流・自動車：特定小型原動機付自転車について - 国土交通省"
+    },
+    {
       "url": "https://www.mlit.go.jp/jutakukentiku/house/content/001399558.pdf",
       "examples": [
         "building-six",
@@ -1993,6 +2022,25 @@
       "htmlTitle": "全ての座席でシートベルトを着用しましょう｜警察庁Webサイト"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html",
+      "examples": [
+        "smallage-under",
+        "smallmotor-limits",
+        "smallwalk-permitted"
+      ],
+      "rules": [
+        "pedaluse",
+        "smallage",
+        "smallmotor",
+        "smallwalk"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 55145,
+      "sha256": "193d1b15f61d9554b99751957b9e7500fa6097f4e80cd16b2e92311fa2bdbd70",
+      "htmlTitle": "特定小型原動機付自転車に関する交通ルール等について｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/202603.pdf",
       "examples": [
         "bikepass-short"
@@ -2020,6 +2068,19 @@
       "bytes": 23820,
       "sha256": "677986be1b26bf3e5ad48a32c0330e0170982b037c72cd13ce82ce5b8f20b152",
       "htmlTitle": "自転車は車のなかま～自転車はルールを守って安全運転～｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/katashiki.html",
+      "examples": [],
+      "rules": [
+        "assistcheck",
+        "assistlimit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 8355,
+      "sha256": "d72d4d72f98aabe30a166b15d14e24d60a61439c59ca8beef34942d9d549be98",
+      "htmlTitle": "駆動補助機付自転車に係る型式認定品について｜警察庁Webサイト"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf",
@@ -2141,6 +2202,22 @@
       "bytes": 3222644,
       "sha256": "c0c39522241403a015fd15e40270fa08fae22f5861c3d1d9ce4d348f244b2c22",
       "htmlTitle": "生活道路における自動車の法定速度が引き下げられます！！｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf",
+      "examples": [
+        "pedaluse-coast",
+        "pedaluse-off"
+      ],
+      "rules": [
+        "pedaluse"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 108038,
+      "sha256": "48bf74bad98e7a83afc8b5392d1ff38cf74e372b8b27492e9447bed97fcfe0c5"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",

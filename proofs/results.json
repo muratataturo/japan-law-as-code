@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 244,
-  "rows": 1838487,
+  "theorems": 265,
+  "rows": 1868705,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -179,7 +179,13 @@
     "cyclerear": 24,
     "cyclepath": 16,
     "cyclecross": 16,
-    "cycleturn": 12
+    "cycleturn": 12,
+    "assistlimit": 600,
+    "assistcheck": 22650,
+    "smallmotor": 6480,
+    "smallage": 393,
+    "smallwalk": 80,
+    "pedaluse": 15
   },
   "byRule": {
     "adult": 4383,
@@ -188,6 +194,8 @@
     "amendment": 1000,
     "appeal": 13146,
     "assetlimit": 6836,
+    "assistcheck": 22650,
+    "assistlimit": 600,
     "baby": 20,
     "benefitdays": 35,
     "benefitend": 4383,
@@ -321,6 +329,7 @@
     "parentparts": 100,
     "parentplus": 7305,
     "parentpublish": 1001,
+    "pedaluse": 15,
     "pensionbase": 19680,
     "pensiondue": 70,
     "pensionfee": 4,
@@ -356,6 +365,9 @@
     "sidebyside": 15,
     "sidewalk": 1008,
     "slowzone": 8,
+    "smallage": 393,
+    "smallmotor": 6480,
+    "smallwalk": 80,
     "speedlimit": 104,
     "splitlimit": 6836,
     "spousecap": 25981,
@@ -376,6 +388,6 @@
     "walkedge": 5,
     "workload": 102366
   },
-  "proofHash": "6e166c1b07f9dc293fb72985e52f510a31df7d920cef7bb927bed8e4d0a8b6a2",
-  "witnessHash": "5f31e3fc3275f1f6968cfd6d5b2b9a57865de10f3976389443eefe9d9c6403cf"
+  "proofHash": "664e1a46d0367e484b3410e01fab0fd6712e1e234e73a1822d75058e78db501e",
+  "witnessHash": "629cb7ed6ab45df9de89125b32e7d368fe1984c2a4ccd3b91a6a752160b7863f"
 }

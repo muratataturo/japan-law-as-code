@@ -1,3 +1,4 @@
+import { needsPicture } from '../consult/missing-details.ts'
 import type { mobilityGuides } from '../consult/mobility-guides.ts'
 import type { Clarification } from '../consult/clarify.ts'
 type Id = keyof typeof mobilityGuides
@@ -34,7 +35,7 @@ const roadUse =
 const equipment =
   /自賠責|ナンバー|番号標|標識の交付|保安基準|登録(?:が|は|を|し)|公道(?:で|を)(?:走|運転|通行)/
 const pedalUse =
-  /こぐ|漕ぐ|ペダル(?:だけ|のみ|を|で|走行|しか)|モーターを|電源|電池切れ|バッテリー|電源オフ|人力|運転に|運転と|アクセル|走行して/
+  /こぐ|漕ぐ|ペダル(?:だけ|のみ|を|で|走行|しか)|モーターを|電源|電池切れ|バッテリー|電源オフ|人力|惰性|運転に|運転と|運転です|アクセル|走行して/
 const comparison = /違い|区別|見分け|比較|比べ|どっち|どう違|何が違/
 const disqualified =
   /特定小型.{0,11}(?:ではない|じゃない|に当たらない|に該当しない|の基準外|の基準に合わない)/
@@ -112,7 +113,7 @@ export function mobilityClarify(q: string, text: string): Clarification | undefi
   if (
     ((mode === 'kick' && matchAny(q, age, helmet, pathway, roadUse, passenger, equipment, lane, turn)) ||
       (mode === 'unspecified' && matchAny(q, age, helmet, pathway, turn, roadUse, equipment))) &&
-    !specs.test(q)
+    (!specs.test(q) || (/歩道(?!橋)/.test(q) && !/区分|型式|定格|出力|大きさ|寸法|車両の基準|に該当/.test(q)))
   ) {
     return {
       subject: 'road',
@@ -208,4 +209,80 @@ export function mobilityAnswers(q: string) {
     }
   }
   return output
+}
+
+export const mobilityIds = new Set([
+  'assistlimit',
+  'assistcheck',
+  'smallage',
+  'smallwalk',
+  'smallmotor',
+  'pedaluse',
+])
+
+// A guide can describe several possible vehicle classes. Start an individual
+// check only with one identifiable vehicle and a question about this test.
+export function mobilityRequests(text: string) {
+  const q = text.normalize('NFKC').replace(/\s/g, '')
+  const asks = new Map<string, string>()
+  const mode = kind(q)
+  if (
+    !mode ||
+    notThis.test(q) ||
+    needsPicture(q) ||
+    /図|写真|画像|添付|イラスト|この標識/.test(q) ||
+    disqualified.test(q) ||
+    unsure.test(q) ||
+    /(?:一般原付|一般原動機付).*(?:と|や|と比べて)特定|特定小型.{0,14}(?:と|や|に対して)一般原|補助金|貸して|貸す|貸せる|貸し出|貸した|提供して|提供した|提供でき|通報|苦情|取締り|取り締まり|目撃|違反の報告/.test(
+      q,
+    )
+  )
+    return asks
+  function request(id: string, match: RegExp) {
+    const trigger = q.match(match)?.[0]
+    if (trigger) asks.set(id, trigger)
+  }
+  if (mode === 'assist' && !/型式認定|通販|市販|認定品|製品|メーカー|どれも|違い|スロットル|自走/.test(q)) {
+    request(
+      'assistcheck',
+      /実測|測定(?:値|した)|補助(?:力|率|比率).{0,10}(?:許容|基準内|適否|適合|超過)|(?<!\d)\d+(?:\.\d+)?倍|(?:補助|人力|アシスト).{0,14}?\d+(?:\.\d+)?(?:%|パーセント)/,
+    )
+    if (!asks.size && assistRule.test(q))
+      request('assistlimit', /時速|km\/h|何倍|上限|どこまで|限度|最大|速度別|何キロ|補助率の基準|補助の基準/i)
+  }
+  if (
+    mode === 'pedal' &&
+    !comparison.test(q) &&
+    !assisted.test(q) &&
+    /ペダル(?:だけ|のみ|で|走行|を|しか)|人力|漕[いぐが]|こ[いぐが]|電源|電池|モーター|バッテリー|惰性|押し(?:て|歩)|降りて|坂道|アクセル/.test(
+      q,
+    )
+  )
+    request('pedaluse', /運転|免許|走(?:る|って|行)|乗(?:れる|る|って)|自転車扱い|ペダルだけ/)
+  if (mode === 'small' || mode === 'kick' || mode === 'unspecified') {
+    const identify =
+      /特定小型.{0,16}(?:になる|に入る|に該当|に当たる|といえる|かどうか|の車体|の条件|の要件|の基準|の大きさ|の長さ|の寸法)|一般原付か特定小型|特定小型原付か一般|車両区分を(?:判定|確認)|(?:該当|当たる|満たす).{0,8}特定小型|特定小型(?:の)?対象/
+    if (!/普通自転車|違い|比較/.test(q)) {
+      request('smallmotor', identify)
+      if (
+        /(?:長さ|全長|車幅|幅).{0,14}(?:幅|全長|長さ|出力|定格|最高速)|(?:定格|出力).{0,16}(?:長さ|全長|車幅|最高速|寸法)|特定小型.{0,15}基準.{0,6}(?:満た|適合|当てはま)/.test(
+          q,
+        )
+      )
+        request('smallmotor', /長さ|全長|幅|定格|出力|車体|基準/)
+    }
+  }
+  if (mode === 'small') {
+    if (!/同乗|二人乗り|2人乗り|ヘルメット.{0,6}何歳/.test(q))
+      request('smallage', /(?:\d+|何|幾)[歳才]|年齢|高校生|中学生|小学生|何才|いくつから|未成年/)
+    if (
+      /(?<!横断)歩道(?!橋)|特例特定小型/.test(q) &&
+      !/押し(?:歩|て)|降りて|おりて|引いて|歩道.{0,8}(?:また[いぐ]|横切|横断|渡[るっ])|歩道橋/.test(q) &&
+      (!/免許|ヘルメット|自賠責|ナンバー/.test(q) ||
+        asks.has('smallage') ||
+        /条件|標識|時速|km|点滅|歩道モード|通行可|何キロ/.test(q))
+    )
+      request('smallwalk', /歩道|特例特定小型/)
+  }
+  return asks
 }

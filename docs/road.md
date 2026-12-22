@@ -54,6 +54,30 @@
 
 [第6回の正解と予測](external-sixth-results.md)は変更していません。[この7判定を追加した版](https://github.com/muratataturo/japan-law-as-code/tree/00da8cd7c155687ea0898042e93d99e080135de4)を同じ98問で再検査すると、従来からの判定対象は31/31、案内対象は51/51でそれぞれ一致します。以前の期待値にない判定を始めたのは11/98で、うち5問では従来の案内に判定が加わり、両集合の完全一致は56/61です。この差を自動的に正解に数えません。以前は答えを用意できなかった37問のうち、31問には判定も案内もありません。別件の組でも同様に差が出ます。新しい設問に対する精度はこの再検査では測れません。
 
+## 電動アシストと原付
+
+[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)で下の文を入力すると、文から拾った情報と、追加で確認したい条件が別々に表示されます。各結果の「判定の詳細・ログを見る」から判定理由・条文・入力と出力を確認できます。
+
+| 入力例 | 何を確認するか | 関連事例 |
+| --- | --- | --- |
+| 電動アシスト自転車は時速17kmなら人力の何倍まで？ | 一般の二輪で1倍、所定のリヤカーをけん引中の三輪・四輪は3/2倍。比較用のスライダーで速度を変えても入力・記録はそのままです。 | [二輪の上限](https://muratataturo.github.io/japan-law-as-code/#case/assistlimit-seventeen) |
+| 二輪の電動アシストで時速11km、補助力は人力の186%です | 上限は13/7倍。185%は範囲内で186%は超過です。端数は丸めず、入力できない場合は確認に戻ります。 | [185%](https://muratataturo.github.io/japan-law-as-code/#case/assistcheck-below)・[186%](https://muratataturo.github.io/japan-law-as-code/#case/assistcheck-rounded) |
+| 長さ1.9m、幅60cm、定格0.6kWなら特定小型原付になる？ | 最高速度と、走行中の切替・クラッチ・最高速度表示灯の仕様を確認します。 | [寸法・出力の境界](https://muratataturo.github.io/japan-law-as-code/#case/smallmotor-limits) |
+| 特定小型原付は16歳で免許なしでも大丈夫？ 歩道を時速6キロで走れますか？ | 年齢と歩道通行を個別に検査します。特定小型の区分、表示灯の点滅と構造上の上限、車体の状態、標識等と警察官等の指示を確認します。 | [年齢](https://muratataturo.github.io/japan-law-as-code/#case/smallage-boundary)・[速度を出せる設定](https://muratataturo.github.io/japan-law-as-code/#case/smallwalk-limited) |
+| モペットの電源を切ってペダルだけで走っても免許が必要？ | 車両の区分と使い方を分けて確認します。押し歩きの取扱いは保留します。 | [ペダル走行](https://muratataturo.github.io/japan-law-as-code/#case/pedaluse-off) |
+
+### 確認できる範囲
+
+- [道路交通法施行規則第1条の3](https://muratataturo.github.io/japan-law-as-code/#laws/text/trafficRules/1_3)の補助比率を指定速度で照合します。ほかの速度での動作、制御の滑らかさ、改造のしにくさ等を含めた車両全体の適合は判断できません。[警察庁の型式認定品一覧](https://www.npa.go.jp/bureau/traffic/bicycle/katashiki.html)と[警視庁の区分説明](https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html)も参照してください。
+- [警察庁の特定小型原付の交通ルール](https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html)と[国土交通省の性能等確認制度](https://www.mlit.go.jp/jidosha/jidosha_fr7_000058.html)で使用する車両の表示や型式を確認してください。車体の6km/h制限と現在の走行速度を混同せず、歩道の通行指定を推測しません。特定小型原付に該当するかが不明のときは、年齢だけで運転の可否を出しません。
+- [警察庁のペダル付き電動バイクの運転に関する通達](https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf)の適用場面は道路上の使用です。免許の保有状況、処罰や個別の事故責任までは扱いません。
+
+### 検算の記録
+
+[6ルール](../src/rules/mobility.ts)に[74事例](../src/examples/mobility.ts)を追加しました。[旧版との比較](../checks/versions-mobility.json)では、既存1,408件について判定、出力、文面、適用範囲、基準日、根拠に変更はありません。[生成入力](../checks/mobility.ts)と[画面の再現手順](../e2e/mobility-rules.spec.ts)は独立に実行できます。
+
+第6回の自転車98問での再検査では、従来の判定対象31問と案内対象51問でそれぞれ必要な集合に一致しました。以前の期待値に含まれない判定が始まったのは13問です。従来から判定または案内の対象だった61問のうち、両方が過不足なく一致したのは56問です。初回の評価と現在の対応範囲を区別し、追加の判定を自動で正解には数えません。
+
 ## 信号や最高速度などを確認する
 
 [相談する](https://muratataturo.github.io/japan-law-as-code/#ask)に質問を入れ、提案された条件を確認・訂正します。次の事例リンクから同じ入力、該当する条文、判断の手順までたどれます。
@@ -132,7 +156,7 @@
 
 ## 初回の道路交通・年齢ルールと法令版の照合
 
-同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した47条116項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
+同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した52条136項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
 
 - [64の追加事例](../src/examples/road.ts)は公的資料から作成した仮定と独自の境界値・異常値です。[以前の286事例の再実行](../checks/versions-road-2026-12-20.json)で判定、数値、文言、適用範囲、基準日、引用の差は0件でした。版を含めたログ全体のハッシュは変わります。
 - [Lean](../proofs/JapanLaw.lean)では今回12定理を追加し、[比較用の具体例](../proofs/Compare.lean)8,936行を増やしました。年齢・居場所などの事実を認定する工程や、自然文を読む工程は証明に含みません。

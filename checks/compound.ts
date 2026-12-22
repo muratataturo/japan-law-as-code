@@ -1398,6 +1398,69 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const mobilityExamples: ConsultExample[] = [
+  {
+    question: '特定小型原付は16歳で免許なしでも大丈夫？ 歩道を時速6キロで走れますか？',
+    expected: ['smallage', 'smallwalk'],
+    fields: {
+      smallage: { smallClass: null, riderAge: 16 },
+      smallwalk: { slowMode: null, safeBody: null, walkPermit: null },
+    },
+  },
+  {
+    question:
+      '長さ190cm、幅60cm、定格0.6kW、最高速度は時速20km。特定小型原付になる？ 特定小型原付を15歳は運転できる？',
+    expected: ['smallmotor', 'smallage'],
+    fields: {
+      smallmotor: { motorLength: 190, motorWidth: 60, motorWatts: 600, motorTop: 20, motorGear: null },
+      smallage: { smallClass: null, riderAge: 15 },
+    },
+  },
+  {
+    question: '特定小型原付の車体の条件は？ 表示灯が点滅しない状態で歩道は通れる？',
+    expected: ['smallmotor', 'smallwalk'],
+    fields: {
+      smallmotor: { motorLength: null, motorWidth: null, motorWatts: null, motorTop: null, motorGear: null },
+      smallwalk: { slowMode: 'dark', safeBody: null, walkPermit: null },
+    },
+  },
+  {
+    question: '年収5000万の税金はそれぞれいくら？ 電動アシスト自転車の時速17kmの補助力の上限も教えて',
+    expected: ['salary', 'assistlimit'],
+    fields: { assistlimit: { assistSpeed: 17, assistKind: null } },
+    gross: 50000000,
+  },
+  {
+    question: '電動アシスト自転車で時速17km、補助が人力の1.2倍は基準内？ 自転車のブレーキは両輪に必要？',
+    expected: ['assistcheck', 'cyclebrake'],
+    fields: {
+      assistcheck: { assistSpeed: 17, assistKind: null, assistPercent: 120 },
+      cyclebrake: { braking: null, performance: null },
+    },
+  },
+  {
+    question: '電源を切ってモペットのペダルだけで走っても免許が必要？ 年収5000万円の税金の内訳は？',
+    expected: ['pedaluse', 'salary'],
+    fields: { pedaluse: { pedalClass: null, pedalMotion: 'human' } },
+    gross: 50000000,
+  },
+  {
+    question: 'モペッドで坂道を惰性で下る場合は運転？ 実働8時間だと休憩は何分？',
+    expected: ['pedaluse', 'break'],
+    fields: {
+      pedaluse: { pedalClass: null, pedalMotion: 'coast' },
+      break: { work: 480, rest: null, applicability: null },
+    },
+  },
+  {
+    question: '二輪の電動アシスト自転車で時速11km、人力の186%の補助は基準内？ 夜の自転車はライトが必要？',
+    expected: ['assistcheck', 'cyclelamp'],
+    fields: {
+      assistcheck: { assistSpeed: 11, assistKind: 'ordinary', assistPercent: 186 },
+      cyclelamp: { phase: 'night', sight: null },
+    },
+  },
+]
 export const cycleExamples: ConsultExample[] = [
   {
     question: '全長1.9m、幅60cmなら普通自転車？ 自転車はブレーキが両輪に必要？',
@@ -2189,6 +2252,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...mobilityExamples,
   ...divorceExamples,
   ...residentExamples,
 ]

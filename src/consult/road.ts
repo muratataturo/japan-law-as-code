@@ -2,6 +2,8 @@ import { elapsedAlcohol, explicitWalkSign, straightAndTurn } from '../router/roa
 import { travelClauses, travelRequests } from '../router/travel.ts'
 import { needsPicture } from './missing-details.ts'
 import { travelIds } from '../router/travel.ts'
+import { mobilityIds } from '../router/mobility.ts'
+import { mobilityFacts } from './mobility-inputs.ts'
 import { cycleIds } from '../router/cycle.ts'
 import { cycleFacts } from './cycle-inputs.ts'
 import { travelFacts } from './travel-inputs.ts'
@@ -100,6 +102,11 @@ function ageIn(id: string, s: string, ids: string[]) {
 }
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
+  if (mobilityIds.has(id)) {
+    if (needsPicture(text)) return {}
+    const plain = unambiguousText(text.replace(/(?:上限|基準|制限)以内/g, '基準内'))
+    return plain ? mobilityFacts(id, plain, centimeters) : {}
+  }
   if (cycleIds.has(id)) {
     if (needsPicture(text)) return {}
     const plain = unambiguousText(text)
