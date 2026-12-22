@@ -115,6 +115,7 @@ const values: Record<string, Record<string, number[]>> = {
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
+  cyclefit: { longCm: [170, 180, 190, 191], wideCm: [55, 59, 60, 61] },
   sidewalk: { age: [12, 13, 18, 69, 70] },
   blueticket: { age: [14, 15, 16, 17, 18] },
   license: { age: [16, 17, 18, 19], months: [0, 5, 6, 11] },
@@ -306,6 +307,11 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
     .filter((value) => !fieldError(f, value))
     .map((value) => ({
       value,
-      label: rule.id === 'break' && key === 'rest' ? value + '分' : formatValue(f, value),
+      label:
+        rule.id === 'cyclefit'
+          ? value + 'cm'
+          : rule.id === 'break' && key === 'rest'
+            ? value + '分'
+            : formatValue(f, value),
     }))
 }

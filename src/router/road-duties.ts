@@ -214,7 +214,7 @@ export function dutyRequests(text: string) {
       'stopline',
       !rail &&
         (!push || riding || /自動車|乗用車|トラック|タクシー/.test(q)) &&
-        !/歩道|止まれもない|歩行者を妨げ/.test(q) &&
+        !/歩道|止まれもない|歩行者を妨げ|止まれ(?:る|れば|ます|ない|ません)|制動(?:距離|性能)/.test(q) &&
         !crossing &&
         !emergency &&
         !school &&

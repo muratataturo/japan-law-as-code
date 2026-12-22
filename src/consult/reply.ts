@@ -1,5 +1,6 @@
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
+import { cycleReplies } from './cycle-inputs.ts'
 import { travelReplies } from './travel-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
 import { centimeters } from './road.ts'
@@ -90,6 +91,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      cycleReplies[rule.id + '.' + key] ??
       travelReplies[rule.id + '.' + key] ??
       dutyReplies[rule.id + '.' + key] ??
       familyReplies[rule.id + '.' + key] ??
@@ -189,6 +191,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       v = yenAmount(clean)
     } else v = numeric(s, unit)
     if (v === undefined) {
+      if (unit === 'cm' && rule.id === 'cyclefit')
+        return fail(
+          '「1.8m」「55cm」のように正確な長さを1cm単位で入力してください。端数があれば丸めず、後で確認してください。',
+        )
       if (unit === 'cm')
         return fail('「3.5m」「350cm」のように、1cm単位で入力してください。数字だけならcmで扱います。')
       if (unit === 'bp') return fail('年率を 14.6% のように小数第2位までで入力してください。')

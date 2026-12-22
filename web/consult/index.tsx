@@ -35,6 +35,7 @@ import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
+import { cycleIds } from '../../src/router/cycle.ts'
 import { dutyIds } from '../../src/router/road-duties.ts'
 import { showPrinciple } from '../../src/consult/plan/overview.ts'
 import { NoticeSource } from './notice-source.tsx'
@@ -477,7 +478,7 @@ function Single({
       : undefined
   // When the guide and the rule address the same provision, show one
   // answer. Keep the source links and downloadable guide in its evidence.
-  const duty = session && dutyIds.has(session.rule.id)
+  const duty = session && (dutyIds.has(session.rule.id) || cycleIds.has(session.rule.id))
   const principle =
     session &&
     (!plan || plan.items.length === 1) &&

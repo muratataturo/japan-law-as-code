@@ -1,4 +1,5 @@
 import { explicitWalkSign } from '../../router/road-scenes.ts'
+import { cycleIds, cycleRequests, cycleClauses } from '../../router/cycle.ts'
 import { travelIds, travelRequests, travelClauses } from '../../router/travel.ts'
 import {
   bicycleOnFoot,
@@ -29,15 +30,18 @@ const cues: Record<string, RegExp> = {
 export function roadTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
   const scope = roadScope(s)
   const travel = travelRequests(s)
-  for (const id of travelIds) {
-    const trigger = travel.get(id)
+  const cycle = cycleRequests(s)
+  for (const id of [...travelIds, ...cycleIds]) {
+    const trigger = travel.get(id) ?? cycle.get(id)
     if (!trigger) {
       topics.delete(id)
       continue
     }
-    const clauses = travelClauses(s).filter((part) => travelRequests(part).has(id))
+    const clauses = cycleIds.has(id)
+      ? cycleClauses(s).filter((part) => cycleRequests(part).has(id))
+      : travelClauses(s).filter((part) => travelRequests(part).has(id))
     if (
-      clauses.some(
+      (clauses.length ? clauses : [s]).some(
         (part) =>
           /平成|昭和|令和(?:元|[1-7一二三四五六七])年|(?:19\d\d|20[01]\d|202[0-5])年|(?:改正|施行)前|来年|昨年|去年|当時|旧法/.test(
             part,
@@ -121,6 +125,12 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
       const part = roadScope(q)
       return part.route || (part.path && part.allowed)
     })
+  )
+    topics.delete('sidewalk')
+  if (
+    cycle.size &&
+    !/(?<!横断)歩道(?!橋)|歩車道/.test(s) &&
+    !cycleClauses(s).some((q) => !cycleRequests(q).size && roadScope(q).route)
   )
     topics.delete('sidewalk')
   if (

@@ -2,7 +2,7 @@ import type { Suite } from './scenarios.ts'
 
 // Independent answer sheets. Rows are the first field, columns the second.
 // Every dot is an explicit referral. Missing or invalid data is checked separately.
-function sheet(
+export function sheet(
   rule: string,
   method: string,
   x: string,

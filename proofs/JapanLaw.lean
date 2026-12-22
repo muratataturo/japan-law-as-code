@@ -1840,4 +1840,93 @@ theorem parallel_exclusion : ∀ s : Fin 3,
     parallelRiding 1 s.val = 2 ∧ parallelRiding 2 s.val = 2 ∧
     (parallelRiding 3 s.val = 2 ↔ s.val = 1) := by decide
 
+-- 自転車の選択式の判定。0 は確認が必要な入力を示す。
+-- 適合・義務の有無は 1 が該当しない、2 が該当する。後方・横断・右左折は下記の区分。
+-- 寸法の単位は cm。構造等は 0 全条件を満たす、1 構造不適合、2 けん引、3 未確認。
+def cycleSize (len width kind : Nat) : Nat :=
+  if len > 190 ∨ width > 60 then 1
+  else if kind = 0 then 2 else if kind < 3 then 1 else 0
+
+theorem cycle_size_exact (l w k : Nat) :
+    cycleSize l w k = 2 ↔ l ≤ 190 ∧ w ≤ 60 ∧ k = 0 := by
+  unfold cycleSize
+  split
+  · omega
+  split
+  · omega
+  split <;> omega
+
+theorem cycle_size_outside (l w k : Nat) (h : 190 < l ∨ 60 < w) :
+    cycleSize l w k = 1 := by
+  simp [cycleSize, h]
+
+theorem cycle_size_boundary :
+    cycleSize 190 60 0 = 2 ∧ cycleSize 191 60 0 = 1 ∧ cycleSize 190 61 0 = 1 := by decide
+
+-- 車輪は前後、前のみ、後のみ、制動なし、未確認。性能は適合、距離超過、不円滑、未確認。
+def cycleStopping (wheel test : Nat) : Nat :=
+  if wheel = 0 ∧ test = 0 then 2
+  else if 0 < wheel ∧ wheel < 4 ∨ 0 < test ∧ test < 3 then 1 else 0
+
+theorem cycle_stop_both : ∀ w : Fin 5, ∀ t : Fin 4,
+    cycleStopping w.val t.val = 2 ↔ w.val = 0 ∧ t.val = 0 := by decide
+
+theorem cycle_stop_failure : ∀ w : Fin 5, ∀ t : Fin 4,
+    cycleStopping w.val t.val = 1 ↔ (w.val = 1 ∨ w.val = 2 ∨ w.val = 3 ∨ t.val = 1 ∨ t.val = 2) := by decide
+
+-- 場面は通常、暗く視界50m以下、照明条件を満たすトンネル、ほかの明瞭なトンネル、不明。
+def cycleLighting (time site : Nat) : Nat :=
+  if site = 1 then 2 else if site = 2 then 1
+  else if time = 2 ∨ site = 4 then 0 else if time = 0 then 2 else 1
+
+theorem cycle_light_dark : ∀ t : Fin 3,
+    cycleLighting t.val 1 = 2 ∧ cycleLighting t.val 2 = 1 := by decide
+
+theorem cycle_light_night : ∀ t : Fin 3, ∀ p : Fin 5,
+    cycleLighting t.val p.val = 2 ↔ p.val = 1 ∨ (t.val = 0 ∧ (p.val = 0 ∨ p.val = 3)) := by decide
+
+-- 後方は 1 例外・適用外、2 基準に合う反射器材、3 装備不適合。
+def cycleRear (lamp mirror : Nat) : Nat :=
+  if lamp = 0 ∨ lamp = 2 then 1
+  else if lamp = 3 ∨ mirror = 5 then 0 else if mirror ≤ 1 then 2 else 3
+
+theorem cycle_rear_exception : ∀ l : Fin 4, ∀ r : Fin 6,
+    cycleRear l.val r.val = 1 ↔ l.val = 0 ∨ l.val = 2 := by decide
+
+theorem cycle_rear_ban : ∀ l : Fin 4, ∀ r : Fin 6,
+    cycleRear l.val r.val = 3 ↔ l.val = 1 ∧ 2 ≤ r.val ∧ r.val ≤ 4 := by decide
+
+def cycleWay (way cause : Nat) : Nat :=
+  if way = 1 ∨ way = 2 then 1
+  else if way = 3 ∨ cause = 3 then 0 else if cause = 0 then 2 else 1
+
+theorem cycle_way_only : ∀ p : Fin 4, ∀ c : Fin 4,
+    cycleWay p.val c.val = 2 ↔ p.val = 0 ∧ c.val = 0 := by decide
+
+theorem cycle_way_lane : ∀ c : Fin 4, cycleWay 2 c.val = 1 := by decide
+
+-- 横断帯を使う義務なら偶数。妨害のおそれは 3 と 4。
+def cycleCrossing (place risk : Nat) : Nat :=
+  if place = 3 ∨ risk = 3 then 0
+  else if place = 2 then (if risk = 2 then 1 else 3)
+  else if risk = 2 then 2 else 4
+
+theorem cycle_cross_block : ∀ p : Fin 4, ∀ r : Fin 4,
+    cycleCrossing p.val r.val ≥ 3 ↔ p.val < 3 ∧ r.val ≤ 1 := by decide
+
+theorem cycle_cross_route : ∀ p : Fin 4, ∀ r : Fin 4,
+    (cycleCrossing p.val r.val = 2 ∨ cycleCrossing p.val r.val = 4) ↔
+      p.val < 2 ∧ r.val < 3 := by decide
+
+-- 1 左折、2 無信号の二段階右折、3 信号ありの二段階右折、4 自転車横断帯。
+def cycleCorner (dir site : Nat) : Nat :=
+  if dir = 2 ∨ site = 3 then 0 else if site = 2 then 4
+  else if dir = 1 then 1 else site + 2
+
+theorem cycle_corner_route : ∀ d : Fin 3, ∀ s : Fin 4,
+    cycleCorner d.val s.val = 4 ↔ d.val < 2 ∧ s.val = 2 := by decide
+
+theorem cycle_corner_signal : ∀ d : Fin 3, ∀ s : Fin 4,
+    cycleCorner d.val s.val = 3 ↔ d.val = 0 ∧ s.val = 1 := by decide
+
 end JapanLaw

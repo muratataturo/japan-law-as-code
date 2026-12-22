@@ -571,6 +571,35 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  cyclefit: {
+    longCm: '車体の長さは何cmですか？',
+    wideCm: '車体の幅は何cmですか？',
+    structure: '車体の構造とほかの車両のけん引について、どれに当たりますか？',
+  },
+  cyclebrake: {
+    braking: 'ブレーキが効くのはどの車輪ですか？',
+    performance: '規定の条件で、ブレーキの性能は確認できていますか？',
+  },
+  cyclelamp: {
+    phase: '自転車で走るのは日中ですか、夜間ですか？',
+    sight: '一般道路のどんな場所を走りますか？',
+  },
+  cyclerear: {
+    rearUse: '走る時間帯と尾灯の点灯状況を教えてください。',
+    reflector: '後方の反射器材は、どの条件に当たりますか？',
+  },
+  cyclepath: {
+    way: '普通自転車と道路の区分について、どれに当たりますか？',
+    reason: '自転車道を通らない事情はありますか？',
+  },
+  cyclecross: {
+    band: '横断する場所やその付近に、自転車横断帯はありますか？',
+    interference: '乗って渡ると、歩行者や他の車の通行を妨げるおそれはありますか？',
+  },
+  cycleturn: {
+    direction: '自転車で車道からどちらへ曲がりますか？',
+    corner: '交差点の信号と、付近の自転車横断帯はどうなっていますか？',
+  },
   lightphase: {
     traveler: '誰が、どの方向に進みますか？',
     lamp: 'その人や車に対する信号は、どの表示ですか？',
@@ -788,6 +817,10 @@ const prompts: Record<string, Record<string, string>> = {
 export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
   if (
     !(
+      (rule.id === 'cyclefit' && key === 'structure') ||
+      (rule.id === 'cyclebrake' && key === 'performance') ||
+      (rule.id === 'cyclerear' && key === 'reflector') ||
+      (rule.id === 'cyclepath' && key === 'reason') ||
       (rule.id === 'railstop' && (key === 'condition' || key === 'signal')) ||
       (rule.id === 'sidebyside' && key === 'permission') ||
       (rule.id === 'hardbrake' && key === 'necessity') ||

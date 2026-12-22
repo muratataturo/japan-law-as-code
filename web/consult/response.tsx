@@ -4,6 +4,8 @@ import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
+import { CycleMeasure } from './cycle-sketch.tsx'
+import { cycleReplies } from '../../src/consult/cycle-inputs.ts'
 import { travelReplies } from '../../src/consult/travel-inputs.ts'
 import { RoadChoice } from './road-choice.tsx'
 import { dutyReplies } from '../../src/consult/road-duty-inputs.ts'
@@ -29,7 +31,8 @@ function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
-    const replies = dutyReplies[rule.id + '.' + id] ?? travelReplies[rule.id + '.' + id]
+    const replies =
+      cycleReplies[rule.id + '.' + id] ?? dutyReplies[rule.id + '.' + id] ?? travelReplies[rule.id + '.' + id]
     if (replies)
       return (
         '例　' +
@@ -45,6 +48,7 @@ function hint(session: Dialog, id: string) {
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
   if (unit === 'bp') return '例　14.6%'
+  if (rule.id === 'cyclefit') return id === 'longCm' ? '例　178cm、1.78m' : '例　55cm、0.55m'
   if (unit === 'cm') return '例　3.5m、350cm'
   if (rule.id === 'license' && id === 'months') return '例　0か月、6か月'
   if (unit === 'か月') return '例　18か月、1年半'
@@ -99,7 +103,13 @@ export function Response({
       ? 'speed'
       : rule.id === 'lightphase' && id === 'lamp'
         ? 'light'
-        : undefined
+        : rule.id === 'cyclebrake' && id === 'braking'
+          ? 'braking'
+          : rule.id === 'cyclelamp' && id === 'phase'
+            ? 'phase'
+            : rule.id === 'cycleturn' && id === 'direction'
+              ? 'turn'
+              : undefined
   const pay = rule.id === 'salary'
   const profile = pay && id === 'profile'
   const year =
@@ -168,6 +178,7 @@ export function Response({
           {help}
         </p>
       )}
+      {rule.id === 'cyclefit' && field.type === 'integer' && <CycleMeasure length={id === 'longCm'} />}
       {giftGuide && <GiftOffer question={session.question} open={giftGuide} />}
       {profile && <SalaryStart offer={offer} session={session} preview={preview} />}
       {selected && !signal && (
@@ -331,6 +342,8 @@ export function Response({
                     {field.unit === 'cm' && '（' + interpreter.value + 'cm）'}
                   </b>
                 </>
+              ) : rule.id === 'cyclefit' ? (
+                '数字だけならcmです。1cm未満の端数は丸めず、別途確認してください。'
               ) : field.unit === 'cm' ? (
                 '数字だけならcmです。メートルは「5m」のように入力します。'
               ) : field.unit === '分' ? (

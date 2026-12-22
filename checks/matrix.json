@@ -1,17 +1,17 @@
 {
-  "engineId": "c6b0bdeae10653101becb75e9ecfc08146283433b2f8bcd1a544faa38fc97b78",
-  "overall": 7427474,
+  "engineId": "6cee3a3002f9ba984b307342b972904d0eb0e8d0d722779d9b7c73c3411e41c2",
+  "overall": 7484717,
   "counts": {
     "unmet": 1665833,
     "met": 2854707,
-    "review": 241770,
-    "missing": 492,
-    "invalid": 229967,
-    "calculated": 2434705
+    "review": 253203,
+    "missing": 507,
+    "invalid": 230008,
+    "calculated": 2480459
   },
-  "examples": 1341,
-  "exampleDigest": "cd15e8fbb2a62f937644cf6aad04c9b6e3154b2892da869697e6725933343d02",
-  "scenariosHash": "b9c0789908b991ff2c8e0d73064c4e6b367717bc912427f47029ff1f92bf9d84",
+  "examples": 1408,
+  "exampleDigest": "6350a8ae379610485e703a51082f1eb4747cf8cfcf2a2190de67b06894e45084",
+  "scenariosHash": "bcbb0d1040b758279ccb85c1a604fc6d7540b6616f29213c3893e0a1ab98e9bc",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,179 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "cyclefit",
+      "source": "checks/cycle.ts",
+      "method": "寸法を長さ190cm・幅60cmの内側と外側に分け、構造・けん引と組み合わせる。端数は無効。",
+      "rows": 57098,
+      "counts": {
+        "calculated": 45684,
+        "review": 11400,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 57085,
+        "invalid": 57086
+      },
+      "sequenceHash": "599664be6a1705b362bdeb87190340076a445715151f7ed2c6460f074769e581",
+      "refs": [
+        "traffic.63_3.1",
+        "trafficRules.9_2_2.1"
+      ]
+    },
+    {
+      "rule": "cyclebrake",
+      "source": "checks/cycle.ts",
+      "method": "前後輪と規定の停止性能を別に確認。どちらか不適合で基準から外れる。",
+      "rows": 27,
+      "counts": {
+        "calculated": 17,
+        "review": 3,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 21,
+        "invalid": 22
+      },
+      "sequenceHash": "f675c4322703cc620abaeb525639ed0aabe9e7dd05fa53654d295953c1a837bb",
+      "refs": [
+        "traffic.63_9.1",
+        "trafficRules.9_3.1"
+      ]
+    },
+    {
+      "rule": "cyclelamp",
+      "source": "checks/cycle.ts",
+      "method": "夜間のトンネル照明の例外と、昼間の視界50m以下の暗い場所。",
+      "rows": 22,
+      "counts": {
+        "calculated": 10,
+        "review": 5,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 16,
+        "invalid": 17
+      },
+      "sequenceHash": "b2728cdc390f9869ee2e02af5c68aee54d259d1033f7747327d36e8fe004c4e3",
+      "refs": [
+        "traffic.52.1",
+        "trafficOrder.18.1",
+        "trafficOrder.19.1"
+      ]
+    },
+    {
+      "rule": "cyclerear",
+      "source": "checks/cycle.ts",
+      "method": "夜間等で尾灯を点灯しない場合だけ反射光の色と性能を確認。",
+      "rows": 31,
+      "counts": {
+        "calculated": 17,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 12,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "38f57b8f59e10fc04867eb0ef3d3648d835d8283ceebf8a4f1655f8d0cc8279b",
+      "refs": [
+        "traffic.52.1",
+        "traffic.63_9.2",
+        "trafficOrder.18.1",
+        "trafficOrder.19.1",
+        "trafficRules.9_4.1"
+      ]
+    },
+    {
+      "rule": "cyclepath",
+      "source": "checks/cycle.ts",
+      "method": "自転車道と普通自転車専用通行帯を分離。横断・やむを得ない場合を除く。",
+      "rows": 23,
+      "counts": {
+        "calculated": 11,
+        "review": 5,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "90b99331e23d39c2ef08455c78dec9a79a8f03590f59d04bb0178fa56624ebec",
+      "refs": [
+        "traffic.2.1",
+        "traffic.63_3.1",
+        "trafficRules.9_2_2.1"
+      ]
+    },
+    {
+      "rule": "cyclecross",
+      "source": "checks/cycle.ts",
+      "method": "横断帯の経路と歩行者・車両等の通行を妨げるおそれを独立に判定。",
+      "rows": 23,
+      "counts": {
+        "calculated": 9,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "f7605d43295de5460004616f2ef0da14ea94dda50a11b3ada55da42371a29172",
+      "refs": [
+        "traffic.25_2.1",
+        "traffic.63_6.1",
+        "traffic.63_7.1",
+        "traffic.7.1"
+      ]
+    },
+    {
+      "rule": "cycleturn",
+      "source": "checks/cycle.ts",
+      "method": "横断帯の義務を優先。なければ左折と二段階右折を区別し、信号を確認。",
+      "rows": 19,
+      "counts": {
+        "calculated": 6,
+        "review": 6,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "c8c916d225bde97432f17e513c672edee72ee6d4d5c2e930b157fcff8a25f325",
+      "refs": [
+        "traffic.2.1",
+        "traffic.34.1",
+        "traffic.34.3",
+        "traffic.36.4",
+        "traffic.63_7.1",
+        "traffic.7.1",
+        "trafficOrder.2.1"
       ]
     },
     {

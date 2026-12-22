@@ -2,6 +2,8 @@ import { elapsedAlcohol, explicitWalkSign, straightAndTurn } from '../router/roa
 import { travelClauses, travelRequests } from '../router/travel.ts'
 import { needsPicture } from './missing-details.ts'
 import { travelIds } from '../router/travel.ts'
+import { cycleIds } from '../router/cycle.ts'
+import { cycleFacts } from './cycle-inputs.ts'
 import { travelFacts } from './travel-inputs.ts'
 import { dutyIds } from '../router/road-duties.ts'
 import { dutyFacts } from './road-duty-inputs.ts'
@@ -98,6 +100,11 @@ function ageIn(id: string, s: string, ids: string[]) {
 }
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
+  if (cycleIds.has(id)) {
+    if (needsPicture(text)) return {}
+    const plain = unambiguousText(text)
+    return plain ? cycleFacts(id, plain, centimeters) : {}
+  }
   if (travelIds.has(id)) {
     if (needsPicture(text)) return {}
     // Alternatives between directions say nothing about which movement

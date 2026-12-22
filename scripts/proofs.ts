@@ -752,6 +752,23 @@ function compare(line: string) {
       break
     }
 
+    case 'cyclefit': {
+      const f = getRule(kind)!.fields.structure
+      assert.ok(f.type === 'choice')
+      const labels = ['standard', 'body', 'tow', 'review']
+      assert.deepEqual(Object.keys(f.choices), labels)
+      equal(raw.length, 4)
+      const d = decide(kind, { longCm: x, wideCm: y, structure: labels[z] })
+      equal(d.status, u === 0 ? 'review' : 'calculated')
+      assert.deepEqual(d.values, u === 0 ? {} : { ordinary: u - 1 }, line)
+      break
+    }
+    case 'cyclebrake':
+    case 'cyclelamp':
+    case 'cyclerear':
+    case 'cyclepath':
+    case 'cyclecross':
+    case 'cycleturn':
     case 'lightphase':
     case 'speedlimit':
     case 'seatbelt':
@@ -760,6 +777,12 @@ function compare(line: string) {
     case 'hardbrake':
     case 'sidebyside': {
       const indexes: Record<string, Record<string, string>> = {
+        cyclebrake: { braking: 'both front rear none review', performance: 'within far uneven review' },
+        cyclelamp: { phase: 'night day review', sight: 'open poor lit tunnel review' },
+        cyclerear: { rearUse: 'on off day review', reflector: 'red orange other weak absent review' },
+        cyclepath: { way: 'path none lane review', reason: 'normal cross necessary review' },
+        cyclecross: { band: 'near junction zebra review', interference: 'pedestrian vehicle clear review' },
+        cycleturn: { direction: 'right left review', corner: 'open signal band review' },
         lightphase: {
           traveler: 'car cycle walk crossing review',
           lamp: 'red blinkRed amber near blinkAmber green ahead walkRed walkBlink walkGreen review',
@@ -794,6 +817,22 @@ function compare(line: string) {
       const d = decide(kind, facts)
       const code = kind === 'drivealcohol' ? y : z
       equal(d.status, code === 0 ? 'review' : 'calculated')
+      if (kind.startsWith('cycle')) {
+        const values: Record<string, Record<string, number>> = {
+          cyclebrake: { meets: code - 1 },
+          cyclelamp: { required: code - 1 },
+          cyclerear: { required: Number(code >= 2), banned: Number(code === 3) },
+          cyclepath: { required: code - 1 },
+          cyclecross: { designated: Number(code === 2 || code === 4), blocked: Number(code >= 3) },
+          cycleturn: {
+            band: Number(code === 4),
+            twoStage: Number(code === 2 || code === 3),
+            signalAgain: Number(code === 3),
+          },
+        }
+        assert.deepEqual(d.values, code === 0 ? {} : values[kind], line)
+        break
+      }
       const expected =
         code === 0
           ? {}
@@ -1354,6 +1393,13 @@ try {
   assert.equal(counts.drivealcohol, 7)
   assert.equal(counts.hardbrake, 12)
   assert.equal(counts.sidebyside, 15)
+  assert.equal(counts.cyclefit, 200 * 70 * 4)
+  assert.equal(counts.cyclebrake, 5 * 4)
+  assert.equal(counts.cyclelamp, 3 * 5)
+  assert.equal(counts.cyclerear, 4 * 6)
+  assert.equal(counts.cyclepath, 4 * 4)
+  assert.equal(counts.cyclecross, 4 * 4)
+  assert.equal(counts.cycleturn, 3 * 4)
   assert.equal(counts.resplace, 199 * 5)
   assert.equal(counts.resbill, 10000 - 39)
   assert.equal(counts.respay, 10000 - 11)

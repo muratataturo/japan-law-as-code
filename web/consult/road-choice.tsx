@@ -1,4 +1,14 @@
-import { CircleHelp, ArrowUp, Check, ChevronRight } from 'lucide-react'
+import { WheelSketch } from './cycle-sketch.tsx'
+import {
+  CircleHelp,
+  ArrowUp,
+  Check,
+  ChevronRight,
+  Moon,
+  Sun,
+  CornerUpLeft,
+  CornerUpRight,
+} from 'lucide-react'
 import './road-choice.css'
 
 const signals: Record<string, string> = {
@@ -50,7 +60,7 @@ export function RoadChoice({
   label,
   checked,
 }: {
-  kind: 'speed' | 'light'
+  kind: 'speed' | 'light' | 'braking' | 'phase' | 'turn'
   value: string
   label: string
   checked: boolean
@@ -70,6 +80,33 @@ export function RoadChoice({
   return (
     <>
       {kind === 'light' && <SignalMark value={value} />}
+      {kind === 'braking' &&
+        (value === 'review' ? (
+          <CircleHelp size={21} className="bike-uncertain" aria-hidden="true" />
+        ) : (
+          <svg className="bike-wheel" viewBox="0 0 69 44" width="51" height="33" aria-hidden="true">
+            <WheelSketch
+              front={value === 'both' || value === 'front'}
+              rear={value === 'both' || value === 'rear'}
+            />
+          </svg>
+        ))}
+      {kind === 'phase' &&
+        (value === 'night' ? (
+          <Moon aria-hidden="true" size={20} />
+        ) : value === 'day' ? (
+          <Sun aria-hidden="true" size={20} />
+        ) : (
+          <CircleHelp aria-hidden="true" size={20} />
+        ))}
+      {kind === 'turn' &&
+        (value === 'right' ? (
+          <CornerUpRight aria-hidden="true" size={20} />
+        ) : value === 'left' ? (
+          <CornerUpLeft aria-hidden="true" size={20} />
+        ) : (
+          <CircleHelp aria-hidden="true" size={20} />
+        ))}
       <span>{label}</span>
       {checked ? <Check size={17} /> : <ChevronRight size={17} />}
     </>

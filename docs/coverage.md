@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　186ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　193ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1341 件のうち、出典付きは 280 件です。公的設例 40 件、公的資料を基に設定した例 207 件、公表事例を再構成した例 33 件に分かれます。残り 1061 件は独自に作成しました。出典と補足資料は計 178 点です。
-- 収録した 1153 項のうち 597 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,427,474 件には、項目の欠落 492 件、入力エラー 229,967 件、個別確認 241,770 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 229 件です。TypeScript との比較は 1,782,384 行、延べ 2,023,668 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 213 種類中 213 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1408 件のうち、出典付きは 287 件です。公的設例 40 件、公的資料を基に設定した例 214 件、公表事例を再構成した例 33 件に分かれます。残り 1121 件は独自に作成しました。出典と補足資料は計 179 点です。
+- 収録した 1168 項のうち 609 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,484,717 件には、項目の欠落 507 件、入力エラー 230,008 件、個別確認 253,203 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 244 件です。TypeScript との比較は 1,838,487 行、延べ 2,079,771 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 228 種類中 228 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -190,6 +190,13 @@
 | [飲酒運転と車・酒の提供、同乗](https://muratataturo.github.io/japan-law-as-code/#rule/drivealcohol) | [道路交通法第65条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.65.1) | [1 / 8](#drivealcohol) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/drivealcohol) |
 | [急ブレーキの禁止と危険回避](https://muratataturo.github.io/japan-law-as-code/#rule/hardbrake) | [道路交通法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.24.1) | [1 / 7](#hardbrake) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hardbrake) |
 | [自転車で横に並んで走る条件](https://muratataturo.github.io/japan-law-as-code/#rule/sidebyside) | [道路交通法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.19.1) | [1 / 7](#sidebyside) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidebyside) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidebyside) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidebyside) |
+| [普通自転車の大きさ・構造・けん引](https://muratataturo.github.io/japan-law-as-code/#rule/cyclefit) | [道路交通法第63条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1) | [1 / 10](#cyclefit) | [57,098](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclefit) |
+| [自転車のブレーキの基準](https://muratataturo.github.io/japan-law-as-code/#rule/cyclebrake) | [道路交通法第63条の9第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_9.1) | [1 / 9](#cyclebrake) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclebrake) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclebrake) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclebrake) |
+| [自転車の夜間と昼間の点灯義務](https://muratataturo.github.io/japan-law-as-code/#rule/cyclelamp) | [道路交通法第52条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.52.1) | [1 / 10](#cyclelamp) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclelamp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclelamp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclelamp) |
+| [自転車の後方反射器材と尾灯](https://muratataturo.github.io/japan-law-as-code/#rule/cyclerear) | [道路交通法第63条の9第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_9.2) | [1 / 11](#cyclerear) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclerear) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclerear) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclerear) |
+| [普通自転車と自転車道の通行義務](https://muratataturo.github.io/japan-law-as-code/#rule/cyclepath) | [道路交通法第63条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1) | [1 / 9](#cyclepath) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclepath) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclepath) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclepath) |
+| [自転車横断帯と乗ったままの横断](https://muratataturo.github.io/japan-law-as-code/#rule/cyclecross) | [道路交通法第63条の6第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_6.1) | [1 / 9](#cyclecross) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclecross) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclecross) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclecross) |
+| [自転車の左折・二段階右折](https://muratataturo.github.io/japan-law-as-code/#rule/cycleturn) | [道路交通法第34条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.3) | [1 / 9](#cycleturn) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/cycleturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cycleturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cycleturn) |
 
 ### 刑事
 
@@ -2459,6 +2466,90 @@
 - 生成方法　第19条の原則と第63条の5の台数・自転車の種類・指定の例外。情報不足を一部含む
 - 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/17)
 - Lean 照合 15 回　[parallel_only_pair](../proofs/JapanLaw.lean#L1836)　[parallel_exclusion](../proofs/JapanLaw.lean#L1839)
+
+### cyclefit
+
+**普通自転車の大きさ・構造・けん引**　[実装](../src/rules/cycle.ts#L30)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路交通法上の自転車に該当しているものが前提です。モペットや電動アシストの出力特性は判定できません。実寸を整数cmで入力できる場合に限り、端数は丸めないでください。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclefit-limits)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclefit-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclefit-broken)
+- 出典付きの例　[全長190cm・幅60cmで構造も適合](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclefit-limits)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=14)
+- 生成方法　寸法を長さ190cm・幅60cmの内側と外側に分け、構造・けん引と組み合わせる。端数は無効。
+- 各区分の件数と先頭の入力　[計算結果 45,684](https://muratataturo.github.io/japan-law-as-code/#probe/cyclefit/1)　[個別確認 11,400](https://muratataturo.github.io/japan-law-as-code/#probe/cyclefit/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/cyclefit/57085)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/cyclefit/57086)
+- Lean 照合 56,000 回　[cycle_size_exact](../proofs/JapanLaw.lean#L1850)　[cycle_size_outside](../proofs/JapanLaw.lean#L1859)　[cycle_size_boundary](../proofs/JapanLaw.lean#L1863)
+
+### cyclebrake
+
+**自転車のブレーキの基準**　[実装](../src/rules/cycle.ts#L97)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_9.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路で使用する自転車の制動装置の基準を確認します。交通の危険を生じさせるおそれの有無や、処罰の成否は判定できません。故障が疑われる場合は乗らずに整備を依頼してください。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclebrake-fault)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclebrake-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclebrake-broken)
+- 出典付きの例　[ブレーキが前後とも故障](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclebrake-fault)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=48)
+- 生成方法　前後輪と規定の停止性能を別に確認。どちらか不適合で基準から外れる。
+- 各区分の件数と先頭の入力　[計算結果 17](https://muratataturo.github.io/japan-law-as-code/#probe/cyclebrake/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/cyclebrake/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cyclebrake/21)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclebrake/22)
+- Lean 照合 20 回　[cycle_stop_both](../proofs/JapanLaw.lean#L1871)　[cycle_stop_failure](../proofs/JapanLaw.lean#L1874)
+
+### cyclelamp
+
+**自転車の夜間と昼間の点灯義務**　[実装](../src/rules/cycle.ts#L172)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.52.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+一般の道路で自転車に乗って通行する場合です。高速自動車国道・自動車専用道路、停車・駐車、灯火の種類・性能や地域の上乗せ規定は対象外です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclelamp-street)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclelamp-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclelamp-broken)
+- 出典付きの例　[夜、街灯のある商店街](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclelamp-street)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=50)
+- 生成方法　夜間のトンネル照明の例外と、昼間の視界50m以下の暗い場所。
+- 各区分の件数と先頭の入力　[計算結果 10](https://muratataturo.github.io/japan-law-as-code/#probe/cyclelamp/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclelamp/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cyclelamp/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclelamp/17)
+- Lean 照合 15 回　[cycle_light_dark](../proofs/JapanLaw.lean#L1882)　[cycle_light_night](../proofs/JapanLaw.lean#L1885)
+
+### cyclerear
+
+**自転車の後方反射器材と尾灯**　[実装](../src/rules/cycle.ts#L239)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_9.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路交通法63条の9第2項の反射器材についての確認です。前照灯や、地域の公安委員会規則で必要となる尾灯等の義務は別です。点滅灯や反射テープの適合性は推定しません。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclerear-dark)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclerear-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclerear-broken)
+- 出典付きの例　[夜間に尾灯も反射器材もない](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclerear-dark)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=21)
+- 生成方法　夜間等で尾灯を点灯しない場合だけ反射光の色と性能を確認。
+- 各区分の件数と先頭の入力　[計算結果 17](https://muratataturo.github.io/japan-law-as-code/#probe/cyclerear/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/cyclerear/12)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cyclerear/25)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclerear/26)
+- Lean 照合 24 回　[cycle_rear_exception](../proofs/JapanLaw.lean#L1893)　[cycle_rear_ban](../proofs/JapanLaw.lean#L1896)
+
+### cyclepath
+
+**普通自転車と自転車道の通行義務**　[実装](../src/rules/cycle.ts#L332)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通自転車が走る場所の原則を確認します。普通自転車専用通行帯、自転車歩行者道、矢羽根型の路面表示は自転車道と分けて確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclepath-usual)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclepath-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclepath-broken)
+- 出典付きの例　[普通自転車で自転車道に沿って進む](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclepath-usual)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=38)
+- 生成方法　自転車道と普通自転車専用通行帯を分離。横断・やむを得ない場合を除く。
+- 各区分の件数と先頭の入力　[計算結果 11](https://muratataturo.github.io/japan-law-as-code/#probe/cyclepath/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclepath/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cyclepath/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclepath/18)
+- Lean 照合 16 回　[cycle_way_only](../proofs/JapanLaw.lean#L1903)　[cycle_way_lane](../proofs/JapanLaw.lean#L1906)
+
+### cyclecross
+
+**自転車横断帯と乗ったままの横断**　[実装](../src/rules/cycle.ts#L408)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_6.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+自転車に乗って道路を横断する場合の経路と、他の交通を妨げるおそれを確認します。信号、通行禁止、交差点への進入禁止標示や現場の指示は別に確認してください。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclecross-crowded)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclecross-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclecross-broken)
+- 出典付きの例　[横断歩道の歩行者を妨げるおそれ](https://muratataturo.github.io/japan-law-as-code/#logs/public/cyclecross-crowded)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=45)
+- 生成方法　横断帯の経路と歩行者・車両等の通行を妨げるおそれを独立に判定。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/cyclecross/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/cyclecross/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cyclecross/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cyclecross/18)
+- Lean 照合 16 回　[cycle_cross_block](../proofs/JapanLaw.lean#L1914)　[cycle_cross_route](../proofs/JapanLaw.lean#L1917)
+
+### cycleturn
+
+**自転車の左折・二段階右折**　[実装](../src/rules/cycle.ts#L488)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+自転車で車道を通行し、通常の交差点で左折・右折する方法の確認です。環状交差点、斜め横断、進入禁止標示や警察官等による個別の指示、歩道からの横断は対象外です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/cycleturn-red)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/cycleturn-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/cycleturn-broken)
+- 出典付きの例　[右折の途中で新たに向いた信号を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/cycleturn-red)　[参照資料](https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf#page=44)
+- 生成方法　横断帯の義務を優先。なければ左折と二段階右折を区別し、信号を確認。
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/14)
+- Lean 照合 12 回　[cycle_corner_route](../proofs/JapanLaw.lean#L1926)　[cycle_corner_signal](../proofs/JapanLaw.lean#L1929)
 
 ### legalcare
 

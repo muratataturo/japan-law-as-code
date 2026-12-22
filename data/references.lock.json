@@ -1899,6 +1899,7 @@
         "clearance-enough",
         "crossblind-open",
         "crosspass-exact",
+        "cyclerear-dark",
         "emergency-stop",
         "footcross-near",
         "hardbrake-avoidable",
@@ -1922,6 +1923,7 @@
         "crossblind",
         "crosspass",
         "crossyield",
+        "cyclerear",
         "emergency",
         "footcross",
         "hardbrake",
@@ -1943,6 +1945,7 @@
       "fragments": [
         "#page=12",
         "#page=13",
+        "#page=21",
         "#page=25",
         "#page=45",
         "#page=47",
@@ -2017,6 +2020,39 @@
       "bytes": 23820,
       "sha256": "677986be1b26bf3e5ad48a32c0330e0170982b037c72cd13ce82ce5b8f20b152",
       "htmlTitle": "自転車は車のなかま～自転車はルールを守って安全運転～｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf",
+      "examples": [
+        "cyclebrake-fault",
+        "cyclecross-crowded",
+        "cyclefit-limits",
+        "cyclelamp-street",
+        "cyclepath-usual",
+        "cycleturn-red"
+      ],
+      "rules": [
+        "cyclebrake",
+        "cyclecross",
+        "cyclefit",
+        "cyclelamp",
+        "cyclepath",
+        "cyclerear",
+        "cycleturn"
+      ],
+      "fragments": [
+        "#page=14",
+        "#page=25",
+        "#page=38",
+        "#page=44",
+        "#page=45",
+        "#page=46",
+        "#page=48",
+        "#page=50"
+      ],
+      "type": "application/pdf",
+      "bytes": 19668666,
+      "sha256": "51b481f2c6311c708217f06b081d7372008fb0655997a53f26c03b8696990879"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/rule.html",

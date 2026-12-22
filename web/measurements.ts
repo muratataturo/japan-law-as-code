@@ -285,6 +285,17 @@ const amounts: Record<string, Row> = {
   assetlimit: { years: ['申立期間', '年'], ...periodBeforeAdjustment },
   splitlimit: { years: ['請求期間', '年'], ...periodBeforeAdjustment },
   jointcare: { single: ['単独で行使できる', '条件'] },
+  cyclefit: { ordinary: ['普通自転車の要件に適合', '条件'] },
+  cyclebrake: { meets: ['制動装置の基準に適合', '条件'] },
+  cyclelamp: { required: ['点灯義務', '条件'] },
+  cyclerear: { required: ['反射器材が必要', '条件'], banned: ['反射器材の不足で運転禁止', '条件'] },
+  cyclepath: { required: ['自転車道を通る義務', '条件'] },
+  cyclecross: { designated: ['横断帯を通る義務', '条件'], blocked: ['乗車横断の禁止', '条件'] },
+  cycleturn: {
+    band: ['横断帯を進む', '条件'],
+    twoStage: ['二段階右折', '条件'],
+    signalAgain: ['向きを変えた後の信号を確認', '条件'],
+  },
   lightphase: {
     blocked: ['信号による進行・横断開始の禁止', '条件'],
     pause: ['赤点滅で一時停止が必要', '条件'],

@@ -56,15 +56,35 @@
   top: 5px;
   right: 6px;
 }
-.ask-options[data-road-choice='light'] button {
+.ask-options:is(
+    [data-road-choice='light'],
+    [data-road-choice='braking'],
+    [data-road-choice='phase'],
+    [data-road-choice='turn']
+  )
+  button {
   justify-content: flex-start;
   gap: 12px;
   padding-block: 12px;
 }
-.ask-options[data-road-choice='light'] button span {
+.ask-options:is(
+    [data-road-choice='light'],
+    [data-road-choice='braking'],
+    [data-road-choice='phase'],
+    [data-road-choice='turn']
+  )
+  button
+  span {
   flex: 1;
 }
-.ask-options[data-road-choice='light'] button svg {
+.ask-options:is(
+    [data-road-choice='light'],
+    [data-road-choice='braking'],
+    [data-road-choice='phase'],
+    [data-road-choice='turn']
+  )
+  button
+  svg {
   flex-shrink: 0;
 }
 .lamp-mark {
@@ -95,5 +115,58 @@
   .ask-options .limit-symbol,
   .lamp-mark {
     border: 2px solid ButtonText;
+  }
+}
+
+.bike-dimension {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 13px;
+  background: #f0f7f3;
+  border-radius: 12px;
+  color: #006552;
+  margin: 12px 0;
+}
+.bike-dimension svg {
+  flex: 0 0 auto;
+  max-width: 40%;
+}
+.bike-dimension p {
+  margin: 0;
+  line-height: 1.6;
+  color: #455f55;
+  font-size: 13px;
+  text-wrap: pretty;
+}
+.bike-dimension strong {
+  display: block;
+  color: #123f36;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+.bike-outline {
+  color: #577168;
+}
+.ask-options[data-road-choice='braking'] .bike-wheel {
+  color: #73847d;
+  fill: #00614f;
+  width: 51px;
+  height: 33px;
+}
+.ask-options[data-road-choice='braking'] .bike-uncertain {
+  width: 51px;
+}
+.bike-wheel .wheel-selected {
+  fill: #d4f0dc;
+  stroke: #00614f;
+  stroke-width: 4;
+}
+@media (forced-colors: active) {
+  .bike-wheel .wheel-selected {
+    stroke: ButtonText;
+  }
+  .bike-wheel circle[r='4'] {
+    fill: ButtonText;
   }
 }
