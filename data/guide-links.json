@@ -1150,5 +1150,25 @@
   "injuryFare": {
     "title": "厚生労働省　労災保険で請求できる保険給付等、2頁",
     "url": "https://www.mhlw.go.jp/content/11200000/001743836.pdf#page=3"
+  },
+  "roadClock": {
+    "title": "神奈川県警察「交通管制センター紹介」",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/jutai/mesf3020.html"
+  },
+  "roadDitches": {
+    "title": "国土交通省 佐賀国道事務所「道路の維持管理修繕」",
+    "url": "https://www.qsr.mlit.go.jp/sakoku/works/roadiji/"
+  },
+  "roadClean": {
+    "title": "国土交通省 横浜国道事務所「維持・修繕」",
+    "url": "https://www.ktr.mlit.go.jp/yokohama/yokokoku_index061.html"
+  },
+  "roadSnow": {
+    "title": "国土交通省「積雪時の除雪や通行止め等の基準」",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_16.html"
+  },
+  "roadTicket": {
+    "title": "警察庁「交通反則通告制度の概要」",
+    "url": "https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf"
   }
 }

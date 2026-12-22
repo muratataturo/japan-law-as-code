@@ -136,6 +136,28 @@ export function mobilityClarify(q: string, text: string): Clarification | undefi
   }
 }
 
+// Compare named classes together only for a definition question. Questions
+// about operating a particular vehicle still go through its own conditions.
+export function definingBicycles(q: string) {
+  if (
+    notThis.test(q) ||
+    /普通自転車の(?:要件|条件|定義|基準)|自転車道|自転車専用|自転車通行|免許|年齢|[歳才]|ナンバー|保険|ヘルメット|通行帯|公道|歩道|走行|アシスト比|右折|何キロ|重量|幅|寸法|乗れる|乗って|取[り]?締|身分証|反則金|運転者講習/.test(
+      q,
+    )
+  )
+    return false
+  return (
+    /(?:^|[、。!?「『(のはとで】])(?:道路交通法上の|法令上の|いわゆる)?自転車[」』]?(?:の定義|の範囲|とは(?:何|どんな|どの)|に(?:含[まむ]|当たる|あたる|該当する)(?:もの|車))/.test(
+      q,
+    ) ||
+    (/(?:車いす|車イス|車椅子|一輪車|三輪車|四輪車|ハンド.?クランク|電動アシスト|電動キックボード|キックボード)/.test(
+      q,
+    ) &&
+      /(?:も|は|が|と|て|、)(?:道路交通法上(?:の)?|道交法上(?:の)?)?自転車(?:[にと](?:含[まむ]|入[りる]|当た|あた|該当|分類|みな|見な)|な(?:の|ん)|ですか|扱い|でしょうか|の一種)/.test(
+        q,
+      ))
+  )
+}
 export function mobilityAnswers(q: string) {
   const output = new Set<Id>()
   const add = (id: Id) => output.add(id)
@@ -144,6 +166,22 @@ export function mobilityAnswers(q: string) {
     /事故|違反点数|反則金額|罰金額|違反金|修理代|ヘルメット(?:の|を)(?:価格|購入|買|選び|修理|交換|選ぶ|なく)|ナンバーの色|盗られ|貸出の予約/.test(
       q,
     )
+  )
+    return output
+  if (definingBicycles(q)) {
+    if (assisted.test(q) || unknownE.test(q)) add('electric-check')
+    if (kick.test(q)) add('kick-check')
+    if (isPedal(q)) add('pedal-drive')
+    return output
+  }
+  // Obtaining or replacing a licence is a procedure, not a request to
+  // decide whether a particular vehicle can be ridden without one.
+  if (
+    /(?:一般)?原(?:付|動機付自転車)(?:の)?(?:運転)?免許/.test(q) &&
+    /取得|取り?たい|とりたい|取り方|とり方|取るには|試験|再交付|更新|なくした|失効|申請|必要書類|手続/.test(
+      q,
+    ) &&
+    !/何歳|何才|年齢|運転でき|乗れる|無免許|免許は必要|公道を|ヘルメット|二人乗り|歩道|右折/.test(q)
   )
     return output
   const mode = kind(q)

@@ -7,6 +7,7 @@ import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
 import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
+import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import './guides.css'
 
@@ -84,6 +85,26 @@ function Answer({ topic }: { topic: Guide }) {
       </>
     )
   }
+  if (topic.view === 'ticket-overview')
+    return (
+      <>
+        <p>{topic.answer.replace(ticketText, '')}</p>
+        <dl className="traffic-periods" aria-label="反則金の納付期限の原則">
+          {ticketWindows.map(({ type, from, days }) => (
+            <div key={type}>
+              <dt>
+                <b>{type}</b>
+                <span>{from}</span>
+              </dt>
+              <dd>
+                <span>原則</span>
+                <strong>{days}</strong>日以内
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </>
+    )
   if (topic.view === 'side-collection') return <SideIncome />
   if (topic.view === 'tax-compare')
     return (
@@ -280,7 +301,10 @@ export function GuideList({
           key={g.id + (g.view ?? '')}
           open={
             overview
-              ? g.id === 'road-accident' || g.id === 'road-damage' || g.view === 'tax-compare'
+              ? g.id === 'road-accident' ||
+                g.id === 'road-damage' ||
+                g.view === 'tax-compare' ||
+                g.view === 'bicycle-definition'
               : expanded || undefined
           }
           onToggle={overview ? update : undefined}

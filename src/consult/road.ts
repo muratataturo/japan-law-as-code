@@ -102,6 +102,25 @@ function ageIn(id: string, s: string, ids: string[]) {
 }
 
 export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts | undefined {
+  if (id === 'helmet') {
+    const q = unambiguousText(text)
+    if (
+      !q ||
+      needsPicture(text) ||
+      /子ども|子供|児童|幼児|小学生|保護者|同乗|乗せ|運転させ|運転しない|運転せず|運転者以外|本人以外|運転者ではな|運転する人ではな|かぶらせ|着用させ|家族|二人乗|2人乗|二輪|バイク|電動キック|原付|押し歩き/.test(
+        q,
+      )
+    )
+      return {}
+    if (
+      /(?:自転車|チャリ|ロードバイク)(?:の)?(?:運転者(?:本人|自身)?(?:の|は|に|が)|を運転(?:するとき|する時|する人|する場合|中|する私|する自分))|自分で(?:普通)?自転車を(?:運転|こぐ|漕ぐ)/.test(
+        q,
+      ) &&
+      /ヘルメット/.test(q)
+    )
+      return { role: 'driver' }
+    return {}
+  }
   if (mobilityIds.has(id)) {
     if (needsPicture(text)) return {}
     const plain = unambiguousText(text.replace(/(?:上限|基準|制限)以内/g, '基準内'))

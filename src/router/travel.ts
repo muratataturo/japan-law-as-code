@@ -74,6 +74,11 @@ export function travelRequests(text: string) {
       offer('lightphase')
     if (
       cues.speedlimit.test(s) &&
+      !(
+        /(?:最高速度|制限速度|速度規制|速度制限).{0,12}(?:下げ|引き下げ|変更|見直|引き上げ|緩和)/.test(s) &&
+        /要望|相談|依頼|してほし|てほし|て欲し|てくださ|て下さ|てもら|ていただ|連絡先/.test(s) &&
+        !/現在何|今は何|何(?:キロ|km)|上限は|法定速度は/.test(s)
+      ) &&
       (speedWay.test(s) ||
         (/^(?:その|この)?(?:制限速度|最高速度|法定速度)/.test(s) &&
           /(?:標識|一般道|生活道路|高速道路|住宅街|普通車|普通乗用車)/.test(text) &&

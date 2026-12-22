@@ -14,7 +14,8 @@ import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
-import { residentDetail, workerDetail, type GuideView } from './guide-views.ts'
+import { selectRoadView } from './road-views.ts'
+import { residentDetail, workerDetail, useGuideView, type GuideView } from './guide-views.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { residentGuides } from './resident-guides.ts'
@@ -413,10 +414,23 @@ export function guidesFor(text: string) {
       )
     })
   })
+  // In a comparison start with the definition, before the vehicle examples.
+  // Keep any emergency notices ahead of both.
+  const concept = matched.findIndex((g) => g.id === 'bike-vehicle')
+  const model = matched.findIndex(
+    (g) => g.id === 'electric-check' || g.id === 'kick-check' || g.id === 'pedal-drive',
+  )
+  if (model >= 0 && concept > model && selectRoadView('bike-vehicle', q) === 'bicycle-definition') {
+    matched.splice(model, 0, ...matched.splice(concept, 1))
+  }
   return matched.map((g) => {
     if ('employment' in g) return workerDetail(g, work)
     if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
     if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)
+    if ('road' in g) {
+      const view = selectRoadView(g.id, q)
+      if (view) return useGuideView(g, view)
+    }
     if (!g.id.startsWith('resident-') || !('topic' in g)) return g
     return residentDetail(
       g,

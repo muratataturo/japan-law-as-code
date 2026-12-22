@@ -2,10 +2,11 @@ import { afterTransport } from './immediate.ts'
 import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
+import { ticketProcess } from './road-views.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
-import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
+import { definingBicycles, mobilityAnswers, separateMotor } from '../router/mobility.ts'
 import { cyclePractice } from './cycle-practice.ts'
 import { practiceAnswers } from '../router/cycle-practice.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
@@ -259,7 +260,7 @@ function usesWhileRiding(q: string) {
 }
 const special =
   /事故の(?:責任|賠償)|過失割合|判例|修理|賃貸|レンタル|メーカー|補助金|修理代|通販|盗難|盗まれ|駐輪|置き場|自転車保険|盗難保険|免許の更新/
-const ticket = /反則金|交通反則(?:通告|告知)|青(?:切符|きっぷ|キップ)/
+const ticket = /反則金|交通反則(?:通告|告知|切符)|青(?:切符|きっぷ|キップ)/
 const pay =
   /支払|払[いうえわっ]|払い方|納付|納め|現金|現場で|その場で|振り込|振込|銀行|郵便局|期限|いつまで|詐欺|徴収/
 const ticketQuestion =
@@ -268,6 +269,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   const result = new Set<RoadGuideKey>()
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
+  if (definingBicycles(q)) add('bike-vehicle')
   for (const id of mobilityAnswers(q)) add(id)
   signAnswers(q, add)
   if (!separateMotor(q) || /^(?:普通)?自転車(?:が|は|も|って).{0,18}(?:原動機付自転車|原付)/.test(q))
@@ -298,7 +300,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (
     !scope.earlier &&
     ticket.test(q) &&
-    pay.test(q.replace(/納付の?対象/g, '')) &&
+    (pay.test(q.replace(/納付の?対象/g, '')) || ticketProcess(q)) &&
     !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q)
   )
     add('road-payment')
@@ -357,6 +359,13 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
       ))
   )
     add('bike-lane')
+  else if (
+    /(?:車道|道路).{0,28}(?:右[・、やと左\/]|左[・、やと右\/])(?:左|右|側)?.{0,8}(?:どっち|どちら|両方|どこ)(?:側|の側)?でも/.test(
+      q,
+    ) &&
+    !/右折|左折|交差点|歩道|追い?越|並走/.test(q)
+  )
+    add('bike-reverse')
   else if (
     /逆走|右側通行|右側を?(?:走|通)|(?:車道|道路)の?右側/.test(q) &&
     !/歩道の右側|一方通行|右側を通過|側方通過/.test(q)
@@ -435,7 +444,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   )
     add('bike-capacity')
   else if (
-    /(?:小学生|子[ど供]|幼児|園児|児童|赤ちゃん).{0,12}(?:同乗|乗せ|乗って|座ら|後ろ|2人乗り|二人乗り)|(?:座席|後ろ|シート|同乗).{0,10}(?:小学生|幼児|子供|子ども)|二人乗り|2人乗り/.test(
+    /(?:小学生|子[ど供]|幼児|園児|児童|赤ちゃん).{0,12}(?:同乗|乗せ|乗って|座ら|後ろ|2人乗り|二人乗り)|(?:座席|後ろ|シート|同乗).{0,10}(?:小学生|幼児|子供|子ども)|二人乗り|2人乗り|(?:荷台|後ろの台|リアキャリア|後部座席|後ろ)(?:に|へ)(?:も|は)?(?:人|乗客|大人|友人|友達|友だち|誰か|同乗者)(?:も|を)?乗せ|(?:人|乗客|友達|大人)を(?:自転車の)?荷台に乗せ/.test(
       q,
     ) &&
     !/(?:ヘルメット|歩道|チャイルドシート).{0,8}(?:必要|義務|通行|走れ|何歳)/.test(q) &&
@@ -460,7 +469,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   )
     add('bike-course')
   if (
-    /指導警告|警告(?:票|書|カード|を受け|が続|と青)|(?:違反(?:した|をした|をして|して|したら|すれば|だけで|すると)|違反(?:を|として|は)?(?:全部|必ず)).{0,22}(?:取り?締|検挙|警告|切符)|取り?締まり?の?(?:基準|対象|方針)/.test(
+    /(?:自転車|チャリ)(?:の)?(?:利用者|運転者|に乗る人|の違反|違反)?(?:への?|に対する|の|も|を|は)取[り]?締(?:り|まり)?(?:は|って|の方針|のやり方|の方法|について)(?:$|[?。!]|どの|どう)|指導警告|警告(?:票|書|カード|を受け|が続|と青)|(?:違反(?:した|をした|をして|して|したら|すれば|だけで|すると)|違反(?:を|として|は)?(?:全部|必ず)).{0,22}(?:取り?締|検挙|警告|切符)|取り?締まり?の?(?:基準|対象|方針)/.test(
       q,
     ) &&
     !result.has('bike-area') &&
