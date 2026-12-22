@@ -93,3 +93,48 @@ test('信号と案内標識は別の窓口を示し、両方の出典をスマ�
   await expect(list).toContainText('標識BOX')
   await checkA11y(page)
 })
+
+test('通報先を先に示し、選択した道路ごとの相談先と保存した根拠を対応させる', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.setViewportSize({ width: 320, height: 795 })
+  await submit(page, '防護柵の破損と路面の陥没を見つけた。どこに相談？')
+  const panels = page.locator('.guide')
+  await expect(panels).toHaveCount(2)
+  await expect(panels.first().locator('.guide-basis')).toBeVisible()
+  await expect(panels.first()).toContainText('#9910')
+  const office = panels.last()
+  await office.locator('summary').click()
+  const group = office.getByRole('group', { name: '道路の種類' })
+  const detail = office.locator('[aria-live=polite]')
+  await expect(detail).toContainText('市区町村')
+  for (const [label, phrase] of [
+    ['国道', '国道事務所'],
+    ['都道府県道', '政令指定都市'],
+    ['市町村道', '市町村の道路担当課'],
+    ['分からない', '市区町村'],
+  ]) {
+    const button = group.getByRole('button', { name: label, exact: true })
+    if (label === '国道') {
+      await button.focus()
+      await button.press('Enter')
+    } else await button.click()
+    await expect(button).toHaveAttribute('aria-pressed', 'true')
+    await expect(group.locator('[aria-pressed=true]')).toHaveCount(1)
+    await expect(detail).toContainText(phrase)
+  }
+  await expect(office.locator('a[href="#laws/text/roadlaw/17/1"]')).toBeVisible()
+  await checkA11y(page)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  const saved = page.waitForEvent('download')
+  await office.getByRole('button', { name: '案内と根拠を保存' }).click()
+  const path = await (await saved).path()
+  const source = await readFile(path, 'utf8')
+  expect(source).not.toContain('防護柵の破損と')
+  const record = JSON.parse(source)
+  expect(record.references).toHaveLength(5)
+  expect(record.guidance.answer).toContain('政令指定都市')
+  expect(record.guidance.answer).toContain('国道事務所')
+  await office.getByRole('link', { name: '履歴でJSONを照合' }).click()
+  await page.locator('input[type=file]').setInputFiles(path)
+  await expect(page.locator('.guide-view')).toContainText('収録した根拠が一致')
+})

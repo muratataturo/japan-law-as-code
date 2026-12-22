@@ -710,5 +710,53 @@
   "fixedNotice": {
     "title": "厚生労働省　有期雇用労働者の雇止めの事前予告（PDF 45頁）",
     "url": "https://www.mhlw.go.jp/content/11901000/001211122.pdf#page=45"
+  },
+  "roadHoles": {
+    "title": "国土交通省　穴・防護柵破損の通報",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_13.html"
+  },
+  "roadCircle": {
+    "title": "国土交通省　ラウンドアバウトの通行方法",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_07.html"
+  },
+  "roadQuiet": {
+    "title": "国土交通省　自動車の騒音を減らす道路整備",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_07_02.html"
+  },
+  "roadZone": {
+    "title": "国土交通省　生活道路の速度抑制策",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_06_01.html"
+  },
+  "roadSchool": {
+    "title": "国土交通省　通学路の合同点検と安全対策",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_05a_03.html"
+  },
+  "roadRural": {
+    "title": "国土交通省　公図の赤道の管理",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_08b_10.html"
+  },
+  "roadSpecial": {
+    "title": "国土交通省 関東地方整備局　重さ指定道路・高さ指定道路",
+    "url": "https://www.ktr.mlit.go.jp/road/sinsei/road_sinsei00000023.html"
+  },
+  "roadBarrier": {
+    "title": "国土交通省　開かずの踏切の基準",
+    "url": "https://www.mlit.go.jp/road/sisaku/fumikiri/fu_02.html"
+  },
+  "roadStation": {
+    "title": "国土交通省　道の駅への要望の窓口",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_03_06.html"
+  },
+  "roadShop": {
+    "title": "国土交通省　道の駅での物品販売の相談",
+    "url": "https://www.mlit.go.jp/road/soudan/soudan_03_07.html"
+  },
+  "roadChecks": {
+    "title": "国土交通省　橋やトンネルの点検と道路メンテナンス年報",
+    "url": "https://www.mlit.go.jp/report/press/road01_hh_002135.html"
+  },
+  "roadTunnel": {
+    "title": "国土交通省 関東地方整備局　道路構造物の点検方法",
+    "url": "https://www.ktr.mlit.go.jp/chiba/chiba00142.html"
   }
 }

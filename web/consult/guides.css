@@ -172,3 +172,67 @@
 .guide-brief details .guide-basis {
   padding: 4px 16px 14px;
 }
+
+.road-office > div {
+  display: grid;
+  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(min(8.2em, 100%), 1fr));
+  margin: 10px 0;
+  font-size: 13px;
+}
+.road-office button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: none;
+  min-height: 44px;
+  padding: 7px 4px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--deep);
+  border: 1px solid #b4cfc4;
+  font-size: inherit;
+  font-weight: 650;
+}
+.road-office button:hover {
+  border-color: var(--deep);
+}
+.road-office button[aria-pressed='true'] {
+  color: white;
+  background: var(--deep);
+  border-color: var(--deep);
+}
+.road-office p[aria-live] {
+  background: white;
+  margin: 0 0 10px;
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+
+.guide-source-group {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+}
+.guide-source-group > span {
+  width: 100%;
+  margin: 3px 0 1px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.guide-links-long a[href^='#laws/'] {
+  background: #fff;
+  border-radius: 6px;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+.guide-links-long a[href^='https:'] {
+  width: 100%;
+  align-items: baseline;
+}
+.guide-links-long a[href^='https:'] svg {
+  flex: none;
+}

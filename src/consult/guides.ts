@@ -3,6 +3,7 @@ import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
 import { unlimitedWork } from './plan/work-questions.ts'
 import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
+import { initialOffice } from './road-infrastructure.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
@@ -23,8 +24,7 @@ export type Guidance = {
   refs: string[]
   sources: SourceKey[]
 }
-export type Guide = Guidance &
-  (
+export type Guide = Guidance & { initialOffice?: number } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -284,7 +284,7 @@ export function guidesFor(text: string) {
   const pension = pensionContext(q).tags
   const road = roadAnswers(q)
   const employment = employmentAnswers(q)
-  return guides.filter((g) => {
+  const matched = guides.filter((g) => {
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
@@ -346,6 +346,7 @@ export function guidesFor(text: string) {
       )
     })
   })
+  return matched.map((g) => (g.id === 'road-office' ? { ...g, initialOffice: initialOffice(q) } : g))
 }
 export function resolveRef(ref: string) {
   const [key, num, n] = ref.split('.')
