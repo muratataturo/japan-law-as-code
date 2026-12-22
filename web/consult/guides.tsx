@@ -1,3 +1,4 @@
+import { ConsumerHelp } from './consumer-help.tsx'
 import { workLists, checklistText, type WorkList } from '../../src/consult/workplace-views.ts'
 import { useRef, useState, type ReactNode } from 'react'
 import { BookOpenText, ChevronDown, Download, Check } from 'lucide-react'
@@ -76,6 +77,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if ('consumer' in topic) return <ConsumerHelp key={topic.id} id={topic.id} />
   if (topic.view && Object.hasOwn(workLists, topic.view)) {
     const name = topic.view as WorkList
     return (
@@ -192,7 +194,10 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
             )
           })}
         </SourceGroup>
-        <SourceGroup label="公的機関の案内" show={topic.refs.length >= 3 && topic.sources.length > 0}>
+        <SourceGroup
+          label={topic.id === 'fraud-card' ? '団体・公的機関の案内' : '公的機関の案内'}
+          show={topic.refs.length >= 3 && topic.sources.length > 0}
+        >
           {topic.sources.map((s) => {
             const ref = guideLinks[s]
             return (

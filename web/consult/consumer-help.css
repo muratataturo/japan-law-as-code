@@ -1,0 +1,143 @@
+.payment-heading {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  color: #803611;
+  text-wrap: balance;
+}
+.payment-heading svg {
+  flex: none;
+  margin-top: 3px;
+}
+.protection-question {
+  align-self: flex-end;
+  color: var(--deep);
+  font-size: 14px;
+  max-width: 100%;
+  text-align: left;
+}
+.protection-question summary {
+  padding: 7px 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+.protection-question[open] {
+  width: 100%;
+}
+.protection-question .ask-quote {
+  margin-top: 5px;
+}
+.guide[data-guide^='fraud-'] {
+  border-color: #e6ceae;
+  background: #fffcf6;
+}
+.guide[data-guide^='fraud-'] summary {
+  color: #69340f;
+}
+.guide[data-guide^='fraud-'] summary:hover {
+  background: #fff3dc;
+}
+.consumer-help {
+  padding: 0;
+  list-style: none;
+  margin: 2px 0 14px;
+  display: grid;
+  gap: 12px;
+  color: var(--ink);
+}
+.consumer-help li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 9px;
+  text-align: left;
+  padding: 11px 0 0;
+  border-top: 1px solid #dee4dd;
+}
+.consumer-help li > span {
+  width: 22px;
+  height: 22px;
+  background: #e0eee8;
+  color: #075845;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  line-height: 1;
+  border-radius: 50%;
+  font-weight: 700;
+}
+[data-guide^='fraud-'] .consumer-help li > span {
+  color: #803b0f;
+  background: #fbead3;
+}
+.consumer-help li b {
+  font-size: 15px;
+  line-height: 1.55;
+}
+.guide .consumer-help li p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.72;
+  overflow-wrap: anywhere;
+}
+.consumer-help strong {
+  font-size: 1.08em;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  color: var(--deep);
+}
+.shop-methods {
+  padding: 0;
+  min-width: 0;
+  border: 0;
+  margin: 0 0 14px;
+}
+.shop-methods legend {
+  padding: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--deep);
+}
+.shop-methods > div {
+  margin-top: 7px;
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.shop-methods button {
+  /* Inverting both text and background through the same intermediate
+     color makes the active method unreadable during the transition. */
+  transition-property: border-color, box-shadow;
+  min-height: 44px;
+  padding: 6px clamp(7px, 2.5vw, 14px);
+  font-weight: 650;
+  font-size: 14px;
+  color: var(--deep);
+  background: white;
+  border: 1px solid #bad5cb;
+  border-radius: 9px;
+}
+.shop-methods button[aria-pressed='true'] {
+  background: var(--deep);
+  border-color: var(--deep);
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.shop-methods button:hover {
+  border-color: var(--deep);
+}
+@media screen and (max-width: 380px) {
+  .consumer-help li {
+    gap: 7px;
+  }
+  .shop-methods button {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}
+@media print {
+  .protection-question,
+  .shop-methods {
+    display: none;
+  }
+}

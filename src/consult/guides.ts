@@ -1,3 +1,5 @@
+import { consumerGuides, type ConsumerKey } from './consumer-guides.ts'
+import { shopIssue } from '../router/consumer-safety.ts'
 import { injuryGuides, injurySick } from './injury-guides.ts'
 import { emergency } from './immediate.ts'
 import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
@@ -42,6 +44,7 @@ export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | Guid
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
+    | { id: ConsumerKey; consumer: true }
   )
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
 const place =
@@ -56,6 +59,7 @@ const visit = '受付時間、夜間・休日の預かりや後日の確認方�
 const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)/
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
+  ...consumerGuides,
   {
     id: 'emergency-119',
     topic: /救急車|119/,
@@ -347,12 +351,14 @@ export function guidesFor(text: string) {
   const phrases = residentPhrases(lines)
   const resident = phrases.map(residentContext)
   const cases = residentCases(q)
+  const shop = shopIssue(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
   const matched = guides.filter((g) => {
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
+    if ('consumer' in g) return shop === g.id
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
