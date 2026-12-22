@@ -3,6 +3,8 @@ import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
+import { mobilityGuides } from './mobility-guides.ts'
+import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
 import { cyclePractice } from './cycle-practice.ts'
 import { practiceAnswers } from '../router/cycle-practice.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
@@ -42,6 +44,7 @@ export const roadAdvice = {
   },
   ...roadServices,
   ...trafficBackground,
+  ...mobilityGuides,
   ...cyclePractice,
   ...bicycleGuides,
   'bike-lane': {
@@ -264,8 +267,10 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   const result = new Set<RoadGuideKey>()
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
+  for (const id of mobilityAnswers(q)) add(id)
   signAnswers(q, add)
-  practiceAnswers(q, add)
+  if (!separateMotor(q) || /^(?:普通)?自転車(?:が|は|も|って).{0,18}(?:原動機付自転車|原付)/.test(q))
+    practiceAnswers(q, add)
   const scope = roadScope(q)
   const urgent =
     /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
@@ -323,7 +328,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !/自転車|バイク|車椅子|車いす|横断歩道|事故|賠償|通行止め|駐車|停車|危険箇所/.test(q)
   )
     add('road-walk')
-  if (!scope.riding || scope.earlier) return result
+  if (!scope.riding || scope.earlier || separateMotor(q)) return result
   const p = scope.purposes
   if (p.parking) add('bike-parking')
   if (special.test(q) && !p.parking) return result

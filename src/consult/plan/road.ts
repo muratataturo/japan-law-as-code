@@ -11,6 +11,7 @@ import {
   parkedAtCrossing,
   unrelatedRoadUse,
 } from '../../router/road-duties.ts'
+import { separateMotor } from '../../router/mobility.ts'
 import { helmetFit } from '../../router/cycle-practice.ts'
 import { roadScope } from './road-context.ts'
 
@@ -152,6 +153,11 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     if (!topics.has(id)) continue
     const cue = s.match(re)?.[0]
     if (cue && !topics.get(id)?.startsWith(cue)) topics.set(id, cue)
+  }
+  if (separateMotor(s)) {
+    for (const id of ['helmet', 'sidewalk', 'blueticket', 'bikestrip', 'bikefoot', 'bikepass', ...cycleIds]) {
+      if (topics.delete(id) && !withheld.includes(id)) withheld.push(id)
+    }
   }
   // Never silently apply post-reform age tests to an earlier event.
   for (const id of ['blueticket', 'license']) {

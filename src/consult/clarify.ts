@@ -1,3 +1,4 @@
+import { mobilityClarify, separateMotor } from '../router/mobility.ts'
 import { careClarify } from './care-clarify.ts'
 import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
 import { changedShift } from './plan/work-questions.ts'
@@ -17,6 +18,9 @@ export type Clarification = {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const mobility = mobilityClarify(q, text)
+  if (mobility) return mobility
+  if (separateMotor(q)) return
   const vehicle = vehicleQuestion(q)
   if (vehicle) {
     return {

@@ -50,6 +50,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.kaigo-ryouritsu.metro.tokyo.lg.jp' ||
       u.hostname === 'www.pref.tottori.lg.jp' ||
       u.hostname === 'www.police.pref.saitama.lg.jp' ||
+      u.hostname === 'www.kokusen.go.jp' ||
       u.hostname === 'www.city.taito.lg.jp' ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||

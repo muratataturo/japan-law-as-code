@@ -1835,5 +1835,47 @@
     "sha256": "4f267e234660e0444b49c2656cf1ce2922c733168b9de178de3bc15565dd8170",
     "bytes": 15631,
     "checked": "2026-12-22"
+  },
+  "smallMotor": {
+    "title": "警察庁「特定小型原動機付自転車に関する交通ルール等について」",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html",
+    "sha256": "193d1b15f61d9554b99751957b9e7500fa6097f4e80cd16b2e92311fa2bdbd70",
+    "bytes": 55145,
+    "checked": "2026-12-22"
+  },
+  "smallModels": {
+    "title": "国土交通省「特定小型原動機付自転車について」性能等確認制度",
+    "url": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000058.html",
+    "sha256": "759a5e61a277b299af20a365a8279d0d4c5b1c1e39f3b0bfa1be8779ad10d4c4",
+    "bytes": 14936,
+    "checked": "2026-12-22"
+  },
+  "pedalNotice": {
+    "title": "警察庁「ペダル付き電動バイクの運転に関する解釈及び留意事項について」",
+    "url": "https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf",
+    "sha256": "48bf74bad98e7a83afc8b5392d1ff38cf74e372b8b27492e9447bed97fcfe0c5",
+    "bytes": 108038,
+    "checked": "2026-12-22"
+  },
+  "assistType": {
+    "title": "警察庁「駆動補助機付自転車に係る型式認定品について」",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/katashiki.html",
+    "sha256": "d72d4d72f98aabe30a166b15d14e24d60a61439c59ca8beef34942d9d549be98",
+    "bytes": 8355,
+    "checked": "2026-12-22"
+  },
+  "assistTest": {
+    "title": "国民生活センター「道路交通法の基準に適合しない電動アシスト自転車に注意！」",
+    "url": "https://www.kokusen.go.jp/pdf/n-20231025_1_lf.pdf",
+    "sha256": "927f5d1642e9cdb1160a59ae21a91b5abb5dfe4ab1dc9e3400320f316929efe7",
+    "bytes": 775846,
+    "checked": "2026-12-22"
+  },
+  "pedalPolice": {
+    "title": "警視庁「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html",
+    "sha256": "ce0e7c9d38926e8353bafbf82be024625045b2367b89d94cf36b738f7288b2b9",
+    "bytes": 23384,
+    "checked": "2026-12-22"
   }
 }
