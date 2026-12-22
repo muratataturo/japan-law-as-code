@@ -1398,6 +1398,224 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const travelExamples: ConsultExample[] = [
+  {
+    question: '年収5000万のそれぞれの税金と、普通乗用車で走る生活道路の最高速度も知りたい。',
+    expected: ['salary', 'speedlimit'],
+    fields: {
+      speedlimit: {
+        zone: null,
+        posted: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '車が直進、黄の点滅なら進める？ 運転席のシートベルトは必要？',
+    expected: ['lightphase', 'seatbelt'],
+    fields: {
+      lightphase: {
+        traveler: 'car',
+        lamp: 'blinkAmber',
+      },
+      seatbelt: {
+        seat: 'driver',
+        beltCase: null,
+      },
+    },
+  },
+  {
+    question: '歩行者は赤点滅で渡れる？ 車の急停止が禁止されるのはいつ？',
+    expected: ['lightphase', 'hardbrake'],
+    fields: {
+      lightphase: {
+        traveler: 'walk',
+        lamp: 'blinkRed',
+      },
+      hardbrake: {
+        decel: 'stop',
+        necessity: null,
+      },
+    },
+  },
+  {
+    question: '自転車で走りながらスマホの画面を注視するのは違反？ 普通自転車2台で並走できる？',
+    expected: ['drivephone', 'sidebyside'],
+    fields: {
+      drivephone: {
+        moving: 'cycle',
+        phoneUse: 'screen',
+      },
+      sidebyside: {
+        formation: 'pair',
+        permission: null,
+      },
+    },
+  },
+  {
+    question: '飲酒運転をするおそれのある人に車を貸してもいい？ 後部座席でシートベルトは必要？',
+    expected: ['drivealcohol', 'seatbelt'],
+    fields: {
+      drivealcohol: {
+        scene: null,
+      },
+      seatbelt: {
+        seat: 'rear',
+        beltCase: null,
+      },
+    },
+  },
+  {
+    question: 'お酒を飲んだ翌朝、車を運転できる？ 運転中の携帯電話での通話は禁止？',
+    expected: ['drivealcohol', 'drivephone'],
+    fields: {
+      drivealcohol: {
+        scene: 'morning',
+      },
+      drivephone: {
+        moving: null,
+        phoneUse: null,
+      },
+    },
+  },
+  {
+    question: '自転車のヘルメットは義務？ 自転車3台で横に並んで走っていい？ 酒気を帯びて自転車に乗れる？',
+    expected: ['helmet', 'sidebyside', 'drivealcohol'],
+    fields: {
+      sidebyside: {
+        formation: 'many',
+        permission: null,
+      },
+      drivealcohol: {
+        scene: 'cycle',
+      },
+    },
+  },
+  {
+    question: '標識は40キロです。生活道路の制限速度は？ 後席でシートベルトを締める義務も知りたい。',
+    expected: ['speedlimit', 'seatbelt'],
+    fields: {
+      speedlimit: {
+        zone: null,
+        posted: null,
+      },
+      seatbelt: {
+        seat: 'rear',
+        beltCase: null,
+      },
+    },
+  },
+  {
+    question:
+      '普通乗用車で一般道の中央線あり、標識は40キロです。制限速度は30キロ？ チャイルドシートは何歳まで？',
+    expected: ['speedlimit', 'childseat'],
+    fields: {
+      speedlimit: {
+        zone: null,
+        posted: null,
+      },
+      childseat: {
+        age: null,
+      },
+    },
+  },
+  {
+    question:
+      '一般道で中央線ありの普通乗用車、最高速度の指定なし、法定速度は？ 走行中の車でスマホを手に持って通話した。違反ですか？',
+    expected: ['speedlimit', 'drivephone'],
+    fields: {
+      speedlimit: {
+        zone: 'line',
+        posted: 'none',
+      },
+      drivephone: {
+        moving: 'car',
+        phoneUse: 'call',
+      },
+    },
+  },
+  {
+    question: '危険を防ぐためやむを得ず急停止した車は違反になる？ クラクションを鳴らしてよい場合も知りたい。',
+    expected: ['hardbrake', 'horn'],
+    fields: {
+      hardbrake: {
+        decel: 'stop',
+        necessity: 'unavoidable',
+      },
+    },
+  },
+  {
+    question: '信号が黄色に変わったら車は直進できる？ 生活道路で標識が40キロです、最高速度は？',
+    expected: ['lightphase', 'speedlimit'],
+    fields: {
+      lightphase: {
+        traveler: 'car',
+        lamp: null,
+      },
+      speedlimit: {
+        zone: null,
+        posted: 'k40',
+      },
+    },
+  },
+  {
+    question:
+      '車の急減速が禁止になるのは？ 後部座席でシートベルトは免除になる？ 走行中の携帯での通話は禁止？',
+    expected: ['hardbrake', 'seatbelt', 'drivephone'],
+    fields: {
+      hardbrake: {
+        decel: 'slow',
+        necessity: null,
+      },
+      seatbelt: {
+        seat: 'rear',
+        beltCase: null,
+      },
+      drivephone: {
+        moving: null,
+        phoneUse: null,
+      },
+    },
+  },
+  {
+    question: '自転車の並進とヘルメットの義務を教えて。年収800万の税金も。',
+    expected: ['sidebyside', 'helmet', 'salary'],
+    fields: {
+      sidebyside: {
+        formation: null,
+        permission: null,
+      },
+    },
+    gross: 8000000,
+  },
+  {
+    question: '自転車で車道を直進。赤信号なら進める？ 並進可の標識がある道路なら普通自転車2台で並走可能？',
+    expected: ['lightphase', 'sidebyside'],
+    fields: {
+      lightphase: {
+        traveler: null,
+        lamp: 'red',
+      },
+      sidebyside: {
+        formation: 'pair',
+        permission: 'yes',
+      },
+    },
+  },
+  {
+    question: '原付で走行中に携帯を手で持って通話してもいい？ 酒気を帯びて車を運転したら違反？',
+    expected: ['drivephone', 'drivealcohol'],
+    fields: {
+      drivephone: {
+        moving: 'moped',
+        phoneUse: 'call',
+      },
+      drivealcohol: {
+        scene: 'drive',
+      },
+    },
+  },
+]
 export const roadDutyExamples: ConsultExample[] = [
   {
     question: '給与年収5000万円のそれぞれの税金と、信号のない横断歩道の一時停止について教えて',
@@ -1790,6 +2008,7 @@ export const compoundExamples = [
   ...medicalExamples,
   ...insuranceExamples,
   ...roadDutyExamples,
+  ...travelExamples,
   ...divorceExamples,
   ...residentExamples,
 ]

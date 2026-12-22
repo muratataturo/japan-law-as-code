@@ -571,6 +571,31 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  lightphase: {
+    traveler: '誰が、どの方向に進みますか？',
+    lamp: 'その人や車に対する信号は、どの表示ですか？',
+  },
+  speedlimit: {
+    zone: '普通乗用車で走る道路には、どんな区分や設備がありますか？',
+    posted: 'その場所・時間・車に適用される最高速度の指定はありますか？',
+  },
+  seatbelt: {
+    seat: '誰のシートベルトですか？',
+    beltCase: '運転や着用に関して、どのような事情がありますか？',
+  },
+  drivephone: {
+    moving: '何に乗っていて、動いていますか？',
+    phoneUse: '通話や画面の見方はどれに当たりますか？',
+  },
+  drivealcohol: { scene: '確認したい人の行為と、酒気の状況を選んでください。' },
+  hardbrake: {
+    decel: 'どのように減速しましたか？',
+    necessity: '危険を防ぐため、ほかに安全な方法がない状況でしたか？',
+  },
+  sidebyside: {
+    formation: '何台で並んで走りますか？ 種類も確認してください。',
+    permission: 'その道路に並進できる標識・標示がありますか？',
+  },
   schoolbus: { bus: 'どんなバスが、どのように停車していますか？' },
   junction: {
     road: 'どちらかが優先道路ですか？ 道幅には明らかな違いがありますか？',
@@ -764,6 +789,8 @@ export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
   if (
     !(
       (rule.id === 'railstop' && (key === 'condition' || key === 'signal')) ||
+      (rule.id === 'sidebyside' && key === 'permission') ||
+      (rule.id === 'hardbrake' && key === 'necessity') ||
       (rule.id === 'bikestrip' && key === 'crowd')
     )
   )

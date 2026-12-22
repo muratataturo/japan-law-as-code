@@ -1,4 +1,12 @@
 export const titles: Record<string, string> = {
+  'road-pay': '給与の税目と生活道路の指定速度',
+  'signal-belt': '点滅信号の直進と運転席のベルト',
+  'signal-brake': '歩行者の赤点滅と車の急ブレーキ',
+  'cycle-devices': '自転車での画面注視と2台の並走',
+  'road-offer': '車両の貸与と同乗者のベルト',
+  'road-morning': '残酒不明と走行中の通話',
+  'cycle-group': 'ヘルメットと3台の並進・飲酒運転',
+  'road-centre': '中央線のある一般道と手持ち通話',
   'resident-compare': '同じ年税額を4期と12回で比較',
   'resident-salary': '給与天引きから各期額を試す',
   'resident-move': '転居後の課税先と第1期',

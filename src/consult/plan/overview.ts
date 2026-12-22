@@ -1,3 +1,4 @@
+import { travelIds } from '../../router/travel.ts'
 import { dutyIds } from '../../router/road-duties.ts'
 import { sources } from '../salary/sources.ts'
 import { cite } from '../../source.ts'
@@ -733,6 +734,51 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  lightphase: [
+    '直進する車や自転車は、赤の点滅では一時停止、黄の点滅では他の交通に注意して進みます。黄の点灯は、変わったときに近すぎて安全に止まれない場合を除き停止です。人の形の青点滅では横断を始められません。',
+    'traffic.7.1',
+    'trafficOrder.2.1',
+    'trafficOrder.2.4',
+    'trafficOrder.2.5',
+  ],
+  speedlimit: [
+    '普通乗用車は標識・標示による指定が優先です。2026年9月以降、高速自動車国道・自動車専用道路を除く一般道路で、指定がなく中央線・車両通行帯も法令上の往復分離もなければ上限は時速30キロです。道路の呼び名だけでは決まりません。',
+    'traffic.22.1',
+    'trafficOrder.11.1',
+    'trafficOrder.27.1',
+    'trafficOrder.27_2.1',
+    'traffic.70.1',
+  ],
+  seatbelt: [
+    '一般道でも後部座席を含む全席で原則着用です。運転者は自分で着用し、同乗者にも着用させます。後退の例外は運転者だけです。負傷や妊娠などは健康上の支障の有無も確認します。',
+    'traffic.71_3.1',
+    'traffic.71_3.2',
+    'trafficOrder.26_3_2.1',
+    'trafficOrder.26_3_2.2',
+  ],
+  drivephone: [
+    '自動車・原付・自転車の走行中は手持ちの携帯電話での通話と画面の注視が原則禁止です。固定した端末も注視はできません。操作は安全な場所に駐車してからにしてください。',
+    'traffic.71.1',
+    'traffic.70.1',
+  ],
+  drivealcohol: [
+    '酒気を帯びての運転は自転車も禁止です。車両や酒の提供、送迎を求めての同乗も条件により禁止されます。経過時間から運転の可否は判断できません。酒気が残る可能性があれば運転を避けてください。',
+    'traffic.65.1',
+    'traffic.65.2',
+    'traffic.65.3',
+    'traffic.65.4',
+  ],
+  hardbrake: [
+    '急停止や急激に速度を落とすブレーキは禁止されます。危険を防ぐためやむを得ないときには例外があります。',
+    'traffic.24.1',
+    'traffic.70.1',
+  ],
+  sidebyside: [
+    '自転車が横に並んで走るのは原則禁止です。並進できる指定のある道路で、普通自転車同士が2台で並ぶ場合には例外があります。',
+    'traffic.19.1',
+    'traffic.63_5.1',
+    'traffic.63_3.1',
+  ],
   schoolbus: [
     '児童等の乗降のため所定の方法で停車中の通学通園バスの側方を通るときは、徐行して安全を確認します。',
     'traffic.71.1',
@@ -1003,7 +1049,7 @@ export function showPrinciple(text: string, id: string) {
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
-  if (dutyIds.has(id) || wantsExplanation(text)) return true
+  if (travelIds.has(id) || dutyIds.has(id) || wantsExplanation(text)) return true
   if (id === 'salary') return false
   if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true
   if (

@@ -681,3 +681,23 @@ def main (args : List String) : IO Unit := do
   for i in [:367] do
     for days in [8,20] do
       emit "window" [i,days,inclusiveEnd i days]
+  for x in [:5] do
+    for y in [:11] do
+      emit "lightphase" [x,y,straightLight x y]
+  for x in [:8] do
+    for y in [:13] do
+      emit "speedlimit" [x,y,roadCeiling x y]
+  for x in [:4] do
+    for y in [:6] do
+      emit "seatbelt" [x,y,buckle x y]
+  for x in [:5] do
+    for y in [:5] do
+      emit "drivephone" [x,y,mobileUse x y]
+  for x in [:7] do
+    emit "drivealcohol" [x,alcoholParagraph x]
+  for x in [:4] do
+    for y in [:3] do
+      emit "hardbrake" [x,y,suddenBrake x y]
+  for x in [:5] do
+    for y in [:3] do
+      emit "sidebyside" [x,y,parallelRiding x y]

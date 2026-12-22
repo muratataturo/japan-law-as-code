@@ -1901,13 +1901,16 @@
         "crosspass-exact",
         "emergency-stop",
         "footcross-near",
+        "hardbrake-avoidable",
         "horn-point",
         "jamblock-jam",
         "junction-left",
+        "lightphase-cycle",
         "nopark-garage",
         "nostop-crosswalk",
         "railstop-clear",
         "schoolbus-boarding",
+        "sidebyside-forbidden",
         "slowzone-blind",
         "stopline-none",
         "unmarked-crossing",
@@ -1921,14 +1924,18 @@
         "crossyield",
         "emergency",
         "footcross",
+        "hardbrake",
         "horn",
         "jamblock",
         "junction",
+        "lightphase",
         "nopark",
         "nostop",
         "railstop",
         "schoolbus",
+        "sidebyside",
         "slowzone",
+        "speedlimit",
         "stopline",
         "unmarked",
         "walkedge"
@@ -1936,6 +1943,7 @@
       "fragments": [
         "#page=12",
         "#page=13",
+        "#page=25",
         "#page=45",
         "#page=47",
         "#page=48",
@@ -1944,7 +1952,10 @@
         "#page=55",
         "#page=57",
         "#page=58",
-        "#page=65"
+        "#page=65",
+        "#page=72",
+        "#page=93",
+        "#page=94"
       ],
       "type": "application/pdf",
       "bytes": 3254852,
@@ -1963,6 +1974,20 @@
       "bytes": 12970,
       "sha256": "93316b955697ff03f504629247e2c4d7b0731817736643779f517d6f06e1674a",
       "htmlTitle": "子供を守るチャイルドシート｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/anzen/seatbelt.html",
+      "examples": [
+        "seatbelt-rear"
+      ],
+      "rules": [
+        "seatbelt"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16567,
+      "sha256": "67146f8dd5c32a349b20890fda5d9d2579c555e939c574f63146ac7a09356130",
+      "htmlTitle": "全ての座席でシートベルトを着用しましょう｜警察庁Webサイト"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/202603.pdf",
@@ -2026,6 +2051,34 @@
       "htmlTitle": "自転車の新しい制度｜自転車ポータルサイト"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/insyu/info.html",
+      "examples": [
+        "drivealcohol-driver"
+      ],
+      "rules": [
+        "drivealcohol"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22719,
+      "sha256": "a2157cecdac2c8fc0ba9c9ceb99a871c7b84f0893c4e8943b3f9c88c928faeaa",
+      "htmlTitle": "みんなで守る「飲酒運転を絶対にしない、させない」｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/keitai/info.html",
+      "examples": [
+        "drivephone-call"
+      ],
+      "rules": [
+        "drivephone"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15257,
+      "sha256": "bd4a9daab2fff9f9cd5607dccecd169ee31cfba3c5c174c47153180dfe01e9f9",
+      "htmlTitle": "やめよう！運転中のスマートフォン・携帯電話等使用｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/oudanhodou/info.html",
       "examples": [
         "crossyield-intent"
@@ -2038,6 +2091,20 @@
       "bytes": 13973,
       "sha256": "02d3c53848208e0b5fd407169e027e40b26480f8966d827815f3ff58a0cd406c",
       "htmlTitle": "横断歩道は歩行者優先です｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
+      "examples": [
+        "speedlimit-local"
+      ],
+      "rules": [
+        "speedlimit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 3222644,
+      "sha256": "c0c39522241403a015fd15e40270fa08fae22f5861c3d1d9ce4d348f244b2c22",
+      "htmlTitle": "生活道路における自動車の法定速度が引き下げられます！！｜警察庁Webサイト"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",

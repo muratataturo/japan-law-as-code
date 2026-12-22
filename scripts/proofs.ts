@@ -751,6 +751,64 @@ function compare(line: string) {
       equal(d.values.check, z)
       break
     }
+
+    case 'lightphase':
+    case 'speedlimit':
+    case 'seatbelt':
+    case 'drivephone':
+    case 'drivealcohol':
+    case 'hardbrake':
+    case 'sidebyside': {
+      const indexes: Record<string, Record<string, string>> = {
+        lightphase: {
+          traveler: 'car cycle walk crossing review',
+          lamp: 'red blinkRed amber near blinkAmber green ahead walkRed walkBlink walkGreen review',
+        },
+        speedlimit: {
+          zone: 'local line divider motor motorway twoWay unknown review',
+          posted: 'none k20 k30 k40 k50 k60 k70 k80 k90 k100 k110 k120 review',
+        },
+        seatbelt: {
+          seat: 'driver front rear review',
+          beltCase: 'normal backing ill health pregnancy review',
+        },
+        drivephone: {
+          moving: 'car moped cycle stopped review',
+          phoneUse: 'call screen emergency carry review',
+        },
+        drivealcohol: { scene: 'drive cycle lend serve ride morning review' },
+        hardbrake: { decel: 'stop slow ordinary review', necessity: 'unavoidable avoidable review' },
+        sidebyside: { formation: 'pair many different unknown review', permission: 'yes no review' },
+      }
+      const facts: Record<string, string> = {}
+      const rule = getRule(kind)!
+      const fields = Object.entries(indexes[kind])
+      equal(raw.length, fields.length + 1)
+      fields.forEach(([field, labels], i) => {
+        const options = rule.fields[field]
+        assert.ok(options.type === 'choice')
+        const keys = labels.split(' ')
+        assert.deepEqual(Object.keys(options.choices), keys, kind + '.' + field)
+        facts[field] = keys[Number(raw[i])]
+      })
+      const d = decide(kind, facts)
+      const code = kind === 'drivealcohol' ? y : z
+      equal(d.status, code === 0 ? 'review' : 'calculated')
+      const expected =
+        code === 0
+          ? {}
+          : kind === 'lightphase'
+            ? { blocked: Number(code === 2), pause: Number(code === 3), caution: Number(code === 4) }
+            : kind === 'speedlimit'
+              ? { kph: code, posted: Number(y > 0) }
+              : kind === 'seatbelt'
+                ? { required: code - 1, own: Number(x === 0) }
+                : kind === 'drivealcohol'
+                  ? { banned: 1, paragraph: code }
+                  : { banned: code - 1 }
+      assert.deepEqual(d.values, expected, line)
+      break
+    }
     case 'resplace': {
       const moved = String(y).replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3')
       const r = decide(kind, { applicability, fiscal: x, moved })
@@ -1289,6 +1347,13 @@ try {
   assert.equal(counts.jamblock, 6)
   assert.equal(counts.schoolbus, 3)
   assert.equal(counts.junction, 4 * 2)
+  assert.equal(counts.lightphase, 55)
+  assert.equal(counts.speedlimit, 104)
+  assert.equal(counts.seatbelt, 24)
+  assert.equal(counts.drivephone, 25)
+  assert.equal(counts.drivealcohol, 7)
+  assert.equal(counts.hardbrake, 12)
+  assert.equal(counts.sidebyside, 15)
   assert.equal(counts.resplace, 199 * 5)
   assert.equal(counts.resbill, 10000 - 39)
   assert.equal(counts.respay, 10000 - 11)

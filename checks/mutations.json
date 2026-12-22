@@ -8155,6 +8155,256 @@
     ]
   },
   {
+    "file": "travel",
+    "title": "歩行者にも赤点滅で一時停止を命じる",
+    "before": "lamp === 'blinkRed' && !pedestrian",
+    "after": "lamp === 'blinkRed'",
+    "caught": [
+      "lightphase-walker"
+    ],
+    "differences": [
+      {
+        "id": "lightphase-walker",
+        "rule": "lightphase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "pause",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "人形の青点滅で横断開始を認める",
+    "before": " || lamp === 'walkBlink' || lamp === 'amber'",
+    "after": " || lamp === 'amber'",
+    "caught": [
+      "lightphase-human",
+      "lightphase-cross"
+    ],
+    "differences": [
+      {
+        "id": "lightphase-human",
+        "rule": "lightphase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "blocked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lightphase-cross",
+        "rule": "lightphase",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "blocked",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "生活道路の改正前の上限を使う",
+    "before": "zone === 'local' ? 30",
+    "after": "zone === 'local' ? 60",
+    "caught": [
+      "speedlimit-local"
+    ],
+    "differences": [
+      {
+        "id": "speedlimit-local",
+        "rule": "speedlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kph",
+            "expected": 30,
+            "actual": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "対面通行の本線にも100km/hを適用する",
+    "before": "zone === 'motorway' ? 100",
+    "after": "zone === 'motorway' || zone === 'twoWay' ? 100",
+    "caught": [
+      "speedlimit-opposite"
+    ],
+    "differences": [
+      {
+        "id": "speedlimit-opposite",
+        "rule": "speedlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kph",
+            "expected": 60,
+            "actual": 100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "後退なら同乗者も着用義務を免除する",
+    "before": "(driver && beltCase === 'backing')",
+    "after": "beltCase === 'backing'",
+    "caught": [
+      "seatbelt-passenger"
+    ],
+    "differences": [
+      {
+        "id": "seatbelt-passenger",
+        "rule": "seatbelt",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "完全停止している車にも通話・注視の禁止を適用する",
+    "before": "!stopped && (phoneUse === 'call' || phoneUse === 'screen')",
+    "after": "phoneUse === 'call' || phoneUse === 'screen'",
+    "caught": [
+      "drivephone-full-stop"
+    ],
+    "differences": [
+      {
+        "id": "drivephone-full-stop",
+        "rule": "drivephone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "酒と車両の提供を同じ項にする",
+    "before": "scene === 'lend' ? 2",
+    "after": "scene === 'lend' ? 3",
+    "caught": [
+      "drivealcohol-offer"
+    ],
+    "differences": [
+      {
+        "id": "drivealcohol-offer",
+        "rule": "drivealcohol",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "やむを得ない急ブレーキも禁止する",
+    "before": "sudden && necessity === 'avoidable'",
+    "after": "sudden",
+    "caught": [
+      "hardbrake-safe"
+    ],
+    "differences": [
+      {
+        "id": "hardbrake-safe",
+        "rule": "hardbrake",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "travel",
+    "title": "並進可の指定があれば3台でも許す",
+    "before": "tooMany || mixed || permission === 'no'",
+    "after": "mixed || permission === 'no'",
+    "caught": [
+      "sidebyside-three"
+    ],
+    "differences": [
+      {
+        "id": "sidebyside-three",
+        "rule": "sidebyside",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "resident",
     "title": "元日に新住所が確定した転居も旧住所で課税する",
     "before": "moved <= cutoff",

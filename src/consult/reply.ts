@@ -1,5 +1,6 @@
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
+import { travelReplies } from './travel-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
 import { centimeters } from './road.ts'
 import { entryField } from './fields.ts'
@@ -89,6 +90,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      travelReplies[rule.id + '.' + key] ??
       dutyReplies[rule.id + '.' + key] ??
       familyReplies[rule.id + '.' + key] ??
       residentReplies[rule.id + '.' + key]

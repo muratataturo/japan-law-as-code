@@ -43,6 +43,7 @@ import { Response } from './response.tsx'
 import { Summary, Readback } from './summary.tsx'
 import { References } from './references.tsx'
 import {
+  acknowledgeReview,
   begin,
   canPreviewSalary,
   confirm,
@@ -847,9 +848,8 @@ function Single({
                         related={related.length ? <GuideList items={related} /> : undefined}
                       />
                     )}
-                    {step.stage === 'question' && !session.editing && (
-                      <Readback session={session} recent={recent} edit={edit} />
-                    )}
+                    {(step.stage === 'question' || (step.stage === 'review' && !session.last)) &&
+                      !session.editing && <Readback session={session} recent={recent} edit={edit} />}
                     {plan && step.stage === 'question' && (
                       <Links plan={plan} apply={(id) => update(reuse(plan, id))} />
                     )}
@@ -924,6 +924,15 @@ function Single({
                       />
                     )}
                   </div>
+                  {plan && step.stage === 'review' && !session.last && !!session.proposed.length && (
+                    <button
+                      type="button"
+                      className="button soft plan-finish"
+                      onClick={() => update(acknowledgeReview(plan))}
+                    >
+                      読み取った条件を確認しました
+                    </button>
+                  )}
                   {(shown || step.stage === 'review') && !session.editing && (
                     <FollowUp
                       independent={(text) => go(addIndependent(conversation, text))}

@@ -1,3 +1,4 @@
+import { travelIds, travelRequests, travelClauses } from '../../router/travel.ts'
 import {
   bicycleOnFoot,
   pushingNotice,
@@ -26,6 +27,35 @@ const cues: Record<string, RegExp> = {
 }
 export function roadTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
   const scope = roadScope(s)
+  const travel = travelRequests(s)
+  for (const id of travelIds) {
+    const trigger = travel.get(id)
+    if (!trigger) {
+      topics.delete(id)
+      continue
+    }
+    const clauses = travelClauses(s).filter((part) => travelRequests(part).has(id))
+    if (
+      clauses.some(
+        (part) =>
+          /平成|昭和|令和(?:元|[1-7一二三四五六七])年|(?:19\d\d|20[01]\d|202[0-5])年|(?:改正|施行)前|来年|昨年|去年|当時|旧法/.test(
+            part,
+          ) ||
+          (id === 'speedlimit' &&
+            /(?:2026|令和[8八])年(?:0?[1-8]|[一二三四五六七八])月|9月(?:1日)?より前|8月以前/.test(part)),
+      )
+    ) {
+      topics.delete(id)
+      withheld.push(id)
+      notices.push(
+        id === 'speedlimit'
+          ? '普通乗用車の最高速度は2026年9月1日以降の区分で確認します。改正前は対象外です。'
+          : '過去の交通ルールや将来の改正は対象外です。判定の基準日を確認してください。',
+      )
+      continue
+    }
+    topics.set(id, trigger)
+  }
   const requests = dutyRequests(s)
   for (const id of dutyIds) {
     const trigger = requests.get(id)

@@ -4,6 +4,26 @@
 
 [道路の質問をまとめて聞く](road-questions.md)では、乗り物の聞き返し、スマホ・イヤホン・傘の扱い、事故と道路損傷の連絡先、出典の保存を画面で確認できます。
 
+## 信号や最高速度などを確認する
+
+[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)に質問を入れ、提案された条件を確認・訂正します。次の事例リンクから同じ入力、該当する条文、判断の手順までたどれます。
+
+| 質問例 | 分けて確認する条件 | 試せる事例 |
+| --- | --- | --- |
+| 赤点滅は止まる？ | 該当する対面信号と、直進する車両・横断を始める歩行者を区別。黄の点灯は、信号が変わった時点で安全に停止できるかを確認 | [自転車と歩行者](https://muratataturo.github.io/japan-law-as-code/#pair/lightphase-cycle/lightphase-walker)・[黄の点灯の例外](https://muratataturo.github.io/japan-law-as-code/#case/lightphase-near) |
+| 生活道路は30キロ制限？ | 2026年9月1日以降の普通乗用車。標識や標示の指定、道路の区分、中央線・車両通行帯・往復分離を確認。道の呼び名や質問中の数字だけでは決めない | [指定なしと40km/hの指定あり](https://muratataturo.github.io/japan-law-as-code/#pair/speedlimit-local/speedlimit-marked)・[道路区分が不明](https://muratataturo.github.io/japan-law-as-code/#case/speedlimit-unknown) |
+| バック中も後席はベルトが必要？ | 後退の例外は運転者本人。同乗者の疾病や健康上の事情などは別に確認 | [運転者と後席](https://muratataturo.github.io/japan-law-as-code/#pair/seatbelt-backing/seatbelt-passenger) |
+| 固定したスマホを注視していい？ | 通話と注視、走行と完全停止を区別。短い視線が注視に当たるかを秒数から推定しない | [自転車での注視](https://muratataturo.github.io/japan-law-as-code/#case/drivephone-gaze)・[短い視線](https://muratataturo.github.io/japan-law-as-code/#case/drivephone-short) |
+| お酒を飲んだ翌朝、運転していい？ | 時間だけで酒気の有無を決めない。運転に加えて車の貸与、酒の提供、送迎を求めて同乗する条件を区別 | [残酒が不明](https://muratataturo.github.io/japan-law-as-code/#case/drivealcohol-sleep)・[同乗](https://muratataturo.github.io/japan-law-as-code/#case/drivealcohol-ask) |
+| 急ブレーキが違反になるのは？ | 急停止・急減速の別と、危険防止のためやむを得なかったかを確認 | [回避できた場合とやむを得ない場合](https://muratataturo.github.io/japan-law-as-code/#pair/hardbrake-avoidable/hardbrake-safe) |
+| 自転車は何台並んで走れる？ | 並進可の指定、普通自転車か、2台か。3台以上なら指定が未確認でも例外にならない | [2台と3台](https://muratataturo.github.io/japan-law-as-code/#pair/sidebyside-pair/sidebyside-three) |
+
+[警察庁の教則](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=93)、[生活道路](https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html)、[シートベルト](https://www.npa.go.jp/bureau/traffic/anzen/seatbelt.html)、[端末の使用](https://www.npa.go.jp/bureau/traffic/keitai/info.html)、[飲酒運転](https://www.npa.go.jp/bureau/traffic/insyu/info.html)を参照。現地の表示、危険の有無、酒気や健康状態をソフトウェアで認定できません。事故の責任・処分や反則金の額も判定の対象外です。
+
+[事例65件](../src/examples/travel.ts)のうち7件は公的な表や解説から条件を構成したものです。公的機関が作成・認証した判定ではありません。[全242組の独立した判定表](../checks/travel.ts)と[Leanの13定理](../proofs/README.md)を使い、保留82組と計算160組を確認しました。[既存1,276件](../checks/versions-travel.json)では判定・数値・説明・適用範囲・基準日・引用に変化はありません。
+
+[口語84問と対象外の例](../test/travel.test.ts)は開発中に読み取りを直した文です。初見時は84問中60問で目的の判定を選択しました。修正後は84問に加え、7テーマを組み合わせた全42順で、別の質問から条件を取り違えないかを検査します。これらは回帰テストであり、未知の質問の精度推定には使えません。
+
 ## 歩く人、止まっている車、走っている車を分ける
 
 [相談する](https://muratataturo.github.io/japan-law-as-code/#ask)で次の文を試せます。横断歩道が同じでも、何をしようとしているかで要件が違います。
@@ -62,7 +82,7 @@
 
 ## 初回の道路交通・年齢ルールと法令版の照合
 
-同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した35条91項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
+同じ基準日を指定して取得した[2回の索引](../data/catalog-followup.md)で、道路交通法の[前の版](https://laws.e-gov.go.jp/law/335AC0000000105/20260721_508AC0000000052)と[採用版](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)の改正IDが異なりました。今回採用した42条107項について、改正IDを指定して両方を取得し、[抽出後の本文、見出し、項番号とハッシュ](../data/selected-revisions.json)が同一であることを確認しました。対象を追加するときは再確認が必要です。オンラインの再実行は `npm run sources:verify`、保存版の照合は `npm run sources:check` です。
 
 - [64の追加事例](../src/examples/road.ts)は公的資料から作成した仮定と独自の境界値・異常値です。[以前の286事例の再実行](../checks/versions-road-2026-12-20.json)で判定、数値、文言、適用範囲、基準日、引用の差は0件でした。版を含めたログ全体のハッシュは変わります。
 - [Lean](../proofs/JapanLaw.lean)では今回12定理を追加し、[比較用の具体例](../proofs/Compare.lean)8,936行を増やしました。年齢・居場所などの事実を認定する工程や、自然文を読む工程は証明に含みません。

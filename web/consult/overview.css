@@ -293,12 +293,16 @@
   border-radius: 7px;
   background: #e9f3ec;
 }
-.plan-candidates:has(b + b) > b {
+.plan-candidates > b {
   flex: 1 1 100%;
   display: flex;
   justify-content: space-between;
   gap: 0 8px;
   flex-wrap: wrap;
+}
+.plan-candidates b > span:first-child {
+  color: #456557;
+  font-weight: 500;
 }
 .plan-candidates b > span:last-child {
   font-variant-numeric: tabular-nums;

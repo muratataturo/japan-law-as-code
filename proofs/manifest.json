@@ -214,5 +214,18 @@
   ["pension_three_parts", ["respension"], "仮徴収額と本徴収3回の合計は年税額、後続は百円単位で初回との差は300円未満"],
   ["pension_overpayment", ["respension"], "年税額を超えて仮徴収した場合に限り通常の本徴収計算をしない"],
   ["lump_strict", ["resexit"], "一括徴収の支払条件は残額を厳密に上回る場合に限り、同額では満たさない"],
-  ["lump_months", ["resexit"], "申出なしは1〜4月だけ対象、申出ありでも5月は除く"]
+  ["lump_months", ["resexit"], "申出なしは1〜4月だけ対象、申出ありでも5月は除く"],
+  ["blink_red_vehicle", ["lightphase"], "赤点滅で一時停止になるのは普通車・自転車の直進"],
+  ["flash_distinctions", ["lightphase"], "歩行者の赤点滅・人形の青点滅と黄点滅の効力を区別する"],
+  ["amber_exception", ["lightphase"], "黄灯の停止不能の例外と直進できる青矢印を区別する"],
+  ["speed_sign_first", ["speedlimit"], "有効な指定最高速度があれば道路の法定速度に先立つ"],
+  ["speed_default_roads", ["speedlimit"], "指定のない普通乗用車で30・60・100km/hとなる区分と指定不明の保留"],
+  ["belt_backing", ["seatbelt"], "後退の例外は運転者に限り、妊娠のみと健康上不適当を区別する"],
+  ["belt_passenger", ["seatbelt"], "助手席と後部座席で着用させる義務の条件が一致する"],
+  ["phone_scope", ["drivephone"], "走行中の手持ち通話と画面注視を禁止する条件"],
+  ["phone_rescue", ["drivephone"], "緊急通話の例外を画面注視には適用しない"],
+  ["alcohol_roles", ["drivealcohol"], "酒気帯び運転と提供・同乗を条項ごとに区別し、残酒不明を保留する"],
+  ["brake_necessity", ["hardbrake"], "危険防止の必要性と急停止・急減速の禁止の対応"],
+  ["parallel_only_pair", ["sidebyside"], "並進できる例外は指定のある普通自転車2台に限る"],
+  ["parallel_exclusion", ["sidebyside"], "3台以上などの除外と、車種不明でも指定なしなら禁止される場合"]
 ]

@@ -66,7 +66,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
     for (const [action, id] of Object.entries(examples)) {
       const q = bike + 'で' + action
       assert.deepEqual(advice(q), [id], q)
-      assert.deepEqual(selected(q), [], q)
+      assert.deepEqual(selected(q), id === 'bike-phone' ? ['drivephone'] : [], q)
     }
   }
   for (const first of [

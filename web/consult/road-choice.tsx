@@ -1,0 +1,77 @@
+import { CircleHelp, ArrowUp, Check, ChevronRight } from 'lucide-react'
+import './road-choice.css'
+
+const signals: Record<string, string> = {
+  red: 'stop',
+  blinkRed: 'stop',
+  amber: 'wait',
+  near: 'wait',
+  blinkAmber: 'wait',
+  green: 'go',
+  ahead: 'go',
+  walkRed: 'stop',
+  walkBlink: 'go',
+  walkGreen: 'go',
+}
+
+function SignalMark({ value }: { value: string }) {
+  const state = signals[value]
+  if (!state) return <CircleHelp aria-hidden="true" size={22} />
+  const flash = ['blinkRed', 'blinkAmber', 'walkBlink'].includes(value)
+  return (
+    <i aria-hidden="true" className="lamp-mark" data-color={state} data-blink={flash || undefined}>
+      {value === 'ahead' ? (
+        <ArrowUp size={19} strokeWidth={3} />
+      ) : value.startsWith('walk') ? (
+        <svg viewBox="0 0 20 24" width="16" height="19" fill="none">
+          <circle cx={value === 'walkRed' ? 10 : 11} cy="4" r="2.4" fill="currentColor" />
+          <path
+            d={
+              value === 'walkRed'
+                ? 'M5 14V9Q5 8 7 8H13Q15 8 15 9V14M8 9V21M12 9V21M10 9V15'
+                : 'M3 13L6 9L10 8L14 12L17 13 M11 9L9 14L14 16L16 21 M9 14L7 18L3 21 M9 9L8 14'
+            }
+            stroke="currentColor"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      ) : null}
+    </i>
+  )
+}
+
+// Keep the complete answer as the accessible name. Illustrations are
+// decorative and never used to infer a legal category from a photograph.
+export function RoadChoice({
+  kind,
+  value,
+  label,
+  checked,
+}: {
+  kind: 'speed' | 'light'
+  value: string
+  label: string
+  checked: boolean
+}) {
+  const speed = kind === 'speed' && /^k\d+$/.test(value)
+  if (speed)
+    return (
+      <>
+        <span className="sr-only">{label}</span>
+        <b className="limit-symbol" aria-hidden="true">
+          {value.slice(1)}
+        </b>
+        <em aria-hidden="true">km/h</em>
+        {checked && <Check size={16} aria-hidden="true" />}
+      </>
+    )
+  return (
+    <>
+      {kind === 'light' && <SignalMark value={value} />}
+      <span>{label}</span>
+      {checked ? <Check size={17} /> : <ChevronRight size={17} />}
+    </>
+  )
+}

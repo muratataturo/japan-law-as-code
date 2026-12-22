@@ -1744,4 +1744,100 @@ theorem lump_months (m : Nat) (hm : 1 ≤ m) (hy : m ≤ 12) (asked : Bool) :
     (lumpWindow m true = true ↔ m ≠ 5) ∧ lumpWindow 5 asked = false := by
   simp [lumpWindow] <;> omega
 
+-- 道路交通。選択肢の番号は Compare.lean と scripts/proofs.ts の接続部で検査する。
+-- 0 は保留。信号は 1 通過、2 進行禁止、3 一時停止、4 注意して進む。
+-- 通行者は普通車、自転車、歩行者、横断歩道の普通自転車、要確認の順。
+def straightLight (who lamp : Nat) : Nat :=
+  if who ≥ 4 ∨ lamp ≥ 10 then 0
+  else if lamp ≥ 7 then
+    if who < 2 then 0 else if lamp = 9 then 1 else 2
+  else if who = 3 then 0
+  else if lamp = 1 then if who = 2 then 4 else 3
+  else if lamp = 4 then 4
+  else if lamp = 0 ∨ lamp = 2 then 2
+  else if who = 2 ∧ lamp ≠ 5 then 0
+  else 1
+
+theorem blink_red_vehicle : ∀ w : Fin 5, ∀ l : Fin 11,
+    straightLight w.val l.val = 3 ↔ (w.val < 2 ∧ l.val = 1) := by decide
+
+theorem flash_distinctions :
+    straightLight 2 1 = 4 ∧ straightLight 2 8 = 2 ∧ straightLight 3 8 = 2 ∧
+    ∀ w : Fin 3, straightLight w.val 4 = 4 := by decide
+
+theorem amber_exception : ∀ w : Fin 2,
+    straightLight w.val 2 = 2 ∧ straightLight w.val 3 = 1 ∧
+    straightLight w.val 0 = 2 ∧ straightLight w.val 6 = 1 := by decide
+
+-- 速度の指定を 0 なし・1～11 は時速20～120、12 不明に符号化。
+-- 普通乗用車。他の車両区分 (7) と道路区分だけ不明 (6) を区別。
+def roadCeiling (zone sign : Nat) : Nat :=
+  if zone ≥ 7 ∨ sign ≥ 12 then 0
+  else if sign > 0 then 10 * (sign + 1)
+  else if zone = 6 then 0
+  else if zone = 4 then 100
+  else if zone = 0 then 30
+  else 60
+
+theorem speed_sign_first (zone sign : Nat) (car : zone < 7) (pos : 1 ≤ sign) (known : sign ≤ 11) :
+    roadCeiling zone sign = 10 * (sign + 1) := by
+  simp [roadCeiling, Nat.not_le.mpr car, show ¬ (12 ≤ sign) by omega, show sign > 0 by omega]
+
+theorem speed_default_roads : ∀ z : Fin 8,
+    (roadCeiling z.val 0 = 30 ↔ z.val = 0) ∧
+    (roadCeiling z.val 0 = 100 ↔ z.val = 4) ∧
+    (roadCeiling z.val 0 = 60 ↔ z.val ∈ [1,2,3,5]) ∧ roadCeiling z.val 12 = 0 := by decide
+
+-- 以下では 1 は義務・禁止なし、2 はあり。
+def buckle (seat reason : Nat) : Nat :=
+  if seat ≥ 3 ∨ reason ≥ 5 then 0
+  else if reason = 2 ∨ reason = 3 ∨ (seat = 0 ∧ reason = 1) then 1 else 2
+
+theorem belt_backing : ∀ s : Fin 3,
+    (buckle s.val 1 = 1 ↔ s.val = 0) ∧ buckle s.val 4 = buckle s.val 0 ∧
+    buckle s.val 4 = 2 ∧ buckle s.val 3 = 1 := by decide
+
+theorem belt_passenger : ∀ x : Fin 6, buckle 1 x.val = buckle 2 x.val := by decide
+
+def mobileUse (vehicle action : Nat) : Nat :=
+  if vehicle ≥ 4 ∨ action ≥ 4 then 0
+  else if vehicle = 3 then 1
+  else if action = 0 ∨ action = 1 then 2 else 1
+
+theorem phone_scope : ∀ v : Fin 5, ∀ a : Fin 5,
+    mobileUse v.val a.val = 2 ↔ (v.val < 3 ∧ a.val < 2) := by decide
+
+theorem phone_rescue : ∀ v : Fin 3, mobileUse v.val 2 = 1 ∧ mobileUse v.val 1 = 2 := by decide
+
+-- 道交法65条。該当項の番号を返す。残酒不明から運転可を出さない。
+def alcoholParagraph (act : Nat) : Nat :=
+  if act < 2 then 1 else if act < 5 then act else 0
+
+theorem alcohol_roles : ∀ a : Fin 7,
+    (alcoholParagraph a.val = 1 ↔ a.val < 2) ∧
+    (alcoholParagraph a.val = 0 ↔ a.val ≥ 5) ∧
+    (2 ≤ a.val ∧ a.val < 5 → alcoholParagraph a.val = a.val) := by decide
+
+def suddenBrake (kind reason : Nat) : Nat :=
+  if kind = 2 then 1
+  else if kind ≥ 3 ∨ reason ≥ 2 then 0
+  else if reason = 1 then 2 else 1
+
+theorem brake_necessity : ∀ k : Fin 4, ∀ r : Fin 3,
+    (suddenBrake k.val r.val = 2 ↔ k.val < 2 ∧ r.val = 1) ∧
+    (suddenBrake k.val r.val = 1 ↔ k.val = 2 ∨ (k.val < 2 ∧ r.val = 0)) := by decide
+
+-- 0 普通2台、1 3台以上、2 普通以外を含む、3 種類不明の2台、4 不明。
+def parallelRiding (group sign : Nat) : Nat :=
+  if group ≥ 4 then 0
+  else if group = 0 ∧ sign = 0 then 1
+  else if group = 1 ∨ group = 2 ∨ sign = 1 then 2 else 0
+
+theorem parallel_only_pair : ∀ g : Fin 5, ∀ s : Fin 3,
+    parallelRiding g.val s.val = 1 ↔ g.val = 0 ∧ s.val = 0 := by decide
+
+theorem parallel_exclusion : ∀ s : Fin 3,
+    parallelRiding 1 s.val = 2 ∧ parallelRiding 2 s.val = 2 ∧
+    (parallelRiding 3 s.val = 2 ↔ s.val = 1) := by decide
+
 end JapanLaw

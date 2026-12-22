@@ -4,6 +4,8 @@ import type { PairOffer } from './pay-comparison.tsx'
 import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
+import { travelReplies } from '../../src/consult/travel-inputs.ts'
+import { RoadChoice } from './road-choice.tsx'
 import { dutyReplies } from '../../src/consult/road-duty-inputs.ts'
 import { acceptsText, entryField } from '../../src/consult/fields.ts'
 import { useEffect, useRef, useState } from 'react'
@@ -27,7 +29,7 @@ function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
-    const replies = dutyReplies[rule.id + '.' + id]
+    const replies = dutyReplies[rule.id + '.' + id] ?? travelReplies[rule.id + '.' + id]
     if (replies)
       return (
         '例　' +
@@ -92,6 +94,12 @@ export function Response({
   }, [reading])
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
+  const roadChoice =
+    rule.id === 'speedlimit' && id === 'posted'
+      ? 'speed'
+      : rule.id === 'lightphase' && id === 'lamp'
+        ? 'light'
+        : undefined
   const pay = rule.id === 'salary'
   const profile = pay && id === 'profile'
   const year =
@@ -168,6 +176,7 @@ export function Response({
             (isChoice && !place ? 'picker-answers' : 'quick-answers') +
             (shortRow ? ' short-row' : '')
           }
+          data-road-choice={roadChoice}
           role="group"
           aria-label={field.label + 'の選択肢'}
         >
@@ -179,9 +188,21 @@ export function Response({
               aria-pressed={value === o.value}
               onClick={() => reply(o.value)}
             >
-              <span>{o.label}</span>
+              {roadChoice ? (
+                <RoadChoice
+                  kind={roadChoice}
+                  value={String(o.value)}
+                  label={o.label}
+                  checked={value === o.value}
+                />
+              ) : (
+                <span>{o.label}</span>
+              )}
               {hasCalendar && <small>{String(o.value).replaceAll('-', '/')}</small>}
-              {isChoice && !place && (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
+              {isChoice &&
+                !place &&
+                !roadChoice &&
+                (value === o.value ? <Check size={17} /> : <ChevronRight size={17} />)}
             </button>
           ))}
         </div>
