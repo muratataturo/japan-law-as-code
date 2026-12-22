@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
+import { residentViews } from '../src/consult/resident-views.ts'
 import { guides, guideLinks, guidesFor } from '../src/consult/guides.ts'
 import { guideRecord, verifyGuide } from '../src/guide-record.ts'
 import { verifyArticle } from '../src/article-record.ts'
@@ -261,6 +262,7 @@ const examples: Record<string, string> = {
   'estate-threshold': '相続税がかかるのは遺産いくらから？',
   'tax-year-local': '住民税の非課税世帯はいつの所得で判定しますか',
   'untaxed-income': '非課税所得には何がありますか',
+  'tax-slip': '納付書の税目の見方が分かりません',
   'tax-return-desk': '所得税の確定申告書の提出先はどこですか',
   'gift-number': '贈与税申告書にマイナンバーを書くのはいつからですか',
   'money-from-firm': '法人から個人への贈与にも贈与税はかかりますか',
@@ -321,7 +323,10 @@ async function read(v: VolumeEntry) {
 }
 test('手続の案内を再現する。窓口や書類だけなら個別計算を始めず、遅れた申請には開始月・期限の確認を添える', async () => {
   assert.equal(new Set(guides.map((g) => g.id)).size, guides.length)
-  assert.deepEqual(new Set(guides.flatMap((g) => g.sources)), new Set(Object.keys(guideLinks)))
+  assert.deepEqual(
+    new Set([...guides, ...Object.values(residentViews)].flatMap((g) => g.sources)),
+    new Set(Object.keys(guideLinks)),
+  )
   for (const g of guides) {
     const question = examples[g.id]
     assert.ok(question, g.id)
@@ -679,4 +684,48 @@ test('児童手当の電子申請停止は自治体と日付を限定し、手�
     '世田谷区の転出届はマイナポータルで提出可能？',
   ])
     assert.ok(!guidesFor(q).some((g) => g.id === 'setagaya-application'), q)
+})
+
+test('住民税などの説明と出典を全種類復元する。表示の差し替えや任意のID・URLを拒む', async () => {
+  const cache = new Map<string, ReturnType<typeof read>>()
+  const fetchLocal = (v: VolumeEntry) => {
+    if (!cache.has(v.sha256)) cache.set(v.sha256, read(v))
+    return cache.get(v.sha256)!
+  }
+  for (const view of Object.keys(residentViews) as (keyof typeof residentViews)[]) {
+    const { id, title, answer, limit, sources, refs } = residentViews[view]
+    const data = await guideRecord(id, fetchLocal, view)
+    const plain = await guideRecord(id, fetchLocal)
+    assert.equal(data.id, id)
+    assert.equal(data.view, view)
+    assert.deepEqual(data.guidance, { title, answer, limit })
+    assert.deepEqual(
+      data.sources,
+      sources.map((s) => guideLinks[s]),
+    )
+    assert.equal(data.references.length, refs.length)
+    for (const x of data.references) assert.ok(await verifyArticle(x, fetchLocal))
+    assert.equal(await verifyGuide(JSON.parse(JSON.stringify(data)), fetchLocal), true)
+    assert.equal(await verifyGuide(plain, fetchLocal), true)
+    const { view: _removed, ...stripped } = data
+    for (const bad of [
+      stripped,
+      { ...data, view: 'on-foot' },
+      { ...data, view: 'constructor' },
+      { ...data, view: '__proto__' },
+      { ...data, view: ['side-collection'] },
+      { ...data, id: 'bike-stop' },
+      { ...data, question: '保存しない文字列' },
+      { ...data, guidance: plain.guidance },
+      { ...plain, view },
+      ...(['title', 'answer', 'limit'] as const).map((k) => ({
+        ...data,
+        guidance: { ...data.guidance, [k]: data.guidance[k] + '。' },
+      })),
+      { ...data, sources: [{ ...data.sources[0], url: 'https://example.org' }, ...data.sources.slice(1)] },
+      { ...data, references: data.references.slice(1) },
+    ])
+      assert.equal(await verifyGuide(bad, fetchLocal), false, view)
+    await assert.rejects(guideRecord('bike-stop', fetchLocal, view))
+  }
 })

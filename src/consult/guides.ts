@@ -12,6 +12,8 @@ import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
+import { residentDetail, type ResidentView } from './resident-views.ts'
+import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { residentGuides } from './resident-guides.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
@@ -29,7 +31,7 @@ export type Guidance = {
   refs: string[]
   sources: SourceKey[]
 }
-export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' } & (
+export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | ResidentView } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -321,6 +323,8 @@ export function guidesFor(text: string) {
     .filter(Boolean)
   const continuesReview = lines.map((line, i) => i > 0 && reviewContinuation(line, lines[i - 1]))
   const pension = pensionContext(q).tags
+  const phrases = residentPhrases(lines)
+  const resident = phrases.map(residentContext)
   const road = roadAnswers(q)
   const employment = employmentAnswers(q)
   const matched = guides.filter((g) => {
@@ -340,6 +344,8 @@ export function guidesFor(text: string) {
     if (g.id === 'leave-hours' && employment.has('leave-count')) return false
     if (g.exclude?.test(q)) return false
     return lines.some((line, i) => {
+      if (resident[i].avoid.has(g.id)) return false
+      if (resident[i].answers.has(g.id)) return true
       const prev = lines[i - 1]
       if (
         continuesReview[i] &&
@@ -388,7 +394,16 @@ export function guidesFor(text: string) {
   return matched.map((g) => {
     if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
     if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)
-    return g
+    if (!g.id.startsWith('resident-') || !('topic' in g)) return g
+    return residentDetail(
+      g,
+      phrases.filter(
+        (line, i) =>
+          !resident[i].avoid.has(g.id) &&
+          (resident[i].answers.has(g.id) ||
+            (g.topic.test(line) && g.goal.test(line) && !g.excludeClause?.test(line))),
+      ),
+    )
   })
 }
 export function resolveRef(ref: string) {

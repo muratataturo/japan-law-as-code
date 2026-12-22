@@ -5,6 +5,19 @@ import type { Guide } from './guides.ts'
 // These answers never infer an income, the taxpayer or an applicable exemption.
 export const taxGuides: Guide[] = [
   {
+    id: 'tax-slip',
+    topic: /納付書|納税通知書|納付通知書/,
+    goal: /税目(?:が|は|の|を)?(?:どこ|見方|分か[らり]|わか[らり]|不明|確認|見つから)|何の税|何の分|どの税金|何税|何を払う書類/,
+    excludeClause: /確定申告書|法人税|登記|督促|偽物|詐欺/,
+    title: '納付書の「税目」と対象の年度を確かめます',
+    answer:
+      'まず発行元と書類の表題を確認し、「税目」「年度」「期別」「納期限」を探してください。横浜市の様式では書類の中ほどに税目と年度の欄があります。大阪市の個人市民税等の例では、納税通知書と課税明細書を分けて見ます。',
+    limit:
+      '自治体や税目で様式は変わります。金額の根拠や支払いの要否が不明なら、発行元の公式サイトで窓口を確かめて問い合わせてください。ここには氏名や通知書番号、口座情報を入力する必要はありません。',
+    refs: [],
+    sources: ['taxSlipSample', 'residentSample'],
+  },
+  {
     id: 'taito-person',
     topic: /住民税|区民税/,
     goal: /非課税(?:世帯|になる|となる|の基準|の条件|の要件|に当た|に該当|ですか|[？?。]|$)|いくら(?:から|まで)非課税/,
@@ -68,7 +81,7 @@ export const taxGuides: Guide[] = [
     limit:
       '給付や学費の支援などで使う課税年度、基準日、世帯の範囲は制度ごとに違います。案内書に書かれた年度と自治体の課税証明書を照合してください。',
     refs: ['localTax.313.1', 'localTax.318.1'],
-    sources: ['residenceYear'],
+    sources: ['residenceYear', 'residentJobless'],
   },
   {
     id: 'untaxed-income',
@@ -86,7 +99,7 @@ export const taxGuides: Guide[] = [
   {
     id: 'tax-return-desk',
     topic: /所得税(?:の)?(?:確定)?申告|確定申告(?:書)?|申告書.{0,10}所得税/,
-    goal: /どこ(?:に|へ|の)(?:出|申告|提出|送|税務署|郵送)|どちら(?:に|へ|の)(?:出|申告|提出|送|税務署|郵送)|提出先|所轄|納税地|どこで申告/,
+    goal: /どこ(?:に|へ|の)(?:出|申告|提出|送|税務署|郵送)|どちら(?:に|へ|の)(?:出|申告|提出|送|税務署|郵送)|提出先|所轄|納税地|どこで(?:申告|行い|行う|でき|すれ)/,
     excludeClause: /準確定|還付金の?振込|相続税|贈与税|法人税|消費税|住民税の?申告|非居住者/,
     title: '所得税の確定申告書は提出時の納税地で確認します',
     answer:

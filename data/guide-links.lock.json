@@ -1877,5 +1877,68 @@
     "sha256": "ce0e7c9d38926e8353bafbf82be024625045b2367b89d94cf36b738f7288b2b9",
     "bytes": 23384,
     "checked": "2026-12-22"
+  },
+  "residentParts": {
+    "title": "大阪市　個人市民税の概要、市と府の課税と徴収",
+    "url": "https://www.city.osaka.lg.jp/zaisei/page/0000370518.html",
+    "sha256": "cd4aa80c2d75727a19256a1b2db89c29ab1ab4766d46418d1d065619f744fda7",
+    "bytes": 44332,
+    "checked": "2026-12-22"
+  },
+  "residentMultiplePay": {
+    "title": "横浜市　給与所得が複数ある場合の個人住民税の徴収方法",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/choushuhouhou.html",
+    "sha256": "6250ec93f2810101a280f54b25a8a6213774d376039ac2f4bcef27b42b3a66e2",
+    "bytes": 57250,
+    "checked": "2026-12-22"
+  },
+  "residentWhole": {
+    "title": "横浜市　全期分・各期分の納付書の使い分け",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/1234.html",
+    "sha256": "e9a837ac4fbcd86a2af65aef9030aa83a7f952b65d7bedcf9d7c12e25b330a02",
+    "bytes": 45133,
+    "checked": "2026-12-22"
+  },
+  "salaryReturn": {
+    "title": "国税庁「No.1900 給与所得者で確定申告が必要な人」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm",
+    "sha256": "68ad70cadf7276e27ac84c26ff4b56e5af0d96513581465d89f2601bd6567ee5",
+    "bytes": 17785,
+    "checked": "2026-12-22"
+  },
+  "residentSideIncome": {
+    "title": "横浜市　給与以外に副収入がある場合の住民税の申告",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/faq/answer2.html",
+    "sha256": "dca0647a8d5d10c864350b5f329a9d9a42dd9fd145b4f13c5fc2d45b507a8f5f",
+    "bytes": 51226,
+    "checked": "2026-12-22"
+  },
+  "residentJobless": {
+    "title": "広島市　今年は働いていない場合の個人住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028125/1028126/1003134.html",
+    "sha256": "e401e35568df4680c970891b83e33451662472acf9fb0d616f79ecaac18be420",
+    "bytes": 46359,
+    "checked": "2026-12-22"
+  },
+  "medicalDeduction": {
+    "title": "国税庁「No.1120 医療費を支払ったとき（医療費控除）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm",
+    "sha256": "abb64964ade244ea16c2d73a47bd71ea06a674a06a5eb502fc0a96a15080dae4",
+    "bytes": 27990,
+    "checked": "2026-12-22"
+  },
+  "residentSample": {
+    "title": "大阪市　納税通知書（1枚目）の見方（PDF）",
+    "url": "https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000394/394590/mikata.pdf",
+    "sha256": "b5a9b7ca56ce559408dec10c4285ae96634fb2aa419f53f4493f151f355d35cf",
+    "bytes": 332801,
+    "checked": "2026-12-22"
+  },
+  "taxSlipSample": {
+    "title": "横浜市　納税通知書・納付書兼納付済通知書の様式（PDF）",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/shizeikanren/shizei-yoshiki-yoko.files/0017_20251001.pdf",
+    "sha256": "9fdc32be5790f5965ef786289a40d9d6de9f406686e8db60de1122d1ec632f3f",
+    "bytes": 193864,
+    "checked": "2026-12-22"
   }
 }

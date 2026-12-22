@@ -1050,5 +1050,41 @@
   "pedalPolice": {
     "title": "警視庁「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html"
+  },
+  "residentParts": {
+    "title": "大阪市　個人市民税の概要、市と府の課税と徴収",
+    "url": "https://www.city.osaka.lg.jp/zaisei/page/0000370518.html"
+  },
+  "residentMultiplePay": {
+    "title": "横浜市　給与所得が複数ある場合の個人住民税の徴収方法",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/choushuhouhou.html"
+  },
+  "residentWhole": {
+    "title": "横浜市　全期分・各期分の納付書の使い分け",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/1234.html"
+  },
+  "salaryReturn": {
+    "title": "国税庁「No.1900 給与所得者で確定申告が必要な人」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1900.htm"
+  },
+  "residentSideIncome": {
+    "title": "横浜市　給与以外に副収入がある場合の住民税の申告",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/faq/answer2.html"
+  },
+  "residentJobless": {
+    "title": "広島市　今年は働いていない場合の個人住民税",
+    "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028125/1028126/1003134.html"
+  },
+  "medicalDeduction": {
+    "title": "国税庁「No.1120 医療費を支払ったとき（医療費控除）」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm"
+  },
+  "residentSample": {
+    "title": "大阪市　納税通知書（1枚目）の見方（PDF）",
+    "url": "https://www.city.osaka.lg.jp/zaisei/cmsfiles/contents/0000394/394590/mikata.pdf"
+  },
+  "taxSlipSample": {
+    "title": "横浜市　納税通知書・納付書兼納付済通知書の様式（PDF）",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/shizeikanren/shizei-yoshiki-yoko.files/0017_20251001.pdf"
   }
 }

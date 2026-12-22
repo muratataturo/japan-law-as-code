@@ -61,10 +61,18 @@ test('設問から税目を特定できなければ選択肢を示す。課税�
       assert.deepEqual(observe(question).selected, [])
     }
   }
+  const unknown = '納税通知書が届いたのはなぜ？'
+  assert.deepEqual(advice(unknown), [])
+  assert.deepEqual(observe(unknown).selected, [])
+  const ask = clarify(unknown)!
+  assert.equal(ask.subject, 'tax-notice')
+  assert.deepEqual(
+    ask.options.map(({ question }) => advice(question)),
+    [['resident-direct'], ['resident-enquiry'], ['tax-year-local'], ['tax-slip']],
+  )
   for (const q of [
     '消費税の納税通知書はいつ届く？',
     '固定資産税の納付額はいくら？',
-    '納税通知書が届いたのはなぜ？',
     '亡くなった母の納税通知書を受け取りました',
     '2023年度の住民税の通知書はいつ届きますか',
     '令和7年度の固定資産税の発送日を教えて',
