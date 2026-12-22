@@ -36,6 +36,7 @@ import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
 import { TriangleAlert } from 'lucide-react'
+import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityIds } from '../../src/router/mobility.ts'
@@ -247,13 +248,15 @@ function Closing({
           <StatusBadge
             value={decision.status}
             label={
-              rule.id === 'wagecut'
-                ? decision.status === 'unmet'
-                  ? '上限を超過'
-                  : decision.status === 'met'
-                    ? '両方とも上限内'
-                    : undefined
-                : undefined
+              (rule.id === 'powercheck' || rule.id === 'customercheck') && decision.status === 'calculated'
+                ? '3要素の確認結果'
+                : rule.id === 'wagecut'
+                  ? decision.status === 'unmet'
+                    ? '上限を超過'
+                    : decision.status === 'met'
+                      ? '両方とも上限内'
+                      : undefined
+                  : undefined
             }
           />
         )}
@@ -280,6 +283,13 @@ function Closing({
           facts={session.facts}
         />
       )}
+      {rule.id === 'visitweeks' && decision.status === 'calculated' && (
+        <VisitSchedule week={session.facts.gestation} />
+      )}
+      {(rule.id === 'powercheck' || rule.id === 'customercheck') &&
+        (decision.status === 'calculated' || decision.status === 'review') && (
+          <WorkplaceChecklist rule={rule} facts={session.facts} />
+        )}
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}

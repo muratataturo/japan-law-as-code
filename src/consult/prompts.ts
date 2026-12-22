@@ -571,6 +571,52 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  visitweeks: {
+    visitAdvice: '妊娠中か出産後か、個別の指示があるかを確認します。',
+    gestation: 'いま妊娠何週ですか？',
+  },
+  pregend: {
+    maternityStage: '解雇されたのは妊娠・出産のどの時点ですか？',
+    otherProof: '妊娠・出産等が解雇理由でないと事業主が証明しましたか？',
+  },
+  sexbias: { jobPhase: 'どんな場面の扱いに差がありますか？', jobGround: 'その違いは性別によるものですか？' },
+  powercheck: {
+    powerRelation: '相手に抵抗したり、要求を断ったりしにくい関係が背景にありますか？',
+    powerRange: '業務上必要かつ相当な範囲を超えた言動でしたか？',
+    powerImpact: '働く環境に支障が出ていますか？',
+  },
+  customercheck: {
+    clientRelation: '相手は顧客・取引先など、職場の事業に関係する人ですか？',
+    clientRange: '業務の内容などから、社会通念上許される範囲を超えた言動でしたか？',
+    clientImpact: '働く環境に支障が出ていますか？',
+  },
+  reportharm: {
+    reportTopic: 'どのような相談をした、または相談への対応を手伝ったのですか？',
+    reportAction: '不利益を受けた方の関わり方を教えてください。',
+    reportConsequence: 'その行動が理由で不利益に扱われましたか？',
+  },
+  equalpart: {
+    shortKind: '雇用契約上はどの区分の方ですか？',
+    sameDuties: '通常の労働者と比べて、業務内容と責任の程度は同じですか？',
+    sameRange: '雇用が終わるまでの職務・配置の変更範囲も同じ見込みですか？',
+  },
+  explainpart: {
+    shortKind: '雇用契約上はどの区分の方ですか？',
+    explainWhen: '待遇の説明に関して、どの場面を確認したいですか？',
+  },
+  unionharm: {
+    unionActivity: '労働組合に関わるどんな行動をとりましたか？',
+    unionHarm: 'その行動を理由に不利益を受けましたか？',
+  },
+  bargain: {
+    bargainingParty: '交渉を申し入れたのは誰ですか？',
+    bargainingReason: '会社は交渉にどう対応しましたか？',
+  },
+  strikevote: {
+    voteMethod: '規約の要件と投票方法はどれに当てはまりますか？',
+    voteMembers: '投票に参加した全員で何人ですか？',
+    voteYes: 'そのうち、賛成したのは何人ですか？',
+  },
   wagecut: {
     cutScope: '今回の減給は、就業規則に定めた制裁ですか？',
     avgDaily: '労働基準法上の平均賃金は、1日いくらですか？',

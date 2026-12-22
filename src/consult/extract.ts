@@ -1,3 +1,4 @@
+import { equalityFacts } from './equality-inputs.ts'
 import { protectionFacts } from './work-protection-inputs.ts'
 import { mailedDismissal } from './plan/workplace-help.ts'
 import { fieldError, type Facts, type Rule } from '../engine.ts'
@@ -271,7 +272,9 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
             .replace(/振り?込み/g, '振込')
             .replace(/令和([1-9]|[1-9]\d)年(?=\d{1,2}月分)/g, (_, y) => String(2018 + Number(y)) + '年')
         : normalized
-  const text = unambiguousText(input.replace(/どう違う(?=[？?。]|$)/g, 'の違い'))
+  const precise =
+    rule.id === 'visitweeks' ? input.replace(/ど(?:の|れ)?(?:くらい|ぐらい)/g, 'どれほど') : input
+  const text = unambiguousText(precise.replace(/どう違う(?=[？?。]|$)/g, 'の違い'))
   if (!text) return {}
   const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
   const s = hasDate ? normalizeDates(text) : text
@@ -296,6 +299,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       }
     } else delete facts.givenYear
   }
+  equalityFacts(rule, quantities, facts)
   protectionFacts(rule, quantities, facts)
   workplaceFacts(rule, quantities, facts, today)
   insuranceFacts(rule, quantities, facts, today)

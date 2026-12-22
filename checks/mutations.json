@@ -11955,5 +11955,922 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "equality",
+    "title": "妊娠23週で通院の間隔を2週にする",
+    "before": "gestation <= 23",
+    "after": "gestation < 23",
+    "caught": [
+      "visitweeks-lastfour"
+    ],
+    "differences": [
+      {
+        "id": "visitweeks-lastfour",
+        "rule": "visitweeks",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weeks",
+            "expected": 4,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "35週で1週間以内にする",
+    "before": "gestation <= 35",
+    "after": "gestation < 35",
+    "caught": [
+      "visitweeks-lasttwo"
+    ],
+    "differences": [
+      {
+        "id": "visitweeks-lasttwo",
+        "rule": "visitweeks",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weeks",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "特別の指示があっても法定の通常間隔を出す",
+    "before": "if (visitAdvice !== 'regular')",
+    "after": "if (visitAdvice === 'review')",
+    "caught": [
+      "visitweeks-directedweek"
+    ],
+    "differences": [
+      {
+        "id": "visitweeks-directedweek",
+        "rule": "visitweeks",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "出産後1年未満の無効の特則を落とす",
+    "before": "maternityStage !== 'later'",
+    "after": "maternityStage === 'pregnant'",
+    "caught": [
+      "pregend-soon"
+    ],
+    "differences": [
+      {
+        "id": "pregend-soon",
+        "rule": "pregend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "special",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "事業主が別の理由を述べただけで証明済みとする",
+    "before": "otherProof !== 'proved'",
+    "after": "otherProof === 'absent'",
+    "caught": [
+      "pregend-soon"
+    ],
+    "differences": [
+      {
+        "id": "pregend-soon",
+        "rule": "pregend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "special",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "格差改善の可能性がある場合も直接差別とする",
+    "before": "jobGround !== 'direct'",
+    "after": "jobGround === 'review'",
+    "caught": [
+      "sexbias-height",
+      "sexbias-positive"
+    ],
+    "differences": [
+      {
+        "id": "sexbias-height",
+        "rule": "sexbias",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "sexbias-positive",
+        "rule": "sexbias",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "性別による配置と採用を逆に扱う",
+    "before": "const hiring = jobPhase === 'hire'",
+    "after": "const hiring = jobPhase === 'place'",
+    "caught": [
+      "sexbias-hiring",
+      "sexbias-promote"
+    ],
+    "differences": [
+      {
+        "id": "sexbias-hiring",
+        "rule": "sexbias",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "article",
+            "expected": 5,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "sexbias-promote",
+        "rule": "sexbias",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "article",
+            "expected": 6,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "ハラスメントの2要素だけで要件がそろうとする",
+    "before": "count === 3",
+    "after": "count >= 2",
+    "caught": [
+      "powercheck-proper",
+      "powercheck-relation",
+      "powercheck-impact",
+      "customercheck-unrelated",
+      "customercheck-noimpact"
+    ],
+    "differences": [
+      {
+        "id": "powercheck-proper",
+        "rule": "powercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "powercheck-relation",
+        "rule": "powercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "powercheck-impact",
+        "rule": "powercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "customercheck-unrelated",
+        "rule": "customercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "customercheck-noimpact",
+        "rule": "customercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "言動の範囲を確認できないまま3要素を集計する",
+    "before": "rows.some(([, v]) => v === 'review')",
+    "after": "rows.every(([, v]) => v === 'review')",
+    "caught": [
+      "powercheck-unsure",
+      "powercheck-alleged",
+      "customercheck-unknown",
+      "customercheck-impact"
+    ],
+    "differences": [
+      {
+        "id": "powercheck-unsure",
+        "rule": "powercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "powercheck-alleged",
+        "rule": "powercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "customercheck-unknown",
+        "rule": "customercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "customercheck-impact",
+        "rule": "customercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "顧客なら申入れが常に許容範囲を超えるとする",
+    "before": "'customer', clientRelation, clientRange, clientImpact",
+    "after": "'customer', clientRelation, clientRelation, clientImpact",
+    "caught": [
+      "customercheck-legitimate",
+      "customercheck-unrelated",
+      "customercheck-unknown"
+    ],
+    "differences": [
+      {
+        "id": "customercheck-legitimate",
+        "rule": "customercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "count",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "customercheck-unrelated",
+        "rule": "customercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "count",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "customercheck-unknown",
+        "rule": "customercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "職場での関係の優越性を問わない",
+    "before": "'power', powerRelation, powerRange, powerImpact",
+    "after": "'power', powerImpact, powerRange, powerImpact",
+    "caught": [
+      "powercheck-relation",
+      "powercheck-impact",
+      "powercheck-unsure"
+    ],
+    "differences": [
+      {
+        "id": "powercheck-relation",
+        "rule": "powercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "count",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "powercheck-impact",
+        "rule": "powercheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "count",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "powercheck-unsure",
+        "rule": "powercheck",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "就活セクハラの相談で労働者の協力と本人の申告を逆にする",
+    "before": "reportTopic === 'job' && reportAction === 'report'",
+    "after": "reportTopic === 'job' && reportAction === 'witness'",
+    "caught": [
+      "reportharm-job",
+      "reportharm-notwitness"
+    ],
+    "differences": [
+      {
+        "id": "reportharm-job",
+        "rule": "reportharm",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "reportharm-notwitness",
+        "rule": "reportharm",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "時期だけから相談を理由とする不利益と推定する",
+    "before": "reportConsequence !== 'because'",
+    "after": "reportConsequence === 'review'",
+    "caught": [
+      "reportharm-time"
+    ],
+    "differences": [
+      {
+        "id": "reportharm-time",
+        "rule": "reportharm",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "職務と将来の変更範囲の片方の一致で均等待遇の対象とする",
+    "before": "sameDuties === 'same' && sameRange === 'same'",
+    "after": "sameDuties === 'same' || sameRange === 'same'",
+    "caught": [
+      "equalpart-duties",
+      "equalpart-transfer"
+    ],
+    "differences": [
+      {
+        "id": "equalpart-duties",
+        "rule": "equalpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "equalpart-transfer",
+        "rule": "equalpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "雇入れ時と求めに応じた説明を逆にする",
+    "before": "explainWhen === 'hire'",
+    "after": "explainWhen === 'request'",
+    "caught": [
+      "explainpart-hire",
+      "explainpart-ask",
+      "explainpart-fixed"
+    ],
+    "differences": [
+      {
+        "id": "explainpart-hire",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "explainpart-ask",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "explainpart-fixed",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "待遇差の説明を求めたことによる不利益取扱いの禁止を落とす",
+    "before": "explainWhen === 'harm'",
+    "after": "explainWhen === 'request'",
+    "caught": [
+      "explainpart-ask",
+      "explainpart-fixed",
+      "explainpart-harm"
+    ],
+    "differences": [
+      {
+        "id": "explainpart-ask",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "explainpart-fixed",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "explainpart-harm",
+        "rule": "explainpart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paragraph",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "労働委員会への申立てと組合加入を入れ替える",
+    "before": "unionActivity === 'petition' ? 4 : 1",
+    "after": "unionActivity === 'member' ? 4 : 1",
+    "caught": [
+      "unionharm-travel",
+      "unionharm-petition"
+    ],
+    "differences": [
+      {
+        "id": "unionharm-travel",
+        "rule": "unionharm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "item",
+            "expected": 1,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "unionharm-petition",
+        "rule": "unionharm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "item",
+            "expected": 4,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "組合加入の後というだけで不利益取扱いの理由とする",
+    "before": "unionHarm !== 'because'",
+    "after": "unionHarm === 'review'",
+    "caught": [
+      "unionharm-timing"
+    ],
+    "differences": [
+      {
+        "id": "unionharm-timing",
+        "rule": "unionharm",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "団体交渉を拒否する正当な理由の有無を逆にする",
+    "before": "bargainingReason === 'without'",
+    "after": "bargainingReason === 'with'",
+    "caught": [
+      "bargain-osaka",
+      "bargain-reason"
+    ],
+    "differences": [
+      {
+        "id": "bargain-osaka",
+        "rule": "bargain",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "bargain-reason",
+        "rule": "bargain",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "個人の面談拒否を団体交渉拒否として扱う",
+    "before": "bargainingParty !== 'representative'",
+    "after": "bargainingParty === 'review'",
+    "caught": [
+      "bargain-private"
+    ],
+    "differences": [
+      {
+        "id": "bargain-private",
+        "rule": "bargain",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "投票者が偶数のとき半数でストの規約上の多数条件を通す",
+    "before": "Math.floor(voteMembers / 2) + 1",
+    "after": "Math.ceil(voteMembers / 2)",
+    "caught": [
+      "strikevote-half",
+      "strikevote-one",
+      "strikevote-none",
+      "strikevote-large"
+    ],
+    "differences": [
+      {
+        "id": "strikevote-half",
+        "rule": "strikevote",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 51,
+            "actual": 50
+          },
+          {
+            "key": "shortfall",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "strikevote-one",
+        "rule": "strikevote",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 51,
+            "actual": 50
+          }
+        ]
+      },
+      {
+        "id": "strikevote-none",
+        "rule": "strikevote",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 9,
+            "actual": 8
+          },
+          {
+            "key": "shortfall",
+            "expected": 9,
+            "actual": 8
+          }
+        ]
+      },
+      {
+        "id": "strikevote-large",
+        "rule": "strikevote",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minimum",
+            "expected": 5000001,
+            "actual": 5000000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "過半数の最小人数で1票足りないとする",
+    "before": "voteYes >= minimum",
+    "after": "voteYes > minimum",
+    "caught": [
+      "strikevote-one",
+      "strikevote-delegates"
+    ],
+    "differences": [
+      {
+        "id": "strikevote-one",
+        "rule": "strikevote",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "strikevote-delegates",
+        "rule": "strikevote",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "equality",
+    "title": "投票者数より賛成者が1人多い矛盾を見逃す",
+    "before": "voteYes > voteMembers",
+    "after": "voteYes > voteMembers + 1",
+    "caught": [
+      "strikevote-contradiction"
+    ],
+    "differences": [
+      {
+        "id": "strikevote-contradiction",
+        "rule": "strikevote",
+        "status": {
+          "expected": "invalid",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
   }
 ]

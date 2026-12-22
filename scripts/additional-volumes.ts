@@ -94,6 +94,8 @@ export const additionalVolumes = {
   stalking: '412AC0100000081',
   immigration: '326CO0000000319',
   citizenship: '325AC0000000147',
+  // Append to keep the order of the archived 69- and 146-volume retrieval studies.
+  equalityRules: '361M50002000002',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

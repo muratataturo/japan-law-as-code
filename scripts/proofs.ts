@@ -752,6 +752,114 @@ function compare(line: string) {
       break
     }
 
+    case 'visitweeks':
+    case 'pregend':
+    case 'sexbias':
+    case 'powercheck':
+    case 'customercheck':
+    case 'reportharm':
+    case 'equalpart':
+    case 'explainpart':
+    case 'unionharm':
+    case 'bargain':
+    case 'strikevote': {
+      const vectors = Object.entries(
+        {
+          visitweeks: { visitAdvice: 'regular directed after review', gestation: '' },
+          pregend: {
+            maternityStage: 'pregnant recent later review',
+            otherProof: 'absent claim proved review',
+          },
+          sexbias: {
+            jobPhase: 'hire place type end other review',
+            jobGround: 'direct indirect positive review',
+          },
+          powercheck: {
+            powerRelation: 'yes no review',
+            powerRange: 'yes no review',
+            powerImpact: 'yes no review',
+          },
+          customercheck: {
+            clientRelation: 'yes no review',
+            clientRange: 'yes no review',
+            clientImpact: 'yes no review',
+          },
+          reportharm: {
+            reportTopic: 'power customer sexual job pregnancy review',
+            reportAction: 'report witness applicant review',
+            reportConsequence: 'because timing review',
+          },
+          equalpart: {
+            shortKind: 'short fixed both other review',
+            sameDuties: 'same different review',
+            sameRange: 'same different review',
+          },
+          explainpart: {
+            shortKind: 'short fixed both other review',
+            explainWhen: 'hire request harm review',
+          },
+          unionharm: {
+            unionActivity: 'member organize lawful petition review',
+            unionHarm: 'because timing other review',
+          },
+          bargain: {
+            bargainingParty: 'representative individual review',
+            bargainingReason: 'without with disputed review',
+          },
+          strikevote: { voteMethod: 'members delegates stricter other review', voteMembers: '', voteYes: '' },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + (kind === 'strikevote' ? 3 : 1))
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      if (!code || (kind === 'strikevote' && code === 3)) {
+        equal(d.status, code === 0 ? 'review' : 'invalid')
+        assert.deepEqual(d.values, {}, line)
+      } else if (kind === 'strikevote') {
+        assert.ok(code === 1 || code === 2)
+        equal(d.status, code === 2 ? 'met' : 'unmet')
+        assert.deepEqual(d.values, { minimum: v, shortfall: Number(raw[5]) }, line)
+      } else {
+        equal(d.status, 'calculated')
+        const check = { count: code - 1, all: Number(code === 4) }
+        const answer = {
+          visitweeks: { weeks: code },
+          pregend: { special: code - 1 },
+          sexbias: { article: code },
+          powercheck: check,
+          customercheck: check,
+          reportharm: { banned: code },
+          equalpart: { eligible: code - 1 },
+          explainpart: { paragraph: code },
+          unionharm: { item: code },
+          bargain: { banned: code - 1 },
+        }
+        assert.deepEqual(d.values, answer[kind], line)
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -1551,6 +1659,17 @@ try {
   assert.equal(counts.drivealcohol, 7)
   assert.equal(counts.hardbrake, 12)
   assert.equal(counts.sidebyside, 15)
+  assert.equal(counts.visitweeks, 4 * 46)
+  assert.equal(counts.pregend, 16)
+  assert.equal(counts.sexbias, 24)
+  assert.equal(counts.powercheck, 27)
+  assert.equal(counts.customercheck, 27)
+  assert.equal(counts.reportharm, 72)
+  assert.equal(counts.equalpart, 45)
+  assert.equal(counts.explainpart, 20)
+  assert.equal(counts.unionharm, 20)
+  assert.equal(counts.bargain, 12)
+  assert.equal(counts.strikevote, 5 * (5050 + 2 * 100 + 2 * 6))
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

@@ -6,6 +6,7 @@ import {
   bellPage,
   bellPageDigest,
   deliveryDigest,
+  workFontPages,
   exitFaq,
   contactPages,
   contactDigest,
@@ -442,4 +443,46 @@ test('鳥取県の個別ページで固定長の非表示フォーム2項目だ�
     form.replaceAll('__EVENTVALIDATION', '__EVENT'),
   ])
     assert.equal(digest(x), undefined)
+})
+
+test('厚労省の3ページで同じフォント定義の並び替えだけを区別する', () => {
+  const faces = ['400', '500', '700', '900'].flatMap((w) =>
+    Array.from(
+      { length: 121 },
+      (_, i) =>
+        "@font-face {font-family:'Zen Kaku Gothic New';font-style:normal;font-weight:" +
+        w +
+        ';src:url(/cf-fonts/s/zen-kaku-gothic-new/5.2.7/' +
+        i +
+        '/' +
+        w +
+        '/normal.woff2);unicode-range:U+2000-2010;font-display:swap;}',
+    ),
+  )
+  const page = (rows: string[]) => '<style type="text/css">' + rows.join('') + '</style><p>3要素</p>'
+  const raw = page(faces),
+    alt = page(faces.toReversed())
+  assert.equal(workFontPages.size, 3)
+  for (const url of workFontPages) {
+    const read = (s: string) => {
+      const b = Buffer.from(s)
+      return { ...fingerprint(b), deliverySha256: deliveryDigest(url, b) }
+    }
+    const expected = read(raw)
+    assert.ok(expected.deliverySha256)
+    assert.ok(deliveryOnly(expected, read(alt)))
+    for (const s of [
+      alt.replace('3要素', '4要素'),
+      alt.replace('2000', '1000'),
+      alt.replace('/120/', '/125/'),
+      alt.replace('/10/', '/11/'),
+      alt.replace('400', '401'),
+      alt.replace('swap', 'hide'),
+      page(faces.slice(1)),
+      alt.replace('}</style>', '}a{color:red}</style>'),
+      alt + raw,
+    ])
+      assert.ok(!deliveryOnly(expected, read(s)))
+    assert.equal(deliveryDigest(url + '?preview', Buffer.from(raw)), undefined)
+  }
 })

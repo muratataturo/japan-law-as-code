@@ -115,6 +115,8 @@ const values: Record<string, Record<string, number[]>> = {
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
+  visitweeks: { gestation: [12, 23, 24, 35, 36] },
+  strikevote: { voteMembers: [10, 25, 50, 100], voteYes: [5, 10, 15, 51] },
   wagecut: {
     avgDaily: [8000, 10000, 12000, 15000],
     grossPeriod: [200000, 250000, 300000, 400000],
@@ -257,6 +259,11 @@ export function formatValue(field: Field, value: Scalar) {
 function examples(rule: Rule, key: string, facts: Facts) {
   const id = rule.id
   const all = values[id]?.[key] ?? []
+  if (id === 'strikevote' && key === 'voteYes' && typeof facts.voteMembers === 'number') {
+    const total = facts.voteMembers,
+      half = Math.floor(total / 2)
+    return [half, half + 1, total, 0].filter((v) => v <= total)
+  }
   if (id === 'wagecut') {
     // Suggest the user's own number for a single incident. Keep over-limit
     // values available for people checking an actual deduction.

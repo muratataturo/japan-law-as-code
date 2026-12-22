@@ -1,3 +1,4 @@
+import { equalityReplies } from './equality-inputs.ts'
 import { protectionReplies } from './work-protection-inputs.ts'
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
@@ -30,6 +31,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(residentReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(familyReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(equalityReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(protectionReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(mobilityReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(cycleReplies, rule.id + '.' + key)) return true

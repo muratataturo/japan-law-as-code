@@ -1,3 +1,4 @@
+import { equalityReplies } from './equality-inputs.ts'
 import { protectionReplies } from './work-protection-inputs.ts'
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
@@ -94,6 +95,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      equalityReplies[rule.id + '.' + key] ??
       protectionReplies[rule.id + '.' + key] ??
       mobilityReplies[rule.id + '.' + key] ??
       cycleReplies[rule.id + '.' + key] ??
@@ -140,6 +142,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const unit = field.unit
     const label = field.label.normalize('NFKC').replace(/\s/g, '')
     if (s.startsWith(label)) s = s.slice(label.length).replace(/^(?:は|が|:)/, '')
+    if (rule.id === 'visitweeks' && key === 'gestation') s = s.replace(/^妊娠(?:第)?/, '')
+    if (rule.id === 'strikevote' && key === 'voteYes') s = s.replace(/票$/, '人')
     if (unit === '人') {
       if (/^(?:いません|いない|ゼロ)$/.test(s)) s = '0'
       if (s === 'ひとり') s = '1'

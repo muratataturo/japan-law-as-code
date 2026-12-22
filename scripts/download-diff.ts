@@ -206,9 +206,36 @@ export function contactDigest(url: string, bytes: Buffer) {
   return createHash('sha256').update(stable, 'latin1').digest('hex')
 }
 
+// These pages serve the same 484 font declarations in a different order on
+// each request. Keep every byte of each declaration, including its URL and
+// range. Refuse other stylesheets, duplicates and markup inside the block.
+export const workFontPages = new Set([
+  'https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_jp/1power/',
+  'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/customer-hara/',
+  'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/',
+])
+function workFontDigest(bytes: Buffer) {
+  const raw = bytes.toString('latin1')
+  const tag = '<style type="text/css">'
+  const start = raw.indexOf(tag + '@font-face')
+  if (start < 0 || start !== raw.lastIndexOf(tag + '@font-face')) return
+  const offset = start + tag.length
+  const end = raw.indexOf('</style>', offset)
+  if (end < offset) return
+  const block = raw.slice(offset, end)
+  const faces = block.match(
+    /@font-face \{font-family:'Zen Kaku Gothic New';font-style:normal;font-weight:(?:400|500|700|900);src:url\(\/cf-fonts\/s\/zen-kaku-gothic-new\/5\.2\.7\/(?:\d{1,3}|cyrillic|latin|latin-ext)\/(?:400|500|700|900)\/normal\.woff2\);unicode-range:[U+0-9a-fA-F,?-]+;font-display:swap;\}/g,
+  )
+  if (faces?.length !== 484 || new Set(faces).size !== 484 || faces.join('') !== block) return
+  return createHash('sha256')
+    .update(raw.slice(0, offset) + faces.sort().join('') + raw.slice(end), 'latin1')
+    .digest('hex')
+}
+
 // 協会けんぽの配信ごとに変わる2値だけを同じ長さの印で置換する。
 // 配信スクリプトの他の箇所、改行、本文を含む全バイトを比較する。実行や外部アクセスはしない。
 export function deliveryDigest(url: string, bytes: Buffer) {
+  if (workFontPages.has(url)) return workFontDigest(bytes)
   if (url === exitFaq) return contactDigest(url, bytes)
   if (new URL(url).origin !== 'https://www.kyoukaikenpo.or.jp') return
   const s = bytes.toString('latin1')

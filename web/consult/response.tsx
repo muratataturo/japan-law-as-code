@@ -5,6 +5,7 @@ import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
 import { CycleMeasure } from './cycle-sketch.tsx'
+import { VisitSchedule } from './workplace-result.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityReplies } from '../../src/consult/mobility-inputs.ts'
 import { cycleReplies } from '../../src/consult/cycle-inputs.ts'
@@ -188,6 +189,9 @@ export function Response({
         <p className="ask-explain" id="ask-hint">
           {help}
         </p>
+      )}
+      {rule.id === 'visitweeks' && id === 'gestation' && facts.visitAdvice === 'regular' && (
+        <VisitSchedule week={interpreter.kind === 'answer' ? interpreter.value : undefined} preview />
       )}
       {id === 'assistSpeed' && (
         <AssistChart

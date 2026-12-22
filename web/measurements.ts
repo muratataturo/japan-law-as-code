@@ -25,6 +25,8 @@ type Unit =
   | '個'
   | 'km/h'
   | '項'
+  | '条'
+  | '項目'
   | 'cm'
   | '条件'
   | '区分'
@@ -285,6 +287,17 @@ const amounts: Record<string, Row> = {
   assetlimit: { years: ['申立期間', '年'], ...periodBeforeAdjustment },
   splitlimit: { years: ['請求期間', '年'], ...periodBeforeAdjustment },
   jointcare: { single: ['単独で行使できる', '条件'] },
+  visitweeks: { weeks: ['1回の時間を確保する期間の上限', '週'] },
+  pregend: { special: ['均等法9条4項の無効の特則が適用', '条件'] },
+  sexbias: { article: ['均等法の根拠条文', '条'] },
+  powercheck: { all: ['3要素をすべて確認', '条件'], count: ['当てはまる要素', '項目'] },
+  customercheck: { all: ['3要素をすべて確認', '条件'], count: ['当てはまる要素', '項目'] },
+  reportharm: { banned: ['相談等を理由とした不利益取扱いの禁止', '条件'] },
+  equalpart: { eligible: ['通常の労働者と同視すべき条件', '条件'] },
+  explainpart: { paragraph: ['説明等に関する第14条の該当箇所', '項'] },
+  unionharm: { item: ['不当労働行為の類型（7条）', '区分'] },
+  bargain: { banned: ['団体交渉拒否の禁止', '条件'] },
+  strikevote: { minimum: ['過半数に必要な賛成人数', '人'], shortfall: ['足りない人数', '人'] },
   wagecut: {
     singleLimit: ['1件の限度', '円'],
     totalLimit: ['支払期の限度', '円'],
@@ -481,7 +494,7 @@ export function metricUnit(rule: string, key: string) {
 }
 export function compareAmount(rule: string, key: string) {
   const unit = metricUnit(rule, key)
-  return unit && !['条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字'].includes(unit)
+  return unit && !['条', '項', '条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字'].includes(unit)
 }
 const format = (n: number) => n.toLocaleString('ja-JP')
 export function metricValue(rule: string, key: string, val: unknown): string {
@@ -497,6 +510,8 @@ export function metricValue(rule: string, key: string, val: unknown): string {
   switch (unit) {
     case '条件':
       return val === 1 ? 'はい' : val === 0 ? 'いいえ' : s
+    case '条':
+      return '第' + val + '条'
     case '項':
       return '第' + val + '項'
     case 'km/h':
