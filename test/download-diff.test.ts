@@ -3,6 +3,8 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
+  bellPage,
+  bellPageDigest,
   deliveryDigest,
   exitFaq,
   contactPages,
@@ -413,4 +415,31 @@ test('住民税FAQ31件は所定の末尾タグだけが変わる場合に限り
       assert.notEqual(of(s), sha)
   }
   for (const u of contactPages) assert.equal(taxGuideDigest(u, plain), undefined)
+})
+
+test('鳥取県の個別ページで固定長の非表示フォーム2項目だけの差を区別する', () => {
+  const tag = (name: string, n: number) =>
+    `<input type="hidden" name="${name}" id="${name}" value="${'A'.repeat(n)}" />`
+  const form =
+    '警音器 ' +
+    tag('__VIEWSTATE', 348) +
+    ' ' +
+    tag('__EVENTVALIDATION', 240) +
+    ' ' +
+    tag('__VIEWSTATEGENERATOR', 8)
+  const digest = (html: string, url = bellPage) => bellPageDigest(url, Buffer.from(html))
+  const expected = digest(form)
+  assert.ok(expected)
+  assert.equal(digest(form.replace(/A{240}/g, 'B'.repeat(240))), expected)
+  assert.notEqual(digest(form.replace('警音器', '灯火')), expected)
+  assert.notEqual(digest(form.replace(/A{8}" \/>$/, '12345678" />')), expected)
+  assert.equal(digest(form, bellPage + '?extra'), undefined)
+  for (const x of [
+    form + form,
+    form.replace('hidden', 'text'),
+    form.replace('AAA', 'AAAA'),
+    form.replace('AAA', '&<>'),
+    form.replaceAll('__EVENTVALIDATION', '__EVENT'),
+  ])
+    assert.equal(digest(x), undefined)
 })

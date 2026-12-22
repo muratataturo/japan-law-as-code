@@ -1,6 +1,7 @@
 import { careClarify } from './care-clarify.ts'
 import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
 import { changedShift } from './plan/work-questions.ts'
+import { confirmBicycleGear, vehicleQuestion } from '../router/cycle-practice.ts'
 import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
@@ -16,6 +17,31 @@ export type Clarification = {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const vehicle = vehicleQuestion(q)
+  if (vehicle) {
+    return {
+      subject: 'road',
+      prompt: 'どの乗り物での質問ですか？',
+      detail:
+        vehicle === 'lamp'
+          ? '点灯する灯火の種類や、ほかに確認する装備が変わります。'
+          : '交差点で右折するときの通行位置や曲がり方が変わります。',
+      options: [
+        { label: '自転車', hint: '一般のペダル式自転車', question: '自転車で、' + text },
+        { label: '普通乗用車', hint: '一般道を走る普通乗用車', question: '普通乗用車で、' + text },
+      ],
+    }
+  }
+  const gear = confirmBicycleGear(q)
+  if (gear)
+    return {
+      subject: 'road',
+      prompt: gear === 'helmet' ? '自転車用ヘルメットのことですか？' : '自転車のライトのことですか？',
+      detail: '自転車については安全な使い方を案内できます。ほかの用途なら、使用場面を書き加えてください。',
+      options: [
+        { label: '自転車', hint: '自転車に乗るときの装備', question: '自転車の運転について。' + text },
+      ],
+    }
   const care = careClarify(q)
   if (care) return care
   if (

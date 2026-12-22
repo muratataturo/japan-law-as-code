@@ -2,6 +2,8 @@ import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  bellPage,
+  bellPageDigest,
   fiscalText,
   fiscalRatePage,
   contactPages,
@@ -46,6 +48,8 @@ function isPublisher(u: URL) {
       u.hostname === 'www.police.pref.miyagi.jp' ||
       u.hostname === 'www.city.saitama.lg.jp' ||
       u.hostname === 'www.kaigo-ryouritsu.metro.tokyo.lg.jp' ||
+      u.hostname === 'www.pref.tottori.lg.jp' ||
+      u.hostname === 'www.police.pref.saitama.lg.jp' ||
       u.hostname === 'www.city.taito.lg.jp' ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||
@@ -77,7 +81,7 @@ for (const [k, l] of Object.entries(links)) {
     assert.equal(l.url, row.url)
     assert.equal(l.title, row.title)
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
-    if (l.url === fiscalRatePage || taxGuidePages.has(l.url) || contactPages.has(l.url))
+    if (l.url === bellPage || l.url === fiscalRatePage || taxGuidePages.has(l.url) || contactPages.has(l.url))
       assert.match(row.bodySha256 ?? '', /^[0-9a-f]{64}$/)
     else assert.equal(row.bodySha256, undefined)
     assert.ok(row.bytes > 1000)
@@ -119,9 +123,12 @@ if (online || update || extend) {
         const data = await download(k, l.url)
         const comparison = restoreContactCache(l.url, data)
         const contact = contactDigest(l.url, comparison)
+        const bell = bellPageDigest(l.url, data)
+        if (l.url === bellPage) assert.ok(bell, '鳥取県のフォームの形式を確認してください。')
         const city = taxGuideDigest(l.url, data)
         if (contactPages.has(l.url)) assert.ok(contact, '広島市FAQの連絡先の形式を確認してください。')
         result[k] = {
+          ...(bell ? { bodySha256: bell } : {}),
           ...(contact ? { bodySha256: contact } : {}),
           ...(city ? { bodySha256: city } : {}),
           ...l,
@@ -135,15 +142,18 @@ if (online || update || extend) {
         const sameBody =
           (l.url === fiscalRatePage ||
             taxGuidePages.has(l.url) ||
+            (l.url === bellPage && previous?.bytes === data.length) ||
             (contactPages.has(l.url) && previous?.bytes === comparison.length)) &&
           !!previous?.bodySha256 &&
           previous.bodySha256 === result[k].bodySha256
         if (sameBody && !raw)
           console.log(
             l.title +
-              (contactPages.has(l.url)
-                ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
-                : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
+              (l.url === bellPage
+                ? '　非表示フォームの指定した2つの値以外は全バイトが一致しました。'
+                : contactPages.has(l.url)
+                  ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
+                  : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
           )
         const variant =
           previous &&

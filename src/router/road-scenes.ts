@@ -59,6 +59,12 @@ export function textOnlyRoadGuides(text: string) {
     )
   )
     return out
+  if (
+    /(?<!用)自転車道(?!路)/.test(q) &&
+    /通ら|走行|通行し|どう通|必ず|とは|例外|走る/.test(q) &&
+    !/自転車道の(?:距離|幅|長さ|地図|入口|出口)|サイクリングロード|走行距離/.test(q)
+  )
+    out.add('bike-path-definition')
   if (/歩行者[・と]?自転車専用/.test(q) && /信号/.test(q) && /従|守|どっち|どちら|進行/.test(q))
     out.add('bike-signal')
   if (/(?:普通)?自転車専用通行帯/.test(q) && /通行し|通る|通っ|走[れるっ]|義務|使う/.test(q)) {

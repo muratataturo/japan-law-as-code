@@ -3,6 +3,8 @@ import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
+import { cyclePractice } from './cycle-practice.ts'
+import { practiceAnswers } from '../router/cycle-practice.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
 import { humanSide } from '../router/traffic-explanation.ts'
 import { trafficBackground, trafficExplanations } from './traffic-explanations.ts'
@@ -40,6 +42,7 @@ export const roadAdvice = {
   },
   ...roadServices,
   ...trafficBackground,
+  ...cyclePractice,
   ...bicycleGuides,
   'bike-lane': {
     title: '自転車は車道の左側が原則です',
@@ -262,6 +265,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
   signAnswers(q, add)
+  practiceAnswers(q, add)
   const scope = roadScope(q)
   const urgent =
     /救護|110番|119番|警察(?:に|へ|を)?(?:事故の?)?(?:呼|通報|連絡|報告|届け?出)|救急(?:車|搬送)|たった今|今.{0,8}(?:事故|衝突)|けが人が(?:いる|いま)/.test(
@@ -325,10 +329,11 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (special.test(q) && !p.parking) return result
   if (p.signal) add('bike-signal')
   const named = textOnlyRoadGuides(q)
+  if (named.has('bike-path-definition')) add('bike-path-definition')
   if (named.has('bike-lane')) add('bike-lane')
   if (named.has('bike-reverse')) add('bike-reverse')
   if (p.sign) add('bike-signs')
-  if (p.light) add('bike-night')
+  if (p.light && !result.has('bike-light-purpose')) add('bike-night')
   if (p.crossing) add('bike-crossing')
   const rule = duty.test(q) || /[?？]$/.test(q)
   const ticketIssue = ticket.test(q) || police.test(q)
@@ -356,6 +361,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     add('bike-strip')
   if (
     scope.path &&
+    (!result.has('bike-meet') || /歩行者|徐行|速度|指定部分/.test(q)) &&
     (p.attention ||
       (walkConduct.test(q) &&
         !/同士|どうし/.test(q) &&

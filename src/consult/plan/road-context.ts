@@ -24,7 +24,7 @@ export function roadScope(q: string) {
   const path = sidewalk.test(q)
   const pedestrian =
     (path && walkConduct.test(q)) ||
-    /歩行者(?!用|専用|信号|[・と]自転車)|徐行|何キロ|速度|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(
+    /歩行者(?!用|専用|信号|[・と]自転車)|徐行|何キロ|速度|すれ違|すり違|行き違|ゆき違|歩道の(?:どこ|左右)|ベル|よけ|歩道(?:内|上)の?走り方/.test(
       q
         .split(/[。!?；;]|別件で/)
         .filter((part) => !explainDirection(part))

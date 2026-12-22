@@ -242,3 +242,26 @@ export function fiscalText(bytes: Buffer) {
   const s = bytes.toString('latin1')
   return createHash('sha256').update(s.replace(trailer, ''), 'latin1').digest('hex')
 }
+
+// The prefecture's ASP.NET form changes two opaque values on every GET.
+// Only the unmodified form layout and exact lengths observed here qualify.
+export const bellPage = 'https://www.pref.tottori.lg.jp/item/259702.htm'
+export function bellPageDigest(url: string, data: Buffer) {
+  if (url !== bellPage) return
+  let html = data.toString('latin1')
+  for (const [name, length] of [
+    ['__VIEWSTATE', 348],
+    ['__EVENTVALIDATION', 240],
+  ] as const) {
+    const field = `name="${name}"`
+    if (html.split(field).length !== 2) return
+    const prefix = `<input type="hidden" ${field} id="${name}" value="`
+    const pos = html.indexOf(prefix)
+    if (pos < 0) return
+    const at = pos + prefix.length
+    const blob = html.slice(at, at + length)
+    if (!/^[0-9a-zA-Z+/]+={0,2}$/.test(blob) || !html.startsWith('" />', at + length)) return
+    html = html.slice(0, at) + '*'.repeat(length) + html.slice(at + length)
+  }
+  return createHash('sha256').update(html, 'latin1').digest('hex')
+}
