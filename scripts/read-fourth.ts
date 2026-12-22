@@ -13,7 +13,7 @@ import {
   type FourthEntry,
 } from '../checks/external/fourth.ts'
 import plan from '../checks/external/fourth-plan.json' with { type: 'json' }
-import { pinnedExamples, readThird } from './read-third.ts'
+import { pinnedExamples, historicalQuestions } from './external-history.ts'
 
 export const fourthDir = '.local/external/fourth'
 export const fourthFile = 'checks/external/fourth.json'
@@ -52,7 +52,7 @@ export async function readFourth(check = true, download = false) {
         : fourListing(section, await page(fourthSource(section).url))
     entries.push(...added)
   }
-  const { prior } = await readThird()
+  const prior = historicalQuestions()
   const { examples, sources } = await pinnedExamples(plan.candidate)
   const result = fourthSample(entries, prior, examples, sources)
   if (check)
