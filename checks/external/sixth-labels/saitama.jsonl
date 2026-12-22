@@ -1,0 +1,9 @@
+{"id":"saitama-1","title":"自動車の注意を前提にした急な横断の危険","tag":"issue","expected":[],"guides":[],"note":"事故の可能性を断定できない。横断場所や信号の話とは異なる","gap":"自動車の注意を前提にした急な横断の危険"}
+{"id":"saitama-2","title":"点字ブロックのそばに自転車を置く","tag":"issue","expected":[],"guides":["bike-parking"],"note":"歩道上の駐輪と歩行者の支障を案内。点字ブロック付近の具体的な判断は別","gap":"点字ブロックの周囲の安全な空間"}
+{"id":"saitama-3","title":"右側の自転車専用通行帯を使えるか","tag":"issue","expected":[],"guides":["bike-lane","bike-reverse"],"note":"指定された通行帯でも進行方向と左側の原則を確認する","gap":"専用通行帯の指定内容"}
+{"id":"saitama-4","title":"歩道の通行可標識と走り方の制約","tag":"in","expected":["sidewalk","bikefoot"],"guides":["bike-walk"],"note":"標識で歩道を通れる条件と、歩道内の制約を分ける","facts":{"sidewalk":{"ground":"sign"},"bikefoot":{"situation":null}}}
+{"id":"saitama-5","title":"歩行者がいる横断歩道での自転車の乗車横断","tag":"issue","expected":[],"guides":[],"note":"歩行者を妨げる場合の降車が論点。横断歩道に近づく車の義務ではない","gap":"歩行者がいる横断歩道での自転車の乗車横断"}
+{"id":"saitama-7","title":"信号のない交差点での右折位置","tag":"vague","expected":[],"guides":[],"note":"自転車か自動車かが省略されている。進み方を決めない","gap":"信号のない交差点での右折位置"}
+{"id":"saitama-8","title":"左折しようとする先行車の左側を通過","tag":"issue","expected":[],"guides":[],"note":"左折時の巻き込みと追抜きが論点。横断歩道や自転車の側方通過ではない","gap":"左折しようとする先行車の左側を通過"}
+{"id":"saitama-9","title":"雨の日の自転車での傘差し運転","tag":"issue","expected":[],"guides":["bike-umbrella"],"note":"傘を使用した運転の注意と地域の規制を案内"}
+{"id":"saitama-10","title":"小学生と衝突し、謝ってその場を離れた","tag":"issue","expected":[],"guides":["road-accident"],"note":"負傷程度を自己判断せず、事故直後に必要な対応を示す"}

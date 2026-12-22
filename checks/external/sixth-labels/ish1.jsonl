@@ -1,0 +1,9 @@
+{"id":"ish1-1","title":"石川県での自転車保険の加入","tag":"scope","expected":[],"guides":[],"note":"県条例の対象性が論点","gap":"石川県での自転車保険の加入"}
+{"id":"ish1-2","title":"自転車事故の救護と警察への連絡","tag":"issue","expected":[],"guides":["road-accident"],"note":"被害者とのやりとりだけで済むかを事故直後の対応で確認する"}
+{"id":"ish1-3","title":"歩行者を妨げない場合の乗車横断","tag":"issue","expected":[],"guides":[],"note":"横断歩道を乗車したまま渡れるかが論点。自転車横断帯や歩行者の横断義務と区別","gap":"歩行者を妨げない場合の乗車横断"}
+{"id":"ish1-4","title":"年齢・標識・危険回避による自転車の歩道通行","tag":"in","expected":["sidewalk"],"guides":["bike-lane"],"note":"例示された年齢や並列の条件から一つの状況を確定しない","facts":{"sidewalk":{"age":null,"ground":null}}}
+{"id":"ish1-5","title":"歩道で歩行者と接触しそうなときの徐行とベル","tag":"in","expected":["bikefoot","horn"],"guides":["bike-walk"],"note":"歩行者の妨げとベルを鳴らす必要性は別の条件。通行指定や代替手段は不明","facts":{"bikefoot":{"situation":null},"horn":{"use":null}}}
+{"id":"ish1-6","title":"自転車での飲酒運転の処罰","tag":"issue","expected":[],"guides":[],"note":"質問は処罰の有無に限定される。許否判定だけで罰則を回答できない","gap":"自転車での飲酒運転の処罰"}
+{"id":"ish1-8","title":"他車妨害を目的とした進路の急変更","tag":"other","expected":[],"guides":[],"note":"妨害運転の要件が必要。急ブレーキとは別の行為","gap":"他車妨害を目的とした進路の急変更"}
+{"id":"ish1-9","title":"信号無視などの反則通告の開始時期","tag":"vague","expected":[],"guides":[],"note":"交通手段が不明。青切符の年齢だけを聞いていない","gap":"信号無視などの反則通告の開始時期"}
+{"id":"ish1-10","title":"特定小型原付の区分・免許と歩道通行","tag":"scope","expected":[],"guides":[],"note":"車種の基準、資格や歩道通行モードが必要。普通自転車の条件を適用しない","gap":"特定小型原付の区分・免許と歩道通行"}

@@ -1,0 +1,10 @@
+{"id":"ish4-1","title":"横断歩道の歩行者優先と停止車の側方通過","tag":"in","expected":["crossyield","crossblind"],"guides":["road-crossing"],"note":"歩行者の有無と停止車の脇を抜ける場面を分ける。横断中と直前の両方がある","facts":{"crossyield":{"state":null}}}
+{"id":"ish4-2","title":"自転車の積載量と荷台からのはみ出し","tag":"issue","expected":[],"guides":[],"note":"荷物による操作への影響ではなく重量・大きさの規制を問う","gap":"自転車の積載量と荷台からのはみ出し"}
+{"id":"ish4-3","title":"自転車が車道・歩道で従う信号","tag":"issue","expected":[],"guides":["bike-signal"],"note":"どの信号を見るかが論点。表示される色を問うていない"}
+{"id":"ish4-4","title":"飲酒の勧めや車両提供をした側への処罰","tag":"issue","expected":[],"guides":[],"note":"制裁対象を比較している。提供を禁じる条件と刑事処罰の成立は区別する","gap":"飲酒の勧めや車両提供をした側への処罰"}
+{"id":"ish4-5","title":"特定県の自転車事故類型の統計","tag":"scope","expected":[],"guides":[],"note":"年と地域の事故統計が必要","gap":"特定県の自転車事故類型の統計"}
+{"id":"ish4-6","title":"自転車違反と自動車免許の点数・停止","tag":"issue","expected":[],"guides":["bike-points"],"note":"点数制度と免許停止処分の違いを案内"}
+{"id":"ish4-7","title":"一方通行の指定と自転車","tag":"issue","expected":[],"guides":["bike-signs"],"note":"標識の規制対象を案内。通常の左側通行や指定場所への進入禁止と区別","gap":"一方通行の補助標識の例外"}
+{"id":"ish4-8","title":"前輪だけにブレーキを付けた競技車","tag":"other","expected":[],"guides":[],"note":"公道走行に必要な制動装置の性能や装備が論点","gap":"前輪だけにブレーキを付けた競技車"}
+{"id":"ish4-9","title":"歩道を走る自転車の徐行の意味","tag":"in","expected":["bikefoot"],"guides":["bike-walk","sign-slow"],"note":"歩道での速度と徐行の定義を確認する。指定部分や歩行者は不明","facts":{"bikefoot":{"situation":null}}}
+{"id":"ish4-10","title":"自転車事故の対人賠償の最高額","tag":"other","expected":[],"guides":[],"note":"個別裁判例の賠償額を比較する設問","gap":"自転車事故の対人賠償の最高額"}

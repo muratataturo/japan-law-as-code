@@ -1,0 +1,126 @@
+{
+  "protocol": "8895cccff80f9778c661e24060b7729ce0479bb5",
+  "selection": "0e0db362f7c32c67a36f520bcdabff1c56b6bba1",
+  "datasets": {
+    "labor": {
+      "questions": 47,
+      "calculable": 9,
+      "multiple": 1,
+      "guided": 21,
+      "unaddressed": 19,
+      "gaps": 30,
+      "explicit": 1,
+      "blank": 18,
+      "sha256": "56ce2e250715dc4c65db55813ae63ff77fc259f581f295212f709004c8b340f2"
+    },
+    "tax": {
+      "questions": 111,
+      "calculable": 3,
+      "multiple": 0,
+      "guided": 45,
+      "unaddressed": 66,
+      "gaps": 86,
+      "explicit": 0,
+      "blank": 4,
+      "sha256": "9ba8c9fa80c30140ba1b84c144b297ff2ce9c307d07679ec79cb036d73f49277"
+    },
+    "benefit": {
+      "questions": 25,
+      "calculable": 6,
+      "multiple": 0,
+      "guided": 1,
+      "unaddressed": 19,
+      "gaps": 21,
+      "explicit": 0,
+      "blank": 9,
+      "sha256": "b77acb23986965c21a9308726cba92808e0b78e50c0ada94e48c04b6bc91900c"
+    },
+    "ish1": {
+      "questions": 9,
+      "calculable": 2,
+      "multiple": 1,
+      "guided": 3,
+      "unaddressed": 6,
+      "gaps": 6,
+      "explicit": 0,
+      "blank": 4,
+      "sha256": "54988638b830682a68505d407283ba598a57c1af1211f05911dd6dc480457fcb"
+    },
+    "ish2": {
+      "questions": 7,
+      "calculable": 3,
+      "multiple": 0,
+      "guided": 6,
+      "unaddressed": 1,
+      "gaps": 3,
+      "explicit": 2,
+      "blank": 2,
+      "sha256": "6e2f373d1beb525508a3a441056c5e11068a06712aa28a79c1f3a17b68756eab"
+    },
+    "ish3": {
+      "questions": 10,
+      "calculable": 4,
+      "multiple": 0,
+      "guided": 5,
+      "unaddressed": 3,
+      "gaps": 3,
+      "explicit": 2,
+      "blank": 3,
+      "sha256": "c621232e502f962ec031c483e437a8dbb1b73889b1c7b5cbb145d700ed81ce31"
+    },
+    "ish4": {
+      "questions": 10,
+      "calculable": 2,
+      "multiple": 1,
+      "guided": 5,
+      "unaddressed": 5,
+      "gaps": 6,
+      "explicit": 0,
+      "blank": 2,
+      "sha256": "c1dbbc2b435ca49685d8e4857a3d2310aeafe25f0dff8be5de2282ddddb2a0d3"
+    },
+    "hyogo": {
+      "questions": 28,
+      "calculable": 9,
+      "multiple": 0,
+      "guided": 17,
+      "unaddressed": 7,
+      "gaps": 12,
+      "explicit": 2,
+      "blank": 9,
+      "sha256": "2e44fd118da9b02af311f74e55ff2627673cb580378ad08749f994b8b4fd61f5"
+    },
+    "saitama": {
+      "questions": 9,
+      "calculable": 1,
+      "multiple": 1,
+      "guided": 5,
+      "unaddressed": 4,
+      "gaps": 6,
+      "explicit": 1,
+      "blank": 1,
+      "sha256": "ead833bbc377e193ed3914a7bb68aeb1fe750d543b07557b4966d61d3b8c5569"
+    },
+    "tottori": {
+      "questions": 25,
+      "calculable": 10,
+      "multiple": 1,
+      "guided": 10,
+      "unaddressed": 11,
+      "gaps": 12,
+      "explicit": 3,
+      "blank": 11,
+      "sha256": "ad3ee252c913037a514fe40a325e1825cfc12630735dcd529fa7e6b55d3ae73d"
+    }
+  },
+  "pairs": {
+    "two": {
+      "size": 22,
+      "sha256": "7202003d701584ec9dfb9257ede8f03bc9442a6fbe658f4763bcfd8871070591"
+    },
+    "mixed": {
+      "size": 44,
+      "sha256": "b6a1c97b8826634f7ad12d0c55accb297b4ce97fcb0b5e199ea0b853fab93608"
+    }
+  }
+}

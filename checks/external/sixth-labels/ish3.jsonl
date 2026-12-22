@@ -1,0 +1,10 @@
+{"id":"ish3-1","title":"自転車の右折方法と信号の有無","tag":"issue","expected":[],"guides":["bike-turn"],"note":"自転車の二段階右折を案内。信号の灯色判断は不要"}
+{"id":"ish3-2","title":"歩道・車道からの自転車横断帯の利用","tag":"issue","expected":[],"guides":["bike-crossing"],"note":"横断帯がある道路や交差点の通行方法が論点"}
+{"id":"ish3-3","title":"自転車での踏切前の停止と警報時の進入","tag":"in","expected":["railstop"],"guides":[],"note":"警報や遮断の条件を確認する。信号の有無は別に尋ねる","facts":{"railstop":{"condition":"alarm","signal":null}}}
+{"id":"ish3-4","title":"自転車の尾灯と反射器材の関係","tag":"issue","expected":[],"guides":[],"note":"前照灯の点灯だけでは後部の灯器の代用条件に答えられない","gap":"自転車の尾灯と反射器材の関係"}
+{"id":"ish3-5","title":"自転車が左の路側帯を利用する条件","tag":"in","expected":["bikestrip"],"guides":["bike-strip"],"note":"左側の路側帯と歩行者の妨げを確認。通行禁止の表示がないとは決められない","facts":{"bikestrip":{"strip":null}}}
+{"id":"ish3-6","title":"明るく車の少ない場所でのイヤホン","tag":"issue","expected":[],"guides":["bike-audio"],"note":"周囲の音を聞き取れるかを案内する"}
+{"id":"ish3-7","title":"自転車の飲酒運転と体格・経過時間","tag":"in","expected":["drivealcohol"],"guides":[],"note":"運転可否に経過時間だけを使えない状況。体格から酒気を推定しない","facts":{"drivealcohol":{"scene":"morning"}}}
+{"id":"ish3-8","title":"車道の左端通行と歩道での走行位置","tag":"in","expected":["bikefoot"],"guides":["bike-lane","bike-walk"],"note":"車道の原則と歩道上の位置を確認。通行できる前提で位置を聞いている","facts":{"bikefoot":{"situation":null}}}
+{"id":"ish3-9","title":"ヘルメットのかぶり方と視界","tag":"issue","expected":[],"guides":[],"note":"着用方法が論点。着用の努力義務を聞いていない","gap":"ヘルメットのかぶり方と視界"}
+{"id":"ish3-10","title":"電動アシストの比率と市販品の適合性","tag":"other","expected":[],"guides":[],"note":"製品ごとの型式やアシスト基準への適合性を確認する必要がある","gap":"電動アシストの比率と市販品の適合性"}
