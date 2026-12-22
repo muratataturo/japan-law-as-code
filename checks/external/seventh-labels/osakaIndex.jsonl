@@ -1,0 +1,13 @@
+{"id":"osakaIndex-1","area":"事故防止・交通設備","title":"1年間の交通事故の発生規模","tag":"other","expected":[],"guides":[],"note":"件数を尋ねる統計の問い。発生直後の対応を始めない。","gap":"交通事故統計"}
+{"id":"osakaIndex-2","area":"事故防止・交通設備","title":"被害を避ける日常の注意点","tag":"vague","expected":[],"guides":[],"note":"交通手段や場面が不明な事故防止全般の問い。","gap":"事故予防の一般的な注意"}
+{"id":"osakaIndex-3","area":"事故防止・交通設備","title":"車両と歩行者が逆側を進む理由","tag":"issue","expected":[],"guides":["road-facing"],"note":"対面での通行を採る理由に直接答える説明がある。"}
+{"id":"osakaIndex-4","area":"事故防止・交通設備","title":"自転車で歩道に進める条件","tag":"in","expected":["sidewalk"],"guides":[],"note":"歩道通行の例外を判断するため、車種・年齢・道路の状況が必要。","facts":{"sidewalk":{"age":null,"bicycle":null,"ground":null}}}
+{"id":"osakaIndex-5","area":"事故防止・交通設備","title":"歩行者の横断場所の定義と沿革","tag":"issue","expected":[],"guides":["road-zebra"],"note":"横断歩道の定義は示せるが、起源や導入時期は残る。","gap":"横断歩道の歴史"}
+{"id":"osakaIndex-6","area":"事故防止・交通設備","title":"標識を種類別に知りたい","tag":"issue","expected":[],"guides":[],"note":"道路標識全体の分類を求めている。個々の標識を補わない。","gap":"道路標識の種別一覧"}
+{"id":"osakaIndex-7","area":"事故防止・交通設備","title":"設けられている信号の数","tag":"other","expected":[],"guides":[],"note":"信号機の設置数は統計情報。","gap":"信号機の数"}
+{"id":"osakaIndex-8","area":"事故防止・交通設備","title":"交通信号が導入された時期","tag":"issue","expected":[],"guides":["road-signal-origin"],"note":"日本の信号機の変遷に関する案内で回答できる。"}
+{"id":"osakaIndex-9","area":"事故防止・交通設備","title":"交通信号の三つの色の由来","tag":"issue","expected":[],"guides":["road-signal-origin"],"note":"日本で三色方式が使われるようになった由来が関連する。","gap":"個々の色が選ばれた理由"}
+{"id":"osakaIndex-10","area":"事故防止・交通設備","title":"信号が切り替わる時間の間隔","tag":"issue","expected":[],"guides":["road-control"],"note":"交通状況による時間調整の仕組みは説明できる。","gap":"信号周期の具体例"}
+{"id":"osakaIndex-11","area":"事故防止・交通設備","title":"高速道路に信号が見当たらない理由","tag":"issue","expected":[],"guides":[],"note":"道路の設計や構造が論点。信号色のルールから説明できない。","gap":"高速道路の交差方法と設備"}
+{"id":"osakaIndex-12","area":"事故防止・交通設備","title":"交通管制の機関が行う業務","tag":"issue","expected":[],"guides":["road-control"],"note":"交通状況の把握と信号制御の役割を説明できる。"}
+{"id":"osakaIndex-13","area":"事故防止・交通設備","title":"交通担当の警察官が使う腕の標章","tag":"other","expected":[],"guides":[],"note":"制服の標章の意味を説明する資料がない。","gap":"交通警察の腕章"}

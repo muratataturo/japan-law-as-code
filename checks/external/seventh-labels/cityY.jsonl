@@ -1,0 +1,4 @@
+{"id":"cityY-1","area":"住民税の課税地・徴収","title":"夫の死亡後に扱う所得と住民税","tag":"issue","expected":[],"guides":["resident-death"],"note":"存命だった基準日と対象の所得年を確認する。","gap":"死亡年と昨年の関係、相続した債務"}
+{"id":"cityY-2","area":"住民税の課税地・徴収","title":"2025年1月の転出と同年度の納付先","tag":"in","expected":["resplace"],"guides":["resident-location"],"note":"転居日と対応年度の両方を読み、実際の住所と登録を確認する。","facts":{"resplace":{"fiscal":2025,"moved":"2025-01-20","applicability":null}}}
+{"id":"cityY-3","area":"住民税の課税地・徴収","title":"退職金での納税後に翌年も届いた通知","tag":"issue","expected":[],"guides":["resident-retirement-pay","tax-year-local"],"note":"退職金の課税と、通常の前年所得に対する課税を区別する。"}
+{"id":"cityY-4","area":"申告・所得控除","title":"市と国の申告資料で2種類の控除額が異なる理由","tag":"issue","expected":[],"guides":[],"note":"配偶者と生命保険料の制度差を問う。金額は納税通知・申告の記載額で年収ではない。","gap":"所得税と住民税の各所得控除差"}

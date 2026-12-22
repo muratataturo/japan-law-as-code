@@ -1,0 +1,6 @@
+{"id":"tokyo-1","area":"道路の使用・占用","title":"通行以外に道路を使いたい","tag":"task","expected":[],"guides":["road-occupation","road-use"],"note":"利用目的と継続性に応じて道路管理者と警察の両方の手続を区別する。","gap":"具体的な用途と許可の要否"}
+{"id":"tokyo-2","area":"道路の使用・占用","title":"道路管理者の占用許可の意味","tag":"issue","expected":[],"guides":["road-occupation"],"note":"物件を設置して継続して使う場合の制度の案内がある。"}
+{"id":"tokyo-3","area":"道路の使用・占用","title":"警察による道路使用許可の概要","tag":"issue","expected":[],"guides":["road-use"],"note":"使用許可の対象や申請先の説明が該当する。"}
+{"id":"tokyo-4","area":"道路の使用・占用","title":"道路上に広告物を置く際の手続","tag":"task","expected":[],"guides":["road-occupation","road-use"],"note":"看板の設置では使用と継続的な占用の両方を確認する必要がある。","gap":"地域の屋外広告物条例と許可基準"}
+{"id":"tokyo-5","area":"道路の使用・占用","title":"継続利用に伴う道路の料金","tag":"issue","expected":[],"guides":[],"note":"占用の料金体系を問う。許可の説明だけでは金額が分からない。","gap":"占用料の算定"}
+{"id":"tokyo-6","area":"道路の使用・占用","title":"使用と占用を規律する法令の確認先","tag":"task","expected":[],"guides":["road-occupation","road-use"],"note":"道路法と道路交通法の違いと両方の参照先が関連する。"}

@@ -1,0 +1,10 @@
+{"id":"driveY-1","area":"交通取締り","title":"警察が交通違反を取り締まる目的と基準","tag":"issue","expected":[],"guides":[],"note":"全般の運用基準を問う。特定の車種や違反を仮定できない。","gap":"取締りの方針"}
+{"id":"driveY-2","area":"交通取締り","title":"違反時に免許を見せる義務","tag":"issue","expected":[],"guides":[],"note":"免許の提示義務の質問。自転車の本人確認や免許の取得年齢とは違う。","gap":"運転免許証の提示"}
+{"id":"driveY-3","area":"交通取締り","title":"標識近くで姿を見せて取り締まる提案","tag":"task","expected":[],"guides":[],"note":"指導の実施方法への意見で、標識の設置や意味を問うていない。","gap":"警察官の配置方針"}
+{"id":"driveY-4","area":"交通取締り","title":"一方通行の入口に警察官を置く提案","tag":"task","expected":[],"guides":[],"note":"進入の可否ではなく、配置方法に対する意見。","gap":"取締方法への意見"}
+{"id":"driveY-5","area":"交通取締り","title":"自転車に対する違反指導の内容","tag":"issue","expected":[],"guides":["bike-warning"],"note":"警告と検挙の基本的な考え方を示せる。反則の年齢要件には絞られていない。"}
+{"id":"driveY-6","area":"交通取締り","title":"速度違反を取り締まる理由","tag":"issue","expected":[],"guides":[],"note":"取締目的の質問。最高速度の数値を決める問題ではない。","gap":"速度取締りの趣旨"}
+{"id":"driveY-7","area":"交通取締り","title":"違法駐車が取締対象になる理由","tag":"issue","expected":[],"guides":[],"note":"取締目的の質問。特定の場所の駐車条件を調べる情報はない。","gap":"違法駐車の取締目的"}
+{"id":"driveY-8","area":"交通取締り","title":"座席のベルトや幼児用装置を取り締まる理由","tag":"issue","expected":[],"guides":[],"note":"二つの取締目的を問うため、装着の例外を判定しない。","gap":"拘束装置の取締目的"}
+{"id":"driveY-9","area":"交通取締り","title":"反則制度の仕組みと告知書への署名の扱い","tag":"issue","expected":[],"guides":["road-payment"],"note":"反則金の手順の説明は制度の一部に当たる。署名・押印への答えは残る。","gap":"反則制度の仕組みと署名押印の要否"}
+{"id":"driveY-10","area":"交通取締り","title":"交通違反に伴う反則金の支払い手段","tag":"task","expected":[],"guides":["road-payment"],"note":"現場での取扱い、納付先と時期を案内できる。"}

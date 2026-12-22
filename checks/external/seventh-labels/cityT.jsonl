@@ -1,0 +1,13 @@
+{"id":"cityT-1","area":"住民税の課税地・徴収","title":"春に長野から転居した年度の課税地","tag":"in","expected":["resplace"],"guides":["resident-location"],"note":"課税年度と転居日が明示されている。住所の状況だけ追加確認する。","facts":{"resplace":{"fiscal":2026,"moved":"2026-03-30","applicability":null}}}
+{"id":"cityT-2","area":"申告・所得控除","title":"個人事業で国税の申告を省いた場合の地方税","tag":"issue","expected":[],"guides":["resident-filing"],"note":"二つの申告は分けて案内する。事業所得だけの扱いを副業や給与の例で決めない。","gap":"事業所得だけの住民税申告"}
+{"id":"cityT-3","area":"住民税の課税地・徴収","title":"1月に給与から一括納付した後の6月の請求","tag":"issue","expected":[],"guides":["tax-year-local","resident-retirement"],"note":"旧年度の残額と翌年度に前年の所得をもとに課税される分を区別する。一括徴収の要否は既に過ぎた話。"}
+{"id":"cityT-4","area":"住民税の課税地・徴収","title":"申告なしで給与天引き額が決まる資料","tag":"issue","expected":[],"guides":["resident-filing","resident-salary"],"note":"勤務先からの報告と自治体の特別徴収の通知を分けて提示する。","gap":"税額決定に使う資料の全体"}
+{"id":"cityT-5","area":"申告・所得控除","title":"配偶者の短時間勤務が夫婦の税負担に及ぼす影響","tag":"issue","expected":[],"guides":["resident-threshold"],"note":"妻の給与の課税の目安は前提付きで示せる。夫の控除は別の検討が必要。","gap":"配偶者控除・配偶者特別控除と夫婦の税額"}
+{"id":"cityT-6","area":"申告・所得控除","title":"年金生活で非課税の人と医療費控除の効果","tag":"issue","expected":[],"guides":["resident-medical"],"note":"医療費と控除の関係を示す。支出額を還付される金額とみなさない。","gap":"税額が出ない場合の控除効果と還付可能額"}
+{"id":"cityT-7","area":"申告・所得控除","title":"前年末の寄附を反映する年分・年度","tag":"scope","expected":[],"guides":[],"note":"明示された寄附年と、いつの税額に影響するかが論点。申告特例の可否とは異なる。","gap":"寄附の税額反映時期"}
+{"id":"cityT-8","area":"申告・所得控除","title":"自治体への寄附で申告を省く条件","tag":"in","expected":["onestop"],"guides":[],"note":"寄附先の数、申告の有無、申請状況が必要。","facts":{"onestop":{"filingRoute":null,"recipients":null,"noticeState":null}}}
+{"id":"cityT-9","area":"住民税の課税地・徴収","title":"年金以外の所得も年金から徴収されるか","tag":"issue","expected":[],"guides":["resident-pension"],"note":"年金の特別徴収の対象を案内する。期別の税額を出す問題ではない。","gap":"他の所得分の徴収経路"}
+{"id":"cityT-10","area":"住民税の課税地・徴収","title":"65歳を超えた後も年金分を給与で納税できるか","tag":"issue","expected":[],"guides":["resident-pension"],"note":"年金からの徴収の条件と選択の扱いを提示する。"}
+{"id":"cityT-11","area":"住民税の課税地・徴収","title":"自宅と事業所で区が異なる場合の均等割","tag":"issue","expected":[],"guides":["resident-enquiry"],"note":"異なる区の住所と事業所による複数通知の例を案内できる。","gap":"本人の二重課税の有無"}
+{"id":"cityT-12","area":"申告・所得控除","title":"所得ゼロの年の市町村への申告","tag":"issue","expected":[],"guides":["resident-filing"],"note":"住民税の申告義務の一般的な確認先となる。所得がない人の例外は自治体の確認が必要。","gap":"無所得者の申告と自治体の例外"}
+{"id":"cityT-13","area":"申告・所得控除","title":"住民税の申告手段の選択","tag":"task","expected":[],"guides":["resident-return","resident-form"],"note":"申告窓口と様式の入手先を示せる。","gap":"郵送や電子申告を含む提出方法"}

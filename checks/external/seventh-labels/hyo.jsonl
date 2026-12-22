@@ -1,0 +1,9 @@
+{"id":"hyo-1","area":"自転車の通行・安全","title":"ペダルで進む乗り物の車両区分","tag":"issue","expected":[],"guides":["bike-vehicle"],"note":"自転車が車両に含まれるかの説明が直接該当する。"}
+{"id":"hyo-2","area":"自転車の通行・安全","title":"車道上で自転車の通る側を選べるか","tag":"issue","expected":[],"guides":["bike-reverse"],"note":"車道で通行する側の原則に関する案内が該当する。"}
+{"id":"hyo-7","area":"自転車の通行・安全","title":"横断中または渡る直前の人の優先","tag":"in","expected":["crossyield"],"guides":[],"note":"車両として歩行者の横断時の義務を調べる。二つの状態を併記しているため択一入力は保留する。","facts":{"crossyield":{"state":null}}}
+{"id":"hyo-8","area":"自転車の通行・安全","title":"自転車二台の横並び走行の原則","tag":"in","expected":["sidebyside"],"guides":[],"note":"台数以外に普通自転車かどうかと指定の有無が必要。","facts":{"sidebyside":{"formation":null,"permission":null}}}
+{"id":"hyo-9","area":"自転車の通行・安全","title":"自転車走行中の携帯端末の扱い","tag":"in","expected":["drivephone"],"guides":["bike-phone"],"note":"自転車での運転と明記。具体的な操作の区分を確認し、注視や通話の例を示せる。","facts":{"drivephone":{"moving":"cycle","phoneUse":null}}}
+{"id":"hyo-10","area":"自転車の通行・安全","title":"自転車で荷物の台に人を乗せる行為","tag":"issue","expected":[],"guides":["bike-passenger"],"note":"同乗人数や安全な座席の原則を伝える。","gap":"都道府県ごとの同乗条件"}
+{"id":"hyo-13","area":"自転車の通行・安全","title":"自転車を運転する本人の頭部保護の義務","tag":"in","expected":["helmet"],"guides":[],"note":"運転する本人を特定できる。","facts":{"helmet":{"role":"driver"}}}
+{"id":"hyo-14","area":"自転車の通行・安全","title":"けがのない自転車事故を警察に知らせる必要性","tag":"issue","expected":[],"guides":["road-accident"],"note":"負傷が見当たらない事故での警察への連絡に触れた案内が関連する。","gap":"損壊の有無と報告義務の厳密な範囲"}
+{"id":"hyo-15","area":"自転車の通行・安全","title":"自転車の違反を繰り返した人への受講命令と年齢","tag":"issue","expected":[],"guides":["bike-course"],"note":"自転車運転者講習の要件を伝える。反則通告の対象年齢とは区別する。"}

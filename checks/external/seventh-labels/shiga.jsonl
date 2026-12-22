@@ -1,0 +1,9 @@
+{"id":"shiga-1","area":"免許・運転手続","title":"運転免許の更新通知と手続可能な日程","tag":"task","expected":[],"guides":[],"note":"通知の発送と更新期間の両方を問う。","gap":"免許更新の通知・期間"}
+{"id":"shiga-2","area":"免許・運転手続","title":"申請に写真を持参する必要性","tag":"vague","expected":[],"guides":[],"note":"何の申請か明記されていない。","gap":"申請写真"}
+{"id":"shiga-3","area":"免許・運転手続","title":"免許をなくした状態での更新","tag":"task","expected":[],"guides":[],"note":"再交付と更新を一緒に進める手順を問う。","gap":"紛失中の免許更新"}
+{"id":"shiga-4","area":"免許・運転手続","title":"子を連れて講習を受けられるか","tag":"vague","expected":[],"guides":[],"note":"講習の種類と会場の運用が不明。","gap":"子連れでの受講"}
+{"id":"shiga-5","area":"免許・運転手続","title":"旅行や出産のため更新の時期に手続できない","tag":"vague","expected":[],"guides":[],"note":"手続する制度の特定が必要で、出産給付の相談とは違う。","gap":"更新期間の前の手続"}
+{"id":"shiga-6","area":"免許・運転手続","title":"出張先の県での更新申請","tag":"vague","expected":[],"guides":[],"note":"対象の書類や手続が省略されている。","gap":"県外での更新"}
+{"id":"shiga-7","area":"免許・運転手続","title":"受講する講習の区分","tag":"vague","expected":[],"guides":[],"note":"何に関する講習か書かれていない。","gap":"講習の種別"}
+{"id":"shiga-8","area":"免許・運転手続","title":"違反の自覚がなく優良運転者扱いにならない理由","tag":"issue","expected":[],"guides":[],"note":"免許更新の区分の判定を必要とする。","gap":"優良運転者の要件"}
+{"id":"shiga-9","area":"免許・運転手続","title":"交通違反の累積状況の照会","tag":"task","expected":[],"guides":[],"note":"本人の違反点数を確認する方法が必要。自転車の点数についての一般論では足りない。","gap":"累積点数の照会"}

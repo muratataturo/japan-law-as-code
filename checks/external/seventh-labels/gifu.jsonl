@@ -1,0 +1,11 @@
+{"id":"gifu-1","area":"道路の維持・設備","title":"路面を舗装する要望先","tag":"task","expected":[],"guides":["road-office"],"note":"整備を求める窓口を道路の種類で分けて確認できる。"}
+{"id":"gifu-2","area":"道路の維持・設備","title":"路面の陥没・高低差の連絡先","tag":"task","expected":[],"guides":["road-damage"],"note":"路面の異常を知らせる緊急ダイヤルを示す。"}
+{"id":"gifu-3","area":"道路の維持・設備","title":"道路脇に排水路を設ける要望","tag":"task","expected":[],"guides":["road-office"],"note":"道路に付随する設備を相談する管理者の探し方を案内する。"}
+{"id":"gifu-4","area":"道路の維持・設備","title":"排水路の破損についての修理要望","tag":"task","expected":[],"guides":["road-office"],"note":"設備の修繕を求める管理者の確認方法が該当する。"}
+{"id":"gifu-5","area":"道路の維持・設備","title":"道路脇の排水路を清掃してほしい","tag":"task","expected":[],"guides":["road-maintenance"],"note":"日常の道路維持作業の依頼先を案内できる。","gap":"水路ごとの管理者の確認"}
+{"id":"gifu-6","area":"道路の維持・設備","title":"道路の端の崩落が迫る箇所の補修","tag":"task","expected":[],"guides":["road-damage","road-office"],"note":"切迫した危険の通報と補修の依頼先の両方を示す。"}
+{"id":"gifu-7","area":"道路の維持・設備","title":"道路反射鏡や防護柵の新設・補修","tag":"task","expected":[],"guides":["road-office"],"note":"道路付属設備の設置や補修の相談先を確認する。"}
+{"id":"gifu-8","area":"道路の維持・設備","title":"街路照明の取付けや故障の相談","tag":"task","expected":[],"guides":["road-office"],"note":"道路照明の依頼先を探す手掛かりになる。","gap":"灯具の所有者ごとの担当"}
+{"id":"gifu-9","area":"道路の維持・設備","title":"道路端の草の除去依頼","tag":"task","expected":[],"guides":["road-maintenance"],"note":"維持作業として草を刈る依頼先が案内できる。"}
+{"id":"gifu-10","area":"道路の維持・設備","title":"道路の積雪の除去依頼","tag":"task","expected":[],"guides":["road-maintenance"],"note":"道路管理者への作業依頼の考え方が該当する。","gap":"地域ごとの除雪路線と優先順位"}
+{"id":"gifu-11","area":"道路の維持・設備","title":"地域の照明設備を自治体へ譲る場合","tag":"task","expected":[],"guides":[],"note":"設備の所有権移転の条件を問う。一般的な補修だけでは答えられない。","gap":"照明の移管条件"}

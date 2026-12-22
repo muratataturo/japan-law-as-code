@@ -1,0 +1,14 @@
+{"id":"nursing-1","area":"介護保険","title":"介護保険料を負担する理由","tag":"issue","expected":[],"guides":[],"note":"制度趣旨を問う。本人の年齢区分だけでは理由を説明できない。","gap":"介護保険料の制度趣旨"}
+{"id":"nursing-2","area":"介護保険","title":"介護保険料の負担が始まる年齢","tag":"mixed","expected":["carecover"],"guides":[],"note":"年齢と区分を確認できる。個別の徴収開始時期までは扱わない。","gap":"保険料の徴収開始","facts":{"carecover":{"age":null,"applicability":null}}}
+{"id":"nursing-3","area":"介護保険","title":"65歳経過後の健保と介護保険料の重なり","tag":"mixed","expected":["carecover"],"guides":[],"note":"区分の切替えは関係する。何歳を過ぎたかを現在の年齢として確定しない。","gap":"重複納付や対象月の確認","facts":{"carecover":{"age":null,"applicability":null}}}
+{"id":"nursing-4","area":"介護保険","title":"65歳到達時に介護保険料が増えた理由","tag":"mixed","expected":["carecover"],"guides":[],"note":"65歳時点の被保険者区分を調べ、保険料の算定変更は別に確認する。","gap":"算定方法と保険料の変化","facts":{"carecover":{"age":65,"applicability":null}}}
+{"id":"nursing-5","area":"介護保険","title":"65歳からの保険料の納め方","tag":"vague","expected":[],"guides":[],"note":"保険料の種類が書かれていない。年齢だけでは特定しない。","gap":"対象保険と納付方法"}
+{"id":"nursing-6","area":"介護保険","title":"年金での引去りを納付書に切り替えたい","tag":"vague","expected":[],"guides":[],"note":"徴収する税目や保険の種類が不明。年金から引かれる住民税と決めつけない。","gap":"対象の特別徴収と選択可否"}
+{"id":"nursing-7","area":"介護保険","title":"年金からの徴収前に支払う手段","tag":"vague","expected":[],"guides":[],"note":"保険料の種類と前提となる制度が不明。","gap":"年金控除開始までの納付"}
+{"id":"nursing-8","area":"介護保険","title":"保険料を先に支払えるか","tag":"vague","expected":[],"guides":[],"note":"保険の種類が不明。国民年金の前納とは限らない。","gap":"保険料の前納"}
+{"id":"nursing-9","area":"介護保険","title":"仮の特別徴収の仕組み","tag":"vague","expected":[],"guides":[],"note":"税や保険によって異なる。何を徴収しているかの確認が必要。","gap":"仮徴収の制度の特定"}
+{"id":"nursing-10","area":"介護保険","title":"介護保険の未納による扱い","tag":"issue","expected":[],"guides":[],"note":"納付しない場合の具体的な効果が質問。","gap":"介護保険の滞納"}
+{"id":"nursing-11","area":"介護保険","title":"低収入を理由に保険料の軽減を希望","tag":"vague","expected":[],"guides":[],"note":"どの制度の負担額か明記されていない。","gap":"保険料の減免"}
+{"id":"nursing-12","area":"介護保険","title":"本人が非課税でも高額な保険料の理由","tag":"vague","expected":[],"guides":[],"note":"住民税は背景情報。保険料の制度と世帯条件を確認する必要がある。","gap":"負担額と課税状況の関連"}
+{"id":"nursing-13","area":"介護保険","title":"同程度の収入でも上がった保険料","tag":"vague","expected":[],"guides":[],"note":"比較する保険制度や年度を確定できない。","gap":"保険料の年度差"}
+{"id":"nursing-14","area":"介護保険","title":"税の申告に使う保険料の支払証明を入手したい","tag":"vague","expected":[],"guides":[],"note":"保険の種類で発行先や書類が異なる。確定申告の要否を問うていない。","gap":"保険料の証明書"}

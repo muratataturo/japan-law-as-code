@@ -1,0 +1,7 @@
+{"id":"nursingS-1","area":"介護保険","title":"健康でサービスを使わない人の保険料","tag":"mixed","expected":["carecover"],"guides":[],"note":"年齢と加入条件で介護保険の被保険者区分を確かめる。保険料の負担の判断は別に必要。","gap":"利用意思と保険料負担","facts":{"carecover":{"age":null,"applicability":null}}}
+{"id":"nursingS-2","area":"介護保険","title":"介護保険料の支払いが遅れたときの影響","tag":"issue","expected":[],"guides":[],"note":"滞納時の給付や徴収への影響を問うため、加入区分だけでは足りない。","gap":"介護保険の滞納"}
+{"id":"nursingS-3","area":"介護保険","title":"入院中に認定を申し込む方法","tag":"vague","expected":[],"guides":[],"note":"原文では何の認定を申請するかを特定できない。","gap":"入院中の認定申請"}
+{"id":"nursingS-4","area":"介護保険","title":"認定の結果を待つ間の利用条件","tag":"vague","expected":[],"guides":[],"note":"認定制度やサービスの名称が書かれていない。","gap":"決定前のサービス利用"}
+{"id":"nursingS-5","area":"介護保険","title":"自治体を移った後に以前の認定を引き継げるか","tag":"vague","expected":[],"guides":[],"note":"認定の種類を聞く必要がある。転入届の期限では判断できない。","gap":"認定の引継ぎ"}
+{"id":"nursingS-6","area":"介護保険","title":"新宿への転入に伴う介護保険の届出","tag":"task","expected":[],"guides":["care-service"],"note":"引越し先の介護窓口を示す。転入届以外の具体的書類は別に確認する。","gap":"新宿区の介護保険の転入手続"}
+{"id":"nursingS-7","area":"介護保険","title":"不満のある事業者から別の提供者への切替え","tag":"vague","expected":[],"guides":[],"note":"契約しているサービスの種類や理由が分からない。","gap":"事業者変更の条件"}
