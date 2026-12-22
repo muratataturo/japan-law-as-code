@@ -5,6 +5,8 @@ import { SalaryStart, SalaryHelp } from './salary.tsx'
 import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
 import { CycleMeasure } from './cycle-sketch.tsx'
+import { AssistChart } from './assist-chart.tsx'
+import { mobilityReplies } from '../../src/consult/mobility-inputs.ts'
 import { cycleReplies } from '../../src/consult/cycle-inputs.ts'
 import { travelReplies } from '../../src/consult/travel-inputs.ts'
 import { RoadChoice } from './road-choice.tsx'
@@ -32,7 +34,10 @@ function hint(session: Dialog, id: string) {
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
     const replies =
-      cycleReplies[rule.id + '.' + id] ?? dutyReplies[rule.id + '.' + id] ?? travelReplies[rule.id + '.' + id]
+      mobilityReplies[rule.id + '.' + id] ??
+      cycleReplies[rule.id + '.' + id] ??
+      dutyReplies[rule.id + '.' + id] ??
+      travelReplies[rule.id + '.' + id]
     if (replies)
       return (
         '例　' +
@@ -48,6 +53,10 @@ function hint(session: Dialog, id: string) {
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
   if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
   if (unit === 'bp') return '例　14.6%'
+  if (id === 'assistPercent') return '例　1.2倍、120%'
+  if (id === 'motorWatts') return '例　600W、0.6kW'
+  if (id === 'assistSpeed' || id === 'motorTop') return '例　時速17km、17km/h'
+  if (rule.id === 'smallmotor') return id === 'motorLength' ? '例　180cm、1.8m' : '例　55cm、0.55m'
   if (rule.id === 'cyclefit') return id === 'longCm' ? '例　178cm、1.78m' : '例　55cm、0.55m'
   if (unit === 'cm') return '例　3.5m、350cm'
   if (rule.id === 'license' && id === 'months') return '例　0か月、6か月'
@@ -99,17 +108,19 @@ export function Response({
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
   const roadChoice =
-    rule.id === 'speedlimit' && id === 'posted'
-      ? 'speed'
-      : rule.id === 'lightphase' && id === 'lamp'
-        ? 'light'
-        : rule.id === 'cyclebrake' && id === 'braking'
-          ? 'braking'
-          : rule.id === 'cyclelamp' && id === 'phase'
-            ? 'phase'
-            : rule.id === 'cycleturn' && id === 'direction'
-              ? 'turn'
-              : undefined
+    id === 'assistKind' || id === 'pedalMotion' || id === 'slowMode'
+      ? id
+      : rule.id === 'speedlimit' && id === 'posted'
+        ? 'speed'
+        : rule.id === 'lightphase' && id === 'lamp'
+          ? 'light'
+          : rule.id === 'cyclebrake' && id === 'braking'
+            ? 'braking'
+            : rule.id === 'cyclelamp' && id === 'phase'
+              ? 'phase'
+              : rule.id === 'cycleturn' && id === 'direction'
+                ? 'turn'
+                : undefined
   const pay = rule.id === 'salary'
   const profile = pay && id === 'profile'
   const year =
@@ -177,6 +188,12 @@ export function Response({
         <p className="ask-explain" id="ask-hint">
           {help}
         </p>
+      )}
+      {id === 'assistSpeed' && (
+        <AssistChart
+          facts={interpreter.kind === 'answer' ? { ...facts, assistSpeed: interpreter.value } : facts}
+          preview
+        />
       )}
       {rule.id === 'cyclefit' && field.type === 'integer' && <CycleMeasure length={id === 'longCm'} />}
       {giftGuide && <GiftOffer question={session.question} open={giftGuide} />}

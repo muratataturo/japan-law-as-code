@@ -1929,4 +1929,159 @@ theorem cycle_corner_route : ∀ d : Fin 3, ∀ s : Fin 4,
 theorem cycle_corner_signal : ∀ d : Fin 3, ∀ s : Fin 4,
     cycleCorner d.val s.val = 3 ↔ d.val = 0 ∧ s.val = 1 := by decide
 
+-- 電動アシストの法定上限。補助力/人力の14倍を自然数で表す。
+-- 0=通常、1=対象リヤカー、2=車種未確認。最後は24km/h未満で保留。
+def assist14 (v k : Nat) : Option Nat :=
+  if v ≥ 24 then some 0
+  else if k = 0 then some (28 - 2 * (v - 10))
+  else if k = 1 then some (42 - 3 * (v - 10))
+  else none
+
+-- 0=保留、1=超過、2=上限以内。実測値 p は人力に対する整数%。
+def assistVerdict (v k p : Nat) : Nat :=
+  match assist14 v k with
+  | none => 0
+  | some c => if 14 * p ≤ 100 * c then 2 else 1
+
+theorem assist_cutoff (v k : Nat) (h : 24 ≤ v) :
+    assist14 v k = some 0 := by simp [assist14, h]
+
+theorem assist_ordinary_full (v : Nat) :
+    assist14 v 0 = some (2 * min 14 (24 - v)) := by
+  unfold assist14
+  split
+  · congr 1; omega
+  · simp only [ite_true]; congr 1; omega
+
+theorem assist_trailer_full (v : Nat) :
+    assist14 v 1 = some (3 * min 14 (24 - v)) := by
+  unfold assist14
+  split
+  · congr 1; omega
+  · simp only [ite_true, ite_false, Nat.reduceEqDiff]; congr 1; omega
+
+theorem assist_decreases (v w k a b : Nat) (h : v ≤ w)
+    (hv : assist14 v k = some a) (hw : assist14 w k = some b) : b ≤ a := by
+  unfold assist14 at hv hw
+  split at hv <;> split at hw <;> simp_all <;> try omega
+  split at hv <;> split at hw <;> simp_all <;> try omega
+
+theorem assist_measure_whole (v k p c : Nat) (h : assist14 v k = some c) :
+    assistVerdict v k p = 2 ↔ 14 * p ≤ 100 * c := by
+  simp [assistVerdict, h]
+
+theorem assist_exact_ordinary (v p : Nat) (lo : 10 ≤ v) (hi : v ≤ 24) :
+    assistVerdict v 0 p = 2 ↔ 7 * p + 100 * v ≤ 2400 := by
+  rw [assist_measure_whole v 0 p _ (assist_ordinary_full v)]
+  omega
+
+theorem assist_exact_trailer (v p : Nat) (lo : 10 ≤ v) (hi : v ≤ 24) :
+    assistVerdict v 1 p = 2 ↔ 14 * p + 300 * v ≤ 7200 := by
+  rw [assist_measure_whole v 1 p _ (assist_trailer_full v)]
+  omega
+
+theorem assist_no_rounding :
+    assistVerdict 11 0 185 = 2 ∧ assistVerdict 11 0 186 = 1 := by decide
+
+theorem assist_hold_kind (v p : Nat) (h : v < 24) :
+    assistVerdict v 2 p = 0 := by
+  simp [assistVerdict, assist14, Nat.not_le.mpr h]
+
+-- 特定小型の車体。長さ・幅はcm、定格はW、最高速度はkm/h。
+-- g=0で機構適合、1～3で不適合、4で機構不明。0保留、1不適合、2適合。
+def smallStructure (l w r v g : Nat) : Nat :=
+  if l > 190 ∨ w > 60 ∨ r > 600 ∨ v > 20 then 1
+  else if g = 4 then 0 else if g = 0 then 2 else 1
+
+theorem small_structure_iff (l w r v g : Nat) :
+    smallStructure l w r v g = 2 ↔
+      l ≤ 190 ∧ w ≤ 60 ∧ r ≤ 600 ∧ v ≤ 20 ∧ g = 0 := by
+  unfold smallStructure
+  split
+  · omega
+  split
+  · omega
+  split <;> omega
+
+theorem small_structure_hold (l w r v g : Nat) :
+    smallStructure l w r v g = 0 ↔
+      l ≤ 190 ∧ w ≤ 60 ∧ r ≤ 600 ∧ v ≤ 20 ∧ g = 4 := by
+  unfold smallStructure
+  split
+  · omega
+  split
+  · omega
+  split <;> omega
+
+theorem small_structure_excess (l w r v g : Nat)
+    (h : 190 < l ∨ 60 < w ∨ 600 < r ∨ 20 < v) :
+    smallStructure l w r v g = 1 := by simp [smallStructure, h]
+
+def smallRider (k a : Nat) : Nat :=
+  if k = 0 then if a < 16 then 1 else 2 else 0
+
+theorem small_rider_age (k a : Nat) :
+    smallRider k a = 2 ↔ k = 0 ∧ 16 ≤ a := by
+  unfold smallRider
+  split
+  · split <;> omega
+  · omega
+
+theorem small_rider_class (k a : Nat) :
+    smallRider k a = 0 ↔ k ≠ 0 := by
+  unfold smallRider
+  split
+  · split <;> omega
+  · omega
+
+-- 表示・速度、車体、標識と指示はそれぞれ0が適合、末尾が未確認。
+def smallSide (s b p : Nat) : Nat :=
+  if s + b + p = 0 then 2
+  else if (s = 0 ∨ s = 3) ∧ (b = 0 ∨ b = 4) ∧ (p = 0 ∨ p = 3) then 0
+  else 1
+
+theorem small_walk_only (s b p : Nat) :
+    smallSide s b p = 2 ↔ s = 0 ∧ b = 0 ∧ p = 0 := by
+  unfold smallSide
+  split
+  · omega
+  split <;> omega
+
+theorem small_walk_ban (s b p : Nat)
+    (h : s = 1 ∨ s = 2 ∨ b = 1 ∨ b = 2 ∨ b = 3 ∨ p = 1 ∨ p = 2) :
+    smallSide s b p = 1 := by
+  unfold smallSide
+  split
+  · omega
+  split <;> omega
+
+theorem small_walk_unknown : ∀ s : Fin 4, ∀ b : Fin 5, ∀ p : Fin 4,
+    smallSide s.val b.val p.val = 0 ↔
+    (s.val = 3 ∨ b.val = 4 ∨ p.val = 3) ∧ (s.val = 0 ∨ s.val = 3) ∧
+    (b.val = 0 ∨ b.val = 4) ∧ (p.val = 0 ∨ p.val = 3) := by decide
+
+-- ペダル使用、動力、惰性、押し歩き、不明。区分0=一般原付等、1=特定小型、2=不明。
+-- 運転かつ免許が必要なとき2、運転だが不要なとき1、保留0。
+def pedalDuty (k m : Nat) : Nat :=
+  if m < 3 ∧ k < 2 then 2 - k else 0
+
+theorem pedal_human (k : Nat) :
+    pedalDuty k 0 = pedalDuty k 1 ∧ pedalDuty k 0 = pedalDuty k 2 := by
+  simp [pedalDuty]
+
+theorem pedal_license (k m : Nat) :
+    pedalDuty k m = 2 ↔ k = 0 ∧ m < 3 := by
+  unfold pedalDuty
+  split <;> omega
+
+theorem pedal_special (k m : Nat) :
+    pedalDuty k m = 1 ↔ k = 1 ∧ m < 3 := by
+  unfold pedalDuty
+  split <;> omega
+
+theorem pedal_hold (k m : Nat) :
+    pedalDuty k m = 0 ↔ k ≥ 2 ∨ m ≥ 3 := by
+  unfold pedalDuty
+  split <;> omega
+
 end JapanLaw

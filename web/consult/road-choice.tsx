@@ -1,3 +1,4 @@
+import { MobilitySymbol } from './mobility-symbol.tsx'
 import { WheelSketch } from './cycle-sketch.tsx'
 import {
   CircleHelp,
@@ -60,7 +61,7 @@ export function RoadChoice({
   label,
   checked,
 }: {
-  kind: 'speed' | 'light' | 'braking' | 'phase' | 'turn'
+  kind: 'slowMode' | 'assistKind' | 'pedalMotion' | 'speed' | 'light' | 'braking' | 'phase' | 'turn'
   value: string
   label: string
   checked: boolean
@@ -79,6 +80,9 @@ export function RoadChoice({
     )
   return (
     <>
+      {['assistKind', 'slowMode', 'pedalMotion'].includes(kind) && (
+        <MobilitySymbol kind={kind} value={value} />
+      )}
       {kind === 'light' && <SignalMark value={value} />}
       {kind === 'braking' &&
         (value === 'review' ? (

@@ -75,11 +75,18 @@ const examples: Record<keyof typeof mobilityGuides, string[]> = {
   'general-moped': ['一般原付なら免許は必要ですか？', '一般原動機付自転車のヘルメットは義務ですか？'],
 }
 test('車名が示す範囲に限り案内し、自転車の判定を紛れ込ませない', () => {
+  const checks: Record<string, string[]> = {
+    'assist-rate': ['assistlimit', 'assistlimit', '', 'assistlimit', ''],
+    'pedal-drive': ['pedaluse', 'pedaluse', 'pedaluse', 'pedaluse', 'pedaluse'],
+    'small-age': ['smallage', 'smallage', ''],
+    'small-path': ['smallwalk', 'smallwalk', 'smallwalk'],
+  }
   for (const [id, qs] of Object.entries(examples))
     for (const q of qs) {
       assert.deepEqual(ids(q), [id], q)
       assert.equal(clarify(q), undefined, q)
-      assert.deepEqual(selected(q), [], q)
+      const extra = checks[id]?.[qs.indexOf(q)]
+      assert.deepEqual(selected(q), extra ? [extra] : [], q)
     }
 })
 test('費用・修理・罰則・手続などを車両区分の相談と取り違えない', () => {
@@ -164,7 +171,11 @@ test('「原付」「電動キックボード」で年齢・通行場所・右�
     assert.ok(ids(unknown).includes('small-type'))
     for (const { question } of choice) {
       assert.ok(question.endsWith(q))
-      assert.deepEqual(selected(question), [], question)
+      const extra =
+        question === small
+          ? ({ 'small-age': 'smallage', 'small-path': 'smallwalk' } as Record<string, string>)[a]
+          : undefined
+      assert.deepEqual(selected(question), extra ? [extra] : [], question)
       assert.equal(clarify(question), undefined, question)
     }
   }
@@ -184,7 +195,11 @@ test('同じ車両についての一連の質問、車種ごとの比較、別�
     ],
   ] as const) {
     assert.deepEqual(ids(q), row, q)
-    assert.deepEqual(selected(q), [], q)
+    assert.deepEqual(
+      selected(q),
+      row[0] === 'small-age' ? ['smallage', 'smallwalk'] : row[0] === 'pedal-drive' ? ['pedaluse'] : [],
+      q,
+    )
   }
   const parts = readRequests('一般原付は何歳から？別件で自転車で歩道は走れる？')
   assert.deepEqual(

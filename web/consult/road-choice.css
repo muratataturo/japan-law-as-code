@@ -60,6 +60,9 @@
     [data-road-choice='light'],
     [data-road-choice='braking'],
     [data-road-choice='phase'],
+    [data-road-choice='assistKind'],
+    [data-road-choice='pedalMotion'],
+    [data-road-choice='slowMode'],
     [data-road-choice='turn']
   )
   button {
@@ -71,6 +74,9 @@
     [data-road-choice='light'],
     [data-road-choice='braking'],
     [data-road-choice='phase'],
+    [data-road-choice='assistKind'],
+    [data-road-choice='pedalMotion'],
+    [data-road-choice='slowMode'],
     [data-road-choice='turn']
   )
   button
@@ -81,6 +87,9 @@
     [data-road-choice='light'],
     [data-road-choice='braking'],
     [data-road-choice='phase'],
+    [data-road-choice='assistKind'],
+    [data-road-choice='pedalMotion'],
+    [data-road-choice='slowMode'],
     [data-road-choice='turn']
   )
   button

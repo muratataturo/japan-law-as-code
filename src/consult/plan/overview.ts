@@ -1,3 +1,4 @@
+import { mobilityIds } from '../../router/mobility.ts'
 import { cycleIds } from '../../router/cycle.ts'
 import { travelIds } from '../../router/travel.ts'
 import { dutyIds } from '../../router/road-duties.ts'
@@ -735,6 +736,39 @@ const notes: Record<string, Overview> = {
     'traffic.50.1',
     'traffic.50.2',
   ],
+  assistlimit: [
+    '一般の二輪では時速10kmまで人力の2倍が上限です。そこから徐々に下がり、時速24km以上では補助できません。所定のリヤカーをけん引する三輪・四輪には特例があります。',
+    'trafficRules.1_3.1',
+    'traffic.2.1',
+  ],
+  assistcheck: [
+    '人力に対する補助力の割合を、その速度での上限と比べます。その一点で基準内でも、車両全体の適合を意味しません。',
+    'trafficRules.1_3.1',
+    'traffic.2.1',
+  ],
+  smallmotor: [
+    '長さ190cm以下、幅60cm以下、定格出力0.60kW以下、最高速度20km/h以下に加え、走行中の切替、クラッチ、最高速度表示灯の要件があります。',
+    'trafficRules.1_2_2.1',
+    'traffic.2.1',
+  ],
+  smallage: [
+    '特定小型原付と確認できた車両は運転免許が不要です。16歳未満の人は運転できません。一般原付などは別の扱いです。',
+    'traffic.64_2.1',
+    'traffic.84.1',
+  ],
+  smallwalk: [
+    '歩道通行には、最高速度表示灯が点滅し、構造上時速6kmを超えられないことなどが必要です。歩道の指定と警察官等の指示も確認します。',
+    'traffic.17_2.1',
+    'trafficRules.5_6_2.1',
+    'trafficRules.5_6_2.2',
+    'trafficRules.5_6_2.3',
+  ],
+  pedaluse: [
+    '一般原付や自動車に当たるモペットでは、モーターを切ってペダルだけで走っても運転に当たり、区分に応じた免許が必要です。',
+    'traffic.2.1',
+    'traffic.84.1',
+    'traffic.64.1',
+  ],
   cyclefit: [
     '普通自転車の車体は長さ190cm以下、幅60cm以下です。大きさのほかに、車輪や乗車装置などの構造と、ほかの車両をけん引していないことも確認します。',
     'traffic.63_3.1',
@@ -1094,7 +1128,14 @@ export function showPrinciple(text: string, id: string) {
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
-  if (cycleIds.has(id) || travelIds.has(id) || dutyIds.has(id) || wantsExplanation(text)) return true
+  if (
+    mobilityIds.has(id) ||
+    cycleIds.has(id) ||
+    travelIds.has(id) ||
+    dutyIds.has(id) ||
+    wantsExplanation(text)
+  )
+    return true
   if (id === 'salary') return false
   if (id === 'suspension' && /休業|休まされ|給料なし|無給|補償/.test(text)) return true
   if (

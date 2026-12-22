@@ -11,7 +11,7 @@ import {
   parkedAtCrossing,
   unrelatedRoadUse,
 } from '../../router/road-duties.ts'
-import { separateMotor } from '../../router/mobility.ts'
+import { separateMotor, mobilityIds, mobilityRequests } from '../../router/mobility.ts'
 import { helmetFit } from '../../router/cycle-practice.ts'
 import { roadScope } from './road-context.ts'
 
@@ -33,15 +33,18 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
   const scope = roadScope(s)
   const travel = travelRequests(s)
   const cycle = cycleRequests(s)
-  for (const id of [...travelIds, ...cycleIds]) {
-    const trigger = travel.get(id) ?? cycle.get(id)
+  const mobility = mobilityRequests(s)
+  for (const id of [...travelIds, ...cycleIds, ...mobilityIds]) {
+    const trigger = travel.get(id) ?? cycle.get(id) ?? mobility.get(id)
     if (!trigger) {
       topics.delete(id)
       continue
     }
-    const clauses = cycleIds.has(id)
-      ? cycleClauses(s).filter((part) => cycleRequests(part).has(id))
-      : travelClauses(s).filter((part) => travelRequests(part).has(id))
+    const clauses = mobilityIds.has(id)
+      ? [s]
+      : cycleIds.has(id)
+        ? cycleClauses(s).filter((part) => cycleRequests(part).has(id))
+        : travelClauses(s).filter((part) => travelRequests(part).has(id))
     if (
       (clauses.length ? clauses : [s]).some(
         (part) =>

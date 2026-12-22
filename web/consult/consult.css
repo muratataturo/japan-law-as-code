@@ -808,6 +808,12 @@
   border: 0;
   justify-content: start;
 }
+.ask-result.tone-outside {
+  background: linear-gradient(115deg, #582916, #74391e);
+}
+.ask-result.tone-outside .badge {
+  color: #ffe2bf;
+}
 .ask-result.tone-red .badge,
 .ask-result.tone-amber .badge {
   color: #ffc28e;

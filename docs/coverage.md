@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　193ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　199ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 1408 件のうち、出典付きは 287 件です。公的設例 40 件、公的資料を基に設定した例 214 件、公表事例を再構成した例 33 件に分かれます。残り 1121 件は独自に作成しました。出典と補足資料は計 179 点です。
-- 収録した 1168 項のうち 609 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 7,484,717 件には、項目の欠落 507 件、入力エラー 230,008 件、個別確認 253,203 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 244 件です。TypeScript との比較は 1,838,487 行、延べ 2,079,771 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 228 種類中 228 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 1482 件のうち、出典付きは 294 件です。公的設例 40 件、公的資料を基に設定した例 221 件、公表事例を再構成した例 33 件に分かれます。残り 1188 件は独自に作成しました。出典と補足資料は計 184 点です。
+- 収録した 1193 項のうち 620 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 7,674,158 件には、項目の欠落 524 件、入力エラー 230,064 件、個別確認 260,729 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 265 件です。TypeScript との比較は 1,868,705 行、延べ 2,109,989 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 246 種類中 246 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -197,6 +197,12 @@
 | [普通自転車と自転車道の通行義務](https://muratataturo.github.io/japan-law-as-code/#rule/cyclepath) | [道路交通法第63条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1) | [1 / 9](#cyclepath) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclepath) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclepath) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclepath) |
 | [自転車横断帯と乗ったままの横断](https://muratataturo.github.io/japan-law-as-code/#rule/cyclecross) | [道路交通法第63条の6第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_6.1) | [1 / 9](#cyclecross) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclecross) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclecross) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclecross) |
 | [自転車の左折・二段階右折](https://muratataturo.github.io/japan-law-as-code/#rule/cycleturn) | [道路交通法第34条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.3) | [1 / 9](#cycleturn) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/cycleturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cycleturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cycleturn) |
+| [電動アシストの速度別上限](https://muratataturo.github.io/japan-law-as-code/#rule/assistlimit) | [道路交通法施行規則第1条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_3.1) | [1 / 13](#assistlimit) | [609](https://muratataturo.github.io/japan-law-as-code/#results/rule/assistlimit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/assistlimit) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/assistlimit) |
+| [電動アシストの実測比率](https://muratataturo.github.io/japan-law-as-code/#rule/assistcheck) | [道路交通法施行規則第1条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_3.1) | [1 / 15](#assistcheck) | [181,814](https://muratataturo.github.io/japan-law-as-code/#results/rule/assistcheck) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/assistcheck) | [9](https://muratataturo.github.io/japan-law-as-code/#results/proofs/assistcheck) |
+| [特定小型原付の車体基準](https://muratataturo.github.io/japan-law-as-code/#rule/smallmotor) | [道路交通法施行規則第1条の2の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_2_2.1) | [1 / 14](#smallmotor) | [6,504](https://muratataturo.github.io/japan-law-as-code/#results/rule/smallmotor) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/smallmotor) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/smallmotor) |
+| [特定小型原付の運転年齢](https://muratataturo.github.io/japan-law-as-code/#rule/smallage) | [道路交通法第64条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.64_2.1) | [1 / 9](#smallage) | [402](https://muratataturo.github.io/japan-law-as-code/#results/rule/smallage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/smallage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/smallage) |
+| [特定小型原付の歩道通行](https://muratataturo.github.io/japan-law-as-code/#rule/smallwalk) | [道路交通法第17条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17_2.1) | [1 / 13](#smallwalk) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/smallwalk) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/smallwalk) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/smallwalk) |
+| [モペットのペダル走行と運転免許](https://muratataturo.github.io/japan-law-as-code/#rule/pedaluse) | [道路交通法第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1) | [2 / 10](#pedaluse) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/pedaluse) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pedaluse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pedaluse) |
 
 ### 刑事
 
@@ -2550,6 +2556,78 @@
 - 生成方法　横断帯の義務を優先。なければ左折と二段階右折を区別し、信号を確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/13)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/cycleturn/14)
 - Lean 照合 12 回　[cycle_corner_route](../proofs/JapanLaw.lean#L1926)　[cycle_corner_signal](../proofs/JapanLaw.lean#L1929)
+
+### assistlimit
+
+**電動アシストの速度別上限**　[実装](../src/rules/mobility.ts#L100)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+人の力に対して電動機が加える力の比率を、指定した整数の時速1地点で確認します。総駆動力に対する割合ではありません。車両全体の適合性・公道走行の可否や型式認定は判定しません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistlimit-ordinary)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistlimit-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistlimit-fraction)
+- 出典付きの例　[低速の二輪は2倍まで](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistlimit-ordinary)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html)
+- 生成方法　全整数速度1～200km/hと通常・リヤカー特例・種類未確認を組み合わせ、時速10～23kmは別表の既約分数を照合。時速24km以上では特例を問わずゼロ。
+- 各区分の件数と先頭の入力　[計算結果 577](https://muratataturo.github.io/japan-law-as-code/#probe/assistlimit/1)　[個別確認 23](https://muratataturo.github.io/japan-law-as-code/#probe/assistlimit/401)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/assistlimit/601)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/assistlimit/602)
+- Lean 照合 600 回　[assist_cutoff](../proofs/JapanLaw.lean#L1946)　[assist_ordinary_full](../proofs/JapanLaw.lean#L1949)　[assist_trailer_full](../proofs/JapanLaw.lean#L1956)　[assist_decreases](../proofs/JapanLaw.lean#L1963)
+
+### assistcheck
+
+**電動アシストの実測比率**　[実装](../src/rules/mobility.ts#L121)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+人の力に対して電動機が加える力の比率を、指定した整数の時速1地点で確認します。総駆動力に対する割合ではありません。車両全体の適合性・公道走行の可否や型式認定は判定しません。 比率は整数パーセントで入力できる場合に限ります。端数や測定誤差は切り捨てません。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistcheck-double)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistcheck-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistcheck-negative)
+- 出典付きの例　[時速9kmで人力の2倍](https://muratataturo.github.io/japan-law-as-code/#logs/public/assistcheck-double)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html)
+- 生成方法　全整数速度1～200km/hと通常・リヤカー特例・種類未確認を組み合わせ、時速10～23kmは別表の既約分数を照合。0～301%の各整数と上端10000%で、手計算した許容最大%と比較。
+- 各区分の件数と先頭の入力　[計算結果 174,831](https://muratataturo.github.io/japan-law-as-code/#probe/assistcheck/1)　[個別確認 6,969](https://muratataturo.github.io/japan-law-as-code/#probe/assistcheck/121201)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/assistcheck/181801)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/assistcheck/181802)
+- Lean 照合 22,650 回　[assist_cutoff](../proofs/JapanLaw.lean#L1946)　[assist_ordinary_full](../proofs/JapanLaw.lean#L1949)　[assist_trailer_full](../proofs/JapanLaw.lean#L1956)　[assist_decreases](../proofs/JapanLaw.lean#L1963)　[assist_measure_whole](../proofs/JapanLaw.lean#L1969)　[assist_exact_ordinary](../proofs/JapanLaw.lean#L1973)　[assist_exact_trailer](../proofs/JapanLaw.lean#L1978)　[assist_no_rounding](../proofs/JapanLaw.lean#L1983)　[assist_hold_kind](../proofs/JapanLaw.lean#L1986)
+
+### smallmotor
+
+**特定小型原付の車体基準**　[実装](../src/rules/mobility.ts#L158)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.1_2_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+道路交通法上の原動機付自転車の候補となる電動車について、特定小型の寸法と構造を確認します。軽車両・移動用小型車・歩行補助車等や、経過措置の対象は除きます。数値の端数は丸めず、型式や仕様が分からない数値には推定値を入れません。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallmotor-limits)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallmotor-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallmotor-fraction)
+- 出典付きの例　[寸法・出力・最高速度がすべて上限](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallmotor-limits)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html)
+- 生成方法　4つの数値それぞれの下限・境界前後・上端を組み合わせる。機構不明時も一つでも数値が超過すれば基準外。
+- 各区分の件数と先頭の入力　[計算結果 6,224](https://muratataturo.github.io/japan-law-as-code/#probe/smallmotor/1)　[個別確認 256](https://muratataturo.github.io/japan-law-as-code/#probe/smallmotor/5)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/smallmotor/6481)　[入力エラー 19](https://muratataturo.github.io/japan-law-as-code/#probe/smallmotor/6482)
+- Lean 照合 6,480 回　[small_structure_iff](../proofs/JapanLaw.lean#L1996)　[small_structure_hold](../proofs/JapanLaw.lean#L2006)　[small_structure_excess](../proofs/JapanLaw.lean#L2016)
+
+### smallage
+
+**特定小型原付の運転年齢**　[実装](../src/rules/mobility.ts#L236)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.64_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+特定小型原付の運転者本人について、運転時の満年齢を確認します。個別の車体認定、利用サービスの約款や運転者の健康状態などは対象外です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallage-under)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallage-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallage-negative)
+- 出典付きの例　[15歳の中学生](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallage-under)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html)
+- 生成方法　満0～130歳を1歳ずつ走査。年齢を満たしても区分が異なるか不明なら結論を保留。
+- 各区分の件数と先頭の入力　[計算結果 131](https://muratataturo.github.io/japan-law-as-code/#probe/smallage/1)　[個別確認 262](https://muratataturo.github.io/japan-law-as-code/#probe/smallage/132)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/smallage/394)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/smallage/395)
+- Lean 照合 393 回　[small_rider_age](../proofs/JapanLaw.lean#L2023)　[small_rider_class](../proofs/JapanLaw.lean#L2030)
+
+### smallwalk
+
+**特定小型原付の歩道通行**　[実装](../src/rules/mobility.ts#L288)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+特定小型原付と確認した車両に乗り、道路に沿って歩道を通る場合です。横断、押し歩き、路側帯や年齢の要件は別に確認します。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallwalk-permitted)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallwalk-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallwalk-bad)
+- 出典付きの例　[表示灯点滅・構造上6km制限・通行可の標識](https://muratataturo.github.io/japan-law-as-code/#logs/public/smallwalk-permitted)　[参照資料](https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html)
+- 生成方法　表示と速度4通り・車体5通り・指定と指示4通り。個別の不適合と未確認を独立な表で検査。
+- 各区分の件数と先頭の入力　[計算結果 73](https://muratataturo.github.io/japan-law-as-code/#probe/smallwalk/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/smallwalk/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/smallwalk/81)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/smallwalk/82)
+- Lean 照合 80 回　[small_walk_only](../proofs/JapanLaw.lean#L2043)　[small_walk_ban](../proofs/JapanLaw.lean#L2050)　[small_walk_unknown](../proofs/JapanLaw.lean#L2058)
+
+### pedaluse
+
+**モペットのペダル走行と運転免許**　[実装](../src/rules/mobility.ts#L405)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+モーターとペダル等を備えた自動車または原付について、道路交通法上の運転と日本の運転免許の要否を確認します。基準に適合する電動アシスト自転車や道路外、免許の特例、事故の刑事責任は対象外です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/pedaluse-off)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/pedaluse-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/pedaluse-bad)
+- 出典付きの例　[電源を切りペダルだけで走った](https://muratataturo.github.io/japan-law-as-code/#logs/public/pedaluse-off)　[参照資料](https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf#page=1)
+- 生成方法　車両区分3通りと、ペダル・動力・惰性・押し歩き・不明の5通りを照合。
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/1)　[個別確認 9](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/pedaluse/17)
+- Lean 照合 15 回　[pedal_human](../proofs/JapanLaw.lean#L2068)　[pedal_license](../proofs/JapanLaw.lean#L2072)　[pedal_special](../proofs/JapanLaw.lean#L2077)　[pedal_hold](../proofs/JapanLaw.lean#L2082)
 
 ### legalcare
 

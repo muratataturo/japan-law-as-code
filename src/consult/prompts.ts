@@ -571,6 +571,29 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  assistlimit: {
+    assistSpeed: 'どの時速での上限を調べますか？',
+    assistKind: 'どの種類の自転車で走っていますか？',
+  },
+  assistcheck: {
+    assistSpeed: '補助力を測ったときの時速は？',
+    assistKind: 'どの種類の自転車で走っていますか？',
+    assistPercent: '人の力を100%とすると、モーターの補助力は何%ですか？',
+  },
+  smallmotor: {
+    motorLength: '車体の長さは？',
+    motorWidth: '車体の幅は？',
+    motorWatts: 'モーターの定格出力は？',
+    motorTop: '最も速い設定で、構造上の最高速度は？',
+    motorGear: '切替・クラッチ・表示灯の仕様は？',
+  },
+  smallage: { smallClass: '車両の区分は確認できていますか？', riderAge: '運転する方の満年齢は？' },
+  smallwalk: {
+    slowMode: '歩道を走る設定で、表示灯と速度制限はどうなりますか？',
+    safeBody: '車体とけん引の条件は満たしていますか？',
+    walkPermit: '歩道の標識や警察官等の指示は？',
+  },
+  pedaluse: { pedalClass: '車両の区分はどれですか？', pedalMotion: '道路でどう使いますか？' },
   cyclefit: {
     longCm: '車体の長さは何cmですか？',
     wideCm: '車体の幅は何cmですか？',
@@ -817,6 +840,7 @@ const prompts: Record<string, Record<string, string>> = {
 export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
   if (
     !(
+      ['assistlimit', 'assistcheck', 'smallwalk', 'smallmotor'].includes(rule.id) ||
       (rule.id === 'cyclefit' && key === 'structure') ||
       (rule.id === 'cyclebrake' && key === 'performance') ||
       (rule.id === 'cyclerear' && key === 'reflector') ||

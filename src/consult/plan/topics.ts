@@ -305,6 +305,14 @@ export function topicsFor(question: string): Intake {
     const end = s.indexOf(label)
     if (
       end >= 0 &&
+      // A negative question about the need for a licence is still a request.
+      !(
+        id === 'pedaluse' &&
+        label === '免許' &&
+        /^(?:は)?(?:不要|いらない)(?:です|なんです|なのでしょう|でしょう|の)?(?:か|[?？])/.test(
+          s.slice(end + label.length),
+        )
+      ) &&
       /^(?:の?こと)?(?:は|を|に)?(?:不要|いいです|結構|以外|除いて|除く|抜き|聞いていない|関係ない|いらない|ではなく|じゃなく)/.test(
         s.slice(end + label.length),
       )

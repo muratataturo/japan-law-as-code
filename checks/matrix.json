@@ -1,17 +1,17 @@
 {
-  "engineId": "6cee3a3002f9ba984b307342b972904d0eb0e8d0d722779d9b7c73c3411e41c2",
-  "overall": 7484717,
+  "engineId": "9d7e8d39b455602bf77c41acb85dc6ec52dea3382508d7f053bb455007683be5",
+  "overall": 7674158,
   "counts": {
     "unmet": 1665833,
     "met": 2854707,
-    "review": 253203,
-    "missing": 507,
-    "invalid": 230008,
-    "calculated": 2480459
+    "review": 260729,
+    "missing": 524,
+    "invalid": 230064,
+    "calculated": 2662301
   },
-  "examples": 1408,
-  "exampleDigest": "6350a8ae379610485e703a51082f1eb4747cf8cfcf2a2190de67b06894e45084",
-  "scenariosHash": "bcbb0d1040b758279ccb85c1a604fc6d7540b6616f29213c3893e0a1ab98e9bc",
+  "examples": 1482,
+  "exampleDigest": "2cf9535aa71a704f2d647ba77f8d18fad7e3bac5b5c79bc524ba3f2967f77a7d",
+  "scenariosHash": "052b972f5f62d2815a019962cb6e4a042bd4986b103509c54a6ff508fad6923d",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,154 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "assistlimit",
+      "source": "checks/mobility.ts",
+      "method": "全整数速度1～200km/hと通常・リヤカー特例・種類未確認を組み合わせ、時速10～23kmは別表の既約分数を照合。時速24km以上では特例を問わずゼロ。",
+      "rows": 609,
+      "counts": {
+        "calculated": 577,
+        "review": 23,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 401,
+        "missing": 601,
+        "invalid": 602
+      },
+      "sequenceHash": "a31f59211eddeabe13fb0ccaff38fb462121954665fc89699bd2bfe048c84c23",
+      "refs": [
+        "traffic.2.1",
+        "trafficRules.1_3.1"
+      ]
+    },
+    {
+      "rule": "assistcheck",
+      "source": "checks/mobility.ts",
+      "method": "全整数速度1～200km/hと通常・リヤカー特例・種類未確認を組み合わせ、時速10～23kmは別表の既約分数を照合。0～301%の各整数と上端10000%で、手計算した許容最大%と比較。",
+      "rows": 181814,
+      "counts": {
+        "calculated": 174831,
+        "review": 6969,
+        "missing": 3,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 121201,
+        "missing": 181801,
+        "invalid": 181802
+      },
+      "sequenceHash": "ee7b88350b3fae372c80125d83a868c051a403c95c189efd82d973ac56b5a0b9",
+      "refs": [
+        "traffic.2.1",
+        "trafficRules.1_3.1"
+      ]
+    },
+    {
+      "rule": "smallmotor",
+      "source": "checks/mobility.ts",
+      "method": "4つの数値それぞれの下限・境界前後・上端を組み合わせる。機構不明時も一つでも数値が超過すれば基準外。",
+      "rows": 6504,
+      "counts": {
+        "calculated": 6224,
+        "review": 256,
+        "missing": 5,
+        "invalid": 19
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6481,
+        "invalid": 6482
+      },
+      "sequenceHash": "ebcba3096b963375dcd8707bc447fc49b515f4e022fd401b1d5f1d6d9de7fd94",
+      "refs": [
+        "traffic.2.1",
+        "trafficRules.1_2_2.1"
+      ]
+    },
+    {
+      "rule": "smallage",
+      "source": "checks/mobility.ts",
+      "method": "満0～130歳を1歳ずつ走査。年齢を満たしても区分が異なるか不明なら結論を保留。",
+      "rows": 402,
+      "counts": {
+        "calculated": 131,
+        "review": 262,
+        "missing": 2,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 132,
+        "missing": 394,
+        "invalid": 395
+      },
+      "sequenceHash": "3cd311897d94969c20eef5e0d34d3e92bfd80d2306e94b0473061ff32165161b",
+      "refs": [
+        "traffic.2.1",
+        "traffic.64_2.1",
+        "traffic.84.1",
+        "trafficRules.1_2_2.1"
+      ]
+    },
+    {
+      "rule": "smallwalk",
+      "source": "checks/mobility.ts",
+      "method": "表示と速度4通り・車体5通り・指定と指示4通り。個別の不適合と未確認を独立な表で検査。",
+      "rows": 90,
+      "counts": {
+        "calculated": 73,
+        "review": 7,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 81,
+        "invalid": 82
+      },
+      "sequenceHash": "f0fdb308ec586bb900932bd2e0dbc600ade8e3f5cc71090a2f4dde3ee371d8f8",
+      "refs": [
+        "traffic.17.1",
+        "traffic.17_2.1",
+        "traffic.17_2.2",
+        "trafficRules.5_6_2.1",
+        "trafficRules.5_6_2.2",
+        "trafficRules.5_6_2.3"
+      ]
+    },
+    {
+      "rule": "pedaluse",
+      "source": "checks/mobility.ts",
+      "method": "車両区分3通りと、ペダル・動力・惰性・押し歩き・不明の5通りを照合。",
+      "rows": 22,
+      "counts": {
+        "calculated": 6,
+        "review": 9,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 16,
+        "invalid": 17
+      },
+      "sequenceHash": "82fd6b1cd481198accb2da63c820da822379613b2c20483812875349e719359c",
+      "refs": [
+        "traffic.2.1",
+        "traffic.2.3",
+        "traffic.64.1",
+        "traffic.64_2.1",
+        "traffic.84.1",
+        "trafficRules.1_2_2.1"
       ]
     },
     {

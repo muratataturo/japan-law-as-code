@@ -1,5 +1,6 @@
 import { residentReplies } from './resident-inputs.ts'
 import { familyReplies } from './family-inputs.ts'
+import { mobilityReplies, measurement } from './mobility-inputs.ts'
 import { cycleReplies } from './cycle-inputs.ts'
 import { travelReplies } from './travel-inputs.ts'
 import { dutyReplies } from './road-duty-inputs.ts'
@@ -39,6 +40,7 @@ function numeric(s: string, unit: string) {
     if (typeof rate === 'number') return rate
     return
   }
+  if (['km/h', 'W', '%'].includes(unit)) return measurement(s, unit)
   if (unit === 'cm') return centimeters(s)
   if (unit === '歳') return unsigned(s.replace(/^満/, '').replace(/[歳才]$/, ''))
   if (unit === '円') return yen(s.replace(/円$/, ''))
@@ -91,6 +93,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
     const replies =
+      mobilityReplies[rule.id + '.' + key] ??
       cycleReplies[rule.id + '.' + key] ??
       travelReplies[rule.id + '.' + key] ??
       dutyReplies[rule.id + '.' + key] ??
@@ -191,7 +194,17 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       v = yenAmount(clean)
     } else v = numeric(s, unit)
     if (v === undefined) {
-      if (unit === 'cm' && rule.id === 'cyclefit')
+      if (unit === 'km/h')
+        return fail(
+          '時速を整数で入力してください。例「時速17km」「17km/h」。小数は丸めず、値を確認してください。',
+        )
+      if (unit === 'W')
+        return fail('定格出力を1W単位で入力してください。例「600W」「0.6kW」。端数は丸めないでください。')
+      if (unit === '%')
+        return fail(
+          '補助力を人力の何%かで入力してください。例「120%」「1.2倍」。1%未満の端数は丸めないでください。',
+        )
+      if (unit === 'cm' && (rule.id === 'cyclefit' || rule.id === 'smallmotor'))
         return fail(
           '「1.8m」「55cm」のように正確な長さを1cm単位で入力してください。端数があれば丸めず、後で確認してください。',
         )

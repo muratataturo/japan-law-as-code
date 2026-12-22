@@ -14,6 +14,47 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'kick-walk',
+    question: '特定小型原付は16歳で免許なしでも大丈夫？ 歩道を時速6キロで走れますか？',
+    cases: ['smallage-boundary', 'smallwalk-limited'],
+  },
+  {
+    id: 'kick-size',
+    question:
+      '長さ190cm、幅60cm、定格0.6kW、最高速度は時速20km。特定小型原付になる？ 特定小型原付を15歳は運転できる？',
+    cases: ['smallmotor-limits', 'smallage-under'],
+  },
+  {
+    id: 'kick-device',
+    question: '特定小型原付の車体の条件は？ 表示灯が点滅しない状態で歩道は通れる？',
+    cases: ['smallmotor-city', 'smallwalk-dark'],
+  },
+  {
+    id: 'assist-tax',
+    question: '年収5000万の税金はそれぞれいくら？ 電動アシスト自転車の時速17kmの補助力の上限も教えて',
+    cases: ['salary-50m', 'assistlimit-seventeen'],
+  },
+  {
+    id: 'assist-brake',
+    question: '電動アシスト自転車で時速17km、補助が人力の1.2倍は基準内？ 自転車のブレーキは両輪に必要？',
+    cases: ['assistcheck-extra', 'cyclebrake-both'],
+  },
+  {
+    id: 'pedal-tax',
+    question: '電源を切ってモペットのペダルだけで走っても免許が必要？ 年収5000万円の税金の内訳は？',
+    cases: ['pedaluse-off', 'salary-50m'],
+  },
+  {
+    id: 'pedal-break',
+    question: 'モペッドで坂道を惰性で下る場合は運転？ 実働8時間だと休憩は何分？',
+    cases: ['pedaluse-coast', 'break-eight'],
+  },
+  {
+    id: 'assist-night',
+    question: '二輪の電動アシスト自転車で時速11km、人力の186%の補助は基準内？ 夜の自転車はライトが必要？',
+    cases: ['assistcheck-rounded', 'cyclelamp-street'],
+  },
+  {
     id: 'bike-size-stop',
     question: '全長1.9m、幅60cmなら普通自転車？ 自転車はブレーキが両輪に必要？',
     cases: ['cyclefit-limits', 'cyclebrake-both'],

@@ -35,6 +35,9 @@ import { applyGift, clearGift, canGuideGift } from '../../src/consult/plan/gift.
 import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
+import { TriangleAlert } from 'lucide-react'
+import { AssistChart } from './assist-chart.tsx'
+import { mobilityIds } from '../../src/router/mobility.ts'
 import { cycleIds } from '../../src/router/cycle.ts'
 import { dutyIds } from '../../src/router/road-duties.ts'
 import { showPrinciple } from '../../src/consult/plan/overview.ts'
@@ -227,10 +230,21 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const failedCondition =
+    decision.status === 'calculated' &&
+    mobilityIds.has(rule.id) &&
+    ['eligible', 'qualifies', 'within', 'permitted'].some((key) => decision.values[key] === 0)
   return (
     <>
-      <div className={'ask-result tone-' + statusTone(decision.status)}>
-        <StatusBadge value={decision.status} />
+      <div className={'ask-result tone-' + (failedCondition ? 'outside' : statusTone(decision.status))}>
+        {failedCondition ? (
+          <span className="badge">
+            <TriangleAlert size={16} />
+            計算結果 ・ 条件を満たしません
+          </span>
+        ) : (
+          <StatusBadge value={decision.status} />
+        )}
         <h2 tabIndex={-1} data-ask-focus>
           {decision.headline}
         </h2>
@@ -248,6 +262,12 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      {(rule.id === 'assistlimit' || rule.id === 'assistcheck') && decision.status === 'calculated' && (
+        <AssistChart
+          key={String(session.facts.assistSpeed) + String(session.facts.assistKind)}
+          facts={session.facts}
+        />
+      )}
       <ResidentResult decision={decision} facts={session.facts} />
       <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
       {rule.id === 'cooling' && session.facts.method === 'online' && (
@@ -478,7 +498,9 @@ function Single({
       : undefined
   // When the guide and the rule address the same provision, show one
   // answer. Keep the source links and downloadable guide in its evidence.
-  const duty = session && (dutyIds.has(session.rule.id) || cycleIds.has(session.rule.id))
+  const duty =
+    session &&
+    (dutyIds.has(session.rule.id) || cycleIds.has(session.rule.id) || mobilityIds.has(session.rule.id))
   const principle =
     session &&
     (!plan || plan.items.length === 1) &&

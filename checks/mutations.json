@@ -10136,5 +10136,885 @@
         ]
       }
     ]
+  },
+  {
+    "file": "mobility",
+    "title": "リヤカー特例に通常の上限を使う",
+    "before": "kind === 'trailer' ? 3 : 2",
+    "after": "kind === 'trailer' ? 2 : 2",
+    "caught": [
+      "assistlimit-cargo",
+      "assistlimit-cargo-half",
+      "assistcheck-tow",
+      "assistcheck-tow-over"
+    ],
+    "differences": [
+      {
+        "id": "assistlimit-cargo",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "3倍",
+            "actual": "2倍"
+          }
+        ]
+      },
+      {
+        "id": "assistlimit-cargo-half",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "3/2倍",
+            "actual": "1倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-tow",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "limit",
+            "expected": "3/2倍",
+            "actual": "1倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-tow-over",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "3/14倍",
+            "actual": "1/7倍"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "時速24kmでも種類未確認なら補助力の上限を保留する",
+    "before": "speed >= 24",
+    "after": "speed > 24",
+    "caught": [
+      "assistcheck-unknown-high"
+    ],
+    "differences": [
+      {
+        "id": "assistcheck-unknown-high",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "limit",
+            "expected": "0倍",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "補助の逓減を時速1km遅らせる",
+    "before": "Math.min(14, 24 - speed)",
+    "after": "Math.min(14, 25 - speed)",
+    "caught": [
+      "assistlimit-eleven",
+      "assistlimit-seventeen",
+      "assistlimit-last",
+      "assistlimit-cargo-half",
+      "assistcheck-below",
+      "assistcheck-rounded",
+      "assistcheck-equal",
+      "assistcheck-extra",
+      "assistcheck-tow",
+      "assistcheck-tow-over"
+    ],
+    "differences": [
+      {
+        "id": "assistlimit-eleven",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "13/7倍",
+            "actual": "2倍"
+          }
+        ]
+      },
+      {
+        "id": "assistlimit-seventeen",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "1倍",
+            "actual": "8/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistlimit-last",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "1/7倍",
+            "actual": "2/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistlimit-cargo-half",
+        "rule": "assistlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "3/2倍",
+            "actual": "12/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-below",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "13/7倍",
+            "actual": "2倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-rounded",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "limit",
+            "expected": "13/7倍",
+            "actual": "2倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-equal",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "1倍",
+            "actual": "8/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-extra",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "1倍",
+            "actual": "8/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-tow",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "limit",
+            "expected": "3/2倍",
+            "actual": "12/7倍"
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-tow-over",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "limit",
+            "expected": "3/14倍",
+            "actual": "3/7倍"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "上限ちょうどを超過とする",
+    "before": "14 * assistPercent <= cap * 100",
+    "after": "14 * assistPercent < cap * 100",
+    "caught": [
+      "assistcheck-double",
+      "assistcheck-equal",
+      "assistcheck-inertia",
+      "assistcheck-tow"
+    ],
+    "differences": [
+      {
+        "id": "assistcheck-double",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-equal",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-inertia",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "assistcheck-tow",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "補助の比率を整数%に四捨五入して通す",
+    "before": "14 * assistPercent <= cap * 100",
+    "after": "assistPercent <= Math.round((cap * 100) / 14)",
+    "caught": [
+      "assistcheck-rounded"
+    ],
+    "differences": [
+      {
+        "id": "assistcheck-rounded",
+        "rule": "assistcheck",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "within",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "特定小型の長さ190cmを外す",
+    "before": "motorLength <= 190",
+    "after": "motorLength < 190",
+    "caught": [
+      "smallmotor-limits"
+    ],
+    "differences": [
+      {
+        "id": "smallmotor-limits",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "特定小型の幅60cmを外す",
+    "before": "motorWidth <= 60",
+    "after": "motorWidth < 60",
+    "caught": [
+      "smallmotor-limits"
+    ],
+    "differences": [
+      {
+        "id": "smallmotor-limits",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "定格出力600Wを外す",
+    "before": "motorWatts <= 600",
+    "after": "motorWatts < 600",
+    "caught": [
+      "smallmotor-limits"
+    ],
+    "differences": [
+      {
+        "id": "smallmotor-limits",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "最高時速20kmを外す",
+    "before": "motorTop <= 20",
+    "after": "motorTop < 20",
+    "caught": [
+      "smallmotor-limits",
+      "smallmotor-uncertain"
+    ],
+    "differences": [
+      {
+        "id": "smallmotor-limits",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "smallmotor-uncertain",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "クラッチ以外の装置の不適合を見逃す",
+    "before": "motorGear === 'ready'",
+    "after": "motorGear !== 'manual'",
+    "caught": [
+      "smallmotor-switch",
+      "smallmotor-dark"
+    ],
+    "differences": [
+      {
+        "id": "smallmotor-switch",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "smallmotor-dark",
+        "rule": "smallmotor",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "特定小型原付の運転を17歳からとする",
+    "before": "riderAge >= 16",
+    "after": "riderAge > 16",
+    "caught": [
+      "smallage-boundary"
+    ],
+    "differences": [
+      {
+        "id": "smallage-boundary",
+        "rule": "smallage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "未確認の車両にも特定小型の年齢を使う",
+    "before": "smallClass !== 'small'",
+    "after": "smallClass === 'other'",
+    "caught": [
+      "smallage-unknown"
+    ],
+    "differences": [
+      {
+        "id": "smallage-unknown",
+        "rule": "smallage",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "点滅さえしていれば構造上の速度制限を問わない",
+    "before": "slowMode === 'faster'",
+    "after": "slowMode === 'dark'",
+    "caught": [
+      "smallwalk-limited"
+    ],
+    "differences": [
+      {
+        "id": "smallwalk-limited",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "歩道に入るときの点滅を無視する",
+    "before": "slowMode === 'dark'",
+    "after": "slowMode === 'faster'",
+    "caught": [
+      "smallwalk-dark"
+    ],
+    "differences": [
+      {
+        "id": "smallwalk-dark",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "遠隔操作や危険な突起を見逃す",
+    "before": "safeBody !== 'ready' && safeBody !== 'review'",
+    "after": "safeBody === 'tow'",
+    "caught": [
+      "smallwalk-remote",
+      "smallwalk-safety"
+    ],
+    "differences": [
+      {
+        "id": "smallwalk-remote",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "smallwalk-safety",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "警察官などの禁止指示を無視する",
+    "before": "walkPermit === 'directed'",
+    "after": "walkPermit === 'no'",
+    "caught": [
+      "smallwalk-directed",
+      "smallwalk-no-until"
+    ],
+    "differences": [
+      {
+        "id": "smallwalk-directed",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "smallwalk-no-until",
+        "rule": "smallwalk",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "permitted",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "ペダル走行を押し歩きの扱いにする",
+    "before": "pedalMotion === 'push' || pedalMotion === 'review'",
+    "after": "pedalMotion === 'human' || pedalMotion === 'review'",
+    "caught": [
+      "pedaluse-off",
+      "pedaluse-special",
+      "pedaluse-push"
+    ],
+    "differences": [
+      {
+        "id": "pedaluse-off",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "driving",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "licensed",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-special",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "driving",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "licensed",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-push",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "mobility",
+    "title": "一般原付と特定小型原付の免許の扱いを逆にする",
+    "before": "pedalClass === 'licensed'",
+    "after": "pedalClass === 'small'",
+    "caught": [
+      "pedaluse-off",
+      "pedaluse-motor",
+      "pedaluse-coast",
+      "pedaluse-special",
+      "pedaluse-powered"
+    ],
+    "differences": [
+      {
+        "id": "pedaluse-off",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "licensed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-motor",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "licensed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-coast",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "licensed",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-special",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "licensed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "pedaluse-powered",
+        "rule": "pedaluse",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "licensed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]
