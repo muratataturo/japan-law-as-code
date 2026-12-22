@@ -113,7 +113,7 @@ export function mobilityClarify(q: string, text: string): Clarification | undefi
   if (
     ((mode === 'kick' && matchAny(q, age, helmet, pathway, roadUse, passenger, equipment, lane, turn)) ||
       (mode === 'unspecified' && matchAny(q, age, helmet, pathway, turn, roadUse, equipment))) &&
-    !specs.test(q)
+    (!specs.test(q) || (/歩道(?!橋)/.test(q) && !/区分|型式|定格|出力|大きさ|寸法|車両の基準|に該当/.test(q)))
   ) {
     return {
       subject: 'road',
@@ -230,10 +230,10 @@ export function mobilityRequests(text: string) {
     !mode ||
     notThis.test(q) ||
     needsPicture(q) ||
-    /図の|図で|図示|図中|図[を参]|写真|画像|添付|イラスト|この標識/.test(q) ||
+    /図|写真|画像|添付|イラスト|この標識/.test(q) ||
     disqualified.test(q) ||
     unsure.test(q) ||
-    /(?:一般原付|一般原動機付).*(?:と|や|と比べて)特定|特定小型.{0,14}(?:と|や|に対して)一般原|補助金|貸して|貸す|提供して|提供した|提供でき/.test(
+    /(?:一般原付|一般原動機付).*(?:と|や|と比べて)特定|特定小型.{0,14}(?:と|や|に対して)一般原|補助金|貸して|貸す|貸せる|貸し出|貸した|提供して|提供した|提供でき|通報|苦情|取締り|取り締まり|目撃|違反の報告/.test(
       q,
     )
   )
@@ -261,7 +261,7 @@ export function mobilityRequests(text: string) {
     request('pedaluse', /運転|免許|走(?:る|って|行)|乗(?:れる|る|って)|自転車扱い|ペダルだけ/)
   if (mode === 'small' || mode === 'kick' || mode === 'unspecified') {
     const identify =
-      /特定小型.{0,16}(?:になる|に入る|に該当|に当たる|といえる|かどうか|の車体|の条件|の要件|の基準|の大きさ|の長さ|の寸法)|車両区分を(?:判定|確認)|(?:該当|当たる|満たす).{0,8}特定小型|特定小型(?:の)?対象/
+      /特定小型.{0,16}(?:になる|に入る|に該当|に当たる|といえる|かどうか|の車体|の条件|の要件|の基準|の大きさ|の長さ|の寸法)|一般原付か特定小型|特定小型原付か一般|車両区分を(?:判定|確認)|(?:該当|当たる|満たす).{0,8}特定小型|特定小型(?:の)?対象/
     if (!/普通自転車|違い|比較/.test(q)) {
       request('smallmotor', identify)
       if (
@@ -277,6 +277,7 @@ export function mobilityRequests(text: string) {
       request('smallage', /(?:\d+|何|幾)[歳才]|年齢|高校生|中学生|小学生|何才|いくつから|未成年/)
     if (
       /(?<!横断)歩道(?!橋)|特例特定小型/.test(q) &&
+      !/押し(?:歩|て)|降りて|おりて|引いて|歩道.{0,8}(?:また[いぐ]|横切|横断|渡[るっ])|歩道橋/.test(q) &&
       (!/免許|ヘルメット|自賠責|ナンバー/.test(q) ||
         asks.has('smallage') ||
         /条件|標識|時速|km|点滅|歩道モード|通行可|何キロ/.test(q))
