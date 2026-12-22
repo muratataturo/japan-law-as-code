@@ -6,6 +6,7 @@ const pages = {
     '別の出典での初見評価',
     '労働・地方税・家事事件・個人情報の357問で、最初の計算の選択と案内を検査しました。',
   ],
+  seventh: ['質問への応答を検証', '初見の375問と別件79組。期待した判定・案内と、最初の応答を比べました。'],
   sixth: ['質問への応答を検証', '生活相談183問と自転車98問で、初回に選んだ判定と案内を検査しました。'],
   fifth: [
     '初見の質問での判定と案内',
@@ -46,6 +47,7 @@ export function assessment(fragment: string) {
     ['fifth', '第5回 68問', '/fifth'],
     ['fifth-known', '第5回の再検査', '/fifth-known'],
     ['sixth', '第6回 281問', '/sixth'],
+    ['seventh', '第7回 375問', '/seventh'],
     ['retrieval', '条文検索 140問', '/retrieval'],
   ] as const
   return { key, name, id, child, title, description, links }

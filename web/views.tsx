@@ -671,11 +671,11 @@ export function Results({ fragment }: { fragment: string }) {
       </div>
       <div className="report-resources">
         <ReadingLink />
-        <a className="unknown-gate" href="#results/unknown/sixth">
+        <a className="unknown-gate" href="#results/unknown/seventh">
           <ScanSearch size={27} />
           <span>
             <strong>初めて見る質問での評価</strong>
-            <small>外部の質問で6回検査。最新の281問から、誤りと未対応の論点を確認できます。</small>
+            <small>労働・暮らし・道路の375問で、応答と根拠、取り違えを確認できます。</small>
           </span>
           <ArrowRight size={17} />
         </a>
