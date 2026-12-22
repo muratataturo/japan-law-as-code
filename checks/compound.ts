@@ -1398,6 +1398,98 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const workProtectionExamples: ConsultExample[] = [
+  {
+    question:
+      '仕事のミスに対する違約金は契約で決められる？ 懲戒の減給は平均賃金1万円、賃金総額20万円、減給最大5001円、減給合計2万1円で上限内？',
+    expected: ['workpenalty', 'wagecut'],
+    fields: {
+      workpenalty: { breach: null, damageTerm: null },
+      wagecut: { cutScope: null, avgDaily: 10000, grossPeriod: 200000, largestCut: 5001, allCuts: 20001 },
+    },
+  },
+  {
+    question: '給料日を毎月第4金曜日にして、社宅費を給料から天引きしてもいい？',
+    expected: ['paycycle', 'paydeduct'],
+    fields: {
+      paycycle: { payNature: null, payPattern: 'weekday' },
+      paydeduct: { deductKind: null, deductBasis: null },
+    },
+  },
+  {
+    question: '解雇予告は何日前？ 理由の証明と退職証明書は必要？',
+    expected: ['notice', 'dismissproof', 'exitproof'],
+    fields: {
+      dismissproof: { proofTiming: null, proofExit: null },
+      exitproof: { exitField: null, itemRequest: null },
+    },
+  },
+  {
+    question: '退職証明書に退職理由を書いてほしい。未払い賃金の精算期限も知りたい',
+    expected: ['exitproof', 'finalpay'],
+    fields: { exitproof: { exitField: 'cause', itemRequest: null } },
+  },
+  {
+    question:
+      '年収5000万円の税金をそれぞれ教えて。懲戒の減給は平均賃金1万円、賃金総額20万円、最大の1件5000円、減給総額20001円ならどうなる？',
+    expected: ['salary', 'wagecut'],
+    fields: {
+      wagecut: { cutScope: null, avgDaily: 10000, grossPeriod: 200000, largestCut: 5000, allCuts: 20001 },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '親睦会費を給料から控除するための労使協定は？ 減給の制裁についても上限を知りたい',
+    expected: ['paydeduct', 'wagecut'],
+    fields: {
+      paydeduct: { deductKind: null, deductBasis: null },
+      wagecut: { cutScope: null, avgDaily: null, grossPeriod: null, largestCut: null, allCuts: null },
+    },
+  },
+  {
+    question: '雇用契約で損害賠償額を事前に決められる？ 賃金から組合費を天引きする場合の条件は？',
+    expected: ['workpenalty', 'paydeduct'],
+    fields: {
+      workpenalty: { breach: null, damageTerm: null },
+      paydeduct: { deductKind: null, deductBasis: null },
+    },
+  },
+  {
+    question: '解雇理由証明書を請求した後に自己都合で退職したら？ 退職証明書に請求していない賃金も書ける？',
+    expected: ['dismissproof', 'exitproof'],
+    fields: {
+      dismissproof: { proofTiming: null, proofExit: null },
+      exitproof: { exitField: 'wages', itemRequest: null },
+    },
+  },
+  {
+    question: '給与を隔月で払える？ 8時間勤務の休憩時間は？',
+    expected: ['paycycle', 'break'],
+    fields: { paycycle: { payNature: null, payPattern: null } },
+  },
+  {
+    question: '年収5000万の税金を教えて。食事代を給与から天引きするには何が必要？',
+    expected: ['salary', 'paydeduct'],
+    fields: { paydeduct: { deductKind: null, deductBasis: null } },
+    gross: 50000000,
+  },
+  {
+    question: '会社でのミスについて賠償額の予定の禁止とは？ 普通の給与は毎月25日に支払う決まりでいい？',
+    expected: ['workpenalty', 'paycycle'],
+    fields: {
+      workpenalty: { breach: null, damageTerm: null },
+      paycycle: { payNature: 'ordinary', payPattern: 'fixed' },
+    },
+  },
+  {
+    question: '退職後に初めて解雇理由証明書を請求できますか？ 退職証明書で勤務期間を証明してもらえますか？',
+    expected: ['dismissproof', 'exitproof'],
+    fields: {
+      dismissproof: { proofTiming: null, proofExit: null },
+      exitproof: { exitField: 'length', itemRequest: null },
+    },
+  },
+]
 export const mobilityExamples: ConsultExample[] = [
   {
     question: '特定小型原付は16歳で免許なしでも大丈夫？ 歩道を時速6キロで走れますか？',
@@ -2252,6 +2344,7 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...workProtectionExamples,
   ...mobilityExamples,
   ...divorceExamples,
   ...residentExamples,

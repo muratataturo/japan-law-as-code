@@ -18,6 +18,26 @@
 
 [第2回の測定](external-second-results.md)後に気付いた採点上の揺れがあります。年俸制で残業代を支払う必要があるかについて、初回の8106・8178は計算対象外、第2回のgov-8238は割増率の対象と採点しました。元の期待値を保存し、現在の案内は[年俸制でも適用される割増賃金の原則](https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q4.html)を説明します。率を直接聞かれた場合に勤務区分を質問します。したがって、義務だけを聞くgov-8238では元の期待と不一致が残ります。
 
+## 賃金と証明書を確認する
+
+「平均賃金1万円、賃金総額20万円、減給最大5001円、減給合計2万1円。減給の上限は？」と[相談する](https://muratataturo.github.io/japan-law-as-code/#ask)に入力します。4つの金額を確認し、就業規則による制裁で各事案の金額が確定した場合を選びます。
+
+| 確認する額 | 上限の求め方 | 入力 | 結果 |
+| --- | --- | ---: | --- |
+| 一番大きい1件 | 1日分の平均賃金10,000円の半額 | 5,001円 | 1円超過 |
+| その支払期の合計 | 減給前の賃金総額200,000円の10分の1 | 20,001円 | 1円超過 |
+
+同じ減給が両方の比較に入ります。2つの超過額を足して返還額とはしません。[大阪労働局 Q7](https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/shurouchu/tingin.html)と[山梨労働局](https://jsite.mhlw.go.jp/yamanashi-roudoukyoku/kantoku/roudoukijun/29.html)を参照してください。平均賃金は労基法12条に従って確定した整数円を使います。月給や手取りを代入したり、銭単位の値を切り捨てたりしません。就業規則上の根拠、個々の懲戒の有効性、同一事案の分割などは個別に確認します。
+
+| 相談と再現ログ | 質問を分ける理由 |
+| --- | --- |
+| [ミスをした場合の違約金と減給](https://muratataturo.github.io/japan-law-as-code/#results/compound/sanction-limits) | 労働契約の不履行に対する[違約金と賠償額の予定](https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q6.html)を、事故後の実損の請求や制裁としての減給と区別します。実際の賠償責任や金額は扱いません。 |
+| [毎月第4金曜の支払いと社宅費の天引き](https://muratataturo.github.io/japan-law-as-code/#results/compound/monthly-deduction) | [賃金の支払い](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html)は毎月1回以上と一定期日を別に判定します。[控除](https://www.pref.saitama.lg.jp/a0816/rodo/912-2009-1207-160.html)では、法令や書面協定がこの費目を対象としているかを確認します。 |
+| [解雇予告と2通の証明書](https://muratataturo.github.io/japan-law-as-code/#results/compound/notice-reasons) | 予告の日数、[解雇理由の証明を請求した時点](https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q5.html)、[退職証明で請求した項目](https://www.check-roudou.mhlw.go.jp/qa/roudousya/kaiko/q9.html)を分けます。退職後の初回請求は退職証明の規定に戻って確認します。 |
+| [年収5,000万円の税と減給の上限](https://muratataturo.github.io/japan-law-as-code/#results/compound/sanction-tax) | 給与年収、平均賃金、支払期の総額、1件と合計の減給額は別々に読み取ります。税の試算には保険料などの追加条件があります。 |
+
+[判定コード](../src/rules/workProtection.ts)と[独立した比較表・整数計算](../checks/workProtection.ts)は6判定で276,521入力を照合します。[75事例](../src/examples/workProtection.ts)の内訳は、公的資料から作成した18件、公表事例を基に再構成した5件、自作52件です。出典と、検査用に補った条件は事例ごとに記録しました。[旧版との比較](../checks/versions-work-protection.json)では、追加前の1,482件で判定、出力、文面、適用範囲、基準日、根拠に差がありませんでした。[Askの検査](../test/work-protection.test.ts)と[画面からログまでの検査](../e2e/work-protection.spec.ts)も実行できます。
+
 ## 似た条件を切り分ける
 
 「[介護休暇と介護休業はどう違う？](https://muratataturo.github.io/japan-law-as-code/#results/compound/care)」と聞くと、回答を入力する前に2つの制度の要点と根拠を読めます。例えば、今年度の介護休暇を2日使い、父についての介護休業が今回を含めて3回・通算93日の場合を考えます。

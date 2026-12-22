@@ -738,6 +738,78 @@ const changes = [
     "pedalClass === 'small'",
     '一般原付と特定小型原付の免許の扱いを逆にする',
   ],
+  [
+    'workProtection',
+    'largestCut * 2 <= avgDaily',
+    'largestCut * 2 < avgDaily',
+    '1件の減給がちょうど半額でも上限超過にする',
+  ],
+  [
+    'workProtection',
+    'allCuts * 10 <= grossPeriod',
+    'allCuts * 10 < grossPeriod',
+    '支払期の合計が10分の1と等しい場合を外す',
+  ],
+  ['workProtection', 'byEvent && byPeriod', 'byEvent || byPeriod', '1件と総額の一方だけで上限内とする'],
+  ['workProtection', 'Math.floor(avgDaily / 2)', 'Math.ceil(avgDaily / 2)', '1件の上限を1円未満切り上げる'],
+  [
+    'workProtection',
+    'Math.floor(grossPeriod / 10)',
+    'Math.ceil(grossPeriod / 10)',
+    '総額の上限を1円未満切り上げる',
+  ],
+  ['workProtection', 'largestCut > allCuts', 'largestCut >= allCuts', '1件だけの減給を矛盾とする'],
+  ['workProtection', "damageTerm !== 'actual'", "damageTerm === 'fine'", '損害賠償の額の予定を見逃す'],
+  ['workProtection', "breach !== 'labor'", "breach === 'review'", '別の契約にまで違約金の禁止を広げる'],
+  [
+    'workProtection',
+    "deductBasis === 'representative'",
+    "deductBasis === 'outside'",
+    '過半数代表の協定と対象外の控除を逆にする',
+  ],
+  ['workProtection', 'legal || agreed', 'agreed', '法令を根拠とする控除の例外を落とす'],
+  [
+    'workProtection',
+    "payPattern !== 'skip'",
+    "payPattern !== 'window'",
+    '支払いがない月と日付の幅を取り違える',
+  ],
+  [
+    'workProtection',
+    "payPattern === 'fixed' || payPattern === 'skip'",
+    "payPattern !== 'neither'",
+    '第何曜日や日付の幅も一定期日とする',
+  ],
+  [
+    'workProtection',
+    "payNature !== 'ordinary'",
+    "payNature === 'bonus'",
+    '省令の賞与相当手当を通常賃金として扱う',
+  ],
+  [
+    'workProtection',
+    "if (itemRequest === 'no')",
+    "if (itemRequest === 'yes')",
+    '請求していない事項を退職証明書に含める',
+  ],
+  [
+    'workProtection',
+    "if (exitField === 'other')",
+    "if (exitField === 'cause')",
+    '退職事由と法定外の証明を取り違える',
+  ],
+  [
+    'workProtection',
+    "proofExit !== 'different'",
+    "proofExit !== 'dismissed'",
+    '解雇と別の事由での退職を取り違える',
+  ],
+  [
+    'workProtection',
+    "proofTiming === 'after' && proofExit === 'pending'",
+    "proofTiming === 'after' && proofExit === 'dismissed'",
+    '退職後の請求と現在の在職状況の矛盾を見逃す',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

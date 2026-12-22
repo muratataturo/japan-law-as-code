@@ -1,3 +1,4 @@
+import { protectionFacts } from './work-protection-inputs.ts'
 import { mailedDismissal } from './plan/workplace-help.ts'
 import { fieldError, type Facts, type Rule } from '../engine.ts'
 import { suggestions, unambiguousText } from '../router/inputs.ts'
@@ -295,6 +296,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
       }
     } else delete facts.givenYear
   }
+  protectionFacts(rule, quantities, facts)
   workplaceFacts(rule, quantities, facts, today)
   insuranceFacts(rule, quantities, facts, today)
   medicalFacts(rule, quantities, facts, today)

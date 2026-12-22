@@ -14,6 +14,68 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'sanction-limits',
+    question:
+      '仕事のミスに対する違約金は契約で決められる？ 懲戒の減給は平均賃金1万円、賃金総額20万円、減給最大5001円、減給合計2万1円で上限内？',
+    cases: ['workpenalty-fine', 'wagecut-both'],
+  },
+  {
+    id: 'monthly-deduction',
+    question: '給料日を毎月第4金曜日にして、社宅費を給料から天引きしてもいい？',
+    cases: ['paycycle-friday', 'paydeduct-dues'],
+  },
+  {
+    id: 'notice-reasons',
+    question: '解雇予告は何日前？ 理由の証明と退職証明書は必要？',
+    cases: ['notice-twenty', 'dismissproof-before', 'exitproof-period'],
+  },
+  {
+    id: 'certificate-pay',
+    question: '退職証明書に退職理由を書いてほしい。未払い賃金の精算期限も知りたい',
+    cases: ['exitproof-cause', 'finalpay-seven'],
+  },
+  {
+    id: 'sanction-tax',
+    question:
+      '年収5000万円の税金をそれぞれ教えて。懲戒の減給は平均賃金1万円、賃金総額20万円、最大の1件5000円、減給総額20001円ならどうなる？',
+    cases: ['salary-50m', 'wagecut-period'],
+  },
+  {
+    id: 'fee-sanction',
+    question: '親睦会費を給料から控除するための労使協定は？ 減給の制裁についても上限を知りたい',
+    cases: ['paydeduct-representative', 'wagecut-equal'],
+  },
+  {
+    id: 'damages-dues',
+    question: '雇用契約で損害賠償額を事前に決められる？ 賃金から組合費を天引きする場合の条件は？',
+    cases: ['workpenalty-fixed', 'paydeduct-no'],
+  },
+  {
+    id: 'dismissal-change',
+    question: '解雇理由証明書を請求した後に自己都合で退職したら？ 退職証明書に請求していない賃金も書ける？',
+    cases: ['dismissproof-different', 'exitproof-pay'],
+  },
+  {
+    id: 'payday-rest',
+    question: '給与を隔月で払える？ 8時間勤務の休憩時間は？',
+    cases: ['paycycle-skip', 'break-eight'],
+  },
+  {
+    id: 'salary-deduction',
+    question: '年収5000万の税金を教えて。食事代を給与から天引きするには何が必要？',
+    cases: ['salary-50m', 'paydeduct-no'],
+  },
+  {
+    id: 'penalty-payday',
+    question: '会社でのミスについて賠償額の予定の禁止とは？ 普通の給与は毎月25日に支払う決まりでいい？',
+    cases: ['workpenalty-actual', 'paycycle-fixed'],
+  },
+  {
+    id: 'proof-review',
+    question: '退職後に初めて解雇理由証明書を請求できますか？ 退職証明書で勤務期間を証明してもらえますか？',
+    cases: ['dismissproof-post', 'exitproof-period'],
+  },
+  {
     id: 'kick-walk',
     question: '特定小型原付は16歳で免許なしでも大丈夫？ 歩道を時速6キロで走れますか？',
     cases: ['smallage-boundary', 'smallwalk-limited'],

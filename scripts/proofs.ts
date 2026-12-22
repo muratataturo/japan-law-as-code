@@ -752,6 +752,88 @@ function compare(line: string) {
       break
     }
 
+    case 'wagecut':
+    case 'workpenalty':
+    case 'paydeduct':
+    case 'paycycle':
+    case 'exitproof':
+    case 'dismissproof': {
+      const keys = {
+        wagecut: {
+          cutScope: 'discipline other review',
+          avgDaily: '',
+          grossPeriod: '',
+          largestCut: '',
+          allCuts: '',
+        },
+        workpenalty: { breach: 'labor separate review', damageTerm: 'fine set actual review' },
+        paydeduct: {
+          deductKind: 'part other review',
+          deductBasis: 'law union representative outside none review',
+        },
+        paycycle: {
+          payNature: 'ordinary bonus award review',
+          payPattern: 'fixed skip window weekday neither review',
+        },
+        exitproof: {
+          exitField: 'length duties position wages cause other review',
+          itemRequest: 'yes no review',
+        },
+        dismissproof: {
+          proofTiming: 'notice after other review',
+          proofExit: 'pending dismissed different review',
+        },
+      }[kind]
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(Object.keys(fields), Object.keys(keys))
+      equal(raw.length, kind === 'wagecut' ? 10 : 3)
+      const inputs = Object.fromEntries(
+        Object.entries(keys).map(([key, labels], i) => {
+          const f = fields[key]
+          if (!labels) {
+            assert.equal(f.type, 'integer')
+            return [key, Number(raw[i])]
+          }
+          const vs = labels.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), vs)
+          assert.ok(Number(raw[i]) < vs.length)
+          return [key, vs[Number(raw[i])]]
+        }),
+      )
+      const code = Number(raw[Object.keys(keys).length])
+      // These vectors also check deliberately contradictory combinations.
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      if (!code || (kind !== 'paycycle' && code === 3)) {
+        equal(d.status, code === 0 ? 'review' : 'invalid')
+        assert.deepEqual(d.values, {}, line)
+      } else if (kind === 'wagecut') {
+        assert.ok(code === 1 || code === 2)
+        equal(d.status, code === 2 ? 'met' : 'unmet')
+        const [singleLimit, totalLimit, singleOver, totalOver] = raw.slice(6).map(Number)
+        assert.deepEqual(d.values, { singleLimit, totalLimit, singleOver, totalOver }, line)
+      } else if (kind === 'paycycle') {
+        assert.ok(code >= 3 && code <= 7)
+        equal(d.status, code === 3 ? 'calculated' : code === 7 ? 'met' : 'unmet')
+        assert.deepEqual(
+          d.values,
+          code === 3 ? { applies: 0 } : { applies: 1, monthly: Number(code >= 6), fixed: code % 2 },
+          line,
+        )
+      } else {
+        assert.ok(code === 1 || code === 2)
+        equal(d.status, 'calculated')
+        const metric = {
+          workpenalty: 'prohibited',
+          paydeduct: 'covered',
+          exitproof: 'include',
+          dismissproof: 'required',
+        }[kind]
+        assert.deepEqual(d.values, { [metric]: code - 1 }, line)
+      }
+      break
+    }
     case 'assistlimit':
     case 'assistcheck': {
       const reading = kind === 'assistcheck'
@@ -1469,6 +1551,12 @@ try {
   assert.equal(counts.drivealcohol, 7)
   assert.equal(counts.hardbrake, 12)
   assert.equal(counts.sidebyside, 15)
+  assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
+  assert.equal(counts.workpenalty, 3 * 4)
+  assert.equal(counts.paydeduct, 3 * 6)
+  assert.equal(counts.paycycle, 4 * 6)
+  assert.equal(counts.exitproof, 7 * 3)
+  assert.equal(counts.dismissproof, 4 * 4)
   assert.equal(counts.assistlimit, 200 * 3)
   assert.equal(counts.assistcheck, 25 * 3 * 302)
   assert.equal(counts.smallmotor, 6 ** 4 * 5)

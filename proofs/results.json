@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 265,
-  "rows": 1868705,
+  "theorems": 283,
+  "rows": 1896876,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -185,7 +185,13 @@
     "smallmotor": 6480,
     "smallage": 393,
     "smallwalk": 80,
-    "pedaluse": 15
+    "pedaluse": 15,
+    "wagecut": 28080,
+    "workpenalty": 12,
+    "paydeduct": 18,
+    "paycycle": 24,
+    "dismissproof": 16,
+    "exitproof": 21
   },
   "byRule": {
     "adult": 4383,
@@ -250,6 +256,7 @@
     "deathpay": 1028,
     "designation": 861,
     "disabilitycredit": 252,
+    "dismissproof": 16,
     "drivealcohol": 7,
     "drivephone": 25,
     "election": 13149,
@@ -257,6 +264,7 @@
     "estate": 56949,
     "estatefile": 2556,
     "estateprice": 515,
+    "exitproof": 21,
     "familyexempt": 240,
     "familyhours": 36008,
     "familynight": 240,
@@ -329,6 +337,8 @@
     "parentparts": 100,
     "parentplus": 7305,
     "parentpublish": 1001,
+    "paycycle": 24,
+    "paydeduct": 18,
     "pedaluse": 15,
     "pensionbase": 19680,
     "pensiondue": 70,
@@ -385,9 +395,11 @@
     "wage": 85211,
     "wage-commission": 26784,
     "wage-conversion": 39528,
+    "wagecut": 28080,
     "walkedge": 5,
-    "workload": 102366
+    "workload": 102366,
+    "workpenalty": 12
   },
-  "proofHash": "664e1a46d0367e484b3410e01fab0fd6712e1e234e73a1822d75058e78db501e",
-  "witnessHash": "629cb7ed6ab45df9de89125b32e7d368fe1984c2a4ccd3b91a6a752160b7863f"
+  "proofHash": "ba43602d76c5646a72550b6dc88dc569000b99d834b585161817e346b8455ba0",
+  "witnessHash": "213e32cd0e9b824e0dcc865d232ead4eb3e62c6274d6a544f7f012db8c807805"
 }

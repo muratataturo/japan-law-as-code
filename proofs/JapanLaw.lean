@@ -2084,4 +2084,120 @@ theorem pedal_hold (k m : Nat) :
   unfold pedalDuty
   split <;> omega
 
+-- Labor Standards Act 16, 22, 24 and 91. Enumerations are checked against the
+-- actual choice order in the comparator. Code 0 is referral, 1 no, 2 yes,
+-- 3 inconsistent. Pay date codes separately retain both independent conditions.
+def sanctionCode (scope daily gross one total : Nat) : Nat :=
+  if scope ≠ 0 then 0
+  else if total < one ∨ (one = 0 ∧ total ≠ 0) then 3
+  else if one ≤ daily / 2 ∧ total ≤ gross / 10 then 2 else 1
+
+theorem sanction_whole_yen (d g a b : Nat) :
+    (a ≤ d / 2 ∧ b ≤ g / 10) ↔ 2 * a ≤ d ∧ 10 * b ≤ g := by omega
+
+theorem sanction_valid_iff (s d g a b : Nat) :
+    sanctionCode s d g a b = 2 ↔
+    s = 0 ∧ a ≤ b ∧ (a ≠ 0 ∨ b = 0) ∧ 2 * a ≤ d ∧ 10 * b ≤ g := by
+  unfold sanctionCode
+  repeat' first | omega | split
+
+theorem sanction_over_iff (d g a b : Nat) (h : a ≤ b) (h' : a ≠ 0 ∨ b = 0) :
+    sanctionCode 0 d g a b = 1 ↔ 0 < (a - d / 2) + (b - g / 10) := by
+  unfold sanctionCode
+  repeat' first | omega | split
+
+theorem sanction_impossible_iff (d g a b : Nat) :
+    sanctionCode 0 d g a b = 3 ↔ b < a ∨ (a = 0 ∧ 0 < b) := by
+  unfold sanctionCode
+  repeat' first | omega | split
+
+theorem sanction_next_yen (d g : Nat) :
+    d < 2 * (d / 2 + 1) ∧ g < 10 * (g / 10 + 1) := by omega
+
+def penaltyTerm (k m : Nat) : Nat :=
+  if k = 0 ∧ m < 3 then (if m = 2 then 1 else 2) else 0
+
+theorem penalty_ban (k m : Nat) :
+    penaltyTerm k m = 2 ↔ k = 0 ∧ (m = 0 ∨ m = 1) := by
+  unfold penaltyTerm
+  repeat' first | omega | split
+
+theorem penalty_actual (k m : Nat) :
+    penaltyTerm k m = 1 ↔ k = 0 ∧ m = 2 := by
+  unfold penaltyTerm
+  repeat' first | omega | split
+
+def payException (k b : Nat) : Nat :=
+  if k ≠ 0 ∨ 5 ≤ b then 0 else if b ≤ 2 then 2 else 1
+
+theorem deduction_basis (k b : Nat) :
+    payException k b = 2 ↔ k = 0 ∧ (b = 0 ∨ b = 1 ∨ b = 2) := by
+  unfold payException
+  repeat' first | omega | split
+
+theorem deduction_outside (k b : Nat) :
+    payException k b = 1 ↔ k = 0 ∧ (b = 3 ∨ b = 4) := by
+  unfold payException
+  repeat' first | omega | split
+
+-- 0 referral, 3 exempt, 4 neither, 5 fixed only, 6 monthly only, 7 both.
+def payDays (k p : Nat) : Nat :=
+  if k > 2 then 0
+  else if k ≥ 1 then 3
+  else if p = 0 then 7
+  else if p = 1 then 5
+  else if p < 4 then 6
+  else if p = 4 then 4 else 0
+
+theorem pay_dates_both (k p : Nat) : payDays k p = 7 ↔ k = 0 ∧ p = 0 := by
+  unfold payDays
+  repeat' first | omega | split
+
+theorem pay_dates_exempt (k p : Nat) : payDays k p = 3 ↔ k = 1 ∨ k = 2 := by
+  unfold payDays
+  repeat' first | omega | split
+
+theorem pay_dates_monthly (k p : Nat) :
+    6 ≤ payDays k p ↔ k = 0 ∧ (p = 0 ∨ p = 2 ∨ p = 3) := by
+  unfold payDays
+  repeat' first | omega | split
+
+theorem pay_dates_fixed (k p : Nat) :
+    (payDays k p = 5 ∨ payDays k p = 7) ↔ k = 0 ∧ p ≤ 1 := by
+  unfold payDays
+  repeat' first | omega | split
+
+def exitItem (k req : Nat) : Nat :=
+  if 6 ≤ k then 0 else if req = 1 then 1 else if k < 5 ∧ req = 0 then 2 else 0
+
+theorem exit_must_certify (k req : Nat) :
+    exitItem k req = 2 ↔ k < 5 ∧ req = 0 := by
+  unfold exitItem
+  repeat' first | omega | split
+
+theorem exit_no_extra (k req : Nat) :
+    exitItem k req = 1 ↔ k < 6 ∧ req = 1 := by
+  unfold exitItem
+  repeat' first | omega | split
+
+def reasonRequest (timing outcome : Nat) : Nat :=
+  if timing = 1 ∧ outcome = 0 then 3
+  else if timing ≠ 0 ∨ outcome ≥ 3 then 0
+  else if outcome = 2 then 1 else 2
+
+theorem reason_due (t x : Nat) :
+    reasonRequest t x = 2 ↔ t = 0 ∧ (x = 0 ∨ x = 1) := by
+  unfold reasonRequest
+  repeat' first | omega | split
+
+theorem reason_other_departure (t x : Nat) :
+    reasonRequest t x = 1 ↔ t = 0 ∧ x = 2 := by
+  unfold reasonRequest
+  repeat' first | omega | split
+
+theorem reason_timing_conflict (t x : Nat) :
+    reasonRequest t x = 3 ↔ t = 1 ∧ x = 0 := by
+  unfold reasonRequest
+  repeat' first | omega | split
+
 end JapanLaw

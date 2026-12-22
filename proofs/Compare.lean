@@ -747,3 +747,23 @@ def main (args : List String) : IO Unit := do
   for k in [:3] do
     for m in [:5] do
       emit "pedaluse" [k,m,pedalDuty k m]
+  -- Enumerate consecutive amounts at small limits, realistic amounts and input bounds.
+  for s in [:3] do
+    for d in [1,2,3,9999,10000,10001,99999999,100000000] do
+      for g in [1,9,10,11,199999,200000,200001,999999999,1000000000] do
+        for a in [0,1,2,4999,5000,5001,49999999,50000000,50000001,1000000000] do
+          for b in [0,1,2,4999,5000,5001,19999,20000,20001,99999999,100000000,100000001,1000000000] do
+            emit "wagecut" [s,d,g,a,b,sanctionCode s d g a b,d/2,g/10,a-d/2,b-g/10]
+  for k in [:3] do
+    for m in [:4] do
+      emit "workpenalty" [k,m,penaltyTerm k m]
+    for b in [:6] do
+      emit "paydeduct" [k,b,payException k b]
+  for k in [:4] do
+    for p in [:6] do
+      emit "paycycle" [k,p,payDays k p]
+    for o in [:4] do
+      emit "dismissproof" [k,o,reasonRequest k o]
+  for k in [:7] do
+    for r in [:3] do
+      emit "exitproof" [k,r,exitItem k r]

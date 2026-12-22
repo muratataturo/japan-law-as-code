@@ -36,6 +36,7 @@ import { FamilyForm } from './family.tsx'
 import { combineFamily, separateFamily, isFamily } from '../../src/consult/plan/family.ts'
 import { Overview } from './overview.tsx'
 import { TriangleAlert } from 'lucide-react'
+import { CutComparison } from './cut-comparison.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityIds } from '../../src/router/mobility.ts'
 import { cycleIds } from '../../src/router/cycle.ts'
@@ -243,7 +244,18 @@ function Closing({
             計算結果 ・ 条件を満たしません
           </span>
         ) : (
-          <StatusBadge value={decision.status} />
+          <StatusBadge
+            value={decision.status}
+            label={
+              rule.id === 'wagecut'
+                ? decision.status === 'unmet'
+                  ? '上限を超過'
+                  : decision.status === 'met'
+                    ? '両方とも上限内'
+                    : undefined
+                : undefined
+            }
+          />
         )}
         <h2 tabIndex={-1} data-ask-focus>
           {decision.headline}
@@ -267,6 +279,9 @@ function Closing({
           key={String(session.facts.assistSpeed) + String(session.facts.assistKind)}
           facts={session.facts}
         />
+      )}
+      {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
+        <CutComparison facts={session.facts} values={decision.values} />
       )}
       <ResidentResult decision={decision} facts={session.facts} />
       <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
@@ -875,7 +890,7 @@ function Single({
                       <Overview
                         ids={[session.rule.id]}
                         question={session.question}
-                        expanded={!separate.some(g=>g.view?.startsWith('work-'))}
+                        expanded={!separate.some((g) => g.view?.startsWith('work-'))}
                         open={setArticle}
                         related={related.length ? <GuideList items={related} /> : undefined}
                       />

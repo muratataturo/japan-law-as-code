@@ -115,8 +115,10 @@ test('証拠を集める相談では個別計算をせず、禁止の類型と�
     assert.deepEqual(selected(q), [], q)
     assert.deepEqual(guide(q), [], q)
   }
+  const dues = '共済掛金が毎月給料から差し引かれる。許される？'
+  assert.deepEqual(selected(dues), ['paydeduct'])
+  assert.deepEqual(guide(dues), ['pay-method'])
   for (const [q, id] of [
-    ['共済掛金が毎月給料から差し引かれる。許される？', 'pay-method'],
     ['給与から社内預金を勝手に天引きされた', 'work-savings'],
     ['介護休業給付の申請は誰にする？', 'care-filing'],
     ['配偶者を介護するため介護休業を取りたいのに制度が無いと断られた', 'care-entry'],

@@ -115,6 +115,12 @@ const values: Record<string, Record<string, number[]>> = {
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
+  wagecut: {
+    avgDaily: [8000, 10000, 12000, 15000],
+    grossPeriod: [200000, 250000, 300000, 400000],
+    largestCut: [1000, 3000, 5000, 10000],
+    allCuts: [5000, 10000, 20000, 30000],
+  },
   assistlimit: { assistSpeed: [9, 10, 17, 24] },
   assistcheck: { assistSpeed: [9, 10, 17, 24], assistPercent: [0, 100, 150, 200] },
   smallmotor: {
@@ -251,6 +257,20 @@ export function formatValue(field: Field, value: Scalar) {
 function examples(rule: Rule, key: string, facts: Facts) {
   const id = rule.id
   const all = values[id]?.[key] ?? []
+  if (id === 'wagecut') {
+    // Suggest the user's own number for a single incident. Keep over-limit
+    // values available for people checking an actual deduction.
+    if (key === 'allCuts' && typeof facts.largestCut === 'number') {
+      const max = facts.largestCut
+      if (max === 0) return [0]
+      const limit = typeof facts.grossPeriod === 'number' ? Math.floor(facts.grossPeriod / 10) : undefined
+      return [max, ...all, ...(limit !== undefined ? [limit, limit + 1] : [])].filter((n) => n >= max)
+    }
+    if (key === 'largestCut' && typeof facts.avgDaily === 'number') {
+      const limit = Math.floor(facts.avgDaily / 2)
+      return [limit, limit + 1, ...all].filter((v) => typeof facts.allCuts !== 'number' || v <= facts.allCuts)
+    }
+  }
   if (id === 'leave') {
     if (key === 'days' && facts.period === 'annual') return [100, 150, 200, 240]
     if (key === 'total' && facts.months === 6) return [60, 100, 120]

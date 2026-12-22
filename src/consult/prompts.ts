@@ -571,6 +571,33 @@ const prompts: Record<string, Record<string, string>> = {
   },
   horn: { use: 'どんな場所で、何のために警音器を鳴らしますか？' },
   jamblock: { scene: '前方の車のために、どこで止まりそうですか？' },
+  wagecut: {
+    cutScope: '今回の減給は、就業規則に定めた制裁ですか？',
+    avgDaily: '労働基準法上の平均賃金は、1日いくらですか？',
+    grossPeriod: '今回の支払期の、減給前の賃金総額はいくらですか？',
+    largestCut: '最も大きい1件の減給はいくらですか？',
+    allCuts: 'その1件を含め、同じ支払期の減給は合計いくらですか？',
+  },
+  workpenalty: {
+    breach: 'どんな契約に関する負担ですか？',
+    damageTerm: '支払う額はいつ、どう決まりましたか？',
+  },
+  paydeduct: {
+    deductKind: '給与からどんな形で引かれますか？',
+    deductBasis: '今回の費目を差し引ける根拠はどれですか？',
+  },
+  paycycle: {
+    payNature: 'いつ支払うか確認したい賃金の種類は？',
+    payPattern: 'いつ支払うと決まっていますか？',
+  },
+  exitproof: {
+    exitField: '退職証明書のどの項目について知りたいですか？',
+    itemRequest: 'その項目を含めて、本人が証明を請求しましたか？',
+  },
+  dismissproof: {
+    proofTiming: '解雇の理由を書面で求めたのはいつですか？',
+    proofExit: '現在はどの状況ですか？',
+  },
   assistlimit: {
     assistSpeed: 'どの時速での上限を調べますか？',
     assistKind: 'どの種類の自転車で走っていますか？',
@@ -840,6 +867,7 @@ const prompts: Record<string, Record<string, string>> = {
 export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
   if (
     !(
+      (rule.id === 'paycycle' && key === 'payPattern') ||
       ['assistlimit', 'assistcheck', 'smallwalk', 'smallmotor'].includes(rule.id) ||
       (rule.id === 'cyclefit' && key === 'structure') ||
       (rule.id === 'cyclebrake' && key === 'performance') ||
