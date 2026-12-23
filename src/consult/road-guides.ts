@@ -1,3 +1,5 @@
+import { noBicycle, trafficAnswers } from '../router/traffic-inquiry.ts'
+import { trafficAdvice } from './traffic-guides.ts'
 import { firstActions, reportText } from '../rules/incident.ts'
 import {
   incidentStatement,
@@ -30,6 +32,7 @@ import { roadScope } from './plan/road-context.ts'
 // Keep a short answer separate from a finding that a particular user broke
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
+  ...trafficAdvice,
   ...signAdvice,
   ...mynaAdvice,
   ...lectureAdvice,
@@ -184,7 +187,7 @@ export const roadAdvice = {
     limit:
       '聞こえ方と地域の公安委員会規則が関わります。危険が生じた場合などは取締りの対象になり得ます。機種だけで可否は決められません。',
     refs: ['traffic.71.1', 'traffic.70.1'],
-    sources: ['bikeHelp', 'bikeBook'],
+    sources: ['bikeHelp', 'bikeBook', 'hearingRule'],
   },
   'bike-umbrella': {
     title: '自転車で傘を使うときの視界と操作、取締り',
@@ -329,6 +332,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   }
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
+  for (const id of trafficAnswers(q)) add(id)
   if (definingBicycles(q)) add('bike-vehicle')
   for (const id of mobilityAnswers(q)) add(id)
   signAnswers(q, add)
@@ -409,7 +413,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !/自動車|原付|トラック|バイク|四輪|二輪車|オートバイ|特定小型|キックボード/.test(q)
   )
     add('bike-umbrella')
-  if (!scope.riding || scope.earlier || separateMotor(q)) return result
+  if (!scope.riding || scope.earlier || separateMotor(q) || noBicycle.test(q)) return result
   const p = scope.purposes
   if (p.parking) add('bike-parking')
   if (special.test(q) && !p.parking) return result
@@ -556,6 +560,6 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !result.has('bike-identity') &&
     !result.has('bike-points')
   )
-    add('bike-warning')
+    if (!result.has('cycle-police')) add('bike-warning')
   return result
 }

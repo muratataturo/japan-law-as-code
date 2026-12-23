@@ -13,6 +13,7 @@ import {
 } from '../../router/road-duties.ts'
 import { separateMotor, mobilityIds, mobilityRequests } from '../../router/mobility.ts'
 import { helmetFit } from '../../router/cycle-practice.ts'
+import { missingVehicle, noBicycle, omitAgeTest, trafficAnswers } from '../../router/traffic-inquiry.ts'
 import { roadScope } from './road-context.ts'
 
 // Scope language ("自転車", "年齢") may occur once for several requests.
@@ -157,10 +158,31 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
     const cue = s.match(re)?.[0]
     if (cue && !topics.get(id)?.startsWith(cue)) topics.set(id, cue)
   }
-  if (separateMotor(s)) {
+  if (separateMotor(s) || noBicycle.test(s)) {
     for (const id of ['helmet', 'sidewalk', 'blueticket', 'bikestrip', 'bikefoot', 'bikepass', ...cycleIds]) {
       if (topics.delete(id) && !withheld.includes(id)) withheld.push(id)
     }
+  }
+  if (
+    topics.has('helmet') &&
+    trafficAnswers(s).has('cycle-head') &&
+    !/同乗|保護者|子供|子ども|こども|義務|義務化|親の|誰が|だれが|着用の必要/.test(s)
+  ) {
+    topics.delete('helmet')
+    withheld.push('helmet')
+  }
+  if (
+    topics.has('drivephone') &&
+    missingVehicle(s) === 'screen' &&
+    /注視とは|何秒|どれくらい|どの程度|の意味|定義/.test(s) &&
+    !/停止中|信号待ち|通話|手に|ホルダー|固定/.test(s)
+  ) {
+    topics.delete('drivephone')
+    withheld.push('drivephone')
+  }
+  if (topics.has('blueticket') && omitAgeTest(s)) {
+    topics.delete('blueticket')
+    if (!withheld.includes('blueticket')) withheld.push('blueticket')
   }
   // Never silently apply post-reform age tests to an earlier event.
   for (const id of ['blueticket', 'license']) {
