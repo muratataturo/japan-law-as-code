@@ -1,3 +1,4 @@
+import { licenceFacts } from './licence-inputs.ts'
 import { renewalFacts } from './renewal-inputs.ts'
 import { incidentFacts } from './incident-inputs.ts'
 import { serviceFacts } from './service-inputs.ts'
@@ -247,6 +248,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (question.length > 300) return {}
   // The sender's dispatch date is not evidence of receipt.
   if (rule.id === 'notice' && mailedDismissal(question.normalize('NFKC').replace(/\s/g, ''))) return {}
+  const licence = licenceFacts(rule.id, question)
+  if (licence) return licence
   const renewal = renewalFacts(rule.id, question)
   if (renewal) return renewal
   const incident = incidentFacts(rule.id, question)

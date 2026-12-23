@@ -848,8 +848,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 49631,
-      "sha256": "34094407c748b99414f157f94a8291afb1675e1c869d4e06c587217403d0aadc",
+      "bytes": 50143,
+      "sha256": "36c5ad0088973103eb27957ccdb71928695b6cb7f517c17f80dce3be2629010e",
       "htmlTitle": "児童手当のご案内 | 世田谷区公式ホームページ"
     },
     {
@@ -1200,12 +1200,21 @@
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html",
       "examples": [
+        "licaddress-both",
+        "licaddress-linked",
+        "licaddress-unlinked",
+        "liccarry-classic",
+        "licreissue-myna",
         "renewexpire-card",
         "renewexpire-one",
         "renewpair-joint",
         "renewpair-split"
       ],
       "rules": [
+        "licaddress",
+        "liccarry",
+        "licerasure",
+        "licreissue",
         "renewexpire",
         "renewpair"
       ],
@@ -1252,6 +1261,50 @@
       "htmlTitle": "「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html",
+      "examples": [
+        "licquit-limit",
+        "licquit-novice"
+      ],
+      "rules": [
+        "licquit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17831,
+      "sha256": "fa23b24dbe55cff7e985ae47a2b2865523617dd16b9806105427c251e078f007",
+      "htmlTitle": "運転免許証の自主返納・運転経歴証明書について 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/jisyu_hennou/shikko_kohu.html",
+      "examples": [
+        "licproof-lapsed"
+      ],
+      "rules": [
+        "licproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21588,
+      "sha256": "56ed0233381a0a2856bce7dcf1cbe3a55141632025921848e84cad31b01db8d5",
+      "htmlTitle": "運転免許証等を5年以内に失効していて、運転経歴証明書等の交付申請をする方 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html",
+      "examples": [
+        "licaddress-opt",
+        "licaddress-standard"
+      ],
+      "rules": [
+        "licaddress"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31959,
+      "sha256": "9ca1945ae69bbaf44b80c9dd241b0167907d7e29ed967aefb2ebe94bc1688c8e",
+      "htmlTitle": "記載事項変更（住所、氏名、本籍（国籍等）の変更の方） 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html",
       "examples": [
         "renewearly-abroad"
@@ -1283,12 +1336,46 @@
       "htmlTitle": "住所地以外の都道府県公安委員会を経由した更新の申請手続 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/saikofu02.html",
+      "examples": [
+        "licreissue-both"
+      ],
+      "rules": [
+        "licreissue"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 25324,
+      "sha256": "7c269ad501676f0bf31b21fa60cf0289b9426755c531df7692a8885a7d6ae58e",
+      "htmlTitle": "運転免許証を遺失、盗難、汚損、破損した方の更新手続 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/saikofu01.html",
+      "examples": [
+        "licreissue-address",
+        "licreissue-lost",
+        "licreissue-photo"
+      ],
+      "rules": [
+        "licfound",
+        "licreissue"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27328,
+      "sha256": "f0b1e7b9f04c92b520ce3f49bfde5e2381a6920c52bd5751af4a9da3c72902f4",
+      "htmlTitle": "遺失、盗難、汚損、破損、表示内容の変更による再交付・再記録手続 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/",
       "examples": [
         "renewexpire-lost",
         "renewexpire-paper"
       ],
       "rules": [
+        "licagain",
+        "licfound",
+        "lictemp",
         "renewexpire"
       ],
       "fragments": [],
@@ -1296,6 +1383,54 @@
       "bytes": 14479,
       "sha256": "8ddc8f821f5558acf8ad5c1a9f427fd5ccd259d032a4993a51187d307df02e0c",
       "htmlTitle": "運転免許証の有効期限が過ぎてしまった方へ（失効手続等） 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko01.html",
+      "examples": [
+        "licagain-six"
+      ],
+      "rules": [
+        "licagain"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 25115,
+      "sha256": "22606daff7a8947154d8e045ec793e5e466e9b8d3d863c48bb59cf960053a14a",
+      "htmlTitle": "やむを得ない理由がなく、失効後6か月以内の手続 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko03.html",
+      "examples": [
+        "licagain-forget",
+        "lictemp-large",
+        "lictemp-mid",
+        "lictemp-one",
+        "lictemp-regular"
+      ],
+      "rules": [
+        "lictemp"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21133,
+      "sha256": "faa662dd795e1f957306434275c465f6af5e4e4995f53b0a04fd3c9c8c130cea",
+      "htmlTitle": "やむを得ない理由がなく、失効後6か月を超えて1年以内の手続 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko05.html",
+      "examples": [
+        "licagain-abroad",
+        "licagain-ill",
+        "licagain-month"
+      ],
+      "rules": [
+        "licagain"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29097,
+      "sha256": "e137124b93bef690b7d0e05d7e9b9a3d7c7cf0cadd93d4721fd7f75439afdd28",
+      "htmlTitle": "やむを得ない理由があり、失効後6か月を超えて3年以内の手続 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
@@ -3078,6 +3213,26 @@
       "htmlTitle": "横断歩道は歩行者優先です｜警察庁Webサイト"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html",
+      "examples": [
+        "liccarry-card",
+        "liccarry-copy",
+        "licerasure-end",
+        "licfound-spent"
+      ],
+      "rules": [
+        "liccarry",
+        "licerasure",
+        "licfound",
+        "licshow"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13429,
+      "sha256": "90a63c197603b964930286d70e54a7bd8e0f5b07af652d6203909a13c60b410c",
+      "htmlTitle": "マイナンバーカードと運転免許証の一体化・オンライン更新時講習｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
       "examples": [
         "speedlimit-local"
@@ -3146,6 +3301,25 @@
       "htmlTitle": "日本在住で日本の運転免許証をお持ちの方｜警察庁Webサイト"
     },
     {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html",
+      "examples": [
+        "licproof-five",
+        "licproof-late",
+        "licproof-retired",
+        "licquit-clear",
+        "licquit-suspend"
+      ],
+      "rules": [
+        "licproof",
+        "licquit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 6964,
+      "sha256": "9557fe6e1824c9b9e9e579d7549dc0d0c3894147f199d0a4b7f7adae5da19c65",
+      "htmlTitle": "運転免許証の自主返納について｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/ninchi.html",
       "examples": [
         "renewmind-elder"
@@ -3158,6 +3332,25 @@
       "bytes": 9740,
       "sha256": "38e78bcbf81a8036bae86f6244af9fed7d72b400ea16485f2ea033f6d95089ff",
       "htmlTitle": "認知機能検査について｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/partial_revocation.html",
+      "examples": [
+        "licpartial-bike",
+        "licpartial-moped",
+        "licpartial-small",
+        "licproof-part"
+      ],
+      "rules": [
+        "licpartial",
+        "licproof",
+        "licquit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 4663,
+      "sha256": "e5f2a0184c7cb1f65ad946aa8786e66721f690424d6a389d4ee81a8a42528f3d",
+      "htmlTitle": "運転免許の一部取消しについて｜警察庁Webサイト"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",
@@ -3998,6 +4191,34 @@
       "bytes": 23694,
       "sha256": "81e5be6a6e164c04aeb6b4483e7af8277370163f40136346dd947d3263e7f842",
       "htmlTitle": "給料からの天引きについて - 埼玉県"
+    },
+    {
+      "url": "https://www.pref.shiga.lg.jp/police/pa24/16047.html",
+      "examples": [
+        "licfound-after"
+      ],
+      "rules": [
+        "licfound"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23856,
+      "sha256": "85d9fbf012c3559fcbc2da7a742a704b400effa0c4f9c2e3117ec9052eaaa443",
+      "htmlTitle": "紛失、盗難、汚損、破損、変更による再交付手続｜滋賀県警察の広場"
+    },
+    {
+      "url": "https://www.pref.yamaguchi.lg.jp/site/police/10080.html",
+      "examples": [
+        "licshow-crash"
+      ],
+      "rules": [
+        "licshow"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18848,
+      "sha256": "193d847022a18eb17ee27db23def59ee2619a0515102f4622ac5fff0ddbe232e",
+      "htmlTitle": "Q 交通違反をしたとき、免許証を提示しなければならないのですか？ - 山口県警察本部 - 山口県ホームページ"
     },
     {
       "url": "https://www.shinsei.jsdc.or.jp/",

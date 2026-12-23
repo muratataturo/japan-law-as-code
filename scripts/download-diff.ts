@@ -69,6 +69,8 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
 export const careBenefitPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158665.html'
 export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00030.html'
 export const injuryDeniedGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154445.html'
+export const injuryInsuranceGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154453.html'
+export const injuryWaitGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154475.html'
 export const injuryPayGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154476.html'
 export const reportGuide =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html'
@@ -103,6 +105,8 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
     [benefitPeriodPage, 1],
     [nhiPage, 1],
     [injuryDeniedGuide, 0],
+    [injuryInsuranceGuide, 1],
+    [injuryWaitGuide, 0],
     [injuryPayGuide, 1],
     [reportGuide, 5],
     [workplaceGuide, 1],
@@ -120,7 +124,8 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||
-    ((spaces > 0 || url === injuryDeniedGuide) && text.split('&nbsp;').length !== spaces + 1)
+    ((spaces > 0 || url === injuryDeniedGuide || url === injuryWaitGuide) &&
+      text.split('&nbsp;').length !== spaces + 1)
   )
     return
   const gap = '<!--\r\n\r\n-->'
@@ -162,6 +167,7 @@ export function compareDownload(
   restored?: Fingerprint,
   restoredFAQ?: Fingerprint,
   restoredCity?: Fingerprint,
+  restoredPolice?: Fingerprint,
 ) {
   const same = (candidate: Fingerprint) =>
     candidate.sha256 === stored.sha256 && candidate.bytes === stored.bytes
@@ -170,6 +176,7 @@ export function compareDownload(
   if (restored && same(restored)) return 'wage-template'
   if (restoredFAQ && same(restoredFAQ)) return 'break-template'
   if (restoredCity && same(restoredCity)) return 'city-token'
+  if (restoredPolice && same(restoredPolice)) return 'police-links'
   return 'changed'
 }
 
@@ -230,6 +237,8 @@ export function contactDigest(url: string, bytes: Buffer) {
 // each request. Keep every byte of each declaration, including its URL and
 // range. Refuse other stylesheets, duplicates and markup inside the block.
 export const workFontPages = new Set([
+  'https://www.no-harassment.mhlw.go.jp/inquiry-counter/',
+  'https://www.no-harassment.mhlw.go.jp/worry/',
   'https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_jp/1power/',
   'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/customer-hara/',
   'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/',

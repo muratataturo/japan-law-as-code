@@ -966,3 +966,42 @@ def main (args : List String) : IO Unit := do
   for a in [:4] do
     for b in [:5] do
       emit "renewexpire" [a,b,licenceLapsed a b]
+  for a in [:4] do
+    for b in [:7] do
+      emit "liccarry" [a,b,licenceCarry a b]
+  for a in [:4] do
+    for b in [:5] do
+      for c in [:3] do
+        emit "licshow" [a,b,c,licenceShow a b c]
+  for a in [:5] do
+    for b in [:8] do
+      emit "licreissue" [a,b,licenceReissue a b]
+  for a in [:6] do
+    emit "licfound" [a,licenceFound a]
+  for a in [:4] do
+    for b in [:4] do
+      for c in [:4] do
+        emit "licaddress" [a,b,c,licenceNotify a b c]
+  for a in [:5] do
+    for b in [:5] do
+      emit "licquit" [a,b,licenceQuit a b]
+  for a in [:14] do
+    for b in [:13] do
+      emit "licpartial" [a,b,licenceExchange a b]
+  for a in [:5] do
+    for b in [:3] do
+      for c in [:3] do
+        for d in [:3] do
+          emit "licproof" [a,b,c,d,licenceHistory a b c d]
+  for a in [:5] do
+    for b in [:5] do
+      for c in [:3] do
+        for d in [:3] do
+          emit "licagain" [a,b,c,d,licenceAgain a b c d]
+  for a in [:4] do
+    for b in [:6] do
+      for c in [:3] do
+        emit "lictemp" [a,b,c,licenceTemporary a b c]
+  for a in [:6] do
+    for b in [:3] do
+      emit "licerasure" [a,b,licenceErase a b]

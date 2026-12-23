@@ -32,6 +32,7 @@ export const taxGuidePages: ReadonlySet<string> = new Set(
     'zei/1002291/1028123/1028124/1006243',
     'zei/1002291/1028123/1028124/1015363',
     'zei/1002291/1028123/1036097/1006238',
+    'zei/1002291/1028125/1028126/1003134',
     'zei/1002291/1028128/1002283',
     'zei/1002291/1028128/1006255',
   ].map((id) => `https://www.city.hiroshima.lg.jp/faq/${id}.html`),
@@ -46,4 +47,43 @@ export function taxGuideDigest(url: string, bytes: Buffer): string | undefined {
     /\n<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=[1-4]&cb=\d{1,12}" async><\/script>(?=<\/body>\s*<\/html>\s*$)/
   const stable = html.split('/_Incapsula_Resource?').length === 2 ? html.replace(tail, '\n') : html
   return createHash('sha256').update(stable, 'latin1').digest('hex')
+}
+
+export const localTaxFaq = 'https://faq.city.kobe.lg.jp/faq/show/3498'
+
+// The server adds three per-request fields to this public FAQ. Require the
+// exact field structure and length. Never store or log the form values.
+export function localTaxDigest(url: string, bytes: Buffer): string | undefined {
+  if (url !== localTaxFaq) return
+  let html = bytes.toString('latin1')
+  for (const [prefix, suffix] of [
+    ['<meta name="csrf-token" content="', '" />'],
+    ['<link href="/stylesheets/style.css?', '" media="all" rel="stylesheet" type="text/css" />'],
+    ['<input type="hidden" name="authenticity_token" value="', '" autocomplete="off" />'],
+  ]) {
+    const start = html.indexOf(prefix)
+    if (start < 0 || start !== html.lastIndexOf(prefix)) return
+    const offset = start + prefix.length
+    if (!/^[0-9A-Za-z_-]{86}$/.test(html.slice(offset, offset + 86)) || !html.startsWith(suffix, offset + 86))
+      return
+    html = html.slice(0, offset) + '*'.repeat(86) + html.slice(offset + 86)
+  }
+  return createHash('sha256').update(html, 'latin1').digest('hex')
+}
+
+// Restore one saved query parameter. The hash of the entire earlier HTML,
+// including every other attribute on the same line, must still match.
+export function restoreMovingAsset(url: string, bytes: Buffer) {
+  if (url !== 'https://www.digital.go.jp/policies/moving_onestop_service/faq-01') return
+  const tag = '<script src="/themes/custom/gov_theme_base_2023/build/assets/js/common.js?'
+  const text = bytes.toString('latin1')
+  if (text.split(tag).length !== 2) return
+  const at = text.indexOf(tag) + tag.length
+  if (!/^[a-z0-9]{6}" type="module"><\/script>/.test(text.slice(at))) return
+  return {
+    bytes: bytes.length,
+    sha256: createHash('sha256')
+      .update(text.slice(0, at) + 'tqf6pm' + text.slice(at + 6), 'latin1')
+      .digest('hex'),
+  }
 }

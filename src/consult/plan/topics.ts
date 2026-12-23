@@ -1,4 +1,5 @@
 import { shopIssue } from '../../router/consumer-safety.ts'
+import { asksLicenceOffice, licenceIds, licenceRequests, otherDocument } from '../../router/licence.ts'
 import { licenceContext, renewalIds, renewalRequests } from '../../router/renewal.ts'
 import { incidentStatement, incidentNotice, certificateInquiryOnly, proofIds } from '../../router/incident.ts'
 import { serviceScope } from '../../router/services.ts'
@@ -134,6 +135,40 @@ export function topicsFor(question: string): Intake {
   for (const line of new Set([s, ...s.split(/[。！？!?\n；;]/).filter(Boolean)])) {
     for (const m of route(line, true, rules.length).matches) if (m.direct) add(m.id, m.terms[0])
   }
+  // A duration in the background is weaker than an explicit request
+  // later on, especially when ordering two related tests.
+  if (topics.has('licagain')) {
+    const goal = s.match(/本免|再取得|取り直|取りなお/)
+    if (goal) topics.set('licagain', goal[0])
+    else if (
+      ['lictemp', 'licproof', 'licfound', 'licerasure'].some((k) => topics.has(k)) &&
+      !licenceRequests(s).has('licagain')
+    )
+      topics.delete('licagain')
+  }
+  // A first sentence reporting a lapse is often followed by a more
+  // specific question. Do not ask about renewal history unless relevant.
+  if (
+    ['licagain', 'lictemp', 'licproof', 'licfound', 'licerasure'].some((k) => topics.has(k)) &&
+    !/運転でき|まだ有効|乗れ(?:る|ます)|運転(?:し|可能)|免許は有効|失効(?:する|します|になる|ですか)/.test(s)
+  )
+    topics.delete('renewexpire')
+  if (/無試験取得/.test(s) && !/運転でき|運転して|まだ有効/.test(s)) topics.delete('renewexpire')
+  if (otherDocument(s)) {
+    const explicit = s
+      .split(/[。！？!?\n；;]/)
+      .filter(
+        (t) =>
+          !otherDocument(t) &&
+          /(?:免許|運転経歴)/.test(t) &&
+          /必要|義務|紛失|なくし|再取得|条件|変更|どうする|代用/.test(t),
+      )
+    for (const id of licenceIds) if (!explicit.some((q) => licenceRequests(q).has(id))) topics.delete(id)
+  }
+  if (asksLicenceOffice(s)) {
+    for (const id of licenceIds) topics.delete(id)
+    topics.delete('renewexpire')
+  }
   for (const [id, re] of Object.entries(supplements)) {
     const hit = s.match(re)
     if (!hit) continue
@@ -149,7 +184,8 @@ export function topicsFor(question: string): Intake {
   calendarTopics(s, topics, add, notices)
   // The licence has its own holiday and expiry rules. Only keep a
   // separate civil-law period when the question also asks about it.
-  if (licenceContext(s) && !/民法|民事|契約期間|初日不算入|期間計算/.test(s)) topics.delete('period')
+  if ((licenceContext(s) || licenceRequests(s).size) && !/民法|民事|契約期間|初日不算入|期間計算/.test(s))
+    topics.delete('period')
   if (/相続|遺産|亡くな/.test(s)) {
     const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
     if (split) add('inheritance', split[0])
@@ -225,6 +261,7 @@ export function topicsFor(question: string): Intake {
     topics.delete('inheritance')
   for (const rule of [...rules, salary]) {
     const i = s.indexOf(rule.name)
+    if (i >= 0 && licenceIds.has(rule.id) && !licenceRequests(s).has(rule.id)) continue
     if (i >= 0 && renewalIds.has(rule.id) && !renewalRequests(s).has(rule.id)) continue
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }

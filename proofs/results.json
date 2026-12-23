@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 409,
-  "rows": 2226379,
+  "theorems": 427,
+  "rows": 2227234,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -246,7 +246,18 @@
     "renewaway": 100,
     "renewearly": 21,
     "renewpair": 12,
-    "renewexpire": 20
+    "renewexpire": 20,
+    "liccarry": 28,
+    "licshow": 60,
+    "licreissue": 40,
+    "licfound": 6,
+    "licaddress": 64,
+    "licquit": 25,
+    "licpartial": 182,
+    "licproof": 135,
+    "licagain": 225,
+    "lictemp": 72,
+    "licerasure": 18
   },
   "byRule": {
     "accassist": 5,
@@ -392,7 +403,18 @@
     "leavepremium": 14610,
     "legalcare": 600,
     "legitime": 10955,
+    "licaddress": 64,
+    "licagain": 225,
+    "liccarry": 28,
     "license": 1512,
+    "licerasure": 18,
+    "licfound": 6,
+    "licpartial": 182,
+    "licproof": 135,
+    "licquit": 25,
+    "licreissue": 40,
+    "licshow": 60,
+    "lictemp": 72,
     "lifeallowance": 1028,
     "lightphase": 55,
     "mail-return": 367,
@@ -510,6 +532,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "e67537b0a5109e86ec6324044902cea9a9fe68cbb70b056f8b92a7e35349bdd0",
-  "witnessHash": "a8bd2b20fb8eccfc371ed413e00feb632f8ef118505e89406039ed43c82161dd"
+  "proofHash": "e7b08ba41ac60a8c269a6d29defa049245f331d751098f7d7ce7e7194f1834a3",
+  "witnessHash": "752f4e8fbeff10b4a2091aa447076f194d6c19ba55704a49273efe516f3d06b0"
 }

@@ -1,5 +1,13 @@
 import { parts, type Journey } from './compound-journeys.ts'
-import { begin, focusTopic, confirm, respond, itemFor, reuse } from '../src/consult/plan/index.ts'
+import {
+  acknowledgeReview,
+  begin,
+  focusTopic,
+  confirm,
+  respond,
+  itemFor,
+  reuse,
+} from '../src/consult/plan/index.ts'
 import { confirmedInputs } from '../src/consult/plan/record.ts'
 import { issueLinked } from '../src/consult/plan/family-record.ts'
 import { progress } from '../src/consult/dialog.ts'
@@ -29,6 +37,8 @@ export async function replayJourney(sample: Journey, engine: string, consult: st
         )
           throw Error('事例の期待値と異なります。' + example.id)
         if (stage === 'ready') plan = confirm(plan)
+        else if (stage === 'review' && !itemFor(plan).session.last && itemFor(plan).session.proposed.length)
+          plan = acknowledgeReview(plan)
         break
       }
       if (!key || questions.includes(key) || example.facts[key] === undefined)

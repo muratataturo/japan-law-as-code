@@ -3057,4 +3057,151 @@ theorem renewal_any_of_two (d : Nat) :
   unfold licenceLapsed
   repeat' first | omega | split
 
+-- Only an applicable physical licence (ordinary or integrated) counts.
+-- A result of 3 means no driving-licence requirement for this vehicle class.
+def licenceCarry (vehicle document : Nat) : Nat :=
+  if vehicle ≥ 3 then 2 else if vehicle ≠ 0 then 3
+  else if document ≥ 6 then 2 else if document < 3 then 1 else 0
+
+def licenceShow (vehicle request need : Nat) : Nat :=
+  if vehicle ≥ 3 then 2 else if vehicle ≠ 0 then 0
+  else if request = 0 ∨ request = 1 ∧ need = 0 then 1
+  else if request = 2 ∨ request = 3 then 0 else 2
+
+def licenceReissue (form reason : Nat) : Nat :=
+  if form < 2 ∧ reason < 7 then 1 else 2
+
+def licenceFound (reason : Nat) : Nat :=
+  if reason = 1 then 0 else if reason < 5 then 1 else 2
+
+def licenceNotify (change form link : Nat) : Nat :=
+  if change ≥ 3 ∨ form ≥ 3 then 2 else if form ≤ 1 ∨ link = 2 then 1
+  else if (change < 2 ∧ link = 0) ∨ (change = 2 ∧ link = 1) then 0 else 2
+
+def licenceQuit (state bar : Nat) : Nat :=
+  if state ≥ 4 then 2 else if state > 0 then 0
+  else if bar = 0 then 1 else if bar ≤ 3 then 0 else 2
+
+-- The order of each axis is fixed independently in Compare.lean's reader.
+-- Columns 5 and 6 are small special vehicles and mopeds respectively.
+def licenceExchange (src dst : Nat) : Nat :=
+  if src > 12 then 2 else if src = 12 then 0 else if dst ≥ 12 then 2
+  else if src = 11 then (if dst = 10 then 1 else 0)
+  else if dst = 5 ∨ dst = 6 then 1
+  else if (src ≤ 2 ∧ src < dst ∧ dst ≤ 3) ∨ (src = 5 ∧ dst = 7) then 1
+  else if src = 7 ∧ (dst ≤ 3 ∨ dst = 8 ∨ dst = 9) then 1
+  else if src = 8 ∧ ((1 ≤ dst ∧ dst ≤ 3) ∨ dst = 9) then 1
+  else if (src = 9 ∧ dst = 3) ∨ (src = 10 ∧ dst = 4) then 1 else 0
+
+def licenceHistory (kind period held barred : Nat) : Nat :=
+  if kind ≥ 4 then 2 else if kind ≥ 2 then 0
+  else if period > 1 then 2 else if period = 1 then 0
+  else if held > 1 then 2 else if held = 1 then 0
+  else if kind = 0 ∨ barred = 0 then 1 else if barred = 1 then 0 else 2
+
+def licenceAgain (elapsed cause bar training : Nat) : Nat :=
+  if elapsed ≥ 4 ∨ (elapsed ≠ 0 ∧ cause ≥ 3) then 2
+  else if elapsed = 3 ∨ (elapsed ≠ 0 ∧ cause ≠ 0) then 0
+  else if bar ≥ 2 then 2 else if bar ≠ 0 then 0
+  else if training ≥ 2 then 2 else if training = 0 then 1 else 0
+
+def licenceTemporary (elapsed category bar : Nat) : Nat :=
+  if elapsed ≥ 3 then 2 else if elapsed ≠ 1 then 0
+  else if category ≥ 5 then 2 else if category = 4 then 0
+  else if bar ≥ 2 then 2 else if bar = 0 then 1 else 0
+
+def licenceErase (event kept : Nat) : Nat :=
+  if event ≥ 5 then 2 else if event = 4 then 0
+  else if kept ≥ 2 then 2 else if kept = 0 then 1 else 0
+
+theorem carry_needs_physical_card (v d : Nat) :
+    licenceCarry v d = 1 ↔ v = 0 ∧ d < 3 := by
+  unfold licenceCarry
+  repeat' first | omega | split
+
+theorem carry_no_document_trigger (v d : Nat) :
+    licenceCarry v d = 3 ↔ v = 1 ∨ v = 2 := by
+  unfold licenceCarry
+  repeat' first | omega | split
+
+theorem present_lawful_request (v r n : Nat) :
+    licenceShow v r n = 1 ↔ v = 0 ∧ (r = 0 ∨ r = 1 ∧ n = 0) := by
+  unfold licenceShow
+  repeat' first | omega | split
+
+theorem present_not_private (v n : Nat) :
+    licenceShow v 2 n ≠ 1 := by
+  unfold licenceShow
+  repeat' first | omega | split
+
+theorem reissue_traditional (m r : Nat) :
+    licenceReissue m r = 1 ↔ m ≤ 1 ∧ r < 7 := by
+  unfold licenceReissue
+  repeat' first | omega | split
+
+theorem found_before_application (r : Nat) :
+    licenceFound r = 0 ↔ r = 1 := by
+  unfold licenceFound
+  repeat' first | omega | split
+
+theorem change_integrated_only (c f l : Nat) :
+    licenceNotify c f l = 0 ↔ f = 2 ∧ (c < 2 ∧ l = 0 ∨ c = 2 ∧ l = 1) := by
+  unfold licenceNotify
+  repeat' first | omega | split
+
+theorem change_two_cards (c l : Nat) :
+    licenceNotify c 1 l = 1 ↔ c < 3 := by
+  unfold licenceNotify
+  repeat' first | omega | split
+
+theorem return_current_only (s b : Nat) :
+    licenceQuit s b = 1 ↔ s = 0 ∧ b = 0 := by
+  unfold licenceQuit
+  repeat' first | omega | split
+
+theorem exchange_ordinary (d : Nat) :
+    licenceExchange 3 d = 1 ↔ d = 5 ∨ d = 6 := by
+  unfold licenceExchange
+  repeat' first | omega | split
+
+theorem exchange_towing (d : Nat) :
+    licenceExchange 11 d = 1 ↔ d = 10 := by
+  unfold licenceExchange
+  repeat' first | omega | split
+
+theorem exchange_moped (s : Nat) :
+    licenceExchange s 6 = 1 ↔ s ≤ 10 := by
+  unfold licenceExchange
+  repeat' first | omega | split
+
+theorem proof_after_expiry (k p h b : Nat) :
+    licenceHistory k p h b = 1 ↔ (k = 0 ∨ k = 1 ∧ b = 0) ∧ p = 0 ∧ h = 0 := by
+  unfold licenceHistory
+  repeat' first | omega | split
+
+theorem proof_partial_refused (p h b : Nat) :
+    licenceHistory 2 p h b = 0 := by
+  unfold licenceHistory
+  repeat' first | omega | split
+
+theorem recover_condition (m c b t : Nat) :
+    licenceAgain m c b t = 1 ↔ (m = 0 ∨ (m = 1 ∨ m = 2) ∧ c = 0) ∧ b = 0 ∧ t = 0 := by
+  unfold licenceAgain
+  repeat' first | omega | split
+
+theorem recover_special_pending (m b t : Nat) :
+    licenceAgain (m + 1) 3 b t = 2 := by
+  unfold licenceAgain
+  repeat' first | omega | split
+
+theorem temporary_window (p k b : Nat) :
+    licenceTemporary p k b = 1 ↔ p = 1 ∧ k ≤ 3 ∧ b = 0 := by
+  unfold licenceTemporary
+  repeat' first | omega | split
+
+theorem erase_unless_returned (e k : Nat) :
+    licenceErase e k = 1 ↔ e ≤ 3 ∧ k = 0 := by
+  unfold licenceErase
+  repeat' first | omega | split
+
 end JapanLaw

@@ -99,7 +99,7 @@ test('運転中の行為を別々に案内し、学校・買い物などの背�
   assert.deepEqual(selected('自転車で歩道のどこを走る？徐行とは？'), [])
 })
 test('地域の限定、子の同乗、警告、講習、取締りでの本人確認を区別する', () => {
-  assert.equal(Object.keys(roadAdvice).length, 93)
+  assert.equal(Object.keys(roadAdvice).length, 106)
   for (const q of ['東京で幼児を自転車に2人乗せていい？', '都内で自転車に子どもを何人まで乗せられますか？'])
     assert.deepEqual(advice(q), ['bike-capacity'])
   for (const start of ['神奈川で', '大阪市で', '東京以外で', '東京都から引っ越した。', '千葉県では', ''])

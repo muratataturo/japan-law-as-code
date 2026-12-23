@@ -43,6 +43,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { LicenceResult } from './licence-result.tsx'
 import { RenewalHeadline, RenewalResult } from './renewal-result.tsx'
 import { IncidentResult } from './incident-result.tsx'
 import { ServiceResult } from './service-result.tsx'
@@ -243,6 +244,7 @@ function Closing({
     )
   }
   const expired = rule.id === 'renewexpire' && decision.values.lapsed === 1
+  const notCarried = rule.id === 'liccarry' && decision.values.carried === 0
   const failedCondition =
     decision.status === 'calculated' &&
     mobilityIds.has(rule.id) &&
@@ -251,13 +253,18 @@ function Closing({
     <>
       <div
         className={
-          'ask-result tone-' + (failedCondition || expired ? 'outside' : statusTone(decision.status))
+          'ask-result tone-' +
+          (failedCondition || expired || notCarried ? 'outside' : statusTone(decision.status))
         }
       >
-        {failedCondition || expired ? (
+        {failedCondition || expired || notCarried ? (
           <span className="badge">
             <TriangleAlert size={16} />
-            {expired ? '期限までに未更新' : '計算結果 ・ 条件を満たしません'}
+            {expired
+              ? '期限までに未更新'
+              : notCarried
+                ? '免許証の現物なし'
+                : '計算結果 ・ 条件を満たしません'}
           </span>
         ) : (
           <StatusBadge
@@ -312,6 +319,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <LicenceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <RenewalResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />

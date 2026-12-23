@@ -58,9 +58,9 @@
   "setagayaChild": {
     "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
     "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
-    "sha256": "34094407c748b99414f157f94a8291afb1675e1c869d4e06c587217403d0aadc",
-    "bytes": 49631,
-    "checked": "2026-12-22"
+    "sha256": "36c5ad0088973103eb27957ccdb71928695b6cb7f517c17f80dce3be2629010e",
+    "bytes": 50143,
+    "checked": "2026-12-23"
   },
   "late": {
     "title": "こども家庭庁「児童手当制度のご案内」",
@@ -563,8 +563,8 @@
   "incidentOffice": {
     "title": "自動車安全運転センター　交通事故証明書の申請方法と申請できる人",
     "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx",
-    "sha256": "b3a2c1c68d07d8e446f76859da7787aa620db1c4b595fc999fe253caa5cc827d",
-    "bytes": 123651,
+    "sha256": "fcf852fd58448c166e33c6780669dd0b47737793a3bfebe5e076c19c78e317c9",
+    "bytes": 122591,
     "checked": "2026-12-23"
   },
   "renewJapan": {
@@ -614,6 +614,97 @@
     "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/",
     "sha256": "8ddc8f821f5558acf8ad5c1a9f427fd5ccd259d032a4993a51187d307df02e0c",
     "bytes": 14479,
+    "checked": "2026-12-23"
+  },
+  "licOverview": {
+    "title": "警察庁　マイナンバーカードと運転免許証の一体化",
+    "url": "https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html",
+    "sha256": "90a63c197603b964930286d70e54a7bd8e0f5b07af652d6203909a13c60b410c",
+    "bytes": 13429,
+    "checked": "2026-12-23"
+  },
+  "licLost": {
+    "title": "警視庁　運転免許証の再交付",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/saikofu01.html",
+    "sha256": "f0b1e7b9f04c92b520ce3f49bfde5e2381a6920c52bd5751af4a9da3c72902f4",
+    "bytes": 27328,
+    "checked": "2026-12-23"
+  },
+  "licUpdate": {
+    "title": "警視庁　紛失等による再交付と更新を同時に行う場合",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/saikofu02.html",
+    "sha256": "7c269ad501676f0bf31b21fa60cf0289b9426755c531df7692a8885a7d6ae58e",
+    "bytes": 25324,
+    "checked": "2026-12-23"
+  },
+  "licAddress": {
+    "title": "警視庁　免許の住所・氏名などが変わったとき",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html",
+    "sha256": "9ca1945ae69bbaf44b80c9dd241b0167907d7e29ed967aefb2ebe94bc1688c8e",
+    "bytes": 31959,
+    "checked": "2026-12-23"
+  },
+  "licReturn": {
+    "title": "警察庁　自主返納と運転経歴証明書",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html",
+    "sha256": "9557fe6e1824c9b9e9e579d7549dc0d0c3894147f199d0a4b7f7adae5da19c65",
+    "bytes": 6964,
+    "checked": "2026-12-23"
+  },
+  "licPartial": {
+    "title": "警察庁　運転免許の一部取消し",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/partial_revocation.html",
+    "sha256": "e5f2a0184c7cb1f65ad946aa8786e66721f690424d6a389d4ee81a8a42528f3d",
+    "bytes": 4663,
+    "checked": "2026-12-23"
+  },
+  "licTokyo": {
+    "title": "警視庁　運転免許証の自主返納と運転経歴証明書",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html",
+    "sha256": "fa23b24dbe55cff7e985ae47a2b2865523617dd16b9806105427c251e078f007",
+    "bytes": 17831,
+    "checked": "2026-12-23"
+  },
+  "licProof": {
+    "title": "警視庁　失効後の運転経歴証明書等の手続",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/jisyu_hennou/shikko_kohu.html",
+    "sha256": "56ed0233381a0a2856bce7dcf1cbe3a55141632025921848e84cad31b01db8d5",
+    "bytes": 21588,
+    "checked": "2026-12-23"
+  },
+  "licPIN": {
+    "title": "警視庁　ICカード免許証の暗証番号の照会と解除",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/menkyo_annai/ic.html",
+    "sha256": "d6bddccd3ddd74ed8a9403d5b6bab914dd6cac64411da47066d9cb7159a6ff6d",
+    "bytes": 18457,
+    "checked": "2026-12-23"
+  },
+  "licSix": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko01.html",
+    "sha256": "22606daff7a8947154d8e045ec793e5e466e9b8d3d863c48bb59cf960053a14a",
+    "bytes": 25115,
+    "checked": "2026-12-23"
+  },
+  "licYear": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月を超え1年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko03.html",
+    "sha256": "faa662dd795e1f957306434275c465f6af5e4e4995f53b0a04fd3c9c8c130cea",
+    "bytes": 21133,
+    "checked": "2026-12-23"
+  },
+  "licBeyond": {
+    "title": "警視庁　やむを得ない理由があり失効から6か月を超え3年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko05.html",
+    "sha256": "e137124b93bef690b7d0e05d7e9b9a3d7c7cf0cadd93d4721fd7f75439afdd28",
+    "bytes": 29097,
+    "checked": "2026-12-23"
+  },
+  "licPost": {
+    "title": "大阪府警察　更新連絡書の発送時期と予約",
+    "url": "https://www.police.pref.osaka.lg.jp/sodan/faq/kotsu/menkyo_yoyaku/10566.html",
+    "sha256": "235d1ca9f8e7cdef75dff57b9e997506fd9b0c4a67aed67ebcc7679b97973857",
+    "bytes": 45983,
     "checked": "2026-12-23"
   },
   "roadAccident": {
@@ -1719,9 +1810,9 @@
   "pensionSlip": {
     "title": "日本年金機構　公的年金等の源泉徴収票の再交付",
     "url": "https://www.nenkin.go.jp/service/jukyu/tetsuduki/rourei/jukyu/20140421-29.html",
-    "sha256": "2cb7e1b8fb3ae8c7ec5423f0deb6225c6ebeac01ab8a72b23828d93eda1dff82",
-    "bytes": 32884,
-    "checked": "2026-12-22"
+    "sha256": "a8651161fc312415717e2d3526f0e9fc3b07ea156c865563bf8dbf5a8e8ab303",
+    "bytes": 34365,
+    "checked": "2026-12-23"
   },
   "bikeQuiz": {
     "title": "警視庁　自転車の交通ルールに関するクイズと解説",
@@ -1972,9 +2063,10 @@
   "residentJobless": {
     "title": "広島市　今年は働いていない場合の個人住民税",
     "url": "https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028125/1028126/1003134.html",
-    "sha256": "e401e35568df4680c970891b83e33451662472acf9fb0d616f79ecaac18be420",
+    "sha256": "8e2986f5b11ee898563901cbbbeffa4a33a61b4be9e21a75ba5bb8ad218cc762",
     "bytes": 46359,
-    "checked": "2026-12-22"
+    "checked": "2026-12-23",
+    "bodySha256": "1f1e286df4b5f4d665ca3d83766811ce6e1303122f5e43630106015a835d58bc"
   },
   "medicalDeduction": {
     "title": "国税庁「No.1120 医療費を支払ったとき（医療費控除）」",
@@ -2028,16 +2120,18 @@
   "workHarassment": {
     "title": "厚生労働省　職場のハラスメントの相談先",
     "url": "https://www.no-harassment.mhlw.go.jp/inquiry-counter/",
-    "sha256": "06ae4a25cb3e6ded90338d56e13e80e7bbdc4752427529f481bbf9490b0688e7",
+    "sha256": "10bf3c79b634a092b82c3fe160db5030ca5167de00d83e8aa2df33276716b33b",
     "bytes": 414505,
-    "checked": "2026-12-23"
+    "checked": "2026-12-23",
+    "bodySha256": "2f53a4a4fdf2d010337ca033311bf1d82e67acf8053d652697d3fa6decec462b"
   },
   "workMemo": {
     "title": "厚生労働省　ハラスメントに悩む人の記録と相談",
     "url": "https://www.no-harassment.mhlw.go.jp/worry/",
-    "sha256": "d63f123690b23ab9967a95137b535cee8c28446bb4165e42786b5d9e622ed863",
+    "sha256": "894cd15d185da9a3940f87eab5f2a0d578b37a3615b0aa198ea0d78f35633074",
     "bytes": 472453,
-    "checked": "2026-12-23"
+    "checked": "2026-12-23",
+    "bodySha256": "09ac116c91bdd27a484dd1a0662af54e9f42d53bd0f927dd36b1506150f3f828"
   },
   "workDelivery": {
     "title": "厚生労働省　契約の更新・解除、解雇の意思表示と到達（PDF 7枚目、本文10頁）",
@@ -2176,9 +2270,10 @@
   "taxByCity": {
     "url": "https://faq.city.kobe.lg.jp/faq/show/3498",
     "title": "神戸市　市町村ごとの住民税の違い",
-    "sha256": "9cfaec150e959ad021052102b3e57c83750f3ff5e2c2ac87968a1bd9a174dd5f",
+    "sha256": "e287b173149ece3564cb781540a55cae74e1a33c2017cb039d874b24e8ab1c32",
     "bytes": 30289,
-    "checked": "2026-12-23"
+    "checked": "2026-12-23",
+    "bodySha256": "94b9b7b4ddcd7ce499dbb915d37adf5eac0bdd26a0bc5c7fb4bad7ff5eb787be"
   },
   "taxPensionDisability": {
     "url": "https://www.nenkin.go.jp/section/faq/jukyu/uketori/tsuchisho/gensen/20140421-05.html",

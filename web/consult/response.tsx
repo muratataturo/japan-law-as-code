@@ -6,6 +6,7 @@ import { salaryScopeWarnings } from '../../src/consult/plan/salary-input.ts'
 import { References } from './references.tsx'
 import { CycleMeasure } from './cycle-sketch.tsx'
 import { ServiceSchedule } from './service-result.tsx'
+import { licenceReplies } from '../../src/consult/licence-inputs.ts'
 import { renewalReplies } from '../../src/consult/renewal-inputs.ts'
 import { incidentReplies } from '../../src/consult/incident-inputs.ts'
 import { serviceReplies } from '../../src/consult/service-inputs.ts'
@@ -40,6 +41,7 @@ function hint(session: Dialog, id: string) {
   if (field.type === 'choice') {
     if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
+      licenceReplies[rule.id + '.' + id] ??
       renewalReplies[rule.id + '.' + id] ??
       incidentReplies[rule.id + '.' + id] ??
       serviceReplies[rule.id + '.' + id] ??
