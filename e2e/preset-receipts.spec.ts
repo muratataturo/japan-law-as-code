@@ -84,14 +84,21 @@ async function checkForm(page: Page, rule: Rule) {
 }
 
 for (const area of new Set(rules.map((rule) => rule.area))) {
-  test(
-    area + 'の全入力候補で、タップ・短文回答・判定ログの値が一致し、消すと空欄に戻る',
-    async ({ page }) => {
-      test.setTimeout(240_000)
-      // Keep 今日 / 昨日 consistent even if the run crosses midnight in Japan.
-      await page.clock.setFixedTime(new Date(asOf + 'T12:00:00+09:00'))
-      for (const rule of rules.filter((rule) => rule.area === area))
-        await test.step(rule.name, () => checkForm(page, rule))
-    },
-  )
+  const matching = rules.filter((rule) => rule.area === area)
+  // A single area now exceeds 80 forms. Keep each batch independent of the
+  // catalog size, while exercising every control and verifying every receipt.
+  const size = 18
+  for (let i = 0; i < matching.length; i += size) {
+    const batch = matching.slice(i, i + size)
+    const range = matching.length <= size ? '' : ` (${i + 1}〜${i + batch.length})`
+    test(
+      area + range + 'の全入力候補で、タップ・短文回答・判定ログの値が一致し、消すと空欄に戻る',
+      async ({ page }) => {
+        test.setTimeout(240_000)
+        // Keep 今日 / 昨日 consistent even if the run crosses midnight in Japan.
+        await page.clock.setFixedTime(new Date(asOf + 'T12:00:00+09:00'))
+        for (const rule of batch) await test.step(rule.name, () => checkForm(page, rule))
+      },
+    )
+  }
 }

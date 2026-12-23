@@ -5,7 +5,7 @@ import { verifyFile } from '../src/check-log.ts'
 import { engineId, consultId } from '../scripts/engine-id.ts'
 import { checkA11y } from './support.ts'
 
-test('相談の再現。全例を切り替え、仮定・引き継ぎ・個別確認・入力エラーと確定ログを読む', async ({ page }) => {
+test('相談の再現。仮定・引き継ぎ・個別確認・入力エラーと確定ログを読む', async ({ page }) => {
   test.setTimeout(160000)
   const fit = async () =>
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
@@ -31,13 +31,6 @@ test('相談の再現。全例を切り替え、仮定・引き継ぎ・個別�
   await page.keyboard.press('Escape')
   await checkA11y(page)
   await fit()
-  for (const row of capture.rows) {
-    await select.selectOption(row.id)
-    await expect(page.locator('.journey-record .hash')).toContainText(row.sha256)
-    await expect(page.locator('.journey-topic')).toHaveCount(row.turns.length)
-    await expect(result).toContainText('質問順・判定・根拠が一致')
-    await fit()
-  }
   await select.selectOption('blocked')
   await expect(page.locator('.journey-record')).toContainText('未確定1件')
   await page.locator('[data-journey-topic=break]>summary').click()
@@ -56,3 +49,28 @@ test('相談の再現。全例を切り替え、仮定・引き継ぎ・個別�
   await expect(page.locator('.plan-open')).toHaveCount(2)
   await expect(page.locator('[data-topic=designation]')).toBeVisible()
 })
+
+// Repeated fragment changes on one page can stop updating navigation in
+// WebKit. Open each fixed-size group in a new page, and check both the
+// shareable URL and the record for every option, including group boundaries.
+const perPage = 80
+for (let start = 0; start < capture.rows.length; start += perPage) {
+  const group = capture.rows.slice(start, start + perPage)
+  test(`相談の切替と記録の一致 (${start + 1}〜${start + group.length})`, async ({ page }) => {
+    test.setTimeout(160000)
+    await page.setViewportSize({ width: 320, height: 715 })
+    await page.goto('./#results/compound/' + (start === 0 ? 'blocked' : 'pay-gift'))
+    const select = page.getByRole('combobox', { name: '再現する相談例' })
+    await expect(select.locator('option')).toHaveCount(capture.rows.length)
+    for (const row of group) {
+      await select.selectOption(row.id)
+      await expect(page).toHaveURL((url) => url.hash === '#results/compound/' + row.id)
+      await expect(page.locator('.journey-record .hash')).toContainText(row.sha256)
+      await expect(page.locator('.journey-topic')).toHaveCount(row.turns.length)
+      await expect(page.locator('.journey-status')).toContainText('質問順・判定・根拠が一致')
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
+      ).toBeLessThanOrEqual(0)
+    }
+  })
+}
