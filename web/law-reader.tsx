@@ -1,3 +1,4 @@
+import { feeGroups } from '../src/licence-fee-layout.ts'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -130,6 +131,60 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
   if (key === 'traffic.95_6.1' && cells.map((row) => row.length).join() === '3,3,2,2,2')
     return <LicenceTermTable label={label} cells={cells} />
   if (key === 'childPay.6.1') return <ChildTable label={label} cells={cells} />
+  if (key === 'trafficOrder.43.1') {
+    const groups = feeGroups(cells)
+    if (groups)
+      return (
+        <>
+          <p className="table-guide">
+            表は左右にスクロールできます。区分が続く行の見出しをまとめて表示しています。
+          </p>
+          <div className="statute-grid licence-fees" tabIndex={0} role="region" aria-label={label + 'の表'}>
+            <table>
+              <colgroup span={1} />
+              <colgroup span={2} />
+              <colgroup span={2} />
+              <thead>
+                <tr>
+                  {cells[0].map((text, i) => (
+                    <th key={text} scope={i === 1 ? 'colgroup' : 'col'} colSpan={i === 1 ? 2 : 1}>
+                      {text}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              {groups.map(({ name, rows }) => (
+                <tbody key={name}>
+                  {rows.map(({ group, span, category, cost, staff }, i) => (
+                    <tr key={i}>
+                      {i === 0 && (
+                        <th scope="rowgroup" rowSpan={rows.length}>
+                          {name}
+                        </th>
+                      )}
+                      {group && (
+                        <th rowSpan={span} scope="row">
+                          {group}
+                        </th>
+                      )}
+                      {category ? (
+                        <th scope="row" colSpan={span === 0 ? 2 : 1}>
+                          {category}
+                        </th>
+                      ) : (
+                        <td colSpan={2} />
+                      )}
+                      <td>{cost}</td>
+                      <td>{staff}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          </div>
+        </>
+      )
+  }
   const multiple = key === 'workrules.24_3.3'
   const pay = key === 'health.40.1'
   const original = key === 'labor.39.2' || pay

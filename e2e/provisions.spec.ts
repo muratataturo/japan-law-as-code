@@ -18,6 +18,24 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
         const c = cite(key)
         await page.goto('./' + articleLink(key))
         await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+        if (key === 'trafficOrder.43.1') {
+          const fees = page.locator('.licence-fees')
+          await expect(fees.locator('thead th')).toHaveText([
+            '手数料の種別',
+            '区分',
+            '物件費及び施設費に対応する額',
+            '人件費に対応する額',
+          ])
+          await expect(fees.locator('thead th[scope="colgroup"]')).toHaveAttribute('colspan', '2')
+          await expect(fees.locator('tbody tr')).toHaveCount(86)
+          await expect(fees.locator('th[scope="rowgroup"]')).toHaveCount(18)
+          await expect(fees.getByRole('rowheader', { name: '講習手数料', exact: true })).toHaveAttribute(
+            'rowspan',
+            '28',
+          )
+          await expect(fees.locator('tbody td[colspan="2"]')).toHaveCount(7)
+          await checkA11y(page)
+        }
         if (key === 'traffic.95_6.1') {
           const grid = page.locator('.term-grid')
           await expect(grid.locator('thead th')).toHaveCount(3)

@@ -14,6 +14,7 @@ import {
   parseListing,
   parseSnapshot,
 } from './source-format.ts'
+import { checkFeeLayout } from './licence-fee-layout.ts'
 import { find, render } from './law-text.ts'
 import type { Law, Article, Snapshot, ElementNode } from './source-format.ts'
 
@@ -80,6 +81,7 @@ function extract(raw: unknown, id: string, numbers: string): Law {
       (n): n is ElementNode => typeof n !== 'string' && n.tag === 'Paragraph',
     )) {
       const key = p.attr.Num
+      if (id === selection.trafficOrder[0] && num === '43' && key === '1') checkFeeLayout(p)
       const text = render(p)
       assert.ok(key && !paragraphs[key] && text.length, rev.law_title + ' ' + num + '-' + key)
       paragraphs[key] = { text, sha256: hash(text) }

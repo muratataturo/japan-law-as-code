@@ -1075,3 +1075,23 @@
 .term-grid [scope='rowgroup'] {
   background: #f6f9f5;
 }
+
+.licence-fees table {
+  min-width: 49em;
+}
+.licence-fees tbody + tbody tr:first-child > * {
+  border-top: 2px solid var(--line);
+}
+.licence-fees th[scope='rowgroup'] {
+  width: 18%;
+  background: #edf4ee;
+  color: var(--deep);
+  font-weight: 650;
+  vertical-align: top;
+}
+.statute-grid.licence-fees:not(.dates-grid):not(.leave-grid) td {
+  width: 19%;
+}
+.licence-fees tr > * + * {
+  border-left: 1px solid var(--fine);
+}
