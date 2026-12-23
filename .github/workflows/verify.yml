@@ -44,12 +44,12 @@ jobs:
           echo "$RUNNER_TEMP/lean-4.37.0-linux/bin" >> "$GITHUB_PATH"
       - run: npm run prove
   browser:
-    name: Browser replay (${{ matrix.browser }}) ${{ matrix.shard }}/2
+    name: Browser replay (${{ matrix.browser }}) ${{ matrix.shard }}/4
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-        shard: [1, 2]
+        shard: [1, 2, 3, 4]
     runs-on: ubuntu-latest
     # CJK fonts and WebKit dependencies share a runner with the tests.
     # Leave room for slow package mirrors without extending the test step.
@@ -97,7 +97,7 @@ jobs:
       - name: Compare the PDF with its five attached receipts
         if: matrix.browser == 'chromium' && matrix.shard == 1
         run: npm run handout:verify
-      - run: npm run e2e -- --fully-parallel --shard="$SHARD/2"
+      - run: npm run e2e -- --fully-parallel --shard="$SHARD/4"
         # Preserve the full WebKit run as the example catalog grows.
         timeout-minutes: 35
         env:

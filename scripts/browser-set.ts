@@ -26,10 +26,10 @@ function collect(...args: string[]) {
   return result
 }
 const workflow = readFileSync('.github/workflows/verify.yml', 'utf8')
-assert.match(workflow, /shard: \[1, 2\]/)
-assert.ok(workflow.includes('npm run e2e -- --fully-parallel --shard="$SHARD/2"'))
+assert.match(workflow, /shard: \[1, 2, 3, 4\]/)
+assert.ok(workflow.includes('npm run e2e -- --fully-parallel --shard="$SHARD/4"'))
 const whole = collect()
-const groups = [1, 2].map((n) => collect('--fully-parallel', '--shard=' + n + '/2'))
+const groups = [1, 2, 3, 4].map((n) => collect('--fully-parallel', '--shard=' + n + '/4'))
 assert.deepEqual(groups.flat().sort(), whole)
 console.log(
   '通常の全テストとCIの分割実行が重複なく一致',
