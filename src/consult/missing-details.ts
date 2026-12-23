@@ -201,7 +201,7 @@ export function splitMissingSubject(text: string): string[] {
     text.length <= 300 &&
     !text.includes('\n') &&
     /。/.test(text) &&
-    /出社|出勤|来なくて|来るな|来ないで/.test(text)
+    /出社|出勤|来なくて|来るな|来ないで|納税通知|督促|還付|過誤納/.test(text)
   ) {
     const chunks = text.split(/(?<=[。?？])\s*/).filter(Boolean)
     if (chunks.length === 2) {
@@ -211,10 +211,15 @@ export function splitMissingSubject(text: string): string[] {
         if ((incident.match(/[「『]/g)?.length ?? 0) !== (incident.match(/[」』]/g)?.length ?? 0)) continue
         if (
           !/年収|所得税|住民税|贈与税|交通|運転免許|自転車|道路交通|横断歩道/.test(other) ||
-          !/[?？]|教えて|いくら|知りたい/.test(other)
+          !/[?？]|教えて|いくら|知りたい|計算して|試算を|試算して/.test(other)
         )
           continue
-        if (missingSubject(incident)?.retain?.topic === 'workEnd' && independentSubject('workEnd', other))
+        const kind = missingSubject(incident)?.retain?.topic
+        if (
+          kind &&
+          ['workEnd', 'estateBill', 'refundNotice', 'arrears'].includes(kind) &&
+          independentSubject(kind, other)
+        )
           return chunks
       }
     }

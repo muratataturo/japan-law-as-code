@@ -1502,5 +1502,73 @@
   "unwanted3": {
     "title": "国民生活センター　海産物の電話勧誘販売・送り付けへの対応",
     "url": "https://www.kokusen.go.jp/news/data/n-20220714_1.html"
+  },
+  "cityPensionMix": {
+    "title": "玉野市「よくある質問　普通徴収・年金特別徴収編」",
+    "url": "https://www.city.tamano.lg.jp/soshiki/4/13323.html"
+  },
+  "cityPensionStart": {
+    "title": "いわき市「65歳以上の方の個人住民税の年金特別徴収」",
+    "url": "https://www.city.iwaki.lg.jp/www/contents/1001000003522/index.html"
+  },
+  "citySalaryTransfer": {
+    "title": "横浜市「転勤・再就職先での特別徴収の継続」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/hojin-kazei/20230227132420610.html"
+  },
+  "cityIncomeProof": {
+    "title": "大阪市「課税（所得）証明書」",
+    "url": "https://www.city.osaka.lg.jp/zaisei/page/0000005926.html"
+  },
+  "cityProxyCert": {
+    "title": "横浜市「課税（非課税）証明書の交付場所と代理人」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/somu-seimu/20211022141344871.html"
+  },
+  "cityNoIncome": {
+    "title": "さいたま市「収入がない場合の非課税証明書」",
+    "url": "https://www.city.saitama.lg.jp/faq/001/001/003/p110457.html"
+  },
+  "cityHardship": {
+    "title": "横浜市「市税の支払いが難しい場合」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022111142637.html"
+  },
+  "cityExt": {
+    "title": "横浜市「市税の徴収猶予制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/choshu-yuyo.html"
+  },
+  "citySale": {
+    "title": "横浜市「換価の猶予制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/kanka-yuyo.html"
+  },
+  "cityLatePay": {
+    "title": "横浜市「市税を納期限内に支払えなかった場合」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022111602225.html"
+  },
+  "cityExcess": {
+    "title": "横浜市「還付通知書・還付充当通知書」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022113039253.html"
+  },
+  "eReturnStatus": {
+    "title": "国税庁 e-Tax「還付金処理状況確認」",
+    "url": "https://www.e-tax.nta.go.jp/kakunin/kanpukinsyori.htm"
+  },
+  "nationalGrace": {
+    "title": "国税庁 No.9206「国税を期限内に納付できないとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9206.htm"
+  },
+  "pensionNoticeLate": {
+    "title": "日本年金機構「国民年金保険料の延滞金」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/entaikin.html"
+  },
+  "houseAfterDeath": {
+    "title": "朝霞市「納税義務者がお亡くなりになった場合」",
+    "url": "https://www.city.asaka.lg.jp/soshiki/9/kotei-souzoku-touki.html"
+  },
+  "carAfterDeath": {
+    "title": "兵庫県「自動車税について」Q10　納税義務者が死亡した場合",
+    "url": "https://web.pref.hyogo.lg.jp/kk22/qa10.html"
+  },
+  "miniAfterDeath": {
+    "title": "玉野市「亡くなっている人に軽自動車税の納税通知書が届いたのですが？」",
+    "url": "https://www.city.tamano.lg.jp/soshiki/4/2452.html"
   }
 }

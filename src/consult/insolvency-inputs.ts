@@ -139,8 +139,15 @@ export function insolvencyFacts(id: string, input: string, today: string): Facts
     if (matches.length === 1) add(key, matches[0][0])
   }
   const money = (key: string, mark: RegExp) => {
+    const text =
+      id === 'fundsum'
+        ? q.replace(
+            /([0-9][0-9,万億千百]*[万億])(?=(?:と|及び|・|が|の両方が|とも|いずれも)(?:退職金|退職手当|給料|給与|未払))/g,
+            '$1円',
+          )
+        : q
     const matches = [
-      ...q.matchAll(
+      ...text.matchAll(
         new RegExp(
           '(?:' +
             mark.source +
@@ -241,7 +248,7 @@ export function insolvencyFacts(id: string, input: string, today: string): Facts
   }
   if (id === 'fundsum') {
     if (
-      !/手取り|税引き後|(?:賞与|ボーナス|解雇予告手当|遅延利息|立替経費).{0,12}(?:込|含)|(?:内訳|含む|込み).{0,9}(?:賞与|ボーナス)|概算で|万円ずつ|差引前の総額/.test(
+      !/手取り|税引き後|(?:賞与|ボーナス|解雇予告手当|遅延利息|立替経費).{0,12}(?:込|含)|(?:内訳|含む|込み).{0,9}(?:賞与|ボーナス)|概算で|万円ずつ|差引前の総額|(?:家族|親|父|母|妻|夫|兄|弟|姉|妹|同僚|他人)の(?:給与|給料|未払|退職金|退職手当)|(?:万|円)(?:のうち|中|の内|分の一部)|一部(?:支払|入金|受領|支給)/.test(
         q,
       )
     ) {
@@ -249,8 +256,28 @@ export function insolvencyFacts(id: string, input: string, today: string): Facts
         'arrears',
         /(?:対象(?:となる|の)?)?未払[い]?(?:賃金|給与)?(?:の)?(?:合計額?|総額)|対象の未払額|未払[い]?賃金額/,
       )
-      money('wageOwed', /(?:定期賃金|定期給与)(?:の未払[い]?額?)?|未払[い]?(?:の)?(?:給与|給料)(?!総額|合計)/)
-      money('exitOwed', /(?:退職手当|退職金)(?:の未払[い]?額?)?/)
+      // A conjunction with a shared predicate must explicitly state
+      // non-payment of both amounts. A monthly salary alone isn't arrears.
+      if (
+        !/月給|月額|年収|年間|手取り|月の給料|毎月|給与収入|基本給|支給済|支払済|払われた|家族|妻の|夫の|父の|母の/.test(
+          q,
+        ) &&
+        /(?:(?:給与|給料)[0-9,万億千百]+円?(?:、|と|及び|・)退職(?:手当|金)|退職(?:手当|金)[0-9,万億千百]+円?(?:、|と|及び|・)(?:給与|給料))[0-9,万億千百]+円?(?:が|の両方が|とも|いずれも|のいずれも)未払/.test(
+          q,
+        )
+      )
+        money('wageOwed', /(?:給料|給与)/)
+      else
+        money(
+          'wageOwed',
+          /(?:定期賃金|定期給与)(?:の未払[い]?額?)?|未払[い]?(?:の)?(?:給与|給料)(?!総額|合計)/,
+        )
+      if (
+        !/(?:退職手当|退職金)[^。、!?]{0,19}(?:入金済|支払[い]?済|支給済|受け取っ|もらった|振り込まれた|払われた|払ってもらった|支給された)/.test(
+          q,
+        )
+      )
+        money('exitOwed', /(?:退職手当|退職金)(?:の未払[い]?額?)?/)
       if (facts.arrears !== undefined && (facts.wageOwed !== undefined || facts.exitOwed !== undefined)) {
         delete facts.arrears
         delete facts.wageOwed

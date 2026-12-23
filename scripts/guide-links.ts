@@ -57,6 +57,13 @@ function isPublisher(u: URL) {
       u.hostname === 'www.police.pref.wakayama.lg.jp' ||
       u.hostname === 'www.city.nagoya.jp' ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
+      u.hostname === 'www.city.tamano.lg.jp' ||
+      u.hostname === 'www.city.iwaki.lg.jp' ||
+      u.hostname === 'www.e-tax.nta.go.jp' ||
+      u.hostname === 'www.nta.go.jp' ||
+      u.hostname === 'www.nenkin.go.jp' ||
+      u.hostname === 'www.city.asaka.lg.jp' ||
+      u.hostname === 'web.pref.hyogo.lg.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||
       u.hostname === 'www.police.pref.miyagi.jp' ||

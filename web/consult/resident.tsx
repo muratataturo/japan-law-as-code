@@ -174,8 +174,18 @@ const links: Record<string, [string, string]> = {
   'resident-pension': ['respension', '仮徴収後の3回分を計算'],
   'resident-retirement': ['resexit', '退職月から一括徴収の条件を確認'],
 }
-export function ResidentNext({ guides, choose }: { guides: { id: string }[]; choose: (id: string) => void }) {
-  const next = guides.flatMap((g) => (Object.hasOwn(links, g.id) ? [links[g.id]] : []))
+export function ResidentNext({
+  guides,
+  choose,
+}: {
+  guides: { id: string; view?: string }[]
+  choose: (id: string) => void
+}) {
+  // A split first year can have two direct instalments and a new employer
+  // can take over mid-year. Full-year default schedules do not apply.
+  const next = guides
+    .filter((g) => !g.view?.match(/^tax-(?:bill-share|payroll-share|annuity-share|job-change)$/))
+    .flatMap((g) => (Object.hasOwn(links, g.id) ? [links[g.id]] : []))
   if (!next.length) return null
   return (
     <div className="municipal-next" role="group" aria-label="条件を入力して確認">

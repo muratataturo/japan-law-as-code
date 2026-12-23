@@ -87,10 +87,17 @@ test('年収、支払いの対象、講習名を別々に聞いて、補足後�
   await expect(page.locator('.tax-total h2')).toContainText('21,989,856')
   await expect(page.locator('.tax-entry dt')).toHaveText(['所得税', '復興特別所得税', '住民税', '森林環境税'])
 })
-test('対応しない問い合わせを補足しても無関係な税額計算を出さず、書き足せる', async ({ page }) => {
+test('所得税の督促を案内し、未対応の支払いに選び直すと計算を出さず書き足せる', async ({ page }) => {
   const q = '払わないままだとどうなるの？'
   await start(page, q, 390, 795)
   await button(page, '所得税').click()
+  await button(page, '補足して続ける').click()
+  await expect(page.locator('.guide')).toHaveCount(1)
+  await expect(page.locator('.guide')).toContainText('所轄税務署')
+  await expect(page.locator('.guide')).toContainText('延滞税')
+  await expect(page.locator('.tax-total,.ask-facts')).toHaveCount(0)
+  await button(page, '前提を選び直す').click()
+  await button(page, '介護保険料').click()
   await button(page, '補足して続ける').click()
   await expect(page.getByLabel('追加で確認すること')).toContainText('督促')
   await expect(page.locator('.tax-total,.ask-facts')).toHaveCount(0)
@@ -98,5 +105,5 @@ test('対応しない問い合わせを補足しても無関係な税額計算�
   await checkA11y(page)
   await checkWidth(page)
   await button(page, '質問に書き足す').click()
-  await expect(page.locator('#consult-input')).toHaveValue('所得税について、\n' + q)
+  await expect(page.locator('#consult-input')).toHaveValue('介護保険料について、\n' + q)
 })
