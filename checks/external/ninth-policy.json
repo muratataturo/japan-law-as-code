@@ -1,0 +1,25 @@
+{
+  "format": "jp-law-ask-ninth-policy/v1",
+  "reference": "3bcdf2fbbe2dde7a89415b3b522a16771b3fc0f5",
+  "candidate": "d09ce7f724883bfdaff68b4cfdbea9f1676d1330",
+  "asOf": "2026-12-18",
+  "date": "2026-12-24",
+  "groups": [
+    "road",
+    "work",
+    "tax",
+    "home",
+    "consumer"
+  ],
+  "sides": [
+    "first",
+    "reserve"
+  ],
+  "minLength": 7,
+  "maxLength": 270,
+  "limit": 18,
+  "maxSources": 5,
+  "minSources": 2,
+  "seed": "jp-law-ask-ninth/2026-12-24",
+  "suffix": "について"
+}

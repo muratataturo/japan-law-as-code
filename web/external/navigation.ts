@@ -6,6 +6,7 @@ const pages = {
     '別の出典での初見評価',
     '労働・地方税・家事事件・個人情報の357問で、最初の計算の選択と案内を検査しました。',
   ],
+  ninth: ['質問への応答を検証', '第9回　公的FAQの210問と、分野をまたぐ45組で最初の応答を比べました。'],
   'eighth-confirm': [
     '質問への応答を検証',
     '第8回　初回と異なる10資料から159問を選び、改善した版を複合19組でも検査しました。',
@@ -55,6 +56,7 @@ export function assessment(fragment: string) {
     ['seventh', '第7回 375問', '/seventh'],
     ['eighth', '第8回 初回', '/eighth'],
     ['eighth-confirm', '第8回 別資料', '/eighth-confirm'],
+    ['ninth', '第9回 初回', '/ninth'],
     ['retrieval', '条文検索 140問', '/retrieval'],
   ] as const
   return { key, name, id, child, title, description, links }
