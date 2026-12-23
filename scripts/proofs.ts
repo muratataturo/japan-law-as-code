@@ -1664,6 +1664,63 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'ticketdays': {
+      if (x === 3) {
+        const d = decide(kind, {
+          paper: 'blue',
+          correction: ['no', 'yes', 'unsure'][y],
+          toldOn: '2026-12-28',
+        })
+        equal(d.status, ['unmet', 'calculated', 'review'][z])
+        break
+      }
+      const d = decide(
+        kind,
+        x === 0
+          ? { paper: 'blue', toldOn: iso(y), correction: 'no' }
+          : {
+              paper: x === 1 ? 'direct' : 'mail',
+              received: iso(z),
+              hardship: u ? 'accepted' : 'regular',
+              ...(x === 2 ? { stated: iso(y) } : {}),
+              ...(u ? { ended: iso(u) } : {}),
+            },
+      )
+      equal(d.status, 'calculated')
+      const [base, start, last] = raw.slice(5).map(Number)
+      assert.deepEqual(
+        d.values,
+        { effective: iso(v), base: iso(base), start: iso(start), span: last - start + 1, last: iso(last) },
+        line,
+      )
+      break
+    }
+    case 'ticketslip': {
+      const d = decide(kind, {
+        stage: ['pre', 'full', 'unknown'][x],
+        loss: ['lost', 'broken', 'later', 'relief', 'other'][y],
+        timing: ['in', 'over'][z],
+      })
+      equal(d.status, ['review', 'met', 'calculated'][u])
+      assert.deepEqual(d.values, u ? { newForm: Number(u === 2), reissue: Number(u === 1) } : {}, line)
+      break
+    }
+    case 'ticketpay': {
+      const d = decide(kind, { kind: ['pre', 'full', 'both', 'other'][x], plan: ['all', 'parts', 'part'][y] })
+      equal(d.status, ['unmet', 'met', 'review'][z])
+      assert.deepEqual(d.values, z === 2 ? {} : { split: 0 }, line)
+      break
+    }
+    case 'ticketcase': {
+      const d = decide(kind, {
+        basis: ['valid', 'dispute'][x],
+        progress: ['paid', 'credited', 'before', 'open', 'past', 'unsure'][y],
+        failure: ['none', 'exempt', 'refusal', 'address', 'unknown'][z],
+      })
+      equal(d.status, ['unmet', 'met', 'met', 'review'][u])
+      assert.deepEqual(d.values, u === 3 ? {} : { bar: Number(u > 0), temporary: Number(u === 2) }, line)
+      break
+    }
     case 'ticketperson': {
       const category = ['cycle', 'small', 'light', 'other'][y] ?? 'car'
       const qualification = ['valid', 'international', 'restricted', 'none', 'suspended', 'unsure'][y - 4]
@@ -3099,6 +3156,10 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.ticketdays, 2922 * 32 + 3)
+  assert.equal(counts.ticketslip, 30)
+  assert.equal(counts.ticketpay, 12)
+  assert.equal(counts.ticketcase, 60)
   assert.equal(counts.parkamount, 15)
   assert.equal(counts.parkday, 2922)
   assert.equal(counts.parkuse, 180)

@@ -4336,4 +4336,88 @@ theorem ticket_after_pending (k : Nat) :
 theorem ticket_after_changed :
     ticketAfter 1 = some (0,1,1) ∧ ticketAfter 2 = some (0,1,0) := by decide
 
+-- Consecutive calendar days. The first pair of numbers is not a statement
+-- about business hours, holidays, delivery evidence or recognition of hardship.
+def payDate (stamp arrival : Nat) : Nat := max stamp arrival
+
+def payRun (blue : Bool) (base : Nat) : Nat × Nat :=
+  (base + 1, base + if blue then 7 else 10)
+
+def payFrom (stamp arrival : Nat) (release : Option Nat) : Option Nat :=
+  match release with
+  | none => some (payDate stamp arrival)
+  | some day => if day < payDate stamp arrival then none else some day
+
+def payBlue (answer : Nat) : Nat := if answer = 0 then 1 else if answer = 1 then 0 else 2
+
+theorem pay_reaches_both (s d : Nat) :
+    s ≤ payDate s d ∧ d ≤ payDate s d := by unfold payDate; omega
+theorem pay_early (s d : Nat) (h : d ≤ s) : payDate s d = s := by unfold payDate; omega
+theorem pay_late (s d : Nat) (h : s < d) : payDate s d = d := by unfold payDate; omega
+theorem pay_follows (s d d' : Nat) (h : d ≤ d') : payDate s d ≤ payDate s d' := by
+  unfold payDate
+  omega
+theorem pay_interval (b : Bool) (d : Nat) : (payRun b d).1 > d ∧
+    (payRun b d).2 + 1 - (payRun b d).1 = (if b then 7 else 10) := by
+  cases b <;> simp [payRun] <;> omega
+theorem pay_duration_gap (d : Nat) : (payRun false d).2 = (payRun true d).2 + 3 := by
+  simp [payRun]
+theorem pay_exception_date (s d n : Nat) :
+    payFrom s d (some n) = some n ↔ s ≤ n ∧ d ≤ n := by
+  simp only [payFrom]
+  split <;> unfold payDate at * <;> simp <;> omega
+theorem pay_reverse_blocked (s d n : Nat) (h : n < s ∨ n < d) :
+    payFrom s d (some n) = none := by
+  have h' : n < payDate s d := by unfold payDate; omega
+  simp [payFrom,h']
+theorem pay_blue_stop : payBlue 1 = 0 ∧ payBlue 2 = 2 := by decide
+
+-- stage 0 preliminary, 1 regular, 2 unknown. Output 1 reissue,
+-- 2 issue under the special provisions, 0 check with the authority.
+def paySlip (stage why timing : Nat) : Nat :=
+  if stage ≠ 1 then 0 else
+  if why < 2 ∧ timing = 0 then 1 else
+  if why = 2 ∨ why = 3 then 2 else 0
+
+theorem pay_reissue_iff (k r t : Nat) :
+    paySlip k r t = 1 ↔ k = 1 ∧ r < 2 ∧ t = 0 := by
+  unfold paySlip
+  repeat' first | omega | split
+theorem pay_new_iff (k r t : Nat) :
+    paySlip k r t = 2 ↔ k = 1 ∧ (r = 2 ∨ r = 3) := by
+  unfold paySlip
+  repeat' first | omega | split
+theorem pay_preliminary_hold (r t : Nat) : paySlip 0 r t = 0 := by simp [paySlip]
+
+def payOnce (k p : Nat) : Nat := if k ≥ 3 then 2 else if p = 0 then 1 else 0
+theorem pay_only_whole (k p : Nat) : payOnce k p = 1 ↔ k < 3 ∧ p = 0 := by
+  unfold payOnce
+  repeat' first | omega | split
+theorem pay_two_stages (p : Nat) : payOnce 0 p = payOnce 1 p := by simp [payOnce]
+theorem pay_parts_excluded (k : Nat) (h : k < 3) :
+    payOnce k 1 = 0 ∧ payOnce k 2 = 0 := by simp [payOnce, Nat.not_le.mpr h]
+
+-- 0 no statutory bar here, 1 effect of valid payment, 2 waiting
+-- period, 3 not decided. No prediction of case disposition.
+def payBar (b state reason : Nat) : Nat :=
+  if b ≠ 0 ∨ state ≥ 5 then 3 else
+  if state ≤ 1 then 1 else
+  if state = 2 then (if reason = 0 then 2 else if reason ≤ 3 then 0 else 3) else
+  if state = 3 then 2 else 0
+
+theorem pay_final_iff (b s r : Nat) :
+    payBar b s r = 1 ↔ b = 0 ∧ (s = 0 ∨ s = 1) := by
+  unfold payBar
+  repeat' first | omega | split
+theorem pay_temporal_iff (b s r : Nat) :
+    payBar b s r = 2 ↔ b = 0 ∧ ((s = 2 ∧ r = 0) ∨ s = 3) := by
+  unfold payBar
+  repeat' first | omega | split
+theorem pay_exception_iff (b s r : Nat) :
+    payBar b s r = 0 ↔ b = 0 ∧ ((s = 2 ∧ 1 ≤ r ∧ r ≤ 3) ∨ s = 4) := by
+  unfold payBar
+  repeat' first | omega | split
+theorem pay_bar_disputed (s r : Nat) : payBar 1 s r = 3 := by simp [payBar]
+theorem pay_bar_unknown : payBar 0 2 4 = 3 := by decide
+
 end JapanLaw

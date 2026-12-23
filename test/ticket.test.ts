@@ -157,7 +157,7 @@ test('金額の質問を他の相談へ波及させず、書面と預けたお�
   assert.deepEqual(observe('自転車の違反で事故を起こしたら青切符？').selected, [person])
   assert.deepEqual(
     observe('反則金を仮納付したら別の種別で通告。支払い期限はいつまで、返金はある？').selected,
-    ['ticketcredit'],
+    ['ticketcredit', 'ticketdays'],
   )
   assert.deepEqual(observe('青切符の告知で居所と氏名が不明の例外を教えて').selected, ['ticketnotice'])
   assert.deepEqual(observe('自転車の青切符の対象年齢と、反則者から外れる条件を知りたい').selected, [

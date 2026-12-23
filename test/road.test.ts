@@ -41,11 +41,16 @@ test('関係が近い製品・補助・反則金・旧制度では不要な手�
     '20歳未満のタバコの広告規制は？',
     '車庫証明の取り方は？',
     '18歳で飲酒運転の罰金はいくら？',
-    '駐車違反の反則金の支払い期限は？',
   ]) {
     assert.deepEqual(topicsFor(q).topics, [], q)
     assert.equal(begin(q).kind, 'choose', q)
   }
+  const deadline = '駐車違反の反則金の支払い期限は？'
+  assert.deepEqual(
+    topicsFor(deadline).topics.map((t) => t.id),
+    ['ticketdays'],
+  )
+  assert.equal(begin(deadline).kind, 'dialog')
   for (const q of ['2026年4月に普通免許を取得できる年齢は？', '令和8年12月の自転車の青切符は何歳から？'])
     assert.equal(begin(q).kind, 'dialog', q)
 })

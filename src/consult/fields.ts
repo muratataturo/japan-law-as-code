@@ -140,6 +140,11 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   ) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
+  if (changed && rule.id === 'ticketdays' && key === 'paper')
+    for (const k of ['toldOn', 'received', 'stated', 'ended', 'hardship', 'correction'])
+      if (Object.hasOwn(facts, k) && !cleared.includes(k)) cleared.push(k)
+  if (changed && rule.id === 'ticketslip' && key === 'stage')
+    for (const k of ['loss', 'timing']) if (Object.hasOwn(facts, k) && !cleared.includes(k)) cleared.push(k)
   if (changed && rule.id === 'ticketperson' && key === 'vehicle' && facts.basis !== undefined)
     cleared.push('basis')
   cleared.push(...discardedCargo(rule.id, facts, key, changed))

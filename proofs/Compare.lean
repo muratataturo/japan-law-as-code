@@ -1284,3 +1284,30 @@ def main (args : List String) : IO Unit := do
     match ticketAfter k with
     | some (p,r,o) => emit "ticketcredit" [k,1,p,r,o]
     | none => emit "ticketcredit" [k,0,0,0,0]
+  for d in [20544:23466] do
+    let b := payRun true d
+    let r := payRun false d
+    emit "ticketdays" [0,d,d,0,d,d,b.1,b.2]
+    emit "ticketdays" [1,d,d,0,d,d,r.1,r.2]
+    for j in [:15] do
+      let s := d + 7
+      let a := d + j
+      let effective := payDate s a
+      for release in [none, some (d + 25)] do
+        let some base := payFrom s a release
+          | throw (IO.userError "Missing payment date")
+        let w := payRun false base
+        emit "ticketdays" [2,s,a,release.getD 0,effective,base,w.1,w.2]
+  for state in [:3] do
+    emit "ticketdays" [3,state,payBlue state]
+  for k in [:3] do
+    for w in [:5] do
+      for t in [:2] do
+        emit "ticketslip" [k,w,t,paySlip k w t]
+  for k in [:4] do
+    for p in [:3] do
+      emit "ticketpay" [k,p,payOnce k p]
+  for b in [:2] do
+    for s in [:6] do
+      for r in [:5] do
+        emit "ticketcase" [b,s,r,payBar b s r]

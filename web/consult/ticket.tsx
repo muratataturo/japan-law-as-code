@@ -1,4 +1,14 @@
-import { BookOpen, Check, ChevronRight, CircleDashed, FileCheck2, ListChecks, X } from 'lucide-react'
+import { displayDate, dayAfter, weekday } from '../../src/rules/dates.ts'
+import {
+  BookOpen,
+  CalendarDays,
+  Check,
+  ChevronRight,
+  CircleDashed,
+  FileCheck2,
+  ListChecks,
+  X,
+} from 'lucide-react'
 import type { Decision, Facts, Scalar } from '../../src/engine.ts'
 import { decide } from '../../src/registry.ts'
 import { ticketIds } from '../../src/router/ticket.ts'
@@ -8,6 +18,43 @@ import './ticket.css'
 type Props = { d: Decision; f: Facts; open: (ref: string) => void; inspect: (f: Facts) => void }
 const one = { vehicle: 'cycle', age: 16, condition: 'clear', cause: 'none', basis: 'listed' }
 const examples: Record<string, { heading: string; note: string; labels: [string, Facts][] }> = {
+  ticketdays: {
+    heading: '届いた日を変えて比べる',
+    note: '通告日は2026年9月30日。郵送の通常期間で、休日調整前の10日目を比べます。',
+    labels: [
+      ['9月29日に到着', { paper: 'mail', hardship: 'regular', stated: '2026-09-30', received: '2026-09-29' }],
+      ['9月30日に到着', { paper: 'mail', hardship: 'regular', stated: '2026-09-30', received: '2026-09-30' }],
+      ['10月1日に到着', { paper: 'mail', hardship: 'regular', stated: '2026-09-30', received: '2026-10-01' }],
+    ],
+  },
+  ticketslip: {
+    heading: '交付と再交付の違い',
+    note: '期限内の紛失と、通告書の到着が遅れた場合を比べます。',
+    labels: [
+      ['仮納付書をなくした', { stage: 'pre', loss: 'lost', timing: 'in' }],
+      ['本納付書をなくした', { stage: 'full', loss: 'lost', timing: 'in' }],
+      ['遅れて届き記載期限を過ぎる', { stage: 'full', loss: 'later' }],
+    ],
+  },
+  ticketpay: {
+    heading: '支払い方を比べる',
+    note: '仮納付と本納付に共通する分割の扱いです。',
+    labels: [
+      ['全額を一度に納める', { kind: 'both', plan: 'all' }],
+      ['2回に分けて支払う', { kind: 'both', plan: 'parts' }],
+      ['一部だけ先に支払う', { kind: 'both', plan: 'part' }],
+    ],
+  },
+  ticketcase: {
+    heading: '通告の前後を比べる',
+    note: '同じ反則行為の手続が有効で、期間の扱いを確認できている場合です。個別事件の見通しは示しません。',
+    labels: [
+      ['通告前・例外なし', { basis: 'valid', progress: 'before', failure: 'none' }],
+      ['通告後・期間内で未納', { basis: 'valid', progress: 'open' }],
+      ['期間を過ぎても未納', { basis: 'valid', progress: 'past' }],
+      ['法定の納付が完了', { basis: 'valid', progress: 'paid' }],
+    ],
+  },
   ticketperson: {
     heading: '年齢と事故の関係を比べる',
     note: '自転車で反則行為をしたと仮定します。酒酔いなどの状態には当たらない例です。',
@@ -52,6 +99,10 @@ function short(d: Decision) {
   if (d.rule === 'ticketcredit')
     return d.values.counts ? '納付扱い' : d.values.separate ? '返還・別途確認' : '返還'
   const met = d.status === 'met'
+  if (d.rule === 'ticketdays') return d.values.last ? shortDate(d.values.last) : '対象外'
+  if (d.rule === 'ticketslip') return d.values.newForm ? '新規交付' : '再交付申請'
+  if (d.rule === 'ticketpay') return met ? '一括' : '分割不可'
+  if (d.rule === 'ticketcase') return d.values.temporary ? '期間中' : d.values.bar ? '納付後' : '制限なし'
   if (d.rule === 'ticketsend') return met ? '費用あり' : '費用なし'
   if (d.rule === 'ticketnotice') return met ? '告知の原則' : '例外'
   return met ? '対象' : '対象外'
@@ -142,12 +193,155 @@ function Papers({ d, f, open }: Pick<Props, 'd' | 'f' | 'open'>) {
   )
 }
 
+function shortDate(value: Scalar) {
+  const [, m, d] = String(value).split('-').map(Number)
+  return m + '月' + d + '日'
+}
+type PayProps = Pick<Props, 'd' | 'f' | 'open'>
+function Steps({ d, f, open }: PayProps) {
+  const counted = d.values
+  const data: [string, string, boolean][] = []
+  if (f.paper === 'mail') {
+    data.push(['記載の通告日', String(f.stated), f.stated === counted.effective])
+    data.push(['実際の受取日', String(f.received), f.received === counted.effective])
+  } else
+    data.push([f.paper === 'blue' ? '告知を受けた日' : '通告を受けた日', String(counted.effective), true])
+  if (f.hardship === 'accepted') data.push(['事情がやんだ日', String(counted.base), true])
+  const start = String(counted.start),
+    span = Number(counted.span)
+  const late = f.paper === 'mail' && String(f.received) > String(f.stated)
+  return (
+    <section className="pay-days" aria-label="納付期間の数え方">
+      <h3>
+        <CalendarDays size={20} aria-hidden />
+        どの日から数える？
+      </h3>
+      <p>
+        {f.paper === 'mail'
+          ? '通告日と受取日を比べ、遅い方に効力が生じます。'
+          : '受け取った当日は日数に含みません。'}
+        {f.hardship === 'accepted'
+          ? '特例では事情がやんだ日の翌日が1日目です。'
+          : '基準日の翌日が1日目です。'}
+      </p>
+      <dl>
+        {data.map(([title, day, mark]) => (
+          <div key={title} data-emphasis={mark}>
+            <dt>{title}</dt>
+            <dd>
+              <time dateTime={day}>{displayDate(day)}</time>
+              {mark && <small>{day === counted.base ? '基準日' : '効力発生'}</small>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <ol aria-label="初日からの日付" data-span={span}>
+        {Array.from({ length: span }, (_, i) => {
+          const value = dayAfter(start, i),
+            [, m, day] = value.split('-').map(Number)
+          return (
+            <li key={value}>
+              <span>{i + 1}日目</span>
+              <time
+                dateTime={value}
+                aria-label={displayDate(value) + '（' + '日月火水木金土'[weekday(value)] + '）'}
+              >
+                {m}/{day}
+              </time>
+              <small>{'日月火水木金土'[weekday(value)]}</small>
+            </li>
+          )
+        })}
+      </ol>
+      <p className="pay-reminder">休日調整前の暦日です。実際の納付期限は書面を確認してください。</p>
+      {late && (
+        <p className="pay-delay">
+          到着の遅れで記載の期限後に納める場合は、新しい納付書が必要です。早めに通告センター等にご確認ください。
+        </p>
+      )}
+      <button
+        type="button"
+        className="ticket-law"
+        onClick={() =>
+          open(
+            f.paper === 'mail' ? 'trafficOrder.48.1' : f.paper === 'blue' ? 'traffic.129.1' : 'traffic.128.1',
+          )
+        }
+      >
+        <BookOpen size={16} aria-hidden />
+        {f.paper === 'mail' ? '郵送の通告の効力' : f.paper === 'blue' ? '仮納付の期間' : '本納付の期間'}
+        を条文で読む
+        <ChevronRight size={15} aria-hidden />
+      </button>
+    </section>
+  )
+}
+const routes: Record<string, { title: string; entries: [string, string, string][] }> = {
+  ticketdays: {
+    title: '日数を選ぶ手がかり',
+    entries: [
+      ['仮納付', '告知の翌日から原則7日以内', 'traffic.129.1'],
+      ['本納付', '通告の翌日から原則10日以内', 'traffic.128.1'],
+    ],
+  },
+  ticketslip: {
+    title: '納付書の種類と手続',
+    entries: [
+      ['仮納付', '紛失・破損の際は取扱窓口へ確認。', 'trafficOrder.52.6'],
+      ['再交付', '本納付書をなくした場合などの申請。', 'trafficOrder.52.5'],
+      ['交付', '通告書の遅れや特例で新たな納付書が必要な場合。', 'trafficOrder.52.2'],
+    ],
+  },
+  ticketpay: {
+    title: '一括払いの根拠',
+    entries: [
+      ['仮納付', '仮納付にも分割禁止を適用。', 'trafficOrder.52.6'],
+      ['本納付', '通告後の反則金の分割は禁止。', 'trafficOrder.52.4'],
+    ],
+  },
+  ticketcase: {
+    title: '2つの制限を区別する',
+    entries: [
+      ['期間中', '通告を受けて期間を過ぎるまでの原則。告知できなかった事情等で例外あり。', 'traffic.130.1'],
+      ['納付後', '有効な通告の理由となった行為だけが対象。', 'traffic.128.2'],
+    ],
+  },
+}
+function PayRoute({ d, f, open }: PayProps) {
+  if (d.rule === 'ticketdays' && d.status === 'calculated') return <Steps d={d} f={f} open={open} />
+  const group = routes[d.rule]
+  return (
+    <section className="ticket-papers" aria-label={group.title}>
+      <h3>
+        <ListChecks size={20} aria-hidden />
+        {group.title}
+      </h3>
+      <p>項目を選ぶと根拠の条文が開きます。</p>
+      <div>
+        {group.entries.map(([name, description, ref]) => (
+          <button type="button" key={ref} onClick={() => open(ref)}>
+            <b>{name}</b>
+            <span>{description}</span>
+            <ChevronRight size={16} aria-hidden />
+          </button>
+        ))}
+      </div>
+    </section>
+  )
+}
 export function TicketResult({ d, f, open, inspect }: Props) {
   if (!ticketIds.has(d.rule) || ['missing', 'invalid', 'unsupported'].includes(d.status)) return null
   const group = examples[d.rule]
+  if (!group) return null
   return (
     <div className="ticket-panel">
-      {d.rule === 'ticketperson' ? <Scope f={f} open={open} /> : <Papers f={f} d={d} open={open} />}
+      {d.rule === 'ticketperson' ? (
+        <Scope f={f} open={open} />
+      ) : routes[d.rule] ? (
+        <PayRoute d={d} f={f} open={open} />
+      ) : (
+        <Papers f={f} d={d} open={open} />
+      )}
       <details>
         <summary>
           {group.heading}

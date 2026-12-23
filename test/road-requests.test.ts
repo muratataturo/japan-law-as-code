@@ -134,7 +134,9 @@ test('設備の要望・通報・手続・運転の区別と対象外の相談�
     for (const q of qs) {
       assert.deepEqual(ids(q), expected(targets), q)
       const s = observe(q)
-      assert.deepEqual([s.selected, s.suggestions], [[], []], q)
+      const needsDate =
+        q === '青キップにサインしないとだめ？支払いはいつまで？' || q === '反則金の仮納付の期限を知りたい'
+      assert.deepEqual([s.selected, s.suggestions], [needsDate ? ['ticketdays'] : [], []], q)
     }
   }
 })

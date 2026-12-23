@@ -2153,6 +2153,48 @@ const changes = [
     '非該当通知でも仮納付額を返還しない',
   ],
   ['ticket', "if (event === 'disputed')", "if (event === 'waiting')", '是正があるときも返還の効果を決める'],
+  ['ticket-calendar', 'isBlue ? 7 : 10', 'isBlue ? 10 : 7', '仮納付と本納付の日数を入れ替える'],
+  ['ticket-calendar', 'dayAfter(base, span)', 'dayAfter(base, span - 1)', '基準日を含めて1日短く数える'],
+  ['ticket-calendar', 'start = dayAfter(base)', 'start = base', '告知日や通告日を初日とする'],
+  ['ticket-calendar', 'stated > received', 'stated < received', '郵送で早い方を効力発生日とする'],
+  ['ticket-calendar', "notice === 'yes'", "notice === 'unsure'", '元の種別の否定通知を未確認と混同する'],
+  ['ticket-calendar', 'ended < effective', 'ended > effective', '特例の日付の前後を逆に扱う'],
+  [
+    'ticket-calendar',
+    'special && ended ? ended : effective',
+    'special && ended ? effective : effective',
+    '特例の期間を元の通告から数える',
+  ],
+  ['ticket-calendar', "d <= '2199-12-21'", "d < '2199-12-21'", '例示可能な最終日を落とす'],
+  [
+    'ticket-calendar',
+    "why === 'later' || why === 'relief'",
+    "why === 'later'",
+    '特例で納付書の交付を見落とす',
+  ],
+  ['ticket-calendar', "if (when !== 'in')", "if (when === 'in')", '期限内と期限経過後を逆に扱う'],
+  [
+    'ticket-calendar',
+    '{ newForm: 0, reissue: 1 }',
+    '{ newForm: 1, reissue: 0 }',
+    '紛失した本納付書を特例の交付扱いにする',
+  ],
+  ['ticket-calendar', '{ split: 0 },\n    )', '{ split: 1 },\n    )', '分割で支払うことを認める'],
+  ['ticket-calendar', "if (how === 'all')", "if (how === 'part')", '一部納付を一括払いとみなす'],
+  [
+    'ticket-calendar',
+    "p === 'credited' || p === 'paid'",
+    "p === 'paid'",
+    '仮納付後の同一種別の通告を無視する',
+  ],
+  ['ticket-calendar', "if (f !== 'none')", "if (f === 'none')", '通告を受ける前の制限の例外を逆に扱う'],
+  ['ticket-calendar', "if (p === 'past')", "if (p === 'open')", '期間経過前に制限を解除する'],
+  [
+    'ticket-calendar',
+    '{ bar: 1, temporary: 1 }',
+    '{ bar: 1, temporary: 0 }',
+    '一時的な制限を納付後と同じとする',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
