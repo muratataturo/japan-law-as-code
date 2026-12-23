@@ -4,8 +4,11 @@ import matrix from '../checks/matrix.json' with { type: 'json' }
 import { examples } from '../src/examples/index.ts'
 import { checkA11y } from './support.ts'
 
+// Allow for slow readers as the corpus grows. Every receipt and the aggregate
+// must be accounted for before completion even if this budget is not used.
+const batchTimeout = Math.max(150_000, examples.length * 60)
 test('明示したときだけ配信ログを一括取得し、再計算と集計の両方を確認する', async ({ page }) => {
-  test.setTimeout(200_000)
+  test.setTimeout(batchTimeout + 50_000)
   const accessed: string[] = []
   page.on('request', (request) => {
     if (request.url().includes('/data/receipts/')) accessed.push(request.url().split('/').at(-1)!)
@@ -17,7 +20,7 @@ test('明示したときだけ配信ログを一括取得し、再計算と集�
   expect(accessed).toHaveLength(0)
   await checkA11y(page)
   await page.getByRole('button', { name: '照合を開始' }).click()
-  await expect(phase).toHaveText('全件一致', { timeout: 150000 })
+  await expect(phase).toHaveText('全件一致', { timeout: batchTimeout })
   expect(accessed.sort()).toEqual(examples.map((e) => e.id + '.json').sort())
   await expect(page.locator('.check-squares .passed')).toHaveCount(examples.length)
   await expect(page.locator('.batch-key')).toContainText('一致 ' + examples.length)
@@ -44,7 +47,7 @@ test('明示したときだけ配信ログを一括取得し、再計算と集�
 })
 
 test('版が異なる配信と中止、破損、取り違え、取得失敗を区別する', async ({ page }) => {
-  test.setTimeout(200_000)
+  test.setTimeout(batchTimeout + 50_000)
   await page.setViewportSize({ width: 320, height: 780 })
   // On retry, the actual server must deliver all but the four injected faults.
   // Count every request separately from the fault handlers, including duplicates.
@@ -89,13 +92,14 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
       json.record.decision.headline = '編集後'
       await r.fulfill({ json })
     },
+    { times: 4 },
   )
   page.on('request', (request) => {
     if (request.url().includes('/data/receipts/')) delivered.push(request.url().split('/').at(-1)!)
   })
   await expect(page.getByRole('button', { name: '結果を保存' })).toHaveCount(0)
   await retry.click()
-  await expect(phase).toHaveText('要確認のログがあります', { timeout: 150_000 })
+  await expect(phase).toHaveText('要確認のログがあります', { timeout: batchTimeout })
   expect(delivered.sort()).toEqual([...files].sort())
   await expect(page.locator('.check-squares .failed')).toHaveCount(4)
   await expect(page.locator('.check-squares .passed')).toHaveCount(files.size - 4)
