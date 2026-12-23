@@ -1,0 +1,14 @@
+{"id":"ichihara-1","area":"児童手当と申請","title":"子の手当の月額","tag":"in","expected":["childamount"],"guides":[],"note":"人数と年齢の区分を聞く。","facts":{"childamount":{"underThree":null,"older":null,"siblings":null}}}
+{"id":"ichihara-2","area":"児童手当と申請","title":"出生後に手当を受ける手順","tag":"mixed","expected":["childrequest"],"guides":[],"note":"出生日と受理日から開始月を確認できる。","gap":"提出する書類や申請先","facts":{"childrequest":{"eventDay":null,"applied":null,"applicability":"birth"}}}
+{"id":"ichihara-3","area":"児童手当と申請","title":"出産で一時滞在した地域での申請","tag":"task","expected":[],"guides":[],"note":"市町村の申請先の選択を聞いている。","gap":"里帰りと受給地"}
+{"id":"ichihara-4","area":"児童手当と申請","title":"受給者が他の市に移った後の届出","tag":"vague","expected":[],"guides":[],"note":"受給している制度が単独の質問文では特定できない。","gap":"対象となる制度"}
+{"id":"ichihara-5","area":"児童手当と申請","title":"退職した公務員が給付を継続する手続","tag":"scope","expected":[],"guides":[],"note":"勤務先で受けていた給付からの切替は通常の出生・転入と異なる。","gap":"公務員の異動"}
+{"id":"ichihara-6","area":"児童手当と申請","title":"就労する高校生年代の手当","tag":"mixed","expected":["childage"],"guides":[],"note":"年齢の区切りに対応する。就職の事実だけで打ち切りを判断しない。","gap":"就労と監護の状況","facts":{"childage":{"born":null}}}
+{"id":"ichihara-7","area":"児童手当と申請","title":"大学生相当の子だけの支給","tag":"in","expected":["childage"],"guides":[],"note":"年齢による支給終了の年度を確認する。","facts":{"childage":{"born":null}}}
+{"id":"ichihara-8","area":"児童手当と申請","title":"在学中の19歳の手当","tag":"in","expected":["childage"],"guides":[],"note":"年齢と学年を分け、正確な支給終了には生年月日が必要。","facts":{"childage":{"born":null}}}
+{"id":"ichihara-9","area":"児童手当と申請","title":"独立して働く年長の子の数え方","tag":"vague","expected":[],"guides":[],"note":"何の制度の子の人数かが明示されず、就労する別居の子を認定する機能もない。","gap":"多子要件の認定"}
+{"id":"ichihara-10","area":"児童手当と申請","title":"受取人の変更","tag":"task","expected":[],"guides":[],"note":"手当を受ける人の交代は対象外。","gap":"受給者変更"}
+{"id":"ichihara-11","area":"児童手当と申請","title":"離婚予定で別居中に手当を請求","tag":"scope","expected":[],"guides":[],"note":"別居時の優先受給者と申請を決めるには特別の事情を確認する必要がある。","gap":"離婚前の申請"}
+{"id":"ichihara-12","area":"児童手当と申請","title":"協議離婚の進行を示す資料","tag":"task","expected":[],"guides":[],"note":"求める証拠の提出先と用途が特定できない。","gap":"離婚協議の証明"}
+{"id":"ichihara-13","area":"児童手当と申請","title":"暴力から避難し住所が異なる場合の手当","tag":"scope","expected":[],"guides":[],"note":"住民票と異なる居所での受給の特例が必要。通常の申請に当てはめない。","gap":"避難先での受給"}
+{"id":"ichihara-14","area":"児童手当と申請","title":"配偶者からの暴力の立証","tag":"task","expected":[],"guides":[],"note":"提出する証拠や保護手続の個別確認が必要。","gap":"被害の証明資料"}

@@ -1,0 +1,12 @@
+{"id":"cool-1","area":"消費者の解約","title":"解除通知の宛先代表名が不明","tag":"task","expected":[],"guides":[],"note":"通知期限ではなく書面の宛先が疑問。","gap":"通知の記載事項"}
+{"id":"cool-2","area":"消費者の解約","title":"休日を挟み到着が8日を超える","tag":"vague","expected":[],"guides":[],"note":"何の書面が届かないか特定できない。","gap":"取引や通知の種類"}
+{"id":"cool-3","area":"消費者の解約","title":"解除通知で印や連絡先を要するか","tag":"task","expected":[],"guides":[],"note":"書式や記載内容を聞いている。","gap":"押印と記入"}
+{"id":"cool-4","area":"消費者の解約","title":"解除の連絡をした後の流れ","tag":"issue","expected":[],"guides":[],"note":"通知後の返金や返還という効果が主題。","gap":"通知後の処理"}
+{"id":"cool-5","area":"消費者の解約","title":"訪問販売で使用済みの寝具の扱い","tag":"mixed","expected":["cooling"],"guides":[],"note":"取引の方法が明示され通常の通知期限を確認できる。","gap":"使用した品の除外","facts":{"cooling":{"method":"door","start":null,"sent":null,"applicability":null}}}
+{"id":"cool-6","area":"消費者の解約","title":"訪問リフォームの完工後に解除","tag":"mixed","expected":["cooling"],"guides":[],"note":"訪問販売の通常期間を確認する。契約日と書面受領日を同一視しない。","gap":"施工後の精算","facts":{"cooling":{"method":"door","start":null,"sent":null,"applicability":null}}}
+{"id":"cool-7","area":"消費者の解約","title":"一度施術を受けたエステの解除","tag":"mixed","expected":["cooling"],"guides":[],"note":"サービスの契約期間と対象該当性の確認が必要。金額だけでは確定しない。","gap":"適用要件と既提供分","facts":{"cooling":{"method":null,"start":null,"sent":null,"applicability":null}}}
+{"id":"cool-8","area":"消費者の解約","title":"訪問契約で書面がなく住所不明","tag":"scope","expected":[],"guides":[],"note":"契約書不交付なので確認済みの起算日は使えない。","gap":"書面不交付時の対応"}
+{"id":"cool-9","area":"消費者の解約","title":"ネット注文の8日以内の返品と解除","tag":"in","expected":["mail-return","cooling"],"guides":[],"note":"返品特約と通販での法定の解除制度の違いを確認する。","facts":{"mail-return":{"received":null,"terms":null},"cooling":{"method":"online"}}}
+{"id":"cool-10","area":"消費者の解約","title":"買取業者がすでに転売したとき","tag":"issue","expected":[],"guides":[],"note":"第三者への譲渡後の処理は期間の計算外。","gap":"転売後の取戻し"}
+{"id":"cool-11","area":"消費者の解約","title":"訪問買取で物品をすぐ渡す義務","tag":"issue","expected":[],"guides":[],"note":"物品の引渡しを拒めるかが問題。","gap":"引渡しの留保"}
+{"id":"cool-12","area":"消費者の解約","title":"特商法以外での無条件解除制度","tag":"scope","expected":[],"guides":[],"note":"別の法律による取引別の解除例を求めている。","gap":"他法での解除"}

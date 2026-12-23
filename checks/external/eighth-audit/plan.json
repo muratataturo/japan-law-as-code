@@ -1,0 +1,184 @@
+{
+  "format": "jp-law-ask-eighth-labels/v1",
+  "split": "audit",
+  "protocol": "05751f03715da6f99106372b6d5dfe629c85461e",
+  "selection": "b19ceef12bcfe37b95c34a1a399440c29b26625b",
+  "candidate": "17034a99232ff1d05af5a86da53e765aa8b33d07",
+  "reference": "b461a179bf3d0f50013660bc7a566aa049639c13",
+  "datasets": {
+    "kana": {
+      "questions": 65,
+      "calculable": 21,
+      "multiple": 1,
+      "guided": 21,
+      "unaddressed": 32,
+      "gaps": 52,
+      "explicit": 2,
+      "blank": 40,
+      "sha256": "5970804fced0c8f5e900aa78eb7c0f9936f9d6426d21c5a5782839a8a397a8fb"
+    },
+    "daito": {
+      "questions": 30,
+      "calculable": 3,
+      "multiple": 0,
+      "guided": 13,
+      "unaddressed": 16,
+      "gaps": 24,
+      "explicit": 0,
+      "blank": 8,
+      "sha256": "71e568922a2356388379d02fa52923ea9adb32cc2b40e1bedb5b78a02bebe960"
+    },
+    "ichihara": {
+      "questions": 14,
+      "calculable": 5,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 9,
+      "gaps": 11,
+      "explicit": 1,
+      "blank": 8,
+      "sha256": "1bd15a53e7bbd93ca804e58b5818cc5d7c34dd93f4a406f6b3dd107966f3297a"
+    },
+    "sode": {
+      "questions": 8,
+      "calculable": 2,
+      "multiple": 0,
+      "guided": 1,
+      "unaddressed": 5,
+      "gaps": 7,
+      "explicit": 0,
+      "blank": 3,
+      "sha256": "aa7230b8310c4b19ad9c825bdb7b7d6c2e09cf6634d81d31fa8650e116ffb575"
+    },
+    "itoi": {
+      "questions": 21,
+      "calculable": 3,
+      "multiple": 1,
+      "guided": 0,
+      "unaddressed": 18,
+      "gaps": 21,
+      "explicit": 0,
+      "blank": 7,
+      "sha256": "64760a3150161067902e9491af9178e1102865a37c32cb1618f556afb4995906"
+    },
+    "koto": {
+      "questions": 39,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 2,
+      "unaddressed": 36,
+      "gaps": 39,
+      "explicit": 1,
+      "blank": 0,
+      "sha256": "cabe2a3613950e50d43583ab2baa33e9678edb8a389c303802632cec8b23cc0a"
+    },
+    "house": {
+      "questions": 78,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 2,
+      "unaddressed": 75,
+      "gaps": 78,
+      "explicit": 1,
+      "blank": 2,
+      "sha256": "68c7579a14c090a763c604bc2bc517e6d00c7772759f377a4ce21b640cfec018"
+    },
+    "cool": {
+      "questions": 12,
+      "calculable": 4,
+      "multiple": 1,
+      "guided": 0,
+      "unaddressed": 8,
+      "gaps": 11,
+      "explicit": 3,
+      "blank": 12,
+      "sha256": "09c5d03de302a202a76f08d9de9b3868d344f403e4ae4d9cfec1fab1142b9c61"
+    },
+    "nagoya": {
+      "questions": 3,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 3,
+      "unaddressed": 0,
+      "gaps": 2,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "728e09377023c37724a448ed11634cd9df6c218e802b795417e6eddb527d7bb2"
+    },
+    "ogaki": {
+      "questions": 7,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 5,
+      "unaddressed": 2,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "f75eea9331fb8126a27a184b9816a9882c47a1dee6427dda1c252be36426e19d"
+    },
+    "shunan": {
+      "questions": 4,
+      "calculable": 1,
+      "multiple": 1,
+      "guided": 3,
+      "unaddressed": 1,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 3,
+      "sha256": "b4e1bccb4c6cedaa3fabb9055ab5dd0de6dc199a5bf80954d27aaf5ed928bf4a"
+    },
+    "cycleH": {
+      "questions": 4,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 2,
+      "unaddressed": 2,
+      "gaps": 3,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "4428707834c89e4738435cceeed712744c801899d681ce9fffcd51bb621d86b9"
+    },
+    "parkG": {
+      "questions": 8,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 8,
+      "gaps": 8,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "6c38f619160be356f10082e084e0bed0d13a19fbe38ab7bee6a8f798d01087a2"
+    },
+    "akita": {
+      "questions": 100,
+      "calculable": 14,
+      "multiple": 0,
+      "guided": 20,
+      "unaddressed": 73,
+      "gaps": 89,
+      "explicit": 10,
+      "blank": 23,
+      "sha256": "0d502236ec9a581612e6eaf11e75e82aadd24a9567786fbc8b852ba7a25caf10"
+    }
+  },
+  "total": {
+    "questions": 393,
+    "calculable": 55,
+    "multiple": 4,
+    "guided": 72,
+    "unaddressed": 285,
+    "gaps": 353,
+    "explicit": 18,
+    "blank": 106
+  },
+  "pairs": {
+    "two": {
+      "size": 25,
+      "sha256": "9e114d01ede13cb614e3ed6e3906bc527589f0ac207de39f7bd22e8471ad5027"
+    },
+    "mixed": {
+      "size": 51,
+      "sha256": "ebe4663e56ad7afe3cc5937ac9c8c71e6c7cfcbbc483cf79ccb054af5ad180b3"
+    }
+  }
+}

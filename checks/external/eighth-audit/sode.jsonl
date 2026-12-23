@@ -1,0 +1,8 @@
+{"id":"sode-1","area":"転入・転出","title":"新築前の転入と住民票の先取り","tag":"mixed","expected":["movein"],"guides":[],"note":"居住開始と届出時期の関係を確認できる。","gap":"事前登録や証明の可否","facts":{"movein":{"occurred":null}}}
+{"id":"sode-2","area":"転入・転出","title":"あさって転出する前の届出","tag":"in","expected":["moveout"],"guides":[],"note":"市外転出の前に届出をする関係を確認。相対日を勝手に暦日に変換しない。","facts":{"moveout":{"leaving":null,"submitted":null}}}
+{"id":"sode-3","area":"転入・転出","title":"引越し後に窓口を訪ねず転出届","tag":"issue","expected":[],"guides":["move-online"],"note":"オンラインでできる届出の範囲を案内できる。","gap":"転居後の受付期間と郵送"}
+{"id":"sode-4","area":"転入・転出","title":"婚姻と転入の届けの順序","tag":"task","expected":[],"guides":[],"note":"住所変更の期限や婚姻可能年齢を聞いていない。","gap":"同時届出の順番"}
+{"id":"sode-5","area":"転入・転出","title":"無収入の学生の転出と国保","tag":"scope","expected":[],"guides":[],"note":"進学による学生特例を退職後の加入として扱わない。","gap":"修学中の被保険者の特例"}
+{"id":"sode-6","area":"転入・転出","title":"親との同居と世帯の代表者","tag":"other","expected":[],"guides":[],"note":"世帯を合わせたときの世帯主の選択を答える判定はない。","gap":"世帯変更"}
+{"id":"sode-7","area":"転入・転出","title":"長期滞在施設を住民登録できるか","tag":"scope","expected":[],"guides":[],"note":"国外からの転入で生活の本拠が不明。","gap":"住所認定"}
+{"id":"sode-8","area":"転入・転出","title":"市内での住居表示実施地区","tag":"task","expected":[],"guides":[],"note":"地域ごとの住居表示の照会。","gap":"地区一覧"}

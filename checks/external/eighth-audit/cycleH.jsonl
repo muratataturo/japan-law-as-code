@@ -1,0 +1,4 @@
+{"id":"cycleH-1","area":"自転車・運転姿勢","title":"自転車の傘ホルダー","tag":"issue","expected":[],"guides":["bike-umbrella"],"note":"固定と視野や操作の安全を区別する。"}
+{"id":"cycleH-2","area":"自転車・運転姿勢","title":"視野や安定を損なう運転は即取締りか","tag":"issue","expected":[],"guides":["bike-umbrella"],"note":"傘の視界・操作の注意は直接役立つ。","gap":"取締りの運用"}
+{"id":"cycleH-3","area":"自転車・運転姿勢","title":"検挙後の罰金の扱い","tag":"vague","expected":[],"guides":[],"note":"違反の種類が特定できない。","gap":"罰金の対象"}
+{"id":"cycleH-4","area":"自転車・運転姿勢","title":"両手を使えないときの運転条件","tag":"scope","expected":[],"guides":[],"note":"障害のある人についての個別の運転条件。","gap":"車種と個別の規則"}
