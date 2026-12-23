@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
+import { TicketResult } from './ticket.tsx'
 import { OccupationResult } from './occupation.tsx'
 import { EmployerResult } from './employer.tsx'
 import { CargoResult } from './cargo.tsx'
@@ -404,6 +405,7 @@ function Closing({
         <CopyMarks rule={rule} facts={session.facts} inspect={compareFacts} />
       )}
       {stage === 'ready' && <OccupationResult d={decision} f={session.facts} inspect={compareFacts} />}
+      <TicketResult d={decision} f={session.facts} open={open} inspect={compareFacts} />
       <EmployerResult d={decision} f={session.facts} />
       <CargoResult d={decision} facts={session.facts} />
       <RoadsideResult d={decision} facts={session.facts} />

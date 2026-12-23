@@ -238,6 +238,7 @@ const values: Record<string, Record<string, number[]>> = {
   smallage: { riderAge: [14, 15, 16, 18] },
   cyclefit: { longCm: [170, 180, 190, 191], wideCm: [55, 59, 60, 61] },
   sidewalk: { age: [12, 13, 18, 69, 70] },
+  ticketperson: { age: [15, 16, 17, 18, 20] },
   blueticket: { age: [14, 15, 16, 17, 18] },
   license: { age: [16, 17, 18, 19], months: [0, 5, 6, 11] },
   nostop: { distance: [300, 500, 600, 1000, 1100] },

@@ -2113,6 +2113,46 @@ const changes = [
     "return standing !== 'mixed'",
     'しばしば座れる機会がないときにもいすを義務付ける',
   ],
+  ['ticket', 'f.age < 16', 'f.age <= 16', '16歳ちょうどを反則者から除く'],
+  ['ticket', "f.permit === 'none'", "f.permit === 'valid'", '必要な免許を持たない人を免許ありとする'],
+  ['ticket', "f.permit === 'suspended'", "f.permit === 'unsure'", '免許停止中を除かず資格未確認を除く'],
+  [
+    'ticket',
+    "f.permit === 'restricted'",
+    "f.permit === 'international'",
+    '法85条の運転制限と国際免許等の例外を逆にする',
+  ],
+  [
+    'ticket',
+    "['cycle', 'small', 'car'].includes(String(f.vehicle))",
+    "['cycle', 'small', 'car','light'].includes(String(f.vehicle))",
+    '自転車以外の軽車両を酒気帯びの数値だけで除く',
+  ],
+  ['ticket', "f.condition === 'drugs'", "f.condition === 'clear'", '薬物等の影響を見落とす'],
+  ['ticket', "f.cause === 'caused'", "f.cause === 'separate'", '違反とは無関係の事故で対象から外す'],
+  ['ticket', "f.basis === 'outside'", "f.basis === 'unsure'", '行為が未確認でも反則行為でないとする'],
+  [
+    'ticket',
+    "['place', 'name', 'neither'].includes(identity)",
+    "['neither'].includes(identity)",
+    '居所と氏名が両方不明のときだけ告知の例外にする',
+  ],
+  ['ticket', "risk === 'present'", "risk === 'absent'", '逃亡のおそれの有無を逆に扱う'],
+  [
+    'ticket',
+    "const due = appearance === 'neither'",
+    "const due = appearance !== 'prepaid'",
+    '指定どおり出頭しても費用を通告する',
+  ],
+  ['ticket', "if (kind !== 'same')", "if (kind === 'none')", '別の種別への通告にも出頭の有無を求める'],
+  ['ticket', "if (event === 'same')", "if (event !== 'none')", '別種別の通告を元の反則金の納付とみなす'],
+  [
+    'ticket',
+    '{ counts: 0, refund: 1, separate:',
+    '{ counts: 0, refund: 0, separate:',
+    '非該当通知でも仮納付額を返還しない',
+  ],
+  ['ticket', "if (event === 'disputed')", "if (event === 'waiting')", '是正があるときも返還の効果を決める'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

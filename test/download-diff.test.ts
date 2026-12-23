@@ -50,6 +50,7 @@ import {
   withoutTrailingScript,
   conversionPage,
   hoursPage,
+  employmentProcedurePage,
   childcarePage,
   restoreWageTemplate,
 } from '../scripts/download-diff.ts'
@@ -95,6 +96,10 @@ test('賃金換算の2つのHTMLで既知のコメントと空白の表記だけ
   }
   assert.equal(check(ref), 'identical')
   assert.equal(check(alt), 'wage-template')
+  assert.equal(check(alt, employmentProcedurePage), 'wage-template')
+  assert.equal(check(alt.replace('1,080', '1,081'), employmentProcedurePage), 'changed')
+  assert.equal(check(alt + '&#160;', employmentProcedurePage), 'changed')
+  assert.equal(check(alt, employmentProcedurePage + '?extra'), 'changed')
   assert.equal(check(alt, 'https://example.com/'), 'changed')
   assert.equal(check(alt.replace('1,080', '1,081')), 'changed')
   assert.equal(check(alt.replace('円', '円 ')), 'changed')

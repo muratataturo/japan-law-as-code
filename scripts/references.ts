@@ -30,6 +30,7 @@ import {
   compareDownload,
   withoutTrailingScript,
   hoursPage,
+  employmentProcedurePage,
   restoreWageTemplate,
 } from './download-diff.ts'
 import type { Fingerprint } from './download-diff.ts'
@@ -390,9 +391,11 @@ if (online) {
       console.warn(
         ref.url === childcarePage
           ? '育児休業等給付の案内のHTMLに差分。コメント11か所と空白文字参照240か所の表記を戻すと全バイトが保存版と一致'
-          : ref.url === hoursPage
-            ? '労働時間の案内のHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致'
-            : '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
+          : ref.url === employmentProcedurePage
+            ? '雇用保険手続一覧のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致'
+            : ref.url === hoursPage
+              ? '労働時間の案内のHTMLに差分。既知のコメント11か所を保存時の表記に戻すと全バイトが一致'
+              : '賃金換算例のHTMLに差分。コメント11か所と空白文字参照1か所の表記を戻すと全バイトが保存版と一致',
         ref.url,
         other.sha256,
       )

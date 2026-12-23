@@ -1329,8 +1329,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 31393,
-      "sha256": "6cf2e816ddb37222df89565ab1c7bb5557e15ca9e008ecbf68ed543404f918a8",
+      "bytes": 31880,
+      "sha256": "547b484c1782fcfce334534a1c9b78a0b9afbe61b7e40f90b03595f2efb81e07",
       "htmlTitle": "国民健康保険に加入するとき | 中野区"
     },
     {
@@ -1411,6 +1411,38 @@
       "bytes": 13003,
       "sha256": "54ab3b2275044e7016df7ccf4e0cdbe9c90bc1bb912c9223043e88ded4b46bb2",
       "htmlTitle": "家賃債務保証サービスを提供する全保連株式会社に対し、家賃滞納時に「保証事務手数料」の名目で支払い義務を課す条項の差止めを求め、差止請求訴訟を起こしました。 | 差止請求訴訟 | ［COJ］消費者機構日本"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-22415.pdf",
+      "examples": [
+        "ticketperson-suspension"
+      ],
+      "rules": [
+        "ticketcredit",
+        "ticketperson"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 60134,
+      "sha256": "34dde649aa6d60990b3d2e05fc3a407c2efd4f78491726c2676b37f4ce925f21"
+    },
+    {
+      "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-22973.pdf",
+      "examples": [
+        "ticketcredit-correction",
+        "ticketperson-wrong"
+      ],
+      "rules": [
+        "ticketcredit"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 131593,
+      "sha256": "3ac47555223422c6942922147e8577f2c375f28254f4d21480944c0cb5d85df0"
     },
     {
       "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-34882.pdf",
@@ -1839,6 +1871,23 @@
       "htmlTitle": "反則告知を受けた方へ 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/tetsuzuki/tsukoku.html",
+      "examples": [
+        "ticketnotice-ordinary"
+      ],
+      "rules": [
+        "ticketcredit",
+        "ticketnotice",
+        "ticketperson",
+        "ticketsend"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14331,
+      "sha256": "87869577afe4930b1d2b9f912424f539324b848eba51b9f135c0b267859547b9",
+      "htmlTitle": "交通反則通告制度 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html",
       "examples": [
         "licquit-limit",
@@ -2111,10 +2160,12 @@
         "parkamount-standing-large",
         "parkamount-timed-bike",
         "parkamount-timed-car",
-        "parkamount-timed-large"
+        "parkamount-timed-large",
+        "ticketperson-sixteen"
       ],
       "rules": [
-        "parkamount"
+        "parkamount",
+        "ticketperson"
       ],
       "fragments": [],
       "type": "text/html",
@@ -4182,7 +4233,8 @@
         "drivealcohol-driver"
       ],
       "rules": [
-        "drivealcohol"
+        "drivealcohol",
+        "ticketperson"
       ],
       "fragments": [],
       "type": "text/html",
@@ -4284,6 +4336,22 @@
       "bytes": 3222644,
       "sha256": "c0c39522241403a015fd15e40270fa08fae22f5861c3d1d9ce4d348f244b2c22",
       "htmlTitle": "生活道路における自動車の法定速度が引き下げられます！！｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf",
+      "examples": [
+        "ticketcredit-same",
+        "ticketsend-post"
+      ],
+      "rules": [
+        "ticketsend"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 103181,
+      "sha256": "4d60a5c386413a0cd2f743fb4258eee63665df3cc89e43a832cebc737778bc25"
     },
     {
       "url": "https://www.npa.go.jp/laws/notification/241031newmobility.announcement.pdf",

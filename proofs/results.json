@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 619,
-  "rows": 2591635,
+  "theorems": 637,
+  "rows": 2667272,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -321,7 +321,11 @@
     "restspace": 3,
     "liespace": 1780,
     "napspace": 8,
-    "standseat": 6
+    "standseat": 6,
+    "ticketperson": 75600,
+    "ticketnotice": 15,
+    "ticketsend": 16,
+    "ticketcredit": 6
   },
   "byRule": {
     "accassist": 5,
@@ -641,6 +645,10 @@
     "svcgoods": 60,
     "svcqual": 19680,
     "svcquit": 24,
+    "ticketcredit": 6,
+    "ticketnotice": 15,
+    "ticketperson": 75600,
+    "ticketsend": 16,
     "tobacco": 126,
     "townfile": 24,
     "unionharm": 20,
@@ -660,6 +668,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "79b8d08c74e24df3ab7aa999dc9d1b572cbb3f22cb9e0e10ef7c891c72015eaa",
-  "witnessHash": "6bc2cfe8e3e3703c0aaefb6b88011c33084f96bf6fc1162b6215cbe9919bd442"
+  "proofHash": "344c99a9e4396928bb7ccc520de61d5032b304206d727f4e5de2545e65723974",
+  "witnessHash": "e0f9b1bf0c7e12757a1077e7dae73e19de511c438aaa1509e2f20f2ed2977a63"
 }

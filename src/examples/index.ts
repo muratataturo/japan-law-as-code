@@ -13,6 +13,7 @@ import { copiesExamples } from './copies.ts'
 import { cargoExamples } from './cargo.ts'
 import { roadsideExamples } from './roadside.ts'
 import { garageExamples } from './garage.ts'
+import { ticketExamples } from './ticket.ts'
 import { parkingExamples } from './parking.ts'
 import { householdsExamples } from './households.ts'
 import { collectionExamples } from './collection.ts'
@@ -54,6 +55,7 @@ export const examples = [
   ...roadsideExamples,
   ...garageExamples,
   ...parkingExamples,
+  ...ticketExamples,
   ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,

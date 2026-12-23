@@ -1422,6 +1422,227 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const ticketExamples: ConsultExample[] = [
+  {
+    question: '青切符の対象から外れる条件と、警察官が書面で告知するときの居所や氏名の確認は？',
+    expected: ['ticketperson', 'ticketnotice'],
+    fields: {
+      ticketperson: {
+        age: null,
+        vehicle: null,
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+    },
+  },
+  {
+    question: '警察官による反則行為の告知で逃亡のおそれは関係しますか？ 反則者の要件も知りたい。',
+    expected: ['ticketnotice', 'ticketperson'],
+    fields: {
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+      ticketperson: {
+        age: null,
+        vehicle: null,
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+    },
+  },
+  {
+    question:
+      '自転車の青切符の対象から外れる条件、居所についての告知の例外、通告書の送付費用と仮納付の返還条件は？',
+    expected: ['ticketperson', 'ticketnotice', 'ticketsend', 'ticketcredit'],
+    fields: {
+      ticketperson: {
+        age: null,
+        vehicle: 'cycle',
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+      ticketcredit: {
+        after: null,
+      },
+    },
+  },
+  {
+    question: '反則金の通告書の送付費用と仮納付後の返金条件を教えて',
+    expected: ['ticketsend', 'ticketcredit'],
+    fields: {
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+      ticketcredit: {
+        after: null,
+      },
+    },
+  },
+  {
+    question: '交通反則金の仮納付が本納付になるケースと通告書の送料は？',
+    expected: ['ticketcredit', 'ticketsend'],
+    fields: {
+      ticketcredit: {
+        after: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '交通反則告知書は逃亡のおそれがなくても出ますか。通告書の送付費用も必要ですか',
+    expected: ['ticketnotice', 'ticketsend'],
+    fields: {
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '自転車で16歳です。反則者の要件と青切符の送付費用を知りたい',
+    expected: ['ticketperson', 'ticketsend'],
+    fields: {
+      ticketperson: {
+        age: 16,
+        vehicle: 'cycle',
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '普通車での交通違反です。反則者の要件と、仮納付の返還について教えて',
+    expected: ['ticketperson', 'ticketcredit'],
+    fields: {
+      ticketperson: {
+        age: null,
+        vehicle: 'car',
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+      ticketcredit: {
+        after: null,
+      },
+    },
+  },
+  {
+    question: '反則金の仮納付の返還と通告書の送料について',
+    expected: ['ticketcredit', 'ticketsend'],
+    fields: {
+      ticketcredit: {
+        after: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '反則金の通告書の送付費用と年収5000万の税金の内訳は？',
+    expected: ['ticketsend', 'salary'],
+    fields: {
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と、反則金の通告書の送付費用は？',
+    expected: ['salary', 'ticketsend'],
+    fields: {
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5,000万円での税金と仮納付した反則金の返還は？',
+    expected: ['salary', 'ticketcredit'],
+    fields: {
+      ticketcredit: {
+        after: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '交通反則金を仮納付した後、別の種別の通告を受けたら返金されますか。年収5000万円の税金も確認したい。',
+    expected: ['ticketcredit', 'salary'],
+    fields: {
+      ticketcredit: {
+        after: 'other',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '反則者の要件と、氏名が明らかかによる告知の例外、仮納付後の返金と通告書の送付費用を確認',
+    expected: ['ticketperson', 'ticketnotice', 'ticketcredit', 'ticketsend'],
+    fields: {
+      ticketperson: {
+        age: null,
+        vehicle: null,
+        permit: null,
+        condition: null,
+        cause: null,
+        basis: null,
+      },
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+      ticketcredit: {
+        after: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+]
+
 export const parkingExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
@@ -8904,6 +9125,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...ticketExamples,
   ...garageExamples,
   ...roadsideExamples,
   ...occupationExamples,

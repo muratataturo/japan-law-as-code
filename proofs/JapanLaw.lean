@@ -4255,4 +4255,85 @@ theorem occ_sleep_missing (n a : Bool) :
 theorem occ_during_work (s c : Bool) :
     occChair s c = true ↔ s = true ∧ c = true := by simp [occChair]
 
+-- 道路交通法125〜129条。0 不該当、1 該当、2 保留。
+-- mode: 自転車、特定小型、他の軽車両、区分不明、国内・国際の有効資格、
+--       85条の制限、無免許、停止中、資格未確認。
+-- state: 該当なし、数値基準のみ、酒酔い、特定の薬物等、未確認。
+-- cause: 事故なし、無関係、当該行為による事故、未確認。
+-- act: 反則行為、対象外、未確認。個別違反を認定する関数ではない。
+def ticketGround (m s : Nat) : Prop :=
+  (6 ≤ m ∧ m ≤ 8) ∨ (2 ≤ s ∧ s ≤ 3) ∨ (s = 1 ∧ m ≠ 2 ∧ m ≠ 3)
+
+instance ticketGroundDec (m s : Nat) : Decidable (ticketGround m s) := by
+  unfold ticketGround
+  infer_instance
+
+def ticketPerson (age m s c a : Nat) : Nat :=
+  if age < 16 ∨ a = 1 ∨ c = 2 ∨ ticketGround m s then 0
+  else if m = 3 ∨ m = 9 ∨ s = 4 ∨ c = 3 ∨ a = 2 then 2 else 1
+
+theorem ticket_person_full (y m s c a : Nat) :
+    ticketPerson y m s c a = 1 ↔
+    16 ≤ y ∧ a ≠ 1 ∧ c ≠ 2 ∧ ¬ticketGround m s ∧
+    m ≠ 3 ∧ m ≠ 9 ∧ s ≠ 4 ∧ c ≠ 3 ∧ a ≠ 2 := by
+  unfold ticketPerson
+  split <;> (try split) <;> unfold ticketGround at * <;> omega
+theorem ticket_young_dominates (y m s c a : Nat) (h : y < 16) :
+    ticketPerson y m s c a = 0 := by simp [ticketPerson, h]
+theorem ticket_at_sixteen : ticketPerson 15 0 0 0 0 = 0 ∧ ticketPerson 16 0 0 0 0 = 1 := by decide
+theorem ticket_no_permit (y m s c a : Nat) (h : 6 ≤ m) (j : m ≤ 8) :
+    ticketPerson y m s c a = 0 := by simp [ticketPerson, ticketGround, h, j]
+theorem ticket_international (y s c a : Nat) :
+    ticketPerson y 4 s c a = ticketPerson y 5 s c a := by simp [ticketPerson, ticketGround]
+theorem ticket_light_exception (y : Nat) (h : 16 ≤ y) :
+    ticketPerson y 2 1 0 0 = 1 ∧ ticketPerson y 0 1 0 0 = 0 := by
+  simp [ticketPerson, ticketGround, Nat.not_lt.mpr h]
+theorem ticket_drunk_drugs (y m s c a : Nat) (h : s = 2 ∨ s = 3) :
+    ticketPerson y m s c a = 0 := by
+  rcases h with rfl | rfl <;> simp [ticketPerson, ticketGround]
+theorem ticket_cause (y m s a : Nat) :
+    ticketPerson y m s 2 a = 0 ∧ ticketPerson y m s 0 a = ticketPerson y m s 1 a := by
+  simp [ticketPerson]
+theorem ticket_pending (y : Nat) (h : 16 ≤ y) :
+    ticketPerson y 0 0 3 0 = 2 ∧ ticketPerson y 0 0 0 2 = 2 ∧
+    ticketPerson y 9 0 0 0 = 2 ∧ ticketPerson y 3 1 0 0 = 2 := by
+  simp [ticketPerson, ticketGround, Nat.not_lt.mpr h]
+
+-- 本人確認0 明らか、1〜3 一方以上が不明、4 未確認。
+-- 逃亡のおそれ0 なし、1 あり、2 未確認。
+def ticketNotice (info risk : Nat) : Nat :=
+  if (1 ≤ info ∧ info ≤ 3) ∨ risk = 1 then 0
+  else if info = 0 ∧ risk = 0 then 1 else 2
+theorem ticket_notice_only (i r : Nat) :
+    ticketNotice i r = 1 ↔ i = 0 ∧ r = 0 := by unfold ticketNotice; split <;> simp_all <;> omega
+theorem ticket_notice_one (i r : Nat) (h : 1 ≤ i ∧ i ≤ 3) :
+    ticketNotice i r = 0 := by simp [ticketNotice, h.1, h.2]
+theorem ticket_notice_escape (i : Nat) : ticketNotice i 1 = 0 := by simp [ticketNotice]
+
+-- 通告0 同種、1 別種、2 通知のみ、3 不明。出頭・仮納付0 出頭、1 仮納付、2 いずれもなし、3 未確認。
+def ticketPost (k p : Nat) : Nat :=
+  if k = 1 ∨ k = 2 then 0 else if k ≠ 0 ∨ p = 3 then 2 else if p = 2 then 1 else 0
+theorem ticket_post_only (k p : Nat) :
+    ticketPost k p = 1 ↔ k = 0 ∧ p = 2 := by
+  unfold ticketPost
+  split <;> (try split) <;> (try split) <;> omega
+theorem ticket_no_other_post (k p : Nat) (h : k = 1 ∨ k = 2) :
+    ticketPost k p = 0 := by simp [ticketPost, h]
+theorem ticket_post_exempt : ticketPost 0 0 = 0 ∧ ticketPost 0 1 = 0 ∧ ticketPost 0 3 = 2 := by decide
+
+-- 仮納付後の有効な通告・通知だけを計算。項目の順は納付・返還・別の通告。
+def ticketAfter (k : Nat) : Option (Nat × Nat × Nat) :=
+  if k = 0 then some (1,0,0) else if k = 1 then some (0,1,1)
+  else if k = 2 then some (0,1,0) else none
+theorem ticket_refund_unique (k p r o : Nat) (h : ticketAfter k = some (p,r,o)) :
+    p + r = 1 ∧ o ≤ r := by
+  unfold ticketAfter at h
+  split at h <;> (try split at h) <;> (try split at h) <;> simp_all <;> omega
+theorem ticket_after_pending (k : Nat) :
+    ticketAfter k = none ↔ 3 ≤ k := by
+  unfold ticketAfter
+  split <;> (try split) <;> (try split) <;> simp <;> omega
+theorem ticket_after_changed :
+    ticketAfter 1 = some (0,1,1) ∧ ticketAfter 2 = some (0,1,0) := by decide
+
 end JapanLaw

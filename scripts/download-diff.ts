@@ -31,6 +31,8 @@ export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint 
 // known directives and nonbreaking-space spelling. Preserve all other bytes.
 export const conversionPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html'
+export const employmentProcedurePage =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html'
 export const hoursPage =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html'
 export const childcarePage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000158500.html'
@@ -46,6 +48,7 @@ export const pensionGuide =
 export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
   const blanks = new Map([
     [conversionPage, 1],
+    [employmentProcedurePage, 1],
     [hoursPage, 0],
     [childcarePage, 240],
     [transitionGuide, 2],

@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　335ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　339ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3159 件のうち、出典付きは 794 件です。公的設例 60 件、公的資料を基に設定した例 683 件、公表事例を再構成した例 51 件に分かれます。残り 2365 件は独自に作成しました。出典と補足資料は計 361 点です。
-- 収録した 2399 項のうち 1071 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,888,844 件には、項目の欠落 12,087 件、入力エラー 263,386 件、個別確認 425,268 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 619 件です。TypeScript との比較は 2,591,635 行、延べ 2,832,918 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 596 種類中 596 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3213 件のうち、出典付きは 801 件です。公的設例 60 件、公的資料を基に設定した例 687 件、公表事例を再構成した例 54 件に分かれます。残り 2412 件は独自に作成しました。出典と補足資料は計 365 点です。
+- 収録した 2428 項のうち 1095 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,964,658 件には、項目の欠落 12,211 件、入力エラー 263,415 件、個別確認 434,520 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 637 件です。TypeScript との比較は 2,667,272 行、延べ 2,908,555 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 611 種類中 611 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -278,6 +278,10 @@
 | [放置車両確認標章の翌日から30日目](https://muratataturo.github.io/japan-law-as-code/#rule/parkday) | [道路交通法第51条の4第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_4.4) | [1 / 11](#parkday) | [64,304](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkday) |
 | [放置駐車による車両使用制限の回数基準](https://muratataturo.github.io/japan-law-as-code/#rule/parkuse) | [道路交通法第75条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.75_2.2) | [3 / 14](#parkuse) | [90,075](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkuse) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkuse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkuse) |
 | [放置違反金の返還・還付](https://muratataturo.github.io/japan-law-as-code/#rule/parkcredit) | [道路交通法第51条の4第16項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_4.16) | [1 / 10](#parkcredit) | [35](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkcredit) |
+| [青切符の対象から外れる条件](https://muratataturo.github.io/japan-law-as-code/#rule/ticketperson) | [道路交通法第125条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.2) | [3 / 28](#ticketperson) | [75,753](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketperson) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketperson) | [9](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketperson) |
+| [青切符を書面で告知する際の例外](https://muratataturo.github.io/japan-law-as-code/#rule/ticketnotice) | [道路交通法第126条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.126.1) | [1 / 9](#ticketnotice) | [24](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketnotice) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketnotice) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketnotice) |
+| [反則金の通告書の送付費用](https://muratataturo.github.io/japan-law-as-code/#rule/ticketsend) | [道路交通法第127条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.127.1) | [1 / 9](#ticketsend) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketsend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketsend) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketsend) |
+| [仮納付した反則金の充当と返還](https://muratataturo.github.io/japan-law-as-code/#rule/ticketcredit) | [道路交通法第129条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.129.3) | [2 / 8](#ticketcredit) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketcredit) |
 | [オンライン更新時講習の受講前の確認](https://muratataturo.github.io/japan-law-as-code/#rule/lessonready) | [道路交通法施行規則第38条第11項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11) | [8 / 19](#lessonready) | [592](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonready) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonready) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonready) |
 | [免許更新の講習時間](https://muratataturo.github.io/japan-law-as-code/#rule/lessontime) | [道路交通法施行規則第38条第11項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11) | [4 / 8](#lessontime) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessontime) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessontime) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessontime) |
 | [オンライン講習の完了と免許更新](https://muratataturo.github.io/japan-law-as-code/#rule/lessonafter) | [運転免許に係る講習等に関する規則第5条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lectureLaw.5.3) | [4 / 9](#lessonafter) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonafter) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonafter) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonafter) |
@@ -1264,6 +1268,54 @@
 - 生成方法　仮納付・命令・納付の段階と運転者の手続を交差させ、命令の取消しと金銭の返還・還付の要否を別々に確認。
 - 各区分の件数と先頭の入力　[条件を満たす 11](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/4)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/5)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/6)
 - Lean 照合 16 回　[relief_unconfirmed](../proofs/JapanLaw.lean#L3852)　[relief_stages](../proofs/JapanLaw.lean#L3856)　[relief_without_order](../proofs/JapanLaw.lean#L3860)
+
+### ticketperson
+
+**青切符の対象から外れる条件**　[実装](../src/rules/ticket.ts#L127)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+基準日時点の道路交通法125条の「反則者」に当たるかを調べます。車両と行為の種別は確認された区分を使います。個々の違反の認定、実際の取締りや免許の点数はここでは判定しません。
+
+- 公開ログ 28件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketperson-sixteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketperson-age-only)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketperson-negative)
+- 出典付きの例　[違反時、免許の効力が停止中](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketperson-suspension)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-22415.pdf#page=1)
+- 生成方法　車両・資格10区分と運転時の状態5区分を組み合わせた表に、反則行為3区分、事故との関係4区分、0〜125歳の全整数を掛け合わせ、欠落時の除外も検査
+- 各区分の件数と先頭の入力　[条件を満たす 1,320](https://muratataturo.github.io/japan-law-as-code/#probe/ticketperson/17)　[条件に届かない 65,059](https://muratataturo.github.io/japan-law-as-code/#probe/ticketperson/1)　[個別確認 9,240](https://muratataturo.github.io/japan-law-as-code/#probe/ticketperson/395)　[情報不足 118](https://muratataturo.github.io/japan-law-as-code/#probe/ticketperson/75617)　[入力エラー 16](https://muratataturo.github.io/japan-law-as-code/#probe/ticketperson/75732)
+- Lean 照合 75,600 回　[ticket_person_full](../proofs/JapanLaw.lean#L4275)　[ticket_young_dominates](../proofs/JapanLaw.lean#L4281)　[ticket_at_sixteen](../proofs/JapanLaw.lean#L4283)　[ticket_no_permit](../proofs/JapanLaw.lean#L4284)　[ticket_international](../proofs/JapanLaw.lean#L4286)　[ticket_light_exception](../proofs/JapanLaw.lean#L4288)　[ticket_drunk_drugs](../proofs/JapanLaw.lean#L4291)　[ticket_cause](../proofs/JapanLaw.lean#L4294)　[ticket_pending](../proofs/JapanLaw.lean#L4297)
+
+### ticketnotice
+
+**青切符を書面で告知する際の例外**　[実装](../src/rules/ticket.ts#L230)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.126.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+氏名・住所・番号の入力は不要です。警察官が反則者があると認めた後の扱いです。交通巡視員による告知、書面の受領拒否やその後の手続は別に確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketnotice-ordinary)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketnotice-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketnotice-bad)
+- 出典付きの例　[警察官が反則者と認め、本人確認もできた](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketnotice-ordinary)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/tetsuzuki/tsukoku.html)
+- 生成方法　居所と氏名の確認5区分、逃亡のおそれ3区分の全15通り。片方だけで除外が決まる例も検査
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/ticketnotice/1)　[条件に届かない 13](https://muratataturo.github.io/japan-law-as-code/#probe/ticketnotice/2)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/ticketnotice/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/ticketnotice/18)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/ticketnotice/19)
+- Lean 照合 15 回　[ticket_notice_only](../proofs/JapanLaw.lean#L4307)　[ticket_notice_one](../proofs/JapanLaw.lean#L4309)　[ticket_notice_escape](../proofs/JapanLaw.lean#L4311)
+
+### ticketsend
+
+**反則金の通告書の送付費用**　[実装](../src/rules/ticket.ts#L304)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.127.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路交通法127条により、反則金と併せて通告する費用の要否を確認します。送付方法による金額や領収手数料は計算しません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketsend-post)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketsend-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketsend-bad)
+- 出典付きの例　[元と同じ種別。出頭も仮納付もなし](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketsend-post)　[参照資料](https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf#page=1)
+- 生成方法　警察本部長の判断4区分と出頭・仮納付4区分を交差。異なる種別への通告では同条1項の費用を加えない
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/ticketsend/3)　[条件に届かない 12](https://muratataturo.github.io/japan-law-as-code/#probe/ticketsend/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/ticketsend/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/ticketsend/5)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/ticketsend/22)
+- Lean 照合 16 回　[ticket_post_only](../proofs/JapanLaw.lean#L4316)　[ticket_no_other_post](../proofs/JapanLaw.lean#L4320)　[ticket_post_exempt](../proofs/JapanLaw.lean#L4322)
+
+### ticketcredit
+
+**仮納付した反則金の充当と返還**　[実装](../src/rules/ticket.ts#L371)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.129.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+法129条1項の仮納付が済み、手続が有効な場合に、元の仮納付額の扱いだけを確認します。放置違反金の仮納付、実際の入金日、口座は扱いません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketcredit-same)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketcredit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketcredit-bad)
+- 出典付きの例　[公示後に無免許が判明し告知を是正](https://muratataturo.github.io/japan-law-as-code/#logs/public/ticketcredit-correction)　[参照資料](https://www.courts.go.jp/assets/hanrei/hanrei-pdf-22973.pdf#page=2)
+- 生成方法　仮納付後の手続6区分を納付の効果・返還・別件の通告の3列と照合。未確定と効力の争いは保留
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/ticketcredit/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/ticketcredit/4)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/ticketcredit/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/ticketcredit/8)
+- Lean 照合 6 回　[ticket_refund_unique](../proofs/JapanLaw.lean#L4328)　[ticket_after_pending](../proofs/JapanLaw.lean#L4332)　[ticket_after_changed](../proofs/JapanLaw.lean#L4336)
 
 ### careturn
 

@@ -1664,6 +1664,46 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'ticketperson': {
+      const category = ['cycle', 'small', 'light', 'other'][y] ?? 'car'
+      const qualification = ['valid', 'international', 'restricted', 'none', 'suspended', 'unsure'][y - 4]
+      const expected = Number(raw[5])
+      const d = decide(kind, {
+        age: x,
+        vehicle: category,
+        ...(qualification ? { permit: qualification } : {}),
+        condition: ['clear', 'alcohol', 'drunk', 'drugs', 'unsure'][z],
+        cause: ['none', 'separate', 'caused', 'unsure'][u],
+        basis: ['listed', 'outside', 'unsure'][v],
+      })
+      equal(d.status, ['unmet', 'met', 'review'][expected])
+      assert.deepEqual(d.values, expected === 2 ? {} : { covers: expected }, line)
+      break
+    }
+    case 'ticketnotice': {
+      const d = decide(kind, {
+        identity: ['both', 'place', 'name', 'neither', 'unsure'][x],
+        risk: ['absent', 'present', 'unsure'][y],
+      })
+      equal(d.status, ['unmet', 'met', 'review'][z])
+      assert.deepEqual(d.values, z === 2 ? {} : { covers: z }, line)
+      break
+    }
+    case 'ticketsend': {
+      const d = decide(kind, {
+        origin: ['same', 'other', 'none', 'unsure'][x],
+        appearance: ['attended', 'prepaid', 'neither', 'unsure'][y],
+      })
+      equal(d.status, ['unmet', 'met', 'review'][z])
+      assert.deepEqual(d.values, z === 2 ? {} : { charge: z }, line)
+      break
+    }
+    case 'ticketcredit': {
+      const d = decide(kind, { after: ['same', 'other', 'none', 'waiting', 'unsure', 'disputed'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      assert.deepEqual(d.values, y ? { counts: z, refund: u, separate: v } : {}, line)
+      break
+    }
     case 'parkamount': {
       const r = decide(kind, {
         violation: ['specialStop', 'standing', 'specialPark', 'parking', 'timed'][x],
@@ -3055,6 +3095,10 @@ try {
   assert.equal(counts.childmore, 28119)
   assert.equal(counts.childrank, 29216)
   assert.equal(counts.childdrop, 4017)
+  assert.equal(counts.ticketperson, 126 * 10 * 5 * 4 * 3)
+  assert.equal(counts.ticketnotice, 15)
+  assert.equal(counts.ticketsend, 16)
+  assert.equal(counts.ticketcredit, 6)
   assert.equal(counts.parkamount, 15)
   assert.equal(counts.parkday, 2922)
   assert.equal(counts.parkuse, 180)
