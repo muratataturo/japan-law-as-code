@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { BookOpenText, ChevronDown, FileText, Info, ListChecks } from 'lucide-react'
-import { streetGuides } from '../../src/consult/street-guides.ts'
+import type { Notes } from '../../src/consult/step-guidance.ts'
 import { tradeSteps, showNotice, noticeExample, exampleLabel } from '../../src/consult/trade-guides.ts'
 import type { Guide } from '../../src/consult/guides.ts'
 import { CopyButton } from '../ui.tsx'
@@ -23,9 +23,15 @@ function Example() {
     </details>
   )
 }
-type WithSteps = Extract<Guide, { trade: true } | { street: true }>
+type WithSteps = Extract<Guide, { trade: true }> | (Guide & Notes)
+export function hasSteps(topic: Guide): topic is WithSteps {
+  return 'trade' in topic || hasPoints(topic)
+}
+export function hasPoints(topic: Guide): topic is Guide & Notes {
+  return 'steps' in topic && Array.isArray(topic.steps) && topic.steps.length >= 2
+}
 function steps(topic: WithSteps) {
-  return 'street' in topic ? streetGuides[topic.id].steps : tradeSteps[topic.id]
+  return 'trade' in topic ? tradeSteps[topic.id] : topic.steps
 }
 function Lines({ topic, offset = 0 }: { topic: WithSteps; offset?: number }) {
   return (
@@ -72,7 +78,9 @@ export function StepsAnswer({
     <article
       aria-label={topic.title}
       className={
-        'trade-answer' + ('street' in topic ? ' street-answer' : '') + (compact ? ' trade-quick' : '')
+        'trade-answer' +
+        ('street' in topic ? ' street-answer' : 'employment' in topic ? ' record-answer' : '') +
+        (compact ? ' trade-quick' : '')
       }
       data-guide={id}
     >

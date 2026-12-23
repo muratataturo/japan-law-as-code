@@ -1,10 +1,27 @@
 import { useId, useRef, useState } from 'react'
+import { recordSubjects } from '../../src/router/enrollment.ts'
 import type { suppliedSubject } from '../../src/consult/subject-details.ts'
 import { CopyButton } from '../ui.tsx'
-import { ArrowRight, Check, Plus, Pencil, NotebookPen } from 'lucide-react'
+import {
+  ArrowRight,
+  Check,
+  Plus,
+  Pencil,
+  NotebookPen,
+  Landmark,
+  BriefcaseBusiness,
+  Building2,
+  Circle,
+  CircleCheck,
+} from 'lucide-react'
 import { checkDetail, detailQuestion, type DetailPrompt } from '../../src/consult/missing-details.ts'
 import './more-details.css'
 
+const schemeIcons = new Map([
+  [recordSubjects.employee, Landmark],
+  [recordSubjects.job, BriefcaseBusiness],
+  [recordSubjects.office, Building2],
+] as [string, typeof Landmark][])
 export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: string) => void }) {
   const [text, setText] = useState('')
   const [compact, collapse] = useState(false)
@@ -16,6 +33,7 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
   const valid = !!question && !error
   const retained = prompt.retain
   const topic = retained?.kind === 'subject'
+  const scheme = retained?.topic === 'recordScheme'
   function suggest(value: string) {
     setText(value)
     collapse(topic && !!value)
@@ -32,7 +50,7 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
   }
   return (
     <form
-      className={'ev-details' + (topic ? ' with-subject' : '')}
+      className={'ev-details' + (topic ? ' with-subject' : '') + (scheme ? ' record-choices' : '')}
       onSubmit={(e) => {
         e.preventDefault()
         commit()
@@ -42,7 +60,8 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
         <div className="detail-choices" role="group" aria-label="補足の候補">
           {retained.choices.map(({ detail, label, hint }) => {
             const selected = text === detail
-            const Icon = selected ? Check : Plus
+            const Icon = (scheme && schemeIcons.get(detail)) || (selected ? Check : Plus)
+            const State = selected ? CircleCheck : Circle
             return (
               <button
                 key={label}
@@ -51,11 +70,12 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
                 aria-pressed={selected}
                 onClick={() => suggest(selected ? '' : detail)}
               >
-                <Icon size={15} aria-hidden="true" />
+                <Icon size={scheme ? 19 : 15} aria-hidden="true" />
                 <span>
                   {label}
                   {hint && <small>{hint}</small>}
                 </span>
+                {scheme && <State className="record-state" size={18} aria-hidden="true" />}
               </button>
             )
           })}

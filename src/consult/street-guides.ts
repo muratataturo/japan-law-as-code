@@ -1,17 +1,5 @@
-import type { Guidance } from './guides.ts'
 import type { StreetGuide } from '../router/street.ts'
-
-type Point = readonly [string, string]
-type Notes = Guidance & { steps: readonly Point[] }
-function explain(
-  title: string,
-  steps: readonly [Point, Point, ...Point[]],
-  limit: string,
-  refs: string[],
-  sources: Guidance['sources'],
-): Notes {
-  return { title, steps, answer: steps.map(([k, t]) => k + '　' + t).join('\n'), limit, refs, sources }
-}
+import { explain, type Notes } from './step-guidance.ts'
 const user =
   '車を使う権限があり、運行を管理している人です。通常は車検証の使用者欄を確認します。運転者と同じ人のこともあります。'
 const driver =

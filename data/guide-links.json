@@ -1774,5 +1774,29 @@
   "landTerm": {
     "title": "坂出市「地籍調査の用語解説」筆界と所有権界",
     "url": "https://www.city.sakaide.lg.jp/soshiki/nourinsuisan/chiseki-yougo.html"
+  },
+  "npsQualify": {
+    "title": "日本年金機構「自身の被保険者記録について確認を請求するときの手続き」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha2/20120524.html"
+  },
+  "npsCoverageFinder": {
+    "title": "日本年金機構「厚生年金保険・健康保険適用事業所情報を検索できます」",
+    "url": "https://www.nenkin.go.jp/service/kounen/jigyosho/jigyoshokensaku.html"
+  },
+  "npsPromotion": {
+    "title": "日本年金機構「厚生年金保険・健康保険などの適用促進に向けた取り組み」",
+    "url": "https://www.nenkin.go.jp/service/kounen/info/torikumi/20150120.html"
+  },
+  "jobRecordCheck": {
+    "title": "厚生労働省「雇用保険の加入手続はきちんとなされていますか！」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147331.html"
+  },
+  "jobRecordLocal": {
+    "title": "千葉労働局「雇用保険の加入手続の有無の確認について」",
+    "url": "https://jsite.mhlw.go.jp/chiba-roudoukyoku/hourei_seido_tetsuzuki/koyou_hoken/hourei_seido/koyou.html"
+  },
+  "parentNoRule": {
+    "title": "茨城労働局「育児休業や介護休業をとりたい」",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/shurouchu/worker_b/qa_wkaigo.html"
   }
 }

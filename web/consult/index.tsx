@@ -26,6 +26,7 @@ import { StopPayment } from './consumer-help.tsx'
 import { emergency } from '../../src/consult/immediate.ts'
 import { contextGuides } from '../../src/consult/context-guides.ts'
 import { guidesFor, otherNotices } from '../../src/consult/guides.ts'
+import { hasSteps } from './trade.tsx'
 import { GuideList } from './guides.tsx'
 import { ResidentResult, ResidentNext, matchesResidentGuide } from './resident.tsx'
 import { hasTaxAgenda } from './tax-agenda.tsx'
@@ -863,7 +864,7 @@ function Single({
                     (current.matches.length
                       ? 'どのテーマから確認しますか？'
                       : guides.length
-                        ? guides.length === 1 && ('trade' in guides[0] || 'street' in guides[0])
+                        ? guides.length === 1 && hasSteps(guides[0])
                           ? guides[0].title
                           : '公的資料で確認できること'
                         : current.notices?.length && directoryFor(current.question).length
@@ -1009,8 +1010,7 @@ function Single({
                         session.rule.id === 'salary' ||
                         separate.some(
                           (g) =>
-                            'trade' in g ||
-                            'street' in g ||
+                            hasSteps(g) ||
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||

@@ -141,7 +141,7 @@ export const workScenarios = {
     limit:
       '通常の育児休業の案内です。産後休業や出生時育児休業とは別です。申出の記録を残し、必要に応じて都道府県労働局の雇用環境・均等部（室）などに相談を。',
     refs: ['familycare.5.1', 'familycare.6.1'],
-    sources: ['childLeave'],
+    sources: ['childLeave', 'parentNoRule'],
   },
   'care-entry': {
     title: '介護休業は対象家族の状態、契約期間と労使協定を確認します',

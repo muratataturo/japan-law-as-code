@@ -1,3 +1,4 @@
+import { enrollmentGuides } from '../../router/enrollment.ts'
 import { pensionClauses, pensionPurposes } from './pension-purposes.ts'
 
 // A present or past insurance affiliation is often given to explain who is
@@ -278,7 +279,12 @@ export function pensionQuestions(
   ) {
     if (!askEmployee) drop('kosei')
     if (!askNational) drop('national')
-    if (!askEmployee && !askNational)
+    if (
+      !askEmployee &&
+      !askNational &&
+      (!enrollmentGuides(q).size ||
+        /未納期間|納付済|年金定期便|ねんきん|決定請求|裁定請求|受給手続|国民年金/.test(q))
+    )
       notices.push('加入記録の照合や受給の請求手続は年金事務所でご確認ください。')
   }
   if (/変遷|過去の.{0,28}保険料|歴代の?保険料|保険料の?推移/.test(q) && !/202[67]年度|令和[89]年度/.test(q)) {

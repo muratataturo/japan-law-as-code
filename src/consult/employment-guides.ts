@@ -1,6 +1,8 @@
 import { situationalAdvice, workAdvice } from './work-advice.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { workDesks, deskAnswers } from './named-subjects.ts'
+import { enrollmentAdvice } from './enrollment-guides.ts'
+import { enrollmentGuides } from '../router/enrollment.ts'
 import { scenarioAnswers, workScenarios } from './work-scenarios.ts'
 import {
   onTrial,
@@ -151,6 +153,7 @@ export const employmentAdvice = {
     refs: ['elder.8.1', 'elder.9.1'],
     sources: ['pensionEmployer'],
   },
+  ...enrollmentAdvice,
   ...workScenarios,
   ...workAdvice,
 } satisfies Record<string, Guidance>
@@ -175,6 +178,7 @@ export function employmentAnswers(q: string, help = workplaceHelp(q)) {
     topics.add('work-renewal')
     topics.add('renewal-notice')
   }
+  for (const k of enrollmentGuides(q)) topics.add(k)
   scenarioAnswers(q, (id) => topics.add(id))
   careAnswers(q, (id) => topics.add(id))
   deskAnswers(q, (id) => topics.add(id))
