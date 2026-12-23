@@ -10,11 +10,15 @@ export type Journey = {
   question: string
   cases: string[]
   reuse?: Record<string, string>
+  // By default the full mapping is used. A conditional path or an already
+  // linked value can limit a transfer to an explicitly listed subset.
+  reuseKeys?: Record<string, string[]>
 }
 
 export const journeys: Journey[] = [
   {
     id: 'average-first',
+    reuseKeys: { offamount: ['payKind', 'check', 'fixedPay'] },
     question: '休業初日は2026年6月29日で毎月20日締め。平均賃金の算定期間と最低保障額、休業手当はいくら？',
     cases: ['avgspan-june', 'avgwage-monthly', 'offamount-monthly'],
     reuse: {
@@ -32,6 +36,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'average-three',
+    reuseKeys: { fireamount: ['payKind', 'check', 'spanDays', 'fixedPay'] },
     question: '平均賃金と解雇予告手当はいくら？11日前に通告された。',
     cases: ['avgwage-notice', 'fireamount-notice'],
     reuse: {
@@ -59,6 +64,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'average-two-totals',
+    reuseKeys: { fireamount: ['payKind', 'dailyYen'] },
     question: '休業手当と解雇予告手当はそれぞれいくら？',
     cases: ['offamount-three', 'fireamount-instant'],
     reuse: {
@@ -1910,6 +1916,7 @@ export function scenarioDigest(j: Journey) {
     id: j.id,
     question: j.question,
     reuse: j.reuse ?? {},
+    ...(j.reuseKeys ? { reuseKeys: j.reuseKeys } : {}),
     cases: parts(j).map(({ id, rule, facts, status, expected }) => ({ id, rule, facts, status, expected })),
   })
 }
