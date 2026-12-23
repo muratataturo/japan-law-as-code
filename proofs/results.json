@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 567,
-  "rows": 2528773,
+  "theorems": 582,
+  "rows": 2528893,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -302,7 +302,11 @@
     "loadlength": 4356,
     "loadwidth": 4356,
     "loadheight": 375,
-    "loadmass": 210
+    "loadmass": 210,
+    "copyrequest": 40,
+    "copyentry": 24,
+    "copywide": 13,
+    "familywide": 43
   },
   "byRule": {
     "accassist": 5,
@@ -370,6 +374,9 @@
     "cooling": 734,
     "coolnotice": 30,
     "copay": 7308,
+    "copyentry": 24,
+    "copyrequest": 39,
+    "copywide": 13,
     "court-day": 2191,
     "crashaid": 45,
     "crashcase": 45,
@@ -411,6 +418,7 @@
     "familyexempt": 240,
     "familyhours": 36008,
     "familynight": 240,
+    "familywide": 43,
     "feeding": 241,
     "fileday": 20,
     "finalpay": 366,
@@ -622,6 +630,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "e69583bd50f12c1a861564d429b102592ba22383e56937376fada9088a6c2ce1",
-  "witnessHash": "786146dc5543af4e62ce018cee374efb8c5d956e966a6afffc543b56508cca56"
+  "proofHash": "8ffe244954586752c3cc441efa927a86f1556978d27d7f80682b6b8663a3a8e3",
+  "witnessHash": "e8ce9ddd69cfd05939d48ac74466e043501abf3c2ae7417a96c49ffe6607d7f2"
 }

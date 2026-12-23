@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　316ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　320ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2918 件のうち、出典付きは 726 件です。公的設例 60 件、公的資料を基に設定した例 615 件、公表事例を再構成した例 51 件に分かれます。残り 2192 件は独自に作成しました。出典と補足資料は計 337 点です。
-- 収録した 2226 項のうち 985 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,738,651 件には、項目の欠落 11,974 件、入力エラー 260,660 件、個別確認 425,127 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 567 件です。TypeScript との比較は 2,528,773 行、延べ 2,770,057 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 536 種類中 536 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2982 件のうち、出典付きは 746 件です。公的設例 60 件、公的資料を基に設定した例 635 件、公表事例を再構成した例 51 件に分かれます。残り 2236 件は独自に作成しました。出典と補足資料は計 344 点です。
+- 収録した 2279 項のうち 1006 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,738,828 件には、項目の欠落 12,005 件、入力エラー 260,687 件、個別確認 425,162 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 582 件です。TypeScript との比較は 2,528,893 行、延べ 2,770,176 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 552 種類中 552 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -114,6 +114,10 @@
 | [民法の期間計算](https://muratataturo.github.io/japan-law-as-code/#rule/period) | [民法第140条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.140.1) | [2 / 10](#period) | [46,771](https://muratataturo.github.io/japan-law-as-code/#results/rule/period) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/period) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/period) |
 | [出生届・死亡届](https://muratataturo.github.io/japan-law-as-code/#rule/registry) | [戸籍法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.43.1) | [2 / 6](#registry) | [2,933](https://muratataturo.github.io/japan-law-as-code/#results/rule/registry) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/registry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/registry) |
 | [婚姻適齢](https://muratataturo.github.io/japan-law-as-code/#rule/marriage) | [民法第731条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.731.1) | [2 / 6](#marriage) | [22,812](https://muratataturo.github.io/japan-law-as-code/#results/rule/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/marriage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/marriage) |
+| [住民票・除票の写しを請求する資格](https://muratataturo.github.io/japan-law-as-code/#rule/copyrequest) | [住民基本台帳法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12.1) | [6 / 19](#copyrequest) | [55](https://muratataturo.github.io/japan-law-as-code/#results/rule/copyrequest) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/copyrequest) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/copyrequest) |
+| [住民票の続柄・本籍・個人番号の表示](https://muratataturo.github.io/japan-law-as-code/#rule/copyentry) | [住民基本台帳法第12条第5項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12.5) | [5 / 16](#copyentry) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/copyentry) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/copyentry) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/copyentry) |
+| [住民票の写しの広域交付](https://muratataturo.github.io/japan-law-as-code/#rule/copywide) | [住民基本台帳法第12条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12_4.1) | [4 / 13](#copywide) | [26](https://muratataturo.github.io/japan-law-as-code/#results/rule/copywide) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/copywide) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/copywide) |
+| [戸籍証明書の広域交付](https://muratataturo.github.io/japan-law-as-code/#rule/familywide) | [戸籍法第120条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.120_2.1) | [5 / 16](#familywide) | [65](https://muratataturo.github.io/japan-law-as-code/#results/rule/familywide) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/familywide) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/familywide) |
 | [飲酒の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/alcohol) | [二十歳未満ノ者ノ飲酒ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/drinking.1.1) | [1 / 4](#alcohol) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/alcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/alcohol) |
 | [喫煙の年齢制限](https://muratataturo.github.io/japan-law-as-code/#rule/tobacco) | [二十歳未満ノ者ノ喫煙ノ禁止ニ関スル法律第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/smoking.1.1) | [1 / 4](#tobacco) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/tobacco) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/tobacco) |
 | [住所・氏名の変更登記](https://muratataturo.github.io/japan-law-as-code/#rule/landname) | [不動産登記法第76条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/property.76_5.1) | [1 / 6](#landname) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/landname) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/landname) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/landname) |
@@ -861,6 +865,54 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### copyrequest
+
+**住民票・除票の写しを請求する資格**　[実装](../src/rules/copies.ts#L68)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+現在の住民票を備える市区町村、または除票を保存する市区町村での申請経路を確かめます。一般の個人向け窓口手続です。公用・職務上請求、支援措置、特別な記録の取扱いは窓口で確認してください。
+
+- 公開ログ 19件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyrequest-self)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyrequest-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyrequest-invalid)
+- 出典付きの例　[今の同一世帯員が請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyrequest-house)　[参照資料](https://www.city.bunkyo.lg.jp/b013/p000198/index.html)
+- 生成方法　現在・転出等・死亡と請求者の組み合わせを表にし、第三者の理由を全列挙。
+- 各区分の件数と先頭の入力　[条件に届かない 5](https://muratataturo.github.io/japan-law-as-code/#probe/copyrequest/8)　[計算結果 20](https://muratataturo.github.io/japan-law-as-code/#probe/copyrequest/1)　[個別確認 14](https://muratataturo.github.io/japan-law-as-code/#probe/copyrequest/9)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/copyrequest/4)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/copyrequest/26)
+- Lean 照合 39 回　[copies_self](../proofs/JapanLaw.lean#L4056)　[copies_house_current](../proofs/JapanLaw.lean#L4059)　[copies_house_previous](../proofs/JapanLaw.lean#L4061)　[copies_search](../proofs/JapanLaw.lean#L4065)　[copies_petition](../proofs/JapanLaw.lean#L4070)　[copies_dead](../proofs/JapanLaw.lean#L4075)
+
+### copyentry
+
+**住民票の続柄・本籍・個人番号の表示**　[実装](../src/rules/copies.ts#L195)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12.5)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+住民票の写しの記載項目を1つずつ確認します。本人等が請求できることや、必要な情報が記録されていることを前提にします。外国人住民の固有の記載は扱いません。一般の個人向け窓口手続です。公用・職務上請求、支援措置、特別な記録の取扱いは窓口で確認してください。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyentry-name)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyentry-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyentry-invalid)
+- 出典付きの例　[住所地で世帯主と続柄を指定](https://muratataturo.github.io/japan-law-as-code/#logs/public/copyentry-name)　[参照資料](https://www.city.bunkyo.lg.jp/b013/p000301.html)
+- 生成方法　請求経路と記載項目を掛け合わせ、追加審査・省略・請求・保留の別表で照合。
+- 各区分の件数と先頭の入力　[条件を満たす 11](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/1)　[条件に届かない 5](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/6)　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/13)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/21)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/25)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/copyentry/26)
+- Lean 照合 24 回　[copies_mark_hidden](../proofs/JapanLaw.lean#L4085)　[copies_mark_finding](../proofs/JapanLaw.lean#L4089)　[copies_domicile](../proofs/JapanLaw.lean#L4093)　[copies_relation](../proofs/JapanLaw.lean#L4094)
+
+### copywide
+
+**住民票の写しの広域交付**　[実装](../src/rules/copies.ts#L331)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/resident.12_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066)　[一覧へ](#ルールから探す)
+
+住所地以外の市区町村で、住基ネットを使って住民票の写しを請求する場合の要件です。一般の個人向け窓口手続です。公用・職務上請求、支援措置、特別な記録の取扱いは窓口で確認してください。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/copywide-self)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/copywide-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/copywide-invalid)
+- 出典付きの例　[本人が住所地以外で請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/copywide-self)　[参照資料](https://www.city.bunkyo.lg.jp/b013/p000200.html)
+- 生成方法　書類・同一世帯・代理・本人確認の組み合わせを広域住民票の対象表で照合。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/copywide/3)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/copywide/4)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/copywide/5)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/copywide/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/copywide/18)
+- Lean 照合 13 回　[copies_desk_resident](../proofs/JapanLaw.lean#L4104)　[copies_desk_agent](../proofs/JapanLaw.lean#L4112)　[copies_desk_kind](../proofs/JapanLaw.lean#L4115)　[copies_desk_proof](../proofs/JapanLaw.lean#L4118)
+
+### familywide
+
+**戸籍証明書の広域交付**　[実装](../src/rules/copies.ts#L404)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/registry.120_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000224/20260903_508AC0000000027)　[一覧へ](#ルールから探す)
+
+本籍地以外の指定市区町村で、住民票の広域交付とは別に戸籍証明書等を請求する場合の基本条件です。一般の個人向け窓口手続です。公用・職務上請求、支援措置、特別な記録の取扱いは窓口で確認してください。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/familywide-self)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/familywide-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/familywide-invalid)
+- 出典付きの例　[記載されている本人の戸籍謄本](https://muratataturo.github.io/japan-law-as-code/#logs/public/familywide-self)　[参照資料](https://www.city.bunkyo.lg.jp/b013/p007524.html)
+- 生成方法　戸籍の種類、直系・配偶者・兄弟姉妹、請求方法と本人確認の全経路。
+- 各区分の件数と先頭の入力　[条件を満たす 9](https://muratataturo.github.io/japan-law-as-code/#probe/familywide/3)　[条件に届かない 21](https://muratataturo.github.io/japan-law-as-code/#probe/familywide/4)　[個別確認 13](https://muratataturo.github.io/japan-law-as-code/#probe/familywide/5)　[情報不足 15](https://muratataturo.github.io/japan-law-as-code/#probe/familywide/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/familywide/57)
+- Lean 照合 43 回　[copies_desk_registry](../proofs/JapanLaw.lean#L4108)　[copies_desk_agent](../proofs/JapanLaw.lean#L4112)　[copies_desk_kind](../proofs/JapanLaw.lean#L4115)　[copies_desk_proof](../proofs/JapanLaw.lean#L4118)
 
 ### loadlength
 

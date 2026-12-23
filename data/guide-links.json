@@ -1870,5 +1870,29 @@
   "cargoFuk": {
     "title": "福岡県警　分割できない貨物の制限外積載許可",
     "url": "https://www.police.pref.fukuoka.jp/kotsu/kotsukisei/kyoka/010.html"
+  },
+  "copyFAQ": {
+    "title": "文京区　住民票・除票の記載と各種証明の違い",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000301.html"
+  },
+  "copyWide": {
+    "title": "文京区　住所地以外での住民票の交付",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000200.html"
+  },
+  "copyLocal": {
+    "title": "文京区　住民票の写し・除票の窓口と請求できる人",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000198/index.html"
+  },
+  "copyKiosk": {
+    "title": "文京区　コンビニ交付の対象と利用時間",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000250.html"
+  },
+  "copyFamily": {
+    "title": "文京区　戸籍証明書等の広域交付",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p007524.html"
+  },
+  "copyPurpose": {
+    "title": "文京区　第三者請求の理由と確認書類",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000199.html"
   }
 }

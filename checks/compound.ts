@@ -2105,6 +2105,128 @@ export const roadsideExamples: ConsultExample[] = [
   },
 ]
 
+export const copiesExamples: ConsultExample[] = [
+  {
+    question: '住民票の広域交付と戸籍謄本の広域交付を利用したい',
+    expected: ['copywide', 'familywide'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      familywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '戸籍謄本と住民票の広域交付の条件を調べたい',
+    expected: ['familywide', 'copywide'],
+    fields: {
+      familywide: { paper: null, who: null, photo: null },
+      copywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '戸籍の附票と住民票を広域交付で取れますか',
+    expected: ['familywide', 'copywide'],
+    fields: {
+      familywide: { paper: null, who: null, photo: null },
+      copywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '本籍入りの住民票を広域交付で取れますか。戸籍謄本も広域交付で取れますか',
+    expected: ['copywide', 'familywide'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      familywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '代理人が住民票の広域交付と戸籍謄本の広域交付を申請したい',
+    expected: ['copywide', 'familywide'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      familywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '年収5000万円の税金と住民票の広域交付について',
+    expected: ['salary', 'copywide'],
+    fields: { copywide: { paper: null, who: null, photo: null } },
+    gross: 50000000,
+  },
+  {
+    question: '亡くなった父の除票を請求したい。年収5000万の税金も知りたい',
+    expected: ['copyrequest', 'salary'],
+    fields: { copyrequest: { record: 'dead', caller: null, purpose: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と自分の住民票に本籍を表示したい',
+    expected: ['salary', 'copyentry'],
+    fields: { copyentry: { channel: null, mark: 'domicile' } },
+    gross: 50000000,
+  },
+  {
+    question: '他の市で祖父の改製原戸籍謄本を取れますか。年収5000万の税金も教えて',
+    expected: ['familywide', 'salary'],
+    fields: { familywide: { paper: null, who: null, photo: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と住民票と戸籍謄本の広域交付を教えて',
+    expected: ['salary', 'copywide', 'familywide'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      familywide: { paper: null, who: null, photo: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '車庫証明の距離と住民票の広域交付の条件を確認したい',
+    expected: ['garagefit', 'copywide'],
+    fields: {
+      garagefit: { applicability: null, metres: null, offroad: null, access: null, whole: null, right: null },
+      copywide: { paper: null, who: null, photo: null },
+    },
+  },
+  {
+    question: '住民票の広域交付と、トラックに積める荷物の重量の上限',
+    expected: ['copywide', 'loadmass'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      loadmass: { vehicle: null, capacity: null, mode: null, weight: null },
+    },
+  },
+  {
+    question: '自分の住民票に続柄を記載したい。トラックの積載物の幅も知りたい',
+    expected: ['copyentry', 'loadwidth'],
+    fields: {
+      copyentry: { channel: null, mark: 'relation' },
+      loadwidth: { vehicle: 'car', mode: null, base: null, extent: null, first: null, second: null },
+    },
+  },
+  {
+    question: '広域交付で戸籍謄本と住民票の写し、さらに年収5000万円のそれぞれの税金を確認したい',
+    expected: ['copywide', 'familywide', 'salary'],
+    fields: {
+      copywide: { paper: null, who: null, photo: null },
+      familywide: { paper: null, who: null, photo: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '住民票の広域交付と車庫証明の適用地域を教えて',
+    expected: ['copywide', 'garagearea'],
+    fields: { copywide: { paper: null, who: null, photo: null }, garagearea: { district: null } },
+  },
+  {
+    question: '自分の住民票の写しを請求したい。労働時間と休憩時間の下限も知りたい',
+    expected: ['copyrequest', 'break'],
+    fields: {
+      copyrequest: { record: null, caller: 'self', purpose: null },
+      break: { work: null, rest: null, applicability: null },
+    },
+  },
+]
+
 export const cargoExamples: ConsultExample[] = [
   {
     question: '積載物の長さと幅の上限',
@@ -8502,6 +8624,7 @@ export const compoundExamples = [
   ...parkingExamples,
   ...garageExamples,
   ...roadsideExamples,
+  ...copiesExamples,
   ...cargoExamples,
   ...householdsExamples,
   ...collectionExamples,

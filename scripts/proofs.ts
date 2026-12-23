@@ -1768,6 +1768,54 @@ function compare(line: string) {
       assert.deepEqual(r.values, { totalLimit, loadLimit, overall: bed + height }, line)
       break
     }
+    case 'copyrequest': {
+      const [record, caller, purpose, needed, route] = raw.map(Number)
+      const check = route === 5 ? evaluate : decide
+      const r = check(kind, {
+        record: ['current', 'former', 'dead', 'review'][record],
+        caller: ['self', 'house', 'agent', 'other', 'review'][caller],
+        ...(needed ? { purpose: ['right', 'public', 'reason', 'search', 'review'][purpose] } : {}),
+      })
+      equal(r.status, ['unmet', 'calculated', 'calculated', 'calculated', 'review', 'invalid'][route])
+      assert.deepEqual(
+        r.values,
+        route > 3 ? {} : { ownRequest: +(route === 1), byAgent: +(route === 2), byPetition: +(route === 3) },
+        line,
+      )
+      break
+    }
+    case 'copyentry': {
+      const r = decide(kind, {
+        channel: ['ordinary', 'wide', 'former', 'other', 'past', 'review'][x],
+        mark: ['relation', 'domicile', 'number', 'code'][y],
+      })
+      equal(r.status, ['unmet', 'met', 'calculated', 'review'][z])
+      assert.deepEqual(r.values, z === 3 ? {} : { specify: +(z === 1), additionalReview: +(z === 2) }, line)
+      break
+    }
+    case 'copywide':
+    case 'familywide': {
+      const [a, b, c, recordOK, personOK, outcome] = raw.map(Number)
+      const forFamily = kind === 'familywide'
+      const paper = (
+        forFamily
+          ? ['full', 'archive', 'original', 'extract', 'history', 'unsupported', 'review']
+          : ['current', 'domicile', 'removed', 'extract', 'review']
+      )[a]
+      const who = (
+        forFamily
+          ? ['self', 'spouse', 'line', 'other', 'agent', 'mail', 'review']
+          : ['self', 'house', 'agent', 'other', 'review']
+      )[b]
+      const r = decide(kind, {
+        paper,
+        ...(recordOK ? { who } : {}),
+        ...(personOK ? { photo: ['valid', 'none', 'review'][c] } : {}),
+      })
+      equal(r.status, ['unmet', 'met', 'review'][outcome])
+      assert.deepEqual(r.values, outcome === 2 ? {} : { widePossible: outcome }, line)
+      break
+    }
     case 'loadmass': {
       const r = decide(kind, {
         vehicle: ['car', 'bike', 'moped', 'trailer', 'micro', 'small'][x],
@@ -2914,6 +2962,10 @@ try {
   assert.equal(counts.loadwidth, 4356)
   assert.equal(counts.loadheight, 375)
   assert.equal(counts.loadmass, 210)
+  assert.equal(counts.copyrequest, 40)
+  assert.equal(counts.copyentry, 24)
+  assert.equal(counts.copywide, 13)
+  assert.equal(counts.familywide, 43)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

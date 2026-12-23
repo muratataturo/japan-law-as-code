@@ -1203,3 +1203,17 @@ def main (args : List String) : IO Unit := do
       let g := cargoWeight k m
       for n in [1,g-1,g,g+1,g+999] do
         emit "loadmass" [k,m,n,g,n-g]
+  for r in [:4] do
+    for c in [:5] do
+      for p in [:(if copiesNeed r c then 5 else 1)] do
+        emit "copyrequest" [r,c,p,bit (copiesNeed r c),copiesRoute r c p]
+  for k in [:6] do
+    for i in [:4] do
+      emit "copyentry" [k,i,copiesMark k i]
+  for f in [false,true] do
+    for a in [:(if f then 7 else 5)] do
+      let recOK := a < (if f then 3 else 1)
+      for b in [:(if recOK then (if f then 7 else 5) else 1)] do
+        let applyOK := recOK ∧ b < (if f then 3 else 2)
+        for c in [:(if applyOK then 3 else 1)] do
+          emit (if f then "familywide" else "copywide") [a,b,c,bit (decide recOK),bit (decide applyOK),copiesDesk f a b c]

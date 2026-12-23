@@ -4041,4 +4041,83 @@ theorem cargo_weight_excess (k m g : Nat) :
 
 theorem cargo_weight_one (k m : Nat) : cargoWeight k m + 1 - cargoWeight k m = 1 := by omega
 
+-- Individual requests for resident documents. 0 refused, 1 personal, 2 agent,
+-- 3 municipal assessment, 4 manual check, 5 inconsistent. No civil servant or
+-- licensed professional powers are modelled by these constructors.
+def copiesNeed (r c : Nat) : Bool :=
+  decide (r < 3 ∧ (c = 3 ∨ (c = 1 ∧ r ≠ 0)))
+def copiesRoute (r c p : Nat) : Nat :=
+  if 3 ≤ r ∨ 4 ≤ c then 4
+  else if r = 2 ∧ c = 0 then 5
+  else if c = 2 then (if r = 2 then 4 else 2)
+  else if copiesNeed r c then (if p < 3 then 3 else if p = 3 then 0 else 4)
+  else 1
+
+theorem copies_self (r p : Nat) (h : r ≤ 1) : copiesRoute r 0 p = 1 := by
+  simp [copiesRoute,copiesNeed]
+  repeat' first | omega | split
+theorem copies_house_current (p : Nat) : copiesRoute 0 1 p = 1 := by
+  simp [copiesRoute,copiesNeed]
+theorem copies_house_previous (r p : Nat) (h : 1 ≤ r) (hr : r ≤ 2) :
+    copiesRoute r 1 p = copiesRoute r 3 p := by
+  simp [copiesRoute,copiesNeed]
+  repeat' first | omega | split
+theorem copies_search (r c : Nat) (h : copiesNeed r c = true) :
+    copiesRoute r c 3 = 0 := by
+  simp [copiesNeed] at h
+  simp [copiesRoute,copiesNeed]
+  repeat' first | omega | split
+theorem copies_petition (r c p : Nat) (h : copiesNeed r c = true) (hp : p < 3) :
+    copiesRoute r c p = 3 := by
+  simp [copiesNeed] at h
+  simp [copiesRoute,copiesNeed]
+  repeat' first | omega | split
+theorem copies_dead (p : Nat) :
+    copiesRoute 2 0 p = 5 ∧ copiesRoute 2 2 p = 4 := by
+  simp [copiesRoute]
+
+-- 0 excluded, 1 requestable, 2 separate finding, 3 unknown channel.
+def copiesMark (channel item : Nat) : Nat :=
+  if 5 ≤ channel then 3
+  else if 3 ≤ channel then (if 2 ≤ item then 0 else 2)
+  else if channel = 1 ∧ item = 1 then 0 else 1
+
+theorem copies_mark_hidden (channel item : Nat) (h : 3 ≤ channel)
+    (h' : channel < 5) (n : 2 ≤ item) : copiesMark channel item = 0 := by
+  unfold copiesMark
+  repeat' first | omega | split
+theorem copies_mark_finding (channel item : Nat) (h : 3 ≤ channel)
+    (h' : channel < 5) (n : item < 2) : copiesMark channel item = 2 := by
+  unfold copiesMark
+  repeat' first | omega | split
+theorem copies_domicile : copiesMark 0 1 = 1 ∧ copiesMark 1 1 = 0 := by decide
+theorem copies_relation : copiesMark 0 0 = 1 ∧ copiesMark 1 0 = 1 := by decide
+
+-- The family register and resident register have separate sets of eligible
+-- records and claimants. Stop before asking for identification when excluded.
+def copiesDesk (family : Bool) (paper who photo : Nat) : Nat :=
+  if paper = (if family then 6 else 4) then 2
+  else if (if family then 3 else 1) ≤ paper then 0
+  else if who = (if family then 6 else 4) then 2
+  else if (if family then 3 else 2) ≤ who then 0
+  else if photo = 0 then 1 else if photo = 1 then 0 else 2
+theorem copies_desk_resident (a b c : Nat) : copiesDesk false a b c = 1 ↔
+    a = 0 ∧ b ≤ 1 ∧ c = 0 := by
+  simp [copiesDesk]
+  repeat' first | omega | split
+theorem copies_desk_registry (a b c : Nat) : copiesDesk true a b c = 1 ↔
+    a ≤ 2 ∧ b ≤ 2 ∧ c = 0 := by
+  simp [copiesDesk]
+  repeat' first | omega | split
+theorem copies_desk_agent (c : Nat) :
+    copiesDesk false 0 2 c = 0 ∧ copiesDesk true 0 4 c = 0 := by
+  simp [copiesDesk]
+theorem copies_desk_kind (b c : Nat) :
+    copiesDesk false 1 b c = 0 ∧ copiesDesk true 4 b c = 0 := by
+  simp [copiesDesk]
+theorem copies_desk_proof (f : Bool) (a b : Nat) : copiesDesk f a b 1 ≠ 1 := by
+  unfold copiesDesk
+  cases f <;> simp
+  all_goals repeat' first | omega | split
+
 end JapanLaw

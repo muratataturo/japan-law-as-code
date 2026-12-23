@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-23",
+  "checkedOn": "2026-12-24",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -722,6 +722,92 @@
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.city.bunkyo.lg.jp/b013/p000198/index.html",
+      "examples": [
+        "copyrequest-agent",
+        "copyrequest-former",
+        "copyrequest-house"
+      ],
+      "rules": [
+        "copyrequest"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 33525,
+      "sha256": "684f1f954877615a86bdff235b43ab228933b929bf584b312a3bedb4f6a26959",
+      "htmlTitle": "住民票の写し等 | 文京区"
+    },
+    {
+      "url": "https://www.city.bunkyo.lg.jp/b013/p000199.html",
+      "examples": [
+        "copyrequest-dead",
+        "copyrequest-other"
+      ],
+      "rules": [
+        "copyrequest"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20433,
+      "sha256": "4968df91b52ac82008cf856638ffc4f0cd8d9c7ac3fde382b3cb47556c1f78e6",
+      "htmlTitle": "窓口での第三者請求の確認書類 | 文京区"
+    },
+    {
+      "url": "https://www.city.bunkyo.lg.jp/b013/p000200.html",
+      "examples": [
+        "copywide-agent",
+        "copywide-home",
+        "copywide-same",
+        "copywide-self"
+      ],
+      "rules": [
+        "copywide"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16783,
+      "sha256": "dfb0b6607cff21b4652b1fe7496a6a06418e1e43300c8a7aaa8d004bbc51908c",
+      "htmlTitle": "広域住民票 | 文京区"
+    },
+    {
+      "url": "https://www.city.bunkyo.lg.jp/b013/p000301.html",
+      "examples": [
+        "copyentry-home",
+        "copyentry-name",
+        "copyentry-old",
+        "copyentry-wide",
+        "copyrequest-search"
+      ],
+      "rules": [
+        "copyentry",
+        "copywide",
+        "familywide"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29795,
+      "sha256": "d92d2a558f1ebad2efe1e13b6c5e645aae632313ccc089732cf10a868cce6fc5",
+      "htmlTitle": "「住民票の写し等(証明書)」に関する質問・回答 | 文京区"
+    },
+    {
+      "url": "https://www.city.bunkyo.lg.jp/b013/p007524.html",
+      "examples": [
+        "familywide-agent",
+        "familywide-history",
+        "familywide-line",
+        "familywide-self",
+        "familywide-sibling"
+      ],
+      "rules": [
+        "familywide"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21801,
+      "sha256": "8bbd0e18931d827d5697f6936fe8dd071f20821d4f561dbab59e9a0d8813b3d9",
+      "htmlTitle": "【受付は午後4時まで】戸籍証明書等の広域交付 | 文京区"
+    },
+    {
       "url": "https://www.city.bunkyo.lg.jp/b022/p001470.html",
       "examples": [],
       "rules": [
@@ -922,6 +1008,19 @@
       "htmlTitle": "住所等変更登記が義務化されています｜固定資産税｜室蘭市"
     },
     {
+      "url": "https://www.city.nara.lg.jp/soshiki/17/129694.html",
+      "examples": [],
+      "rules": [
+        "copyentry",
+        "copyrequest"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 30974,
+      "sha256": "2fdc67f4035ae5bd627ec0df9147b0e79f2293eead621c6ceb82e30ec9f37882",
+      "htmlTitle": "住民票の除票の写しの交付請求について - 奈良市ホームページ（市民課）"
+    },
+    {
       "url": "https://www.city.niigata.lg.jp/kurashi/zei/siraberu/kojin/keisanrei.html",
       "examples": [
         "resbill-first",
@@ -966,8 +1065,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 38015,
-      "sha256": "f1e10f276639257035dc8398d5358a7a2b81aea729807fc4f63f7d4dd27ce093",
+      "bytes": 38004,
+      "sha256": "53465e8d0c0a4c03f91cc355b9bd7cac4853753418c170d003f1a6c2cc2630a1",
       "htmlTitle": "公的年金等からの市民税・都民税・森林環境税の特別徴収（引き落とし）&nbsp; 西東京市Web"
     },
     {
@@ -1112,6 +1211,21 @@
       "sha256": "d4e49b636d90e4d8864b8b8aa2004004b223e7ba3e18cbe4b52a76daf9fbfd18",
       "htmlTitle": "児童手当制度のご案内：静岡市公式ホームページ",
       "deliverySha256": "bd5c7d8f9e9ca271ba2a021b02fa5373ab93af863b50b4e22dfebaab8316dbfa"
+    },
+    {
+      "url": "https://www.city.shizuoka.lg.jp/s8436/s013606.html",
+      "examples": [
+        "copyentry-relation"
+      ],
+      "rules": [
+        "copyentry",
+        "copywide"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20942,
+      "sha256": "bea651ae9799b5d021e7a733c466a78a196ade36797d1da9aa39806fb682ee03",
+      "htmlTitle": "広域交付住民票の写し（静岡市以外の住民票の写し）がほしいとき：静岡市公式ホームページ"
     },
     {
       "url": "https://www.city.takashima.lg.jp/soshiki/kenkofukushibu/chojukaigoka/1/1/1444.html",

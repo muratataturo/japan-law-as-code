@@ -857,6 +857,22 @@ const prompts: Record<string, Record<string, string>> = {
     mode: '上限を調べますか？実際の荷物と比べますか？',
     weight: '今回載せる荷物の重さは合計でどれだけですか？',
   },
+  copyrequest: {
+    record: 'どの記録の写しが必要ですか？',
+    caller: 'どなたが請求しますか？',
+    purpose: 'どのような理由で必要ですか？',
+  },
+  copyentry: { channel: '住民票か除票の写しを、どう請求しますか？', mark: '写しに何を載せたいですか？' },
+  copywide: {
+    paper: '住所地以外でどの証明を取りますか？',
+    who: '窓口に行くのはどなたですか？',
+    photo: '必要な本人確認書類を提示できますか？',
+  },
+  familywide: {
+    paper: '本籍地以外でどの証明を取りますか？',
+    who: '窓口で請求する人の資格は？',
+    photo: '顔写真付きの本人確認書類を提示できますか？',
+  },
   lessonready: {
     group: '更新のお知らせにある講習区分はどれですか？',
     timing: '今は更新期間内で、窓口の手続を始める前ですか？',

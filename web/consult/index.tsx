@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
+import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
 import { CargoResult } from './cargo.tsx'
+import { copiesIds } from '../../src/router/copies.ts'
 import { cargoIds } from '../../src/router/cargo.ts'
 import { RoadsideResult } from './roadside.tsx'
 import { GarageSummary } from './garage.tsx'
@@ -165,6 +167,7 @@ function Closing({
   show,
   edit,
   details,
+  compareMark,
   open,
   change,
   national,
@@ -176,6 +179,7 @@ function Closing({
   show: () => void
   edit: (key: string) => void
   details: () => void
+  compareMark: (facts: Facts) => void
   open: (key: string) => void
   change: (id: string) => void
   national: (amount: number) => void
@@ -256,6 +260,24 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const documentCheck = copiesIds.has(rule.id)
+  const copyLabel = documentCheck
+    ? decision.status === 'unmet'
+      ? 'この手続では対象外'
+      : decision.values.byPetition || decision.values.additionalReview
+        ? '市区町村の審査が必要'
+        : decision.status === 'calculated'
+          ? '申請する人と必要書類'
+          : decision.status === 'met'
+            ? '基本条件を満たす'
+            : null
+    : null
+  const copyTone =
+    decision.status === 'unmet'
+      ? 'outside'
+      : decision.values.byPetition || decision.values.additionalReview
+        ? 'amber'
+        : 'blue'
   const loadOver = cargoIds.has(rule.id) && decision.status === 'unmet'
   const banCheck = rule.id === 'roadtime' && (decision.status === 'met' || decision.status === 'unmet')
   const banApplies = banCheck && decision.status === 'met'
@@ -283,18 +305,25 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (banCheck
-            ? decision.status === 'met'
-              ? 'outside'
-              : 'blue'
-            : garageProcedure
-              ? 'blue'
-              : loadOver || failedCondition || expired || notCarried
+          (copyLabel
+            ? copyTone
+            : banCheck
+              ? decision.status === 'met'
                 ? 'outside'
-                : statusTone(decision.status))
+                : 'blue'
+              : garageProcedure
+                ? 'blue'
+                : loadOver || failedCondition || expired || notCarried
+                  ? 'outside'
+                  : statusTone(decision.status))
         }
       >
-        {banCheck || districtResult ? (
+        {copyLabel ? (
+          <span className="badge">
+            {copyTone === 'blue' ? <Scale size={16} /> : <TriangleAlert size={16} />}
+            {copyLabel}
+          </span>
+        ) : banCheck || districtResult ? (
           <span className="badge">
             {banApplies ? <TriangleAlert size={16} /> : <Scale size={16} />}
             {districtResult ? '適用地域の照合' : banApplies ? '保管場所法11条の禁止' : '保管場所法11条の確認'}
@@ -356,6 +385,10 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <CopiesResult rule={rule} d={decision} facts={session.facts} />
+      {rule.id === 'copyentry' && stage === 'ready' && (
+        <CopyMarks rule={rule} facts={session.facts} inspect={compareMark} />
+      )}
       <CargoResult d={decision} facts={session.facts} />
       <RoadsideResult d={decision} facts={session.facts} />
       <GarageSummary decision={decision} facts={session.facts} />
@@ -944,6 +977,9 @@ function Single({
                   expanded={!context}
                   headed={!missing && !context && !current.matches.length}
                 />
+                {!context && !missing && !current.matches.length && (
+                  <CopiesNext guides={guides} choose={choose} />
+                )}
                 {!context && !missing && <ResidentNext guides={guides} choose={choose} />}
                 {!!helpNotices.length && (
                   <div className="plan-notices">
@@ -1172,6 +1208,7 @@ function Single({
                           else go({ kind: 'dialog', session: start(getRule(id)!) })
                         }}
                         details={() => openDetails(session.rule.id, session.facts)}
+                        compareMark={(facts) => openDetails('copyentry', facts)}
                       />
                     )}
                   </div>
