@@ -1,0 +1,7 @@
+{"id":"ogaki-1","area":"道路の維持","title":"塀を建てる前の境界確認","tag":"vague","expected":[],"guides":[],"note":"公道との境界か民地間かが不明。","gap":"土地境界"}
+{"id":"ogaki-2","area":"道路の維持","title":"路面にある危険な穴","tag":"issue","expected":[],"guides":["road-damage"],"note":"危険の通報先を案内する。"}
+{"id":"ogaki-3","area":"道路の維持","title":"市の道路の舗装を要望","tag":"issue","expected":[],"guides":["road-office"],"note":"修繕や整備の依頼先は案内できる。","gap":"工事の採否"}
+{"id":"ogaki-4","area":"道路の維持","title":"私道の舗装希望","tag":"scope","expected":[],"guides":[],"note":"私道の施工や補助を市道の維持義務に当てはめない。","gap":"私道舗装の補助"}
+{"id":"ogaki-5","area":"道路の維持","title":"側溝の整備の依頼","tag":"issue","expected":[],"guides":["road-office"],"note":"道路施設の場合の整備の依頼先を案内する。","gap":"公道の設備かの確認"}
+{"id":"ogaki-6","area":"道路の維持","title":"側溝の詰まりや清掃の要望","tag":"issue","expected":[],"guides":["road-maintenance-view-drainage-cleaning"],"note":"公道排水のための設備かを確かめ、管理者へ案内する。"}
+{"id":"ogaki-7","area":"道路の維持","title":"路肩の草刈りの依頼","tag":"issue","expected":[],"guides":["road-maintenance-view-plants"],"note":"道路に影響する草木の管理の相談先を案内する。"}

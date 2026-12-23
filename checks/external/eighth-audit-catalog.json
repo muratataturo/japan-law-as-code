@@ -1,0 +1,3785 @@
+{
+  "reference": {
+    "version": "b461a179bf3d0f50013660bc7a566aa049639c13",
+    "rules": {
+      "accassist": {
+        "name": "労災申請と事業主の協力",
+        "fields": {
+          "difficulty": {
+            "type": "choice",
+            "label": "申請で困っていること",
+            "choices": {
+              "refused": "会社が労災と認めず証明を拒否",
+              "unregistered": "強制適用だが会社が未手続",
+              "retired": "事故後に退職した",
+              "assistance": "事故のため本人が手続をするのが困難",
+              "unsure": "ほかの事情・分からない"
+            }
+          }
+        },
+        "primary": "accidentRules.23.2",
+        "scope": "強制適用事業で働く民間の労働者の手続です。労働者性、任意適用、特別加入、通勤や業務との因果関係、給付決定は別に確認します。",
+        "source": {
+          "sha256": "2f83f31bf8691f8bccfa5dbfad48ba8c0539748bfa6b5d8db5b5d9364a188cd8",
+          "url": "https://laws.e-gov.go.jp/law/330M50002000022/20261130_508M60000100160",
+          "label": "労働者災害補償保険法施行規則第23条第2項",
+          "revision": "330M50002000022_20261130_508M60000100160"
+        }
+      },
+      "bargain": {
+        "name": "労働組合との団体交渉の拒否",
+        "fields": {
+          "bargainingParty": {
+            "type": "choice",
+            "label": "交渉を求めた人",
+            "choices": {
+              "representative": "その使用者が雇用する労働者の代表者",
+              "individual": "個人として面談を求めた",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "bargainingReason": {
+            "type": "choice",
+            "label": "団体交渉への対応",
+            "choices": {
+              "without": "正当な理由がない拒否と確認済み",
+              "with": "正当な理由がある拒否と確認済み",
+              "disputed": "理由の正当性に争いがある・日程調整中",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "会社が理由を述べただけで、正当な理由があると決めないでください。"
+          }
+        },
+        "primary": "union.7.1",
+        "scope": "一般の民間企業と労働組合法上の労働組合を前提に、不当労働行為のうち指定した類型を確認します。争いのある事実、使用者性・組合資格や救済の可否は労働委員会などで確認してください。交渉の対象事項、拒否理由の正当性や不誠実な対応の事実認定はしません。",
+        "source": {
+          "sha256": "f3b4ca3bf5eea66a525b81060e5370ef58d9a761a3c148121e6c3751b3f1ed31",
+          "url": "https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046",
+          "label": "労働組合法第7条第1項",
+          "revision": "324AC0000000174_20260624_508AC0000000046"
+        }
+      },
+      "benefitlimit": {
+        "name": "健康保険給付の請求時効",
+        "fields": {
+          "trigger": {
+            "type": "date",
+            "label": "対象日",
+            "help": "休業は該当する1日。一時金は出産日、高額療養費は診療月のいずれかの日を選びます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "給付と起算の条件",
+            "choices": {
+              "sick": "傷病手当金・労務不能だった1日",
+              "maternity": "出産手当金・出産のために休んだ1日",
+              "birth": "出産育児一時金・出産日",
+              "high": "高額療養費・診療月と支払月が同じ",
+              "review": "別の給付・月をまたぐ支払い・時効の更新など"
+            }
+          }
+        },
+        "primary": "health.193.1",
+        "scope": "協会けんぽの通常の時効について2年の暦上の末日を示します。傷病手当金・出産手当金は日ごとに確認します。末日の休日・到達時刻、やむを得ない事情・時効の更新などの最終判断は保険者にご確認ください。",
+        "source": {
+          "sha256": "530e81ccd1b3797f09275ad4a5d140c39ca9fa8449db8c2cbb620030b5afa1b9",
+          "url": "https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087",
+          "label": "健康保険法第193条第1項",
+          "revision": "211AC0000000070_20261001_507AC0000000087"
+        }
+      },
+      "building": {
+        "name": "建物賃貸借の期間",
+        "fields": {
+          "months": {
+            "type": "integer",
+            "label": "合意した契約期間",
+            "unit": "か月",
+            "min": 1,
+            "max": 1200
+          },
+          "kind": {
+            "type": "choice",
+            "label": "契約の種類",
+            "choices": {
+              "standard": "普通建物賃貸借",
+              "fixed": "定期建物賃貸借の要件を確認済み",
+              "review": "定期借家の説明や一時使用等に疑問がある"
+            }
+          }
+        },
+        "primary": "lease.29.1",
+        "scope": "合意した期間について、借地借家法第29条第1項の扱いを確認します。定期借家契約の有効性や、更新・退去の可否は別の問題です。",
+        "source": {
+          "sha256": "25d0cbe156cd9dd766ea3c8edf73d5ec4f8dae0b07245eece46dc247c494af33",
+          "url": "https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048",
+          "label": "借地借家法第29条第1項",
+          "revision": "403AC0000000090_20260521_504AC0000000048"
+        }
+      },
+      "childage": {
+        "name": "児童手当の年齢の区切り",
+        "fields": {
+          "born": {
+            "type": "date",
+            "label": "子どもの生年月日"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "児童の条件",
+            "choices": {
+              "standard": "国内に住む通常の児童・年齢の区切りのみ",
+              "review": "国外・施設入所・監護関係が不明など"
+            }
+          }
+        },
+        "primary": "childPay.3.1",
+        "scope": "通常の個人受給について、現行法で生年月日から年齢の区切りだけを示します。将来の制度や受給資格を保証しません。第3子以降の額は3歳で変わりません。",
+        "source": {
+          "sha256": "11a128c767105ffe51abc9515e2c50842f760878ba1f25b744955fe96b7cfa7c",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068",
+          "label": "児童手当法第3条第1項",
+          "revision": "346AC0000000073_20250601_504AC0000000068"
+        }
+      },
+      "childamount": {
+        "name": "児童手当の月額",
+        "fields": {
+          "underThree": {
+            "type": "integer",
+            "label": "3歳の誕生月までの人数",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "支給対象で、3歳の誕生月までの区分に入る人数です。"
+          },
+          "older": {
+            "type": "integer",
+            "label": "3歳の誕生月を過ぎた支給人数",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "3歳の誕生月の翌月から、18歳に達した後の最初の年度末まで。"
+          },
+          "siblings": {
+            "type": "integer",
+            "label": "多子加算で数える年長のきょうだい",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "支給対象年齢を過ぎて22歳到達後の最初の年度末までで、監護相当・生計費負担等を確認した人数だけです。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "認定済みの児童ときょうだい",
+            "choices": {
+              "standard": "個人受給・年齢区分と多子加算の認定人数を確認済み",
+              "review": "施設入所・国外・人数や生計関係が未確認"
+            }
+          }
+        },
+        "primary": "childPay.6.1",
+        "scope": "2024年10月分以降の通常の個人受給。出生順で数え、認定された年長のきょうだいも多子加算の順位に含めます。支給額が変わる月は認定済みの区分で入力してください。",
+        "source": {
+          "sha256": "980564c8f0b0a6efc674c5706b47a8f00133c12e94c93628dfba09296a68e58c",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068",
+          "label": "児童手当法第6条第1項",
+          "revision": "346AC0000000073_20250601_504AC0000000068"
+        }
+      },
+      "cooling": {
+        "name": "クーリング・オフ",
+        "fields": {
+          "method": {
+            "type": "choice",
+            "label": "取引の種類",
+            "choices": {
+              "door": "訪問販売",
+              "phone": "電話勧誘販売",
+              "service": "特定継続的役務提供",
+              "purchase": "訪問購入",
+              "chain": "連鎖販売取引",
+              "work": "業務提供誘引販売取引",
+              "online": "通信販売"
+            }
+          },
+          "start": {
+            "type": "date",
+            "label": "確認済みの起算日",
+            "help": "原則は適式な法定書面の受領日。連鎖販売で再販売商品購入が特定負担の場合、最初の引渡しが後ならその日です。"
+          },
+          "sent": {
+            "type": "date",
+            "label": "通知を発した日"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "適用の前提",
+            "choices": {
+              "standard": "適用関係・起算日確認済み、妨害等なし",
+              "review": "不備・妨害・適用除外・起算日に疑問がある"
+            }
+          }
+        },
+        "primary": "sale.9.1",
+        "scope": "対象取引・起算日を確認済みの場合に、通常の8日または20日の暦日を比較します。妨害、書面不備、適用除外や期間経過後の他の救済は別に確認します。",
+        "source": {
+          "sha256": "1457aade62d62e3ca9431d48c431a1f26defb36862ac904956c3c2028f241ddb",
+          "url": "https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064",
+          "label": "特定商取引に関する法律第9条第1項",
+          "revision": "351AC0000000057_20260812_508AC0000000064"
+        }
+      },
+      "equalpart": {
+        "name": "パート・有期の均等待遇",
+        "fields": {
+          "shortKind": {
+            "type": "choice",
+            "label": "雇用契約の区分",
+            "choices": {
+              "short": "短時間労働者に該当",
+              "fixed": "有期雇用労働者に該当",
+              "both": "短時間かつ有期",
+              "other": "どちらでもない・適用除外",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "同じ事業所の通常の労働者より週の所定労働時間が短いか、期間の定めがある契約かを確認します。"
+          },
+          "sameDuties": {
+            "type": "choice",
+            "label": "業務と責任の程度",
+            "choices": {
+              "same": "業務内容も責任の程度も同じ",
+              "different": "業務内容か責任の程度に違いがある",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "sameRange": {
+            "type": "choice",
+            "label": "今後の職務・配置の変更範囲",
+            "choices": {
+              "same": "雇用終了まで職務・配置の変更範囲も同じ見込み",
+              "different": "職務・配置の変更範囲に違いがある見込み",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "現在の勤務地の一致だけで判断せず、事業所の慣行や今後の転勤、異動などを確認します。"
+          }
+        },
+        "primary": "partTime.9.1",
+        "scope": "パートタイム・有期雇用労働法上の短時間・有期雇用労働者について確認します。公務員や船員、派遣先の比較、具体的な金額や契約の効力の判断は対象外です。対比する通常の労働者が特定できている前提です。",
+        "source": {
+          "sha256": "d0eb9d373e726fb28d9ec6702ba3a93a26ff3eb2088357c56e872d4bf21e93ae",
+          "url": "https://laws.e-gov.go.jp/law/405AC0000000076/20261001_507AC0000000063",
+          "label": "短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律第9条第1項",
+          "revision": "405AC0000000076_20261001_507AC0000000063"
+        }
+      },
+      "finalpay": {
+        "name": "退職時の賃金と金品返還",
+        "fields": {
+          "afterRequest": {
+            "type": "integer",
+            "label": "請求後の経過日数",
+            "unit": "日",
+            "min": 0,
+            "max": 36500,
+            "help": "請求を基準に数えた支払日・返還日までの日数です。退職日からの日数ではありません。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "請求内容と日数の確認",
+            "choices": {
+              "standard": "争いのない賃金・金品で日数を確認済み",
+              "review": "未請求、退職金、係争、日数や休日の確認が必要"
+            }
+          }
+        },
+        "primary": "labor.23.1",
+        "scope": "死亡・退職後に権利者が請求した通常の賃金・金品のうち争いのない部分。法定の起算と休日等を確認済みの日数を比較します。退職金は除きます。",
+        "source": {
+          "sha256": "b9e3e77bb135fec26c87861032853ea2484773e5a87520aa237e1140c7a9c797",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第23条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "income": {
+        "name": "所得税の累進税率",
+        "fields": {
+          "taxable": {
+            "type": "integer",
+            "label": "所得控除後の総所得金額",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000,
+            "help": "千円未満の端数を処理する前の額です。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "課税の前提",
+            "choices": {
+              "standard": "居住者・総合課税のみ・特例なし",
+              "review": "税額控除・分離課税・山林・退職所得・高額所得の特例等を含む"
+            }
+          }
+        },
+        "primary": "income.89.1",
+        "scope": "2026年分の居住者の総合課税分で税額控除がない場合の所得税と復興特別所得税です。給与年収や売上を直接入れないでください。源泉徴収額や予定納税額を精算した最終納付額は計算しません。",
+        "source": {
+          "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607",
+          "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+          "label": "所得税法第89条第1項",
+          "revision": "340AC0000000033_20261201_508AC0000000012"
+        }
+      },
+      "jobcover": {
+        "name": "雇用保険の加入条件",
+        "fields": {
+          "weekly": {
+            "type": "integer",
+            "label": "週の所定労働時間",
+            "unit": "分",
+            "min": 0,
+            "max": 10080,
+            "help": "実績や残業を除く所定時間。20時間なら1,200分です。"
+          },
+          "prospect": {
+            "type": "integer",
+            "label": "継続雇用の見込み",
+            "unit": "日",
+            "min": 0,
+            "max": 36500,
+            "help": "同じ事業主のもとで、更新の見込みも含めます。無期など31日以上が確実なら31日で判定できます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "働き方",
+            "choices": {
+              "standard": "適用事業の通常の労働者・特例なし",
+              "review": "学生・日雇い・複数事業所・不明"
+            }
+          }
+        },
+        "primary": "employment.6.1",
+        "scope": "基準日現在、適用事業で働く通常の労働者の2条件を確認します。学生、日雇い、季節、過去の雇用実績による例外、複数事業所の特例は別です。",
+        "source": {
+          "sha256": "95aa6e6ba8f5e149d052c5453033bbc5a54d6860072b37ab2e8943cec6dacbb2",
+          "url": "https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032",
+          "label": "雇用保険法第6条第1項",
+          "revision": "349AC0000000116_20260513_507AC0000000032"
+        }
+      },
+      "kosei": {
+        "name": "厚生年金の加入年齢",
+        "fields": {
+          "age": {
+            "type": "integer",
+            "label": "現在の満年齢",
+            "unit": "歳",
+            "min": 0,
+            "max": 130,
+            "help": "年齢到達日の境界では、年齢を公的な記録で確認してください。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "勤務と事業所",
+            "choices": {
+              "standard": "適用事業所の通常の常用従業員",
+              "review": "短時間・臨時・任意加入・不明"
+            }
+          }
+        },
+        "primary": "employeePension.9.1",
+        "scope": "厚生年金の適用事業所で常用される通常の従業員で、法定の適用除外がない場合の70歳未満の要件です。健康保険は別制度です。",
+        "source": {
+          "sha256": "b6d60076c940d784c07c092f6879cf7b608740a61654ed816250e84459ed6a1c",
+          "url": "https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074",
+          "label": "厚生年金保険法第9条第1項",
+          "revision": "329AC0000000115_20261201_507AC0000000074"
+        }
+      },
+      "leave": {
+        "name": "年次有給休暇",
+        "fields": {
+          "months": {
+            "type": "integer",
+            "label": "基準日時点の継続勤務",
+            "unit": "か月",
+            "min": 0,
+            "max": 1200,
+            "help": "6、18、30か月…と、雇入れからの満月数を指定します。"
+          },
+          "total": {
+            "type": "integer",
+            "label": "算定期間の全労働日",
+            "unit": "日",
+            "min": 0,
+            "max": 366
+          },
+          "attended": {
+            "type": "integer",
+            "label": "出勤扱いの日数",
+            "unit": "日",
+            "min": 0,
+            "max": 366,
+            "help": "業務災害による療養や育児休業など、出勤とみなす期間を含めます。"
+          },
+          "minutes": {
+            "type": "integer",
+            "label": "週所定労働時間",
+            "unit": "分",
+            "min": 1,
+            "max": 10080,
+            "help": "30時間は1,800分です。"
+          },
+          "period": {
+            "type": "choice",
+            "label": "労働日数を定める単位",
+            "choices": {
+              "weekly": "1週間",
+              "annual": "週以外（年間日数で入力）"
+            }
+          },
+          "days": {
+            "type": "integer",
+            "label": "所定労働日数",
+            "unit": "日",
+            "min": 1,
+            "max": 366
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "算定の前提",
+            "choices": {
+              "standard": "通常の基準日・出勤日を整理済み",
+              "review": "前倒し付与や出勤扱いに不明点がある"
+            }
+          }
+        },
+        "primary": "labor.39.1",
+        "scope": "通常の基準日に新たに発生する日数です。出勤みなしや除外日を反映した日数を使います。繰越残高、斉一的取扱い、前倒し付与は対象外です。",
+        "source": {
+          "sha256": "8ead939b6f819cd407423ca7f10027dcf8a33f89573b5d38985b90f5e27f0c5b",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第39条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "mail-return": {
+        "name": "通信販売の返品",
+        "fields": {
+          "received": {
+            "type": "date",
+            "label": "商品の引渡日"
+          },
+          "terms": {
+            "type": "choice",
+            "label": "返品特約と適用関係",
+            "choices": {
+              "none": "特約なし・他の例外なし",
+              "terms": "返品特約の表示あり",
+              "review": "表示や商品・取引に不明点がある"
+            }
+          }
+        },
+        "primary": "sale.15_3.1",
+        "scope": "広告を見て申し込んだ通常の通信販売の商品が対象です。返品特約、契約不適合、誤認表示、事業用取引等がある場合は別途確認します。",
+        "source": {
+          "sha256": "a6bc3fab5f2fc83029e561655aaf3b2a9a21ff03434f31e312dab471d439fcea",
+          "url": "https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064",
+          "label": "特定商取引に関する法律第15条の3第1項",
+          "revision": "351AC0000000057_20260812_508AC0000000064"
+        }
+      },
+      "onestop": {
+        "name": "ふるさと納税のワンストップ特例",
+        "fields": {
+          "filingRoute": {
+            "type": "choice",
+            "label": "確定申告と住民税申告",
+            "choices": {
+              "none": "確定申告不要制度の対象で、どちらの申告もしない",
+              "income": "所得税の確定申告をする（医療費控除・還付申告なども含む）",
+              "local": "個人住民税の申告書を提出する",
+              "must": "確定申告が必要・申告不要制度の対象外",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "recipients": {
+            "type": "integer",
+            "label": "寄附先の自治体数",
+            "unit": "団体",
+            "min": 1,
+            "max": 2500,
+            "help": "同じ自治体に何度寄附しても1団体です。都道府県と市区町村を合わせて数えます。"
+          },
+          "noticeState": {
+            "type": "choice",
+            "label": "寄附先ごとの申請と住所",
+            "choices": {
+              "all": "各寄附について申請・必要な変更手続が全て完了",
+              "missing": "未申請、または受付・手続に未確認の点がある",
+              "mismatch": "通知先に1月1日の住所地と異なる市区町村がある",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "全ての申請が期限内に受理され、必要な住所変更なども反映されたかを確かめます。"
+          }
+        },
+        "primary": "localTax.root_7.8",
+        "scope": "2026年中の特例控除対象のふるさと納税について、申告の有無、寄附先の自治体の数、各団体への申請と翌年1月1日の住所を確認します。上限額、自己負担額、個別の申請の到着、寄附先の指定は確認しません。",
+        "source": {
+          "sha256": "cff1f36907f549320ae9c6b7cc04a69035065f770b2e8e0c84a7c198bb395d3d",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法附則第7条第8項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "parententry": {
+        "name": "有期契約と育休の対象",
+        "fields": {
+          "contractEnd": {
+            "type": "choice",
+            "label": "雇用契約の見通し",
+            "choices": {
+              "open": "無期契約",
+              "continuing": "有期・終了が明らかではない",
+              "ending": "有期・1歳6か月到達日までの終了が明らか"
+            },
+            "help": "更新後の契約も含み、申出時点の実態で判断します。"
+          },
+          "agreement": {
+            "type": "choice",
+            "label": "労使協定による除外",
+            "choices": {
+              "none": "除外に該当しない",
+              "excluded": "有効な協定による除外に該当"
+            },
+            "help": "継続雇用1年未満、申出から1年内の雇用終了が明らか、週2日以下のいずれかで、実際に協定で除外している場合です。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "対象者と契約の確認",
+            "choices": {
+              "standard": "1歳未満・日々雇用ではなく契約と協定を確認済み",
+              "review": "対象・更新の実態・協定が不明"
+            }
+          }
+        },
+        "primary": "familycare.5.1",
+        "scope": "1歳未満の子を育てる日々雇用以外の労働者。契約期間と有効な労使協定による除外だけを確認します。",
+        "source": {
+          "sha256": "2ee9d42b9e3c08348c2115cc7ac4dedabc1567a6c2966e578515c6eaf3a639b2",
+          "url": "https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063",
+          "label": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第5条第1項",
+          "revision": "403AC0000000076_20261001_507AC0000000063"
+        }
+      },
+      "pensionpay": {
+        "name": "年金の定期振込日",
+        "fields": {
+          "coveredDay": {
+            "type": "date",
+            "label": "対象月に含まれる日",
+            "help": "その月の日付を1日選びます。日付のうち年と月だけを使います。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "支払いの種類",
+            "choices": {
+              "standard": "受給中の通常の定期払い",
+              "review": "初回・変更・支給停止など"
+            }
+          }
+        },
+        "primary": "pension.18.3",
+        "scope": "老齢基礎年金の通常の支払。対象月以後の最初の支払期の15日を土日・祝日で調整します。初回入金や金融機関独自の休業は対象外です。",
+        "source": {
+          "sha256": "418ceb052b24d4012b25c0a537a58ef5a0c8d2cb623b39135ac7b60fdd8fb21e",
+          "url": "https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074",
+          "label": "国民年金法第18条第3項",
+          "revision": "334AC0000000141_20261001_507AC0000000074"
+        }
+      },
+      "resexit": {
+        "name": "退職時の住民税の一括徴収",
+        "fields": {
+          "applicability": {
+            "type": "choice",
+            "label": "旧勤務先での徴収と支払い",
+            "choices": {
+              "standard": "給与から徴収中で転職先に引き継がず、予定した金額を全額支払い",
+              "review": "継続・死亡・一部未払・差押え・不明点などあり"
+            }
+          },
+          "timing": {
+            "type": "choice",
+            "label": "退職した月と一括徴収の申出",
+            "choices": {
+              "requested": "6〜12月・本人が所定の申出をした",
+              "absent": "6〜12月・本人の申出なし",
+              "winter": "1〜4月・申出の有無を問わない",
+              "last": "5月・今の年度の最終月",
+              "review": "給与の支払を受けなくなった月や必要な申出が不明"
+            },
+            "help": "退職で給与の支払を受けなくなる月です。支払日がずれる場合は、勤務先に異動の扱いを確認してください。"
+          },
+          "balance": {
+            "type": "integer",
+            "label": "翌月以降の未徴収税額",
+            "unit": "円",
+            "min": 100,
+            "max": 1000000000,
+            "help": "今の年度分のうち、退職の翌月から5月までの残りの月割額を合計します。"
+          },
+          "payable": {
+            "type": "integer",
+            "label": "5月31日までに支払われる給与・退職手当等",
+            "unit": "円",
+            "min": 0,
+            "max": 100000000000,
+            "help": "今の徴収期間の終わりの5月31日までに、旧勤務先から支払われる対象額です。税引き後の手取りや年収ではありません。"
+          }
+        },
+        "primary": "localTax.321_5.2",
+        "scope": "給与から住民税を特別徴収中で、退職して旧勤務先から通常の給与を受けなくなった場合です。翌月以降の残額について、旧勤務先の一括徴収義務を確認します。税額そのものや退職所得の計算は行いません。",
+        "source": {
+          "sha256": "fba034ab300070fff372e07b213932293480a4873b86e5a79e3c494841d2cf29",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法第321条の5第2項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "resplace": {
+        "name": "転居した年の個人住民税の課税先",
+        "fields": {
+          "applicability": {
+            "type": "choice",
+            "label": "転居と住民登録",
+            "choices": {
+              "standard": "国内で1回転居し、実際の住所と住民票が一致",
+              "review": "複数回の転居・国外転出・登録と実態のずれ・その他不明"
+            }
+          },
+          "fiscal": {
+            "type": "integer",
+            "label": "住民税の課税年度",
+            "unit": "年度",
+            "min": 1901,
+            "max": 2099,
+            "help": "通知書の年度です。収入のあった年とは異なります。"
+          },
+          "moved": {
+            "type": "date",
+            "label": "転居日",
+            "help": "この日から新住所で暮らし、住民登録も切り替わったものとして判定します。手続をした日とは区別してください。"
+          }
+        },
+        "primary": "localTax.318.1",
+        "scope": "国内で市区町村をまたいで一度引っ越した人の、通常の住所地課税です。指定年度と前年の対応を収録日の規定で示します。転居日から新住所を利用し、住民登録も同じ前提です。退職金への課税、過去の法改正や納付済みかは判定しません。",
+        "source": {
+          "sha256": "170294326222497fdf66992d670bab357df3f145e34ff3dfd97db1a243cdddf8",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法第318条第1項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "salary": {
+        "name": "年収と税金の内訳",
+        "fields": {
+          "profile": {
+            "type": "choice",
+            "label": "収入と控除の前提",
+            "choices": {
+              "standard": "給与のみ・扶養やほかの控除なし",
+              "example": "2026年・給与のみの仮定で試す",
+              "review": "別の年・事業所得・扶養などがある"
+            },
+            "help": "2026年に日本に住む成人で、給与のみ、配偶者・扶養親族なしのケースです。"
+          },
+          "gross": {
+            "type": "integer",
+            "label": "給与年収",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000,
+            "help": "税金・保険料を引く前の年間の給与・賞与です。源泉徴収票の「支払金額」を確認してください。"
+          },
+          "insurance": {
+            "type": "integer",
+            "label": "社会保険料控除",
+            "unit": "円",
+            "min": 0,
+            "max": 330000000,
+            "help": "その年に負担した控除対象額です。源泉徴収票などで確認してください。0円を選ぶと社会保険料を引かない試算になります。"
+          },
+          "locality": {
+            "type": "choice",
+            "label": "住民税の計算",
+            "choices": {
+              "taito": "東京都台東区を例に含める",
+              "defer": "地域の税額は保留する"
+            },
+            "help": "2026年の所得に対する2027年度分です。1月1日の住所地によって税率や均等割などが異なります。"
+          }
+        },
+        "primary": "income.89.1",
+        "scope": "2026年分の日本の居住者で、独立して生計を立てる成人の給与だけを扱います。配偶者・扶養親族なし。基礎控除・社会保険料控除と住民税の調整控除以外の控除、所得金額調整控除、非課税の特例は含めません。地域の税は2027年1月1日に東京都台東区に住所がある例です。源泉徴収との精算前の試算です。",
+        "source": {
+          "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607",
+          "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+          "label": "所得税法第89条第1項",
+          "revision": "340AC0000000033_20261201_508AC0000000012"
+        }
+      },
+      "seniorcover": {
+        "name": "後期高齢者医療の加入年齢",
+        "fields": {
+          "age": {
+            "type": "integer",
+            "label": "基準日の満年齢",
+            "unit": "歳",
+            "min": 0,
+            "max": 130,
+            "help": "年齢の境界は公的な記録で確認してください。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "住所・広域連合の認定",
+            "choices": {
+              "ordinary": "区域内の通常の居住者・障害認定なし",
+              "recognized": "区域内居住・広域連合が障害を認定済み",
+              "review": "適用除外・認定申請中・住所地特例・不明"
+            }
+          }
+        },
+        "primary": "seniorHealth.50.1",
+        "scope": "広域連合の区域内に住所があり適用除外がない例。65〜74歳の障害による加入は広域連合の認定が必要です。障害の程度は判定しません。",
+        "source": {
+          "sha256": "81d41596862c15f5c5b39e35337ae08e29794d01ca67a81ce6c51a20605a110c",
+          "url": "https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087",
+          "label": "高齢者の医療の確保に関する法律第50条第1項",
+          "revision": "357AC0000000080_20261001_507AC0000000087"
+        }
+      },
+      "suspension": {
+        "name": "休業手当の下限",
+        "fields": {
+          "averagePay": {
+            "type": "integer",
+            "label": "確定した1日の平均賃金",
+            "unit": "円",
+            "min": 1,
+            "max": 100000000,
+            "help": "通常の日給とは異なります。労基法12条の平均賃金です。"
+          },
+          "paid": {
+            "type": "integer",
+            "label": "1日の休業手当",
+            "unit": "円",
+            "min": 0,
+            "max": 100000000
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "休業の事由と範囲",
+            "choices": {
+              "standard": "使用者の責に帰すべき事由・終日休業",
+              "review": "部分休業、不可抗力、平均賃金などに不明点あり"
+            }
+          }
+        },
+        "primary": "labor.26.1",
+        "scope": "使用者の責に帰すべき事由で丸1日休業し、確定した平均賃金が整数円のときの比率比較です。民事上の賃金全額請求や労災の休業補償は別です。",
+        "source": {
+          "sha256": "d0421370203b30be64c9a0493f220e62d9c57497ed9f99bdbe2dee7ac5a98817",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第26条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      }
+    },
+    "laws": {
+      "accidentRules.23.2": {
+        "title": "労働者災害補償保険法施行規則 第23条第2項",
+        "volume": "accidentRules",
+        "revision": "330M50002000022_20261130_508M60000100160",
+        "sha256": "555de89db21975e355d66aeca62ef0cb370c352520107dc38b3ddfe005da532a"
+      },
+      "childPay.3.1": {
+        "title": "児童手当法 第3条第1項",
+        "volume": "childPay",
+        "revision": "346AC0000000073_20250601_504AC0000000068",
+        "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796"
+      },
+      "childPay.6.1": {
+        "title": "児童手当法 第6条第1項",
+        "volume": "childPay",
+        "revision": "346AC0000000073_20250601_504AC0000000068",
+        "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796"
+      },
+      "civil.621.1": {
+        "title": "民法 第621条第1項",
+        "volume": "civil",
+        "revision": "129AC0000000089_20260624_508AC0000000045",
+        "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be"
+      },
+      "civil.622_2.1": {
+        "title": "民法 第622条の2第1項",
+        "volume": "civil",
+        "revision": "129AC0000000089_20260624_508AC0000000045",
+        "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be"
+      },
+      "contract.16.1": {
+        "title": "労働契約法 第16条第1項",
+        "volume": "contract",
+        "revision": "419AC0000000128_20200401_430AC0000000071",
+        "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73"
+      },
+      "employeePension.9.1": {
+        "title": "厚生年金保険法 第9条第1項",
+        "volume": "employeePension",
+        "revision": "329AC0000000115_20261201_507AC0000000074",
+        "sha256": "fb0a617fb39cc86f93ce02bdd9d4ad7173e52945fa25abe3abff7edc0f531cd4"
+      },
+      "employment.6.1": {
+        "title": "雇用保険法 第6条第1項",
+        "volume": "employment",
+        "revision": "349AC0000000116_20260513_507AC0000000032",
+        "sha256": "a5e5a546c99d84f824790126b50b6ee68d536b296c9540290b65b2f183aaba7b"
+      },
+      "familycare.11.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第11条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.12.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第12条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.2.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第2条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.5.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第5条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.6.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第6条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "health.193.1": {
+        "title": "健康保険法 第193条第1項",
+        "volume": "health",
+        "revision": "211AC0000000070_20261001_507AC0000000087",
+        "sha256": "823e509e1c0959fdef4ef9544f3fc75fbc143410a7faf8aee0270b7cb83feea9"
+      },
+      "income.89.1": {
+        "title": "所得税法 第89条第1項",
+        "volume": "income",
+        "revision": "340AC0000000033_20261201_508AC0000000012",
+        "sha256": "3ce3374afc83ac0f8d24597a5cef4368ca32013571d793326bf50cb29bfe91ad"
+      },
+      "labor.106.1": {
+        "title": "労働基準法 第106条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.20.1": {
+        "title": "労働基準法 第20条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.21": {
+        "title": "労働基準法 第21条",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.23.1": {
+        "title": "労働基準法 第23条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.26.1": {
+        "title": "労働基準法 第26条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.34": {
+        "title": "労働基準法 第34条",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.39.1": {
+        "title": "労働基準法 第39条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "lease.29.1": {
+        "title": "借地借家法 第29条第1項",
+        "volume": "lease",
+        "revision": "403AC0000000090_20260521_504AC0000000048",
+        "sha256": "832423746c26db078a2b19a016226642075e8ed18043efaa0bbbe360b3f110aa"
+      },
+      "localTax.294.1": {
+        "title": "地方税法 第294条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.294.2": {
+        "title": "地方税法 第294条第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.294.3": {
+        "title": "地方税法 第294条第3項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_2.1": {
+        "title": "地方税法 第317条の2第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_3.1": {
+        "title": "地方税法 第317条の3第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_6.1": {
+        "title": "地方税法 第317条の6第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.318.1": {
+        "title": "地方税法 第318条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_3.1": {
+        "title": "地方税法 第321条の3第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_3.2": {
+        "title": "地方税法 第321条の3第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_5.2": {
+        "title": "地方税法 第321条の5第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_5.3": {
+        "title": "地方税法 第321条の5第3項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.root_7.8": {
+        "title": "地方税法 第root条の7第8項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "partTime.9.1": {
+        "title": "短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律 第9条第1項",
+        "volume": "partTime",
+        "revision": "405AC0000000076_20261001_507AC0000000063",
+        "sha256": "d963492799c0627ac64a57bf9adb42e8902ea7db99f7357d2984e8038476bb1a"
+      },
+      "pension.18.3": {
+        "title": "国民年金法 第18条第3項",
+        "volume": "pension",
+        "revision": "334AC0000000141_20261001_507AC0000000074",
+        "sha256": "aaf462055bd88ae4e7ab621e9425f65ce447d4a059347bbc059e2827037c2b87"
+      },
+      "resident.22.1": {
+        "title": "住民基本台帳法 第22条第1項",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "resident.23.1": {
+        "title": "住民基本台帳法 第23条第1項",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "resident.24": {
+        "title": "住民基本台帳法 第24条",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "roadlaw.32.1": {
+        "title": "道路法 第32条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.32.2": {
+        "title": "道路法 第32条第2項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.42.1": {
+        "title": "道路法 第42条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "sale.15_3.1": {
+        "title": "特定商取引に関する法律 第15条の3第1項",
+        "volume": "sale",
+        "revision": "351AC0000000057_20260812_508AC0000000064",
+        "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d"
+      },
+      "sale.9.1": {
+        "title": "特定商取引に関する法律 第9条第1項",
+        "volume": "sale",
+        "revision": "351AC0000000057_20260812_508AC0000000064",
+        "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d"
+      },
+      "seniorHealth.50.1": {
+        "title": "高齢者の医療の確保に関する法律 第50条第1項",
+        "volume": "seniorHealth",
+        "revision": "357AC0000000080_20261001_507AC0000000087",
+        "sha256": "df2a2777ba6fa3bcf18e0684dd3abd08fde419a3218dab717bc0240577c4ebc3"
+      },
+      "traffic.57.2": {
+        "title": "道路交通法 第57条第2項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.70.1": {
+        "title": "道路交通法 第70条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.71.1": {
+        "title": "道路交通法 第71条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "union.7.1": {
+        "title": "労働組合法 第7条第1項",
+        "volume": "union",
+        "revision": "324AC0000000174_20260624_508AC0000000046",
+        "sha256": "18b7e8b7c226194c407f8182a26118afded52f4200b11e5ac6484d62d29e3b53"
+      },
+      "workrules.52_2.1": {
+        "title": "労働基準法施行規則 第52条の2第1項",
+        "volume": "workrules",
+        "revision": "322M40000100023_20260401_508M60000100057",
+        "sha256": "98b9a25e5f6f90c60d70d72709253fe6c3726379aa1e2a40e3f29ccc9d21e808"
+      }
+    }
+  },
+  "candidate": {
+    "version": "17034a99232ff1d05af5a86da53e765aa8b33d07",
+    "rules": {
+      "accassist": {
+        "name": "労災申請と事業主の協力",
+        "fields": {
+          "difficulty": {
+            "type": "choice",
+            "label": "申請で困っていること",
+            "choices": {
+              "refused": "会社が労災と認めず証明を拒否",
+              "unregistered": "強制適用だが会社が未手続",
+              "retired": "事故後に退職した",
+              "assistance": "事故のため本人が手続をするのが困難",
+              "unsure": "ほかの事情・分からない"
+            }
+          }
+        },
+        "primary": "accidentRules.23.2",
+        "scope": "強制適用事業で働く民間の労働者の手続です。労働者性、任意適用、特別加入、通勤や業務との因果関係、給付決定は別に確認します。",
+        "source": {
+          "sha256": "2f83f31bf8691f8bccfa5dbfad48ba8c0539748bfa6b5d8db5b5d9364a188cd8",
+          "url": "https://laws.e-gov.go.jp/law/330M50002000022/20261130_508M60000100160",
+          "label": "労働者災害補償保険法施行規則第23条第2項",
+          "revision": "330M50002000022_20261130_508M60000100160"
+        }
+      },
+      "bargain": {
+        "name": "労働組合との団体交渉の拒否",
+        "fields": {
+          "bargainingParty": {
+            "type": "choice",
+            "label": "交渉を求めた人",
+            "choices": {
+              "representative": "その使用者が雇用する労働者の代表者",
+              "individual": "個人として面談を求めた",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "bargainingReason": {
+            "type": "choice",
+            "label": "団体交渉への対応",
+            "choices": {
+              "without": "正当な理由がない拒否と確認済み",
+              "with": "正当な理由がある拒否と確認済み",
+              "disputed": "理由の正当性に争いがある・日程調整中",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "会社が理由を述べただけで、正当な理由があると決めないでください。"
+          }
+        },
+        "primary": "union.7.1",
+        "scope": "一般の民間企業と労働組合法上の労働組合を前提に、不当労働行為のうち指定した類型を確認します。争いのある事実、使用者性・組合資格や救済の可否は労働委員会などで確認してください。交渉の対象事項、拒否理由の正当性や不誠実な対応の事実認定はしません。",
+        "source": {
+          "sha256": "f3b4ca3bf5eea66a525b81060e5370ef58d9a761a3c148121e6c3751b3f1ed31",
+          "url": "https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046",
+          "label": "労働組合法第7条第1項",
+          "revision": "324AC0000000174_20260624_508AC0000000046"
+        }
+      },
+      "benefitlimit": {
+        "name": "健康保険給付の請求時効",
+        "fields": {
+          "trigger": {
+            "type": "date",
+            "label": "対象日",
+            "help": "休業は該当する1日。一時金は出産日、高額療養費は診療月のいずれかの日を選びます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "給付と起算の条件",
+            "choices": {
+              "sick": "傷病手当金・労務不能だった1日",
+              "maternity": "出産手当金・出産のために休んだ1日",
+              "birth": "出産育児一時金・出産日",
+              "high": "高額療養費・診療月と支払月が同じ",
+              "review": "別の給付・月をまたぐ支払い・時効の更新など"
+            }
+          }
+        },
+        "primary": "health.193.1",
+        "scope": "協会けんぽの通常の時効について2年の暦上の末日を示します。傷病手当金・出産手当金は日ごとに確認します。末日の休日・到達時刻、やむを得ない事情・時効の更新などの最終判断は保険者にご確認ください。",
+        "source": {
+          "sha256": "530e81ccd1b3797f09275ad4a5d140c39ca9fa8449db8c2cbb620030b5afa1b9",
+          "url": "https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087",
+          "label": "健康保険法第193条第1項",
+          "revision": "211AC0000000070_20261001_507AC0000000087"
+        }
+      },
+      "break": {
+        "name": "休憩時間",
+        "fields": {
+          "work": {
+            "type": "integer",
+            "label": "実労働時間",
+            "unit": "分",
+            "min": 0,
+            "max": 1440,
+            "help": "休憩を除き、残業を含めます。8時間は480分です。"
+          },
+          "rest": {
+            "type": "integer",
+            "label": "途中で自由に使えた休憩",
+            "unit": "分",
+            "min": 0,
+            "max": 1440,
+            "help": "始業前・終業後の時間は含めません。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "適用関係",
+            "choices": {
+              "standard": "通常の労働者・休憩の特例なし",
+              "review": "管理監督者・特例・待機時間などの確認が必要"
+            }
+          }
+        },
+        "primary": "labor.34.1",
+        "scope": "一般の労働者について、1日の実労働と途中で自由に使えた休憩の合計を分単位で比較します。一斉付与や労働時間規制全体は別に確認します。",
+        "source": {
+          "sha256": "1052d4eef5447252022514de2cd4986eb825f34ef04c92183611abfff69e3b64",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第34条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "building": {
+        "name": "建物賃貸借の期間",
+        "fields": {
+          "months": {
+            "type": "integer",
+            "label": "合意した契約期間",
+            "unit": "か月",
+            "min": 1,
+            "max": 1200
+          },
+          "kind": {
+            "type": "choice",
+            "label": "契約の種類",
+            "choices": {
+              "standard": "普通建物賃貸借",
+              "fixed": "定期建物賃貸借の要件を確認済み",
+              "review": "定期借家の説明や一時使用等に疑問がある"
+            }
+          }
+        },
+        "primary": "lease.29.1",
+        "scope": "合意した期間について、借地借家法第29条第1項の扱いを確認します。定期借家契約の有効性や、更新・退去の可否は別の問題です。",
+        "source": {
+          "sha256": "25d0cbe156cd9dd766ea3c8edf73d5ec4f8dae0b07245eece46dc247c494af33",
+          "url": "https://laws.e-gov.go.jp/law/403AC0000000090/20260521_504AC0000000048",
+          "label": "借地借家法第29条第1項",
+          "revision": "403AC0000000090_20260521_504AC0000000048"
+        }
+      },
+      "cancellation": {
+        "name": "消費者の解約料",
+        "fields": {
+          "fee": {
+            "type": "integer",
+            "label": "予定損害賠償額と違約金の合計",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000
+          },
+          "average": {
+            "type": "integer",
+            "label": "確認済みの平均的な損害",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "比較の前提",
+            "choices": {
+              "standard": "消費者契約・特則なし・平均損害を確認済み",
+              "review": "平均損害に争い、または適用関係が不明"
+            }
+          }
+        },
+        "primary": "consumer.9.1",
+        "scope": "同種契約の解除事由・時期等の区分に応じた平均的な損害が別途確認できている場合の差額に限ります。損害自体の認定はしません。",
+        "source": {
+          "sha256": "bac2ee57b7268e6d953a4e0de47c670c6614fc65b55c414bad5d184b5d3e6479",
+          "url": "https://laws.e-gov.go.jp/law/412AC0000000061/20260624_508AC0000000046",
+          "label": "消費者契約法第9条第1項",
+          "revision": "412AC0000000061_20260624_508AC0000000046"
+        }
+      },
+      "carecover": {
+        "name": "介護保険の加入区分",
+        "fields": {
+          "age": {
+            "type": "integer",
+            "label": "基準日の満年齢",
+            "unit": "歳",
+            "min": 0,
+            "max": 130,
+            "help": "年齢の境界は公的な記録で確認してください。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "住所と医療保険の加入",
+            "choices": {
+              "insured": "市区町村内に住所があり医療保険に加入",
+              "none": "市区町村内に住所があり医療保険に未加入",
+              "review": "適用除外・住所地特例・不明"
+            }
+          }
+        },
+        "primary": "nursingInsurance.9.1",
+        "scope": "市区町村に住所がある人の通常の被保険者区分を扱います。保険料の徴収開始月、要介護認定やサービスの利用条件は別です。",
+        "source": {
+          "sha256": "af09915ed742cd5e780a9246c9dc2b06c79aeeebf0740ea8f13d5d87b5d9e525",
+          "url": "https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098",
+          "label": "介護保険法第9条第1項",
+          "revision": "409AC0000000123_20261218_508AC0000000098"
+        }
+      },
+      "childage": {
+        "name": "児童手当の年齢の区切り",
+        "fields": {
+          "born": {
+            "type": "date",
+            "label": "子どもの生年月日"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "児童の条件",
+            "choices": {
+              "standard": "国内に住む通常の児童・年齢の区切りのみ",
+              "review": "国外・施設入所・監護関係が不明など"
+            }
+          }
+        },
+        "primary": "childPay.3.1",
+        "scope": "通常の個人受給について、現行法で生年月日から年齢の区切りだけを示します。将来の制度や受給資格を保証しません。第3子以降の額は3歳で変わりません。",
+        "source": {
+          "sha256": "11a128c767105ffe51abc9515e2c50842f760878ba1f25b744955fe96b7cfa7c",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068",
+          "label": "児童手当法第3条第1項",
+          "revision": "346AC0000000073_20250601_504AC0000000068"
+        }
+      },
+      "childamount": {
+        "name": "児童手当の月額",
+        "fields": {
+          "underThree": {
+            "type": "integer",
+            "label": "3歳の誕生月までの人数",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "支給対象で、3歳の誕生月までの区分に入る人数です。"
+          },
+          "older": {
+            "type": "integer",
+            "label": "3歳の誕生月を過ぎた支給人数",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "3歳の誕生月の翌月から、18歳に達した後の最初の年度末まで。"
+          },
+          "siblings": {
+            "type": "integer",
+            "label": "多子加算で数える年長のきょうだい",
+            "unit": "人",
+            "min": 0,
+            "max": 30,
+            "help": "支給対象年齢を過ぎて22歳到達後の最初の年度末までで、監護相当・生計費負担等を確認した人数だけです。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "認定済みの児童ときょうだい",
+            "choices": {
+              "standard": "個人受給・年齢区分と多子加算の認定人数を確認済み",
+              "review": "施設入所・国外・人数や生計関係が未確認"
+            }
+          }
+        },
+        "primary": "childPay.6.1",
+        "scope": "2024年10月分以降の通常の個人受給。出生順で数え、認定された年長のきょうだいも多子加算の順位に含めます。支給額が変わる月は認定済みの区分で入力してください。",
+        "source": {
+          "sha256": "980564c8f0b0a6efc674c5706b47a8f00133c12e94c93628dfba09296a68e58c",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068",
+          "label": "児童手当法第6条第1項",
+          "revision": "346AC0000000073_20250601_504AC0000000068"
+        }
+      },
+      "childrequest": {
+        "name": "児童手当の申請と開始月",
+        "fields": {
+          "eventDay": {
+            "type": "date",
+            "label": "出生日または転出予定日",
+            "help": "出生は出生日、転入は前の住所地で届け出た転出予定日です。"
+          },
+          "applied": {
+            "type": "date",
+            "label": "認定請求の受理日"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "申請の理由と条件",
+            "choices": {
+              "birth": "出生で新規認定・通常の市区町村申請",
+              "move": "転入で新規認定・前住所地の転出予定日を確認済み",
+              "review": "増額請求・公務員・休庁日調整・ほかの事情あり"
+            }
+          }
+        },
+        "primary": "childPay.8.2",
+        "scope": "出生や転入に伴う通常の新規認定請求。出生日または前住所地の転出予定日と受理日を使います。現行制度で、やむを得ない事情や窓口の休日調整がなく、継続して資格がある場合の開始月です。",
+        "source": {
+          "sha256": "4506ba2a77dc8b0ec0be3fc0ef77a449720b7df6a6f59fc5e035346580906320",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068",
+          "label": "児童手当法第8条第2項",
+          "revision": "346AC0000000073_20250601_504AC0000000068"
+        }
+      },
+      "cooling": {
+        "name": "クーリング・オフ",
+        "fields": {
+          "method": {
+            "type": "choice",
+            "label": "取引の種類",
+            "choices": {
+              "door": "訪問販売",
+              "phone": "電話勧誘販売",
+              "service": "特定継続的役務提供",
+              "purchase": "訪問購入",
+              "chain": "連鎖販売取引",
+              "work": "業務提供誘引販売取引",
+              "online": "通信販売"
+            }
+          },
+          "start": {
+            "type": "date",
+            "label": "確認済みの起算日",
+            "help": "原則は適式な法定書面の受領日。連鎖販売で再販売商品購入が特定負担の場合、最初の引渡しが後ならその日です。"
+          },
+          "sent": {
+            "type": "date",
+            "label": "通知を発した日"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "適用の前提",
+            "choices": {
+              "standard": "適用関係・起算日確認済み、妨害等なし",
+              "review": "不備・妨害・適用除外・起算日に疑問がある"
+            }
+          }
+        },
+        "primary": "sale.9.1",
+        "scope": "対象取引・起算日を確認済みの場合に、通常の8日または20日の暦日を比較します。妨害、書面不備、適用除外や期間経過後の他の救済は別に確認します。",
+        "source": {
+          "sha256": "1457aade62d62e3ca9431d48c431a1f26defb36862ac904956c3c2028f241ddb",
+          "url": "https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064",
+          "label": "特定商取引に関する法律第9条第1項",
+          "revision": "351AC0000000057_20260812_508AC0000000064"
+        }
+      },
+      "coolnotice": {
+        "name": "クーリング・オフの通知方法",
+        "fields": {
+          "saleKind": {
+            "type": "choice",
+            "label": "適用を確認した取引",
+            "choices": {
+              "door": "訪問販売",
+              "phone": "電話勧誘販売",
+              "service": "特定継続的役務提供"
+            }
+          },
+          "channel": {
+            "type": "choice",
+            "label": "相手への通知方法",
+            "choices": {
+              "paper": "書面を発送",
+              "online": "メールや専用フォームなどの電磁的記録を発信",
+              "oral": "通話や口頭で伝えただけ",
+              "draft": "下書き・未発信",
+              "unclear": "ほかの事情・分からない"
+            }
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "対象・通知の前提",
+            "choices": {
+              "standard": "対象取引で期間内、契約と正しい通知先を確認済み",
+              "review": "例外や不明点がある"
+            }
+          }
+        },
+        "primary": "sale.9.2",
+        "scope": "対象契約が特定され、期間内に正しい相手へ撤回・解除の意思を通知する場合。書面や電磁的記録の内容・送信先・発信の証拠が争われるときは個別に確認してください。",
+        "source": {
+          "sha256": "821236ec3090bed7b6d990f153d6a73c17e709349d686ff4ca2b02624b4b9cde",
+          "url": "https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064",
+          "label": "特定商取引に関する法律第9条第2項",
+          "revision": "351AC0000000057_20260812_508AC0000000064"
+        }
+      },
+      "crashaid": {
+        "name": "交通事故での停止と救護",
+        "fields": {
+          "rider": {
+            "type": "choice",
+            "label": "事故車両での立場",
+            "choices": {
+              "driver": "運転者・自転車の運転者",
+              "crew": "運転者以外の乗務員",
+              "passenger": "乗務員ではない同乗者",
+              "outside": "事故車両に乗っていない目撃者",
+              "unclear": "ほかの事情・分からない"
+            },
+            "help": "乗務員は運転以外の乗務を担当する人です。一般の同乗者と区別します。"
+          },
+          "setting": {
+            "type": "choice",
+            "label": "車両や業務の状況",
+            "choices": {
+              "standard": "通常の運転で72条4項の特例に該当しない",
+              "special": "救急・傷病者の運搬・乗合自動車などの業務中",
+              "unclear": "ほかの事情・分からない"
+            }
+          },
+          "victim": {
+            "type": "choice",
+            "label": "けが人の状況",
+            "choices": {
+              "injury": "けが人がいる",
+              "property": "けが人がいないと確認済みの物件事故",
+              "unclear": "けがの有無を確認できない"
+            }
+          }
+        },
+        "primary": "traffic.72.1",
+        "scope": "国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。道路交通法上の交通事故が発生し、当該車両等に関係する人の72条1項前段の原則を確認します。",
+        "source": {
+          "sha256": "f3e4bf7d5044c5b4383d382259587a6d3c0f2f3ec74c3c418ede46c14ebee473",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第72条第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "crashreport": {
+        "name": "交通事故の報告者と報告先",
+        "fields": {
+          "operator": {
+            "type": "choice",
+            "label": "運転者が報告できるか",
+            "choices": {
+              "able": "運転者が報告できる",
+              "unable": "運転者の死亡・負傷のためやむを得ず他の乗務員がいる",
+              "unknown": "他の乗務員がいない・誰ができるか不明",
+              "special": "業務を続ける車両の特例を検討中"
+            }
+          },
+          "police": {
+            "type": "choice",
+            "label": "警察官の所在",
+            "choices": {
+              "there": "事故現場に警察官がいる",
+              "absent": "現場に警察官はいない",
+              "uncertain": "確認できない"
+            }
+          }
+        },
+        "primary": "traffic.72.1",
+        "scope": "国内の道路上の事故を扱います。特定自動運行、故意の犯罪、責任割合、罰則、賠償や保険の判断は対象外です。交通事故が発生した場合の警察への報告です。保険会社や勤務先への連絡、消防への通報は別に必要になり得ます。",
+        "source": {
+          "sha256": "f3e4bf7d5044c5b4383d382259587a6d3c0f2f3ec74c3c418ede46c14ebee473",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第72条第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "designation": {
+        "name": "年休の年5日取得",
+        "fields": {
+          "grant": {
+            "type": "integer",
+            "label": "今回の法定付与日数",
+            "unit": "日",
+            "min": 0,
+            "max": 20,
+            "help": "繰越分は含めません。"
+          },
+          "credited": {
+            "type": "integer",
+            "label": "本人の請求・計画年休で取得済み",
+            "unit": "日",
+            "min": 0,
+            "max": 40,
+            "help": "この期間中に取得した対象日数。時間単位の取得は含めません。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "付与と取得の方法",
+            "choices": {
+              "standard": "通常の基準日・全日単位で取得",
+              "review": "前倒し・分割付与や半日取得等がある"
+            }
+          }
+        },
+        "primary": "labor.39.7",
+        "scope": "通常の基準日から1年のうち、本人の請求と計画年休で既に取得した全日分を控除します。使用者による時季指定前を想定します。",
+        "source": {
+          "sha256": "b4b747b4261cf0a6f6e5d2f179a5746ed63a21768a2eb798a70f2cbe3e04da72",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第39条第7項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "equalpart": {
+        "name": "パート・有期の均等待遇",
+        "fields": {
+          "shortKind": {
+            "type": "choice",
+            "label": "雇用契約の区分",
+            "choices": {
+              "short": "短時間労働者に該当",
+              "fixed": "有期雇用労働者に該当",
+              "both": "短時間かつ有期",
+              "other": "どちらでもない・適用除外",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "同じ事業所の通常の労働者より週の所定労働時間が短いか、期間の定めがある契約かを確認します。"
+          },
+          "sameDuties": {
+            "type": "choice",
+            "label": "業務と責任の程度",
+            "choices": {
+              "same": "業務内容も責任の程度も同じ",
+              "different": "業務内容か責任の程度に違いがある",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "sameRange": {
+            "type": "choice",
+            "label": "今後の職務・配置の変更範囲",
+            "choices": {
+              "same": "雇用終了まで職務・配置の変更範囲も同じ見込み",
+              "different": "職務・配置の変更範囲に違いがある見込み",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "現在の勤務地の一致だけで判断せず、事業所の慣行や今後の転勤、異動などを確認します。"
+          }
+        },
+        "primary": "partTime.9.1",
+        "scope": "パートタイム・有期雇用労働法上の短時間・有期雇用労働者について確認します。公務員や船員、派遣先の比較、具体的な金額や契約の効力の判断は対象外です。対比する通常の労働者が特定できている前提です。",
+        "source": {
+          "sha256": "d0eb9d373e726fb28d9ec6702ba3a93a26ff3eb2088357c56e872d4bf21e93ae",
+          "url": "https://laws.e-gov.go.jp/law/405AC0000000076/20261001_507AC0000000063",
+          "label": "短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律第9条第1項",
+          "revision": "405AC0000000076_20261001_507AC0000000063"
+        }
+      },
+      "finalpay": {
+        "name": "退職時の賃金と金品返還",
+        "fields": {
+          "afterRequest": {
+            "type": "integer",
+            "label": "請求後の経過日数",
+            "unit": "日",
+            "min": 0,
+            "max": 36500,
+            "help": "請求を基準に数えた支払日・返還日までの日数です。退職日からの日数ではありません。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "請求内容と日数の確認",
+            "choices": {
+              "standard": "争いのない賃金・金品で日数を確認済み",
+              "review": "未請求、退職金、係争、日数や休日の確認が必要"
+            }
+          }
+        },
+        "primary": "labor.23.1",
+        "scope": "死亡・退職後に権利者が請求した通常の賃金・金品のうち争いのない部分。法定の起算と休日等を確認済みの日数を比較します。退職金は除きます。",
+        "source": {
+          "sha256": "b9e3e77bb135fec26c87861032853ea2484773e5a87520aa237e1140c7a9c797",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第23条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "income": {
+        "name": "所得税の累進税率",
+        "fields": {
+          "taxable": {
+            "type": "integer",
+            "label": "所得控除後の総所得金額",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000,
+            "help": "千円未満の端数を処理する前の額です。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "課税の前提",
+            "choices": {
+              "standard": "居住者・総合課税のみ・特例なし",
+              "review": "税額控除・分離課税・山林・退職所得・高額所得の特例等を含む"
+            }
+          }
+        },
+        "primary": "income.89.1",
+        "scope": "2026年分の居住者の総合課税分で税額控除がない場合の所得税と復興特別所得税です。給与年収や売上を直接入れないでください。源泉徴収額や予定納税額を精算した最終納付額は計算しません。",
+        "source": {
+          "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607",
+          "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+          "label": "所得税法第89条第1項",
+          "revision": "340AC0000000033_20261201_508AC0000000012"
+        }
+      },
+      "jobcover": {
+        "name": "雇用保険の加入条件",
+        "fields": {
+          "weekly": {
+            "type": "integer",
+            "label": "週の所定労働時間",
+            "unit": "分",
+            "min": 0,
+            "max": 10080,
+            "help": "実績や残業を除く所定時間。20時間なら1,200分です。"
+          },
+          "prospect": {
+            "type": "integer",
+            "label": "継続雇用の見込み",
+            "unit": "日",
+            "min": 0,
+            "max": 36500,
+            "help": "同じ事業主のもとで、更新の見込みも含めます。無期など31日以上が確実なら31日で判定できます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "働き方",
+            "choices": {
+              "standard": "適用事業の通常の労働者・特例なし",
+              "review": "学生・日雇い・複数事業所・不明"
+            }
+          }
+        },
+        "primary": "employment.6.1",
+        "scope": "基準日現在、適用事業で働く通常の労働者の2条件を確認します。学生、日雇い、季節、過去の雇用実績による例外、複数事業所の特例は別です。",
+        "source": {
+          "sha256": "95aa6e6ba8f5e149d052c5453033bbc5a54d6860072b37ab2e8943cec6dacbb2",
+          "url": "https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032",
+          "label": "雇用保険法第6条第1項",
+          "revision": "349AC0000000116_20260513_507AC0000000032"
+        }
+      },
+      "kosei": {
+        "name": "厚生年金の加入年齢",
+        "fields": {
+          "age": {
+            "type": "integer",
+            "label": "現在の満年齢",
+            "unit": "歳",
+            "min": 0,
+            "max": 130,
+            "help": "年齢到達日の境界では、年齢を公的な記録で確認してください。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "勤務と事業所",
+            "choices": {
+              "standard": "適用事業所の通常の常用従業員",
+              "review": "短時間・臨時・任意加入・不明"
+            }
+          }
+        },
+        "primary": "employeePension.9.1",
+        "scope": "厚生年金の適用事業所で常用される通常の従業員で、法定の適用除外がない場合の70歳未満の要件です。健康保険は別制度です。",
+        "source": {
+          "sha256": "b6d60076c940d784c07c092f6879cf7b608740a61654ed816250e84459ed6a1c",
+          "url": "https://laws.e-gov.go.jp/law/329AC0000000115/20261201_507AC0000000074",
+          "label": "厚生年金保険法第9条第1項",
+          "revision": "329AC0000000115_20261201_507AC0000000074"
+        }
+      },
+      "leave": {
+        "name": "年次有給休暇",
+        "fields": {
+          "months": {
+            "type": "integer",
+            "label": "基準日時点の継続勤務",
+            "unit": "か月",
+            "min": 0,
+            "max": 1200,
+            "help": "6、18、30か月…と、雇入れからの満月数を指定します。"
+          },
+          "total": {
+            "type": "integer",
+            "label": "算定期間の全労働日",
+            "unit": "日",
+            "min": 0,
+            "max": 366
+          },
+          "attended": {
+            "type": "integer",
+            "label": "出勤扱いの日数",
+            "unit": "日",
+            "min": 0,
+            "max": 366,
+            "help": "業務災害による療養や育児休業など、出勤とみなす期間を含めます。"
+          },
+          "minutes": {
+            "type": "integer",
+            "label": "週所定労働時間",
+            "unit": "分",
+            "min": 1,
+            "max": 10080,
+            "help": "30時間は1,800分です。"
+          },
+          "period": {
+            "type": "choice",
+            "label": "労働日数を定める単位",
+            "choices": {
+              "weekly": "1週間",
+              "annual": "週以外（年間日数で入力）"
+            }
+          },
+          "days": {
+            "type": "integer",
+            "label": "所定労働日数",
+            "unit": "日",
+            "min": 1,
+            "max": 366
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "算定の前提",
+            "choices": {
+              "standard": "通常の基準日・出勤日を整理済み",
+              "review": "前倒し付与や出勤扱いに不明点がある"
+            }
+          }
+        },
+        "primary": "labor.39.1",
+        "scope": "通常の基準日に新たに発生する日数です。出勤みなしや除外日を反映した日数を使います。繰越残高、斉一的取扱い、前倒し付与は対象外です。",
+        "source": {
+          "sha256": "8ead939b6f819cd407423ca7f10027dcf8a33f89573b5d38985b90f5e27f0c5b",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第39条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "licaddress": {
+        "name": "運転免許の住所・氏名・本籍の変更届",
+        "fields": {
+          "change": {
+            "type": "choice",
+            "label": "変更したもの",
+            "choices": {
+              "address": "住所",
+              "name": "氏名",
+              "domicile": "本籍",
+              "other": "別の状況・確認できない"
+            },
+            "help": "番地、本籍地、氏名の入力は不要です。"
+          },
+          "form": {
+            "type": "choice",
+            "label": "現在の免許証の持ち方",
+            "choices": {
+              "paper": "従来の免許証のみ",
+              "both": "従来の免許証とマイナ免許証の2枚",
+              "my": "マイナ免許証のみ",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "マイナ免許証は、免許情報を記録したマイナンバーカードです。"
+          },
+          "link": {
+            "type": "choice",
+            "label": "変更した項目について手続が有効か",
+            "choices": {
+              "identity": "住所・氏名のワンストップサービスが有効で今回の変更に適用済み",
+              "registry": "本籍のオンライン変更手続を今回完了した",
+              "none": "今回の変更について特例の手続をしていない",
+              "unsure": "申込中・電子証明書の期限切れ・適用状況が不明"
+            },
+            "help": "住所・氏名の連携と本籍の手続は別です。電子証明書を再発行中の人などは最後を選びます。"
+          }
+        },
+        "primary": "traffic.94.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。国内に居住する日本人の住所、氏名又は本籍の変更を一つずつ確認します。海外転出、在留資格の確認、電子証明書の失効や再発行の途中は個別に確認します。",
+        "source": {
+          "sha256": "1809668e64f24f655d7e1fb7bad6f644c1a26682702f8bd44786b97569368537",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第94条第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "liccarry": {
+        "name": "運転時の免許証の携帯",
+        "fields": {
+          "vehicle": {
+            "type": "choice",
+            "label": "運転する乗り物",
+            "choices": {
+              "auto": "自動車・バイク・一般原付",
+              "bicycle": "自転車（ペダル式）",
+              "small": "特定小型原付と確認済み",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "電動キックボードやペダル付き電動バイクは、車両区分を先に確認してください。"
+          },
+          "carried": {
+            "type": "choice",
+            "label": "運転時に手元にあるもの",
+            "choices": {
+              "paper": "有効な従来の免許証の原本",
+              "my": "免許情報を記録したマイナ免許証の現物",
+              "both": "両方の現物",
+              "image": "写真・コピー・スマホの表示だけ",
+              "blank": "免許情報がないマイナンバーカードだけ",
+              "none": "どちらもない・紛失・自宅に忘れた",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "スマートフォンに取り込んだマイナンバーカードと、免許情報の入ったカードの現物を区別します。"
+          }
+        },
+        "primary": "traffic.95.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。該当する車種の有効な免許がある前提で、道路で運転する際の携帯義務のみを確認します。免許の有効性や運転の可否の判定は含みません。",
+        "source": {
+          "sha256": "c7ab78133e37b6e617f0f18470746b306de7c9e2310b57b66d731792bfe4da73",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第95条第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licerasure": {
+        "name": "マイナ免許証の免許情報の抹消義務",
+        "fields": {
+          "event": {
+            "type": "choice",
+            "label": "免許情報に関する事情",
+            "choices": {
+              "revoked": "免許の取消し",
+              "expired": "免許の失効",
+              "suspended": "道路交通法106条の4第1項2号の効力停止に該当",
+              "ended": "免許情報記録だけが有効期間満了",
+              "other": "上記のいずれもなし",
+              "unclear": "別の状況・確認できない"
+            }
+          },
+          "kept": {
+            "type": "choice",
+            "label": "法令に基づいてカードを返納済みか",
+            "choices": {
+              "yes": "法令上の返納はしていない",
+              "surrendered": "同項ただし書により法定の返納先へ返納した",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "カードを紛失した場合や単なる保有状況の変更は最後の選択肢です。"
+          }
+        },
+        "primary": "traffic.106_4.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。免許情報を記録したカードの提示と記録の抹消を受ける義務を確認します。カードそのものの返納義務、保有方法の任意変更や一部取消しの手続は対象外です。",
+        "source": {
+          "sha256": "efbdf2695238c4681325461788cbe383b377522f0b7c41b5dbce3b1a97299139",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第106条の4第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licfound": {
+        "name": "従来の運転免許証の返納義務",
+        "fields": {
+          "situation": {
+            "type": "choice",
+            "label": "手元にある従来の免許証の状況",
+            "choices": {
+              "replaced": "再交付を受けた後、なくした免許証が見つかった",
+              "before": "再交付の申請前に見つかった。免許も免許証も有効",
+              "lapsed": "免許が失効した",
+              "revoked": "免許が取り消された",
+              "spent": "免許証の有効期間が満了したが免許は失効していない",
+              "unclear": "再交付の申請中・その他・不明"
+            }
+          }
+        },
+        "primary": "traffic.106_3.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。従来の免許証の原本の返納義務です。免許を自分から取り消してほしいと申請する自主返納とは別です。",
+        "source": {
+          "sha256": "5f462af6de314f73974872c16c06c79507751392f4b4167dc2fd378b7f6674f7",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第106条の3第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licproof": {
+        "name": "運転経歴証明書等の新規申請",
+        "fields": {
+          "endType": {
+            "type": "choice",
+            "label": "以前の運転免許を失った理由",
+            "choices": {
+              "returned": "自分から申請してすべて取り消した",
+              "expired": "更新せず失効した",
+              "partial": "一部取消しで免許が残った",
+              "sanction": "違反などの行政処分で取り消された",
+              "unclear": "別の状況・確認できない"
+            }
+          },
+          "span": {
+            "type": "choice",
+            "label": "申請日から見た取消日・失効日",
+            "choices": {
+              "inside": "申請日前5年以内と確認済み",
+              "beyond": "5年を超えた",
+              "unclear": "境目の日を確認していない・不明"
+            },
+            "help": "運転をやめた日や免許証を見つけた日からの期間とは異なります。申請できる最終日は窓口で確認してください。"
+          },
+          "current": {
+            "type": "choice",
+            "label": "現在、別の運転免許を含めて免許を受けているか",
+            "choices": {
+              "none": "受けていない",
+              "active": "受けている・再取得した",
+              "unclear": "別の状況・確認できない"
+            }
+          },
+          "bar": {
+            "type": "choice",
+            "label": "失効の前日に取消し・停止等の除外事由に当たったか",
+            "choices": {
+              "none": "法令の除外事由に該当しないと確認済み",
+              "excluded": "除外事由に当たると確認済み",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "失効前日の取消・停止基準、初心運転者や若年運転者の扱いを含みます。判断に迷うときは住所地の警察で確認します。"
+          }
+        },
+        "primary": "traffic.105_2.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。通常の自主返納や更新を受けず失効した場合の初回の運転経歴証明書・経歴情報記録です。再交付、支援制度、運転記録証明書の申請は別です。",
+        "source": {
+          "sha256": "3b4878f61f4c7ca30cbf2caec97365e6141aff8312cd03a625beed6048adab11",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第105条の2第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licquit": {
+        "name": "運転免許の自主返納の主な条件",
+        "fields": {
+          "state": {
+            "type": "choice",
+            "label": "現在の免許の状態",
+            "choices": {
+              "active": "有効で停止中ではない",
+              "suspension": "免許停止中（令39条の2の4の停止）",
+              "annul": "免許はすでに取り消された",
+              "expired": "免許はすでに失効した",
+              "unclear": "別の状況・確認できない"
+            }
+          },
+          "bar": {
+            "type": "choice",
+            "label": "処分などによる除外に該当するか",
+            "choices": {
+              "none": "除外となる基準のいずれにも該当しないと確認済み",
+              "limit": "法定の停止・取消基準等に該当と確認済み",
+              "novice": "除外対象の基準該当初心運転者と確認済み",
+              "young": "若年運転者等についての除外基準に該当と確認済み",
+              "unknown": "基準、例外、講習や再試験の扱いが分からない"
+            },
+            "help": "初心運転者や若年運転者であることだけでは決まりません。公安委員会で処分等の扱いを確認してください。"
+          }
+        },
+        "primary": "traffic.104_4.1",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。本人がすべての免許の取消しを申請する場合です。代理申請や一部取消し、個別の処分基準・点数の判断は対象外です。",
+        "source": {
+          "sha256": "b122b97aaaf97ae34cb89fc2753c52649478a11b085ed6c92955b2761649bf7e",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第104条の4第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licreissue": {
+        "name": "運転免許証の再交付事由",
+        "fields": {
+          "form": {
+            "type": "choice",
+            "label": "紛失・破損などの前の保有状況",
+            "choices": {
+              "paper": "従来の免許証のみ",
+              "both": "従来の免許証とマイナ免許証の2枚",
+              "my": "マイナ免許証のみ",
+              "inactive": "免許が失効・取消し・停止中",
+              "unclear": "別の状況・確認できない"
+            }
+          },
+          "reason": {
+            "type": "choice",
+            "label": "従来の免許証を再交付する理由",
+            "choices": {
+              "lost": "紛失・盗難・焼失など",
+              "damage": "汚れ・破損",
+              "ic": "ICチップの記録が壊れたと確認済み",
+              "update": "住所・氏名等の変更届出済み、または備考欄に記載あり",
+              "photo": "免許証の写真を変更したい",
+              "condition": "免許に条件が付いた・条件が変わった",
+              "other": "列挙された理由のほか、公安委員会が相当と認めた",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "暗証番号の誤入力によるロックだけでは記録が壊れたとは限りません。"
+          }
+        },
+        "primary": "traffic.94.2",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。有効な従来の免許証を持っていた場合の再交付事由です。マイナ免許証のみの場合は、別の交付・記録の手続を案内します。",
+        "source": {
+          "sha256": "d0dde7474b89a00e50fb15b5a9a9bd5fbd70130957f4edc45e26c1a9fe7a046a",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第94条第2項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "licshow": {
+        "name": "警察官に対する免許証の提示",
+        "fields": {
+          "vehicle": {
+            "type": "choice",
+            "label": "運転する乗り物",
+            "choices": {
+              "auto": "自動車・バイク・一般原付",
+              "bicycle": "自転車（ペダル式）",
+              "small": "特定小型原付と確認済み",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "電動キックボードやペダル付き電動バイクは、車両区分を先に確認してください。"
+          },
+          "demand": {
+            "type": "choice",
+            "label": "誰がどんな理由で提示を求めましたか？",
+            "choices": {
+              "article": "警察官が道路交通法67条1項か2項で求めたと確認済み",
+              "incident": "警察官から、交通事故や同条2項に当たる違反を理由に",
+              "private": "警察官以外の個人・店舗などから",
+              "none": "提示を求められていない",
+              "unclear": "別の状況・確認できない"
+            },
+            "help": "無免許や酒気帯び運転等と認めた場合の1項と、ほかの違反や事故の場合の2項を区別します。根拠が不明なら最後の選択肢を選んでください。"
+          },
+          "need": {
+            "type": "choice",
+            "label": "運転を続けさせてよいか確認する必要があると警察官が認めたか",
+            "choices": {
+              "yes": "必要と認めたことを確認済み",
+              "no": "そのような必要はないと明示された",
+              "unclear": "別の状況・確認できない"
+            }
+          }
+        },
+        "primary": "traffic.95.2",
+        "scope": "日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。運転している場面での道路交通法67条に基づく求めだけを扱います。職務質問全般や個々の警察活動の適法性は判断しません。",
+        "source": {
+          "sha256": "c43149e944757db9c7e2aeb71acd07ca8abb68f155296e552d97c6acbc613c4e",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第95条第2項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "mail-return": {
+        "name": "通信販売の返品",
+        "fields": {
+          "received": {
+            "type": "date",
+            "label": "商品の引渡日"
+          },
+          "terms": {
+            "type": "choice",
+            "label": "返品特約と適用関係",
+            "choices": {
+              "none": "特約なし・他の例外なし",
+              "terms": "返品特約の表示あり",
+              "review": "表示や商品・取引に不明点がある"
+            }
+          }
+        },
+        "primary": "sale.15_3.1",
+        "scope": "広告を見て申し込んだ通常の通信販売の商品が対象です。返品特約、契約不適合、誤認表示、事業用取引等がある場合は別途確認します。",
+        "source": {
+          "sha256": "a6bc3fab5f2fc83029e561655aaf3b2a9a21ff03434f31e312dab471d439fcea",
+          "url": "https://laws.e-gov.go.jp/law/351AC0000000057/20260812_508AC0000000064",
+          "label": "特定商取引に関する法律第15条の3第1項",
+          "revision": "351AC0000000057_20260812_508AC0000000064"
+        }
+      },
+      "movein": {
+        "name": "転入届の期限",
+        "fields": {
+          "occurred": {
+            "type": "date",
+            "label": "新住所に住み始めた日",
+            "help": "手続きの日や転出予定日とは異なります。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "変更の内容",
+            "choices": {
+              "standard": "国内の別の市区町村から転入・通常の届出",
+              "review": "海外・出生・特別な事情あり"
+            }
+          }
+        },
+        "primary": "resident.22.1",
+        "scope": "国内の別の市区町村から転入・通常の届出の場合。現在の制度で日中に生じた変更に限ります。閉庁日・転入の特例・過料は扱いません。",
+        "source": {
+          "sha256": "a8a17dc1e4fd5149ae7779fe319949bb461ccf166142f1f6c09276e2fea8f73d",
+          "url": "https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066",
+          "label": "住民基本台帳法第22条第1項",
+          "revision": "342AC0000000081_20261024_508AC0000000066"
+        }
+      },
+      "moveout": {
+        "name": "転出届の事前届出",
+        "fields": {
+          "leaving": {
+            "type": "date",
+            "label": "旧住所からの転出日",
+            "help": "予定日でも確認できます。"
+          },
+          "submitted": {
+            "type": "date",
+            "label": "転出届を出す日",
+            "help": "窓口などでの届出日。予定日でも確認できます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "転出の内容",
+            "choices": {
+              "standard": "国内で別の市区町村へ転出",
+              "review": "国外への転出・特別な事情あり"
+            }
+          }
+        },
+        "primary": "resident.24.1",
+        "scope": "国内の市区町村間での転出日と届出日の前後関係。窓口の受付開始日や実際の受理の可否は含みません。",
+        "source": {
+          "sha256": "bd8bf8d40264db1eeffe19b8e887baf58397901bb891621072f3ba8eb67a817d",
+          "url": "https://laws.e-gov.go.jp/law/342AC0000000081/20261024_508AC0000000066",
+          "label": "住民基本台帳法第24条第1項",
+          "revision": "342AC0000000081_20261024_508AC0000000066"
+        }
+      },
+      "nhi": {
+        "name": "退職後の国保加入の届出",
+        "fields": {
+          "retired": {
+            "type": "date",
+            "label": "退職日",
+            "help": "在職の最終日です。資格を失った日や届出日とは異なります。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "国保に加入する条件",
+            "choices": {
+              "standard": "他の健康保険に入らず、退職翌日に市町村国保の対象",
+              "review": "任意継続・再就職・扶養・適用除外・不明"
+            }
+          }
+        },
+        "primary": "nationalHealthRules.3.1",
+        "scope": "退職翌日に勤務先の資格を失い、市町村国保に入る居住者。世帯主の届出の14日目を数えます。国保組合、転居、自治体独自の受付や閉庁日の扱いは別に確認します。",
+        "source": {
+          "sha256": "cad21da1d2727c6356a56d393b6c5ca8d205ae0ef9806f73f9797eebbc395141",
+          "url": "https://laws.e-gov.go.jp/law/333M50000100053/20261112_508M60000100153",
+          "label": "国民健康保険法施行規則第3条第1項",
+          "revision": "333M50000100053_20261112_508M60000100153"
+        }
+      },
+      "notice": {
+        "name": "解雇予告手当",
+        "fields": {
+          "notice": {
+            "type": "integer",
+            "label": "予告から解雇まで",
+            "unit": "日",
+            "min": 0,
+            "max": 3650,
+            "help": "予告の翌日から解雇日までの暦日数。即日なら0日です。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "解雇の前提",
+            "choices": {
+              "standard": "解雇制限・適用除外・例外なし",
+              "review": "試用期間、解雇制限、除外認定等を確認したい"
+            }
+          }
+        },
+        "primary": "labor.20.1",
+        "scope": "原則が適用される解雇の予告日数だけを確認します。平均賃金の算定、解雇理由の妥当性や解雇の有効性は判断しません。",
+        "source": {
+          "sha256": "7a5f7744d4ceefc426d1d883e4228bc4a6ee196fe87745666356fc8f194cbfbe",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第20条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "onestop": {
+        "name": "ふるさと納税のワンストップ特例",
+        "fields": {
+          "filingRoute": {
+            "type": "choice",
+            "label": "確定申告と住民税申告",
+            "choices": {
+              "none": "確定申告不要制度の対象で、どちらの申告もしない",
+              "income": "所得税の確定申告をする（医療費控除・還付申告なども含む）",
+              "local": "個人住民税の申告書を提出する",
+              "must": "確定申告が必要・申告不要制度の対象外",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "recipients": {
+            "type": "integer",
+            "label": "寄附先の自治体数",
+            "unit": "団体",
+            "min": 1,
+            "max": 2500,
+            "help": "同じ自治体に何度寄附しても1団体です。都道府県と市区町村を合わせて数えます。"
+          },
+          "noticeState": {
+            "type": "choice",
+            "label": "寄附先ごとの申請と住所",
+            "choices": {
+              "all": "各寄附について申請・必要な変更手続が全て完了",
+              "missing": "未申請、または受付・手続に未確認の点がある",
+              "mismatch": "通知先に1月1日の住所地と異なる市区町村がある",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "全ての申請が期限内に受理され、必要な住所変更なども反映されたかを確かめます。"
+          }
+        },
+        "primary": "localTax.root_7.8",
+        "scope": "2026年中の特例控除対象のふるさと納税について、申告の有無、寄附先の自治体の数、各団体への申請と翌年1月1日の住所を確認します。上限額、自己負担額、個別の申請の到着、寄附先の指定は確認しません。",
+        "source": {
+          "sha256": "cff1f36907f549320ae9c6b7cc04a69035065f770b2e8e0c84a7c198bb395d3d",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法附則第7条第8項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "overtime": {
+        "name": "36協定の原則限度",
+        "fields": {
+          "regime": {
+            "type": "choice",
+            "label": "時間外労働の区分",
+            "choices": {
+              "ordinary": "一般・特別条項なし",
+              "annual": "対象期間が3か月超の1年単位の変形制・特別条項なし",
+              "review": "特別条項や業種の特則あり・不明"
+            }
+          },
+          "window": {
+            "type": "choice",
+            "label": "限度を比べる期間",
+            "choices": {
+              "month": "協定の1か月",
+              "year": "協定の1年"
+            }
+          },
+          "extended": {
+            "type": "integer",
+            "label": "期間の法定時間外労働",
+            "unit": "分",
+            "min": 0,
+            "max": 527040,
+            "help": "法定休日労働は除きます。45時間は2,700分、360時間は21,600分です。"
+          }
+        },
+        "primary": "labor.36.4",
+        "scope": "特別条項等のない一般の36協定で月または年の時間外労働だけを比較します。法定休日労働を除き、協定の成立・個別の協定時間は別に確認します。",
+        "source": {
+          "sha256": "fe7205c35f6f67847f947ce4579eda892e88e8e1b648356398feed0cda99da0f",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第36条第4項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "parententry": {
+        "name": "有期契約と育休の対象",
+        "fields": {
+          "contractEnd": {
+            "type": "choice",
+            "label": "雇用契約の見通し",
+            "choices": {
+              "open": "無期契約",
+              "continuing": "有期・終了が明らかではない",
+              "ending": "有期・1歳6か月到達日までの終了が明らか"
+            },
+            "help": "更新後の契約も含み、申出時点の実態で判断します。"
+          },
+          "agreement": {
+            "type": "choice",
+            "label": "労使協定による除外",
+            "choices": {
+              "none": "除外に該当しない",
+              "excluded": "有効な協定による除外に該当"
+            },
+            "help": "継続雇用1年未満、申出から1年内の雇用終了が明らか、週2日以下のいずれかで、実際に協定で除外している場合です。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "対象者と契約の確認",
+            "choices": {
+              "standard": "1歳未満・日々雇用ではなく契約と協定を確認済み",
+              "review": "対象・更新の実態・協定が不明"
+            }
+          }
+        },
+        "primary": "familycare.5.1",
+        "scope": "1歳未満の子を育てる日々雇用以外の労働者。契約期間と有効な労使協定による除外だけを確認します。",
+        "source": {
+          "sha256": "2ee9d42b9e3c08348c2115cc7ac4dedabc1567a6c2966e578515c6eaf3a639b2",
+          "url": "https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063",
+          "label": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律第5条第1項",
+          "revision": "403AC0000000076_20261001_507AC0000000063"
+        }
+      },
+      "pensionpay": {
+        "name": "年金の定期振込日",
+        "fields": {
+          "coveredDay": {
+            "type": "date",
+            "label": "対象月に含まれる日",
+            "help": "その月の日付を1日選びます。日付のうち年と月だけを使います。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "支払いの種類",
+            "choices": {
+              "standard": "受給中の通常の定期払い",
+              "review": "初回・変更・支給停止など"
+            }
+          }
+        },
+        "primary": "pension.18.3",
+        "scope": "老齢基礎年金の通常の支払。対象月以後の最初の支払期の15日を土日・祝日で調整します。初回入金や金融機関独自の休業は対象外です。",
+        "source": {
+          "sha256": "418ceb052b24d4012b25c0a537a58ef5a0c8d2cb623b39135ac7b60fdd8fb21e",
+          "url": "https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074",
+          "label": "国民年金法第18条第3項",
+          "revision": "334AC0000000141_20261001_507AC0000000074"
+        }
+      },
+      "powercheck": {
+        "name": "職場のパワハラに当たる3要素",
+        "fields": {
+          "powerRelation": {
+            "type": "choice",
+            "label": "優越的な関係を背景とした言動",
+            "choices": {
+              "yes": "当てはまる",
+              "no": "当てはまらない",
+              "review": "まだ判断できない"
+            },
+            "help": "逆らいにくい関係かを確認します。上司だけでなく、専門知識のある同僚や集団の言動も対象になり得ます。"
+          },
+          "powerRange": {
+            "type": "choice",
+            "label": "業務上必要かつ相当な範囲を超える言動",
+            "choices": {
+              "yes": "当てはまる",
+              "no": "当てはまらない",
+              "review": "まだ判断できない"
+            },
+            "help": "目的、経緯、言い方や頻度などから確認します。適正な業務指導は含みません。"
+          },
+          "powerImpact": {
+            "type": "choice",
+            "label": "就業環境が害されている",
+            "choices": {
+              "yes": "当てはまる",
+              "no": "当てはまらない",
+              "review": "まだ判断できない"
+            },
+            "help": "苦痛により仕事に支障が生じるなど、平均的な労働者の感じ方も踏まえて確認します。"
+          }
+        },
+        "primary": "employmentMeasures.31.1",
+        "scope": "基準日時点の民間の職場で、事業主に雇用される労働者について、入力した3要素のそろい方を確認します。個々の発言の評価、法的責任や慰謝料の有無は個別に確認してください。",
+        "source": {
+          "sha256": "5a8629fd6b59cf2b42d5153348e215290d0ccefc6ed76a64f8d5a83347a82f64",
+          "url": "https://laws.e-gov.go.jp/law/341AC0000000132/20261001_507AC0000000063",
+          "label": "労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律第31条第1項",
+          "revision": "341AC0000000132_20261001_507AC0000000063"
+        }
+      },
+      "prenatal": {
+        "name": "産前休業の期間",
+        "fields": {
+          "pregnancy": {
+            "type": "choice",
+            "label": "妊娠の区分",
+            "choices": {
+              "single": "単胎妊娠",
+              "multiple": "多胎妊娠（双子など）"
+            }
+          }
+        },
+        "primary": "labor.65.1",
+        "scope": "出産前に本人が休業を請求する場合の法定の週数です。出産が予定日を過ぎた場合や実際の開始日・給付額の計算は含みません。",
+        "source": {
+          "sha256": "488b8fdafe771115da81e93b8ed72a82b5934436fd96f88760802c9002f34d2e",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第65条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "regulations": {
+        "name": "就業規則の届出",
+        "fields": {
+          "workers": {
+            "type": "integer",
+            "label": "事業場で常時使用する労働者",
+            "unit": "人",
+            "min": 1,
+            "max": 10000000,
+            "help": "同じ事業場で常時使うパートやアルバイトも含めます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "人数の数え方",
+            "choices": {
+              "standard": "1事業場の通常の労働者数",
+              "review": "会社全体の人数しか分からない・例外あり"
+            }
+          }
+        },
+        "primary": "labor.89.1",
+        "scope": "労基法が適用される一つの事業場で、常時使用する人数による義務を確認します。規則の内容や変更の有効性は別に確認します。",
+        "source": {
+          "sha256": "4b041d4af5ac4100b71cd48ee1296ca5b3cd5efcc05098a800c48ebfd54f87d4",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第89条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "renewaway": {
+        "name": "住所地以外での免許の経由更新",
+        "fields": {
+          "notice": {
+            "type": "choice",
+            "label": "今回の更新通知で確認できる区分",
+            "choices": {
+              "excellent": "優良運転者の通知",
+              "ordinary": "一般運転者の通知",
+              "other": "違反・初回など、優良と一般以外",
+              "missing": "更新通知がない・紛失した",
+              "unclear": "分からない・別の状況"
+            },
+            "help": "今持っている免許証の色で判断せず、通知にある今回の区分を使います。"
+          },
+          "limit": {
+            "type": "choice",
+            "label": "経由申請に影響する事情",
+            "choices": {
+              "none": "特別な条件や前回の失効再取得はない",
+              "physical": "身体の状態による制限で経由申請の対象外と確認済み",
+              "reinstated": "前回の免許の失効・再取得がある",
+              "unclear": "分からない・別の状況"
+            },
+            "help": "眼鏡等、補聴器、特定後写鏡等を使う条件だけで除外とは限りません。該当が分からない場合は窓口で確認します。"
+          },
+          "operation": {
+            "type": "choice",
+            "label": "更新と同時に行う手続",
+            "choices": {
+              "plain": "更新のみ。免許証の持ち方も変えない",
+              "address": "住所・氏名などの記載事項を変更",
+              "reissue": "免許証の再交付申請もする",
+              "alter": "従来の免許証とマイナ免許証の持ち方を変更",
+              "unclear": "分からない・別の状況"
+            }
+          }
+        },
+        "primary": "traffic.101_2_2.1",
+        "scope": "仮免許を除く日本の運転免許が対象です。通常の更新を扱い、期間前更新・期限切れ後の手続は対象外です。住所を移さずに他の都道府県を経由して申請する場合です。更新時の住所変更、保有形態の変更、予約の要否は窓口の運用も確認します。",
+        "source": {
+          "sha256": "bbf7c8c0d4ea7ad85ac1170890abc97e1d6e270b5eb76804281a7015f10cc92f",
+          "url": "https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098",
+          "label": "道路交通法第101条の2の2第1項",
+          "revision": "335AC0000000105_20261218_508AC0000000098"
+        }
+      },
+      "resexit": {
+        "name": "退職時の住民税の一括徴収",
+        "fields": {
+          "applicability": {
+            "type": "choice",
+            "label": "旧勤務先での徴収と支払い",
+            "choices": {
+              "standard": "給与から徴収中で転職先に引き継がず、予定した金額を全額支払い",
+              "review": "継続・死亡・一部未払・差押え・不明点などあり"
+            }
+          },
+          "timing": {
+            "type": "choice",
+            "label": "退職した月と一括徴収の申出",
+            "choices": {
+              "requested": "6〜12月・本人が所定の申出をした",
+              "absent": "6〜12月・本人の申出なし",
+              "winter": "1〜4月・申出の有無を問わない",
+              "last": "5月・今の年度の最終月",
+              "review": "給与の支払を受けなくなった月や必要な申出が不明"
+            },
+            "help": "退職で給与の支払を受けなくなる月です。支払日がずれる場合は、勤務先に異動の扱いを確認してください。"
+          },
+          "balance": {
+            "type": "integer",
+            "label": "翌月以降の未徴収税額",
+            "unit": "円",
+            "min": 100,
+            "max": 1000000000,
+            "help": "今の年度分のうち、退職の翌月から5月までの残りの月割額を合計します。"
+          },
+          "payable": {
+            "type": "integer",
+            "label": "5月31日までに支払われる給与・退職手当等",
+            "unit": "円",
+            "min": 0,
+            "max": 100000000000,
+            "help": "今の徴収期間の終わりの5月31日までに、旧勤務先から支払われる対象額です。税引き後の手取りや年収ではありません。"
+          }
+        },
+        "primary": "localTax.321_5.2",
+        "scope": "給与から住民税を特別徴収中で、退職して旧勤務先から通常の給与を受けなくなった場合です。翌月以降の残額について、旧勤務先の一括徴収義務を確認します。税額そのものや退職所得の計算は行いません。",
+        "source": {
+          "sha256": "fba034ab300070fff372e07b213932293480a4873b86e5a79e3c494841d2cf29",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法第321条の5第2項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "resplace": {
+        "name": "転居した年の個人住民税の課税先",
+        "fields": {
+          "applicability": {
+            "type": "choice",
+            "label": "転居と住民登録",
+            "choices": {
+              "standard": "国内で1回転居し、実際の住所と住民票が一致",
+              "review": "複数回の転居・国外転出・登録と実態のずれ・その他不明"
+            }
+          },
+          "fiscal": {
+            "type": "integer",
+            "label": "住民税の課税年度",
+            "unit": "年度",
+            "min": 1901,
+            "max": 2099,
+            "help": "通知書の年度です。収入のあった年とは異なります。"
+          },
+          "moved": {
+            "type": "date",
+            "label": "転居日",
+            "help": "この日から新住所で暮らし、住民登録も切り替わったものとして判定します。手続をした日とは区別してください。"
+          }
+        },
+        "primary": "localTax.318.1",
+        "scope": "国内で市区町村をまたいで一度引っ越した人の、通常の住所地課税です。指定年度と前年の対応を収録日の規定で示します。転居日から新住所を利用し、住民登録も同じ前提です。退職金への課税、過去の法改正や納付済みかは判定しません。",
+        "source": {
+          "sha256": "170294326222497fdf66992d670bab357df3f145e34ff3dfd97db1a243cdddf8",
+          "url": "https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002",
+          "label": "地方税法第318条第1項",
+          "revision": "325AC0000000226_20261124_508AC0000000002"
+        }
+      },
+      "retirement": {
+        "name": "定年年齢と雇用確保",
+        "fields": {
+          "retirementAge": {
+            "type": "integer",
+            "label": "勤務先の定年年齢",
+            "unit": "歳",
+            "min": 1,
+            "max": 125,
+            "help": "本人の現在の年齢ではありません。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "定年制の適用",
+            "choices": {
+              "standard": "定年の定めあり・省令の除外業務でない",
+              "review": "定年なし・除外業務か不明など"
+            }
+          }
+        },
+        "primary": "elder.8.1",
+        "scope": "一般の民間事業主が定年制を設ける場合。制度上の下限と65歳までの措置の要否についてです。再雇用時の処遇や個人の採否は扱いません。",
+        "source": {
+          "sha256": "056c7f2331986af58e8d3cc9730c24919c13e4b9242c88e4c83393edd2238f60",
+          "url": "https://laws.e-gov.go.jp/law/346AC0000000068/20221001_504AC0000000012",
+          "label": "高年齢者等の雇用の安定等に関する法律第8条第1項",
+          "revision": "346AC0000000068_20221001_504AC0000000012"
+        }
+      },
+      "salary": {
+        "name": "年収と税金の内訳",
+        "fields": {
+          "profile": {
+            "type": "choice",
+            "label": "収入と控除の前提",
+            "choices": {
+              "standard": "給与のみ・扶養やほかの控除なし",
+              "example": "2026年・給与のみの仮定で試す",
+              "review": "別の年・事業所得・扶養などがある"
+            },
+            "help": "2026年に日本に住む成人で、給与のみ、配偶者・扶養親族なしのケースです。"
+          },
+          "gross": {
+            "type": "integer",
+            "label": "給与年収",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000000,
+            "help": "税金・保険料を引く前の年間の給与・賞与です。源泉徴収票の「支払金額」を確認してください。"
+          },
+          "insurance": {
+            "type": "integer",
+            "label": "社会保険料控除",
+            "unit": "円",
+            "min": 0,
+            "max": 330000000,
+            "help": "その年に負担した控除対象額です。源泉徴収票などで確認してください。0円を選ぶと社会保険料を引かない試算になります。"
+          },
+          "locality": {
+            "type": "choice",
+            "label": "住民税の計算",
+            "choices": {
+              "taito": "東京都台東区を例に含める",
+              "defer": "地域の税額は保留する"
+            },
+            "help": "2026年の所得に対する2027年度分です。1月1日の住所地によって税率や均等割などが異なります。"
+          }
+        },
+        "primary": "income.89.1",
+        "scope": "2026年分の日本の居住者で、独立して生計を立てる成人の給与だけを扱います。配偶者・扶養親族なし。基礎控除・社会保険料控除と住民税の調整控除以外の控除、所得金額調整控除、非課税の特例は含めません。地域の税は2027年1月1日に東京都台東区に住所がある例です。源泉徴収との精算前の試算です。",
+        "source": {
+          "sha256": "b1657a451f9edf9644070533ea4b89bc4bb792841bae0ce1474123f7c0247607",
+          "url": "https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012",
+          "label": "所得税法第89条第1項",
+          "revision": "340AC0000000033_20261201_508AC0000000012"
+        }
+      },
+      "seniorcover": {
+        "name": "後期高齢者医療の加入年齢",
+        "fields": {
+          "age": {
+            "type": "integer",
+            "label": "基準日の満年齢",
+            "unit": "歳",
+            "min": 0,
+            "max": 130,
+            "help": "年齢の境界は公的な記録で確認してください。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "住所・広域連合の認定",
+            "choices": {
+              "ordinary": "区域内の通常の居住者・障害認定なし",
+              "recognized": "区域内居住・広域連合が障害を認定済み",
+              "review": "適用除外・認定申請中・住所地特例・不明"
+            }
+          }
+        },
+        "primary": "seniorHealth.50.1",
+        "scope": "広域連合の区域内に住所があり適用除外がない例。65〜74歳の障害による加入は広域連合の認定が必要です。障害の程度は判定しません。",
+        "source": {
+          "sha256": "81d41596862c15f5c5b39e35337ae08e29794d01ca67a81ce6c51a20605a110c",
+          "url": "https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087",
+          "label": "高齢者の医療の確保に関する法律第50条第1項",
+          "revision": "357AC0000000080_20261001_507AC0000000087"
+        }
+      },
+      "sexbias": {
+        "name": "募集・配置などの性別による差別",
+        "fields": {
+          "jobPhase": {
+            "type": "choice",
+            "label": "待遇や機会の種類",
+            "choices": {
+              "hire": "募集・採用",
+              "place": "配置・業務配分・昇進・降格・教育訓練",
+              "type": "職種や雇用形態の変更",
+              "end": "退職勧奨・定年・解雇・契約更新",
+              "other": "賃金・福利厚生など",
+              "review": "分からない・ほかの事情がある"
+            }
+          },
+          "jobGround": {
+            "type": "choice",
+            "label": "性別との関係",
+            "choices": {
+              "direct": "性別で直接差別し、例外や改善措置に当たらない",
+              "indirect": "身長など、表面上は性別以外の基準",
+              "positive": "格差の改善措置や職務上の例外かもしれない",
+              "review": "分からない・ほかの事情がある"
+            }
+          }
+        },
+        "primary": "equality.5.1",
+        "scope": "一般の民間事業主の募集・採用と、均等法6条が挙げる主な雇用上の扱いです。職務の性質上の例外、積極的改善措置、間接差別、賃金そのものや個別の違法性は別に確認します。",
+        "source": {
+          "sha256": "e2bba53dd9be96f8304524767a64907148bcb3f866cf3d214348fa20a77502c2",
+          "url": "https://laws.e-gov.go.jp/law/347AC0000000113/20261001_507AC0000000063",
+          "label": "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律第5条第1項",
+          "revision": "347AC0000000113_20261001_507AC0000000063"
+        }
+      },
+      "strikevote": {
+        "name": "ストライキの直接無記名投票と過半数",
+        "fields": {
+          "voteMethod": {
+            "type": "choice",
+            "label": "規約・投票の前提",
+            "choices": {
+              "members": "組合員全員が直接無記名で投票",
+              "delegates": "直接無記名で選挙された代議員全員が直接無記名で投票",
+              "stricter": "規約で3分の2など別の要件がある",
+              "other": "挙手・記名・棄権・無効票などがある",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "上の2つは規約で過半数としており、全員が有効な票を投じた場合です。"
+          },
+          "voteMembers": {
+            "type": "integer",
+            "label": "投票した全員の人数",
+            "unit": "人",
+            "min": 1,
+            "max": 10000000,
+            "help": "代議員による場合は、その代議員の人数です。"
+          },
+          "voteYes": {
+            "type": "integer",
+            "label": "賛成した人数",
+            "unit": "人",
+            "min": 0,
+            "max": 10000000
+          }
+        },
+        "primary": "union.5.2",
+        "scope": "労働組合法5条2項8号で規約に定める最低限の多数条件です。全員が投票し全票有効、規約が過半数と定めた場合に限ります。争議行為の適法性や手続全体の有効性は扱いません。",
+        "source": {
+          "sha256": "36e33d42fca8bd6a1ac61e95e52c71f360efc9adb1ad01fea7832bc073e59b53",
+          "url": "https://laws.e-gov.go.jp/law/324AC0000000174/20260624_508AC0000000046",
+          "label": "労働組合法第5条第2項",
+          "revision": "324AC0000000174_20260624_508AC0000000046"
+        }
+      },
+      "suspension": {
+        "name": "休業手当の下限",
+        "fields": {
+          "averagePay": {
+            "type": "integer",
+            "label": "確定した1日の平均賃金",
+            "unit": "円",
+            "min": 1,
+            "max": 100000000,
+            "help": "通常の日給とは異なります。労基法12条の平均賃金です。"
+          },
+          "paid": {
+            "type": "integer",
+            "label": "1日の休業手当",
+            "unit": "円",
+            "min": 0,
+            "max": 100000000
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "休業の事由と範囲",
+            "choices": {
+              "standard": "使用者の責に帰すべき事由・終日休業",
+              "review": "部分休業、不可抗力、平均賃金などに不明点あり"
+            }
+          }
+        },
+        "primary": "labor.26.1",
+        "scope": "使用者の責に帰すべき事由で丸1日休業し、確定した平均賃金が整数円のときの比率比較です。民事上の賃金全額請求や労災の休業補償は別です。",
+        "source": {
+          "sha256": "d0421370203b30be64c9a0493f220e62d9c57497ed9f99bdbe2dee7ac5a98817",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第26条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "voluntary": {
+        "name": "健康保険の任意継続",
+        "fields": {
+          "retired": {
+            "type": "date",
+            "label": "退職日",
+            "help": "在職の最終日です。資格を失った日や届出日とは異なります。"
+          },
+          "continuous": {
+            "type": "integer",
+            "label": "退職日まで継続した被保険者期間",
+            "unit": "か月",
+            "min": 0,
+            "max": 900,
+            "help": "月に満たない期間は切り捨てて数えます。任意継続や日雇特例等の期間は除きます。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "退職後の条件",
+            "choices": {
+              "standard": "協会けんぽ・通常の退職・他の保険に加入せず",
+              "review": "再就職・後期高齢者医療・期限後・不明"
+            }
+          }
+        },
+        "primary": "health.37.1",
+        "scope": "協会けんぽを退職日の翌日から任意継続する場合の加入歴と申出期限です。船員保険・後期高齢者医療等を除きます。休日は土日祝と確認済みの2026年末〜2027年始を考慮し、臨時休業は含めません。",
+        "source": {
+          "sha256": "867cb46a889f7ff6c617d8993775c4b8c60ab118440ec06aeac7622d77203d2f",
+          "url": "https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087",
+          "label": "健康保険法第37条第1項",
+          "revision": "211AC0000000070_20261001_507AC0000000087"
+        }
+      },
+      "wagecut": {
+        "name": "懲戒による減給の上限",
+        "fields": {
+          "cutScope": {
+            "type": "choice",
+            "label": "減給の前提",
+            "choices": {
+              "discipline": "就業規則の制裁で各事案の額が確定",
+              "other": "欠勤控除・降格・弁償など",
+              "review": "分からない・ほかの事情がある"
+            },
+            "help": "同じ事案を複数の支払期に分けた場合や平均賃金に銭単位がある場合は、個別の確認へ。"
+          },
+          "avgDaily": {
+            "type": "integer",
+            "label": "確定した1日分の平均賃金",
+            "unit": "円",
+            "min": 1,
+            "max": 100000000,
+            "help": "通常の日給や手取りとは異なります。銭単位を切り捨てて入力しないでください。"
+          },
+          "grossPeriod": {
+            "type": "integer",
+            "label": "当該支払期の賃金総額",
+            "unit": "円",
+            "min": 1,
+            "max": 1000000000,
+            "help": "制裁による減給前の総額です。振込額や年収ではありません。"
+          },
+          "largestCut": {
+            "type": "integer",
+            "label": "1件あたりで最大の減給額",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000,
+            "help": "1つの事案ごとの金額で、最も大きいものを選びます。"
+          },
+          "allCuts": {
+            "type": "integer",
+            "label": "同じ支払期の減給合計",
+            "unit": "円",
+            "min": 0,
+            "max": 1000000000,
+            "help": "上記の減給を含めた制裁の合計です。1件だけなら同額です。"
+          }
+        },
+        "primary": "labor.91.1",
+        "scope": "就業規則に基づく減給の制裁で、同じ賃金支払期の各事案と合計を把握している場合の金額だけを比較します。平均賃金は労基法12条により別途確定した整数円に限定します。",
+        "source": {
+          "sha256": "c95007e0eb750d839fe73fadff09e242f881cd426c3311715fa3aa8476e85787",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第91条第1項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      },
+      "workload": {
+        "name": "休日労働込みの上限",
+        "fields": {
+          "span": {
+            "type": "integer",
+            "label": "確認する連続月数",
+            "unit": "か月",
+            "min": 1,
+            "max": 6,
+            "help": "協定の起算日を基準に区切り、確認月とその直前の月を合わせて数えます。"
+          },
+          "combined": {
+            "type": "integer",
+            "label": "時間外と法定休日労働の総計",
+            "unit": "分",
+            "min": 0,
+            "max": 267840,
+            "help": "選んだ全期間の合計です。平均に直す前の分数を使います。"
+          },
+          "applicability": {
+            "type": "choice",
+            "label": "上限規制の適用",
+            "choices": {
+              "standard": "一般の労働者・特則なし",
+              "review": "医師・運転業務・災害対応・不明など"
+            }
+          }
+        },
+        "primary": "labor.36.6",
+        "scope": "一般の上限規制について指定した一つの期間を確認します。単月と各2～6か月平均の全期間、年の時間外労働、協定等をすべて満たすかは別途確認してください。",
+        "source": {
+          "sha256": "7a01ffbcb94bda052e14eba4227577c5f746cd450b38ae0a1729d11bdf07714e",
+          "url": "https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060",
+          "label": "労働基準法第36条第6項",
+          "revision": "322AC0000000049_20260717_508AC0000000060"
+        }
+      }
+    },
+    "laws": {
+      "accidentRules.23.2": {
+        "title": "労働者災害補償保険法施行規則 第23条第2項",
+        "volume": "accidentRules",
+        "revision": "330M50002000022_20261130_508M60000100160",
+        "sha256": "555de89db21975e355d66aeca62ef0cb370c352520107dc38b3ddfe005da532a"
+      },
+      "childPay.3.1": {
+        "title": "児童手当法 第3条第1項",
+        "volume": "childPay",
+        "revision": "346AC0000000073_20250601_504AC0000000068",
+        "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796"
+      },
+      "childPay.6.1": {
+        "title": "児童手当法 第6条第1項",
+        "volume": "childPay",
+        "revision": "346AC0000000073_20250601_504AC0000000068",
+        "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796"
+      },
+      "childPay.8.2": {
+        "title": "児童手当法 第8条第2項",
+        "volume": "childPay",
+        "revision": "346AC0000000073_20250601_504AC0000000068",
+        "sha256": "b5c6ff1b4bc032fc191c3f834e0113d6929d3385957d59dc964915b9ddc6b796"
+      },
+      "civil.621.1": {
+        "title": "民法 第621条第1項",
+        "volume": "civil",
+        "revision": "129AC0000000089_20260624_508AC0000000045",
+        "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be"
+      },
+      "civil.622_2.1": {
+        "title": "民法 第622条の2第1項",
+        "volume": "civil",
+        "revision": "129AC0000000089_20260624_508AC0000000045",
+        "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be"
+      },
+      "civil.627.1": {
+        "title": "民法 第627条第1項",
+        "volume": "civil",
+        "revision": "129AC0000000089_20260624_508AC0000000045",
+        "sha256": "718d0b051d3a435dea1f37b02c4d49f3e821a7bc561b313ddb4a0f00a5e8c1be"
+      },
+      "consumer.9.1": {
+        "title": "消費者契約法 第9条第1項",
+        "volume": "consumer",
+        "revision": "412AC0000000061_20260624_508AC0000000046",
+        "sha256": "39aaa57f731f0c6d3e91a2928528a8f5360bf0ef3bd211143c99171b40f1d26c"
+      },
+      "contract.16.1": {
+        "title": "労働契約法 第16条第1項",
+        "volume": "contract",
+        "revision": "419AC0000000128_20200401_430AC0000000071",
+        "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73"
+      },
+      "contract.17.1": {
+        "title": "労働契約法 第17条第1項",
+        "volume": "contract",
+        "revision": "419AC0000000128_20200401_430AC0000000071",
+        "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73"
+      },
+      "contract.18.1": {
+        "title": "労働契約法 第18条第1項",
+        "volume": "contract",
+        "revision": "419AC0000000128_20200401_430AC0000000071",
+        "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73"
+      },
+      "contract.19.1": {
+        "title": "労働契約法 第19条第1項",
+        "volume": "contract",
+        "revision": "419AC0000000128_20200401_430AC0000000071",
+        "sha256": "ffffd0990888ddfb2ddd3f0dc8f89db799aa5a2ed40d7ba9f5f3f2fdea708c73"
+      },
+      "elder.8.1": {
+        "title": "高年齢者等の雇用の安定等に関する法律 第8条第1項",
+        "volume": "elder",
+        "revision": "346AC0000000068_20221001_504AC0000000012",
+        "sha256": "b722a1e1abad74a137b1ab87f6caa31b7c1e7d33527b4c2a61cfcf41f59c3356"
+      },
+      "elder.9.1": {
+        "title": "高年齢者等の雇用の安定等に関する法律 第9条第1項",
+        "volume": "elder",
+        "revision": "346AC0000000068_20221001_504AC0000000012",
+        "sha256": "b722a1e1abad74a137b1ab87f6caa31b7c1e7d33527b4c2a61cfcf41f59c3356"
+      },
+      "employeePension.9.1": {
+        "title": "厚生年金保険法 第9条第1項",
+        "volume": "employeePension",
+        "revision": "329AC0000000115_20261201_507AC0000000074",
+        "sha256": "fb0a617fb39cc86f93ce02bdd9d4ad7173e52945fa25abe3abff7edc0f531cd4"
+      },
+      "employment.12.1": {
+        "title": "雇用保険法 第12条第1項",
+        "volume": "employment",
+        "revision": "349AC0000000116_20260513_507AC0000000032",
+        "sha256": "a5e5a546c99d84f824790126b50b6ee68d536b296c9540290b65b2f183aaba7b"
+      },
+      "employment.6.1": {
+        "title": "雇用保険法 第6条第1項",
+        "volume": "employment",
+        "revision": "349AC0000000116_20260513_507AC0000000032",
+        "sha256": "a5e5a546c99d84f824790126b50b6ee68d536b296c9540290b65b2f183aaba7b"
+      },
+      "employmentMeasures.31.1": {
+        "title": "労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律 第31条第1項",
+        "volume": "employmentMeasures",
+        "revision": "341AC0000000132_20261001_507AC0000000063",
+        "sha256": "32b428dc560765e5febfbe82c1fcefa93e3236a2b4da90079a02edb73fdbe01c"
+      },
+      "equality.5.1": {
+        "title": "雇用の分野における男女の均等な機会及び待遇の確保等に関する法律 第5条第1項",
+        "volume": "equality",
+        "revision": "347AC0000000113_20261001_507AC0000000063",
+        "sha256": "a14ea6b8e27bc70577ff4ef27e945bcdd1196787f8dde141ca673a733e9cdc1a"
+      },
+      "familycare.11.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第11条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.12.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第12条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.2.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第2条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.5.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第5条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "familycare.6.1": {
+        "title": "育児休業、介護休業等育児又は家族介護を行う労働者の福祉に関する法律 第6条第1項",
+        "volume": "familycare",
+        "revision": "403AC0000000076_20261001_507AC0000000063",
+        "sha256": "f93eba613416b1d938f4c7557e1156577d5ac50b78e3e278711801323e5cf5c4"
+      },
+      "health.193.1": {
+        "title": "健康保険法 第193条第1項",
+        "volume": "health",
+        "revision": "211AC0000000070_20261001_507AC0000000087",
+        "sha256": "823e509e1c0959fdef4ef9544f3fc75fbc143410a7faf8aee0270b7cb83feea9"
+      },
+      "health.37.1": {
+        "title": "健康保険法 第37条第1項",
+        "volume": "health",
+        "revision": "211AC0000000070_20261001_507AC0000000087",
+        "sha256": "823e509e1c0959fdef4ef9544f3fc75fbc143410a7faf8aee0270b7cb83feea9"
+      },
+      "income.89.1": {
+        "title": "所得税法 第89条第1項",
+        "volume": "income",
+        "revision": "340AC0000000033_20261201_508AC0000000012",
+        "sha256": "3ce3374afc83ac0f8d24597a5cef4368ca32013571d793326bf50cb29bfe91ad"
+      },
+      "labor.106.1": {
+        "title": "労働基準法 第106条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.19.1": {
+        "title": "労働基準法 第19条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.20.1": {
+        "title": "労働基準法 第20条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.21": {
+        "title": "労働基準法 第21条",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.22.1": {
+        "title": "労働基準法 第22条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.22.2": {
+        "title": "労働基準法 第22条第2項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.23.1": {
+        "title": "労働基準法 第23条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.24.1": {
+        "title": "労働基準法 第24条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.24.2": {
+        "title": "労働基準法 第24条第2項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.26.1": {
+        "title": "労働基準法 第26条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.34": {
+        "title": "労働基準法 第34条",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.34.1": {
+        "title": "労働基準法 第34条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.36.4": {
+        "title": "労働基準法 第36条第4項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.36.6": {
+        "title": "労働基準法 第36条第6項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.39.1": {
+        "title": "労働基準法 第39条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.39.5": {
+        "title": "労働基準法 第39条第5項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.39.7": {
+        "title": "労働基準法 第39条第7項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.65.1": {
+        "title": "労働基準法 第65条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.89.1": {
+        "title": "労働基準法 第89条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "labor.91.1": {
+        "title": "労働基準法 第91条第1項",
+        "volume": "labor",
+        "revision": "322AC0000000049_20260717_508AC0000000060",
+        "sha256": "55fd583776fa846d1dcd89377a8a8cf0ca577139d1452f1e00558b8f445041d9"
+      },
+      "lease.29.1": {
+        "title": "借地借家法 第29条第1項",
+        "volume": "lease",
+        "revision": "403AC0000000090_20260521_504AC0000000048",
+        "sha256": "832423746c26db078a2b19a016226642075e8ed18043efaa0bbbe360b3f110aa"
+      },
+      "localTax.294.1": {
+        "title": "地方税法 第294条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.294.2": {
+        "title": "地方税法 第294条第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.294.3": {
+        "title": "地方税法 第294条第3項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.295.1": {
+        "title": "地方税法 第295条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.313.1": {
+        "title": "地方税法 第313条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.314_2.1": {
+        "title": "地方税法 第314条の2第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_2.1": {
+        "title": "地方税法 第317条の2第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_3.1": {
+        "title": "地方税法 第317条の3第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.317_6.1": {
+        "title": "地方税法 第317条の6第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.318.1": {
+        "title": "地方税法 第318条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.319.1": {
+        "title": "地方税法 第319条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.320.1": {
+        "title": "地方税法 第320条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_3.1": {
+        "title": "地方税法 第321条の3第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_3.2": {
+        "title": "地方税法 第321条の3第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_4.1": {
+        "title": "地方税法 第321条の4第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_5.1": {
+        "title": "地方税法 第321条の5第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_5.2": {
+        "title": "地方税法 第321条の5第2項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_5.3": {
+        "title": "地方税法 第321条の5第3項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.321_7_2.1": {
+        "title": "地方税法 第321条の7条の2第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.9.1": {
+        "title": "地方税法 第9条第1項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "localTax.root_7.8": {
+        "title": "地方税法 第root条の7第8項",
+        "volume": "localTax",
+        "revision": "325AC0000000226_20261124_508AC0000000002",
+        "sha256": "4ea1556fadc8c981469d4cbaa015fd537dd5b94a61627a3c19855ee7ef1ef667"
+      },
+      "nationalHealthRules.3.1": {
+        "title": "国民健康保険法施行規則 第3条第1項",
+        "volume": "nationalHealthRules",
+        "revision": "333M50000100053_20261112_508M60000100153",
+        "sha256": "dbedec9bf39ace267425d6352340962570f01680198f07aad1032c36c0fc77ce"
+      },
+      "nursingInsurance.9.1": {
+        "title": "介護保険法 第9条第1項",
+        "volume": "nursingInsurance",
+        "revision": "409AC0000000123_20261218_508AC0000000098",
+        "sha256": "ad9f0d21025c54b691ba5e070add4178f418e5914d197ad55ddd8959166b2f72"
+      },
+      "partTime.9.1": {
+        "title": "短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律 第9条第1項",
+        "volume": "partTime",
+        "revision": "405AC0000000076_20261001_507AC0000000063",
+        "sha256": "d963492799c0627ac64a57bf9adb42e8902ea7db99f7357d2984e8038476bb1a"
+      },
+      "pension.18.3": {
+        "title": "国民年金法 第18条第3項",
+        "volume": "pension",
+        "revision": "334AC0000000141_20261001_507AC0000000074",
+        "sha256": "aaf462055bd88ae4e7ab621e9425f65ce447d4a059347bbc059e2827037c2b87"
+      },
+      "resident.22.1": {
+        "title": "住民基本台帳法 第22条第1項",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "resident.23.1": {
+        "title": "住民基本台帳法 第23条第1項",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "resident.24": {
+        "title": "住民基本台帳法 第24条",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "resident.24.1": {
+        "title": "住民基本台帳法 第24条第1項",
+        "volume": "resident",
+        "revision": "342AC0000000081_20261024_508AC0000000066",
+        "sha256": "8710b83e7403c1bc5867219de52df0ee5e6b84bb61762747b85703a55b965282"
+      },
+      "roadlaw.13.1": {
+        "title": "道路法 第13条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.15.1": {
+        "title": "道路法 第15条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.16.1": {
+        "title": "道路法 第16条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.17.1": {
+        "title": "道路法 第17条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.24.1": {
+        "title": "道路法 第24条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.32.1": {
+        "title": "道路法 第32条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.32.2": {
+        "title": "道路法 第32条第2項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.42.1": {
+        "title": "道路法 第42条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "roadlaw.57.1": {
+        "title": "道路法 第57条第1項",
+        "volume": "roadlaw",
+        "revision": "327AC1000000180_20260723_508AC0000000065",
+        "sha256": "c9e604addb4d736fe4e98fb24a7132a3ed5f33329623ef9d57cbe815a4cf2d15"
+      },
+      "sale.15_3.1": {
+        "title": "特定商取引に関する法律 第15条の3第1項",
+        "volume": "sale",
+        "revision": "351AC0000000057_20260812_508AC0000000064",
+        "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d"
+      },
+      "sale.9.1": {
+        "title": "特定商取引に関する法律 第9条第1項",
+        "volume": "sale",
+        "revision": "351AC0000000057_20260812_508AC0000000064",
+        "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d"
+      },
+      "sale.9.2": {
+        "title": "特定商取引に関する法律 第9条第2項",
+        "volume": "sale",
+        "revision": "351AC0000000057_20260812_508AC0000000064",
+        "sha256": "907707b98a504e8a87e921657ea44348b8968d44a31e2613c75b9ca645ff0c3d"
+      },
+      "seniorHealth.50.1": {
+        "title": "高齢者の医療の確保に関する法律 第50条第1項",
+        "volume": "seniorHealth",
+        "revision": "357AC0000000080_20261001_507AC0000000087",
+        "sha256": "df2a2777ba6fa3bcf18e0684dd3abd08fde419a3218dab717bc0240577c4ebc3"
+      },
+      "traffic.101.1": {
+        "title": "道路交通法 第101条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.101.3": {
+        "title": "道路交通法 第101条第3項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.101_2_2.1": {
+        "title": "道路交通法 第101条の2条の2第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.104_4.1": {
+        "title": "道路交通法 第104条の4第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.105.1": {
+        "title": "道路交通法 第105条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.105_2.1": {
+        "title": "道路交通法 第105条の2第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.106_3.1": {
+        "title": "道路交通法 第106条の3第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.106_4.1": {
+        "title": "道路交通法 第106条の4第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.57.2": {
+        "title": "道路交通法 第57条第2項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.64.1": {
+        "title": "道路交通法 第64条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.70.1": {
+        "title": "道路交通法 第70条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.71.1": {
+        "title": "道路交通法 第71条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.72.1": {
+        "title": "道路交通法 第72条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.77.1": {
+        "title": "道路交通法 第77条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.94.1": {
+        "title": "道路交通法 第94条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.94.2": {
+        "title": "道路交通法 第94条第2項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95.1": {
+        "title": "道路交通法 第95条第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95.2": {
+        "title": "道路交通法 第95条第2項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95_2.11": {
+        "title": "道路交通法 第95条の2第11項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95_2.7": {
+        "title": "道路交通法 第95条の2第7項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95_5.2": {
+        "title": "道路交通法 第95条の5第2項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95_5.3": {
+        "title": "道路交通法 第95条の5第3項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "traffic.95_6.1": {
+        "title": "道路交通法 第95条の6第1項",
+        "volume": "traffic",
+        "revision": "335AC0000000105_20261218_508AC0000000098",
+        "sha256": "3b8af4cf1337976fca315715861c24db9698d17b84aea70918a028b742569011"
+      },
+      "trafficOrder.39_2_4.1": {
+        "title": "道路交通法施行令 第39条の2条の4第1項",
+        "volume": "trafficOrder",
+        "revision": "335CO0000000270_20260901_506CO0000000248",
+        "sha256": "899e8ba282633e5bb150661eb764ac6ba31167e77f1b83df5c9a5650b8684e3d"
+      },
+      "trafficOrder.39_2_5.1": {
+        "title": "道路交通法施行令 第39条の2条の5第1項",
+        "volume": "trafficOrder",
+        "revision": "335CO0000000270_20260901_506CO0000000248",
+        "sha256": "899e8ba282633e5bb150661eb764ac6ba31167e77f1b83df5c9a5650b8684e3d"
+      },
+      "trafficOrder.39_2_6.1": {
+        "title": "道路交通法施行令 第39条の2条の6第1項",
+        "volume": "trafficOrder",
+        "revision": "335CO0000000270_20260901_506CO0000000248",
+        "sha256": "899e8ba282633e5bb150661eb764ac6ba31167e77f1b83df5c9a5650b8684e3d"
+      },
+      "trafficRules.21_13.1": {
+        "title": "道路交通法施行規則 第21条の13第1項",
+        "volume": "trafficRules",
+        "revision": "335M50000002060_20260901_506M60000002067",
+        "sha256": "2fd284c0fcaca48e1c232c4f9a8d9e6cd890f7f505793cabe6551436b739a37c"
+      },
+      "trafficRules.29.1": {
+        "title": "道路交通法施行規則 第29条第1項",
+        "volume": "trafficRules",
+        "revision": "335M50000002060_20260901_506M60000002067",
+        "sha256": "2fd284c0fcaca48e1c232c4f9a8d9e6cd890f7f505793cabe6551436b739a37c"
+      },
+      "trafficRules.29.2": {
+        "title": "道路交通法施行規則 第29条第2項",
+        "volume": "trafficRules",
+        "revision": "335M50000002060_20260901_506M60000002067",
+        "sha256": "2fd284c0fcaca48e1c232c4f9a8d9e6cd890f7f505793cabe6551436b739a37c"
+      },
+      "trafficRules.29.3": {
+        "title": "道路交通法施行規則 第29条第3項",
+        "volume": "trafficRules",
+        "revision": "335M50000002060_20260901_506M60000002067",
+        "sha256": "2fd284c0fcaca48e1c232c4f9a8d9e6cd890f7f505793cabe6551436b739a37c"
+      },
+      "union.5.2": {
+        "title": "労働組合法 第5条第2項",
+        "volume": "union",
+        "revision": "324AC0000000174_20260624_508AC0000000046",
+        "sha256": "18b7e8b7c226194c407f8182a26118afded52f4200b11e5ac6484d62d29e3b53"
+      },
+      "union.7.1": {
+        "title": "労働組合法 第7条第1項",
+        "volume": "union",
+        "revision": "324AC0000000174_20260624_508AC0000000046",
+        "sha256": "18b7e8b7c226194c407f8182a26118afded52f4200b11e5ac6484d62d29e3b53"
+      },
+      "wage.4.1": {
+        "title": "最低賃金法 第4条第1項",
+        "volume": "wage",
+        "revision": "334AC0000000137_20250601_504AC0000000068",
+        "sha256": "e99b535611fe94bd6569e546523c51004926dd4022443cbf0f55235598998188"
+      },
+      "workrules.52_2.1": {
+        "title": "労働基準法施行規則 第52条の2第1項",
+        "volume": "workrules",
+        "revision": "322M40000100023_20260401_508M60000100057",
+        "sha256": "98b9a25e5f6f90c60d70d72709253fe6c3726379aa1e2a40e3f29ccc9d21e808"
+      },
+      "workrules.7_2.1": {
+        "title": "労働基準法施行規則 第7条の2第1項",
+        "volume": "workrules",
+        "revision": "322M40000100023_20260401_508M60000100057",
+        "sha256": "98b9a25e5f6f90c60d70d72709253fe6c3726379aa1e2a40e3f29ccc9d21e808"
+      }
+    }
+  }
+}

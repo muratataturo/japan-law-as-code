@@ -1,0 +1,4 @@
+{"id":"shunan-1","area":"道路・物損事故","title":"市道としての認定の有無","tag":"task","expected":[],"guides":[],"note":"認定を確認するための台帳や照会手順を聞いている。","gap":"認定路線の照会"}
+{"id":"shunan-3","area":"道路・物損事故","title":"路上の広告看板","tag":"issue","expected":[],"guides":["road-occupation","road-use"],"note":"看板の占用と道路使用の許可を分けて確認する。","gap":"設置可否"}
+{"id":"shunan-4","area":"道路・物損事故","title":"事故で防護柵等の設備を破損","tag":"mixed","expected":["crashaid","crashreport"],"guides":["road-accident"],"note":"停止・危険防止と警察への報告を区別する。設備以外の被害は不明。","gap":"道路管理者との修理や費用","facts":{"crashaid":{"victim":null},"crashreport":{"police":null,"operator":null}}}
+{"id":"shunan-5","area":"道路・物損事故","title":"車の出入りのため歩道を改修","tag":"issue","expected":[],"guides":["road-construction"],"note":"道路の構造を変える申請を案内する。","gap":"水路固有の手続"}

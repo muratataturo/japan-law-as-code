@@ -1,0 +1,3 @@
+{"id":"nagoya-1","area":"道路の設置物","title":"突出看板と工事用足場","tag":"issue","expected":[],"guides":["road-occupation","road-use"],"note":"道路管理者の占用と警察の使用許可を分ける。","gap":"個別物件の許否"}
+{"id":"nagoya-2","area":"道路の設置物","title":"駐車場に入るための歩道工事","tag":"issue","expected":[],"guides":["road-construction"],"note":"乗入口のための歩道工事の承認を案内する。"}
+{"id":"nagoya-3","area":"道路の設置物","title":"歩道上での看板設置","tag":"issue","expected":[],"guides":["road-occupation","road-use"],"note":"継続する占用と交通への影響による使用許可の確認が必要。","gap":"通行の妨げや個別条件"}

@@ -1,0 +1,8 @@
+{"id":"parkG-1","area":"違法駐車の手続","title":"放置された車の定義","tag":"issue","expected":[],"guides":[],"note":"放置車両の要件と駐停車の区別は別。","gap":"放置車両の要件"}
+{"id":"parkG-2","area":"違法駐車の手続","title":"駐車の標章に気付いた後の行動","tag":"task","expected":[],"guides":[],"note":"確認標章が付いた後の対応は未対応。","gap":"運転者の手続"}
+{"id":"parkG-3","area":"違法駐車の手続","title":"出頭しなかったときの効果","tag":"vague","expected":[],"guides":[],"note":"どの違反や手続か明らかでない。","gap":"出頭の種類"}
+{"id":"parkG-4","area":"違法駐車の手続","title":"弁明によって責任を免れるか","tag":"vague","expected":[],"guides":[],"note":"違反の種類や弁明手続が特定できない。","gap":"弁明の前提"}
+{"id":"parkG-5","area":"違法駐車の手続","title":"使用者が責任を問われる理由","tag":"vague","expected":[],"guides":[],"note":"使用者の意味や原因行為が省略されている。","gap":"対象行為"}
+{"id":"parkG-6","area":"違法駐車の手続","title":"放置違反金の払込み手順","tag":"task","expected":[],"guides":[],"note":"放置違反金と反則金は区別する。","gap":"放置違反金の納付"}
+{"id":"parkG-7","area":"違法駐車の手続","title":"放置違反金と点数","tag":"issue","expected":[],"guides":[],"note":"免許の点数と使用者の違反金の扱いを問う。","gap":"点数との関係"}
+{"id":"parkG-8","area":"違法駐車の手続","title":"支払わずにいたらどうなるか","tag":"vague","expected":[],"guides":[],"note":"何を支払うかの記述がない。","gap":"支払の対象"}

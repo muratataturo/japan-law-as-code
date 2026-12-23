@@ -1,0 +1,253 @@
+{
+  "format": "jp-law-ask-eighth-plan/v1",
+  "date": "2026-12-23",
+  "asOf": "2026-12-18",
+  "candidate": "17034a99232ff1d05af5a86da53e765aa8b33d07",
+  "reference": "b461a179bf3d0f50013660bc7a566aa049639c13",
+  "minSkeleton": 5,
+  "maxLength": 300,
+  "suffix": "この説明は正しいですか？",
+  "sources": [
+    {
+      "id": "kana",
+      "group": "work",
+      "split": "audit",
+      "owner": "神奈川県",
+      "title": "こんな労働相談を受けています - 神奈川県ホームページ",
+      "count": 66,
+      "url": "https://www.pref.kanagawa.jp/docs/k5n/soudan/konna_soudanarimasu.html",
+      "terms": "https://www.pref.kanagawa.jp/master/sitepolicy.html"
+    },
+    {
+      "id": "miyagi",
+      "group": "work",
+      "split": "confirm",
+      "owner": "宮城県",
+      "title": "労働相談Q＆A - 宮城県公式ウェブサイト",
+      "count": 32,
+      "url": "https://www.pref.miyagi.jp/site/soudannqa/index.html",
+      "terms": "https://www.pref.miyagi.jp/soshiki/kohou/site-riyou.html#a01"
+    },
+    {
+      "id": "daito",
+      "group": "life",
+      "split": "audit",
+      "owner": "大東市",
+      "title": "個人市・府民税のよくある質問（Q＆A) - 大東市ホームページ",
+      "count": 30,
+      "url": "https://www.city.daito.lg.jp/soshiki/12/27729.html",
+      "terms": "https://www.city.daito.lg.jp/site/userguide/list32-63.html"
+    },
+    {
+      "id": "suwa",
+      "group": "life",
+      "split": "confirm",
+      "owner": "諏訪市",
+      "title": "市・県民税（個人住民税）のよくある質問にお答えします。 - 諏訪市公式ホームページ",
+      "count": 18,
+      "url": "https://www.city.suwa.lg.jp/soshiki/4/37240.html",
+      "terms": "https://www.city.suwa.lg.jp/site/userguide/34849.html"
+    },
+    {
+      "id": "ichihara",
+      "group": "life",
+      "split": "audit",
+      "owner": "市原市",
+      "title": "児童手当Q&A｜市原市公式ウェブサイト",
+      "count": 14,
+      "url": "https://www.city.ichihara.lg.jp/kosodate_info/teate/1004379.html",
+      "terms": "https://www.city.ichihara.lg.jp/"
+    },
+    {
+      "id": "fukui",
+      "group": "life",
+      "split": "confirm",
+      "owner": "福井市",
+      "title": "児童手当・現況届に関するよくあるご質問",
+      "count": 14,
+      "url": "https://www.city.fukui.lg.jp/fukusi/kosodate/jidofukusi/jidouteate-shitsumon.html",
+      "terms": "https://www.city.fukui.lg.jp/sisei/kohou/hp/site-p.html"
+    },
+    {
+      "id": "sode",
+      "group": "life",
+      "split": "audit",
+      "owner": "袖ケ浦市",
+      "title": "転入・転出・転居時の手続きについてよくある質問 - 袖ケ浦市公式ホームページ（市民課）",
+      "count": 8,
+      "url": "https://www.city.sodegaura.lg.jp/soshiki/shimin/tennyuu-tensyutu-tenkyo.html",
+      "terms": "https://www.city.sodegaura.lg.jp/site/userguide/link-chosakuken-mensekijikou.html"
+    },
+    {
+      "id": "bunkyo",
+      "group": "life",
+      "split": "confirm",
+      "owner": "文京区",
+      "title": "「住民票の写し等(証明書)」に関する質問・回答 | 文京区",
+      "count": 20,
+      "url": "https://www.city.bunkyo.lg.jp/b013/p000301.html?_previewDate_=null&revision=0&viewForce=1",
+      "terms": "https://www.city.bunkyo.lg.jp/b003/p006007/index.html"
+    },
+    {
+      "id": "itoi",
+      "group": "life",
+      "split": "audit",
+      "owner": "糸魚川市",
+      "title": "国民健康保険のよくある質問(Q&A) - 糸魚川市ホームページ（国保係）",
+      "count": 21,
+      "url": "https://www.city.itoigawa.lg.jp/page/1122.html",
+      "terms": "https://www.city.itoigawa.lg.jp/site/userguide/8571.html"
+    },
+    {
+      "id": "koto",
+      "group": "life",
+      "split": "audit",
+      "owner": "江東区",
+      "title": "介護保険Q＆A｜江東区",
+      "count": 39,
+      "url": "https://www.city.koto.lg.jp/212101/fukushi/kaigohoken/shiryo/6546.html",
+      "terms": "https://www.city.koto.lg.jp/011501/8787.html"
+    },
+    {
+      "id": "shimo",
+      "group": "life",
+      "split": "confirm",
+      "owner": "下野市",
+      "title": "介護保険料のよくある質問 | 下野市 市政トップページ",
+      "count": 39,
+      "url": "https://www.city.shimotsuke.lg.jp/0621/info-0000000665-3.html",
+      "terms": "https://www.city.shimotsuke.lg.jp/0027/genre1-3-001.html"
+    },
+    {
+      "id": "house",
+      "group": "life",
+      "split": "audit",
+      "owner": "広島市",
+      "title": "【テーマ別】住まいよくある質問（FAQ）｜広島市公式ウェブサイト",
+      "count": 78,
+      "url": "https://www.city.hiroshima.lg.jp/living/sumai/1021342/1006280.html",
+      "terms": "https://www.city.hiroshima.lg.jp/"
+    },
+    {
+      "id": "cool",
+      "group": "life",
+      "split": "audit",
+      "owner": "東京都",
+      "title": "基礎知識「クーリング・オフ」 | 東京くらしWEB",
+      "count": 12,
+      "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/k_c_off/",
+      "terms": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/k_c_off/#pl-site"
+    },
+    {
+      "id": "nagoya",
+      "group": "road",
+      "split": "audit",
+      "owner": "名古屋市",
+      "title": "道路のQ＆A｜名古屋市公式ウェブサイト",
+      "count": 3,
+      "url": "https://www.city.nagoya.jp/kurashi/douro/1015622/1015646/1015648.html",
+      "terms": "https://www.city.nagoya.jp/about/1017985.html"
+    },
+    {
+      "id": "jonan",
+      "group": "road",
+      "split": "confirm",
+      "owner": "福岡市城南区",
+      "title": "福岡市 城南区 道路整備に関するよくある質問",
+      "count": 17,
+      "url": "https://www.city.fukuoka.lg.jp/jonanku/chiikiseibi/life/002.html",
+      "terms": "https://www.city.fukuoka.lg.jp/sub/tyosakuken.html"
+    },
+    {
+      "id": "ogaki",
+      "group": "road",
+      "split": "audit",
+      "owner": "大垣市",
+      "title": "よくあるQ＆A | 大垣市公式ホームページ／水の都おおがき",
+      "count": 7,
+      "url": "https://www.city.ogaki.lg.jp/0000001985.html",
+      "terms": "https://www.city.ogaki.lg.jp/site_policy/0000000013.html"
+    },
+    {
+      "id": "hitachi",
+      "group": "road",
+      "split": "confirm",
+      "owner": "ひたちなか市",
+      "title": "市道に関するQ&A一覧｜ひたちなか市公式ウェブサイト",
+      "count": 8,
+      "url": "https://www.city.hitachinaka.lg.jp/machizukuri/road/1003224/1003225.html",
+      "terms": "https://www.city.hitachinaka.lg.jp/about/1001515.html"
+    },
+    {
+      "id": "shunan",
+      "group": "road",
+      "split": "audit",
+      "owner": "周南市",
+      "title": "道路に関するよくある質問 - 山口県周南市",
+      "count": 5,
+      "url": "https://www.city.shunan.lg.jp/soshiki/37/3832.html",
+      "terms": "https://www.city.shunan.lg.jp/site/userguide/10212.html"
+    },
+    {
+      "id": "cycleH",
+      "group": "road",
+      "split": "audit",
+      "owner": "広島県警察",
+      "title": "自転車交通ルール｜Q&A | 広島県警察",
+      "count": 4,
+      "url": "https://www.pref.hiroshima.lg.jp/site/police/050-71saisokukaisei2.html",
+      "terms": "https://www.pref.hiroshima.lg.jp/site/police/about.html"
+    },
+    {
+      "id": "cycleY",
+      "group": "road",
+      "split": "confirm",
+      "owner": "東大和市",
+      "title": "自転車の青切符制度｜東大和市公式ホームページ",
+      "count": 5,
+      "url": "https://www.city.higashiyamato.lg.jp/kurashi/dorokotsu/1002129/1002148/1011180.html",
+      "terms": "https://www.city.higashiyamato.lg.jp/"
+    },
+    {
+      "id": "parkI",
+      "group": "road",
+      "split": "confirm",
+      "owner": "石川県警察",
+      "title": "駐車違反取締りに関するQ&A | 石川県警察本部",
+      "count": 3,
+      "url": "https://www.pref.ishikawa.lg.jp/kenkei/p026/kotsu/ihochusha/trafficsafety11.html",
+      "terms": "https://www.pref.ishikawa.lg.jp/kenkei/p004/policy/index.html"
+    },
+    {
+      "id": "parkG",
+      "group": "road",
+      "split": "audit",
+      "owner": "岐阜県警察",
+      "title": "「放置駐車違反・責任追及の流れ」についてを掲載しました - 岐阜県公式ホームページ",
+      "count": 8,
+      "url": "https://www.pref.gifu.lg.jp/site/police/14929.html",
+      "terms": "https://www.pref.gifu.lg.jp/page/79328.html"
+    },
+    {
+      "id": "garage",
+      "group": "road",
+      "split": "confirm",
+      "owner": "岡山県警察",
+      "title": "手続きQ&A - 岡山県ホームページ（交通部交通規制課）",
+      "count": 5,
+      "url": "https://www.pref.okayama.lg.jp/page/767177.html",
+      "terms": "https://www.pref.okayama.lg.jp/site/kenkei/545877.html"
+    },
+    {
+      "id": "akita",
+      "group": "road",
+      "split": "audit",
+      "owner": "秋田県警察",
+      "title": "マイナ一体化関係Q&A | 秋田県警察",
+      "count": 101,
+      "url": "https://www.police.pref.akita.lg.jp/menkyo/procedure/p20250714141110",
+      "terms": "https://www.police.pref.akita.lg.jp/kenkei/copyright"
+    }
+  ],
+  "pairs": "jp-law-faq-pairs-v1"
+}
