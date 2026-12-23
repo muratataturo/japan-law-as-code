@@ -46,12 +46,11 @@ test('明示したときだけ配信ログを一括取得し、再計算と集�
 test('版が異なる配信と中止、破損、取り違え、取得失敗を区別する', async ({ page }) => {
   test.setTimeout(200_000)
   await page.setViewportSize({ width: 320, height: 780 })
-  // Pass through the unmodified serialized receipts without scanning all
-  // example IDs and parsing/re-encoding each body for every request.
+  // On retry, the actual server must deliver all but the four injected faults.
+  // Count every request separately from the fault handlers, including duplicates.
   const delivered: string[] = []
   const files = new Set(examples.map((e) => e.id + '.json'))
   let fetched = 0
-  let paused = true
   let release: () => void
   const ready = new Promise<void>((resolve) => {
     release = resolve
@@ -59,25 +58,15 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
   await page.route('**/data/version.json', (r) => r.fulfill({ json: { commit: 'unavailable' } }))
   await page.route('**/data/receipts/*.json', async (r) => {
     fetched++
-    if (paused) {
-      await ready
-      return r.abort().catch(() => {})
-    }
-    const file = r.request().url().split('/').at(-1)!
-    if (!files.has(file)) return r.abort()
-    delivered.push(file)
-    if (file === 'income-nta.json') return r.fulfill({ status: 404 })
-    if (file === 'break-overtime.json') return r.fulfill({ body: '{', contentType: 'application/json' })
-    const path = 'dist/data/receipts/' + (file === 'gift-general.json' ? 'gift-mixed.json' : file)
-    if (file !== 'wage-tokyo.json') return r.fulfill({ path, contentType: 'application/json' })
-    const json = JSON.parse(readFileSync(path, 'utf8'))
-    json.record.decision.headline = '編集後'
-    await r.fulfill({ json })
+    await ready
+    return r.abort().catch(() => {})
   })
   await page.goto('./#results/audit')
   await page.getByRole('button', { name: '照合を開始' }).click()
   const phase = page.locator('.batch-state-label h2')
   await expect(phase).toHaveText('配信の版が異なります')
+  await expect(page.locator('.check-squares .waiting')).toHaveCount(files.size)
+  expect(await page.locator('.check-squares').evaluate((e) => e.clientHeight)).toBeLessThanOrEqual(160)
   expect(fetched).toBe(0)
   await page.unroute('**/data/version.json')
   const retry = page.getByRole('button', { name: 'もう一度照合' })
@@ -87,11 +76,29 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
   await page.getByRole('button', { name: '照合を中止' }).click()
   await expect(phase).toHaveText('途中で中止')
   release!()
-  paused = false
+  await page.unroute('**/data/receipts/*.json')
+  await page.route(
+    /\/data\/receipts\/(income-nta|break-overtime|gift-general|wage-tokyo)\.json$/,
+    async (r) => {
+      const file = r.request().url().split('/').at(-1)!
+      if (file === 'income-nta.json') return r.fulfill({ status: 404 })
+      if (file === 'break-overtime.json') return r.fulfill({ body: '{', contentType: 'application/json' })
+      if (file === 'gift-general.json')
+        return r.fulfill({ path: 'dist/data/receipts/gift-mixed.json', contentType: 'application/json' })
+      const json = JSON.parse(readFileSync('dist/data/receipts/wage-tokyo.json', 'utf8'))
+      json.record.decision.headline = '編集後'
+      await r.fulfill({ json })
+    },
+  )
+  page.on('request', (request) => {
+    if (request.url().includes('/data/receipts/')) delivered.push(request.url().split('/').at(-1)!)
+  })
   await expect(page.getByRole('button', { name: '結果を保存' })).toHaveCount(0)
   await retry.click()
   await expect(phase).toHaveText('要確認のログがあります', { timeout: 150_000 })
   expect(delivered.sort()).toEqual([...files].sort())
+  await expect(page.locator('.check-squares .failed')).toHaveCount(4)
+  await expect(page.locator('.check-squares .passed')).toHaveCount(files.size - 4)
   await expect(page.locator('.audit-line')).toHaveCount(4)
   await expect(page.locator('.audit-line.failed')).toHaveCount(4)
   await expect(page.locator('.audit-table')).toContainText('取得できません')

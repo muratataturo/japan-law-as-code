@@ -134,14 +134,16 @@
 }
 .check-squares {
   display: grid;
-  grid-template-columns: repeat(25, minmax(0, 1fr));
-  gap: 4px;
+  /* Thousands of cells must not push the start and stop controls off screen. */
+  grid-template-columns: repeat(96, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  height: 128px;
+  gap: 1px;
+  contain: layout paint;
 }
 .check-squares i {
   background: #ffffff26;
-  border-radius: 2.5px;
-  aspect-ratio: 1;
-  transition: background 0.18s;
+  border-radius: 0.6px;
 }
 .check-squares .passed {
   background: #95e2c1;
@@ -295,7 +297,7 @@
     font-size: 12px;
   }
   .check-squares {
-    gap: 3px;
+    height: 115px;
   }
 }
 @media (max-width: 760px) {
@@ -315,10 +317,8 @@
     gap: 10px;
     max-width: 100%;
   }
-  .check-squares i {
-    aspect-ratio: auto;
-    height: 7px;
-    border-radius: 1.5px;
+  .check-squares {
+    height: 98px;
   }
   .batch-state-label h2 {
     font-size: 15px;
@@ -430,7 +430,8 @@
     font-size: 12px;
   }
   .check-squares {
-    gap: 2px;
+    grid-template-columns: repeat(72, minmax(0, 1fr));
+    height: 106px;
   }
   .audit-filter .chip {
     font-size: 12px;

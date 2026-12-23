@@ -1,5 +1,5 @@
 import { readPublished } from './public-data.ts'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -47,6 +47,38 @@ const searchable = examples.map((e) => {
 })
 function verdict(r?: LogCheck) {
   return !r ? 'waiting' : r.result === 'match' ? 'passed' : 'failed'
+}
+// Files complete out of order. Keep a stable cell per example but reconcile
+// only the small blocks that changed during this progress update.
+const blockSize = 64
+const blocks = Array.from({ length: Math.ceil(total / blockSize) }, (_, index) =>
+  examples.slice(index * blockSize, (index + 1) * blockSize).map((e) => e.id),
+)
+const AuditBlock = memo(function AuditBlock({ states }: { states: string }) {
+  return (
+    <>
+      {Array.from(states, (v, i) => (
+        <i key={i} className={v === '+' ? 'passed' : v === '-' ? 'failed' : 'waiting'} />
+      ))}
+    </>
+  )
+})
+function ReceiptMap({ entries }: { entries: Map<string, LogCheck> }) {
+  return (
+    <div className="check-squares" aria-hidden="true">
+      {blocks.map((ids, i) => (
+        <AuditBlock
+          key={i}
+          states={ids
+            .map((id) => {
+              const row = entries.get(id)
+              return !row ? '.' : row.result === 'match' ? '+' : '-'
+            })
+            .join('')}
+        />
+      ))}
+    </div>
+  )
 }
 const expectedVersion = {
   format: 'jp-law-site/v1',
@@ -141,7 +173,7 @@ export function LiveAudit() {
         onResult: (r) => {
           updates.push(r)
           const now = performance.now()
-          if (now - last >= 70) {
+          if (now - last >= 200) {
             setRows([...updates])
             last = now
           }
@@ -239,11 +271,7 @@ export function LiveAudit() {
           <p role={phase === 'version' || phase === 'error' ? 'alert' : undefined}>{info}</p>
         </div>
         <div className="batch-map">
-          <div className="check-squares" aria-hidden="true">
-            {examples.map((e) => (
-              <i className={verdict(entries.get(e.id))} key={e.id} />
-            ))}
-          </div>
+          <ReceiptMap entries={entries} />
           <progress max={total} value={rows.length} aria-label="照合した件数" />
           <div className="batch-key">
             <span>
