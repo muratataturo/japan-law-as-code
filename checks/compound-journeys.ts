@@ -14,6 +14,89 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'digital-return',
+    question: '免許の経由申請で2枚からマイナ免許証だけにできますか？運転中の免許証の携帯義務も知りたい。',
+    cases: ['renewaway-retain', 'liccarry-card'],
+  },
+  {
+    id: 'digital-paper',
+    question: '運転免許の経由申請で2枚から従来の免許証だけにすることは可能？運転時に免許証はどれを携帯する？',
+    cases: ['renewaway-drop', 'liccarry-classic'],
+  },
+  {
+    id: 'digital-double',
+    question: '免許の経由申請で1枚から2枚持ちにしたい。運転時は免許証を2枚とも持ち歩く必要がありますか？',
+    cases: ['renewaway-double', 'liccarry-pair'],
+  },
+  {
+    id: 'digital-unknown',
+    question: '運転免許の経由申請で持ち方を変更できますか？更新時講習の所要時間も聞きたい。',
+    cases: ['renewaway-swap', 'lessontime-half'],
+  },
+  {
+    id: 'digital-cover',
+    question: '免許の経由申請の条件は？運転中に警察官に免許証の提示を求められた場合の義務は？',
+    cases: ['renewaway-gold', 'licshow-basis'],
+  },
+  {
+    id: 'digital-lesson',
+    question: '運転免許の経由申請は可能ですか。オンライン講習の対象者と受講時間は？',
+    cases: ['renewaway-ordinary', 'lessonready-regular', 'lessontime-hour'],
+  },
+  {
+    id: 'digital-transit',
+    question: '運転免許の経由申請の対象者と、免許更新後の有効期間は？',
+    cases: ['renewaway-gold', 'renewterm-gold'],
+  },
+  {
+    id: 'digital-two',
+    question: '免許証とマイナ免許証は同時に更新する必要がありますか？車を運転中は両方の携帯が必要ですか？',
+    cases: ['renewpair-joint', 'liccarry-card'],
+  },
+  {
+    id: 'digital-rename',
+    question:
+      '免許の住所変更ワンストップで住所だけに同意。改姓したとき警察への届出は必要？運転中の免許証の携帯義務は？',
+    cases: ['licaddress-rename', 'liccarry-card'],
+  },
+  {
+    id: 'digital-origin',
+    question: '免許の本籍のオンライン変更は毎回必要？車を運転中に免許証の携帯は必要？',
+    cases: ['licaddress-registry', 'liccarry-card'],
+  },
+  {
+    id: 'digital-copy',
+    question:
+      'マイナ免許証をスマホに保存した画像だけで自動車を運転できますか。警察官に免許証を見せてと言われたときの提示義務は？',
+    cases: ['liccarry-copy', 'licshow-crash'],
+  },
+  {
+    id: 'digital-reload',
+    question:
+      '免許の経由申請で紛失後に再交付されたマイナンバーカードに免許情報を記録したい。運転時の携帯義務は？',
+    cases: ['renewaway-reload', 'liccarry-blank'],
+  },
+  {
+    id: 'digital-help',
+    question: '車で道路のガードレールを壊してしまいました。どうしたらいい？',
+    cases: ['crashaid-bike', 'crashreport-away'],
+  },
+  {
+    id: 'digital-sign',
+    question: '車を道路標識にぶつけました。けが人なしの物損事故です。警察に報告しますか？',
+    cases: ['crashaid-bike', 'crashreport-away'],
+  },
+  {
+    id: 'digital-mirror',
+    question: '自転車でカーブミラーを破損してしまった。何をすればいい？',
+    cases: ['crashaid-bike', 'crashreport-scene'],
+  },
+  {
+    id: 'digital-contact',
+    question: '運転中に信号柱にぶつかってしまいました。人にけががあるか分かりません。まずどうする？',
+    cases: ['crashaid-uncertain', 'crashreport-away'],
+  },
+  {
     id: 'course-price',
     reuse: { lessonfee: 'lessonready', lessontime: 'lessonready' },
     question: '東京で免許更新です。オンラインで受けられる？いくらで何分？',

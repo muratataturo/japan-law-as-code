@@ -841,7 +841,7 @@ const notes: Record<string, Overview> = {
     'traffic.95_2.7',
   ],
   licshow: [
-    '自動車などを運転中、道路交通法67条1項・2項に基づいて警察官に求められたときは、免許証などの提示が必要です。',
+    '自動車などを運転中、道路交通法67条1項・2項に基づいて警察官に求められたときは、免許証などの提示が必要です。マイナ免許証は警察の専用端末で読み取るため、本人が提示用アプリを用意する必要はありません。',
     'traffic.95.2',
     'traffic.67.1',
     'traffic.67.2',
@@ -920,7 +920,7 @@ const notes: Record<string, Overview> = {
     'trafficOrder.37_6_3.1',
   ],
   renewaway: [
-    '住所地以外を経由する申請では、今回の通知の区分・免許の条件・一緒に行う手続を確認します。',
+    '経由申請は住所地の公安委員会への更新申請を、別の都道府県の公安委員会を通じて行う方法です。優良・一般の区分、免許の条件と同時に行う手続を確認します。',
     'traffic.101_2_2.1',
   ],
   renewearly: [
@@ -1555,6 +1555,7 @@ export function overview(id: string) {
 // General questions can be answered without asking for personal facts. Keep a
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
+  if (id === 'licshow' && /アプリ|暗証番号|専用端末/.test(text)) return true
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true

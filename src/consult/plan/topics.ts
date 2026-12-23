@@ -1,3 +1,4 @@
+import { mynaIntent } from '../../router/myna.ts'
 import { shopIssue } from '../../router/consumer-safety.ts'
 import {
   lectureIds,
@@ -172,6 +173,9 @@ export function topicsFor(question: string): Intake {
       )
     for (const id of licenceIds) if (!explicit.some((q) => licenceRequests(q).has(id))) topics.delete(id)
   }
+  // A lost digital card mentioned in the first sentence is background
+  // when the actual request is about driving before it is replaced.
+  if (mynaIntent(s).today && !/再交付や|再交付と|再交付でき|申請でき/.test(s)) topics.delete('licreissue')
   if (asksLicenceOffice(s)) {
     for (const id of licenceIds) topics.delete(id)
     topics.delete('renewexpire')

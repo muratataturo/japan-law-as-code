@@ -43,16 +43,16 @@ export const roadServices = {
     limit:
       '道路法24条・57条の工事の案内です。施工条件は現地の管理者に、道路上で行う工事の道路使用許可は所轄警察署にも確認してください。',
     refs: ['roadlaw.24.1', 'roadlaw.57.1', 'traffic.77.1'],
-    sources: ['roadWorks', 'roadEvent'],
+    sources: ['roadWorks', 'roadEvent', 'nagoyaCut'],
   },
   'road-occupation': {
     title: '道路に物件を設けて継続して使う場合は占用許可を確認',
     answer:
       '道路法上の占用にあたる場合、事前に道路管理者の許可を受けます。占用の目的・期間・場所、物件の構造、工事方法などを申請書に記し、位置や構造の分かる図面などを添えます。',
     limit:
-      '許可対象は法令で定められた物件に限られます。設置できるかは個別の審査によります。警察の道路使用許可も必要なことがあります。',
+      '置き看板は道路上に出さないでください。名古屋市は道路上に立看板を置く行為を禁じています。上空に張り出す看板などは、許可対象か、警察の道路使用許可も必要かを事前に確認します。',
     refs: ['roadlaw.32.1', 'roadlaw.32.2'],
-    sources: ['roadUse', 'roadOccupy', 'roadEvent'],
+    sources: ['roadUse', 'roadOccupy', 'roadEvent', 'nagoyaBoard', 'nagoyaCut'],
   },
   'road-use': {
     title: '道路での作業や出店は、所轄警察署に使用許可を確認',
@@ -148,6 +148,15 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
                 part + extension,
               )))))
     if (care) add('road-maintenance')
+    if (
+      !care &&
+      eligible &&
+      /側溝|道路脇の溝/.test(part) &&
+      /整備|付け替|新設|設け|改修/.test(part + extension) &&
+      /ほしい|欲しい|要望|依頼|相談/.test(part + extension) &&
+      !/宅内|敷地内|田んぼ|農地|水田|用水路/.test(part)
+    )
+      add('road-office')
     // Name the recipient of the request without assuming who owns a tree,
     // that maintenance has been scheduled or the road can be used safely.
     if (
@@ -247,12 +256,28 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
       add('road-office')
     if (
       /歩道|縁石|ガードレール|防護柵/.test(part) &&
-      /切[り]?下[げが]|切[り]?さげ|切下|縁石を下げ|撤去|取り外|取[り]?払|移設/.test(part) &&
+      (/切[り]?下[げが]|切[り]?さげ|切下|縁石を下げ|撤去|取り外|取[り]?払|移設/.test(part) ||
+        (/乗り?入れ|車(?:の|両の?)?出入り|車両出入口/.test(part) &&
+          /改修|工事|設置|造りたい|作りたい|つくりたい|整備したい/.test(part) &&
+          !/事故|無断駐車|制限速度|危険運転|交通違反|車止め|障害物を見つけ/.test(part))) &&
       /乗[り]?入|出入[口り]|車庫|自宅|駐車場|工事|許可|承認|費用|したい|しても|勝手に/.test(part)
     )
       add('road-construction')
     // Occupation concerns continuous use with a structure or other object.
     // Police authorisation concerns the activity. A sign can require both.
+    if (
+      road &&
+      /看板|広告板|のぼり旗/.test(part) &&
+      /置いて(?:も)?(?:いい|良|大丈夫|よい|宜|だめ|よろし)|置けますか|置くことは(?:可能|でき)|設置で(?:きる|きま)|立てても(?:いい|良)|出しても(?:いい|良)/.test(
+        part,
+      ) &&
+      !/倒れた|落下|事故|見つけた|私有地|私道|敷地内|敷地の中|室内|店内|自宅内|広告料|広告費|位置指定道路/.test(
+        part,
+      )
+    ) {
+      add('road-occupation')
+      add('road-use')
+    }
     const objects =
       road &&
       /電柱|看板|広告(?:板|塔)|足場|日よけ|地下管/.test(part) &&

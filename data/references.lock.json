@@ -3070,7 +3070,11 @@
     {
       "url": "https://www.npa.go.jp/bureau/traffic/FAQ08.pdf",
       "examples": [
+        "renewaway-double",
+        "renewaway-drop",
         "renewaway-ordinary",
+        "renewaway-reload",
+        "renewaway-retain",
         "renewwindow-both",
         "renewwindow-front",
         "renewwindow-my"
@@ -3092,15 +3096,22 @@
         "lessonafter-moved",
         "lessonready-age",
         "lessonready-first",
-        "lessonready-offence"
+        "lessonready-offence",
+        "licaddress-rename",
+        "liccarry-copy"
       ],
       "rules": [
         "lessonafter",
         "lessonfee",
-        "lessonready"
+        "lessonready",
+        "licaddress",
+        "liccarry",
+        "licshow"
       ],
       "fragments": [
-        "#page=12"
+        "#page=12",
+        "#page=13",
+        "#page=6"
       ],
       "type": "application/pdf",
       "bytes": 335935,
@@ -3306,7 +3317,6 @@
       "url": "https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html",
       "examples": [
         "liccarry-card",
-        "liccarry-copy",
         "licerasure-end",
         "licfound-spent"
       ],

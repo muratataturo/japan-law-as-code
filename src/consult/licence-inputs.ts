@@ -1,4 +1,5 @@
 import type { Facts } from '../engine.ts'
+import { mynaIntent, consentMismatch } from '../router/myna.ts'
 import { licenceIds } from '../router/licence.ts'
 import { cardExpiry } from '../router/renewal.ts'
 
@@ -275,7 +276,7 @@ export function licenceFacts(id: string, question: string): Facts | undefined {
     take(
       'vehicle',
       one(q, {
-        auto: /(?:自動車|普通車|バイク|一般原付|乗用車)(?:を?運転|で(?:運転|走行)|に乗|です|の運転)|(?:^|[、。])車を運転/,
+        auto: /(?:自動車(?:等)?|普通車|バイク|一般原付|乗用車)(?:を?運転|で(?:運転|走行)|に乗|です|の運転)|(?:^|[、。?！!]|今日|明日|今から|すぐ|通勤で|今夜)車を運転/,
         bicycle: /(?<!原動機付|電動)自転車(?:を運転|で(?:運転|走行|免許証)|に乗|の運転)/,
         small: /特定小型(?:原動機付自転車|原付)(?:を運転|に乗|で運転)/,
       }),
@@ -292,7 +293,7 @@ export function licenceFacts(id: string, question: string): Facts | undefined {
         one(q, {
           none: /免許証(?:を)?(?:自宅|家)に(?:置き忘れ|忘れ)(?:た|ました|てきた|てしま)/,
           image:
-            /(?:スマホの写真|写真|画像|スクショ|コピー|アプリ)(?:しかない|しか持っていない|だけです|だけ持って)/,
+            /(?:スマホの写真|写真|画像|スクショ|コピー|アプリ)(?:しかない|しか持っていない|だけです|だけ持って)|(?:携帯|スマホ|スマートフォン|アプリ).{0,20}(?:保存|撮影).{0,18}(?:スマートフォン|スマホ|携帯電話|端末|画像|アプリ)(?:等)?(?:を)?(?:携帯するだけ|だけ|のみ)|(?:免許情報|免許証)(?:の写真|の画像)?を(?:スマホ|スマートフォン)に保存.{0,14}(?:スマホ|画像|アプリ)だけ/,
           both: /両方の現物を(?:携帯している|持っています)/,
         }),
       )
@@ -309,7 +310,10 @@ export function licenceFacts(id: string, question: string): Facts | undefined {
           photo: /写真(?:を)?(?:変更し|変え|替え)たい/,
         }),
       )
-    if (/見つか|発見|再交付後|(?:紛失し|落とし|失くし|汚し|なくし|盗まれ|破損し)た(?:場合|ら)|身分証/.test(q))
+    if (
+      (out.reason === 'lost' && mynaIntent(q).lost) ||
+      /見つか|発見|再交付後|(?:紛失し|落とし|失くし|汚し|なくし|盗まれ|破損し)た(?:場合|ら)|身分証/.test(q)
+    )
       delete out.reason
   }
   // A list such as "住所・氏名・本籍の変更" is not an answer to which
@@ -326,6 +330,20 @@ export function licenceFacts(id: string, question: string): Facts | undefined {
         domicile: /本籍(?:地)?(?:変更|を変更|が変わ|の変更)/,
       }),
     )
+  if (id === 'licaddress') {
+    const m = mynaIntent(q)
+    if (
+      m.address &&
+      out.change === 'address' &&
+      !/引っ?越|転居|市(?:区町村|町村).{0,12}住所(?:だけ|を|が|の)(?:変|変更)/.test(q)
+    )
+      delete out.change
+    if (!/本籍|ほかにも|同意を変更|同意内容を変更/.test(q) && consentMismatch(q)) {
+      take('change', /住所(?:だけ|のみ)/.test(q) ? 'name' : 'address')
+      if (!out.form || out.form === 'my') take('link', 'none')
+    }
+    if (m.origin && !/住所|氏名|改姓|引越|転居/.test(q)) take('change', 'domicile')
+  }
   if (id === 'licfound')
     take(
       'situation',

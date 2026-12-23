@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 442,
-  "rows": 2228236,
+  "theorems": 444,
+  "rows": 2228316,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -243,7 +243,7 @@
     "renewsenior": 12,
     "renewmind": 12,
     "renewskill": 36,
-    "renewaway": 100,
+    "renewaway": 180,
     "renewearly": 21,
     "renewpair": 12,
     "renewexpire": 20,
@@ -474,7 +474,7 @@
     "railstop": 9,
     "registry": 734,
     "regulations": 365,
-    "renewaway": 100,
+    "renewaway": 180,
     "renewearly": 21,
     "renewexpire": 20,
     "renewmind": 12,
@@ -542,6 +542,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "c3153183f0878d75344dee82dbdae2a428e0fb6b2eb5a6c019012365952860ed",
-  "witnessHash": "e85b8bd1391b5f6f7f11744f0ad81398d117fcaeec33eadf3d4aeb490fe3563c"
+  "proofHash": "b346e40930ae639f4051b40172bb34f2fdcb94eb93277029abe65d8e24fdd185",
+  "witnessHash": "dd4e59ac437beb14719c1ca00574dd50f37e608e400aa38d9f6f511629789d4e"
 }

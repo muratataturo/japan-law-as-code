@@ -2963,7 +2963,8 @@ def licenceSkill (age vehicle history : Nat) : Nat :=
 
 def licenceAway (notice restriction op : Nat) : Nat :=
   if notice ≥ 3 then 2 else if notice = 2 ∨ restriction = 1 then 0
-  else if restriction ≠ 0 ∨ op ≥ 3 then 2 else if op = 0 then 1 else 0
+  else if restriction ≠ 0 ∨ op = 3 ∨ op = 4 ∨ op > 8 then 2
+  else if op = 0 ∨ op = 5 then 1 else 0
 
 def licenceEarly (reason difficulty : Nat) : Nat :=
   if reason = 5 then 0 else if reason > 5 ∨ difficulty ≥ 2 then 2
@@ -3028,7 +3029,7 @@ theorem renewal_practical_unknown (h : Nat) :
   repeat' first | omega | split
 
 theorem renewal_nonlocal (n r o : Nat) :
-    licenceAway n r o = 1 ↔ n ≤ 1 ∧ r = 0 ∧ o = 0 := by
+    licenceAway n r o = 1 ↔ n ≤ 1 ∧ r = 0 ∧ (o = 0 ∨ o = 5) := by
   unfold licenceAway
   repeat' first | omega | split
 
@@ -3301,5 +3302,16 @@ theorem course_equal_renewal (g h : Nat) (ok : g ≤ 1) (hasCard : h < 3) :
 
 theorem course_tokyo_examples :
     courseSum 0 0 1 1 = 2300 ∧ courseSum 0 1 0 2 = 3750 := by decide
+
+theorem renewal_nonlocal_directions (n : Nat) (h : n ≤ 1) :
+    licenceAway n 0 5 = 1 ∧ licenceAway n 0 6 = 0 := by
+  unfold licenceAway
+  repeat' first | omega | split
+
+theorem renewal_nonlocal_no_registration (n r o : Nat) (lower : 6 ≤ o) (upper : o ≤ 8) :
+    licenceAway n r o ≠ 1 := by
+  intro yes
+  have := (renewal_nonlocal n r o).mp yes
+  omega
 
 end JapanLaw

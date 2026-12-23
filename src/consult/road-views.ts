@@ -1,3 +1,4 @@
+import { mynaIntent, consentMismatch } from '../router/myna.ts'
 import { definingBicycles } from '../router/mobility.ts'
 import type { Guidance } from './guides.ts'
 import type { RoadGuideKey } from './road-guides.ts'
@@ -33,6 +34,45 @@ export const ticketText = ticketWindows
   .map(({ type, from, days }) => type + 'は原則、' + from + days + '日以内です。')
   .join('')
 export const roadViews = {
+  'myna-setup': {
+    id: 'lic-address',
+    title: 'まず住所地の免許センター、試験場や一部の警察署で手続します',
+    answer:
+      'マイナ免許証だけを持つ人が対象です。利用規約を確認し、住所・氏名・生年月日から提供する項目を選び、カード用の署名用電子証明書を提出して同意内容を確認します。',
+    limit:
+      'マイナポータル連携済みなら、そこからも申し込めます。既に変わった項目の届出や本籍のオンライン変更は別途確認してください。',
+    refs: ['traffic.95_5.2', 'traffic.95_5.3'],
+    sources: ['mynaConsent', 'mynaLink'],
+  },
+  'myna-copy': {
+    id: 'myna-app',
+    title: '読み取った免許情報は画像に保存し、パソコンで印刷できます',
+    answer:
+      'スクリーンショットでも保存できます。パソコンではプリンターを接続して印字できます。氏名や顔写真などが含まれるので保管・共有先に注意してください。',
+    limit:
+      '画像や印刷物だけでは運転時の携帯義務を果たせません。警察庁の案内では銀行の口座開設等の法定の本人確認書類にも該当しません。その他の本人確認には提出先の案内を確認してください。',
+    refs: ['traffic.95.1', 'traffic.95_2.7'],
+    sources: ['mynaApp'],
+  },
+  'myna-function': {
+    id: 'myna-app',
+    title: '読み取りはオフラインでも可能です',
+    answer:
+      '説明書やよくある質問をアプリから見るには通信が必要です。通知をオンにすると、有効期間の末日が近づいたことを知らせます。2・4・6か月前から複数の時期を選べます。',
+    limit: '通知はオフにもできます。通知の有無にかかわらず、必ず免許の有効期間を確認してください。',
+    refs: ['traffic.95_2.2'],
+    sources: ['mynaApp'],
+  },
+  'myna-revise': {
+    id: 'lic-address',
+    title: '提供に同意していない項目は自動では変わりません',
+    answer:
+      '住所だけを選んだ人が改姓したら氏名を、氏名だけを選んだ人が転居したら住所を、速やかに警察に届け出ます。住所地の免許センター、試験場や一部の警察署で手続できます。',
+    limit:
+      'マイナポータル連携後、今後提供する項目を増やすには、項目を選び直して同意し、署名用電子証明書を提出してください。',
+    refs: ['traffic.94.1', 'traffic.95_5.3'],
+    sources: ['mynaConsent'],
+  },
   'road-marking': {
     id: 'road-signal',
     title: '横断歩道の線や速度規制の要望は警察へ',
@@ -116,6 +156,14 @@ export const roadViews = {
   },
 } satisfies Record<string, Guidance & { id: RoadGuideKey }>
 export function selectRoadView(id: RoadGuideKey, q: string): keyof typeof roadViews | undefined {
+  if (id === 'lic-address') {
+    if (consentMismatch(q)) return 'myna-revise'
+    if (mynaIntent(q).setup) return 'myna-setup'
+  }
+  if (id === 'myna-app') {
+    if (/保存|印刷|スクショ|スクリーンショット|本人確認|印字/.test(q)) return 'myna-copy'
+    if (/通知|オフライン|圏外|お知らせ|ネットがなく/.test(q)) return 'myna-function'
+  }
   if (id === 'bike-vehicle' && definingBicycles(q)) return 'bicycle-definition'
   if (id === 'road-payment' && ticketProcess(q)) return 'ticket-overview'
   if (id === 'road-signal' && /横断歩道|規制標示|速度制限|速度規制|制限速度|最高速度/.test(q))
@@ -125,7 +173,7 @@ export function selectRoadView(id: RoadGuideKey, q: string): keyof typeof roadVi
   const kinds = [
     publicDitch.test(q) && /清掃|掃除|詰ま|つま|泥|ごみ|ゴミ|落ち葉/.test(q) ? 'drainage-cleaning' : null,
     /除雪|雪かき|雪掻|排雪|雪を(?:どけ|除去|片付|取り?除)/.test(q) ? 'winter-service' : null,
-    /はみ出|枝|雑草|草木|街路樹|伐採|木を|切って|草むしり|草[をが]刈/.test(q) ? 'plants' : null,
+    /はみ出|枝|雑草|草木|街路樹|伐採|木を|切って|草むしり|除草|草刈り?|草[をが]刈/.test(q) ? 'plants' : null,
   ] as const
   const matched = kinds.filter((x) => x !== null)
   return matched.length > 1 ? 'seasonal-care' : matched[0]

@@ -1,3 +1,4 @@
+import { updateMyna } from './myna.ts'
 import { cardExpiry, foreignDriving, notExpired, otherLicence, pastDeadline } from './renewal.ts'
 
 export const licenceIds = new Set([
@@ -28,6 +29,12 @@ const penalty = /違反点数|点数|何点|いくら|罰則|罰金|刑罰|反�
 // A driver's licence may merely be an ID for an unrelated application.
 // Reject the unrelated predicate, not a separately requested licence procedure.
 export function otherDocument(q: string) {
+  if (
+    /(?:免許証(?:は|を|で)|免許は).{0,4}(?:本人確認|身分証)/.test(q) &&
+    /銀行|口座|パスポート|クレジット|旅券|証券|在留カード/.test(q) &&
+    !/免許(?:証)?(?:の|を|も|自体).{0,6}(?:住所変更|変更届|失効|更新する|紛失)/.test(q)
+  )
+    return true
   if (/(?:再交付|再発行|本人確認)(?:のため)?に(?:は)?(?:運転)?免許証(?:が|は|を)/.test(q)) return true
   if (
     /免許(?:証)?(?:の|は|を)?(?:住所変更|氏名変更|再発行|再交付|提示|携帯|返納)(?:ではな|でなく|じゃな|を?する必要はありませ|のことではな|については不要)|警察官(?:自身)?の(?:身分証|手帳)|警察手帳|身分証の提示義務/.test(
@@ -102,7 +109,7 @@ export function asksLicenceOffice(q: string) {
 export function licenceRequests(text: string) {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const found = new Map<string, string>()
-  if (!drivingCredential(q) || asksLicenceOffice(q)) return found
+  if (!drivingCredential(q) || asksLicenceOffice(q)) return updateMyna(q, found)
   const add = (id: string, p: RegExp) => {
     const m = p.exec(q)
     if (m) found.set(id, m[0])
@@ -124,7 +131,7 @@ export function licenceRequests(text: string) {
     )
   if (proof && !desk && !evidenceOnly)
     add('licproof', /運転経歴証明書?|マイナ経歴証明書|経歴証(?:明書)?|代わりの身分証/)
-  if (evidenceOnly) return found
+  if (evidenceOnly) return updateMyna(q, found)
   if ((/マイナ|個人番号|免許情報/.test(q) || /抹消義務/.test(q)) && !/アプリの|写真の|データの初期化/.test(q))
     add('licerasure', erased)
   if (oldCard.test(q) && !proof && !/古い免許証(?:を|で|の)?(?:使|有効|身分証|顔写真)/.test(q))
@@ -193,5 +200,5 @@ export function licenceRequests(text: string) {
     )
       add('liccarry', carried)
   }
-  return found
+  return updateMyna(q, found)
 }

@@ -45,7 +45,7 @@ import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
 import { LectureHeadline, LectureResult } from './lecture-result.tsx'
-import { LicenceResult } from './licence-result.tsx'
+import { LicenceResult, ViaReference } from './licence-result.tsx'
 import { RenewalHeadline, RenewalResult } from './renewal-result.tsx'
 import { IncidentResult } from './incident-result.tsx'
 import { ServiceResult } from './service-result.tsx'
@@ -615,6 +615,16 @@ function Single({
       window.scrollTo(0, 0)
       return
     }
+    const advice = main.querySelector(
+      '.via-note,.guide-brief[data-guide="lic-address"],.guide-brief[data-guide="lic-mylost"]',
+    )
+    if (!last && advice) {
+      const card = advice.closest('.ask-body') ?? advice
+      // Do not scroll past the answer to the first optional eligibility question.
+      const top = card.getBoundingClientRect().top + scrollY
+      window.scrollTo(0, top > Math.min(210, innerHeight / 3) ? Math.max(0, top - 12) : 0)
+      return
+    }
     const tax = main.querySelector('.salary-result')
     if (tax) {
       window.scrollTo(0, 0)
@@ -739,7 +749,13 @@ function Single({
             <div className="ask-topic-list">
               {text && <QuestionQuote text={text} edit={rewrite} />}
               {linkedText}
-              <GuideList items={guides} />
+              <GuideList
+                items={guides}
+                preview
+                expanded={
+                  guides.length === 1 && ['road-accident', 'lic-mylost', 'myna-found'].includes(guides[0].id)
+                }
+              />
               {additional.length > 0 && (
                 <div className="follow-questions">
                   <b>追加した質問</b>
@@ -971,6 +987,8 @@ function Single({
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||
+                            g.view?.startsWith('myna-') ||
+                            g.id === 'lic-mylost' ||
                             (session.rule.id.startsWith('crash') && g.id === 'road-accident') ||
                             contextGuides.includes(g),
                         )
@@ -983,7 +1001,14 @@ function Single({
                         !(duty && separate.length === 1 && separate[0].refs.includes(session.rule.primary))
                       }
                     />
-                    {principle && (
+                    {session.rule.id === 'renewaway' &&
+                      !session.last &&
+                      !session.editing &&
+                      step.stage === 'question' &&
+                      (!plan || plan.items.length === 1) && (
+                        <ViaReference facts={session.facts} question={session.question} open={setArticle} />
+                      )}
+                    {principle && session.rule.id !== 'renewaway' && (
                       <Overview
                         ids={[session.rule.id]}
                         question={session.question}

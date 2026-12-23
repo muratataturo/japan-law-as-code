@@ -50,9 +50,9 @@ export const renewalAdvice = {
     answer:
       '現在の免許証等、更新通知、必要に応じて申請用写真や高齢者講習の終了証明書などを用意します。窓口では更新申請書と病気の症状などに関する質問票を提出します。',
     limit:
-      '2枚持ちは両方を準備してください。住所などの変更、在留資格の確認、経由申請、手数料の支払い方法などで必要なものが変わります。事前に申請先の案内を確認してください。',
+      '経由申請では更新連絡書、免許証等（2枚持ちは両方）、申請用写真、手数料、該当する講習・検査の終了証明書等を用意します。住所変更や在留資格の確認、予約については申請先で確認してください。',
     refs: ['traffic.101.1', 'trafficRules.29.1', 'trafficRules.29.2', 'trafficRules.29.3'],
-    sources: ['renewJapan', 'renewTokyo', 'renewOffice'],
+    sources: ['renewJapan', 'renewTokyo', 'renewOffice', 'renewRoute'],
   },
   'renew-place': {
     title: '免許の更新窓口・予約・受付時間の調べ方',

@@ -402,7 +402,7 @@
   ["renewal_check_mind", ["renewmind"], "認知機能検査は75歳以上かつ免除なしの場合に対象"],
   ["renewal_practical_trigger", ["renewskill"], "技能検査は満了日で75歳以上・免許の種類・所定の違反歴の3条件に限る"],
   ["renewal_practical_unknown", ["renewskill"], "75歳以上の普通自動車対応免許で対象違反歴不明なら留保"],
-  ["renewal_nonlocal", ["renewaway"], "経由申請の肯定には優良・一般の通知、制限なし、更新のみがそろうことが必要"],
+  ["renewal_nonlocal", ["renewaway"], "経由申請の肯定には優良・一般の通知、制限なし、更新のみ又は2枚からマイナ免許証だけへの変更が必要"],
   ["renewal_absent_notice", ["renewaway"], "経由申請は通知がない場合、追加事情によらず留保する"],
   ["renewal_prior", ["renewearly"], "期間前更新の肯定には対象の事由と期間中の受検困難の両方が必要"],
   ["renewal_at_once", ["renewpair"], "2枚を両方更新する申請では同時申請を要する"],
@@ -440,5 +440,7 @@
   ["course_comparison_condition", ["lessonfee"], "比較時に200円のオンライン講習料を併記するのは対象2区分で持ち方または講習料のみの指定がある場合"],
   ["course_fee_only", ["lessonfee"], "講習料だけの指定では更新を含む合計を出さない"],
   ["course_equal_renewal", ["lessonfee"], "同じ免許証を選べば会場とオンラインの合計額の差は優良300円・一般600円"],
-  ["course_tokyo_examples", ["lessonfee"], "警視庁の合計例でマイナのみ優良オンラインは2300円、2枚一般対面は3750円"]
+  ["course_tokyo_examples", ["lessonfee"], "警視庁の合計例でマイナのみ優良オンラインは2300円、2枚一般対面は3750円"],
+  ["renewal_nonlocal_directions", ["renewaway"], "経由先で更新のほかの条件がそろっている場合、2枚からマイナだけは可、従来だけは不可"],
+  ["renewal_nonlocal_no_registration", ["renewaway"], "経由申請に伴う免許情報の削除・もう一方の新規取得・紛失後の再記録を肯定しない"]
 ]
