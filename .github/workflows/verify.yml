@@ -97,7 +97,7 @@ jobs:
       - name: Compare the PDF with its five attached receipts
         if: matrix.browser == 'chromium' && matrix.shard == 1
         run: npm run handout:verify
-      - run: npm run e2e -- --fully-parallel --shard="$SHARD/4"
+      - run: node scripts/browser-set.ts --run "$SHARD"
         # Preserve the full WebKit run as the example catalog grows.
         timeout-minutes: 35
         env:

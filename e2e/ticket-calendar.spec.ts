@@ -119,3 +119,27 @@ test('分けて払う場合と通告前の受領拒否の例外。公訴の結�
   await expect(page.locator('.ask-result')).toContainText('実際にあると決まるわけではありません')
   await checkA11y(page)
 })
+
+test('特例の認定と事情がやんだ日の両方が明示されたときだけ特例の期間を提案する', async ({ page }) => {
+  const paper = '反則金の通告書が郵送で届いた。通告日は2026年9月30日、実際の受取日は2026年10月1日。'
+  const relief = '認められた事情がやんだ日は2026年10月5日。期限は？'
+  await ask(page, paper + '反則金の特例認定済み。' + relief, 360)
+  await check(page, '納付の特例の10日目は2026年10月15日です')
+  const log = await saved(page)
+  expect(log.facts).toEqual({
+    paper: 'mail',
+    hardship: 'accepted',
+    stated: '2026-09-30',
+    received: '2026-10-01',
+    ended: '2026-10-05',
+  })
+  expect(log.decision.values).toMatchObject({
+    effective: '2026-10-01',
+    base: '2026-10-05',
+    start: '2026-10-06',
+    last: '2026-10-15',
+  })
+  await ask(page, paper + '反則金の特例を申請中。' + relief, 390)
+  await expect(page.locator('[aria-current="step"]')).toHaveAttribute('data-fact', 'hardship')
+  await expect(page.getByRole('button', { name: 'この条件で判定する' })).toHaveCount(0)
+})
