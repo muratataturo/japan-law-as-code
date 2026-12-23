@@ -18,6 +18,20 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
         const c = cite(key)
         await page.goto('./' + articleLink(key))
         await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+        if (key === 'traffic.95_6.1') {
+          const grid = page.locator('.term-grid')
+          await expect(grid.locator('thead th')).toHaveCount(3)
+          await expect(grid.locator('tbody tr')).toHaveCount(4)
+          await expect(grid.locator('th[scope="rowgroup"]')).toHaveAttribute('rowspan', '3')
+          await expect(grid.locator('tbody tr th[scope="row"]')).toHaveText([
+            '七十歳未満',
+            '七十歳',
+            '七十一歳以上',
+            '違反運転者等',
+          ])
+          await expect(grid.locator('tbody:last-child td').first()).toBeEmpty()
+          await checkA11y(page)
+        }
         if (key === 'health.40.1') {
           await expect(page.locator('.statute-text thead th')).toHaveText([
             '標準報酬月額等級',

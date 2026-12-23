@@ -78,9 +78,57 @@ function ChildTable({ label, cells }: { label: string; cells: string[][] }) {
     </>
   )
 }
+// 道交法95条の6の表。原文の空欄は本文の抽出時に省かれる。
+// 年齢の3区分に共通の行見出しと、違反運転者等の年齢欄の空欄を戻す。
+function LicenceTermTable({ label, cells }: { label: string; cells: string[][] }) {
+  const [head, first, second, third, last] = cells
+  return (
+    <>
+      <p className="table-guide">表は左右にスクロールできます。</p>
+      <div className="statute-grid term-grid" tabIndex={0} role="region" aria-label={label + 'の表'}>
+        <table>
+          <thead>
+            <tr>
+              {head.map((h) => (
+                <th key={h} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="rowgroup" rowSpan={3}>
+                {first[0]}
+              </th>
+              <th scope="row">{first[1]}</th>
+              <td>{first[2]}</td>
+            </tr>
+            {[second, third].map((row) => (
+              <tr key={row[0]}>
+                <th scope="row">{row[0]}</th>
+                <td>{row[1]}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tbody>
+            <tr>
+              <th scope="row">{last[0]}</th>
+              <td></td>
+              <td>{last[1]}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </>
+  )
+}
+
 function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
   const { key, label } = entry.citation
   const cells = lines.map((s) => s.split(' ｜ '))
+  if (key === 'traffic.95_6.1' && cells.map((row) => row.length).join() === '3,3,2,2,2')
+    return <LicenceTermTable label={label} cells={cells} />
   if (key === 'childPay.6.1') return <ChildTable label={label} cells={cells} />
   const multiple = key === 'workrules.24_3.3'
   const pay = key === 'health.40.1'
