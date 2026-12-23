@@ -21,3 +21,9 @@ Gitの履歴を含めて取得し、Node.js 24と `npm ci` で準備。外部サ
 2. `npm run external:eighth` で24資料から全557件の位置、長さとSHA-256を照合。本文が変更されたときは最新版では復元できない。保存時の資料が必要で、過去の指紋を現行のものに差し替えない。
 3. 除外理由も再計算する場合は[前回の資料と過去の取得手順](seventh-replay.md)に従って7回分も準備し、`npm run external:eighth -- history` を実行。対象版のソースから質問例と文字列、参照先を再抽出する。過去のPDFの抽出にはPopplerの `pdftotext` を使用する。
 4. 原本なしでも `node --test test/external-eighth.test.ts` で計画と記録の指紋、合成HTMLの抽出と失敗、区分をまたぐ除外を検査できる。上記の原本がそろっていれば `VERIFY_EIGHTH=1` で履歴の照合も行う。
+
+## 初回実行の記録
+
+- 原文がなくても `node --test test/external-eighth-report.test.ts` で[事前の期待値](eighth-labels.md)と[結果](eighth-results.md)の一致、順番の入替えや入力の取り違えを確認できる。
+- 24資料とGitの履歴がある場合は `npm run external:eighth:replay` を実行する。対象版と比較版のコードを一時ディレクトリに取り出して、同じ応答、集計、出典と入力欄の辞書を再現する。前回の資料はこの手順には不要。
+- `npm run -s external:eighth:practice` は開発中の版で既知の問題を実行し、初回の採点基準で集計する。`npm run -s external:eighth:practice -- --details .local/try8.jsonl` で観測を保存できる。既存のファイルを上書きしない。新たに扱えるようになった論点でも、以前の対象外の採点は変えない。
