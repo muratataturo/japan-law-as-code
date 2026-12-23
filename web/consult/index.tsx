@@ -859,7 +859,7 @@ function Single({
                     (current.matches.length
                       ? 'どのテーマから確認しますか？'
                       : guides.length
-                        ? guides.length === 1 && 'trade' in guides[0]
+                        ? guides.length === 1 && ('trade' in guides[0] || 'street' in guides[0])
                           ? guides[0].title
                           : '公的資料で確認できること'
                         : current.notices?.length && directoryFor(current.question).length
@@ -1006,6 +1006,7 @@ function Single({
                         separate.some(
                           (g) =>
                             'trade' in g ||
+                            'street' in g ||
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||

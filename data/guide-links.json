@@ -1714,5 +1714,65 @@
   "condoTerms": {
     "title": "国土交通省「マンション標準管理規約」各類型と改正資料",
     "url": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
+  },
+  "parkMeaning": {
+    "title": "神奈川県警「放置駐車違反に対する責任追及の流れ」使用者と運転者",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2022.html"
+  },
+  "parkDriver": {
+    "title": "石川県警「駐車違反取締りに関するQ&A」標章と違反点数",
+    "url": "https://www.pref.ishikawa.lg.jp/kenkei/p026/kotsu/ihochusha/trafficsafety11.html"
+  },
+  "parkFlow": {
+    "title": "大阪府警「放置駐車違反に対する責任追及の流れ」",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/25366.html"
+  },
+  "parkReasons": {
+    "title": "警視庁「放置駐車違反に対する責任追及の流れ」弁明と証拠",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/nagare.html"
+  },
+  "parkWritten": {
+    "title": "大阪府警「弁明通知書について」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/karinofu/5003.html"
+  },
+  "parkProvisional": {
+    "title": "大阪府警「放置違反金の仮納付について」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/karinofu/9734.html"
+  },
+  "parkOrder": {
+    "title": "大阪府警「放置違反金納付命令書」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/saikofu/9736.html"
+  },
+  "parkDriverTicket": {
+    "title": "警視庁「反則告知を受けた方へ」反則金と放置違反金",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hansoku.html"
+  },
+  "parkInspection": {
+    "title": "神奈川県警「車検拒否制度」領収書等の提示",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2024.html"
+  },
+  "parkRestrict": {
+    "title": "大阪府警「車両の使用制限について」",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/6039.html"
+  },
+  "roadMap": {
+    "title": "横浜市「道路が市道かどうか確認したい」認定路線図",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/doro/doro-chosa/20211014144003932.html"
+  },
+  "roadEdge": {
+    "title": "横浜市「道路と自己所有地との境界」区域線図と境界調査図",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/doro/doro-chosa/20211014144256408.html"
+  },
+  "roadWater": {
+    "title": "横浜市「道水路等境界調査」境界明示と復元",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/tetsuzuki/kyoukai.html"
+  },
+  "roadPrivate": {
+    "title": "横浜市「私道整備助成制度・私道整備制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/iji/shidouseibi.html"
+  },
+  "landTerm": {
+    "title": "坂出市「地籍調査の用語解説」筆界と所有権界",
+    "url": "https://www.city.sakaide.lg.jp/soshiki/nourinsuisan/chiseki-yougo.html"
   }
 }
