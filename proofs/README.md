@@ -14,6 +14,8 @@
 
 ### 継続サービス、訪問販売、商品の送付
 
+[運転免許の更新に関する9判定](../docs/renewal.md)に16定理と9,273行の照合を追加しました。`renewal_term_four` は4年となる区分、`renewal_practical_trigger` は運転技能検査の条件を確認します。更新期間は `firstOpen_minimal` を使う暦の探索と経由申請の期限を組み合わせます。
+
 [事故現場と証明書の9判定](../docs/incident.md)には12定理と335行の照合を追加しました。例えば `road_report_by_crew` は運転者以外の乗務員が代わって報告する条件を、`incident_different_periods` は交付機関が示す人身と物件の期間の差を確認します。経過期間がどの区分かは入力です。因果関係や個別の事故資料の有無、実際の交付を証明するものではありません。
 
 [特定商取引の9判定](../docs/services.md)には26定理と133,404行の照合を追加しました。`late_exit_esthetic` は契約残額の1割と2万円の比較、`small_exchange_iff` は少額取引での交換と支払条件、`misdelivery_review` は誤配と返還請求の区別を扱います。数式上の端数を10分の1円単位で比較します。
