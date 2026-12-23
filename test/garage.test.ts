@@ -195,6 +195,10 @@ test('道路の距離と時速は別。明示された並列質問は残す', ()
 })
 test('直線であることと単位が必要。概算、走行距離、範囲や矛盾は確定値にしない', () => {
   const r = getRule('garagefit')!
+  const fields = { applicability: 'standard', offroad: 'yes', access: 'yes', right: 'yes', whole: 'yes' }
+  assert.equal(decide('garagefit', { ...fields, metres: '2km' }).status, 'invalid')
+  assert.deepEqual(readReply(r, 'metres', {}, '2km'), { kind: 'answer', value: 2000 })
+  assert.equal(readReply(r, 'metres', {}, '2km/h').kind, 'error')
   for (const m of [0, 1, 2, 10, 101, 999, 1000, 1001, 1099, 1500, 1999, 2000, 2001, 3000000]) {
     for (const s of [
       m + 'm',

@@ -70,7 +70,7 @@ const samples = [
   e('garagefit', 'route', '道のりしか分からないので距離は空欄', 'exception', yes, 'missing'),
   e('garagefit', 'negative', '負の直線距離', 'invalid', { ...yes, metres: -1 }, 'invalid'),
   e('garagefit', 'fraction', '距離を整数に丸めず確認する', 'invalid', { ...yes, metres: 2000.1 }, 'invalid'),
-  e('garagefit', 'unit', 'kmの表記を数値欄に混入', 'invalid', { ...yes, metres: '2km' }, 'invalid'),
+  e('garagefit', 'unit', '距離の欄に速度を入力', 'invalid', { ...yes, metres: '2km/h' }, 'invalid'),
   e(
     'garageproof',
     'new',
