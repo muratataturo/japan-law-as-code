@@ -8,6 +8,8 @@
 
 <img src="screenshots/parking-combined.png" width="830" alt="年収と税金の内訳、放置違反金の金額、返還・還付の3項目が並び、聞き取った前提が別々に表示される">
 
+入力や前提の置き方を[年収5,000万円・放置違反金・返還の相談](https://muratataturo.github.io/japan-law-as-code/#results/compound/levy-many)で追えます。[日付・金額・返還・使用制限を順に確認する相談](https://muratataturo.github.io/japan-law-as-code/#results/compound/levy-four)と、[うるう年の例](https://muratataturo.github.io/japan-law-as-code/#results/compound/levy-day-back)も用意しました。
+
 ## 手元にあるのはどの書類か
 
 「駐禁はいくら？」という質問だけなら、まず書類を尋ねます。放置違反金の仮納付書や納付命令書なら、通知された違反の区分を確認します。表題の確認には車両番号や氏名は不要です。運転者への反則金をこの計算に入れません。[神奈川県警の手続の図解](https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2022.html)も参照してください。
