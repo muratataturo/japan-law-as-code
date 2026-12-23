@@ -9,6 +9,7 @@ import { needsSubjectBeforeRouting, suppliedSubject } from './subject-details.ts
 import { bicycleOnFoot } from '../router/road-duties.ts'
 import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
+import { enrollmentGuides, recordTaxQuestion } from '../router/enrollment.ts'
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
 import { unlimitedWork } from './plan/work-questions.ts'
 import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
@@ -383,6 +384,7 @@ export function guidesFor(text: string) {
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
+  const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
   const matched = guides.filter((g) => {
     if (schedule && g.id === 'resident-pension') return false
@@ -443,6 +445,7 @@ export function guidesFor(text: string) {
     if (g.id === 'hours-limits' && unlimitedWork(q)) return true
     if (g.id === 'leave-hours' && employment.has('leave-count')) return false
     if (g.exclude?.test(q)) return false
+    if (g.id === 'premium-credit' && records.size && recordTaxQuestion(q)) return true
     if (cases.skip.has(g.id)) return false
     if (cases.add.has(g.id)) return true
     return lines.some((line, i) => {
@@ -496,6 +499,11 @@ export function guidesFor(text: string) {
   })
   // Keep the reader's order for compound traffic questions. Other
   // guides, especially emergency actions, retain their existing slots.
+  if (records.size > 1) {
+    const ordered = [...records].flatMap((id) => matched.filter((g) => g.id === id))
+    let next = 0
+    for (const [i, item] of matched.entries()) if (ordered.includes(item)) matched[i] = ordered[next++]
+  }
   if (street.size > 1) {
     const ordered = [...street].flatMap((id) => matched.filter((g) => 'street' in g && g.id === id))
     let next = 0

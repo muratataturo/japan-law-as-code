@@ -53,7 +53,15 @@ export function averageRequests(text: string) {
       )
     )
       add('advancepay', s, advance)
+    // The allowance can be the reason for asking how to compute the
+    // average wage. Only request a second amount if it has its own cue.
+    const baseOnly =
+      /平均賃金(?:自体)?(?:の|を)?(?:計算方法|計算式|算出方法|求め方|出し方|計算して|計算したい)/.test(s) &&
+      !/(?:休業手当|解雇予告手当|手当額|手当)(?:自体)?(?:の|も|は|を)?(?:額|金額|計算(?!する(?:ため|際|とき|にあたり)|に使)|試算|算出|いくら|何円)|(?:いくら|何円)(?:の|が)?(?:休業手当|手当)|支払額|手当も|それぞれ|両方|それに加え/.test(
+        s,
+      )
     const pay =
+      !baseOnly &&
       payment.test(s) &&
       (!otherPurpose.test(s) || /(?:手当(?:の|も)?(?:金額|計算|試算)|手当はいくら)/.test(s))
     const askingOff =
@@ -170,5 +178,13 @@ export function preferAmounts(q: string, topics: Map<string, string>, remove: (i
     remove('postpartum')
     remove('prenatal')
   }
+  if (
+    topics.has('avgwage') &&
+    /平均賃金(?:自体)?(?:の|を)?(?:計算方法|計算式|算出方法|求め方|出し方|計算して|計算したい)/.test(q) &&
+    !/何割|何%|下回|足り|割合|支給済み|払う必要|義務は|支払義務|もらえ|必要ですか|二つ|両方|それぞれ|休業手当(?:は|が|も|の対象)/.test(
+      q,
+    )
+  )
+    remove('suspension')
   if (topics.has('offamount') && !/何割|下回|足り|達(?:して|する)|割合|支給済み/.test(q)) remove('suspension')
 }

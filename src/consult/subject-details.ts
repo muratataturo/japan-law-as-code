@@ -1,3 +1,4 @@
+import { recordSubjects, unclearEnrollment, recordTaxQuestion } from '../router/enrollment.ts'
 import { selectedParkingSubject } from '../router/parking.ts'
 import { needsParkingPaper, parkingDocuments } from '../router/street.ts'
 import { missingInsurer } from '../router/life.ts'
@@ -43,6 +44,17 @@ const subjects = {
       ['職場以外', '勤務先や派遣先以外', '学校や私生活の話'],
     ],
     example: '雇用主から来週だけ自宅待機と言われた',
+  },
+  recordScheme: {
+    title: 'どの加入状況を調べますか？',
+    help: '1つ選ぶか、分かる範囲で入力してください。会社名や保険の番号は不要です。',
+    label: '自分の言葉で補足する',
+    values: [
+      ['健康保険・厚生年金', recordSubjects.employee, '自分の加入期間や記録の確認'],
+      ['雇用保険', recordSubjects.job, '自分の資格取得届の照会'],
+      ['会社の加入状況', recordSubjects.office, '厚生年金の適用事業所検索'],
+    ],
+    example: '自分の雇用保険の届出が心配です',
   },
   people: {
     title: 'どこでの人間関係についてですか？',
@@ -265,6 +277,7 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (unclearEnrollment(q)) return 'recordScheme'
   if (needsParkingPaper(q)) return 'parkingBill'
   if (missingInsurer(q)) return 'claimPlan'
   if (unnamedEstate(q)) return 'estateBill'
@@ -417,6 +430,10 @@ function subjectKey(question: string) {
 // answer, candidate, emergency instruction or article lookup.
 export function needsSubjectBeforeRouting(question: string) {
   const key = subjectKey(question)
+  if (key === 'recordScheme')
+    return !/別件|それと|それぞれ|ついでに|あわせて|併せて|ほかに|別の質問|残業|有給|労働時間|休憩|未払|支払期限|免許|交通/.test(
+      question,
+    )
   if (
     key !== 'taxChange' &&
     key !== 'course' &&
@@ -482,6 +499,7 @@ export function independentSubject(key: SubjectKey, other: string) {
   const hasRoad = ['course', 'notice', 'parkingBill', 'liability', 'land', 'arrears'].includes(key)
   if (/その|引き続き|あわせて|も含|そのとき|だと|の場合|それ(?!ぞれ)|この|上記|同じ|それなら/.test(other))
     return false
+  if (key === 'recordScheme' && /影響|同じ|変化|減る|増える|加入|違い|未納/.test(other)) return false
   if (/関連|比較|比べ|加え|差し引|関係|変わる|控除|含め/.test(other)) return false
   if (fiscal.test(other) && !road.test(other) && !work.test(other)) {
     if (!hasTax) return true
@@ -517,6 +535,7 @@ const nextContext: Record<SubjectKey, string> = {
     '受診時の保険者、領収書、診療内容の明細などの有無を確認し、当時の保険者に申請方法を相談してください。',
   closure: '雇用されていたか、勤務先からの通知、退職日といつ何の支払いがあったかを確認してください。',
   workEnd: '誰と雇用契約を結び、誰がいつ何を伝えたか、通知や勤務表を確認してください。',
+  recordScheme: '給与明細や雇用契約書などで保険の種類と働いた期間を確認し、保険の種類を指定してください。',
   people: '職場か学校か、相手との関係、いつからどんな出来事が続いたかを確認してください。',
   premium: '納付書の発行元と対象月を確認し、金額・支払方法・期限のうちどれを知りたいか補ってください。',
   withholding: '通知書の項目名、対象になる年と、年金から引かれた時期を確認してください。',
@@ -563,6 +582,7 @@ export function notACalculation(text: string) {
     const { key, original } = supplied
     if (key === 'agreement')
       return !/解除|取り消|取消|キャンセル|返品|解約|断り|撤回|届か|届きま/.test(original)
+    if (key === 'recordScheme') return !recordTaxQuestion(original.normalize('NFKC').replace(/\s/g, ''))
     if (key === 'parkingBill') return !selectedParkingSubject(supplied.detail, original)
     if (key === 'notice') return /出頭|弁明/.test(original)
     if (key === 'course' && supplied.detail !== '運転免許の更新時講習')

@@ -1,3 +1,4 @@
+import { recordTaxQuestion, enrollmentGuides } from '../../src/router/enrollment.ts'
 import { SourceReview } from './source-review.tsx'
 import { ArrowRight, ChevronDown, Calculator, Info, Pencil, Scale } from 'lucide-react'
 import { salaryBreakdown } from '../../src/consult/salary/model.ts'
@@ -43,6 +44,10 @@ export function SalaryStart({
   preview?: () => void
 }) {
   const { insurance } = session.facts
+  const linked =
+    typeof insurance !== 'number' &&
+    recordTaxQuestion(session.question.normalize('NFKC').replace(/\s/g, '')) &&
+    enrollmentGuides(session.question).size > 0
   return (
     <div className="salary-start">
       <p>所得税と復興特別所得税は2026年分、住民税と森林環境税は翌年度分を試算します。</p>
@@ -52,7 +57,12 @@ export function SalaryStart({
           <p className="pay-alternate">1つの年収で試す場合</p>
         </>
       )}
-      {preview && (
+      {linked && (
+        <p className="salary-premium-note">
+          加入記録だけから控除額は分かりません。この年に実際に支払った額や、給与から差し引かれた額を確認してください。重複して数えないようにします。
+        </p>
+      )}
+      {preview && !linked && (
         <div className="salary-fast">
           <div>
             <strong>

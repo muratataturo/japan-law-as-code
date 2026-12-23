@@ -275,7 +275,7 @@ export const taxGuides: Guide[] = [
     answer:
       '本人のほか、生計を一にする配偶者や親族が負担すべき社会保険料を支払った場合も対象です。基本はその年に実際に支払った額や給与・年金から引かれた額の全額です。',
     limit: '誰の口座から支払われたか、誰の年金から引かれたか、控除証明書や領収書を確認してください。',
-    refs: [],
+    refs: ['income.74.1', 'income.74.2', 'income.74.3'],
     sources: ['healthDeduction'],
   },
 ]

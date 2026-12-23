@@ -102,7 +102,7 @@
 }
 .detail-next button {
   min-height: 38px;
-  color: var(--teal);
+  color: var(--brand);
   font-size: 13px;
 }
 
@@ -114,7 +114,7 @@
 }
 .detail-line button {
   font-size: 12px;
-  color: var(--teal);
+  color: var(--brand);
   gap: 5px;
   min-height: 32px;
 }
@@ -180,4 +180,39 @@
     gap: 3px;
     padding: 8px 5px;
   }
+}
+
+.ev-details.with-subject.record-choices .detail-choices {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.ev-details.with-subject.record-choices .detail-choices button {
+  align-items: center;
+  padding: 10px 14px;
+  gap: 12px;
+  font-size: 14px;
+  border-radius: 13px;
+  width: 100%;
+}
+.ev-details.with-subject.record-choices .detail-choices button svg {
+  color: var(--brand);
+  margin: 0;
+}
+.ev-details.with-subject.record-choices .detail-choices .record-state {
+  color: #637f76;
+  margin-left: auto;
+}
+.ev-details.with-subject.record-choices button[aria-pressed='true'] .record-state {
+  fill: var(--brand);
+  color: white;
+  border-radius: 100%;
+  background: var(--brand);
+}
+.ev-details.with-subject.record-choices .detail-explained small {
+  margin-top: 1px;
+  font-size: 12.5px;
+}
+.record-answer > h2,
+.ask-body:has(> .record-answer) > h2 {
+  text-wrap: balance;
 }

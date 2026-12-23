@@ -3150,5 +3150,47 @@
     "sha256": "c1f6612c2c2ae73e86ff480b83ebdea9b74583eb1c13d32eaf4cbe6b159cb824",
     "bytes": 27785,
     "checked": "2026-12-23"
+  },
+  "npsQualify": {
+    "title": "日本年金機構「自身の被保険者記録について確認を請求するときの手続き」",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha2/20120524.html",
+    "sha256": "fd155ea5b4bc548743125d9e1c514eb85c7a6f9db018368f2a420ef2ce3f41c6",
+    "bytes": 30962,
+    "checked": "2026-12-23"
+  },
+  "npsCoverageFinder": {
+    "title": "日本年金機構「厚生年金保険・健康保険適用事業所情報を検索できます」",
+    "url": "https://www.nenkin.go.jp/service/kounen/jigyosho/jigyoshokensaku.html",
+    "sha256": "883ac0f84f07c805b55500e5c30fca40c9f9016cc1a13e08bbc1684e3084430b",
+    "bytes": 29013,
+    "checked": "2026-12-23"
+  },
+  "npsPromotion": {
+    "title": "日本年金機構「厚生年金保険・健康保険などの適用促進に向けた取り組み」",
+    "url": "https://www.nenkin.go.jp/service/kounen/info/torikumi/20150120.html",
+    "sha256": "b333e424705373f15fb137ab3a318c4d490979b171ae91a84672cffcf41114c5",
+    "bytes": 33580,
+    "checked": "2026-12-23"
+  },
+  "jobRecordCheck": {
+    "title": "厚生労働省「雇用保険の加入手続はきちんとなされていますか！」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147331.html",
+    "sha256": "9cf1934378f66bbb84f888b25df84bec52e01d24b182f62a480ed412266cecf8",
+    "bytes": 60331,
+    "checked": "2026-12-23"
+  },
+  "jobRecordLocal": {
+    "title": "千葉労働局「雇用保険の加入手続の有無の確認について」",
+    "url": "https://jsite.mhlw.go.jp/chiba-roudoukyoku/hourei_seido_tetsuzuki/koyou_hoken/hourei_seido/koyou.html",
+    "sha256": "f3d08d3cce9f295e9abb0f555ef20b9f57657a377cc76932478a9dcdc31b1811",
+    "bytes": 42370,
+    "checked": "2026-12-23"
+  },
+  "parentNoRule": {
+    "title": "茨城労働局「育児休業や介護休業をとりたい」",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/shurouchu/worker_b/qa_wkaigo.html",
+    "sha256": "7bfcb3ce4d4862917f1468a857e5f6af9db67a66c01be07173bc233b08881c96",
+    "bytes": 47755,
+    "checked": "2026-12-23"
   }
 }

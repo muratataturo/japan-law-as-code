@@ -690,3 +690,12 @@
 .ask-quote p {
   text-wrap: pretty;
 }
+
+.salary-start .salary-premium-note {
+  color: #124539;
+  border-left: 3px solid var(--brand);
+  background: #eff7f1;
+  padding: 10px 13px;
+  margin: 10px 0 14px;
+  border-radius: 0 9px 9px 0;
+}

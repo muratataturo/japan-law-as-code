@@ -688,7 +688,7 @@ const accassist = rule({
   reading: [g.refuse, g.uninsured, g.charge],
   fields: {
     difficulty: choice('申請で困っていること', {
-      refused: '会社が労災と認めず証明を拒否',
+      refused: '労災の請求に必要な証明を会社から得られない',
       unregistered: '強制適用だが会社が未手続',
       retired: '事故後に退職した',
       assistance: '事故のため本人が手続をするのが困難',

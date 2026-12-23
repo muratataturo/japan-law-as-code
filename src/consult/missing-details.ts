@@ -235,7 +235,7 @@ export function splitMissingSubject(text: string): string[] {
     text.length <= 300 &&
     !text.includes('\n') &&
     /。/.test(text) &&
-    /出社|出勤|来なくて|来るな|来ないで|納税通知|督促|還付|過誤納|治療用装具|コルセット|立て替え|10割|全額/.test(
+    /出社|出勤|来なくて|来るな|来ないで|納税通知|督促|還付|過誤納|治療用装具|コルセット|立て替え|10割|全額|保険/.test(
       text,
     )
   ) {
@@ -246,14 +246,16 @@ export function splitMissingSubject(text: string): string[] {
           other = chunks[1 - i]
         if ((incident.match(/[「『]/g)?.length ?? 0) !== (incident.match(/[」』]/g)?.length ?? 0)) continue
         if (
-          !/年収|所得税|住民税|贈与税|交通|運転免許|自転車|道路交通|横断歩道/.test(other) ||
+          !/年収|所得税|住民税|贈与税|交通|運転免許|自転車|道路交通|横断歩道|放置違反金|有給休暇|最低賃金|残業代/.test(
+            other,
+          ) ||
           !/[?？]|教えて|いくら|知りたい|計算して|試算を|試算して/.test(other)
         )
           continue
         const kind = missingSubject(incident)?.retain?.topic
         if (
           kind &&
-          ['workEnd', 'estateBill', 'refundNotice', 'arrears', 'claimPlan'].includes(kind) &&
+          ['workEnd', 'estateBill', 'refundNotice', 'arrears', 'claimPlan', 'recordScheme'].includes(kind) &&
           independentSubject(kind, other)
         )
           return chunks

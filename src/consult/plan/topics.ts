@@ -16,6 +16,7 @@ import { filingScope } from './filing.ts'
 import { inheritanceTaxTopics } from './inheritance-tax.ts'
 import { successionTopics } from './succession.ts'
 import { medicalTopics } from './medical.ts'
+import { enrollmentStops, requestedCoverage } from '../../router/enrollment.ts'
 import { pensionQuestions } from './pension-context.ts'
 import { distinguishGoals } from './context-goals.ts'
 import { insuranceTopics } from './insurance.ts'
@@ -404,6 +405,16 @@ export function topicsFor(question: string): Intake {
   filingScope(s, topics, withheld, notices)
   accidentScope(s, topics, withheld, notices)
   serviceScope(s, topics, withheld)
+  for (const id of enrollmentStops(s)) {
+    topics.delete(id)
+    if (!withheld.includes(id)) withheld.push(id)
+  }
+  const coverageRequests = requestedCoverage(s)
+  for (const [id, term] of coverageRequests) {
+    const idx = withheld.indexOf(id)
+    if (idx !== -1) withheld.splice(idx, 1)
+    if (!topics.has(id)) topics.set(id, term)
+  }
   const trade = tradeRequests(s)
   for (const id of trade.stop) {
     topics.delete(id)
@@ -444,7 +455,7 @@ export function topicsFor(question: string): Intake {
       id === 'salary' &&
       list &&
       (topics.has('resplace') || topics.has('payfile') || topics.has('townfile') || topics.has('yearadjust'))
-    const reason = listedSalary ? undefined : outsidePurpose(s, id, topics)
+    const reason = listedSalary || coverageRequests.has(id) ? undefined : outsidePurpose(s, id, topics)
     if (reason) {
       if (!notices.includes(reason.message)) notices.push(reason.message)
       if (reason.remove) {
