@@ -14,6 +14,22 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'copy-compare': '住民票と戸籍の違いを教えて',
+  'copy-person': '住民票の写しを取れる人は誰ですか',
+  'copy-written': '住民票の続柄とは？',
+  'copy-address': '住所の履歴を証明する方法を知りたい',
+  'copy-secret': '住民票の記載内容を電話で確認できますか',
+  'copy-desk': '休日に住民票の写しを取得するには？',
+  'copy-age': '住民票の写しの有効期限は？',
+  'copy-number': 'マイナンバーを記載した住民票の写しを請求できる人は誰ですか',
+  'copy-central': '広域住民票とは何ですか',
+  'copy-counter': '広域住民票はいつ取れますか',
+  'copy-network': '住基ネットで戸籍も取れますか',
+  'copy-certificate': '住民票記載事項証明書とは何ですか',
+  'copy-empty': '不在住証明書とは何ですか',
+  'copy-old': '除票の写しとは何ですか',
+  'copy-evidence': '住民票の第三者請求に必要な書類を教えて',
+  'copy-ancestry': '戸籍謄本の広域交付は誰が請求できますか',
   'cargo-limits': '制限外積載許可の申請先と必要書類は？',
   'cargo-place': '設備外積載の窓口を教えてください',
   'cargo-ride': 'トラックの荷台に作業員を乗せられる？',

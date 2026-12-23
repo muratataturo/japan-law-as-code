@@ -206,6 +206,9 @@ export function Response({
           {help}
         </p>
       )}
+      {rule.id === 'copyentry' && id === 'mark' && (
+        <p className="ask-explain">最初に確認する項目を選んでください。判定後にほかの項目も比較できます。</p>
+      )}
       <CargoMeasure id={rule.id} field={id} facts={facts} />
       <DistrictHelp rule={rule.id} name={id} reply={reply} />
       {rule.id === 'garagefit' && id === 'metres' && <StraightLine />}

@@ -28714,5 +28714,862 @@
         ]
       }
     ]
+  },
+  {
+    "file": "copies",
+    "title": "元同一世帯員の除票請求を本人扱いにする",
+    "before": "f.caller === 'house' && !archived",
+    "after": "f.caller === 'house'",
+    "caught": [
+      "copyrequest-moved",
+      "copyrequest-movedvisit",
+      "copyrequest-dead"
+    ],
+    "differences": [
+      {
+        "id": "copyrequest-moved",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "byPetition",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-movedvisit",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-dead",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "byPetition",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "転出者が依頼した代理人を除く",
+    "before": "if (f.caller === 'agent')",
+    "after": "if (f.caller === 'agent' && !archived)",
+    "caught": [
+      "copyrequest-mandate"
+    ],
+    "differences": [
+      {
+        "id": "copyrequest-mandate",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byAgent",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "byPetition",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "死亡後も生前の委任だけで認める",
+    "before": "if (f.record === 'dead')",
+    "after": "if (f.record === 'former')",
+    "caught": [
+      "copyrequest-mandate",
+      "copyrequest-legacy"
+    ],
+    "differences": [
+      {
+        "id": "copyrequest-mandate",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byAgent",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "byPetition",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-legacy",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "人探しだけで正当な申出に進める",
+    "before": "if (f.purpose === 'search')",
+    "after": "if (false)",
+    "caught": [
+      "copyrequest-movedvisit",
+      "copyrequest-search"
+    ],
+    "differences": [
+      {
+        "id": "copyrequest-movedvisit",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "byPetition",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-search",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "byPetition",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "権利行使を理由とする申出を保留にする",
+    "before": "if (!f.purpose || f.purpose === 'review')",
+    "after": "if (!f.purpose || f.purpose === 'right')",
+    "caught": [
+      "copyrequest-moved",
+      "copyrequest-other",
+      "copyrequest-why"
+    ],
+    "differences": [
+      {
+        "id": "copyrequest-moved",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byAgent",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byPetition",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-other",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ownRequest",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byAgent",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "byPetition",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "copyrequest-why",
+        "rule": "copyrequest",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "遺族の除票を本人請求とみなす",
+    "before": "f.channel === 'other' || f.channel === 'past'",
+    "after": "f.channel === 'other'",
+    "caught": [
+      "copyentry-old",
+      "copyentry-pastcode",
+      "copyentry-past"
+    ],
+    "differences": [
+      {
+        "id": "copyentry-old",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyentry-pastcode",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyentry-past",
+        "rule": "copyentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "additionalReview",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "第三者申出に個人番号を追加できるとする",
+    "before": "f.mark === 'number' || f.mark === 'code'",
+    "after": "f.mark === 'code'",
+    "caught": [
+      "copyentry-third",
+      "copyentry-old"
+    ],
+    "differences": [
+      {
+        "id": "copyentry-third",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionalReview",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyentry-old",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionalReview",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "第三者申出に住民票コードを追加できるとする",
+    "before": "if (secret)",
+    "after": "if (secret && f.mark === 'number')",
+    "caught": [
+      "copyentry-pastcode"
+    ],
+    "differences": [
+      {
+        "id": "copyentry-pastcode",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionalReview",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "広域交付で本籍と続柄の取扱いを逆にする",
+    "before": "if (f.mark === 'domicile')",
+    "after": "if (f.mark === 'relation')",
+    "caught": [
+      "copyentry-wide",
+      "copyentry-relation"
+    ],
+    "differences": [
+      {
+        "id": "copyentry-wide",
+        "rule": "copyentry",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "copyentry-relation",
+        "rule": "copyentry",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "第三者が続柄を無条件に指定できるとする",
+    "before": "if (third)",
+    "after": "if (third && secret)",
+    "caught": [
+      "copyentry-member",
+      "copyentry-past"
+    ],
+    "differences": [
+      {
+        "id": "copyentry-member",
+        "rule": "copyentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "additionalReview",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "copyentry-past",
+        "rule": "copyentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "specify",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "additionalReview",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "同一世帯員と広域住民票の代理人を入れ替える",
+    "before": "who === 'self' || who === 'house'",
+    "after": "who === 'self' || who === 'agent'",
+    "caught": [
+      "copywide-same",
+      "copywide-agent",
+      "copywide-id"
+    ],
+    "differences": [
+      {
+        "id": "copywide-same",
+        "rule": "copywide",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "copywide-agent",
+        "rule": "copywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "copywide-id",
+        "rule": "copywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "広域住民票で取得できる証明を反転する",
+    "before": "const paper = f.paper === 'current'",
+    "after": "const paper = f.paper !== 'current'",
+    "caught": [
+      "copywide-self",
+      "copywide-same"
+    ],
+    "differences": [
+      {
+        "id": "copywide-self",
+        "rule": "copywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "copywide-same",
+        "rule": "copywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "戸籍の広域交付で配偶者と兄弟姉妹を入れ替える",
+    "before": "who === 'self' || who === 'spouse' || who === 'line'",
+    "after": "who === 'self' || who === 'other' || who === 'line'",
+    "caught": [
+      "familywide-spouse",
+      "familywide-sibling",
+      "familywide-proof"
+    ],
+    "differences": [
+      {
+        "id": "familywide-spouse",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "familywide-sibling",
+        "rule": "familywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "familywide-proof",
+        "rule": "familywide",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "除籍謄本を外し附票を戸籍の広域交付に含める",
+    "before": "paper === 'full' || paper === 'archive' || paper === 'original'",
+    "after": "paper === 'full' || paper === 'history' || paper === 'original'",
+    "caught": [
+      "familywide-spouse",
+      "familywide-mail",
+      "familywide-history",
+      "familywide-proof"
+    ],
+    "differences": [
+      {
+        "id": "familywide-spouse",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "familywide-mail",
+        "rule": "familywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "familywide-history",
+        "rule": "familywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "familywide-proof",
+        "rule": "familywide",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "広域住民票で本人確認の要否を逆転する",
+    "before": "return f.photo === 'valid'\n      ? result(\n          'met',\n          '住民票の広域交付",
+    "after": "return f.photo !== 'valid'\n      ? result(\n          'met',\n          '住民票の広域交付",
+    "caught": [
+      "copywide-self",
+      "copywide-same",
+      "copywide-id"
+    ],
+    "differences": [
+      {
+        "id": "copywide-self",
+        "rule": "copywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "copywide-same",
+        "rule": "copywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "copywide-id",
+        "rule": "copywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "copies",
+    "title": "戸籍の広域交付で本人確認の要否を逆転する",
+    "before": "return f.photo === 'valid'\n      ? result(\n          'met',\n          '戸籍の広域交付",
+    "after": "return f.photo !== 'valid'\n      ? result(\n          'met',\n          '戸籍の広域交付",
+    "caught": [
+      "familywide-self",
+      "familywide-spouse",
+      "familywide-line",
+      "familywide-old",
+      "familywide-id"
+    ],
+    "differences": [
+      {
+        "id": "familywide-self",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "familywide-spouse",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "familywide-line",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "familywide-old",
+        "rule": "familywide",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "familywide-id",
+        "rule": "familywide",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "widePossible",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

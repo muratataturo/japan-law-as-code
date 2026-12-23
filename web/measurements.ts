@@ -437,6 +437,17 @@ const amounts: Record<string, Row> = {
     overall: ['荷物の上端の地上高', 'mm'],
   },
   loadmass: { weightLimit: ['積載重量の上限', 'g'], excessWeight: ['積載重量の超過', 'g'] },
+  copyrequest: {
+    ownRequest: ['本人・同一世帯員の資格による請求', '条件'],
+    byAgent: ['代理権を示して請求', '条件'],
+    byPetition: ['第三者の申出として審査が必要', '条件'],
+  },
+  copyentry: {
+    specify: ['請求時に記載を指定できる', '条件'],
+    additionalReview: ['追加の記載には別の審査が必要', '条件'],
+  },
+  copywide: { widePossible: ['住民票の広域交付の基本条件', '条件'] },
+  familywide: { widePossible: ['戸籍の広域交付の基本条件', '条件'] },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },

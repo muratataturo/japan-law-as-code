@@ -16,6 +16,86 @@ export type Journey = {
 }
 
 export const journeys: Journey[] = [
+  {
+    id: 'copy-two',
+    question: '住民票の広域交付と戸籍謄本の広域交付を利用したい',
+    cases: ['copywide-self', 'familywide-self'],
+  },
+  {
+    id: 'copy-family',
+    question: '戸籍謄本と住民票の広域交付の条件を調べたい',
+    cases: ['familywide-line', 'copywide-same'],
+  },
+  {
+    id: 'copy-paper',
+    question: '戸籍の附票と住民票を広域交付で取れますか',
+    cases: ['familywide-history', 'copywide-self'],
+  },
+  {
+    id: 'copy-home',
+    question: '本籍入りの住民票を広域交付で取れますか。戸籍謄本も広域交付で取れますか',
+    cases: ['copywide-home', 'familywide-self'],
+  },
+  {
+    id: 'copy-power',
+    question: '代理人が住民票の広域交付と戸籍謄本の広域交付を申請したい',
+    cases: ['copywide-agent', 'familywide-agent'],
+  },
+  {
+    id: 'copy-wage',
+    question: '年収5000万円の税金と住民票の広域交付について',
+    cases: ['salary-50m', 'copywide-same'],
+  },
+  {
+    id: 'copy-old-tax',
+    question: '亡くなった父の除票を請求したい。年収5000万の税金も知りたい',
+    cases: ['copyrequest-dead', 'salary-50m'],
+  },
+  {
+    id: 'copy-tax-note',
+    question: '年収5000万の税金と自分の住民票に本籍を表示したい',
+    cases: ['salary-50m', 'copyentry-home'],
+  },
+  {
+    id: 'copy-reg-tax',
+    question: '他の市で祖父の改製原戸籍謄本を取れますか。年収5000万の税金も教えて',
+    cases: ['familywide-old', 'salary-50m'],
+  },
+  {
+    id: 'copy-tax-two',
+    question: '年収5000万の税金と住民票と戸籍謄本の広域交付を教えて',
+    cases: ['salary-50m', 'copywide-separate', 'familywide-spouse'],
+  },
+  {
+    id: 'copy-park',
+    question: '車庫証明の距離と住民票の広域交付の条件を確認したい',
+    cases: ['garagefit-limit', 'copywide-id'],
+  },
+  {
+    id: 'copy-delivery',
+    question: '住民票の広域交付と、トラックに積める荷物の重量の上限',
+    cases: ['copywide-self', 'loadmass-limit'],
+  },
+  {
+    id: 'copy-mark-load',
+    question: '自分の住民票に続柄を記載したい。トラックの積載物の幅も知りたい',
+    cases: ['copyentry-name', 'loadwidth-limit'],
+  },
+  {
+    id: 'copy-student',
+    question: '広域交付で戸籍謄本と住民票の写し、さらに年収5000万円のそれぞれの税金を確認したい',
+    cases: ['copywide-same', 'familywide-sibling', 'salary-50m'],
+  },
+  {
+    id: 'copy-cars',
+    question: '住民票の広域交付と車庫証明の適用地域を教えて',
+    cases: ['copywide-self', 'garagearea-sapporo'],
+  },
+  {
+    id: 'copy-hours',
+    question: '自分の住民票の写しを請求したい。労働時間と休憩時間の下限も知りたい',
+    cases: ['copyrequest-self', 'break-six'],
+  },
   { id: 'cargo-horiz', question: '積載物の長さと幅の上限', cases: ['loadlength-limit', 'loadwidth-limit'] },
   {
     id: 'cargo-axis',

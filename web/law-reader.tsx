@@ -174,9 +174,62 @@ function SubstitutionTable({ label, cells }: { label: string; cells: string[][] 
   )
 }
 
+// Only these two e-Gov tables have been checked here. A blank left cell
+// below a cell without a bottom border is its continuation. The article
+// index omits these blank cells. Do not infer joins for other table layouts.
+function ResidentReadings({ label, cells }: { label: string; cells: string[][] }) {
+  const groups: { provision: string; rows: [string, string][] }[] = []
+  for (const line of cells) {
+    if (line.length === 3) groups.push({ provision: line[0], rows: [] })
+    groups.at(-1)!.rows.push([line.at(-2)!, line.at(-1)!])
+  }
+  return (
+    <>
+      <p className="table-guide">表は左右にスクロールできます。中央の語句を、右の語句に読み替えます。</p>
+      <div
+        className="statute-grid resident-readings"
+        role="region"
+        tabIndex={0}
+        aria-label={label + 'の読替表'}
+      >
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">適用規定</th>
+              <th scope="col">読み替える前</th>
+              <th scope="col">読み替えた後</th>
+            </tr>
+          </thead>
+          {groups.map(({ provision, rows }) => (
+            <tbody key={provision}>
+              {rows.map(([from, to], index) => (
+                <tr key={index}>
+                  {index === 0 && (
+                    <th scope={rows.length > 1 ? 'rowgroup' : 'row'} rowSpan={rows.length}>
+                      {provision}
+                    </th>
+                  )}
+                  <td>{from}</td>
+                  <td>{to}</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="editorial">表の列見出しは読みやすさのために補いました。</p>
+    </>
+  )
+}
+
 function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
   const { key, label } = entry.citation
   const cells = lines.map((s) => s.split(' ｜ '))
+  if (
+    (key === 'resident.15_4.5' && cells.map((r) => r.length).join() === '3,3,3,3,3,3,3,3,3,2,2,2,3') ||
+    (key === 'resident.20.5' && cells.map((r) => r.length).join() === '3,2,2,2,3,3,2,2,2,3,3,3,3')
+  )
+    return <ResidentReadings label={label} cells={cells} />
   if (key === 'realtor.35.6' && cells.map((row) => row.length).join() === '4,2,4,2')
     return <SubstitutionTable label={label} cells={cells} />
   if (key === 'traffic.95_6.1' && cells.map((row) => row.length).join() === '3,3,2,2,2')

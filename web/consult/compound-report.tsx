@@ -217,7 +217,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
           <span>期待値との一致</span>
           <b>
             {matched.toLocaleString('ja-JP')}
-            <small> / {rows.length}文</small>
+            <small> / {rows.length.toLocaleString('ja-JP')}文</small>
           </b>
           <span>{themes}テーマを収録</span>
         </div>

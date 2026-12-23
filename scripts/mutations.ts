@@ -1868,6 +1868,87 @@ const changes = [
   ['cargo', ': 700\n', ': 900\n', '小型特殊自動車の上限を200kg増やす'],
   ['cargo', 'f.weight <= grams', 'Math.floor(f.weight/1000)<=limit', '1kg未満の端数を捨て重量超過を見逃す'],
   ['cargo', 'limit * 1000', 'limit * 100', 'キログラムとグラムの換算を1桁誤る'],
+  [
+    'copies',
+    "f.caller === 'house' && !archived",
+    "f.caller === 'house'",
+    '元同一世帯員の除票請求を本人扱いにする',
+  ],
+  [
+    'copies',
+    "if (f.caller === 'agent')",
+    "if (f.caller === 'agent' && !archived)",
+    '転出者が依頼した代理人を除く',
+  ],
+  ['copies', "if (f.record === 'dead')", "if (f.record === 'former')", '死亡後も生前の委任だけで認める'],
+  ['copies', "if (f.purpose === 'search')", 'if (false)', '人探しだけで正当な申出に進める'],
+  [
+    'copies',
+    "if (!f.purpose || f.purpose === 'review')",
+    "if (!f.purpose || f.purpose === 'right')",
+    '権利行使を理由とする申出を保留にする',
+  ],
+  [
+    'copies',
+    "f.channel === 'other' || f.channel === 'past'",
+    "f.channel === 'other'",
+    '遺族の除票を本人請求とみなす',
+  ],
+  [
+    'copies',
+    "f.mark === 'number' || f.mark === 'code'",
+    "f.mark === 'code'",
+    '第三者申出に個人番号を追加できるとする',
+  ],
+  [
+    'copies',
+    'if (secret)',
+    "if (secret && f.mark === 'number')",
+    '第三者申出に住民票コードを追加できるとする',
+  ],
+  [
+    'copies',
+    "if (f.mark === 'domicile')",
+    "if (f.mark === 'relation')",
+    '広域交付で本籍と続柄の取扱いを逆にする',
+  ],
+  ['copies', 'if (third)', 'if (third && secret)', '第三者が続柄を無条件に指定できるとする'],
+  [
+    'copies',
+    "who === 'self' || who === 'house'",
+    "who === 'self' || who === 'agent'",
+    '同一世帯員と広域住民票の代理人を入れ替える',
+  ],
+  [
+    'copies',
+    "const paper = f.paper === 'current'",
+    "const paper = f.paper !== 'current'",
+    '広域住民票で取得できる証明を反転する',
+  ],
+  [
+    'copies',
+    "who === 'self' || who === 'spouse' || who === 'line'",
+    "who === 'self' || who === 'other' || who === 'line'",
+    '戸籍の広域交付で配偶者と兄弟姉妹を入れ替える',
+  ],
+  [
+    'copies',
+    "paper === 'full' || paper === 'archive' || paper === 'original'",
+    "paper === 'full' || paper === 'history' || paper === 'original'",
+    '除籍謄本を外し附票を戸籍の広域交付に含める',
+  ],
+  [
+    'copies',
+    "return f.photo === 'valid'\n      ? result(\n          'met',\n          '住民票の広域交付",
+    "return f.photo !== 'valid'\n      ? result(\n          'met',\n          '住民票の広域交付",
+    '広域住民票で本人確認の要否を逆転する',
+  ],
+  [
+    'copies',
+    "return f.photo === 'valid'\n      ? result(\n          'met',\n          '戸籍の広域交付",
+    "return f.photo !== 'valid'\n      ? result(\n          'met',\n          '戸籍の広域交付",
+    '戸籍の広域交付で本人確認の要否を逆転する',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

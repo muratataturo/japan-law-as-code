@@ -122,6 +122,27 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
           await expect(grid.last().locator('tbody td')).toHaveText(['三月', '二月', '一月'])
           await checkA11y(page)
         }
+        if (key === 'resident.15_4.5' || key === 'resident.20.5') {
+          const table = page.getByRole('region', { name: c.label + 'の読替表' })
+          await expect(table.locator('thead th')).toHaveText(['適用規定', '読み替える前', '読み替えた後'])
+          await expect(table.locator('tbody tr')).toHaveCount(13)
+          await expect(table.locator('tbody td')).toHaveCount(26)
+          const isRemoved = key === 'resident.15_4.5'
+          await expect(table.locator('tbody')).toHaveCount(isRemoved ? 10 : 7)
+          await expect(table.locator('th[scope="rowgroup"][rowspan="4"]')).toHaveText(
+            isRemoved ? ['第十二条の三第七項'] : ['第十二条第五項', '第十二条の二第四項'],
+          )
+          const expected = c.text
+            .split('\n')
+            .filter((r) => r.includes(' ｜ '))
+            .map((r) => r.split(' ｜ '))
+          expect(
+            await table
+              .locator('tbody tr')
+              .evaluateAll((rows) => rows.map((row) => Array.from(row.children, (td) => td.textContent))),
+          ).toEqual(expected)
+          await checkA11y(page)
+        }
         if (key === 'realtor.35.6') {
           const table = page.locator('.replacement-grid')
           await expect(table.locator('thead th')).toHaveText([

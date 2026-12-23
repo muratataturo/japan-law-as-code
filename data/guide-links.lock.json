@@ -3318,5 +3318,47 @@
     "sha256": "9539f9cc2d3b29c02809307770b0225373839fb028fb110ee2b0974419a78a3d",
     "bytes": 21320,
     "checked": "2026-12-23"
+  },
+  "copyFAQ": {
+    "title": "文京区　住民票・除票の記載と各種証明の違い",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000301.html",
+    "sha256": "d92d2a558f1ebad2efe1e13b6c5e645aae632313ccc089732cf10a868cce6fc5",
+    "bytes": 29795,
+    "checked": "2026-12-23"
+  },
+  "copyWide": {
+    "title": "文京区　住所地以外での住民票の交付",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000200.html",
+    "sha256": "dfb0b6607cff21b4652b1fe7496a6a06418e1e43300c8a7aaa8d004bbc51908c",
+    "bytes": 16783,
+    "checked": "2026-12-23"
+  },
+  "copyLocal": {
+    "title": "文京区　住民票の写し・除票の窓口と請求できる人",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000198/index.html",
+    "sha256": "684f1f954877615a86bdff235b43ab228933b929bf584b312a3bedb4f6a26959",
+    "bytes": 33525,
+    "checked": "2026-12-23"
+  },
+  "copyKiosk": {
+    "title": "文京区　コンビニ交付の対象と利用時間",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000250.html",
+    "sha256": "7e3bdde4c938d9bec1067295397e963a827d64ff1a78c813f7ea1a6da4e206ed",
+    "bytes": 35687,
+    "checked": "2026-12-23"
+  },
+  "copyFamily": {
+    "title": "文京区　戸籍証明書等の広域交付",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p007524.html",
+    "sha256": "8bbd0e18931d827d5697f6936fe8dd071f20821d4f561dbab59e9a0d8813b3d9",
+    "bytes": 21801,
+    "checked": "2026-12-23"
+  },
+  "copyPurpose": {
+    "title": "文京区　第三者請求の理由と確認書類",
+    "url": "https://www.city.bunkyo.lg.jp/b013/p000199.html",
+    "sha256": "4968df91b52ac82008cf856638ffc4f0cd8d9c7ac3fde382b3cb47556c1f78e6",
+    "bytes": 20433,
+    "checked": "2026-12-23"
   }
 }

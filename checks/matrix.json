@@ -1,17 +1,17 @@
 {
-  "engineId": "a14502c9af8cc89f52f9fca06677f22bd0c4312f68a1d58ee4e371c46fb92c50",
-  "overall": 10738651,
+  "engineId": "034e4e1f645af2e8685e1f8b7f567bff64d9797d17f17e37d4a5bf98fd4ff043",
+  "overall": 10738828,
   "counts": {
-    "unmet": 2398070,
-    "met": 3486185,
-    "review": 425127,
-    "missing": 11974,
-    "invalid": 260660,
-    "calculated": 4156635
+    "unmet": 2398108,
+    "met": 3486207,
+    "review": 425162,
+    "missing": 12005,
+    "invalid": 260687,
+    "calculated": 4156659
   },
-  "examples": 2918,
-  "exampleDigest": "d851c6feaf34fcbb64b238d8811c4ea446f99c8679020f9dcbed478c20e27c19",
-  "scenariosHash": "58e064debcb0ed91de83385f884a73c889ef84b48058bb773e774e13b7276bd4",
+  "examples": 2982,
+  "exampleDigest": "02bdd91aa82b0facb953ddee01b8ee7c90ee85f6e1195d5d2f91065220e8792a",
+  "scenariosHash": "252438581d99671316e389d5764985b394d8006c8af080aff5b32df12065e61b",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,130 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "copyrequest",
+      "source": "checks/copies.ts",
+      "method": "現在・転出等・死亡と請求者の組み合わせを表にし、第三者の理由を全列挙。",
+      "rows": 55,
+      "counts": {
+        "calculated": 20,
+        "missing": 8,
+        "unmet": 5,
+        "review": 14,
+        "invalid": 8
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 4,
+        "unmet": 8,
+        "review": 9,
+        "invalid": 26
+      },
+      "sequenceHash": "78eca5cf25176e365d6b23a8169e2be76ec2146add78e9fa83aa9ea8e5323f50",
+      "refs": [
+        "resident.12.1",
+        "resident.12.3",
+        "resident.12.4",
+        "resident.12_3.1",
+        "resident.12_3.4",
+        "resident.12_3.5",
+        "resident.15_4.1",
+        "resident.15_4.3",
+        "resident.15_4.5"
+      ]
+    },
+    {
+      "rule": "copyentry",
+      "source": "checks/copies.ts",
+      "method": "請求経路と記載項目を掛け合わせ、追加審査・省略・請求・保留の別表で照合。",
+      "rows": 31,
+      "counts": {
+        "met": 11,
+        "unmet": 5,
+        "calculated": 4,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 6,
+        "calculated": 13,
+        "review": 21,
+        "missing": 25,
+        "invalid": 26
+      },
+      "sequenceHash": "2fafb21e13f14a39565aa7a883c3d254d1d3de6af533ea5fdda8eef54396ef15",
+      "refs": [
+        "resident.12.1",
+        "resident.12.5",
+        "resident.12_3.1",
+        "resident.12_3.7",
+        "resident.12_3.8",
+        "resident.12_4.1",
+        "resident.15_4.1",
+        "resident.15_4.3",
+        "resident.15_4.5",
+        "resident.7.1"
+      ]
+    },
+    {
+      "rule": "copywide",
+      "source": "checks/copies.ts",
+      "method": "書類・同一世帯・代理・本人確認の組み合わせを広域住民票の対象表で照合。",
+      "rows": 26,
+      "counts": {
+        "missing": 6,
+        "met": 2,
+        "unmet": 7,
+        "review": 4,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "met": 3,
+        "unmet": 4,
+        "review": 5,
+        "invalid": 18
+      },
+      "sequenceHash": "d5fb06e70ed9cf500cc06f7fc245ad183b7cc37e622740ba29f9ba01b9d8ca40",
+      "refs": [
+        "resident.12.1",
+        "resident.12_4.1",
+        "resident.12_4.6",
+        "resident.15_4.1",
+        "resident.7.1"
+      ]
+    },
+    {
+      "rule": "familywide",
+      "source": "checks/copies.ts",
+      "method": "戸籍の種類、直系・配偶者・兄弟姉妹、請求方法と本人確認の全経路。",
+      "rows": 65,
+      "counts": {
+        "missing": 15,
+        "met": 9,
+        "unmet": 21,
+        "review": 13,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "met": 3,
+        "unmet": 4,
+        "review": 5,
+        "invalid": 57
+      },
+      "sequenceHash": "f401e919a9fcc8072e8aaeac8d77a5759b8e4d4320784d05c07376d21750a242",
+      "refs": [
+        "registry.10.1",
+        "registry.10_3.1",
+        "registry.120_2.1",
+        "registry.120_2.2",
+        "registry.12_2.1",
+        "resident.20.1"
       ]
     },
     {

@@ -565,5 +565,20 @@
   ["cargo_height_designation", ["loadheight"], "指定値を通常・小型・二輪区分に流用しない。"],
   ["cargo_weight_units", ["loadmass"], "1kg未満の端数を落とさずグラム単位で検査証の値と比較する。"],
   ["cargo_weight_excess", ["loadmass"], "超過グラムが0のときに限り重量は上限以内である。"],
-  ["cargo_weight_one", ["loadmass"], "上限を1グラム超えると超過分は1グラムである。"]
+  ["cargo_weight_one", ["loadmass"], "上限を1グラム超えると超過分は1グラムである。"],
+  ["copies_self", ["copyrequest"], "存命の本人は現在の住民票と自身の除票について本人請求になる。"],
+  ["copies_house_current", ["copyrequest"], "現在の同一世帯の人は本人等の請求になる。"],
+  ["copies_house_previous", ["copyrequest"], "除票では以前の同一世帯と第三者の理由の判定を同じにする。"],
+  ["copies_search", ["copyrequest"], "第三者の人探しだけを正当な理由としない。"],
+  ["copies_petition", ["copyrequest"], "第三者の三種類の理由は市区町村の審査に回す。"],
+  ["copies_dead", ["copyrequest"], "本人の死亡と本人請求は両立せず、生前の委任は個別確認になる。"],
+  ["copies_mark_hidden", ["copyentry"], "通常の第三者申出に個人番号と住民票コードを追加できない。"],
+  ["copies_mark_finding", ["copyentry"], "第三者が続柄や本籍を求める場合は追加の審査になる。"],
+  ["copies_domicile", ["copyentry"], "本人が指定できる本籍を広域交付で除外する。"],
+  ["copies_relation", ["copyentry"], "続柄は住所地でも広域交付でも指定できる。"],
+  ["copies_desk_resident", ["copywide"], "広域住民票で要件を満たす記録・請求者・本人確認の必要十分条件。"],
+  ["copies_desk_registry", ["familywide"], "戸籍の広域交付で要件を満たす証明・請求者・本人確認の必要十分条件。"],
+  ["copies_desk_agent", ["copywide","familywide"], "本人確認書類があっても代理人による広域交付を認めない。"],
+  ["copies_desk_kind", ["copywide","familywide"], "本籍入りの広域住民票と、戸籍の広域交付での附票を対象から除く。"],
+  ["copies_desk_proof", ["copywide","familywide"], "必要な本人確認書類がない場合に基本条件を満たすとしない。"]
 ]

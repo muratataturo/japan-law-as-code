@@ -26,6 +26,8 @@ import { selectRoadView } from './road-views.ts'
 import { residentDetail, workerDetail, useGuideView, type GuideView } from './guide-views.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
+import { copiesGuides, type CopiesGuide } from '../router/copies.ts'
+import { copiesAdvice } from './copies-guides.ts'
 import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
 import { tradeRequests, type TradeGuide } from '../router/trade.ts'
 import { streetRequests, type StreetGuide } from '../router/street.ts'
@@ -63,6 +65,7 @@ export type Guide = Guidance & {
     | { id: NoticeTopic; payment: true }
     | { id: TradeGuide; trade: true }
     | { id: StreetGuide; street: true }
+    | { id: CopiesGuide; copies: true }
     | { id: LifeGuide; life: true }
     | { id: ConsumerKey; consumer: true }
   )
@@ -105,6 +108,7 @@ export const guides: Guide[] = [
   ...residentGuides,
   ...Object.entries(streetGuides).map(([id, g]) => ({ id: id as StreetGuide, street: true as const, ...g })),
   ...Object.entries(tradeGuides).map(([id, g]) => ({ id: id as TradeGuide, trade: true as const, ...g })),
+  ...Object.entries(copiesAdvice).map(([id, g]) => ({ id: id as CopiesGuide, copies: true as const, ...g })),
   ...Object.entries(lifeGuides).map(([id, g]) => ({ id: id as LifeGuide, life: true as const, ...g })),
   ...Object.entries(paymentGuides).map(([id, g]) => ({
     id: id as NoticeTopic,
@@ -381,6 +385,7 @@ export function guidesFor(text: string) {
   const resident = phrases.map(residentContext)
   const cases = residentCases(q)
   const shop = shopIssue(q)
+  const copies = copiesGuides(q)
   const life = lifeRequests(q)
   const scope = suppliedSubject(text)
   const street = streetRequests(q, scope)
@@ -419,6 +424,7 @@ export function guidesFor(text: string) {
       return false
     if ('trade' in g) return trade.guides.has(g.id)
     if (g.id === 'rent-restore' && trade.restore) return true
+    if ('copies' in g) return copies.has(g.id)
     if ('life' in g) return life.guides.has(g.id)
     if (
       g.id === 'move-online' &&

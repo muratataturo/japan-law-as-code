@@ -6,6 +6,8 @@ import { parkingReplies } from './parking-inputs.ts'
 import { garageReplies } from './garage-inputs.ts'
 import { roadsideReplies } from './roadside-inputs.ts'
 import { cargoReplies } from './cargo-inputs.ts'
+import { copiesIds } from '../router/copies.ts'
+import { copiesReplies } from './copies-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -52,6 +54,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(garageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(roadsideReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(cargoReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(copiesReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true
@@ -105,6 +108,9 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     rule.id === 'svcfee' && changed && (key === 'service' || key === 'phase')
       ? ['servicePrice', 'monthFee', 'supplied', 'applicability']
       : []
+  if (copiesIds.has(rule.id)) {
+    for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
+  }
   cleared.push(...discardedCargo(rule.id, facts, key, changed))
   cleared.push(...discardedFund(rule.id, facts, key, changed))
   cleared.push(...discardedWages(rule.id, facts, key, changed))

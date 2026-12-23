@@ -22,6 +22,7 @@ export type Clarification = {
     | 'pension-period'
     | 'slip'
     | 'care-work'
+    | 'certificate'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -150,6 +151,48 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^(?:住民票(?:の写し)?|除票(?:の写し)?|戸籍(?:謄本)?|広域交付|住民票と戸籍)(?:のこと|の手続き?|を取る|の取り方)?(?:について|の相談|を教えて|を知りたい|が必要|について知りたい|について教えて)?[。?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'certificate',
+      prompt: '何を確認したいですか？',
+      detail: '必要な証明や手続を選んでください。住所や番号の入力は不要です。',
+      options: [
+        {
+          label: '住民票・除票を請求できる人',
+          hint: '本人・同一世帯・代理人・第三者',
+          question: '住民票の写しを請求できるか確認したい',
+        },
+        {
+          label: '写しに載る項目',
+          hint: '続柄・本籍・個人番号など',
+          question: '住民票に本籍や続柄、個人番号を記載できるか確認したい',
+        },
+        {
+          label: '住所地以外で住民票を取る',
+          hint: '広域交付で必要な条件',
+          question: '住民票の広域交付の条件を確認したい',
+        },
+        {
+          label: '本籍地以外で戸籍謄本を取る',
+          hint: '請求者と本人確認',
+          question: '戸籍謄本の広域交付の条件を確認したい',
+        },
+        {
+          label: '以前の住所を証明する',
+          hint: '転出前の記録や戸籍の附票',
+          question: '住所の履歴を証明する方法を知りたい',
+        },
+        {
+          label: '引っ越しの届出',
+          hint: '住所を移したときの手続',
+          question: '転入届は何日以内に出せばいいですか',
+        },
+      ],
+    }
   if (unclearGarage(q))
     return {
       subject: 'road',
