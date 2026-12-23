@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 393,
-  "rows": 2217106,
+  "theorems": 409,
+  "rows": 2226379,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -145,6 +145,7 @@
     "estatefile": 2556,
     "carefile": 2191,
     "leavefile": 2191,
+    "renewwindow": 9012,
     "holiday": 2191,
     "wage": 85211,
     "wage-conversion": 39528,
@@ -237,7 +238,15 @@
     "crashride": 16,
     "crashcert": 60,
     "crashyears": 15,
-    "crashnet": 36
+    "crashnet": 36,
+    "renewterm": 48,
+    "renewsenior": 12,
+    "renewmind": 12,
+    "renewskill": 36,
+    "renewaway": 100,
+    "renewearly": 21,
+    "renewpair": 12,
+    "renewexpire": 20
   },
   "byRule": {
     "accassist": 5,
@@ -433,6 +442,15 @@
     "railstop": 9,
     "registry": 734,
     "regulations": 365,
+    "renewaway": 100,
+    "renewearly": 21,
+    "renewexpire": 20,
+    "renewmind": 12,
+    "renewpair": 12,
+    "renewsenior": 12,
+    "renewskill": 36,
+    "renewterm": 48,
+    "renewwindow": 9012,
     "renounce": 2191,
     "repass": 3000,
     "reportharm": 72,
@@ -492,6 +510,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "bce3ab380427eb9a89a69aae29848c4c5f00f86d8273a70386b1b15816c4994c",
-  "witnessHash": "b880106d2e5350b15cd2778844adacb998654871deee7cdc47acd0f4c52a0216"
+  "proofHash": "e67537b0a5109e86ec6324044902cea9a9fe68cbb70b056f8b92a7e35349bdd0",
+  "witnessHash": "a8bd2b20fb8eccfc371ed413e00feb632f8ef118505e89406039ed43c82161dd"
 }

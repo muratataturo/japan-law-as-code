@@ -160,7 +160,7 @@ npm run gallery:consult -- --online --layout
 - 端末の幅を変えて横方向のはみ出しを調べます。幅760px以下では質問の見出し・回答欄・判定ボタンと下部メニューの位置も確認します。これはブラウザの表示領域を変えた検査です。実機のソフトウェアキーボードやすべての文字サイズは再現しません。版・日付・フォント・環境で画像の見た目やハッシュは変わります。
 - 手元の版を撮影するには `npm run build` の後に `npm run preview -- --port 4173 --strictPort` を起動し、別の端末で `npm run gallery:consult -- --layout` を実行します。
 
-回答の訂正、タブをまたいだ操作、選択肢による再計算は次の[ブラウザ検査](../e2e/consult-touch.spec.ts)でも確認できます。[2086件を相談に一問ずつ入力する検査](consult-replay.md)と、[公開済みの判定ログの照合](published.md)も実行できます。
+回答の訂正、タブをまたいだ操作、選択肢による再計算は次の[ブラウザ検査](../e2e/consult-touch.spec.ts)でも確認できます。[2186件を相談に一問ずつ入力する検査](consult-replay.md)と、[公開済みの判定ログの照合](published.md)も実行できます。
 
 ```sh
 npm run build

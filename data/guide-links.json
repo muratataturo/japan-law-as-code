@@ -323,6 +323,34 @@
     "title": "自動車安全運転センター　交通事故証明書の申請方法と申請できる人",
     "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx"
   },
+  "renewJapan": {
+    "title": "警察庁　国内での運転免許の更新と手続",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html"
+  },
+  "renewOffice": {
+    "title": "警察庁　各都道府県の警察本部一覧",
+    "url": "https://www.npa.go.jp/link/prefectural.html"
+  },
+  "renewTokyo": {
+    "title": "警視庁　運転免許試験場での更新",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html"
+  },
+  "renewMyna": {
+    "title": "警視庁　マイナ免許証に関する質問",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html"
+  },
+  "renewRoute": {
+    "title": "警察庁　マイナ免許証の経由申請（1ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ08.pdf#page=1"
+  },
+  "renewOverseas": {
+    "title": "警視庁　海外旅行・出産等による期間前更新",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html"
+  },
+  "renewExpired": {
+    "title": "警視庁　運転免許の有効期限を過ぎた方へ",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"

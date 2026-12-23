@@ -10,6 +10,7 @@ import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import { ticketProcess } from './road-views.ts'
+import { renewalAdvice, renewalGuides } from './renewal-guides.ts'
 import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
@@ -25,6 +26,7 @@ import { roadScope } from './plan/road-context.ts'
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
   ...signAdvice,
+  ...renewalAdvice,
   'incident-cost': {
     title: '交通事故証明書の交付手数料と支払い',
     answer:
@@ -298,7 +300,7 @@ const pay =
 const ticketQuestion =
   /違反点数|点数|点が|点を|点引|何点|免停|免許(?:証)?(?:の?停止|を停止|を取り消|にも?(?:影響|響|傷)|への影響|はどう|も影響)/
 export function roadAnswers(q: string): Set<RoadGuideKey> {
-  const result = new Set<RoadGuideKey>()
+  const result = new Set<RoadGuideKey>(renewalGuides(q))
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)
   if (definingBicycles(q)) add('bike-vehicle')

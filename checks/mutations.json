@@ -17860,5 +17860,880 @@
         ]
       }
     ]
+  },
+  {
+    "file": "renewal",
+    "title": "経由申請の短い期限をマイナ書換えに誤適用",
+    "before": "channel === 'paper' ? anniversary : last",
+    "after": "channel === 'my' ? anniversary : last",
+    "caught": [
+      "renewwindow-front",
+      "renewwindow-holiday",
+      "renewwindow-my",
+      "renewwindow-both"
+    ],
+    "differences": [
+      {
+        "id": "renewwindow-front",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-03-03",
+            "actual": "2026-04-03"
+          }
+        ]
+      },
+      {
+        "id": "renewwindow-holiday",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-11-29",
+            "actual": "2027-01-04"
+          }
+        ]
+      },
+      {
+        "id": "renewwindow-my",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-04-03",
+            "actual": "2026-03-03"
+          }
+        ]
+      },
+      {
+        "id": "renewwindow-both",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-04",
+            "actual": "2026-11-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "年末の閉庁を大晦日だけとする",
+    "before": "last.slice(5) >= '12-29'",
+    "after": "last.slice(5) >= '12-31'",
+    "caught": [
+      "renewwindow-winter",
+      "renewwindow-both"
+    ],
+    "differences": [
+      {
+        "id": "renewwindow-winter",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-04",
+            "actual": "2026-12-29"
+          }
+        ]
+      },
+      {
+        "id": "renewwindow-both",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-04",
+            "actual": "2026-12-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "平日の祝日も満了日とする",
+    "before": "if (!info && !weekend && !yearEnd)",
+    "after": "if (!weekend && !yearEnd)",
+    "caught": [
+      "renewwindow-busy",
+      "renewwindow-jan"
+    ],
+    "differences": [
+      {
+        "id": "renewwindow-busy",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2026-05-07",
+            "actual": "2026-05-04"
+          }
+        ]
+      },
+      {
+        "id": "renewwindow-jan",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "end",
+            "expected": "2027-01-12",
+            "actual": "2027-01-11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "前後に同日がある28日も留保する",
+    "before": "if (!first || !base) return",
+    "after": "if (!first || !base || anniversary.endsWith('-28')) return",
+    "caught": [
+      "renewwindow-leap"
+    ],
+    "differences": [
+      {
+        "id": "renewwindow-leap",
+        "rule": "renewwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-01-28",
+            "actual": null
+          },
+          {
+            "key": "end",
+            "expected": "2026-03-30",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "71歳を5年のままとする",
+    "before": "renewAge === 'at71' ? 4 : 5",
+    "after": "renewAge === 'at71' ? 5 : 5",
+    "caught": [
+      "renewterm-at",
+      "renewterm-excellent"
+    ],
+    "differences": [
+      {
+        "id": "renewterm-at",
+        "rule": "renewterm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "renewterm-excellent",
+        "rule": "renewterm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "違反運転者等にも72歳以上の条件を要求",
+    "before": "category === 'other' || renewAge === 'over71'",
+    "after": "category === 'other' && renewAge === 'over71'",
+    "caught": [
+      "renewterm-above",
+      "renewterm-older",
+      "renewterm-first"
+    ],
+    "differences": [
+      {
+        "id": "renewterm-above",
+        "rule": "renewterm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "renewterm-older",
+        "rule": "renewterm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "renewterm-first",
+        "rule": "renewterm",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "70〜74歳を高齢者講習の対象外にする",
+    "before": "if (a === 'young')",
+    "after": "if (a === 'young' || a === 'senior')",
+    "caught": [
+      "renewsenior-start"
+    ],
+    "differences": [
+      {
+        "id": "renewsenior-start",
+        "rule": "renewsenior",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "course",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "確認済みの例外を高齢者講習必須とする",
+    "before": "const yes = equivalent === 'no'",
+    "after": "const yes = equivalent === 'yes'",
+    "caught": [
+      "renewsenior-start",
+      "renewsenior-also",
+      "renewsenior-exception"
+    ],
+    "differences": [
+      {
+        "id": "renewsenior-start",
+        "rule": "renewsenior",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "course",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewsenior-also",
+        "rule": "renewsenior",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "course",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewsenior-exception",
+        "rule": "renewsenior",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "course",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "認知機能検査を満了日の70歳から必要とする",
+    "before": "if (a !== 'elder')",
+    "after": "if (a === 'young')",
+    "caught": [
+      "renewmind-before"
+    ],
+    "differences": [
+      {
+        "id": "renewmind-before",
+        "rule": "renewmind",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "cognitive",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "認知機能検査の免除を逆に判定",
+    "before": "const needed = exempt === 'none'",
+    "after": "const needed = exempt !== 'none'",
+    "caught": [
+      "renewmind-elder",
+      "renewmind-moto",
+      "renewmind-exempt"
+    ],
+    "differences": [
+      {
+        "id": "renewmind-elder",
+        "rule": "renewmind",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cognitive",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewmind-moto",
+        "rule": "renewmind",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cognitive",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewmind-exempt",
+        "rule": "renewmind",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cognitive",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "二輪免許のみでも技能検査の要否を留保",
+    "before": "if (a !== 'elder' || c === 'narrow')",
+    "after": "if (a !== 'elder')",
+    "caught": [
+      "renewskill-bike"
+    ],
+    "differences": [
+      {
+        "id": "renewskill-bike",
+        "rule": "renewskill",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "practical",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "技能検査の違反歴の条件を反転",
+    "before": "if (t === 'no')",
+    "after": "if (t === 'yes')",
+    "caught": [
+      "renewskill-notice",
+      "renewskill-none"
+    ],
+    "differences": [
+      {
+        "id": "renewskill-notice",
+        "rule": "renewskill",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "practical",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewskill-none",
+        "rule": "renewskill",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "practical",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "一般運転者の経由更新を一律不可にする",
+    "before": "if (n === 'other')",
+    "after": "if (n === 'other' || n === 'ordinary')",
+    "caught": [
+      "renewaway-ordinary",
+      "renewaway-matter",
+      "renewaway-need"
+    ],
+    "differences": [
+      {
+        "id": "renewaway-ordinary",
+        "rule": "renewaway",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewaway-matter",
+        "rule": "renewaway",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "renewaway-need",
+        "rule": "renewaway",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "経由更新と再交付の同時申請を認める",
+    "before": "if (o !== 'plain')",
+    "after": "if (o !== 'plain' && o !== 'reissue')",
+    "caught": [
+      "renewaway-reissue"
+    ],
+    "differences": [
+      {
+        "id": "renewaway-reissue",
+        "rule": "renewaway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "海外滞在を期間前更新の理由から除外",
+    "before": "if (r === 'other')",
+    "after": "if (r === 'other' || r === 'abroad')",
+    "caught": [
+      "renewearly-abroad",
+      "renewearly-expect"
+    ],
+    "differences": [
+      {
+        "id": "renewearly-abroad",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewearly-expect",
+        "rule": "renewearly",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "適性検査を期間中に受けられると期間前更新を認める",
+    "before": "const ok = d === 'yes'",
+    "after": "const ok = d !== 'yes'",
+    "caught": [
+      "renewearly-abroad",
+      "renewearly-trip",
+      "renewearly-care",
+      "renewearly-custody",
+      "renewearly-duty",
+      "renewearly-snow"
+    ],
+    "differences": [
+      {
+        "id": "renewearly-abroad",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewearly-trip",
+        "rule": "renewearly",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "renewearly-care",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewearly-custody",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewearly-duty",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewearly-snow",
+        "rule": "renewearly",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "early",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "2枚の同時申請を逆に判定",
+    "before": "const together = t === 'same'",
+    "after": "const together = t === 'split'",
+    "caught": [
+      "renewpair-joint",
+      "renewpair-split"
+    ],
+    "differences": [
+      {
+        "id": "renewpair-joint",
+        "rule": "renewpair",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "concurrent",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewpair-split",
+        "rule": "renewpair",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "concurrent",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "従来の免許証だけの更新でも同時申請を要求",
+    "before": "if (r !== 'both')",
+    "after": "if (r === 'card')",
+    "caught": [
+      "renewpair-classic"
+    ],
+    "differences": [
+      {
+        "id": "renewpair-classic",
+        "rule": "renewpair",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "concurrent",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "マイナ免許証を更新しても未更新失効とする",
+    "before": "const lapsed = c === 'none'",
+    "after": "const lapsed = c === 'none' || c === 'my'",
+    "caught": [
+      "renewexpire-my"
+    ],
+    "differences": [
+      {
+        "id": "renewexpire-my",
+        "rule": "renewexpire",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "lapsed",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "一方しか保有しない人の未更新を常に留保する",
+    "before": "if (h !== 'both' && c !== 'none' && h !== c)",
+    "after": "if (h !== 'both' && h !== c)",
+    "caught": [
+      "renewexpire-paper",
+      "renewexpire-card"
+    ],
+    "differences": [
+      {
+        "id": "renewexpire-paper",
+        "rule": "renewexpire",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lapsed",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "renewexpire-card",
+        "rule": "renewexpire",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lapsed",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
   }
 ]

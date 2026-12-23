@@ -567,6 +567,55 @@
     "bytes": 123651,
     "checked": "2026-12-23"
   },
+  "renewJapan": {
+    "title": "警察庁　国内での運転免許の更新と手続",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+    "sha256": "447559fd226a5facfaa32f15b7d985c3951a9cc057d3135c798c2602802e90f1",
+    "bytes": 37861,
+    "checked": "2026-12-23"
+  },
+  "renewOffice": {
+    "title": "警察庁　各都道府県の警察本部一覧",
+    "url": "https://www.npa.go.jp/link/prefectural.html",
+    "sha256": "38e73ae5c85aae88dee1304a0e865b792ebb50a6443af31c77718cdfbd73613c",
+    "bytes": 7084,
+    "checked": "2026-12-23"
+  },
+  "renewTokyo": {
+    "title": "警視庁　運転免許試験場での更新",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html",
+    "sha256": "fde440822b771d0961f8307a36c7e4af47b429c0c82d630539395230f53da289",
+    "bytes": 25951,
+    "checked": "2026-12-23"
+  },
+  "renewMyna": {
+    "title": "警視庁　マイナ免許証に関する質問",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html",
+    "sha256": "1cd526be70f5f35333b24d8a4569253dbeb093016f055e87ed42d819afd89ca2",
+    "bytes": 36777,
+    "checked": "2026-12-23"
+  },
+  "renewRoute": {
+    "title": "警察庁　マイナ免許証の経由申請（1ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ08.pdf#page=1",
+    "sha256": "1085617a2482c629775642f15ded54bb6816ce067ecb80f592b4bdc439d7e7f6",
+    "bytes": 159632,
+    "checked": "2026-12-23"
+  },
+  "renewOverseas": {
+    "title": "警視庁　海外旅行・出産等による期間前更新",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html",
+    "sha256": "cde32ca7b04070288d2b0e0a3885cefb3c140ee22916f0fb0ed7be7558c05a84",
+    "bytes": 24153,
+    "checked": "2026-12-23"
+  },
+  "renewExpired": {
+    "title": "警視庁　運転免許の有効期限を過ぎた方へ",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/",
+    "sha256": "8ddc8f821f5558acf8ad5c1a9f427fd5ccd259d032a4993a51187d307df02e0c",
+    "bytes": 14479,
+    "checked": "2026-12-23"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",

@@ -14,6 +14,137 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'lic-switch',
+    question:
+      '運転免許が期限切れです。更新を忘れたら失効しますか？自分で自転車に乗るときのヘルメットの努力義務も教えて。',
+    cases: ['renewexpire-paper', 'helmet-self'],
+  },
+  {
+    id: 'lic-over',
+    question: '運転免許の満了日に75歳です。高齢者講習、認知機能検査、運転技能検査はそれぞれ必要ですか？',
+    cases: ['renewsenior-also', 'renewmind-elder', 'renewskill-notice'],
+  },
+  {
+    id: 'lic-before',
+    question: '免許更新の有効期限当日に74歳。認知検査と運転技能検査、高齢者講習の条件を教えて。',
+    cases: ['renewmind-before', 'renewskill-before', 'renewsenior-start'],
+  },
+  {
+    id: 'lic-69',
+    question: '運転免許の更新期間の満了日に69歳です。高齢者講習と認知機能検査の両方を受ける必要はある？',
+    cases: ['renewsenior-young', 'renewmind-young'],
+  },
+  {
+    id: 'lic-70',
+    question:
+      '運転免許は通常の更新です。今回の誕生日で70歳。更新通知には優良と記載。更新後は何年有効で高齢者講習は必要？',
+    cases: ['renewterm-gold', 'renewsenior-start'],
+  },
+  {
+    id: 'lic-71',
+    question:
+      '普通免許の更新通知は一般です。今回の誕生日で71歳になります。通常更新です。有効年数と高齢者講習が必要かを知りたい。',
+    cases: ['renewterm-at', 'renewsenior-start'],
+  },
+  {
+    id: 'lic-72',
+    question: '更新の年の誕生日に72歳です。運転免許の更新後の有効年数と、認知機能検査は対象か教えて。',
+    cases: ['renewterm-above', 'renewmind-before'],
+  },
+  {
+    id: 'lic-first',
+    question: '今回の更新通知は初回です。免許の更新後は何年有効？他県で更新できますか？',
+    cases: ['renewterm-first', 'renewaway-first'],
+  },
+  {
+    id: 'lic-place',
+    question: '免許の更新通知に一般と記載。経由申請での更新は可能？更新できる期間はいつからいつまで？',
+    cases: ['renewaway-ordinary', 'renewwindow-front'],
+  },
+  {
+    id: 'lic-preserve',
+    question: 'マイナ免許証で他県を経由して免許更新できる？今回の誕生日は2026年3月3日。更新期間はいつまで？',
+    cases: ['renewaway-gold', 'renewwindow-my'],
+  },
+  {
+    id: 'lic-paper',
+    question: '従来の免許証を県外で更新したい。更新期限は？今回の誕生日は令和8年11月29日。',
+    cases: ['renewaway-ordinary', 'renewwindow-holiday'],
+  },
+  {
+    id: 'lic-home',
+    question: '運転免許を住所地で更新します。今回の誕生日は2026-11-29。更新期間と更新後の有効年数を教えて。',
+    cases: ['renewwindow-winter', 'renewterm-ordinary'],
+  },
+  {
+    id: 'lic-month',
+    question: '免許の更新期間と更新後の有効年数は？今回の誕生日は2026年3月31日。',
+    cases: ['renewwindow-gap', 'renewterm-gold'],
+  },
+  {
+    id: 'lic-leap',
+    question: '運転免許の更新。今回の誕生日は2026年2月28日。更新はいつから？高齢者講習の対象年齢は？',
+    cases: ['renewwindow-leap', 'renewsenior-start'],
+  },
+  {
+    id: 'lic-birthday',
+    reuse: { renewmind: 'renewskill' },
+    question: '今は74歳です。免許更新で運転技能検査と認知機能検査は必要ですか。',
+    cases: ['renewskill-none', 'renewmind-elder'],
+  },
+  {
+    id: 'lic-aunt',
+    reuse: { renewskill: 'renewmind' },
+    question: '二輪免許だけの人が更新する時、認知機能検査と技能検査はどうなりますか。',
+    cases: ['renewmind-moto', 'renewskill-bike'],
+  },
+  {
+    id: 'lic-medical',
+    question: '運転免許の更新のため高齢者講習の例外を確認中です。認知機能検査の免除は？',
+    cases: ['renewsenior-miss', 'renewmind-paper'],
+  },
+  {
+    id: 'lic-same',
+    question: '免許証の2枚持ちです。両方更新するとき同時申請が必要？他県で更新できるかも確認したい。',
+    cases: ['renewpair-joint', 'renewaway-ordinary'],
+  },
+  {
+    id: 'lic-split',
+    question: 'マイナ免許証と従来の免許証を別々に更新できる？更新期間も知りたい。',
+    cases: ['renewpair-split', 'renewwindow-plain'],
+  },
+  {
+    id: 'lic-abroad',
+    question: '海外赴任で免許更新を前倒しできますか？経由申請による免許更新の条件も知りたい。',
+    cases: ['renewearly-abroad', 'renewaway-gold'],
+  },
+  {
+    id: 'lic-hospital',
+    question: '入院予定で免許の期間前更新はできますか。高齢者講習も必要ですか？',
+    cases: ['renewearly-care', 'renewsenior-start'],
+  },
+  {
+    id: 'lic-date-kind',
+    question: '他県で免許を更新できる？2枚持ちで両方更新するなら同時申請ですか。更新はいつまで？',
+    cases: ['renewaway-ordinary', 'renewpair-joint', 'renewwindow-both'],
+  },
+  {
+    id: 'lic-snow',
+    question: '運転免許の通常の更新期間はいつですか？積雪が心配で期間前更新も検討しています。',
+    cases: ['renewwindow-next', 'renewearly-snow'],
+  },
+  {
+    id: 'lic-extra',
+    question:
+      '運転免許の満了日に78歳です。高齢者講習と認知機能検査と運転技能検査が必要ですか？更新後は何年有効？',
+    cases: ['renewsenior-also', 'renewmind-elder', 'renewskill-none', 'renewterm-older'],
+  },
+  {
+    id: 'lic-gold',
+    question: '今はゴールド免許です。更新後の有効年数と県外での経由更新ができるかを教えて。',
+    cases: ['renewterm-unknown', 'renewaway-unread'],
+  },
+  {
     id: 'inc-turn',
     question: '自転車を避けた人が転んだ場合は非接触事故ですか。救護義務と警察への報告先も知りたい。',
     cases: ['crashcase-turn', 'crashaid-driver', 'crashreport-away'],

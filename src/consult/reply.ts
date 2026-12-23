@@ -1,3 +1,4 @@
+import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
 import { incidentReplies, certificatePeriod } from './incident-inputs.ts'
 import { serviceReplies, periodReply } from './service-inputs.ts'
 import { accidentReplies } from './accident-inputs.ts'
@@ -98,9 +99,11 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
+    if (v === undefined && renewalAgeField(rule.id, key)) v = renewalAgeReply(key, s)
     if (v === undefined && rule.id === 'crashyears' && key === 'elapsed') v = certificatePeriod(s)
     if (v === undefined && rule.id === 'svcqual' && key === 'period') v = periodReply(s)
     const replies =
+      renewalReplies[rule.id + '.' + key] ??
       incidentReplies[rule.id + '.' + key] ??
       serviceReplies[rule.id + '.' + key] ??
       accidentReplies[rule.id + '.' + key] ??

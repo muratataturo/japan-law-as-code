@@ -1,6 +1,7 @@
 import type { Facts, Status } from '../src/engine.ts'
 import { residentSuites } from './resident.ts'
 import { familyChangeSuites } from './familyChange.ts'
+import { renewalSuites } from './renewal.ts'
 import { incidentSuites } from './incident.ts'
 import { servicesSuites } from './services.ts'
 import { accidentSuites } from './accident.ts'
@@ -901,6 +902,7 @@ const suites: Suite[] = [
   ...inheritanceTaxSuites.map((s) => ({ ...s, source: 'checks/inheritanceTax.ts' })),
   ...parentingSuites.map((s) => ({ ...s, source: 'checks/parenting.ts' })),
   ...parentBenefitsSuites.map((s) => ({ ...s, source: 'checks/parentBenefits.ts' })),
+  ...renewalSuites.map((s) => ({ ...s, source: 'checks/renewal.ts' })),
   ...incidentSuites.map((s) => ({ ...s, source: 'checks/incident.ts' })),
   ...servicesSuites.map((s) => ({ ...s, source: 'checks/services.ts' })),
   ...accidentSuites.map((s) => ({ ...s, source: 'checks/accident.ts' })),

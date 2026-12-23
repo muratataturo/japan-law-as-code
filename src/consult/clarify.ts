@@ -8,7 +8,16 @@ import { roadScope } from './plan/road-context.ts'
 
 export type ContextOption = { label: string; hint: string; question: string }
 export type Clarification = {
-  subject: 'road' | 'shift' | 'tax-notice' | 'support' | 'resident' | 'tax-collection' | 'slip' | 'care-work'
+  subject:
+    | 'road'
+    | 'renewal'
+    | 'shift'
+    | 'tax-notice'
+    | 'support'
+    | 'resident'
+    | 'tax-collection'
+    | 'slip'
+    | 'care-work'
   prompt: string
   detail: string
   options: ContextOption[]
@@ -137,6 +146,29 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^(?:更新(?:の?(?:手続き?|方法|期間|やり方|仕方|期限))?|更新したい|更新するには|更新はどうする)(?:の?方法|は?(?:いつから|いつまで|どこで|どこ|どうする)|を?(?:教えて(?:ください)?|知りたい)|ですか)?[。?!]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'renewal',
+      prompt: '何を更新するご相談ですか？',
+      detail: '手続や期限が変わります。候補にない場合は、更新したいものの名前を質問に加えてください。',
+      options: [
+        { label: '運転免許', hint: '更新期間・窓口・必要な手続', question: '運転免許の' + text },
+        {
+          label: '仕事の契約',
+          hint: '有期契約の更新・雇止め',
+          question: '契約社員の雇止めと契約の更新の条件は？',
+        },
+        {
+          label: '賃貸住宅の契約',
+          hint: '普通借家の更新後の期間',
+          question: '普通借家の更新後の契約期間は何年？',
+        },
+      ],
+    }
   const tax = paymentClarify(q)
   if (tax) return tax
   const mobility = mobilityClarify(q, text)

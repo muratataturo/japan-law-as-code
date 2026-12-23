@@ -188,6 +188,14 @@ const examples: Record<string, string> = {
   'consumer-delivery': 'ネットショップで注文した財布が届かず振込先は個人名です。電話もつながりません',
   'consumer-quality': '通販で商品が届いたが一部が壊れている。返品できる？',
   'emergency-119': '通勤中の事故で救急車を呼びたい。今はどうすればいい？',
+  'renew-expired': '運転免許が失効した後の再取得の手続を知りたい',
+  'renew-card': 'マイナンバーカードの有効期限が切れたら、マイナ免許証も使えないの？',
+  'renew-notice': '運転免許の更新はがきを紛失しても手続できる？',
+  'renew-early-docs': '海外旅行で運転免許の期間前更新をしたい。どんな証明が必要？',
+  'renew-picture': '免許の更新に持っていく写真のサイズは？',
+  'renew-papers': '免許証の更新に必要な書類が知りたい',
+  'renew-place': '運転免許の更新場所と受付時間を調べたい',
+  'renew-basics': '運転免許の更新方法を教えてください',
   'incident-cost': '交通事故証明書のネット申請の手数料はいくら？',
   'incident-window': '交通事故証明書はどこで即日交付してもらえる？',
   'incident-post': '交通事故証明書が入金後になかなか届かない。問い合わせ先は？',
@@ -355,6 +363,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'renew-early-docs': ['renewearly'],
       'injury-paid': ['accdays'],
       'resident-filing': ['townfile'],
       'dismissal-bans': ['protection'],

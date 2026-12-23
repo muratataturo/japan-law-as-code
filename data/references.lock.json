@@ -1198,6 +1198,24 @@
       "htmlTitle": "申請方法｜自動車安全運転センター"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html",
+      "examples": [
+        "renewexpire-card",
+        "renewexpire-one",
+        "renewpair-joint",
+        "renewpair-split"
+      ],
+      "rules": [
+        "renewexpire",
+        "renewpair"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36777,
+      "sha256": "1cd526be70f5f35333b24d8a4569253dbeb093016f055e87ed42d819afd89ca2",
+      "htmlTitle": "マイナ免許証について 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/jiken_jiko/110/110_110.html",
       "examples": [
         "crashaid-uncertain"
@@ -1232,6 +1250,52 @@
       "bytes": 23384,
       "sha256": "ce0e7c9d38926e8353bafbf82be024625045b2367b89d94cf36b738f7288b2b9",
       "htmlTitle": "「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html",
+      "examples": [
+        "renewearly-abroad"
+      ],
+      "rules": [
+        "renewearly"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 24153,
+      "sha256": "cde32ca7b04070288d2b0e0a3885cefb3c140ee22916f0fb0ed7be7558c05a84",
+      "htmlTitle": "海外旅行、出産等の理由による更新期間前の更新手続 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin09.html",
+      "examples": [
+        "renewaway-first",
+        "renewaway-reissue",
+        "renewwindow-holiday"
+      ],
+      "rules": [
+        "renewaway",
+        "renewwindow"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29652,
+      "sha256": "e4903ce0582ce0236607ea87b53d369ee20e244eb99d2774e614d4ad0bdff5cc",
+      "htmlTitle": "住所地以外の都道府県公安委員会を経由した更新の申請手続 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/",
+      "examples": [
+        "renewexpire-lost",
+        "renewexpire-paper"
+      ],
+      "rules": [
+        "renewexpire"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14479,
+      "sha256": "8ddc8f821f5558acf8ad5c1a9f427fd5ccd259d032a4993a51187d307df02e0c",
+      "htmlTitle": "運転免許証の有効期限が過ぎてしまった方へ（失効手続等） 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
@@ -2799,6 +2863,25 @@
       "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/FAQ08.pdf",
+      "examples": [
+        "renewaway-ordinary",
+        "renewwindow-both",
+        "renewwindow-front",
+        "renewwindow-my"
+      ],
+      "rules": [
+        "renewaway",
+        "renewwindow"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 159632,
+      "sha256": "1085617a2482c629775642f15ded54bb6816ce067ecb80f592b4bdc439d7e7f6"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/anzen/childseat.html",
       "examples": [
         "childseat-five"
@@ -3023,6 +3106,58 @@
       "type": "application/pdf",
       "bytes": 108038,
       "sha256": "48bf74bad98e7a83afc8b5392d1ff38cf74e372b8b27492e9447bed97fcfe0c5"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/ginoukensa.html",
+      "examples": [
+        "renewskill-none",
+        "renewskill-notice"
+      ],
+      "rules": [
+        "renewskill"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 6314,
+      "sha256": "e4aebc68daa242d69aa2cf25178793c14bf1cfec69a08657de50e12bc7af1ab6",
+      "htmlTitle": "運転技能検査について｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
+      "examples": [
+        "renewaway-address",
+        "renewaway-gold",
+        "renewearly-care",
+        "renewearly-trip",
+        "renewwindow-plain",
+        "renewwindow-winter"
+      ],
+      "rules": [
+        "renewaway",
+        "renewearly",
+        "renewpair",
+        "renewterm",
+        "renewwindow"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 37861,
+      "sha256": "447559fd226a5facfaa32f15b7d985c3951a9cc057d3135c798c2602802e90f1",
+      "htmlTitle": "日本在住で日本の運転免許証をお持ちの方｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/ninchi.html",
+      "examples": [
+        "renewmind-elder"
+      ],
+      "rules": [
+        "renewmind"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 9740,
+      "sha256": "38e78bcbf81a8036bae86f6244af9fed7d72b400ea16485f2ea033f6d95089ff",
+      "htmlTitle": "認知機能検査について｜警察庁Webサイト"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",
@@ -3604,6 +3739,24 @@
       "sha256": "770023bc0364364ac0f5c687e235a37a57c864d4bfce473b1f3b43b2eec5a269"
     },
     {
+      "url": "https://www.police.pref.chiba.jp/menkyoka/licence_update-about.html",
+      "examples": [
+        "renewterm-above",
+        "renewterm-at",
+        "renewterm-first",
+        "renewterm-gold",
+        "renewterm-ordinary"
+      ],
+      "rules": [
+        "renewterm"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36508,
+      "sha256": "64ed652da6de5a4d827ed047e67fceede03841d14d1566842298e8b411098091",
+      "htmlTitle": "運転免許証の色、種類・有効期限について&nbsp;|&nbsp;千葉県警察"
+    },
+    {
       "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/data/tyugaku_s.pdf",
       "examples": [
         "crashaid-bike",
@@ -3705,6 +3858,38 @@
       "type": "application/pdf",
       "bytes": 6533172,
       "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/untenmenkyo/over70/3716.html",
+      "examples": [
+        "renewmind-moto",
+        "renewsenior-also",
+        "renewskill-bike"
+      ],
+      "rules": [
+        "renewmind",
+        "renewsenior",
+        "renewskill"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 65573,
+      "sha256": "b90c1fb15c06eb07b6871158e7e08cc063924a50954802c394e6f75618d85744",
+      "htmlTitle": "運転免許更新手続（75歳以上の方）／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/untenmenkyo/over70/3721.html",
+      "examples": [
+        "renewsenior-start"
+      ],
+      "rules": [
+        "renewsenior"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52332,
+      "sha256": "378b99ab9f17e64a98f0d16900b9203ac501b6d8140b69bfdb0b6b2b0cf212c7",
+      "htmlTitle": "運転免許更新手続（70歳から74歳の方）／大阪府警本部"
     },
     {
       "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/350/5-1.pdf",
