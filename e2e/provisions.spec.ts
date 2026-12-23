@@ -79,6 +79,26 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
           await expect(grid.locator('tbody th').last()).toHaveAttribute('colspan', '3')
           await checkA11y(page)
         }
+        if (key === 'realtor.35.6') {
+          const table = page.locator('.replacement-grid')
+          await expect(table.locator('thead th')).toHaveText([
+            '宅建業者である者',
+            '適用規定',
+            '読み替える前',
+            '読み替えた後',
+          ])
+          await expect(table.locator('tbody')).toHaveCount(2)
+          await expect(table.locator('th[scope=rowgroup][rowspan="2"]')).toHaveCount(4)
+          for (const [i, article] of ['第一項', '第二項'].entries()) {
+            const body = table.locator('tbody').nth(i)
+            await expect(body.locator('th').last()).toHaveText(article)
+            await expect(body.locator('tr').last().locator('td')).toHaveText([
+              '交付して説明をさせなければ',
+              '交付しなければ',
+            ])
+          }
+          await checkA11y(page)
+        }
         if (key === 'pension.87.3') {
           await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
           await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)

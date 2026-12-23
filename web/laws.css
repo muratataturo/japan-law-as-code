@@ -1037,6 +1037,15 @@
   }
 }
 
+.statute-grid.replacement-grid table {
+  min-width: 44em;
+}
+.replacement-grid tbody + tbody tr:first-child > * {
+  border-top: 2px solid var(--line);
+}
+.replacement-grid tbody th {
+  font-weight: 540;
+}
 .statute-grid.family-grid table {
   min-width: 46em;
 }

@@ -125,9 +125,59 @@ function LicenceTermTable({ label, cells }: { label: string; cells: string[][] }
   )
 }
 
+// In Article 35(6), the two left cells continue into the next
+// row. e-Gov marks the join with BorderBottom/BorderTop="none" and
+// supplies two empty cells below. The indexed text omits those empties.
+function SubstitutionTable({ label, cells }: { label: string; cells: string[][] }) {
+  return (
+    <>
+      <p className="table-guide">表は左右にスクロールできます。右の2列で、読み替える前と後を比べられます。</p>
+      <div
+        className="statute-grid replacement-grid"
+        tabIndex={0}
+        role="region"
+        aria-label={label + 'の読替表'}
+      >
+        <table>
+          <thead>
+            <tr>
+              {['宅建業者である者', '適用規定', '読み替える前', '読み替えた後'].map((t) => (
+                <th key={t} scope="col">
+                  {t}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {[0, 2].map((i) => (
+            <tbody key={i}>
+              <tr>
+                <th scope="rowgroup" rowSpan={2}>
+                  {cells[i][0]}
+                </th>
+                <th scope="rowgroup" rowSpan={2}>
+                  {cells[i][1]}
+                </th>
+                <td>{cells[i][2]}</td>
+                <td>{cells[i][3]}</td>
+              </tr>
+              <tr>
+                <td>{cells[i + 1][0]}</td>
+                <td>{cells[i + 1][1]}</td>
+              </tr>
+            </tbody>
+          ))}
+        </table>
+      </div>
+      <p className="editorial">表の列見出しは読みやすさのために補いました。</p>
+    </>
+  )
+}
+
 function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
   const { key, label } = entry.citation
   const cells = lines.map((s) => s.split(' ｜ '))
+  if (key === 'realtor.35.6' && cells.map((row) => row.length).join() === '4,2,4,2')
+    return <SubstitutionTable label={label} cells={cells} />
   if (key === 'traffic.95_6.1' && cells.map((row) => row.length).join() === '3,3,2,2,2')
     return <LicenceTermTable label={label} cells={cells} />
   if (key === 'childPay.6.1') return <ChildTable label={label} cells={cells} />
