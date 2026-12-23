@@ -10,20 +10,7 @@ import {
 import type { Grade8 } from '../../checks/external/eighth-grade.ts'
 import { formatValue } from '../../src/consult/options.ts'
 import { Dialog, External, CopyButton, downloadJson } from '../ui.tsx'
-import {
-  advice,
-  details,
-  entry8,
-  labelGuide,
-  labelRule,
-  principal,
-  report8,
-  sources8,
-  targets,
-  verdict,
-  versions,
-  type Side,
-} from './eighth-data.ts'
+import { useEighth, principal, targets, verdict, type Side } from './eighth-data.ts'
 
 export function Status8({ grade }: { grade: Grade8[Side] }) {
   const k = verdict(grade)
@@ -36,6 +23,7 @@ export function Status8({ grade }: { grade: Grade8[Side] }) {
 }
 const stages: Record<string, string> = { review: '個別確認', paused: '保留', ready: '入力の確認' }
 function Article({ code, side }: { code: string; side: Side }) {
+  const { details } = useEighth()
   const law = details[side].laws[code]
   if (!law) return <span>{code}</span>
   const [, no, paragraph] = code.split('.')
@@ -47,6 +35,7 @@ function Article({ code, side }: { code: string; side: Side }) {
   )
 }
 function Basis({ item, side }: { item: Grade8; side: Side }) {
+  const { details, advice } = useEighth()
   const g = item[side],
     r = item.row,
     active = side === 'candidate'
@@ -111,6 +100,7 @@ function Basis({ item, side }: { item: Grade8; side: Side }) {
 }
 
 function Parts({ item, side }: { item: Grade8; side: Side }) {
+  const { sources8, labelRule, labelGuide, details } = useEighth()
   const group = targets(item.row)
   const shown = item.row[side]
   const steps = shown.observed.parts ?? [shown.observed]
@@ -276,6 +266,7 @@ function Parts({ item, side }: { item: Grade8; side: Side }) {
 }
 
 export default function Entry8({ item, close }: { item: Grade8; close: () => void }) {
+  const { entry8, report8, versions, confirm } = useEighth()
   const { row: r, candidate, reference } = item
   return (
     <Dialog title={r.title} eyebrow={'第8回　質問の要旨　/　' + r.id} wide close={close}>
@@ -287,7 +278,9 @@ export default function Entry8({ item, close }: { item: Grade8; close: () => voi
             <button
               className="plain"
               type="button"
-              onClick={() => downloadJson(entry8(item), 'question-8-' + r.id)}
+              onClick={() =>
+                downloadJson(entry8(item), (confirm ? 'question-8-confirm-' : 'question-8-') + r.id)
+              }
             >
               <Download size={16} aria-hidden />
               記録を保存

@@ -9,8 +9,8 @@ import { eighthObserver } from './eighth-version.ts'
 import { readThirdVersion } from './third-version.ts'
 
 const args = process.argv.slice(2)
-assert.equal(args.length, 0)
-const split = 'audit'
+assert(args.length === 0 || (args.length === 1 && args[0] === '--confirm'))
+const split = args.length ? 'confirm' : 'audit'
 const pins = pins8[split]
 const folder = 'checks/external/'
 fixed8(pins.protocol, [
@@ -30,7 +30,15 @@ const { trials, index, questions } = eighthInputs((await readEighth()).rows, spl
 assert.equal(index.reference, pins.reference)
 assert.equal(index.candidate, pins.candidate)
 fixed8(pins.labels, [
-  'docs/eighth-labels.md',
+  split === 'audit' ? 'docs/eighth-labels.md' : 'docs/eighth-confirm-labels.md',
+  ...(split === 'confirm'
+    ? [
+        folder + 'eighth-grade.ts',
+        folder + 'eighth-labels.ts',
+        'scripts/eighth-version.ts',
+        'scripts/eighth-catalog.ts',
+      ]
+    : []),
   labelsDir8(split) + 'plan.json',
   ...Object.keys(index.datasets).map((k) => labelsDir8(split) + k + '.jsonl'),
   folder + 'seventh-report.ts',
@@ -71,9 +79,18 @@ try {
       2,
     ) + '\n'
   const summary = JSON.stringify(report, null, 2) + '\n'
+  // One short heading also occurs inside a pre-existing explanation. Verify the
+  // entire answer against the pinned application, then check all other text.
+  let checked = summary
+  if (split === 'confirm') {
+    const answer = candidate.advice['job-terms'].answer
+    assert(readFileSync(candidate.dir + '/src/consult/work-advice.ts', 'utf8').includes(answer))
+    assert(answer.includes(trials.find((t) => t.id === 'miyagi-1')!.question))
+    checked = summary.replace(JSON.stringify(answer), '""')
+  }
   for (const { id, question } of trials)
     assert(
-      !raw.includes(question) && !summary.includes(question) && !catalog.includes(question),
+      !raw.includes(question) && !checked.includes(question) && !catalog.includes(question),
       '原文と重なる記録があります。' + id,
     )
   for (const [file, data] of [
