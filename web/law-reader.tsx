@@ -1,3 +1,4 @@
+import { ParkingTable } from './parking-table.tsx'
 import { feeGroups, reductionGroups } from '../src/licence-fee-layout.ts'
 import { useState } from 'react'
 import {
@@ -395,6 +396,7 @@ export function Reader({ entry, back }: { entry: IndexedParagraph; back: string 
               </button>
             </div>
             <StatuteText entry={entry} />
+            {c.relatedTable && <ParkingTable table={c.relatedTable} />}
             <PeriodChange id={c.key} />
             <div className="page-citation">
               <p>

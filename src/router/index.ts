@@ -1,6 +1,7 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
+import { parkingIds, parkingRequests } from './parking.ts'
 import { householdIds } from './households.ts'
 import { lifeRequests } from './life.ts'
 import { insolvencyIds, insolvencyRequests, fundConflict } from './insolvency.ts'
@@ -81,6 +82,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const hiddenServices = services?.size
     ? serviceOverlap(question.normalize('NFKC').replace(/\s/g, ''), services)
     : undefined
+  const parking = contextual ? parkingRequests(question.slice(0, 300)) : undefined
   const life = contextual ? lifeRequests(question.slice(0, 300)) : undefined
   const wageFund = contextual ? insolvencyRequests(question.slice(0, 300)) : undefined
   const averages = contextual ? averageRequests(question.slice(0, 300)) : undefined
@@ -115,6 +117,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        parking?.get(id) ??
         life?.hints.get(id) ??
         wageFund?.get(id) ??
         averages?.get(id) ??
@@ -150,6 +153,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
     })
     .filter((x) => {
+      if (parking && parkingIds.has(x.id) && !parking.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (life && householdIds.has(x.id) && !life.hints.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (life?.stop.has(x.id) && text !== ruleTitles.get(x.id)) return false

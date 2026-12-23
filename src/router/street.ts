@@ -24,14 +24,14 @@ const missed =
   /出頭|不出頭|呼び?出し|行かな|滞納|未納|納めな|払わな|払えな|未払|納付(?:しな|せず)|督促|納期限.{0,8}(?:切|過ぎ|経過)|期限(?:が|を)?(?:切れ|過ぎ|経過)|無視|放ってお|ほっとい|放置したら/
 const park =
   /放置(?:駐車)?違反金|放置駐車(?:違反)?|放置車両|(?:駐車違反|違法駐車|駐禁)(?:の|で|した|に|.{0,12}(?:ステッカー|標章|シール|放置|弁明|使用者|車検|出頭|通知))/
-const prohibited =
-  /駐輪|管理組合|管理会社|マンション(?:内|の(?:敷地|駐車))|自作|作りたい|テンプレート|放置自転車|自転車等?放置|自転車(?!等?以外)|チャリ|私有地|(?:無断|月[極決]|コインパーキング|契約|迷惑|管理会社|マンション内の?)駐車|廃車|不法投棄|粗大ごみ|ナンバー(?:が|の)?ない|乗り捨て|放置車両の撤去|自動車税|駐車監視員の(?:採用|試験|求人)/
+export const outsideStreet =
+  /駐輪|管理組合|管理会社|マンション(?:内|の(?:敷地|駐車))|自作|作りたい|テンプレート|放置自転車|自転車等?放置|(?<!原動機付)(?<!原動機付き)自転車(?!等?以外)|チャリ|私有地|(?:無断|月[極決]|コインパーキング|契約|迷惑|管理会社|マンション内の?)駐車|廃車|不法投棄|粗大ごみ|ナンバー(?:が|の)?ない|乗り捨て|放置車両の撤去|自動車税|駐車監視員の(?:採用|試験|求人)/
 // "駐禁を切られた" alone does not identify the addressee.
 export function needsParkingPaper(q: string) {
   return (
     /駐(?:禁|車違反)|違法駐車/.test(q) &&
-    /払|納め|納付|未納|滞納|督促|期限|違反金|点数|加点|減点/.test(q) &&
-    !prohibited.test(q) &&
+    /払|納め|納付|未納|滞納|督促|期限|違反金|点数|加点|減点|いくら|幾ら|何円|金額/.test(q) &&
+    !outsideStreet.test(q) &&
     !driver.test(q) &&
     !marker.test(q) &&
     !/放置(?:駐車)?違反金|放置車両|放置駐車|使用者|違反者|運転者|所有者|車検|弁明|出頭|納付命令|違い|反則|刑事|不起訴|私道|自動二輪以外|税金|年収|手取り|差押禁止|未払い賃金|契約|控除|年金|免許更新|駐車違反ではな|取り?締まり?場所|事故/.test(
@@ -45,7 +45,7 @@ function notice(original: string, ids: Set<StreetGuide>) {
   const q = original
     .replace(/放置(?:駐車)?違反金(?:ではなく|でなく|じゃなく)[、,]?(?=(?:交通)?反則金)/, '')
     .replace(/(?:交通)?反則金(?:ではなく|でなく|じゃなく)[、,]?(?=放置(?:駐車)?違反金)/, '')
-  if (prohibited.test(q)) return
+  if (outsideStreet.test(q)) return
   const named = park.test(q) || /違反金と反則金|反則金と違反金/.test(q)
   const ticket =
     driver.test(q) && !/自転車|赤(?:切符|きっぷ|キップ)|交通違反以外|反則金(?:ではな|でなく|じゃな)/.test(q)
@@ -77,8 +77,13 @@ function notice(original: string, ids: Set<StreetGuide>) {
   if (/弁明|証拠|申し開き/.test(q)) ids.add('park-explain')
   if (/点数|加点|減点|免停|免許.{0,6}(?:影響|傷)|違反歴/.test(q)) ids.add('park-points')
   if (/車検|継続検査|検査証の返付/.test(q)) ids.add('park-inspect')
-  if (/使用(?:が|を|は|の)?制限|使用禁止|使用停止|繰り?返|何回|前歴/.test(q)) ids.add('park-limit')
   if (
+    /使用(?:が|を|は|の)?制限|使用禁止|使用停止|繰り?返|何回|前歴/.test(q) &&
+    !/免許(?:の)?使用制限|使用制限(?:に対する|の)(?:不服|異議|取消訴訟)/.test(q)
+  )
+    ids.add('park-limit')
+  if (
+    !/(?:返金|返還|還付)(?:の?(?:条件|事|要件))?(?:ではな|じゃな|でなく)/.test(q) &&
     /返還|還付|返金|取り?消し|二重|両方(?:を|とも)?(?:払|納|支払)|戻(?:る|って)|ダブ|重複|両方とも|どちらも払/.test(
       q,
     ) &&
@@ -194,7 +199,7 @@ function cluster(text: string) {
     notice(joined, local)
     property(line, local)
     if (!same) context = ''
-    if (named && !prohibited.test(line) && !/ではな|じゃな|でなく|無関係|とは関係な/.test(line))
+    if (named && !outsideStreet.test(line) && !/ではな|じゃな|でなく|無関係|とは関係な/.test(line))
       context = park.test(line) ? '放置違反金' : '交通反則金'
     if (!local.size && !named) context = ''
     if (

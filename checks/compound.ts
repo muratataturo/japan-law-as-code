@@ -1422,6 +1422,245 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const parkingExamples: ConsultExample[] = [
+  {
+    question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
+    expected: ['salary', 'parkamount'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: 'car',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '普通車の放置違反金と年収5,000万円の税金はいくら？',
+    expected: ['parkamount', 'salary'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: 'car',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '普通車の放置違反金をいくら納めるの？放置車両確認標章が2026年12月2日に付いた場合の30日目も知りたい',
+    expected: ['parkamount', 'parkday'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: 'car',
+      },
+      parkday: {
+        applicability: null,
+        markedOn: '2026-12-02',
+      },
+    },
+  },
+  {
+    question: '令和6年1月30日に確認標章が付いた場合の30日目と、原付の放置違反金はいくら？',
+    expected: ['parkday', 'parkamount'],
+    fields: {
+      parkday: {
+        applicability: null,
+        markedOn: '2024-01-30',
+      },
+      parkamount: {
+        violation: null,
+        vehicle: 'bike',
+      },
+    },
+  },
+  {
+    question: '放置違反金は何円？放置駐車で何回から使用制限？',
+    expected: ['parkamount', 'parkuse'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question: '放置駐車で車両の使用制限は最長何か月？放置違反金の金額も教えて。',
+    expected: ['parkuse', 'parkamount'],
+    fields: {
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question: '放置違反金の金額と反則金も納付した場合の還付条件を教えて',
+    expected: ['parkamount', 'parkcredit'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+    },
+  },
+  {
+    question: '放置違反金を仮納付したら返還される条件は？別の車の放置違反金の金額も知りたい',
+    expected: ['parkcredit', 'parkamount'],
+    fields: {
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question: '放置駐車の標章から30日後はいつ？車両の使用制限の回数基準は？',
+    expected: ['parkday', 'parkuse'],
+    fields: {
+      parkday: {
+        applicability: null,
+        markedOn: null,
+      },
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question:
+      '放置車両確認標章の取付日は2026年10月1日。30日目はいつ？反則金も払ったら放置違反金が戻る条件は？',
+    expected: ['parkday', 'parkcredit'],
+    fields: {
+      parkday: {
+        applicability: null,
+        markedOn: '2026-10-01',
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+    },
+  },
+  {
+    question:
+      '放置駐車で使用制限の前歴は1回。過去6か月の納付命令は1回。使用制限の回数基準と、放置違反金が返還される条件は？',
+    expected: ['parkuse', 'parkcredit'],
+    fields: {
+      parkuse: {
+        applicability: null,
+        history: 'once',
+        orders: 1,
+        vehicle: null,
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+    },
+  },
+  {
+    question:
+      '放置違反金と反則金をどちらも納めたときの還付条件と、放置駐車の使用制限で車を使えなくなる回数基準を教えて',
+    expected: ['parkcredit', 'parkuse'],
+    fields: {
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question: '放置違反金の額、使用制限は最長何か月、二重払いの返金条件は？',
+    expected: ['parkamount', 'parkuse', 'parkcredit'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+    },
+  },
+  {
+    question:
+      '放置車両確認標章から30日目は？放置違反金の額、両方払った場合の還付条件、車の使用制限は最長何か月？',
+    expected: ['parkday', 'parkamount', 'parkcredit', 'parkuse'],
+    fields: {
+      parkday: {
+        applicability: null,
+        markedOn: null,
+      },
+      parkamount: {
+        violation: null,
+        vehicle: null,
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+      parkuse: {
+        applicability: null,
+        history: null,
+        orders: null,
+        vehicle: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万円の所得税と住民税、普通車の放置違反金はいくら？反則金も払うと返金される条件は？',
+    expected: ['salary', 'parkamount', 'parkcredit'],
+    fields: {
+      parkamount: {
+        violation: null,
+        vehicle: 'car',
+      },
+      parkcredit: {
+        stage: null,
+        driverEvent: null,
+      },
+    },
+    gross: 50000000,
+  },
+]
+
 export const householdsExamples: ConsultExample[] = [
   {
     question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
@@ -7451,6 +7690,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...parkingExamples,
   ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,

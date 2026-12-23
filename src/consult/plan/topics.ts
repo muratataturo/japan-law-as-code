@@ -35,6 +35,7 @@ import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
+import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
 import { lifeRequests } from '../../router/life.ts'
@@ -361,6 +362,12 @@ export function topicsFor(question: string): Intake {
       '時間帯と休日の種類から法定の割増率を確認します。未払額の確定には勤務記録と給与明細も必要です。',
     )
   insuranceTopics(s, topics, notices, withheld)
+  const parking = parkingRequests(s)
+  for (const id of parkingIds) {
+    const hit = parking.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const life = lifeRequests(s)
   medicalTopics(s, topics, notices, withheld, life)
   successionTopics(s, topics, notices, withheld)

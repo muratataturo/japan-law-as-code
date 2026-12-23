@@ -1152,3 +1152,15 @@ def main (args : List String) : IO Unit := do
         for c in [false,true] do
           for b in [false,true] do
             emit "childrank" [born,t,bit c,bit b,siblingBand t last cap c b,last,cap]
+  for r in [:5] do
+    for v in [:3] do
+      emit "parkamount" [r,v,parkedFee r v]
+  for t in [firstOfMonth (2024*12):firstOfMonth (2032*12)] do
+    emit "parkday" [t,t+1,markEnd t]
+  for h in [:6] do
+    for n in [:10] do
+      for v in [:3] do
+        emit "parkuse" [h,n,v,useThreshold h,if useThreshold h ≤ n then useCeiling v else 0]
+  for s in [:4] do
+    for e in [:4] do
+      emit "parkcredit" [s,e,parkingRelief s e]

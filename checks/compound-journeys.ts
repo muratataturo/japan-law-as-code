@@ -17,6 +17,90 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'gross-parking',
+    question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
+    cases: ['salary-50m', 'parkamount-parking-car'],
+  },
+  {
+    id: 'parking-gross',
+    question: '普通車の放置違反金と年収5,000万円の税金はいくら？',
+    cases: ['parkamount-standing-car', 'salary-50m'],
+  },
+  {
+    id: 'levy-day',
+    question:
+      '普通車の放置違反金をいくら納めるの？放置車両確認標章が2026年12月2日に付いた場合の30日目も知りたい',
+    cases: ['parkamount-specialpark-car', 'parkday-year'],
+  },
+  {
+    id: 'levy-day-back',
+    question: '令和6年1月30日に確認標章が付いた場合の30日目と、原付の放置違反金はいくら？',
+    cases: ['parkday-leap', 'parkamount-timed-bike'],
+  },
+  {
+    id: 'levy-use',
+    question: '放置違反金は何円？放置駐車で何回から使用制限？',
+    cases: ['parkamount-parking-car', 'parkuse-example'],
+    reuse: { parkuse: 'parkamount' },
+  },
+  {
+    id: 'use-levy',
+    question: '放置駐車で車両の使用制限は最長何か月？放置違反金の金額も教えて。',
+    cases: ['parkuse-large', 'parkamount-specialstop-large'],
+    reuse: { parkamount: 'parkuse' },
+  },
+  {
+    id: 'levy-credit',
+    question: '放置違反金の金額と反則金も納付した場合の還付条件を教えて',
+    cases: ['parkamount-standing-bike', 'parkcredit-fine'],
+  },
+  {
+    id: 'credit-levy',
+    question: '放置違反金を仮納付したら返還される条件は？別の車の放置違反金の金額も知りたい',
+    cases: ['parkcredit-prior', 'parkamount-timed-car'],
+  },
+  {
+    id: 'order-use',
+    question: '放置駐車の標章から30日後はいつ？車両の使用制限の回数基準は？',
+    cases: ['parkday-century', 'parkuse-two'],
+  },
+  {
+    id: 'order-credit',
+    question:
+      '放置車両確認標章の取付日は2026年10月1日。30日目はいつ？反則金も払ったら放置違反金が戻る条件は？',
+    cases: ['parkday-middle', 'parkcredit-fine'],
+  },
+  {
+    id: 'use-credit',
+    question:
+      '放置駐車で使用制限の前歴は1回。過去6か月の納付命令は1回。使用制限の回数基準と、放置違反金が返還される条件は？',
+    cases: ['parkuse-one', 'parkcredit-charged'],
+  },
+  {
+    id: 'credit-use',
+    question:
+      '放置違反金と反則金をどちらも納めたときの還付条件と、放置駐車の使用制限で車を使えなくなる回数基準を教えて',
+    cases: ['parkcredit-fine', 'parkuse-clean'],
+  },
+  {
+    id: 'levy-three',
+    question: '放置違反金の額、使用制限は最長何か月、二重払いの返金条件は？',
+    cases: ['parkamount-specialpark-bike', 'parkuse-bike', 'parkcredit-fine'],
+    reuse: { parkuse: 'parkamount' },
+  },
+  {
+    id: 'levy-four',
+    question:
+      '放置車両確認標章から30日目は？放置違反金の額、両方払った場合の還付条件、車の使用制限は最長何か月？',
+    cases: ['parkday-year', 'parkamount-parking-car', 'parkcredit-fine', 'parkuse-over'],
+    reuse: { parkuse: 'parkamount' },
+  },
+  {
+    id: 'levy-many',
+    question: '年収5000万円の所得税と住民税、普通車の放置違反金はいくら？反則金も払うと返金される条件は？',
+    cases: ['salary-50m', 'parkamount-parking-car', 'parkcredit-fine'],
+  },
+  {
     id: 'plan-nhi',
     reuse: { nhistart: 'volend' },
     question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',

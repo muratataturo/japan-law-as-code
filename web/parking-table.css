@@ -1,0 +1,276 @@
+.levy {
+  container: levy / inline-size;
+  margin-block: 26px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+.levy header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.levy header small {
+  font-size: 12px;
+  color: var(--brand);
+  font-weight: 700;
+}
+.levy h3 {
+  font: 700 20px/1.45 var(--display);
+  color: var(--ink);
+  margin: 4px 0 0;
+}
+.levy header > span {
+  font-size: 12px;
+  color: var(--muted);
+  padding-bottom: 2px;
+}
+.levy > p {
+  margin-block: 10px 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.levy-frame {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.levy-frame table {
+  font-size: 14px;
+  width: 100%;
+  table-layout: fixed;
+  border-spacing: 0;
+  border-collapse: separate;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  background: white;
+}
+.levy-frame thead th {
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--rail);
+  color: var(--text);
+  padding: 0;
+  text-align: center;
+}
+.levy-frame th:first-child {
+  width: 35%;
+  padding-left: 14px;
+  text-align: left;
+}
+.levy-frame button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: flex;
+  gap: 3px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font: inherit;
+  cursor: pointer;
+  padding: 4px 1px;
+  min-height: 46px;
+  line-height: 1.36;
+}
+.levy-frame button:hover {
+  background: var(--wash);
+  text-decoration: underline;
+}
+.levy-frame button:focus-visible {
+  outline-offset: -4px;
+}
+.levy-frame button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+}
+.levy-frame td,
+.levy-frame tbody th {
+  border-top: 1px solid var(--fine);
+  padding: 10px 0;
+  font-weight: 650;
+  vertical-align: middle;
+}
+.levy-frame tbody th span {
+  font-weight: 500;
+  color: var(--muted);
+  margin-right: 12px;
+  vertical-align: top;
+}
+.levy-frame th div {
+  display: inline-block;
+  max-width: calc(100% - 28px);
+}
+.levy-frame th small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.levy-frame td {
+  font-weight: 670;
+  text-align: center;
+}
+.levy-frame td[data-picked] {
+  color: var(--deep);
+  background: var(--wash);
+  font-weight: 800;
+  box-shadow:
+    inset 1px 0 #ccdcd4,
+    inset -1px 0 #ccdcd4;
+}
+.levy details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.levy details summary {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--brand);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: space-between;
+  padding: 12px 0;
+  cursor: pointer;
+}
+.levy details summary::-webkit-details-marker {
+  display: none;
+}
+.levy details[open] summary svg {
+  transform: rotate(180deg);
+}
+.levy-original {
+  padding: 2px 0 8px;
+}
+.levy-original p {
+  margin: 0 0 12px;
+  line-height: 1.9;
+}
+.levy-original dl {
+  background: var(--bg);
+  border-radius: 9px;
+  padding: 9px 14px;
+  margin: 0 0 20px;
+}
+.levy-original dl div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.levy-original dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+}
+.levy-original code {
+  display: block;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  font-size: 12px;
+}
+.levy-notes {
+  white-space: pre-line;
+}
+@container levy (max-width:420px) {
+  .levy h3 {
+    font-size: 18px;
+  }
+  .levy-frame table,
+  .levy-frame thead th {
+    font-size: 13px;
+  }
+  .levy-frame button {
+    min-height: 48px;
+  }
+  .levy-frame thead th:last-child button span {
+    max-width: 3em;
+  }
+  .levy-frame button svg {
+    display: none;
+  }
+  .levy-frame th:first-child {
+    padding-left: 7px;
+    width: 34%;
+  }
+  .levy-frame th div {
+    max-width: none;
+    display: block;
+  }
+  .levy-frame tbody th span {
+    display: none;
+  }
+  .levy-frame th small {
+    max-width: 6em;
+  }
+  .levy-frame td {
+    letter-spacing: -0.015em;
+  }
+}
+@container levy (max-width:305px) {
+  .levy-frame table,
+  .levy-frame thead th,
+  .levy details summary {
+    font-size: 12px;
+  }
+  .levy-frame th:first-child {
+    padding-left: 5px;
+    width: 32%;
+  }
+  .levy-frame th small {
+    max-width: 5.5em;
+  }
+}
+@media print {
+  .levy-frame {
+    break-inside: avoid;
+  }
+  .levy-frame button[aria-pressed='true'] {
+    color: var(--ink);
+    border-bottom: 2px solid currentColor;
+  }
+}
+
+.levy-frame td[aria-current='true'] {
+  background: #dcf1e7;
+  color: #093f34;
+  box-shadow: inset 0 0 0 2px var(--deep);
+  font-weight: 800;
+  border-radius: 6px;
+}
+.levy-compare {
+  border-bottom: 1px solid var(--line);
+  margin-top: 10px;
+}
+.levy-compare > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 670;
+  min-height: 46px;
+  line-height: 1.6;
+  gap: 9px;
+  color: var(--brand);
+  cursor: pointer;
+  list-style: none;
+}
+.levy-compare > summary::-webkit-details-marker {
+  display: none;
+}
+.levy-compare[open] > summary svg {
+  transform: rotate(180deg);
+}
+.levy-compare .levy {
+  margin-block: 12px 0;
+}
+.levy-compare .levy > details {
+  border-bottom: 0;
+}

@@ -2,6 +2,8 @@
 
 [Ask を開く](https://muratataturo.github.io/japan-law-as-code/#ask) · [案内の本文と法令の位置](../src/consult/street-guides.ts) · [操作を再現するテスト](../e2e/street.spec.ts)
 
+[金額・標章の30日目・使用制限の回数・返還条件の計算](parking.md)では、車種や納付の段階が分からないときの選択肢と、政令の別表を確認できます。
+
 ## 同じ「払う」でも書類で分ける
 
 > 駐禁を切られました。どこで払えばいい？

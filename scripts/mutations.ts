@@ -1706,6 +1706,58 @@ const changes = [
     '日常の世話の要件がなくても順位に含める',
   ],
   ['households', 'afterMonth(changedOn)', 'month(changedOn)', '減額事由が発生した月分から児童手当を減らす'],
+  [
+    'parking',
+    'specialStop: 0, standing: 1',
+    'specialStop: 1, standing: 0',
+    '専用の駐停車禁止と一般の駐停車禁止の額を逆にする',
+  ],
+  [
+    'parking',
+    'specialPark: 2, parking: 3',
+    'specialPark: 3, parking: 2',
+    '専用の駐車禁止と一般の駐車禁止を逆にする',
+  ],
+  ['parking', 'timed: 4', 'timed: 3', '別表第一の五の時間超過を四の額にする'],
+  ['parking', 'large: 0, car: 1, bike: 2', 'large: 0, car: 2, bike: 1', '普通車と二輪車・原付車を入れ替える'],
+  ['parking', 'const first = dayAfter(markedOn)', 'const first = markedOn', '標章の取付日を1日目とする'],
+  ['parking', 'dayAfter(markedOn, 30)', 'dayAfter(markedOn, 29)', '標章の翌日から30日目を1日早くする'],
+  [
+    'parking',
+    'none: 3, once: 2, repeated: 1',
+    'none: 4, once: 3, repeated: 2',
+    '今回を除く対象の納付命令数に今回分まで上乗せして基準を比較する',
+  ],
+  [
+    'parking',
+    'if (orders < threshold)',
+    'if (orders <= threshold)',
+    '使用制限の基準にちょうど達する事例を除外する',
+  ],
+  [
+    'parking',
+    'large: 3, car: 2, bike: 1',
+    'large: 3, car: 3, bike: 3',
+    '全ての車種で最長3か月の使用制限とする',
+  ],
+  [
+    'parking',
+    '{ cancel: 0, repay: 1 }',
+    '{ cancel: 1, repay: 1 }',
+    '命令をしない旨の書面による仮納付分の返還を命令取消しとみなす',
+  ],
+  [
+    'parking',
+    '{ cancel: 1, repay: 0 }',
+    '{ cancel: 1, repay: 1 }',
+    '未納の放置違反金を納付命令の取消しで還付する',
+  ],
+  [
+    'parking',
+    '{ cancel: 1, repay: 1 }',
+    '{ cancel: 1, repay: 0 }',
+    '放置違反金を納めた後に命令が取り消されても還付しない',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
@@ -1727,6 +1779,7 @@ try {
     cpSync('src', join(dir, 'src'), { recursive: true })
     cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
     cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
+    cpSync('data/parking-table.json', join(dir, 'data/parking-table.json'))
     cpSync('data/wages.json', join(dir, 'data/wages.json'))
     writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
     const ruleFile = join(dir, 'src/rules/' + file + '.ts')

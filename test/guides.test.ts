@@ -485,6 +485,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'park-limit': ['parkuse'],
       'renew-expired': ['licagain'],
       'course-move': ['lessonafter'],
       'renew-early-docs': ['renewearly'],
