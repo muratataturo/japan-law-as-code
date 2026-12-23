@@ -1,5 +1,5 @@
 import type { Facts } from '../engine.ts'
-import { ticketIds } from '../router/ticket.ts'
+import { ticketIds, ticketPaymentIds } from '../router/ticket.ts'
 
 const docs = {
   same: ['同じ種別', '同じ種別の通告', '同じ種別で通告', '同種別の通告'],
@@ -8,6 +8,77 @@ const docs = {
   unsure: ['書面が不明', '書面不明', '種別不明'],
 }
 export const ticketReplies: Record<string, Record<string, string[]>> = {
+  'ticketdays.paper': {
+    blue: ['青切符', '青キップ', '告知書', '仮納付書', '交通反則告知書', '青い紙', '告知を受けた'],
+    direct: ['直接受取', '窓口', '直接交付', '通告書を直接受け取った', '対面', '手渡し'],
+    mail: [
+      '郵送',
+      '送付',
+      '郵便',
+      '郵便で届いた',
+      '通告書が郵送で届いた',
+      '郵送の通告書',
+      '配達証明',
+      '書留',
+    ],
+    unknown: ['まだ届いていない', '書面が不明', 'どの書面か不明'],
+  },
+  'ticketdays.correction': {
+    no: ['受けていない', 'なし', '通知なし', '届いていない', 'いいえ'],
+    yes: ['非該当の通知を受けた', '通知あり', 'はい'],
+    unsure: ['通知の意味が不明'],
+  },
+  'ticketdays.hardship': {
+    regular: ['通常', '通常の期間', '通常通り', '原則', '特例なし'],
+    accepted: ['特例認定済みで解消', '認定済みで解消', '特例が認められ解消済み'],
+    ongoing: ['認定は未確認', '未認定', '事情が続いている', '災害が続いている'],
+  },
+  'ticketslip.stage': {
+    pre: ['青切符', '仮納付書', '仮納付'],
+    full: ['本納付書', '本納付', '通告後の納付書'],
+    unknown: ['書面が不明', 'どの書面か不明'],
+  },
+  'ticketslip.loss': {
+    lost: ['紛失', 'なくした', 'なくしました', '失くした', '亡失', '滅失', '焼失'],
+    broken: ['汚損', '破損', '汚れた', '破れた', '破いた'],
+    later: ['通告日に遅れて期限後に納付', '遅配による記載期限後の納付'],
+    relief: ['特例が認められた', '特例認定済み'],
+    other: ['期限が過ぎた', '期限切れ', 'その他'],
+  },
+  'ticketslip.timing': {
+    in: ['期限内', 'まだ期限内', '納付期限内', 'はい'],
+    over: ['期限後', '期限経過', '期限切れ', '期限が分からない', 'いいえ'],
+  },
+  'ticketpay.kind': {
+    pre: ['仮納付', '仮納付書'],
+    full: ['本納付', '通告後', '本納付書'],
+    both: ['両方', '比較', 'どちらも', '両方比較', 'どちらも比較'],
+    other: ['放置違反金', '罰金', 'その他'],
+  },
+  'ticketpay.plan': {
+    all: ['一括', '一括払い', '1回', '一度に全額', '全額'],
+    parts: ['分割', '二回払い', '分納', '複数回', '分割払い', '2回払い'],
+    part: ['一部だけ', '残りは後日', '一部を先に'],
+  },
+  'ticketcase.basis': {
+    valid: ['前提を確認済み', '疑問なし', '手続は有効', '反則者で手続も有効'],
+    dispute: ['誤認', '告知是正', '手続に疑問', '前提が不明', '反則者か不明'],
+  },
+  'ticketcase.progress': {
+    paid: ['法128条の納付済み', '有効な通告後に納付済み'],
+    credited: ['仮納付後同じ種別の通告', '仮納付と同じ種別の公示'],
+    before: ['通告前', '通告なし', '通告を受けていない'],
+    open: ['期間内で未納', '納付期限前で未納'],
+    past: ['期間経過後も未納', '未納のまま期間経過'],
+    unsure: ['経過が不明', '段階が不明'],
+  },
+  'ticketcase.failure': {
+    none: ['該当なし', 'どれもない', '例外なし'],
+    exempt: ['126条の例外', '告知の例外で告知なし'],
+    refusal: ['受領を拒否して告知不能', '受領拒否で通告不能'],
+    address: ['居所不明で通告不能', '居所不明で告知できなかった'],
+    unknown: ['理由は未確認', '理由が不明'],
+  },
   'ticketperson.vehicle': {
     cycle: ['普通自転車', '自転車', 'ママチャリ', 'チャリ', 'ロードバイク'],
     small: ['特定小型原動機付自転車', '特定小型原付'],
@@ -99,12 +170,93 @@ function vehicle(q: string) {
     small: /特定小型原付|特定小型原動機付/,
   })
 }
+const tempPaper =
+  /仮納付書|告知(?:日|書|を受け)|青(?:切符|キップ|きっぷ)(?:を|の)?(?:.{0,14}日に)?(?:受け取|受取|渡さ|交付さ)/
+const postPaper =
+  /(?:通告書|本納付書)(?:が|を|の|は)?(?:郵送|郵便(?!料|代)|送付(?!費|料金|代|の?費用)|届|着|配達|書留)|(?:郵送|送付|配達|郵便|書留)(?:で|され|された|で届いた|により|の|による|で受け取った|で受領した).{0,8}(?:通告書|本納付書)/
+const counterPaper =
+  /(?:通告書|本納付書).{0,7}(?:直接|手渡し|窓口|出頭時)|(?:直接|手渡し|窓口|出頭時).{0,8}(?:通告書|本納付書|通告を受け)/
+const notSure =
+  /かどうか|でな(?:い|く)|ではな|じゃな|ていない|受けてない|かもしれ|はず|否定|らしい|たぶん|おそらく|取り消|受け取ってな|(?:紛失し|なくし|無くし|汚し|破損し|失くし)て(?:いな|な|いません)|間違|受け取ったら|の場合|と言われた|ならば|架空|亡くな|相手|夫の|友人|別件|例えば|他人|家族の/
+function paymentFacts(id: string, q: string, dates: Facts): Facts {
+  const facts: Facts = {}
+  if (
+    !q ||
+    notSure.test(q) ||
+    /疑問|仮定|未確認|未確定|訂正|分からな|わからな|か不明|または|もしくは|それとも|[0-9]人/.test(q)
+  )
+    return facts
+  if (id === 'ticketdays') {
+    const sheet = one(q, { blue: tempPaper, mail: postPaper, direct: counterPaper })
+    if (!sheet || /仮納付済|仮納付した|仮納付をした|納付しました/.test(q)) return facts
+    facts.paper = sheet
+    if (sheet === 'blue') {
+      if (dates.toldOn) facts.toldOn = dates.toldOn
+      if (/非該当の通知(?:を)?受けた|元の種別に当たらない旨の通知を受けた/.test(q)) facts.correction = 'yes'
+      if (/非該当の通知なし/.test(q)) facts.correction = 'no'
+    } else {
+      if (sheet === 'mail' && dates.stated) facts.stated = dates.stated
+      if (dates.received) facts.received = dates.received
+      if (/通常の期間|通常通り|特例なし|通常の場合/.test(q) && !/特例認定|災害|やむを得ない/.test(q))
+        facts.hardship = 'regular'
+      // A date alone never establishes eligibility. Only propose the special
+      // period when the person states an affirmative, completed recognition.
+      if (
+        dates.ended &&
+        /(?:反則金(?:の納付期限)?の|法128条(?:1項)?の|交通反則通告センターで)(?:特例(?:の)?認定済み|特例(?:が|を)認められ(?:た|ました))(?=。|、|,|$)/.test(
+          q,
+        ) &&
+        !/通常|未認定|不認定|特例なし|取消|申請中|相談中|審査中|予定|もし|仮に|だったら|認められな|だった場合|解消してな|かも|認定待ち|まだ|多分|聞いた|取り消|ようだ|と思|だろう/.test(
+          q,
+        )
+      ) {
+        facts.hardship = 'accepted'
+        facts.ended = dates.ended
+      }
+    }
+  }
+  if (id === 'ticketslip') {
+    const stage = one(q, {
+      pre: /仮納付書|青(?:切符|キップ|きっぷ)と一緒の納付書/,
+      full: /本納付書|通告(?:書)?後の納付書/,
+    })
+    if (stage) facts.stage = stage
+    const how = one(q, {
+      lost: /納付書(?:を|が|の|も)?(?:紛失|なくし|無くし|失くし|亡失|焼失|滅失)/,
+      broken: /納付書(?:を|が|の|も)?(?:破損|汚損|破い|破れ|やぶい|やぶれ|汚し|汚れ)/,
+    })
+    if (how && !/遅配|郵便が遅|特例|認定/.test(q)) facts.loss = how
+    if (facts.loss && /まだ(?:納付)?期限内|現在(?:は)?(?:納付)?期限内/.test(q) && !/切れ|期限後|過ぎ/.test(q))
+      facts.timing = 'in'
+  }
+  if (id === 'ticketpay' && !/年金|住民税|相続|遺産|納税|住宅ローン|クレジット|保険料/.test(q)) {
+    const both = /仮納付(?:も|と|でも|、)本納付|本納付(?:も|と|でも|、)仮納付/.test(q)
+    const kind = one(q, { pre: /仮納付/, full: /本納付|通告(?:書)?後/ })
+    if (both) facts.kind = 'both'
+    else if (
+      kind &&
+      !/(?:分割|一括|分納).{0,8}(?:と|、|。|及び)(?:仮納付|本納付)(?:の|後の)(?:期限|日数|期間|再交付)/.test(
+        q,
+      )
+    )
+      facts.kind = kind
+    const how = one(q, {
+      parts: /分割|分納|(?:数回|何回か|複数回|[0-9一二三四五六七八九]+回)に?分け/,
+      part: /一部(?:だけ|を先に)/,
+      all: /一括|全額を1回/,
+    })
+    if (how) facts.plan = how
+  }
+  if (id === 'ticketcase' && /告知是正|免停中|無免許|誤認/.test(q)) facts.basis = 'dispute'
+  return facts
+}
 // A mention of an accident, a drink, an international permit or missing
 // papers is not an admission that a particular legal exclusion applies.
-export function ticketFacts(id: string, text: string): Facts | undefined {
+export function ticketFacts(id: string, text: string, dates: Facts = {}): Facts | undefined {
   if (!ticketIds.has(id)) return
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const facts: Facts = {}
+  if (ticketPaymentIds.includes(id)) return paymentFacts(id, q, dates)
   if (!q || pastOrUnclear.test(q)) return facts
   if (id === 'ticketperson') {
     const kind = vehicle(q)

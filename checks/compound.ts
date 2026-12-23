@@ -1643,6 +1643,346 @@ export const ticketExamples: ConsultExample[] = [
   },
 ]
 
+export const tickettimeExamples: ConsultExample[] = [
+  {
+    question: '青切符の仮納付の期限と、納付書の再交付について聞きたい',
+    expected: ['ticketdays', 'ticketslip'],
+    fields: {
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketslip: {
+        stage: null,
+        loss: null,
+        timing: null,
+      },
+    },
+  },
+  {
+    question: '反則金の納付書を紛失。再交付の方法と納付期限を確認したい',
+    expected: ['ticketslip', 'ticketdays'],
+    fields: {
+      ticketslip: {
+        stage: null,
+        loss: 'lost',
+        timing: null,
+      },
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+    },
+  },
+  {
+    question: '交通反則金の一括払いと、仮納付の日数は？',
+    expected: ['ticketpay', 'ticketdays'],
+    fields: {
+      ticketpay: {
+        kind: null,
+        plan: 'all',
+      },
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+    },
+  },
+  {
+    question: '反則金の通告書が遅れて届いた。いつまでに払う？納付書もなくした。',
+    expected: ['ticketdays', 'ticketslip'],
+    fields: {
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketslip: {
+        stage: null,
+        loss: 'lost',
+        timing: null,
+      },
+    },
+  },
+  {
+    question: '反則金の仮納付の期限はいつまで、通告書の送付費用も必要ですか？',
+    expected: ['ticketdays', 'ticketsend'],
+    fields: {
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '交通反則金の分割納付は可能？公訴の提起が制限される条件も教えて',
+    expected: ['ticketpay', 'ticketcase'],
+    fields: {
+      ticketpay: {
+        kind: null,
+        plan: 'parts',
+      },
+      ticketcase: {
+        basis: null,
+        progress: null,
+        failure: null,
+      },
+    },
+  },
+  {
+    question: '交通反則金の支払い期限、送付費用、納付書の再交付と分割納付は？',
+    expected: ['ticketdays', 'ticketsend', 'ticketslip', 'ticketpay'],
+    fields: {
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+      ticketslip: {
+        stage: null,
+        loss: null,
+        timing: null,
+      },
+      ticketpay: {
+        kind: null,
+        plan: 'parts',
+      },
+    },
+  },
+  {
+    question: '反則金の公訴の制限、納付の期限と分割の可否は？',
+    expected: ['ticketcase', 'ticketdays', 'ticketpay'],
+    fields: {
+      ticketcase: {
+        basis: null,
+        progress: null,
+        failure: null,
+      },
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketpay: {
+        kind: null,
+        plan: 'parts',
+      },
+    },
+  },
+  {
+    question: '自転車の青切符は何歳からで、反則金の支払い期限は？',
+    expected: ['blueticket', 'ticketdays'],
+    fields: {
+      blueticket: {
+        age: null,
+      },
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+    },
+  },
+  {
+    question: '反則金を仮納付したら別の種別で通告。支払い期限はいつまで、返金はある？',
+    expected: ['ticketcredit', 'ticketdays'],
+    fields: {
+      ticketcredit: {
+        after: 'other',
+      },
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+    },
+  },
+  {
+    question: '青切符の反則金を分割納付できますか？ それと年収5,000万円のそれぞれの税金は？',
+    expected: ['ticketpay', 'salary'],
+    fields: {
+      ticketpay: {
+        kind: null,
+        plan: 'parts',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と、青切符の納付期限を確認したい。告知日は2026年12月28日。',
+    expected: ['salary', 'ticketdays'],
+    fields: {
+      ticketdays: {
+        paper: 'blue',
+        correction: null,
+        hardship: null,
+        toldOn: '2026-12-28',
+        stated: null,
+        received: null,
+        ended: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '反則金の仮納付と本納付で分割払いや再交付はできますか？ 納付書をなくしました。',
+    expected: ['ticketpay', 'ticketslip'],
+    fields: {
+      ticketpay: {
+        kind: 'both',
+        plan: 'parts',
+      },
+      ticketslip: {
+        stage: null,
+        loss: 'lost',
+        timing: null,
+      },
+    },
+  },
+  {
+    question:
+      '青切符の告知で氏名の確認ができなかった場合の例外と、交通反則金の通告前に公訴を提起できる場合を教えて',
+    expected: ['ticketnotice', 'ticketcase'],
+    fields: {
+      ticketnotice: {
+        identity: null,
+        risk: null,
+      },
+      ticketcase: {
+        basis: null,
+        progress: null,
+        failure: null,
+      },
+    },
+  },
+  {
+    question: '反則金の本納付書を紛失しました。再発行と一括納付の条件は？',
+    expected: ['ticketslip', 'ticketpay'],
+    fields: {
+      ticketslip: {
+        stage: 'full',
+        loss: 'lost',
+        timing: null,
+      },
+      ticketpay: {
+        kind: 'full',
+        plan: 'all',
+      },
+    },
+  },
+  {
+    question:
+      '反則金の通告書が郵送で届きました。通告日は2026年9月30日、受取日は2026年10月1日。納付期限と通告書の送付費用を確認。',
+    expected: ['ticketdays', 'ticketsend'],
+    fields: {
+      ticketdays: {
+        paper: 'mail',
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: '2026-09-30',
+        received: '2026-10-01',
+        ended: null,
+      },
+      ticketsend: {
+        origin: null,
+        appearance: null,
+      },
+    },
+  },
+  {
+    question: '反則金の告知是正で、仮納付の返還と公訴の制限を確認したい',
+    expected: ['ticketcredit', 'ticketcase'],
+    fields: {
+      ticketcredit: {
+        after: 'disputed',
+      },
+      ticketcase: {
+        basis: 'dispute',
+        progress: null,
+        failure: null,
+      },
+    },
+  },
+  {
+    question: '交通反則金の納付期限、分割納付、再交付する納付書、家裁審判の制限を教えて',
+    expected: ['ticketdays', 'ticketpay', 'ticketslip', 'ticketcase'],
+    fields: {
+      ticketdays: {
+        paper: null,
+        correction: null,
+        hardship: null,
+        toldOn: null,
+        stated: null,
+        received: null,
+        ended: null,
+      },
+      ticketpay: {
+        kind: null,
+        plan: 'parts',
+      },
+      ticketslip: {
+        stage: null,
+        loss: null,
+        timing: null,
+      },
+      ticketcase: {
+        basis: null,
+        progress: null,
+        failure: null,
+      },
+    },
+  },
+]
+
 export const parkingExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
@@ -9125,6 +9465,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...tickettimeExamples,
   ...ticketExamples,
   ...garageExamples,
   ...roadsideExamples,

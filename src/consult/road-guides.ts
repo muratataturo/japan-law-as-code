@@ -382,7 +382,9 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !scope.earlier &&
     ticket.test(q) &&
     (pay.test(q.replace(/納付の?対象/g, '')) || ticketProcess(q)) &&
-    (!checks.size || /納付期限|いつまで|どこで|支払方法|払い方|その場|現金|振り込|詐欺|窓口/.test(q)) &&
+    (!checks.size ||
+      checks.has('ticketdays') ||
+      /納付期限|いつまで|どこで|支払方法|払い方|その場|現金|振り込|詐欺|窓口/.test(q)) &&
     !/駐車違反金|放置違反金|税の|申告|医療|控除/.test(q)
   )
     add('road-payment')

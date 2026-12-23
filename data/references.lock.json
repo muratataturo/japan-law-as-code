@@ -1431,10 +1431,12 @@
     {
       "url": "https://www.courts.go.jp/assets/hanrei/hanrei-pdf-22973.pdf",
       "examples": [
+        "ticketcase-mistaken",
         "ticketcredit-correction",
         "ticketperson-wrong"
       ],
       "rules": [
+        "ticketcase",
         "ticketcredit"
       ],
       "fragments": [
@@ -1876,6 +1878,7 @@
         "ticketnotice-ordinary"
       ],
       "rules": [
+        "ticketcase",
         "ticketcredit",
         "ticketnotice",
         "ticketperson",
@@ -2172,6 +2175,21 @@
       "bytes": 51365,
       "sha256": "d76697d8ea60c398d0481028072feb14af322052768b76e8cd315e58f488bc7a",
       "htmlTitle": "反則行為の種別及び反則金一覧表 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/nofu.html",
+      "examples": [
+        "ticketdays-blue"
+      ],
+      "rules": [
+        "ticketdays",
+        "ticketslip"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17448,
+      "sha256": "4efe530ea8efeffc14e4ae44fb2047d31450f6d58fea6f94f14374abbd5d761b",
+      "htmlTitle": "反則金の納付 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html",
@@ -4340,10 +4358,12 @@
     {
       "url": "https://www.npa.go.jp/bureau/traffic/shidou/hansokutuukokuseidogaiyou.pdf",
       "examples": [
+        "ticketcase-paid",
         "ticketcredit-same",
         "ticketsend-post"
       ],
       "rules": [
+        "ticketcase",
         "ticketsend"
       ],
       "fragments": [
@@ -5084,6 +5104,21 @@
       "sha256": "770023bc0364364ac0f5c687e235a37a57c864d4bfce473b1f3b43b2eec5a269"
     },
     {
+      "url": "https://www.police.pref.chiba.jp/kotsushidoka/hansoku-03.html",
+      "examples": [
+        "ticketdays-direct"
+      ],
+      "rules": [
+        "ticketdays",
+        "ticketpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35588,
+      "sha256": "7c5f6cb37d333fc1ab5a70a59ccca62cd5663525cb2bac3b3d2b6ac5a2ba0c37",
+      "htmlTitle": "反則金の納付について&nbsp;|&nbsp;交通反則通告制度&nbsp;|&nbsp;千葉県警察"
+    },
+    {
       "url": "https://www.police.pref.chiba.jp/menkyoka/licence_update-about.html",
       "examples": [
         "renewterm-above",
@@ -5100,6 +5135,20 @@
       "bytes": 36508,
       "sha256": "64ed652da6de5a4d827ed047e67fceede03841d14d1566842298e8b411098091",
       "htmlTitle": "運転免許証の色、種類・有効期限について&nbsp;|&nbsp;千葉県警察"
+    },
+    {
+      "url": "https://www.police.pref.fukuoka.jp/kotsu/koshi/001.html",
+      "examples": [
+        "ticketpay-all"
+      ],
+      "rules": [
+        "ticketpay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21848,
+      "sha256": "a7ec28fd9528994ee4c8cbdec309b7851d4ea32d2fb7143d94a038bc16a9c70f",
+      "htmlTitle": "福岡県警察 交通反則通告制度（反則金制度）Ｑ＆Ａ"
     },
     {
       "url": "https://www.police.pref.gunma.jp/28658.html",
@@ -5371,6 +5420,35 @@
       "type": "application/pdf",
       "bytes": 6533172,
       "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/kotsuihan/4976.html",
+      "examples": [
+        "ticketslip-lost"
+      ],
+      "rules": [
+        "ticketdays",
+        "ticketslip"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 51625,
+      "sha256": "6ff9b2a661ca5a267f14e2dce165e65a57c814ffd453bb9023ca467d3d313626",
+      "htmlTitle": "通告による反則金の納付（本納付書）に関すること／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/kotsuihan/4977.html",
+      "examples": [
+        "ticketslip-blue"
+      ],
+      "rules": [
+        "ticketslip"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 49055,
+      "sha256": "794d0fb68d33b624732574df2ed0daf0ea631a70bc5ef3b7582e4e89b8c5fc9d",
+      "htmlTitle": "反則金の仮納付に関すること／大阪府警本部"
     },
     {
       "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/futsu/3776.html",

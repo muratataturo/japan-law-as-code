@@ -135,14 +135,14 @@ test('車道の原則、歩道の例外、青切符の対象年齢と支払方�
     '自転車の青切符は何歳からで、反則金はいつ払う？',
     '自転車の反則金の支払い期限と青切符の対象年齢は？',
   ]) {
-    assert.deepEqual(selected(q), ['blueticket'], q)
+    assert.deepEqual(selected(q), q.includes('期限') ? ['blueticket', 'ticketdays'] : ['blueticket'], q)
     assert.deepEqual(advice(q), ['road-payment'], q)
   }
   assert.deepEqual(selected('自転車で歩道を走れる年齢、青切符の支払い方と、ヘルメットの義務を教えて'), [
     'sidewalk',
     'helmet',
   ])
-  assert.deepEqual(selected('自転車の反則金の支払い期限と残業の割増率を教えて'), ['premium'])
+  assert.deepEqual(selected('自転車の反則金の支払い期限と残業の割増率を教えて'), ['ticketdays', 'premium'])
   assert.deepEqual(advice('自転車の反則金の支払い期限と残業の割増率を教えて'), ['road-payment'])
   for (const q of [
     '自転車の青切符の支払いと歩道通行について',

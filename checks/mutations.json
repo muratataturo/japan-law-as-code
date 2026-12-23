@@ -33543,5 +33543,1315 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "仮納付と本納付の日数を入れ替える",
+    "before": "isBlue ? 7 : 10",
+    "after": "isBlue ? 10 : 7",
+    "caught": [
+      "ticketdays-blue",
+      "ticketdays-leap",
+      "ticketdays-first",
+      "ticketdays-direct",
+      "ticketdays-early",
+      "ticketdays-same",
+      "ticketdays-later",
+      "ticketdays-relief",
+      "ticketdays-both",
+      "ticketdays-until"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-blue",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 7,
+            "actual": 10
+          },
+          {
+            "key": "last",
+            "expected": "2027-01-04",
+            "actual": "2027-01-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-leap",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 7,
+            "actual": 10
+          },
+          {
+            "key": "last",
+            "expected": "2028-03-07",
+            "actual": "2028-03-10"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-first",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 7,
+            "actual": 10
+          },
+          {
+            "key": "last",
+            "expected": "2026-04-08",
+            "actual": "2026-04-11"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-direct",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-early",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-same",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-later",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-11",
+            "actual": "2026-10-08"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-relief",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2027-01-10",
+            "actual": "2027-01-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": 7
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-25",
+            "actual": "2026-10-22"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-until",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2199-12-31",
+            "actual": "2199-12-28"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "基準日を含めて1日短く数える",
+    "before": "dayAfter(base, span)",
+    "after": "dayAfter(base, span - 1)",
+    "caught": [
+      "ticketdays-blue",
+      "ticketdays-leap",
+      "ticketdays-first",
+      "ticketdays-direct",
+      "ticketdays-early",
+      "ticketdays-same",
+      "ticketdays-later",
+      "ticketdays-relief",
+      "ticketdays-both",
+      "ticketdays-until"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-blue",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2027-01-04",
+            "actual": "2027-01-03"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-leap",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2028-03-07",
+            "actual": "2028-03-06"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-first",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-04-08",
+            "actual": "2026-04-07"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-direct",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-09"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-early",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-09"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-same",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-09"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-later",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-10-11",
+            "actual": "2026-10-10"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-relief",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2027-01-10",
+            "actual": "2027-01-09"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-10-25",
+            "actual": "2026-10-24"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-until",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2199-12-31",
+            "actual": "2199-12-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "告知日や通告日を初日とする",
+    "before": "start = dayAfter(base)",
+    "after": "start = base",
+    "caught": [
+      "ticketdays-blue",
+      "ticketdays-leap",
+      "ticketdays-direct",
+      "ticketdays-early",
+      "ticketdays-same",
+      "ticketdays-later",
+      "ticketdays-relief",
+      "ticketdays-both"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-blue",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-12-29",
+            "actual": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-leap",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2028-03-01",
+            "actual": "2028-02-29"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-direct",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-early",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-same",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-later",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-02",
+            "actual": "2026-10-01"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-relief",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-16",
+            "actual": "2026-10-15"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "郵送で早い方を効力発生日とする",
+    "before": "stated > received",
+    "after": "stated < received",
+    "caught": [
+      "ticketdays-early",
+      "ticketdays-later",
+      "ticketdays-both",
+      "ticketdays-conflict"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-early",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "effective",
+            "expected": "2026-09-30",
+            "actual": "2026-09-29"
+          },
+          {
+            "key": "base",
+            "expected": "2026-09-30",
+            "actual": "2026-09-29"
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-10",
+            "actual": "2026-10-09"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-later",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "effective",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          },
+          {
+            "key": "base",
+            "expected": "2026-10-01",
+            "actual": "2026-09-30"
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-02",
+            "actual": "2026-10-01"
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-11",
+            "actual": "2026-10-10"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "effective",
+            "expected": "2026-09-30",
+            "actual": "2026-09-25"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-conflict",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "元の種別の否定通知を未確認と混同する",
+    "before": "notice === 'yes'",
+    "after": "notice === 'unsure'",
+    "caught": [
+      "ticketdays-stop",
+      "ticketdays-unsure"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-stop",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-unsure",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "特例の日付の前後を逆に扱う",
+    "before": "ended < effective",
+    "after": "ended > effective",
+    "caught": [
+      "ticketdays-relief",
+      "ticketdays-both",
+      "ticketdays-reverse",
+      "ticketdays-conflict"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-relief",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "effective",
+            "expected": "2026-12-21",
+            "actual": null
+          },
+          {
+            "key": "base",
+            "expected": "2026-12-31",
+            "actual": null
+          },
+          {
+            "key": "start",
+            "expected": "2027-01-01",
+            "actual": null
+          },
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": null
+          },
+          {
+            "key": "last",
+            "expected": "2027-01-10",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "effective",
+            "expected": "2026-09-30",
+            "actual": null
+          },
+          {
+            "key": "base",
+            "expected": "2026-10-15",
+            "actual": null
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-16",
+            "actual": null
+          },
+          {
+            "key": "span",
+            "expected": 10,
+            "actual": null
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-25",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-reverse",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketdays-conflict",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "特例の期間を元の通告から数える",
+    "before": "special && ended ? ended : effective",
+    "after": "special && ended ? effective : effective",
+    "caught": [
+      "ticketdays-relief",
+      "ticketdays-both"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-relief",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "base",
+            "expected": "2026-12-31",
+            "actual": "2026-12-21"
+          },
+          {
+            "key": "start",
+            "expected": "2027-01-01",
+            "actual": "2026-12-22"
+          },
+          {
+            "key": "last",
+            "expected": "2027-01-10",
+            "actual": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "ticketdays-both",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "base",
+            "expected": "2026-10-15",
+            "actual": "2026-09-30"
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-16",
+            "actual": "2026-10-01"
+          },
+          {
+            "key": "last",
+            "expected": "2026-10-25",
+            "actual": "2026-10-10"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "例示可能な最終日を落とす",
+    "before": "d <= '2199-12-21'",
+    "after": "d < '2199-12-21'",
+    "caught": [
+      "ticketdays-until"
+    ],
+    "differences": [
+      {
+        "id": "ticketdays-until",
+        "rule": "ticketdays",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2199-12-31",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "特例で納付書の交付を見落とす",
+    "before": "why === 'later' || why === 'relief'",
+    "after": "why === 'later'",
+    "caught": [
+      "ticketslip-hard"
+    ],
+    "differences": [
+      {
+        "id": "ticketslip-hard",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "newForm",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "reissue",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "期限内と期限経過後を逆に扱う",
+    "before": "if (when !== 'in')",
+    "after": "if (when === 'in')",
+    "caught": [
+      "ticketslip-lost",
+      "ticketslip-broken",
+      "ticketslip-over"
+    ],
+    "differences": [
+      {
+        "id": "ticketslip-lost",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "newForm",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "reissue",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketslip-broken",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "newForm",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "reissue",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketslip-over",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "紛失した本納付書を特例の交付扱いにする",
+    "before": "{ newForm: 0, reissue: 1 }",
+    "after": "{ newForm: 1, reissue: 0 }",
+    "caught": [
+      "ticketslip-lost",
+      "ticketslip-broken"
+    ],
+    "differences": [
+      {
+        "id": "ticketslip-lost",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "newForm",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "reissue",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketslip-broken",
+        "rule": "ticketslip",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "newForm",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "reissue",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "分割で支払うことを認める",
+    "before": "{ split: 0 },\n    )",
+    "after": "{ split: 1 },\n    )",
+    "caught": [
+      "ticketpay-all",
+      "ticketpay-pre",
+      "ticketpay-full",
+      "ticketpay-part"
+    ],
+    "differences": [
+      {
+        "id": "ticketpay-all",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "split",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "ticketpay-pre",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "split",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "ticketpay-full",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "split",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "ticketpay-part",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "split",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "一部納付を一括払いとみなす",
+    "before": "if (how === 'all')",
+    "after": "if (how === 'part')",
+    "caught": [
+      "ticketpay-once",
+      "ticketpay-part"
+    ],
+    "differences": [
+      {
+        "id": "ticketpay-once",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketpay-part",
+        "rule": "ticketpay",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "仮納付後の同一種別の通告を無視する",
+    "before": "p === 'credited' || p === 'paid'",
+    "after": "p === 'paid'",
+    "caught": [
+      "ticketcase-credited"
+    ],
+    "differences": [
+      {
+        "id": "ticketcase-credited",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "temporary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "通告を受ける前の制限の例外を逆に扱う",
+    "before": "if (f !== 'none')",
+    "after": "if (f === 'none')",
+    "caught": [
+      "ticketcase-before",
+      "ticketcase-exempt",
+      "ticketcase-refusal",
+      "ticketcase-address"
+    ],
+    "differences": [
+      {
+        "id": "ticketcase-before",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "temporary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketcase-exempt",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "temporary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "ticketcase-refusal",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "temporary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "ticketcase-address",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "temporary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "期間経過前に制限を解除する",
+    "before": "if (p === 'past')",
+    "after": "if (p === 'open')",
+    "caught": [
+      "ticketcase-period",
+      "ticketcase-past"
+    ],
+    "differences": [
+      {
+        "id": "ticketcase-period",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "temporary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketcase-past",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "bar",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "temporary",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket-calendar",
+    "title": "一時的な制限を納付後と同じとする",
+    "before": "{ bar: 1, temporary: 1 }",
+    "after": "{ bar: 1, temporary: 0 }",
+    "caught": [
+      "ticketcase-before",
+      "ticketcase-period"
+    ],
+    "differences": [
+      {
+        "id": "ticketcase-before",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "temporary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketcase-period",
+        "rule": "ticketcase",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "temporary",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

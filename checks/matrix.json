@@ -1,17 +1,17 @@
 {
-  "engineId": "c9c9056f3be1098fcb0ff78238a6cfe1876e62125038da97b2159b6d53ee88db",
-  "overall": 10964658,
+  "engineId": "086aea09b2fb568706f91503641ed5d04915e7d636dd05e8278f33b6fe024cef",
+  "overall": 11058396,
   "counts": {
-    "unmet": 2552186,
-    "met": 3517294,
-    "review": 434520,
-    "missing": 12211,
-    "invalid": 263415,
-    "calculated": 4185032
+    "unmet": 2552201,
+    "met": 3517315,
+    "review": 434613,
+    "missing": 12265,
+    "invalid": 263487,
+    "calculated": 4278515
   },
-  "examples": 3213,
-  "exampleDigest": "6f7a8053fa463e2ffa687200b665a1cfc44d88d3f7d4d2bb4a7733fb0228a83a",
-  "scenariosHash": "2d1138823292f607424c6e195c0cf746e611259a6d9afa69c29df0837191bc81",
+  "examples": 3267,
+  "exampleDigest": "6df6e59256bf94a35101ea2180c539cae3e81a550afd1addecef1ddc364abec9",
+  "scenariosHash": "4ac57ef56f7ec8ede8b8c9b48ab35f9294a2602a48d748eb9cd128be8cf63b6e",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,132 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "ticketdays",
+      "source": "checks/ticket-calendar.ts",
+      "method": "2026年4月から8年間の全日付。郵送の前後7日と同日、特例、うるう日、条件の不足や逆転を独立した連続日数で比較",
+      "rows": 93601,
+      "counts": {
+        "calculated": 93479,
+        "review": 31,
+        "invalid": 51,
+        "missing": 39,
+        "unmet": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "invalid": 93477,
+        "missing": 93479,
+        "unmet": 93570
+      },
+      "sequenceHash": "2df6e42f1a3e20e70028021ef993a4b817f3fcf23df4e15508c7a327cdb5347a",
+      "refs": [
+        "traffic.126.1",
+        "traffic.126.4",
+        "traffic.127.1",
+        "traffic.127.2",
+        "traffic.128.1",
+        "traffic.129.1",
+        "trafficOrder.47.2",
+        "trafficOrder.48.1",
+        "trafficOrder.51.1",
+        "trafficOrder.52.2"
+      ]
+    },
+    {
+      "rule": "ticketslip",
+      "source": "checks/ticket-calendar.ts",
+      "method": "仮納付・本納付・不明、理由5つと時期2通りの全組合せ。必要なときだけ期限を質問",
+      "rows": 43,
+      "counts": {
+        "review": 25,
+        "missing": 5,
+        "met": 2,
+        "calculated": 4,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "review": 1,
+        "missing": 11,
+        "met": 12,
+        "calculated": 16,
+        "invalid": 35
+      },
+      "sequenceHash": "a6c01aa916dcd03f08ac1e1096eb64221292976d4947064a3cbd6662790e5835",
+      "refs": [
+        "traffic.128.1",
+        "traffic.129.1",
+        "trafficOrder.47.2",
+        "trafficOrder.48.1",
+        "trafficOrder.51.1",
+        "trafficOrder.52.1",
+        "trafficOrder.52.2",
+        "trafficOrder.52.5",
+        "trafficOrder.52.6"
+      ]
+    },
+    {
+      "rule": "ticketpay",
+      "source": "checks/ticket-calendar.ts",
+      "method": "仮納付、本納付、両方で分割不可。対象外の支払、不明な区分、空欄を区別",
+      "rows": 22,
+      "counts": {
+        "unmet": 6,
+        "met": 3,
+        "missing": 6,
+        "review": 1,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 3,
+        "missing": 4,
+        "review": 13,
+        "invalid": 14
+      },
+      "sequenceHash": "2d953b897c316b9bdd0e711f51dc4f2b52b8f1ff0af678c58b40f60bdc5dca04",
+      "refs": [
+        "traffic.128.1",
+        "traffic.129.1",
+        "trafficOrder.52.3",
+        "trafficOrder.52.4",
+        "trafficOrder.52.6"
+      ]
+    },
+    {
+      "rule": "ticketcase",
+      "source": "checks/ticket-calendar.ts",
+      "method": "前提2通り、手続の6段階、通告や告知ができなかった事情5通り。期間制限と納付後の効果を別々に照合",
+      "rows": 72,
+      "counts": {
+        "met": 16,
+        "unmet": 8,
+        "review": 36,
+        "missing": 4,
+        "invalid": 8
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 12,
+        "review": 15,
+        "missing": 61,
+        "invalid": 62
+      },
+      "sequenceHash": "8c830141ae7a2e60a663125b5f6b50d03e478bc7d36af192ed6d86dd1e159f14",
+      "refs": [
+        "traffic.125.2",
+        "traffic.126.1",
+        "traffic.126.4",
+        "traffic.127.1",
+        "traffic.127.2",
+        "traffic.128.1",
+        "traffic.128.2",
+        "traffic.129.1",
+        "traffic.129.3",
+        "traffic.130.1"
       ]
     },
     {

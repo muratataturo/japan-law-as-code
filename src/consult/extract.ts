@@ -275,7 +275,15 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (insolvency) return insolvency
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
-  const ticket = ticketFacts(rule.id, question === rule.name || question === rule.question ? '' : question)
+  const ticketText = question === rule.name || question === rule.question ? '' : question
+  const payText =
+    rule.id === 'ticketdays'
+      ? normalizeDates(ticketText.normalize('NFKC').replace(/\s/g, ''))?.replace(
+          /青(?:切符|キップ|きっぷ)を(\d{4}年\d{1,2}月\d{1,2}日)に(?:受け取った|受け取りました|渡された)/g,
+          '告知日は$1',
+        )
+      : undefined
+  const ticket = ticketFacts(rule.id, ticketText, payText ? datedFacts(rule, payText, today) : {})
   if (ticket) return ticket
   const parking = parkingFacts(rule.id, question === rule.name ? '' : question)
   if (parking) return parking

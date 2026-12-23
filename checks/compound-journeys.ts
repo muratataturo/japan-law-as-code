@@ -17,6 +17,98 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'pay-again',
+    question: '青切符の仮納付の期限と、納付書の再交付について聞きたい',
+    cases: ['ticketdays-blue', 'ticketslip-blue'],
+  },
+  {
+    id: 'pay-first',
+    question: '反則金の納付書を紛失。再交付の方法と納付期限を確認したい',
+    cases: ['ticketslip-lost', 'ticketdays-direct'],
+  },
+  {
+    id: 'pay-choice',
+    question: '交通反則金の一括払いと、仮納付の日数は？',
+    cases: ['ticketpay-once', 'ticketdays-leap'],
+  },
+  {
+    id: 'pay-arrival',
+    question: '反則金の通告書が遅れて届いた。いつまでに払う？納付書もなくした。',
+    cases: ['ticketdays-later', 'ticketslip-lost'],
+  },
+  {
+    id: 'pay-fee',
+    question: '反則金の仮納付の期限はいつまで、通告書の送付費用も必要ですか？',
+    cases: ['ticketdays-first', 'ticketsend-post'],
+  },
+  {
+    id: 'pay-case',
+    question: '交通反則金の分割納付は可能？公訴の提起が制限される条件も教えて',
+    cases: ['ticketpay-all', 'ticketcase-past'],
+  },
+  {
+    id: 'pay-multiple',
+    question: '交通反則金の支払い期限、送付費用、納付書の再交付と分割納付は？',
+    cases: ['ticketdays-same', 'ticketsend-post', 'ticketslip-broken', 'ticketpay-full'],
+  },
+  {
+    id: 'pay-when',
+    question: '反則金の公訴の制限、納付の期限と分割の可否は？',
+    cases: ['ticketcase-period', 'ticketdays-early', 'ticketpay-full'],
+  },
+  {
+    id: 'pay-blue',
+    question: '自転車の青切符は何歳からで、反則金の支払い期限は？',
+    cases: ['blueticket-sixteen', 'ticketdays-stop'],
+  },
+  {
+    id: 'pay-return',
+    question: '反則金を仮納付したら別の種別で通告。支払い期限はいつまで、返金はある？',
+    cases: ['ticketcredit-other', 'ticketdays-direct'],
+  },
+  {
+    id: 'pay-gross',
+    question: '青切符の反則金を分割納付できますか？ それと年収5,000万円のそれぞれの税金は？',
+    cases: ['ticketpay-pre', 'salary-50m'],
+  },
+  {
+    id: 'pay-date-gross',
+    question: '年収5000万円の税金と、青切符の納付期限を確認したい。告知日は2026年12月28日。',
+    cases: ['salary-50m', 'ticketdays-blue'],
+  },
+  {
+    id: 'pay-submit',
+    question: '反則金の仮納付と本納付で分割払いや再交付はできますか？ 納付書をなくしました。',
+    cases: ['ticketpay-all', 'ticketslip-lost'],
+  },
+  {
+    id: 'pay-prosecute',
+    question:
+      '青切符の告知で氏名の確認ができなかった場合の例外と、交通反則金の通告前に公訴を提起できる場合を教えて',
+    cases: ['ticketnotice-name', 'ticketcase-exempt'],
+  },
+  {
+    id: 'pay-loss',
+    question: '反則金の本納付書を紛失しました。再発行と一括納付の条件は？',
+    cases: ['ticketslip-lost', 'ticketpay-once'],
+  },
+  {
+    id: 'pay-mail',
+    question:
+      '反則金の通告書が郵送で届きました。通告日は2026年9月30日、受取日は2026年10月1日。納付期限と通告書の送付費用を確認。',
+    cases: ['ticketdays-later', 'ticketsend-post'],
+  },
+  {
+    id: 'pay-doubt',
+    question: '反則金の告知是正で、仮納付の返還と公訴の制限を確認したい',
+    cases: ['ticketcredit-correction', 'ticketcase-mistaken'],
+  },
+  {
+    id: 'pay-end',
+    question: '交通反則金の納付期限、分割納付、再交付する納付書、家裁審判の制限を教えて',
+    cases: ['ticketdays-reverse', 'ticketpay-all', 'ticketslip-hard', 'ticketcase-why'],
+  },
+  {
     id: 'ticket-terms',
     question: '青切符の対象から外れる条件と、警察官が書面で告知するときの居所や氏名の確認は？',
     cases: ['ticketperson-sixteen', 'ticketnotice-ordinary'],

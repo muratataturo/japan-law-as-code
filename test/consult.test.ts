@@ -107,6 +107,20 @@ test('入力例から回答する全経路で、元の判定と一致するか�
     if (expected.status === 'invalid') {
       assert.equal(progress(base).stage, 'question', e.id)
       assert.ok(expected.fieldsToCheck?.includes(progress(base).key), e.id)
+      // Invalid examples must also be reachable from an empty Ask session.
+      // A malformed field skipped by an early review belongs in an engine test.
+      let walk = start(r)
+      for (let turn = 0; ; turn++) {
+        const step = progress(walk)
+        assert.ok(
+          turn <= Object.keys(r.fields).length && step.stage === 'question',
+          e.id + ' did not block in Ask',
+        )
+        if (step.decision.status === 'invalid') break
+        const v = e.facts[step.key]
+        if (v !== undefined && fieldError(r.fields[step.key], v)) break
+        walk = answer(walk, step.key, v)
+      }
       continue
     }
     let session = start(r)
