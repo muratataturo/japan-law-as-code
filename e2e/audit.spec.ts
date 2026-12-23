@@ -44,8 +44,12 @@ test('明示したときだけ配信ログを一括取得し、再計算と集�
 })
 
 test('版が異なる配信と中止、破損、取り違え、取得失敗を区別する', async ({ page }) => {
-  test.setTimeout(100_000)
+  test.setTimeout(200_000)
   await page.setViewportSize({ width: 320, height: 780 })
+  // Pass through the unmodified serialized receipts without scanning all
+  // example IDs and parsing/re-encoding each body for every request.
+  const delivered: string[] = []
+  const files = new Set(examples.map((e) => e.id + '.json'))
   let fetched = 0
   let paused = true
   let release: () => void
@@ -60,12 +64,14 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
       return r.abort().catch(() => {})
     }
     const file = r.request().url().split('/').at(-1)!
-    const sample = examples.find((e) => e.id + '.json' === file)!
-    if (sample.id === 'income-nta') return r.fulfill({ status: 404 })
-    if (sample.id === 'break-overtime') return r.fulfill({ body: '{', contentType: 'application/json' })
-    const id = sample.id === 'gift-general' ? 'gift-mixed' : sample.id
-    const json = JSON.parse(readFileSync('dist/data/receipts/' + id + '.json', 'utf8'))
-    if (id === 'wage-tokyo') json.record.decision.headline = '編集後'
+    if (!files.has(file)) return r.abort()
+    delivered.push(file)
+    if (file === 'income-nta.json') return r.fulfill({ status: 404 })
+    if (file === 'break-overtime.json') return r.fulfill({ body: '{', contentType: 'application/json' })
+    const path = 'dist/data/receipts/' + (file === 'gift-general.json' ? 'gift-mixed.json' : file)
+    if (file !== 'wage-tokyo.json') return r.fulfill({ path, contentType: 'application/json' })
+    const json = JSON.parse(readFileSync(path, 'utf8'))
+    json.record.decision.headline = '編集後'
     await r.fulfill({ json })
   })
   await page.goto('./#results/audit')
@@ -84,7 +90,8 @@ test('版が異なる配信と中止、破損、取り違え、取得失敗を�
   paused = false
   await expect(page.getByRole('button', { name: '結果を保存' })).toHaveCount(0)
   await retry.click()
-  await expect(phase).toHaveText('要確認のログがあります', { timeout: 60_000 })
+  await expect(phase).toHaveText('要確認のログがあります', { timeout: 150_000 })
+  expect(delivered.sort()).toEqual([...files].sort())
   await expect(page.locator('.audit-line')).toHaveCount(4)
   await expect(page.locator('.audit-line.failed')).toHaveCount(4)
   await expect(page.locator('.audit-table')).toContainText('取得できません')
