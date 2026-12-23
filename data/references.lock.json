@@ -107,6 +107,7 @@
         "avgwage-monthly",
         "avgwage-notice",
         "fireamount-notice",
+        "fireamount-precise",
         "offamount-mixed",
         "offamount-monthly",
         "wageitem-commute"
