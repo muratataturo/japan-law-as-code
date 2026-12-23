@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 164,
-    "articles": 28443,
-    "paragraphs": 68747,
+    "laws": 166,
+    "articles": 28505,
+    "paragraphs": 68836,
     "ranges": 153,
-    "withLayout": 498
+    "withLayout": 503
   },
   "entries": [
     {
@@ -2551,6 +2551,39 @@
       "withLayout": 0,
       "sha256": "6e2499d7ce5ce954e48f1b4e976aa7cf5272d26d2115b6f9dcc66c816d14bfb6",
       "bytes": 6720
+    },
+    {
+      "key": "safetyOrder",
+      "id": "347CO0000000318",
+      "title": "労働安全衛生法施行令",
+      "revision": "347CO0000000318_20261001_508CO0000000196",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "労安衛法施行令",
+        "安衛法施行令"
+      ],
+      "articles": 36,
+      "paragraphs": 47,
+      "ranges": 0,
+      "withLayout": 1,
+      "sha256": "90f0a71ea8d919b05080dff1ba11a255521300b313dc9fb12a416564481e2b6f",
+      "bytes": 66486
+    },
+    {
+      "key": "office",
+      "id": "347M50002000043",
+      "title": "事務所衛生基準規則",
+      "revision": "347M50002000043_20221201_503M60000100188",
+      "effectiveFrom": "2022-12-01",
+      "aliases": [
+        "事務所則"
+      ],
+      "articles": 26,
+      "paragraphs": 42,
+      "ranges": 0,
+      "withLayout": 4,
+      "sha256": "e8184c98f598bb55e1c25735d452eb8f7616fc6081c96d7ad0cfc84be0a93787",
+      "bytes": 22833
     }
   ]
 }

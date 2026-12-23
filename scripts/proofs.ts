@@ -1768,6 +1768,71 @@ function compare(line: string) {
       assert.deepEqual(r.values, { totalLimit, loadLimit, overall: bed + height }, line)
       break
     }
+    case 'examtime': {
+      const out = decide(kind, { exam: ['regular', 'night', 'dental'][x] })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { interval: y, placement: z, ...(u ? { chest: u } : {}) }, line)
+      break
+    }
+    case 'examentry': {
+      const out = decide(kind, { prior: ['none', 'old', 'missing', 'some', 'all'][x] })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { omitSome: y, repeat: z }, line)
+      break
+    }
+    case 'exampart': {
+      const [isNight, termMonths, usual, weekly, minMonths, threshold, required] = raw.map(Number)
+      const term = termMonths === 0 ? 'open' : termMonths === 5 ? 'short' : termMonths === 6 ? 'half' : 'year'
+      const out = decide(kind, {
+        job: isNight ? 'night' : 'ordinary',
+        term,
+        ...(usual ? { usual, weekly } : {}),
+      })
+      equal(out.status, required ? 'met' : 'unmet')
+      assert.deepEqual(out.values, { minMonths, required, ...(usual ? { threshold } : {}) }, line)
+      break
+    }
+    case 'examreport': {
+      const out = decide(kind, { kind: ['period', 'dental', 'entry'][x], ...(x === 0 ? { workers: y } : {}) })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { fileReport: z }, line)
+      break
+    }
+    case 'examrecord': {
+      const out = decide(kind, { route: ['company', 'substitute', 'self'][x] })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { years: y, opinionMonths: z }, line)
+      break
+    }
+    case 'restspace': {
+      const out = decide(kind, { place: ['office', 'ordinary', 'harmful'][x] })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { outside: y }, line)
+      break
+    }
+    case 'liespace': {
+      const place = x ? 'office' : 'floor'
+      const out = decide(kind, { place, workers: y, ...(u ? { women: z } : {}) })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { lying: v }, line)
+      if (u) equal(evaluate(kind, { place, workers: y }).status, 'missing')
+      break
+    }
+    case 'napspace': {
+      const out = decide(kind, {
+        place: x ? 'office' : 'floor',
+        chance: ['neither', 'night', 'nap', 'both'][y],
+      })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { sleep: z }, line)
+      break
+    }
+    case 'standseat': {
+      const out = decide(kind, { place: x ? 'office' : 'floor', standing: ['mixed', 'none', 'often'][y] })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { chair: z }, line)
+      break
+    }
     case 'jobletter': {
       const request = ['want', 'silent', 'decline', 'after', 'filed', 'review'][x]
       const out = decide(kind, x === 2 ? { request, age: y } : { request })
@@ -3003,6 +3068,15 @@ try {
   assert.equal(counts.loadwidth, 4356)
   assert.equal(counts.loadheight, 375)
   assert.equal(counts.loadmass, 210)
+  assert.equal(counts.examtime, 3)
+  assert.equal(counts.examentry, 5)
+  assert.equal(counts.exampart, 44958)
+  assert.equal(counts.examreport, 502)
+  assert.equal(counts.examrecord, 3)
+  assert.equal(counts.restspace, 3)
+  assert.equal(counts.liespace, 1780)
+  assert.equal(counts.napspace, 8)
+  assert.equal(counts.standseat, 6)
   assert.equal(counts.jobenter, 2191)
   assert.equal(counts.jobexit, 4382)
   assert.equal(counts.jobshift, 2192)

@@ -10,6 +10,8 @@ import { employerIds } from '../router/employer.ts'
 import { copiesIds } from '../router/copies.ts'
 import { copiesReplies } from './copies-inputs.ts'
 import { employerReplies } from './employer-inputs.ts'
+import { occupationIds } from '../router/occupation.ts'
+import { occupationReplies } from './occupation-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -65,6 +67,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(cargoReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(copiesReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(employerReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(occupationReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true
@@ -126,7 +129,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     (rule.id === 'jobexit' || rule.id === 'hireout' || value === 'review')
   )
     cleared.push('eventDay')
-  if (copiesIds.has(rule.id) || employerIds.has(rule.id)) {
+  if (copiesIds.has(rule.id) || employerIds.has(rule.id) || occupationIds.has(rule.id)) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   cleared.push(...discardedCargo(rule.id, facts, key, changed))

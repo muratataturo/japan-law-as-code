@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 598,
-  "rows": 2544367,
+  "theorems": 619,
+  "rows": 2591635,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -312,7 +312,16 @@
     "copyentry": 24,
     "copywide": 13,
     "familywide": 43,
-    "jobletter": 136
+    "jobletter": 136,
+    "examtime": 3,
+    "examentry": 5,
+    "exampart": 44958,
+    "examreport": 502,
+    "examrecord": 3,
+    "restspace": 3,
+    "liespace": 1780,
+    "napspace": 8,
+    "standseat": 6
   },
   "byRule": {
     "accassist": 5,
@@ -419,6 +428,11 @@
     "estate": 56949,
     "estatefile": 2556,
     "estateprice": 515,
+    "examentry": 5,
+    "exampart": 44958,
+    "examrecord": 3,
+    "examreport": 502,
+    "examtime": 3,
     "exitproof": 21,
     "explainpart": 20,
     "familyexempt": 240,
@@ -504,6 +518,7 @@
     "licreissue": 40,
     "licshow": 60,
     "lictemp": 72,
+    "liespace": 1780,
     "lifeallowance": 1028,
     "lightphase": 55,
     "loadheight": 375,
@@ -519,6 +534,7 @@
     "movein": 2191,
     "moveout": 6573,
     "movewithin": 2191,
+    "napspace": 8,
     "national": 262,
     "nhi": 365,
     "nhiexit": 2922,
@@ -588,6 +604,7 @@
     "resprior": 10000,
     "resqual": 23580,
     "resstart": 10000,
+    "restspace": 3,
     "retirement": 125,
     "ritualasset": 3,
     "roadtime": 7205,
@@ -611,6 +628,7 @@
     "splitlimit": 6836,
     "spousecap": 25981,
     "standardpay": 147,
+    "standseat": 6,
     "stock": 1000,
     "stopline": 4,
     "stoptype": 30,
@@ -642,6 +660,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "720d7ce5ae79c27d18a70d0d2cd37ab4337c2478bcf0e40b77479494ca842af2",
-  "witnessHash": "080eec5c193c18aaf570848acd57e9d3aa47bdcad46962251bad47af544430b7"
+  "proofHash": "79b8d08c74e24df3ab7aa999dc9d1b572cbb3f22cb9e0e10ef7c891c72015eaa",
+  "witnessHash": "6bc2cfe8e3e3703c0aaefb6b88011c33084f96bf6fc1162b6215cbe9919bd442"
 }

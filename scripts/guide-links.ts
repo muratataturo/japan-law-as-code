@@ -52,6 +52,7 @@ function isPublisher(u: URL) {
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
       u.hostname === 'www.pref.osaka.lg.jp' ||
+      u.hostname === 'www.pref.miyagi.jp' ||
       u.hostname === 'www.city.bunkyo.lg.jp' ||
       u.hostname === 'www.police.pref.nara.jp' ||
       u.hostname === 'www.police.pref.fukuoka.jp' ||

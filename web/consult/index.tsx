@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
+import { OccupationResult } from './occupation.tsx'
 import { EmployerResult } from './employer.tsx'
 import { CargoResult } from './cargo.tsx'
 import { copiesIds } from '../../src/router/copies.ts'
@@ -168,7 +169,7 @@ function Closing({
   show,
   edit,
   details,
-  compareMark,
+  compareFacts,
   open,
   change,
   national,
@@ -180,7 +181,7 @@ function Closing({
   show: () => void
   edit: (key: string) => void
   details: () => void
-  compareMark: (facts: Facts) => void
+  compareFacts: (facts: Facts) => void
   open: (key: string) => void
   change: (id: string) => void
   national: (amount: number) => void
@@ -398,8 +399,9 @@ function Closing({
       </div>
       <CopiesResult rule={rule} d={decision} facts={session.facts} />
       {rule.id === 'copyentry' && stage === 'ready' && (
-        <CopyMarks rule={rule} facts={session.facts} inspect={compareMark} />
+        <CopyMarks rule={rule} facts={session.facts} inspect={compareFacts} />
       )}
+      {stage === 'ready' && <OccupationResult d={decision} f={session.facts} inspect={compareFacts} />}
       <EmployerResult d={decision} f={session.facts} />
       <CargoResult d={decision} facts={session.facts} />
       <RoadsideResult d={decision} facts={session.facts} />
@@ -1220,7 +1222,7 @@ function Single({
                           else go({ kind: 'dialog', session: start(getRule(id)!) })
                         }}
                         details={() => openDetails(session.rule.id, session.facts)}
-                        compareMark={(facts) => openDetails('copyentry', facts)}
+                        compareFacts={(facts) => openDetails(session.rule.id, facts)}
                       />
                     )}
                   </div>

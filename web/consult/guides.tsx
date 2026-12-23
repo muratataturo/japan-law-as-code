@@ -453,6 +453,7 @@ export function GuideList({
         'payment' in g ||
         'life' in g ||
         'employer' in g ||
+        'occupation' in g ||
         'copies' in g ||
         g.id === 'hours-limits' ||
         /^(resident-|tax-|local-tax-)/.test(g.id),

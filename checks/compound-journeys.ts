@@ -17,6 +17,137 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'occupation-rules',
+    question: '職場の健康診断は何年ごと？ 結果は会社で何年保存しますか？',
+    cases: ['examtime-year', 'examrecord-keep'],
+  },
+  {
+    id: 'occupation-after',
+    question: '会社の定期健康診断の実施時期と、労基署への報告義務は？',
+    cases: ['examtime-year', 'examreport-fifty'],
+  },
+  {
+    id: 'occupation-person',
+    question: '会社の定期健康診断結果を労基署に提出する？ 本人への健診結果の通知も必要？',
+    cases: ['examreport-small', 'examrecord-keep'],
+  },
+  {
+    id: 'occupation-office',
+    question: 'オフィスで常時49人、うち女性30人。休憩室と休養室の設置は義務ですか？',
+    cases: ['restspace-desk', 'liespace-desk'],
+  },
+  {
+    id: 'occupation-factory',
+    question: '工場の現場で常時49人、うち女性30人です。作業場の休憩設備と休養所は必要？',
+    cases: ['restspace-dust', 'liespace-women'],
+  },
+  {
+    id: 'occupation-night',
+    question: '夜勤の健康診断の頻度と仮眠室の設置義務は？',
+    cases: ['examtime-night', 'napspace-night'],
+  },
+  {
+    id: 'occupation-room',
+    question: '会社には従業員の休憩所と仮眠室が必要ですか？',
+    cases: ['restspace-care', 'napspace-day'],
+  },
+  {
+    id: 'occupation-three',
+    question: '職場に休憩室、休養室と仮眠室を設置すべきですか？',
+    cases: ['restspace-care', 'liespace-bare', 'napspace-both'],
+  },
+  {
+    id: 'occupation-basis',
+    question: '職場の休憩時間は何分必要？ 休憩室の設置義務はある？',
+    cases: ['break-eight', 'restspace-care'],
+  },
+  {
+    id: 'occupation-stand',
+    question: '工場の現場に休憩設備と立ち仕事用のいすを用意する義務がある？',
+    cases: ['restspace-dust', 'standseat-floor'],
+  },
+  {
+    id: 'occupation-period',
+    question: '入社時の健康診断で前の結果を使えますか？ 会社は定期健診を何回行いますか？',
+    cases: ['examentry-some', 'examtime-year'],
+  },
+  {
+    id: 'occupation-join',
+    question: '社員の雇入時健康診断の省略と雇用保険の資格取得届の期限を知りたい',
+    cases: ['examentry-all', 'jobenter-april'],
+  },
+  {
+    id: 'occupation-social',
+    question: '社会保険の取得届はいつまでですか？ 雇い入れ時健診は必要？',
+    cases: ['hirein-april', 'examentry-old'],
+  },
+  {
+    id: 'occupation-short',
+    question:
+      '通常業務のパートは週30時間、通常の労働者は週40時間。健康診断の対象ですか？ 職場の健診の間隔も知りたい',
+    cases: ['exampart-equal', 'examtime-year'],
+  },
+  {
+    id: 'occupation-job',
+    question: 'パートは健診の対象ですか？ 雇用保険の加入条件も知りたい',
+    cases: ['exampart-half', 'jobcover-both'],
+  },
+  {
+    id: 'occupation-select',
+    question: '定期健診の結果の保存期間と会社の休養室の設置基準を教えて',
+    cases: ['examrecord-own', 'liespace-fifty'],
+  },
+  {
+    id: 'occupation-dental',
+    question: '職場の歯科健診の頻度は？ 有害業務の定期歯科健診の報告は必要？',
+    cases: ['examtime-teeth', 'examreport-oral'],
+  },
+  {
+    id: 'occupation-staff',
+    question: 'パートの定期健診の対象要件。会社が健診結果を労基署に報告するのは何人から？',
+    cases: ['exampart-short', 'examreport-small'],
+  },
+  {
+    id: 'occupation-chair',
+    question: '立ち仕事で椅子は義務？ 仕事の途中で仮眠する場所を設置する義務は？',
+    cases: ['standseat-desk', 'napspace-none'],
+  },
+  {
+    id: 'occupation-record',
+    question: '健康診断個人票の保存期間と事業場の休憩室・休養室の設置基準は？',
+    cases: ['examrecord-night', 'restspace-care', 'liespace-fifty'],
+  },
+  {
+    id: 'occupation-salary',
+    question: '年収5000万の税金と勤務先の定期健康診断の間隔は？',
+    cases: ['salary-50m', 'examtime-year'],
+  },
+  {
+    id: 'occupation-tax-teeth',
+    question: '年収5000万の税金と会社の有害業務に係る歯科健診の報告義務は？',
+    cases: ['salary-50m', 'examreport-oral'],
+  },
+  {
+    id: 'occupation-tax-part',
+    question: '年収5000万の税金と、アルバイトへの健康診断は必要か教えて',
+    cases: ['salary-50m', 'exampart-renewal'],
+  },
+  {
+    id: 'occupation-tax-room',
+    question: '年収5000万の税金と、勤務先に休憩室と休養室を設置する義務を教えて',
+    cases: ['salary-50m', 'restspace-desk', 'liespace-fifty'],
+  },
+  {
+    id: 'occupation-tax-three',
+    question: '年収5000万の税金。入社時健診は省略可能？ 雇用保険の資格取得届はいつまで？',
+    cases: ['salary-50m', 'examentry-first', 'jobenter-last'],
+  },
+  {
+    id: 'occupation-tax-after',
+    question: '年収5000万の税金と、会社の定期健康診断の実施時期、労基署への健診結果の報告義務について',
+    cases: ['salary-50m', 'examtime-night', 'examreport-fifty'],
+  },
+  {
     id: 'notice-both',
     question: '2026年4月1日入社。雇用保険と社会保険の取得届はいつまで？',
     cases: ['jobenter-april', 'hirein-april'],

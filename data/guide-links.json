@@ -1914,5 +1914,29 @@
   "noticeList": {
     "title": "ハローワーク倉敷中央　雇用保険の取得届と行政機関の休日",
     "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html"
+  },
+  "healthCost": {
+    "title": "長崎労働基準監督署　健診費用と個人票の作成・保存",
+    "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/nagasaki-22083102.pdf#page=1"
+  },
+  "healthPay": {
+    "title": "厚生労働省　一般健康診断・特殊健康診断を受ける間の賃金",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/2.html"
+  },
+  "healthQuestion": {
+    "title": "宮城県　勤務先で健康診断を受けていない例",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan9-1.html"
+  },
+  "healthFacilities": {
+    "title": "厚生労働省　休憩の設備と休養室・休養所の使い方",
+    "url": "https://www.mhlw.go.jp/content/11300000/000905329.pdf#page=6"
+  },
+  "healthReport": {
+    "title": "厚生労働省　健康診断結果報告の提出先と対象区分",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50800.html"
+  },
+  "healthElectronic": {
+    "title": "厚生労働省　電子申請を行う報告と電子申請が困難な場合",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html"
   }
 }

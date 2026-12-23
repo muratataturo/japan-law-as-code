@@ -586,13 +586,15 @@ function RouterResults() {
         <div className="mistake" key={x.question}>
           <strong>「{x.question}」</strong>
           <p>
-            想定した論点は「{getRule(x.id)?.name}」。
+            {x.id ? '想定した論点は「' + getRule(x.id)?.name + '」。' : '想定では候補を出さずに保留します。'}
             {x.top ? '先頭候補は「' + getRule(x.top)?.name + '」。' : '候補を出せず保留しました。'}
           </p>
-          <a className="text-link" href={ruleExample(x.id)}>
-            想定した事例を開く
-            <ChevronRight size={15} />
-          </a>
+          {x.id && (
+            <a className="text-link" href={ruleExample(x.id)}>
+              想定した事例を開く
+              <ChevronRight size={15} />
+            </a>
+          )}
         </div>
       ))}
       <div className="foot-line">

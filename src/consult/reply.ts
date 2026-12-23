@@ -7,6 +7,7 @@ import { roadsideReplies } from './roadside-inputs.ts'
 import { cargoNumber, cargoReplies } from './cargo-inputs.ts'
 import { copiesReplies } from './copies-inputs.ts'
 import { employerReplies } from './employer-inputs.ts'
+import { occupationReplies } from './occupation-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceElapsed, licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
@@ -126,6 +127,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       cargoReplies[rule.id + '.' + key] ??
       copiesReplies[rule.id + '.' + key] ??
       employerReplies[rule.id + '.' + key] ??
+      occupationReplies[rule.id + '.' + key] ??
       lectureReplies[rule.id + '.' + key] ??
       licenceReplies[rule.id + '.' + key] ??
       renewalReplies[rule.id + '.' + key] ??
@@ -200,7 +202,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       s = s.replace(/(?:つの)?(?:自治体|市区町村|市町村)$/, '団体')
     if (rule.id === 'giftfile' && key === 'givenYear')
       s = s.replace(/^令和([1-9]\d?)年$/, (_, year) => String(Number(year) + 2018) + '年')
-    if (rule.id === 'jobcover' && key === 'weekly')
+    if (
+      (rule.id === 'jobcover' && key === 'weekly') ||
+      (rule.id === 'exampart' && (key === 'weekly' || key === 'usual'))
+    )
       s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
     if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')
     if (rule.id === 'break') {

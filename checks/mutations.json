@@ -31804,5 +31804,996 @@
         ]
       }
     ]
+  },
+  {
+    "file": "occupation",
+    "title": "歯に有害な業務の歯科健診を年1回で足りるとする",
+    "before": "{ interval: 6, placement: 1 }",
+    "after": "{ interval: 12, placement: 1 }",
+    "caught": [
+      "examtime-teeth"
+    ],
+    "differences": [
+      {
+        "id": "examtime-teeth",
+        "rule": "examtime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "interval",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "特定業務の配置替え時の健診を落とす",
+    "before": "interval: 6, placement: 1, chest: 12",
+    "after": "interval: 6, placement: 0, chest: 12",
+    "caught": [
+      "examtime-night"
+    ],
+    "differences": [
+      {
+        "id": "examtime-night",
+        "rule": "examtime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "placement",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "胸部検査にも常に6か月間隔を求める",
+    "before": "interval: 6, placement: 1, chest: 12",
+    "after": "interval: 6, placement: 1, chest: 6",
+    "caught": [
+      "examtime-night"
+    ],
+    "differences": [
+      {
+        "id": "examtime-night",
+        "rule": "examtime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chest",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "通常の定期健診を一律6か月ごとにする",
+    "before": "interval: 12, placement: 0",
+    "after": "interval: 6, placement: 0",
+    "caught": [
+      "examtime-year"
+    ],
+    "differences": [
+      {
+        "id": "examtime-year",
+        "rule": "examtime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "interval",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "3か月経過後にも書面による省略を認める",
+    "before": "prior === 'all' || prior === 'some'",
+    "after": "prior === 'all' || prior === 'old'",
+    "caught": [
+      "examentry-some",
+      "examentry-old"
+    ],
+    "differences": [
+      {
+        "id": "examentry-some",
+        "rule": "examentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "omitSome",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "examentry-old",
+        "rule": "examentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "omitSome",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "一部だけの書面でも雇入れ時の健診全体を省略する",
+    "before": "repeat: +(prior !== 'all')",
+    "after": "repeat: +!same",
+    "caught": [
+      "examentry-some"
+    ],
+    "differences": [
+      {
+        "id": "examentry-some",
+        "rule": "examentry",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "repeat",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "通常の業務でも半年で期間を満たすとする",
+    "before": "(term === 'half' && job === 'night')",
+    "after": "term === 'half'",
+    "caught": [
+      "exampart-short"
+    ],
+    "differences": [
+      {
+        "id": "exampart-short",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": null
+          },
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "健診の雇用条件を通常と特定業務で逆にする",
+    "before": "job === 'night' ? 6 : 12",
+    "after": "job === 'night' ? 12 : 6",
+    "caught": [
+      "exampart-equal",
+      "exampart-less",
+      "exampart-half",
+      "exampart-halfyear",
+      "exampart-short",
+      "exampart-five",
+      "exampart-renewal",
+      "exampart-fraction"
+    ],
+    "differences": [
+      {
+        "id": "exampart-equal",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "exampart-less",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "exampart-half",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "exampart-halfyear",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "exampart-short",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "exampart-five",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 6,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "exampart-renewal",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "exampart-fraction",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minMonths",
+            "expected": 12,
+            "actual": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "通常の週時間の4分の3を切り捨てる",
+    "before": "Math.ceil((3 * usual!) / 4)",
+    "after": "Math.floor((3 * usual!) / 4)",
+    "caught": [
+      "exampart-renewal",
+      "exampart-fraction"
+    ],
+    "differences": [
+      {
+        "id": "exampart-renewal",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 1688,
+            "actual": 1687
+          }
+        ]
+      },
+      {
+        "id": "exampart-fraction",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 1688,
+            "actual": 1687
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "週4分の3と一致する場合を除外する",
+    "before": "4 * weekly! >= 3 * usual!",
+    "after": "4 * weekly! > 3 * usual!",
+    "caught": [
+      "exampart-equal",
+      "exampart-halfyear"
+    ],
+    "differences": [
+      {
+        "id": "exampart-equal",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "exampart-halfyear",
+        "rule": "exampart",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "おおむね半分以上という実施推奨を実施義務と混同する",
+    "before": "4 * weekly! >= 3 * usual!",
+    "after": "2 * weekly! >= usual!",
+    "caught": [
+      "exampart-less",
+      "exampart-half",
+      "exampart-fraction"
+    ],
+    "differences": [
+      {
+        "id": "exampart-less",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "exampart-half",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "exampart-fraction",
+        "rule": "exampart",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "required",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "ちょうど常時50人の事業場を定期の報告対象から外す",
+    "before": "!oral && workers! < 50",
+    "after": "!oral && workers! <= 50",
+    "caught": [
+      "examreport-fifty"
+    ],
+    "differences": [
+      {
+        "id": "examreport-fifty",
+        "rule": "examreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fileReport",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "有害業務の定期歯科健診の報告を落とす",
+    "before": "!oral && workers! < 50",
+    "after": "oral || workers! < 50",
+    "caught": [
+      "examreport-oral"
+    ],
+    "differences": [
+      {
+        "id": "examreport-oral",
+        "rule": "examreport",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fileReport",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "指定外での同等の健診も深夜業の自発的健診と同じ期限にする",
+    "before": "route === 'self' ? 2 : 3",
+    "after": "route !== 'company' ? 2 : 3",
+    "caught": [
+      "examrecord-own"
+    ],
+    "differences": [
+      {
+        "id": "examrecord-own",
+        "rule": "examrecord",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "opinionMonths",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "健康診断個人票の保存を3年に短縮する",
+    "before": "years: 5, opinionMonths",
+    "after": "years: 3, opinionMonths",
+    "caught": [
+      "examrecord-keep",
+      "examrecord-own",
+      "examrecord-night"
+    ],
+    "differences": [
+      {
+        "id": "examrecord-keep",
+        "rule": "examrecord",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "examrecord-own",
+        "rule": "examrecord",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "examrecord-night",
+        "rule": "examrecord",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "自発的健診の意見聴取を3か月に延ばす",
+    "before": "route === 'self' ? 2 : 3",
+    "after": "route === 'self' ? 3 : 3",
+    "caught": [
+      "examrecord-night"
+    ],
+    "differences": [
+      {
+        "id": "examrecord-night",
+        "rule": "examrecord",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "opinionMonths",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "有害業務での休憩設備の設置と坑内の要確認を取り違える",
+    "before": "if (place === 'pit')",
+    "after": "if (place === 'harmful')",
+    "caught": [
+      "restspace-dust",
+      "restspace-pit"
+    ],
+    "differences": [
+      {
+        "id": "restspace-dust",
+        "rule": "restspace",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "restspace-pit",
+        "rule": "restspace",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "全ての作業場で外部に休憩設備を必須とする",
+    "before": "{ outside: 0 }",
+    "after": "{ outside: 1 }",
+    "caught": [
+      "restspace-care",
+      "restspace-desk"
+    ],
+    "differences": [
+      {
+        "id": "restspace-care",
+        "rule": "restspace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "restspace-desk",
+        "rule": "restspace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "休養室で2つの基準の両方が必要とする",
+    "before": "if (all || female)",
+    "after": "if (all && female)",
+    "caught": [
+      "liespace-desk",
+      "liespace-fifty",
+      "liespace-women",
+      "liespace-all",
+      "liespace-large"
+    ],
+    "differences": [
+      {
+        "id": "liespace-desk",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-fifty",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-women",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-all",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-large",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "常時50人の休養室義務をなくす",
+    "before": "const all = workers! >= 50",
+    "after": "const all = workers! > 50",
+    "caught": [
+      "liespace-fifty"
+    ],
+    "differences": [
+      {
+        "id": "liespace-fifty",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "常時女性30人を休養室の対象から外す",
+    "before": "women !== undefined && women >= 30",
+    "after": "women !== undefined && women > 30",
+    "caught": [
+      "liespace-desk",
+      "liespace-women",
+      "liespace-all"
+    ],
+    "differences": [
+      {
+        "id": "liespace-desk",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-women",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "liespace-all",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "全員が女性の事業場を矛盾とする",
+    "before": "women > workers)",
+    "after": "women >= workers)",
+    "caught": [
+      "liespace-all"
+    ],
+    "differences": [
+      {
+        "id": "liespace-all",
+        "rule": "liespace",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "lying",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "夜間の睡眠が必要なときだけ仮眠場所を義務付ける",
+    "before": "if (chance === 'neither')",
+    "after": "if (chance === 'neither' || chance === 'nap')",
+    "caught": [
+      "napspace-office",
+      "napspace-day"
+    ],
+    "differences": [
+      {
+        "id": "napspace-office",
+        "rule": "napspace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sleep",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "napspace-day",
+        "rule": "napspace",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sleep",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "occupation",
+    "title": "しばしば座れる機会がないときにもいすを義務付ける",
+    "before": "return standing === 'often'",
+    "after": "return standing !== 'mixed'",
+    "caught": [
+      "standseat-none"
+    ],
+    "differences": [
+      {
+        "id": "standseat-none",
+        "rule": "standseat",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "chair",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
   }
 ]

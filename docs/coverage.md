@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　326ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　335ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3069 件のうち、出典付きは 769 件です。公的設例 60 件、公的資料を基に設定した例 658 件、公表事例を再構成した例 51 件に分かれます。残り 2300 件は独自に作成しました。出典と補足資料は計 351 点です。
-- 収録した 2345 項のうち 1030 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,764,262 件には、項目の欠落 12,017 件、入力エラー 260,760 件、個別確認 425,252 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 598 件です。TypeScript との比較は 2,544,367 行、延べ 2,785,650 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 572 種類中 572 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3159 件のうち、出典付きは 794 件です。公的設例 60 件、公的資料を基に設定した例 683 件、公表事例を再構成した例 51 件に分かれます。残り 2365 件は独自に作成しました。出典と補足資料は計 361 点です。
+- 収録した 2399 項のうち 1071 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,888,844 件には、項目の欠落 12,087 件、入力エラー 263,386 件、個別確認 425,268 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 619 件です。TypeScript との比較は 2,591,635 行、延べ 2,832,918 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 596 種類中 596 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -31,6 +31,15 @@
 | [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [8 / 14](#wage) | [255,650](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
 | [日給・月給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-conversion) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 8](#wage-conversion) | [158,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-conversion) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-conversion) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-conversion) |
 | [歩合給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-commission) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 6](#wage-commission) | [89,310](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-commission) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-commission) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-commission) |
+| [職場の健康診断の時期と間隔](https://muratataturo.github.io/japan-law-as-code/#rule/examtime) | [労働安全衛生規則第44条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.44.1) | [3 / 6](#examtime) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/examtime) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/examtime) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/examtime) |
+| [雇入れ時健診と前の健康診断の証明](https://muratataturo.github.io/japan-law-as-code/#rule/examentry) | [労働安全衛生規則第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.43.1) | [3 / 8](#examentry) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/examentry) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/examentry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/examentry) |
+| [パート・有期雇用の一般健康診断の対象](https://muratataturo.github.io/japan-law-as-code/#rule/exampart) | [労働安全衛生法第66条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safety.66.1) | [4 / 16](#exampart) | [118,803](https://muratataturo.github.io/japan-law-as-code/#results/rule/exampart) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/exampart) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/exampart) |
+| [健診結果の労働基準監督署への報告](https://muratataturo.github.io/japan-law-as-code/#rule/examreport) | [労働安全衛生規則第52条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.52.1) | [4 / 11](#examreport) | [2,014](https://muratataturo.github.io/japan-law-as-code/#results/rule/examreport) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/examreport) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/examreport) |
+| [職場の健診の記録・本人通知と医師の意見](https://muratataturo.github.io/japan-law-as-code/#rule/examrecord) | [労働安全衛生規則第51条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.51.1) | [3 / 6](#examrecord) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/examrecord) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/examrecord) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/examrecord) |
+| [職場の休憩設備と有害な作業場の例外](https://muratataturo.github.io/japan-law-as-code/#rule/restspace) | [労働安全衛生規則第613条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.613.1) | [2 / 7](#restspace) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/restspace) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/restspace) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/restspace) |
+| [横になれる休養室・休養所の設置人数](https://muratataturo.github.io/japan-law-as-code/#rule/liespace) | [労働安全衛生規則第618条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.618.1) | [3 / 17](#liespace) | [3,682](https://muratataturo.github.io/japan-law-as-code/#results/rule/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/liespace) |
+| [勤務中に仮眠や睡眠を取るための設備](https://muratataturo.github.io/japan-law-as-code/#rule/napspace) | [労働安全衛生規則第616条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.616.1) | [2 / 10](#napspace) | [21](https://muratataturo.github.io/japan-law-as-code/#results/rule/napspace) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/napspace) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/napspace) |
+| [立ち仕事の途中で座るためのいす](https://muratataturo.github.io/japan-law-as-code/#rule/standseat) | [労働安全衛生規則第615条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.615.1) | [1 / 9](#standseat) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standseat) |
 | [倒産時の未払賃金立替払の対象](https://muratataturo.github.io/japan-law-as-code/#rule/fundcase) | [賃金の支払の確保等に関する法律第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.7.1) | [1 / 9](#fundcase) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundcase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundcase) |
 | [事実上の倒産と中小企業の範囲](https://muratataturo.github.io/japan-law-as-code/#rule/fundsize) | [賃金の支払の確保等に関する法律施行令第2条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.2.2) | [1 / 7](#fundsize) | [46,242](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundsize) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundsize) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundsize) |
 | [立替払の対象になる退職時期](https://muratataturo.github.io/japan-law-as-code/#rule/fundend) | [賃金の支払の確保等に関する法律施行令第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.3.1) | [1 / 9](#fundend) | [32,386](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundend) |
@@ -871,6 +880,114 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### examtime
+
+**職場の健康診断の時期と間隔**　[実装](../src/rules/occupation.ts#L73)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.44.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+事業者が行う一般健康診断の基本と、歯に有害な業務での歯科健診を区別します。各検査項目の省略可否や受診日、違法性は判定しません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/examtime-year)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/examtime-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/examtime-clinic)
+- 出典付きの例　[常用の人を雇い入れた後に行う定期健診](https://muratataturo.github.io/japan-law-as-code/#logs/public/examtime-year)　[参照資料](https://www.pref.miyagi.jp/site/soudannqa/soudan9-1.html)
+- 生成方法　一般、特定業務、歯科の間隔・配置替え、胸部検査の特則を別々に照合。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/examtime/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/examtime/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/examtime/6)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/examtime/5)
+- Lean 照合 3 回　[occ_exam_intervals](../proofs/JapanLaw.lean#L4192)　[occ_exam_general](../proofs/JapanLaw.lean#L4195)
+
+### examentry
+
+**雇入れ時健診と前の健康診断の証明**　[実装](../src/rules/occupation.ts#L165)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+常時使用する人を雇い入れる場合の医師による一般健康診断です。採用選考や特殊健診は含みません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/examentry-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/examentry-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/examentry-ninety)
+- 出典付きの例　[入社前に受けた健診なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/examentry-first)　[参照資料](https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=2)
+- 生成方法　受診歴、期間経過、証明と項目の一致ごとに再検査を必要とする項目が残るかを確認。
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/examentry/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/examentry/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/examentry/7)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/examentry/8)
+- Lean 照合 5 回　[occ_proof_needed](../proofs/JapanLaw.lean#L4197)　[occ_partial](../proofs/JapanLaw.lean#L4200)　[occ_recent_only](../proofs/JapanLaw.lean#L4202)
+
+### exampart
+
+**パート・有期雇用の一般健康診断の対象**　[実装](../src/rules/occupation.ts#L218)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safety.66.1)　[e-Gov](https://laws.e-gov.go.jp/law/347AC0000000057/20261001_507AC0000000033)　[一覧へ](#ルールから探す)
+
+直接雇用の短時間・有期雇用で、同じ事業場の同種業務の通常の労働者と比較できる場合。一般健診の実施義務に関する通達上の条件を確認します。特殊健診や派遣は別です。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/exampart-equal)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/exampart-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/exampart-zero)
+- 出典付きの例　[通常40時間に対し週30時間で無期雇用](https://muratataturo.github.io/japan-law-as-code/#logs/public/exampart-equal)　[参照資料](https://www.mhlw.go.jp/web/t_doc?dataId=00tc4731&dataType=1&pageNo=1)
+- 生成方法　本人の週分数を1分ずつ変えて比較。通常の週分数から4分の1の整数部分を引き、1分未満の差、雇用期間と特定業務の有無を独立に照合。
+- 各区分の件数と先頭の入力　[条件を満たす 29,765](https://muratataturo.github.io/japan-law-as-code/#probe/exampart/1)　[条件に届かない 88,993](https://muratataturo.github.io/japan-law-as-code/#probe/exampart/3)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/exampart/118756)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/exampart/118762)　[入力エラー 34](https://muratataturo.github.io/japan-law-as-code/#probe/exampart/118758)
+- Lean 照合 44,958 回　[occ_week_iff](../proofs/JapanLaw.lean#L4205)　[occ_week_minimal](../proofs/JapanLaw.lean#L4207)　[occ_week_exact](../proofs/JapanLaw.lean#L4209)　[occ_all_terms](../proofs/JapanLaw.lean#L4211)　[occ_six_window](../proofs/JapanLaw.lean#L4215)
+
+### examreport
+
+**健診結果の労働基準監督署への報告**　[実装](../src/rules/occupation.ts#L335)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.52.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+安衛則52条の定期報告です。対象人数は事業場の常時使用者数。企業全体・受診者数とは区別し、派遣等の人数に迷うときは確認します。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/examreport-fifty)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/examreport-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/examreport-minus)
+- 出典付きの例　[事業場で常時50人。一般健診の定期分](https://muratataturo.github.io/japan-law-as-code/#logs/public/examreport-fifty)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50800.html)
+- 生成方法　常時1〜500人の一般の定期分、人数を条件にしない有害業務の定期歯科健診と雇入れ時のみの健診を照合。
+- 各区分の件数と先頭の入力　[計算結果 502](https://muratataturo.github.io/japan-law-as-code/#probe/examreport/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/examreport/2005)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/examreport/2001)　[入力エラー 1,508](https://muratataturo.github.io/japan-law-as-code/#probe/examreport/2)
+- Lean 照合 502 回　[occ_periodic](../proofs/JapanLaw.lean#L4218)　[occ_hazard_dental](../proofs/JapanLaw.lean#L4220)
+
+### examrecord
+
+**職場の健診の記録・本人通知と医師の意見**　[実装](../src/rules/occupation.ts#L424)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.51.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+安衛則51条の健康診断個人票と有所見時の意見聴取。特殊健診の別の保存年限・診療録・ストレスチェック・任意検診は計算しません。氏名・病名や検査値は入力しないでください。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/examrecord-keep)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/examrecord-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/examrecord-bad)
+- 出典付きの例　[会社の一般健診後、個人票に記録し本人に通知](https://muratataturo.github.io/japan-law-as-code/#logs/public/examrecord-keep)　[参照資料](https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/nagasaki-22083102.pdf#page=1)
+- 生成方法　通常、別の医師、自発的の3経路ごとに保存年数と有所見時の意見聴取の月数を照合。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/examrecord/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/examrecord/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/examrecord/5)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/examrecord/6)
+- Lean 照合 3 回　[occ_two_periods](../proofs/JapanLaw.lean#L4222)
+
+### restspace
+
+**職場の休憩設備と有害な作業場の例外**　[実装](../src/rules/occupation.ts#L532)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.613.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+休憩を有効に取るための設備です。横になれる休養室・仮眠場所や休憩時間の長さはそれぞれ別に確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/restspace-care)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/restspace-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/restspace-bad)
+- 出典付きの例　[介護施設の通常の作業場に休憩室がない](https://muratataturo.github.io/japan-law-as-code/#logs/public/restspace-care)　[参照資料](https://www.pref.miyagi.jp/site/soudannqa/soudan9-2.html)
+- 生成方法　事務所、通常の作業場、有害な現場、坑内の例外と適用関係不明を比較。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/restspace/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/restspace/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/restspace/6)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/restspace/7)
+- Lean 照合 3 回　[occ_workplace](../proofs/JapanLaw.lean#L4223)
+
+### liespace
+
+**横になれる休養室・休養所の設置人数**　[実装](../src/rules/occupation.ts#L589)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.618.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+同じ事業場で常時使う労働者の人数を確認します。通常の休憩場所や仮眠の設備は別です。
+
+- 公開ログ 17件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/liespace-desk)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/liespace-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/liespace-part)
+- 出典付きの例　[常時50人。総数のみで該当](https://muratataturo.github.io/japan-law-as-code/#logs/public/liespace-fifty)　[参照資料](https://www.mhlw.go.jp/content/11300000/000905329.pdf#page=6)
+- 生成方法　事務所・現場別に1〜500人を検査し、総数が30〜49人なら内数の全組合せを照合。範囲外や不要な値を拒否。
+- 各区分の件数と先頭の入力　[計算結果 2,582](https://muratataturo.github.io/japan-law-as-code/#probe/liespace/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/liespace/3667)　[情報不足 43](https://muratataturo.github.io/japan-law-as-code/#probe/liespace/59)　[入力エラー 1,056](https://muratataturo.github.io/japan-law-as-code/#probe/liespace/2)
+- Lean 照合 1,780 回　[occ_bed_unneeded](../proofs/JapanLaw.lean#L4225)　[occ_only_when_relevant](../proofs/JapanLaw.lean#L4227)　[occ_no_prompt](../proofs/JapanLaw.lean#L4242)　[occ_bed_preserved](../proofs/JapanLaw.lean#L4248)
+
+### napspace
+
+**勤務中に仮眠や睡眠を取るための設備**　[実装](../src/rules/occupation.ts#L667)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.616.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+夜間の睡眠の必要性や就業中の仮眠の機会を基に設備を確認します。仮眠中の労働時間・賃金は別です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/napspace-night)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/napspace-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/napspace-bad)
+- 出典付きの例　[事務所で夜間に睡眠を与える必要がある](https://muratataturo.github.io/japan-law-as-code/#logs/public/napspace-night)　[参照資料](https://www.mhlw.go.jp/web/t_doc?dataId=74089000)
+- 生成方法　睡眠の必要性・仮眠の機会の真理値4組と不明、不要な追加値を両方の規則で確認。
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/napspace/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/napspace/5)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/napspace/6)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/napspace/14)
+- Lean 照合 8 回　[occ_nap_alone](../proofs/JapanLaw.lean#L4252)　[occ_sleep_missing](../proofs/JapanLaw.lean#L4253)
+
+### standseat
+
+**立ち仕事の途中で座るためのいす**　[実装](../src/rules/occupation.ts#L716)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.615.1)　[e-Gov](https://laws.e-gov.go.jp/law/347M50002000032/20261001_508M60000100116)　[一覧へ](#ルールから探す)
+
+持続的な立ち仕事の途中で座れる場合の設備。個別の医療上の配慮や業種独自の基準は別です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/standseat-desk)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/standseat-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/standseat-bad)
+- 出典付きの例　[事務所で立ち仕事の途中にしばしば座れる](https://muratataturo.github.io/japan-law-as-code/#logs/public/standseat-desk)　[参照資料](https://www.mhlw.go.jp/web/t_doc?dataId=74089000)
+- 生成方法　継続的な立ち仕事と座る機会の2条件、その不明と欠落を両方の規則で確認。
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/standseat/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/standseat/4)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/standseat/5)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/standseat/12)
+- Lean 照合 6 回　[occ_during_work](../proofs/JapanLaw.lean#L4255)
 
 ### jobenter
 

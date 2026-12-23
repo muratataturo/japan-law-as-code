@@ -22,6 +22,7 @@ export type Clarification = {
     | 'pension-period'
     | 'slip'
     | 'care-work'
+    | 'occupation'
     | 'employer'
     | 'certificate'
   prompt: string
@@ -152,6 +153,64 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^(?:(?:職場|勤務先|会社|事業場|従業員|社員)(?:での|の|で)?)?(?:一般)?(?:健康診断|健診)(?:について(?:教えて)?|を教えて|のこと)?[。?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'occupation',
+      prompt: '職場の健診について、どれを確かめますか？',
+      detail: '事業者が行う健康診断が対象です。氏名、病名、検査数値は入力しないでください。',
+      options: [
+        { label: '時期と回数', hint: '通常・特定業務・歯科', question: '職場の健康診断はいつ実施する？' },
+        { label: 'パートや契約社員', hint: '勤務時間と雇用期間', question: 'パートの健康診断は義務ですか？' },
+        {
+          label: '入社前の健診',
+          hint: '前の結果を証明できる場合',
+          question: '雇入れ時健診は前の結果があれば省略できる？',
+        },
+        {
+          label: '費用と受診中の賃金',
+          hint: '費用負担と受診時間の扱い',
+          question: '会社の健康診断の費用と受診中の賃金は？',
+        },
+        {
+          label: '結果の記録と通知',
+          hint: '保存期間と医師の意見',
+          question: '会社の健診結果の保管と本人通知は？',
+        },
+        {
+          label: '監督署への報告',
+          hint: '対象の種類と人数',
+          question: '職場の健診結果を労基署に報告する義務は？',
+        },
+      ],
+    }
+  if (
+    /^(?:(?:職場|勤務先|会社|工場)(?:での|の|で|に)?)?(?:休む場所|休める場所|休憩の場所|休憩場所|休むための設備|休憩施設|休憩と休養)(?:の設置|がない|を設ける|について|は必要|の決まり|の義務)?(?:は義務|ですか)?[。?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'occupation',
+      prompt: 'どんなときに使う場所ですか？',
+      detail: '使い道によって設置の条件が変わります。休憩の長さも別に確認できます。',
+      options: [
+        { label: '普段の休憩', hint: '実際に休める席や場所', question: '職場の休憩室の設置は義務？' },
+        {
+          label: '体調不良で横になる',
+          hint: '休養室・休養所の人数基準',
+          question: '職場に横になれる休養室は必要？',
+        },
+        { label: '勤務中の仮眠', hint: '仮眠の機会や寝具', question: '勤務中の仮眠場所の設置義務は？' },
+        {
+          label: '休憩の長さ',
+          hint: '1日の労働時間ごとの最低時間',
+          question: '会社で必要な休憩時間は何分？',
+        },
+      ],
+    }
   if (
     /^(?:被保険者)?(?:資格)?(?:取得|喪失)届(?:の提出先|の期限|の提出期限|はいつまで|について|について教えて)?[。?]*$/.test(
       q,

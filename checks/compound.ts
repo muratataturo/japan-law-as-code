@@ -2105,6 +2105,163 @@ export const roadsideExamples: ConsultExample[] = [
   },
 ]
 
+export const occupationExamples: ConsultExample[] = [
+  {
+    question: '職場の健康診断は何年ごと？ 結果は会社で何年保存しますか？',
+    expected: ['examtime', 'examrecord'],
+    fields: { examtime: { exam: null }, examrecord: { route: null } },
+  },
+  {
+    question: '会社の定期健康診断の実施時期と、労基署への報告義務は？',
+    expected: ['examtime', 'examreport'],
+    fields: { examreport: { kind: 'period', workers: null }, examtime: { exam: null } },
+  },
+  {
+    question: '会社の定期健康診断結果を労基署に提出する？ 本人への健診結果の通知も必要？',
+    expected: ['examreport', 'examrecord'],
+    fields: { examrecord: { route: 'company' }, examreport: { kind: 'period', workers: null } },
+  },
+  {
+    question: 'オフィスで常時49人、うち女性30人。休憩室と休養室の設置は義務ですか？',
+    expected: ['restspace', 'liespace'],
+    fields: { liespace: { place: 'office', workers: 49, women: 30 }, restspace: { place: 'office' } },
+  },
+  {
+    question: '工場の現場で常時49人、うち女性30人です。作業場の休憩設備と休養所は必要？',
+    expected: ['restspace', 'liespace'],
+    fields: { liespace: { place: 'floor', workers: 49, women: 30 }, restspace: { place: null } },
+  },
+  {
+    question: '夜勤の健康診断の頻度と仮眠室の設置義務は？',
+    expected: ['examtime', 'napspace'],
+    fields: { napspace: { place: null, chance: null }, examtime: { exam: null } },
+  },
+  {
+    question: '会社には従業員の休憩所と仮眠室が必要ですか？',
+    expected: ['restspace', 'napspace'],
+    fields: { napspace: { place: null, chance: null }, restspace: { place: null } },
+  },
+  {
+    question: '職場に休憩室、休養室と仮眠室を設置すべきですか？',
+    expected: ['restspace', 'liespace', 'napspace'],
+    fields: {
+      liespace: { place: null, workers: null, women: null },
+      napspace: { place: null, chance: null },
+      restspace: { place: null },
+    },
+  },
+  {
+    question: '職場の休憩時間は何分必要？ 休憩室の設置義務はある？',
+    expected: ['break', 'restspace'],
+    fields: { break: { work: null, rest: null, applicability: null }, restspace: { place: null } },
+  },
+  {
+    question: '工場の現場に休憩設備と立ち仕事用のいすを用意する義務がある？',
+    expected: ['restspace', 'standseat'],
+    fields: { standseat: { place: 'floor', standing: null }, restspace: { place: null } },
+  },
+  {
+    question: '入社時の健康診断で前の結果を使えますか？ 会社は定期健診を何回行いますか？',
+    expected: ['examentry', 'examtime'],
+    fields: { examtime: { exam: null }, examentry: { prior: null } },
+  },
+  {
+    question: '社員の雇入時健康診断の省略と雇用保険の資格取得届の期限を知りたい',
+    expected: ['examentry', 'jobenter'],
+    fields: { jobenter: { basis: null, eventDay: null }, examentry: { prior: null } },
+  },
+  {
+    question: '社会保険の取得届はいつまでですか？ 雇い入れ時健診は必要？',
+    expected: ['hirein', 'examentry'],
+    fields: { hirein: { basis: null, eventDay: null }, examentry: { prior: null } },
+  },
+  {
+    question:
+      '通常業務のパートは週30時間、通常の労働者は週40時間。健康診断の対象ですか？ 職場の健診の間隔も知りたい',
+    expected: ['exampart', 'examtime'],
+    fields: {
+      examtime: { exam: null },
+      exampart: { job: 'ordinary', term: null, weekly: 1800, usual: 2400 },
+    },
+  },
+  {
+    question: 'パートは健診の対象ですか？ 雇用保険の加入条件も知りたい',
+    expected: ['exampart', 'jobcover'],
+    fields: {
+      jobcover: { weekly: null, prospect: null, applicability: null },
+      exampart: { job: null, term: null, weekly: null, usual: null },
+    },
+  },
+  {
+    question: '定期健診の結果の保存期間と会社の休養室の設置基準を教えて',
+    expected: ['examrecord', 'liespace'],
+    fields: { liespace: { place: null, workers: null, women: null }, examrecord: { route: null } },
+  },
+  {
+    question: '職場の歯科健診の頻度は？ 有害業務の定期歯科健診の報告は必要？',
+    expected: ['examtime', 'examreport'],
+    fields: { examreport: { kind: 'dental', workers: null }, examtime: { exam: null } },
+  },
+  {
+    question: 'パートの定期健診の対象要件。会社が健診結果を労基署に報告するのは何人から？',
+    expected: ['exampart', 'examreport'],
+    fields: {
+      examreport: { kind: 'period', workers: null },
+      exampart: { job: null, term: null, weekly: null, usual: null },
+    },
+  },
+  {
+    question: '立ち仕事で椅子は義務？ 仕事の途中で仮眠する場所を設置する義務は？',
+    expected: ['standseat', 'napspace'],
+    fields: { standseat: { place: null, standing: null }, napspace: { place: null, chance: null } },
+  },
+  {
+    question: '健康診断個人票の保存期間と事業場の休憩室・休養室の設置基準は？',
+    expected: ['examrecord', 'restspace', 'liespace'],
+    fields: {
+      examrecord: { route: null },
+      liespace: { place: null, workers: null, women: null },
+      restspace: { place: null },
+    },
+  },
+  {
+    question: '年収5000万の税金と勤務先の定期健康診断の間隔は？',
+    expected: ['salary', 'examtime'],
+    fields: { examtime: { exam: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と会社の有害業務に係る歯科健診の報告義務は？',
+    expected: ['salary', 'examreport'],
+    fields: { examreport: { kind: null, workers: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と、アルバイトへの健康診断は必要か教えて',
+    expected: ['salary', 'exampart'],
+    fields: { exampart: { job: null, term: null, weekly: null, usual: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と、勤務先に休憩室と休養室を設置する義務を教えて',
+    expected: ['salary', 'restspace', 'liespace'],
+    fields: { liespace: { place: null, workers: null, women: null }, restspace: { place: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金。入社時健診は省略可能？ 雇用保険の資格取得届はいつまで？',
+    expected: ['salary', 'examentry', 'jobenter'],
+    fields: { jobenter: { basis: null, eventDay: null }, examentry: { prior: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と、会社の定期健康診断の実施時期、労基署への健診結果の報告義務について',
+    expected: ['salary', 'examtime', 'examreport'],
+    fields: { examreport: { kind: 'period', workers: null }, examtime: { exam: null } },
+    gross: 50000000,
+  },
+]
+
 export const employerExamples: ConsultExample[] = [
   {
     question: '2026年4月1日入社。雇用保険と社会保険の取得届はいつまで？',
@@ -8749,6 +8906,7 @@ export const compoundExamples = [
   ...parkingExamples,
   ...garageExamples,
   ...roadsideExamples,
+  ...occupationExamples,
   ...employerExamples,
   ...copiesExamples,
   ...cargoExamples,

@@ -1,0 +1,225 @@
+.occ-panel {
+  --mark: #11705a;
+  --ruleline: #cfe1db;
+  color: #163932;
+  background: linear-gradient(110deg, #f3f9f6, #fafcfb);
+  container-type: inline-size;
+  border: 1px solid var(--ruleline);
+  border-radius: 16px;
+  padding: clamp(14px, 3vw, 22px);
+  margin: 16px 0 22px;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.6;
+}
+.occ-panel h3 {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 10px;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.occ-panel svg {
+  flex: none;
+  color: var(--mark);
+  margin-top: 3px;
+}
+.occ-panel p {
+  font-size: inherit;
+  color: #3d5e56;
+  line-height: 1.75;
+  margin: 6px 0;
+}
+.occ-panel p strong {
+  color: #144239;
+}
+.occ-level {
+  --fill: var(--mark);
+  margin: 13px 0 4px;
+}
+.occ-level[data-pass='false'] {
+  --fill: #805122;
+}
+.occ-level > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+.occ-level strong {
+  font-size: 1.22rem;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.occ-level small,
+.occ-level em,
+.occ-panel .occ-caption,
+.occ-panel .occ-compare p,
+.occ-events span {
+  font-size: 0.84rem;
+}
+.occ-level em {
+  font-style: normal;
+  color: var(--fill);
+  font-weight: 700;
+}
+.occ-level small,
+.occ-events span {
+  color: #405e57;
+}
+.occ-line {
+  height: 9px;
+  border-radius: 9px;
+  position: relative;
+  background: #d5e5df;
+  margin: 9px 0 8px;
+}
+.occ-line i {
+  display: block;
+  height: 100%;
+  border-radius: 8px;
+  background: var(--fill);
+}
+.occ-line b {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 3px;
+  background: #102c27;
+  box-shadow: 0 0 0 1px white;
+  border-radius: 4px;
+  transform: translateX(-50%);
+}
+.occ-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #46655e;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin: 12px 0;
+}
+.occ-or::after,
+.occ-or::before {
+  content: '';
+  height: 1px;
+  flex: 1;
+  background: var(--ruleline);
+}
+.occ-compare {
+  border-top: 1px solid var(--ruleline);
+  margin: 14px 0 -8px;
+}
+.occ-compare summary {
+  color: var(--deep);
+  padding: 12px 0 8px;
+  cursor: pointer;
+  min-height: 44px;
+  font-weight: 700;
+}
+.occ-compare[open] {
+  margin-bottom: 0;
+}
+.occ-compare p {
+  margin: 0 0 11px;
+}
+.occ-compare button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  line-height: 1.5;
+  min-height: 48px;
+  padding: 10px 11px;
+  background: white;
+  color: #173b35;
+  border: 1px solid var(--ruleline);
+  border-radius: 10px;
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+.occ-compare button span {
+  flex: 1;
+}
+.occ-compare button strong {
+  font-size: 0.82rem;
+  color: #6d4926;
+  white-space: nowrap;
+}
+.occ-compare button strong[data-active='true'] {
+  color: #11634f;
+}
+.occ-compare button svg {
+  margin: 0;
+}
+.occ-compare button:hover {
+  border-color: var(--brand);
+  background: #f5fbf8;
+}
+.occ-events {
+  padding: 0;
+  margin: 0;
+}
+.occ-events div {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--ruleline);
+}
+.occ-events div:last-child {
+  padding-bottom: 2px;
+}
+.occ-events dt,
+.occ-events dd {
+  margin: 0;
+}
+.occ-events dd {
+  text-align: right;
+  color: var(--deep);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.occ-events span {
+  display: block;
+  font-weight: 400;
+}
+@container (max-width:275px) {
+  .occ-compare button {
+    font-size: 0.84rem;
+    padding: 8px;
+    gap: 6px;
+  }
+  .occ-panel h3 {
+    font-size: 0.92rem;
+  }
+  .occ-level strong {
+    font-size: 1.05rem;
+  }
+  .occ-events div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .occ-events dd {
+    text-align: left;
+  }
+  .occ-events dd span {
+    display: inline;
+    margin-right: 5px;
+  }
+}
+@media print {
+  .occ-compare {
+    display: none;
+  }
+  .occ-panel {
+    break-inside: avoid;
+  }
+  .occ-line {
+    print-color-adjust: exact;
+  }
+}
