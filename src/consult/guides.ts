@@ -5,6 +5,7 @@ import { emergency } from './immediate.ts'
 import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
 import { textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { needsPicture } from './missing-details.ts'
+import { needsSubjectBeforeRouting, suppliedSubject } from './subject-details.ts'
 import { bicycleOnFoot } from '../router/road-duties.ts'
 import locations from '../../data/guide-locations.json' with { type: 'json' }
 import links from '../../data/guide-links.lock.json' with { type: 'json' }
@@ -331,6 +332,7 @@ export function guidesFor(text: string) {
   if (!text.trim() || text.length > 300) return []
   const alert = emergency(text)
   if (alert) return guides.filter((g) => g.id === alert)
+  if (needsSubjectBeforeRouting(text)) return []
   // A caption can name a legal concept without identifying a picture.
   // Explain the named concept, never start a decision from the image.
   if (needsPicture(text)) {
@@ -355,7 +357,27 @@ export function guidesFor(text: string) {
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
+  const scope = suppliedSubject(text)
   const matched = guides.filter((g) => {
+    // An address in a course question may identify where it was taken.
+    // Expiry can refer to a digital certificate, not to the licence.
+    if (
+      scope?.key === 'course' &&
+      /^(?:lic-address|renew-papers|renew-expired|renew-picture|move-online)$/.test(g.id)
+    )
+      return false
+    if (
+      scope?.key === 'premium' &&
+      g.id === 'pension-slip' &&
+      !/入社|加入|就職|厚生年金|転職/.test(scope.original)
+    )
+      return false
+    if (
+      g.id === 'move-online' &&
+      /講習/.test(q) &&
+      !/転入届|転出届|転居届|引っ?越し?(?:の)?手続|役所への届/.test(q)
+    )
+      return false
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
     if ('consumer' in g) return shop === g.id

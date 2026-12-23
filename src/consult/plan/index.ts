@@ -1,5 +1,6 @@
 import { emergency } from '../immediate.ts'
 import { needsPicture } from '../missing-details.ts'
+import { missingSubject, needsSubjectBeforeRouting, notACalculation } from '../subject-details.ts'
 import { articleIntent } from '../articles.ts'
 import { differentRecipientNotice } from './shared.ts'
 import type { TaxChoice } from './tax-sum.ts'
@@ -146,7 +147,13 @@ export function createPlan(question: string, ids: string[], notices: string[] = 
 export function begin(question: string) {
   const text = question.trim()
   const article = articleIntent(text)
-  if (emergency(text) || article?.lookup || needsPicture(text))
+  if (
+    emergency(text) ||
+    article?.lookup ||
+    needsPicture(text) ||
+    needsSubjectBeforeRouting(text) ||
+    notACalculation(text)
+  )
     return { kind: 'choose' as const, question: text, matches: [], notices: [] as string[] }
   const alternatives = inheritanceExemptionChoices(text) ?? pregnancyLeaveChoices(text) ?? filingChoices(text)
   if (alternatives) return alternatives
@@ -165,7 +172,12 @@ export function begin(question: string) {
     if (one.kind === 'dialog' && one.session.rule.id === ids[0]) return one
     return { kind: 'dialog' as const, session: draft(ids[0], text, ids) }
   }
-  if (withheld?.length || notices.length || one.kind === 'dialog')
+  if (
+    withheld?.length ||
+    notices.length ||
+    one.kind === 'dialog' ||
+    (one.matches.length && missingSubject(text))
+  )
     return { kind: 'choose' as const, question: text, matches: [], notices }
   return one
 }

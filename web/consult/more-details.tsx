@@ -1,22 +1,38 @@
 import { useId, useRef, useState } from 'react'
-import { ArrowRight, Check, Plus } from 'lucide-react'
+import type { suppliedSubject } from '../../src/consult/subject-details.ts'
+import { CopyButton } from '../ui.tsx'
+import { ArrowRight, Check, Plus, Pencil, NotebookPen } from 'lucide-react'
 import { checkDetail, detailQuestion, type DetailPrompt } from '../../src/consult/missing-details.ts'
 import './more-details.css'
 
 export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: string) => void }) {
   const [text, setText] = useState('')
+  const [compact, collapse] = useState(false)
+  const submit = useRef<HTMLButtonElement>(null)
   const box = useRef<HTMLTextAreaElement>(null)
   const id = useId()
   const question = detailQuestion(prompt, text)
   const error = checkDetail(prompt, text)
   const valid = !!question && !error
   const retained = prompt.retain
+  const topic = retained?.kind === 'subject'
+  function suggest(value: string) {
+    setText(value)
+    collapse(topic && !!value)
+    if (!value || !topic) return
+    requestAnimationFrame(() => {
+      const el = submit.current
+      if (!el) return
+      const bottom = el.getBoundingClientRect().bottom
+      if (bottom > innerHeight - 88) window.scrollBy(0, bottom - innerHeight + 88)
+    })
+  }
   function commit() {
     if (valid) send(question)
   }
   return (
     <form
-      className="ev-details"
+      className={'ev-details' + (topic ? ' with-subject' : '')}
       onSubmit={(e) => {
         e.preventDefault()
         commit()
@@ -32,7 +48,7 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
                 key={label}
                 type="button"
                 aria-pressed={selected}
-                onClick={() => setText(selected ? '' : detail)}
+                onClick={() => suggest(selected ? '' : detail)}
               >
                 <Icon size={15} aria-hidden="true" />
                 <span>{label}</span>
@@ -41,29 +57,48 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
           })}
         </div>
       )}
-      <label htmlFor={id}>{prompt.label}</label>
-      <textarea
-        id={id}
-        value={text}
-        ref={box}
-        rows={retained ? 2 : 3}
-        aria-invalid={!!error}
-        aria-describedby={id + '-help'}
-        placeholder={'例　' + prompt.example}
-        onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
-            e.preventDefault()
-            commit()
-          }
-        }}
-      />
-      <span role="status" id={id + '-help'}>
-        {error}
-      </span>
+      {!compact && (
+        <>
+          <label htmlFor={id}>{prompt.label}</label>
+          <textarea
+            id={id}
+            value={text}
+            ref={box}
+            rows={retained ? 2 : 3}
+            aria-invalid={!!error}
+            aria-describedby={id + '-help'}
+            placeholder={'例　' + prompt.example}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing && e.keyCode !== 229) {
+                e.preventDefault()
+                commit()
+              }
+            }}
+          />
+          <span role="status" id={id + '-help'}>
+            {error}
+          </span>
+        </>
+      )}
       {retained && valid && (
         <div className="detail-preview">
-          <strong>補足した質問</strong>
+          <div className="detail-line">
+            <strong>補足した質問</strong>
+            {compact && (
+              <button
+                className="plain"
+                type="button"
+                onClick={() => {
+                  collapse(false)
+                  requestAnimationFrame(() => box.current?.focus())
+                }}
+              >
+                <Pencil size={13} aria-hidden />
+                補足を編集
+              </button>
+            )}
+          </div>
           <p>{question}</p>
         </div>
       )}
@@ -84,11 +119,36 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
             例文を入れる
           </button>
         )}
-        <button className="button primary" type="submit" disabled={!valid}>
+        <button ref={submit} className="button primary" type="submit" disabled={!valid}>
           {retained ? '補足して続ける' : '続ける'}
           <ArrowRight size={15} aria-hidden="true" />
         </button>
       </div>
     </form>
+  )
+}
+
+export function SubjectCheck({
+  followup,
+  edit,
+}: {
+  followup: NonNullable<ReturnType<typeof suppliedSubject>>
+  edit: () => void
+}) {
+  return (
+    <section className="detail-next" aria-label="追加で確認すること">
+      <h3>
+        <NotebookPen size={18} aria-hidden />
+        問い合わせの前に
+      </h3>
+      <p>{followup.check}</p>
+      <div>
+        <button type="button" onClick={edit} className="plain">
+          <Pencil aria-hidden size={15} />
+          質問に書き足す
+        </button>
+        <CopyButton label="相談文をコピー" value={followup.detail + 'について、' + followup.original} />
+      </div>
+    </section>
   )
 }

@@ -12,7 +12,7 @@ import {
 import { readRequests } from '../src/consult/plan/requests.ts'
 import { guidesFor } from '../src/consult/guides.ts'
 
-type Kind = NonNullable<DetailPrompt['retain']>['kind']
+type Kind = Exclude<NonNullable<DetailPrompt['retain']>['kind'], 'subject'>
 const prompts: Record<Kind, string[]> = {
   desk: [
     '匿名で相談できますか？',

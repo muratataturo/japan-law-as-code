@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { ArticleAnswer } from './read-article.tsx'
 import { EvidenceSearch } from '../related-articles.tsx'
-import { missingDetails, needsPicture } from '../../src/consult/missing-details.ts'
-import { MoreDetails } from './more-details.tsx'
+import { missingDetails, needsPicture, extendsQuestion } from '../../src/consult/missing-details.ts'
+import { suppliedSubject } from '../../src/consult/subject-details.ts'
+import { MoreDetails, SubjectCheck } from './more-details.tsx'
 import {
   ArrowLeft,
   ArrowRight,
@@ -406,6 +407,7 @@ function Single({
     canSearch || (!urgent && current.kind === 'choose' && !lookup && !!guides.length && needsPicture(text))
       ? missingDetails(text)
       : undefined
+  const followup = canSearch && !missing ? suppliedSubject(text) : undefined
   const helpNotices = otherNotices(current.kind === 'choose' ? (current.notices ?? []) : [], guides).filter(
     (n) => context?.subject !== 'support' || !n.startsWith('通常の養育費'),
   )
@@ -538,7 +540,7 @@ function Single({
   const canReselect =
     previous?.kind === 'choose' &&
     (clarify(previous.question)?.options.some((option) => option.question === text) ||
-      (!!missingDetails(previous.question)?.retain && text.startsWith(previous.question + '\n補足　')))
+      extendsQuestion(previous.question, text))
   const fromResult =
     (previous?.kind === 'dialog' && previous.shown && previous.session.rule.id !== session?.rule.id) ||
     (previous?.kind === 'plan' &&
@@ -876,6 +878,7 @@ function Single({
                               : '言葉を変えて質問するか、収録済みのテーマを選んでください。')}
                   </p>
                 )}
+                {followup && <SubjectCheck followup={followup} edit={rewrite} />}
                 {missing ? (
                   <MoreDetails key={text} prompt={missing} send={(value) => go(openQuestions(value))} />
                 ) : canSearch ? (
