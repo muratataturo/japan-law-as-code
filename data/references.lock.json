@@ -1916,6 +1916,48 @@
       "htmlTitle": "反則行為の種別及び反則金一覧表 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html",
+      "examples": [
+        "garagefit-access",
+        "garagefit-right",
+        "garagefit-road",
+        "garagefit-short"
+      ],
+      "rules": [
+        "garagefit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15910,
+      "sha256": "31509abb63d9a387aa9c53b20eb1c276b199478ff5ec9aba7d9e57641b665a9f",
+      "htmlTitle": "保管場所（車庫）の要件と使用権原書面 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_syomei.html",
+      "examples": [],
+      "rules": [
+        "garageproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23391,
+      "sha256": "527a50d6950b25aea9ccc234bfe06edfe66c5a99456f87c988948c1b4faebbd0",
+      "htmlTitle": "保管場所証明申請手続（窓口での申請） 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_todokede.html",
+      "examples": [],
+      "rules": [
+        "garagekei",
+        "garageproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 22674,
+      "sha256": "5318bf71f4febfeb93b56e461bcca6ef6d473b264e2b7ae934639b543bdc2872",
+      "htmlTitle": "保管場所届出手続（窓口での届出） 警視庁"
+    },
+    {
       "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
       "examples": [
         "cooling-online",
@@ -3799,6 +3841,40 @@
       "htmlTitle": "マイナンバーカードと運転免許証の一体化・オンライン更新時講習｜警察庁Webサイト"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-shinsei.html",
+      "examples": [
+        "garageproof-base",
+        "garageproof-new",
+        "garageproof-transfer"
+      ],
+      "rules": [
+        "garagefit",
+        "garageproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 12632,
+      "sha256": "5105bda39d9f5e496000cb96a6bb149876678e6b07262f70ddf545d521f1fd6c",
+      "htmlTitle": "自動車の保管場所証明申請｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-todokede.html",
+      "examples": [
+        "garagekei-changed",
+        "garagekei-inward",
+        "garageproof-parking"
+      ],
+      "rules": [
+        "garagekei",
+        "garageproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 12488,
+      "sha256": "02c619b4fa638c1ebcc4378fb0fc172942fca71b667fbdffdd2d250604be724a",
+      "htmlTitle": "自動車の保管場所届出｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/seikatsudouro/seikatsudoro.html",
       "examples": [
         "speedlimit-local"
@@ -4544,6 +4620,18 @@
       "htmlTitle": "運転免許証の色、種類・有効期限について&nbsp;|&nbsp;千葉県警察"
     },
     {
+      "url": "https://www.police.pref.gunma.jp/28658.html",
+      "examples": [],
+      "rules": [
+        "garagekei"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 18402,
+      "sha256": "66e2de5afd481fe4bd3d12b2ca3a1b1fc1d862a3d39598121ed211c7a173f793",
+      "htmlTitle": "自動車保管場所に関する諸手続 - 群馬県警 - 群馬県ホームページ(県警本部)"
+    },
+    {
       "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/data/tyugaku_s.pdf",
       "examples": [
         "crashaid-bike",
@@ -4721,6 +4809,32 @@
       "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
     },
     {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/futsu/3776.html",
+      "examples": [],
+      "rules": [
+        "garagefit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46343,
+      "sha256": "6575446de879d8ae6f2d79b5b058fdae62883af80b7bc8f5987582b88ceef59b",
+      "htmlTitle": "1 自動車保管場所の要件／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/kei/12301.html",
+      "examples": [
+        "garagekei-start"
+      ],
+      "rules": [
+        "garagekei"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50666,
+      "sha256": "c8365401c652d57affdffae4f7f159b8b7a7fb202a4713414f542c51399bc5e1",
+      "htmlTitle": "3 自動車保管場所届出手続きについて／大阪府警本部"
+    },
+    {
       "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/untenmenkyo/over70/3716.html",
       "examples": [
         "renewmind-moto",
@@ -4765,6 +4879,18 @@
       "bytes": 19767,
       "sha256": "a1554185aef344898128df6a6f758efcf5969f43cc823e324d7064308452c1b2",
       "htmlTitle": "オンライン講習について|交通情報｜運転免許関係、統計情報等｜運転免許手続き・運転免許関連｜和歌山県警察ホームページ"
+    },
+    {
+      "url": "https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html",
+      "examples": [],
+      "rules": [
+        "garageproof"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19943,
+      "sha256": "d98ef5bfbd9174ed1b019001dd2775d2e1b8d3057ed8fb79cd2a5576c687f269",
+      "htmlTitle": "自動車保管場所証明（普通自動車の申請手続） | 広島県警察"
     },
     {
       "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/350/5-1.pdf",

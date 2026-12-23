@@ -2,9 +2,9 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 162,
-    "articles": 28431,
-    "paragraphs": 68726,
+    "laws": 164,
+    "articles": 28443,
+    "paragraphs": 68747,
     "ranges": 153,
     "withLayout": 498
   },
@@ -2517,6 +2517,40 @@
       "withLayout": 3,
       "sha256": "76110597c9ee6652f2c8d6502f765a15baca1292ab29c1287860f1e7a8d87084",
       "bytes": 216959
+    },
+    {
+      "key": "storageOrder",
+      "id": "337CO0000000329",
+      "title": "自動車の保管場所の確保等に関する法律施行令",
+      "revision": "337CO0000000329_20260527_508CO0000000176",
+      "effectiveFrom": "2026-05-27",
+      "aliases": [
+        "ガレージ法施行令",
+        "車庫法施行令"
+      ],
+      "articles": 5,
+      "paragraphs": 8,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "a093f0163746347225e4a2f8ac1597ac9d49e16b7a4dfa28d605c5c14d2b194d",
+      "bytes": 7346
+    },
+    {
+      "key": "storageRules",
+      "id": "403M50400000001",
+      "title": "自動車の保管場所の確保等に関する法律施行規則",
+      "revision": "403M50400000001_20260521_508M60400000009",
+      "effectiveFrom": "2026-05-21",
+      "aliases": [
+        "ガレージ法施行規則",
+        "車庫法施行規則"
+      ],
+      "articles": 7,
+      "paragraphs": 13,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "6e2499d7ce5ce954e48f1b4e976aa7cf5272d26d2115b6f9dcc66c816d14bfb6",
+      "bytes": 6720
     }
   ]
 }

@@ -49,6 +49,10 @@ test('全設例は一意で、期待値・判定・条文が整合する', () =>
     if (e.source) assert.equal(new URL(e.source.url).protocol, 'https:')
     const d = decide(e.rule, e.facts)
     assert.equal(d.status, e.status, e.id + ' ' + d.detail)
+    for (const key of e.absent ?? []) {
+      assert.ok(!Object.hasOwn(e.expected, key), e.id)
+      assert.ok(!Object.hasOwn(d.values, key), e.id + ' ' + key)
+    }
     for (const [k, value] of Object.entries(e.expected)) assert.equal(d.values[k], value, e.id + ' ' + k)
     if (d.status === 'review') {
       assert.ok(d.steps.length, e.id)

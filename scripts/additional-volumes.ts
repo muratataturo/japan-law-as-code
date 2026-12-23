@@ -111,6 +111,8 @@ export const additionalVolumes = {
   localTaxRules: '329M50000002023',
   childPayRules: '346M50000100033',
   realtorRules: '332M50004000012',
+  storageOrder: '337CO0000000329',
+  storageRules: '403M50400000001',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

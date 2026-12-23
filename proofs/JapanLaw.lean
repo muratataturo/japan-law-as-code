@@ -3860,4 +3860,52 @@ theorem relief_stages (e : Nat) (ha : 1 ≤ e) (hb : e ≤ 3) :
 theorem relief_without_order (e : Nat) : parkingRelief 1 e = 1 := by
   simp [parkingRelief]
 
+-- 保管場所法3条・同施行令1条。車全体の収容と出入りを別々に照合する。
+def garageConditions (m : Nat) (outside access whole right : Bool) : Bool :=
+  decide (m ≤ 2000) && outside && access && whole && right
+
+theorem garage_distance (m : Nat) (o a w r : Bool) :
+    garageConditions m o a w r = true ↔
+    m ≤ 2000 ∧ o = true ∧ a = true ∧ w = true ∧ r = true := by
+  simp [garageConditions, and_assoc]
+
+theorem garage_upper_edge (m : Nat) :
+    garageConditions (2000+m) true true true true = true ↔ m = 0 := by
+  simp [garageConditions]
+  omega
+
+theorem garage_nearer (m k : Nat) (o a w r : Bool)
+    (h : garageConditions m o a w r = true) (hk : k ≤ m) :
+    garageConditions k o a w r = true := by
+  rw [garage_distance] at h ⊢
+  exact ⟨Nat.le_trans hk h.1, h.2⟩
+
+-- 4・5・7条、附則。適用区域と変更事実は確認済みとする。
+-- 0=どちらもなし、1=証明、2=新規の届出、3=変更の届出。
+-- 登録車の事由は新規・本拠変更・本拠移転・車庫のみ・変更なしの順。
+def regGarage (inside : Bool) (event : Nat) : Nat :=
+  if inside then if event ≤ 2 then 1 else if event = 3 then 3 else 0 else 0
+
+-- 軽四輪の事由は新規・届出済みの変更・適用地域内への転入と車庫変更。
+def lightGarage (inside : Bool) (event : Nat) : Nat :=
+  if inside then if event = 0 then 2 else 3 else 0
+
+def garageSpan (act : Nat) : Nat := if act = 3 then 15 else 0
+
+theorem registered_garage_certificate (i : Bool) (e : Nat) :
+    regGarage i e = 1 ↔ i = true ∧ e ≤ 2 := by
+  cases i <;> simp [regGarage] <;> split <;> simp_all
+
+theorem registered_garage_period (i : Bool) (e : Nat) :
+    garageSpan (regGarage i e) = 15 ↔ i = true ∧ e = 3 := by
+  cases i <;> simp [garageSpan, regGarage] <;> split <;> simp_all <;> omega
+
+theorem light_garage_no_certificate (i : Bool) (e : Nat) :
+    lightGarage i e ≠ 1 := by
+  cases i <;> simp [lightGarage] <;> split <;> decide
+
+theorem light_garage_period (i : Bool) (e : Nat) :
+    garageSpan (lightGarage i e) = 15 ↔ i = true ∧ 0 < e := by
+  cases i <;> simp [garageSpan, lightGarage] <;> omega
+
 end JapanLaw

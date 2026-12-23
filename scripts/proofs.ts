@@ -1699,6 +1699,36 @@ function compare(line: string) {
       assert.deepEqual(r.values, z ? { cancel: Math.floor(z / 2), repay: z % 2 } : {}, line)
       break
     }
+    case 'garagefit': {
+      const yes = (n: number) => (y & n ? 'yes' : 'no')
+      const r = decide(kind, {
+        applicability,
+        metres: x,
+        offroad: yes(1),
+        access: yes(2),
+        whole: yes(4),
+        right: yes(8),
+      })
+      equal(r.status, u ? 'met' : 'unmet')
+      assert.deepEqual(r.values, { limit: 2000, distanceOk: z, fits: u }, line)
+      break
+    }
+    case 'garageproof':
+    case 'garagekei': {
+      const event = (
+        kind === 'garageproof'
+          ? ['new', 'base', 'transfer', 'parking', 'same']
+          : ['start', 'changed', 'inward']
+      )[y]
+      const r = decide(kind, { applicability, event, zone: x ? 'inside' : 'outside' })
+      equal(r.status, z ? 'met' : 'unmet')
+      assert.deepEqual(
+        r.values,
+        { certificate: Number(z === 1), notice: Number(z >= 2), ...(u ? { days: u } : {}) },
+        line,
+      )
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2800,6 +2830,9 @@ try {
   assert.equal(counts.parkday, 2922)
   assert.equal(counts.parkuse, 180)
   assert.equal(counts.parkcredit, 16)
+  assert.equal(counts.garagefit, 160)
+  assert.equal(counts.garageproof, 10)
+  assert.equal(counts.garagekei, 5)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

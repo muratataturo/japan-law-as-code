@@ -22,7 +22,7 @@ import {
 import { metricLabel, metricValue } from './metrics.tsx'
 import references from '../data/references.lock.json' with { type: 'json' }
 
-export function checkExample(e: Pick<Example, 'rule' | 'facts' | 'status' | 'expected'>) {
+export function checkExample(e: Pick<Example, 'rule' | 'facts' | 'status' | 'expected' | 'absent'>) {
   const decision = decide(e.rule, e.facts)
   const rows = [
     {
@@ -36,6 +36,12 @@ export function checkExample(e: Pick<Example, 'rule' | 'facts' | 'status' | 'exp
       expected: metricValue(e.rule, k, v),
       value: decision.values[k] === undefined ? '値なし' : metricValue(e.rule, k, decision.values[k]),
       ok: v === decision.values[k],
+    })),
+    ...(e.absent ?? []).map((k) => ({
+      key: metricLabel(e.rule, k),
+      expected: '出力なし',
+      value: Object.hasOwn(decision.values, k) ? metricValue(e.rule, k, decision.values[k]) : '出力なし',
+      ok: !Object.hasOwn(decision.values, k),
     })),
   ]
   return { rows, decision, matches: rows.every((x) => x.ok) }

@@ -86,6 +86,7 @@ export async function walkConsult(page: Page, e: Example) {
   } else if (e.status !== 'review') expect(facts).toEqual(e.facts)
   const expected = await issue(rule.id, facts, engineId)
   expect(expected.record.decision.status).toBe(e.status)
+  for (const key of e.absent ?? []) expect(expected.record.decision.values).not.toHaveProperty(key)
   expect(expected.record.decision.values).toMatchObject(e.expected)
   if (e.status === 'missing') {
     await expect(result).toHaveCount(0)

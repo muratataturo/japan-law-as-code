@@ -103,6 +103,7 @@ export function FieldReview({ id }: { id?: string }) {
       d.status === e.status &&
       d.headline === observed &&
       d.refs.includes(s.ref) &&
+      (e.absent ?? []).every((k) => !Object.hasOwn(d.values, k)) &&
       Object.entries(e.expected).every(([k, v]) => d.values[k] === v)
     return { e, d, label, observed, same }
   })

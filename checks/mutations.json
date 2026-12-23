@@ -25909,5 +25909,585 @@
         ]
       }
     ]
+  },
+  {
+    "file": "garage",
+    "title": "直線2kmちょうどで不適合にする",
+    "before": "f.metres <= 2000",
+    "after": "f.metres < 2000",
+    "caught": [
+      "garagefit-limit",
+      "garagefit-road",
+      "garagefit-access",
+      "garagefit-short",
+      "garagefit-right"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-limit",
+        "rule": "garagefit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "fits",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagefit-road",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagefit-access",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagefit-short",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagefit-right",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "上限を1m超える保管場所を通す",
+    "before": "f.metres <= 2000",
+    "after": "f.metres <= 2001",
+    "caught": [
+      "garagefit-above"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-above",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "distanceOk",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "fits",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "道路外の要件を飛ばす",
+    "before": "['道路外', f.offroad]",
+    "after": "['道路外', 'yes']",
+    "caught": [
+      "garagefit-road"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-road",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fits",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "通行可能な道路からの出入りを不要とする",
+    "before": "['出入り', f.access]",
+    "after": "['出入り', 'yes']",
+    "caught": [
+      "garagefit-access"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-access",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fits",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "はみ出す車も合格とする",
+    "before": "['全体の収容', f.whole]",
+    "after": "['全体の収容', 'yes']",
+    "caught": [
+      "garagefit-short"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-short",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fits",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "使用権原を不要とする",
+    "before": "['使用権原', f.right]",
+    "after": "['使用権原', 'yes']",
+    "caught": [
+      "garagefit-right"
+    ],
+    "differences": [
+      {
+        "id": "garagefit-right",
+        "rule": "garagefit",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "fits",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "登録車の車庫だけの変更と変更なしを入れ替える",
+    "before": "if (f.event === 'parking') return changed(step, change)",
+    "after": "if (f.event === 'same') return changed(step, change)",
+    "caught": [
+      "garageproof-parking",
+      "garageproof-same"
+    ],
+    "differences": [
+      {
+        "id": "garageproof-parking",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "notice",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "days",
+            "expected": 15,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "garageproof-same",
+        "rule": "garageproof",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "notice",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "days",
+            "expected": null,
+            "actual": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "車庫変更の届出期間を1日短くする",
+    "before": "days: 15",
+    "after": "days: 14",
+    "caught": [
+      "garageproof-parking",
+      "garagekei-changed",
+      "garagekei-inward"
+    ],
+    "differences": [
+      {
+        "id": "garageproof-parking",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "garagekei-changed",
+        "rule": "garagekei",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      },
+      {
+        "id": "garagekei-inward",
+        "rule": "garagekei",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 15,
+            "actual": 14
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "登録車の証明を届出で代用する",
+    "before": "{ certificate: 1, notice: 0 }",
+    "after": "{ certificate: 0, notice: 1 }",
+    "caught": [
+      "garageproof-new",
+      "garageproof-base",
+      "garageproof-transfer"
+    ],
+    "differences": [
+      {
+        "id": "garageproof-new",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "notice",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "garageproof-base",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "notice",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "garageproof-transfer",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "notice",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "登録車の対象地域の内外を逆転する",
+    "before": "if (f.zone === 'outside') return outside(step, false)",
+    "after": "if (f.zone === 'inside') return outside(step, false)",
+    "caught": [
+      "garageproof-new",
+      "garageproof-base",
+      "garageproof-transfer",
+      "garageproof-parking",
+      "garageproof-outside"
+    ],
+    "differences": [
+      {
+        "id": "garageproof-new",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garageproof-base",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garageproof-transfer",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garageproof-parking",
+        "rule": "garageproof",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "notice",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "days",
+            "expected": 15,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "garageproof-outside",
+        "rule": "garageproof",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "軽四輪の新規の運行にも変更時の15日を割り当てる",
+    "before": "{ certificate: 0, notice: 1 }",
+    "after": "{ certificate: 0, notice: 1, days: 15 }",
+    "caught": [
+      "garagekei-start"
+    ],
+    "differences": [
+      {
+        "id": "garagekei-start",
+        "rule": "garagekei",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": null,
+            "actual": 15
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage",
+    "title": "転入後の区域の矛盾を通過させる",
+    "before": "if (f.event === 'inward')\n        return review(",
+    "after": "if (f.event === 'start')\n        return review(",
+    "caught": [
+      "garagekei-outside",
+      "garagekei-conflict"
+    ],
+    "differences": [
+      {
+        "id": "garagekei-outside",
+        "rule": "garagekei",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "certificate",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "notice",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "garagekei-conflict",
+        "rule": "garagekei",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
   }
 ]

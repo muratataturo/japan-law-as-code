@@ -18,6 +18,8 @@ export type Example = {
   facts: Facts
   status: Status
   expected: Facts
+  /** Results which must be absent, even if all positive assertions match. */
+  absent?: string[]
   source?: Source
 }
 export function example(

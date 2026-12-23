@@ -535,5 +535,12 @@
   ["use_period_ceiling", ["parkuse"], "車種ごとの期間上限は1・2・3か月に対応する。"],
   ["relief_unconfirmed", ["parkcredit"], "仮納付後に処理中のときや、命令後で運転者の手続が確認できないときは結論を保留する。"],
   ["relief_stages", ["parkcredit"], "所定の3事由があれば、仮納付後の命令なし、命令後未納、命令後既納に応じて返還のみ、取消しのみ、取消しと還付に分かれる。"],
-  ["relief_without_order", ["parkcredit"], "仮納付後に命令しない旨の書面が来た場合の返還は、運転者側の手続に依存しない。"]
+  ["relief_without_order", ["parkcredit"], "仮納付後に命令しない旨の書面が来た場合の返還は、運転者側の手続に依存しない。"],
+  ["garage_distance", ["garagefit"], "直線距離が2,000m以内で道路外・支障のない出入り・全体の収容・使用権原のすべてを満たす場合に限って適合する。"],
+  ["garage_upper_edge", ["garagefit"], "ほかの条件を満たすとき2,000mからの超過が0mなら適合し、正なら適合しない。"],
+  ["garage_nearer", ["garagefit"], "ほかの条件を維持したまま使用の本拠までの距離が短くなっても適合する。"],
+  ["registered_garage_certificate", ["garageproof"], "登録車で証明が必要なのは適用地域内の新規登録と本拠を変える変更・移転登録に限る。"],
+  ["registered_garage_period", ["garageproof"], "登録車の15日間の届出期間は適用地域内の車庫だけの変更に限る。"],
+  ["light_garage_no_certificate", ["garagekei"], "軽四輪の各手続で登録車の証明書を要求しない。"],
+  ["light_garage_period", ["garagekei"], "軽四輪で15日の届出期間が付くのは適用地域内での二種の変更に限り、新規の運行を除く。"]
 ]

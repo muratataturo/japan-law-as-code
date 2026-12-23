@@ -10,6 +10,16 @@ import { decide } from '../src/registry.ts'
 
 // Development examples. They do not measure performance on unseen questions.
 const examples = {
+  'garage-certificate': ['車庫証明はどこに出すの？', '普通車の車庫証明を取るのに必要な書類は何？'],
+  'garage-filing': [
+    '登録車です。保管場所変更届はどこに提出しますか？',
+    '普通車の保管場所届出の書類を確認したい',
+  ],
+  'garage-light': [
+    '軽四輪の車庫の届出の窓口を知りたい',
+    '軽自動車の保管場所の届出書類にはどんなものがありますか',
+  ],
+  'garage-conditions': ['車庫の自認書って何に使うの？', '保管場所の所在図と配置図は何を用意する？'],
   'park-meaning': [
     'まだエンジンをかけたままでも放置車両に当たりますか',
     '路上での放置駐車って何分から？',
@@ -163,15 +173,15 @@ const street = (q: string) =>
   guidesFor(q)
     .filter((x) => 'street' in x)
     .map((x) => x.id)
-test('放置駐車や道路台帳。対象48問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
+test('放置駐車や道路台帳。対象56問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
   assert.deepEqual(Object.keys(streetGuides).sort(), Object.keys(examples).sort())
   assert.deepEqual(
     [examples, combined].map((d) => Object.values(d).flat().length),
-    [48, 12],
+    [56, 12],
   )
   assert.equal(
     new Set([...Object.values(examples).flat(), ...Object.values(combined).flat(), ...outside]).size,
-    100,
+    108,
   )
   for (const [expected, qs] of Object.entries({ ...examples, ...combined })) {
     for (const q of qs.flatMap(variants)) {

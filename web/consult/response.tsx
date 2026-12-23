@@ -1,3 +1,4 @@
+import { StraightLine } from './garage.tsx'
 import { incompleteStart, yearOptions, yearReply } from '../../src/consult/plan/calendar.ts'
 import { GiftOffer } from './gift.tsx'
 import type { PairOffer } from './pay-comparison.tsx'
@@ -200,6 +201,7 @@ export function Response({
           {help}
         </p>
       )}
+      {rule.id === 'garagefit' && id === 'metres' && <StraightLine />}
       {((['svcqual', 'svcfee', 'svcquit'].includes(rule.id) &&
         ['service', 'subject', 'applicability'].includes(id)) ||
         (rule.id === 'cooling' &&

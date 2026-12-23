@@ -1164,3 +1164,15 @@ def main (args : List String) : IO Unit := do
   for s in [:4] do
     for e in [:4] do
       emit "parkcredit" [s,e,parkingRelief s e]
+  for m in [0,1,999,1998,1999,2000,2001,2002,20000,3000000] do
+    for b in [:16] do
+      let ok := garageConditions m (b%2 == 1) (b/2%2 == 1) (b/4%2 == 1) (b/8 == 1)
+      emit "garagefit" [m,b,bit (m ≤ 2000),bit ok]
+  for i in [false,true] do
+    for e in [:5] do
+      let act := regGarage i e
+      emit "garageproof" [bit i,e,act,garageSpan act]
+    for e in [:3] do
+      if i || e != 2 then
+        let act := lightGarage i e
+        emit "garagekei" [bit i,e,act,garageSpan act]
