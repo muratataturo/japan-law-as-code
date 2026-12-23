@@ -1090,3 +1090,32 @@ def main (args : List String) : IO Unit := do
     for n in [1:5001] do
       let p := 1000000 * k + n
       emit "fundtax" [k,p,retirementWithheld p]
+  for pay in [0,1,999,150000,162500,1000000000] do
+    for pen in [0,200,30000,150000,1000000000] do
+      for own in [0,100,70000,1000000000] do
+        for y in [0,1,70000,250000,1000000000] do
+          let t := taxNoticeTotal pay pen own
+          emit "resmatch" [y,pay,pen,own,t,t-y,y-t]
+  for i in [1:10001] do
+    let annual := 100*i
+    let a := annuityHalf annual
+    let s := annual - a
+    emit "resstart" [annual,s,a,s-ownAug s,ownAug s,pensionFirst a,pensionRegular a]
+    emit "resprior" [annual,a,pensionFirst a,pensionRegular a]
+  for age in [:131] do
+    for r in [:3] do
+      for amt in [0,179999,180000,180001,1000000000] do
+        for c in [:3] do
+          for s in [:4] do
+            emit "resqual" [age,r,amt,c,s,pensionQual age r amt c s]
+  for k in [:3] do emit "resmove" [k,pensionAtMove k]
+  for d in [:365] do
+    for base in [300,10000,84000] do
+      for rem in [0,100,200] do
+        let oct := base+rem
+        for a in [0,100,200,oct,oct+100,oct+base,oct+base*2+100,oct+base*3,1000000000] do
+          let times := pensionChanges d
+          let dec := if times == 2 then decAdjusted (a-oct) else base
+          let feb := if times == 2 then febAdjusted (a-oct) else if times == 1 then a - oct - dec else base
+          let total := oct + dec + feb
+          emit "resadjust" [d,base,oct,a,dec,feb,times,a-total,total-a]

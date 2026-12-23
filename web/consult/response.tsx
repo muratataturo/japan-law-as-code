@@ -271,7 +271,9 @@ export function Response({
                 ) : (
                   <span>{o.label}</span>
                 )}
-                {hasCalendar && <small>{String(o.value).replaceAll('-', '/')}</small>}
+                {hasCalendar && !/^\d{4}年\d{1,2}月\d{1,2}日$/.test(o.label) && (
+                  <small>{String(o.value).replaceAll('-', '/')}</small>
+                )}
                 {isChoice &&
                   !place &&
                   !roadChoice &&

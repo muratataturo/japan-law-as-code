@@ -1422,6 +1422,330 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const collectionExamples: ConsultExample[] = [
+  {
+    question:
+      '年金の住民税、前年度の年税額90,400円、今年度の年税額120,000円。仮徴収と本徴収はそれぞれいくら？',
+    expected: ['resprior', 'respension'],
+    fields: {
+      resprior: {
+        applicability: null,
+        priorAnnual: 90400,
+      },
+      respension: {
+        applicability: null,
+        annual: 120000,
+        provisional: null,
+      },
+    },
+  },
+  {
+    question:
+      '住民税の年税額25万円、給与天引き15万円、普通徴収7万円、年金天引き3万円。合計は合ってる？ 年金天引きになる年齢の条件は？',
+    expected: ['resmatch', 'resqual'],
+    fields: {
+      resmatch: {
+        applicability: null,
+        billed: 250000,
+        payrollTax: 150000,
+        pensionTax: 30000,
+        directTax: 70000,
+      },
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+    },
+  },
+  {
+    question:
+      '住民税の年金天引きの条件は？4月1日時点で65歳、老齢基礎年金の年額18万円。初年度の年金分の年税額5万円をどう分けるの？',
+    expected: ['resqual', 'resstart'],
+    fields: {
+      resqual: {
+        ageApril: 65,
+        receiving: null,
+        benefitYear: 180000,
+        careTarget: null,
+        conditions: null,
+      },
+      resstart: {
+        applicability: null,
+        startAnnual: 50000,
+      },
+    },
+  },
+  {
+    question: '年金の住民税で初年度の5回分と、翌年の仮徴収額を比べたい。',
+    expected: ['resstart', 'resprior'],
+    fields: {
+      resstart: {
+        applicability: null,
+        startAnnual: null,
+      },
+      resprior: {
+        applicability: null,
+        priorAnnual: null,
+      },
+    },
+  },
+  {
+    question: '住民税の通知の年額と内訳を照合したい。公的年金からの特別徴収が初めての場合の各回の金額は？',
+    expected: ['resmatch', 'resstart'],
+    fields: {
+      resmatch: {
+        applicability: null,
+        billed: null,
+        payrollTax: null,
+        pensionTax: null,
+        directTax: null,
+      },
+      resstart: {
+        applicability: null,
+        startAnnual: null,
+      },
+    },
+  },
+  {
+    question:
+      '2026年1月2日に引っ越した。令和8年度の住民税はどこに納める？年金からの住民税の特別徴収は転出後も続く？',
+    expected: ['resplace', 'resmove'],
+    fields: {
+      resplace: {
+        applicability: null,
+        fiscal: 2026,
+        moved: '2026-01-02',
+      },
+      resmove: {
+        applicability: null,
+        residenceApril: null,
+      },
+    },
+  },
+  {
+    question:
+      '住民税の年金天引き。前年度の年税額90,400円から仮徴収はいくら？市外へ転出後も引かれる？4月1日は旧住所。',
+    expected: ['resprior', 'resmove'],
+    fields: {
+      resprior: {
+        applicability: null,
+        priorAnnual: 90400,
+      },
+      resmove: {
+        applicability: null,
+        residenceApril: 'old',
+      },
+    },
+  },
+  {
+    question: '市民税はどんな人が年金から特別徴収されますか。4月1日に転居したらいつまで天引き？',
+    expected: ['resqual', 'resmove'],
+    fields: {
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+      resmove: {
+        applicability: null,
+        residenceApril: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万円のそれぞれの税金と、住民税の年金天引きが転出後に止まる月を知りたい',
+    expected: ['salary', 'resmove'],
+    fields: {
+      resmove: {
+        applicability: null,
+        residenceApril: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円のそれぞれの税金は？ 住民税の年金天引きの主な条件を教えて',
+    expected: ['salary', 'resqual'],
+    fields: {
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '給与年収5000万円の税金を教えて。住民税の通知の年税額と内訳を照合したい。',
+    expected: ['salary', 'resmatch'],
+    fields: {
+      resmatch: {
+        applicability: null,
+        billed: null,
+        payrollTax: null,
+        pensionTax: null,
+        directTax: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '年収5000万円の各税と、年金特別徴収の税額変更後の12月と2月の金額を計算して。変更日は令和8年10月10日。',
+    expected: ['salary', 'resadjust'],
+    fields: {
+      resadjust: {
+        applicability: null,
+        revisedOn: '2026-10-10',
+        oldOct: null,
+        oldDec: null,
+        oldFeb: null,
+        newAutumn: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '住民税の年金天引きの本徴収額が変更されたらいつから反映される？市外へ転居したら天引きはいつまで？',
+    expected: ['resadjust', 'resmove'],
+    fields: {
+      resadjust: {
+        applicability: null,
+        revisedOn: null,
+        oldOct: null,
+        oldDec: null,
+        oldFeb: null,
+        newAutumn: null,
+      },
+      resmove: {
+        applicability: null,
+        residenceApril: null,
+      },
+    },
+  },
+  {
+    question: '年金の住民税の特別徴収は何歳から？本徴収税額の変更日は2026年12月11日。変更後の差額はいくら？',
+    expected: ['resqual', 'resadjust'],
+    fields: {
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+      resadjust: {
+        applicability: null,
+        revisedOn: '2026-12-11',
+        oldOct: null,
+        oldDec: null,
+        oldFeb: null,
+        newAutumn: null,
+      },
+    },
+  },
+  {
+    question: '住民税の年金天引きの税額変更後の差額。年税額と内訳の照合もしたい。',
+    expected: ['resadjust', 'resmatch'],
+    fields: {
+      resadjust: {
+        applicability: null,
+        revisedOn: null,
+        oldOct: null,
+        oldDec: null,
+        oldFeb: null,
+        newAutumn: null,
+      },
+      resmatch: {
+        applicability: null,
+        billed: null,
+        payrollTax: null,
+        pensionTax: null,
+        directTax: null,
+      },
+    },
+  },
+  {
+    question: '引っ越した年の住民税はどこに納める？住民税の年税額と給与天引き・納付書の合計を照合したい。',
+    expected: ['resplace', 'resmatch'],
+    fields: {
+      resplace: {
+        applicability: null,
+        fiscal: null,
+        moved: null,
+      },
+      resmatch: {
+        applicability: null,
+        billed: null,
+        payrollTax: null,
+        pensionTax: null,
+        directTax: null,
+      },
+    },
+  },
+  {
+    question: '住民税の年金特別徴収の初年度はいついくらずつ？また、転出後の住民税の年金天引きはいつまで？',
+    expected: ['resstart', 'resmove'],
+    fields: {
+      resstart: {
+        applicability: null,
+        startAnnual: null,
+      },
+      resmove: {
+        applicability: null,
+        residenceApril: null,
+      },
+    },
+  },
+  {
+    question: '年金の住民税の特別徴収の対象者と、4月6月8月に引く仮徴収額を教えて。',
+    expected: ['resqual', 'resprior'],
+    fields: {
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+      resprior: {
+        applicability: null,
+        priorAnnual: null,
+      },
+    },
+  },
+  {
+    question: '年金天引きの住民税で対象になる年齢と、仮徴収と本徴収それぞれの金額を知りたい',
+    expected: ['resqual', 'resprior', 'respension'],
+    fields: {
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+      resprior: {
+        applicability: null,
+        priorAnnual: null,
+      },
+      respension: {
+        applicability: null,
+        annual: null,
+        provisional: null,
+      },
+    },
+  },
+]
+
 export const insolvencyExamples: ConsultExample[] = [
   {
     question:
@@ -6785,6 +7109,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...collectionExamples,
   ...insolvencyExamples,
   ...workDialogueExamples,
   ...averageExamples,

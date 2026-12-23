@@ -9247,7 +9247,8 @@
       "respay-first",
       "respay-second",
       "respay-edge",
-      "respension-round"
+      "respension-round",
+      "respension-kuma"
     ],
     "differences": [
       {
@@ -9369,6 +9370,21 @@
             "actual": 9900
           }
         ]
+      },
+      {
+        "id": "respension-kuma",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 25000,
+            "actual": 24900
+          }
+        ]
       }
     ]
   },
@@ -9380,7 +9396,8 @@
     "caught": [
       "respension-ordinary",
       "respension-round",
-      "respension-equal"
+      "respension-equal",
+      "respension-kuma"
     ],
     "differences": [
       {
@@ -9455,6 +9472,31 @@
             "key": "total",
             "expected": 0,
             "actual": 108000
+          }
+        ]
+      },
+      {
+        "id": "respension-kuma",
+        "rule": "respension",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 25000,
+            "actual": 55200
+          },
+          {
+            "key": "later",
+            "expected": 24900,
+            "actual": 55000
+          },
+          {
+            "key": "total",
+            "expected": 74800,
+            "actual": 165200
           }
         ]
       }
@@ -22065,6 +22107,1276 @@
             "key": "paymentYen",
             "expected": 16000,
             "actual": 15999
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "年金の特別徴収額を合計しない",
+    "before": "payrollTax + pensionTax + directTax",
+    "after": "payrollTax + directTax",
+    "caught": [
+      "resmatch-mito",
+      "resmatch-no-slip",
+      "resmatch-excess",
+      "resmatch-less",
+      "resmatch-wrong-month"
+    ],
+    "differences": [
+      {
+        "id": "resmatch-mito",
+        "rule": "resmatch",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sum",
+            "expected": 250000,
+            "actual": 220000
+          },
+          {
+            "key": "gap",
+            "expected": 0,
+            "actual": -30000
+          }
+        ]
+      },
+      {
+        "id": "resmatch-no-slip",
+        "rule": "resmatch",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sum",
+            "expected": 180000,
+            "actual": 150000
+          },
+          {
+            "key": "gap",
+            "expected": 0,
+            "actual": -30000
+          }
+        ]
+      },
+      {
+        "id": "resmatch-excess",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sum",
+            "expected": 250000,
+            "actual": 220000
+          },
+          {
+            "key": "gap",
+            "expected": 100,
+            "actual": -29900
+          }
+        ]
+      },
+      {
+        "id": "resmatch-less",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sum",
+            "expected": 250000,
+            "actual": 220000
+          },
+          {
+            "key": "gap",
+            "expected": -100,
+            "actual": -30100
+          }
+        ]
+      },
+      {
+        "id": "resmatch-wrong-month",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sum",
+            "expected": 112500,
+            "actual": 82500
+          },
+          {
+            "key": "gap",
+            "expected": -137500,
+            "actual": -167500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "年税額より多い内訳を少ないとする",
+    "before": "gap = sum - billed",
+    "after": "gap = billed - sum",
+    "caught": [
+      "resmatch-excess",
+      "resmatch-less",
+      "resmatch-wrong-month"
+    ],
+    "differences": [
+      {
+        "id": "resmatch-excess",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "gap",
+            "expected": 100,
+            "actual": -100
+          }
+        ]
+      },
+      {
+        "id": "resmatch-less",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "gap",
+            "expected": -100,
+            "actual": 100
+          }
+        ]
+      },
+      {
+        "id": "resmatch-wrong-month",
+        "rule": "resmatch",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "gap",
+            "expected": -137500,
+            "actual": 137500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "年税額の半分に出た50円を切り上げる",
+    "before": "annual / 200",
+    "after": "(annual + 100) / 200",
+    "caught": [
+      "resstart-odd",
+      "resstart-just",
+      "resprior-hundred",
+      "resprior-small"
+    ],
+    "differences": [
+      {
+        "id": "resstart-odd",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "spring",
+            "expected": 25100,
+            "actual": 25000
+          },
+          {
+            "key": "autumn",
+            "expected": 25000,
+            "actual": 25100
+          },
+          {
+            "key": "june",
+            "expected": 13100,
+            "actual": 13000
+          },
+          {
+            "key": "october",
+            "expected": 8400,
+            "actual": 8500
+          }
+        ]
+      },
+      {
+        "id": "resstart-just",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "spring",
+            "expected": 2000,
+            "actual": null
+          },
+          {
+            "key": "autumn",
+            "expected": 1900,
+            "actual": null
+          },
+          {
+            "key": "june",
+            "expected": 1000,
+            "actual": null
+          },
+          {
+            "key": "august",
+            "expected": 1000,
+            "actual": null
+          },
+          {
+            "key": "october",
+            "expected": 700,
+            "actual": null
+          },
+          {
+            "key": "december",
+            "expected": 600,
+            "actual": null
+          },
+          {
+            "key": "february",
+            "expected": 600,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "resprior-hundred",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "provisional",
+            "expected": 45200,
+            "actual": 45300
+          },
+          {
+            "key": "april",
+            "expected": 15200,
+            "actual": 15100
+          },
+          {
+            "key": "june",
+            "expected": 15000,
+            "actual": 15100
+          },
+          {
+            "key": "august",
+            "expected": 15000,
+            "actual": 15100
+          }
+        ]
+      },
+      {
+        "id": "resprior-small",
+        "rule": "resprior",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "端数を初回に寄せず後続月を切り上げる",
+    "before": "tax / (parts * unit)",
+    "after": "(tax + parts * unit - 1) / (parts * unit)",
+    "caught": [
+      "resstart-mito",
+      "resstart-kuma",
+      "resstart-odd",
+      "resstart-just",
+      "resprior-kuma",
+      "resprior-hundred",
+      "resadjust-oct10"
+    ],
+    "differences": [
+      {
+        "id": "resstart-mito",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 13000,
+            "actual": 12000
+          },
+          {
+            "key": "august",
+            "expected": 12000,
+            "actual": 13000
+          },
+          {
+            "key": "october",
+            "expected": 8400,
+            "actual": 8200
+          },
+          {
+            "key": "december",
+            "expected": 8300,
+            "actual": 8400
+          },
+          {
+            "key": "february",
+            "expected": 8300,
+            "actual": 8400
+          }
+        ]
+      },
+      {
+        "id": "resstart-kuma",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 22200,
+            "actual": 21200
+          },
+          {
+            "key": "august",
+            "expected": 21000,
+            "actual": 22000
+          }
+        ]
+      },
+      {
+        "id": "resstart-odd",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 13100,
+            "actual": 12100
+          },
+          {
+            "key": "august",
+            "expected": 12000,
+            "actual": 13000
+          },
+          {
+            "key": "october",
+            "expected": 8400,
+            "actual": 8200
+          },
+          {
+            "key": "december",
+            "expected": 8300,
+            "actual": 8400
+          },
+          {
+            "key": "february",
+            "expected": 8300,
+            "actual": 8400
+          }
+        ]
+      },
+      {
+        "id": "resstart-just",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "october",
+            "expected": 700,
+            "actual": 500
+          },
+          {
+            "key": "december",
+            "expected": 600,
+            "actual": 700
+          },
+          {
+            "key": "february",
+            "expected": 600,
+            "actual": 700
+          }
+        ]
+      },
+      {
+        "id": "resprior-kuma",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 15200,
+            "actual": 15000
+          },
+          {
+            "key": "june",
+            "expected": 15000,
+            "actual": 15100
+          },
+          {
+            "key": "august",
+            "expected": 15000,
+            "actual": 15100
+          }
+        ]
+      },
+      {
+        "id": "resprior-hundred",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 15200,
+            "actual": 15000
+          },
+          {
+            "key": "june",
+            "expected": 15000,
+            "actual": 15100
+          },
+          {
+            "key": "august",
+            "expected": 15000,
+            "actual": 15100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-oct10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "december",
+            "expected": 11100,
+            "actual": 11000
+          },
+          {
+            "key": "february",
+            "expected": 11000,
+            "actual": 11100
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "普通徴収も100円刻みで分割する",
+    "before": "splitTax(spring, 2, 1000",
+    "after": "splitTax(spring, 2, 100",
+    "caught": [
+      "resstart-mito",
+      "resstart-kuma",
+      "resstart-odd"
+    ],
+    "differences": [
+      {
+        "id": "resstart-mito",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 13000,
+            "actual": 12500
+          },
+          {
+            "key": "august",
+            "expected": 12000,
+            "actual": 12500
+          }
+        ]
+      },
+      {
+        "id": "resstart-kuma",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 22200,
+            "actual": 21600
+          },
+          {
+            "key": "august",
+            "expected": 21000,
+            "actual": 21600
+          }
+        ]
+      },
+      {
+        "id": "resstart-odd",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "june",
+            "expected": 13100,
+            "actual": 12600
+          },
+          {
+            "key": "august",
+            "expected": 12000,
+            "actual": 12500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "年金からの本徴収を1,000円刻みで分ける",
+    "before": "splitTax(autumn, 3, 100",
+    "after": "splitTax(autumn, 3, 1000",
+    "caught": [
+      "resstart-mito",
+      "resstart-kuma",
+      "resstart-odd",
+      "resstart-just"
+    ],
+    "differences": [
+      {
+        "id": "resstart-mito",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "october",
+            "expected": 8400,
+            "actual": 9000
+          },
+          {
+            "key": "december",
+            "expected": 8300,
+            "actual": 8000
+          },
+          {
+            "key": "february",
+            "expected": 8300,
+            "actual": 8000
+          }
+        ]
+      },
+      {
+        "id": "resstart-kuma",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "october",
+            "expected": 14400,
+            "actual": 15200
+          },
+          {
+            "key": "december",
+            "expected": 14400,
+            "actual": 14000
+          },
+          {
+            "key": "february",
+            "expected": 14400,
+            "actual": 14000
+          }
+        ]
+      },
+      {
+        "id": "resstart-odd",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "october",
+            "expected": 8400,
+            "actual": 9000
+          },
+          {
+            "key": "december",
+            "expected": 8300,
+            "actual": 8000
+          },
+          {
+            "key": "february",
+            "expected": 8300,
+            "actual": 8000
+          }
+        ]
+      },
+      {
+        "id": "resstart-just",
+        "rule": "resstart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "october",
+            "expected": 700,
+            "actual": 1900
+          },
+          {
+            "key": "december",
+            "expected": 600,
+            "actual": 0
+          },
+          {
+            "key": "february",
+            "expected": 600,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "仮徴収を2回に分ける",
+    "before": "splitTax(estimate, 3, 100",
+    "after": "splitTax(estimate, 2, 100",
+    "caught": [
+      "resprior-kuma",
+      "resprior-aligned",
+      "resprior-hundred",
+      "resprior-minimum"
+    ],
+    "differences": [
+      {
+        "id": "resprior-kuma",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 15200,
+            "actual": 22600
+          },
+          {
+            "key": "june",
+            "expected": 15000,
+            "actual": 22600
+          },
+          {
+            "key": "august",
+            "expected": 15000,
+            "actual": 22600
+          }
+        ]
+      },
+      {
+        "id": "resprior-aligned",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 10000,
+            "actual": 15000
+          },
+          {
+            "key": "june",
+            "expected": 10000,
+            "actual": 15000
+          },
+          {
+            "key": "august",
+            "expected": 10000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "resprior-hundred",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 15200,
+            "actual": 22600
+          },
+          {
+            "key": "june",
+            "expected": 15000,
+            "actual": 22600
+          },
+          {
+            "key": "august",
+            "expected": 15000,
+            "actual": 22600
+          }
+        ]
+      },
+      {
+        "id": "resprior-minimum",
+        "rule": "resprior",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "april",
+            "expected": 100,
+            "actual": 200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "4月1日時点で65歳の人を除く",
+    "before": "if (ageApril !== undefined && ageApril < 65)",
+    "after": "if (ageApril !== undefined && ageApril <= 65)",
+    "caught": [
+      "resqual-threshold",
+      "resqual-stop"
+    ],
+    "differences": [
+      {
+        "id": "resqual-threshold",
+        "rule": "resqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "resqual-stop",
+        "rule": "resqual",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "年額18万円ちょうどを除く",
+    "before": "if (benefitYear < 180000)",
+    "after": "if (benefitYear <= 180000)",
+    "caught": [
+      "resqual-threshold",
+      "resqual-stop"
+    ],
+    "differences": [
+      {
+        "id": "resqual-threshold",
+        "rule": "resqual",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "qualifies",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "resqual-stop",
+        "rule": "resqual",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "4月1日の住所と10月分の扱いを逆にする",
+    "before": "const continues = residenceApril === 'old'",
+    "after": "const continues = residenceApril === 'new'",
+    "caught": [
+      "resmove-before",
+      "resmove-after"
+    ],
+    "differences": [
+      {
+        "id": "resmove-before",
+        "rule": "resmove",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "8月",
+            "actual": "翌年2月"
+          },
+          {
+            "key": "autumnRoute",
+            "expected": "普通徴収",
+            "actual": "年金天引き"
+          }
+        ]
+      },
+      {
+        "id": "resmove-after",
+        "rule": "resmove",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "翌年2月",
+            "actual": "8月"
+          },
+          {
+            "key": "autumnRoute",
+            "expected": "年金天引き",
+            "actual": "普通徴収"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "10月10日変更を翌2月だけで調整する",
+    "before": "revisedOn <= '2026-10-10'",
+    "after": "revisedOn < '2026-10-10'",
+    "caught": [
+      "resadjust-oct10"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-oct10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "december",
+            "expected": 11100,
+            "actual": 10000
+          },
+          {
+            "key": "february",
+            "expected": 11000,
+            "actual": 12100
+          },
+          {
+            "key": "adjusted",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "12月10日変更で年金本徴収額を変えない",
+    "before": "revisedOn <= '2026-12-10'",
+    "after": "revisedOn < '2026-12-10'",
+    "caught": [
+      "resadjust-dec10"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-dec10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 12100,
+            "actual": 10000
+          },
+          {
+            "key": "ordinary",
+            "expected": 0,
+            "actual": 2100
+          },
+          {
+            "key": "adjusted",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "翌2月の再計算で12月徴収額の控除を忘れる",
+    "before": "count === 1 ? oldOct + oldDec",
+    "after": "count === 1 ? oldOct",
+    "caught": [
+      "resadjust-oct11",
+      "resadjust-dec10",
+      "resadjust-equal",
+      "resadjust-zero"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-oct11",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 12100,
+            "actual": 22100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-dec10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 12100,
+            "actual": 22100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-equal",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 0,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "resadjust-zero",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 20000,
+            "actual": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "変更後に負の額を天引きする",
+    "before": "rest = Math.max(0, delta)",
+    "after": "rest = delta",
+    "caught": [
+      "resadjust-reduced",
+      "resadjust-zero",
+      "resadjust-excess"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-reduced",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 0,
+            "actual": -100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-zero",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "february",
+            "expected": 0,
+            "actual": -20000
+          }
+        ]
+      },
+      {
+        "id": "resadjust-excess",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ordinary",
+            "expected": 0,
+            "actual": -3000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "期間後の増額を普通徴収に回さない",
+    "before": "const ordinary = count === 0 ? rest : 0",
+    "after": "const ordinary = 0",
+    "caught": [
+      "resadjust-dec11"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-dec11",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ordinary",
+            "expected": 2100,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "collection",
+    "title": "既徴収予定額との過不足を逆にする",
+    "before": "excess = Math.max(0, -delta)",
+    "after": "excess = Math.max(0, delta)",
+    "caught": [
+      "resadjust-oct10",
+      "resadjust-oct11",
+      "resadjust-dec10",
+      "resadjust-dec11",
+      "resadjust-reduced",
+      "resadjust-zero",
+      "resadjust-excess"
+    ],
+    "differences": [
+      {
+        "id": "resadjust-oct10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 22100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-oct11",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 12100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-dec10",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 12100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-dec11",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 0,
+            "actual": 2100
+          }
+        ]
+      },
+      {
+        "id": "resadjust-reduced",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 100,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "resadjust-zero",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 20000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "resadjust-excess",
+        "rule": "resadjust",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excess",
+            "expected": 3000,
+            "actual": 0
           }
         ]
       }

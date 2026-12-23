@@ -3,6 +3,7 @@ import {
   acknowledgeReview,
   begin,
   focusTopic,
+  offers,
   confirm,
   respond,
   itemFor,
@@ -26,9 +27,15 @@ export async function replayJourney(sample: Journey, engine: string, consult: st
   for (const example of items) {
     plan = focusTopic(plan, example.rule)
     const from = sample.reuse?.[example.rule]
-    if (from) plan = reuse(plan, from)
+    let pending = from
     const questions: string[] = []
     while (true) {
+      // Eligibility can depend on a preceding answer, e.g. the three
+      // deductions must be confirmed before reusing a pension estimate.
+      if (pending && offers(plan).some((offer) => offer.from === pending)) {
+        plan = reuse(plan, pending)
+        pending = undefined
+      }
       const { key, stage, decision } = progress(itemFor(plan).session)
       if (decision.status === 'invalid' || stage === 'ready' || stage === 'review') {
         if (
@@ -46,6 +53,7 @@ export async function replayJourney(sample: Journey, engine: string, consult: st
       questions.push(key)
       plan = respond(plan, key, example.facts[key])
     }
+    if (pending) throw Error('確認後も引き継ぎ候補がありません。' + example.id)
     turns.push({ example: example.id, rule: example.rule, questions, status: example.status, from })
   }
   const record = await issueLinked(confirmedInputs(plan), engine, consult)

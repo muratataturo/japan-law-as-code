@@ -107,6 +107,8 @@ export const additionalVolumes = {
   laborRelations: '321AC0000000025',
   wageBankruptcy: '351CO0000000169',
   wageSecurityRules: '351M50002000026',
+  localTaxOrder: '325CO0000000245',
+  localTaxRules: '329M50000002023',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

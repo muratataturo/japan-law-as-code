@@ -3538,4 +3538,124 @@ theorem retirement_withheld_monotone (x y : Nat) (h : x ≤ y) :
 
 theorem retirement_national_example : retirementWithheld 8000000 = 1633600 := by decide
 
+-- 年金特別徴収の検算。金額は円、徴収区分・年齢・徴収月・通知額の確認は前提。
+def taxNoticeTotal (pay ann own : Nat) := pay + ann + own
+
+theorem tax_notice_difference (y a b c : Nat) :
+    let t := taxNoticeTotal a b c
+    t + (y - t) = y + (t - y) ∧ (t - y = 0 ↔ t ≤ y) := by
+  unfold taxNoticeTotal
+  omega
+
+theorem tax_notice_reconcile (a b c : Nat) :
+    taxNoticeTotal a b c = taxNoticeTotal c a b ∧
+    taxNoticeTotal a b c - taxNoticeTotal a b 0 = c := by
+  unfold taxNoticeTotal
+  omega
+
+theorem tax_notice_example : taxNoticeTotal 150000 30000 70000 = 250000 := by decide
+
+def annuityHalf (y : Nat) := max 100 (y / 200 * 100)
+def ownAug (n : Nat) := n / 2000 * 1000
+def pensionRegular (n : Nat) := n / 300 * 100
+def pensionFirst (n : Nat) := n - 2 * pensionRegular n
+
+theorem pension_half_floor (y : Nat) (h : 200 ≤ y) :
+    2 * annuityHalf y ≤ y ∧ y < 2 * (annuityHalf y + 100) ∧ annuityHalf y % 100 = 0 := by
+  unfold annuityHalf
+  omega
+
+theorem pension_half_minimum (y : Nat) (h : y < 200) : annuityHalf y = 100 := by
+  unfold annuityHalf
+  omega
+
+theorem pension_half_remainder (y : Nat) (h : 100 ≤ y) :
+    y - annuityHalf y + annuityHalf y = y := by
+  unfold annuityHalf
+  omega
+
+theorem pension_three_payments (n : Nat) :
+    pensionFirst n + pensionRegular n + pensionRegular n = n ∧
+    pensionRegular n ≤ pensionFirst n ∧ pensionFirst n < pensionRegular n + 300 := by
+  unfold pensionFirst pensionRegular
+  omega
+
+theorem pension_ordinary_first (n : Nat) :
+    n - ownAug n + ownAug n = n ∧ ownAug n ≤ n - ownAug n ∧
+    n - ownAug n < ownAug n + 2000 ∧ ownAug n % 1000 = 0 := by
+  unfold ownAug
+  omega
+
+theorem pension_five_conserved (y : Nat) (h : y ≥ 100) :
+    let a := annuityHalf y
+    let s := y - a
+    s - ownAug s + ownAug s + pensionFirst a + pensionRegular a + pensionRegular a = y := by
+  have one := pension_ordinary_first (y - annuityHalf y)
+  have two := pension_three_payments (annuityHalf y)
+  have three := pension_half_remainder y h
+  omega
+
+theorem pension_provisional_odd (q : Nat) (h : 1 ≤ q) :
+    annuityHalf (200 * q + 100) = 100 * q := by
+  unfold annuityHalf
+  omega
+
+theorem pension_civic_example :
+    annuityHalf 50000 = 25000 ∧ ownAug 25000 = 12000 ∧
+    pensionFirst 25000 = 8400 ∧ pensionRegular 25000 = 8300 := by decide
+
+theorem pension_spring_example :
+    annuityHalf 90400 = 45200 ∧ pensionFirst 45200 = 15200 ∧ pensionRegular 45200 = 15000 := by decide
+
+-- 0: 対象外、1: 主な条件を満たす、2: 未確定。支給、介護保険、その他の条件の順。
+def pensionQual (age receipt amount care situation : Nat) : Nat :=
+  if age < 65 then 0 else if receipt ≠ 0 then (if receipt = 1 then 0 else 2)
+  else if amount < 180000 then 0 else if care ≠ 0 then (if care = 1 then 0 else 2)
+  else if situation = 0 then 1 else if situation = 3 then 2 else 0
+
+theorem pension_qual_necessary (a r b c s : Nat) :
+    pensionQual a r b c s = 1 ↔ a ≥ 65 ∧ r = 0 ∧ b ≥ 180000 ∧ c = 0 ∧ s = 0 := by
+  unfold pensionQual
+  repeat' first | omega | split
+
+theorem pension_qual_boundary :
+    pensionQual 65 0 180000 0 0 = 1 ∧ pensionQual 64 0 180000 0 0 = 0 ∧
+    pensionQual 65 0 179999 0 0 = 0 ∧ pensionQual 65 0 180000 2 0 = 2 := by decide
+
+def pensionAtMove (municipality : Nat) : Nat :=
+  if municipality = 0 then 1 else if municipality = 1 then 0 else 2
+
+theorem pension_move_april (k : Nat) :
+    (pensionAtMove k = 1 ↔ k = 0) ∧ (pensionAtMove k = 0 ↔ k = 1) ∧
+    (pensionAtMove k = 2 ↔ 1 < k) := by
+  unfold pensionAtMove
+  repeat' first | omega | split
+
+-- 税額変更日を4月1日からの経過日数で表す。10月10日は192、12月10日は253。
+def pensionChanges (d : Nat) := if d < 193 then 2 else if d < 254 then 1 else 0
+def febAdjusted (r : Nat) := r / 200 * 100
+def decAdjusted (r : Nat) := r - febAdjusted r
+
+theorem pension_change_windows (d : Nat) :
+    (pensionChanges d = 2 ↔ d ≤ 192) ∧
+    (pensionChanges d = 1 ↔ 193 ≤ d ∧ d ≤ 253) ∧
+    (pensionChanges d = 0 ↔ 254 ≤ d) := by
+  unfold pensionChanges
+  repeat' first | omega | split
+
+theorem pension_adjust_both (updated october : Nat) :
+    let r := updated - october
+    october + decAdjusted r + febAdjusted r = updated + (october - updated) ∧
+    febAdjusted r ≤ decAdjusted r ∧ decAdjusted r < febAdjusted r + 200 := by
+  unfold decAdjusted febAdjusted
+  omega
+
+theorem pension_adjust_last (updated oct dec : Nat) :
+    oct + dec + (updated - (oct + dec)) = updated + (oct + dec - updated) := by omega
+
+theorem pension_adjust_fixed (updated oct dec feb : Nat) :
+    let unchanged := oct + dec + feb
+    unchanged + (updated - unchanged) = updated + (unchanged - updated) ∧
+    (updated - unchanged = 0 ∨ unchanged - updated = 0) := by omega
+
 end JapanLaw

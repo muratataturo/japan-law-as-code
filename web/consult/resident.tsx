@@ -1,5 +1,7 @@
 import { ArrowRight, CalendarDays, Check, ChevronDown, MapPin } from 'lucide-react'
 import type { Plan } from '../../src/consult/plan/index.ts'
+import { CollectionResult } from './collection-result.tsx'
+import { collectionIds } from '../../src/router/collection.ts'
 import { progress } from '../../src/consult/dialog.ts'
 import type { Decision, Facts } from '../../src/engine.ts'
 import { displayDate } from '../../src/rules/dates.ts'
@@ -28,6 +30,7 @@ const periods = {
 }
 type Props = { decision: Decision; facts: Facts }
 export function ResidentResult({ decision: d, facts }: Props) {
+  if (collectionIds.has(d.rule)) return <CollectionResult decision={d} facts={facts} />
   if (d.status !== 'calculated') return null
   const { rule, values: v } = d
   if (rule === 'resplace') {
@@ -186,6 +189,14 @@ export function ResidentNext({
   const next = guides
     .filter((g) => !g.view?.match(/^tax-(?:bill-share|payroll-share|annuity-share|job-change)$/))
     .flatMap((g) => (Object.hasOwn(links, g.id) ? [links[g.id]] : []))
+  if (guides.some((g) => g.view?.match(/^tax-(?:bill|payroll|annuity)-share$/)))
+    next.unshift(['resmatch', '通知の年額を照合する'])
+  if (guides.some((g) => g.view === 'tax-bill-share'))
+    next.push(['resstart', '年金天引き初年度の5回分を計算'])
+  if (guides.some((g) => g.id === 'resident-pension' && !g.view)) {
+    next.unshift(['resqual', '対象になる条件を確認'])
+    next.push(['resstart', '初年度の5回分を計算'], ['resprior', '4・6・8月の仮徴収を計算'])
+  }
   if (!next.length) return null
   return (
     <div className="municipal-next" role="group" aria-label="条件を入力して確認">
@@ -200,6 +211,8 @@ export function ResidentNext({
 }
 
 export function matchesResidentGuide(guide: string, rule: string) {
+  if (guide === 'resident-pension' && collectionIds.has(rule)) return true
+  if (rule === 'resmatch' && (guide === 'resident-direct' || guide === 'resident-salary')) return true
   return Object.hasOwn(links, guide) && links[guide][0] === rule
 }
 

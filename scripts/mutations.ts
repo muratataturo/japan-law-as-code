@@ -1561,6 +1561,72 @@ const changes = [
     'wageOwed !== undefined && exitOwed !== undefined && base === total ? Math.floor(wageOwed * 0.8) + Math.floor(exitOwed * 0.8) : Math.floor((base * 4) / 5)',
     '合算する前に定期賃金と退職手当を別々に8割にして端数を捨てる',
   ],
+  [
+    'collection',
+    'payrollTax + pensionTax + directTax',
+    'payrollTax + directTax',
+    '年金の特別徴収額を合計しない',
+  ],
+  ['collection', 'gap = sum - billed', 'gap = billed - sum', '年税額より多い内訳を少ないとする'],
+  ['collection', 'annual / 200', '(annual + 100) / 200', '年税額の半分に出た50円を切り上げる'],
+  [
+    'collection',
+    'tax / (parts * unit)',
+    '(tax + parts * unit - 1) / (parts * unit)',
+    '端数を初回に寄せず後続月を切り上げる',
+  ],
+  ['collection', 'splitTax(spring, 2, 1000', 'splitTax(spring, 2, 100', '普通徴収も100円刻みで分割する'],
+  [
+    'collection',
+    'splitTax(autumn, 3, 100',
+    'splitTax(autumn, 3, 1000',
+    '年金からの本徴収を1,000円刻みで分ける',
+  ],
+  ['collection', 'splitTax(estimate, 3, 100', 'splitTax(estimate, 2, 100', '仮徴収を2回に分ける'],
+  [
+    'collection',
+    'if (ageApril !== undefined && ageApril < 65)',
+    'if (ageApril !== undefined && ageApril <= 65)',
+    '4月1日時点で65歳の人を除く',
+  ],
+  ['collection', 'if (benefitYear < 180000)', 'if (benefitYear <= 180000)', '年額18万円ちょうどを除く'],
+  [
+    'collection',
+    "const continues = residenceApril === 'old'",
+    "const continues = residenceApril === 'new'",
+    '4月1日の住所と10月分の扱いを逆にする',
+  ],
+  [
+    'collection',
+    "revisedOn <= '2026-10-10'",
+    "revisedOn < '2026-10-10'",
+    '10月10日変更を翌2月だけで調整する',
+  ],
+  [
+    'collection',
+    "revisedOn <= '2026-12-10'",
+    "revisedOn < '2026-12-10'",
+    '12月10日変更で年金本徴収額を変えない',
+  ],
+  [
+    'collection',
+    'count === 1 ? oldOct + oldDec',
+    'count === 1 ? oldOct',
+    '翌2月の再計算で12月徴収額の控除を忘れる',
+  ],
+  ['collection', 'rest = Math.max(0, delta)', 'rest = delta', '変更後に負の額を天引きする'],
+  [
+    'collection',
+    'const ordinary = count === 0 ? rest : 0',
+    'const ordinary = 0',
+    '期間後の増額を普通徴収に回さない',
+  ],
+  [
+    'collection',
+    'excess = Math.max(0, -delta)',
+    'excess = Math.max(0, delta)',
+    '既徴収予定額との過不足を逆にする',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

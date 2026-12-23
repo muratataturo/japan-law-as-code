@@ -28,14 +28,16 @@ export async function walkCompound(page: Page, j: Journey) {
     await button.click()
     await expect(page.locator('.ask-topic')).toHaveText(rule.name)
     const from = j.reuse?.[e.rule]
-    if (from) {
-      const offer = page.locator('.plan-offer').filter({ hasText: topicRule(from)!.name })
-      await expect(offer).toHaveCount(1)
-      await offer.locator('button').click()
-    }
+    let offer = from ? page.locator('.plan-offer').filter({ hasText: topicRule(from)!.name }) : undefined
     const step = page.locator('.ask-list [aria-current="step"]')
     const questions: string[] = []
     while (await step.count()) {
+      if (offer && (await offer.count())) {
+        await expect(offer).toHaveCount(1)
+        await offer.locator('button').click()
+        offer = undefined
+        continue
+      }
       if (await page.locator('.ask-problem').count()) break
       const key = (await step.getAttribute('data-fact'))!
       expect(questions, j.id + ' ' + e.id).not.toContain(key)
@@ -77,6 +79,7 @@ export async function walkCompound(page: Page, j: Journey) {
       await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
       e.id,
     ).toBeLessThanOrEqual(0)
+    expect(offer === undefined, j.id + ' ' + e.id + ' 引き継ぎ未実行').toBe(true)
     turns.push({ example: e.id, rule: e.rule, questions, status: e.status, from })
     await page.locator('.plan-switch').click()
     await expect(button).toBeVisible()

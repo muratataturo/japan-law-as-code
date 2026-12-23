@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 485,
-  "rows": 2348290,
+  "theorems": 504,
+  "rows": 2422038,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -276,7 +276,13 @@
     "funditem": 4324,
     "fundsum": 2358,
     "paylate": 9720,
-    "fundtax": 15000
+    "fundtax": 15000,
+    "resmatch": 600,
+    "resstart": 10000,
+    "resprior": 10000,
+    "resqual": 23580,
+    "resmove": 3,
+    "resadjust": 29565
   },
   "byRule": {
     "accassist": 5,
@@ -513,11 +519,17 @@
     "renounce": 2191,
     "repass": 3000,
     "reportharm": 72,
+    "resadjust": 29565,
     "resbill": 9961,
     "resexit": 12000,
+    "resmatch": 600,
+    "resmove": 3,
     "respay": 9989,
     "respension": 50000,
     "resplace": 995,
+    "resprior": 10000,
+    "resqual": 23580,
+    "resstart": 10000,
     "retirement": 125,
     "ritualasset": 3,
     "schoolbus": 3,
@@ -570,6 +582,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "6550e07a4235a291ef68c4c3268ab593e54ec09eb2b18890c346100895df7bb4",
-  "witnessHash": "a0bb65fa1a479f607a141a7aec711efcdfab1453ece8b375ca852b3bdd04cdea"
+  "proofHash": "227b672592c74a47a6505a17decbe96c6ff86044ddfb62e43205e6e12ebe2e1e",
+  "witnessHash": "32a5514aeedbdd615d22e2575290ca901b00187ec5bf37c80fad98289b8182db"
 }

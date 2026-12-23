@@ -26,7 +26,7 @@ const groups: Record<string, [string, string]> = {
   ],
   tax: [
     '税金',
-    'income recovery estate tax taxOrder special localTax consumption collection stamp publicRound',
+    'income recovery estate tax taxOrder special localTax localTaxOrder localTaxRules consumption collection stamp publicRound',
   ],
   consumer: [
     '契約・買い物・債務',

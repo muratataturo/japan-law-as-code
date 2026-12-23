@@ -34,6 +34,7 @@ import { loanLanguage, membership, spokenTopics } from './spoken.ts'
 import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
+import { collectionIds } from '../../router/collection.ts'
 import { residentCases } from '../../router/resident-cases.ts'
 import { compareLocalRate } from '../../router/resident-context.ts'
 import { salary } from '../salary/model.ts'
@@ -298,6 +299,16 @@ export function topicsFor(question: string): Intake {
       withheld.push('cooling')
     }
   }
+  if (
+    /(?:年金(?:からの?)?(?:天引き|特別徴収)|特別徴収の話)(?:の話|の質問)?(?:は|が|を)?(?:無関係|ではな|じゃな|不要|いらな)/.test(
+      s,
+    )
+  ) {
+    for (const id of [...collectionIds, 'respension']) {
+      if (id === 'resmatch') continue
+      if (topics.delete(id)) withheld.push(id)
+    }
+  }
   for (const id of residentCases(s).stop) {
     topics.delete(id)
     if (!withheld.includes(id)) withheld.push(id)
@@ -440,6 +451,16 @@ export function topicsFor(question: string): Intake {
     notices.push(
       '給与の試算は2026年分の所得税と2027年度の住民税です。転居後の納付先は、通知書にある年度の1月1日を基準に別に確認します。',
     )
+  // Retain the effect the user requested. Both pension periods often
+  // share just one "年金" and both city questions share one move date.
+  if (topics.has('resprior') && topics.has('respension') && /本徴収/.test(s)) {
+    topics.set('respension', '本徴収')
+    if (/仮徴収/.test(s)) topics.set('resprior', '仮徴収')
+  }
+  if (topics.has('resmove') && topics.has('resplace')) {
+    const pension = s.match(/年金/)
+    if (pension) topics.set('resmove', pension[0])
+  }
   const at = (label: string) => (s.includes(label) ? s.indexOf(label) : s.length)
   return {
     ...(withheld.length ? { withheld } : {}),

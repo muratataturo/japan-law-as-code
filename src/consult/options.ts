@@ -52,6 +52,21 @@ const values: Record<string, Record<string, number[]>> = {
   },
   paylate: { principal: [100000, 200000, 250000, 300000] },
   fundtax: { paymentYen: [880000, 1360000, 1760000, 2960000] },
+  resmatch: {
+    billed: [50000, 120000, 180000, 250000],
+    payrollTax: [0, 60000, 120000, 150000],
+    pensionTax: [0, 30000, 50000, 60000],
+    directTax: [0, 25000, 30000, 70000],
+  },
+  resstart: { startAnnual: [30000, 50000, 50100, 86400] },
+  resprior: { priorAnnual: [48000, 50000, 60000, 90400] },
+  resqual: { ageApril: [64, 65, 70, 75], benefitYear: [179999, 180000, 600000, 1200000, 1800000] },
+  resadjust: {
+    oldOct: [8400, 10000, 14400, 25000],
+    oldDec: [8300, 10000, 14400, 24900],
+    oldFeb: [8300, 10000, 14400, 24900],
+    newAutumn: [0, 20000, 27000, 32100, 50100],
+  },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },
@@ -268,6 +283,11 @@ export function japanDay(now = new Date()) {
 }
 
 function dates(key: string, facts: Facts, today: string): Option[] {
+  if (key === 'revisedOn')
+    return ['10-10', '10-11', '12-10', '12-11'].map((code) => ({
+      value: '2026-' + code,
+      label: '2026年' + code.replace('-', '月') + '日',
+    }))
   if (key === 'divorce' || key === 'arose')
     return [
       { value: '2026-03-31', label: '施行前日' },

@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 158,
-    "articles": 26933,
-    "paragraphs": 65845,
-    "ranges": 134,
-    "withLayout": 419
+    "laws": 160,
+    "articles": 28215,
+    "paragraphs": 68342,
+    "ranges": 152,
+    "withLayout": 494
   },
   "entries": [
     {
@@ -2459,6 +2459,34 @@
       "withLayout": 0,
       "sha256": "976434a9f5182f61e42a74878ca4f7cf0add3212ee303ca7661039da5d4d9c6d",
       "bytes": 29704
+    },
+    {
+      "key": "localTaxOrder",
+      "id": "325CO0000000245",
+      "title": "地方税法施行令",
+      "revision": "325CO0000000245_20261211_508CO0000000083",
+      "effectiveFrom": "2026-12-11",
+      "aliases": [],
+      "articles": 855,
+      "paragraphs": 1643,
+      "ranges": 11,
+      "withLayout": 32,
+      "sha256": "37df2194dbacecacc66900433d02dfe7373f4530a4d4ccbf37f5b00cb7b41fcd",
+      "bytes": 1448342
+    },
+    {
+      "key": "localTaxRules",
+      "id": "329M50000002023",
+      "title": "地方税法施行規則",
+      "revision": "329M50000002023_20261211_508M60000008044",
+      "effectiveFrom": "2026-12-11",
+      "aliases": [],
+      "articles": 427,
+      "paragraphs": 854,
+      "ranges": 7,
+      "withLayout": 43,
+      "sha256": "60eb8a0d87d3a56ed2d9950e890da20002095e8b988e7aba5a39ec7a4dc65f01",
+      "bytes": 777567
     }
   ]
 }
