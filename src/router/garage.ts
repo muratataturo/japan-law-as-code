@@ -30,23 +30,57 @@ const changes =
 const fit =
   /直線(?:で|距離)?|何キロ|距離|何(?:km|メートル|m)|[0-9.]+(?:km|キロ|メートル|m)(?![a-z/])|車庫(?:証明)?(?:の)?(?:広さ|場所の条件|条件|要件|大きさ)|保管場所(?:の)?(?:要件|条件|基準|大きさ|広さ)|車庫証明を?(?:取れる|満たす|取るための)駐車場|収(?:容|ま)|おさま|はみ出|使用権原|何[メキ]|どこまで離|どれ(?:だけ|くらい)離|どんな条件|何キロまで離/i
 const zone = /適用(?:地域|地区|区域)|対象(?:地域|地区|区域)/
+const privateWay = /私道|私有地|路地|私有(?:の)?通路|道路状の土地|道路に見える/
+function streetSite(q: string) {
+  return (
+    privateWay.test(q) &&
+    /(?:車庫|保管場所)(?:に|と|として|で|にでき|に出来|に使|にして|申請|証明|の条件)|(?:車庫|保管場所)に?.{0,6}(?:路地|私道)/.test(
+      q,
+    )
+  )
+}
+function expiredProof(q: string) {
+  return (
+    proof.test(q) &&
+    /運輸支局|登録で|登録に|交付後|証明日|交付から/.test(q) &&
+    /(?:有効|期限|期間|期日)(?:が|を|は|の)?(?:切れ|過ぎ|経過)|古すぎ|古くて|古い(?:車庫|保管場所)|期限切れ|有効切れ/.test(
+      q,
+    )
+  )
+}
 function analyze(text: string) {
   const checks = new Map<string, string>(),
     guides = new Set<GarageGuide>()
   let ambiguous = false
   const s = text.normalize('NFKC').replace(/\s/g, '')
-  if (!cargo.test(s) && !storeContext(s) && !shortLight.test(s)) return { checks, guides, ambiguous }
+  if (!streetSite(s) && !cargo.test(s) && !storeContext(s) && !shortLight.test(s))
+    return { checks, guides, ambiguous }
   for (const q of s.split(
     /(?<=長時間駐車|路上駐車|路上保管|青空駐車|を車庫代わりにする)(?:と|や|、)(?=車庫|保管場所|登録車|普通車|軽自動車)|(?<=距離|要否|申請|対象地域|適用地域|車庫証明|要件|届出)(?:と|や|、)(?=道路|路上|長時間駐車|公道|青空駐車)|(?<=距離|要否|申請|車庫証明|要件|届出)(?:と|や|、)(?=車庫(?:の?前|の?出入口)|消火栓|交差点|バス停|放置違反金)|別件|ところで|別の質問|話は変わ|[;]|(?:また|ついでに)[、,]/,
   )) {
     if (
-      (!cargo.test(q) && !storeContext(q) && !shortLight.test(q)) ||
+      (!streetSite(q) && !cargo.test(q) && !storeContext(q) && !shortLight.test(q)) ||
       other.test(q) ||
       cost.test(q) ||
       excluded.test(q)
     )
       continue
     if (geographyOnly(q) || /車庫代わり|車庫がわり|車庫法の?長時間駐車/.test(q)) continue
+    if (
+      !lightCar.test(q) &&
+      (expiredProof(q) ||
+        (proof.test(q) &&
+          ((/他(?:府)?県|他の都道府県|県外|別の(?:県|都道府県)|ほかの県/.test(q) &&
+            /申請(?:書|用紙)|様式|書式|用紙/.test(q)) ||
+            (/訂正|誤記|書き間違|記載ミス/.test(q) && /交付後|交付済|交付された|運輸支局|発行後/.test(q)))))
+    ) {
+      guides.add('garage-certificate')
+      continue
+    }
+    if (streetSite(q)) {
+      guides.add('garage-conditions')
+      if (!fit.test(q) && !/新規登録|変更登録|移転登録|変更届|適用地域/.test(q)) continue
+    }
     const light = lightCar.test(q),
       regular = openCar.test(q),
       docs = request.test(q)

@@ -34,6 +34,14 @@ export const garageAdvice: Record<GarageGuide, Notes> = {
         '証明書の使い方',
         '交付された証明書を登録時に運輸支局等へ提出します。オンライン申請については警察庁の案内からOSSを確認できます。',
       ],
+      [
+        '他県の様式と交付後の訂正',
+        '山口県警の案内では、法令の様式に沿っていれば他の都道府県の用紙も使用できます。証明書の交付後は原則として訂正できないため、誤記があれば発行元に相談してください。',
+      ],
+      [
+        '登録時に証明書が古いと言われたら',
+        '山口県警は証明日からおおむね1か月以内の登録を案内しています。運輸支局で期間経過を理由に受理されない場合、再度の申請と手数料が必要です。',
+      ],
     ],
     privateCar,
     [
@@ -45,7 +53,7 @@ export const garageAdvice: Record<GarageGuide, Notes> = {
       'storageRules.2.1',
       'storage.7.1',
     ],
-    ['garageCert', 'garageOffice', 'garageFit'],
+    ['garageCert', 'garageOffice', 'garageFit', 'garageRoad'],
   ),
   'garage-filing': explain(
     '登録車の車庫だけを変更する',
@@ -92,6 +100,10 @@ export const garageAdvice: Record<GarageGuide, Notes> = {
         '出入りと広さ',
         '道路外で、その車が通行できる道路から支障なく出入りでき、車体全体が収まることを確認します。',
       ],
+      [
+        '私有地や路地を使うとき',
+        '登記上の所有者や近隣の承諾だけでは決まりません。山口県警は、道路と区別しにくく、ふだんから他人の車が自由に通行する場所などは道路とみなされ、保管場所にできないと説明しています。形状と通行状況を管轄署に伝えてください。',
+      ],
       title,
       [
         '図面',
@@ -100,6 +112,6 @@ export const garageAdvice: Record<GarageGuide, Notes> = {
     ],
     '契約書の記載内容や実際の車庫の境界は審査できません。管轄の警察署に確認してください。',
     ['storage.3.1', 'storageOrder.1.1', 'storageRules.1.2', 'storageRules.3.1'],
-    ['garageDirect', 'garageFit', 'garageCert', 'garageFile'],
+    ['garageDirect', 'garageFit', 'garageCert', 'garageFile', 'garageRoad'],
   ),
 }

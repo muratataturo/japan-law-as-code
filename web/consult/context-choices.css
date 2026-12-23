@@ -100,3 +100,43 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.procedure-choice .picker-answers button {
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+.procedure-choice .picker-answers button:last-child {
+  background: transparent;
+  border-style: dashed;
+}
+.procedure-choice .picker-answers button:last-child .vehicle-icon {
+  color: #53655e;
+  background: #edf1ef;
+}
+.procedure-choice .picker-answers strong {
+  text-wrap: pretty;
+}
+@container (max-width: 525px) {
+  .procedure-choice .picker-answers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .procedure-choice .picker-answers button,
+  .procedure-choice .picker-answers button:not(:last-child:nth-child(odd)) {
+    padding: 12px;
+    gap: 10px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    min-height: 72px;
+  }
+  .procedure-choice .picker-answers button:not(:last-child:nth-child(odd)) span {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: center;
+  }
+  .procedure-choice .picker-answers .vehicle-icon {
+    width: 36px;
+    height: 36px;
+    padding: 7px;
+  }
+}

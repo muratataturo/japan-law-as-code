@@ -45,11 +45,48 @@ export function needsParkingPaper(q: string) {
 }
 const lostContext =
   /^(?:一方|それとは別|次に|別[件の]|ところで|ただし)|所得|税|年金|保険料|賃金|クレジット|未払い残業|借金|ローン|違約金|罰金刑|訴状|裁判所の|立入検査|雇用|休業|労働|会社の責任|営業停止|駐車場代|家賃/
+// Recognise the procedure by the documents. A generic inspection,
+// tax receipt or administrative hearing cannot identify a parking case.
+export function definesParkingNotice(q: string) {
+  if (
+    /行政処分|聴聞|処分庁|不利益処分|処分取消|弁明の機会の付与|交通とは関係な|放置違反金(?:ではな|でなく|じゃな)/.test(
+      q,
+    )
+  )
+    return false
+  return /^(?:「)?弁明通知書(?:」)?(?:とは|って|は)(?:ど(?:ういう|んな|のような)(?:書類|通知|もの|文書|意味)|何(?:の(?:書類|こと|文書))?|なに|なん|どういうこと|どういう意味)(?:です|なの|なんです|でしょう)?(?:か|かな)?[?!。]*$/.test(
+    q,
+  )
+}
+const inquiry = /放置(?:駐車)?違反金の?滞納(?:情報)?(?:の)?(?:照会|確認|問[い合]|を調べ)/
+function parkingInspection(q: string) {
+  return (
+    !/納税|税金|重量税|自賠責|保険料|整備不良|不正改造|検査員|工場|ディーラー|リコール|リース|車検を?拒否(?:した|したい|できる)|車検拒否(?:じゃな|ではな|とは無関係|でなく)/.test(
+      q,
+    ) &&
+    (/車検(?:証の?返付)?拒否|自動車検査証の?返付拒否|納付(?:・|及び)?徴収済(?:み)?確認書/.test(q) ||
+      inquiry.test(q) ||
+      (/車検|継続検査/.test(q) && /納付証明書/.test(q)))
+  )
+}
+function asksWhichToPay(q: string) {
+  return (
+    driver.test(q) &&
+    /放置(?:駐車)?違反金/.test(q) &&
+    /両方|どっち|どちら|双方|二つ|2つ|どれを/.test(q) &&
+    /払|納め|納付/.test(q) &&
+    !/払(?:ってしま|った|い済|いました)|納め(?:た|てしま|まし|済)|納付(?:済|した|しまし|してしま)|二重払い|重複|返金|還付|返還|別の違反|別の車/.test(
+      q,
+    )
+  )
+}
 function notice(original: string, ids: Set<StreetGuide>) {
   const q = original
     .replace(/放置(?:駐車)?違反金(?:ではなく|でなく|じゃなく)[、,]?(?=(?:交通)?反則金)/, '')
     .replace(/(?:交通)?反則金(?:ではなく|でなく|じゃなく)[、,]?(?=放置(?:駐車)?違反金)/, '')
   if (outsideStreet.test(q)) return
+  if (definesParkingNotice(q)) ids.add('park-explain')
+  if (parkingInspection(q)) ids.add('park-inspect')
   const named = park.test(q) || /違反金と反則金|反則金と違反金/.test(q)
   const ticket =
     driver.test(q) && !/自転車|赤(?:切符|きっぷ|キップ)|交通違反以外|反則金(?:ではな|でなく|じゃな)/.test(q)
@@ -103,7 +140,8 @@ function notice(original: string, ids: Set<StreetGuide>) {
     !(ids.has('park-mark') && !/責任|出頭|誰が/.test(q))
   )
     ids.add('park-user')
-  const late = missed.test(q.replace(/出頭|行かない/g, '')) || /差し?押さ?え|延滞金|催告書/.test(q)
+  const late =
+    missed.test(q.replace(inquiry, '').replace(/出頭|行かない/g, '')) || /差し?押さ?え|延滞金|催告書/.test(q)
   if (late && !/出頭|運転者の反則金|反則金(?:を|が|の)?(?:払|納|滞納|未納)/.test(q)) ids.add('park-late')
   if (
     ((!late && !ids.has('park-refund') && !ids.has('park-mark')) || clearPayment.test(q)) &&
@@ -188,6 +226,16 @@ const lead =
   /^(?:もし|私|車|これ|それ|この|その|あと|ちなみに|弁明|点数|免許|使用|何|誰|なぜ|なんで|どう|いつ|どこ|どの|払|納|支払|仮納|出頭|違反|督促|[0-9]+日|未納|滞納|期限|分割|分納|反則金|二重|返金|還付|両方|どちら|運転|家族|コンビニ|銀行|金融機関|また|繰り?返|前歴|職場の車|会社の車)/
 function cluster(text: string) {
   const out = new Set<StreetGuide>()
+  // Keep a question about two outstanding slips across a sentence break.
+  const compare = !outsideStreet.test(text) && asksWhichToPay(text)
+  if (compare) out.add('park-user')
+  if (
+    parkingInspection(text) &&
+    !/車検拒否|返付拒否/.test(text) &&
+    /納付証明書/.test(text) &&
+    !outsideStreet.test(text)
+  )
+    out.add('park-inspect')
   let context = ''
   let subjectOnly = false
   for (const line of text.split(/[!?。;]+/).filter(Boolean)) {
@@ -201,6 +249,15 @@ function cluster(text: string) {
       lead.test(line)
     const joined = same ? context + 'の' + line : line
     notice(joined, local)
+    if (compare && !outsideStreet.test(line)) {
+      local.delete('park-refund')
+      if (
+        !/放置(?:駐車)?違反金(?:の納付書)?(?:が|を|は|の)?(?:滞納|未納|督促|納期限|支払|払|期限切)/.test(line)
+      )
+        local.delete('park-late')
+      if (!clearPayment.test(line)) local.delete('park-pay')
+      if (!/出頭|期限|滞納処分|どうなる/.test(line)) local.delete('driver-notice')
+    }
     property(line, local)
     if (!same) context = ''
     if (named && !outsideStreet.test(line) && !/ではな|じゃな|でなく|無関係|とは関係な/.test(line))

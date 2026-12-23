@@ -73,6 +73,18 @@ function one(f: Facts, k: string, tests: Record<string, RegExp>, q: string) {
   const found = Object.keys(tests).filter((key) => tests[key].test(q))
   if (found.length === 1) f[k] = found[0]
 }
+// 両方不変と明示された譲渡だけ。「同居」や親子関係からは推測しない。
+function unchangedTransfer(q: string) {
+  const pair =
+    /(?:使用の)?本拠(?:の位置|地)?\)?(?:も|と|及び|・)(?:保管場所|車庫|駐車場)(?:の位置)?(?:も|は|とも|ともに)(?:そのまま|同じ|変わら(?:ない|ず)|変更(?:が|は)?な(?:い|し|く))/
+  return (
+    pair.test(q) &&
+    (/移転登録/.test(q) || (/名義(?:の)?変更/.test(q) && /譲り?受け|譲渡|譲り?渡|売買/.test(q))) &&
+    !/新規登録|変更登録|引[っき]?越|転居|転出|住所変更|(?:車庫|保管場所|駐車場|本拠)(?:の位置)?(?:のみ|だけ|を|が|も)(?:を)?(?:変え|移|変更し|変わっ|変わる|変更予定)|不確か|かもしれ|別の車|別件|どちらか|予定はな|するかどうか|場合と|したいわけで/.test(
+      q,
+    )
+  )
+}
 export function garageFacts(id: string, raw: string): Facts | undefined {
   if (!garageIds.has(id)) return
   if (/\d\s+\d/.test(raw.normalize('NFKC'))) return {}
@@ -139,6 +151,7 @@ export function garageFacts(id: string, raw: string): Facts | undefined {
       },
       q,
     )
+  if (id === 'garageproof' && !f.event && unchangedTransfer(q)) f.event = 'same'
   if (/しない|せず|しません|変えない|やめた|取消|取り消|登録した後|登録後|しなかった|変えていない/.test(q))
     delete f.event
   return f

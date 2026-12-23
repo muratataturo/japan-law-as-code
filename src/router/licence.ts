@@ -52,7 +52,12 @@ export function otherDocument(q: string) {
   )
 }
 export function drivingCredential(q: string) {
-  if (otherDocument(q)) return false
+  if (
+    otherDocument(q) ||
+    (/(?:死亡|死去|亡くな|亡き|他界|遺族)/.test(q) &&
+      /免許(?:証)?.{0,12}返[納却送]|返納.*免許|免許.*代理.*返納/.test(q))
+  )
+    return false
   if (
     penalty.test(q) &&
     !/(?:手数料|費用|料金|価格|必要な金額|義務|対象|運転できる|条件)|(?:提示|携帯|変更届出|変更届)し?なければ/.test(
@@ -82,6 +87,20 @@ const returned =
 const oldCard =
   /再交付(?:を受けた|した|の)?後.{0,20}(?:見つ|発見|出て|みつ|返)|(?:紛失し|なくし|失くし|再発行し)た.{0,16}(?:見つ|発見|出てき|みつか)|(?:前の|古い|旧|以前の)(?:運転)?免許証|(?:失効|期限切れ|更新後|取り?消し?(?:処分)?後).{0,14}(?:返納義務|返却|返す|返さ)|免許証の返納義務/
 const erased = /抹消|消去|削除|消す|消し(?:てもら|に行)|消さな|消さず/
+// A renumbered address after a municipal merger is not evidence of a move.
+export function mergerOnly(q: string) {
+  return (
+    /(?:市町村|市区町村|自治体|町村|[市町村]と.{1,9}[市町村])(?:の)?合併/.test(q) &&
+    /住所|本籍/.test(q) &&
+    drivingCredential(q) &&
+    !/合併(?:ではな|じゃな|とは関係な|でなく)|免許証以外|経歴証|免許状|仮免|船舶|宅建|医師|無関係|勤務先|会社の合併/.test(
+      q,
+    ) &&
+    !/転居|引[っき]?越|転入|転出|改姓|結婚|離婚|転籍/.test(
+      q.replace(/(?:転居|引[っき]?越し?)(?:は|を)?(?:してい?ない|なし|せず|はない)/g, ''),
+    )
+  )
+}
 const change =
   /住所(?:地)?(?:の|が|を)?(?:変|か[えわ])|記載事項|氏名(?:の|が|を)?(?:変|か[えわ])|本籍|改姓|名字|苗字|名義変更|引[っき]?越|転居|ワンストップ|名前(?:の|が|を)?変/
 const present = /提示|見せ(?:る|て|ろ|な|ず|た|なく)|見せなけれ|出せと|出す必要/
@@ -180,6 +199,7 @@ export function licenceRequests(text: string) {
   ) {
     if (!found.has('licfound') || /申請でき|再交付と|再発行と/.test(q)) add('licreissue', lost)
     if (
+      !mergerOnly(q) &&
       !/本籍(?:地)?(?:の|は|を)?(?:確認|照会|表示|記載され|調べ|読み取)|住所(?:変更)?(?:を|の)?(?:確認|証明)|氏名の読み方|カードの住所変更|本籍地だけ|国籍|在留期間/.test(
         q,
       )
@@ -200,5 +220,12 @@ export function licenceRequests(text: string) {
     )
       add('liccarry', carried)
   }
-  return updateMyna(q, found)
+  const result = updateMyna(q, found)
+  if (mergerOnly(q)) result.delete('licaddress')
+  if (
+    /代理|本人以外|本人じゃな|本人でなく|家族が|代わりに|住所.*(?:県外|隣の県|他県)|県外の住所/.test(q) &&
+    !/同時に更新|紛失.*条件|再交付.*要件/.test(q)
+  )
+    result.delete('licreissue')
+  return result
 }
