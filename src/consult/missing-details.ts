@@ -1,5 +1,7 @@
 import { describedWalkSign } from '../router/road-scenes.ts'
 
+import { independentSubject, missingSubject, subjectJoin, type SubjectKey } from './subject-details.ts'
+
 export type DetailPrompt = {
   title: string
   help: string
@@ -7,7 +9,8 @@ export type DetailPrompt = {
   example: string
   retain?: {
     question: string
-    kind: 'desk' | 'absence' | 'sign' | 'diagram'
+    kind: 'desk' | 'absence' | 'sign' | 'diagram' | 'subject'
+    topic?: SubjectKey
     choices: { label: string; detail: string }[]
   }
 }
@@ -113,6 +116,7 @@ function absentContext(question: string, q: string): DetailPrompt | undefined {
 export function detailQuestion(prompt: DetailPrompt, value: string) {
   const detail = value.trim()
   if (!detail) return ''
+  if (prompt.retain?.kind === 'subject') return detail + subjectJoin + prompt.retain.question
   return prompt.retain ? prompt.retain.question + '\n補足　' + detail : detail
 }
 
@@ -125,9 +129,17 @@ export function checkDetail(prompt: DetailPrompt, value: string) {
       : '元の質問と補足を合わせて300文字以内にしてください。'
   if (!detail) return ''
   if (
+    prompt.retain?.kind === 'subject' &&
+    (/^(?:不詳|不明です|保険料|申請|講習|税|税金|税額|認定|その制度|分かりません|わかりません|教えて|制度|この支払[い]?|同じ|その他)[？?。!]*$/.test(
+      detail,
+    ) ||
+      detail === prompt.retain.question)
+  )
+    return '制度名や目的を、分かる範囲でもう少し具体的に入力してください。'
+  if (
     !/[\p{L}\p{N}]/u.test(detail) ||
     /^(?:それ|あれ|これ|はい|いいえ|分からない|わからない|不明|上記|同じ|どこか)[。!?？]*$/.test(detail) ||
-    missingDetails(detail)
+    (!prompt.retain?.choices.some((c) => c.detail === detail) && !!missingDetails(detail))
   )
     return '具体的な条件や行為を補ってください。'
   if (
@@ -166,19 +178,37 @@ export function missingDetails(text: string): DetailPrompt | undefined {
       label: '状況と知りたいこと',
       example: '会社が確定したシフトを前日に取り消したら、休業手当は必要ですか？',
     }
+  return missingSubject(text.trim())
+}
+
+export function extendsQuestion(original: string, combined: string) {
+  const retained = missingDetails(original)?.retain
+  return (
+    !!retained &&
+    (retained.kind === 'subject'
+      ? combined.endsWith(subjectJoin + original)
+      : combined.startsWith(original + '\n補足　'))
+  )
 }
 
 // Keep an incomplete standalone question visible even when a separate,
 // fully specified question follows it. A bare fact, quotation or follow-up
 // about the same subject must stay with its original question.
 export function splitMissingSubject(text: string): string[] {
-  if (text.length > 300 || !/[?？]/.test(text) || /[「『“（(\n]/.test(text)) return [text]
-  const pieces = text.split(/(?<=[?？])\s*/).filter(Boolean)
-  if (pieces.length !== 2) return [text]
-  const pair = pieces.map((x) => missingDetails(x)?.retain?.kind)
-  const independent = (kind: (typeof pair)[number], other: string) => {
-    if (!kind || !/[?？]|教えて|知りたい|計算して|ありますか|しますか/.test(other)) return false
+  if (
+    text.length > 300 ||
+    !/[?？]|(?:ですか|ますか|知りたい|教えて(?:ください)?)。/.test(text) ||
+    /[「『“（(\n]/.test(text)
+  )
+    return [text]
+  const pieces = text.split(/(?<=[?？]|(?:ですか|ますか|知りたい|教えて(?:ください)?)。)\s*/).filter(Boolean)
+  if (pieces.length < 2 || pieces.length > 6) return [text]
+  const pair = pieces.map((x) => missingDetails(x)?.retain)
+  const independent = (context: (typeof pair)[number], other: string) => {
+    const kind = context?.kind
+    if (!kind || !/[?？]|教えて|知りたい|計算して|ありますか|しますか|ですか|ますか/.test(other)) return false
     if (/その(?:人|場合|窓口|相談|図|標識)|同じ|続き|さっき|先ほど|前の|この場合/.test(other)) return false
+    if (kind === 'subject') return !!context.topic && independentSubject(context.topic, other)
     const fiscal = /年収|給与収入|所得税|住民税|相続税|贈与税|確定申告|課税所得/
     const road = /運転|標識|交差点|一時停止|自転車|信号機|横断歩道/
     const labor = /労働時間|年次有給休暇|介護休暇|年休|休憩時間|最低賃金|残業代|退職金|割増賃金/
@@ -186,7 +216,12 @@ export function splitMissingSubject(text: string): string[] {
     if (kind === 'desk' || kind === 'absence') return road.test(other) && !/相談|窓口|職場|通勤/.test(other)
     return labor.test(other) && !road.test(other)
   }
-  return independent(pair[0], pieces[1]) || independent(pair[1], pieces[0]) ? pieces : [text]
+  // Require evidence at every boundary. A loose chain with shared
+  // pronouns, a missing clause or an amount alone must not be repartitioned.
+  for (let i = 1; i < pieces.length; i++) {
+    if (!independent(pair[i - 1], pieces[i]) && !independent(pair[i], pieces[i - 1])) return [text]
+  }
+  return pieces
 }
 
 // A referenced picture cannot supply facts to any deterministic rule.
