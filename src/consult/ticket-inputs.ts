@@ -1,0 +1,193 @@
+import type { Facts } from '../engine.ts'
+import { ticketIds } from '../router/ticket.ts'
+
+const docs = {
+  same: ['同じ種別', '同じ種別の通告', '同じ種別で通告', '同種別の通告'],
+  other: ['別の種別', '別種別', '別の種別を通告', '別種別の通告', '別の種別の通告'],
+  none: ['通知だけ', '通知のみ', '非該当の通知のみ', '該当しない旨の通知のみ'],
+  unsure: ['書面が不明', '書面不明', '種別不明'],
+}
+export const ticketReplies: Record<string, Record<string, string[]>> = {
+  'ticketperson.vehicle': {
+    cycle: ['普通自転車', '自転車', 'ママチャリ', 'チャリ', 'ロードバイク'],
+    small: ['特定小型原動機付自転車', '特定小型原付'],
+    car: [
+      '自動車',
+      '車',
+      '普通車',
+      '普通乗用車',
+      '普通自動車',
+      'トラック',
+      '大型車',
+      '自動二輪車',
+      '一般原付',
+      '一般原動機付自転車',
+      '軽自動車',
+    ],
+    light: ['自転車以外の軽車両'],
+    other: ['区分不明', '車種不明', 'その他'],
+  },
+  'ticketperson.permit': {
+    none: ['無免許', '無免許です', '必要な免許なし', '免許なし'],
+    suspended: ['免停中', '免許停止中', '停止中'],
+    valid: ['運転できる免許あり', 'この車両を運転できる', '有効な免許あり'],
+    restricted: ['85条の制限あり', '85条5〜10項該当'],
+    international: ['国際免許で運転できると確認済み', '国際免許で運転可と確認済み'],
+    unsure: ['未確認'],
+  },
+  'ticketperson.condition': {
+    clear: ['どれにも当たらない', 'すべて該当なし', 'いずれもなし', 'いずれも該当なし', '飲酒も薬物もなし'],
+    drunk: ['酒酔い', '酒酔い状態', '酒酔いと確認済み'],
+    alcohol: ['基準以上で酒酔いも薬物もなし'],
+    drugs: ['117条の2第1項3号に該当'],
+    unsure: ['未確認'],
+  },
+  'ticketperson.cause': {
+    none: ['事故なし', '事故はない', '事故は起きていない', '事故はなかった', '事故はありません'],
+    caused: ['この違反で事故を起こした', 'その違反が原因', 'この行為が原因', '今回の行為が原因'],
+    separate: ['無関係', '関係なし', '無関係の事故', 'この行為とは無関係'],
+    unsure: ['因果関係不明', '未確認'],
+  },
+  'ticketperson.basis': {
+    listed: ['反則行為に該当', '反則行為と確認済み', '該当を確認済み'],
+    outside: ['該当しない', '反則行為ではない', '対象外と確認済み'],
+    unsure: ['未確認', '種別不明'],
+  },
+  'ticketnotice.identity': {
+    both: ['両方判明', '両方明らか', 'どちらも明らか', '両方確認済み'],
+    name: ['氏名不明', '氏名が不明', '氏名だけ不明'],
+    place: ['居所不明', '居所が不明', '居所だけ不明'],
+    neither: ['両方不明', '居所も氏名も不明', 'どちらも不明'],
+    unsure: ['未確認'],
+  },
+  'ticketnotice.risk': {
+    present: ['あり', 'ある', '逃亡のおそれあり'],
+    absent: ['なし', 'ない', '逃亡のおそれなし'],
+    unsure: ['未確認'],
+  },
+  'ticketsend.origin': docs,
+  'ticketsend.appearance': {
+    prepaid: ['仮納付した', '仮納付済み', '仮納付済'],
+    attended: ['指定通り出頭', '指定どおりに出頭した', '指定日時と場所に出頭'],
+    neither: ['どちらもしていない', 'いずれもなし', '出頭も仮納付もなし'],
+    unsure: ['未確認'],
+  },
+  'ticketcredit.after': {
+    ...docs,
+    waiting: ['まだ', '仮納付だけ', '通告も通知もまだ'],
+    disputed: ['誤認', '無効かも', '免停中だった', '効力に疑問', '告知是正'],
+  },
+}
+function one(q: string, conditions: Record<string, RegExp>) {
+  const hits = Object.keys(conditions).filter((k) => conditions[k].test(q))
+  if (hits.length === 1) return hits[0]
+}
+const pastOrUnclear =
+  /未確認|未確定|か不明|とは限ら|ていないか|かもしれ|たぶん|おそらく|よく分から|らしい|はず|かどうか|それとも|もしくは|又は|あるいは|または|例えば|別件|聞き間違|訂正|じゃな|でなく|ではな|だろう|という噂|予定|見込み|間違えて|仮定|仮に(?:は|もし)/
+const disputed = /効力に(?:疑|問題)|取り?消|告知是正|誤認|無効|無免許|免許(?:の効力が?)?停止中|免停中|偽造/
+function vehicle(q: string) {
+  if (/自転車以外の軽車両/.test(q)) return 'light'
+  if (
+    /体験|フル電動|モペッ?ド|電動バイク|ペダル付|電動自転車|原付か|車種不明|歩行者|自転車以外|同乗|助手席|押して/.test(
+      q,
+    )
+  )
+    return
+  return one(q, {
+    cycle: /(?<!原動機付|原動機付き|原動機付け)自転車|チャリ|ママチャリ|ロードバイク/,
+    car: /自動車|トラック|自動二輪|一般原付|一般原動機付|乗用車|普通車|マイカー|軽自動車|(?:^|[、。])車で|(?<!転)車を運転|四輪車/,
+    small: /特定小型原付|特定小型原動機付/,
+  })
+}
+// A mention of an accident, a drink, an international permit or missing
+// papers is not an admission that a particular legal exclusion applies.
+export function ticketFacts(id: string, text: string): Facts | undefined {
+  if (!ticketIds.has(id)) return
+  const q = text.normalize('NFKC').replace(/\s/g, '')
+  const facts: Facts = {}
+  if (!q || pastOrUnclear.test(q)) return facts
+  if (id === 'ticketperson') {
+    const kind = vehicle(q)
+    if (kind) facts.vehicle = kind
+    const years = [
+      ...q.matchAll(
+        /(?<![\d.\-,+~〜−])([1-9]\d{0,2}|0)[歳才](?!代|以上|以下|前後|ごろ|未満|から|まで|[0-9]|ぐらい|くらい|にな|差)/g,
+      ),
+    ]
+    if (
+      years.length === 1 &&
+      Number(years[0][1]) <= 125 &&
+      !/同乗|乗せ|二人乗り|2人乗り|被害|相手|歩行者|保護者|親が|助手席|職員|児童手当|扶養|税金|年収|[歳才](?:から|まで|と|や|か|、|又は|ないし)?[0-9]+[歳才]|歳(?:代|未満|から|以下)|[〜~]|の境目|より上|より下|何年後|来年|年齢不明|以下|以上|未満|他人|子供の/.test(
+        q,
+      )
+    )
+      facts.age = Number(years[0][1])
+    if (
+      kind === 'car' &&
+      !/免許証|携帯|忘れ|紛失|だったら|ならば|国際|外国|更新|予定|停止中か|でしょうか|無免許なの|無免許に/.test(
+        q,
+      )
+    ) {
+      const permit = one(q, {
+        none: /無免許で(?:運転|走行|車を|違反|バイク)|無免許(?:運転)?でした|必要な免許を受けていなかった/,
+        suspended: /(?:免停中|免許(?:の効力)?が?停止中)(?:に|の(?:運転|自動車)|だった|で(?:す|した|運転))/,
+        valid: /この車両を運転できる有効な免許あり/,
+        restricted: /85条(?:5〜10項|第[5-9]項)の制限に該当(?:済み|しました)/,
+      })
+      if (permit) facts.permit = permit
+    }
+    const cause = one(q, {
+      none: /(?:交通)?事故(?:なし|はない|はありません|は起きていません)(?!と|かも)/,
+      caused:
+        /(?:今回の|この|その)?(?:交通)?違反(?:行為)?(?:によって|が原因で|で)(?:交通|人身|物損)?事故を起こし(?:た|まし)/,
+      separate: /事故は(?:今回の|この|その)違反(?:行為)?とは無関係/,
+    })
+    if (cause && !/事故.*(?:かは|かどう)|起こした(?:のか|か不明)|過失割合|か不明|事故があった/.test(q))
+      facts.cause = cause
+    if (/飲酒も薬物もなし/.test(q) && !/酒酔|酒気帯び|薬物使用|なしのはず/.test(q)) facts.condition = 'clear'
+    if (/反則行為(?:に該当する|である|だ)?と確認済み/.test(q)) facts.basis = 'listed'
+    return facts
+  }
+  if (id === 'ticketnotice') {
+    const pair =
+      /(?:居所(?:と|、|・|も|及び)氏名|氏名(?:と|、|・|も|及び)居所)(?:も|が|は|の両方が|の2つが)不明/.test(q)
+    const identity = pair
+      ? 'neither'
+      : one(q, {
+          both: /(?:居所も氏名|氏名も居所)も(?:明らか|確認済み)/,
+          place: /居所(?:だけ|が)?不明/,
+          name: /氏名(?:だけ|が)?不明/,
+        })
+    if (identity) facts.identity = identity
+    const risk = one(q, {
+      present: /逃亡の(?:おそれ|恐れ)(?:あり|がある)/,
+      absent: /逃亡の(?:おそれ|恐れ)(?:なし|はない)/,
+    })
+    if (risk) facts.risk = risk
+    return facts
+  }
+  if (disputed.test(q)) {
+    if (id === 'ticketcredit') facts.after = 'disputed'
+    return facts
+  }
+  const kind = one(q, {
+    same: /(?:同じ|同一の|同)種別(?:の|で)(?:納付)?(?:通告|公示)(?!されず|なし|がない)/,
+    other: /(?:別の|別|違う)種別(?:の|で)(?:納付)?通告/,
+    none: /該当しない旨の通知のみ/,
+  })
+  if (id === 'ticketcredit') {
+    if (kind) facts.after = kind
+    else if (/通告も通知もまだ/.test(q)) facts.after = 'waiting'
+    return facts
+  }
+  if (kind) facts.origin = kind
+  if (kind === 'same') {
+    const appearance = one(q, {
+      neither: /出頭も仮納付も(?:なし|していない)/,
+      attended: /指定(?:の期日と場所に|どおりに)出頭した/,
+      prepaid: /仮納付(?:済み|しました|した)(?!か|い)/,
+    })
+    if (appearance) facts.appearance = appearance
+  }
+  return facts
+}

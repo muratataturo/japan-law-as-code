@@ -44,6 +44,7 @@ import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
 import { employerIds, employerRequests, employerGuides } from '../../router/employer.ts'
 import { occupationIds, occupationRequests } from '../../router/occupation.ts'
+import { ticketIds, ticketRequests } from '../../router/ticket.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
@@ -449,6 +450,18 @@ export function topicsFor(question: string): Intake {
     !/有給休暇|年休|付与/.test(s)
   )
     topics.delete('leave')
+  const tickets = ticketRequests(s)
+  for (const id of ticketIds) {
+    const hit = tickets.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  if (
+    tickets.size &&
+    !/(?:何歳|何才|対象年齢|年齢条件|年齢の条件|年齢も)/.test(s) &&
+    topics.delete('blueticket')
+  )
+    withheld.push('blueticket')
   const parking = parkingRequests(s)
   for (const id of parkingIds) {
     const hit = parking.get(id)

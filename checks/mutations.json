@@ -32795,5 +32795,753 @@
         ]
       }
     ]
+  },
+  {
+    "file": "ticket",
+    "title": "16歳ちょうどを反則者から除く",
+    "before": "f.age < 16",
+    "after": "f.age <= 16",
+    "caught": [
+      "ticketperson-sixteen",
+      "ticketperson-small",
+      "ticketperson-light",
+      "ticketperson-unrelated",
+      "ticketperson-connection",
+      "ticketperson-basis",
+      "ticketperson-vehicle",
+      "ticketperson-age-only"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-sixteen",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-small",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-light",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-unrelated",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-connection",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-basis",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-vehicle",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-age-only",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "必要な免許を持たない人を免許ありとする",
+    "before": "f.permit === 'none'",
+    "after": "f.permit === 'valid'",
+    "caught": [
+      "ticketperson-wrong",
+      "ticketperson-driver",
+      "ticketperson-influence"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-wrong",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-driver",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-influence",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "免許停止中を除かず資格未確認を除く",
+    "before": "f.permit === 'suspended'",
+    "after": "f.permit === 'unsure'",
+    "caught": [
+      "ticketperson-suspension",
+      "ticketperson-foreign-check"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-suspension",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-foreign-check",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "法85条の運転制限と国際免許等の例外を逆にする",
+    "before": "f.permit === 'restricted'",
+    "after": "f.permit === 'international'",
+    "caught": [
+      "ticketperson-special",
+      "ticketperson-foreign"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-special",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-foreign",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "自転車以外の軽車両を酒気帯びの数値だけで除く",
+    "before": "['cycle', 'small', 'car'].includes(String(f.vehicle))",
+    "after": "['cycle', 'small', 'car','light'].includes(String(f.vehicle))",
+    "caught": [
+      "ticketperson-light"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-light",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "薬物等の影響を見落とす",
+    "before": "f.condition === 'drugs'",
+    "after": "f.condition === 'clear'",
+    "caught": [
+      "ticketperson-sixteen",
+      "ticketperson-driver",
+      "ticketperson-foreign",
+      "ticketperson-foreign-check",
+      "ticketperson-small",
+      "ticketperson-drug",
+      "ticketperson-unrelated",
+      "ticketperson-connection",
+      "ticketperson-basis",
+      "ticketperson-vehicle",
+      "ticketperson-need"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-sixteen",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-driver",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-foreign",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-foreign-check",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-small",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-drug",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-unrelated",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-connection",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-basis",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-vehicle",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "ticketperson-need",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "違反とは無関係の事故で対象から外す",
+    "before": "f.cause === 'caused'",
+    "after": "f.cause === 'separate'",
+    "caught": [
+      "ticketperson-unrelated",
+      "ticketperson-crash"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-unrelated",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-crash",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "行為が未確認でも反則行為でないとする",
+    "before": "f.basis === 'outside'",
+    "after": "f.basis === 'unsure'",
+    "caught": [
+      "ticketperson-not-listed",
+      "ticketperson-basis"
+    ],
+    "differences": [
+      {
+        "id": "ticketperson-not-listed",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketperson-basis",
+        "rule": "ticketperson",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "居所と氏名が両方不明のときだけ告知の例外にする",
+    "before": "['place', 'name', 'neither'].includes(identity)",
+    "after": "['neither'].includes(identity)",
+    "caught": [
+      "ticketnotice-where",
+      "ticketnotice-name"
+    ],
+    "differences": [
+      {
+        "id": "ticketnotice-where",
+        "rule": "ticketnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketnotice-name",
+        "rule": "ticketnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "逃亡のおそれの有無を逆に扱う",
+    "before": "risk === 'present'",
+    "after": "risk === 'absent'",
+    "caught": [
+      "ticketnotice-ordinary",
+      "ticketnotice-risk",
+      "ticketnotice-unknown"
+    ],
+    "differences": [
+      {
+        "id": "ticketnotice-ordinary",
+        "rule": "ticketnotice",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketnotice-risk",
+        "rule": "ticketnotice",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "ticketnotice-unknown",
+        "rule": "ticketnotice",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "指定どおり出頭しても費用を通告する",
+    "before": "const due = appearance === 'neither'",
+    "after": "const due = appearance !== 'prepaid'",
+    "caught": [
+      "ticketsend-came"
+    ],
+    "differences": [
+      {
+        "id": "ticketsend-came",
+        "rule": "ticketsend",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "charge",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "別の種別への通告にも出頭の有無を求める",
+    "before": "if (kind !== 'same')",
+    "after": "if (kind === 'none')",
+    "caught": [
+      "ticketsend-other"
+    ],
+    "differences": [
+      {
+        "id": "ticketsend-other",
+        "rule": "ticketsend",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "charge",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "別種別の通告を元の反則金の納付とみなす",
+    "before": "if (event === 'same')",
+    "after": "if (event !== 'none')",
+    "caught": [
+      "ticketcredit-other"
+    ],
+    "differences": [
+      {
+        "id": "ticketcredit-other",
+        "rule": "ticketcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counts",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "separate",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "非該当通知でも仮納付額を返還しない",
+    "before": "{ counts: 0, refund: 1, separate:",
+    "after": "{ counts: 0, refund: 0, separate:",
+    "caught": [
+      "ticketcredit-other",
+      "ticketcredit-none"
+    ],
+    "differences": [
+      {
+        "id": "ticketcredit-other",
+        "rule": "ticketcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "ticketcredit-none",
+        "rule": "ticketcredit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "refund",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ticket",
+    "title": "是正があるときも返還の効果を決める",
+    "before": "if (event === 'disputed')",
+    "after": "if (event === 'waiting')",
+    "caught": [
+      "ticketcredit-correction"
+    ],
+    "differences": [
+      {
+        "id": "ticketcredit-correction",
+        "rule": "ticketcredit",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
   }
 ]

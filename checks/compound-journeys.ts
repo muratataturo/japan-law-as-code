@@ -17,6 +17,78 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'ticket-terms',
+    question: '青切符の対象から外れる条件と、警察官が書面で告知するときの居所や氏名の確認は？',
+    cases: ['ticketperson-sixteen', 'ticketnotice-ordinary'],
+  },
+  {
+    id: 'ticket-order',
+    question: '警察官による反則行為の告知で逃亡のおそれは関係しますか？ 反則者の要件も知りたい。',
+    cases: ['ticketnotice-risk', 'ticketperson-driver'],
+  },
+  {
+    id: 'ticket-subject',
+    question:
+      '自転車の青切符の対象から外れる条件、居所についての告知の例外、通告書の送付費用と仮納付の返還条件は？',
+    cases: ['ticketperson-sixteen', 'ticketnotice-ordinary', 'ticketsend-paid', 'ticketcredit-same'],
+  },
+  {
+    id: 'ticket-cost',
+    question: '反則金の通告書の送付費用と仮納付後の返金条件を教えて',
+    cases: ['ticketsend-other', 'ticketcredit-other'],
+  },
+  {
+    id: 'ticket-receipt',
+    question: '交通反則金の仮納付が本納付になるケースと通告書の送料は？',
+    cases: ['ticketcredit-same', 'ticketsend-paid'],
+  },
+  {
+    id: 'ticket-post',
+    question: '交通反則告知書は逃亡のおそれがなくても出ますか。通告書の送付費用も必要ですか',
+    cases: ['ticketnotice-ordinary', 'ticketsend-post'],
+  },
+  {
+    id: 'ticket-cycle',
+    question: '自転車で16歳です。反則者の要件と青切符の送付費用を知りたい',
+    cases: ['ticketperson-sixteen', 'ticketsend-came'],
+  },
+  {
+    id: 'ticket-car',
+    question: '普通車での交通違反です。反則者の要件と、仮納付の返還について教えて',
+    cases: ['ticketperson-driver', 'ticketcredit-pending'],
+  },
+  {
+    id: 'ticket-returns',
+    question: '反則金の仮納付の返還と通告書の送料について',
+    cases: ['ticketcredit-none', 'ticketsend-none'],
+  },
+  {
+    id: 'ticket-salary',
+    question: '反則金の通告書の送付費用と年収5000万の税金の内訳は？',
+    cases: ['ticketsend-post', 'salary-50m'],
+  },
+  {
+    id: 'income-ticket',
+    question: '年収5000万の税金と、反則金の通告書の送付費用は？',
+    cases: ['salary-50m', 'ticketsend-came'],
+  },
+  {
+    id: 'income-return',
+    question: '年収5,000万円での税金と仮納付した反則金の返還は？',
+    cases: ['salary-50m', 'ticketcredit-same'],
+  },
+  {
+    id: 'ticket-income',
+    question:
+      '交通反則金を仮納付した後、別の種別の通告を受けたら返金されますか。年収5000万円の税金も確認したい。',
+    cases: ['ticketcredit-other', 'salary-50m'],
+  },
+  {
+    id: 'ticket-all',
+    question: '反則者の要件と、氏名が明らかかによる告知の例外、仮納付後の返金と通告書の送付費用を確認',
+    cases: ['ticketperson-foreign', 'ticketnotice-ordinary', 'ticketcredit-same', 'ticketsend-paid'],
+  },
+  {
     id: 'occupation-rules',
     question: '職場の健康診断は何年ごと？ 結果は会社で何年保存しますか？',
     cases: ['examtime-year', 'examrecord-keep'],

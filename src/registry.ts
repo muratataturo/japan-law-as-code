@@ -26,6 +26,7 @@ import { copiesRules } from './rules/copies.ts'
 import { cargoRules } from './rules/cargo.ts'
 import { roadsideRules } from './rules/roadside.ts'
 import { garageRules } from './rules/garage.ts'
+import { ticketRules } from './rules/ticket.ts'
 import { parkingRules } from './rules/parking.ts'
 import { householdsRules } from './rules/households.ts'
 import { collectionRules } from './rules/collection.ts'
@@ -57,6 +58,7 @@ export const rules = [
   ...roadsideRules,
   ...garageRules,
   ...parkingRules,
+  ...ticketRules,
   ...householdsRules,
   ...collectionRules,
   ...insolvencyRules,

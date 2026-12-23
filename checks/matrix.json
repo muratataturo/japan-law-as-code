@@ -1,17 +1,17 @@
 {
-  "engineId": "2923cab116505241d5f8a8076c736cadc1e7c25cfbb978038e8c4bd939fa2e0c",
-  "overall": 10888844,
+  "engineId": "c9c9056f3be1098fcb0ff78238a6cfe1876e62125038da97b2159b6d53ee88db",
+  "overall": 10964658,
   "counts": {
-    "unmet": 2487102,
-    "met": 3515972,
-    "review": 425268,
-    "missing": 12087,
-    "invalid": 263386,
-    "calculated": 4185029
+    "unmet": 2552186,
+    "met": 3517294,
+    "review": 434520,
+    "missing": 12211,
+    "invalid": 263415,
+    "calculated": 4185032
   },
-  "examples": 3159,
-  "exampleDigest": "057be4eb7b2b82406cbc5ebd4168e0b7eb68bb6b4be0dde785e33a6734fc38f7",
-  "scenariosHash": "da5759af2b3fd29f9c49cad04824a4fffe2af68980f6fa418f8cabefaba2fdae",
+  "examples": 3213,
+  "exampleDigest": "6f7a8053fa463e2ffa687200b665a1cfc44d88d3f7d4d2bb4a7733fb0228a83a",
+  "scenariosHash": "2d1138823292f607424c6e195c0cf746e611259a6d9afa69c29df0837191bc81",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,134 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "ticketperson",
+      "source": "checks/ticket.ts",
+      "method": "車両・資格10区分と運転時の状態5区分を組み合わせた表に、反則行為3区分、事故との関係4区分、0〜125歳の全整数を掛け合わせ、欠落時の除外も検査",
+      "rows": 75753,
+      "counts": {
+        "unmet": 65059,
+        "met": 1320,
+        "review": 9240,
+        "missing": 118,
+        "invalid": 16
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 17,
+        "review": 395,
+        "missing": 75617,
+        "invalid": 75732
+      },
+      "sequenceHash": "13ad54c67439aeaab8857d2ba40a367e53485ce6bc7f8773bc24909f3e20cbf0",
+      "refs": [
+        "traffic.107_2.1",
+        "traffic.117_2.1",
+        "traffic.117_2_2.1",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.126.1",
+        "traffic.18.1",
+        "traffic.65.1",
+        "traffic.66.1",
+        "traffic.85.1",
+        "traffic.85.10",
+        "traffic.85.5",
+        "traffic.85.6",
+        "traffic.85.7",
+        "traffic.85.8",
+        "traffic.85.9",
+        "trafficOrder.44_3.1",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "ticketnotice",
+      "source": "checks/ticket.ts",
+      "method": "居所と氏名の確認5区分、逃亡のおそれ3区分の全15通り。片方だけで除外が決まる例も検査",
+      "rows": 24,
+      "counts": {
+        "met": 1,
+        "unmet": 13,
+        "review": 3,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 18,
+        "invalid": 19
+      },
+      "sequenceHash": "bf10c07d51bfc105f61a66bf4e46e93d66630bdd6bd01d2d22dc7d7ad11d44fe",
+      "refs": [
+        "traffic.126.1",
+        "traffic.126.2",
+        "traffic.130.1",
+        "trafficOrder.46.1"
+      ]
+    },
+    {
+      "rule": "ticketsend",
+      "source": "checks/ticket.ts",
+      "method": "警察本部長の判断4区分と出頭・仮納付4区分を交差。異なる種別への通告では同条1項の費用を加えない",
+      "rows": 27,
+      "counts": {
+        "unmet": 12,
+        "met": 1,
+        "review": 6,
+        "missing": 3,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 3,
+        "review": 4,
+        "missing": 5,
+        "invalid": 22
+      },
+      "sequenceHash": "c20158ce46e94dfbd8ec3a26ec62b5bbc9f16a002d610765a0b1d6f08dd8c54f",
+      "refs": [
+        "traffic.127.1",
+        "traffic.127.2",
+        "traffic.129.1",
+        "trafficOrder.47.1",
+        "trafficOrder.49.1",
+        "trafficOrder.50.1"
+      ]
+    },
+    {
+      "rule": "ticketcredit",
+      "source": "checks/ticket.ts",
+      "method": "仮納付後の手続6区分を納付の効果・返還・別件の通告の3列と照合。未確定と効力の争いは保留",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 3,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "b1947cc1477dda61aef7e1ad7ee53630d17c59eb3ddb0b318534c071feb691b3",
+      "refs": [
+        "traffic.125.2",
+        "traffic.126.1",
+        "traffic.127.1",
+        "traffic.127.2",
+        "traffic.128.1",
+        "traffic.129.1",
+        "traffic.129.2",
+        "traffic.129.3",
+        "traffic.129.4",
+        "trafficOrder.50.1"
       ]
     },
     {

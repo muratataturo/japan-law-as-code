@@ -2,6 +2,8 @@ import { discardedCargo } from './cargo-inputs.ts'
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
+import { ticketReplies } from './ticket-inputs.ts'
+import { ticketIds } from '../router/ticket.ts'
 import { parkingReplies } from './parking-inputs.ts'
 import { garageReplies } from './garage-inputs.ts'
 import { roadsideReplies } from './roadside-inputs.ts'
@@ -61,6 +63,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(householdReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(ticketReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(parkingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(garageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(roadsideReplies, rule.id + '.' + key)) return true
@@ -129,9 +132,16 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     (rule.id === 'jobexit' || rule.id === 'hireout' || value === 'review')
   )
     cleared.push('eventDay')
-  if (copiesIds.has(rule.id) || employerIds.has(rule.id) || occupationIds.has(rule.id)) {
+  if (
+    ticketIds.has(rule.id) ||
+    copiesIds.has(rule.id) ||
+    employerIds.has(rule.id) ||
+    occupationIds.has(rule.id)
+  ) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
+  if (changed && rule.id === 'ticketperson' && key === 'vehicle' && facts.basis !== undefined)
+    cleared.push('basis')
   cleared.push(...discardedCargo(rule.id, facts, key, changed))
   cleared.push(...discardedFund(rule.id, facts, key, changed))
   cleared.push(...discardedWages(rule.id, facts, key, changed))

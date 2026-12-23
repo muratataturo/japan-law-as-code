@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { ticketFacts } from './ticket-inputs.ts'
 import { parkingFacts } from './parking-inputs.ts'
 import { garageFacts } from './garage-inputs.ts'
 import { roadsideFacts } from './roadside-inputs.ts'
@@ -274,6 +275,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (insolvency) return insolvency
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
+  const ticket = ticketFacts(rule.id, question === rule.name || question === rule.question ? '' : question)
+  if (ticket) return ticket
   const parking = parkingFacts(rule.id, question === rule.name ? '' : question)
   if (parking) return parking
   const garage = garageFacts(rule.id, question === rule.name ? '' : question)

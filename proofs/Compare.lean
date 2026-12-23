@@ -1268,3 +1268,19 @@ def main (args : List String) : IO Unit := do
       emit "napspace" [bit o,k,bit (occSleep (decide (k % 2 = 1)) (decide (k ≥ 2)))]
     for k in [:3] do
       emit "standseat" [bit o,k,bit (occChair (decide (k > 0)) (decide (k = 2)))]
+  for y in [:126] do
+    for m in [:10] do
+      for s in [:5] do
+        for c in [:4] do
+          for a in [:3] do
+            emit "ticketperson" [y,m,s,c,a,ticketPerson y m s c a]
+  for i in [:5] do
+    for r in [:3] do
+      emit "ticketnotice" [i,r,ticketNotice i r]
+  for k in [:4] do
+    for p in [:4] do
+      emit "ticketsend" [k,p,ticketPost k p]
+  for k in [:6] do
+    match ticketAfter k with
+    | some (p,r,o) => emit "ticketcredit" [k,1,p,r,o]
+    | none => emit "ticketcredit" [k,0,0,0,0]
