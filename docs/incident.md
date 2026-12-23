@@ -19,7 +19,7 @@
 
 [道路交通法](https://laws.e-gov.go.jp/law/335AC0000000105)67条2項、72条1〜4項、73条を使用します。運転者その他の乗務員が行う現場の措置と、原則として運転者が行う報告を区別します。報告者への待機命令、現場の指示、緊急自動車など業務に必要な運転を続ける特例、乗務員以外の同乗者による妨害も別に確認します。通常の車で帰宅してよいか、過失割合や保険金の額は判定しません。[兵庫県警察の資料](https://www.police.pref.hyogo.lg.jp/traffic/pdf_files/kyugo_gimu.pdf#page=2)も参照できます。
 
-[自動車安全運転センター法](https://laws.e-gov.go.jp/law/350AC0000000057)29条1項5号と[同施行規則](https://laws.e-gov.go.jp/law/350M50000002053)10条1項は事故に関する証明の根拠です。申請できる人や代理人の委任状、物件事故の3年・人身事故の5年経過後は原則交付されないこと、手数料、受取方法は[交付機関の案内](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx)に基づきます。保険や損害賠償の時効とは別です。[オンライン申請](https://www.shinsei.jsdc.or.jp/)は対象者が限られます。交付や到着日を保証するものではありません。
+[自動車安全運転センター法](https://laws.e-gov.go.jp/law/350AC0000000057)29条1項5号と[同施行規則](https://laws.e-gov.go.jp/law/350M50000002053)10条1項は事故に関する証明の根拠です。申請できる人や代理人の委任状、物件事故の3年・人身事故の5年経過後は原則交付されないこと、手数料、受取方法は[交付機関の案内](https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx)に基づきます。保険や損害賠償の時効とは別です。[オンライン申請の条件](https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx)は当事者本人・警察への届出・期間・住所です。画面では期間を別の設問で確認します。[申請ページへの進み方](https://www.jsdc.or.jp/accident/tabid/119/Default.aspx)も参照してください。交付や到着日を保証するものではありません。
 
 ## 記録の確認
 

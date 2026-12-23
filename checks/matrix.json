@@ -1,17 +1,17 @@
 {
-  "engineId": "99dbc657ddfe9a3a6fd26fc447782212f17d47c813d0bb09c3597dfc2043a4c0",
-  "overall": 9550547,
+  "engineId": "4301e9dc17ff75e45b2fa7b6718c1a7e3e93757a3fc4b460f9e82c738e535502",
+  "overall": 10275051,
   "counts": {
-    "unmet": 2078219,
-    "met": 3160720,
-    "review": 416899,
-    "missing": 10689,
-    "invalid": 250402,
-    "calculated": 3633618
+    "unmet": 2218843,
+    "met": 3273217,
+    "review": 422668,
+    "missing": 10740,
+    "invalid": 257857,
+    "calculated": 4091726
   },
-  "examples": 2643,
-  "exampleDigest": "2d68fe09d697cd90033d0d4471dc8b665c91378c6eb94656dd9588cc601f3129",
-  "scenariosHash": "7070db52a5fce9bcc0e2c808ed0313c5d62ca2995385f5d912096e13129b5584",
+  "examples": 2729,
+  "exampleDigest": "d777cc0f98caca434e8e29e46a3c1de2c5aae1404f1812032a234bf9430761f2",
+  "scenariosHash": "41ad2f3f28467e39a29988dc4aab767efe9b592921d939381977601d3c519b28",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,192 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "careturn",
+      "source": "checks/households.ts",
+      "method": "1959〜2132年の全生年月日について、到達日の前月・前年度への移動を調べ、年度末までの月数を暦の表と照合",
+      "rows": 63574,
+      "counts": {
+        "review": 2,
+        "calculated": 63552,
+        "missing": 5,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 2,
+        "missing": 63554,
+        "invalid": 63558
+      },
+      "sequenceHash": "7a65abce5dad2db71a09b8c8ffc9d07fa492bf125d21ebddbe5bc0c48a55951c",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.1",
+        "civil.143.2",
+        "nursingInsurance.10.1",
+        "nursingInsurance.129.2",
+        "nursingInsurance.9.1"
+      ]
+    },
+    {
+      "rule": "nhistart",
+      "source": "checks/households.ts",
+      "method": "2024〜2197年の全資格喪失日を1日目として、月末・年末をまたぐ国保の14日目を比較",
+      "rows": 63574,
+      "counts": {
+        "calculated": 63553,
+        "missing": 5,
+        "review": 1,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 63554,
+        "review": 63556,
+        "invalid": 63558
+      },
+      "sequenceHash": "6a5f23e9b95568243a7407beb33a75170af79db3c902932dda781ae1b2273bc0",
+      "refs": [
+        "civil.140.1",
+        "nationalHealth.5.1",
+        "nationalHealth.6.1",
+        "nationalHealth.7.1",
+        "nationalHealth.9.1",
+        "nationalHealthRules.3.1"
+      ]
+    },
+    {
+      "rule": "nhiexit",
+      "source": "checks/households.ts",
+      "method": "2024〜2197年の全加入日について、国保での受診の末日と8条1項の翌日を独立に比較",
+      "rows": 63574,
+      "counts": {
+        "calculated": 63553,
+        "missing": 5,
+        "review": 1,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 63554,
+        "review": 63556,
+        "invalid": 63558
+      },
+      "sequenceHash": "ce355b81d4f14a2ddb4050ce7f7db7d7ae369f797071e3b386f3d81a9aaaf62d",
+      "refs": [
+        "nationalHealth.56.1",
+        "nationalHealth.6.1",
+        "nationalHealth.8.1",
+        "nationalHealth.9.1",
+        "nationalHealthRules.13.1"
+      ]
+    },
+    {
+      "rule": "volend",
+      "source": "checks/households.ts",
+      "method": "2024〜2110年の毎日に2年満了・本人申出・再就職の3事由を割り当て、最終日と資格喪失日を比較",
+      "rows": 95383,
+      "counts": {
+        "calculated": 95328,
+        "missing": 13,
+        "review": 3,
+        "invalid": 39
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 95329,
+        "review": 95331,
+        "invalid": 95333
+      },
+      "sequenceHash": "9d10252df43f2b84a1d2cd354d90ad949a90d8c5eb03a4e890da2149e5434088",
+      "refs": [
+        "civil.140.1",
+        "civil.143.1",
+        "civil.143.2",
+        "health.38.1"
+      ]
+    },
+    {
+      "rule": "childmore",
+      "source": "checks/households.ts",
+      "method": "2024〜2043年の全出生日に請求前と前日から18日後までの請求を設定し、月末と15日目の交差を確認",
+      "rows": 153443,
+      "counts": {
+        "review": 5482,
+        "invalid": 7332,
+        "calculated": 140620,
+        "missing": 9
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 2,
+        "calculated": 5755,
+        "missing": 153406
+      },
+      "sequenceHash": "2bd43b45ad521160f8e3c38666e2b7ac913be3184e5d19a10a38c94d10977c86",
+      "refs": [
+        "childPay.8.3",
+        "childPay.9.1",
+        "childPay.9.2",
+        "childPayRules.2.1"
+      ]
+    },
+    {
+      "rule": "childrank",
+      "source": "checks/households.ts",
+      "method": "2007〜2083年の全生年月日を4月2日から翌4月1日の集団に分け、18歳・22歳年度末前後の世話と生計費の条件を比較",
+      "rows": 253159,
+      "counts": {
+        "met": 112497,
+        "unmet": 140624,
+        "review": 5,
+        "missing": 9,
+        "invalid": 24
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 253119,
+        "missing": 253126,
+        "invalid": 253127
+      },
+      "sequenceHash": "e5ff9eb677e44ff26aaad70d41f1909f95afaf9e6ca2505544649a67c9c5b578",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "childPay.3.1",
+        "childPay.6.2",
+        "childPayRules.1_3_2.2",
+        "civil.143.1",
+        "civil.143.2"
+      ]
+    },
+    {
+      "rule": "childdrop",
+      "source": "checks/households.ts",
+      "method": "2024〜2110年の全事由発生日から暦の翌月を求め、制度拡充の前後を照合",
+      "rows": 31797,
+      "counts": {
+        "review": 275,
+        "calculated": 31502,
+        "missing": 5,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 275,
+        "missing": 31777,
+        "invalid": 31781
+      },
+      "sequenceHash": "2111869b78d90d3541442f6eca319311269b8dc0bba895df15e84cc58017f80f",
+      "refs": [
+        "childPay.6.2",
+        "childPay.9.3",
+        "childPayRules.1_3_2.2",
+        "childPayRules.3.1"
       ]
     },
     {

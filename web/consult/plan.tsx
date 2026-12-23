@@ -382,7 +382,9 @@ export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void
           <button type="button" className="button soft" onClick={() => apply(offer.from)}>
             {offer.from === 'resprior'
               ? '明細と一致した額を使う'
-              : 'この' + Object.keys(offer.facts).length + '項目を使う'}
+              : offer.from === 'volend'
+                ? '通知と一致する資格喪失日を使う'
+                : 'この' + Object.keys(offer.facts).length + '項目を使う'}
             <ChevronsRight size={17} />
           </button>
         </div>

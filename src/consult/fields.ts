@@ -1,5 +1,6 @@
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
+import { householdReplies } from './household-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -41,6 +42,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(householdReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true

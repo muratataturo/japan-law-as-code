@@ -17,6 +17,118 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'plan-nhi',
+    reuse: { nhistart: 'volend' },
+    question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
+    cases: ['volend-full', 'nhistart-family'],
+  },
+  {
+    id: 'request-nhi',
+    reuse: { nhistart: 'volend' },
+    question: '任意継続をやめたい。資格喪失申出の受理日は2026年3月12日。国保はいつから？',
+    cases: ['volend-wish', 'nhistart-family'],
+  },
+  {
+    id: 'quit-nhi',
+    reuse: { nhistart: 'volend' },
+    question: '任意継続をやめたい。終了申出の受理日は2026年3月12日。資格喪失日と国保の加入期限は？',
+    cases: ['volend-wish', 'nhistart-family'],
+  },
+  {
+    id: 'turn-tax',
+    question: '給与年収5000万のそれぞれの税金と、65歳になったら介護保険料は何月分からか教えて',
+    cases: ['salary-50m', 'careturn-april'],
+  },
+  {
+    id: 'join-tax',
+    question:
+      '年収5000万のそれぞれの税金と、就職後に国保をいつまで使えるか教えて。健保の資格取得日は2026年4月1日',
+    cases: ['salary-50m', 'nhiexit-work'],
+  },
+  {
+    id: 'vol-tax',
+    question: '給与年収5000万円の税金の内訳と、任意継続の2年満了日はいつ？',
+    cases: ['salary-50m', 'volend-leap'],
+  },
+  {
+    id: 'addition-tax',
+    question: '年収5000万円のそれぞれの税金と、第2子が生まれたら児童手当は何月分から増額？',
+    cases: ['salary-50m', 'childmore-fifteen'],
+  },
+  {
+    id: 'drop-tax',
+    question: '年収5000万円のそれぞれの税金は？上の子が自立。児童手当はいつから減額？',
+    cases: ['salary-50m', 'childdrop-last'],
+  },
+  {
+    id: 'tax-shift',
+    reuse: { nhistart: 'volend' },
+    question: '年収5000万円のそれぞれの税金、任意継続の2年満了日と国保に入る期限も知りたい',
+    cases: ['salary-50m', 'volend-full', 'nhistart-family'],
+  },
+  {
+    id: 'tax-children',
+    question: '年収5000万のそれぞれの税金と児童手当。生計費を負担する大学生も多子加算の対象？月額も知りたい',
+    cases: ['salary-50m', 'childrank-works', 'childamount-third'],
+  },
+  {
+    id: 'care-pension-year',
+    question: '65歳の介護保険料は何月分から？住民税を年金から引く条件も知りたい',
+    cases: ['careturn-april', 'resqual-threshold'],
+  },
+  {
+    id: 'care-number',
+    question: '65歳の介護保険は何号？介護保険料は何月分から？',
+    cases: ['carecover-sixtyfive', 'careturn-second'],
+  },
+  {
+    id: 'drop-total',
+    question: '上の子への仕送りをやめた。児童手当はいつから減る？減った後の月額と支払月も教えて',
+    cases: ['childdrop-middle', 'childamount-two', 'childmonth-odd'],
+  },
+  {
+    id: 'rank-monthly',
+    question: '大学生の兄の生計費を負担。児童手当の多子加算で数えられる？月額も教えて',
+    cases: ['childamount-third', 'childrank-works'],
+  },
+  {
+    id: 'rank-month',
+    question: '児童手当。上の子は2004年4月1日生まれ。2026年4月分の多子加算で数えられる？月額は？',
+    cases: ['childrank-after', 'childamount-two'],
+  },
+  {
+    id: 'rank-two',
+    question: '児童手当の多子加算。大学生の生計費は負担していません。順位と月額を知りたい',
+    cases: ['childamount-two', 'childrank-independent'],
+  },
+  {
+    id: 'new-sibling',
+    question: '月末に2人目を出産。児童手当の増額月と月額と振込月は？',
+    cases: ['childmonth-odd', 'childamount-two', 'childmore-fifteen'],
+  },
+  {
+    id: 'child-more-month',
+    question:
+      '児童手当。第2子の出生日は2026年6月30日。額改定請求の受理日は2026年7月15日。いつから増額？月額はいくら？',
+    cases: ['childmore-fifteen', 'childamount-two'],
+  },
+  {
+    id: 'child-later',
+    question:
+      '児童手当を受給中。第2子の出生日は2026年6月30日。額改定請求の受理日は2026年7月16日。いつから増える？児童手当の支払月も確認したい',
+    cases: ['childmore-sixteen', 'childmonth-even'],
+  },
+  {
+    id: 'child-more-plan',
+    question: '2026年6月30日に第2子が生まれました。児童手当の増額の申請はいつまで？月額も知りたい',
+    cases: ['childmore-plan', 'childamount-two'],
+  },
+  {
+    id: 'child-care-next',
+    question: '父の65歳の介護保険料は何月分から？第2子を出産した後、児童手当の増額は何月分から？',
+    cases: ['careturn-may', 'childmore-same'],
+  },
+  {
     id: 'pension-year',
     reuse: { respension: 'resprior' },
     question:

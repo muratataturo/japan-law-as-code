@@ -1119,3 +1119,36 @@ def main (args : List String) : IO Unit := do
           let feb := if times == 2 then febAdjusted (a-oct) else if times == 1 then a - oct - dec else base
           let total := oct + dec + feb
           emit "resadjust" [d,base,oct,a,dec,feb,times,a-total,total-a]
+
+  for m in [1970*12:2000*12] do
+    for d in [1:monthSize m + 1] do
+      let start := careMonth m d
+      let n := careMonthsLeft start
+      emit "careturn" [firstOfMonth m+d-1,advanceMonths m d 780,
+        firstOfMonth start,firstOfMonth (start+n)-1,n]
+  for m in [2024*12:2032*12] do
+    for d in [1:monthSize m + 1] do
+      let t := firstOfMonth m+d-1
+      emit "nhistart" [t,inclusiveEnd t 14]
+      emit "nhiexit" [t,finalNhiUse t,statutoryNhiLoss t]
+      for k in [:3] do
+        let a := voluntaryLoss k (advanceMonths m d 24) (firstOfMonth (m+1)-1) t
+        emit "volend" [k,t,a-1,a]
+  for m in [2024*12+9:2035*12+9] do
+    for d in [1:monthSize m + 1] do
+      let birth := firstOfMonth m+d-1
+      emit "childdrop" [birth,firstOfMonth (reducedFrom m)]
+      for n in [0,1,7,14,15,16,27] do
+        let crossed := decide (birth+n ≥ firstOfMonth (m+1))
+        let first := raisedFrom m (m + bit crossed) n
+        emit "childmore" [birth,birth+n,birth+15,bit (lateFiling birth (birth+n) crossed),firstOfMonth first]
+  for m in [2007*12:2012*12] do
+    for d in [1:monthSize m + 1] do
+      let born := firstOfMonth m+d-1
+      let base := schoolYear (m / 12) (m % 12 + 1) d
+      let last := firstOfMonth ((base+18)*12+3)-1
+      let cap := firstOfMonth ((base+22)*12+3)-1
+      for t in [last,last+1,cap,cap+1] do
+        for c in [false,true] do
+          for b in [false,true] do
+            emit "childrank" [born,t,bit c,bit b,siblingBand t last cap c b,last,cap]

@@ -22,3 +22,9 @@ export function displayDate(day: string) {
   const [y, m, d] = day.split('-').map(Number)
   return y + '年' + m + '月' + d + '日'
 }
+
+// Month-valued results use day 01 internally. The Japanese fiscal year ends on March 31.
+export const month = (d: string) => d.slice(0, 7) + '-01'
+export const afterMonth = (d: string, n = 1) => dayAfter(lastDay(month(d), n))
+export const ym = (d: string) => d.slice(0, 4) + '年' + Number(d.slice(5, 7)) + '月'
+export const fiscalEnd = (d: string) => Number(d.slice(0, 4)) + (d.slice(5) > '03-31' ? 1 : 0) + '-03-31'

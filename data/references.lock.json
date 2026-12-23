@@ -549,6 +549,8 @@
         "childage",
         "childamount",
         "childmonth",
+        "childmore",
+        "childrank",
         "childrequest"
       ],
       "fragments": [],
@@ -720,6 +722,32 @@
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.city.bunkyo.lg.jp/b022/p001470.html",
+      "examples": [],
+      "rules": [
+        "childmore"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36483,
+      "sha256": "a02f6e398c95c9a6dd6adf0ba7457fb2dd443abdb7280f877e0a909debb316a6",
+      "htmlTitle": "児童手当の請求手続き | 文京区"
+    },
+    {
+      "url": "https://www.city.dazaifu.lg.jp/site/navi/1700.html",
+      "examples": [
+        "childmore-fifteen"
+      ],
+      "rules": [
+        "childmore"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 41967,
+      "sha256": "78aee3cb7d727e994a09e307c01beee3519633b43d21f9fc4226a682b2a61cae",
+      "htmlTitle": "児童手当とは - 福岡県太宰府市公式ホームページ"
+    },
+    {
       "url": "https://www.city.futtsu.lg.jp/0000000170.html",
       "examples": [
         "resadjust-dec10",
@@ -732,9 +760,24 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 49197,
-      "sha256": "406e07d88af3135eb1a60ebb2dffdf2c51f5144e4282b0d95d7c4f7f640d1329",
+      "bytes": 49064,
+      "sha256": "f9a8b1ec19c62090c0d1cea11f1c2e9e803886382d60d8fbeefd3adc5b4cd800",
       "htmlTitle": "公的年金等からの市・県民税の特別徴収 | 富津市"
+    },
+    {
+      "url": "https://www.city.hagi.lg.jp/soshiki/35/h69692.html",
+      "examples": [
+        "childrank-works"
+      ],
+      "rules": [
+        "childdrop",
+        "childrank"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15944,
+      "sha256": "7c83e91072d0108708d6b3046304368568631fe6f9f70e44faebd1b67e55282f",
+      "htmlTitle": "児童手当 多子加算認定について（高校卒業、大学生年代） - 萩市ホームページ"
     },
     {
       "url": "https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html",
@@ -968,12 +1011,28 @@
       "htmlTitle": "さいたま市／副業の所得が20万円以下の場合でも申告は必要ですか？"
     },
     {
+      "url": "https://www.city.saitama.lg.jp/002/003/003/001/001/p117539.html",
+      "examples": [
+        "careturn-may",
+        "careturn-tenth"
+      ],
+      "rules": [
+        "careturn"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 41618,
+      "sha256": "3dcf1949dad07e955cb3393e53ca5d15e559ba74f8cfefadc94b3098e40d3bac",
+      "htmlTitle": "さいたま市／新しく65歳になられた方の介護保険料"
+    },
+    {
       "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110223.html",
       "examples": [
         "carecover-forty"
       ],
       "rules": [
-        "carecover"
+        "carecover",
+        "careturn"
       ],
       "fragments": [],
       "type": "text/html",
@@ -1023,12 +1082,58 @@
       "htmlTitle": "審査請求（不服申立て）について：新宿区"
     },
     {
+      "url": "https://www.city.shizuoka.lg.jp/s2873/s009123.html",
+      "examples": [
+        "childdrop-march",
+        "childrank-independent"
+      ],
+      "rules": [
+        "childdrop",
+        "childrank"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 32817,
+      "sha256": "d4e49b636d90e4d8864b8b8aa2004004b223e7ba3e18cbe4b52a76daf9fbfd18",
+      "htmlTitle": "児童手当制度のご案内：静岡市公式ホームページ",
+      "deliverySha256": "bd5c7d8f9e9ca271ba2a021b02fa5373ab93af863b50b4e22dfebaab8316dbfa"
+    },
+    {
+      "url": "https://www.city.takashima.lg.jp/soshiki/kenkofukushibu/chojukaigoka/1/1/1444.html",
+      "examples": [
+        "careturn-april"
+      ],
+      "rules": [
+        "careturn"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 59801,
+      "sha256": "ccc2da936d0638091e243eebc5cc82d8e48689d788a5af4f501051f75dcbfb35",
+      "htmlTitle": "4月1日の誕生日で65歳になったのですが、4月中旬頃に介護保険料の納付書が3月分と4月分両方届きました。何故ですか？／高島市"
+    },
+    {
+      "url": "https://www.city.tokyo-nakano.lg.jp/kurashi/hoken/tetsuduki/kanyu.html",
+      "examples": [
+        "nhistart-family"
+      ],
+      "rules": [
+        "nhistart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31393,
+      "sha256": "6cf2e816ddb37222df89565ab1c7bb5557e15ca9e008ecbf68ed543404f918a8",
+      "htmlTitle": "国民健康保険に加入するとき | 中野区"
+    },
+    {
       "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/hoken-nenkin/20211014092646834.html",
       "examples": [
         "nhi-lost"
       ],
       "rules": [
-        "nhi"
+        "nhi",
+        "nhistart"
       ],
       "fragments": [],
       "type": "text/html",
@@ -1049,6 +1154,18 @@
       "bytes": 58404,
       "sha256": "0e744f8eae3a313be64c07871d575066393b37aac25fafcf77b412e76e882315",
       "htmlTitle": "年の中途で引越しをした場合、市民税・県民税はどちらの市区町村に納めればいいのですか？ 横浜市"
+    },
+    {
+      "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/kokuho/sonota4/henkan.html",
+      "examples": [],
+      "rules": [
+        "nhiexit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48087,
+      "sha256": "ec8eeb233a2a706cfbfa2c8e34e1cebf7d719c38170240b2ec102c839f415cd1",
+      "htmlTitle": "国民健康保険給付費の返還 横浜市"
     },
     {
       "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/todokede/koseki-juminhyo/todokede-touroku/jyumin/tennyuu_shigai/mado.html",
@@ -1156,8 +1273,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 343223,
-      "sha256": "74089525e3f35bb93588dd38640cf61190f41b27048ef14f156a8befee509e12",
+      "bytes": 343257,
+      "sha256": "8d475596b7d023f8466798e84f30646e4e3fc326bb82e2d1f6129b9a5d81cc67",
       "htmlTitle": "裁判手続 家事事件Q&amp;A | 裁判所"
     },
     {
@@ -1170,8 +1287,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 70198,
-      "sha256": "d714bfdb2b4bc66532a646bef947c2166cc2b141550d68fb90969c0491260116",
+      "bytes": 70232,
+      "sha256": "f0cba2508ca9cbc2af6043997cf9e446de80ad44dbea1b484be3913e80cd2693",
       "htmlTitle": "相続の放棄の申述 | 裁判所"
     },
     {
@@ -1182,8 +1299,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 62391,
-      "sha256": "70661584d65b81fc73c9c3cf0dee23cf4077c359b85df2ebbec917ab1ccbc679",
+      "bytes": 62425,
+      "sha256": "4d1ba18fb84acba0b600e194114bce90d2a2f04abd76ededd635e32386ab9c68",
       "htmlTitle": "相続の承認又は放棄の期間の伸長 | 裁判所"
     },
     {
@@ -1197,8 +1314,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 58987,
-      "sha256": "f9e000154f656e548859ac05eaab9318ff418c8816dea5b34da4640d06384bac",
+      "bytes": 59021,
+      "sha256": "6fc9eed3f41272dc3909e9398501bbf81152bc65bfae08d9cdb3995d1c380a3c",
       "htmlTitle": "財産分与請求調停 | 裁判所"
     },
     {
@@ -1211,8 +1328,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 62836,
-      "sha256": "1b7c382ba0ec0d434e69d76ade94f89920d488fa3651be1ed91b51c1e638e6df",
+      "bytes": 62870,
+      "sha256": "a722eee2126fbd6c45c3525f7a6dd4128995e5a1adfd0913bf8d7322d73f8322",
       "htmlTitle": "養育費請求調停 | 裁判所"
     },
     {
@@ -1225,8 +1342,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 65706,
-      "sha256": "2d93a79d4c482ad283ce9939f963eabf5e0c020ff41e25ae89c72b09a70eead4",
+      "bytes": 65740,
+      "sha256": "f395a723ddc0989959b7cf98571892310e9565d7711f0cba40fcbb6b3358dfed",
       "htmlTitle": "遺留分侵害額の請求調停 | 裁判所"
     },
     {
@@ -1239,8 +1356,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 89280,
-      "sha256": "7c229ede54109f4f7d3e9eb21cc84793ee4e0e0f87fcc769a95f8c278e644ff0",
+      "bytes": 89314,
+      "sha256": "9e1f834771da8aae9bb81cd8279c8405f0ed59939b4433215ed788186047fe0e",
       "htmlTitle": "養育費に基づく差押え | 裁判所"
     },
     {
@@ -1406,6 +1523,24 @@
       "bytes": 122591,
       "sha256": "fcf852fd58448c166e33c6780669dd0b47737793a3bfebe5e076c19c78e317c9",
       "htmlTitle": "申請方法｜自動車安全運転センター"
+    },
+    {
+      "url": "https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx",
+      "examples": [
+        "crashnet-agent",
+        "crashnet-interest"
+      ],
+      "rules": [
+        "crashcert",
+        "crashnet",
+        "crashyears"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 234510,
+      "sha256": "7b55172933c83b03e259667ff1a8ec4709fd177470bb37cc191357b03f51ae20",
+      "htmlTitle": "よくある質問｜自動車安全運転センター",
+      "deliverySha256": "452f594c7eaa99b9d54047e01b5c1361920be1bf76f20ba9d2dc5c01079e2ed9"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html",
@@ -1857,6 +1992,7 @@
         "voluntary-two"
       ],
       "rules": [
+        "volend",
         "voluntary"
       ],
       "fragments": [],
@@ -1880,6 +2016,36 @@
       "sha256": "63d798076cc777d2e87df695576f94ea796e68b780e2f081741e86fb42d82b2a",
       "htmlTitle": "健康保険給付について｜健康保険の給付について｜よくあるご質問｜協会けんぽ",
       "deliverySha256": "f7d2c8942ef29f6966ef4741b9754d879c0d5a5c83765a3a5bd06097fc98e975"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/009/",
+      "examples": [
+        "volend-full"
+      ],
+      "rules": [
+        "volend"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 37747,
+      "sha256": "8e9994aa6360c46c8c2774dce13533218e42056445378a62e4d9ba16a3e8b264",
+      "htmlTitle": "資格の喪失について｜健康保険任意継続制度（退職後の健康保険）について｜よくあるご質問｜協会けんぽ",
+      "deliverySha256": "90175ca5e4c98212005fa70cf91d73d3180dc62ba7be7e3c531c8499f281a525"
+    },
+    {
+      "url": "https://www.kyoukaikenpo.or.jp/shibu/iwate/public_relations/013/",
+      "examples": [
+        "volend-wish"
+      ],
+      "rules": [
+        "volend"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 44747,
+      "sha256": "9664537436604eacd6352dcb1f6a58d874f8ea57160e6a3b7fd556653c54e1c9",
+      "htmlTitle": "任意継続健康保険の資格喪失通知書について｜広報｜岩手支部｜都道府県支部｜協会けんぽ",
+      "deliverySha256": "3a6ed68e860d15181bbc9c07924497f55b5d63ebb9ac058f52c3ba79427fce48"
     },
     {
       "url": "https://www.kyoukaikenpo.or.jp/shibu/shiga/news/r08_dec/7543.html",
@@ -2391,7 +2557,9 @@
       "url": "https://www.mhlw.go.jp/stf/newpage_21539.html",
       "examples": [],
       "rules": [
-        "nhi"
+        "nhi",
+        "nhiexit",
+        "nhistart"
       ],
       "fragments": [],
       "type": "text/html",
@@ -4626,23 +4794,6 @@
       "htmlTitle": "Q 交通違反をしたとき、免許証を提示しなければならないのですか？ - 山口県警察本部 - 山口県ホームページ"
     },
     {
-      "url": "https://www.shinsei.jsdc.or.jp/",
-      "examples": [
-        "crashnet-agent",
-        "crashnet-interest"
-      ],
-      "rules": [
-        "crashcert",
-        "crashnet",
-        "crashyears"
-      ],
-      "fragments": [],
-      "type": "text/html",
-      "bytes": 7698,
-      "sha256": "a20730c4047ff42c4b13478c9a7577dd161b716df39f673646e210e2bd193169",
-      "htmlTitle": "交通事故証明書の申請方法など | 自動車安全運転センター"
-    },
-    {
       "url": "https://www.shugiin.go.jp/internet/itdb_annai.nsf/html/statics/kokkai/kokkai_kousei.htm",
       "examples": [
         "amendment-lower-pass",
@@ -4776,6 +4927,20 @@
       "bytes": 17266,
       "sha256": "9f1219824c0347fe7ffc22dcfdda24515fb79c6ec16d779ef905fc61efbc8d6a",
       "htmlTitle": "就業規則は必ず作成しなければならないのですか。｜事業者・労務管理担当の方のQ&amp;A｜スタートアップ労働条件：事業者のための労務管理・安全衛生管理WEB診断サイト｜厚生労働省"
+    },
+    {
+      "url": "https://www.town.hasami.lg.jp/kiji0031242/index.html",
+      "examples": [
+        "nhiexit-work"
+      ],
+      "rules": [
+        "nhiexit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 145730,
+      "sha256": "44c0ddb19e95ff75693c9c5f3e32e09cdb72d336fce4b8a659c21501ebd7c76b",
+      "htmlTitle": "国民健康保険のよくある質問 / 波佐見町ホームページ"
     },
     {
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",

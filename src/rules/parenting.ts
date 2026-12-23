@@ -1,6 +1,6 @@
 import { choice, date, integer, invalid, result, review, rule, scope, type StepFn } from '../engine.ts'
 import { gate } from './applicability.ts'
-import { civilRange, dayAfter, displayDate as show, lastDay } from './dates.ts'
+import { civilRange, dayAfter, displayDate as show, lastDay, fiscalEnd } from './dates.ts'
 const rangeNote = '日付の計算範囲は1800年から2200年です。'
 export const parentingGuides = {
   info: {
@@ -68,7 +68,6 @@ const g = parentingGuides
 const area = '労働'
 const bornField = () => date('子の生年月日')
 const birthRefs = ['age.body.1', 'age.body.2', 'civil.143.1', 'civil.143.2'] as const
-const fiscalEnd = (d: string) => Number(d.slice(0, 4)) + (d.slice(5) > '03-31' ? 1 : 0) + '-03-31'
 const schoolstart = rule({
   id: 'schoolstart',
   area: '暮らし',

@@ -1422,6 +1422,348 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const householdsExamples: ConsultExample[] = [
+  {
+    question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
+    expected: ['volend', 'nhistart'],
+    fields: {
+      volend: {
+        applicability: null,
+        volFrom: '2024-04-01',
+        acceptedOn: null,
+        joinedOn: null,
+      },
+      nhistart: {
+        applicability: null,
+        lostOn: null,
+      },
+    },
+  },
+  {
+    question: '任意継続をやめたい。資格喪失申出の受理日は2026年3月12日。国保はいつから？',
+    expected: ['volend', 'nhistart'],
+    fields: {
+      volend: {
+        applicability: null,
+        volFrom: null,
+        acceptedOn: '2026-03-12',
+        joinedOn: null,
+      },
+      nhistart: {
+        applicability: null,
+        lostOn: null,
+      },
+    },
+  },
+  {
+    question: '任意継続をやめたい。終了申出の受理日は2026年3月12日。資格喪失日と国保の加入期限は？',
+    expected: ['volend', 'nhistart'],
+    fields: {
+      volend: {
+        applicability: null,
+        volFrom: null,
+        acceptedOn: '2026-03-12',
+        joinedOn: null,
+      },
+      nhistart: {
+        applicability: null,
+        lostOn: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万のそれぞれの税金と、65歳になったら介護保険料は何月分からか教えて',
+    expected: ['salary', 'careturn'],
+    fields: {
+      careturn: {
+        applicability: null,
+        born: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '年収5000万のそれぞれの税金と、就職後に国保をいつまで使えるか教えて。健保の資格取得日は2026年4月1日',
+    expected: ['salary', 'nhiexit'],
+    fields: {
+      nhiexit: {
+        applicability: null,
+        joinedOn: '2026-04-01',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '給与年収5000万円の税金の内訳と、任意継続の2年満了日はいつ？',
+    expected: ['salary', 'volend'],
+    fields: {
+      volend: {
+        applicability: null,
+        volFrom: null,
+        acceptedOn: null,
+        joinedOn: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円のそれぞれの税金と、第2子が生まれたら児童手当は何月分から増額？',
+    expected: ['salary', 'childmore'],
+    fields: {
+      childmore: {
+        applicability: null,
+        born: null,
+        applied: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円のそれぞれの税金は？上の子が自立。児童手当はいつから減額？',
+    expected: ['salary', 'childdrop'],
+    fields: {
+      childdrop: {
+        applicability: null,
+        changedOn: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円のそれぞれの税金、任意継続の2年満了日と国保に入る期限も知りたい',
+    expected: ['salary', 'volend', 'nhistart'],
+    fields: {
+      volend: {
+        applicability: null,
+        volFrom: null,
+        acceptedOn: null,
+        joinedOn: null,
+      },
+      nhistart: {
+        applicability: null,
+        lostOn: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万のそれぞれの税金と児童手当。生計費を負担する大学生も多子加算の対象？月額も知りたい',
+    expected: ['salary', 'childrank', 'childamount'],
+    fields: {
+      childrank: {
+        applicability: null,
+        born: null,
+        coveredDay: null,
+        dailyCare: null,
+        livingCosts: null,
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '65歳の介護保険料は何月分から？住民税を年金から引く条件も知りたい',
+    expected: ['careturn', 'resqual'],
+    fields: {
+      careturn: {
+        applicability: null,
+        born: null,
+      },
+      resqual: {
+        ageApril: null,
+        receiving: null,
+        benefitYear: null,
+        careTarget: null,
+        conditions: null,
+      },
+    },
+  },
+  {
+    question: '65歳の介護保険は何号？介護保険料は何月分から？',
+    expected: ['carecover', 'careturn'],
+    fields: {
+      carecover: {
+        age: null,
+        applicability: null,
+      },
+      careturn: {
+        applicability: null,
+        born: null,
+      },
+    },
+  },
+  {
+    question: '上の子への仕送りをやめた。児童手当はいつから減る？減った後の月額と支払月も教えて',
+    expected: ['childdrop', 'childamount', 'childmonth'],
+    fields: {
+      childdrop: {
+        applicability: null,
+        changedOn: null,
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+      childmonth: {
+        coveredDay: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '大学生の兄の生計費を負担。児童手当の多子加算で数えられる？月額も教えて',
+    expected: ['childamount', 'childrank'],
+    fields: {
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+      childrank: {
+        applicability: null,
+        born: null,
+        coveredDay: null,
+        dailyCare: null,
+        livingCosts: null,
+      },
+    },
+  },
+  {
+    question: '児童手当。上の子は2004年4月1日生まれ。2026年4月分の多子加算で数えられる？月額は？',
+    expected: ['childrank', 'childamount'],
+    fields: {
+      childrank: {
+        applicability: null,
+        born: '2004-04-01',
+        coveredDay: '2026-04-01',
+        dailyCare: null,
+        livingCosts: null,
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '児童手当の多子加算。大学生の生計費は負担していません。順位と月額を知りたい',
+    expected: ['childamount', 'childrank'],
+    fields: {
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+      childrank: {
+        applicability: null,
+        born: null,
+        coveredDay: null,
+        dailyCare: null,
+        livingCosts: null,
+      },
+    },
+  },
+  {
+    question: '月末に2人目を出産。児童手当の増額月と月額と振込月は？',
+    expected: ['childmonth', 'childamount', 'childmore'],
+    fields: {
+      childmonth: {
+        coveredDay: null,
+        applicability: null,
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+      childmore: {
+        applicability: null,
+        born: null,
+        applied: null,
+      },
+    },
+  },
+  {
+    question:
+      '児童手当。第2子の出生日は2026年6月30日。額改定請求の受理日は2026年7月15日。いつから増額？月額はいくら？',
+    expected: ['childmore', 'childamount'],
+    fields: {
+      childmore: {
+        applicability: null,
+        born: '2026-06-30',
+        applied: '2026-07-15',
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '児童手当を受給中。第2子の出生日は2026年6月30日。額改定請求の受理日は2026年7月16日。いつから増える？児童手当の支払月も確認したい',
+    expected: ['childmore', 'childmonth'],
+    fields: {
+      childmore: {
+        applicability: null,
+        born: '2026-06-30',
+        applied: '2026-07-16',
+      },
+      childmonth: {
+        coveredDay: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '2026年6月30日に第2子が生まれました。児童手当の増額の申請はいつまで？月額も知りたい',
+    expected: ['childmore', 'childamount'],
+    fields: {
+      childmore: {
+        applicability: null,
+        born: '2026-06-30',
+        applied: null,
+      },
+      childamount: {
+        underThree: null,
+        older: null,
+        siblings: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '父の65歳の介護保険料は何月分から？第2子を出産した後、児童手当の増額は何月分から？',
+    expected: ['careturn', 'childmore'],
+    fields: {
+      careturn: {
+        applicability: null,
+        born: null,
+      },
+      childmore: {
+        applicability: null,
+        born: null,
+        applied: null,
+      },
+    },
+  },
+]
+
 export const collectionExamples: ConsultExample[] = [
   {
     question:
@@ -7109,6 +7451,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,
   ...workDialogueExamples,

@@ -22,8 +22,8 @@ export const incidentSources = {
     url: 'https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx',
   },
   online: {
-    title: '自動車安全運転センター　インターネットの個人申請受付',
-    url: 'https://www.shinsei.jsdc.or.jp/',
+    title: '自動車安全運転センター　よくある質問「交通事故証明書をインターネットで申請するための条件は？」',
+    url: 'https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx',
   },
   scene: {
     title: '兵庫県警察　立ち去りの事例と報告上の注意（1ページ）',
