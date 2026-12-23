@@ -19,6 +19,12 @@ import { guidesFor } from '../src/consult/guides.ts'
 import { clarify } from '../src/consult/clarify.ts'
 
 const samples: Record<SubjectKey, string[]> = {
+  closure: [
+    '勤務先が倒産してしまいました。何から手を付けたらいいですか？',
+    '突然会社が閉鎖し社長が夜逃げした。何か手立てはありますか。',
+    '働いていた店が廃業した。どうしたらいいですか。',
+    '会社が破産したらどうすればいいですか？',
+  ],
   workEnd: [
     '明日から出社しなくていいと会社に言われた',
     '上司に「明日から来なくていい」と言われました。',

@@ -1,4 +1,5 @@
 import { averageReplies, discardedWages } from './average-inputs.ts'
+import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -39,6 +40,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true
@@ -92,6 +94,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     rule.id === 'svcfee' && changed && (key === 'service' || key === 'phase')
       ? ['servicePrice', 'monthFee', 'supplied', 'applicability']
       : []
+  cleared.push(...discardedFund(rule.id, facts, key, changed))
   cleared.push(...discardedWages(rule.id, facts, key, changed))
   for (const k of cleared) delete facts[k]
   return { facts, reset, cleared }

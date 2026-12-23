@@ -1052,3 +1052,41 @@ def main (args : List String) : IO Unit := do
       for p in [:4] do
         for n in [1,6,7,8] do
           emit "advancepay" [w,r,p,n,wageEarly w r p n]
+  for w in [:4] do
+    for b in [:4] do
+      for f in [:5] do emit "fundcase" [w,b,f,wageGate w b f]
+  for k in [:4] do
+    for form in [:3] do
+      for staff in [0,49,50,51,99,100,101,299,300,301] do
+        for c in [0,49999999,50000000,50000001,99999999,100000000,100000001,299999999,300000000,300000001] do
+          emit "fundsize" [k,form,staff,c,wageSize k form staff c]
+  for mon in [2023*12:2026*12] do
+    for d in [1:monthSize mon + 1] do
+      let eventDay := firstOfMonth mon + d - 1
+      for k in [:3] do
+        let span := wageMonths k
+        emit "fundwhen" [k,eventDay,span,excludeInitial mon d span]
+      if d ≤ monthSize (mon-6) then
+        let a := firstOfMonth (mon-6) + d - 1
+        let b := advanceMonths (mon-6) d 24
+        for t in [a-1,a,b,b+1] do
+          emit "fundend" [eventDay,t,a,b,(wageLeft a b t).toNat]
+        let claim := eventDay + 23
+        for t in [a-1,a,claim-1,claim] do
+          emit "funditem" [eventDay,t,a,claim,(wageDue a claim t).toNat]
+      else
+        emit "fundend" [eventDay,eventDay,0,0,2]
+        emit "funditem" [eventDay,eventDay,0,eventDay+23,2]
+  for age in [:131] do
+    for x in [0,1,19999,20000,20001,20002,20003,20004,1099999,1100000,1100001,2199999,2200000,2200001,3699999,3700000,3700001,500000000] do
+      emit "fundsum" [age,x,wageCeiling age,guarantee age x]
+  for leftDay in [:18] do
+    for dueDay in [:18] do
+      for finish in [:30] do
+        let days := lateWageDays leftDay dueDay finish
+        let principal := 1 + (leftDay+2) * (dueDay+11) * 903
+        emit "paylate" [leftDay,dueDay,finish,principal,days,wageDailyUnits principal days]
+  for k in [:3] do
+    for n in [1:5001] do
+      let p := 1000000 * k + n
+      emit "fundtax" [k,p,retirementWithheld p]

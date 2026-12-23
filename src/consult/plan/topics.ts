@@ -22,6 +22,7 @@ import { insuranceTopics } from './insurance.ts'
 import { parentingTopics } from './parenting.ts'
 import { partialPremium } from './work-questions.ts'
 import { employmentScope } from './employment-context.ts'
+import { preferFund, insolvencyRequests } from '../../router/insolvency.ts'
 import { workTopics } from './workplace.ts'
 import { reviewContext } from './review-context.ts'
 import { taxMentionOnly } from './tax-questions.ts'
@@ -305,7 +306,11 @@ export function topicsFor(question: string): Intake {
     topics.delete('income')
     withheld.push('income')
   }
-  if (/退職金|退職手当|退職所得/.test(s) && /所得税|税額|税金/.test(s))
+  if (
+    !insolvencyRequests(s).has('fundtax') &&
+    /退職金|退職手当|退職所得/.test(s) &&
+    /所得税|税額|税金/.test(s)
+  )
     notices.push(
       '退職所得に関する税額は対象外です。退職金の総額を給与収入や課税所得として計算しないでください。',
     )
@@ -313,10 +318,18 @@ export function topicsFor(question: string): Intake {
   workTopics(s, topics, withheld, notices)
   parentingTopics(s, topics, notices, withheld)
   employmentScope(s, topics, withheld, notices)
+  preferFund(s, topics, (id) => {
+    if (topics.delete(id)) withheld.push(id)
+  })
   if (
     !/離職票/.test(s) &&
     notices.includes(severanceNotice) &&
-    (topics.has('finalpay') || /所得税|税額|税金/.test(s))
+    (topics.has('finalpay') ||
+      topics.has('fundtax') ||
+      topics.has('fundcase') ||
+      topics.has('fundsum') ||
+      topics.has('funditem') ||
+      /所得税|税額|税金/.test(s))
   )
     notices.splice(notices.indexOf(severanceNotice), 1)
   if (topics.has('finalpay') && /退職金|退職手当/.test(s))

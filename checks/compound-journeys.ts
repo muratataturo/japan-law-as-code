@@ -17,6 +17,135 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'unpaid-tax',
+    reuse: { fundtax: 'fundsum' },
+    question:
+      '会社が倒産。32歳で退職し、定期賃金50万円と退職手当120万円が未払い。立替払額と源泉徴収は？受給申告書は未提出。',
+    cases: ['fundsum-split', 'fundtax-national'],
+  },
+  {
+    id: 'bank-first',
+    question: '倒産で給料がもらえません。未払賃金立替払制度の要件と請求期限、必要な書類は？',
+    cases: ['fundcase-part', 'fundwhen-claim'],
+  },
+  {
+    id: 'bank-pay',
+    question:
+      '会社が倒産した。未払賃金の立替払は利用できる？退職時35歳で未払賃金の総額300万円。上限はいくら？',
+    cases: ['fundcase-part', 'fundsum-above'],
+  },
+  {
+    id: 'bank-salary',
+    question: '給与年収5000万の税金と、未払賃金の立替払額は？退職時35歳、未払賃金の合計300万。',
+    cases: ['salary-50m', 'fundsum-above'],
+  },
+  {
+    id: 'bank-age',
+    question: '退職時48歳で未払賃金立替払の計算をしたい。定期賃金150万円と退職手当320万円。請求はいつまで？',
+    cases: ['fundsum-limit', 'fundwhen-claim'],
+  },
+  {
+    id: 'bank-grant',
+    question: '未払賃金の立替払の上限はいくら？解雇予告手当も対象ですか？',
+    cases: ['fundsum-young', 'funditem-fire'],
+  },
+  {
+    id: 'bank-bonus',
+    question: '未払賃金立替払の上限は？賞与や解雇予告手当も対象ですか？',
+    cases: ['fundsum-fortyfive', 'funditem-bonus'],
+  },
+  {
+    id: 'bank-size',
+    question:
+      '小売業の法人で常時51人、資本金5000万円です。事実上の倒産の規模要件と認定申請の期限を確認したい',
+    cases: ['fundsize-capital', 'fundwhen-six'],
+  },
+  {
+    id: 'bank-plan',
+    question:
+      '倒産前に退職しました。破産申立日は2026年9月1日。未払賃金立替払の対象になる退職時期と申請に必要な事業の条件は？',
+    cases: ['fundend-first', 'fundcase-part'],
+  },
+  {
+    id: 'bank-due',
+    reuse: { funditem: 'fundend' },
+    question: '未払賃金の立替払いはどの退職時期が対象？定期賃金の支払期日も確認したい。',
+    cases: ['fundend-same', 'funditem-first'],
+  },
+  {
+    id: 'bank-early',
+    question: '会社が倒産する前に退職した場合、立替払いの退職時期の条件と請求期限は？',
+    cases: ['fundend-first', 'fundwhen-claim'],
+  },
+  {
+    id: 'bank-when',
+    question:
+      '未払賃金の立替払で、対象になる退職日はいつから？破産申立日は2026年9月1日。機構への請求期限はいつ？',
+    cases: ['fundend-first', 'fundwhen-claim'],
+  },
+  {
+    id: 'bank-earlyexit',
+    question: '会社の倒産前に退職した人も未払賃金立替払の対象？失業手当の受給資格は？',
+    cases: ['fundend-prior', 'jobqual-twelve'],
+  },
+  {
+    id: 'bank-insure',
+    question:
+      '会社が倒産し給料がもらえない。国が立て替える制度は？退職後の健康保険の任意継続と失業給付の受給資格は？',
+    cases: ['fundcase-part', 'voluntary-two', 'jobqual-six'],
+  },
+  {
+    id: 'bank-withdraw',
+    question: '会社が倒産して給料がもらえません。立替払を相談する窓口と退職後の住民税の一括徴収を教えて',
+    cases: ['fundcase-part', 'resexit-winter'],
+  },
+  {
+    id: 'bank-whenage',
+    question: '退職時30歳の未払い給与の立替払額と、退職後の住民税の一括徴収は？',
+    cases: ['fundsum-thirty', 'resexit-winter'],
+  },
+  {
+    id: 'bank-receipt',
+    question: '会社倒産での未払賃金立替払の申請期限と、退職後の金品返還の期限は？',
+    cases: ['fundwhen-claim', 'finalpay-seven'],
+  },
+  {
+    id: 'bank-fires',
+    question: '解雇予告手当は何日前の通知で減りますか？未払賃金立替払の対象にもなる？',
+    cases: ['notice-twenty', 'funditem-fire'],
+  },
+  {
+    id: 'bank-taxfire',
+    question: '解雇予告手当はいくら？ 解雇予告手当の所得区分だけ確認したい。',
+    cases: ['fireamount-notice', 'fundtax-notice'],
+  },
+  {
+    id: 'bank-untaxed',
+    question:
+      '給与年収5000万円のそれぞれの税金と、退職手当の源泉徴収を試算したい。受給申告書は未提出、支給額は800万円。',
+    cases: ['salary-50m', 'fundtax-eight'],
+  },
+  {
+    id: 'bank-interest',
+    question: '退職後の金品返還と未払賃金の遅延利息はいつから？',
+    cases: ['finalpay-seven', 'paylate-due'],
+  },
+  {
+    id: 'bank-late',
+    question: '退職後の未払給与25万円の遅延利息と、退職時の住民税の一括徴収を確認したい',
+    cases: ['paylate-due', 'resexit-winter'],
+  },
+  {
+    id: 'bank-payafter',
+    question: '退職金の遅延利息は対象ですか？倒産時に未払賃金立替払の対象となる賃金も知りたい。',
+    cases: ['paylate-grant', 'funditem-last'],
+  },
+  {
+    id: 'bank-day',
+    question: '未払賃金立替払で定期賃金の対象の支払期日はいつから？機構への請求期限は？',
+    cases: ['funditem-first', 'fundwhen-claim'],
+  },
+  {
     id: 'wjob-terms',
     question: '求人票の時給と面接の説明が違う。東京の最低賃金はいくら？休憩は何分必要？',
     cases: ['wage-tokyo', 'break-overtime'],

@@ -71,7 +71,7 @@ function readEntries(raw: unknown): Entry[] {
           !['result', 'answer'].includes(String(origin.kind))
         )
           bad()
-        const link = sharing(origin.from, id)
+        const link = sharing(origin.from, id, facts as Facts)
         if (!link || !link.keys.includes(key) || origin.kind !== link.kind) bad()
       }
     }

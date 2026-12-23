@@ -21297,5 +21297,777 @@
         ]
       }
     ]
+  },
+  {
+    "file": "insolvency",
+    "title": "事実上の倒産の認定を無視する",
+    "before": "if (failure === 'none')",
+    "after": "if (failure === 'none' || failure === 'recognized')",
+    "caught": [
+      "fundcase-deemed"
+    ],
+    "differences": [
+      {
+        "id": "fundcase-deemed",
+        "rule": "fundcase",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "人数の上限ちょうどを除外する",
+    "before": "staff <= staffLimit",
+    "after": "staff < staffLimit",
+    "caught": [
+      "fundsize-staff",
+      "fundsize-service"
+    ],
+    "differences": [
+      {
+        "id": "fundsize-staff",
+        "rule": "fundsize",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "fundsize-service",
+        "rule": "fundsize",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "staffLimit",
+            "expected": 100,
+            "actual": null
+          },
+          {
+            "key": "capitalLimit",
+            "expected": 50000000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "法人の資本金が上限と同じ場合を除く",
+    "before": "capital <= capitalLimit",
+    "after": "capital < capitalLimit",
+    "caught": [
+      "fundsize-capital"
+    ],
+    "differences": [
+      {
+        "id": "fundsize-capital",
+        "rule": "fundsize",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "申立日の6か月前の退職を含めない",
+    "before": "left >= start && left <= through",
+    "after": "left > start && left <= through",
+    "caught": [
+      "fundend-first"
+    ],
+    "differences": [
+      {
+        "id": "fundend-first",
+        "rule": "fundend",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "退職の対象期間の末日を除く",
+    "before": "left >= start && left <= through",
+    "after": "left >= start && left < through",
+    "caught": [
+      "fundend-last"
+    ],
+    "differences": [
+      {
+        "id": "fundend-last",
+        "rule": "fundend",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "倒産認定申請と機構への請求の期限を逆にする",
+    "before": "months = recognition ? 6 : 24",
+    "after": "months = recognition ? 24 : 6",
+    "caught": [
+      "fundwhen-six",
+      "fundwhen-claim",
+      "fundwhen-feb",
+      "fundwhen-aug"
+    ],
+    "differences": [
+      {
+        "id": "fundwhen-six",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 6,
+            "actual": 24
+          },
+          {
+            "key": "through",
+            "expected": "2026-09-01",
+            "actual": "2028-03-01"
+          }
+        ]
+      },
+      {
+        "id": "fundwhen-claim",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 6
+          },
+          {
+            "key": "through",
+            "expected": "2028-04-01",
+            "actual": "2026-10-01"
+          }
+        ]
+      },
+      {
+        "id": "fundwhen-feb",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 6
+          },
+          {
+            "key": "through",
+            "expected": "2026-02-28",
+            "actual": "2024-08-31"
+          }
+        ]
+      },
+      {
+        "id": "fundwhen-aug",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 6,
+            "actual": 24
+          },
+          {
+            "key": "through",
+            "expected": "2027-02-28",
+            "actual": "2028-08-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "期限の初日に退職日・決定日を含める",
+    "before": "dayAfter(trigger)",
+    "after": "trigger",
+    "caught": [
+      "fundwhen-six",
+      "fundwhen-claim"
+    ],
+    "differences": [
+      {
+        "id": "fundwhen-six",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-03-02",
+            "actual": "2026-03-01"
+          },
+          {
+            "key": "through",
+            "expected": "2026-09-01",
+            "actual": "2026-08-31"
+          }
+        ]
+      },
+      {
+        "id": "fundwhen-claim",
+        "rule": "fundwhen",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "through",
+            "expected": "2028-04-01",
+            "actual": "2028-03-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "退職日の6か月前に支払期日が来た給与を除く",
+    "before": "due >= start && due <= through",
+    "after": "due > start && due <= through",
+    "caught": [
+      "funditem-first"
+    ],
+    "differences": [
+      {
+        "id": "funditem-first",
+        "rule": "funditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "includes",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "立替払を請求した日が支払期日の給与も含める",
+    "before": "dayAfter(demand, -1)",
+    "after": "demand",
+    "caught": [
+      "funditem-first",
+      "funditem-same"
+    ],
+    "differences": [
+      {
+        "id": "funditem-first",
+        "rule": "funditem",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "through",
+            "expected": "2026-12-01",
+            "actual": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "funditem-same",
+        "rule": "funditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "includes",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "総額ちょうど2万円を対象外にする",
+    "before": "total < 20000",
+    "after": "total <= 20000",
+    "caught": [
+      "fundsum-equal"
+    ],
+    "differences": [
+      {
+        "id": "fundsum-equal",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 1100000,
+            "actual": null
+          },
+          {
+            "key": "base",
+            "expected": 20000,
+            "actual": null
+          },
+          {
+            "key": "paymentYen",
+            "expected": 16000,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "30歳を若年区分に含める",
+    "before": "ageAtExit < 30 ? 1100000",
+    "after": "ageAtExit <= 30 ? 1100000",
+    "caught": [
+      "fundsum-floor",
+      "fundsum-thirty"
+    ],
+    "differences": [
+      {
+        "id": "fundsum-floor",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 2200000,
+            "actual": 1100000
+          }
+        ]
+      },
+      {
+        "id": "fundsum-thirty",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 2200000,
+            "actual": 1100000
+          },
+          {
+            "key": "paymentYen",
+            "expected": 1760000,
+            "actual": 880000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "45歳を30〜44歳の区分に含める",
+    "before": "ageAtExit < 45 ? 2200000",
+    "after": "ageAtExit <= 45 ? 2200000",
+    "caught": [
+      "fundsum-fortyfive"
+    ],
+    "differences": [
+      {
+        "id": "fundsum-fortyfive",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "cap",
+            "expected": 3700000,
+            "actual": 2200000
+          },
+          {
+            "key": "paymentYen",
+            "expected": 2960000,
+            "actual": 1760000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "立替払額を1円単位で四捨五入する",
+    "before": "Math.floor((base * 4) / 5)",
+    "after": "Math.round((base * 4) / 5)",
+    "caught": [
+      "fundsum-floor"
+    ],
+    "differences": [
+      {
+        "id": "fundsum-floor",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paymentYen",
+            "expected": 16000,
+            "actual": 16001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "利息の起算に退職と支払期日の早い方を使う",
+    "before": "left > due ? left : due",
+    "after": "left < due ? left : due",
+    "caught": [
+      "paylate-due",
+      "paylate-left",
+      "paylate-fraction",
+      "paylate-same",
+      "paylate-leap"
+    ],
+    "differences": [
+      {
+        "id": "paylate-due",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-11",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "days",
+            "expected": 10,
+            "actual": 20
+          },
+          {
+            "key": "interestUnits",
+            "expected": 10000000,
+            "actual": 20000000
+          }
+        ]
+      },
+      {
+        "id": "paylate-left",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-01",
+            "actual": "2026-03-16"
+          },
+          {
+            "key": "days",
+            "expected": 1,
+            "actual": 17
+          },
+          {
+            "key": "interestUnits",
+            "expected": 1000000,
+            "actual": 17000000
+          }
+        ]
+      },
+      {
+        "id": "paylate-fraction",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 1,
+            "actual": 11
+          },
+          {
+            "key": "interestUnits",
+            "expected": 4,
+            "actual": 44
+          }
+        ]
+      },
+      {
+        "id": "paylate-same",
+        "rule": "paylate",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 0,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "paylate-leap",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2024-02-29",
+            "actual": "2024-02-21"
+          },
+          {
+            "key": "days",
+            "expected": 2,
+            "actual": 10
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "年利を日割りに換算するとき0.05%で計算する",
+    "before": "principal * days * 4",
+    "after": "principal * days * 5",
+    "caught": [
+      "paylate-due",
+      "paylate-left",
+      "paylate-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paylate-due",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "interestUnits",
+            "expected": 10000000,
+            "actual": 12500000
+          }
+        ]
+      },
+      {
+        "id": "paylate-left",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "interestUnits",
+            "expected": 1000000,
+            "actual": 1250000
+          }
+        ]
+      },
+      {
+        "id": "paylate-fraction",
+        "rule": "paylate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "interestUnits",
+            "expected": 4,
+            "actual": 5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "受給申告書なしの源泉徴収で復興特別所得税を落とす",
+    "before": "paymentYen * 2042",
+    "after": "paymentYen * 2000",
+    "caught": [
+      "fundtax-eight",
+      "fundtax-national",
+      "fundtax-fraction"
+    ],
+    "differences": [
+      {
+        "id": "fundtax-eight",
+        "rule": "fundtax",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "withheld",
+            "expected": 1633600,
+            "actual": 1600000
+          }
+        ]
+      },
+      {
+        "id": "fundtax-national",
+        "rule": "fundtax",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "withheld",
+            "expected": 277712,
+            "actual": 272000
+          }
+        ]
+      },
+      {
+        "id": "fundtax-fraction",
+        "rule": "fundtax",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "withheld",
+            "expected": 3267,
+            "actual": 3200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "insolvency",
+    "title": "合算する前に定期賃金と退職手当を別々に8割にして端数を捨てる",
+    "before": "Math.floor((base * 4) / 5)",
+    "after": "wageOwed !== undefined && exitOwed !== undefined && base === total ? Math.floor(wageOwed * 0.8) + Math.floor(exitOwed * 0.8) : Math.floor((base * 4) / 5)",
+    "caught": [
+      "fundsum-equal"
+    ],
+    "differences": [
+      {
+        "id": "fundsum-equal",
+        "rule": "fundsum",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paymentYen",
+            "expected": 16000,
+            "actual": 15999
+          }
+        ]
+      }
+    ]
   }
 ]

@@ -72,6 +72,26 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    [
+      'fundend',
+      '破産申立日は令和8年9月1日、退職日は2026年3月1日。対象期間に入る？',
+      { origin: 'court', petition: '2026-09-01', left: '2026-03-01' },
+    ],
+    [
+      'fundwhen',
+      '破産決定日は2026年9月1日。機構への請求期限は？',
+      { filing: 'claim', trigger: '2026-09-01' },
+    ],
+    [
+      'funditem',
+      '基本給の支払期日は2026-02-25。退職日は令和8年3月1日。機構への請求日は2026/9/2。',
+      { wageType: 'salary', left: '2026-03-01', due: '2026-02-25', demand: '2026-09-02' },
+    ],
+    [
+      'paylate',
+      '未払給与の遅延利息。退職日は2026-03-31。給料日は2026-04-10。実際の支払日は2026-04-20。',
+      { kind: 'wage', left: '2026-03-31', due: '2026-04-10', paid: '2026-04-20' },
+    ],
     ['avgspan', '休業初日は令和8年6月29日。平均賃金の算定期間は？', { event: '2026-06-29' }],
     [
       'renewwindow',
@@ -236,7 +256,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 76)
+  assert.equal(checked.size, 85)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

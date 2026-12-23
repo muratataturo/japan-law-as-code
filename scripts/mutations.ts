@@ -1499,6 +1499,68 @@ const changes = [
   ],
   ['average', 'a.averageSen * days + 50', 'a.averageSen * days + 49', '予告手当の50銭を切り捨て'],
   ['average', 'returnDays < 7', 'returnDays <= 7', '7日間の帰郷を非常時払から除外'],
+  [
+    'insolvency',
+    "if (failure === 'none')",
+    "if (failure === 'none' || failure === 'recognized')",
+    '事実上の倒産の認定を無視する',
+  ],
+  ['insolvency', 'staff <= staffLimit', 'staff < staffLimit', '人数の上限ちょうどを除外する'],
+  ['insolvency', 'capital <= capitalLimit', 'capital < capitalLimit', '法人の資本金が上限と同じ場合を除く'],
+  [
+    'insolvency',
+    'left >= start && left <= through',
+    'left > start && left <= through',
+    '申立日の6か月前の退職を含めない',
+  ],
+  [
+    'insolvency',
+    'left >= start && left <= through',
+    'left >= start && left < through',
+    '退職の対象期間の末日を除く',
+  ],
+  [
+    'insolvency',
+    'months = recognition ? 6 : 24',
+    'months = recognition ? 24 : 6',
+    '倒産認定申請と機構への請求の期限を逆にする',
+  ],
+  ['insolvency', 'dayAfter(trigger)', 'trigger', '期限の初日に退職日・決定日を含める'],
+  [
+    'insolvency',
+    'due >= start && due <= through',
+    'due > start && due <= through',
+    '退職日の6か月前に支払期日が来た給与を除く',
+  ],
+  ['insolvency', 'dayAfter(demand, -1)', 'demand', '立替払を請求した日が支払期日の給与も含める'],
+  ['insolvency', 'total < 20000', 'total <= 20000', '総額ちょうど2万円を対象外にする'],
+  ['insolvency', 'ageAtExit < 30 ? 1100000', 'ageAtExit <= 30 ? 1100000', '30歳を若年区分に含める'],
+  ['insolvency', 'ageAtExit < 45 ? 2200000', 'ageAtExit <= 45 ? 2200000', '45歳を30〜44歳の区分に含める'],
+  [
+    'insolvency',
+    'Math.floor((base * 4) / 5)',
+    'Math.round((base * 4) / 5)',
+    '立替払額を1円単位で四捨五入する',
+  ],
+  [
+    'insolvency',
+    'left > due ? left : due',
+    'left < due ? left : due',
+    '利息の起算に退職と支払期日の早い方を使う',
+  ],
+  ['insolvency', 'principal * days * 4', 'principal * days * 5', '年利を日割りに換算するとき0.05%で計算する'],
+  [
+    'insolvency',
+    'paymentYen * 2042',
+    'paymentYen * 2000',
+    '受給申告書なしの源泉徴収で復興特別所得税を落とす',
+  ],
+  [
+    'insolvency',
+    'Math.floor((base * 4) / 5)',
+    'wageOwed !== undefined && exitOwed !== undefined && base === total ? Math.floor(wageOwed * 0.8) + Math.floor(exitOwed * 0.8) : Math.floor((base * 4) / 5)',
+    '合算する前に定期賃金と退職手当を別々に8割にして端数を捨てる',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

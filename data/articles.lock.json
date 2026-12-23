@@ -2,9 +2,9 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 156,
-    "articles": 26904,
-    "paragraphs": 65797,
+    "laws": 158,
+    "articles": 26933,
+    "paragraphs": 65845,
     "ranges": 134,
     "withLayout": 419
   },
@@ -2425,6 +2425,40 @@
       "withLayout": 0,
       "sha256": "3bdec1020a3702a1fe2e32fde8fe58cb8e9a93319cb4e1295acb317b443ca17c",
       "bytes": 24198
+    },
+    {
+      "key": "wageBankruptcy",
+      "id": "351CO0000000169",
+      "title": "賃金の支払の確保等に関する法律施行令",
+      "revision": "351CO0000000169_20100101_421CO0000000296",
+      "effectiveFrom": "2010-01-01",
+      "aliases": [
+        "賃金支払確保法施行令",
+        "賃確法施行令"
+      ],
+      "articles": 5,
+      "paragraphs": 7,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "d1d3961bdecfc573bed8d34c72b7f37ae0268eb354ce2ccb2b2b4fbebb6ccd9f",
+      "bytes": 7234
+    },
+    {
+      "key": "wageSecurityRules",
+      "id": "351M50002000026",
+      "title": "賃金の支払の確保等に関する法律施行規則",
+      "revision": "351M50002000026_20260120_508M60000100004",
+      "effectiveFrom": "2026-01-20",
+      "aliases": [
+        "賃確法施行規則",
+        "賃金支払確保法施行規則"
+      ],
+      "articles": 24,
+      "paragraphs": 41,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "976434a9f5182f61e42a74878ca4f7cf0add3212ee303ca7661039da5d4d9c6d",
+      "bytes": 29704
     }
   ]
 }

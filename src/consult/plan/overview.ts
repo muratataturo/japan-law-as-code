@@ -5,6 +5,7 @@ import { workProtectionIds } from '../../router/work-protection.ts'
 import { mobilityIds } from '../../router/mobility.ts'
 import { cycleIds } from '../../router/cycle.ts'
 import { travelIds } from '../../router/travel.ts'
+import { insolvencyIds } from '../../router/insolvency.ts'
 import { averageIds } from '../../router/average.ts'
 import { dutyIds } from '../../router/road-duties.ts'
 import { sources } from '../salary/sources.ts'
@@ -849,6 +850,57 @@ const notes: Record<string, Overview> = {
     'labor.25.1',
     'workrules.9.1',
   ],
+  fundcase: [
+    '倒産で未払いのまま退職した人には、国が賃金の一部を立て替える制度があります。労災保険の適用事業で事業期間が1年以上なら、パートやアルバイトでも対象になり得ます。裁判所の決定等か、中小企業で事業停止・再開見込みなし・支払能力なしについて監督署長の認定が必要です。',
+    'wageSecurity.2.2',
+    'wageSecurity.7.1',
+    'wageBankruptcy.2.1',
+    'wageSecurityRules.7.1',
+    'wageSecurityRules.8.1',
+  ],
+  fundsize: [
+    '事実上の倒産では法人の資本金等か労働者数のいずれかで中小企業の範囲に入れば足ります。小売業は5千万円以下か50人以下など、業種で基準が変わります。事業に著しい支障が生じたおおむね6か月前の状況で確認します。',
+    'wageBankruptcy.2.2',
+    'wageSecurityRules.10.1',
+  ],
+  fundend: [
+    '自己都合の退職でも、最初の申立日または認定申請日の6か月前から2年の間に退職していれば、退職時期の条件に該当し得ます。請求期限の起点とは異なります。',
+    'wageSecurity.7.1',
+    'wageBankruptcy.3.1',
+  ],
+  fundwhen: [
+    '機構への請求は、裁判所の開始決定・命令または監督署長の倒産認定の翌日から2年以内です。事実上の倒産の認定を監督署長に申請する場合は、退職日の翌日から6か月以内です。証明や確認も必要なので早めに相談してください。',
+    'wageSecurityRules.9.4',
+    'wageSecurityRules.17.1',
+    'wageSecurityRules.17.2',
+    'wageSecurityRules.17.5',
+  ],
+  funditem: [
+    '基準退職日の6か月前から請求の前日までに支払期日が来た定期賃金と退職手当が対象です。毎月の残業代や通勤手当は含み、賞与・解雇予告手当・遅延利息は含みません。',
+    'wageBankruptcy.4.2',
+    'labor.24.2',
+    'wageSecurityRules.16.1',
+  ],
+  fundsum: [
+    '対象の未払総額が2万円以上なら、年齢別の限度額までの80%です。立替払額の上限は退職時30歳未満で88万円、30歳以上45歳未満で176万円、45歳以上で296万円です。',
+    'wageBankruptcy.4.1',
+    'wageBankruptcy.4.2',
+  ],
+  paylate: [
+    '原則として、退職日と支払期日の遅い方の翌日から支払日まで、年14.6%の遅延利息が生じます。退職手当は対象外です。破産手続開始決定など、法令に定める事情がある期間は除きます。',
+    'wageSecurity.6.1',
+    'wageSecurity.6.2',
+    'wageBankruptcy.1.1',
+    'wageSecurityRules.6.1',
+  ],
+  fundtax: [
+    '国の立替払は給与の分も退職所得です。解雇予告手当も退職所得です。元の会社が通常の給与を遅れて払う場合とは区別します。2026年中に国内で支払われる居住者の退職手当等は、受給申告書がない場合20.42%を源泉徴収します。',
+    'special.29_5.1',
+    'income.28.1',
+    'income.30.1',
+    'income.201.3',
+    'recovery.28.2',
+  ],
   lessonready: [
     '免許更新時のオンライン講習は優良・一般の区分で利用できます。マイナ免許証の事前取得やマイナポータル連携などの条件も確認します。',
     'trafficRules.38.11',
@@ -1598,6 +1650,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    insolvencyIds.has(id) ||
     averageIds.has(id) ||
     accidentIds.has(id) ||
     filingIds.has(id) ||

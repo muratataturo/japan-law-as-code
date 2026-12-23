@@ -1422,6 +1422,434 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const insolvencyExamples: ConsultExample[] = [
+  {
+    question:
+      '会社が倒産。32歳で退職し、定期賃金50万円と退職手当120万円が未払い。立替払額と源泉徴収は？受給申告書は未提出。',
+    expected: ['fundsum', 'fundtax'],
+    fields: {
+      fundsum: {
+        ageAtExit: 32,
+        accounting: 'parts',
+        arrears: null,
+        wageOwed: 500000,
+        exitOwed: 1200000,
+        verified: null,
+      },
+      fundtax: {
+        payment: 'fund',
+        declaration: 'absent',
+        paymentYen: null,
+      },
+    },
+  },
+  {
+    question: '倒産で給料がもらえません。未払賃金立替払制度の要件と請求期限、必要な書類は？',
+    expected: ['fundcase', 'fundwhen'],
+    fields: {
+      fundcase: {
+        employment: null,
+        business: null,
+        failure: null,
+      },
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question:
+      '会社が倒産した。未払賃金の立替払は利用できる？退職時35歳で未払賃金の総額300万円。上限はいくら？',
+    expected: ['fundcase', 'fundsum'],
+    fields: {
+      fundcase: {
+        employment: null,
+        business: null,
+        failure: null,
+      },
+      fundsum: {
+        ageAtExit: 35,
+        accounting: 'total',
+        arrears: 3000000,
+        wageOwed: null,
+        exitOwed: null,
+        verified: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万の税金と、未払賃金の立替払額は？退職時35歳、未払賃金の合計300万。',
+    expected: ['salary', 'fundsum'],
+    fields: {
+      fundsum: {
+        ageAtExit: 35,
+        accounting: 'total',
+        arrears: 3000000,
+        wageOwed: null,
+        exitOwed: null,
+        verified: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '退職時48歳で未払賃金立替払の計算をしたい。定期賃金150万円と退職手当320万円。請求はいつまで？',
+    expected: ['fundsum', 'fundwhen'],
+    fields: {
+      fundsum: {
+        ageAtExit: 48,
+        accounting: 'parts',
+        arrears: null,
+        wageOwed: 1500000,
+        exitOwed: 3200000,
+        verified: null,
+      },
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question: '未払賃金の立替払の上限はいくら？解雇予告手当も対象ですか？',
+    expected: ['fundsum', 'funditem'],
+    fields: {
+      fundsum: {
+        ageAtExit: null,
+        accounting: null,
+        arrears: null,
+        wageOwed: null,
+        exitOwed: null,
+        verified: null,
+      },
+      funditem: {
+        wageType: 'dismissal',
+        left: null,
+        demand: null,
+        due: null,
+      },
+    },
+  },
+  {
+    question: '未払賃金立替払の上限は？賞与や解雇予告手当も対象ですか？',
+    expected: ['fundsum', 'funditem'],
+    fields: {
+      fundsum: {
+        ageAtExit: null,
+        accounting: null,
+        arrears: null,
+        wageOwed: null,
+        exitOwed: null,
+        verified: null,
+      },
+      funditem: {
+        wageType: null,
+        left: null,
+        demand: null,
+        due: null,
+      },
+    },
+  },
+  {
+    question:
+      '小売業の法人で常時51人、資本金5000万円です。事実上の倒産の規模要件と認定申請の期限を確認したい',
+    expected: ['fundsize', 'fundwhen'],
+    fields: {
+      fundsize: {
+        industry: 'retail',
+        organization: 'corporation',
+        staff: 51,
+        capital: 50000000,
+      },
+      fundwhen: {
+        filing: 'recognition',
+        trigger: null,
+      },
+    },
+  },
+  {
+    question:
+      '倒産前に退職しました。破産申立日は2026年9月1日。未払賃金立替払の対象になる退職時期と申請に必要な事業の条件は？',
+    expected: ['fundend', 'fundcase'],
+    fields: {
+      fundend: {
+        origin: 'court',
+        petition: '2026-09-01',
+        left: null,
+      },
+      fundcase: {
+        employment: null,
+        business: null,
+        failure: null,
+      },
+    },
+  },
+  {
+    question: '未払賃金の立替払いはどの退職時期が対象？定期賃金の支払期日も確認したい。',
+    expected: ['fundend', 'funditem'],
+    fields: {
+      fundend: {
+        origin: null,
+        petition: null,
+        left: null,
+      },
+      funditem: {
+        wageType: 'salary',
+        left: null,
+        demand: null,
+        due: null,
+      },
+    },
+  },
+  {
+    question: '会社が倒産する前に退職した場合、立替払いの退職時期の条件と請求期限は？',
+    expected: ['fundend', 'fundwhen'],
+    fields: {
+      fundend: {
+        origin: null,
+        petition: null,
+        left: null,
+      },
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question:
+      '未払賃金の立替払で、対象になる退職日はいつから？破産申立日は2026年9月1日。機構への請求期限はいつ？',
+    expected: ['fundend', 'fundwhen'],
+    fields: {
+      fundend: {
+        origin: 'court',
+        petition: '2026-09-01',
+        left: null,
+      },
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question: '会社の倒産前に退職した人も未払賃金立替払の対象？失業手当の受給資格は？',
+    expected: ['fundend', 'jobqual'],
+    fields: {
+      fundend: {
+        origin: null,
+        petition: null,
+        left: null,
+      },
+      jobqual: {
+        recentTwo: null,
+        recentOne: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question:
+      '会社が倒産し給料がもらえない。国が立て替える制度は？退職後の健康保険の任意継続と失業給付の受給資格は？',
+    expected: ['fundcase', 'voluntary', 'jobqual'],
+    fields: {
+      fundcase: {
+        employment: null,
+        business: null,
+        failure: null,
+      },
+      voluntary: {
+        retired: null,
+        continuous: null,
+        applicability: null,
+      },
+      jobqual: {
+        recentTwo: null,
+        recentOne: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '会社が倒産して給料がもらえません。立替払を相談する窓口と退職後の住民税の一括徴収を教えて',
+    expected: ['fundcase', 'resexit'],
+    fields: {
+      fundcase: {
+        employment: null,
+        business: null,
+        failure: null,
+      },
+      resexit: {
+        applicability: null,
+        timing: null,
+        balance: null,
+        payable: null,
+      },
+    },
+  },
+  {
+    question: '退職時30歳の未払い給与の立替払額と、退職後の住民税の一括徴収は？',
+    expected: ['fundsum', 'resexit'],
+    fields: {
+      fundsum: {
+        ageAtExit: 30,
+        accounting: null,
+        arrears: null,
+        wageOwed: null,
+        exitOwed: null,
+        verified: null,
+      },
+      resexit: {
+        applicability: null,
+        timing: null,
+        balance: null,
+        payable: null,
+      },
+    },
+  },
+  {
+    question: '会社倒産での未払賃金立替払の申請期限と、退職後の金品返還の期限は？',
+    expected: ['fundwhen', 'finalpay'],
+    fields: {
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+      finalpay: {
+        afterRequest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '解雇予告手当は何日前の通知で減りますか？未払賃金立替払の対象にもなる？',
+    expected: ['notice', 'funditem'],
+    fields: {
+      notice: {
+        notice: null,
+        applicability: null,
+      },
+      funditem: {
+        wageType: 'dismissal',
+        left: null,
+        demand: null,
+        due: null,
+      },
+    },
+  },
+  {
+    question: '解雇予告手当はいくら？ 解雇予告手当の所得区分だけ確認したい。',
+    expected: ['fireamount', 'fundtax'],
+    fields: {
+      fireamount: {
+        applicability: null,
+        notice: null,
+        payKind: null,
+        check: null,
+        spanDays: null,
+        fixedPay: null,
+        earnedPay: null,
+        workDays: null,
+        dailyYen: null,
+        dailySen: null,
+      },
+      fundtax: {
+        payment: 'notice',
+        declaration: 'classify',
+        paymentYen: null,
+      },
+    },
+  },
+  {
+    question:
+      '給与年収5000万円のそれぞれの税金と、退職手当の源泉徴収を試算したい。受給申告書は未提出、支給額は800万円。',
+    expected: ['salary', 'fundtax'],
+    fields: {
+      fundtax: {
+        payment: 'retiring',
+        declaration: 'absent',
+        paymentYen: 8000000,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '退職後の金品返還と未払賃金の遅延利息はいつから？',
+    expected: ['finalpay', 'paylate'],
+    fields: {
+      finalpay: {
+        afterRequest: null,
+        applicability: null,
+      },
+      paylate: {
+        kind: 'wage',
+        exception: null,
+        left: null,
+        due: null,
+        paid: null,
+        principal: null,
+      },
+    },
+  },
+  {
+    question: '退職後の未払給与25万円の遅延利息と、退職時の住民税の一括徴収を確認したい',
+    expected: ['paylate', 'resexit'],
+    fields: {
+      paylate: {
+        kind: 'wage',
+        exception: null,
+        left: null,
+        due: null,
+        paid: null,
+        principal: 250000,
+      },
+      resexit: {
+        applicability: null,
+        timing: null,
+        balance: null,
+        payable: null,
+      },
+    },
+  },
+  {
+    question: '退職金の遅延利息は対象ですか？倒産時に未払賃金立替払の対象となる賃金も知りたい。',
+    expected: ['paylate', 'funditem'],
+    fields: {
+      paylate: {
+        kind: 'grant',
+        exception: null,
+        left: null,
+        due: null,
+        paid: null,
+        principal: null,
+      },
+      funditem: {
+        wageType: null,
+        left: null,
+        demand: null,
+        due: null,
+      },
+    },
+  },
+  {
+    question: '未払賃金立替払で定期賃金の対象の支払期日はいつから？機構への請求期限は？',
+    expected: ['funditem', 'fundwhen'],
+    fields: {
+      funditem: {
+        wageType: 'salary',
+        left: null,
+        demand: null,
+        due: null,
+      },
+      fundwhen: {
+        filing: null,
+        trigger: null,
+      },
+    },
+  },
+]
+
 export const workDialogueExamples: ConsultExample[] = [
   {
     question: '求人票の時給と面接の説明が違う。東京の最低賃金はいくら？休憩は何分必要？',
@@ -6357,6 +6785,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...insolvencyExamples,
   ...workDialogueExamples,
   ...averageExamples,
   ...digitalExamples,

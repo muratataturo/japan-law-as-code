@@ -12,6 +12,20 @@ type Subject = {
   example?: string
 }
 const subjects = {
+  closure: {
+    title: '勤務先の倒産や閉鎖について、何を確認したいですか？',
+    help: '未払金の請求と、退職後の生活に関する手続では、期限や窓口が変わります。分かる範囲で1つ選ぶか、困っている点を書いてください。',
+    label: '確認したいこと',
+    values: [
+      ['未払いの給料', '未払賃金立替払制度の申請方法', '国の立替払いと相談窓口'],
+      ['退職金', '倒産時の退職金が立替払の対象か', '退職金の支払期日を確認'],
+      ['失業給付', '失業手当の受給資格', '雇用保険に入っていた期間'],
+      ['解雇の予告', '解雇予告の日数', '事前の通知や手当'],
+      ['健康保険', '退職後の健康保険の任意継続', '加入の条件と期限'],
+      ['住民税', '退職後の住民税の一括徴収', '給与からの引き方'],
+    ],
+    example: '給与が振り込まれず、会社とも連絡が取れません',
+  },
   workEnd: {
     title: '「来なくていい」と言われたとき、どんな説明がありましたか？',
     help: '誰が何を伝えたかで、次に確認することが変わります。近いものを選ぶか、聞いた言葉を入力してください。名前は不要です。',
@@ -203,6 +217,15 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (
+    /(?:勤務先|勤め先|勤めてい?た(?:会社|店)|働いてい?た(?:会社|店)|会社|うちの店|職場|バイト先|パート先).{0,10}(?:破産|倒産|廃業|閉鎖|事業停止|夜逃げ|潰れ|つぶれ)/.test(
+      q,
+    ) &&
+    !/未払|給[料与付]|賃金|バイト代|退職金|予告|保険|労災|失業|税|免許|年金|相続|自己破産|わたしが経営|経営する|個人事業主|取引先|元請|顧客|発注元|工事代金|倒産して(?:い)?な|債権|株主|株式|手形|社債|貸し|返済|契約|有給|解雇|倒産防止|時効|手当|倒産しな|倒産ではな|海外|代表者|借金|請求|債務|手続の流れ|裁判所|した場合の法律|とは何|とはどう/.test(
+      q,
+    )
+  )
+    return 'closure'
   if (ambiguousWork(q)) return 'workEnd'
   if (exclusionSetting(q)) return 'people'
   if (
@@ -333,7 +356,7 @@ function subjectKey(question: string) {
 // answer, candidate, emergency instruction or article lookup.
 export function needsSubjectBeforeRouting(question: string) {
   const key = subjectKey(question)
-  if (key !== 'taxChange' && key !== 'course' && key !== 'workEnd') return false
+  if (key !== 'taxChange' && key !== 'course' && key !== 'workEnd' && key !== 'closure') return false
   const q = question.normalize('NFKC')
   if (
     /[?？]\s*[^?？。]|別件|ついでに|それと|あわせて|についても|さらに|ほかに|別の質問|給与明細|残業|副業|転出届|転入届|転居届|住所変更届|マイナポータルで転出/.test(
@@ -341,6 +364,7 @@ export function needsSubjectBeforeRouting(question: string) {
     )
   )
     return false
+  if (key === 'closure') return true
   if (key === 'workEnd')
     return !/税|年収|手取り|育児|有給|手当|予告|支払|いくら|何日|契約期間|保険|交通|免許|運転|借金/.test(q)
   return key === 'taxChange'
@@ -409,6 +433,7 @@ export function independentSubject(key: SubjectKey, other: string) {
 }
 
 const nextContext: Record<SubjectKey, string> = {
+  closure: '雇用されていたか、勤務先からの通知、退職日といつ何の支払いがあったかを確認してください。',
   workEnd: '誰と雇用契約を結び、誰がいつ何を伝えたか、通知や勤務表を確認してください。',
   people: '職場か学校か、相手との関係、いつからどんな出来事が続いたかを確認してください。',
   premium: '納付書の発行元と対象月を確認し、金額・支払方法・期限のうちどれを知りたいか補ってください。',
