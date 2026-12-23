@@ -11,6 +11,7 @@ import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/r
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
+import { FirstYear, NoticeComparison, RefundTiming } from './resident-ledger.tsx'
 import './guides.css'
 
 function RoadOffice({ initial = 0 }: { initial?: number }) {
@@ -78,6 +79,8 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
+  if (topic.id === 'tax-credit-status') return <RefundTiming topic={topic} />
   if (topic.id === 'road-accident') return <IncidentActions />
   if ('consumer' in topic) return <ConsumerHelp key={topic.id} id={topic.id} />
   if (topic.view && Object.hasOwn(workLists, topic.view)) {
@@ -339,6 +342,7 @@ export function GuideList({
       (g) =>
         'road' in g ||
         'employment' in g ||
+        'payment' in g ||
         g.id === 'hours-limits' ||
         /^(resident-|tax-|local-tax-)/.test(g.id),
     )
@@ -350,6 +354,9 @@ export function GuideList({
   }
   return (
     <div ref={list} className="guide-list">
+      {items.some((g) => g.view === 'tax-annuity-share') && (
+        <NoticeComparison key={items.map((g) => g.view ?? g.id).join(',')} />
+      )}
       {overview && (
         <div className="guide-overview">
           <strong>{items.length}件の要点</strong>

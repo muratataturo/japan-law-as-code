@@ -249,3 +249,27 @@ test('源泉徴収は同一の国の立替額だけを使用。金額や所得�
   assert.deepEqual(itemFor(p, 'fundtax').origins, {})
   assert.deepEqual(itemFor(p, 'fundtax').session.facts, { payment: 'fund', declaration: 'absent' })
 })
+test('未払いの述語が給与と退職金の両方に係るときだけ金額を拾う', () => {
+  for (const q of [
+    '給与32万と退職金50万が未払い',
+    '給与３２万円、退職金５０万円が未払い。',
+    '退職金50万円と給料32万円が未払い',
+    '給与32万円と退職手当50万円の両方が未払',
+  ])
+    assert.deepEqual(facts('fundsum', q), { wageOwed: 320000, exitOwed: 500000, accounting: 'parts' }, q)
+  for (const q of [
+    '月給32万円、未払い退職金50万円',
+    '給与32万円は支給済み、退職金50万円が未払い',
+    '給与32万円、退職金50万円のうち12万円が未払い',
+    '給与32万円、妻の退職金50万円が未払い',
+    '給与32万円、退職金50万円が未払いではありません',
+  ])
+    assert.equal(facts('fundsum', q).wageOwed, undefined, q)
+  for (const q of [
+    '給与32万円、退職金50万円のうち12万円が未払い',
+    '給与32万円、妻の退職金50万円が未払い',
+    '退職金50万円は受け取った。給与32万円が未払い',
+    '退職金50万円は既に払ってもらった。未払い給与32万円',
+  ])
+    assert.equal(facts('fundsum', q).exitOwed, undefined, q)
+})

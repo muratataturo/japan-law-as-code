@@ -1,4 +1,5 @@
 import { compareLocalRate, difference, payrollCorrection, sidePay } from '../../router/resident-context.ts'
+import { paymentTopic } from '../../router/payment.ts'
 import { onlyResidentProcedure } from '../../router/resident.ts'
 
 // A tax named on a document, a question about liability and a request for an
@@ -136,6 +137,18 @@ export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
     .join('。')
     .split(/[。!?;]|それと|それから|、(?:あと|また|一方|別に)|(?:別件|別の質問)(?:で)?[、,]?/)
     .filter(Boolean)
+  if (
+    clauses.some(paymentTopic) &&
+    !clauses.some(
+      (s) =>
+        base.test(s) ||
+        /年収|年俸|手取り|所得税額|所得税(?:の|は)?(?:計算|試算|いくら|税率)|(?:税|税額|税金)(?:の|を|も|が|は)?(?:内訳|計算|試算|知りたい|いくら)/.test(
+          s,
+        ) ||
+        (!paymentTopic(s) && (incomeTax.test(s) || residentTax.test(s))),
+    )
+  )
+    return true
   // A gross severance payment is not the taxable base for the general
   // rate schedule. Keep separate requests with their own base.
   const severance = /退職金|退職手当|退職所得/

@@ -76,6 +76,7 @@ export function filingRequests(raw: string) {
     const furusato = donation.test(q)
     const wantsDate =
       nationalDue.test(q) &&
+      (!/納付期限|納期限/.test(q) || /申告期限|申告期間/.test(q)) &&
       timing.test(q) &&
       !/(?:住民税|[市区町村](?:・?県)?民税|個人事業税|固定資産税)(?:は|の|を|も|、)?(?:確定)?申告/.test(q) &&
       !/納税通知|予定納税|振替納税|還付金|年末調整の?(?:提出)?期限|住民税の?(?:申告|納付)?(?:期限|期間)|特例の?(?:申請)?期限|源泉所得税|源泉徴収税額/.test(

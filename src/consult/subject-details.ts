@@ -1,3 +1,4 @@
+import { unnamedRefund, unnamedEstate } from '../router/payment.ts'
 import { ambiguousWork, exclusionSetting } from './plan/work-situations.ts'
 import type { DetailPrompt } from './missing-details.ts'
 
@@ -155,6 +156,27 @@ const subjects = {
     label: '使用者の立場・出来事',
     values: ['放置駐車違反の車の使用者', '雇用する会社', '従業員による損害の使用者責任'],
   },
+  estateBill: {
+    title: 'どの税金の通知が届きましたか？',
+    help: '故人のお名前を入力する必要はありません。通知書の表題や発行元を確認してください。',
+    label: '故人宛ての通知の税目',
+    values: [
+      ['個人住民税', '個人住民税', '市区町村からの市民税・県民税など'],
+      ['固定資産税', '土地・家屋の固定資産税', '土地や建物の所在地の自治体'],
+      ['自動車税', '自動車税', '都道府県からの通知'],
+      ['軽自動車税', '軽自動車税', '市区町村からの通知'],
+    ],
+  },
+  refundNotice: {
+    title: 'どこからの還付についてですか？',
+    help: '通知の発行元や申告した先を選ぶと、確認方法を案内します。口座番号・利用者識別番号や暗証番号は不要です。',
+    label: '還付の種類',
+    values: [
+      ['市区町村', '個人住民税の還付', '住民税の払い過ぎや充当'],
+      ['税務署', '所得税の還付', '確定申告の後の処理状況'],
+      ['電話やATMの指示', '還付金の受け取りのため電話でATMへ行くように言われた', '操作せずに安全を確認'],
+    ],
+  },
   arrears: {
     title: '何のお支払いについてですか？',
     help: '納付書や請求書の表題を手がかりに、支払う項目を教えてください。',
@@ -217,6 +239,8 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (unnamedEstate(q)) return 'estateBill'
+  if (unnamedRefund(q)) return 'refundNotice'
   if (
     /(?:勤務先|勤め先|勤めてい?た(?:会社|店)|働いてい?た(?:会社|店)|会社|うちの店|職場|バイト先|パート先).{0,10}(?:破産|倒産|廃業|閉鎖|事業停止|夜逃げ|潰れ|つぶれ)/.test(
       q,
@@ -302,7 +326,9 @@ function topic(q: string): SubjectKey | undefined {
   if (
     !payment.test(q) &&
     q.length <= 44 &&
-    /納め(?:な|ず|られ)|支払わな|払わな|未納の|滞納|納付期限|納付しな|納付せず/.test(q)
+    /納め(?:な|ず|られ)|支払わな|払わな|未納の|滞納|納付期限|納期限を過ぎ|納付しな|納付せず|督促状|催告書|催促状/.test(
+      q,
+    )
   )
     return 'arrears'
   if (
@@ -356,7 +382,15 @@ function subjectKey(question: string) {
 // answer, candidate, emergency instruction or article lookup.
 export function needsSubjectBeforeRouting(question: string) {
   const key = subjectKey(question)
-  if (key !== 'taxChange' && key !== 'course' && key !== 'workEnd' && key !== 'closure') return false
+  if (
+    key !== 'taxChange' &&
+    key !== 'course' &&
+    key !== 'workEnd' &&
+    key !== 'closure' &&
+    key !== 'estateBill' &&
+    key !== 'refundNotice'
+  )
+    return false
   const q = question.normalize('NFKC')
   if (
     /[?？]\s*[^?？。]|別件|ついでに|それと|あわせて|についても|さらに|ほかに|別の質問|給与明細|残業|副業|転出届|転入届|転居届|住所変更届|マイナポータルで転出/.test(
@@ -364,7 +398,7 @@ export function needsSubjectBeforeRouting(question: string) {
     )
   )
     return false
-  if (key === 'closure') return true
+  if (key === 'closure' || key === 'refundNotice' || key === 'estateBill') return true
   if (key === 'workEnd')
     return !/税|年収|手取り|育児|有給|手当|予告|支払|いくら|何日|契約期間|保険|交通|免許|運転|借金/.test(q)
   return key === 'taxChange'
@@ -404,6 +438,8 @@ export function independentSubject(key: SubjectKey, other: string) {
     'premium',
     'withholding',
     'arrears',
+    'refundNotice',
+    'estateBill',
     'child',
     'benefit',
     'borrowing',
@@ -414,6 +450,15 @@ export function independentSubject(key: SubjectKey, other: string) {
   if (/関連|比較|比べ|加え|差し引|関係|変わる|控除|含め/.test(other)) return false
   if (fiscal.test(other) && !road.test(other) && !work.test(other)) {
     if (!hasTax) return true
+    // A named gross salary does not identify who sent a notice to a
+    // deceased relative, or the payer of an unspecified refund.
+    if (
+      ['estateBill', 'refundNotice', 'arrears'].includes(key) &&
+      /(?:年収|年俸|給与収入)[はが:：\s]*[\d０-９,，]+[万億円]/.test(other) &&
+      /税金|所得税|住民税|手取り/.test(other) &&
+      !/家族|故人|死亡|亡くな|確定申告|年末調整|滞納|支払|納付|払いすぎ|還付|差押|未納|申告額/.test(other)
+    )
+      return true
     // An explicit salary scenario may follow a stand-alone course or
     // premium question. A tax or deduction follow-up stays attached.
     return (
@@ -448,6 +493,9 @@ const nextContext: Record<SubjectKey, string> = {
   service: '利用中のサービス名と、契約書にある連絡先や変更の項目を確認してください。',
   notice: '書類の表題と発行元、期限や連絡先を手元で確認してください。番号や名前の入力は不要です。',
   liability: '書類の宛先が誰の立場を指すのか、責任を問われた出来事や書類名を整理してください。',
+  estateBill:
+    '税目と年度、発行元、納期限を確認してください。通知を受け取っただけで、全額を負担する人が決まるわけではありません。',
+  refundNotice: '通知名、発行した自治体か税務署、申告や納付をした時期を確認してください。',
   arrears:
     '支払先と納付書の期限、督促が届いているかを確認してください。期限が迫っている場合は支払先へ早めにご相談ください。',
   agreement: '契約の内容、どこで誰から勧誘を受けたか、書面を受け取った日を確認してください。',
@@ -479,7 +527,7 @@ export function notACalculation(text: string) {
     if (key === 'notice') return /出頭|弁明/.test(original)
     if (key === 'course' && supplied.detail !== '運転免許の更新時講習')
       return !/年齢|歳|誕生日|期間内|受けなければ/.test(original)
-    if (['certification', 'withholding', 'taxChange', 'arrears'].includes(key)) return true
+    if (['certification', 'withholding', 'taxChange', 'arrears', 'estateBill'].includes(key)) return true
   }
   const q = text.normalize('NFKC').replace(/\s/g, '')
   if (

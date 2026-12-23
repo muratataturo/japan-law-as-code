@@ -23,6 +23,8 @@ import { selectRoadView } from './road-views.ts'
 import { residentDetail, workerDetail, useGuideView, type GuideView } from './guide-views.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
+import { paymentGuides } from './payment-guides.ts'
+import { paymentRequests, type NoticeTopic } from '../router/payment.ts'
 import { residentGuides } from './resident-guides.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
@@ -45,6 +47,7 @@ export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | Guid
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
+    | { id: NoticeTopic; payment: true }
     | { id: ConsumerKey; consumer: true }
   )
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
@@ -84,6 +87,11 @@ export const guides: Guide[] = [
   ...provisionGuides,
   ...taxGuides,
   ...residentGuides,
+  ...Object.entries(paymentGuides).map(([id, g]) => ({
+    id: id as NoticeTopic,
+    payment: true as const,
+    ...g,
+  })),
   ...contextGuides,
   ...caseGuides,
   ...privacyGuides,
@@ -354,6 +362,7 @@ export function guidesFor(text: string) {
   const resident = phrases.map(residentContext)
   const cases = residentCases(q)
   const shop = shopIssue(q)
+  const payment = paymentRequests(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
@@ -380,7 +389,14 @@ export function guidesFor(text: string) {
       return false
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
+    if ('payment' in g) return payment.has(g.id) && !shop?.startsWith('fraud-')
     if ('consumer' in g) return shop === g.id
+    if (
+      g.id === 'resident-enquiry' &&
+      (payment.has('resident-hardship') || payment.has('resident-late') || payment.has('resident-credit')) &&
+      !/税額の根拠|計算の根拠|市が違う|二重課税|誤り|不服|誤りを訂正|間違い/.test(q)
+    )
+      return false
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
@@ -467,6 +483,8 @@ export function guidesFor(text: string) {
       const view = selectRoadView(g.id, q)
       if (view) return useGuideView(g, view)
     }
+    const letter = cases.letters.get(g.id)
+    if (letter) return letter === 'standard' ? g : useGuideView(g, letter)
     const selected = residentCaseView(g.id, cases.add, q)
     if (selected) return useGuideView(g, selected)
     if (!g.id.startsWith('resident-') || !('topic' in g)) return g

@@ -2674,5 +2674,124 @@
     "sha256": "baf2358149a77e3dcfa69e6f97392c6d0c81b923313f5bd46720d4286ead7841",
     "bytes": 17178,
     "checked": "2026-12-23"
+  },
+  "cityPensionMix": {
+    "title": "玉野市「よくある質問　普通徴収・年金特別徴収編」",
+    "url": "https://www.city.tamano.lg.jp/soshiki/4/13323.html",
+    "sha256": "71e7064ea23ea789397859e060aecd4e9bd0b93338d7d58c1ab7fc7b29305801",
+    "bytes": 17734,
+    "checked": "2026-12-23"
+  },
+  "cityPensionStart": {
+    "title": "いわき市「65歳以上の方の個人住民税の年金特別徴収」",
+    "url": "https://www.city.iwaki.lg.jp/www/contents/1001000003522/index.html",
+    "sha256": "c43354c0b69886442b09f49fa81edfa46eb532b6525b9217340e147e2735142d",
+    "bytes": 48953,
+    "checked": "2026-12-23"
+  },
+  "citySalaryTransfer": {
+    "title": "横浜市「転勤・再就職先での特別徴収の継続」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/hojin-kazei/20230227132420610.html",
+    "sha256": "ce3dc092dbbd0ace9966de227a2fc749c026b8818d72b40b67f37ad60b4c7e25",
+    "bytes": 57263,
+    "checked": "2026-12-23"
+  },
+  "cityIncomeProof": {
+    "title": "大阪市「課税（所得）証明書」",
+    "url": "https://www.city.osaka.lg.jp/zaisei/page/0000005926.html",
+    "sha256": "7fe234d4b7774c87c75c3f43fabeea893ae09ba931ef1e4f8d4bbe4a5510b1ad",
+    "bytes": 39335,
+    "checked": "2026-12-23"
+  },
+  "cityProxyCert": {
+    "title": "横浜市「課税（非課税）証明書の交付場所と代理人」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/somu-seimu/20211022141344871.html",
+    "sha256": "48531795fd6155822dc70a31560c2868db7805619b0b08ee11cb4bc7ded36caf",
+    "bytes": 62478,
+    "checked": "2026-12-23"
+  },
+  "cityNoIncome": {
+    "title": "さいたま市「収入がない場合の非課税証明書」",
+    "url": "https://www.city.saitama.lg.jp/faq/001/001/003/p110457.html",
+    "sha256": "7d3a266a4cf38b5997ad49da8bcb8dc2d4c51b3d23f4935478e101b08b6a2c90",
+    "bytes": 12401,
+    "checked": "2026-12-23"
+  },
+  "cityHardship": {
+    "title": "横浜市「市税の支払いが難しい場合」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022111142637.html",
+    "sha256": "d239621e5edc6ca711b6ffbcd0d240682a451dfe9629323e41cfbfdb13960221",
+    "bytes": 55019,
+    "checked": "2026-12-23"
+  },
+  "cityExt": {
+    "title": "横浜市「市税の徴収猶予制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/choshu-yuyo.html",
+    "sha256": "9d4362bb07883a5ec8806bccbe2b6212a959d49d91a119d008036828e3fd9c78",
+    "bytes": 52370,
+    "checked": "2026-12-23"
+  },
+  "citySale": {
+    "title": "横浜市「換価の猶予制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/kanka-yuyo.html",
+    "sha256": "f042546e6777cd007993b9701fb2371fcf424e0769fec358c87b2d88547c86ee",
+    "bytes": 51416,
+    "checked": "2026-12-23"
+  },
+  "cityLatePay": {
+    "title": "横浜市「市税を納期限内に支払えなかった場合」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022111602225.html",
+    "sha256": "b9278068b100cdabf231d3cabd5c899dfbb7f21fe10737f3748c8fec5b8b971d",
+    "bytes": 49319,
+    "checked": "2026-12-23"
+  },
+  "cityExcess": {
+    "title": "横浜市「還付通知書・還付充当通知書」",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022113039253.html",
+    "sha256": "97528dee9e64dd64215763b37ae1c07f163bba098c11652a338d05e9d1bc9a61",
+    "bytes": 46660,
+    "checked": "2026-12-23"
+  },
+  "eReturnStatus": {
+    "title": "国税庁 e-Tax「還付金処理状況確認」",
+    "url": "https://www.e-tax.nta.go.jp/kakunin/kanpukinsyori.htm",
+    "sha256": "bb8bc56b0f49c6ef2bf33ba5adca76069ee0b890cac8f95b130b51960e688980",
+    "bytes": 12129,
+    "checked": "2026-12-23"
+  },
+  "nationalGrace": {
+    "title": "国税庁 No.9206「国税を期限内に納付できないとき」",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/osirase/9206.htm",
+    "sha256": "ec462d0deebf06de56f2cde9965ec9df95af521259cf1c53526ff465be250508",
+    "bytes": 17637,
+    "checked": "2026-12-23"
+  },
+  "pensionNoticeLate": {
+    "title": "日本年金機構「国民年金保険料の延滞金」",
+    "url": "https://www.nenkin.go.jp/service/kokunen/hokenryo/entaikin.html",
+    "sha256": "654366c9c6215b0fbefe8ae353a4f78b9eee4fd4d96d0c7ccff9752294c7c257",
+    "bytes": 26580,
+    "checked": "2026-12-23"
+  },
+  "houseAfterDeath": {
+    "title": "朝霞市「納税義務者がお亡くなりになった場合」",
+    "url": "https://www.city.asaka.lg.jp/soshiki/9/kotei-souzoku-touki.html",
+    "sha256": "b4bf4063fe7267f2bf4ce643ae93eff84feb0c39e8df4a01446a2fd7bfdcb20b",
+    "bytes": 18129,
+    "checked": "2026-12-23"
+  },
+  "carAfterDeath": {
+    "title": "兵庫県「自動車税について」Q10　納税義務者が死亡した場合",
+    "url": "https://web.pref.hyogo.lg.jp/kk22/qa10.html",
+    "sha256": "8a16071aedcc1e1bdfb471b74127fb5791379f29b6668743cf9a995184b94cc6",
+    "bytes": 17606,
+    "checked": "2026-12-23"
+  },
+  "miniAfterDeath": {
+    "title": "玉野市「亡くなっている人に軽自動車税の納税通知書が届いたのですが？」",
+    "url": "https://www.city.tamano.lg.jp/soshiki/4/2452.html",
+    "sha256": "b3fdd9358faffa50021950637af47f7f8545c51c7f4a620ef0ffd235cf66a1dc",
+    "bytes": 14770,
+    "checked": "2026-12-23"
   }
 }

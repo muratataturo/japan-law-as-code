@@ -1,3 +1,4 @@
+import { residentLetters } from './resident-letters.ts'
 import { localTaxName, taxNotice, moveInquiry, leavingPayroll } from './resident-notice.ts'
 
 // A tax year, a bill or a payroll deduction can describe the situation and
@@ -21,7 +22,7 @@ const filing =
 const benefits =
   /失業(?:手当|給付(?:金)?|保険(?:の)?(?:手当|給付金)?)|(?:遺族|障害)(?:基礎|厚生)?年金|雇用保険の基本手当/
 const paymentTax =
-  /税(?:金)?(?:は|も|が|って|を)?(?:かか|掛か|払|納め|引か)|課税(?:対象|され|です|になる)|非課税(?:か|です|なの|になる)|税金(?:の扱い|は[?]?$)/
+  /税(?:金)?(?:は|も|が|って|を)?(?:かか|掛か|払|納め|引か)|課税(?:所得(?:に|と|です|[?。]|$)|対象|され|です|になる)|非課税(?:か|です|なの|になる)|税金(?:の扱い|は[?]?$)/
 const nonPersonal =
   /法人住民税|法人(?:の|用の)?(?:住民税|[市区町村都道府県]民税)|法人税|法人事業|紛失|再発行|不服申立|行政不服|課税処分|事業主として|送付先を|死亡退職/
 const taxable = /税負担|税金|所得税|住民税|[市区町村都道府県]民税/
@@ -42,6 +43,9 @@ export function residentCases(q: string) {
   const stop = new Set<string>()
   const show = (...ids: string[]) => ids.forEach((id) => add.add(id))
   const omit = (...ids: string[]) => ids.forEach((id) => skip.add(id))
+  const { matched: letters, prevent } = residentLetters(q)
+  for (const id of letters.keys()) show(id)
+  for (const id of prevent) omit(id)
   const move = moveInquiry(q)
   if (move?.kind === 'duplicates') {
     show('resident-enquiry')
@@ -62,12 +66,26 @@ export function residentCases(q: string) {
       for (const id of ['resplace', 'resbill', 'respay', 'respension', 'resexit', 'townfile', 'salary'])
         stop.add(id)
     }
-    return { add, skip, stop }
+    return { add, skip, stop, letters }
   }
   // A self-contained estimate elsewhere in the question must survive.
   const own = ownAnnual.test(q)
   const explain = () => {
     if (!own) stop.add('salary')
+  }
+  if (
+    letters.size &&
+    !/(?:給与|給料)[0-9,万億円]+の税金|給料(?:の)?税金|給与(?:の)?税金|税の内訳|手取り|税額を?(?:計算|試算)/.test(
+      q,
+    )
+  )
+    explain()
+  if (
+    letters.get('resident-filing') === 'tax-return-office' &&
+    !/副業|年金|申告(?:が|は)?必要な人|給与所得者|申告(?:は|を|が)?しなくて|万円/.test(q)
+  ) {
+    stop.add('townfile')
+    stop.add('payfile')
   }
   const wage = payroll.test(q) && deductions.test(q)
   const linked = !other.test(q)
@@ -198,10 +216,13 @@ export function residentCases(q: string) {
     const both = /税金|諸税/.test(q) || (!named && !/所得税/.test(q))
     if (named || both) show('resident-exempt-income')
     if (/所得税/.test(q) || both) show('untaxed-income')
-    if (!own && !/税率|税額|計算|いくら|所得控除|速算表|源泉徴収票/.test(q)) {
+    if (
+      (!own || (/課税所得(?:に|と|です)/.test(q) && !/課税所得(?:が|は)?[0-9]|給与年収|手取り/.test(q))) &&
+      !/税率|税額|計算|いくら|所得控除|速算表|源泉徴収票/.test(q)
+    ) {
       stop.add('income')
       explain()
     }
   }
-  return { add, skip, stop }
+  return { add, skip, stop, letters }
 }

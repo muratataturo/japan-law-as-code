@@ -67,7 +67,23 @@ const samples: Record<SubjectKey, string[]> = {
   service: ['事業者を別のところに変更したい', '新しい事業者の情報が知りたい'],
   notice: ['出頭を断ったら罰金ですか', '弁明書を出したいのですが', '検挙された後どうなるの'],
   liability: ['使用者が責任を負うのはなぜ？', '使用者にも責任があるのですか'],
-  arrears: ['払わないままだとどうなるの？', '納付期限を過ぎてしまった'],
+  estateBill: [
+    '亡くなった母宛てに納税通知書が来ました',
+    '夫の死亡後、納税通知書を受け取った。払わないといけませんか？',
+    '父が亡くなったあとに納税通知書が届きました。どうすれば？',
+    '亡くなった母の納税通知書を受け取りました',
+  ],
+  refundNotice: [
+    '払いすぎた税金はいつ返ってきますか',
+    '還付金の振込日を確認したい',
+    '税金を多く納めすぎました',
+  ],
+  arrears: [
+    '払わないままだとどうなるの？',
+    '納付期限を過ぎてしまった',
+    '督促状が届きました。どうしたら？',
+    '催告書が来ました',
+  ],
   agreement: ['契約書で確認する場所は？', '引渡しの時に注意する点は何？'],
   borrowing: ['申込みに年齢制限がありますか', '借りられる金額の上限は？', '返済期間を短縮できる？'],
   land: ['塀を立てる前に境界を確認したい', '敷地面積に上限はありますか'],
@@ -223,4 +239,86 @@ test('氏名や記号を追加入力させず、補足と原文の合計300字�
   assert.match(checkDetail(p, 'あ'.repeat(n + 1)), /300/)
   assert.equal(extendsQuestion(q, '違う質問'), false)
   assert.equal(suppliedSubject('別の制度' + subjectJoin + '不明な相談'), undefined)
+})
+
+test('給与年収と還付先や故人宛ての通知を質問順に開き、年収を補足欄に持ち込まない', () => {
+  const salary = '給与年収5,000万円の税金は？'
+  for (const part of ['還付金はいつ？', '亡くなった母の納税通知書が届きました。', '督促状が届きました。']) {
+    for (const items of [
+      [part, salary],
+      [salary, part],
+    ]) {
+      const xs = readRequests(items.join(''))
+      assert.deepEqual(
+        xs.map((r) => r.question),
+        items,
+      )
+      for (const r of xs) {
+        assert.deepEqual(fields(r.question), r.question === salary ? { salary: { gross: 50000000 } } : {})
+        if (r.question === part) assert.ok(missingSubject(part)?.retain)
+      }
+    }
+  }
+  for (const q of [
+    '所得税の確定申告をしました。還付金はいつ？',
+    '年収5000万です。還付金はいつ？',
+    '年末調整の還付金はありますか？その金額は年収5000万円だとどうなる？',
+  ])
+    assert.deepEqual(splitMissingSubject(q), [q])
+})
+test('納税・証明書の案内と金額の入力を両立させ、別人の質問と分ける', () => {
+  const rows: [string, unknown, string[]][] = [
+    [
+      '年収5000万円の税金と、住民税が払えないときの手続きは？',
+      { salary: { gross: 50000000 } },
+      ['resident-hardship'],
+    ],
+    [
+      '年収5000万の税金と、住民税の納期限が過ぎたらどうすれば？',
+      { salary: { gross: 50000000 } },
+      ['resident-late'],
+    ],
+    [
+      '課税所得600万円の所得税は？市・県民税を払えないときの手続きも教えて。',
+      { income: { taxable: 6000000 } },
+      ['resident-hardship'],
+    ],
+    [
+      '年収5,000万円の手取りと税金の内訳を知りたい。私は所得税が払えない。',
+      { salary: { gross: 50000000 } },
+      ['national-late'],
+    ],
+    [
+      '勤務先が倒産して給与32万円、退職金50万円が未払い。立替額と住民税を払えないときの手続きは？',
+      { fundsum: { wageOwed: 320000, exitOwed: 500000, accounting: 'parts' } },
+      ['resident-hardship'],
+    ],
+    [
+      '給与5000万円の税金と、妻の非課税証明書を代理人が取る方法を教えて',
+      { salary: {} },
+      ['resident-certificate-place'],
+    ],
+    [
+      '年金と給与で住民税が引かれています。会社が倒産して退職金50万円と給与32万円が未払いで、立替払額は？',
+      { fundsum: { wageOwed: 320000, exitOwed: 500000, accounting: 'parts' } },
+      ['resident-salary', 'resident-pension'],
+    ],
+    [
+      '給与と年金から住民税が天引きになっています。夫が亡くなり、夫宛に固定資産税の納税通知書が来ました',
+      {},
+      ['resident-salary', 'resident-pension', 'estate-property'],
+    ],
+    ['夫の給与から住民税を引かれています。私は年金の納付書も届きました', {}, []],
+  ]
+  for (const [q, inputs, answers] of rows) {
+    assert.deepEqual(fields(q), inputs, q)
+    assert.deepEqual(guides(q).sort(), answers.sort(), q)
+  }
+})
+test('受取人から税目は推測しない。税目を補足後に該当する手続だけを提示', () => {
+  for (const s of samples.estateBill) {
+    const p = missingDetails(s)!
+    const ids = p.retain!.choices.map((c) => guides(detailQuestion(p, c.detail)))
+    assert.deepEqual(ids, [['resident-death'], ['estate-property'], ['estate-auto'], ['estate-light']], s)
+  }
 })
