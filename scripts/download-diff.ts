@@ -3,13 +3,22 @@ export type Fingerprint = { bytes: number; sha256: string }
 
 // Diagnostic only. Work on bytes so that the rest of the response, including
 // whitespace, original character encoding and the closing tags, must match.
-export function withoutTrailingScript(bytes: Buffer): Fingerprint | undefined {
+export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint | undefined {
   const encoded = bytes.toString('latin1')
   const extra =
     /<script type="text\/javascript" src="\/[^"<>\s]+" async><\/script>(?=<\/body>\s*<\/html>\s*$)/i.exec(
       encoded,
     )
   if (!extra) return
+  // The untagged official page is archived. On this URL only the observed
+  // delivery resource and its two decimal parameters are an allowed variant.
+  if (
+    url === 'https://www.police.pref.gunma.jp/28658.html' &&
+    !/^<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=\d{1,2}&cb=\d{1,12}" async><\/script>$/.test(
+      extra[0],
+    )
+  )
+    return
   const hash = createHash('sha256')
   hash.update(bytes.subarray(0, extra.index))
   hash.update(bytes.subarray(extra.index + extra[0].length))
@@ -141,21 +150,6 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   return { bytes: raw.length, sha256: createHash('sha256').update(raw).digest('hex') }
 }
 
-// This one Gunma police page appends a delivery-only script. Its two
-// decimal parameters vary between reads. Compare the reconstructed *whole*
-// document, and report the different live fingerprint separately.
-export const gunmaGarage = 'https://www.police.pref.gunma.jp/28658.html'
-function restoreGarageTrailer(bytes: Buffer): Fingerprint | undefined {
-  const html = bytes.toString('latin1')
-  const marker =
-    /(<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=)\d{1,2}&cb=\d{1,12}(?=" async><\/script><\/body>\s*<\/html>\s*$)/
-  if (!marker.test(html)) return
-  const restored = Buffer.from(
-    html.replace(marker, (_, prefix) => prefix + '2&cb=493706984'),
-    'latin1',
-  )
-  return { bytes: restored.length, sha256: createHash('sha256').update(restored).digest('hex') }
-}
 // Only the decimal cache value in these two archived Hiroshima FAQs is
 // variable. Reconstruct the pinned bytes before comparing the entire body.
 const hiroshima = 'https://www.city.hiroshima.lg.jp/faq/koseki/1001558/'
@@ -164,7 +158,6 @@ const cityTokens = new Map([
   [hiroshima + '1001860.html', '1123462654'],
 ])
 export function restoreCityToken(url: string, bytes: Buffer): Fingerprint | undefined {
-  if (url === gunmaGarage) return restoreGarageTrailer(bytes)
   const token = cityTokens.get(url)
   if (!token) return
   const html = bytes.toString('latin1')
