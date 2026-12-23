@@ -18,7 +18,7 @@ const groups: Record<string, [string, string]> = {
   ],
   work: [
     '仕事・雇用',
-    'labor workrules wage wageOrder premium contract employment employmentRules workAccident accidentRules accidentBenefit workPremium safety safetyRules tempWork laborTribunal equality equalityRules partTime employmentMeasures union freeWork wageSecurity employmentSecurity familycare childcareRule elder jobReview',
+    'labor workrules wage wageOrder premium contract employment employmentRules workAccident accidentRules accidentBenefit workPremium safety safetyRules tempWork laborTribunal equality equalityRules partTime employmentMeasures union laborRelations freeWork wageSecurity employmentSecurity familycare childcareRule elder jobReview',
   ],
   insurance: [
     '年金・社会保険・福祉',

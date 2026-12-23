@@ -1,3 +1,4 @@
+import { workSituations } from './work-situations.ts'
 import { workplaceHelp } from './workplace-help.ts'
 import {
   requestedCarePeriods,
@@ -117,7 +118,12 @@ export const careEntry = (s: string) =>
     )) &&
   !/介護休業給付|介護保険|公務員/.test(s)
 
-export function employmentScope(s: string, topics: Map<string, string>, withheld: string[]) {
+export function employmentScope(
+  s: string,
+  topics: Map<string, string>,
+  withheld: string[],
+  notices: string[] = [],
+) {
   const add = (id: string, pattern: RegExp) => {
     const cue = s.match(pattern)?.[0]
     if (!cue || topics.has(id)) return
@@ -267,4 +273,5 @@ export function employmentScope(s: string, topics: Map<string, string>, withheld
     drop('salary')
   if (partRules(s) && !/何人|人数|常時|人以上|従業員\d|労働者\d|事業場ごと|作成義務の基準/.test(s))
     drop('regulations')
+  workSituations(s, add, drop, notices)
 }

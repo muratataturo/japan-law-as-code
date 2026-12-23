@@ -156,3 +156,28 @@
     padding-top: 6px;
   }
 }
+
+.ev-details.with-subject .detail-choices:has(.detail-explained) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ev-details.with-subject .detail-choices .detail-explained {
+  align-items: flex-start;
+  padding: 11px;
+}
+.ev-details.with-subject .detail-explained svg {
+  margin-top: 2px;
+}
+.ev-details.with-subject .detail-explained small {
+  display: block;
+  margin-top: 4px;
+  color: #516861;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 450;
+}
+@media (max-width: 370px) {
+  .ev-details.with-subject .detail-choices .detail-explained {
+    gap: 3px;
+    padding: 8px 5px;
+  }
+}

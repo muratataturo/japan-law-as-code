@@ -212,7 +212,7 @@ export const guides: Guide[] = [
   {
     id: 'work-rules',
     topic: /就業規則/,
-    goal: /作成手続|意見書|労働者代表|過半数代表|意見聴取|誰の意見|どのような手続|どんな手続|届出の方法|提出先/,
+    goal: /作成手続|意見書|労働者代表|過半数代表|意見聴取|誰の意見|どのような手続|どんな手続|届出の方法|提出先|作成.{0,12}(?:留意|注意|気をつけ|気を付け)/,
     title: '就業規則を作る・変更するときの意見聴取',
     answer:
       '事業場で労働者の過半数を組織する労働組合があればその組合、なければ過半数代表者に意見を聴きます。届出の際には意見を記した書面を添え、所轄の労働基準監督署長に届け出ます。',
@@ -456,7 +456,10 @@ export function guidesFor(text: string) {
   if (model >= 0 && concept > model && selectRoadView('bike-vehicle', q) === 'bicycle-definition') {
     matched.splice(model, 0, ...matched.splice(concept, 1))
   }
-  return matched.map((g) => {
+  return matched.flatMap<Guide>((g) => {
+    // One office can answer two independent questions. Keep distinct receipts.
+    if (g.id === 'labor-desk' && work.actualHarm && work.pressure)
+      return [useGuideView(g, 'work-incident'), useGuideView(g, 'work-resign')]
     if ('employment' in g) return workerDetail(g, work)
     if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
     if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)

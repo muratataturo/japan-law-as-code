@@ -1,3 +1,4 @@
+import { ruleMissing, weeklyRest, speakerDecision } from './work-situations.ts'
 import { pathRequest } from '../../router/bicycle.ts'
 import {
   rulesThreshold,
@@ -554,9 +555,10 @@ export function outsidePurpose(text: string, id: string, topics?: ReadonlyMap<st
     return { remove: false, message: procedure }
   }
   if (
-    (id === 'regulations' && rulesThreshold.test(text)) ||
-    (id === 'dayoff' && daysRequired.test(text)) ||
-    (id === 'notice' && noticeTiming(text)) ||
+    (id === 'regulations' && (rulesThreshold.test(text) || ruleMissing(text))) ||
+    (id === 'dayoff' && (daysRequired.test(text) || weeklyRest(text))) ||
+    (id === 'notice' &&
+      (noticeTiming(text) || ['ending', 'economic'].includes(speakerDecision(text) ?? ''))) ||
     (id === 'protection' && arbitraryDismissal(text)) ||
     (id === 'overtime' && unlimitedWork(text))
   )

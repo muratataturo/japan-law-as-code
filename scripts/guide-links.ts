@@ -96,6 +96,7 @@ for (const [key, source] of Object.entries(locations)) {
 for (const [k, l] of Object.entries(links)) {
   const u = new URL(l.url)
   const lawText =
+    u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=00tb5424&dataType=1&pageNo=1' ||
     u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=08ab4095&dataType=0&pageNo=1' ||
     u.href === 'https://www.mhlw.go.jp/web/t_doc?dataId=00tc5754&dataType=1&pageNo=1'
   assert.ok(isPublisher(u) && !u.username && !u.password && (!u.search || lawText))

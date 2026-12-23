@@ -41,7 +41,7 @@ export const workViews = {
     limit:
       'ここに氏名や会社名を入力する必要はありません。記録がそろう前でも相談できます。行為の違法性や個別の解決方法は、経緯を踏まえて専門の窓口で確認してください。',
     refs: [],
-    sources: ['workHarassment', 'workMemo', 'laborDesk'],
+    sources: ['workHarassment', 'workMemo', 'laborDesk', 'workAbuse'],
   },
   'work-low-pay': {
     id: 'labor-desk',
@@ -61,9 +61,9 @@ export const workViews = {
     answer:
       '退職の勧めに応じるかは本人が決めます。解雇は会社が一方的に労働契約を終了させる意思表示です。退職の意思がないのに署名や提出を求められた場合は、会社の説明を記録し、書類を出す前に総合労働相談コーナーなどに相談できます。',
     limit:
-      '書類の名称だけで、退職の合意や解雇の有効性は決まりません。提出済みでも経緯と書類の写しを窓口に伝えてください。',
-    refs: ['contract.16.1', 'contract.17.1', 'labor.22.1', 'labor.22.2'],
-    sources: ['workInvite', 'dismiss', 'laborDesk'],
+      '妊娠や出産を理由に退職を強要することは禁止されています。書類の名称だけで、退職の合意や解雇の有効性は決まりません。提出済みでも経緯と書類の写しを窓口に伝えてください。',
+    refs: ['contract.16.1', 'contract.17.1', 'labor.22.1', 'labor.22.2', 'equality.9.3'],
+    sources: ['workInvite', 'dismiss', 'laborDesk', 'pregnancyProtection'],
   },
   'work-offset': {
     id: 'pay-method',

@@ -1,3 +1,4 @@
+import { strikeBallot } from './work-situations.ts'
 import { preferAmounts } from '../../router/average.ts'
 import { workProtectionRequests } from '../../router/work-protection.ts'
 import { nonWagePremium } from './night-work.ts'
@@ -51,7 +52,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
   // A vote within a union or an elapsed number of months since birth
   // is often context. Keep independent questions on elections and leave.
   if (
-    topics.has('strikevote') &&
+    (topics.has('strikevote') || strikeBallot(s)) &&
     !/選挙権|被選挙|国政|国会|公職|選挙で投票|選挙は|衆議院|参議院|知事選|市長選|投票は何歳/.test(s)
   )
     remove('election')

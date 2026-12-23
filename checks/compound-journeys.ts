@@ -17,6 +17,106 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'wjob-terms',
+    question: '求人票の時給と面接の説明が違う。東京の最低賃金はいくら？休憩は何分必要？',
+    cases: ['wage-tokyo', 'break-overtime'],
+  },
+  {
+    id: 'wrules-last',
+    question: '社長が就業規則なんてないと言う。突然辞めたので最後の給料は払わないと言われた。',
+    cases: ['regulations-ten', 'finalpay-eight'],
+  },
+  {
+    id: 'wbusy',
+    question: '毎日残業が続いて体調が悪い。上限は？最低何分の休憩が必要？',
+    cases: ['overtime-month', 'workload-hundred', 'break-six-plus'],
+  },
+  {
+    id: 'wphone',
+    question: '昼休みに電話当番を命じられ十分に休めない。週休2日制は必須ですか？',
+    cases: ['break-overtime', 'dayoff-one'],
+  },
+  {
+    id: 'wpaid',
+    question: '入社後に有給休暇を請求したら拒否。何日もらえる？年5日の取得義務は？',
+    cases: ['leave-full', 'designation-three'],
+  },
+  {
+    id: 'wcut-pay',
+    question: '何度も遅刻したので減給された。給料からは何が引かれるの？',
+    cases: ['wagecut-standard', 'paydeduct-dues'],
+  },
+  {
+    id: 'wstop-hours',
+    question: '受注が減ったので当分は工場を休んでと言われた。残業の上限は？',
+    cases: ['suspension-minimum', 'overtime-month'],
+  },
+  {
+    id: 'wfire-proof',
+    question: '能力不足で明日から出社不要と言われた。解雇の理由証明書は請求できる？',
+    cases: ['notice-now', 'dismissproof-before'],
+  },
+  {
+    id: 'wequal',
+    question: '女性だから営業職に採用しないと言われた。正社員と同じ仕事をするパートにだけ手当が出ない。',
+    cases: ['sexbias-hiring', 'equalpart-short'],
+  },
+  {
+    id: 'wpart',
+    question: '正社員と同じ仕事でもパートの給料が低い。パートは年5日の年休取得義務の対象？',
+    cases: ['equalpart-short', 'designation-two'],
+  },
+  {
+    id: 'wage-use',
+    question: '定年が60歳です。再雇用は義務ですか？有給休暇は何日もらえますか？',
+    cases: ['retirement-sixty', 'leave-nearly'],
+  },
+  {
+    id: 'wparents',
+    question: '子どもの看護や家族の介護のための短期休暇は何日取れる？',
+    cases: ['childcare-two', 'carebreak-one'],
+  },
+  {
+    id: 'wfield',
+    question: '外回りの営業に残業代は出ない？深夜に仕事をしても時給が同じ。最低賃金は？',
+    cases: ['premium-night', 'wage-tokyo'],
+  },
+  {
+    id: 'wjob-last',
+    question: '退職したら違約金を払う約束です。最後の給与を支払わないと言われました。',
+    cases: ['workpenalty-fixed', 'finalpay-eight'],
+  },
+  {
+    id: 'wspot',
+    question: '業務中にケガをしました。労災の補償は？上司から無理な仕事を命じられ責められた。',
+    cases: ['acccover-delivery', 'powercheck-three'],
+  },
+  {
+    id: 'wwithhold',
+    question: '給与年収5000万円のそれぞれの税金は？給料には固定残業代も入っています。深夜割増は何%？',
+    cases: ['salary-50m', 'premium-night'],
+  },
+  {
+    id: 'weconomic',
+    question: '閉店でもう来なくていいと店長に言われた。退職したら最後の給料を支払わないそうです。',
+    cases: ['notice-twenty', 'finalpay-disputed'],
+  },
+  {
+    id: 'wstrike',
+    question: '労働組合でストライキを検討中。投票の条件は？残業の上限も知りたい。',
+    cases: ['strikevote-odd', 'overtime-month'],
+  },
+  {
+    id: 'wpreg',
+    question: '妊娠して産前休暇を断られた。有給休暇は年に何日もらえる？',
+    cases: ['prenatal-single', 'leave-four'],
+  },
+  {
+    id: 'wday',
+    question: '週休二日制は必要？休日に出勤したのに手当がついていない。',
+    cases: ['dayoff-zero', 'premium-holiday'],
+  },
+  {
     id: 'average-first',
     reuseKeys: { offamount: ['payKind', 'check', 'fixedPay'] },
     question: '休業初日は2026年6月29日で毎月20日締め。平均賃金の算定期間と最低保障額、休業手当はいくら？',

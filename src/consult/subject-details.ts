@@ -1,8 +1,9 @@
+import { ambiguousWork, exclusionSetting } from './plan/work-situations.ts'
 import type { DetailPrompt } from './missing-details.ts'
 
 // A cue identifies a missing role, never its value. For example, a reference
 // to a pension can identify how money was collected, not which premium it was.
-type Hint = string | readonly [string, string]
+type Hint = string | readonly [string, string, string?]
 type Subject = {
   title: string
   help: string
@@ -11,6 +12,31 @@ type Subject = {
   example?: string
 }
 const subjects = {
+  workEnd: {
+    title: '「来なくていい」と言われたとき、どんな説明がありましたか？',
+    help: '誰が何を伝えたかで、次に確認することが変わります。近いものを選ぶか、聞いた言葉を入力してください。名前は不要です。',
+    label: '言われたこと',
+    values: [
+      ['解雇の通知', '雇用主からの解雇', '雇用主が解雇を明言'],
+      ['休業・自宅待機', '雇用が続く会社の休業指示', '雇用は続く'],
+      ['派遣先の仕事終了', '派遣先からの派遣契約終了', '派遣先からの連絡'],
+      ['退職の勧め', '会社からの退職勧奨', '辞めてほしいと言われた'],
+      ['まだ分からない', '指示の意味がまだ不明な場合', '確認することを見る'],
+      ['職場以外', '勤務先や派遣先以外', '学校や私生活の話'],
+    ],
+    example: '雇用主から来週だけ自宅待機と言われた',
+  },
+  people: {
+    title: 'どこでの人間関係についてですか？',
+    help: '起きた場所と相手の立場を確認します。個人名は不要です。',
+    label: '起きた場所',
+    values: [
+      ['勤務先', '職場での人間関係'],
+      ['学校', '学校での人間関係'],
+      ['家庭・近所', '家庭や近所での人間関係'],
+    ],
+    example: '同僚から仕事の連絡が来なくなった',
+  },
   premium: {
     title: 'どの保険料についてですか？',
     help: '納付書や通知書にある制度名を選ぶか、下に入力してください。氏名・住所・番号は不要です。',
@@ -177,6 +203,8 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (ambiguousWork(q)) return 'workEnd'
+  if (exclusionSetting(q)) return 'people'
   if (
     hasFee.test(q) &&
     !insurance.test(q) &&
@@ -305,7 +333,7 @@ function subjectKey(question: string) {
 // answer, candidate, emergency instruction or article lookup.
 export function needsSubjectBeforeRouting(question: string) {
   const key = subjectKey(question)
-  if (key !== 'taxChange' && key !== 'course') return false
+  if (key !== 'taxChange' && key !== 'course' && key !== 'workEnd') return false
   const q = question.normalize('NFKC')
   if (
     /[?？]\s*[^?？。]|別件|ついでに|それと|あわせて|についても|さらに|ほかに|別の質問|給与明細|残業|副業|転出届|転入届|転居届|住所変更届|マイナポータルで転出/.test(
@@ -313,6 +341,8 @@ export function needsSubjectBeforeRouting(question: string) {
     )
   )
     return false
+  if (key === 'workEnd')
+    return !/税|年収|手取り|育児|有給|手当|予告|支払|いくら|何日|契約期間|保険|交通|免許|運転|借金/.test(q)
   return key === 'taxChange'
     ? /年収|給料|給与|所得|税額が/.test(q)
     : /オンライン|ウェブ|ネット|遠隔/.test(q) &&
@@ -326,7 +356,9 @@ export function missingSubject(question: string): DetailPrompt | undefined {
   if (!key) return
   const { title, help, label, values, example }: Subject = subjects[key]
   const choices = values.map((v) =>
-    typeof v === 'string' ? { label: v, detail: v } : { label: v[0], detail: v[1] },
+    typeof v === 'string'
+      ? { label: v, detail: v }
+      : { label: v[0], detail: v[1], ...(v[2] ? { hint: v[2] } : {}) },
   )
   return {
     title,
@@ -377,6 +409,8 @@ export function independentSubject(key: SubjectKey, other: string) {
 }
 
 const nextContext: Record<SubjectKey, string> = {
+  workEnd: '誰と雇用契約を結び、誰がいつ何を伝えたか、通知や勤務表を確認してください。',
+  people: '職場か学校か、相手との関係、いつからどんな出来事が続いたかを確認してください。',
   premium: '納付書の発行元と対象月を確認し、金額・支払方法・期限のうちどれを知りたいか補ってください。',
   withholding: '通知書の項目名、対象になる年と、年金から引かれた時期を確認してください。',
   taxChange: 'どの年と比べて、収入・控除・源泉徴収額のどこが変わったか、手元の明細を確認してください。',

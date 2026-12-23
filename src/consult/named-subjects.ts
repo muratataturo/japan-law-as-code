@@ -8,16 +8,16 @@ export const workDesks = {
     limit:
       'この窓口から会社に直接指導はできません。受付時間や対応言語は公式案内を確認してください。相談時間の短縮や具体的な手続の要否は内容によります。',
     refs: [],
-    sources: ['workHotline'],
+    sources: ['workHotline', 'wageDue'],
   },
   'labor-desk': {
     title: '総合労働相談コーナーでは、無料・予約不要で職場の問題を相談できます',
     answer:
       '解雇、労働条件、いじめ・嫌がらせなどについて、電話や面談で相談を受け、担当部署や助言・指導、あっせんなどの手続を案内します。労働者も事業主も利用できます。',
     limit:
-      '大阪労働局の窓口は匿名でも相談できます。他地域の匿名対応や、具体的な手続を進める際の本人確認は利用先に確認してください。',
+      '外国語で相談したい場合は、下の外国人労働者向け窓口で対応言語と曜日を確認できます。大阪労働局の窓口は匿名でも相談できます。他地域の匿名対応や、具体的な手続を進める際の本人確認は利用先に確認してください。',
     refs: [],
-    sources: ['laborDesk', 'osakaLabor'],
+    sources: ['laborDesk', 'osakaLabor', 'workerLanguages'],
   },
 } satisfies Record<string, Guidance>
 

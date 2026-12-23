@@ -28,7 +28,16 @@ function title(s: Screen): [string, string] {
     if (check) return ['前提を選ぶ', '選択待ち']
     if (guides.length && needsPicture(s.question)) return ['図についての案内', '補足待ち']
     if (guides.length) return ['制度と手続の案内', '案内' + guides.length + '件']
-    if (!s.matches.length && missingDetails(s.question)) return ['質問の補足', '補足待ち']
+    const missing = !s.matches.length ? missingDetails(s.question) : undefined
+    if (missing)
+      return [
+        missing.retain?.topic === 'workEnd'
+          ? '出勤の指示'
+          : missing.retain?.topic === 'people'
+            ? '人間関係'
+            : '質問の補足',
+        '補足待ち',
+      ]
     return [s.matches.length ? 'テーマの候補' : '範囲を確認', s.matches.length ? '選択待ち' : '未判定']
   }
   return s.kind === 'requests' ? [s.cases.length + '件の相談', '別件'] : ['質問の編集', '編集中']

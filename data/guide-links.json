@@ -483,6 +483,82 @@
     "title": "警察庁　一体化の時期と窓口（1ページ）",
     "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=1"
   },
+  "hiringTerms": {
+    "title": "厚生労働省「労働条件の明示　募集条件と契約時の交付事項」",
+    "url": "https://www.check-roudou.mhlw.go.jp/study/roudousya_roudoujouken.html"
+  },
+  "hiringChange": {
+    "title": "厚生労働省「2024年4月からの募集時の労働条件明示」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html"
+  },
+  "offerWithdraw": {
+    "title": "厚生労働省「内定の取消しと契約の成立」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q4.html"
+  },
+  "managerStatus": {
+    "title": "大阪労働局「管理監督者の範囲と裁判例」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/hourei_seido/jikan2/kanri.html"
+  },
+  "managerNight": {
+    "title": "厚生労働省「時間外・休日労働の割増賃金と管理監督者」",
+    "url": "https://www.check-roudou.mhlw.go.jp/study/roudousya_jikangai.html"
+  },
+  "fieldWork": {
+    "title": "厚生労働省「事業場外みなし労働時間制と具体的指示」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q10.html"
+  },
+  "fixedPremium": {
+    "title": "厚生労働省「固定残業代と超過分の支払い」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html"
+  },
+  "voluntaryExit": {
+    "title": "大阪労働局「期間の定めがない契約の退職」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html"
+  },
+  "wageDue": {
+    "title": "茨城労働局「給料が支払われない場合の相談先」",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/shurouchu/worker_b/qa_wmibarai.html"
+  },
+  "workerLanguages": {
+    "title": "厚生労働省「外国人労働者向け相談ダイヤル・相談コーナー」",
+    "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html"
+  },
+  "pregnancyProtection": {
+    "title": "厚生労働省「妊娠・出産等を理由とする不利益取扱いの禁止」",
+    "url": "https://www.bosei-navi.mhlw.go.jp/faq/faq06.html"
+  },
+  "tempStructure": {
+    "title": "厚生労働省「労働者派遣事業のしくみ」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/roudoushahakennjigyou.html"
+  },
+  "tempHours": {
+    "title": "厚生労働省「派遣労働者に係る労働条件と36協定」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb5424&dataType=1&pageNo=1"
+  },
+  "tempTreat": {
+    "title": "厚生労働省「派遣労働者の同一労働同一賃金」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000077386_00001.html"
+  },
+  "tempStop": {
+    "title": "大阪労働局「労働者派遣契約を解除する場合の措置」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002658060.pdf#page=10"
+  },
+  "wagePenalty": {
+    "title": "厚生労働省「就業規則の記載事項と減給の制限」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html"
+  },
+  "strikeAction": {
+    "title": "厚生労働省「争議行為と予告通知」",
+    "url": "https://www.mhlw.go.jp/stf/sougikouinituite.html"
+  },
+  "workAbuse": {
+    "title": "厚生労働省「パワーハラスメントの類型と具体例」",
+    "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/"
+  },
+  "salaryOffset": {
+    "title": "厚生労働省「賃金と他の債権の相殺」",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/chingin/sousai.html"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"

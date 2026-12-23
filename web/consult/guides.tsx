@@ -169,6 +169,48 @@ function SourceGroup({ label, show, children }: { label: string; show: boolean; 
     </div>
   )
 }
+// Keep the official titles and source order. Adjacent citations from the same
+// law share a visible title. Each link still has a stand-alone accessible name.
+function ArticleLinks({ refs }: { refs: string[] }) {
+  const groups: Array<{ law: string; links: ReactNode[] }> = []
+  const compact = refs.length >= 3
+  for (const ref of refs) {
+    const { title, volume, num, paragraph } = resolveRef(ref)
+    const law = volume.title
+    const last = groups.at(-1)
+    const group = last && last.law === law ? last : { law, links: [] }
+    if (group !== last) groups.push(group)
+    group.links.push(
+      <a
+        key={ref}
+        href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}
+        title={title}
+      >
+        {compact ? (
+          <>
+            <span className="sr-only">{law} </span>
+            {title.slice(law.length).trim()}
+          </>
+        ) : (
+          title
+        )}
+      </a>,
+    )
+  }
+  return compact ? (
+    <>
+      {groups.map(({ law, links }, i) => (
+        <div className="guide-law-row" key={i}>
+          <span aria-hidden="true">{law}</span>
+          <div>{links}</div>
+        </div>
+      ))}
+    </>
+  ) : (
+    <>{groups.flatMap((g) => g.links)}</>
+  )
+}
+
 function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) {
   const [state, status] = useState<'waiting' | 'done' | 'failed'>()
   async function save() {
@@ -194,14 +236,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
       )}
       <div className={'guide-links' + (topic.refs.length >= 3 ? ' guide-links-long' : '')}>
         <SourceGroup label="根拠となる条文" show={topic.refs.length >= 3}>
-          {topic.refs.map((ref) => {
-            const { title, volume, num, paragraph } = resolveRef(ref)
-            return (
-              <a key={ref} href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}>
-                {title}
-              </a>
-            )
-          })}
+          <ArticleLinks refs={topic.refs} />
         </SourceGroup>
         <SourceGroup
           label={topic.id === 'fraud-card' ? '団体・公的機関の案内' : '公的機関の案内'}
