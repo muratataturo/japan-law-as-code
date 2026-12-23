@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　310ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　312ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2822 件のうち、出典付きは 704 件です。公的設例 60 件、公的資料を基に設定した例 593 件、公表事例を再構成した例 51 件に分かれます。残り 2118 件は独自に作成しました。出典と補足資料は計 328 点です。
-- 収録した 2207 項のうち 969 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,434,458 件には、項目の欠落 11,701 件、入力エラー 259,390 件、個別確認 425,090 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 544 件です。TypeScript との比較は 2,512,265 行、延べ 2,753,549 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 503 種類中 503 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2853 件のうち、出典付きは 713 件です。公的設例 60 件、公的資料を基に設定した例 602 件、公表事例を再構成した例 51 件に分かれます。残り 2140 件は独自に作成しました。出典と補足資料は計 333 点です。
+- 収録した 2207 項のうち 976 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,581,192 件には、項目の欠落 11,949 件、入力エラー 260,224 件、個別確認 425,123 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 552 件です。TypeScript との比較は 2,519,476 行、延べ 2,760,760 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 515 種類中 515 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -213,6 +213,8 @@
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [車庫証明・軽の届出と路上保管の適用地域](https://muratataturo.github.io/japan-law-as-code/#rule/garagearea) | [自動車の保管場所の確保等に関する法律施行令附則第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.root_body.2) | [5 / 14](#garagearea) | [852](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagearea) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagearea) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagearea) |
+| [道路を車庫にする行為と長時間駐車](https://muratataturo.github.io/japan-law-as-code/#rule/roadtime) | [自動車の保管場所の確保等に関する法律第11条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.11.2) | [4 / 17](#roadtime) | [145,882](https://muratataturo.github.io/japan-law-as-code/#results/rule/roadtime) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/roadtime) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/roadtime) |
 | [車庫の距離と保管場所の要件](https://muratataturo.github.io/japan-law-as-code/#rule/garagefit) | [自動車の保管場所の確保等に関する法律施行令第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.1.1) | [4 / 14](#garagefit) | [4,636](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagefit) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagefit) |
 | [登録車の車庫証明と車庫だけの変更](https://muratataturo.github.io/japan-law-as-code/#rule/garageproof) | [自動車の保管場所の確保等に関する法律第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.4.1) | [4 / 12](#garageproof) | [172](https://muratataturo.github.io/japan-law-as-code/#results/rule/garageproof) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garageproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garageproof) |
 | [軽自動車の保管場所届出](https://muratataturo.github.io/japan-law-as-code/#rule/garagekei) | [自動車の保管場所の確保等に関する法律第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.5.1) | [3 / 12](#garagekei) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagekei) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagekei) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagekei) |
@@ -855,6 +857,30 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### garagearea
+
+**車庫証明・軽の届出と路上保管の適用地域**　[実装](../src/rules/roadside.ts#L43)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.root_body.2)　[e-Gov](https://laws.e-gov.go.jp/law/337CO0000000329/20260527_508CO0000000176)　[一覧へ](#ルールから探す)
+
+適用地域だけを確認します。手続では使用の本拠、路上での行為ではその場所を、それぞれ当時の区域で選択します。現在の住所からの自動変換、手続や違反の最終判断は行いません。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagearea-wards)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagearea-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagearea-ambiguous)
+- 出典付きの例　[当時の町が合併で今は市に](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagearea-town)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1084.html)
+- 生成方法　別表の31村・247市を都道府県と郡も含めて全件確認し、修飾を欠く地名、現在の表記、当時の町と特別区などを検査。
+- 各区分の件数と先頭の入力　[計算結果 282](https://muratataturo.github.io/japan-law-as-code/#probe/garagearea/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/garagearea/839)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/garagearea/840)　[入力エラー 567](https://muratataturo.github.io/japan-law-as-code/#probe/garagearea/2)
+- Lean 照合 6 回　[garage_both_areas](../proofs/JapanLaw.lean#L3917)　[garage_only_areas](../proofs/JapanLaw.lean#L3922)　[street_area_current](../proofs/JapanLaw.lean#L3927)
+
+### roadtime
+
+**道路を車庫にする行為と長時間駐車**　[実装](../src/rules/roadside.ts#L112)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.11.2)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000145/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+保管場所法11条の禁止に当たるかを、適用地域内の一般の自動車で確認します。同一の場所での連続した1回が対象です。違反の認定、反則金や罰則、標識による駐車の可否は扱いません。
+
+- 公開ログ 17件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/roadtime-store)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/roadtime-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/roadtime-more)
+- 出典付きの例　[保管場所として道路を使用](https://muratataturo.github.io/japan-law-as-code/#logs/public/roadtime-store)　[参照資料](https://www.police.pref.hyogo.lg.jp/online/data/setsumei3.pdf)
+- 生成方法　8時間から12時間未満の連続駐車で、夜間0分から全体を1分超えるまでの全組合せを確認。適用地域・例外・車庫代わり・不明も検査。
+- 各区分の件数と先頭の入力　[条件を満たす 29,649](https://muratataturo.github.io/japan-law-as-code/#probe/roadtime/962)　[条件に届かない 115,688](https://muratataturo.github.io/japan-law-as-code/#probe/roadtime/1)　[個別確認 32](https://muratataturo.github.io/japan-law-as-code/#probe/roadtime/145803)　[情報不足 246](https://muratataturo.github.io/japan-law-as-code/#probe/roadtime/481)　[入力エラー 267](https://muratataturo.github.io/japan-law-as-code/#probe/roadtime/963)
+- Lean 照合 7,205 回　[street_storage_regardless](../proofs/JapanLaw.lean#L3935)　[street_below_limits](../proofs/JapanLaw.lean#L3938)　[street_short_night](../proofs/JapanLaw.lean#L3942)　[street_night_needed](../proofs/JapanLaw.lean#L3947)　[street_continuous_limits](../proofs/JapanLaw.lean#L3957)
 
 ### garagefit
 

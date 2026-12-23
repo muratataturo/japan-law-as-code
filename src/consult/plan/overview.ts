@@ -1029,6 +1029,21 @@ const notes: Record<string, Overview> = {
     'storage.7.1',
     'storageOrder.3.1',
   ],
+  garagearea: [
+    '2000年6月1日の区域を使います。登録車の証明は特別区、市、町と別表第一の村、軽の届出は特別区と別表第二の市です。道路上の行為は行為地で判定します。',
+    'storage.root_body.2',
+    'storageOrder.root_body.2',
+    'storageOrder.root_body.3',
+    'storage.root_body.3',
+  ],
+  roadtime: [
+    '適用地域で道路を車庫に使うことは短時間でも禁止です。同一の場所で連続12時間以上、または日没から日出までの間に連続8時間以上となる駐車も禁止です。場所・標識や例外を別に確認してください。',
+    'storage.11.1',
+    'storage.11.2',
+    'storage.11.3',
+    'storage.root_body.3',
+    'storageOrder.root_body.3',
+  ],
   lessonready: [
     '免許更新時のオンライン講習は優良・一般の区分で利用できます。マイナ免許証の事前取得やマイナポータル連携などの条件も確認します。',
     'trafficRules.38.11',

@@ -819,6 +819,15 @@ const prompts: Record<string, Record<string, string>> = {
     event: '使い始める車ですか、車庫や本拠の変更ですか？',
     zone: '手続後の使用の本拠は、軽自動車の届出の適用地域内ですか？',
   },
+  garagearea: { district: '2000年6月1日当時はどの区域でしたか？' },
+  roadtime: {
+    applicability: '道路上に置く自動車についての相談ですか？',
+    zone: '実際に車を置く場所は、保管場所法11条の適用地域内ですか？',
+    exception: '特別な用務や災害など、政令に定める例外はありますか？',
+    substitute: '道路上を車庫代わりに使いますか？',
+    minutes: '同じ場所で連続してどれだけ駐車しますか？',
+    night: 'そのうち日没から日出までに連続して駐車する時間は？',
+  },
   lessonready: {
     group: '更新のお知らせにある講習区分はどれですか？',
     timing: '今は更新期間内で、窓口の手続を始める前ですか？',

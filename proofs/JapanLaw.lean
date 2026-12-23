@@ -3908,4 +3908,54 @@ theorem light_garage_period (i : Bool) (e : Nat) :
     garageSpan (lightGarage i e) = 15 ↔ i = true ∧ 0 < e := by
   cases i <;> simp [garageSpan, lightGarage] <;> omega
 
+-- 保管場所法附則2・3項、施行令附則2・3項。区域は平成12年6月1日時点。
+-- 0=特別区、1=町、2=別表第一の村、3=その他の市、4=その他の村、5=別表第二の市。
+def garageRegion (place : Nat) : Bool := decide (place < 6 ∧ place ≠ 4)
+def lightRegion (place : Nat) : Bool := decide (place = 0 ∨ place = 5)
+def streetRegion (place : Nat) : Bool := garageRegion place
+
+theorem garage_both_areas (p : Nat) (h : lightRegion p = true) :
+    garageRegion p = true ∧ streetRegion p = true := by
+  simp [lightRegion, streetRegion, garageRegion] at h ⊢
+  omega
+
+theorem garage_only_areas (p : Nat) :
+    (garageRegion p = true ∧ lightRegion p = false) ↔ 1 ≤ p ∧ p ≤ 3 := by
+  simp [lightRegion, garageRegion]
+  omega
+
+theorem street_area_current (p : Nat) (h : p < 6) :
+    streetRegion p = false ↔ p = 4 := by
+  simp [streetRegion, garageRegion, h]
+
+-- 11条。適用地域内、政令の例外なし。夜間は同じ一夜の連続時間。単位は分。
+def longPark (m n : Nat) : Bool := decide (720 ≤ m ∨ 480 ≤ n)
+def streetBan (storage : Bool) (m n : Nat) : Bool := storage || longPark m n
+
+theorem street_storage_regardless (m n : Nat) : streetBan true m n = true := by
+  simp [streetBan]
+
+theorem street_below_limits (m n : Nat) :
+    streetBan false m n = false ↔ m < 720 ∧ n < 480 := by
+  simp [streetBan, longPark]
+
+theorem street_short_night (m n : Nat) (part : n ≤ m) (h : m < 480) :
+    longPark m n = false := by
+  simp [longPark]
+  omega
+
+theorem street_night_needed (m : Nat) :
+    (longPark m 0 = false ∧ ∃ n, n ≤ m ∧ longPark m n = true) ↔
+      480 ≤ m ∧ m < 720 := by
+  simp [longPark]
+  constructor
+  · rintro ⟨h, n, hn, hc⟩
+    omega
+  · rintro ⟨h, h'⟩
+    exact ⟨h', 480, h, Or.inr (by omega)⟩
+
+theorem street_continuous_limits :
+    longPark 719 479 = false ∧ longPark 720 479 = true ∧ longPark 719 480 = true := by
+  decide
+
 end JapanLaw

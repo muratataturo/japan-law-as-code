@@ -25,6 +25,7 @@ export function bundleFiles() {
     'data/catalog.jsonl',
     'data/articles.lock.json',
     'data/parking-table.json',
+    'data/garage-tables.json',
     'data/wages.json',
     'data/sources.lock.json',
     'data/references.lock.json',

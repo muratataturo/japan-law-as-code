@@ -26489,5 +26489,569 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "garage-districts",
+    "title": "町を登録車の証明対象から外す",
+    "before": "district !== 'otherVillage'",
+    "after": "district !== 'otherVillage' && district !== 'town'",
+    "caught": [
+      "garagearea-town"
+    ],
+    "differences": [
+      {
+        "id": "garagearea-town",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "registeredZone",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage-districts",
+    "title": "別表第一にない村にも証明を要求する",
+    "before": "district !== 'otherVillage'",
+    "after": "true",
+    "caught": [
+      "garagearea-outside"
+    ],
+    "differences": [
+      {
+        "id": "garagearea-outside",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "registeredZone",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "roadZone",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage-districts",
+    "title": "特別区を軽の届出対象から外す",
+    "before": "district === 'ward' || p?.kind === 'city'",
+    "after": "p?.kind === 'city'",
+    "caught": [
+      "garagearea-wards"
+    ],
+    "differences": [
+      {
+        "id": "garagearea-wards",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage-districts",
+    "title": "二つの別表の役割を逆にする",
+    "before": "p?.kind === 'city'",
+    "after": "p?.kind === 'village'",
+    "caught": [
+      "garagearea-sapporo",
+      "garagearea-niigata",
+      "garagearea-kanagawa",
+      "garagearea-listed",
+      "garagearea-saitama",
+      "garagearea-okinawa"
+    ],
+    "differences": [
+      {
+        "id": "garagearea-sapporo",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-niigata",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-kanagawa",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-listed",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "garagearea-saitama",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "garagearea-okinawa",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lightZone",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "garage-districts",
+    "title": "路上保管の適用地域を軽の届出地域に狭める",
+    "before": "road: registered",
+    "after": "road: light",
+    "caught": [
+      "garagearea-town",
+      "garagearea-other",
+      "garagearea-listed",
+      "garagearea-saitama",
+      "garagearea-okinawa"
+    ],
+    "differences": [
+      {
+        "id": "garagearea-town",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-other",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-listed",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-saitama",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "garagearea-okinawa",
+        "rule": "garagearea",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "roadZone",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "12時間ちょうどを対象から外す",
+    "before": "const long = f.minutes >= 720",
+    "after": "const long = f.minutes > 720",
+    "caught": [
+      "roadtime-noon"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-noon",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "applies",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "storage",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "long",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "12時間の1分前から禁止する",
+    "before": "const long = f.minutes >= 720",
+    "after": "const long = f.minutes >= 719",
+    "caught": [
+      "roadtime-just"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-just",
+        "rule": "roadtime",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "long",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "prohibited",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "afterDark",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "夜間8時間ちょうどを対象から外す",
+    "before": "f.night >= 480",
+    "after": "f.night > 480",
+    "caught": [
+      "roadtime-dark",
+      "roadtime-cross"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-dark",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "afterDark",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "roadtime-cross",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "afterDark",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "夜間8時間の1分前から禁止する",
+    "before": "f.night >= 480",
+    "after": "f.night >= 479",
+    "caught": [
+      "roadtime-just"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-just",
+        "rule": "roadtime",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "afterDark",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "全体より多い夜間の時間を通す",
+    "before": "f.night > f.minutes",
+    "after": "false",
+    "caught": [
+      "roadtime-more"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-more",
+        "rule": "roadtime",
+        "status": {
+          "expected": "invalid",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "車庫代わりの行為を見落とす",
+    "before": "storage: 1",
+    "after": "storage: 0",
+    "caught": [
+      "roadtime-store"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-store",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "storage",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "roadside",
+    "title": "全体と夜間の基準の両方を要求する",
+    "before": "const banned = long || afterDark",
+    "after": "const banned = long && afterDark",
+    "caught": [
+      "roadtime-noon",
+      "roadtime-dark",
+      "roadtime-cross",
+      "roadtime-long"
+    ],
+    "differences": [
+      {
+        "id": "roadtime-noon",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "roadtime-dark",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "roadtime-cross",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "roadtime-long",
+        "rule": "roadtime",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "prohibited",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

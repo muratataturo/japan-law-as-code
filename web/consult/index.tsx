@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RoadsideResult } from './roadside.tsx'
 import { GarageSummary } from './garage.tsx'
 import { ParkingComparison } from '../parking-table.tsx'
 import { articleIntent } from '../../src/consult/articles.ts'
@@ -253,6 +254,18 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const banCheck = rule.id === 'roadtime' && (decision.status === 'met' || decision.status === 'unmet')
+  const banApplies = banCheck && decision.status === 'met'
+  const districtResult = rule.id === 'garagearea' && decision.status === 'calculated'
+  const relevant =
+    decision.values.applies === 0
+      ? 'storage.root_body.3'
+      : decision.values.storage === 1
+        ? 'storage.11.1'
+        : 'storage.11.2'
+  const references = banCheck
+    ? [...decision.refs].sort((a, b) => Number(b === relevant) - Number(a === relevant))
+    : decision.refs
   const garageProcedure =
     (rule.id === 'garageproof' || rule.id === 'garagekei') &&
     (decision.status === 'met' || decision.status === 'unmet')
@@ -267,14 +280,23 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (garageProcedure
-            ? 'blue'
-            : failedCondition || expired || notCarried
+          (banCheck
+            ? decision.status === 'met'
               ? 'outside'
-              : statusTone(decision.status))
+              : 'blue'
+            : garageProcedure
+              ? 'blue'
+              : failedCondition || expired || notCarried
+                ? 'outside'
+                : statusTone(decision.status))
         }
       >
-        {failedCondition || expired || notCarried ? (
+        {banCheck || districtResult ? (
+          <span className="badge">
+            {banApplies ? <TriangleAlert size={16} /> : <Scale size={16} />}
+            {districtResult ? '適用地域の照合' : banApplies ? '保管場所法11条の禁止' : '保管場所法11条の確認'}
+          </span>
+        ) : failedCondition || expired || notCarried ? (
           <span className="badge">
             <TriangleAlert size={16} />
             {expired
@@ -329,6 +351,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <RoadsideResult d={decision} facts={session.facts} />
       <GarageSummary decision={decision} facts={session.facts} />
       {rule.id === 'parkamount' && decision.status === 'calculated' && (
         <ParkingComparison vehicle={session.facts.vehicle} amount={decision.values.yen} />
@@ -364,7 +387,7 @@ function Closing({
       ) : accidentIds.has(rule.id) ? (
         <AccidentAnswer key={rule.id} rule={rule} facts={session.facts} decision={decision} open={open} />
       ) : (
-        <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />
+        <References ids={references} mode={stage === 'review' ? 'review' : 'result'} open={open} />
       )}
       {rule.id === 'cooling' && session.facts.method === 'online' && (
         <button className="button soft ask-follow" onClick={() => change('mail-return')}>

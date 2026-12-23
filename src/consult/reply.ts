@@ -3,6 +3,7 @@ import { insolvencyReplies } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { parkingReplies } from './parking-inputs.ts'
 import { garageMetres, garageReplies } from './garage-inputs.ts'
+import { roadsideReplies } from './roadside-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceElapsed, licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
@@ -117,6 +118,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       householdReplies[rule.id + '.' + key] ??
       parkingReplies[rule.id + '.' + key] ??
       garageReplies[rule.id + '.' + key] ??
+      roadsideReplies[rule.id + '.' + key] ??
       lectureReplies[rule.id + '.' + key] ??
       licenceReplies[rule.id + '.' + key] ??
       renewalReplies[rule.id + '.' + key] ??

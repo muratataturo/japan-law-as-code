@@ -69,6 +69,7 @@ const values: Record<string, Record<string, number[]>> = {
   },
   parkuse: { orders: [0, 1, 2, 3, 4] },
   garagefit: { metres: [0, 500, 1000, 2000, 2001] },
+  roadtime: { minutes: [60, 420, 480, 600, 719, 720, 1440], night: [0, 60, 240, 479, 480] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },
@@ -420,7 +421,11 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {
     const keys =
-      key === 'prefecture' ? ['東京都', '神奈川県', '大阪府', '愛知県', '福岡県'] : Object.keys(f.choices)
+      key === 'district' && rule.id === 'garagearea'
+        ? ['ward', 'town', 'unknown']
+        : key === 'prefecture'
+          ? ['東京都', '神奈川県', '大阪府', '愛知県', '福岡県']
+          : Object.keys(f.choices)
     return keys
       .filter((v) => Object.hasOwn(f.choices, v))
       .map((value) => ({ value, label: f.choices[value] }))

@@ -157,11 +157,11 @@
       margin-block: 8pt 4pt;
     }
   }
-  /* Keep long comparisons and sheets with four or more source URLs on A4.
+  /* Keep long comparisons (six fields plus the outcome) and citation-heavy sheets on A4.
      Tighten the rhythm instead of clipping details or shrinking type. */
   .print-sheet:has(
     .sheet-law + .sheet-law + .sheet-law + :is(.sheet-law, .sheet-source),
-    thead + tbody tr:nth-child(9)
+    thead + tbody tr:nth-child(7)
   ) {
     font-size: 9.75pt;
     line-height: 1.31;

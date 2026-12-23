@@ -1,3 +1,4 @@
+import { geographyOnly } from './roadside.ts'
 export const garageIds = new Set(['garagefit', 'garageproof', 'garagekei'])
 export type GarageGuide = 'garage-certificate' | 'garage-filing' | 'garage-light' | 'garage-conditions'
 
@@ -36,7 +37,7 @@ function analyze(text: string) {
   const s = text.normalize('NFKC').replace(/\s/g, '')
   if (!cargo.test(s) && !storeContext(s) && !shortLight.test(s)) return { checks, guides, ambiguous }
   for (const q of s.split(
-    /(?<=距離|要否|申請|車庫証明|要件|届出)(?:と|や|、)(?=車庫(?:の?前|の?出入口)|消火栓|交差点|バス停|放置違反金)|別件|ところで|別の質問|話は変わ|[;]|(?:また|ついでに)[、,]/,
+    /(?<=長時間駐車|路上駐車|路上保管|青空駐車|を車庫代わりにする)(?:と|や|、)(?=車庫|保管場所|登録車|普通車|軽自動車)|(?<=距離|要否|申請|対象地域|適用地域|車庫証明|要件|届出)(?:と|や|、)(?=道路|路上|長時間駐車|公道|青空駐車)|(?<=距離|要否|申請|車庫証明|要件|届出)(?:と|や|、)(?=車庫(?:の?前|の?出入口)|消火栓|交差点|バス停|放置違反金)|別件|ところで|別の質問|話は変わ|[;]|(?:また|ついでに)[、,]/,
   )) {
     if (
       (!cargo.test(q) && !storeContext(q) && !shortLight.test(q)) ||
@@ -45,6 +46,7 @@ function analyze(text: string) {
       excluded.test(q)
     )
       continue
+    if (geographyOnly(q) || /車庫代わり|車庫がわり|車庫法の?長時間駐車/.test(q)) continue
     const light = lightCar.test(q),
       regular = openCar.test(q),
       docs = request.test(q)

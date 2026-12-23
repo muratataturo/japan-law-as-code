@@ -225,7 +225,10 @@ for (const { rows: group, range } of batches(rules, 40)) {
           const value = e.facts[key]
           const text = formatValue(field, value)
           await checkWidth(page)
-          if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(value))
+          if (rule.id === 'garagearea' && key === 'district')
+            await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(value))
+          else if (key === 'prefecture')
+            await page.locator('.ask-prefecture select').selectOption(String(value))
           else if (field.type === 'choice') await option(page, text).click()
           else await reply(page, text)
           await expect(facts(page, key), rule.id + ' ' + key).not.toHaveAttribute('aria-current', 'step')

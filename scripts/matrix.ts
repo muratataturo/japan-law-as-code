@@ -90,6 +90,7 @@ if (target !== undefined) {
     'data/cabinet-holidays.json',
     'data/wages.json',
     'data/parking-table.json',
+    'data/garage-tables.json',
   ]
   const hash = createHash('sha256')
   for (const f of files)

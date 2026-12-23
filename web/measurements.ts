@@ -403,6 +403,18 @@ const amounts: Record<string, Row> = {
     notice: ['保管場所の届出が必要', '条件'],
     days: ['変更日からの届出期間', '日'],
   },
+  garagearea: {
+    registeredZone: ['登録車の証明の対象地域', '条件'],
+    lightZone: ['軽の届出の対象地域', '条件'],
+    roadZone: ['道路上の行為の適用地域', '条件'],
+  },
+  roadtime: {
+    applies: ['11条の適用地域内', '条件'],
+    storage: ['道路上を保管場所に使用', '条件'],
+    long: ['連続12時間以上', '条件'],
+    afterDark: ['夜間に連続8時間以上', '条件'],
+    prohibited: ['長時間駐車の禁止に該当', '条件'],
+  },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },

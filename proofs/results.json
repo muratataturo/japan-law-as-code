@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 544,
-  "rows": 2512265,
+  "theorems": 552,
+  "rows": 2519476,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -296,7 +296,9 @@
     "parkcredit": 16,
     "garagefit": 160,
     "garageproof": 10,
-    "garagekei": 5
+    "garagekei": 5,
+    "garagearea": 6,
+    "roadtime": 7205
   },
   "byRule": {
     "accassist": 5,
@@ -421,6 +423,7 @@
     "fundtax": 15000,
     "fundwhen": 3288,
     "funeral": 7,
+    "garagearea": 6,
     "garagefit": 160,
     "garagekei": 5,
     "garageproof": 10,
@@ -559,6 +562,7 @@
     "resstart": 10000,
     "retirement": 125,
     "ritualasset": 3,
+    "roadtime": 7205,
     "schoolbus": 3,
     "schoolstart": 1461,
     "seatbelt": 24,
@@ -610,6 +614,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "20c02eb8a44f9866c36ce198faf73d751c40a38c23cce02fcd8806c5712133d0",
-  "witnessHash": "aa91356ee6fb2d99fb17e815711f1dbf5bbb9cc0d9680e879528600336ab93af"
+  "proofHash": "741913fb80399ade4b26d374dea560a02a9e5b00007dea35b10a9b476bcb858b",
+  "witnessHash": "dcd0be095fd21e34b5548a45f9e85f72956b7af735a2bc431cd470bf6bc3a02c"
 }

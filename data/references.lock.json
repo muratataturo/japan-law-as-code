@@ -780,6 +780,21 @@
       "htmlTitle": "児童手当 多子加算認定について（高校卒業、大学生年代） - 萩市ホームページ"
     },
     {
+      "url": "https://www.city.himeji.lg.jp/sangyo/0000022848.html",
+      "examples": [
+        "roadtime-dark",
+        "roadtime-noon"
+      ],
+      "rules": [
+        "roadtime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 76828,
+      "sha256": "8a275473dfea8f407672fb11b2a52ca2a3c573ecf8c5db92f79131f03be7e746",
+      "htmlTitle": "道路上の迷惑駐車や不法に放置された車両 | 姫路市"
+    },
+    {
       "url": "https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html",
       "examples": [
         "moveout-early"
@@ -4632,6 +4647,35 @@
       "htmlTitle": "自動車保管場所に関する諸手続 - 群馬県警 - 群馬県ホームページ(県警本部)"
     },
     {
+      "url": "https://www.police.pref.hokkaido.lg.jp/guide/jidousya/jidousya.html",
+      "examples": [
+        "garagearea-outside",
+        "garagearea-sapporo"
+      ],
+      "rules": [
+        "garagearea"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34929,
+      "sha256": "07f38da934d3916451e1f5ba63e05ecbadf5bed96ac17f5377366508ec857d20",
+      "htmlTitle": "自動車保管場所証明等手続き"
+    },
+    {
+      "url": "https://www.police.pref.hyogo.lg.jp/online/data/setsumei3.pdf",
+      "examples": [
+        "roadtime-cross",
+        "roadtime-store"
+      ],
+      "rules": [
+        "roadtime"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 247961,
+      "sha256": "4be5933a8713a1284f1631132f2dfb9b5e592baddd08be4a04dfe83a91a34d21"
+    },
+    {
       "url": "https://www.police.pref.hyogo.lg.jp/traffic/bicycle/data/tyugaku_s.pdf",
       "examples": [
         "crashaid-bike",
@@ -4709,6 +4753,21 @@
       "bytes": 23841,
       "sha256": "5641dc4fdad5cbb7a55a400c38b41c515f52d7f33b04d7a440b010e4ab502519",
       "htmlTitle": "車両の使用制限命令制度/神奈川県警察"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1084.html",
+      "examples": [
+        "garagearea-kanagawa",
+        "garagearea-town"
+      ],
+      "rules": [
+        "garagearea"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 40274,
+      "sha256": "3428d87e96cc8092bd11b993769b2d0203d239db440688ed3d18f4c98b414a9d",
+      "htmlTitle": "自動車の保管場所（車庫）証明等の手続/神奈川県警察"
     },
     {
       "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html",
@@ -4957,6 +5016,20 @@
       "type": "application/pdf",
       "bytes": 143802,
       "sha256": "80561d0274a2c6a6ad483d1dc84cf62b380b8902bc4a89616bd5164c2b9b8d0f"
+    },
+    {
+      "url": "https://www.pref.niigata.lg.jp/site/kenkei/tetuzuki-syako-syako-top.html",
+      "examples": [
+        "garagearea-niigata"
+      ],
+      "rules": [
+        "garagearea"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21009,
+      "sha256": "1d7e34e4abe715d57171f811f9e2a4e46b56c90f20454dff58ea92a583cb2b9c",
+      "htmlTitle": "自動車の保管場所（車庫）証明等手続 - 新潟県ホームページ"
     },
     {
       "url": "https://www.pref.saitama.lg.jp/a0210/z-kurashiindex/z-kyuyo-tokucho-qa.html",

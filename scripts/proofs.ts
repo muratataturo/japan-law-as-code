@@ -1729,6 +1729,31 @@ function compare(line: string) {
       )
       break
     }
+    case 'garagearea': {
+      const district = ['ward', 'town', '茨城県那珂郡東海村', 'otherCity', 'otherVillage', '新潟県新潟市'][x]
+      const r = decide(kind, { district })
+      equal(r.status, 'calculated')
+      assert.deepEqual(r.values, { registeredZone: y, lightZone: z, roadZone: u }, line)
+      break
+    }
+    case 'roadtime': {
+      const r = decide(kind, {
+        applicability,
+        zone: 'inside',
+        exception: 'none',
+        substitute: z ? 'yes' : 'no',
+        minutes: x,
+        night: y,
+      })
+      equal(r.status, u ? 'met' : 'unmet')
+      if (z) assert.deepEqual(r.values, { applies: 1, storage: 1 }, line)
+      else {
+        equal(r.values.prohibited, u)
+        equal(r.values.storage, 0)
+        equal(r.values.applies, 1)
+      }
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2833,6 +2858,8 @@ try {
   assert.equal(counts.garagefit, 160)
   assert.equal(counts.garageproof, 10)
   assert.equal(counts.garagekei, 5)
+  assert.equal(counts.garagearea, 6)
+  assert.equal(counts.roadtime, 7205)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

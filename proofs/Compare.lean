@@ -1176,3 +1176,9 @@ def main (args : List String) : IO Unit := do
       if i || e != 2 then
         let act := lightGarage i e
         emit "garagekei" [bit i,e,act,garageSpan act]
+  for p in [:6] do
+    emit "garagearea" [p, bit (garageRegion p), bit (lightRegion p), bit (streetRegion p)]
+  for m in [:1441] do
+    for n in [0, min 479 m, min 480 m, m] do
+      emit "roadtime" [m,n,0,bit (streetBan false m n)]
+    emit "roadtime" [m,0,1,bit (streetBan true m 0)]
