@@ -8,6 +8,11 @@ import { observe } from '../checks/external/score.ts'
 import { ticketCalendarExamples } from '../src/examples/ticket-calendar.ts'
 import { ticketFacts } from '../src/consult/ticket-inputs.ts'
 const term = getRule('ticketdays')!
+test('手続を特定できない場合も、一括入力済みの不正な日付は見逃さない', () => {
+  const d = decide('ticketdays', { paper: 'unknown', received: '4月31日' })
+  assert.equal(d.status, 'invalid')
+  assert.ok(d.fieldsToCheck?.includes('received'))
+})
 const mail = { paper: 'mail', stated: '2026-09-30', received: '2026-10-01', hardship: 'regular' }
 const probe = (q: string) => proposals(term, q, '2026-12-18')
 const actual = (q: string) => observe(q).selected.filter((id) => ticketPaymentIds.includes(id))

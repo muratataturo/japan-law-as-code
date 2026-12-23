@@ -146,9 +146,9 @@ export const ticketCalendarExamples = [
   e(
     clock,
     'date',
-    '使わない日付の誤りも検出',
+    '手渡しの通告書の受取日が存在しない',
     'invalid',
-    { paper: 'unknown', received: '4月31日' },
+    { ...direct, received: '2027-04-31' },
     'invalid',
   ),
   e(slip, 'lost', '期限内の本納付書をなくした', 'table', lost, 'met', again, {
