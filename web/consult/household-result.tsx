@@ -138,10 +138,10 @@ function Rank({ decision: { values: v }, facts: f }: Props) {
       </p>
       <div className="rank-age">
         <span>
-          本人分は<strong>{month(v.last)}まで</strong>
+          18歳の年度末<strong>{month(v.last)}</strong>
         </span>
         <span>
-          順位の上限は<strong>{month(v.siblingEnd)}まで</strong>
+          22歳の年度末<strong>{month(v.siblingEnd)}</strong>
         </span>
       </div>
     </section>
