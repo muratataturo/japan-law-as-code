@@ -1,0 +1,17 @@
+{"id":"jonan-1","area":"道路整備と要望先","title":"要望の受付から実施まで","tag":"context","expected":[],"guides":[],"note":"何の整備か、どの地域かが書かれていない。","gap":"整備対象と自治体の手順"}
+{"id":"jonan-2","area":"道路整備と要望先","title":"身近な道路の改良要望","tag":"issue","expected":[],"guides":["road-office"],"note":"道路の種類と場所から要望先を調べられる。","gap":"自治体の選定基準と事業実施"}
+{"id":"jonan-3","area":"道路整備と要望先","title":"新しい生活道路を造ってほしい","tag":"issue","expected":[],"guides":["road-office"],"note":"所在地の道路担当への相談が入口になる。","gap":"新設の採択要件"}
+{"id":"jonan-4","area":"道路整備と要望先","title":"狭い道を広げてほしい","tag":"issue","expected":[],"guides":["road-office"],"note":"道路の拡幅に関する相談先を区別する。","gap":"用地や地権者の同意など個別の要件"}
+{"id":"jonan-5","area":"道路整備と要望先","title":"舗装を整える依頼","tag":"context","expected":[],"guides":[],"note":"場所も公道か私有地かも不明で、私道整備の補助と決めない。","gap":"対象地とその管理者"}
+{"id":"jonan-6","area":"道路整備と要望先","title":"側溝を造る要望","tag":"context","expected":[],"guides":[],"note":"道路の側溝か私有地・水路か判断できない。","gap":"施設の種類と整備窓口"}
+{"id":"jonan-7","area":"道路整備と要望先","title":"橋の整備を求める","tag":"context","expected":[],"guides":[],"note":"どの橋か、道路橋か、管理者は誰か不明。定期点検周期は求めていない。","gap":"橋の用途と整備要望先"}
+{"id":"jonan-8","area":"道路整備と要望先","title":"見通し確保のための反射鏡の新設","tag":"issue","expected":[],"guides":["road-office"],"note":"道路のカーブミラーの設置要望先を案内する。","gap":"設置の基準"}
+{"id":"jonan-9","area":"道路整備と要望先","title":"生活道路を照らす設備の要望","tag":"issue","expected":[],"guides":["road-office"],"note":"道路の照明に関する管理者への相談ができる。","gap":"設置の可否"}
+{"id":"jonan-10","area":"道路整備と要望先","title":"犯罪防止用の照明を求める","tag":"issue","expected":[],"guides":[],"note":"防犯灯の管理者が公道の照明と同じとは限らない。","gap":"自治会や自治体の設置制度"}
+{"id":"jonan-11","area":"道路整備と要望先","title":"防護柵を増やしたい","tag":"issue","expected":[],"guides":["road-office"],"note":"道路設備の設置の相談先が直接役立つ。乗入口の撤去工事を決めつけない。","gap":"設置基準と費用"}
+{"id":"jonan-12","area":"道路整備と要望先","title":"白い区画線を引いてほしい","tag":"issue","expected":[],"guides":["road-office"],"note":"道路の区画線の相談は管理者が入口。特定の交通規制を求めてはいない。","gap":"規制標示との区別と管轄の確認"}
+{"id":"jonan-13","area":"道路整備と要望先","title":"一方通行などの交通規制を求める","tag":"issue","expected":[],"guides":["road-signal"],"note":"規制の新設に対する意見の窓口を案内する。標識に従う走行の判定ではない。","gap":"個別の規制の実施"}
+{"id":"jonan-14","area":"道路整備と要望先","title":"信号機や横断歩道の新設希望","tag":"issue","expected":[],"guides":["road-signal"],"note":"信号や規制標示に関する警察側への要望が主題。","gap":"個別の設置条件"}
+{"id":"jonan-15","area":"道路整備と要望先","title":"主要道路の整備について知りたい","tag":"scope","expected":[],"guides":[],"note":"計画の内容か工事の状況かも未指定。地域別の整備計画は未収録。","gap":"対象路線と工事計画"}
+{"id":"jonan-16","area":"道路整備と要望先","title":"福岡の都市高速の情報","tag":"vague","expected":[],"guides":[],"note":"路線名だけで料金や規制など質問内容は分からない。","gap":"確認事項と個別路線の情報"}
+{"id":"jonan-17","area":"道路整備と要望先","title":"福岡市営の地下鉄の情報","tag":"other","expected":[],"guides":[],"note":"運行事業の総合的な案内。具体的な法律問題を特定できない。","gap":"地下鉄の情報"}

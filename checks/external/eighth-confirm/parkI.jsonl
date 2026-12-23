@@ -1,0 +1,3 @@
+{"id":"parkI-1","area":"運転者と使用者","title":"使用者が放置違反金を払った後の点数","tag":"issue","expected":[],"guides":["park-points"],"note":"運転者本人の違反と使用者の納付の違いが直接関係する。"}
+{"id":"parkI-2","area":"運転者と使用者","title":"貸した車で借り手が違反し反則金が未納","tag":"issue","expected":[],"guides":["park-user"],"note":"運転者と使用者が異なるときに責任が問われ得る条件を示す。","gap":"実際に納付命令が出るか"}
+{"id":"parkI-3","area":"運転者と使用者","title":"違反の運転者が使用者でもあるとき","tag":"context","expected":[],"guides":[],"note":"両方の立場が記されていても、違反の種類や通知書が書かれていない。","gap":"どの違反や命令か"}
