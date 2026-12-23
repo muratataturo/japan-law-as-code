@@ -1,17 +1,17 @@
 {
-  "engineId": "45991fde4d708048e4966b5061fd0fa485c4e8b666f4fe765759ab374abb6eac",
-  "overall": 9339013,
+  "engineId": "99dbc657ddfe9a3a6fd26fc447782212f17d47c813d0bb09c3597dfc2043a4c0",
+  "overall": 9550547,
   "counts": {
-    "unmet": 2051341,
-    "met": 3160459,
-    "review": 410316,
-    "missing": 10667,
-    "invalid": 244178,
-    "calculated": 3462052
+    "unmet": 2078219,
+    "met": 3160720,
+    "review": 416899,
+    "missing": 10689,
+    "invalid": 250402,
+    "calculated": 3633618
   },
-  "examples": 2578,
-  "exampleDigest": "fae27dc969144dfdaf99e82c1e3d211361f2d57ed12f2f4b9e2f29060ae2e58d",
-  "scenariosHash": "072dba2f9af0b3f3b001f4ac14607ed94ad54e131ba32cd02817c82fc37c200c",
+  "examples": 2643,
+  "exampleDigest": "b245081fe50df821c2c10e6b8d2db1c80a317d7d46b0833bb73e230cdeb452f3",
+  "scenariosHash": "926e3cea95b114c3d324f90978a78627c250b64271e07386df581c34ea055d3a",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,178 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "resmatch",
+      "source": "checks/collection.ts",
+      "method": "3経路の0円・1円単位の食い違い・入力上限を、内訳から年税額を引いた差と照合",
+      "rows": 974,
+      "counts": {
+        "met": 63,
+        "unmet": 598,
+        "invalid": 307,
+        "review": 1,
+        "missing": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "invalid": 5,
+        "review": 950,
+        "missing": 951
+      },
+      "sequenceHash": "bbbffd1776e26f0d7543f9dc55cb5bfd029031562e053d550734489202ccdc61",
+      "refs": [
+        "localTax.20_4_2.8",
+        "localTax.319.1",
+        "localTax.321_3.1",
+        "localTax.321_4.1",
+        "localTax.321_7_5.1",
+        "localTaxRules.9_25.1"
+      ]
+    },
+    {
+      "rule": "resstart",
+      "source": "checks/collection.ts",
+      "method": "初年度の年額を100円刻みで650万円まで走査。100円単位の整数の組を作り、残余と5回の内訳を比較",
+      "rows": 65013,
+      "counts": {
+        "review": 39,
+        "calculated": 64964,
+        "invalid": 8,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 39,
+        "invalid": 65003,
+        "missing": 65005
+      },
+      "sequenceHash": "6e5e7492f0ffa4218d466bf036b46a5e04370ce474952005b5b069932e528884",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.320.1",
+        "localTax.321_7_2.1",
+        "localTax.321_7_2.3",
+        "localTax.321_7_5.2"
+      ]
+    },
+    {
+      "rule": "resprior",
+      "source": "checks/collection.ts",
+      "method": "前年度分を100円刻みで420万円まで走査し、600円周期の余りと4〜8月の合計を比較",
+      "rows": 42011,
+      "counts": {
+        "review": 6,
+        "calculated": 41995,
+        "invalid": 8,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "review": 1,
+        "calculated": 6,
+        "invalid": 42001,
+        "missing": 42003
+      },
+      "sequenceHash": "215ca10e94ca293129d85013c2e0ee2474e61045c9e3bf30efde621ca408d88f",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.321_7_5.2",
+        "localTax.321_7_8.1",
+        "localTax.321_7_8.2",
+        "localTax.321_7_8.3"
+      ]
+    },
+    {
+      "rule": "resqual",
+      "source": "checks/collection.ts",
+      "method": "4月1日の全年齢、年額18万円の1円差、支給・保険・課税と不明の全組合せで最初に満たさない条件を照合",
+      "rows": 33032,
+      "counts": {
+        "unmet": 26280,
+        "met": 198,
+        "review": 6534,
+        "missing": 5,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 16429,
+        "review": 16432,
+        "missing": 33013,
+        "invalid": 33014
+      },
+      "sequenceHash": "2abda85d8f167f8b633f248f30f55d59dc67548350858a10d884a25b2a49549c",
+      "refs": [
+        "localTax.321_7_2.1",
+        "localTax.321_7_9.1",
+        "localTaxOrder.48_9_13.1",
+        "localTaxOrder.48_9_13.2",
+        "localTaxOrder.48_9_13.3",
+        "localTaxOrder.48_9_14.1",
+        "nursingInsurance.135.5"
+      ]
+    },
+    {
+      "rule": "resmove",
+      "source": "checks/collection.ts",
+      "method": "4月1日に旧住所、転出済み、不明の3区分と例外を比較",
+      "rows": 11,
+      "counts": {
+        "calculated": 2,
+        "review": 2,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "121561565e43ec9953a76e9a3d381720168b444d0dbffd42aa1b49fe959e8336",
+      "refs": [
+        "localTax.318.1",
+        "localTax.321_7_7.1",
+        "localTax.321_7_8.1",
+        "localTax.321_7_8.2",
+        "localTax.321_7_9.1",
+        "localTax.321_7_9.2",
+        "localTax.321_7_9.3"
+      ]
+    },
+    {
+      "rule": "resadjust",
+      "source": "checks/collection.ts",
+      "method": "2026年度の全日とその前後で増額・減額を変更。期首からの日数と変更前に確定した各回の額から残額を逆算",
+      "rows": 70493,
+      "counts": {
+        "invalid": 5881,
+        "calculated": 64605,
+        "review": 1,
+        "missing": 6
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 193,
+        "review": 70465,
+        "missing": 70466
+      },
+      "sequenceHash": "5452450f46e014adc0e47fa0ba810257b5932c1d9635a4306cc847b7f5ac7de0",
+      "refs": [
+        "localTax.20_4_2.6",
+        "localTax.20_4_2.8",
+        "localTax.321_7_10.1",
+        "localTax.321_7_10.2",
+        "localTaxOrder.48_9_15.1",
+        "localTaxOrder.48_9_15.4",
+        "localTaxOrder.48_9_15.5",
+        "localTaxOrder.48_9_15.6",
+        "localTaxOrder.48_9_15.7",
+        "localTaxOrder.48_9_16.1"
       ]
     },
     {

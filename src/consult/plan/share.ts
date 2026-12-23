@@ -95,6 +95,13 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (from === 'resprior' && dest === 'respension' && target?.applicability === 'standard')
+    return {
+      kind: 'result' as const,
+      keys: ['provisional'],
+      condition:
+        '同じ年度・自治体の年金分で、4月・6月・8月に実際に天引きされた合計がこの試算と一致すると確認した場合だけ使います。違う場合は明細の金額を入力してください。',
+    }
   if (
     from === 'fundsum' &&
     dest === 'fundtax' &&

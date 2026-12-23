@@ -1,8 +1,16 @@
 // An annual assessment, a yearly salary and an instalment are distinct amounts.
 // Identify a calculation only when the question requests a supported outcome.
 import { localTaxName as local, moveEvent as move, moveInquiry, leavingPayroll } from './resident-notice.ts'
+import { collectionIds, collectionRequests } from './collection.ts'
 import { comparePension } from './resident-context.ts'
-export const residentIds = new Set(['resplace', 'resbill', 'respay', 'respension', 'resexit'])
+export const residentIds = new Set([
+  'resplace',
+  'resbill',
+  'respay',
+  'respension',
+  'resexit',
+  ...collectionIds,
+])
 const owner =
   /納付先|課税(?:先|地|する(?:のは|市|自治体))|納税地|(?:どこ|どちら|どっち|どの|前の市|旧住所|転居前|引っ?越し前|今の市|元の市|転居先).{0,14}(?:支払|払|納め|納付|課税)|(?:払う|納める|支払う|納付(?:先|する)|課税される|かかる).{0,6}(?:どこ|どちら|どっち|どの市|前の市|転居先)/
 const ordinary = /普通徴収|自分で納(?:め|付)|本人納付|納付書|[4四](?:回|期)(?:に分|で|分割)|第[1一]期/
@@ -135,6 +143,7 @@ export function residentRequests(question: string) {
       add('respension', pension)
   }
   if (relocation?.kind === 'duplicates') hits.delete('resplace')
+  collectionRequests(input, hits)
   return hits
 }
 

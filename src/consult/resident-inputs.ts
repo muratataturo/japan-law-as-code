@@ -1,3 +1,5 @@
+import { collectionIds } from '../router/collection.ts'
+import { collectionFacts, collectionReplies, currentAnnual } from './collection-inputs.ts'
 import type { Facts } from '../engine.ts'
 import { yen } from '../router/inputs.ts'
 import { anotherTaxpayer } from '../router/resident-notice.ts'
@@ -179,6 +181,7 @@ export function residentFacts(id: string, question: string): Facts | undefined {
     (_, n) => String(2018 + Number(n)) + '年度',
   )
   const q = normalizeDates(s)
+  if (collectionIds.has(id)) return collectionFacts(id, q ?? '')
   if (
     !q ||
     /ではなく|じゃなく|訂正|不確か|取り?消|未定|だいたい|およそ|仮に|別の人|違う人|夫と妻|各人|合算|変更前|変更後|更正|差引前|[~〜→]/.test(
@@ -218,6 +221,7 @@ export function residentFacts(id: string, question: string): Facts | undefined {
     !/(?:給与|普通徴収|天引き)(?:分)?の?(?:住民税の?)?年税額/.test(q)
   const otherTax = /固定資産税|事業税|自動車税|消費税|所得税|保険料|ふるさと納税|ローン/.test(q)
   const annual =
+    (id === 'respension' && requests.has('resprior') ? currentAnnual(q) : undefined) ??
     amount(q, explicit) ??
     (!incompatible || common
       ? amount(
@@ -243,6 +247,7 @@ export function residentFacts(id: string, question: string): Facts | undefined {
 }
 
 export const residentReplies: Record<string, Record<string, string[]>> = {
+  ...collectionReplies,
   'resplace.applicability': {
     standard: ['国内で1回、住民票と住所は一致', '国内1回で住民票と一致'],
     review: ['住民票と違う', '海外転出', '複数回転居'],

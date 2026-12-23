@@ -357,7 +357,10 @@ export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void
             <Lightbulb size={17} />
             {topicRule(offer.from)!.name}の{offer.kind === 'result' ? '計算結果' : '回答'}を使えます
           </strong>
-          <p>{offer.condition}に選んでください。</p>
+          <p>
+            {offer.condition}
+            {!offer.condition.endsWith('。') && 'に選んでください。'}
+          </p>
           <ul>
             {Object.entries(offer.facts).map(([k, v]) => {
               const field = entryField(item.session.rule, k, item.session.facts)
@@ -369,7 +372,9 @@ export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void
             })}
           </ul>
           <button type="button" className="button soft" onClick={() => apply(offer.from)}>
-            この{Object.keys(offer.facts).length}項目を使う
+            {offer.from === 'resprior'
+              ? '明細と一致した額を使う'
+              : 'この' + Object.keys(offer.facts).length + '項目を使う'}
             <ChevronsRight size={17} />
           </button>
         </div>

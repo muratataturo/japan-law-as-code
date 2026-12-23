@@ -12,6 +12,7 @@ import links from '../../data/guide-links.lock.json' with { type: 'json' }
 import { employmentAdvice, employmentAnswers, type EmploymentKey } from './employment-guides.ts'
 import { unlimitedWork } from './plan/work-questions.ts'
 import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
+import { pensionPeriod } from '../router/collection.ts'
 import { residentCases } from '../router/resident-cases.ts'
 import { residentCaseView } from './resident-case-views.ts'
 import { initialOffice } from './road-infrastructure.ts'
@@ -367,7 +368,9 @@ export function guidesFor(text: string) {
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
   const scope = suppliedSubject(text)
+  const schedule = pensionPeriod(q)
   const matched = guides.filter((g) => {
+    if (schedule && g.id === 'resident-pension') return false
     // An address in a course question may identify where it was taken.
     // Expiry can refer to a digital certificate, not to the licence.
     if (

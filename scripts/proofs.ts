@@ -1531,6 +1531,86 @@ function compare(line: string) {
       equal(a.values.category, '退職所得')
       break
     }
+    case 'resmatch': {
+      const a = decide(kind, { applicability, billed: x, payrollTax: y, pensionTax: z, directTax: u })
+      equal(a.values.sum, v)
+      equal(a.values.gap, Number(raw[5]) - Number(raw[6]))
+      equal(a.status, v === x ? 'met' : 'unmet')
+      break
+    }
+    case 'resstart': {
+      const a = decide(kind, { applicability, startAnnual: x })
+      if (y < 2000) {
+        equal(a.status, 'review')
+        break
+      }
+      assert.deepEqual(
+        a.values,
+        {
+          spring: y,
+          autumn: z,
+          june: u,
+          august: v,
+          october: Number(raw[5]),
+          december: Number(raw[6]),
+          february: Number(raw[6]),
+        },
+        line,
+      )
+      break
+    }
+    case 'resprior': {
+      const a = decide(kind, { applicability, priorAnnual: x })
+      if (y < 300) {
+        equal(a.status, 'review')
+        break
+      }
+      assert.deepEqual(a.values, { provisional: y, april: z, june: u, august: u }, line)
+      break
+    }
+    case 'resqual': {
+      const a = decide(kind, {
+        ageApril: x,
+        receiving: ['yes', 'none', 'other'][y],
+        benefitYear: z,
+        careTarget: ['yes', 'no', 'other'][u],
+        conditions: ['yes', 'away', 'no', 'other'][v],
+      })
+      const q = Number(raw[5])
+      equal(a.status, ['unmet', 'met', 'review'][q])
+      equal(a.values.qualifies, q === 2 ? undefined : q)
+      break
+    }
+    case 'resmove': {
+      const a = decide(kind, { applicability, residenceApril: ['old', 'new', 'unknown'][x] })
+      equal(a.status, y === 2 ? 'review' : 'calculated')
+      equal(a.values.last, ['8月', '翌年2月'][y])
+      equal(a.values.autumnRoute, ['普通徴収', '年金天引き'][y])
+      break
+    }
+    case 'resadjust': {
+      const a = decide(kind, {
+        applicability,
+        oldOct: z,
+        oldDec: y,
+        oldFeb: y,
+        revisedOn: iso(ordinal('2026-04-01') + x),
+        newAutumn: u,
+      })
+      assert.deepEqual(
+        a.values,
+        {
+          october: z,
+          december: v,
+          february: Number(raw[5]),
+          adjusted: Number(raw[6]),
+          ordinary: Number(raw[7]),
+          excess: Number(raw[8]),
+        },
+        line,
+      )
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2615,6 +2695,12 @@ try {
   assert.equal(counts.fundsum, 2358)
   assert.equal(counts.paylate, 9720)
   assert.equal(counts.fundtax, 15000)
+  assert.equal(counts.resmatch, 600)
+  assert.equal(counts.resstart, 10000)
+  assert.equal(counts.resprior, 10000)
+  assert.equal(counts.resqual, 23580)
+  assert.equal(counts.resmove, 3)
+  assert.equal(counts.resadjust, 29565)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

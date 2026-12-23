@@ -720,6 +720,23 @@
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.city.futtsu.lg.jp/0000000170.html",
+      "examples": [
+        "resadjust-dec10",
+        "resadjust-dec11",
+        "resadjust-oct10",
+        "resadjust-oct11"
+      ],
+      "rules": [
+        "resadjust"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 49197,
+      "sha256": "406e07d88af3135eb1a60ebb2dffdf2c51f5144e4282b0d95d7c4f7f640d1329",
+      "htmlTitle": "公的年金等からの市・県民税の特別徴収 | 富津市"
+    },
+    {
       "url": "https://www.city.hiroshima.lg.jp/faq/koseki/1001558/1001857.html",
       "examples": [
         "moveout-early"
@@ -779,6 +796,60 @@
       "htmlTitle": "一部負担金の自己負担割合について | 印西市ホームページ"
     },
     {
+      "url": "https://www.city.iwaki.lg.jp/www/contents/1001000003522/index.html",
+      "examples": [
+        "resmove-after",
+        "resmove-before"
+      ],
+      "rules": [
+        "resadjust",
+        "resmatch",
+        "resmove"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48953,
+      "sha256": "c43354c0b69886442b09f49fa81edfa46eb532b6525b9217340e147e2735142d",
+      "htmlTitle": "年金を受給されている65歳以上の方の個人住民税（市民税・県民税）の年金特別徴収について｜いわき市役所"
+    },
+    {
+      "url": "https://www.city.kumagaya.lg.jp/kurashi/zeikin/1001912/1007570/1001940.html",
+      "examples": [
+        "respension-kuma",
+        "resprior-kuma",
+        "resstart-kuma"
+      ],
+      "rules": [
+        "resprior",
+        "resstart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 28968,
+      "sha256": "259dc08df701842f7f0825cb13eea57272d53e3e6ad8dbe416a1ebccafdf9d10",
+      "htmlTitle": "市民税・県民税・森林環境税の公的年金からの特別徴収｜熊谷市ホームページ"
+    },
+    {
+      "url": "https://www.city.mito.lg.jp/page/2885.html",
+      "examples": [
+        "resmatch-mito",
+        "resqual-age64",
+        "resqual-short",
+        "resqual-threshold",
+        "resstart-mito"
+      ],
+      "rules": [
+        "resmatch",
+        "resqual",
+        "resstart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 37168,
+      "sha256": "b0a7ce6736753dd5cc19ed2ed03cb97cbf5ea58c9cab4aa748509e24d8c13084",
+      "htmlTitle": "公的年金からの市民税・県民税の特別徴収（天引き）について（市民税課） - 水戸市ホームページ"
+    },
+    {
       "url": "https://www.city.muroran.lg.jp/life/?content=9541",
       "examples": [
         "landname-prior"
@@ -826,6 +897,20 @@
       "bytes": 27316,
       "sha256": "2f9262ad56f9555b8a7eed9edb8393ccbddc740a4c5076e97c75c520800a74c4",
       "htmlTitle": "選挙クイズ 新潟市"
+    },
+    {
+      "url": "https://www.city.nishitokyo.lg.jp/kurasi/zeikin/kozinsiminzei/nenkintokucyo.html",
+      "examples": [],
+      "rules": [
+        "resmove",
+        "resprior",
+        "resqual"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 38015,
+      "sha256": "f1e10f276639257035dc8398d5358a7a2b81aea729807fc4f63f7d4dd27ce093",
+      "htmlTitle": "公的年金等からの市民税・都民税・森林環境税の特別徴収（引き落とし）&nbsp; 西東京市Web"
     },
     {
       "url": "https://www.city.osaka.lg.jp/shimin/page/0000369826.html",

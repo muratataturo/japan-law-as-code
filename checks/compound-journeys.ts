@@ -17,6 +17,110 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'pension-year',
+    reuse: { respension: 'resprior' },
+    question:
+      '年金の住民税、前年度の年税額90,400円、今年度の年税額120,000円。仮徴収と本徴収はそれぞれいくら？',
+    cases: ['resprior-kuma', 'respension-kuma'],
+  },
+  {
+    id: 'three-bills',
+    question:
+      '住民税の年税額25万円、給与天引き15万円、普通徴収7万円、年金天引き3万円。合計は合ってる？ 年金天引きになる年齢の条件は？',
+    cases: ['resmatch-mito', 'resqual-threshold'],
+  },
+  {
+    id: 'split-age',
+    question:
+      '住民税の年金天引きの条件は？4月1日時点で65歳、老齢基礎年金の年額18万円。初年度の年金分の年税額5万円をどう分けるの？',
+    cases: ['resqual-threshold', 'resstart-mito'],
+  },
+  {
+    id: 'split-compare',
+    question: '年金の住民税で初年度の5回分と、翌年の仮徴収額を比べたい。',
+    cases: ['resstart-kuma', 'resprior-kuma'],
+  },
+  {
+    id: 'slip-start',
+    question: '住民税の通知の年額と内訳を照合したい。公的年金からの特別徴収が初めての場合の各回の金額は？',
+    cases: ['resmatch-less', 'resstart-odd'],
+  },
+  {
+    id: 'move-source',
+    question:
+      '2026年1月2日に引っ越した。令和8年度の住民税はどこに納める？年金からの住民税の特別徴収は転出後も続く？',
+    cases: ['resplace-after', 'resmove-before'],
+  },
+  {
+    id: 'move-early',
+    question:
+      '住民税の年金天引き。前年度の年税額90,400円から仮徴収はいくら？市外へ転出後も引かれる？4月1日は旧住所。',
+    cases: ['resprior-kuma', 'resmove-after'],
+  },
+  {
+    id: 'move-edge',
+    question: '市民税はどんな人が年金から特別徴収されますか。4月1日に転居したらいつまで天引き？',
+    cases: ['resqual-above', 'resmove-boundary'],
+  },
+  {
+    id: 'move-tax',
+    question: '給与年収5000万円のそれぞれの税金と、住民税の年金天引きが転出後に止まる月を知りたい',
+    cases: ['salary-50m', 'resmove-after'],
+  },
+  {
+    id: 'split-tax',
+    question: '年収5000万円のそれぞれの税金は？ 住民税の年金天引きの主な条件を教えて',
+    cases: ['salary-50m', 'resqual-threshold'],
+  },
+  {
+    id: 'slip-tax',
+    question: '給与年収5000万円の税金を教えて。住民税の通知の年税額と内訳を照合したい。',
+    cases: ['salary-50m', 'resmatch-mito'],
+  },
+  {
+    id: 'amend-tax',
+    question:
+      '年収5000万円の各税と、年金特別徴収の税額変更後の12月と2月の金額を計算して。変更日は令和8年10月10日。',
+    cases: ['salary-50m', 'resadjust-oct10'],
+  },
+  {
+    id: 'amend-move',
+    question:
+      '住民税の年金天引きの本徴収額が変更されたらいつから反映される？市外へ転居したら天引きはいつまで？',
+    cases: ['resadjust-oct11', 'resmove-after'],
+  },
+  {
+    id: 'amend-target',
+    question: '年金の住民税の特別徴収は何歳から？本徴収税額の変更日は2026年12月11日。変更後の差額はいくら？',
+    cases: ['resqual-threshold', 'resadjust-dec11'],
+  },
+  {
+    id: 'amend-sum',
+    question: '住民税の年金天引きの税額変更後の差額。年税額と内訳の照合もしたい。',
+    cases: ['resadjust-reduced', 'resmatch-excess'],
+  },
+  {
+    id: 'move-notice',
+    question: '引っ越した年の住民税はどこに納める？住民税の年税額と給与天引き・納付書の合計を照合したい。',
+    cases: ['resplace-on', 'resmatch-no-slip'],
+  },
+  {
+    id: 'split-transfer',
+    question: '住民税の年金特別徴収の初年度はいついくらずつ？また、転出後の住民税の年金天引きはいつまで？',
+    cases: ['resstart-mito', 'resmove-before'],
+  },
+  {
+    id: 'short-early',
+    question: '年金の住民税の特別徴収の対象者と、4月6月8月に引く仮徴収額を教えて。',
+    cases: ['resqual-multiple', 'resprior-small'],
+  },
+  {
+    id: 'split-threshold',
+    reuse: { respension: 'resprior' },
+    question: '年金天引きの住民税で対象になる年齢と、仮徴収と本徴収それぞれの金額を知りたい',
+    cases: ['resqual-threshold', 'resprior-kuma', 'respension-kuma'],
+  },
+  {
     id: 'unpaid-tax',
     reuse: { fundtax: 'fundsum' },
     question:

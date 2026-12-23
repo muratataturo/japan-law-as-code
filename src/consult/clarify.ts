@@ -1,3 +1,4 @@
+import { pensionPeriod } from '../router/collection.ts'
 import { moveInquiry } from '../router/resident-notice.ts'
 import { mobilityClarify, separateMotor } from '../router/mobility.ts'
 import { careClarify } from './care-clarify.ts'
@@ -16,6 +17,7 @@ export type Clarification = {
     | 'support'
     | 'resident'
     | 'tax-collection'
+    | 'pension-period'
     | 'slip'
     | 'care-work'
   prompt: string
@@ -146,6 +148,39 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (pensionPeriod(q))
+    return {
+      subject: 'pension-period',
+      prompt: '年金から引かれる住民税のどの時期を調べますか？',
+      detail: '初年度は納付書と天引きに分かれ、継続中は前半と後半で計算に使う年税額が変わります。',
+      options: [
+        {
+          label: '初めて・再開した年',
+          hint: '6月と8月の普通徴収、10月以降の3回',
+          question: '住民税の年金天引き初年度は各回いくら？',
+        },
+        {
+          label: '継続中の4・6・8月',
+          hint: '前年の年税額から仮徴収を試算',
+          question: '年金からの住民税の仮徴収はいくら？',
+        },
+        {
+          label: '継続中の10・12・翌2月',
+          hint: '今年の年税額と実際の仮徴収額を使用',
+          question: '年金からの住民税の10月以降の本徴収額は？',
+        },
+        {
+          label: '税額が変更された後',
+          hint: '変更日で調整できる回が変わります',
+          question: '住民税の年金天引きの税額変更後の本徴収は何月から反映？',
+        },
+        {
+          label: '対象かどうか',
+          hint: '4月1日時点の年齢・年金の種類など',
+          question: '住民税の年金天引きの対象者の条件は？',
+        },
+      ],
+    }
   if (
     /^(?:更新(?:の?(?:手続き?|方法|期間|やり方|仕方|期限))?|更新したい|更新するには|更新はどうする)(?:の?方法|は?(?:いつから|いつまで|どこで|どこ|どうする)|を?(?:教えて(?:ください)?|知りたい)|ですか)?[。?!]*$/.test(
       q,

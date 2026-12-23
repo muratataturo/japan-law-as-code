@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　290ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　296ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2578 件のうち、出典付きは 648 件です。公的設例 55 件、公的資料を基に設定した例 542 件、公表事例を再構成した例 51 件に分かれます。残り 1930 件は独自に作成しました。出典と補足資料は計 296 点です。
-- 収録した 1793 項のうち 904 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 9,339,013 件には、項目の欠落 10,667 件、入力エラー 244,178 件、個別確認 410,316 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 485 件です。TypeScript との比較は 2,348,290 行、延べ 2,589,574 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 444 種類中 444 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2643 件のうち、出典付きは 662 件です。公的設例 60 件、公的資料を基に設定した例 551 件、公表事例を再構成した例 51 件に分かれます。残り 1981 件は独自に作成しました。出典と補足資料は計 301 点です。
+- 収録した 1832 項のうち 926 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 9,550,547 件には、項目の欠落 10,689 件、入力エラー 250,402 件、個別確認 416,899 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 504 件です。TypeScript との比較は 2,422,038 行、延べ 2,663,322 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 460 種類中 460 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -167,8 +167,14 @@
 | [転居した年の個人住民税の課税先](https://muratataturo.github.io/japan-law-as-code/#rule/resplace) | [地方税法第318条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.318.1) | [1 / 7](#resplace) | [2,094](https://muratataturo.github.io/japan-law-as-code/#results/rule/resplace) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resplace) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resplace) |
 | [住民税の普通徴収の各期額](https://muratataturo.github.io/japan-law-as-code/#rule/resbill) | [地方税法第320条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.320.1) | [3 / 9](#resbill) | [60,015](https://muratataturo.github.io/japan-law-as-code/#results/rule/resbill) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resbill) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resbill) |
 | [給与天引きの住民税の月額](https://muratataturo.github.io/japan-law-as-code/#rule/respay) | [地方税法第321条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_5.1) | [2 / 8](#respay) | [60,015](https://muratataturo.github.io/japan-law-as-code/#results/rule/respay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/respay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/respay) |
-| [年金から引く住民税の本徴収額](https://muratataturo.github.io/japan-law-as-code/#rule/respension) | [地方税法第321条の7の8第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.2) | [1 / 7](#respension) | [48,001](https://muratataturo.github.io/japan-law-as-code/#results/rule/respension) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/respension) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/respension) |
+| [年金から引く住民税の本徴収額](https://muratataturo.github.io/japan-law-as-code/#rule/respension) | [地方税法第321条の7の8第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.2) | [2 / 8](#respension) | [48,001](https://muratataturo.github.io/japan-law-as-code/#results/rule/respension) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/respension) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/respension) |
 | [退職時の住民税の一括徴収](https://muratataturo.github.io/japan-law-as-code/#rule/resexit) | [地方税法第321条の5第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_5.2) | [1 / 10](#resexit) | [60,023](https://muratataturo.github.io/japan-law-as-code/#results/rule/resexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resexit) |
+| [住民税の年税額と内訳の照合](https://muratataturo.github.io/japan-law-as-code/#rule/resmatch) | [地方税法第321条の7の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_5.1) | [1 / 10](#resmatch) | [974](https://muratataturo.github.io/japan-law-as-code/#results/rule/resmatch) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resmatch) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resmatch) |
+| [住民税の年金天引き初年度の5回分](https://muratataturo.github.io/japan-law-as-code/#rule/resstart) | [地方税法第321条の7の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_2.1) | [2 / 11](#resstart) | [65,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/resstart) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resstart) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resstart) |
+| [年金から引く住民税の仮徴収額](https://muratataturo.github.io/japan-law-as-code/#rule/resprior) | [地方税法第321条の7の8第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.1) | [1 / 9](#resprior) | [42,011](https://muratataturo.github.io/japan-law-as-code/#results/rule/resprior) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resprior) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resprior) |
+| [住民税を年金から引く主な条件](https://muratataturo.github.io/japan-law-as-code/#rule/resqual) | [地方税法第321条の7の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_2.1) | [3 / 14](#resqual) | [33,032](https://muratataturo.github.io/japan-law-as-code/#results/rule/resqual) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resqual) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resqual) |
+| [転出後の住民税の年金天引き](https://muratataturo.github.io/japan-law-as-code/#rule/resmove) | [地方税法第321条の7の9第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_9.1) | [2 / 6](#resmove) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/resmove) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resmove) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resmove) |
+| [年金の住民税額変更後の本徴収](https://muratataturo.github.io/japan-law-as-code/#rule/resadjust) | [地方税法施行令第48条の9の15第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTaxOrder.48_9_15.1) | [4 / 14](#resadjust) | [70,493](https://muratataturo.github.io/japan-law-as-code/#results/rule/resadjust) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resadjust) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resadjust) |
 | [準確定申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/lastreturn) | [所得税法第125条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.125.1) | [1 / 6](#lastreturn) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/lastreturn) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lastreturn) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lastreturn) |
 | [相続税の申告期限](https://muratataturo.github.io/japan-law-as-code/#rule/estatefile) | [相続税法第27条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.27.1) | [1 / 6](#estatefile) | [3,846](https://muratataturo.github.io/japan-law-as-code/#results/rule/estatefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/estatefile) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/estatefile) |
 | [贈与税の申告期間](https://muratataturo.github.io/japan-law-as-code/#rule/giftfile) | [相続税法第28条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/estate.28.1) | [1 / 6](#giftfile) | [16](https://muratataturo.github.io/japan-law-as-code/#results/rule/giftfile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/giftfile) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/giftfile) |
@@ -698,7 +704,7 @@
 
 年金天引きが継続し、4・6・8月に仮徴収済みで、残りを10・12・翌2月の3回に分ける例です。年金分の住民税等だけを使います。年金の受給額や仮徴収額を推定しません。
 
-- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-ordinary)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-invalid)
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-ordinary)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-invalid)
 - 出典付きの例　[新潟市・仮徴収後に年金から3回で本徴収](https://muratataturo.github.io/japan-law-as-code/#logs/public/respension-ordinary)　[参照資料](https://www.city.niigata.lg.jp/kurashi/zei/siraberu/kojin/keisanrei.html)
 - 生成方法　仮徴収済み合計と年税額を別々に変え、過大徴収、残額0、端数を10月に寄せる場合を検査。
 - 各区分の件数と先頭の入力　[計算結果 40,752](https://muratataturo.github.io/japan-law-as-code/#probe/respension/1)　[個別確認 7,233](https://muratataturo.github.io/japan-law-as-code/#probe/respension/3)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/respension/47986)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/respension/47985)
@@ -835,6 +841,78 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### resmatch
+
+**住民税の年税額と内訳の照合**　[実装](../src/rules/collection.ts#L63)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_5.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+同じ人、年度、市区町村の最新の年額を一度ずつ足します。通知の計算上の一致を検査します。所得税や保険料、延滞金、実際に納付した額は含めません。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmatch-mito)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmatch-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmatch-negative)
+- 出典付きの例　[給与15万円、納付書7万円、年金3万円の年税額](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmatch-mito)　[参照資料](https://www.city.mito.lg.jp/page/2885.html)
+- 生成方法　3経路の0円・1円単位の食い違い・入力上限を、内訳から年税額を引いた差と照合
+- 各区分の件数と先頭の入力　[条件を満たす 63](https://muratataturo.github.io/japan-law-as-code/#probe/resmatch/1)　[条件に届かない 598](https://muratataturo.github.io/japan-law-as-code/#probe/resmatch/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/resmatch/950)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/resmatch/951)　[入力エラー 307](https://muratataturo.github.io/japan-law-as-code/#probe/resmatch/5)
+- Lean 照合 600 回　[tax_notice_difference](../proofs/JapanLaw.lean#L3544)　[tax_notice_reconcile](../proofs/JapanLaw.lean#L3550)　[tax_notice_example](../proofs/JapanLaw.lean#L3556)
+
+### resstart
+
+**住民税の年金天引き初年度の5回分**　[実装](../src/rules/collection.ts#L155)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+公的年金に係る住民税等だけを、初年度と同じ方式で納める場合。普通徴収2期と年金天引き3回の標準例です。実際の納期は自治体の通知で確認します。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resstart-mito)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resstart-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resstart-fraction)
+- 出典付きの例　[初年度5万円を普通徴収と年金天引きに配分](https://muratataturo.github.io/japan-law-as-code/#logs/public/resstart-mito)　[参照資料](https://www.city.mito.lg.jp/page/2885.html)
+- 生成方法　初年度の年額を100円刻みで650万円まで走査。100円単位の整数の組を作り、残余と5回の内訳を比較
+- 各区分の件数と先頭の入力　[計算結果 64,964](https://muratataturo.github.io/japan-law-as-code/#probe/resstart/39)　[個別確認 39](https://muratataturo.github.io/japan-law-as-code/#probe/resstart/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/resstart/65005)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/resstart/65003)
+- Lean 照合 10,000 回　[pension_half_floor](../proofs/JapanLaw.lean#L3563)　[pension_half_minimum](../proofs/JapanLaw.lean#L3568)　[pension_half_remainder](../proofs/JapanLaw.lean#L3572)　[pension_three_payments](../proofs/JapanLaw.lean#L3577)　[pension_ordinary_first](../proofs/JapanLaw.lean#L3583)　[pension_five_conserved](../proofs/JapanLaw.lean#L3589)　[pension_provisional_odd](../proofs/JapanLaw.lean#L3598)　[pension_civic_example](../proofs/JapanLaw.lean#L3603)
+
+### resprior
+
+**年金から引く住民税の仮徴収額**　[実装](../src/rules/collection.ts#L203)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+前年度の最後の年金支払時に本徴収があり、今年4〜8月も3回天引きが続く例です。税額変更や中止は含みません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resprior-kuma)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resprior-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resprior-negative)
+- 出典付きの例　[継続年度の仮徴収。前年度90,400円から算出](https://muratataturo.github.io/japan-law-as-code/#logs/public/resprior-kuma)　[参照資料](https://www.city.kumagaya.lg.jp/kurashi/zeikin/1001912/1007570/1001940.html)
+- 生成方法　前年度分を100円刻みで420万円まで走査し、600円周期の余りと4〜8月の合計を比較
+- 各区分の件数と先頭の入力　[計算結果 41,995](https://muratataturo.github.io/japan-law-as-code/#probe/resprior/6)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/resprior/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/resprior/42003)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/resprior/42001)
+- Lean 照合 10,000 回　[pension_half_floor](../proofs/JapanLaw.lean#L3563)　[pension_half_minimum](../proofs/JapanLaw.lean#L3568)　[pension_three_payments](../proofs/JapanLaw.lean#L3577)　[pension_provisional_odd](../proofs/JapanLaw.lean#L3598)　[pension_spring_example](../proofs/JapanLaw.lean#L3607)
+
+### resqual
+
+**住民税を年金から引く主な条件**　[実装](../src/rules/collection.ts#L248)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+当年度4月1日時点の年齢、住所、年金の種類・年額、介護保険料の特別徴収対象かを確認します。主な条件に限り、市町村の徴収決定や実際の支給は通知で確認します。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resqual-threshold)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resqual-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resqual-age-error)
+- 出典付きの例　[年度初日に65歳、年額18万円の境界](https://muratataturo.github.io/japan-law-as-code/#logs/public/resqual-threshold)　[参照資料](https://www.city.mito.lg.jp/page/2885.html)
+- 生成方法　4月1日の全年齢、年額18万円の1円差、支給・保険・課税と不明の全組合せで最初に満たさない条件を照合
+- 各区分の件数と先頭の入力　[条件を満たす 198](https://muratataturo.github.io/japan-law-as-code/#probe/resqual/16429)　[条件に届かない 26,280](https://muratataturo.github.io/japan-law-as-code/#probe/resqual/1)　[個別確認 6,534](https://muratataturo.github.io/japan-law-as-code/#probe/resqual/16432)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/resqual/33013)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/resqual/33014)
+- Lean 照合 23,580 回　[pension_qual_necessary](../proofs/JapanLaw.lean#L3616)　[pension_qual_boundary](../proofs/JapanLaw.lean#L3621)
+
+### resmove
+
+**転出後の住民税の年金天引き**　[実装](../src/rules/collection.ts#L366)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_9.1)　[e-Gov](https://laws.e-gov.go.jp/law/325AC0000000226/20261124_508AC0000000002)　[一覧へ](#ルールから探す)
+
+1月1日に課税した市区町村から1度だけ転出し、その後戻らないときの扱い。既に通知された仮徴収があり、転出以外の変更がない例です。転出届の提出日と住所を移した日は区別します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmove-before)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmove-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmove-invalid)
+- 出典付きの例　[4月1日には新住所。8月まで仮徴収](https://muratataturo.github.io/japan-law-as-code/#logs/public/resmove-before)　[参照資料](https://www.city.iwaki.lg.jp/www/contents/1001000003522/index.html)
+- 生成方法　4月1日に旧住所、転出済み、不明の3区分と例外を比較
+- 各区分の件数と先頭の入力　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/resmove/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/resmove/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/resmove/5)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/resmove/6)
+- Lean 照合 3 回　[pension_move_april](../proofs/JapanLaw.lean#L3628)
+
+### resadjust
+
+**年金の住民税額変更後の本徴収**　[実装](../src/rules/collection.ts#L433)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTaxOrder.48_9_15.1)　[e-Gov](https://laws.e-gov.go.jp/law/325CO0000000245/20261211_508CO0000000083)　[一覧へ](#ルールから探す)
+
+2026年度の10月・12月・翌2月に予定された本徴収の変更を1回だけ扱います。市区町村が年金保険者に当初通知済みで、変更時期を確認できた例です。年税額全体や仮徴収の変更と区別します。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/resadjust-oct10)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/resadjust-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/resadjust-period)
+- 出典付きの例　[10月10日に変更。12月と翌2月の2回を調整](https://muratataturo.github.io/japan-law-as-code/#logs/public/resadjust-oct10)　[参照資料](https://www.city.futtsu.lg.jp/0000000170.html)
+- 生成方法　2026年度の全日とその前後で増額・減額を変更。期首からの日数と変更前に確定した各回の額から残額を逆算
+- 各区分の件数と先頭の入力　[計算結果 64,605](https://muratataturo.github.io/japan-law-as-code/#probe/resadjust/193)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/resadjust/70465)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/resadjust/70466)　[入力エラー 5,881](https://muratataturo.github.io/japan-law-as-code/#probe/resadjust/1)
+- Lean 照合 29,565 回　[pension_change_windows](../proofs/JapanLaw.lean#L3639)　[pension_adjust_both](../proofs/JapanLaw.lean#L3646)　[pension_adjust_last](../proofs/JapanLaw.lean#L3653)　[pension_adjust_fixed](../proofs/JapanLaw.lean#L3656)
 
 ### fundcase
 

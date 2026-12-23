@@ -1,3 +1,4 @@
+import { collectionIds } from '../../router/collection.ts'
 import { accidentIds } from '../../router/accident.ts'
 import { filingIds } from '../../router/filing.ts'
 import { equalityIds } from '../../router/equality.ts'
@@ -901,6 +902,42 @@ const notes: Record<string, Overview> = {
     'income.201.3',
     'recovery.28.2',
   ],
+  resmatch: [
+    '同じ年度・自治体で、給与・年金・普通徴収の年額を合計します。実際の納付状況は別に確認します。',
+    'localTax.319.1',
+    'localTax.321_4.1',
+    'localTax.321_7_5.1',
+  ],
+  resstart: [
+    '年金分の半額から100円未満を切り捨てて年金から徴収し、残りを普通徴収に回します。通常の2期・3回に分ける例です。',
+    'localTax.321_7_2.1',
+    'localTax.321_7_2.3',
+    'localTax.20_4_2.8',
+  ],
+  resprior: [
+    '前年度の年金分の年税額から今年度前半の仮徴収を見積もります。4・6・8月の3回の例です。',
+    'localTax.321_7_8.1',
+    'localTax.321_7_8.3',
+    'localTax.20_4_2.8',
+  ],
+  resqual: [
+    '4月1日時点の65歳、老齢等年金給付の年額18万円、介護保険料の徴収区分などを確認します。',
+    'localTax.321_7_2.1',
+    'localTaxOrder.48_9_13.3',
+    'nursingInsurance.135.5',
+  ],
+  resmove: [
+    '転出届を出した日と4月1日に住所があった市区町村は別に確認します。仮徴収が続く場合の旧住所地の扱いです。',
+    'localTax.321_7_9.1',
+    'localTax.321_7_9.2',
+    'localTax.321_7_9.3',
+  ],
+  resadjust: [
+    '変更時期に応じて12月と翌年2月、または翌年2月だけを調整します。12月11日以降は本徴収の各回額を変えません。',
+    'localTaxOrder.48_9_15.1',
+    'localTaxOrder.48_9_15.4',
+    'localTaxOrder.48_9_15.5',
+  ],
   lessonready: [
     '免許更新時のオンライン講習は優良・一般の区分で利用できます。マイナ免許証の事前取得やマイナポータル連携などの条件も確認します。',
     'trafficRules.38.11',
@@ -1647,7 +1684,7 @@ export function overview(id: string) {
 export function showPrinciple(text: string, id: string) {
   if (id === 'licshow' && /アプリ|暗証番号|専用端末/.test(text)) return true
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
-  if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
+  if (['resplace', 'resbill', 'respay', 'respension', 'resexit', ...collectionIds].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
     insolvencyIds.has(id) ||

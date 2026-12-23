@@ -1,3 +1,4 @@
+import { pensionPeriod } from '../../router/collection.ts'
 import { salarySubject } from './context-goals.ts'
 import { partTimeEstimate, residentTax, separateTaxRequests } from './tax-questions.ts'
 import { familyTransfer } from './family-transfer.ts'
@@ -15,6 +16,7 @@ const outside =
   /税務署|納税証明|還付金|納付書|申告書の書き方|ふるさと納税(?:の)?(?:上限|限度)|法人(?:税|の売上)|世帯年収|合算年収/
 export function salaryIntent(question: string) {
   const s = question.normalize('NFKC').replace(/\s/g, '')
+  if (pensionPeriod(s)) return false
   if (
     outside.test(s) &&
     !specific.test(s) &&

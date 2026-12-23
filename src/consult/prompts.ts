@@ -715,6 +715,40 @@ const prompts: Record<string, Record<string, string>> = {
     declaration: '退職所得の受給に関する申告書は提出しましたか？',
     paymentYen: '税金を引く前の支給額はいくらですか？',
   },
+  resmatch: {
+    applicability: '同じ人・自治体・年度の最新の通知で比べられますか？',
+    billed: '通知にある住民税等の年税額はいくらですか？',
+    payrollTax: '給与から天引きする年額は合計いくらですか？',
+    pensionTax: '公的年金から天引きする年額はいくらですか？',
+    directTax: '普通徴収で自分で納める年額はいくらですか？',
+  },
+  resstart: {
+    applicability: '年金天引きを始める年度で、前半は2期・後半は3回ですか？',
+    startAnnual: '開始年度の公的年金分の年税額はいくらですか？',
+  },
+  resprior: {
+    applicability: '前年度の最後に本徴収があり、4月・6月・8月に仮徴収が続きますか？',
+    priorAnnual: '前年度の公的年金分の年税額はいくらですか？',
+  },
+  resqual: {
+    ageApril: '4月1日時点で満何歳ですか？',
+    receiving: '前年と4月1日時点の公的年金の受給状況はどれですか？',
+    benefitYear: '対象となる老齢年金などの年額はいくらですか？',
+    careTarget: 'その市区町村で介護保険料の特別徴収の対象ですか？',
+    conditions: '4月1日も同じ市区町村に住み、年金分の課税があり、通常どおり支給されますか？',
+  },
+  resmove: {
+    applicability: '1月1日は旧住所で、仮徴収の通知後に年内1回だけ転出したケースですか？',
+    residenceApril: '4月1日の住所はどちらの市区町村ですか？',
+  },
+  resadjust: {
+    applicability: '2026年度の当初通知後の変更で、市区町村に適用日を確認できていますか？',
+    revisedOn: '市区町村が扱う本徴収税額の変更日はいつですか？',
+    oldOct: '当初の10月分はいくらですか？',
+    oldDec: '当初の12月分はいくらですか？',
+    oldFeb: '当初の翌年2月分はいくらですか？',
+    newAutumn: '変更後の10月・12月・翌年2月分の合計はいくらですか？',
+  },
   lessonready: {
     group: '更新のお知らせにある講習区分はどれですか？',
     timing: '今は更新期間内で、窓口の手続を始める前ですか？',
