@@ -1,0 +1,140 @@
+{
+  "format": "jp-law-ask-eighth-labels/v1",
+  "split": "confirm",
+  "protocol": "05751f03715da6f99106372b6d5dfe629c85461e",
+  "selection": "b19ceef12bcfe37b95c34a1a399440c29b26625b",
+  "candidate": "e459dc50319901900d79fadc3c80cd14a5f63f27",
+  "reference": "17034a99232ff1d05af5a86da53e765aa8b33d07",
+  "datasets": {
+    "miyagi": {
+      "questions": 32,
+      "calculable": 10,
+      "multiple": 1,
+      "guided": 12,
+      "unaddressed": 11,
+      "gaps": 23,
+      "explicit": 0,
+      "blank": 30,
+      "sha256": "4d5299982d5ce3cc009b0d9814f30a48d24f7a0916f7957cc34038750c54cd7c"
+    },
+    "suwa": {
+      "questions": 18,
+      "calculable": 2,
+      "multiple": 0,
+      "guided": 13,
+      "unaddressed": 4,
+      "gaps": 11,
+      "explicit": 0,
+      "blank": 6,
+      "sha256": "c242cf3d701a7cfa147307a4da8c4dfc4ef0cc40d34d8d543b388098c82840b4"
+    },
+    "fukui": {
+      "questions": 14,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 4,
+      "unaddressed": 10,
+      "gaps": 13,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "216b7b6f1b90bebb519e2d9b11b4b7f2cde726dee2c292756e40f3d549883800"
+    },
+    "bunkyo": {
+      "questions": 20,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 20,
+      "gaps": 20,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "524912926db1c94571e0513cd23a91bc83c8c9fb1cb9b8a82f5f59d989b3dfc0"
+    },
+    "shimo": {
+      "questions": 37,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 7,
+      "unaddressed": 29,
+      "gaps": 33,
+      "explicit": 0,
+      "blank": 2,
+      "sha256": "272661feb862db7a4e64573227ff38a92090acc78d0b66c48ee02306c5f9f3d8"
+    },
+    "jonan": {
+      "questions": 17,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 9,
+      "unaddressed": 8,
+      "gaps": 17,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "d3d459256a5fda12eb4d36b2f21e512f9d696c1992a370f45f17ffd18561c175"
+    },
+    "hitachi": {
+      "questions": 8,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 5,
+      "unaddressed": 3,
+      "gaps": 8,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "073985c44143897f1c02d84421ab41519b75db22fe98fe4ccefeb240bb6b2d81"
+    },
+    "cycleY": {
+      "questions": 5,
+      "calculable": 1,
+      "multiple": 0,
+      "guided": 0,
+      "unaddressed": 4,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 3,
+      "sha256": "5c62b03f17c65e4c94911f643d427f6f19a786f68c68c2a0e97ebad6d7849ed9"
+    },
+    "parkI": {
+      "questions": 3,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 2,
+      "unaddressed": 1,
+      "gaps": 2,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "ccf463a1a5cb37272195d54009026774f4b97767f28061f0e9232a8864d97094"
+    },
+    "garage": {
+      "questions": 5,
+      "calculable": 0,
+      "multiple": 0,
+      "guided": 1,
+      "unaddressed": 4,
+      "gaps": 4,
+      "explicit": 0,
+      "blank": 0,
+      "sha256": "7ca7f88c0d3a5a76966b429474be75d7dc113fb775f074282cdf91bd79925698"
+    }
+  },
+  "total": {
+    "questions": 159,
+    "calculable": 14,
+    "multiple": 1,
+    "guided": 53,
+    "unaddressed": 94,
+    "gaps": 135,
+    "explicit": 0,
+    "blank": 41
+  },
+  "pairs": {
+    "two": {
+      "size": 6,
+      "sha256": "3c499203f8dc693e7168e9736a37a62842e2e188770f3c54ae728720c7ab1121"
+    },
+    "mixed": {
+      "size": 13,
+      "sha256": "8e8df5694c51d70b879c918c314710493dd5615af09867263918a991224d0452"
+    }
+  }
+}

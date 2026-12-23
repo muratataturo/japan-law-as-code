@@ -1,0 +1,14 @@
+{"id":"fukui-1","area":"児童手当と現況の届出","title":"子が生まれた場合と引っ越し後の請求先","tag":"issue","expected":[],"guides":["child-place"],"note":"児童手当と出生届を区別し、現住所での手続を案内する。","gap":"転入前後の個別の手続"}
+{"id":"fukui-2","area":"児童手当と現況の届出","title":"申請時にそろえる物","tag":"context","expected":[],"guides":[],"note":"制度も申請者の状況も書かれていない。","gap":"申請の名称"}
+{"id":"fukui-3","area":"児童手当と現況の届出","title":"児童手当の書類を郵便で出す方法","tag":"scope","expected":[],"guides":[],"note":"郵送が可能な手続と宛先は自治体や申請の種類で異なる。","gap":"受付方法と送達"}
+{"id":"fukui-4","area":"児童手当と現況の届出","title":"通帳もカードもない口座への振込","tag":"context","expected":[],"guides":[],"note":"何の申請か不明で、口座を確認する代替資料は制度に応じて異なる。","gap":"制度と口座の確認書類"}
+{"id":"fukui-5","area":"児童手当と現況の届出","title":"帰省先で出産した後の手当の申請","tag":"issue","expected":[],"guides":["child-place"],"note":"児童手当が明示され、里帰り先と本人の住所地の違いに直接答えられる。"}
+{"id":"fukui-6","area":"児童手当と現況の届出","title":"公務に就いた後の手順","tag":"context","expected":[],"guides":[],"note":"公務員採用だけで児童手当や健康保険など一つに決められない。","gap":"対象の制度"}
+{"id":"fukui-7","area":"児童手当と現況の届出","title":"公務を辞した後の手順","tag":"context","expected":[],"guides":[],"note":"退職後に必要な手続の種類を特定する情報がない。","gap":"対象の制度"}
+{"id":"fukui-8","area":"児童手当と現況の届出","title":"離婚の話合いで別居した受給者の交代","tag":"issue","expected":[],"guides":["child-separated"],"note":"児童手当が明示され、子との同居と生計が別かを確認できる。","gap":"自治体への申請書類"}
+{"id":"fukui-9","area":"児童手当と現況の届出","title":"配偶者の方が前年の所得が高い","tag":"context","expected":[],"guides":[],"note":"何の受給者か特定されていない。","gap":"給付の名称と生計の状況"}
+{"id":"fukui-10","area":"児童手当と現況の届出","title":"多子加算の書類提出後に上の子が結婚し転居","tag":"issue","expected":[],"guides":["child-count"],"note":"固有の確認書から年長の子を数える条件を案内できる。転居だけで負担がなくなったとしない。","gap":"変更の届出の要否と方法"}
+{"id":"fukui-11","area":"児童手当と現況の届出","title":"三人きょうだいの一番上が卒業後にすること","tag":"context","expected":[],"guides":[],"note":"児童手当や確認書の指定がなく、進学、就職、扶養などの手続もあり得る。","gap":"制度と卒業後の状況"}
+{"id":"fukui-12","area":"児童手当と現況の届出","title":"現況を届ける書類の意味","tag":"context","expected":[],"guides":[],"note":"書類名だけで具体的な給付制度を区別できない。","gap":"制度と提出対象"}
+{"id":"fukui-13","area":"児童手当と現況の届出","title":"現況の報告をしなかったときの支給停止","tag":"context","expected":[],"guides":[],"note":"手当名が不明。六月という情報だけで受給資格の計算には進めない。","gap":"手当の種類と現況報告義務"}
+{"id":"fukui-14","area":"児童手当と現況の届出","title":"定期的な届出の期限に遅れた","tag":"context","expected":[],"guides":[],"note":"制度が不明で、初回の申請や認定請求の遅れとも違う。","gap":"対象制度と期限後の受付"}

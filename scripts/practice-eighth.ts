@@ -9,15 +9,19 @@ import { digest } from '../checks/external/sampling.ts'
 import { grade8, buckets8, overview8, type Attempt8 } from '../checks/external/eighth-grade.ts'
 import { eighthObserver } from './eighth-version.ts'
 import { loadRuntime } from './external-runtime.ts'
-import report from '../checks/external/eighth-audit-report.json' with { type: 'json' }
+import confirm from '../checks/external/eighth-confirm-report.json' with { type: 'json' }
+import audit from '../checks/external/eighth-audit-report.json' with { type: 'json' }
 
 const args = process.argv.slice(2)
+const split = args[0] === '--confirm' ? 'confirm' : 'audit'
+if (split === 'confirm') args.shift()
+const report = split === 'confirm' ? confirm : audit
 assert(
   !args.length ||
     (args.length === 2 && args[0] === '--details' && /^\.local\/[A-Za-z0-9_-]+\.jsonl$/.test(args[1])),
 )
-const { trials, questions } = eighthInputs((await readEighth()).rows, 'audit')
-const saved = readFileSync('checks/external/eighth-audit-observed.jsonl', 'utf8')
+const { trials, questions } = eighthInputs((await readEighth()).rows, split)
+const saved = readFileSync('checks/external/eighth-' + split + '-observed.jsonl', 'utf8')
 assert.equal(digest(saved), report.sha256)
 const first: Attempt8[] = saved
   .trimEnd()
@@ -61,6 +65,7 @@ console.log(
   JSON.stringify(
     {
       scope: '第8回の既知の質問',
+      split,
       first: report.sha256,
       recheck: digest(raw),
       changed: changed.map((x) => x.row.id),

@@ -671,11 +671,13 @@ export function Results({ fragment }: { fragment: string }) {
       </div>
       <div className="report-resources">
         <ReadingLink />
-        <a className="unknown-gate" href="#results/unknown/eighth">
+        <a className="unknown-gate" href="#results/unknown/eighth-confirm">
           <ScanSearch size={27} />
           <span>
             <strong>初めて見る質問での評価</strong>
-            <small>初見393問と複合76組で、見落としや取り違えを根拠と一緒に確認できます。</small>
+            <small>
+              初回393問と、別資料159問の成績を分け、見落としや取り違えを根拠と一緒に確認できます。
+            </small>
           </span>
           <ArrowRight size={17} />
         </a>

@@ -27,3 +27,10 @@ Gitの履歴を含めて取得し、Node.js 24と `npm ci` で準備。外部サ
 - 原文がなくても `node --test test/external-eighth-report.test.ts` で[事前の期待値](eighth-labels.md)と[結果](eighth-results.md)の一致、順番の入替えや入力の取り違えを確認できる。
 - 24資料とGitの履歴がある場合は `npm run external:eighth:replay` を実行する。対象版と比較版のコードを一時ディレクトリに取り出して、同じ応答、集計、出典と入力欄の辞書を再現する。前回の資料はこの手順には不要。
 - `npm run -s external:eighth:practice` は開発中の版で既知の問題を実行し、初回の採点基準で集計する。`npm run -s external:eighth:practice -- --details .local/try8.jsonl` で観測を保存できる。既存のファイルを上書きしない。新たに扱えるようになった論点でも、以前の対象外の採点は変えない。
+
+## 別資料159問と合成19組の記録
+
+- 原本なしで `node --test test/external-eighth-confirm.test.ts` を実行すると、[別資料の採点前の期待値](eighth-confirm-labels.md)、2版の全観測、集計、判定・案内の辞書を照合できる。
+- 24資料とGit履歴をそろえて `npm run external:eighth:confirm` で[固定した2版の結果](eighth-confirm-results.md)を再現する。観測ファイルの SHA-256 は `c7bd5de6ee8a09b0e8be277809eaf9dcd0e1fb62601fd4d7650a4503852f6a8b`。出力の順は、判定と案内の一致、指定の入力も一致、見落とし、対象外の判定開始、対象外の応答。左が比較版、右が変更版。
+- 原問本文は保存しない。宮城県の短い見出し1件が、採点前からある回答の一部と同じ言い回しだった。再現時はその回答全文が固定した変更版の実装に既にあることを確かめ、回答以外の全出力も原問と照合する。
+- `npm run -s external:eighth:practice -- --confirm` で開発中の版を既知の問題として再検査できる。`--confirm` の後に `--details .local/try8confirm.jsonl` を加えると観測を保存する。公開した成績は上書きしない。

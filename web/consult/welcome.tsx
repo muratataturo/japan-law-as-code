@@ -327,7 +327,7 @@ export function Welcome({
           相談の検査記録
           <ArrowUpRight size={14} />
         </a>{' '}
-        <a className="text-link" href="#results/unknown/eighth">
+        <a className="text-link" href="#results/unknown/eighth-confirm">
           初見の質問での評価
           <ArrowUpRight size={14} />
         </a>

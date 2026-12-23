@@ -1,0 +1,5 @@
+{"id":"cycleY-1","area":"自転車と取締り","title":"最近変わる自転車の交通規則","tag":"vague","expected":[],"guides":[],"note":"どの時点のどの違反か不明。年齢で青切符だけを判定しない。","gap":"改正点と施行日の一覧"}
+{"id":"cycleY-2","area":"自転車と取締り","title":"ヘルメット非着用の取締り","tag":"context","expected":[],"guides":[],"note":"車種によって異なる。自転車の資料に載っているだけでは車種を確定しない。","gap":"車両の種類"}
+{"id":"cycleY-3","area":"自転車と取締り","title":"取締りの厳しさの変化","tag":"context","expected":[],"guides":[],"note":"車種、違反、制度や時点が分からない。","gap":"取締りの対象"}
+{"id":"cycleY-4","area":"自転車と取締り","title":"免許への点数の影響","tag":"context","expected":[],"guides":[],"note":"何の違反や処分かの記載がない。","gap":"点数が問題になる行為"}
+{"id":"cycleY-5","area":"自転車と取締り","title":"自転車が歩道を使える要件","tag":"in","expected":["sidewalk"],"guides":[],"note":"歩道の通行が認められる要件が主題。自転車の区分、年齢や標識は未指定。","facts":{"sidewalk":{"bicycle":null,"age":null,"ground":null}}}

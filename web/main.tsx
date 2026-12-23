@@ -142,11 +142,16 @@ function App() {
       )
       // Keep the selected row and scroll position when opening a shareable audit record.
       const previousAudit = new URL(event.oldURL).hash.match(
-        /^#results\/unknown\/eighth(?:\/([^/]+))?(?:\/[^/]+)?$/,
+        /^#results\/unknown\/(eighth(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
       )
-      const nextAudit = location.hash.match(/^#results\/unknown\/eighth(?:\/([^/]+))?(?:\/[^/]+)?$/)
+      const nextAudit = location.hash.match(
+        /^#results\/unknown\/(eighth(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
+      )
       const withinAudit =
-        previousAudit && nextAudit && (previousAudit[1] ?? 'single') === (nextAudit[1] ?? 'single')
+        previousAudit &&
+        nextAudit &&
+        previousAudit[1] === nextAudit[1] &&
+        (previousAudit[2] ?? 'single') === (nextAudit[2] ?? 'single')
       if (!withinReport && !withinConsult && !withinAudit) {
         window.scrollTo(0, 0)
         document.querySelector('main')?.focus({ preventScroll: true })

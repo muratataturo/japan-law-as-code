@@ -16,6 +16,13 @@ export const pins8 = {
     reference: plan.reference,
     candidate: plan.candidate,
   },
+  confirm: {
+    protocol: protocol8,
+    selection: selection8,
+    labels: 'b12e2ce5173291b4520952e8c8723c0e0cae4556',
+    reference: plan.candidate,
+    candidate: 'e459dc50319901900d79fadc3c80cd14a5f63f27',
+  },
 }
 
 export function report8(

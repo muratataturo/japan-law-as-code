@@ -22,22 +22,13 @@ import {
 } from 'lucide-react'
 import { External, downloadJson, github } from '../ui.tsx'
 import {
-  items8,
-  groupFor,
-  labelGroup,
+  useEighth,
   kinds,
   groupKeys,
-  summary,
   targets,
   principal,
   filters,
   test8,
-  search8,
-  root8,
-  entry8,
-  report8,
-  sources8,
-  versions,
   type Filter,
   type Stats,
 } from './eighth-data.ts'
@@ -49,6 +40,7 @@ const icons = { single: LayoutGrid, work: BriefcaseBusiness, life: House, road: 
 const ratio = (x: Fraction) => (x.total ? x.n + ' / ' + x.total : '対象なし')
 const percent = (x: Fraction) => (x.total ? ((100 * x.n) / x.total).toFixed(1) + '%' : '対象なし')
 function Notes({ r }: { r: Stats }) {
+  const { confirm, versions, report8 } = useEighth()
   const { candidate: a, reference: b } = r
   const columns: [string, Fraction, Fraction][] = [
     ['判定と案内が一致', b.direct, a.direct],
@@ -58,6 +50,7 @@ function Notes({ r }: { r: Stats }) {
     ['何らかの応答のうち一致', b.exactAmongResponses, a.exactAmongResponses],
     ['対象外で判定を開始', b.startedOutside, a.startedOutside],
     ['対象外に判定か案内', b.irrelevant, a.irrelevant],
+    ['判定が不要な相談で開始', b.outOfScopeOpened, a.outOfScopeOpened],
     ['明示値を取得', b.explicit.exact, a.explicit.exact],
     ['指定の空欄を維持', b.blank.exact, a.blank.exact],
   ]
@@ -97,12 +90,18 @@ function Notes({ r }: { r: Stats }) {
             質問だけを入力し、最初の判定と案内を比較しました。AIが実行前に選んだ項目と説明がすべてそろい、余計な項目がないときに「一致」とします。複合では、相談ごとの対応と順序も確認します。
           </p>
           <p>
-            全393問は14資料から集めた初見の相談です。複合76組は別件をつないだ合成です。対象外の質問を保留しただけでは一致に含めません。最終的な法的結論の正答率ではありません。
+            {confirm
+              ? '初回と重ならない10資料の159問を使いました。複合19組は別件をつないだ合成です。明示された値を採点する欄はありません。'
+              : '全393問は14資料から集めた初見の相談です。複合76組は別件をつないだ合成です。'}
+            対象外の質問を保留しただけでは一致に含めません。最終的な法的結論の正答率ではありません。
           </p>
           <p>
             明示値がある欄で誤入力 {a.explicit.wrong}、未取得 {a.explicit.missing}、判定なし{' '}
             {a.explicit.unavailable}。空欄指定で誤入力 {a.blank.wrong}、判定なし {a.blank.unavailable}
             。採点外の入力は{a.otherInputs}欄です。
+          </p>
+          <p>
+            「対象外」は判定も案内も不要な質問です。「判定が不要」には、案内だけが役立つ相談も含まれます。
           </p>
           {a.size === 126 && (
             <p>
@@ -110,7 +109,9 @@ function Notes({ r }: { r: Stats }) {
             </p>
           )}
           <div className="e8-links">
-            <External href={github('docs/eighth-results.md')}>検査報告</External>
+            <External href={github(confirm ? 'docs/eighth-confirm-results.md' : 'docs/eighth-results.md')}>
+              検査報告
+            </External>
             <External href={github('docs/eighth-replay.md')}>再現手順</External>
             <External href={versions('reference')}>比較版 {report8.pins.reference.slice(0, 7)}</External>
             <External href={versions('candidate')}>対象版 {report8.pins.candidate.slice(0, 7)}</External>
@@ -121,6 +122,7 @@ function Notes({ r }: { r: Stats }) {
   )
 }
 function Summary({ r, paired, choose }: { r: Stats; paired: boolean; choose: (key: Filter) => void }) {
+  const { confirm } = useEighth()
   const { candidate: m, reference: b } = r
   const segments = [
     ['exact', m.direct.n],
@@ -132,7 +134,11 @@ function Summary({ r, paired, choose }: { r: Stats; paired: boolean; choose: (ke
     paired
       ? ['separated', '元の順序で分割', m.assigned, Split]
       : ['start', '対象外で判定を開始', m.startedOutside, ShieldAlert],
-    ['filled', '明示された値を取得', m.explicit.exact, TextSearch],
+    confirm && !paired
+      ? ['unwanted', '判定が不要なのに開始', m.outOfScopeOpened, ShieldAlert]
+      : confirm
+        ? ['part', '一部だけ一致', m.partly, Layers3]
+        : ['filled', '明示された値を取得', m.explicit.exact, TextSearch],
     paired || !m.ambiguous
       ? ['blank', '指定の空欄を維持', m.blank.exact, TableProperties]
       : [
@@ -206,6 +212,8 @@ function Summary({ r, paired, choose }: { r: Stats; paired: boolean; choose: (ke
 const pageSize = 10
 const standard: Filter[] = ['all', 'exact', 'part', 'miss', 'extra', 'pass']
 export default function Eighth({ group, initial }: { group?: string; initial?: string }) {
+  const { root8, items8, groupFor, labelGroup, summary, search8, entry8, sources8, confirm, split } =
+    useEighth()
   const scope = group && Object.hasOwn(items8, group) ? group : 'single'
   const cat = groupFor(scope)
   const paired = cat === 'pairs'
@@ -255,6 +263,14 @@ export default function Eighth({ group, initial }: { group?: string; initial?: s
           指定の記録がこの範囲に見つかりません。<a href={root8}>全分野に戻る</a>
         </p>
       )}
+      <nav aria-label="第8回の検査資料" className="e8-round">
+        <a aria-current={confirm ? undefined : 'page'} href={'#results/unknown/eighth/' + cat}>
+          初回 <b>393問</b>
+        </a>
+        <a aria-current={confirm ? 'page' : undefined} href={'#results/unknown/eighth-confirm/' + cat}>
+          別資料で確認 <b>159問</b>
+        </a>
+      </nav>
       <nav aria-label="検査の分野" className="e8-nav">
         {groupKeys.map((k) => {
           const Icon = icons[k]
@@ -312,8 +328,8 @@ export default function Eighth({ group, initial }: { group?: string; initial?: s
             disabled={!records.length}
             onClick={() =>
               downloadJson(
-                { format: 'jp-law-eighth-export/v1', scope, filter, records: records.map(entry8) },
-                'law-ask-audit8-' + scope,
+                { format: 'jp-law-eighth-export/v1', split, scope, filter, records: records.map(entry8) },
+                (confirm ? 'law-ask-confirm8-' : 'law-ask-audit8-') + scope,
               )
             }
           >
@@ -338,7 +354,7 @@ export default function Eighth({ group, initial }: { group?: string; initial?: s
                 .filter(
                   ([k]) =>
                     !standard.includes(k as Filter) &&
-                    (paired ? !['asked', 'start'].includes(k) : k !== 'separated'),
+                    (paired ? !['asked', 'start', 'unwanted'].includes(k) : k !== 'separated'),
                 )
                 .map(([k, name]) => (
                   <option value={k} key={k}>
@@ -416,8 +432,10 @@ export default function Eighth({ group, initial }: { group?: string; initial?: s
         )}
       </section>
       <p className="e8-foot">
-        採点時点の版を表示しています。別の10資料159問は初回の検査に使っていません。
-        <External href={github('docs/eighth-labels.md')}>期待値の決め方</External>
+        採点時点の版を表示しています。初回と確認用では、質問も対象版も異なります。
+        <External href={github(confirm ? 'docs/eighth-confirm-labels.md' : 'docs/eighth-labels.md')}>
+          期待値の決め方
+        </External>
         <a href="#results/unknown/seventh">
           第7回の結果 <ArrowUpRight size={13} aria-hidden />
         </a>

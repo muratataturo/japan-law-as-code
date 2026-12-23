@@ -1,0 +1,8 @@
+{"id":"hitachi-1","area":"道路の損傷と管理","title":"市道の穴で通行できない","tag":"issue","expected":[],"guides":["road-damage"],"note":"通行を妨げる道路の異状なので安全な通報方法を伝える。","gap":"個別の補修や出動"}
+{"id":"hitachi-2","area":"道路の損傷と管理","title":"隣接地の木が道路へ張り出している","tag":"issue","expected":[],"guides":["road-damage"],"note":"通行に支障があると明記されているため、道路の異状を知らせる先が役立つ。","gap":"民有地の樹木の撤去や剪定"}
+{"id":"hitachi-3","area":"道路の損傷と管理","title":"道路に置き去りの車を見つけた","tag":"issue","expected":[],"guides":[],"note":"第三者からの放置車両の連絡先が必要。違反者の反則金や使用者の納付手続ではない。","gap":"放置車両の通報と処理"}
+{"id":"hitachi-4","area":"道路の損傷と管理","title":"側溝のふたを開けられず清掃できない","tag":"scope","expected":[],"guides":[],"note":"地域の清掃支援や貸し出しの取扱いが必要。","gap":"管理する施設と自治会の清掃支援"}
+{"id":"hitachi-5","area":"道路の損傷と管理","title":"住宅への出入りに側溝のふたが必要","tag":"issue","expected":[],"guides":["road-construction"],"note":"道路側の乗入れ工事に伴う管理者承認の案内が部分的に使える。","gap":"公道の側溝かどうかと整備方法"}
+{"id":"hitachi-6","area":"道路の損傷と管理","title":"市が管理する街路灯の故障","tag":"issue","expected":[],"guides":["road-office"],"note":"市の管理と道路照明に関する故障の相談先が主題。","gap":"具体的な管理番号と対応"}
+{"id":"hitachi-7","area":"道路の損傷と管理","title":"市のカーブミラーの破損や向きの不具合","tag":"issue","expected":[],"guides":["road-office"],"note":"反射鏡の管理者へ場所を伝える案内がある。","gap":"現地の補修"}
+{"id":"hitachi-8","area":"道路の損傷と管理","title":"植栽用の区画に花を植えたい","tag":"context","expected":[],"guides":[],"note":"道路の用地か、管理者の許諾や継続使用があるか不明。","gap":"植樹桝の管理と利用条件"}
