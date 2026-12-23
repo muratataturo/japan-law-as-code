@@ -787,7 +787,7 @@ export const incidentExamples = [
     { requester: 'proxy' },
     'unmet',
     { web: 0 },
-    { ...source.online, note: '個人申請受付で当事者本人に限定する条件を使用。委任状があると仮定。' },
+    { ...source.online, note: 'センターのFAQで当事者本人に限定する条件を使用。委任状があると仮定。' },
   ),
   e(
     'crashnet',

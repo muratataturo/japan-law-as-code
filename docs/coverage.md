@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　296ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　303ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2643 件のうち、出典付きは 662 件です。公的設例 60 件、公的資料を基に設定した例 551 件、公表事例を再構成した例 51 件に分かれます。残り 1981 件は独自に作成しました。出典と補足資料は計 301 点です。
-- 収録した 1927 項のうち 926 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 9,550,547 件には、項目の欠落 10,689 件、入力エラー 250,402 件、個別確認 416,899 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 504 件です。TypeScript との比較は 2,422,038 行、延べ 2,663,322 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 460 種類中 460 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2729 件のうち、出典付きは 673 件です。公的設例 60 件、公的資料を基に設定した例 562 件、公表事例を再構成した例 51 件に分かれます。残り 2056 件は独自に作成しました。出典と補足資料は計 312 点です。
+- 収録した 1950 項のうち 936 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,275,051 件には、項目の欠落 10,740 件、入力エラー 257,857 件、個別確認 422,668 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 526 件です。TypeScript との比較は 2,508,957 行、延べ 2,750,241 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 479 種類中 479 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -209,6 +209,38 @@
 | [クーリング・オフ後の費用](https://muratataturo.github.io/japan-law-as-code/#rule/coolcost) | [特定商取引に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4) | [4 / 12](#coolcost) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolcost) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolcost) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolcost) |
 | [一方的に届いた商品の返還請求](https://muratataturo.github.io/japan-law-as-code/#rule/unordered) | [特定商取引に関する法律第59条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1) | [2 / 12](#unordered) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/unordered) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unordered) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unordered) |
 
+### 医療・介護
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [65歳の介護保険料の開始月](https://muratataturo.github.io/japan-law-as-code/#rule/careturn) | [介護保険法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1) | [3 / 12](#careturn) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/careturn) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/careturn) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/careturn) |
+| [資格喪失日からの国保加入](https://muratataturo.github.io/japan-law-as-code/#rule/nhistart) | [国民健康保険法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.7.1) | [1 / 10](#nhistart) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhistart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhistart) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhistart) |
+| [就職時に国保で受診できる最終日](https://muratataturo.github.io/japan-law-as-code/#rule/nhiexit) | [国民健康保険法第56条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.56.1) | [1 / 9](#nhiexit) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhiexit) |
+| [任意継続の最終日と資格喪失日](https://muratataturo.github.io/japan-law-as-code/#rule/volend) | [健康保険法第38条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.38.1) | [2 / 15](#volend) | [95,383](https://muratataturo.github.io/japan-law-as-code/#results/rule/volend) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/volend) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/volend) |
+| [健康保険の標準報酬月額](https://muratataturo.github.io/japan-law-as-code/#rule/standardpay) | [健康保険法第40条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.40.1) | [1 / 8](#standardpay) | [260](https://muratataturo.github.io/japan-law-as-code/#results/rule/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standardpay) |
+| [傷病手当金の待期と金額](https://muratataturo.github.io/japan-law-as-code/#rule/sick) | [健康保険法第99条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.99.1) | [1 / 8](#sick) | [31,585](https://muratataturo.github.io/japan-law-as-code/#results/rule/sick) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sick) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sick) |
+| [出産手当金の期間と金額](https://muratataturo.github.io/japan-law-as-code/#rule/maternity) | [健康保険法第102条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.102.1) | [1 / 7](#maternity) | [8,178](https://muratataturo.github.io/japan-law-as-code/#results/rule/maternity) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/maternity) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/maternity) |
+| [出産育児一時金](https://muratataturo.github.io/japan-law-as-code/#rule/baby) | [健康保険法第101条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.101.1) | [1 / 6](#baby) | [30](https://muratataturo.github.io/japan-law-as-code/#results/rule/baby) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/baby) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/baby) |
+| [健康保険給付の請求時効](https://muratataturo.github.io/japan-law-as-code/#rule/benefitlimit) | [健康保険法第193条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.193.1) | [1 / 7](#benefitlimit) | [48,225](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitlimit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitlimit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitlimit) |
+| [健康保険の任意継続](https://muratataturo.github.io/japan-law-as-code/#rule/voluntary) | [健康保険法第37条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.37.1) | [2 / 8](#voluntary) | [2,204](https://muratataturo.github.io/japan-law-as-code/#results/rule/voluntary) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/voluntary) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/voluntary) |
+| [退職後の国保加入の届出](https://muratataturo.github.io/japan-law-as-code/#rule/nhi) | [国民健康保険法施行規則第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1) | [1 / 6](#nhi) | [12,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhi) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhi) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhi) |
+| [75歳未満の医療費の負担割合](https://muratataturo.github.io/japan-law-as-code/#rule/copay) | [国民健康保険法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1) | [1 / 10](#copay) | [39,469](https://muratataturo.github.io/japan-law-as-code/#results/rule/copay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/copay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/copay) |
+| [後期高齢者医療の加入年齢](https://muratataturo.github.io/japan-law-as-code/#rule/seniorcover) | [高齢者の医療の確保に関する法律第50条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1) | [1 / 7](#seniorcover) | [272](https://muratataturo.github.io/japan-law-as-code/#results/rule/seniorcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/seniorcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/seniorcover) |
+| [後期高齢者医療の窓口負担](https://muratataturo.github.io/japan-law-as-code/#rule/seniorrate) | [高齢者の医療の確保に関する法律第67条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1) | [1 / 6](#seniorrate) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/seniorrate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/seniorrate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/seniorrate) |
+| [介護保険の加入区分](https://muratataturo.github.io/japan-law-as-code/#rule/carecover) | [介護保険法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1) | [1 / 8](#carecover) | [272](https://muratataturo.github.io/japan-law-as-code/#results/rule/carecover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carecover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carecover) |
+
+### 子育て
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [第2子以降の児童手当の増額月](https://muratataturo.github.io/japan-law-as-code/#rule/childmore) | [児童手当法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.9.1) | [1 / 14](#childmore) | [153,443](https://muratataturo.github.io/japan-law-as-code/#results/rule/childmore) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childmore) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childmore) |
+| [児童手当で上の子を数える条件](https://muratataturo.github.io/japan-law-as-code/#rule/childrank) | [児童手当法第6条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.2) | [2 / 18](#childrank) | [253,159](https://muratataturo.github.io/japan-law-as-code/#results/rule/childrank) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childrank) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childrank) |
+| [生計費の負担等が終わった後の児童手当の減額月](https://muratataturo.github.io/japan-law-as-code/#rule/childdrop) | [児童手当法第9条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.9.3) | [1 / 8](#childdrop) | [31,797](https://muratataturo.github.io/japan-law-as-code/#results/rule/childdrop) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childdrop) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childdrop) |
+| [児童手当の月額](https://muratataturo.github.io/japan-law-as-code/#rule/childamount) | [児童手当法第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1) | [1 / 9](#childamount) | [29,811](https://muratataturo.github.io/japan-law-as-code/#results/rule/childamount) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childamount) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childamount) |
+| [児童手当の年齢の区切り](https://muratataturo.github.io/japan-law-as-code/#rule/childage) | [児童手当法第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1) | [1 / 7](#childage) | [12,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childage) |
+| [児童手当の申請と開始月](https://muratataturo.github.io/japan-law-as-code/#rule/childrequest) | [児童手当法第8条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2) | [1 / 8](#childrequest) | [108,127](https://muratataturo.github.io/japan-law-as-code/#results/rule/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childrequest) |
+| [児童手当の支払月](https://muratataturo.github.io/japan-law-as-code/#rule/childmonth) | [児童手当法第8条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4) | [1 / 7](#childmonth) | [2,124](https://muratataturo.github.io/japan-law-as-code/#results/rule/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childmonth) |
+
 ### 所得税
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
@@ -349,31 +381,6 @@
 | [育児時短就業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/shortpay) | [雇用保険法第61条の12第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_12.6) | [3 / 10](#shortpay) | [48,190](https://muratataturo.github.io/japan-law-as-code/#results/rule/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/shortpay) |
 | [初回の育児休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/leavefile) | [雇用保険法施行規則第101条の30第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_30.1) | [1 / 7](#leavefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavefile) |
 | [介護休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/carefile) | [雇用保険法施行規則第101条の19第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_19.1) | [1 / 6](#carefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/carefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carefile) |
-
-### 医療・介護
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [健康保険の標準報酬月額](https://muratataturo.github.io/japan-law-as-code/#rule/standardpay) | [健康保険法第40条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.40.1) | [1 / 8](#standardpay) | [260](https://muratataturo.github.io/japan-law-as-code/#results/rule/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standardpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standardpay) |
-| [傷病手当金の待期と金額](https://muratataturo.github.io/japan-law-as-code/#rule/sick) | [健康保険法第99条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.99.1) | [1 / 8](#sick) | [31,585](https://muratataturo.github.io/japan-law-as-code/#results/rule/sick) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sick) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sick) |
-| [出産手当金の期間と金額](https://muratataturo.github.io/japan-law-as-code/#rule/maternity) | [健康保険法第102条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.102.1) | [1 / 7](#maternity) | [8,178](https://muratataturo.github.io/japan-law-as-code/#results/rule/maternity) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/maternity) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/maternity) |
-| [出産育児一時金](https://muratataturo.github.io/japan-law-as-code/#rule/baby) | [健康保険法第101条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.101.1) | [1 / 6](#baby) | [30](https://muratataturo.github.io/japan-law-as-code/#results/rule/baby) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/baby) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/baby) |
-| [健康保険給付の請求時効](https://muratataturo.github.io/japan-law-as-code/#rule/benefitlimit) | [健康保険法第193条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.193.1) | [1 / 7](#benefitlimit) | [48,225](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitlimit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitlimit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitlimit) |
-| [健康保険の任意継続](https://muratataturo.github.io/japan-law-as-code/#rule/voluntary) | [健康保険法第37条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.37.1) | [2 / 8](#voluntary) | [2,204](https://muratataturo.github.io/japan-law-as-code/#results/rule/voluntary) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/voluntary) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/voluntary) |
-| [退職後の国保加入の届出](https://muratataturo.github.io/japan-law-as-code/#rule/nhi) | [国民健康保険法施行規則第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1) | [1 / 6](#nhi) | [12,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhi) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhi) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhi) |
-| [75歳未満の医療費の負担割合](https://muratataturo.github.io/japan-law-as-code/#rule/copay) | [国民健康保険法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1) | [1 / 10](#copay) | [39,469](https://muratataturo.github.io/japan-law-as-code/#results/rule/copay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/copay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/copay) |
-| [後期高齢者医療の加入年齢](https://muratataturo.github.io/japan-law-as-code/#rule/seniorcover) | [高齢者の医療の確保に関する法律第50条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1) | [1 / 7](#seniorcover) | [272](https://muratataturo.github.io/japan-law-as-code/#results/rule/seniorcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/seniorcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/seniorcover) |
-| [後期高齢者医療の窓口負担](https://muratataturo.github.io/japan-law-as-code/#rule/seniorrate) | [高齢者の医療の確保に関する法律第67条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1) | [1 / 6](#seniorrate) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/seniorrate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/seniorrate) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/seniorrate) |
-| [介護保険の加入区分](https://muratataturo.github.io/japan-law-as-code/#rule/carecover) | [介護保険法第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1) | [1 / 8](#carecover) | [272](https://muratataturo.github.io/japan-law-as-code/#results/rule/carecover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carecover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carecover) |
-
-### 子育て
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [児童手当の月額](https://muratataturo.github.io/japan-law-as-code/#rule/childamount) | [児童手当法第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1) | [1 / 9](#childamount) | [29,811](https://muratataturo.github.io/japan-law-as-code/#results/rule/childamount) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childamount) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childamount) |
-| [児童手当の年齢の区切り](https://muratataturo.github.io/japan-law-as-code/#rule/childage) | [児童手当法第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1) | [1 / 7](#childage) | [12,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childage) |
-| [児童手当の申請と開始月](https://muratataturo.github.io/japan-law-as-code/#rule/childrequest) | [児童手当法第8条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2) | [1 / 8](#childrequest) | [108,127](https://muratataturo.github.io/japan-law-as-code/#results/rule/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childrequest) |
-| [児童手当の支払月](https://muratataturo.github.io/japan-law-as-code/#rule/childmonth) | [児童手当法第8条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4) | [1 / 7](#childmonth) | [2,124](https://muratataturo.github.io/japan-law-as-code/#results/rule/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childmonth) |
 
 ### 社会保険
 
@@ -841,6 +848,90 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### careturn
+
+**65歳の介護保険料の開始月**　[実装](../src/rules/households.ts#L66)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+同じ市区町村に住み続け、年度末まで通常の第1号被保険者となる場合。さいたま市等の月割りの例で、最初の年度の算定月を数えます。納付回数や金額、年金天引きの開始は別です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/careturn-may)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/careturn-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/careturn-invalid)
+- 出典付きの例　[5月1日生まれは4月分から](https://muratataturo.github.io/japan-law-as-code/#logs/public/careturn-may)　[参照資料](https://www.city.saitama.lg.jp/002/003/003/001/001/p117539.html)
+- 生成方法　1959〜2132年の全生年月日について、到達日の前月・前年度への移動を調べ、年度末までの月数を暦の表と照合
+- 各区分の件数と先頭の入力　[計算結果 63,552](https://muratataturo.github.io/japan-law-as-code/#probe/careturn/2)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/careturn/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/careturn/63554)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/careturn/63558)
+- Lean 照合 10,957 回　[care_on_first](../proofs/JapanLaw.lean#L3669)　[care_other_days](../proofs/JapanLaw.lean#L3673)　[care_year_bound](../proofs/JapanLaw.lean#L3677)　[care_april_cut](../proofs/JapanLaw.lean#L3683)
+
+### nhistart
+
+**資格喪失日からの国保加入**　[実装](../src/rules/households.ts#L123)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+職場の保険や被扶養者の資格を午前0時に失い、同日から市町村国保に入る場合。資格を失った日を含めて数えます。窓口の休み、国保組合や遡及の扱いは個別に確認します。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhistart-family)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhistart-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhistart-invalid)
+- 出典付きの例　[4月1日に家族の健康保険の扶養を外れる](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhistart-family)　[参照資料](https://www.city.tokyo-nakano.lg.jp/kurashi/hoken/tetsuduki/kanyu.html)
+- 生成方法　2024〜2197年の全資格喪失日を1日目として、月末・年末をまたぐ国保の14日目を比較
+- 各区分の件数と先頭の入力　[計算結果 63,553](https://muratataturo.github.io/japan-law-as-code/#probe/nhistart/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nhistart/63556)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/nhistart/63554)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/nhistart/63558)
+- Lean 照合 2,922 回　[nhi_start_inclusive](../proofs/JapanLaw.lean#L3688)　[nhi_bridge_retirement](../proofs/JapanLaw.lean#L3693)　[voluntary_no_gap](../proofs/JapanLaw.lean#L3719)
+
+### nhiexit
+
+**就職時に国保で受診できる最終日**　[実装](../src/rules/households.ts#L175)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.56.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+市町村国保から健康保険法の通常の被保険者・被扶養者となり、加入日から新しい保険の療養の給付を受けられる場合。転居、日雇特例、労災、給付の差額などは除きます。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhiexit-work)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhiexit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhiexit-invalid)
+- 出典付きの例　[就職先の保険が4月1日から使える](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhiexit-work)　[参照資料](https://www.town.hasami.lg.jp/kiji0031242/index.html)
+- 生成方法　2024〜2197年の全加入日について、国保での受診の末日と8条1項の翌日を独立に比較
+- 各区分の件数と先頭の入力　[計算結果 63,553](https://muratataturo.github.io/japan-law-as-code/#probe/nhiexit/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nhiexit/63556)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/nhiexit/63554)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/nhiexit/63558)
+- Lean 照合 2,922 回　[nhi_two_dates](../proofs/JapanLaw.lean#L3701)　[no_double_service_day](../proofs/JapanLaw.lean#L3706)
+
+### volend
+
+**任意継続の最終日と資格喪失日**　[実装](../src/rules/households.ts#L232)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.38.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+協会けんぽの任意継続で、選んだ理由だけで資格を失う場合。本人の申出は保険者の受理日、再就職は健康保険の資格取得日を使います。未納などの別の喪失事由は除きます。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/volend-wish)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/volend-unknown)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/volend-bad)
+- 出典付きの例　[3月の申し出を保険者が月内に受理](https://muratataturo.github.io/japan-law-as-code/#logs/public/volend-wish)　[参照資料](https://www.kyoukaikenpo.or.jp/shibu/iwate/public_relations/013/)
+- 生成方法　2024〜2110年の毎日に2年満了・本人申出・再就職の3事由を割り当て、最終日と資格喪失日を比較
+- 各区分の件数と先頭の入力　[計算結果 95,328](https://muratataturo.github.io/japan-law-as-code/#probe/volend/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/volend/95331)　[情報不足 13](https://muratataturo.github.io/japan-law-as-code/#probe/volend/95329)　[入力エラー 39](https://muratataturo.github.io/japan-law-as-code/#probe/volend/95333)
+- Lean 照合 8,766 回　[voluntary_end_reasons](../proofs/JapanLaw.lean#L3714)　[voluntary_no_gap](../proofs/JapanLaw.lean#L3719)　[voluntary_two_years](../proofs/JapanLaw.lean#L3725)
+
+### childmore
+
+**第2子以降の児童手当の増額月**　[実装](../src/rules/households.ts#L305)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+2024年10月以降、すでに受給している人が第2子以降の出生で増額の認定を請求する場合。通常の個人受給で資格が続き、自治体の15日特例の案内に沿い、休庁日等の調整を要しない例です。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/childmore-fifteen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/childmore-noapplication)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/childmore-before)
+- 出典付きの例　[6月末の出産で7月15日に額改定請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/childmore-fifteen)　[参照資料](https://www.city.dazaifu.lg.jp/site/navi/1700.html)
+- 生成方法　2024〜2043年の全出生日に請求前と前日から18日後までの請求を設定し、月末と15日目の交差を確認
+- 各区分の件数と先頭の入力　[計算結果 140,620](https://muratataturo.github.io/japan-law-as-code/#probe/childmore/5755)　[個別確認 5,482](https://muratataturo.github.io/japan-law-as-code/#probe/childmore/1)　[情報不足 9](https://muratataturo.github.io/japan-law-as-code/#probe/childmore/153406)　[入力エラー 7,332](https://muratataturo.github.io/japan-law-as-code/#probe/childmore/2)
+- Lean 照合 28,119 回　[raise_same_month](../proofs/JapanLaw.lean#L3733)　[raise_month_boundary](../proofs/JapanLaw.lean#L3737)　[raise_delayed](../proofs/JapanLaw.lean#L3741)　[raise_bounds](../proofs/JapanLaw.lean#L3746)　[drop_after_change](../proofs/JapanLaw.lean#L3782)
+
+### childrank
+
+**児童手当で上の子を数える条件**　[実装](../src/rules/households.ts#L401)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.2)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+2024年10月以降の国内の通常の個人受給。上の子1人について、18歳年度末までは認定済みの支給対象児童、それ以後は月を通じて生活状況が変わらない場合の順位を確認。手当額や増減の反映月、申請の受理は別です。
+
+- 公開ログ 18件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/childrank-works)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/childrank-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/childrank-before)
+- 出典付きの例　[就職済みでも日常の世話と生計費の負担あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/childrank-works)　[参照資料](https://www.city.hagi.lg.jp/soshiki/35/h69692.html)
+- 生成方法　2007〜2083年の全生年月日を4月2日から翌4月1日の集団に分け、18歳・22歳年度末前後の世話と生計費の条件を比較
+- 各区分の件数と先頭の入力　[条件を満たす 112,497](https://muratataturo.github.io/japan-law-as-code/#probe/childrank/1)　[条件に届かない 140,624](https://muratataturo.github.io/japan-law-as-code/#probe/childrank/3)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/childrank/253119)　[情報不足 9](https://muratataturo.github.io/japan-law-as-code/#probe/childrank/253126)　[入力エラー 24](https://muratataturo.github.io/japan-law-as-code/#probe/childrank/253127)
+- Lean 照合 29,216 回　[sibling_count_only](../proofs/JapanLaw.lean#L3755)　[sibling_child_limit](../proofs/JapanLaw.lean#L3761)　[sibling_at_cap](../proofs/JapanLaw.lean#L3766)　[sibling_before_april](../proofs/JapanLaw.lean#L3770)　[sibling_changes_total](../proofs/JapanLaw.lean#L3774)
+
+### childdrop
+
+**生計費の負担等が終わった後の児童手当の減額月**　[実装](../src/rules/households.ts#L517)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.9.3)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+2024年10月以降、年長の子への監護相当の世話や生計費の負担が終わり、額の減少とその事由の発生日を確認済みで、下の子の児童手当が続く場合。誕生日や年度末による変更を除きます。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/childdrop-march)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/childdrop-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/childdrop-invalid)
+- 出典付きの例　[3月に上の子が完全に自立し4月分から減額](https://muratataturo.github.io/japan-law-as-code/#logs/public/childdrop-march)　[参照資料](https://www.city.shizuoka.lg.jp/s2873/s009123.html)
+- 生成方法　2024〜2110年の全事由発生日から暦の翌月を求め、制度拡充の前後を照合
+- 各区分の件数と先頭の入力　[計算結果 31,502](https://muratataturo.github.io/japan-law-as-code/#probe/childdrop/275)　[個別確認 275](https://muratataturo.github.io/japan-law-as-code/#probe/childdrop/1)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/childdrop/31777)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/childdrop/31781)
+- Lean 照合 4,017 回　[sibling_changes_total](../proofs/JapanLaw.lean#L3774)　[drop_after_change](../proofs/JapanLaw.lean#L3782)　[drop_year_end](../proofs/JapanLaw.lean#L3786)
 
 ### resmatch
 
@@ -2152,7 +2243,7 @@
 
 ### standardpay
 
-**健康保険の標準報酬月額**　[実装](../src/rules/medical.ts#L149)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.40.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**健康保険の標準報酬月額**　[実装](../src/rules/medical.ts#L155)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.40.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 健康保険の算定対象の報酬月額を等級表に当てはめます。給与明細からの算定、定時決定・随時改定の可否や厚生年金は含めません。
 
@@ -2164,7 +2255,7 @@
 
 ### sick
 
-**傷病手当金の待期と金額**　[実装](../src/rules/medical.ts#L221)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.99.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**傷病手当金の待期と金額**　[実装](../src/rules/medical.ts#L227)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.99.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 健康保険本人の初回の連続休業。業務外の傷病による労務不能、同じ保険者で12か月以上、支給対象日は無報酬。中断、退職後、年金・出産手当金等との併給や通算上限にかかる場合を除きます。
 
@@ -2176,7 +2267,7 @@
 
 ### maternity
 
-**出産手当金の期間と金額**　[実装](../src/rules/medical.ts#L286)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.102.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**出産手当金の期間と金額**　[実装](../src/rules/medical.ts#L292)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.102.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 健康保険本人で支給要件を満たす出産。支給開始月まで12か月以上継続加入し、法定の全期間を出産のために無給で休んだ例です。出産日は産前に含めます。休業が一部のみ、退職後や他給付との調整は別途確認します。
 
@@ -2188,7 +2279,7 @@
 
 ### baby
 
-**出産育児一時金**　[実装](../src/rules/medical.ts#L354)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.101.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**出産育児一時金**　[実装](../src/rules/medical.ts#L360)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.101.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 協会けんぽの本人・被扶養者で妊娠85日以降の出産。2023年4月以降の額で、全員が同じ支給区分の例です。多胎では胎児数分。実際の窓口負担、直接支払後の差額や他の保険者独自の給付は含めません。
 
@@ -2200,7 +2291,7 @@
 
 ### benefitlimit
 
-**健康保険給付の請求時効**　[実装](../src/rules/medical.ts#L404)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.193.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**健康保険給付の請求時効**　[実装](../src/rules/medical.ts#L410)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.193.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 協会けんぽの通常の時効について2年の暦上の末日を示します。傷病手当金・出産手当金は日ごとに確認します。末日の休日・到達時刻、やむを得ない事情・時効の更新などの最終判断は保険者にご確認ください。
 
@@ -2212,7 +2303,7 @@
 
 ### voluntary
 
-**健康保険の任意継続**　[実装](../src/rules/medical.ts#L465)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.37.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**健康保険の任意継続**　[実装](../src/rules/medical.ts#L471)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.37.1)　[e-Gov](https://laws.e-gov.go.jp/law/211AC0000000070/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 協会けんぽを退職日の翌日から任意継続する場合の加入歴と申出期限です。船員保険・後期高齢者医療等を除きます。休日は土日祝と確認済みの2026年末〜2027年始を考慮し、臨時休業は含めません。
 
@@ -2224,7 +2315,7 @@
 
 ### nhi
 
-**退職後の国保加入の届出**　[実装](../src/rules/medical.ts#L555)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/333M50000100053/20261112_508M60000100153)　[一覧へ](#ルールから探す)
+**退職後の国保加入の届出**　[実装](../src/rules/medical.ts#L561)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthRules.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/333M50000100053/20261112_508M60000100153)　[一覧へ](#ルールから探す)
 
 退職翌日に勤務先の資格を失い、市町村国保に入る居住者。世帯主の届出の14日目を数えます。国保組合、転居、自治体独自の受付や閉庁日の扱いは別に確認します。
 
@@ -2232,11 +2323,11 @@
 - 出典付きの例　[9月末で退職して市の国民健康保険へ](https://muratataturo.github.io/japan-law-as-code/#logs/public/nhi-lost)　[参照資料](https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/hoken-nenkin/20211014092646834.html)
 - 生成方法　2000〜2032年の退職翌日と当日を含む14日目を月末・年末をまたいで照合。
 - 各区分の件数と先頭の入力　[計算結果 12,054](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12055)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12056)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/nhi/12057)
-- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L974)
+- Lean 照合 365 回　[alternatives_after_exit](../proofs/JapanLaw.lean#L974)　[nhi_bridge_retirement](../proofs/JapanLaw.lean#L3693)
 
 ### copay
 
-**75歳未満の医療費の負担割合**　[実装](../src/rules/medical.ts#L608)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**75歳未満の医療費の負担割合**　[実装](../src/rules/medical.ts#L614)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.42.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 市町村国保と健康保険の通常の保険診療の割合。75歳未満で後期高齢者医療の対象ではない場合です。所得区分は既に判定されたものを使い、子ども医療費助成・公費・高額療養費・端数処理を含めません。
 
@@ -2248,7 +2339,7 @@
 
 ### seniorcover
 
-**後期高齢者医療の加入年齢**　[実装](../src/rules/medical.ts#L686)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**後期高齢者医療の加入年齢**　[実装](../src/rules/medical.ts#L692)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.50.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 広域連合の区域内に住所があり適用除外がない例。65〜74歳の障害による加入は広域連合の認定が必要です。障害の程度は判定しません。
 
@@ -2260,7 +2351,7 @@
 
 ### seniorrate
 
-**後期高齢者医療の窓口負担**　[実装](../src/rules/medical.ts#L728)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+**後期高齢者医療の窓口負担**　[実装](../src/rules/medical.ts#L734)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/seniorHealth.67.1)　[e-Gov](https://laws.e-gov.go.jp/law/357AC0000000080/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
 
 後期高齢者医療に加入済みで広域連合が判定した所得区分から、保険診療の原則割合だけを示します。所得区分の推定、入院時の食事代、上限や公費負担を含めません。
 
@@ -2272,7 +2363,7 @@
 
 ### carecover
 
-**介護保険の加入区分**　[実装](../src/rules/medical.ts#L762)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**介護保険の加入区分**　[実装](../src/rules/medical.ts#L768)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)　[e-Gov](https://laws.e-gov.go.jp/law/409AC0000000123/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 市区町村に住所がある人の通常の被保険者区分を扱います。保険料の徴収開始月、要介護認定やサービスの利用条件は別です。
 
@@ -2284,7 +2375,7 @@
 
 ### childamount
 
-**児童手当の月額**　[実装](../src/rules/medical.ts#L807)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の月額**　[実装](../src/rules/medical.ts#L813)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 2024年10月分以降の通常の個人受給。出生順で数え、認定された年長のきょうだいも多子加算の順位に含めます。支給額が変わる月は認定済みの区分で入力してください。
 
@@ -2292,11 +2383,11 @@
 - 出典付きの例　[3歳未満と3歳以上が1人ずつ](https://muratataturo.github.io/japan-law-as-code/#logs/public/childamount-two)　[参照資料](https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai/)
 - 生成方法　3つの人数を0〜30人まで総当たり。年長順に一人ずつ第何子かを数え、月額を合算。
 - 各区分の件数と先頭の入力　[計算結果 29,791](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29792)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29793)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/childamount/29794)
-- Lean 照合 29,791 回　[counted_once](../proofs/JapanLaw.lean#L1025)　[child_amount_increment](../proofs/JapanLaw.lean#L1031)
+- Lean 照合 29,791 回　[counted_once](../proofs/JapanLaw.lean#L1025)　[child_amount_increment](../proofs/JapanLaw.lean#L1031)　[sibling_changes_total](../proofs/JapanLaw.lean#L3774)
 
 ### childage
 
-**児童手当の年齢の区切り**　[実装](../src/rules/medical.ts#L870)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の年齢の区切り**　[実装](../src/rules/medical.ts#L876)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 通常の個人受給について、現行法で生年月日から年齢の区切りだけを示します。将来の制度や受給資格を保証しません。第3子以降の額は3歳で変わりません。
 
@@ -2308,7 +2399,7 @@
 
 ### childrequest
 
-**児童手当の申請と開始月**　[実装](../src/rules/medical.ts#L929)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の申請と開始月**　[実装](../src/rules/medical.ts#L935)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 出生や転入に伴う通常の新規認定請求。出生日または前住所地の転出予定日と受理日を使います。現行制度で、やむを得ない事情や窓口の休日調整がなく、継続して資格がある場合の開始月です。
 
@@ -2320,7 +2411,7 @@
 
 ### childmonth
 
-**児童手当の支払月**　[実装](../src/rules/medical.ts#L987)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+**児童手当の支払月**　[実装](../src/rules/medical.ts#L993)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4)　[e-Gov](https://laws.e-gov.go.jp/law/346AC0000000073/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
 
 2024年10月分以降の通常の定期払い。未払分、初回、資格消滅等の例外を除きます。各自治体の具体的な振込日は含めません。
 
@@ -2608,7 +2699,7 @@
 
 ### schoolstart
 
-**小中学校の入学年度と義務教育の終期**　[実装](../src/rules/parenting.ts#L73)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/school.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000026/20260617_508AC0000000037)　[一覧へ](#ルールから探す)
+**小中学校の入学年度と義務教育の終期**　[実装](../src/rules/parenting.ts#L72)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/school.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000026/20260617_508AC0000000037)　[一覧へ](#ルールから探す)
 
 日本の学年暦で小学校を標準の6年で修了する場合の就学義務。入学式の日時、就学猶予・免除や海外での就学等は扱いません。
 
@@ -2620,7 +2711,7 @@
 
 ### nurseage
 
-**子の看護等休暇の年齢上限**　[実装](../src/rules/parenting.ts#L119)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**子の看護等休暇の年齢上限**　[実装](../src/rules/parenting.ts#L118)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 2025年4月からの年齢条件のみ。対象事由・年度の残日数・労使協定による除外は別に確認します。
 
@@ -2632,7 +2723,7 @@
 
 ### nursecause
 
-**子の看護等休暇を取る理由**　[実装](../src/rules/parenting.ts#L157)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**子の看護等休暇を取る理由**　[実装](../src/rules/parenting.ts#L156)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 2025年4月以降の取得事由だけを確認します。年齢・残日数・労使協定は別に確認し、会社独自の休暇は含めません。
 
@@ -2644,7 +2735,7 @@
 
 ### parententry
 
-**有期契約と育休の対象**　[実装](../src/rules/parenting.ts#L210)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**有期契約と育休の対象**　[実装](../src/rules/parenting.ts#L209)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 1歳未満の子を育てる日々雇用以外の労働者。契約期間と有効な労使協定による除外だけを確認します。
 
@@ -2656,7 +2747,7 @@
 
 ### parentparts
 
-**通常の育休の分割回数**　[実装](../src/rules/parenting.ts#L279)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**通常の育休の分割回数**　[実装](../src/rules/parenting.ts#L278)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.5.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 子1人について本人の1歳までの通常育休を数えます。産後パパ育休の回数は別枠です。
 
@@ -2668,7 +2759,7 @@
 
 ### parentend
 
-**育児休業の年齢別の最終日**　[実装](../src/rules/parenting.ts#L328)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児休業の年齢別の最終日**　[実装](../src/rules/parenting.ts#L327)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 各段階の要件を満たす場合の年齢による上限です。早期終了・両親の特例・給付期間や、延長の可否は含めません。
 
@@ -2680,7 +2771,7 @@
 
 ### parentplus
 
-**パパ・ママ育休プラスの最終日**　[実装](../src/rules/parenting.ts#L379)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9_6.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**パパ・ママ育休プラスの最終日**　[実装](../src/rules/parenting.ts#L378)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.9_6.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 配偶者の取得初日と本人の開始日を照合し、本人の既取得日数と年齢の両方で上限を計算します。分割可否、他の延長、支給額は別です。
 
@@ -2692,7 +2783,7 @@
 
 ### parentnotice
 
-**育休の申出日と開始予定日**　[実装](../src/rules/parenting.ts#L481)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.6.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育休の申出日と開始予定日**　[実装](../src/rules/parenting.ts#L480)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.6.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 通常の新規申出、各年齢到達日までに行う延長申出または法定の繰上げ事由がある新規申出を対象とします。申出の失効や給付期限の判定は含みません。
 
@@ -2704,7 +2795,7 @@
 
 ### shortshift
 
-**育児短時間勤務と所定労働時間**　[実装](../src/rules/parenting.ts#L552)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児短時間勤務と所定労働時間**　[実装](../src/rules/parenting.ts#L551)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 3歳未満の子を養育する労働者の1日の所定労働時間だけを比較します。賃金・給付金や会社独自の制度を除きます。
 
@@ -2716,7 +2807,7 @@
 
 ### flexwork
 
-**育児と両立できる働き方の選択肢**　[実装](../src/rules/parenting.ts#L603)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児と両立できる働き方の選択肢**　[実装](../src/rules/parenting.ts#L602)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 2025年10月以降。会社の整備する措置の種類数を確認します。個別の対象判定、意見聴取や周知の履行は含みません。
 
@@ -2728,7 +2819,7 @@
 
 ### flexremote
 
-**育児のテレワーク措置の日数**　[実装](../src/rules/parenting.ts#L669)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+**育児のテレワーク措置の日数**　[実装](../src/rules/parenting.ts#L668)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
 
 3歳から就学前の子がいる労働者向けの5種類のうち、会社が在宅勤務等を選んだ場合。週5日勤務の月日数だけを確認します。
 
@@ -2740,7 +2831,7 @@
 
 ### flexdays
 
-**養育両立支援休暇の年日数**　[実装](../src/rules/parenting.ts#L692)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.4)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+**養育両立支援休暇の年日数**　[実装](../src/rules/parenting.ts#L691)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.75_3.4)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
 
 3歳から就学前向けの柔軟な働き方にこの措置を選んだ場合の年日数。年休・看護休暇・介護休暇との合算はできません。
 
@@ -2752,7 +2843,7 @@
 
 ### familyexempt
 
-**育児・介護の残業免除の期間**　[実装](../src/rules/parenting.ts#L728)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_8.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児・介護の残業免除の期間**　[実装](../src/rules/parenting.ts#L727)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.16_8.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 所定外労働の制限を請求する期間を月単位で比較します。法定時間外の上限とは別で、同じ期間に重ねて請求できません。
 
@@ -2764,7 +2855,7 @@
 
 ### familyhours
 
-**育児・介護中の時間外労働の制限**　[実装](../src/rules/parenting.ts#L774)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児・介護中の時間外労働の制限**　[実装](../src/rules/parenting.ts#L773)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.17.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 適法な請求に基づく制限期間中の法定時間外労働だけを比較します。期間をまたぐ按分、所定外の免除や36協定の適否は含みません。
 
@@ -2776,7 +2867,7 @@
 
 ### familynight
 
-**育児・介護の深夜業制限**　[実装](../src/rules/parenting.ts#L834)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.19.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児・介護の深夜業制限**　[実装](../src/rules/parenting.ts#L833)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.19.2)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 22時から翌5時までの深夜業を制限する請求期間を月単位で確認します。深夜割増賃金の算定や勤務全体の免除は扱いません。
 
@@ -2788,7 +2879,7 @@
 
 ### parentpublish
 
-**育児休業の取得状況を公表する義務**　[実装](../src/rules/parenting.ts#L876)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.22_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**育児休業の取得状況を公表する義務**　[実装](../src/rules/parenting.ts#L875)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.22_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 2025年4月以降に開始する事業年度で、常時雇用する人数を事業主単位で確認します。実際の取得率の計算や他法の義務は含みません。
 
@@ -2800,7 +2891,7 @@
 
 ### careoptions
 
-**介護のための短時間勤務等の期間と回数**　[実装](../src/rules/parenting.ts#L917)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
+**介護のための短時間勤務等の期間と回数**　[実装](../src/rules/parenting.ts#L916)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/familycare.23.3)　[e-Gov](https://laws.e-gov.go.jp/law/403AC0000000076/20261001_507AC0000000063)　[一覧へ](#ルールから探す)
 
 要介護状態の対象家族1人ごとに、利用開始から連続して使える期間と利用回数を確認します。介護休業や費用助成等は別です。
 
@@ -2812,7 +2903,7 @@
 
 ### careinfo
 
-**40歳の介護制度の情報提供期間**　[実装](../src/rules/parenting.ts#L954)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.69_13.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
+**40歳の介護制度の情報提供期間**　[実装](../src/rules/parenting.ts#L953)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/childcareRule.69_13.1)　[e-Gov](https://laws.e-gov.go.jp/law/403M50002000025/20261001_508M60000100018)　[一覧へ](#ルールから探す)
 
 2025年4月以降、継続雇用中の労働者の情報提供期間です。月初からの1年の事業年度を扱います。介護に直面した申出後の個別周知は別です。
 

@@ -35,6 +35,7 @@ import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
+import { householdIds } from '../../router/households.ts'
 import { lifeRequests } from '../../router/life.ts'
 import { residentCases } from '../../router/resident-cases.ts'
 import { compareLocalRate } from '../../router/resident-context.ts'
@@ -362,6 +363,10 @@ export function topicsFor(question: string): Intake {
   const life = lifeRequests(s)
   medicalTopics(s, topics, notices, withheld, life)
   successionTopics(s, topics, notices, withheld)
+  // Per-sentence matches cannot lose the scope of an earlier sentence.
+  // For example, a work injury followed by an insurance question is not a
+  // request to calculate the final day of coverage after changing jobs.
+  for (const id of householdIds) if (!life.hints.has(id) && topics.has(id)) life.stop.add(id)
   for (const id of life.stop) {
     topics.delete(id)
     if (!withheld.includes(id)) withheld.push(id)

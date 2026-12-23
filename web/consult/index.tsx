@@ -44,6 +44,8 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { householdIds } from '../../src/router/households.ts'
+import { HouseholdHeadline, HouseholdResult, HouseholdSources } from './household-result.tsx'
 import { FundResult } from './fund-result.tsx'
 import { AverageResult } from './average-result.tsx'
 import { LectureHeadline, LectureResult } from './lecture-result.tsx'
@@ -291,7 +293,9 @@ function Closing({
           />
         )}
         <h2 tabIndex={-1} data-ask-focus>
-          {rule.id === 'renewwindow' ? (
+          {householdIds.has(rule.id) ? (
+            <HouseholdHeadline title={decision.headline} />
+          ) : rule.id === 'renewwindow' ? (
             <RenewalHeadline decision={decision} />
           ) : rule.id === 'lessonfee' ? (
             <LectureHeadline decision={decision} />
@@ -330,6 +334,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
       <AverageResult facts={session.facts} decision={decision} change={change} />
       <LectureResult facts={session.facts} decision={decision} change={change} />
@@ -338,7 +343,9 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {accidentIds.has(rule.id) ? (
+      {householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (
+        <HouseholdSources rule={rule} decision={decision} open={open} />
+      ) : accidentIds.has(rule.id) ? (
         <AccidentAnswer key={rule.id} rule={rule} facts={session.facts} decision={decision} open={open} />
       ) : (
         <References ids={decision.refs} mode={stage === 'review' ? 'review' : 'result'} open={open} />

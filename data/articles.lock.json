@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 160,
-    "articles": 28215,
-    "paragraphs": 68342,
-    "ranges": 152,
-    "withLayout": 494
+    "laws": 161,
+    "articles": 28240,
+    "paragraphs": 68400,
+    "ranges": 153,
+    "withLayout": 495
   },
   "entries": [
     {
@@ -2487,6 +2487,20 @@
       "withLayout": 43,
       "sha256": "60eb8a0d87d3a56ed2d9950e890da20002095e8b988e7aba5a39ec7a4dc65f01",
       "bytes": 777567
+    },
+    {
+      "key": "childPayRules",
+      "id": "346M50000100033",
+      "title": "児童手当法施行規則",
+      "revision": "346M50000100033_20250401_507M60000002035",
+      "effectiveFrom": "2025-04-01",
+      "aliases": [],
+      "articles": 25,
+      "paragraphs": 58,
+      "ranges": 1,
+      "withLayout": 1,
+      "sha256": "b185ff267f039c7474feb82864e6b4a9b6c00011438748af1b9c2b3a283edb46",
+      "bytes": 36029
     }
   ]
 }

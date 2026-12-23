@@ -130,7 +130,14 @@ export function medicalTopics(
       !/加入期限|加入条件|[何0-9]+日以内|何か月以上|いつまでに|申出期限|加入の届出|切り?替えの?期限/.test(s)
     )
       drop('nhi', 'voluntary')
-    if (!life.hints.has('nhi') && !life.guides.has('switch-health') && !life.stop.has('nhi'))
+    if (
+      !life.hints.has('nhi') &&
+      !life.guides.has('switch-health') &&
+      !life.stop.has('nhi') &&
+      !life.hints.has('volend') &&
+      !life.hints.has('nhiexit') &&
+      !life.hints.has('nhistart')
+    )
       note(
         '退職後の保険料の比較、減免や脱退の手続きは計算できません。通常の加入条件や届出期限を確認できます。',
       )

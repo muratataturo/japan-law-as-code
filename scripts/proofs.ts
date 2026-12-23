@@ -1611,6 +1611,59 @@ function compare(line: string) {
       )
       break
     }
+    case 'careturn': {
+      const a = decide(kind, { applicability, born: iso(x) })
+      assert.deepEqual(a.values, { reached: iso(y), start: iso(z), end: iso(u), months: v }, line)
+      break
+    }
+    case 'nhistart': {
+      const a = decide(kind, { applicability, lostOn: iso(x) })
+      assert.deepEqual(a.values, { start: iso(x), day14: iso(y) }, line)
+      break
+    }
+    case 'nhiexit': {
+      const a = decide(kind, { applicability, joinedOn: iso(x) })
+      assert.deepEqual(a.values, { lastUse: iso(y), switchOn: iso(x), statutoryLoss: iso(z) }, line)
+      break
+    }
+    case 'volend': {
+      const a = decide(kind, {
+        applicability: ['expires', 'request', 'employee'][x],
+        [['volFrom', 'acceptedOn', 'joinedOn'][x]]: iso(y),
+      })
+      assert.deepEqual(a.values, { lastUse: iso(z), lostOn: iso(u) }, line)
+      break
+    }
+    case 'childmore': {
+      const a = decide(kind, { applicability, born: iso(x), applied: iso(y) })
+      assert.deepEqual(a.values, { fifteenth: iso(z), exception: u, first: iso(v) }, line)
+      break
+    }
+    case 'childrank': {
+      const a = decide(kind, {
+        applicability,
+        born: iso(x),
+        coveredDay: iso(y),
+        dailyCare: z ? 'yes' : 'no',
+        livingCosts: u ? 'yes' : 'no',
+      })
+      equal(a.status, v ? 'met' : 'unmet')
+      assert.deepEqual(
+        a.values,
+        {
+          last: iso(Number(raw[5])),
+          siblingEnd: iso(Number(raw[6])),
+          counted: Number(v > 0),
+          paidChild: Number(v === 1),
+          sibling: Number(v === 2),
+        },
+        line,
+      )
+      break
+    }
+    case 'childdrop':
+      equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
+      break
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2701,6 +2754,13 @@ try {
   assert.equal(counts.resqual, 23580)
   assert.equal(counts.resmove, 3)
   assert.equal(counts.resadjust, 29565)
+  assert.equal(counts.careturn, 10957)
+  assert.equal(counts.nhistart, 2922)
+  assert.equal(counts.nhiexit, 2922)
+  assert.equal(counts.volend, 8766)
+  assert.equal(counts.childmore, 28119)
+  assert.equal(counts.childrank, 29216)
+  assert.equal(counts.childdrop, 4017)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

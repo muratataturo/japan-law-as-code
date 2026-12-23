@@ -2,6 +2,9 @@ import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
+  publishedPage,
+  accidentFaq,
+  supportPage,
   workFontPages,
   restoreContactCache,
   exitFaq,
@@ -64,6 +67,8 @@ const lunchChanges: string[] = []
 const deliveries: string[] = []
 const comparisonSizes = new Map<string, number>()
 function sameDelivery(base: Row, other: Row) {
+  if (base.url === other.url && (base.url === accidentFaq || base.url === supportPage))
+    return !!base.deliverySha256 && base.deliverySha256 === other.deliverySha256
   const bytes = comparisonSizes.get(other.url) ?? other.bytes
   return deliveryOnly(base, { ...other, bytes })
 }
@@ -118,10 +123,11 @@ function checkLock(value: unknown): asserts value is { checkedOn: string; docume
   assert.ok('documents' in value && Array.isArray(value.documents) && value.documents.length === refs.length)
   value.documents.forEach((row, index) => {
     const { type, bytes, sha256, htmlTitle, deliverySha256, ...rest } = row
-    if (refs[index].url === exitFaq || workFontPages.has(refs[index].url)) assert.ok(deliverySha256)
+    if ([exitFaq, accidentFaq, supportPage].includes(refs[index].url) || workFontPages.has(refs[index].url))
+      assert.ok(deliverySha256)
     if (deliverySha256 !== undefined) {
       assert.ok(
-        refs[index].url === exitFaq ||
+        [exitFaq, accidentFaq, supportPage].includes(refs[index].url) ||
           workFontPages.has(refs[index].url) ||
           new URL(refs[index].url).origin === 'https://www.kyoukaikenpo.or.jp',
       )
@@ -191,7 +197,10 @@ async function inspect(ref: Ref): Promise<Row> {
   }
   const comparison = ref.url === exitFaq ? restoreContactCache(ref.url, sample) : sample
   if (ref.url === exitFaq && sample.length === bytes) comparisonSizes.set(ref.url, comparison.length)
-  const deliverySha256 = sample.length === bytes ? deliveryDigest(ref.url, comparison) : undefined
+  const deliverySha256 =
+    sample.length === bytes
+      ? (publishedPage(ref.url, comparison) ?? deliveryDigest(ref.url, comparison))
+      : undefined
   return { ...ref, type, bytes, sha256, htmlTitle, ...(deliverySha256 ? { deliverySha256 } : {}) }
 }
 async function scan() {
@@ -288,11 +297,15 @@ if (online) {
     if (result !== 'identical' && sameDelivery(ref, other)) {
       deliveries.push(ref.url)
       console.warn(
-        ref.url === exitFaq
-          ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
-          : workFontPages.has(ref.url)
-            ? '厚生労働省のフォント定義484件の順序以外は一致。HTML全体には差分'
-            : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
+        ref.url === accidentFaq
+          ? 'センターFAQの非表示フォーム値だけが異なります。HTML全体には差分'
+          : ref.url === supportPage
+            ? '静岡市の末尾の配信タグだけが異なります。HTML全体には差分'
+            : ref.url === exitFaq
+              ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
+              : workFontPages.has(ref.url)
+                ? '厚生労働省のフォント定義484件の順序以外は一致。HTML全体には差分'
+                : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
         ref.url,
         other.sha256,
       )

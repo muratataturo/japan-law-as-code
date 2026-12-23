@@ -14,7 +14,7 @@ const groups: Record<string, [string, string]> = {
   ],
   child: [
     '子育て・学校',
-    'childPay childBasic childWelfare childAbuse singleParent supportService school schoolhealth schoolRule familycare childcareRule employment employmentRules civil age domestic',
+    'childPay childPayRules childBasic childWelfare childAbuse singleParent supportService school schoolhealth schoolRule familycare childcareRule employment employmentRules civil age domestic',
   ],
   work: [
     '仕事・雇用',

@@ -10,6 +10,9 @@ import { restorePoliceLinks } from '../scripts/police-links.ts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
+  accidentFaq,
+  supportPage,
+  publishedPage,
   bellPage,
   bellPageDigest,
   deliveryDigest,
@@ -623,4 +626,43 @@ test('転出届FAQは指定したスクリプトの配信値だけを戻して�
   assert.equal(restore(body('a/-dcf')), undefined)
   assert.equal(restore(Buffer.concat([sample, sample])), undefined)
   assert.notDeepEqual(restore(Buffer.from(sample.toString().replace('本文', '変更'))), base)
+})
+
+test('交通事故証明書のFAQで観測した一つの非表示フォーム値だけを比較から分ける', () => {
+  const digest = (html: string, url = accidentFaq) => publishedPage(url, Buffer.from(html))
+  const template = (val: string) =>
+    '<p>証明書の申請</p><input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="' + val + '" />'
+  const a = template('A'.repeat(127392)),
+    b = template('b'.repeat(128452))
+  assert.ok(digest(a))
+  assert.equal(digest(a), digest(b))
+  assert.notEqual(digest(a), digest(b.replace('申請', '再申請')))
+  for (const x of [
+    a + a,
+    a.replace('hidden', 'text'),
+    a.replace('AAAA', 'AA<A'),
+    a.replace('AAAA', 'AAA'),
+    a.replace('id="__', 'id="_'),
+  ])
+    assert.equal(digest(x), undefined)
+  assert.equal(digest(a, accidentFaq + '?draft'), undefined)
+})
+test('静岡市の児童手当のページで末尾に一つだけ付いた配信タグを本文から分ける', () => {
+  const digest = (html: string, url = supportPage) => publishedPage(url, Buffer.from(html))
+  const script =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=1234" async></script>'
+  const page = (s: string) => '<html><body>生計費を負担' + s + '</body>\n</html>\n'
+  const a = page(script)
+  assert.ok(digest(a))
+  assert.equal(digest(a), digest(page('')))
+  assert.equal(digest(a), digest(a.replace('1&cb=1234', '2&cb=0')))
+  assert.notEqual(digest(a), digest(a.replace('負担', '分担')))
+  for (const s of [
+    script + script,
+    script + '追加',
+    script.replace('ns=1', 'ns=3'),
+    script.replace('1234', '123x'),
+  ])
+    assert.equal(digest(page(s)), undefined)
+  assert.equal(digest(a, supportPage + '?draft'), undefined)
 })

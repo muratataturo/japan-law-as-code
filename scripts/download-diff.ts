@@ -323,3 +323,32 @@ export function bellPageDigest(url: string, data: Buffer) {
   }
   return createHash('sha256').update(html, 'latin1').digest('hex')
 }
+
+// Two reviewed public pages vary outside their published answers. Preserve
+// the hash of the wire response on every fetch. This second digest is for
+// diagnostics on the exact URL, layout, and delivery fields observed here.
+export const accidentFaq = 'https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx'
+export const supportPage = 'https://www.city.shizuoka.lg.jp/s2873/s009123.html'
+export function publishedPage(url: string, bytes: Buffer) {
+  if (url !== accidentFaq && url !== supportPage) return
+  const source = bytes.toString('latin1')
+  let body: string
+  if (url === accidentFaq) {
+    const key = 'name="__VIEWSTATE"'
+    const field = '<input type="hidden" ' + key + ' id="__VIEWSTATE" value="'
+    const i = source.indexOf(field)
+    if (i < 0 || source.split(key).length !== 2) return
+    const start = i + field.length
+    const end = source.indexOf('" />', start)
+    if (end < 0 || ![127392, 128452].includes(end - start)) return
+    if (!/^[a-zA-Z0-9+/]+={0,2}$/.test(source.slice(start, end))) return
+    body = source.slice(0, start) + '*' + source.slice(end)
+  } else {
+    const tag =
+      /<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=[12]&cb=\d{1,12}" async><\/script>(?=<\/body>\s*<\/html>\s*$)/
+    if (source.split('/_Incapsula_Resource?').length > 2 || !/<\/body>\s*<\/html>\s*$/.test(source)) return
+    body = source.replace(tag, '')
+    if (body.includes('/_Incapsula_Resource?')) return
+  }
+  return createHash('sha256').update(body, 'latin1').digest('hex')
+}

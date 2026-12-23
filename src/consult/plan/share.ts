@@ -95,6 +95,12 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (from === 'volend' && dest === 'nhistart' && target?.applicability === 'standard')
+    return {
+      kind: 'result' as const,
+      keys: ['lostOn'],
+      condition: '任意継続の資格喪失日を通知書で確認し、同じ人がその日から市町村国保に入る場合だけ使います。',
+    }
   if (from === 'resprior' && dest === 'respension' && target?.applicability === 'standard')
     return {
       kind: 'result' as const,
@@ -125,6 +131,7 @@ export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
     'schoolstart',
     'nurseage',
     'childage',
+    'childmore',
     'parentend',
     'parentplus',
     'benefitend',

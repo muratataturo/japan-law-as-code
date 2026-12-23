@@ -3658,4 +3658,133 @@ theorem pension_adjust_fixed (updated oct dec feb : Nat) :
     unchanged + (updated - unchanged) = updated + (unchanged - updated) ∧
     (updated - unchanged = 0 ∨ unchanged - updated = 0) := by omega
 
+-- Indices start at January = 12*y.  Dates and receipt of applications are
+-- facts, not conclusions of these theorems. Each implication is scoped
+-- to ordinary recipients and a single confirmed reason for a change.
+def careMonth (bornIndex d : Nat) : Nat :=
+  bornIndex + 65 * 12 - (if d = 1 then 1 else 0)
+
+def careMonthsLeft (m : Nat) := 12 - ((m + 9) % 12)
+
+theorem care_on_first (m : Nat) :
+    careMonth m 1 + 1 = careMonth m 2 := by
+  simp [careMonth]
+
+theorem care_other_days (m d : Nat) (h : 1 < d) :
+    careMonth m d = m + 780 := by
+  simp [careMonth, show d ≠ 1 by omega]
+
+theorem care_year_bound (m : Nat) :
+    1 ≤ careMonthsLeft m ∧ careMonthsLeft m ≤ 12 ∧
+    (m + careMonthsLeft m) % 12 = 3 := by
+  unfold careMonthsLeft
+  omega
+
+theorem care_april_cut (y : Nat) :
+    careMonthsLeft (careMonth (y*12+3) 1) = 1 ∧
+    careMonthsLeft (careMonth (y*12+3) 2) = 12 := by
+  simp [careMonth, careMonthsLeft] <;> omega
+
+theorem nhi_start_inclusive (lost : Nat) :
+    inclusiveEnd lost 14 = lost + 13 ∧ inclusiveEnd lost 14 + 1 - lost = 14 := by
+  unfold inclusiveEnd
+  omega
+
+theorem nhi_bridge_retirement (retired : Nat) :
+    inclusiveEnd (retired+1) 14 = afterRetirement retired 14 := by
+  unfold inclusiveEnd afterRetirement
+  omega
+
+def finalNhiUse (joined : Nat) := joined - 1
+def statutoryNhiLoss (joined : Nat) := joined + 1
+
+theorem nhi_two_dates (joined : Nat) (h : 0 < joined) :
+    finalNhiUse joined + 1 = joined ∧ statutoryNhiLoss joined = finalNhiUse joined + 2 := by
+  unfold finalNhiUse statutoryNhiLoss
+  omega
+
+theorem no_double_service_day (joined atDay : Nat) (h : 0 < joined) :
+    atDay ≤ finalNhiUse joined ↔ atDay < joined := by
+  unfold finalNhiUse
+  omega
+
+def voluntaryLoss (kind full lastOfRequest joined : Nat) :=
+  if kind = 0 then full + 1 else if kind = 1 then lastOfRequest + 1 else joined
+
+theorem voluntary_end_reasons (f r j : Nat) :
+    voluntaryLoss 0 f r j = f + 1 ∧ voluntaryLoss 1 f r j = r + 1 ∧
+    voluntaryLoss 2 f r j = j := by
+  simp [voluntaryLoss]
+
+theorem voluntary_no_gap (k f r j : Nat) (h : 0 < j) :
+    let lost := voluntaryLoss k f r j
+    lost - 1 + 1 = lost ∧ inclusiveEnd lost 14 = lost - 1 + 14 := by
+  simp only [voluntaryLoss, inclusiveEnd]
+  split <;> simp_all <;> split <;> omega
+
+theorem voluntary_two_years (base n d : Nat) (hb : 0 < base) (hd : 0 < d) :
+    voluntaryLoss 0 (monthEnd base n d) 0 0 = base + min (d-1) n := by
+  simp [voluntaryLoss,monthEnd]
+  omega
+
+def raisedFrom (bornMonth filedMonth sentAfter : Nat) : Nat :=
+  if bornMonth < filedMonth ∧ sentAfter ≤ 15 then bornMonth + 1 else filedMonth + 1
+
+theorem raise_same_month (m n : Nat) :
+    raisedFrom m m n = m + 1 := by
+  simp [raisedFrom]
+
+theorem raise_month_boundary (m : Nat) :
+    raisedFrom m (m+1) 15 = m + 1 ∧ raisedFrom m (m+1) 16 = m + 2 := by
+  simp [raisedFrom]
+
+theorem raise_delayed (m f n : Nat) (h : 15 < n) :
+    raisedFrom m f n = f + 1 := by
+  unfold raisedFrom
+  split <;> omega
+
+theorem raise_bounds (m f n : Nat) (h : m ≤ f) :
+    m < raisedFrom m f n ∧ raisedFrom m f n ≤ f + 1 := by
+  unfold raisedFrom
+  split <;> omega
+
+-- 0 = outside, 1 = recipient child, 2 = counted for birth order only.
+def siblingBand (t last cap : Nat) (care living : Bool) :=
+  if t ≤ last then 1 else if t ≤ cap ∧ care = true ∧ living = true then 2 else 0
+
+theorem sibling_count_only (t last cap : Nat) (care living : Bool) :
+    siblingBand t last cap care living = 2 ↔
+      last < t ∧ t ≤ cap ∧ care = true ∧ living = true := by
+  unfold siblingBand
+  split <;> simp_all <;> omega
+
+theorem sibling_child_limit (t last cap : Nat) (care living : Bool) :
+    siblingBand t last cap care living = 1 ↔ t ≤ last := by
+  unfold siblingBand
+  split <;> simp_all <;> split <;> omega
+
+theorem sibling_at_cap (last cap : Nat) (h : last < cap) :
+    siblingBand cap last cap true true = 2 ∧ siblingBand (cap+1) last cap true true = 0 := by
+  simp [siblingBand, show ¬ cap ≤ last by omega,show ¬ cap+1 ≤ last by omega]
+
+theorem sibling_before_april (y : Nat) :
+    schoolYear y 4 1 + 22 = schoolYear y 4 2 + 21 := by
+  simp [schoolYear]
+
+theorem sibling_changes_total (p a b : Nat) :
+    childTotal p a b ≤ childTotal (p+1) a b ∧
+    childTotal (p+1) a b ≤ childTotal p a b + 20000 := by
+  unfold childTotal laterChildren olderRegular youngRegular
+  omega
+
+def reducedFrom (changedMonth : Nat) := changedMonth + 1
+
+theorem drop_after_change (m : Nat) :
+    reducedFrom m = raisedFrom m m 0 ∧ m < reducedFrom m := by
+  simp [raisedFrom, reducedFrom]
+
+theorem drop_year_end (y : Nat) : reducedFrom (12*y+11) = 12*(y+1) := by
+  unfold reducedFrom
+  omega
+
 end JapanLaw

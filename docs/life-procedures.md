@@ -4,6 +4,8 @@
 
 <p><img src="screenshots/life-health.png" width="246" alt="退職後の健康保険を申し出る先と期限の一覧"> <img src="screenshots/life-coverage.png" width="246" alt="医療費を全額支払った場合に受診時の加入先を質問"> <img src="screenshots/life-receipts.png" width="246" alt="国保を選んだ後に現れる書類のチェック欄と公的資料へのリンク"></p>
 
+[加入・脱退と手当の開始月の例](households.md)では、任意継続の満了日、国保の届出の14日目、児童手当の増額請求の15日目を画面で確認できます。
+
 ## どこへいつまでに届けるか
 
 > 会社を辞めて健康保険の資格を失った。どこで手続きする？

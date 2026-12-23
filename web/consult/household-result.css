@@ -1,0 +1,368 @@
+.ask-result:has(+ :is(.fiscal-year, .policy-switch, .household-dates, .household-rank)) h2 {
+  text-wrap: balance;
+  font-variant-numeric: tabular-nums;
+}
+.fiscal-year,
+.policy-switch,
+.household-dates,
+.household-rank {
+  --green: #105b48;
+  --bg: #ebf5ef;
+  container: calendar / inline-size;
+  margin: 14px 0;
+  padding: clamp(13px, 2.1vw, 22px);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  color: var(--ink);
+  background: #fff;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.fiscal-year header,
+.fiscal-year h3,
+.household-dates h3,
+.household-rank h3,
+.fiscal-year p,
+.household-rank dl > div,
+.household-dates dl > div,
+.household-law summary,
+.household-law .external {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.fiscal-year h3,
+.household-dates h3,
+.household-rank h3 {
+  font: inherit;
+  font-weight: 720;
+  font-size: 15px;
+  color: var(--ink);
+  margin: 0;
+}
+.fiscal-year h3 svg,
+.household-dates h3 svg,
+.household-rank h3 svg {
+  color: var(--green);
+}
+.fiscal-year header,
+.household-rank dl > div,
+.household-dates dl > div {
+  justify-content: space-between;
+}
+.fiscal-year header strong {
+  font-size: 13px;
+  color: var(--green);
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: var(--bg);
+}
+.fiscal-year .premium-months {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+}
+.premium-months li {
+  display: grid;
+  gap: 6px;
+  place-items: center;
+  min-width: 0;
+  color: #586963;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.premium-months li[data-included='true'] {
+  color: var(--green);
+  font-weight: 750;
+}
+.premium-months li small {
+  font-size: 11px;
+  margin-left: 1px;
+}
+.premium-months i {
+  width: 100%;
+  height: 14px;
+  background: #ecf0ed;
+  border-radius: 3px;
+  display: grid;
+  place-items: center;
+}
+.premium-months li[data-included='true'] i {
+  background: #13725a;
+}
+.premium-months b,
+.fiscal-year p i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+.fiscal-year p i {
+  background: #13725a;
+}
+.fiscal-year p,
+.policy-switch p,
+.household-rank p,
+.household-dates p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.fiscal-year p {
+  border-top: 1px solid var(--line);
+  padding-top: 11px;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 2px;
+}
+.fiscal-year p time {
+  margin-left: auto;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--ink);
+}
+.policy-switch > div,
+.rank-age {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+}
+.policy-switch > div > div,
+.rank-age span {
+  display: flex;
+  flex-direction: column;
+  background: #f3f4f1;
+  border-radius: 10px;
+  position: relative;
+  gap: 5px;
+  padding: 14px;
+  text-align: center;
+  justify-content: space-between;
+}
+.policy-switch > div > div + div,
+.rank-age span + span {
+  background: var(--bg);
+  color: var(--green);
+}
+.policy-switch small,
+.rank-age span {
+  font-size: 13px;
+  font-weight: 550;
+}
+.policy-switch time {
+  font-size: 13px;
+  line-height: 1.5;
+}
+.policy-switch time b {
+  display: block;
+  font-size: clamp(18px, 6.9cqw, 27px);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.policy-arrow {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.household-dates dl,
+.household-rank dl {
+  margin: 10px 0 0;
+}
+.household-dates dl > div {
+  padding: 7px 0 7px 18px;
+  position: relative;
+}
+.household-dates dl > div:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  width: 1px;
+  height: 100%;
+  background: #cfdbd5;
+}
+.household-dates dl > div::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  position: absolute;
+  left: 0;
+  top: calc(50% - 4.5px);
+  background: white;
+  border: 2px solid #97aba1;
+  outline: 3px solid white;
+}
+.household-dates dl > div[data-point='true']::after {
+  background: #13725a;
+  border-color: #13725a;
+}
+.household-dates dt,
+.household-rank dt {
+  color: var(--text);
+  font-size: 13px;
+}
+.household-dates dd,
+.household-rank dd {
+  white-space: nowrap;
+  margin: 0;
+  font-weight: 700;
+}
+.household-dates [data-point='true'] dd {
+  color: var(--green);
+  background: var(--bg);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.household-rank > strong {
+  display: block;
+  font-size: clamp(18px, 6.6cqw, 24px);
+  margin-top: 7px;
+  line-height: 1.4;
+}
+.household-rank dl > div {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+.household-rank dd {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+}
+.household-rank dd[data-applies='true'] {
+  color: var(--green);
+}
+.rank-age {
+  margin-top: 10px;
+}
+.rank-age span {
+  font-size: 12px;
+  padding: 10px 6px;
+  text-align: left;
+}
+.rank-age strong {
+  font-size: 13px;
+}
+.household-law details {
+  margin-top: 8px;
+}
+.household-law summary,
+.household-law .external {
+  min-height: 42px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  list-style: none;
+  color: var(--green, #105b48);
+  border-radius: 8px;
+  line-height: 1.55;
+}
+.household-law summary::-webkit-details-marker {
+  display: none;
+}
+.household-law summary svg,
+.household-law .external svg {
+  flex-shrink: 0;
+}
+.household-law summary svg:last-child,
+.household-law .external svg {
+  margin-left: auto;
+}
+.household-law details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.household-law details .ref-list {
+  margin-bottom: 12px;
+}
+.household-law .external {
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+@container calendar (max-width: 370px) {
+  .premium-months li small {
+    display: none;
+  }
+  .policy-switch > div > div {
+    padding: 11px 7px;
+  }
+  .policy-switch small {
+    font-size: 12px;
+  }
+}
+@container calendar (max-width: 269px) {
+  .fiscal-year .premium-months {
+    grid-template-columns: repeat(6, 1fr);
+    row-gap: 9px;
+  }
+  .premium-months li small {
+    display: inline;
+  }
+  .policy-switch > div > div {
+    padding: 11px 6px;
+  }
+  .policy-switch small {
+    font-size: 12px;
+  }
+  .policy-switch time b {
+    font-size: 16px;
+  }
+  .household-dates dl > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .household-dates dl > div::after {
+    top: 13px;
+  }
+  .household-dates dl > div:not(:last-child)::before {
+    top: 16px;
+  }
+  .fiscal-year header {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .rank-age {
+    grid-template-columns: 1fr;
+  }
+  .rank-age span {
+    flex-direction: row;
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+}
+
+.household-unit {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  vertical-align: baseline;
+}
+@media print {
+  .household-law details:not([open]) > :not(summary) {
+    display: block;
+  }
+  .household-law summary {
+    display: none;
+  }
+  .premium-months li[data-included='true'] i {
+    outline: 2px solid currentColor;
+  }
+}

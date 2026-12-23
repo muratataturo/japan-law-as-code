@@ -1,6 +1,16 @@
 import { choice, date, integer, invalid, result, review, rule, scope, type StepFn } from '../engine.ts'
 import { gate } from './applicability.ts'
-import { dayAfter, displayDate, lastDay, weekday, civilRange } from './dates.ts'
+import {
+  dayAfter,
+  displayDate,
+  lastDay,
+  weekday,
+  civilRange,
+  month,
+  afterMonth,
+  ym,
+  fiscalEnd,
+} from './dates.ts'
 import { holidayOn } from './holidays.ts'
 import { yen } from './tax.ts'
 export const medicalGuides = {
@@ -76,10 +86,6 @@ export const medicalGuides = {
 const g = medicalGuides
 const health = '医療・介護'
 const child = '子育て'
-const month = (d: string) => d.slice(0, 7) + '-01'
-const afterMonth = (d: string, n = 1) => dayAfter(lastDay(month(d), n))
-const ym = (d: string) => d.slice(0, 4) + '年' + Number(d.slice(5, 7)) + '月'
-const fiscalEnd = (d: string) => Number(d.slice(0, 4)) + (d.slice(5) > '03-31' ? 1 : 0) + '-03-31'
 const years = integer('基準日の満年齢', '歳', 0, 130, '年齢の境界は公的な記録で確認してください。')
 const firstMonth = date('対象月に含まれる日', '対象の月から1日選びます。年と月だけを使います。')
 function yearsOutside(...dates: string[]) {

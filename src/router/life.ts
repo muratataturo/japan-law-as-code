@@ -1,3 +1,4 @@
+import { householdDates } from './households.ts'
 // A family may be asking about several people at once. Keep the payer,
 // the individual moving home and the person leaving coverage distinct.
 const child = /児童手当|子(?:供|ども)手当|こども手当/
@@ -462,6 +463,9 @@ export function lifeRequests(text: string) {
   ) {
     for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/)) routePart(part, hints, guides, stop)
   }
+  for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/)) householdDates(part, hints, stop)
+  if (hints.has('volend') && /再就職|終了の申出|資格喪失申出|本人の申出/.test(q) && !/[2二]年満了/.test(q))
+    guides.delete('after-voluntary')
   for (const id of hints.keys()) stop.delete(id)
   return { hints, guides, stop }
 }

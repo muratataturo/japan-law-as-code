@@ -23381,5 +23381,1488 @@
         ]
       }
     ]
+  },
+  {
+    "file": "households",
+    "title": "65歳に達する日を1か月遅くする",
+    "before": "lastDay(born, 65 * 12)",
+    "after": "lastDay(born, 65 * 12 + 1)",
+    "caught": [
+      "careturn-may",
+      "careturn-tenth",
+      "careturn-april",
+      "careturn-second",
+      "careturn-newyear",
+      "careturn-leap",
+      "careturn-leapend",
+      "careturn-oct",
+      "careturn-past"
+    ],
+    "differences": [
+      {
+        "id": "careturn-may",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-04-30",
+            "actual": "2026-05-31"
+          },
+          {
+            "key": "start",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "months",
+            "expected": 12,
+            "actual": 11
+          }
+        ]
+      },
+      {
+        "id": "careturn-tenth",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-05-09",
+            "actual": "2026-06-09"
+          },
+          {
+            "key": "start",
+            "expected": "2026-05-01",
+            "actual": "2026-06-01"
+          },
+          {
+            "key": "months",
+            "expected": 11,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "careturn-april",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-03-31",
+            "actual": "2026-04-30"
+          },
+          {
+            "key": "start",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "end",
+            "expected": "2026-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 1,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "careturn-second",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "start",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "months",
+            "expected": 12,
+            "actual": 11
+          }
+        ]
+      },
+      {
+        "id": "careturn-newyear",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2025-12-31",
+            "actual": "2026-01-31"
+          },
+          {
+            "key": "start",
+            "expected": "2025-12-01",
+            "actual": "2026-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 4,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "careturn-leap",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2025-02-28",
+            "actual": "2025-03-28"
+          },
+          {
+            "key": "start",
+            "expected": "2025-02-01",
+            "actual": "2025-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "careturn-leapend",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2024-02-29",
+            "actual": "2024-03-31"
+          },
+          {
+            "key": "start",
+            "expected": "2024-02-01",
+            "actual": "2024-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "careturn-oct",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reached",
+            "expected": "2026-10-20",
+            "actual": "2026-11-20"
+          },
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-11-01"
+          },
+          {
+            "key": "months",
+            "expected": 6,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "careturn-past",
+        "rule": "careturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "1日生まれの初月を同じ誕生月にする",
+    "before": "start = month(reached)",
+    "after": "start = month(dayAfter(reached))",
+    "caught": [
+      "careturn-may",
+      "careturn-april",
+      "careturn-newyear",
+      "careturn-leap",
+      "careturn-leapend"
+    ],
+    "differences": [
+      {
+        "id": "careturn-may",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "months",
+            "expected": 12,
+            "actual": 11
+          }
+        ]
+      },
+      {
+        "id": "careturn-april",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "months",
+            "expected": 1,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "careturn-newyear",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2025-12-01",
+            "actual": "2026-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 4,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "careturn-leap",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2025-02-01",
+            "actual": "2025-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "careturn-leapend",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2024-02-01",
+            "actual": "2024-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "3月を翌年度の月として数える",
+    "before": "m <= 3 ? 4 - m : 16 - m",
+    "after": "m < 3 ? 4 - m : 16 - m",
+    "caught": [
+      "careturn-april"
+    ],
+    "differences": [
+      {
+        "id": "careturn-april",
+        "rule": "careturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 1,
+            "actual": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "国保の資格取得日を14日から除外する",
+    "before": "dayAfter(lostOn, 13)",
+    "after": "dayAfter(lostOn, 14)",
+    "caught": [
+      "nhistart-family",
+      "nhistart-march",
+      "nhistart-early",
+      "nhistart-ended",
+      "nhistart-leap",
+      "nhistart-year"
+    ],
+    "differences": [
+      {
+        "id": "nhistart-family",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2026-04-14",
+            "actual": "2026-04-15"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-march",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2026-04-13",
+            "actual": "2026-04-14"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-early",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2026-01-15",
+            "actual": "2026-01-16"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-ended",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2026-10-14",
+            "actual": "2026-10-15"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-leap",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2024-03-13",
+            "actual": "2024-03-14"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-year",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day14",
+            "expected": "2027-01-02",
+            "actual": "2027-01-03"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "証明済みの資格喪失日にさらに1日を加える",
+    "before": "start: lostOn",
+    "after": "start: dayAfter(lostOn)",
+    "caught": [
+      "nhistart-family",
+      "nhistart-march",
+      "nhistart-early",
+      "nhistart-ended",
+      "nhistart-leap",
+      "nhistart-year"
+    ],
+    "differences": [
+      {
+        "id": "nhistart-family",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-04-01",
+            "actual": "2026-04-02"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-march",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-early",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-01-02",
+            "actual": "2026-01-03"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-ended",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-10-01",
+            "actual": "2026-10-02"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-leap",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "nhistart-year",
+        "rule": "nhistart",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-12-20",
+            "actual": "2026-12-21"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "勤務先の保険で給付を受けられる日も国保を使えるとする",
+    "before": "dayAfter(joinedOn, -1)",
+    "after": "joinedOn",
+    "caught": [
+      "nhiexit-work",
+      "nhiexit-family",
+      "nhiexit-mar",
+      "nhiexit-end",
+      "nhiexit-leap"
+    ],
+    "differences": [
+      {
+        "id": "nhiexit-work",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-family",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-05-10",
+            "actual": "2026-05-11"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-mar",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-end",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-12-30",
+            "actual": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-leap",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2024-02-28",
+            "actual": "2024-02-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "職場健保の給付開始日と国保法8条1項の翌日を同じにする",
+    "before": "statutoryLoss = dayAfter(joinedOn)",
+    "after": "statutoryLoss = joinedOn",
+    "caught": [
+      "nhiexit-work",
+      "nhiexit-family",
+      "nhiexit-mar",
+      "nhiexit-end",
+      "nhiexit-leap"
+    ],
+    "differences": [
+      {
+        "id": "nhiexit-work",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "statutoryLoss",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-family",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "statutoryLoss",
+            "expected": "2026-05-12",
+            "actual": "2026-05-11"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-mar",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "statutoryLoss",
+            "expected": "2024-03-02",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-end",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "statutoryLoss",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "nhiexit-leap",
+        "rule": "nhiexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "statutoryLoss",
+            "expected": "2024-03-01",
+            "actual": "2024-02-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "任意継続の満了日が資格喪失日だとする",
+    "before": "dayAfter(lastDay(volFrom, 24))",
+    "after": "lastDay(volFrom, 24)",
+    "caught": [
+      "volend-full",
+      "volend-leap",
+      "volend-middle"
+    ],
+    "differences": [
+      {
+        "id": "volend-full",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-03-31",
+            "actual": "2026-03-30"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          }
+        ]
+      },
+      {
+        "id": "volend-leap",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-02-28",
+            "actual": "2026-02-27"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-03-01",
+            "actual": "2026-02-28"
+          }
+        ]
+      },
+      {
+        "id": "volend-middle",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-04-14",
+            "actual": "2026-04-13"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-04-15",
+            "actual": "2026-04-14"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "任意継続をやめる申出の受理翌日に喪失させる",
+    "before": "lostOn = afterMonth(acceptedOn)",
+    "after": "lostOn = dayAfter(acceptedOn)",
+    "caught": [
+      "volend-wish",
+      "volend-first"
+    ],
+    "differences": [
+      {
+        "id": "volend-wish",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-03-31",
+            "actual": "2026-03-12"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-04-01",
+            "actual": "2026-03-13"
+          }
+        ]
+      },
+      {
+        "id": "volend-first",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-04-30",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-05-01",
+            "actual": "2026-04-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "再就職による健保の取得翌日まで任意継続を伸ばす",
+    "before": "lostOn = joinedOn",
+    "after": "lostOn = dayAfter(joinedOn)",
+    "caught": [
+      "volend-employee",
+      "volend-january"
+    ],
+    "differences": [
+      {
+        "id": "volend-employee",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-06-14",
+            "actual": "2026-06-15"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-06-15",
+            "actual": "2026-06-16"
+          }
+        ]
+      },
+      {
+        "id": "volend-january",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2025-12-31",
+            "actual": "2026-01-01"
+          },
+          {
+            "key": "lostOn",
+            "expected": "2026-01-01",
+            "actual": "2026-01-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "任意継続の資格喪失日も使えるとする",
+    "before": "dayAfter(lostOn, -1)",
+    "after": "lostOn",
+    "caught": [
+      "volend-wish",
+      "volend-full",
+      "volend-leap",
+      "volend-middle",
+      "volend-first",
+      "volend-feb",
+      "volend-employee",
+      "volend-january"
+    ],
+    "differences": [
+      {
+        "id": "volend-wish",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "volend-full",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "volend-leap",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-02-28",
+            "actual": "2026-03-01"
+          }
+        ]
+      },
+      {
+        "id": "volend-middle",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-04-14",
+            "actual": "2026-04-15"
+          }
+        ]
+      },
+      {
+        "id": "volend-first",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-04-30",
+            "actual": "2026-05-01"
+          }
+        ]
+      },
+      {
+        "id": "volend-feb",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "volend-employee",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2026-06-14",
+            "actual": "2026-06-15"
+          }
+        ]
+      },
+      {
+        "id": "volend-january",
+        "rule": "volend",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lastUse",
+            "expected": "2025-12-31",
+            "actual": "2026-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "15日目の額改定請求を特例から外す",
+    "before": "applied <= fifteenth",
+    "after": "applied < fifteenth",
+    "caught": [
+      "childmore-fifteen",
+      "childmore-year"
+    ],
+    "differences": [
+      {
+        "id": "childmore-fifteen",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "exception",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "first",
+            "expected": "2026-07-01",
+            "actual": "2026-08-01"
+          }
+        ]
+      },
+      {
+        "id": "childmore-year",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "exception",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "first",
+            "expected": "2026-01-01",
+            "actual": "2026-02-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "期限後も出生の翌月から増額する",
+    "before": "normal = afterMonth(applied)",
+    "after": "normal = afterMonth(born)",
+    "caught": [
+      "childmore-sixteen"
+    ],
+    "differences": [
+      {
+        "id": "childmore-sixteen",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-08-01",
+            "actual": "2026-07-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "児童手当増額の期限を1日遅らせる",
+    "before": "const fifteenth = dayAfter(born, 15),",
+    "after": "const fifteenth = dayAfter(born, 16),",
+    "caught": [
+      "childmore-fifteen",
+      "childmore-sixteen",
+      "childmore-same",
+      "childmore-later",
+      "childmore-day",
+      "childmore-year"
+    ],
+    "differences": [
+      {
+        "id": "childmore-fifteen",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-07-15",
+            "actual": "2026-07-16"
+          }
+        ]
+      },
+      {
+        "id": "childmore-sixteen",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-07-15",
+            "actual": "2026-07-16"
+          },
+          {
+            "key": "exception",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "first",
+            "expected": "2026-08-01",
+            "actual": "2026-07-01"
+          }
+        ]
+      },
+      {
+        "id": "childmore-same",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-06-24",
+            "actual": "2026-06-25"
+          }
+        ]
+      },
+      {
+        "id": "childmore-later",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-06-16",
+            "actual": "2026-06-17"
+          }
+        ]
+      },
+      {
+        "id": "childmore-day",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-07-15",
+            "actual": "2026-07-16"
+          }
+        ]
+      },
+      {
+        "id": "childmore-year",
+        "rule": "childmore",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "fifteenth",
+            "expected": "2026-01-15",
+            "actual": "2026-01-16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "18歳年度末の3月を支給対象児童から外す",
+    "before": "m <= rankEnd(born, 18)",
+    "after": "m < month(rankEnd(born, 18))",
+    "caught": [
+      "childrank-leap"
+    ],
+    "differences": [
+      {
+        "id": "childrank-leap",
+        "rule": "childrank",
+        "status": {
+          "expected": "met",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "last",
+            "expected": "2026-03-31",
+            "actual": null
+          },
+          {
+            "key": "siblingEnd",
+            "expected": "2030-03-31",
+            "actual": null
+          },
+          {
+            "key": "paidChild",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "sibling",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "counted",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "22歳年度末の3月を加算の順位から外す",
+    "before": "m <= rankEnd(born, 22)",
+    "after": "m < month(rankEnd(born, 22))",
+    "caught": [
+      "childrank-march"
+    ],
+    "differences": [
+      {
+        "id": "childrank-march",
+        "rule": "childrank",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "sibling",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "生計費を負担していなくても多子加算の順位に含める",
+    "before": "band === 'adult' && dailyCare === 'yes' && livingCosts === 'yes'",
+    "after": "band === 'adult' && dailyCare === 'yes'",
+    "caught": [
+      "childrank-independent"
+    ],
+    "differences": [
+      {
+        "id": "childrank-independent",
+        "rule": "childrank",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "sibling",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "日常の世話の要件がなくても順位に含める",
+    "before": "const counted = band === 'child' || sibling",
+    "after": "const counted = band === 'child' || sibling || dailyCare === 'no'",
+    "caught": [
+      "childrank-nocare"
+    ],
+    "differences": [
+      {
+        "id": "childrank-nocare",
+        "rule": "childrank",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "households",
+    "title": "減額事由が発生した月分から児童手当を減らす",
+    "before": "afterMonth(changedOn)",
+    "after": "month(changedOn)",
+    "caught": [
+      "childdrop-march",
+      "childdrop-first",
+      "childdrop-middle",
+      "childdrop-last"
+    ],
+    "differences": [
+      {
+        "id": "childdrop-march",
+        "rule": "childdrop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-04-01",
+            "actual": "2026-03-01"
+          }
+        ]
+      },
+      {
+        "id": "childdrop-first",
+        "rule": "childdrop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-05-01",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "childdrop-middle",
+        "rule": "childdrop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-09-01",
+            "actual": "2026-08-01"
+          }
+        ]
+      },
+      {
+        "id": "childdrop-last",
+        "rule": "childdrop",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2027-01-01",
+            "actual": "2026-12-01"
+          }
+        ]
+      }
+    ]
   }
 ]

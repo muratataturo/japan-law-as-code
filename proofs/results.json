@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 504,
-  "rows": 2422038,
+  "theorems": 526,
+  "rows": 2508957,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -282,7 +282,14 @@
     "resprior": 10000,
     "resqual": 23580,
     "resmove": 3,
-    "resadjust": 29565
+    "resadjust": 29565,
+    "careturn": 10957,
+    "nhistart": 2922,
+    "nhiexit": 2922,
+    "volend": 8766,
+    "childdrop": 4017,
+    "childmore": 28119,
+    "childrank": 29216
   },
   "byRule": {
     "accassist": 5,
@@ -329,12 +336,16 @@
     "carepay": 1080,
     "carepension": 13149,
     "carepriority": 1500,
+    "careturn": 10957,
     "carework": 527,
     "cashsale": 72000,
     "childage": 1827,
     "childamount": 29791,
     "childcare": 1095,
+    "childdrop": 4017,
     "childmonth": 303,
+    "childmore": 28119,
+    "childrank": 29216,
     "childrequest": 46115,
     "childseat": 252,
     "childwork": 144,
@@ -469,6 +480,8 @@
     "movewithin": 2191,
     "national": 262,
     "nhi": 365,
+    "nhiexit": 2922,
+    "nhistart": 2922,
     "nopark": 6005,
     "nostop": 8407,
     "notice": 3651,
@@ -571,6 +584,7 @@
     "unordered": 60,
     "visitkind": 48,
     "visitweeks": 184,
+    "volend": 8766,
     "voluntary": 365,
     "wage": 85211,
     "wage-commission": 26784,
@@ -582,6 +596,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "227b672592c74a47a6505a17decbe96c6ff86044ddfb62e43205e6e12ebe2e1e",
-  "witnessHash": "32a5514aeedbdd615d22e2575290ca901b00187ec5bf37c80fad98289b8182db"
+  "proofHash": "850e3057a48ce43ee196e6b0c0341d3df7841b54f4031217ffeab4e985ef90d1",
+  "witnessHash": "40584a71b46885535ec84fdadb3ff44fd2131c398736a66621ab9b7b0f4c2694"
 }
