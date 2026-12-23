@@ -6,6 +6,8 @@
 
 「年収5000万のそれぞれの税金と普通車の放置違反金はいくら？」も試せます。金額の下で[車種・違反区分の比較表](docs/parking.md)を開き、適用したセルと政令別表の原文を照合できます。標章の翌日から30日目、使用制限の回数基準、返還・還付の条件も別々に確認できます。
 
+「駐車場を変えたらどうする？」では車種を確認し、[車庫の条件・登録車の証明・軽四輪の届出](docs/garage.md)を案内します。距離は使用の本拠からの直線で確認できます。「年収5000万の税金と普通車と軽自動車の車庫証明の要否」のような相談もできます。
+
 「駐禁を切られた。どこで払う？」では標章・青切符・弁明通知書・納付命令書を聞き分けます。「放置違反金の納付方法と滞納、免許の点数は？」のように、一度に複数の質問もできます。[駐車違反・道路の境界・私道の舗装の画面と根拠](docs/street.md)
 
 「免許の経由申請で2枚からマイナ免許証だけにできますか？」では、[持ち方ごとの早見表と根拠](docs/myna.md)を表示し、必要な条件を聞きます。住所変更と改姓の届出、免許証の紛失、道路設備に車両で接触したときの対応も確認できます。
@@ -225,7 +227,7 @@
 
 ## 根拠から検証する
 
-- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、2822事例・6,904問を一問ずつ読めます。判定・保留のログ2404件を直接計算と照合し、入力エラー380件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
+- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、2822事例・7,035問を一問ずつ読めます。判定・保留のログ2435件を直接計算と照合し、入力エラー387件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
 - [国税庁の設例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)にある課税所得700万円の本税を[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)で再計算できます。入力と計算手順、期待値、引用した各項、ハッシュを見比べてください。
 - [旧版との比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)では、同じ事実を保存時の記録と現在の再計算で比較します。旧ログ285件中、判定区分や数値が変わった1件について、[収録期間の延長と再現手順](data/refresh-2026-12-18.md)を記録しました。
 - [20件を資料と読み比べた記録](docs/review.md)では、出典から転記した内容と検査のために補った仮定を分けました。見直しで見つかった、株主総会の決議に関する引用先の修正も追えます。
@@ -239,7 +241,7 @@
 | [Lean 4 と TypeScript](proofs/README.md) | 556定理 | [合計2,556,143行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[544定理・2,512,265行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
 | [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作965文 | テーマ、給与年収137文、[554文の入力候補・保留2746項目と注意書き41件](docs/compound.md#入力欄と注意書きの検査)を照合 |
 | [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の965文から作成した4,701通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
-| [相談の再現](docs/compound-replay.json) | 472通り | 311テーマを組み合わせ、989件の個別相談を計2072問で確認。引き継ぎ・保留・入力エラーを含む |
+| [相談の再現](docs/compound-replay.json) | 472通り | 311テーマを組み合わせ、1021件の個別相談を計2187問で確認。引き継ぎ・保留・入力エラーを含む |
 | [質問の分類](docs/classifier.md) | 合成963問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 
 件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
