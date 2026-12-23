@@ -51,6 +51,7 @@
     "external:fifth": "node scripts/sample-fifth.ts",
     "external:fifth:replay": "node scripts/replay-fifth.ts",
     "external:fifth:known": "node scripts/replay-fifth-known.ts",
+    "external:ninth": "node scripts/sample-ninth.ts",
     "external:eighth": "node scripts/sample-eighth.ts",
     "external:eighth:practice": "node scripts/practice-eighth.ts",
     "external:eighth:replay": "node scripts/replay-eighth.ts",
