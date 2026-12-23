@@ -267,6 +267,8 @@ const examples: Record<string, string> = {
   'fraud-message': '国税庁から還付金とSMSが届いた。URLは本物ですか？',
   'fraud-wallet': '返金のためにと指示されて決済アプリで送金してしまいました',
   'fraud-card': 'カードの利用明細に身に覚えのない請求が載っていた。どうしたらいい？',
+  'fraud-loan': 'お金を貸すからと電話で保証金を振り込むよう言われました',
+  'consumer-debt': 'カードローンの返済に困っています。相談先は？',
   'consumer-unordered': '注文していない商品が突然届いた。ネット通販の返品は？',
   'fraud-account': 'カード会社を名乗る不審なSMSから偽サイトに誘導されてパスワードを入力してしまった',
   'fraud-stop': '警察を名乗る相手から保護口座にお金を振り込めと電話が来た',

@@ -1,7 +1,7 @@
 import type { Guide, Guidance } from './guides.ts'
 import type { Warning, shopIssue } from '../router/consumer-safety.ts'
 
-export type ConsumerKey = Warning | NonNullable<ReturnType<typeof shopIssue>>
+export type ConsumerKey = Warning | NonNullable<ReturnType<typeof shopIssue>> | 'consumer-debt'
 const contact = [
   '警察への連絡',
   '緊急の事件は110番へ。急を要しない相談は最寄りの警察署か #9110 へ電話してください。',
@@ -48,6 +48,44 @@ export const consumerHelp = {
     limit: privateInfo,
     refs: [],
     sources: ['fraudPhone', 'fraudBank', 'phishing', 'phonePolice2'],
+  },
+  'fraud-loan': {
+    title: '融資の前に保証金や実績作りの振込を求められたら、送金を止めてください',
+    actions: [
+      [
+        '支払う前に',
+        '融資を持ちかけ、信用実績や保証金の名目で先に振り込ませる詐欺があります。相手の指示での送金は中止し、広告やメッセージを保存してください。',
+      ],
+      [
+        '振り込んだ場合',
+        '追加の送金を止め、すぐに振込先の金融機関と警察へ連絡してください。相手が指定した連絡先は使わず、公式窓口に連絡します。',
+      ],
+      contact,
+    ],
+    limit: 'この案内だけで相手が詐欺かどうかは断定できません。' + privateInfo,
+    refs: [],
+    sources: ['loanScam', 'fraudBank', 'phonePolice2'],
+  },
+  'consumer-debt': {
+    title: '借金の返済が難しいときは、相談先と借入状況を整理しましょう',
+    actions: [
+      [
+        '相談先を探す',
+        '金融庁の「全国の財務局多重債務相談窓口」から、お住まいの地域の連絡先を確認してください。消費生活相談は188でも受け付けています。',
+      ],
+      [
+        '相談の準備',
+        '借入先ごとに残高、毎月の返済額、返済日をメモし、収入や生活費と一緒に相談すると状況を伝えやすくなります。手元で分かる範囲で構いません。',
+      ],
+      [
+        '通知を受け取ったら',
+        '裁判所から届いた書類や支払期限がある場合は、相談時に最初に伝えてください。氏名、口座番号、書類の写真はここに入力しないでください。',
+      ],
+    ],
+    limit:
+      '利率の上限だけでは、返済の見通しや債務整理の方法は決まりません。借金が減るかや個別の期限の判断はこの画面ではできません。',
+    refs: [],
+    sources: ['debtDesk', 'buyerHelp'],
   },
   'fraud-transfer': {
     title: '振込先の金融機関と警察にすぐ連絡してください',

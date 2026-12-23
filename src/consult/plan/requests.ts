@@ -1,3 +1,4 @@
+import { emergency } from '../immediate.ts'
 import { splitMissingSubject } from '../missing-details.ts'
 import { begin } from './index.ts'
 
@@ -26,7 +27,9 @@ function numbered(question: string) {
     const part = (question.slice(m.index + m[0].length, end) + punctuation).trim()
     if (!substantive(part) || /^(?:同じ|前と|その場合|それなら|上記|続き|先ほど|その人)/.test(part)) return
     // "①年収500万円 ②控除80万円" is a list of facts, not two tasks.
+    // A concrete emergency is an independent request even without a question mark.
     if (
+      !emergency(part) &&
       !/[?？]|いつ|どう|どこ|どの|何|なに|いく(?:ら|つ)|教え|ですか|ますか|したい|違い|比較|知りたい|調べて|見せて|ください|下さい|^.+[条項]$/.test(
         part,
       )

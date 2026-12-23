@@ -2577,6 +2577,20 @@
     "bytes": 28072,
     "checked": "2026-12-23"
   },
+  "loanScam": {
+    "title": "警察庁　融資保証金詐欺の手口",
+    "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/special/",
+    "sha256": "3feacb935a2da9a0544c29bc128d3cfbd05d25de70f3469984e532b9e651a895",
+    "bytes": 29597,
+    "checked": "2026-12-24"
+  },
+  "debtDesk": {
+    "title": "金融庁　全国の財務局の多重債務相談窓口",
+    "url": "https://www.fsa.go.jp/policy/kashikin/index.html",
+    "sha256": "7a48dbf0048feca31e57cd1cc130c5067de59202283e964bca5480815ef395da",
+    "bytes": 53904,
+    "checked": "2026-12-24"
+  },
   "fraudBank": {
     "title": "金融庁　振り込め詐欺等の被害にあわれた方へ",
     "url": "https://www.fsa.go.jp/policy/kyuusai/furikome/index.html",

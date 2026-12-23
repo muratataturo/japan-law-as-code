@@ -1,3 +1,4 @@
+import { approachedInStreet, saleToVisitor, solicitedGoods } from '../router/sales-story.ts'
 import { fieldError, type Rule, type Facts } from '../engine.ts'
 import { atHomeDeal, serviceIds } from '../router/services.ts'
 import { monthlyTest, type Service } from '../rules/service-schedule.ts'
@@ -26,7 +27,20 @@ export function periodReply(s: string) {
 export function serviceFacts(rule: Rule, s: string, facts: Facts) {
   const id = rule.id
   if (!serviceIds.has(id) && id !== 'cooling') return
-  if (plural.test(s) || uncertain.test(s)) return
+  if (plural.test(s)) return
+  // A rejected item ("not the coat but a watch") is not a second deal.
+  // A proposal remains editable and never confirms statutory applicability.
+  if (
+    id === 'cooling' &&
+    saleToVisitor(s) &&
+    !facts.method &&
+    !uncertain.test(s) &&
+    !/訪問購入では|勧誘販売|通信販売|別の商品を買|買ってから売|(?:他|別)の業者/.test(s)
+  ) {
+    facts.method = 'purchase'
+    return
+  }
+  if (uncertain.test(s)) return
   const put = (k: string, v?: string | number) => {
     if (v !== undefined && rule.fields[k] && !fieldError(rule.fields[k], v) && !Object.hasOwn(facts, k))
       facts[k] = v
@@ -151,6 +165,17 @@ export function serviceFacts(rule: Rule, s: string, facts: Facts) {
       amount('salePrice', /契約総額|代金(?:の)?総額|商品代金|対価の総額/)
   }
   if (id === 'visitkind' && home) put('place', 'home')
+  if (
+    id === 'visitkind' &&
+    solicitedGoods(s) &&
+    approachedInStreet(s) &&
+    /事務所|店舗|営業所|店内/.test(s) &&
+    !/勧誘だけ|未確認|別の場所|(?:営業所|店舗)では|断った|そこではない/.test(s)
+  ) {
+    put('place', 'store')
+    put('undertaking', 'agreed')
+    if (/呼び?止|引き?止|声を?かけ|声を?掛け|声掛け|声かけ/.test(s)) put('invitation', 'specific')
+  }
 }
 
 const serviceKinds = {

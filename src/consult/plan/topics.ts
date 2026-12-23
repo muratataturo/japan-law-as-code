@@ -1,6 +1,7 @@
+import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
 import { staffRequests } from '../../router/staff.ts'
 import { mynaIntent } from '../../router/myna.ts'
-import { shopIssue } from '../../router/consumer-safety.ts'
+import { debtSupport, shopIssue } from '../../router/consumer-safety.ts'
 import {
   lectureIds,
   lectureRequests,
@@ -512,12 +513,32 @@ export function topicsFor(question: string): Intake {
     if (idx !== -1) withheld.splice(idx, 1)
     if (!topics.has(id)) topics.set(id, term)
   }
+  if (
+    debtSupport(s) &&
+    !/利息制限|利息(?:の)?上限|制限利率|(?:利率|金利|利子).{0,9}(?:計算|高すぎ|違法|上限|超過|何[%パ]|年利|適法)|年利[0-9]|元本.{0,7}円|遅延損害金/.test(
+      s,
+    )
+  ) {
+    for (const id of ['interest', 'damages']) if (topics.delete(id)) withheld.push(id)
+  }
   const trade = tradeRequests(s)
   for (const id of trade.stop) {
     topics.delete(id)
     if (!withheld.includes(id)) withheld.push(id)
   }
   for (const [id, word] of trade.hints) if (!topics.has(id) && !withheld.includes(id)) topics.set(id, word)
+  if (topics.has('cooling') && phoneDispute(s))
+    notices.push(
+      '断るために返した書類が申込みや契約になるかは、勧誘の内容と書類を確認する必要があります。ここで確認するのは、制度が適用される場合の期間だけです。',
+    )
+  if (topics.has('cooling') && saleToVisitor(s))
+    notices.push(
+      '買い取られた品を取り戻せるかは、引渡しや第三者への譲渡などの事情にもよります。訪問購入の期間の確認だけでは決まりません。',
+    )
+  if (topics.has('visitkind') && solicitedGoods(s))
+    notices.push(
+      'まず、商品をどこで申し込み、どう誘われたかを確認します。勧誘を理由に契約を取り消せるかや、返金・景品の扱いはここでは決まりません。',
+    )
   const incidentLimit = incidentNotice(s)
   if (incidentLimit) notices.push(incidentLimit)
   if (certificateInquiryOnly(s)) for (const id of proofIds) if (topics.delete(id)) withheld.push(id)

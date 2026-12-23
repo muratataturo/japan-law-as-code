@@ -1447,6 +1447,14 @@
     "title": "警察庁　還付金詐欺の手口と対策",
     "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/refund/"
   },
+  "loanScam": {
+    "title": "警察庁　融資保証金詐欺の手口",
+    "url": "https://www.npa.go.jp/bureau/safetylife/sos47/case/special/"
+  },
+  "debtDesk": {
+    "title": "金融庁　全国の財務局の多重債務相談窓口",
+    "url": "https://www.fsa.go.jp/policy/kashikin/index.html"
+  },
   "fraudBank": {
     "title": "金融庁　振り込め詐欺等の被害にあわれた方へ",
     "url": "https://www.fsa.go.jp/policy/kyuusai/furikome/index.html"

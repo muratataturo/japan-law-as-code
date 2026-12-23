@@ -1,3 +1,4 @@
+import { phoneDispute } from '../router/sales-story.ts'
 import { recordSubjects, unclearEnrollment, recordTaxQuestion } from '../router/enrollment.ts'
 import { selectedParkingSubject } from '../router/parking.ts'
 import { needsParkingPaper, parkingDocuments } from '../router/street.ts'
@@ -374,6 +375,7 @@ function topic(q: string): SubjectKey | undefined {
     return 'arrears'
   if (
     !transaction.test(q) &&
+    !phoneDispute(q) &&
     (/(?:契約書|契約前|契約時|引き?渡し|見積書).{0,35}(確認|気を?付け|注意|チェック|見れば|見る|一式|内訳)/.test(
       q,
     ) ||

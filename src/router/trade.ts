@@ -1,3 +1,5 @@
+import { phoneDispute, saleToVisitor, solicitedGoods } from './sales-story.ts'
+
 // Separate the question about a transaction from the facts that would
 // decide it. A contract date alone is not a statutory notice date.
 export type TradeGuide =
@@ -49,9 +51,37 @@ export function tradeRequests(s: string) {
     const m = s.match(rx)
     if (m) hints.set(key, m[0])
   }
-  const byDoor = sale.test(s)
-  const byBuyer = purchase.test(s)
   const cooling = off.test(s)
+  const byDoor = sale.test(s)
+  const visitor = saleToVisitor(s)
+  const byBuyer = purchase.test(s) || visitor
+  const recover =
+    visitor &&
+    /返し[てた]|返せ|返却|取り?戻|取り?返|撤回|後悔|キャンセル|買戻|解除|解約|取り?消|やめたい/.test(s)
+  const approached = !byBuyer && solicitedGoods(s)
+  if (approached) hints.set('visitkind', approached)
+  if (
+    /電話勧誘(?:販売)?(?:ではな|ではありませ|じゃな|でな)|電話(?:の勧誘)?は受けていな|勧誘の電話(?:は|が)?(?:なかっ|な[いく]|ありませ)/.test(
+      s,
+    ) &&
+    !byBuyer &&
+    !byDoor &&
+    !cooling &&
+    !/連鎖販売|業務提供誘引|特定継続/.test(s)
+  )
+    stop.add('cooling')
+  const phone = phoneDispute(s)
+  if (phone) hints.set('cooling', phone)
+  if (recover) hint('cooling', /買い?取|買取|売っ|売却|売らされ|押し買い/)
+  // Marriage is only the subject of a marriage question. The occasion
+  // or name of an item and its legal status are separate.
+  if (
+    /結婚(?:記念|指輪|リング|祝い|式場|式の|相談所|相手紹介)|婚姻(?:費用|中の|時の|届の写し)/.test(s) &&
+    !/婚姻適齢|結婚(?:は)?何歳|婚姻でき|(?:結婚|婚姻)(?:が|は|を)?(?:でき|可能|年齢|したい|するに|する条件)/.test(
+      s,
+    )
+  )
+    stop.add('marriage')
   const useRights = cooling || withdrawal.test(s)
   const missingPaper =
     byDoor &&
@@ -104,6 +134,10 @@ export function tradeRequests(s: string) {
     )
       guides.add('purchase-hold')
     if (
+      (visitor &&
+        /強引|ほかの品|別の品|他の物|ほかに|(?:ないか|無いか)[?」]|押し買い|以外も|売らされ|無理[にや]|断れ/.test(
+          s,
+        )) ||
       /しつこ|断っ(?:た|ても)|断りたい|頼んでいない|突然の訪問|いきなり|飛び込み|勝手に来|勧誘(?:を受け|が来|禁止)|査定だけ|査定しか/.test(
         s,
       )
@@ -134,6 +168,7 @@ export function tradeRequests(s: string) {
   )
     guides.add('cancel-session')
   const explicitPeriod =
+    recover ||
     offDuration.test(s) ||
     /期間も|通知を発した日|通知日(?:を|が|は)|法定書面の受領日(?:は|が)|クーリング[・ー-]?オフ(?:も|をしたい|でき|はでき|の可否|ができ)/.test(
       s,

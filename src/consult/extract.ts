@@ -345,6 +345,19 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   // description can still identify the sales channel.
   if (!text && rule.id === 'cooling') {
     const about = precise.normalize('NFKC').replace(/\s/g, '')
+    // The trader's quoted question may contain a negation. Remove just
+    // this quoted invitation for the channel proposal, keeping the account
+    // of the completed transaction and every uncertainty outside the quote.
+    if (about.includes('「')) {
+      const narrative = unambiguousText(
+        about.replace(/(?:ではなく|じゃなく)?「[^「」]{1,32}(?:ありませんか|ないか|ないですか)[?]?」/g, 'と'),
+      )
+      if (narrative) {
+        const f: Facts = {}
+        serviceFacts(rule, narrative, f)
+        if (f.method === 'purchase') return f
+      }
+    }
     if (/通信販売/.test(about) && /返品/.test(about) && /クーリング[・ー-]?オフ/.test(about)) {
       const labels = unambiguousText(
         about
