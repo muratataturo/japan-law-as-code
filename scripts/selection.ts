@@ -16,8 +16,8 @@ export const selection = {
   accidentRules: ['330M50002000022', '8 9 11 12 12_2 13 18_5 18_6 18_7 23 44_2'],
   accidentBenefit: ['349M50002000030', '2 3'],
   workPremium: ['344AC0000000084', '3 4_2'],
-  safety: ['347AC0000000057', '100'],
-  safetyRules: ['347M50002000032', '97'],
+  safety: ['347AC0000000057', '23 66 66_2 66_3 66_4 66_5 66_6 100'],
+  safetyRules: ['347M50002000032', '13 43 44 45 48 50_2 50_3 51 51_2 51_4 52 97 613 614 615 616 617 618'],
   workrules: ['322M40000100023', '5 8 9 12_2 20 24_3 25_2'],
   contract: ['419AC0000000128', '15 16 18'],
   equality: ['347AC0000000113', '5 6 7 8 9 11 13 15 17 18 38'],
@@ -128,4 +128,6 @@ export const selection = {
   realtor: ['327AC1000000176', '2 35 37 37_2 38 39 46 47_2 78'],
   realtorRules: ['332M50004000012', '16_11'],
   condo: ['337AC0000000069', '3 30 46'],
+  safetyOrder: ['347CO0000000318', '22'],
+  office: ['347M50002000043', '1 19 20 21 22'],
 } as const satisfies Record<string, readonly [lawId: string, articles: string]>

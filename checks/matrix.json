@@ -1,17 +1,17 @@
 {
-  "engineId": "23cd2760fc71cf462d1ac26a38a629694563db340c290829d5338099fea54739",
-  "overall": 10764262,
+  "engineId": "2923cab116505241d5f8a8076c736cadc1e7c25cfbb978038e8c4bd939fa2e0c",
+  "overall": 10888844,
   "counts": {
-    "unmet": 2398109,
-    "met": 3486207,
-    "review": 425252,
-    "missing": 12017,
-    "invalid": 260760,
-    "calculated": 4181917
+    "unmet": 2487102,
+    "met": 3515972,
+    "review": 425268,
+    "missing": 12087,
+    "invalid": 263386,
+    "calculated": 4185029
   },
-  "examples": 3069,
-  "exampleDigest": "74e804f19d2ad23edb5fabc325260b350c0eadcd3393540c5de23e60518e1fae",
-  "scenariosHash": "d82f72f7ee42a4e1f1c7f52af7f20e2b04b65bf91f4a3097041e8d2b48fae2f5",
+  "examples": 3159,
+  "exampleDigest": "057be4eb7b2b82406cbc5ebd4168e0b7eb68bb6b4be0dde785e33a6734fc38f7",
+  "scenariosHash": "da5759af2b3fd29f9c49cad04824a4fffe2af68980f6fa418f8cabefaba2fdae",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,260 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "exampart",
+      "source": "checks/occupation.ts",
+      "method": "本人の週分数を1分ずつ変えて比較。通常の週分数から4分の1の整数部分を引き、1分未満の差、雇用期間と特定業務の有無を独立に照合。",
+      "rows": 118803,
+      "counts": {
+        "met": 29765,
+        "unmet": 88993,
+        "review": 3,
+        "invalid": 34,
+        "missing": 8
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 118756,
+        "invalid": 118758,
+        "missing": 118762
+      },
+      "sequenceHash": "0fbd888871e04eacb970bb4b1fb1c49fdcc44e669c048ba9397e215c96dd058c",
+      "refs": [
+        "safety.66.1",
+        "safetyRules.13.1",
+        "safetyRules.43.1",
+        "safetyRules.44.1",
+        "safetyRules.45.1"
+      ]
+    },
+    {
+      "rule": "examtime",
+      "source": "checks/occupation.ts",
+      "method": "一般、特定業務、歯科の間隔・配置替え、胸部検査の特則を別々に照合。",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "invalid": 4,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "invalid": 5,
+        "missing": 6
+      },
+      "sequenceHash": "f996d4af8545cd6d45f3bc0e2393526410923ee2e8761fd19cbfe9c28d99f5dc",
+      "refs": [
+        "safety.66.1",
+        "safety.66.3",
+        "safetyOrder.22.3",
+        "safetyRules.13.1",
+        "safetyRules.43.1",
+        "safetyRules.44.1",
+        "safetyRules.44.2",
+        "safetyRules.44.3",
+        "safetyRules.45.1",
+        "safetyRules.45.2",
+        "safetyRules.45.3",
+        "safetyRules.48.1"
+      ]
+    },
+    {
+      "rule": "examentry",
+      "source": "checks/occupation.ts",
+      "method": "受診歴、期間経過、証明と項目の一致ごとに再検査を必要とする項目が残るかを確認。",
+      "rows": 12,
+      "counts": {
+        "calculated": 5,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "81e7c17346b953508eea6d9c64dd08fcd9f89bfa447e486f0da1d23b97a8af77",
+      "refs": [
+        "safety.66.1",
+        "safetyRules.43.1"
+      ]
+    },
+    {
+      "rule": "examreport",
+      "source": "checks/occupation.ts",
+      "method": "常時1〜500人の一般の定期分、人数を条件にしない有害業務の定期歯科健診と雇入れ時のみの健診を照合。",
+      "rows": 2014,
+      "counts": {
+        "calculated": 502,
+        "invalid": 1508,
+        "missing": 3,
+        "review": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "missing": 2001,
+        "review": 2005
+      },
+      "sequenceHash": "a3105690988b3f35c74e6dec5bbeac8c3a7c19bd2bdbe84777f05181d9542ab3",
+      "refs": [
+        "safety.66.3",
+        "safetyOrder.22.3",
+        "safetyRules.43.1",
+        "safetyRules.44.1",
+        "safetyRules.45.1",
+        "safetyRules.48.1",
+        "safetyRules.52.1",
+        "safetyRules.52.2"
+      ]
+    },
+    {
+      "rule": "examrecord",
+      "source": "checks/occupation.ts",
+      "method": "通常、別の医師、自発的の3経路ごとに保存年数と有所見時の意見聴取の月数を照合。",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "cabcb2b19dd04a7e53a36bb4c4c69a243da5b378f162d1d8ce2a4098792541fa",
+      "refs": [
+        "safety.66.2",
+        "safety.66.5",
+        "safety.66_2.1",
+        "safety.66_3.1",
+        "safety.66_4.1",
+        "safety.66_5.1",
+        "safety.66_6.1",
+        "safetyRules.50_2.1",
+        "safetyRules.50_3.1",
+        "safetyRules.51.1",
+        "safetyRules.51_2.1",
+        "safetyRules.51_2.2",
+        "safetyRules.51_4.1"
+      ]
+    },
+    {
+      "rule": "restspace",
+      "source": "checks/occupation.ts",
+      "method": "事務所、通常の作業場、有害な現場、坑内の例外と適用関係不明を比較。",
+      "rows": 11,
+      "counts": {
+        "calculated": 3,
+        "review": 2,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "cd48b7681c1f964756622e9ceaf6e8bdd758b0ee2521897f04aa7f382fc93977",
+      "refs": [
+        "office.1.1",
+        "office.1.2",
+        "office.19.1",
+        "safety.23.1",
+        "safetyRules.613.1",
+        "safetyRules.614.1"
+      ]
+    },
+    {
+      "rule": "liespace",
+      "source": "checks/occupation.ts",
+      "method": "事務所・現場別に1〜500人を検査し、総数が30〜49人なら内数の全組合せを照合。範囲外や不要な値を拒否。",
+      "rows": 3682,
+      "counts": {
+        "calculated": 2582,
+        "invalid": 1056,
+        "missing": 43,
+        "review": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "missing": 59,
+        "review": 3667
+      },
+      "sequenceHash": "7983921f59b60aa9433d9c94db0b62c4ecc5555dd9e213ca617f2d77a9a103ee",
+      "refs": [
+        "office.1.1",
+        "office.1.2",
+        "office.21.1",
+        "safety.23.1",
+        "safetyRules.618.1"
+      ]
+    },
+    {
+      "rule": "napspace",
+      "source": "checks/occupation.ts",
+      "method": "睡眠の必要性・仮眠の機会の真理値4組と不明、不要な追加値を両方の規則で確認。",
+      "rows": 21,
+      "counts": {
+        "calculated": 8,
+        "review": 3,
+        "missing": 4,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 14
+      },
+      "sequenceHash": "0009c325e47d671cb32909752273361d31afdb8ee7d3e12f4759700fff5e748c",
+      "refs": [
+        "office.1.1",
+        "office.1.2",
+        "office.20.1",
+        "office.20.2",
+        "safety.23.1",
+        "safetyRules.616.1",
+        "safetyRules.616.2"
+      ]
+    },
+    {
+      "rule": "standseat",
+      "source": "checks/occupation.ts",
+      "method": "継続的な立ち仕事と座る機会の2条件、その不明と欠落を両方の規則で確認。",
+      "rows": 19,
+      "counts": {
+        "calculated": 6,
+        "review": 3,
+        "missing": 4,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 12
+      },
+      "sequenceHash": "16711ff424032c9766362ce0285cd89f9c216f2158f102301fb05b81feece3bf",
+      "refs": [
+        "office.1.1",
+        "office.1.2",
+        "office.22.1",
+        "safety.23.1",
+        "safetyRules.615.1"
       ]
     },
     {

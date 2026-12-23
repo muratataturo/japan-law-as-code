@@ -3395,5 +3395,47 @@
     "sha256": "638e4f4562f4de4a249fa8a38510ef2420cbc92e46bce88791fa2491f8549736",
     "bytes": 43331,
     "checked": "2026-12-24"
+  },
+  "healthCost": {
+    "title": "長崎労働基準監督署　健診費用と個人票の作成・保存",
+    "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/nagasaki-22083102.pdf#page=1",
+    "sha256": "8d89f320cc49cc9c6926d1a67d259867843b83fa2dfbdacd718e2560d86bbbdb",
+    "bytes": 494950,
+    "checked": "2026-12-24"
+  },
+  "healthPay": {
+    "title": "厚生労働省　一般健康診断・特殊健康診断を受ける間の賃金",
+    "url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/2.html",
+    "sha256": "936ad172c0954f8b196b1880d7ae6356d1ab1f4337fb3bbd79131fc8d4e22369",
+    "bytes": 50764,
+    "checked": "2026-12-24"
+  },
+  "healthQuestion": {
+    "title": "宮城県　勤務先で健康診断を受けていない例",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan9-1.html",
+    "sha256": "057a6cbe3bebc3863d096f355745262144e25bf38114ee5f8bf8b4aef0dae2e5",
+    "bytes": 21892,
+    "checked": "2026-12-24"
+  },
+  "healthFacilities": {
+    "title": "厚生労働省　休憩の設備と休養室・休養所の使い方",
+    "url": "https://www.mhlw.go.jp/content/11300000/000905329.pdf#page=6",
+    "sha256": "f822457a20a93212b8d6d033b6a423cc827b55ec75b8c358cd92a28f91a698ec",
+    "bytes": 899146,
+    "checked": "2026-12-24"
+  },
+  "healthReport": {
+    "title": "厚生労働省　健康診断結果報告の提出先と対象区分",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50800.html",
+    "sha256": "ff7c10442c670023497112ae0b2df7fe1e20903eea5a33ef9dea6f5ff2747db7",
+    "bytes": 50842,
+    "checked": "2026-12-24"
+  },
+  "healthElectronic": {
+    "title": "厚生労働省　電子申請を行う報告と電子申請が困難な場合",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html",
+    "sha256": "195c0ccbe7e0b3fbe26a26ce2ce922f7a4b3274d484a0ab4579e70dfd5729afd",
+    "bytes": 52273,
+    "checked": "2026-12-24"
   }
 }

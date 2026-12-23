@@ -156,6 +156,21 @@
       "sha256": "88d741e14a71a67db9c99b1b4338f095d8bc7a24b49f3c2bc73ba839c4e904b4"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/nagasaki-22083102.pdf",
+      "examples": [
+        "examrecord-keep"
+      ],
+      "rules": [
+        "examrecord"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 494950,
+      "sha256": "8d89f320cc49cc9c6926d1a67d259867843b83fa2dfbdacd718e2560d86bbbdb"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/no50-25122201.pdf",
       "examples": [
         "jobexit-dec",
@@ -2532,6 +2547,39 @@
       "sha256": "625c6e1fa951f1e6d4291131bfef1a1b3f0b901af8d10c2316be1cc2e7664438"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/11201250/001418970.pdf",
+      "examples": [],
+      "rules": [
+        "examentry",
+        "examtime"
+      ],
+      "fragments": [
+        "#page=4"
+      ],
+      "type": "application/pdf",
+      "bytes": 7327974,
+      "sha256": "42de5537d9a034ea884d3680d290eefdc3d7ca0b9b392b07a1a1c49d51f7a1b1"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/11300000/000905329.pdf",
+      "examples": [
+        "liespace-bare",
+        "liespace-fifty",
+        "liespace-women",
+        "restspace-desk"
+      ],
+      "rules": [
+        "liespace",
+        "restspace"
+      ],
+      "fragments": [
+        "#page=6"
+      ],
+      "type": "application/pdf",
+      "bytes": 899146,
+      "sha256": "f822457a20a93212b8d6d033b6a423cc827b55ec75b8c358cd92a28f91a698ec"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/11900000/001407488.pdf",
       "examples": [
         "careinfo-april"
@@ -3064,6 +3112,7 @@
         "injuryreport-three"
       ],
       "rules": [
+        "examreport",
         "injuryreport"
       ],
       "fragments": [],
@@ -3091,6 +3140,21 @@
       "bytes": 59937,
       "sha256": "a2ed40874f9ad492d4c24fd000a6678a500ffda5eab6924f26ffbc2af6ef723e",
       "htmlTitle": "未払賃金の立替払制度に関するQ&A ｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50800.html",
+      "examples": [
+        "examreport-fifty",
+        "examreport-small"
+      ],
+      "rules": [
+        "examreport"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50553,
+      "sha256": "2a521d28049086c03b8f1140e8354b83b6be1d97dbe58338efed60bf4ad7417a",
+      "htmlTitle": "健康診断結果報告の提出の仕方を教えて下さい。｜厚生労働省"
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html",
@@ -3175,6 +3239,38 @@
       "htmlTitle": "争議行為について｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc4731&dataType=1&pageNo=1",
+      "examples": [
+        "exampart-equal",
+        "exampart-half",
+        "exampart-halfyear",
+        "exampart-less"
+      ],
+      "rules": [
+        "exampart"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 248983,
+      "sha256": "de0f8b6dc20d35286f062660b8839a72de7fe839939f236a3aab3429fc6ebedc",
+      "htmlTitle": "・短時間労働者及び有期雇用労働者の雇用管理の改善等に関する法律の施行について(◆平成31年01月30日開発第130001号基発第130001号雇均発第130001号職発第130006号)"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc6726&dataType=1&pageNo=1",
+      "examples": [
+        "examreport-oral"
+      ],
+      "rules": [
+        "examreport",
+        "examtime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 16358,
+      "sha256": "7dbf674f93a7e2895eaa7fa806e6718d8e354c8e5a7d9f1779c5c80b649d4ac0",
+      "htmlTitle": "・労働安全衛生規則の一部を改正する省令の施行について(◆令和04年04月28日基発第428001号)"
+    },
+    {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=73044000&dataType=0&pageNo=1",
       "examples": [
         "paylate-due"
@@ -3187,6 +3283,45 @@
       "bytes": 56098,
       "sha256": "2de24db72f5212be13ff6dda7989b44ee142a8557816b436563fdb6705817595",
       "htmlTitle": "・賃金の支払の確保等に関する法律(◆昭和51年05月27日法律第34号)"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=2",
+      "examples": [
+        "examentry-all",
+        "examentry-first",
+        "examentry-some",
+        "examrecord-night",
+        "examrecord-own",
+        "examreport-start",
+        "examtime-night",
+        "examtime-teeth"
+      ],
+      "rules": [
+        "examentry",
+        "examrecord"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 224048,
+      "sha256": "7488d621954232a03ffa6218281b1a286d08e13104cb4e451c996ab6feeaac6d",
+      "htmlTitle": "・労働安全衛生規則(◆昭和47年09月30日労働省令第32号)"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74089000",
+      "examples": [
+        "napspace-night",
+        "napspace-office",
+        "standseat-desk"
+      ],
+      "rules": [
+        "napspace",
+        "standseat"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 52904,
+      "sha256": "dff9b995e9000f05c0ae7374021c4fb72fb017b256797f1adb90cd0e7f3be001",
+      "htmlTitle": "・事務所衛生基準規則(◆昭和47年09月30日労働省令第43号)"
     },
     {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=75ac1190&dataType=0&pageNo=1",
@@ -5304,6 +5439,35 @@
       "bytes": 28838,
       "sha256": "97776cbac9f7326356fb641d37c503eda533ee219af196eafbc0dc81323cefc1",
       "htmlTitle": "２−４ 解雇予告手続き | 高知県"
+    },
+    {
+      "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan9-1.html",
+      "examples": [
+        "examtime-year"
+      ],
+      "rules": [
+        "exampart",
+        "examtime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21892,
+      "sha256": "057a6cbe3bebc3863d096f355745262144e25bf38114ee5f8bf8b4aef0dae2e5",
+      "htmlTitle": "健康診断について - 宮城県公式ウェブサイト"
+    },
+    {
+      "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan9-2.html",
+      "examples": [
+        "restspace-care"
+      ],
+      "rules": [
+        "restspace"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21627,
+      "sha256": "b4943914bf667c23240bdfca8dfb0a29137d2b0204a0cfff47d18f56b29082a4",
+      "htmlTitle": "休憩室について - 宮城県公式ウェブサイト"
     },
     {
       "url": "https://www.pref.miyazaki.lg.jp/documents/53321/53321_20200811111052-1.pdf",

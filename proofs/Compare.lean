@@ -1237,3 +1237,34 @@ def main (args : List String) : IO Unit := do
   for q in [3,4] do
     emit "jobletter" [q,0,empGive (decide (q = 4))]
   emit "jobletter" [5,0,2]
+  for k in [:3] do
+    let s := decide (k = 1)
+    let d := decide (k = 2)
+    emit "examtime" [k,occFreq s d,bit (s || d),if s then occFreq false false else 0]
+  for k in [:5] do
+    let items := occItems (decide (1 < k)) (decide (2 < k)) (decide (2 < k)) (decide (k = 4))
+    emit "examentry" [k,bit items.1,bit items.2]
+  for s in [false,true] do
+    for m in [0,5,6,12] do
+      let openTerm := decide (m = 0)
+      if occTenure s openTerm m then
+        for n in [4:3001] do
+          let low := occWeek n
+          for h in [low-1,low,low+1] do
+            emit "exampart" [bit s,m,n,h,occLimit s,low,bit (occPart s openTerm m h n)]
+      else emit "exampart" [bit s,m,0,0,occLimit s,0,0]
+  for n in [1:501] do
+    emit "examreport" [0,n,bit (occFile true false n)]
+  emit "examreport" [1,0,bit (occFile true true 0)]
+  emit "examreport" [2,0,bit (occFile false false 0)]
+  for k in [:3] do
+    emit "examrecord" [k,5,occAdvice (decide (k = 2))]
+    emit "restspace" [k,bit (occOutside (decide (k = 0)) (decide (k = 2)))]
+  for o in [false,true] do
+    for n in [1:101] do
+      for w in [:(if occAsk n then n+1 else 1)] do
+        emit "liespace" [bit o,n,w,bit (occAsk n),bit (occBed n w)]
+    for k in [:4] do
+      emit "napspace" [bit o,k,bit (occSleep (decide (k % 2 = 1)) (decide (k ≥ 2)))]
+    for k in [:3] do
+      emit "standseat" [bit o,k,bit (occChair (decide (k > 0)) (decide (k = 2)))]

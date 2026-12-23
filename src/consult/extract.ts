@@ -7,6 +7,7 @@ import { roadsideFacts } from './roadside-inputs.ts'
 import { cargoFacts } from './cargo-inputs.ts'
 import { copiesFacts } from './copies-inputs.ts'
 import { employerFacts } from './employer-inputs.ts'
+import { occupationFacts } from './occupation-inputs.ts'
 import { lectureFacts } from './lecture-inputs.ts'
 import { licenceFacts } from './licence-inputs.ts'
 import { renewalFacts } from './renewal-inputs.ts'
@@ -285,6 +286,19 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (copies) return copies
   const employer = employerFacts(rule.id, question === rule.name ? '' : question)
   if (employer) return employer
+  const occupation = occupationFacts(rule.id, question === rule.name ? '' : question)
+  if (occupation) {
+    // Reuse the same parser as a follow-up for a single explicit field
+    // label. This path cannot pull a number out of a different question.
+    const text = question.normalize('NFKC').trim()
+    for (const [key, field] of Object.entries(rule.fields)) {
+      if (field.type !== 'integer' || !text.startsWith(field.label)) continue
+      const raw = text.slice(field.label.length).replace(/^\s*[はが:]\s*/, '')
+      const parsed = readReply(rule, key, {}, raw, today)
+      return parsed.kind === 'answer' ? { [key]: parsed.value } : {}
+    }
+    return occupation
+  }
   const lecture = lectureFacts(rule.id, question === rule.name ? '' : question)
   if (lecture) return lecture
   const licence = licenceFacts(rule.id, question)

@@ -89,6 +89,9 @@ const values: Record<string, Record<string, number[]>> = {
   },
   loadmass: { capacity: [350, 1000, 1500, 2000, 4000], weight: [30000, 60000, 120000, 350000, 2000000] },
   jobletter: { age: [35, 58, 59, 60, 65] },
+  exampart: { weekly: [900, 1200, 1440, 1799, 1800, 1920], usual: [2100, 2250, 2400] },
+  examreport: { workers: [1, 10, 30, 49, 50, 100] },
+  liespace: { workers: [10, 29, 30, 45, 49, 50, 100], women: [0, 10, 20, 29, 30, 35] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },
@@ -377,6 +380,11 @@ export function formatValue(field: Field, value: Scalar) {
 function examples(rule: Rule, key: string, facts: Facts) {
   const id = rule.id
   const all = values[id]?.[key] ?? []
+  if (id === 'liespace' && key === 'women' && typeof facts.workers === 'number') {
+    const total = facts.workers
+    // Always include the two sides of the legal boundary, never more than the total.
+    return all.filter((v) => v <= total)
+  }
   if (id === 'strikevote' && key === 'voteYes' && typeof facts.voteMembers === 'number') {
     const total = facts.voteMembers,
       half = Math.floor(total / 2)

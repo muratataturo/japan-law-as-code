@@ -4170,4 +4170,89 @@ theorem emp_58_59 :
 theorem emp_later (filed : Bool) :
     empGive filed = 1 ↔ filed = false := by cases filed <;> decide
 
+-- Employment check-ups and welfare facilities. Contract months here denote
+-- a verified maximum of the term, renewals and completed service.
+def occLimit (special : Bool) : Nat := if special then 6 else 12
+def occFreq (special dental : Bool) : Nat := occLimit (special || dental)
+def occItems (recent written someItem complete : Bool) : Bool × Bool :=
+  (recent && written && someItem, !(recent && written && someItem && complete))
+def occTenure (special unlimited : Bool) (months : Nat) : Bool :=
+  unlimited || decide (occLimit special ≤ months)
+def occWeek (normal : Nat) := (3 * normal + 3) / 4
+def occPart (special unlimited : Bool) (m hours normal : Nat) : Bool :=
+  occTenure special unlimited m && decide (occWeek normal ≤ hours)
+def occFile (periodic oral : Bool) (n : Nat) := periodic && (oral || decide (50 ≤ n))
+def occAdvice (voluntary : Bool) : Nat := if voluntary then 2 else 3
+def occOutside (office harmful : Bool) := !office && harmful
+def occBed (n w : Nat) : Bool := decide (50 ≤ n ∨ 30 ≤ w)
+def occAsk (n : Nat) : Bool := decide (30 ≤ n ∧ n < 50)
+def occSleep (night nap : Bool) := night || nap
+def occChair (continuous canSit : Bool) := continuous && canSit
+
+theorem occ_exam_intervals (s d : Bool) :
+    occFreq s d = 6 ↔ s = true ∨ d = true := by
+  cases s <;> cases d <;> decide
+theorem occ_exam_general (s : Bool) :
+    occFreq s false = 12 ↔ s = false := by cases s <;> decide
+theorem occ_proof_needed (r w i c : Bool) :
+    (occItems r w i c).2 = false ↔ r = true ∧ w = true ∧ i = true ∧ c = true := by
+  simp [occItems, and_assoc]
+theorem occ_partial (c : Bool) :
+    occItems true true true c = (true, !c) := by cases c <;> decide
+theorem occ_recent_only (r w i c : Bool) (h : r = false ∨ w = false) :
+    occItems r w i c = (false, true) := by
+  rcases h with h|h <;> simp [occItems,h]
+theorem occ_week_iff (n h : Nat) :
+    occWeek n ≤ h ↔ 3 * n ≤ 4 * h := by unfold occWeek; omega
+theorem occ_week_minimal (n : Nat) (hn : 0 < n) :
+    4*(occWeek n - 1) < 3*n ∧ 3*n ≤ 4*occWeek n := by unfold occWeek; omega
+theorem occ_week_exact (n : Nat) :
+    occWeek n = n - n / 4 := by unfold occWeek; omega
+theorem occ_all_terms (s u : Bool) (m h n : Nat) :
+    occPart s u m h n = true ↔
+    (u = true ∨ occLimit s ≤ m) ∧ 3*n ≤ 4*h := by
+  simp [occPart, occTenure, occ_week_iff]
+theorem occ_six_window (m h n : Nat) (hm : 6 ≤ m) (hy : m < 12) (hw : 3*n ≤ 4*h) :
+    occPart true false m h n = true ∧ occPart false false m h n = false := by
+  simp [occPart, occTenure, occLimit, occ_week_iff, hm, Nat.not_le.mpr hy,hw]
+theorem occ_periodic (n : Nat) :
+    occFile true false n = false ↔ n < 50 := by simp [occFile]
+theorem occ_hazard_dental (n : Nat) :
+    occFile true true n = true ∧ occFile false true n = false := by simp [occFile]
+theorem occ_two_periods : occAdvice true + 1 = occAdvice false := by decide
+theorem occ_workplace (o h : Bool) :
+    occOutside o h = true ↔ o = false ∧ h = true := by simp [occOutside]
+theorem occ_bed_unneeded (n w : Nat) :
+    occBed n w = false ↔ n < 50 ∧ w < 30 := by simp [occBed]
+theorem occ_only_when_relevant (n : Nat) :
+    occAsk n = true ↔ ∃ w ≤ n, occBed n w ≠ occBed n 0 := by
+  constructor
+  · intro hn
+    have hn' : 30 ≤ n ∧ n < 50 := of_decide_eq_true hn
+    exact ⟨30,hn'.1,by simp [occBed,Nat.not_le.mpr hn'.2]⟩
+  · rintro ⟨w,hw,h⟩
+    by_cases h50 : 50 ≤ n
+    · simp [occBed,h50] at h
+    · have h30 : 30 ≤ w := by
+        apply Classical.byContradiction
+        intro hn
+        simp [occBed,h50,hn] at h
+      unfold occAsk
+      exact decide_eq_true (by omega)
+theorem occ_no_prompt (n w : Nat) (hw : w ≤ n) (h : occAsk n = false) :
+    occBed n w = occBed n 0 := by
+  apply Classical.byContradiction
+  intro bad
+  have : occAsk n = true := (occ_only_when_relevant n).mpr ⟨w,hw,bad⟩
+  simp [h] at this
+theorem occ_bed_preserved (n w n' w' : Nat) (h : occBed n w = true)
+    (hn : n ≤ n') (hw : w ≤ w') : occBed n' w' = true := by
+  simp only [occBed,decide_eq_true_eq] at h ⊢
+  omega
+theorem occ_nap_alone (n : Bool) : occSleep n true = true := by cases n <;> decide
+theorem occ_sleep_missing (n a : Bool) :
+    occSleep n a = false ↔ n = false ∧ a = false := by simp [occSleep]
+theorem occ_during_work (s c : Bool) :
+    occChair s c = true ↔ s = true ∧ c = true := by simp [occChair]
+
 end JapanLaw

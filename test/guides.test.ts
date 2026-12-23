@@ -14,6 +14,12 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'exam-fee': '健康診断の費用は会社と本人のどちらが負担する？',
+  'exam-pay': '会社の健診を受けている間の賃金は？',
+  'exam-refuse': '会社の指定する病院で健診を受けたくない',
+  'exam-file': '会社から健診結果を電子申請する方法は？',
+  'room-types': '休憩室と休養室の違いは？',
+  'room-water': '工場で多量の汗をかく作業場に塩と飲料水は必要？',
   'notice-arrival': '離職票が届かない。会社に言っても送ってくれない',
   'notice-distinction': '離職票と離職証明書の違いは？',
   'notice-job': '雇用保険の資格取得届の提出先と必要書類は？',

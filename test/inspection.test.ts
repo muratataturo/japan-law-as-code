@@ -10,7 +10,7 @@ const sample = (id: string) => recording.rows.find((item) => item.id === id)!
 test('公開事例の全件で、質問の順序・回答の有無・条文・判定ログを復元できる', async () => {
   const ids = recording.rows.map((row) => row.id).sort()
   assert.deepEqual(ids, examples.map((e) => e.id).sort())
-  assert.equal(new Set(ids).size, 3069)
+  assert.equal(new Set(ids).size, 3159)
   const totals = { receipt: 0, input: 0, combination: 0, choice: 0 }
   let turns = 0,
     reviewed = 0,
@@ -71,11 +71,11 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       }
     }
   }
-  assert.deepEqual(totals, { receipt: 2645, input: 350, combination: 59, choice: 15 })
+  assert.deepEqual(totals, { receipt: 2715, input: 369, combination: 60, choice: 15 })
   assert.deepEqual(totals, recording.totals)
   assert.deepEqual(
     { turns, reviewed, missing, early, omitted },
-    { turns: 7690, reviewed: 568, missing: 339, early: 32, omitted: 54 },
+    { turns: 7861, reviewed: 581, missing: 350, early: 32, omitted: 54 },
   )
 })
 
@@ -128,4 +128,13 @@ test('入力の拒否と組み合わせの矛盾を区別し、拒否理由や�
     inspectConsultation({ ...sample('minor-malformed'), reason: 'input' } as Trace, engineId),
     /拒否理由/,
   )
+})
+
+test('空白だけの入力は未回答と区別し、元の値を拒否してから文字数を表示する', async () => {
+  const row = sample('standseat-bad')
+  const e = examples.find((entry) => entry.id === row.id)!
+  const { turns } = await inspectConsultation(row, engineId)
+  assert.equal(turns.at(-1)?.kind, 'rejected')
+  assert.equal(turns.at(-1)?.reply, '半角スペース1文字')
+  assert.equal(e.facts.standing, ' ')
 })

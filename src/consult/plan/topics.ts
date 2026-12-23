@@ -41,6 +41,7 @@ import { roadsideIds, roadsideRequests } from '../../router/roadside.ts'
 import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
 import { employerIds, employerRequests, employerGuides } from '../../router/employer.ts'
+import { occupationIds, occupationRequests } from '../../router/occupation.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
@@ -423,6 +424,29 @@ export function topicsFor(question: string): Intake {
         notices.splice(i, 1)
     }
   }
+  const occupation = occupationRequests(s)
+  for (const id of occupationIds) {
+    const hit = occupation.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  // A room is not a duration. Keep the two issues when both are asked for.
+  if (/(?:休憩|休けい)(?:用)?(?:の)?(?:できる)?(?:室|所|場所|場|部屋|設備|スペース|施設)/.test(s)) {
+    if (/休憩時間|休けい時間|休憩は何分|何分(?:の)?休憩|何分(?:間)?休め|休憩の長さ/.test(s))
+      topics.set('break', '休憩時間')
+    else topics.delete('break')
+  }
+  if (
+    occupation.has('exampart') &&
+    /無期(?:雇用|契約)/.test(s) &&
+    !/転換|切り?替|申込|更新拒否|無期に|無期にな/.test(s)
+  )
+    topics.delete('conversion')
+  if (
+    /(?:健康診断|健診).{0,12}(?:受診時間|受診中|受ける時間).{0,6}有給扱い/.test(s) &&
+    !/有給休暇|年休|付与/.test(s)
+  )
+    topics.delete('leave')
   const parking = parkingRequests(s)
   for (const id of parkingIds) {
     const hit = parking.get(id)

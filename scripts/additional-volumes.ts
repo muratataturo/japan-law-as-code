@@ -113,6 +113,8 @@ export const additionalVolumes = {
   realtorRules: '332M50004000012',
   storageOrder: '337CO0000000329',
   storageRules: '403M50400000001',
+  safetyOrder: '347CO0000000318',
+  office: '347M50002000043',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

@@ -27,8 +27,10 @@ import { residentDetail, workerDetail, useGuideView, type GuideView } from './gu
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { employerGuides, type EmployerGuide } from '../router/employer.ts'
+import { occupationGuides, type OccupationGuide } from '../router/occupation.ts'
 import { copiesGuides, type CopiesGuide } from '../router/copies.ts'
 import { employerAdvice } from './employer-guides.ts'
+import { occupationAdvice } from './occupation-guides.ts'
 import { copiesAdvice } from './copies-guides.ts'
 import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
 import { tradeRequests, type TradeGuide } from '../router/trade.ts'
@@ -68,6 +70,7 @@ export type Guide = Guidance & {
     | { id: TradeGuide; trade: true }
     | { id: StreetGuide; street: true }
     | { id: EmployerGuide; employer: true }
+    | { id: OccupationGuide; occupation: true }
     | { id: CopiesGuide; copies: true }
     | { id: LifeGuide; life: true }
     | { id: ConsumerKey; consumer: true }
@@ -114,6 +117,11 @@ export const guides: Guide[] = [
   ...Object.entries(employerAdvice).map(([id, g]) => ({
     id: id as EmployerGuide,
     employer: true as const,
+    ...g,
+  })),
+  ...Object.entries(occupationAdvice).map(([id, g]) => ({
+    id: id as OccupationGuide,
+    occupation: true as const,
     ...g,
   })),
   ...Object.entries(copiesAdvice).map(([id, g]) => ({ id: id as CopiesGuide, copies: true as const, ...g })),
@@ -394,6 +402,7 @@ export function guidesFor(text: string) {
   const cases = residentCases(q)
   const shop = shopIssue(q)
   const employer = employerGuides(q)
+  const occupation = occupationGuides(q)
   const copies = copiesGuides(q)
   const life = lifeRequests(q)
   const scope = suppliedSubject(text)
@@ -434,6 +443,7 @@ export function guidesFor(text: string) {
     if ('trade' in g) return trade.guides.has(g.id)
     if (g.id === 'rent-restore' && trade.restore) return true
     if ('employer' in g) return employer.has(g.id)
+    if ('occupation' in g) return occupation.has(g.id)
     if ('copies' in g) return copies.has(g.id)
     if ('life' in g) return life.guides.has(g.id)
     if (
