@@ -44,6 +44,12 @@ const garage: ContextOption = {
   hint: '窓口と申請書類を確認',
   question: '登録車の車庫証明の申請窓口と必要書類は？',
 }
+const wardenChange: ContextOption = {
+  symbol: 'person',
+  label: '駐車監視員資格者証',
+  hint: '記載事項を変えるときの書換え',
+  question: '駐車監視員資格者証の記載事項が変わったら、どんな手続が必要？',
+}
 const noPersonal = '手続名だけ選べます。氏名や住所、免許証の番号は入力しないでください。'
 const nonDesk =
   /罰金|罰則|遺言|税|保険|給付|受給|不動産|法人|会社|商業登記|銀行|在留|旅券|パスポート|クレジット|カード|電気|ガス|郵便|郵送|事業|労働|健康|雇用|勤務|年金|年収|時給|契約|携帯|ローン|通販|予約の変更|ホテル|病院|保育|学[校生]|運賃|病気|病児|育児|日程|自転車|駐車監視員|実印|印鑑|死亡|相続|外国の|結婚|離婚|出産|戸籍|氏名の振り仮名|本人確認|事故|罰則|違反|青切符|反則|別件|別の話|(?<!本人)以外|ではない|じゃない|関係ない|質問ではな/
@@ -57,6 +63,40 @@ export function procedureChoice(q: string): Clarification | undefined {
     detail: string,
     ...options: ContextOption[]
   ): Clarification => ({ subject, prompt, detail, options })
+  if (
+    !clearDesk.test(q) &&
+    /講習|受講/.test(q) &&
+    !/高齢|教習所|学校|安全衛生|教員|宅建|消防|介護|フォークリフト|衛生|医師|簿記|学科|衛生管理|運行管理|検定|研修/.test(
+      q,
+    )
+  ) {
+    const away = /他県|他の都道府県|県外|別の都道府県|別の県/.test(q)
+    const exam = /講習考査|修了考査|講習の考査|難易度/.test(q)
+    if (away || exam)
+      return ask(
+        'road',
+        '何の講習について知りたいですか？',
+        '講習によって受けられる場所や考査の内容が変わります。該当しない場合は制度名を補ってください。',
+        {
+          symbol: 'person',
+          label: '駐車監視員資格者講習',
+          hint: away ? '他の都道府県での受講と交付申請' : '時間・筆記考査と地域の例',
+          question: away
+            ? '駐車監視員資格者講習は他の都道府県で受講可能ですか？'
+            : '駐車監視員資格者講習の修了考査の内容と難易度は？',
+        },
+        ...(away
+          ? [
+              {
+                symbol: 'id' as const,
+                label: '運転免許の更新',
+                hint: '住所地以外での更新と講習',
+                question: '運転免許の更新は他の都道府県でもできますか？',
+              },
+            ]
+          : []),
+      )
+  }
   if (!clearDesk.test(q)) {
     if (
       /普通(?:自動)?車|登録車/.test(q) &&
@@ -118,6 +158,7 @@ export function procedureChoice(q: string): Clarification | undefined {
         'どの手続の変更についてですか？',
         '免許の記載事項と、引っ越し後の住民票の届出では、期限も窓口も異なります。' + noPersonal,
         identity ? licenceChange : changeNow,
+        ...(identity && /届/.test(q) ? [wardenChange] : []),
         ...(/住所/.test(q) ? [sameCity, newCity] : []),
       )
     if (

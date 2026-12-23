@@ -1,17 +1,17 @@
 {
-  "engineId": "086aea09b2fb568706f91503641ed5d04915e7d636dd05e8278f33b6fe024cef",
-  "overall": 11058396,
+  "engineId": "3c91d8f4e3355803811cc0016fd523ed9939a75b5f37c1210cfaa98c8c1d7790",
+  "overall": 11074454,
   "counts": {
-    "unmet": 2552201,
-    "met": 3517315,
-    "review": 434613,
-    "missing": 12265,
-    "invalid": 263487,
+    "unmet": 2562776,
+    "met": 3517733,
+    "review": 437454,
+    "missing": 14437,
+    "invalid": 263539,
     "calculated": 4278515
   },
-  "examples": 3267,
-  "exampleDigest": "6df6e59256bf94a35101ea2180c539cae3e81a550afd1addecef1ddc364abec9",
-  "scenariosHash": "4ac57ef56f7ec8ede8b8c9b48ab35f9294a2602a48d748eb9cd128be8cf63b6e",
+  "examples": 3332,
+  "exampleDigest": "64f94d66154fe7e9b6738625cfe8afaa3d863295f3c600c2289d4da5bb2dc7a9",
+  "scenariosHash": "ee3277a65942f0249d9f56dee057b6173013afd08521899a1e16098a6d9188c4",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,188 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "wardencard",
+      "source": "checks/warden.ts",
+      "method": "0〜125歳、資格の経路、欠格、返納日からの期間。未記入と明示した未確認を全組合せで分離",
+      "rows": 10175,
+      "counts": {
+        "missing": 1096,
+        "unmet": 6236,
+        "review": 2616,
+        "met": 216,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 3,
+        "review": 4,
+        "met": 1542,
+        "invalid": 10162
+      },
+      "sequenceHash": "b9a5bb512a5554bb59e30b05f452cd8fb2ee20939b4a973a1f24a55f3dead6e7",
+      "refs": [
+        "enforcement.10.1",
+        "enforcement.10.4",
+        "enforcement.11.1",
+        "enforcement.11.2",
+        "enforcement.2.2",
+        "enforcement.3.1",
+        "enforcement.4.1",
+        "enforcement.9.1",
+        "traffic.51_13.1",
+        "traffic.51_13.2",
+        "traffic.51_8.3"
+      ]
+    },
+    {
+      "rule": "wardencareer",
+      "source": "checks/warden.ts",
+      "method": "0〜100年、経歴の区別と同等性審査、入力の欠落。満年数の下限を独立の表と比較",
+      "rows": 417,
+      "counts": {
+        "missing": 106,
+        "unmet": 8,
+        "met": 194,
+        "review": 102,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 104,
+        "met": 107,
+        "review": 307,
+        "invalid": 410
+      },
+      "sequenceHash": "9df5ad9d5105c0cd6e5856a143625c1f12e07c15d99ffa824e79ff8c5329191c",
+      "refs": [
+        "enforcement.10.1",
+        "enforcement.10.2",
+        "enforcement.10.3",
+        "enforcement.10.4",
+        "traffic.51_13.1"
+      ]
+    },
+    {
+      "rule": "wardendoc",
+      "source": "checks/warden.ts",
+      "method": "3書類と判別不能、亡失・記載変更・変更なし・その他の対応表。資格者証以外には写真数を移さない",
+      "rows": 32,
+      "counts": {
+        "missing": 11,
+        "met": 4,
+        "unmet": 1,
+        "review": 11,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "met": 7,
+        "unmet": 9,
+        "review": 10,
+        "invalid": 27
+      },
+      "sequenceHash": "508dcca1c32185795afcee2d113a37148c790488f817c5035a1f1fd7d7b1cf74",
+      "refs": [
+        "enforcement.10.5",
+        "enforcement.11.2",
+        "enforcement.13.1",
+        "enforcement.13.2",
+        "enforcement.13.3",
+        "enforcement.9.2"
+      ]
+    },
+    {
+      "rule": "wardenwork",
+      "source": "checks/warden.ts",
+      "method": "交付・選任・表示方法・記章・携帯の全組合せ。どれか1つの明示的不適合と未入力の優先順位",
+      "rows": 1296,
+      "counts": {
+        "missing": 281,
+        "unmet": 956,
+        "met": 2,
+        "review": 46,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 3,
+        "met": 422,
+        "review": 424,
+        "invalid": 1282
+      },
+      "sequenceHash": "6faadf2f4061411bd8c2934e41a25216508add5fb7524e79a964b45d0e5d5750",
+      "refs": [
+        "enforcement.5.1",
+        "traffic.51_12.3",
+        "traffic.51_12.4",
+        "traffic.51_12.5",
+        "traffic.51_13.1"
+      ]
+    },
+    {
+      "rule": "wardencorp",
+      "source": "checks/warden.ts",
+      "method": "法人格・取消し・役員・機材・人員・事務所。各条件の独立性と3年更新を全組合せで比較",
+      "rows": 4115,
+      "counts": {
+        "missing": 671,
+        "unmet": 3367,
+        "met": 1,
+        "review": 63,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 3,
+        "met": 1366,
+        "review": 1368,
+        "invalid": 4098
+      },
+      "sequenceHash": "45b50926d1e6c4a258c977ca5611bbd59f5473cca6bb42dbe84cf7ee78cdb422",
+      "refs": [
+        "enforcement.2.2",
+        "enforcement.3.1",
+        "enforcement.4.1",
+        "traffic.51_10.1",
+        "traffic.51_12.3",
+        "traffic.51_8.1",
+        "traffic.51_8.2",
+        "traffic.51_8.3",
+        "traffic.51_8.4",
+        "traffic.51_8.6",
+        "traffic.51_8.7",
+        "trafficOrder.17_6.1"
+      ]
+    },
+    {
+      "rule": "wardencourse",
+      "source": "checks/warden.ts",
+      "method": "申込書の記載と写真それぞれの適合・不足・未確認・未記入の直積",
+      "rows": 23,
+      "counts": {
+        "missing": 7,
+        "unmet": 7,
+        "met": 1,
+        "review": 3,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 3,
+        "met": 6,
+        "review": 8,
+        "invalid": 18
+      },
+      "sequenceHash": "c3084307084ac8832f4f1c662f39d3aeb8b19adc590f0dcfd51857b7f521b44c",
+      "refs": [
+        "enforcement.6.1",
+        "enforcement.7.1",
+        "enforcement.7.2",
+        "enforcement.8.1",
+        "enforcement.9.1"
       ]
     },
     {

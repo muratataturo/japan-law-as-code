@@ -6,6 +6,26 @@ import { cite } from '../src/source.ts'
 import { issue } from '../src/receipt.ts'
 import { engineId } from '../scripts/engine-id.ts'
 
+// Independently list cases settled by a single supplied condition. Removing
+// that very condition must give a missing input. An invalid value must still fail.
+const decisive: Record<string, string> = {
+  'wardencard-young': 'age',
+  'wardencard-notyet': 'training',
+  'wardencard-hit': 'bar',
+  'wardencard-recent': 'prior',
+  'wardenwork-nohire': 'appointed',
+  'wardenwork-display': 'display',
+  'wardenwork-badge': 'badge',
+  'wardenwork-alternativebadge': 'badge',
+  'wardenwork-absent': 'carry',
+  'wardencorp-cancel': 'previous',
+  'wardencorp-officer': 'executives',
+  'wardencorp-equipment': 'equipment',
+  'wardencorp-team': 'team',
+  'wardencorp-office': 'office',
+  'wardencourse-image': 'image',
+}
+
 test('欠落・不正な欄から分岐を推測せず、正常な入力で使った項を候補に残す', () => {
   let count = 0
   for (const e of examples) {
@@ -21,7 +41,8 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
         // Only an established exclusion can make another otherwise-required field irrelevant.
         if (
           mode === 'missing' &&
-          ((e.id === 'legalcare-before' && key !== 'divorce') ||
+          ((Object.hasOwn(decisive, e.id) && decisive[e.id] !== key) ||
+            (e.id === 'legalcare-before' && key !== 'divorce') ||
             (e.id === 'legalcare-settled' && ['care', 'minors'].includes(key)) ||
             (e.id === 'carepriority-before' && key !== 'arose') ||
             // Article 126(1)(ii) is independent of identity under item (i).

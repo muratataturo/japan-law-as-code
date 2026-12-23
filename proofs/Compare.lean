@@ -1284,6 +1284,31 @@ def main (args : List String) : IO Unit := do
     match ticketAfter k with
     | some (p,r,o) => emit "ticketcredit" [k,1,p,r,o]
     | none => emit "ticketcredit" [k,0,0,0,0]
+  for a in [:126] do
+    for t in [:4] do
+      for c in [:3] do
+        for p in [:3] do
+          emit "wardencard" [a,t,c,p,wardCard a t c p]
+  for j in [:3] do
+    for y in [:101] do
+      match wardYears j y with
+      | none => emit "wardencareer" [j,y,2,0]
+      | some (v,n) => emit "wardencareer" [j,y,v,n]
+  for d in [:4] do
+    for r in [:4] do
+      let v := wardPaper d r
+      emit "wardendoc" [d,r,v,(wardPhotos v).getD 0]
+  for a in [:3] do
+    for b in [:3] do
+      emit "wardencourse" [a,b,wardCheck a b]
+      for c in [:4] do
+        for d in [:3] do
+          for e in [:3] do
+            emit "wardenwork" [a,b,c,d,e,wardField a b c d e]
+            if c < 3 then
+              for f in [:3] do
+                let v := wardFirm a b c d e f
+                emit "wardencorp" [a,b,c,d,e,f,v,wardCycle v]
   for d in [20544:23466] do
     let b := payRun true d
     let r := payRun false d

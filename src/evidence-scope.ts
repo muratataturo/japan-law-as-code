@@ -6,7 +6,7 @@ import { common } from './law-aliases.ts'
 const groups: Record<string, [string, string]> = {
   road: [
     '道路・交通',
-    'traffic trafficOrder trafficRules lectureLaw safetyCenter safetyCenterRules roadlaw roadlawOrder roadlawRules roadDesign roadSign roadService motor motorRules vehicleSafety storage storageOrder storageRules parking bicycle carDamage carPunishment civil stateDamage',
+    'traffic trafficOrder trafficRules enforcement lectureLaw safetyCenter safetyCenterRules roadlaw roadlawOrder roadlawRules roadDesign roadSign roadService motor motorRules vehicleSafety storage storageOrder storageRules parking bicycle carDamage carPunishment civil stateDamage',
   ],
   family: [
     '家族・相続',

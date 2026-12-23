@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　343ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　349ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3267 件のうち、出典付きは 808 件です。公的設例 60 件、公的資料を基に設定した例 693 件、公表事例を再構成した例 55 件に分かれます。残り 2459 件は独自に作成しました。出典と補足資料は計 370 点です。
-- 収録した 2436 項のうち 1106 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,058,396 件には、項目の欠落 12,265 件、入力エラー 263,487 件、個別確認 434,613 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 657 件です。TypeScript との比較は 2,760,881 行、延べ 3,002,164 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 628 種類中 628 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3332 件のうち、出典付きは 818 件です。公的設例 60 件、公的資料を基に設定した例 703 件、公表事例を再構成した例 55 件に分かれます。残り 2514 件は独自に作成しました。出典と補足資料は計 379 点です。
+- 収録した 2486 項のうち 1139 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,074,454 件には、項目の欠落 14,437 件、入力エラー 263,539 件、個別確認 437,454 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 681 件です。TypeScript との比較は 2,766,798 行、延べ 3,008,081 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 650 種類中 650 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -278,6 +278,12 @@
 | [放置車両確認標章の翌日から30日目](https://muratataturo.github.io/japan-law-as-code/#rule/parkday) | [道路交通法第51条の4第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_4.4) | [1 / 11](#parkday) | [64,304](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkday) |
 | [放置駐車による車両使用制限の回数基準](https://muratataturo.github.io/japan-law-as-code/#rule/parkuse) | [道路交通法第75条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.75_2.2) | [3 / 14](#parkuse) | [90,075](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkuse) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkuse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkuse) |
 | [放置違反金の返還・還付](https://muratataturo.github.io/japan-law-as-code/#rule/parkcredit) | [道路交通法第51条の4第16項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_4.16) | [1 / 10](#parkcredit) | [35](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkcredit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkcredit) |
+| [駐車監視員資格者証の交付条件](https://muratataturo.github.io/japan-law-as-code/#rule/wardencard) | [道路交通法第51条の13第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_13.1) | [2 / 14](#wardencard) | [10,175](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardencard) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardencard) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardencard) |
+| [駐車監視員の認定審査と経歴](https://muratataturo.github.io/japan-law-as-code/#rule/wardencareer) | [確認事務の委託の手続等に関する規則第10条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.10.1) | [2 / 11](#wardencareer) | [417](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardencareer) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardencareer) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardencareer) |
+| [駐車監視員の資格者証・修了証明書・認定書の手続](https://muratataturo.github.io/japan-law-as-code/#rule/wardendoc) | [確認事務の委託の手続等に関する規則第13条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.13.2) | [3 / 11](#wardendoc) | [32](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardendoc) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardendoc) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardendoc) |
+| [駐車監視員の選任・表示と携帯義務](https://muratataturo.github.io/japan-law-as-code/#rule/wardenwork) | [道路交通法第51条の12第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_12.3) | [1 / 11](#wardenwork) | [1,296](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardenwork) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardenwork) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardenwork) |
+| [放置車両の確認事務を受託する法人の登録](https://muratataturo.github.io/japan-law-as-code/#rule/wardencorp) | [道路交通法第51条の8第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_8.4) | [1 / 11](#wardencorp) | [4,115](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardencorp) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardencorp) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardencorp) |
+| [駐車監視員資格者講習の受講申込書と写真](https://muratataturo.github.io/japan-law-as-code/#rule/wardencourse) | [確認事務の委託の手続等に関する規則第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.7.1) | [1 / 7](#wardencourse) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/wardencourse) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wardencourse) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wardencourse) |
 | [交通反則金の仮納付と本納付の日数](https://muratataturo.github.io/japan-law-as-code/#rule/ticketdays) | [道路交通法第128条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.128.1) | [2 / 22](#ticketdays) | [93,601](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketdays) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketdays) | [9](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketdays) |
 | [交通反則金の納付書の再交付](https://muratataturo.github.io/japan-law-as-code/#rule/ticketslip) | [道路交通法施行令第52条第5項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.52.5) | [2 / 11](#ticketslip) | [43](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketslip) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketslip) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketslip) |
 | [交通反則金の分割納付](https://muratataturo.github.io/japan-law-as-code/#rule/ticketpay) | [道路交通法施行令第52条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.52.4) | [1 / 8](#ticketpay) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/ticketpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/ticketpay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/ticketpay) |
@@ -1272,6 +1278,78 @@
 - 生成方法　仮納付・命令・納付の段階と運転者の手続を交差させ、命令の取消しと金銭の返還・還付の要否を別々に確認。
 - 各区分の件数と先頭の入力　[条件を満たす 11](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/4)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/5)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/parkcredit/6)
 - Lean 照合 16 回　[relief_unconfirmed](../proofs/JapanLaw.lean#L3852)　[relief_stages](../proofs/JapanLaw.lean#L3856)　[relief_without_order](../proofs/JapanLaw.lean#L3860)
+
+### wardencard
+
+**駐車監視員資格者証の交付条件**　[実装](../src/rules/warden.ts#L77)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_13.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+道路交通法51条の13第1項の資格要件です。講習の申込み、実際の交付、就職や選任は別に確認します。年齢は交付時の満年齢です。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencard-adult)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencard-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencard-invalid)
+- 出典付きの例　[満18歳で資格者講習を修了](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencard-adult)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/shikaku.html)
+- 生成方法　0〜125歳、資格の経路、欠格、返納日からの期間。未記入と明示した未確認を全組合せで分離
+- 各区分の件数と先頭の入力　[条件を満たす 216](https://muratataturo.github.io/japan-law-as-code/#probe/wardencard/1542)　[条件に届かない 6,236](https://muratataturo.github.io/japan-law-as-code/#probe/wardencard/3)　[個別確認 2,616](https://muratataturo.github.io/japan-law-as-code/#probe/wardencard/4)　[情報不足 1,096](https://muratataturo.github.io/japan-law-as-code/#probe/wardencard/1)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/wardencard/10162)
+- Lean 照合 4,536 回　[ward_minor](../proofs/JapanLaw.lean#L4433)　[ward_card_iff](../proofs/JapanLaw.lean#L4435)　[ward_recognition](../proofs/JapanLaw.lean#L4439)　[ward_return](../proofs/JapanLaw.lean#L4441)　[ward_no_upper_cap](../proofs/JapanLaw.lean#L4443)
+
+### wardencareer
+
+**駐車監視員の認定審査と経歴**　[実装](../src/rules/warden.ts#L177)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.10.1)　[e-Gov](https://laws.e-gov.go.jp/law/416M60400000023/20261001_508M60400000021)　[一覧へ](#ルールから探す)
+
+選んだ経歴ひとつについての年数要件です。異なる職種の期間は合算しません。同等の経歴は別に審査されます。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencareer-control)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencareer-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencareer-invalid)
+- 出典付きの例　[交通違反の取締り事務が通算3年](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencareer-control)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/nintei.html)
+- 生成方法　0〜100年、経歴の区別と同等性審査、入力の欠落。満年数の下限を独立の表と比較
+- 各区分の件数と先頭の入力　[条件を満たす 194](https://muratataturo.github.io/japan-law-as-code/#probe/wardencareer/107)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/wardencareer/104)　[個別確認 102](https://muratataturo.github.io/japan-law-as-code/#probe/wardencareer/307)　[情報不足 106](https://muratataturo.github.io/japan-law-as-code/#probe/wardencareer/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/wardencareer/410)
+- Lean 照合 303 回　[ward_control](../proofs/JapanLaw.lean#L4452)　[ward_supervise](../proofs/JapanLaw.lean#L4454)　[ward_equivalence](../proofs/JapanLaw.lean#L4456)　[ward_different_roles](../proofs/JapanLaw.lean#L4457)
+
+### wardendoc
+
+**駐車監視員の資格者証・修了証明書・認定書の手続**　[実装](../src/rules/warden.ts#L244)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.13.2)　[e-Gov](https://laws.e-gov.go.jp/law/416M60400000023/20261001_508M60400000021)　[一覧へ](#ルールから探す)
+
+交付済みの書類について、亡失・滅失と記載事項の変更を区別します。費用や受付時間、本人確認資料は交付した都道府県で確認してください。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardendoc-lost)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardendoc-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardendoc-invalid)
+- 出典付きの例　[資格者証を紛失した](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardendoc-lost)　[参照資料](https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12944.html)
+- 生成方法　3書類と判別不能、亡失・記載変更・変更なし・その他の対応表。資格者証以外には写真数を移さない
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/wardendoc/7)　[条件に届かない 1](https://muratataturo.github.io/japan-law-as-code/#probe/wardendoc/9)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/wardendoc/10)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/wardendoc/1)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/wardendoc/27)
+- Lean 照合 16 回　[ward_reissue](../proofs/JapanLaw.lean#L4468)　[ward_rewrite](../proofs/JapanLaw.lean#L4472)　[ward_certificate](../proofs/JapanLaw.lean#L4476)　[ward_photos](../proofs/JapanLaw.lean#L4479)
+
+### wardenwork
+
+**駐車監視員の選任・表示と携帯義務**　[実装](../src/rules/warden.ts#L342)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_12.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+警察署長の委託を受けた放置車両確認機関が行わせる確認・標章の取付けに関する人的条件です。個別の標章の効力や雇用の可否は判断しません。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardenwork-chosen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardenwork-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardenwork-invalid)
+- 出典付きの例　[交付・選任の上で制服と記章を着用し携帯](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardenwork-chosen)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hochi.html)
+- 生成方法　交付・選任・表示方法・記章・携帯の全組合せ。どれか1つの明示的不適合と未入力の優先順位
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/wardenwork/422)　[条件に届かない 956](https://muratataturo.github.io/japan-law-as-code/#probe/wardenwork/3)　[個別確認 46](https://muratataturo.github.io/japan-law-as-code/#probe/wardenwork/424)　[情報不足 281](https://muratataturo.github.io/japan-law-as-code/#probe/wardenwork/1)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/wardenwork/1282)
+- Lean 照合 324 回　[ward_check_pass](../proofs/JapanLaw.lean#L4486)　[ward_field_iff](../proofs/JapanLaw.lean#L4489)　[ward_no_badge](../proofs/JapanLaw.lean#L4493)　[ward_other_display](../proofs/JapanLaw.lean#L4495)
+
+### wardencorp
+
+**放置車両の確認事務を受託する法人の登録**　[実装](../src/rules/warden.ts#L399)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_8.4)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+申請法人の登録・更新の実体要件を確認します。個人の資格や各都道府県の入札条件、契約の成立は対象外です。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencorp-company)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencorp-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencorp-invalid)
+- 出典付きの例　[申請法人がすべてに適合](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencorp-company)　[参照資料](https://www.police.pref.gunma.jp/site/police/28639.html)
+- 生成方法　法人格・取消し・役員・機材・人員・事務所。各条件の独立性と3年更新を全組合せで比較
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/wardencorp/1366)　[条件に届かない 3,367](https://muratataturo.github.io/japan-law-as-code/#probe/wardencorp/3)　[個別確認 63](https://muratataturo.github.io/japan-law-as-code/#probe/wardencorp/1368)　[情報不足 671](https://muratataturo.github.io/japan-law-as-code/#probe/wardencorp/1)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/wardencorp/4098)
+- Lean 照合 729 回　[ward_registration](../proofs/JapanLaw.lean#L4502)　[ward_no_office](../proofs/JapanLaw.lean#L4505)　[ward_no_director](../proofs/JapanLaw.lean#L4507)　[ward_cycle_iff](../proofs/JapanLaw.lean#L4509)
+
+### wardencourse
+
+**駐車監視員資格者講習の受講申込書と写真**　[実装](../src/rules/warden.ts#L480)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/enforcement.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/416M60400000023/20261001_508M60400000021)　[一覧へ](#ルールから探す)
+
+規則7条の申込書の記載と写真です。開催予定、申込期間、定員、地域ごとの追加手続、受講料は実施地の公示で確認してください。実際の氏名や住所は入力しません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencourse-form)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencourse-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencourse-invalid)
+- 出典付きの例　[記載と貼付写真を確認済み](https://muratataturo.github.io/japan-law-as-code/#logs/public/wardencourse-form)　[参照資料](https://www.police.pref.gunma.jp/28638.html)
+- 生成方法　申込書の記載と写真それぞれの適合・不足・未確認・未記入の直積
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/6)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/3)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/8)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/1)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/18)
+- Lean 照合 9 回　[ward_no_photo](../proofs/JapanLaw.lean#L4512)　[ward_unknown_photo](../proofs/JapanLaw.lean#L4513)　[ward_application](../proofs/JapanLaw.lean#L4514)
 
 ### ticketdays
 

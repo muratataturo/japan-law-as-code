@@ -26,6 +26,7 @@ type Unit =
   | '回'
   | '分'
   | '%'
+  | '枚'
   | '個'
   | 'km/h'
   | '項'
@@ -386,6 +387,16 @@ const amounts: Record<string, Row> = {
     sibling: ['年長のきょうだい枠', '条件'],
   },
   childdrop: { first: ['減額の開始月', '月分'] },
+  wardencard: { covers: ['資格者証の交付要件', '条件'] },
+  wardencareer: { threshold: ['選んだ経歴の下限', '年'] },
+  wardendoc: {
+    reissue: ['再交付を申請できる', '条件'],
+    rewrite: ['書換えの申請が必要', '条件'],
+    photos: ['添付する資格者証用写真', '枚'],
+  },
+  wardenwork: { covers: ['選任・表示・携帯の要件', '条件'] },
+  wardencorp: { covers: ['法人登録の実体要件', '条件'], cycle: ['更新の間隔', '年'] },
+  wardencourse: { covers: ['記載と写真の要件', '条件'] },
   ticketdays: {
     covers: ['元の仮納付が可能', '条件'],
     effective: ['告知を受けた日・通告の効力発生日', '日付'],

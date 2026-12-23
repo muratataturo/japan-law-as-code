@@ -1873,6 +1873,20 @@
       "htmlTitle": "反則告知を受けた方へ 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hochi.html",
+      "examples": [
+        "wardenwork-chosen"
+      ],
+      "rules": [
+        "wardenwork"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19391,
+      "sha256": "eff755015c5ef3a4e3623144e53e3234f7d040d3a0ac77e7bb0c7efe938ba6bc",
+      "htmlTitle": "東京都内全域で駐車監視員が活動中！！ 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/tetsuzuki/tsukoku.html",
       "examples": [
         "ticketnotice-ordinary"
@@ -2190,6 +2204,35 @@
       "bytes": 17448,
       "sha256": "4efe530ea8efeffc14e4ae44fb2047d31450f6d58fea6f94f14374abbd5d761b",
       "htmlTitle": "反則金の納付 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/nintei.html",
+      "examples": [
+        "wardencareer-control",
+        "wardencareer-supervise"
+      ],
+      "rules": [
+        "wardencareer"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19126,
+      "sha256": "f25379d19a8cfa320c560bdbca6fb9600d8c209dc8174a6e2cbe6419eeaa88f8",
+      "htmlTitle": "駐車監視員資格者認定 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/shikaku.html",
+      "examples": [
+        "wardencard-adult"
+      ],
+      "rules": [
+        "wardencard"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17801,
+      "sha256": "8e83b5b23abfe78e90940e58203a2a217d36cdc12b19bbcffa64c8ef0f673b18",
+      "htmlTitle": "駐車監視員資格者証の交付 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html",
@@ -5151,6 +5194,38 @@
       "htmlTitle": "福岡県警察 交通反則通告制度（反則金制度）Ｑ＆Ａ"
     },
     {
+      "url": "https://www.police.pref.gunma.jp/28638.html",
+      "examples": [
+        "wardencard-old",
+        "wardencourse-form",
+        "wardendoc-address"
+      ],
+      "rules": [
+        "wardencard",
+        "wardencourse",
+        "wardendoc",
+        "wardenwork"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 33277,
+      "sha256": "6072e3274762f60b6798ba429dca4c9b5eabd48f7ca4bee733b68e2296ded1f0",
+      "htmlTitle": "放置駐車違反制度Ｑ＆Ａ - 群馬県警 - 群馬県ホームページ(県警本部)"
+    },
+    {
+      "url": "https://www.police.pref.gunma.jp/28641.html",
+      "examples": [],
+      "rules": [
+        "wardencard",
+        "wardendoc"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20518,
+      "sha256": "83877be9b4f4b72f37db1a61b7bbf19005b24c449c7265022dcb75a9138aae4c",
+      "htmlTitle": "駐車監視員資格者証の交付について - 群馬県警 - 群馬県ホームページ(県警本部)"
+    },
+    {
       "url": "https://www.police.pref.gunma.jp/28658.html",
       "examples": [],
       "rules": [
@@ -5161,6 +5236,20 @@
       "bytes": 18268,
       "sha256": "c1a91ec4ac07a08d39f255c5b085cb92935476289274e00316631635e0429089",
       "htmlTitle": "自動車保管場所に関する諸手続 - 群馬県警 - 群馬県ホームページ(県警本部)"
+    },
+    {
+      "url": "https://www.police.pref.gunma.jp/site/police/28639.html",
+      "examples": [
+        "wardencorp-company"
+      ],
+      "rules": [
+        "wardencorp"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21301,
+      "sha256": "7b094f966766504f9c96509ebfb93dab0c1e64a819c2a03689313d165bdd649b",
+      "htmlTitle": "放置車両の確認等に関する事務の法人登録 - 群馬県警 - 群馬県ホームページ(県警本部)"
     },
     {
       "url": "https://www.police.pref.hokkaido.lg.jp/guide/jidousya/jidousya.html",
@@ -5380,6 +5469,19 @@
       "htmlTitle": "駐車の定義／大阪府警本部"
     },
     {
+      "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/4/6046.html",
+      "examples": [],
+      "rules": [
+        "wardencareer",
+        "wardencourse"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 45968,
+      "sha256": "7f3a8473edffd78f5db0c66626d85e860c2baabf0f113d8b4b5c4bebde94115e",
+      "htmlTitle": "駐車監視員資格者証／大阪府警本部"
+    },
+    {
       "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/6042.html",
       "examples": [],
       "rules": [
@@ -5420,6 +5522,34 @@
       "type": "application/pdf",
       "bytes": 6533172,
       "sha256": "e377fa83336551c5788ce249f0676aaae6a1853ef68142a5dfb12465037655fb"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12944.html",
+      "examples": [
+        "wardendoc-lost"
+      ],
+      "rules": [
+        "wardendoc"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50392,
+      "sha256": "bcc654179800352f70497351c7c1ed19d22bddd4585460981f7619e3c2e0f484",
+      "htmlTitle": "駐車監視員資格者証の再交付申請について／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12945.html",
+      "examples": [
+        "wardendoc-name"
+      ],
+      "rules": [
+        "wardendoc"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50358,
+      "sha256": "7aa704e62c166107525cd9ae4b498988afab1637e81991f545a14f768c42f484",
+      "htmlTitle": "駐車監視員資格者証の書換え交付申請について／大阪府警本部"
     },
     {
       "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/kotsuihan/4976.html",

@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
+import { wardenReplies } from './warden-inputs.ts'
 import { ticketReplies } from './ticket-inputs.ts'
 import { parkingReplies } from './parking-inputs.ts'
 import { garageMetres, garageReplies } from './garage-inputs.ts'
@@ -122,6 +123,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
+      wardenReplies[rule.id + '.' + key] ??
       ticketReplies[rule.id + '.' + key] ??
       parkingReplies[rule.id + '.' + key] ??
       garageReplies[rule.id + '.' + key] ??

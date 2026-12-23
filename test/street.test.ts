@@ -10,6 +10,22 @@ import { decide } from '../src/registry.ts'
 
 // Development examples. They do not measure performance on unseen questions.
 const examples = {
+  'warden-oversight': [
+    '放置車両確認機関の登録取消しにはどんな事由があるの？',
+    '放置車両確認機関への立入検査の範囲は？',
+  ],
+  'warden-start': ['駐車監視員になるにはどうしたらいい？', '駐車監視員の年齢制限が知りたい'],
+  'warden-class': ['駐車監視員資格者講習の考査は何問？', '駐車監視員になる講習は他県でも受けられる？'],
+  'warden-public': ['駐車監視員は公務員ですか？', '退職した駐車監視員の守秘義務について知りたい'],
+  'warden-commission': ['確認事務の委託を受けたい放置車両確認機関です', '駐車監視員の業務を受託したいです'],
+  'warden-photo': [
+    '駐車監視員資格者証の写真が1枚と2枚とで違うのはなぜ？',
+    '駐車監視員資格証の写真の枚数が資料で異なる',
+  ],
+  'warden-application': [
+    '駐車監視員資格者証の申請に必要な書類と添付資料は？',
+    '駐車監視員資格者証の申請に必要な診断書は何ですか？',
+  ],
   'cargo-limits': ['制限外積載許可の申請方法', '制限外積載許可を受ける警察署はどこですか'],
   'cargo-place': ['設備外積載許可の必要書類を確認したい', 'トラックの荷台以外に積む際の手続は？'],
   'cargo-ride': ['貨物自動車の荷台乗車許可の手続き', '貨物を看守する人をトラックの荷台に乗せてもいい？'],
@@ -180,15 +196,15 @@ const street = (q: string) =>
   guidesFor(q)
     .filter((x) => 'street' in x)
     .map((x) => x.id)
-test('放置駐車や道路台帳。対象64問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
+test('放置駐車や道路台帳。対象78問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
   assert.deepEqual(Object.keys(streetGuides).sort(), Object.keys(examples).sort())
   assert.deepEqual(
     [examples, combined].map((d) => Object.values(d).flat().length),
-    [64, 12],
+    [78, 12],
   )
   assert.equal(
     new Set([...Object.values(examples).flat(), ...Object.values(combined).flat(), ...outside]).size,
-    116,
+    130,
   )
   for (const [expected, qs] of Object.entries({ ...examples, ...combined })) {
     for (const q of qs.flatMap(variants)) {

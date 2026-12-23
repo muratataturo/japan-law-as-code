@@ -1983,6 +1983,325 @@ export const tickettimeExamples: ConsultExample[] = [
   },
 ]
 
+export const wardenExamples: ConsultExample[] = [
+  {
+    question: '駐車監視員の資格者証の交付条件と、現場での選任は？',
+    expected: ['wardencard', 'wardenwork'],
+    fields: {
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員として働く制服と記章の条件、資格者証の取得条件も教えて',
+    expected: ['wardenwork', 'wardencard'],
+    fields: {
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員の認定審査の経歴と資格者証の交付条件を確認したい',
+    expected: ['wardencareer', 'wardencard'],
+    fields: {
+      wardencareer: {
+        route: null,
+        fullYears: null,
+      },
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員資格者証の交付条件と認定審査。確認事務の管理を通算4年です',
+    expected: ['wardencard', 'wardencareer'],
+    fields: {
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+      wardencareer: {
+        route: 'supervise',
+        fullYears: 4,
+      },
+    },
+  },
+  {
+    question: '放置車両確認機関の法人登録と駐車監視員の選任について教えて',
+    expected: ['wardencorp', 'wardenwork'],
+    fields: {
+      wardencorp: {
+        entity: null,
+        previous: null,
+        executives: null,
+        equipment: null,
+        team: null,
+        office: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員の選任と放置車両の確認事務の法人登録を聞きたい',
+    expected: ['wardenwork', 'wardencorp'],
+    fields: {
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+      wardencorp: {
+        entity: null,
+        previous: null,
+        executives: null,
+        equipment: null,
+        team: null,
+        office: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員資格者講習の申込書と資格者証の交付条件は？',
+    expected: ['wardencourse', 'wardencard'],
+    fields: {
+      wardencourse: {
+        info: null,
+        image: null,
+      },
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員資格者証の交付条件は？17歳です。講習の受講申込書も確認したい',
+    expected: ['wardencard', 'wardencourse'],
+    fields: {
+      wardencard: {
+        age: 17,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+      wardencourse: {
+        info: null,
+        image: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員資格者証の再交付と現場での携帯義務は？',
+    expected: ['wardendoc', 'wardenwork'],
+    fields: {
+      wardendoc: {
+        paper: 'card',
+        event: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員が着用する記章と、資格者証の書き換えの手続は？',
+    expected: ['wardenwork', 'wardendoc'],
+    fields: {
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+      wardendoc: {
+        paper: 'card',
+        event: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員の認定審査に必要な職歴と、講習の受講申込書の記載事項は？',
+    expected: ['wardencareer', 'wardencourse'],
+    fields: {
+      wardencareer: {
+        route: null,
+        fullYears: null,
+      },
+      wardencourse: {
+        info: null,
+        image: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員資格者講習の申込書と、認定に必要な取締り事務の経験を確認したい',
+    expected: ['wardencourse', 'wardencareer'],
+    fields: {
+      wardencourse: {
+        info: null,
+        image: null,
+      },
+      wardencareer: {
+        route: 'control',
+        fullYears: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万円の税金と駐車監視員資格者証の交付条件は？',
+    expected: ['salary', 'wardencard'],
+    fields: {
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '駐車監視員の認定審査の職歴と年収5000万の税金を知りたい',
+    expected: ['wardencareer', 'salary'],
+    fields: {
+      wardencareer: {
+        route: null,
+        fullYears: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '駐車監視員の資格者証をなくしました。給与年収5000万の税金も教えて',
+    expected: ['wardendoc', 'salary'],
+    fields: {
+      wardendoc: {
+        paper: 'card',
+        event: 'loss',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '駐車監視員の認定審査、資格者証の交付条件、現場の制服と選任の条件は？',
+    expected: ['wardencareer', 'wardencard', 'wardenwork'],
+    fields: {
+      wardencareer: {
+        route: null,
+        fullYears: null,
+      },
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+    },
+  },
+  {
+    question: '放置車両確認機関の法人登録の更新と、駐車監視員の制服と記章、資格者証の再交付も知りたい',
+    expected: ['wardencorp', 'wardenwork', 'wardendoc'],
+    fields: {
+      wardencorp: {
+        entity: null,
+        previous: null,
+        executives: null,
+        equipment: null,
+        team: null,
+        office: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+      wardendoc: {
+        paper: 'card',
+        event: null,
+      },
+    },
+  },
+  {
+    question: '駐車監視員の受講申込書、認定審査と資格者証の交付条件、現場での選任を確認',
+    expected: ['wardencourse', 'wardencareer', 'wardencard', 'wardenwork'],
+    fields: {
+      wardencourse: {
+        info: null,
+        image: null,
+      },
+      wardencareer: {
+        route: null,
+        fullYears: null,
+      },
+      wardencard: {
+        age: null,
+        training: null,
+        bar: null,
+        prior: null,
+      },
+      wardenwork: {
+        qualified: null,
+        appointed: null,
+        display: null,
+        badge: null,
+        carry: null,
+      },
+    },
+  },
+]
+
 export const parkingExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
@@ -9465,6 +9784,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...wardenExamples,
   ...tickettimeExamples,
   ...ticketExamples,
   ...garageExamples,

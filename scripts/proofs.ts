@@ -1664,6 +1664,66 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'wardencard':
+    case 'wardencourse':
+    case 'wardenwork':
+    case 'wardencorp': {
+      const [k, a, cycle] = raw.slice(5).map(Number)
+      const yes = ['no', 'yes', 'check'],
+        period = ['recent', 'clear', 'check'],
+        negative = ['hit', 'clear', 'check']
+      const code = kind === 'wardencard' ? v : kind === 'wardenwork' ? k : kind === 'wardencourse' ? z : a
+      const d = decide(
+        kind,
+        kind === 'wardencard'
+          ? {
+              age: x,
+              training: ['neither', 'finished', 'check', 'certified'][y],
+              bar: negative[z],
+              prior: period[u],
+            }
+          : kind === 'wardenwork'
+            ? {
+                qualified: yes[x],
+                appointed: yes[y],
+                display: ['no', 'uniform', 'check', 'other'][z],
+                badge: yes[u],
+                carry: yes[v],
+              }
+            : kind === 'wardencorp'
+              ? {
+                  entity: yes[x],
+                  previous: period[y],
+                  executives: negative[z],
+                  equipment: yes[u],
+                  team: yes[v],
+                  office: yes[k],
+                }
+              : { info: yes[x], image: ['no', 'valid', 'check'][y] },
+      )
+      equal(d.status, ['unmet', 'met', 'review'][code])
+      assert.deepEqual(d.values, code === 2 ? {} : { covers: code, ...(cycle ? { cycle } : {}) }, line)
+      break
+    }
+    case 'wardencareer': {
+      const d = decide(kind, { route: ['control', 'supervise', 'similar'][x], fullYears: y })
+      equal(d.status, ['unmet', 'met', 'review'][z])
+      assert.deepEqual(d.values, u ? { threshold: u } : {}, line)
+      break
+    }
+    case 'wardendoc': {
+      const d = decide(kind, {
+        paper: ['card', 'completion', 'recognition', 'check'][x],
+        event: ['loss', 'change', 'same', 'check'][y],
+      })
+      equal(d.status, ['review', 'met', 'met', 'unmet', 'met'][z])
+      assert.deepEqual(
+        d.values,
+        z === 0 ? {} : { reissue: +(z === 1 || z === 4), rewrite: +(z === 2), ...(u ? { photos: u } : {}) },
+        line,
+      )
+      break
+    }
     case 'ticketdays': {
       if (x === 3) {
         const d = decide(kind, {
@@ -3156,6 +3216,12 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.wardencard, 126 * 4 * 3 * 3)
+  assert.equal(counts.wardencareer, 303)
+  assert.equal(counts.wardendoc, 16)
+  assert.equal(counts.wardenwork, 324)
+  assert.equal(counts.wardencorp, 729)
+  assert.equal(counts.wardencourse, 9)
   assert.equal(counts.ticketdays, 2922 * 32 + 3)
   assert.equal(counts.ticketslip, 30)
   assert.equal(counts.ticketpay, 12)
