@@ -157,3 +157,6 @@
     font-size: 13px;
   }
 }
+.guide-brief details > .tax-summary {
+  margin: 14px 16px 0;
+}
