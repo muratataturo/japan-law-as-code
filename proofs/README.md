@@ -14,6 +14,8 @@
 
 ### 継続サービス、訪問販売、商品の送付
 
+[免許の携帯、返納、失効後など11判定](../docs/licence.md)に18定理と855行の照合を追加しました。`carry_needs_physical_card` は携帯が必要な場合に何を持っているか、`proof_partial_refused` は一部返納での経歴証明、`temporary_window` は仮免許の試験免除の期間区分を確認します。事実認定や失効日の特定は前提です。
+
 [運転免許の更新に関する9判定](../docs/renewal.md)に16定理と9,273行の照合を追加しました。`renewal_term_four` は4年となる区分、`renewal_practical_trigger` は運転技能検査の条件を確認します。更新期間は `firstOpen_minimal` を使う暦の探索と経由申請の期限を組み合わせます。
 
 [事故現場と証明書の9判定](../docs/incident.md)には12定理と335行の照合を追加しました。例えば `road_report_by_crew` は運転者以外の乗務員が代わって報告する条件を、`incident_different_periods` は交付機関が示す人身と物件の期間の差を確認します。経過期間がどの区分かは入力です。因果関係や個別の事故資料の有無、実際の交付を証明するものではありません。

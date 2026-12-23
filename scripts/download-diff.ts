@@ -237,6 +237,8 @@ export function contactDigest(url: string, bytes: Buffer) {
 // each request. Keep every byte of each declaration, including its URL and
 // range. Refuse other stylesheets, duplicates and markup inside the block.
 export const workFontPages = new Set([
+  'https://www.no-harassment.mhlw.go.jp/inquiry-counter/',
+  'https://www.no-harassment.mhlw.go.jp/worry/',
   'https://www.no-harassment.mhlw.go.jp/foreign_workers/foreign_workers_jp/1power/',
   'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/customer-hara/',
   'https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/',

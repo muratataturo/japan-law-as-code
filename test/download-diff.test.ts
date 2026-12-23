@@ -1,4 +1,10 @@
-import { taxGuidePages, taxGuideDigest } from '../scripts/city-guides.ts'
+import {
+  taxGuidePages,
+  taxGuideDigest,
+  localTaxDigest,
+  localTaxFaq,
+  restoreMovingAsset,
+} from '../scripts/city-guides.ts'
 import { test } from 'node:test'
 import { restorePoliceLinks } from '../scripts/police-links.ts'
 import assert from 'node:assert/strict'
@@ -424,7 +430,7 @@ test('広島市5ページの既知の末尾タグに限り配信値を復元し�
 })
 
 test('住民税FAQ31件は所定の末尾タグだけが変わる場合に限り比較用の指紋を維持する', () => {
-  assert.equal(taxGuidePages.size, 31)
+  assert.equal(taxGuidePages.size, 32)
   const tag =
     '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=123" async></script>'
   const article = '徴収の方法\n'
@@ -504,7 +510,7 @@ test('厚労省の3ページで同じフォント定義の並び替えだけを�
   const page = (rows: string[]) => '<style type="text/css">' + rows.join('') + '</style><p>3要素</p>'
   const raw = page(faces),
     alt = page(faces.toReversed())
-  assert.equal(workFontPages.size, 3)
+  assert.equal(workFontPages.size, 5)
   for (const url of workFontPages) {
     const read = (s: string) => {
       const b = Buffer.from(s)
@@ -572,4 +578,47 @@ test('警視庁の関連リンク欄だけを戻し、本文・外部リンク�
   assert.equal(restorePoliceLinks(url, Buffer.concat([live, live])), undefined)
   for (const link of ['https://example.org/', '//example.org/path', '/a/../', '/b/" name="'])
     assert.equal(compare(Buffer.from(live.toString().replace('href="/', 'href="' + link))), 'changed')
+})
+
+test('神戸市のFAQは定型の3か所以外の本文、フォーム、出典URLの違いを見落とさない', () => {
+  const part = (v: string) =>
+    Buffer.from(
+      [
+        '本文',
+        '<meta name="csrf-token" content="' + v + '" />',
+        '<link href="/stylesheets/style.css?' + v + '" media="all" rel="stylesheet" type="text/css" />',
+        '<input type="hidden" name="authenticity_token" value="' + v + '" autocomplete="off" />',
+        '末尾',
+      ].join('\n'),
+    )
+  const sample = part('a'.repeat(86))
+  const digest = (v: Buffer) => localTaxDigest(localTaxFaq, v)
+  assert.ok(digest(sample))
+  assert.equal(digest(sample), digest(part('-'.repeat(86))))
+  assert.equal(localTaxDigest(localTaxFaq + '/', sample), undefined)
+  for (const v of ['a'.repeat(85), '.'.repeat(86), 'a'.repeat(87)]) assert.equal(digest(part(v)), undefined)
+  assert.equal(digest(Buffer.concat([sample, sample])), undefined)
+  assert.notEqual(digest(sample), digest(Buffer.from(sample.toString().replace('本文', '別文'))))
+  assert.equal(
+    digest(Buffer.from(sample.toString().replace('autocomplete="off"', 'autocomplete="on"'))),
+    undefined,
+  )
+})
+test('転出届FAQは指定したスクリプトの配信値だけを戻して保存版と比較', () => {
+  const page = 'https://www.digital.go.jp/policies/moving_onestop_service/faq-01'
+  const body = (q: string) =>
+    Buffer.from(
+      '本文\n<script src="/themes/custom/gov_theme_base_2023/build/assets/js/common.js?' +
+        q +
+        '" type="module"></script>\n末尾',
+    )
+  const base = fingerprint(body('tqf6pm')),
+    sample = body('abcdef')
+  const restore = (b: Buffer) => restoreMovingAsset(page, b)
+  assert.deepEqual(restore(sample), base)
+  assert.equal(restoreMovingAsset(page + '/', sample), undefined)
+  assert.equal(restore(body('abcde')), undefined)
+  assert.equal(restore(body('a/-dcf')), undefined)
+  assert.equal(restore(Buffer.concat([sample, sample])), undefined)
+  assert.notDeepEqual(restore(Buffer.from(sample.toString().replace('本文', '変更'))), base)
 })

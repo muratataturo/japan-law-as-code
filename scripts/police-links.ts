@@ -6,6 +6,21 @@ import type { Fingerprint } from './download-diff.ts'
 // retaining all surrounding bytes, before comparing the full saved hash.
 const host = 'https://www.keishicho.metro.tokyo.lg.jp'
 const original: Record<string, [string, string][]> = {
+  '/menkyo/menkyo/menkyo_annai/ic.html': [
+    ['/menkyo/shikenjo/shikenjo/koto.html', '江東運転免許試験場'],
+    ['/menkyo/shikenjo/shikenjo/fuchu.html', '府中運転免許試験場'],
+    ['/menkyo/koshin/kisai00.html', '記載事項変更（住所、氏名、本籍（国籍等）の変更の方）'],
+  ],
+  '/kotsu/jikoboshi/bicycle/rule.html': [
+    ['/kotsu/jikoboshi/bicycle/cycle_kaisei.html', '自転車の交通反則通告制度（青切符）の導入'],
+    ['/menkyo/koshin/web.html', '運転免許更新手続の完全予約制について'],
+    ['/kotsu/jikoboshi/bicycle/menu/helmet.html', '自転車用ヘルメットの着用'],
+  ],
+  '/tetsuzuki/kotsu/road_permission.html': [
+    ['/tetsuzuki/kotsu/application/shiyo_kyoka.html', '道路使用許可'],
+    ['/tetsuzuki/kotsu/saigaisharyo.html', '災害時における緊急通行車両等の手続きについて '],
+    ['/tetsuzuki/kotsu/tsuko_jogai.html', '通行禁止除外標章の申請手続き'],
+  ],
   '/faq/koutuanzen/mynumber.html': [
     ['/menkyo/koshin/web.html', '運転免許更新手続の完全予約制について'],
     ['/menkyo/oshirase/individual_number.html', 'マイナンバーカードと運転免許証の一体化について'],
