@@ -486,7 +486,7 @@ function MutationResults({ id }: { id: string }) {
               {m.differences.map((d) => {
                 const vals = d.values.map((v) => ({
                   label: metricLabel(d.rule, v.key),
-                  expected: metricValue(d.rule, v.key, v.expected),
+                  expected: v.expected === null ? '出力なし' : metricValue(d.rule, v.key, v.expected),
                   actual: v.actual === null ? '出力なし' : metricValue(d.rule, v.key, v.actual),
                 }))
                 if (d.status.expected !== d.status.actual)

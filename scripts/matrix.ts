@@ -77,6 +77,8 @@ if (target !== undefined) {
   const exampleDigest = createHash('sha256')
   for (const e of examples) {
     const receipt = await issue(e.rule, e.facts, engineId, e.id)
+    for (const k of e.absent ?? [])
+      assert.ok(!Object.hasOwn(receipt.record.decision.values, k), e.id + ' ' + k)
     exampleDigest.update(e.id + ' ' + receipt.sha256 + '\n')
   }
   const files = [

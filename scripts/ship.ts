@@ -18,6 +18,7 @@ for (const e of examples) {
   assert.match(e.id, /^[a-z0-9-]+$/)
   const receipt = await issue(e.rule, e.facts, engineId, e.id)
   assert.equal(receipt.record.decision.status, e.status, e.id)
+  for (const k of e.absent ?? []) assert.ok(!Object.hasOwn(receipt.record.decision.values, k), e.id + ' ' + k)
   for (const [key, value] of Object.entries(e.expected))
     assert.equal(receipt.record.decision.values[key], value, e.id)
   digest.update(e.id + ' ' + receipt.sha256 + '\n')

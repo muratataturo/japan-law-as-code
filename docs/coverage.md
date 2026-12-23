@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　307ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　310ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2784 件のうち、出典付きは 693 件です。公的設例 60 件、公的資料を基に設定した例 582 件、公表事例を再構成した例 51 件に分かれます。残り 2091 件は独自に作成しました。出典と補足資料は計 319 点です。
-- 収録した 2166 項のうち 950 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,429,518 件には、項目の欠落 10,781 件、入力エラー 257,938 件、個別確認 422,729 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 537 件です。TypeScript との比較は 2,512,090 行、延べ 2,753,374 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 491 種類中 491 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2822 件のうち、出典付きは 704 件です。公的設例 60 件、公的資料を基に設定した例 593 件、公表事例を再構成した例 51 件に分かれます。残り 2118 件は独自に作成しました。出典と補足資料は計 328 点です。
+- 収録した 2207 項のうち 969 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,434,458 件には、項目の欠落 11,701 件、入力エラー 259,390 件、個別確認 425,090 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 544 件です。TypeScript との比較は 2,512,265 行、延べ 2,753,549 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 503 種類中 503 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -213,6 +213,9 @@
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [車庫の距離と保管場所の要件](https://muratataturo.github.io/japan-law-as-code/#rule/garagefit) | [自動車の保管場所の確保等に関する法律施行令第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.1.1) | [4 / 14](#garagefit) | [4,636](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagefit) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagefit) |
+| [登録車の車庫証明と車庫だけの変更](https://muratataturo.github.io/japan-law-as-code/#rule/garageproof) | [自動車の保管場所の確保等に関する法律第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.4.1) | [4 / 12](#garageproof) | [172](https://muratataturo.github.io/japan-law-as-code/#results/rule/garageproof) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garageproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garageproof) |
+| [軽自動車の保管場所届出](https://muratataturo.github.io/japan-law-as-code/#rule/garagekei) | [自動車の保管場所の確保等に関する法律第5条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.5.1) | [3 / 12](#garagekei) | [132](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagekei) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagekei) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagekei) |
 | [放置違反金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/parkamount) | [道路交通法施行令第17条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.17_3.1) | [15 / 20](#parkamount) | [53](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkamount) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkamount) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkamount) |
 | [放置車両確認標章の翌日から30日目](https://muratataturo.github.io/japan-law-as-code/#rule/parkday) | [道路交通法第51条の4第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.51_4.4) | [1 / 11](#parkday) | [64,304](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkday) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkday) |
 | [放置駐車による車両使用制限の回数基準](https://muratataturo.github.io/japan-law-as-code/#rule/parkuse) | [道路交通法第75条の2第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.75_2.2) | [3 / 14](#parkuse) | [90,075](https://muratataturo.github.io/japan-law-as-code/#results/rule/parkuse) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/parkuse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/parkuse) |
@@ -852,6 +855,42 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### garagefit
+
+**車庫の距離と保管場所の要件**　[実装](../src/rules/garage.ts#L66)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.1.1)　[e-Gov](https://laws.e-gov.go.jp/law/337CO0000000329/20260527_508CO0000000176)　[一覧へ](#ルールから探す)
+
+自家用の登録車・四輪の軽自動車の一般的な確保要件です。直線距離はメートル単位の確定値で入力します。測量結果、権原書類の有効性、証明書が交付されるかは判定しません。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagefit-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagefit-route)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagefit-negative)
+- 出典付きの例　[路上に保管する予定](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagefit-road)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html)
+- 生成方法　距離18種と4条件の肯定・否定・不明・空欄を総当たりし、2,000mの前後と入力異常を照合。
+- 各区分の件数と先頭の入力　[条件を満たす 8](https://muratataturo.github.io/japan-law-as-code/#probe/garagefit/1)　[条件に届かない 184](https://muratataturo.github.io/japan-law-as-code/#probe/garagefit/2)　[個別確認 2,276](https://muratataturo.github.io/japan-law-as-code/#probe/garagefit/3)　[情報不足 868](https://muratataturo.github.io/japan-law-as-code/#probe/garagefit/4)　[入力エラー 1,300](https://muratataturo.github.io/japan-law-as-code/#probe/garagefit/3073)
+- Lean 照合 160 回　[garage_distance](../proofs/JapanLaw.lean#L3867)　[garage_upper_edge](../proofs/JapanLaw.lean#L3872)　[garage_nearer](../proofs/JapanLaw.lean#L3877)
+
+### garageproof
+
+**登録車の車庫証明と車庫だけの変更**　[実装](../src/rules/garage.ts#L230)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000145/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+自家用の登録自動車の新規登録、使用の本拠を変える変更・移転登録、車庫だけの変更等。登録そのものの要否、運送事業用からの転用は扱いません。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/garageproof-new)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/garageproof-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/garageproof-wrong)
+- 出典付きの例　[自家用の登録車を新規登録](https://muratataturo.github.io/japan-law-as-code/#logs/public/garageproof-new)　[参照資料](https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-shinsei.html)
+- 生成方法　登録車の手続区分に本拠の適用地域と適用範囲を掛け合わせ、証明・届出・不要・個別確認の分岐を検査。
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/garageproof/1)　[条件に届かない 6](https://muratataturo.github.io/japan-law-as-code/#probe/garageproof/5)　[個別確認 48](https://muratataturo.github.io/japan-law-as-code/#probe/garageproof/6)　[情報不足 30](https://muratataturo.github.io/japan-law-as-code/#probe/garageproof/7)　[入力エラー 84](https://muratataturo.github.io/japan-law-as-code/#probe/garageproof/8)
+- Lean 照合 10 回　[registered_garage_certificate](../proofs/JapanLaw.lean#L3895)　[registered_garage_period](../proofs/JapanLaw.lean#L3899)
+
+### garagekei
+
+**軽自動車の保管場所届出**　[実装](../src/rules/garage.ts#L277)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.5.1)　[e-Gov](https://laws.e-gov.go.jp/law/337AC0000000145/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+自家用の四輪軽自動車の新規運行、届出済みの保管場所の変更、適用地域外からの転入で車庫も変える場合を扱います。名義変更だけの場合や運送事業用からの転用等は個別確認です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagekei-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagekei-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagekei-wrong)
+- 出典付きの例　[自家用の軽自動車を新規に運行](https://muratataturo.github.io/japan-law-as-code/#logs/public/garagekei-start)　[参照資料](https://www.police.pref.osaka.lg.jp/tetsuduki/shako/kei/12301.html)
+- 生成方法　軽自動車の新規運行、既届出の変更、適用地域への転入を分け、15日を表示する条件を検査。
+- 各区分の件数と先頭の入力　[条件を満たす 3](https://muratataturo.github.io/japan-law-as-code/#probe/garagekei/1)　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/garagekei/7)　[個別確認 37](https://muratataturo.github.io/japan-law-as-code/#probe/garagekei/4)　[情報不足 22](https://muratataturo.github.io/japan-law-as-code/#probe/garagekei/5)　[入力エラー 68](https://muratataturo.github.io/japan-law-as-code/#probe/garagekei/6)
+- Lean 照合 5 回　[light_garage_no_certificate](../proofs/JapanLaw.lean#L3903)　[light_garage_period](../proofs/JapanLaw.lean#L3907)
 
 ### parkamount
 

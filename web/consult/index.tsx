@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { GarageSummary } from './garage.tsx'
 import { ParkingComparison } from '../parking-table.tsx'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { ArticleAnswer } from './read-article.tsx'
@@ -252,6 +253,9 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const garageProcedure =
+    (rule.id === 'garageproof' || rule.id === 'garagekei') &&
+    (decision.status === 'met' || decision.status === 'unmet')
   const expired = rule.id === 'renewexpire' && decision.values.lapsed === 1
   const notCarried = rule.id === 'liccarry' && decision.values.carried === 0
   const failedCondition =
@@ -263,7 +267,11 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (failedCondition || expired || notCarried ? 'outside' : statusTone(decision.status))
+          (garageProcedure
+            ? 'blue'
+            : failedCondition || expired || notCarried
+              ? 'outside'
+              : statusTone(decision.status))
         }
       >
         {failedCondition || expired || notCarried ? (
@@ -279,18 +287,20 @@ function Closing({
           <StatusBadge
             value={decision.status}
             label={
-              rule.id === 'renewexpire' && decision.status === 'unmet'
-                ? '未更新による失効に該当せず'
-                : (rule.id === 'powercheck' || rule.id === 'customercheck') &&
-                    decision.status === 'calculated'
-                  ? '3要素の確認結果'
-                  : rule.id === 'wagecut'
-                    ? decision.status === 'unmet'
-                      ? '上限を超過'
-                      : decision.status === 'met'
-                        ? '両方とも上限内'
-                        : undefined
-                    : undefined
+              garageProcedure
+                ? '保管場所の手続'
+                : rule.id === 'renewexpire' && decision.status === 'unmet'
+                  ? '未更新による失効に該当せず'
+                  : (rule.id === 'powercheck' || rule.id === 'customercheck') &&
+                      decision.status === 'calculated'
+                    ? '3要素の確認結果'
+                    : rule.id === 'wagecut'
+                      ? decision.status === 'unmet'
+                        ? '上限を超過'
+                        : decision.status === 'met'
+                          ? '両方とも上限内'
+                          : undefined
+                      : undefined
             }
           />
         )}
@@ -319,6 +329,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <GarageSummary decision={decision} facts={session.facts} />
       {rule.id === 'parkamount' && decision.status === 'calculated' && (
         <ParkingComparison vehicle={session.facts.vehicle} amount={decision.values.yen} />
       )}

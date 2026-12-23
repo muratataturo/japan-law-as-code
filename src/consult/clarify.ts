@@ -1,3 +1,4 @@
+import { unclearGarage } from '../router/garage.ts'
 import { streetClarify } from './street-requests.ts'
 import { pensionPeriod } from '../router/collection.ts'
 import { moveInquiry } from '../router/resident-notice.ts'
@@ -149,6 +150,18 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (unclearGarage(q))
+    return {
+      subject: 'road',
+      prompt: 'どの車の保管場所について確認しますか？',
+      detail:
+        '登録車と四輪の軽自動車で、必要な手続や適用地域が異なります。住所やナンバーは入力せず、車の区分を選んでください。',
+      options: [
+        { label: '普通車・登録車', hint: '証明と変更届', question: '登録車の' + text },
+        { label: '四輪の軽自動車', hint: '保管場所の届出', question: '軽四輪の' + text },
+        { label: '場所の条件を確認', hint: '距離や広さ', question: '車庫の距離と保管場所の要件を教えて' },
+      ],
+    }
   const street = streetClarify(q)
   if (street) return street
   if (pensionPeriod(q))

@@ -68,6 +68,7 @@ const values: Record<string, Record<string, number[]>> = {
     newAutumn: [0, 20000, 27000, 32100, 50100],
   },
   parkuse: { orders: [0, 1, 2, 3, 4] },
+  garagefit: { metres: [0, 500, 1000, 2000, 2001] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },

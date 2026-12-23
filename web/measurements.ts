@@ -31,6 +31,7 @@ type Unit =
   | '項'
   | '条'
   | '項目'
+  | 'm'
   | 'cm'
   | '条件'
   | '区分'
@@ -387,6 +388,21 @@ const amounts: Record<string, Row> = {
   parkday: { first: ['1日目', '日付'], day30: ['暦の上での30日目', '日付'] },
   parkuse: { threshold: ['必要な過去の納付命令', '回'], maxMonths: ['使用制限の上限', 'か月'] },
   parkcredit: { cancel: ['納付命令の取消し', '条件'], repay: ['返還・還付', '条件'] },
+  garagefit: {
+    limit: ['直線距離の上限', 'm'],
+    distanceOk: ['距離が上限内', '条件'],
+    fits: ['保管場所の要件を満たす', '条件'],
+  },
+  garageproof: {
+    certificate: ['車庫証明が必要', '条件'],
+    notice: ['保管場所の届出が必要', '条件'],
+    days: ['変更日からの届出期間', '日'],
+  },
+  garagekei: {
+    certificate: ['車庫証明が必要', '条件'],
+    notice: ['保管場所の届出が必要', '条件'],
+    days: ['変更日からの届出期間', '日'],
+  },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },
@@ -743,6 +759,8 @@ export function metricValue(rule: string, key: string, val: unknown): string {
       return '第' + val + '条'
     case '項':
       return '第' + val + '項'
+    case 'm':
+      return format(val) + ' m'
     case 'km/h':
       return format(val) + ' km/h'
     case '区分':

@@ -38,6 +38,8 @@ for (const item of items) {
   assert.equal(raw.record.decision.asOf, asOf, id)
   assert.equal(raw.record.decision.rule, rule, id)
   assert.equal(raw.record.decision.status, item.status, id)
+  for (const k of item.absent ?? [])
+    assert.ok(!Object.hasOwn(raw.record.decision.values, k), item.id + ' ' + k)
   for (const [key, expected] of Object.entries(item.expected))
     assert.equal(raw.record.decision.values[key], expected, id)
   assert.equal(raw.record.engine, engine, id)

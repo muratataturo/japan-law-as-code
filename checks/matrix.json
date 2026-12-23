@@ -1,17 +1,17 @@
 {
-  "engineId": "5a6450052b53c563e12a4bd0828e8e2888493d5c2b96e2cfb0beee381c0553fd",
-  "overall": 10429518,
+  "engineId": "6aa76e235f6fe404584bffae5c679f9e22ba6c9756ffe4fbcf5ff48a37dda320",
+  "overall": 10434458,
   "counts": {
-    "unmet": 2218867,
-    "met": 3363210,
-    "review": 422729,
-    "missing": 10781,
-    "invalid": 257938,
+    "unmet": 2219059,
+    "met": 3363225,
+    "review": 425090,
+    "missing": 11701,
+    "invalid": 259390,
     "calculated": 4155993
   },
-  "examples": 2784,
-  "exampleDigest": "3186dd92c6fa5884c88bacdfe815351aaf095093574d2c73069965e5fcaf3153",
-  "scenariosHash": "c94ed3baa34224f38785ded39e7e2ed34a3fda748943cc04bee855f2d242c300",
+  "examples": 2822,
+  "exampleDigest": "279a2146f87655ea3831af8002ef7d3a239d7d85a68f4e6be537f087ba670d4a",
+  "scenariosHash": "ece22d5378cfcf7a8d5304f3ba18a5909ef4cd6e975ff5ba015ef1db66c66ecf",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,108 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "garagefit",
+      "source": "checks/garage.ts",
+      "method": "距離18種と4条件の肯定・否定・不明・空欄を総当たりし、2,000mの前後と入力異常を照合。",
+      "rows": 4636,
+      "counts": {
+        "met": 8,
+        "unmet": 184,
+        "review": 2276,
+        "missing": 868,
+        "invalid": 1300
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 4,
+        "invalid": 3073
+      },
+      "sequenceHash": "bc24f3a7df8b5285ad022c4b8530a368cdcc10a6de8895f79e521d5f01290c81",
+      "refs": [
+        "storage.13.1",
+        "storage.2.1",
+        "storage.3.1",
+        "storageOrder.1.1"
+      ]
+    },
+    {
+      "rule": "garageproof",
+      "source": "checks/garage.ts",
+      "method": "登録車の手続区分に本拠の適用地域と適用範囲を掛け合わせ、証明・届出・不要・個別確認の分岐を検査。",
+      "rows": 172,
+      "counts": {
+        "met": 4,
+        "unmet": 6,
+        "review": 48,
+        "missing": 30,
+        "invalid": 84
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 5,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "7e03d023bdf1b78d11d8f1abddc5151766aa31dbf02e9ff86f9b215be468ee00",
+      "refs": [
+        "storage.13.1",
+        "storage.2.1",
+        "storage.3.1",
+        "storage.4.1",
+        "storage.7.1",
+        "storage.root_body.2",
+        "storage.root_body.5",
+        "storageOrder.1.1",
+        "storageOrder.2.1",
+        "storageOrder.2.2",
+        "storageOrder.3.1",
+        "storageOrder.root_body.2",
+        "storageRules.1.1",
+        "storageRules.2.1",
+        "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "garagekei",
+      "source": "checks/garage.ts",
+      "method": "軽自動車の新規運行、既届出の変更、適用地域への転入を分け、15日を表示する条件を検査。",
+      "rows": 132,
+      "counts": {
+        "met": 3,
+        "review": 37,
+        "missing": 22,
+        "invalid": 68,
+        "unmet": 2
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6,
+        "unmet": 7
+      },
+      "sequenceHash": "5afe6a48cf9893e0347ae7774c042dfbaac8a63451a7e051af01b9fd51744efe",
+      "refs": [
+        "storage.13.1",
+        "storage.2.1",
+        "storage.3.1",
+        "storage.5.1",
+        "storage.7.1",
+        "storage.root_body.2",
+        "storage.root_body.5",
+        "storage.root_body.6",
+        "storage.root_body.7",
+        "storageOrder.1.1",
+        "storageOrder.3.1",
+        "storageOrder.root_body.2",
+        "storageOrder.root_body.4",
+        "storageRules.3.1"
       ]
     },
     {

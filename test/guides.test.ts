@@ -14,6 +14,10 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'garage-certificate': '登録自動車の車庫証明の申請先と必要書類を教えて',
+  'garage-filing': '普通車の車庫だけを変えたときの変更届の提出先はどこですか',
+  'garage-light': '軽自動車の保管場所届出書の提出先は？',
+  'garage-conditions': '車庫として使うための使用承諾証明書と自認書について知りたい',
   'park-meaning': 'どういう状態を放置車両と呼ぶの？',
   'park-mark': '駐車違反の標章が車に貼ってある。どうしたら？',
   'park-user': '放置駐車で車の使用者の責任を問われる理由は？',

@@ -36,6 +36,7 @@ import { rules, getRule } from '../../registry.ts'
 import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
+import { garageIds, garageRequests } from '../../router/garage.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
@@ -363,6 +364,19 @@ export function topicsFor(question: string): Intake {
       '時間帯と休日の種類から法定の割増率を確認します。未払額の確定には勤務記録と給与明細も必要です。',
     )
   insuranceTopics(s, topics, notices, withheld)
+  const garage = garageRequests(s)
+  if (
+    garage.size &&
+    !/駐(?:停)?車禁止|駐めて|駐車(?:し|でき|する|中)|出入口|消火栓|火災報知|工事区域|防火水槽|車庫の?前/.test(
+      s,
+    )
+  )
+    topics.delete('nopark')
+  for (const id of garageIds) {
+    const hit = garage.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const parking = parkingRequests(s)
   for (const id of parkingIds) {
     const hit = parking.get(id)
@@ -467,7 +481,13 @@ export function topicsFor(question: string): Intake {
     const end = s.indexOf(label)
     if (
       end >= 0 &&
-      // A negative question about the need for a licence is still a request.
+      // Asking whether a procedure is unnecessary still requests an answer.
+      !(
+        garageIds.has(id) &&
+        /^(?:は|が)?(?:不要|いらない)(?:です|なんです|なのでしょう|でしょう|の|って本当|んです)?(?:か|[?？])/.test(
+          s.slice(end + label.length),
+        )
+      ) &&
       !(
         (id === 'pedaluse' || ['payfile', 'pensionfile', 'townfile', 'yearadjust'].includes(id)) &&
         (label === '免許' || /申告|調整/.test(label)) &&

@@ -2,6 +2,7 @@ import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { parkingReplies } from './parking-inputs.ts'
+import { garageMetres, garageReplies } from './garage-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceElapsed, licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
@@ -54,6 +55,7 @@ function numeric(s: string, unit: string) {
     return
   }
   if (['km/h', 'W', '%'].includes(unit)) return measurement(s, unit)
+  if (unit === 'm') return garageMetres(s)
   if (unit === 'cm') return centimeters(s)
   if (unit === '歳') return unsigned(s.replace(/^満/, '').replace(/[歳才]$/, ''))
   if (unit === '円') return yen(s.replace(/円$/, ''))
@@ -114,6 +116,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
       parkingReplies[rule.id + '.' + key] ??
+      garageReplies[rule.id + '.' + key] ??
       lectureReplies[rule.id + '.' + key] ??
       licenceReplies[rule.id + '.' + key] ??
       renewalReplies[rule.id + '.' + key] ??
@@ -232,6 +235,10 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       v = yenAmount(clean)
     } else v = numeric(s, unit)
     if (v === undefined) {
+      if (unit === 'm')
+        return fail(
+          '確定した直線距離を「2,001m」「1.8km」のように入力してください。メートル未満を丸めずに確認してください。',
+        )
       if (unit === 'km/h')
         return fail(
           '時速を整数で入力してください。例「時速17km」「17km/h」。小数は丸めず、値を確認してください。',

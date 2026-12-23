@@ -17,6 +17,76 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'income-garage',
+    question: '年収5000万円の税金と普通車の車庫証明の要否',
+    cases: ['salary-50m', 'garageproof-new'],
+  },
+  {
+    id: 'garage-income',
+    question: '普通車の車庫だけ変更した場合の届出期限と年収5000万の税金',
+    cases: ['garageproof-parking', 'salary-50m'],
+  },
+  {
+    id: 'income-light',
+    question: '年収5000万の税金と軽自動車の保管場所届出は必要か',
+    cases: ['salary-50m', 'garagekei-start'],
+  },
+  {
+    id: 'income-distance',
+    question: '年収5000万円の税金と車庫の距離制限を知りたい',
+    cases: ['salary-50m', 'garagefit-limit'],
+  },
+  {
+    id: 'garage-both',
+    question: '普通車と軽自動車で車庫証明は必要ですか',
+    cases: ['garageproof-new', 'garagekei-start'],
+  },
+  {
+    id: 'light-registered',
+    question: '軽四輪の保管場所届出と登録車の車庫証明が必要か',
+    cases: ['garagekei-changed', 'garageproof-transfer'],
+  },
+  {
+    id: 'garage-compare',
+    question: '普通車の車庫証明と軽自動車の車庫変更届について必要かどうか',
+    cases: ['garageproof-same', 'garagekei-changed'],
+  },
+  {
+    id: 'fit-proof',
+    question: '車庫の距離と登録車の車庫証明が必要か',
+    cases: ['garagefit-above', 'garageproof-base'],
+  },
+  {
+    id: 'fit-light',
+    question: '車庫の要件と軽自動車の保管場所届出の要否',
+    cases: ['garagefit-short', 'garagekei-changed'],
+  },
+  {
+    id: 'fit-new',
+    question: '車庫まで直線で2km。車庫の要件と登録車の新規登録時に車庫証明は必要か',
+    cases: ['garagefit-limit', 'garageproof-new'],
+  },
+  {
+    id: 'income-both',
+    question: '年収5000万の税金と普通車と軽自動車の車庫証明の要否',
+    cases: ['salary-50m', 'garageproof-outside', 'garagekei-outside'],
+  },
+  {
+    id: 'three-garage',
+    question: '車庫の距離と登録車の車庫証明と軽自動車の保管場所届出の要否',
+    cases: ['garagefit-below', 'garageproof-parking', 'garagekei-inward'],
+  },
+  {
+    id: 'income-car-fit',
+    question: '年収5000万の税金と車庫の要件と普通車の車庫証明の要否',
+    cases: ['salary-50m', 'garagefit-right', 'garageproof-new'],
+  },
+  {
+    id: 'income-light-fit',
+    question: '年収5000万円の税金と車庫の広さと軽自動車の車庫の届出期限',
+    cases: ['salary-50m', 'garagefit-access', 'garagekei-changed'],
+  },
+  {
     id: 'gross-parking',
     question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
     cases: ['salary-50m', 'parkamount-parking-car'],

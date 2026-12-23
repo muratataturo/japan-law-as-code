@@ -3,13 +3,23 @@ export type Fingerprint = { bytes: number; sha256: string }
 
 // Diagnostic only. Work on bytes so that the rest of the response, including
 // whitespace, original character encoding and the closing tags, must match.
-export function withoutTrailingScript(bytes: Buffer): Fingerprint | undefined {
+export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint | undefined {
   const encoded = bytes.toString('latin1')
   const extra =
     /<script type="text\/javascript" src="\/[^"<>\s]+" async><\/script>(?=<\/body>\s*<\/html>\s*$)/i.exec(
       encoded,
     )
   if (!extra) return
+  // The untagged official pages are archived. Only the observed
+  // delivery resource and its two decimal parameters are an allowed variant.
+  if (
+    (url === 'https://www.police.pref.gunma.jp/28658.html' ||
+      url === 'https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html') &&
+    !/^<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=\d{1,2}&cb=\d{1,12}" async><\/script>$/.test(
+      extra[0],
+    )
+  )
+    return
   const hash = createHash('sha256')
   hash.update(bytes.subarray(0, extra.index))
   hash.update(bytes.subarray(extra.index + extra[0].length))

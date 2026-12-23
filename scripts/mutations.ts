@@ -1758,13 +1758,53 @@ const changes = [
     '{ cancel: 1, repay: 0 }',
     '放置違反金を納めた後に命令が取り消されても還付しない',
   ],
+  ['garage', 'f.metres <= 2000', 'f.metres < 2000', '直線2kmちょうどで不適合にする'],
+  ['garage', 'f.metres <= 2000', 'f.metres <= 2001', '上限を1m超える保管場所を通す'],
+  ['garage', "['道路外', f.offroad]", "['道路外', 'yes']", '道路外の要件を飛ばす'],
+  ['garage', "['出入り', f.access]", "['出入り', 'yes']", '通行可能な道路からの出入りを不要とする'],
+  ['garage', "['全体の収容', f.whole]", "['全体の収容', 'yes']", 'はみ出す車も合格とする'],
+  ['garage', "['使用権原', f.right]", "['使用権原', 'yes']", '使用権原を不要とする'],
+  [
+    'garage',
+    "if (f.event === 'parking') return changed(step, change)",
+    "if (f.event === 'same') return changed(step, change)",
+    '登録車の車庫だけの変更と変更なしを入れ替える',
+  ],
+  ['garage', 'days: 15', 'days: 14', '車庫変更の届出期間を1日短くする'],
+  [
+    'garage',
+    '{ certificate: 1, notice: 0 }',
+    '{ certificate: 0, notice: 1 }',
+    '登録車の証明を届出で代用する',
+  ],
+  [
+    'garage',
+    "if (f.zone === 'outside') return outside(step, false)",
+    "if (f.zone === 'inside') return outside(step, false)",
+    '登録車の対象地域の内外を逆転する',
+  ],
+  [
+    'garage',
+    '{ certificate: 0, notice: 1 }',
+    '{ certificate: 0, notice: 1, days: 15 }',
+    '軽四輪の新規の運行にも変更時の15日を割り当てる',
+  ],
+  [
+    'garage',
+    "if (f.event === 'inward')\n        return review(",
+    "if (f.event === 'start')\n        return review(",
+    '転入後の区域の矛盾を通過させる',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
     const d = evaluate(e.rule, e.facts)
-    const values = Object.entries(e.expected)
-      .filter(([k, v]) => d.values[k] !== v)
-      .map(([key, expected]) => ({ key, expected, actual: d.values[key] ?? null }))
+    const values: { key: string; expected: string | number | null; actual: string | number | null }[] =
+      Object.entries(e.expected)
+        .filter(([k, v]) => d.values[k] !== v)
+        .map(([key, expected]) => ({ key, expected, actual: d.values[key] ?? null }))
+    for (const key of e.absent ?? [])
+      if (Object.hasOwn(d.values, key)) values.push({ key, expected: null, actual: d.values[key] })
     if (d.status === e.status && !values.length) return []
     return [{ id: e.id, rule: e.rule, status: { expected: e.status, actual: d.status }, values }]
   })

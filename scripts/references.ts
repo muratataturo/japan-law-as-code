@@ -188,7 +188,7 @@ async function inspect(ref: Ref): Promise<Row> {
     if (police) policeLinks.set(ref.url, police)
     const city = restoreCityToken(ref.url, sample)
     if (city) cityTokens.set(ref.url, city)
-    const candidate = withoutTrailingScript(sample)
+    const candidate = withoutTrailingScript(sample, ref.url)
     if (candidate) variants.set(ref.url, candidate)
     const faq = restoreBreakTemplate(ref.url, sample)
     if (faq) breakTemplates.set(ref.url, faq)

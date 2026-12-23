@@ -1826,5 +1826,33 @@
   "kagoshimaLamp": {
     "title": "鹿児島市　道路照明灯の不点灯や昼間点灯の連絡先",
     "url": "https://www.city.kagoshima.lg.jp/faq-kankyomachizukuri/dourokanri/q8.html"
+  },
+  "garageCert": {
+    "title": "警察庁　自動車の保管場所証明申請",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-shinsei.html"
+  },
+  "garageFile": {
+    "title": "警察庁　自動車の保管場所届出",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-todokede.html"
+  },
+  "garageFit": {
+    "title": "警視庁　保管場所の要件と使用権原書面",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html"
+  },
+  "garageOffice": {
+    "title": "警視庁　窓口での保管場所証明申請",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_syomei.html"
+  },
+  "garageDesk": {
+    "title": "警視庁　窓口での保管場所届出",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_todokede.html"
+  },
+  "garageKei": {
+    "title": "大阪府警　軽自動車の保管場所届出",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/kei/12301.html"
+  },
+  "garageDirect": {
+    "title": "大阪府警　保管場所と使用の本拠の直線距離",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/futsu/3776.html"
   }
 }

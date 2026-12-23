@@ -3241,5 +3241,54 @@
     "sha256": "5f0e1f09e946074d2b2c876f976d588bb47e0735827aeca925769229276a4687",
     "bytes": 19020,
     "checked": "2026-12-23"
+  },
+  "garageCert": {
+    "title": "警察庁　自動車の保管場所証明申請",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-shinsei.html",
+    "sha256": "5105bda39d9f5e496000cb96a6bb149876678e6b07262f70ddf545d521f1fd6c",
+    "bytes": 12632,
+    "checked": "2026-12-23"
+  },
+  "garageFile": {
+    "title": "警察庁　自動車の保管場所届出",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-todokede.html",
+    "sha256": "02c619b4fa638c1ebcc4378fb0fc172942fca71b667fbdffdd2d250604be724a",
+    "bytes": 12488,
+    "checked": "2026-12-23"
+  },
+  "garageFit": {
+    "title": "警視庁　保管場所の要件と使用権原書面",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_syousai/youken.html",
+    "sha256": "31509abb63d9a387aa9c53b20eb1c276b199478ff5ec9aba7d9e57641b665a9f",
+    "bytes": 15910,
+    "checked": "2026-12-23"
+  },
+  "garageOffice": {
+    "title": "警視庁　窓口での保管場所証明申請",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_syomei.html",
+    "sha256": "527a50d6950b25aea9ccc234bfe06edfe66c5a99456f87c988948c1b4faebbd0",
+    "bytes": 23391,
+    "checked": "2026-12-23"
+  },
+  "garageDesk": {
+    "title": "警視庁　窓口での保管場所届出",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/hokan/syako_tetsuzuki/jidousha_todokede.html",
+    "sha256": "5318bf71f4febfeb93b56e461bcca6ef6d473b264e2b7ae934639b543bdc2872",
+    "bytes": 22674,
+    "checked": "2026-12-23"
+  },
+  "garageKei": {
+    "title": "大阪府警　軽自動車の保管場所届出",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/kei/12301.html",
+    "sha256": "c8365401c652d57affdffae4f7f159b8b7a7fb202a4713414f542c51399bc5e1",
+    "bytes": 50666,
+    "checked": "2026-12-23"
+  },
+  "garageDirect": {
+    "title": "大阪府警　保管場所と使用の本拠の直線距離",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/futsu/3776.html",
+    "sha256": "6575446de879d8ae6f2d79b5b058fdae62883af80b7bc8f5987582b88ceef59b",
+    "bytes": 46343,
+    "checked": "2026-12-23"
   }
 }

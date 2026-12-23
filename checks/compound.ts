@@ -1661,6 +1661,246 @@ export const parkingExamples: ConsultExample[] = [
   },
 ]
 
+export const garageExamples: ConsultExample[] = [
+  {
+    question: '年収5000万円の税金と普通車の車庫証明の要否',
+    expected: ['salary', 'garageproof'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '普通車の車庫だけ変更した場合の届出期限と年収5000万の税金',
+    expected: ['garageproof', 'salary'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と軽自動車の保管場所届出は必要か',
+    expected: ['salary', 'garagekei'],
+    fields: {
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と車庫の距離制限を知りたい',
+    expected: ['salary', 'garagefit'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '普通車と軽自動車で車庫証明は必要ですか',
+    expected: ['garageproof', 'garagekei'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '軽四輪の保管場所届出と登録車の車庫証明が必要か',
+    expected: ['garagekei', 'garageproof'],
+    fields: {
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '普通車の車庫証明と軽自動車の車庫変更届について必要かどうか',
+    expected: ['garageproof', 'garagekei'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '車庫の距離と登録車の車庫証明が必要か',
+    expected: ['garagefit', 'garageproof'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '車庫の要件と軽自動車の保管場所届出の要否',
+    expected: ['garagefit', 'garagekei'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '車庫まで直線で2km。車庫の要件と登録車の新規登録時に車庫証明は必要か',
+    expected: ['garagefit', 'garageproof'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: 2000,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: 'new',
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万の税金と普通車と軽自動車の車庫証明の要否',
+    expected: ['salary', 'garageproof', 'garagekei'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '車庫の距離と登録車の車庫証明と軽自動車の保管場所届出の要否',
+    expected: ['garagefit', 'garageproof', 'garagekei'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万の税金と車庫の要件と普通車の車庫証明の要否',
+    expected: ['salary', 'garagefit', 'garageproof'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と車庫の広さと軽自動車の車庫の届出期限',
+    expected: ['salary', 'garagefit', 'garagekei'],
+    fields: {
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+    gross: 50000000,
+  },
+]
+
 export const householdsExamples: ConsultExample[] = [
   {
     question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
@@ -7691,6 +7931,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...garageExamples,
   ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,

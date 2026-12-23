@@ -1,7 +1,9 @@
 // A sticker, a notice to the vehicle user, and a ticket to the driver
 // identify different procedures. An unspecified bill or summons does not
 // identify any of them. A supplied subject is joined before normalisation.
+import { garageGuideRequests, type GarageGuide } from './garage.ts'
 export type StreetGuide =
+  | GarageGuide
   | 'park-meaning'
   | 'park-mark'
   | 'park-user'
@@ -247,6 +249,7 @@ export function streetRequests(text: string, subject?: { key: string; detail: st
     if (scoped) return scoped
   }
   const out = new Set<StreetGuide>()
+  for (const k of garageGuideRequests(text)) out.add(k)
   if (needsParkingPaper(text)) return out
   for (const part of text.normalize('NFKC').replace(/\s/g, '').split(separated))
     for (const id of cluster(part)) out.add(id)
