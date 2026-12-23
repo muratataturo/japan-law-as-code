@@ -41,6 +41,8 @@ test('集合の和が収録全体を覆い、分野別に取得した件数と�
 test('分野の境界で明記された法令の条を確認し、正式名の一部から別法令を選ばない', () => {
   const outside = (id: string, text: string) => outsideCitations(manifest, pick(id), text)
   assert.deepEqual(outside('road', '道交法18条第3項、道路法の第32条'), [])
+  assert.deepEqual(outside('housing', '宅建業法47条の2と宅建業法施行規則16条の11'), [])
+  assert.deepEqual(outside('tax', '宅建業法施行規則16条の11'), ['宅地建物取引業法施行規則'])
   assert.deepEqual(outside('road', '道路法32条、地方税法 第２９４条、個情法27条'), [
     '地方税法',
     '個人情報の保護に関する法律',

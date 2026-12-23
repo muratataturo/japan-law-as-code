@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 161,
-    "articles": 28240,
-    "paragraphs": 68400,
+    "laws": 162,
+    "articles": 28431,
+    "paragraphs": 68726,
     "ranges": 153,
-    "withLayout": 495
+    "withLayout": 498
   },
   "entries": [
     {
@@ -2501,6 +2501,22 @@
       "withLayout": 1,
       "sha256": "b185ff267f039c7474feb82864e6b4a9b6c00011438748af1b9c2b3a283edb46",
       "bytes": 36029
+    },
+    {
+      "key": "realtorRules",
+      "id": "332M50004000012",
+      "title": "宅地建物取引業法施行規則",
+      "revision": "332M50004000012_20261001_508M60000800082",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [
+        "宅建業法施行規則"
+      ],
+      "articles": 191,
+      "paragraphs": 326,
+      "ranges": 0,
+      "withLayout": 3,
+      "sha256": "76110597c9ee6652f2c8d6502f765a15baca1292ab29c1287860f1e7a8d87084",
+      "bytes": 216959
     }
   ]
 }

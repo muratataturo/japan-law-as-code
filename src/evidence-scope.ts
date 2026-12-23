@@ -34,7 +34,7 @@ const groups: Record<string, [string, string]> = {
   ],
   housing: [
     '住まい・土地',
-    'civil lease property realtor condo rental zoning construction eviction mediation execution',
+    'civil lease property realtor realtorRules condo rental zoning construction eviction mediation execution',
   ],
   info: [
     '個人情報・行政',

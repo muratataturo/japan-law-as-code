@@ -631,7 +631,7 @@ function Single({
       return
     }
     const advice = main.querySelector(
-      '.via-note,.guide-brief[data-guide="lic-address"],.guide-brief[data-guide="lic-mylost"]',
+      '.via-note,.trade-answer,.guide-brief[data-guide="lic-address"],.guide-brief[data-guide="lic-mylost"]',
     )
     if (!last && advice) {
       const card = advice.closest('.ask-body') ?? advice
@@ -859,7 +859,9 @@ function Single({
                     (current.matches.length
                       ? 'どのテーマから確認しますか？'
                       : guides.length
-                        ? '公的資料で確認できること'
+                        ? guides.length === 1 && 'trade' in guides[0]
+                          ? guides[0].title
+                          : '公的資料で確認できること'
                         : current.notices?.length && directoryFor(current.question).length
                           ? 'この質問は個別の確認が必要です'
                           : canSearch && /条文|条項|法律|法令|規定|根拠/.test(text)
@@ -892,7 +894,11 @@ function Single({
                     </div>
                   </>
                 )}
-                <GuideList items={guides} expanded={!context} />
+                <GuideList
+                  items={guides}
+                  expanded={!context}
+                  headed={!missing && !context && !current.matches.length}
+                />
                 {!context && !missing && <ResidentNext guides={guides} choose={choose} />}
                 {!!helpNotices.length && (
                   <div className="plan-notices">
@@ -999,6 +1005,7 @@ function Single({
                         session.rule.id === 'salary' ||
                         separate.some(
                           (g) =>
+                            'trade' in g ||
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||

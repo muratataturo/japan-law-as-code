@@ -378,3 +378,20 @@ test('役所の略称・通称・省令名を同法の参照や法令名中の�
     ],
   )
 })
+
+test('宅建業法と同施行規則の略称を分け、預り金返還の規定まで検索する', () => {
+  const q = one('宅建業法施行規則第16条の11第1項を表示')
+  const v = law('realtorRules')
+  assert.deepEqual(
+    resolveLaw(q, names).map((x) => x.id),
+    [v.id],
+  )
+  const found = lookupArticle(q, rows(v))
+  assert.equal(found?.num, '16_11')
+  assert.match(JSON.stringify(found?.paragraphs), /預り金を返還することを拒む/)
+  const a = one('宅建業法第47条の2第3項を表示')
+  assert.deepEqual(
+    resolveLaw(a, names).map((x) => x.id),
+    [law('realtor').id],
+  )
+})

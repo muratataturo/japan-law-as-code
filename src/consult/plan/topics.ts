@@ -36,6 +36,7 @@ import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { householdIds } from '../../router/households.ts'
+import { tradeRequests } from '../../router/trade.ts'
 import { lifeRequests } from '../../router/life.ts'
 import { residentCases } from '../../router/resident-cases.ts'
 import { compareLocalRate } from '../../router/resident-context.ts'
@@ -396,6 +397,12 @@ export function topicsFor(question: string): Intake {
   filingScope(s, topics, withheld, notices)
   accidentScope(s, topics, withheld, notices)
   serviceScope(s, topics, withheld)
+  const trade = tradeRequests(s)
+  for (const id of trade.stop) {
+    topics.delete(id)
+    if (!withheld.includes(id)) withheld.push(id)
+  }
+  for (const [id, word] of trade.hints) if (!topics.has(id) && !withheld.includes(id)) topics.set(id, word)
   const incidentLimit = incidentNotice(s)
   if (incidentLimit) notices.push(incidentLimit)
   if (certificateInquiryOnly(s)) for (const id of proofIds) if (topics.delete(id)) withheld.push(id)

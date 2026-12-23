@@ -1662,5 +1662,57 @@
   "memberFamily": {
     "title": "日本年金機構　健康保険の被扶養者と収入の確認方法",
     "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html"
+  },
+  "buyDoor": {
+    "title": "消費者庁「訪問購入」引渡しを拒む権利と転売時の通知",
+    "url": "https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/"
+  },
+  "cancelWrite": {
+    "title": "国民生活センター「クーリング・オフ」通知の記載例と保存",
+    "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html"
+  },
+  "cancelVisit": {
+    "title": "消費者庁「訪問販売」書面・解除・費用",
+    "url": "https://www.no-trouble.caa.go.jp/what/doortodoorsales/"
+  },
+  "cancelWork": {
+    "title": "消費者庁「訪問販売でリフォーム工事の契約をさせられた」",
+    "url": "https://www.no-trouble.caa.go.jp/case/doortodoorsales/case03.html"
+  },
+  "cancelGeneral": {
+    "title": "東京都「クーリング・オフ」通知・使用済み商品・他の制度のQ&A",
+    "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/k_c_off/"
+  },
+  "cancelRecords": {
+    "title": "消費者庁「電磁的記録によるクーリング・オフ」通知先と記録",
+    "url": "https://www.no-trouble.caa.go.jp/qa/coolingoff.html"
+  },
+  "saleCaution": {
+    "title": "大阪府「契約の際は、こんな注意を」不動産売買と解除条項",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/chotto_anshin/chui.html"
+  },
+  "rentCaution": {
+    "title": "大阪府「契約の際には、こんな注意を」入居申込みと契約の成立",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/chotto_chintai/chui.html"
+  },
+  "rentReserve": {
+    "title": "東京都「賃貸アパートを押さえるために預けたお金」",
+    "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/faq/main/135.html"
+  },
+  "rentAds": {
+    "title": "大阪府「宅地建物取引に関する相談事例」広告料について",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/sodanjirei/no7.html"
+  },
+  "brokerPrice": {
+    "title": "国土交通省「宅地建物取引業者の報酬額」告示第1552号 第四・第十一（PDF 2、4ページ）",
+    "url": "https://www.mlit.go.jp/totikensangyo/const/content/001750229.pdf"
+  },
+  "condoModel": {
+    "title": "国土交通省「マンション標準管理規約」単棟型19・31条（PDF 6、12〜13ページ）",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/content/002048162.pdf"
+  },
+  "condoTerms": {
+    "title": "国土交通省「マンション標準管理規約」各類型と改正資料",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
   }
 }

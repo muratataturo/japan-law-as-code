@@ -1,3 +1,4 @@
+import { TradeAnswer, TradeBody } from './trade.tsx'
 import { ClaimReview } from './life.tsx'
 import { claimForms, type ClaimPlan } from '../../src/consult/life-guides.ts'
 import { IncidentActions, ReportList } from './incident-result.tsx'
@@ -81,6 +82,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if ('trade' in topic) return <TradeBody id={topic.id} />
   if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
   if (topic.id === 'tax-credit-status') return <RefundTiming topic={topic} />
@@ -237,7 +239,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
           <ReportList />
           <p className="guide-limit">責任割合の判断は別です。</p>
         </>
-      ) : (
+      ) : preview && 'trade' in topic ? null : (
         <p className="guide-limit">{topic.limit}</p>
       )}
       <div className={'guide-links' + (topic.refs.length >= 3 ? ' guide-links-long' : '')}>
@@ -325,7 +327,9 @@ export function GuideList({
   items,
   expanded = false,
   preview = false,
+  headed = false,
 }: {
+  headed?: boolean
   items: Guide[]
   expanded?: boolean
   preview?: boolean
@@ -333,6 +337,14 @@ export function GuideList({
   const list = useRef<HTMLDivElement>(null)
   const [allShown, setAllShown] = useState(false)
   if (!items.length) return null
+  if (expanded && items.length === 1 && 'trade' in items[0]) {
+    const topic = items[0]
+    return (
+      <TradeAnswer key={topic.id} topic={topic} headed={headed} compact={preview}>
+        <Basis topic={topic} preview />
+      </TradeAnswer>
+    )
+  }
   if (preview && expanded && items.length === 1)
     return (
       <div className="guide-list">

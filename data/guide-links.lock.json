@@ -2954,5 +2954,96 @@
     "sha256": "e090abd4c5550dfc0056e9797e5995ee5cc5c45a3ba6970a1161fc6773f319d3",
     "bytes": 46959,
     "checked": "2026-12-23"
+  },
+  "buyDoor": {
+    "title": "消費者庁「訪問購入」引渡しを拒む権利と転売時の通知",
+    "url": "https://www.no-trouble.caa.go.jp/what/doortodoorpurchases/",
+    "sha256": "1bb72f8459e0887f12a95253b7f009a69162cd0ece5f8a1581ac9bdbe5c525fa",
+    "bytes": 45485,
+    "checked": "2026-12-23"
+  },
+  "cancelWrite": {
+    "title": "国民生活センター「クーリング・オフ」通知の記載例と保存",
+    "url": "https://www.kokusen.go.jp/soudan_now/data/coolingoff.html",
+    "sha256": "59812ba7efcb951cfb73c7a847a073f526e093df64ff0fefdc90fb8955f5946c",
+    "bytes": 15685,
+    "checked": "2026-12-23"
+  },
+  "cancelVisit": {
+    "title": "消費者庁「訪問販売」書面・解除・費用",
+    "url": "https://www.no-trouble.caa.go.jp/what/doortodoorsales/",
+    "sha256": "4bf22920e6fb425ed24d1945b250aa6a5508f4de62a88273f837599928f62d69",
+    "bytes": 47272,
+    "checked": "2026-12-23"
+  },
+  "cancelWork": {
+    "title": "消費者庁「訪問販売でリフォーム工事の契約をさせられた」",
+    "url": "https://www.no-trouble.caa.go.jp/case/doortodoorsales/case03.html",
+    "sha256": "3a00b96ba9f273c549c2cfc61661f4316055627f3ce690d4470b8bfeee107ecd",
+    "bytes": 27079,
+    "checked": "2026-12-23"
+  },
+  "cancelGeneral": {
+    "title": "東京都「クーリング・オフ」通知・使用済み商品・他の制度のQ&A",
+    "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/k_c_off/",
+    "sha256": "38bae9be63134fec1f8e245e2cbc46b7a39f25900ac116b3552a0ec549f0e594",
+    "bytes": 35787,
+    "checked": "2026-12-23"
+  },
+  "cancelRecords": {
+    "title": "消費者庁「電磁的記録によるクーリング・オフ」通知先と記録",
+    "url": "https://www.no-trouble.caa.go.jp/qa/coolingoff.html",
+    "sha256": "5669868837f0a916589734f40fc1b0d63166d54b9d8ee4016a29656680854b75",
+    "bytes": 26857,
+    "checked": "2026-12-23"
+  },
+  "saleCaution": {
+    "title": "大阪府「契約の際は、こんな注意を」不動産売買と解除条項",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/chotto_anshin/chui.html",
+    "sha256": "88b20b3af5a74cd41e7691d5d82aa8c28c50b760fa0de2c516b8e17b932c7e1f",
+    "bytes": 23731,
+    "checked": "2026-12-23"
+  },
+  "rentCaution": {
+    "title": "大阪府「契約の際には、こんな注意を」入居申込みと契約の成立",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/chotto_chintai/chui.html",
+    "sha256": "fe5e0c08398ada018bd89a169e507dce8c4ab1eb678209ceb57334a54dbd170a",
+    "bytes": 30359,
+    "checked": "2026-12-23"
+  },
+  "rentReserve": {
+    "title": "東京都「賃貸アパートを押さえるために預けたお金」",
+    "url": "https://www.shouhiseikatu.metro.tokyo.lg.jp/sodan/faq/main/135.html",
+    "sha256": "d9e16a0000b50c970ae61850504639e62f8b560ca0fee18155f3374090047d1e",
+    "bytes": 66447,
+    "checked": "2026-12-23"
+  },
+  "rentAds": {
+    "title": "大阪府「宅地建物取引に関する相談事例」広告料について",
+    "url": "https://www.pref.osaka.lg.jp/o130200/kenshin/sodanjirei/no7.html",
+    "sha256": "e93b4622f058e7c94d2b8110b690c63fe9ee2adb7190b70c2bf520f991ef3111",
+    "bytes": 27614,
+    "checked": "2026-12-23"
+  },
+  "brokerPrice": {
+    "title": "国土交通省「宅地建物取引業者の報酬額」告示第1552号 第四・第十一（PDF 2、4ページ）",
+    "url": "https://www.mlit.go.jp/totikensangyo/const/content/001750229.pdf",
+    "sha256": "684bec80b1158b7047575a6881ac816881686418fd90e26dd65c7ad255c18d8a",
+    "bytes": 105500,
+    "checked": "2026-12-23"
+  },
+  "condoModel": {
+    "title": "国土交通省「マンション標準管理規約」単棟型19・31条（PDF 6、12〜13ページ）",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/content/002048162.pdf",
+    "sha256": "a0ff9282b73fcdfe5f94ef0c7caead20eeadc39ffead6ac58546a34b9f0ed3f2",
+    "bytes": 1785441,
+    "checked": "2026-12-23"
+  },
+  "condoTerms": {
+    "title": "国土交通省「マンション標準管理規約」各類型と改正資料",
+    "url": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html",
+    "sha256": "2fbd55562aa3a5be15a392ba9b7a07229d840c89a6172b13e5124b46439e2de6",
+    "bytes": 20624,
+    "checked": "2026-12-23"
   }
 }

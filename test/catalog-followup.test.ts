@@ -104,6 +104,17 @@ test('判定用の照合記録で旧版、採用版、条、項数、本文の�
   const rows = checkSelectedRevisions(changes.entries)
   const traffic = rows.find((x) => x.name === 'traffic')!
   assert.ok(traffic)
+  const vendor = rows.find((r) => r.name === 'realtor')!
+  assert.equal(vendor.previous, '327AC1000000176_20260401_507AC0000000068')
+  assert.equal(vendor.revision, '327AC1000000176_20261218_508AC0000000098')
+  assert.ok(vendor.articles.includes('38') && vendor.articles.includes('47_2'))
+  assert.throws(() =>
+    checkSelectedRevisions(
+      changes.entries,
+      undefined,
+      rows.filter((x) => x !== vendor),
+    ),
+  )
   const care = rows.find((r) => r.name === 'nursingInsurance')!
   assert.equal(care.previous, '409AC0000000123_20261001_507AC0000000087')
   assert.equal(care.revision, '409AC0000000123_20261218_508AC0000000098')

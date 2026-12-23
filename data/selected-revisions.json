@@ -106,5 +106,23 @@
     ],
     "paragraphs": 47,
     "articlesSha256": "986da2d530f9fe98f32479c326593fa5978b3c0403046a883dea4bf13470c314"
+  },
+  {
+    "name": "realtor",
+    "previous": "327AC1000000176_20260401_507AC0000000068",
+    "revision": "327AC1000000176_20261218_508AC0000000098",
+    "articles": [
+      "2",
+      "35",
+      "37",
+      "38",
+      "39",
+      "46",
+      "78",
+      "37_2",
+      "47_2"
+    ],
+    "paragraphs": 33,
+    "articlesSha256": "cfb3ccd4ea24e4d9bebfe2904161fdc4eed397772ffcd35ba8fb3dd32628b800"
   }
 ]
