@@ -142,10 +142,10 @@ function App() {
       )
       // Keep the selected row and scroll position when opening a shareable audit record.
       const previousAudit = new URL(event.oldURL).hash.match(
-        /^#results\/unknown\/(eighth(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
+        /^#results\/unknown\/((?:eighth|ninth)(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
       )
       const nextAudit = location.hash.match(
-        /^#results\/unknown\/(eighth(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
+        /^#results\/unknown\/((?:eighth|ninth)(?:-confirm)?)(?:\/([^/]+))?(?:\/[^/]+)?$/,
       )
       const withinAudit =
         previousAudit &&

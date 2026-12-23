@@ -1,0 +1,361 @@
+.n9-status {
+  --badge-fg: #145e48;
+  --badge-bg: #e5f5eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.4;
+  color: var(--badge-fg);
+  background: var(--badge-bg);
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.n9-status:before {
+  content: '';
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.n9-status[data-tone='fail'] {
+  --badge-bg: #fceae4;
+  --badge-fg: #963f27;
+}
+.n9-status[data-tone='warn'] {
+  --badge-bg: #fff0d8;
+  --badge-fg: #7f4d0d;
+}
+.n9-status[data-tone='hold'] {
+  --badge-bg: #edf1f5;
+  --badge-fg: #3e5b6a;
+}
+.n9-dialog {
+  --pad: 26px;
+  --thin: #dfe7e1;
+  padding: 0 var(--pad) 24px;
+  font-size: 14px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.n9-dialog p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text);
+  margin: 0;
+}
+.n9-dialog small,
+.n9-dialog .n9-note {
+  font-size: 13px;
+  line-height: 1.65;
+  color: #536a60;
+}
+.n9-dialog :where(a, button, summary) {
+  touch-action: manipulation;
+}
+.n9-dialog :where(a, summary) {
+  color: var(--brand);
+}
+.n9-dialog a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.n9-dialog svg {
+  flex-shrink: 0;
+}
+.n9-dialog .n9-switch,
+.n9-rule-label,
+.n9-source,
+.n9-end,
+.n9-law {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.n9-dialog .n9-switch {
+  margin: 18px 0 9px;
+}
+.n9-switch button {
+  border: 1px solid #dce5dd;
+  border-radius: 10px;
+  padding: 9px 14px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+}
+.n9-switch button[aria-pressed='true'] {
+  background: var(--deep);
+  color: white;
+  border-color: var(--deep);
+}
+.n9-switch button span {
+  font:
+    12px/1.4 ui-monospace,
+    monospace;
+}
+.n9-switch .n9-status {
+  margin-left: auto;
+}
+.n9-rule-label {
+  justify-content: space-between;
+  font-size: 13px;
+  color: #7c4613;
+}
+.n9-entry {
+  border-top: 1px solid var(--thin);
+  margin-top: 17px;
+  padding-top: 18px;
+}
+.n9-entry h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 12px 0 8px;
+}
+.n9-source {
+  gap: 6px 13px;
+  justify-content: space-between;
+  font-size: 13px;
+}
+.n9-source b {
+  color: var(--ink);
+}
+.n9-source a {
+  text-align: left;
+}
+.n9-duo {
+  margin: 12px 0 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.n9-duo > div {
+  background: #f3f6f4;
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.n9-duo > div[data-tone='warn'] {
+  background: #fff4e3;
+}
+.n9-duo > div[data-tone='ok'] {
+  background: #e9f6f0;
+}
+.n9-duo small {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 650;
+}
+.n9-duo [data-tone='warn'] small {
+  color: #864816;
+}
+.n9-duo [data-tone='ok'] small {
+  color: var(--brand);
+}
+.n9-duo b {
+  font-size: 15px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.n9-duo p {
+  margin-top: 6px;
+  font-size: 13px;
+}
+.n9-response + .n9-response {
+  margin-top: 12px;
+}
+.n9-response p svg {
+  vertical-align: text-bottom;
+  margin-right: 5px;
+}
+.n9-entry .n9-gap {
+  font-size: 13px;
+  background: #fcf8ef;
+  border-radius: 9px;
+  padding: 10px 14px;
+  color: #5c4634;
+  margin-top: 8px;
+}
+.n9-gap strong {
+  margin-right: 10px;
+  color: #7d460f;
+}
+.n9-dialog details {
+  border: 1px solid var(--thin);
+  border-radius: 11px;
+  margin-top: 9px;
+}
+.n9-dialog summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.65;
+  padding: 11px 14px;
+  list-style: none;
+}
+.n9-dialog summary::-webkit-details-marker {
+  display: none;
+}
+.n9-dialog summary > svg:last-child {
+  margin-left: auto;
+}
+.n9-dialog details[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.n9-evidence details > div {
+  padding: 0 16px 14px;
+  display: grid;
+  gap: 12px;
+}
+.n9-evidence .n9-copy {
+  white-space: pre-line;
+}
+.n9-law {
+  gap: 7px 13px;
+}
+.n9-law a {
+  background: #ecf5ef;
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+.n9-entry code {
+  display: block;
+  font:
+    12px/1.7 ui-monospace,
+    monospace;
+  color: #506559;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.n9-entry .n9-hash {
+  border: none;
+  padding: 0 2px;
+  margin-top: 6px;
+}
+.n9-hash summary {
+  padding: 7px 0;
+  color: var(--quiet9);
+  font-size: 13px;
+  min-height: 41px;
+}
+.n9-hash code {
+  margin: 8px 0;
+}
+.n9-fields {
+  display: grid;
+  gap: 5px;
+  margin: 12px 0;
+}
+.n9-fields > div {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr 1fr;
+  gap: 8px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  background: #f5f8f5;
+  line-height: 1.6;
+}
+.n9-fields > div[data-wrong='true'] {
+  background: #fcece5;
+  color: #863a23;
+}
+.n9-fields span:first-child {
+  font-weight: 650;
+}
+.n9-more-fields .n9-fields {
+  margin: 0 10px 10px;
+}
+.n9-end {
+  justify-content: flex-end;
+  gap: 10px 14px;
+  padding-top: 16px;
+  margin: 15px 0 9px;
+  border-top: 1px solid var(--thin);
+}
+.n9-end > a {
+  margin-right: auto;
+}
+.n9-end button {
+  font-size: 13px;
+  min-height: 40px;
+}
+@media (max-width: 700px) {
+  .n9-dialog {
+    --pad: 17px;
+    padding-bottom: 19px;
+  }
+  .n9-duo,
+  .n9-fields > div {
+    grid-template-columns: 1fr;
+  }
+  .n9-fields > div {
+    gap: 5px;
+  }
+  .n9-source a {
+    font-size: 12px;
+  }
+  .n9-switch button {
+    padding: 10px 11px;
+  }
+  .n9-dialog .n9-switch {
+    margin-top: 13px;
+  }
+  .n9-end {
+    gap: 12px;
+  }
+  .n9-end .button {
+    width: 100%;
+    justify-content: center;
+  }
+  .n9-end > a {
+    margin-right: auto;
+  }
+  .n9-duo > div {
+    padding: 12px 14px;
+  }
+  .n9-evidence details > div {
+    padding: 0 13px 13px;
+  }
+  .n9-evidence summary {
+    padding: 11px;
+    font-size: 13px;
+    align-items: flex-start;
+  }
+  .n9-evidence summary svg {
+    margin-top: 3px;
+  }
+  .n9-dialog .n9-switch button {
+    flex: 1 0 auto;
+  }
+  .n9-dialog .n9-status {
+    margin-left: 0;
+  }
+  .n9-entry {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+@media (max-width: 452px) {
+  .n9-switch button span {
+    display: none;
+  }
+  .n9-switch .n9-status {
+    font-size: 12px;
+  }
+  .n9-switch button {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+}

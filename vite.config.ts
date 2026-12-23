@@ -19,6 +19,8 @@ export default defineConfig(async ({ command }) => ({
         codeSplitting: {
           groups: [
             { name: 'vendor', test: /node_modules/ },
+            { name: 'ninth-sources', test: /checks\/external\/ninth\.json$/ },
+            { name: 'ninth-first-catalog', test: /checks\/external\/ninth-first-catalog\.json$/ },
             { name: 'sixth-records', test: /checks\/external\/sixth-observed\.jsonl/ },
             { name: 'provisions', test: /data\/provisions\.json$/ },
           ],

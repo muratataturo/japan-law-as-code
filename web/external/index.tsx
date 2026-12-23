@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const Ninth = lazy(() => import('./ninth-first.tsx'))
 const Eighth = lazy(() => import('./eighth-audit.tsx'))
 const EighthConfirm = lazy(() => import('./eighth-confirm.tsx'))
 const Seventh = lazy(() => import('./seventh.tsx'))
@@ -72,7 +73,8 @@ function Sessions({ links, active }: Pick<ReturnType<typeof assessment>, 'links'
 export default function ExternalResults({ fragment }: { fragment: string }) {
   const { key: active, name: key, id, child, title, description, links } = assessment(fragment)
   const eighth = active === 'eighth' || active === 'eighth-confirm'
-  const current = eighth || active === 'sixth' || active === 'seventh'
+  const ninth = active === 'ninth'
+  const current = ninth || eighth || active === 'sixth' || active === 'seventh'
   const local = active === 'try',
     study = active === 'retrieval',
     repeat = active === 'again'
@@ -80,7 +82,8 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
     <div
       className={
         current
-          ? 'faq faq-current' + (active === 'seventh' ? ' faq-seventh' : eighth ? ' faq-eighth' : '')
+          ? 'faq faq-current' +
+            (ninth ? ' faq-ninth' : active === 'seventh' ? ' faq-seventh' : eighth ? ' faq-eighth' : '')
           : 'faq'
       }
     >
@@ -131,7 +134,9 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
       </div>
       {!local && !current && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'eighth-confirm' ? (
+        {active === 'ninth' ? (
+          <Ninth group={id} initial={child} key={id ?? 'single'} />
+        ) : active === 'eighth-confirm' ? (
           <EighthConfirm group={id} initial={child} key={id ?? 'single'} />
         ) : active === 'eighth' ? (
           <Eighth group={id} initial={child} key={id ?? 'single'} />
