@@ -27,7 +27,9 @@ test('複合質問の検査から要点と根拠、相談の再実行、期待�
     await fits()
   }
   await button('すべて').click()
-  await expect(page.locator('.intake-stat')).toContainText(checks.matched + ' / ' + checks.rows.length + '文')
+  await expect(page.locator('.intake-stat')).toContainText(
+    checks.matched.toLocaleString('ja-JP') + ' / ' + checks.rows.length.toLocaleString('ja-JP') + '文',
+  )
   await expect(page.locator('.intake-mark.has-error')).toHaveCount(0)
   await fits()
   await button('次へ').click()
