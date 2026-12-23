@@ -1,22 +1,645 @@
 {
   "format": "jp-law-compound-replay/v1",
-  "commit": "728c0e1a778f4ce8b4de8c908baf5669f7b6f6ba",
+  "commit": "6224dddf2dcbcdf70ccb06aa7d4251f8198beee3",
   "base": "http://127.0.0.1:4173/",
-  "checkedAt": "2026-12-23T04:51:39.382Z",
+  "checkedAt": "2026-12-23T05:27:50.358Z",
   "browserName": "chromium",
   "browser": "159.0.8154.113",
   "engineId": "d30710e434dac24df1481e08c0f4d7c8b6a742223ca9f23504a281f42677e6d7",
   "consultId": "b5f48fc43cb5c215694f204e555b66c58299a00fb015e06977f3c532684a2605",
   "summary": {
-    "questions": 359,
+    "questions": 379,
     "topics": 283,
-    "parts": 780,
-    "turns": 1542,
+    "parts": 821,
+    "turns": 1657,
     "links": 44,
-    "review": 43,
+    "review": 44,
     "blocked": 3
   },
   "rows": [
+    {
+      "id": "wjob-terms",
+      "scenario": "782a69d918198962a78c788640cc9e6d6654bbb21ad003afcccd177dda2d893b",
+      "order": [
+        "wage",
+        "break"
+      ],
+      "turns": [
+        {
+          "example": "wage-tokyo",
+          "rule": "wage",
+          "questions": [
+            "prefecture",
+            "day",
+            "hourly",
+            "applicability"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "break-overtime",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "455c9fbc08c34e35cb91c6c95db7418e9b0144d2058b35db2eda51d78228b6ff"
+    },
+    {
+      "id": "wrules-last",
+      "scenario": "379457ce77c034ca84b665b471cac6751560dd4fadc6d3091cf611249e95e543",
+      "order": [
+        "regulations",
+        "finalpay"
+      ],
+      "turns": [
+        {
+          "example": "regulations-ten",
+          "rule": "regulations",
+          "questions": [
+            "applicability",
+            "workers"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "finalpay-eight",
+          "rule": "finalpay",
+          "questions": [
+            "applicability",
+            "afterRequest"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "5a73040d5075649173cf27b19fa70db0823594477dd6c131c25fa578441d09c8"
+    },
+    {
+      "id": "wbusy",
+      "scenario": "b28b74adcf4114bc8720ded1ab14cfab2bda410405505dd91853a804e70bf615",
+      "order": [
+        "overtime",
+        "workload",
+        "break"
+      ],
+      "turns": [
+        {
+          "example": "overtime-month",
+          "rule": "overtime",
+          "questions": [
+            "regime",
+            "window",
+            "extended"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "workload-hundred",
+          "rule": "workload",
+          "questions": [
+            "applicability",
+            "span",
+            "combined"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "break-six-plus",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "a41f3f6b0930080fe96a72a25c27c7e62c3dae324cd41153167218167ad2fd8c"
+    },
+    {
+      "id": "wphone",
+      "scenario": "ee6e99c22eeb1690d4bb49b7c3b601ac0e2814261a372f1568d9c5b5dfe361af",
+      "order": [
+        "break",
+        "dayoff"
+      ],
+      "turns": [
+        {
+          "example": "break-overtime",
+          "rule": "break",
+          "questions": [
+            "work",
+            "rest",
+            "applicability"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "dayoff-one",
+          "rule": "dayoff",
+          "questions": [
+            "cycle",
+            "daysOff"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "7f9a8598b90930ce7d13f37e66b0cf0a85d08d322ee3e3a2903efb68758d4733"
+    },
+    {
+      "id": "wpaid",
+      "scenario": "a16acfcbfa3852bad97d6aecc94f90a695fb72bb0b7f27852a31e80c91bc61d7",
+      "order": [
+        "leave",
+        "designation"
+      ],
+      "turns": [
+        {
+          "example": "leave-full",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "designation-three",
+          "rule": "designation",
+          "questions": [
+            "grant",
+            "credited",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "f6896ef9e789d2bd76b456b9a61182055a216185e8cca4311e2b130f8e22c203"
+    },
+    {
+      "id": "wcut-pay",
+      "scenario": "bb8817d2ab98a5b32669b41645a6ef76e5966959eda8908147b317b82b4e2769",
+      "order": [
+        "wagecut",
+        "paydeduct"
+      ],
+      "turns": [
+        {
+          "example": "wagecut-standard",
+          "rule": "wagecut",
+          "questions": [
+            "cutScope",
+            "avgDaily",
+            "grossPeriod",
+            "largestCut",
+            "allCuts"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "paydeduct-dues",
+          "rule": "paydeduct",
+          "questions": [
+            "deductKind",
+            "deductBasis"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "da6458f618d282535a62e1ce58bc310b9e6eb189b0aa09132741f57f8fb3a4b9"
+    },
+    {
+      "id": "wstop-hours",
+      "scenario": "1d7d5c51ad9ae17d5ac8550cfd8d07d11153b83bfa143674bff4b91a508a54d6",
+      "order": [
+        "suspension",
+        "overtime"
+      ],
+      "turns": [
+        {
+          "example": "suspension-minimum",
+          "rule": "suspension",
+          "questions": [
+            "applicability",
+            "averagePay",
+            "paid"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "overtime-month",
+          "rule": "overtime",
+          "questions": [
+            "regime",
+            "window",
+            "extended"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "8d7986b53c9d1162b9a17200b675865797d6e0a6bf21638eaa778a9eade2a1a9"
+    },
+    {
+      "id": "wfire-proof",
+      "scenario": "ce35f697cf7429254ca9345cbda5ca1045815f5fc2a6f1a45299c097ae94098a",
+      "order": [
+        "notice",
+        "dismissproof"
+      ],
+      "turns": [
+        {
+          "example": "notice-now",
+          "rule": "notice",
+          "questions": [
+            "notice",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "dismissproof-before",
+          "rule": "dismissproof",
+          "questions": [
+            "proofTiming",
+            "proofExit"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "85b11c52b74a6a58d365625f153b282f19a423bd2408143cc7bff9243a7a5731"
+    },
+    {
+      "id": "wequal",
+      "scenario": "232922939dc7f0578826eb22e104bbf76455c03aa6f71373f2cc09d68472cf63",
+      "order": [
+        "sexbias",
+        "equalpart"
+      ],
+      "turns": [
+        {
+          "example": "sexbias-hiring",
+          "rule": "sexbias",
+          "questions": [
+            "jobGround"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "equalpart-short",
+          "rule": "equalpart",
+          "questions": [
+            "shortKind",
+            "sameDuties",
+            "sameRange"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "9874b82d4a66fc4c532e5e70eadafef7f8f4871886356ea97c39ce62d4b264c6"
+    },
+    {
+      "id": "wpart",
+      "scenario": "60654b0907c5d4474d4f78eee0005f0d8c33ef401043327dccf33f2c204bee20",
+      "order": [
+        "equalpart",
+        "designation"
+      ],
+      "turns": [
+        {
+          "example": "equalpart-short",
+          "rule": "equalpart",
+          "questions": [
+            "shortKind",
+            "sameDuties",
+            "sameRange"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "designation-two",
+          "rule": "designation",
+          "questions": [
+            "grant",
+            "credited",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "5599944ac0b1381da0452edacc9c5a6d91fbaa8372255fd2b53a8f1472e14514"
+    },
+    {
+      "id": "wage-use",
+      "scenario": "679501e99b2fd0662c8d3ec366f83c6eeebd9a63fa2b090901c809de43bab682",
+      "order": [
+        "retirement",
+        "leave"
+      ],
+      "turns": [
+        {
+          "example": "retirement-sixty",
+          "rule": "retirement",
+          "questions": [
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "leave-nearly",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "a2cd9e5fe3adc7578bbc713c8a13d84ff1f9af8844b482b872947878cb23b7b4"
+    },
+    {
+      "id": "wparents",
+      "scenario": "ef431eb6a8137390840f889c63af0f6e7e20f9a6ecd1304c64b17ae0e14e97bb",
+      "order": [
+        "childcare",
+        "carebreak"
+      ],
+      "turns": [
+        {
+          "example": "childcare-two",
+          "rule": "childcare",
+          "questions": [
+            "applicability",
+            "childrenCount",
+            "childUsed"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "carebreak-one",
+          "rule": "carebreak",
+          "questions": [
+            "applicability",
+            "familyCount",
+            "careUsed"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "5b3169def757ec4ef020d095aedff7db80917aae0b13064e3c23eda6b21b5171"
+    },
+    {
+      "id": "wfield",
+      "scenario": "cedc47dcbd329696d6be2121af5b97bbd7b7bd211b831758425257f1dad84785",
+      "order": [
+        "premium",
+        "wage"
+      ],
+      "turns": [
+        {
+          "example": "premium-night",
+          "rule": "premium",
+          "questions": [
+            "band"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "wage-tokyo",
+          "rule": "wage",
+          "questions": [
+            "prefecture",
+            "day",
+            "hourly",
+            "applicability"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "3c8c115730ee7ec4dc61127bbee2c46536c27cf1f198c9b2481b8e4df9786740"
+    },
+    {
+      "id": "wjob-last",
+      "scenario": "9b4549c22e85dfaf14671936c0b4d0e7908f5de26dbd31a83bd0692f68de794b",
+      "order": [
+        "workpenalty",
+        "finalpay"
+      ],
+      "turns": [
+        {
+          "example": "workpenalty-fixed",
+          "rule": "workpenalty",
+          "questions": [
+            "breach",
+            "damageTerm"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "finalpay-eight",
+          "rule": "finalpay",
+          "questions": [
+            "applicability",
+            "afterRequest"
+          ],
+          "status": "unmet"
+        }
+      ],
+      "sha256": "1fbe2ee317d647b4cff03544ace96de5c8bac1f129c4ee5b6c3fe83afbbe28ad"
+    },
+    {
+      "id": "wspot",
+      "scenario": "2bfe402da798c41cd0a807ca4128c15e7592ad74d836a314f509c26078fed4cc",
+      "order": [
+        "acccover",
+        "powercheck"
+      ],
+      "turns": [
+        {
+          "example": "acccover-delivery",
+          "rule": "acccover",
+          "questions": [
+            "workerCase",
+            "injuryCause"
+          ],
+          "status": "met"
+        },
+        {
+          "example": "powercheck-three",
+          "rule": "powercheck",
+          "questions": [
+            "powerRelation",
+            "powerRange",
+            "powerImpact"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "34e15d29db4bc03f4413aab16bc90338ef0aef06411e7a7360a179784b2f869e"
+    },
+    {
+      "id": "wwithhold",
+      "scenario": "9008cf446df554ab79d94fb2e7dfd766dcde2e31a7e9ed2b1d468f9d3e3d0c5c",
+      "order": [
+        "salary",
+        "premium"
+      ],
+      "turns": [
+        {
+          "example": "salary-50m",
+          "rule": "salary",
+          "questions": [
+            "profile",
+            "insurance",
+            "locality"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "premium-night",
+          "rule": "premium",
+          "questions": [
+            "band"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "06a6c2beb70d5ae064fc616f3c2d9614528f2ba4b71932e9a440e3a4bee3def0"
+    },
+    {
+      "id": "weconomic",
+      "scenario": "bf14ebeaa78c2a106834199142ef28558b084dbdabb40138c5f4bc71dadf3316",
+      "order": [
+        "notice",
+        "finalpay"
+      ],
+      "turns": [
+        {
+          "example": "notice-twenty",
+          "rule": "notice",
+          "questions": [
+            "notice",
+            "applicability"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "finalpay-disputed",
+          "rule": "finalpay",
+          "questions": [
+            "applicability"
+          ],
+          "status": "review"
+        }
+      ],
+      "sha256": "6f663655f74b767b091bc6b9cf088880b1f4edf3ff1b839423e1acad4c57e92d"
+    },
+    {
+      "id": "wstrike",
+      "scenario": "2ce20ece70b3bcc1298a75f55dfd1a95bb015a8ee4487058afc928b5ae76361f",
+      "order": [
+        "strikevote",
+        "overtime"
+      ],
+      "turns": [
+        {
+          "example": "strikevote-odd",
+          "rule": "strikevote",
+          "questions": [
+            "voteMethod",
+            "voteMembers",
+            "voteYes"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "overtime-month",
+          "rule": "overtime",
+          "questions": [
+            "regime",
+            "window",
+            "extended"
+          ],
+          "status": "met"
+        }
+      ],
+      "sha256": "5d494f037be274d8784d2d2732acf5ffc1513e7d131e52b927b59e774fdf12dd"
+    },
+    {
+      "id": "wpreg",
+      "scenario": "0ef5a8627ef0f01fe11f9bcb684943c0dda2f1878dd8635735357a9355423548",
+      "order": [
+        "prenatal",
+        "leave"
+      ],
+      "turns": [
+        {
+          "example": "prenatal-single",
+          "rule": "prenatal",
+          "questions": [
+            "pregnancy"
+          ],
+          "status": "calculated"
+        },
+        {
+          "example": "leave-four",
+          "rule": "leave",
+          "questions": [
+            "months",
+            "total",
+            "attended",
+            "minutes",
+            "period",
+            "days",
+            "applicability"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "e2295a7577a3a955e54302b3349c725731af61e1c1c87f5475d3088cca694100"
+    },
+    {
+      "id": "wday",
+      "scenario": "0df254abb866be70a033464bd07a0bfc1628981d4a69d7b563885cd3127438c6",
+      "order": [
+        "dayoff",
+        "premium"
+      ],
+      "turns": [
+        {
+          "example": "dayoff-zero",
+          "rule": "dayoff",
+          "questions": [
+            "cycle",
+            "daysOff"
+          ],
+          "status": "unmet"
+        },
+        {
+          "example": "premium-holiday",
+          "rule": "premium",
+          "questions": [
+            "band",
+            "night"
+          ],
+          "status": "calculated"
+        }
+      ],
+      "sha256": "5ad3ecab9d199db2b0833d9e11748697cb72411996f6aaae0c67b7d14f526c1e"
+    },
     {
       "id": "average-first",
       "scenario": "d0e4b08a4088398e758aaf57da975df113f176e88cf2f2a1238a4a0c30ac9b08",

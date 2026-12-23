@@ -217,7 +217,7 @@
 | [Lean 4 と TypeScript](proofs/README.md) | 475定理 | [合計2,351,874行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[463定理・2,307,996行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
 | [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作872文 | テーマ、給与年収114文、[461文の入力候補・保留2145項目と注意書き41件](docs/compound.md#入力欄と注意書きの検査)を照合 |
 | [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の872文から作成した4,243通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
-| [相談の再現](docs/compound-replay.json) | 379通り | 283テーマを組み合わせ、780件の個別相談を計1542問で確認。引き継ぎ・保留・入力エラーを含む |
+| [相談の再現](docs/compound-replay.json) | 379通り | 283テーマを組み合わせ、821件の個別相談を計1657問で確認。引き継ぎ・保留・入力エラーを含む |
 | [質問の分類](docs/classifier.md) | 合成879問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 
 件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
