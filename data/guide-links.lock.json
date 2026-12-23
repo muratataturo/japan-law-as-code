@@ -3290,5 +3290,33 @@
     "sha256": "6575446de879d8ae6f2d79b5b058fdae62883af80b7bc8f5987582b88ceef59b",
     "bytes": 46343,
     "checked": "2026-12-23"
+  },
+  "cargoDesk": {
+    "title": "警視庁　制限外積載・設備外積載・荷台乗車の申請",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/seigengai/seigengai_sekisai.html",
+    "sha256": "38ebb616e0a4d8cd0ad26129cb069c21cc8d3d7865bddce6ded7c615e9293c22",
+    "bytes": 20319,
+    "checked": "2026-12-23"
+  },
+  "cargoFiles": {
+    "title": "神奈川県警　出発地と許可申請の添付書類",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1039.html",
+    "sha256": "7aaedbd4d9568bc5a110593d958572e69a4747db860c30c099fe570d92470177",
+    "bytes": 23571,
+    "checked": "2026-12-23"
+  },
+  "cargoMeasure": {
+    "title": "奈良県警　積載物の大きさとはみ出しの制限",
+    "url": "https://www.police.pref.nara.jp/0000005068.html",
+    "sha256": "5080df75cef8dc586092a5cafdb1ee15ebb25ccc64aedb93a5bfe5570939859c",
+    "bytes": 17229,
+    "checked": "2026-12-23"
+  },
+  "cargoFuk": {
+    "title": "福岡県警　分割できない貨物の制限外積載許可",
+    "url": "https://www.police.pref.fukuoka.jp/kotsu/kotsukisei/kyoka/010.html",
+    "sha256": "9539f9cc2d3b29c02809307770b0225373839fb028fb110ee2b0974419a78a3d",
+    "bytes": 21320,
+    "checked": "2026-12-23"
   }
 }

@@ -16,6 +16,83 @@ export type Journey = {
 }
 
 export const journeys: Journey[] = [
+  { id: 'cargo-horiz', question: '積載物の長さと幅の上限', cases: ['loadlength-limit', 'loadwidth-limit'] },
+  {
+    id: 'cargo-axis',
+    question: 'トラックに積む荷物の幅と長さを比べたい',
+    cases: ['loadwidth-shift', 'loadlength-both'],
+  },
+  {
+    id: 'cargo-heights',
+    question: '車の荷物の高さと長さの制限は？',
+    cases: ['loadheight-over', 'loadlength-shift'],
+  },
+  {
+    id: 'cargo-kg',
+    question: '原付の積載物の重量と高さはいくらまで',
+    cases: ['loadmass-moped', 'loadheight-moped'],
+  },
+  {
+    id: 'cargo-three',
+    question: 'バイクの荷物の長さと幅と重さの制限',
+    cases: ['loadlength-sum', 'loadwidth-bike', 'loadmass-bike'],
+  },
+  {
+    id: 'cargo-four',
+    question: '原付に載せる荷物の長さと幅と高さと重さの制限',
+    cases: ['loadlength-moped', 'loadwidth-moped', 'loadheight-moped', 'loadmass-mopedover'],
+  },
+  {
+    id: 'cargo-track',
+    question: 'トラックの積載物の全長、幅、高さ、最大積載量の上限だけ教えて',
+    cases: ['loadlength-limit', 'loadwidth-limit', 'loadheight-limit', 'loadmass-limit'],
+  },
+  {
+    id: 'cargo-height-width',
+    question: '車の荷物の高さと左右のはみ出しを教えて',
+    cases: ['loadheight-route', 'loadwidth-single'],
+  },
+  {
+    id: 'cargo-measured',
+    question:
+      'トラックの長さは5m、車幅は1.8m。荷物の長さは6m、荷物の幅は2.16m、前に50cm、後ろに50cm、左に18cm、右に18cmはみ出す。',
+    cases: ['loadlength-both', 'loadwidth-both'],
+  },
+  {
+    id: 'cargo-size-money',
+    question: '年収5000万の税金とトラックに載せる荷物の長さの制限',
+    cases: ['salary-50m', 'loadlength-both'],
+  },
+  {
+    id: 'cargo-weigh-money',
+    question: '車検証の最大積載量は350kg、荷物の重さは350.001kg。過積載と年収5000万の税金',
+    cases: ['loadmass-over', 'salary-50m'],
+  },
+  {
+    id: 'cargo-money-high',
+    question: '年収5000万円の税金と軽自動車の荷物の高さ制限',
+    cases: ['salary-50m', 'loadheight-mini'],
+  },
+  {
+    id: 'cargo-money-moped',
+    question: '年収5000万円の税金と原付に積める荷物の重さと幅を教えて',
+    cases: ['salary-50m', 'loadmass-moped', 'loadwidth-moped'],
+  },
+  {
+    id: 'cargo-stack',
+    question: '年収5000万の税金と積載物の長さと幅と高さをまとめて教えて',
+    cases: ['salary-50m', 'loadlength-shift', 'loadwidth-single', 'loadheight-shorter'],
+  },
+  {
+    id: 'cargo-truck-time',
+    question: 'トラックの積載物の幅の上限と路上での長時間駐車',
+    cases: ['loadwidth-limit', 'roadtime-dark'],
+  },
+  {
+    id: 'cargo-road-height',
+    question: '路上での長時間駐車と積載物の高さの上限',
+    cases: ['roadtime-store', 'loadheight-exact'],
+  },
   {
     id: 'income-district',
     question: '年収5000万の税金と車庫証明の適用地域を知りたい',

@@ -22,6 +22,7 @@ const sources = readdirSync('src/rules')
   .map((file) => ({ file, lines: readFileSync('src/rules/' + file, 'utf8').split('\n') }))
 function implementation(id: string) {
   const generators = [
+    { ids: ['loadlength', 'loadwidth'], name: 'cargoAxis' },
     { ids: ['appeal', 'suit'], name: 'administrative' },
     { ids: ['lastreturn', 'estatefile'], name: 'deathReturn' },
     { ids: ['lifeallowance', 'deathpay'], name: 'deathBenefit' },

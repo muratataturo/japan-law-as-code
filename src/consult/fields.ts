@@ -1,9 +1,11 @@
+import { discardedCargo } from './cargo-inputs.ts'
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { parkingReplies } from './parking-inputs.ts'
 import { garageReplies } from './garage-inputs.ts'
 import { roadsideReplies } from './roadside-inputs.ts'
+import { cargoReplies } from './cargo-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -49,6 +51,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(parkingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(garageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(roadsideReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(cargoReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true
@@ -102,6 +105,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     rule.id === 'svcfee' && changed && (key === 'service' || key === 'phase')
       ? ['servicePrice', 'monthFee', 'supplied', 'applicability']
       : []
+  cleared.push(...discardedCargo(rule.id, facts, key, changed))
   cleared.push(...discardedFund(rule.id, facts, key, changed))
   cleared.push(...discardedWages(rule.id, facts, key, changed))
   for (const k of cleared) delete facts[k]

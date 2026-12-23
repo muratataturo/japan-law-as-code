@@ -1,17 +1,17 @@
 {
-  "engineId": "4856a0e67743d26977f3c50ec63fcd46fd43f9f7043795d5fadcc922c0f8a151",
-  "overall": 10581192,
+  "engineId": "a14502c9af8cc89f52f9fca06677f22bd0c4312f68a1d58ee4e371c46fb92c50",
+  "overall": 10738651,
   "counts": {
-    "unmet": 2334747,
-    "met": 3392874,
-    "review": 425123,
-    "missing": 11949,
-    "invalid": 260224,
-    "calculated": 4156275
+    "unmet": 2398070,
+    "met": 3486185,
+    "review": 425127,
+    "missing": 11974,
+    "invalid": 260660,
+    "calculated": 4156635
   },
-  "examples": 2853,
-  "exampleDigest": "640722fd4c27c0ca9671099e19f3146de670b1cfa201556529fa64ff40531564",
-  "scenariosHash": "687dfea171eddc14a0d4b81a230c190c04b728f9352d73615c36e443bda4f10f",
+  "examples": 2918,
+  "exampleDigest": "d851c6feaf34fcbb64b238d8811c4ea446f99c8679020f9dcbed478c20e27c19",
+  "scenariosHash": "58e064debcb0ed91de83385f884a73c889ef84b48058bb773e774e13b7276bd4",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,140 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "loadlength",
+      "source": "checks/cargo.ts",
+      "method": "四輪車の長さと前後のはみ出しを整数の不等式で照合。自動二輪と原付で装置長と前後300mm、合計300mmを別に検査。",
+      "rows": 50149,
+      "counts": {
+        "calculated": 27,
+        "met": 29057,
+        "unmet": 20856,
+        "invalid": 201,
+        "review": 1,
+        "missing": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "met": 2,
+        "unmet": 3,
+        "invalid": 49881,
+        "review": 50121,
+        "missing": 50122
+      },
+      "sequenceHash": "c82dea5347cfa9afdab4d0625c48463836c5a710196fc9ac3de4437f672b6d3d",
+      "refs": [
+        "traffic.55.1",
+        "traffic.55.2",
+        "traffic.56.1",
+        "traffic.57.1",
+        "traffic.57.3",
+        "traffic.58.2",
+        "traffic.71.1",
+        "trafficOrder.22.1",
+        "trafficOrder.23.1"
+      ]
+    },
+    {
+      "rule": "loadwidth",
+      "source": "checks/cargo.ts",
+      "method": "車幅の1.2倍と左右各1割を比較。自動二輪と原付で左右150mm、全体300mmの両側と測り方の矛盾を検査。",
+      "rows": 50149,
+      "counts": {
+        "calculated": 27,
+        "met": 28051,
+        "unmet": 21862,
+        "invalid": 201,
+        "review": 1,
+        "missing": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "met": 2,
+        "unmet": 3,
+        "invalid": 49881,
+        "review": 50121,
+        "missing": 50122
+      },
+      "sequenceHash": "6df8b73a042883bc4feb1408b0604c440419230f7aeddea16e2887fdf1fbada1",
+      "refs": [
+        "traffic.55.1",
+        "traffic.55.2",
+        "traffic.56.1",
+        "traffic.57.1",
+        "traffic.57.3",
+        "traffic.58.2",
+        "traffic.71.1",
+        "trafficOrder.22.1",
+        "trafficOrder.23.1"
+      ]
+    },
+    {
+      "rule": "loadheight",
+      "source": "checks/cargo.ts",
+      "method": "車両区分ごとの地上高から積載面を1mmずつ動かし、荷物の上限の前後と指定値3,800〜4,100mmを網羅。",
+      "rows": 32131,
+      "counts": {
+        "met": 21198,
+        "unmet": 10605,
+        "invalid": 20,
+        "calculated": 301,
+        "review": 1,
+        "missing": 6
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "invalid": 30901,
+        "calculated": 30902,
+        "review": 32107,
+        "missing": 32108
+      },
+      "sequenceHash": "49e36d58b6d41ecd7e8689550edce9f3c8fc64b052954144117cc2869eb07abe",
+      "refs": [
+        "traffic.55.1",
+        "traffic.55.2",
+        "traffic.56.1",
+        "traffic.57.1",
+        "traffic.57.3",
+        "traffic.58.2",
+        "traffic.71.1",
+        "trafficOrder.22.1",
+        "trafficOrder.23.1",
+        "trafficRules.7_14.1"
+      ]
+    },
+    {
+      "rule": "loadmass",
+      "source": "checks/cargo.ts",
+      "method": "検査証の1〜5,000kgの1g境界と、車両別の政令上限の前後各1,000gを照合。",
+      "rows": 25030,
+      "counts": {
+        "calculated": 5,
+        "met": 15005,
+        "unmet": 10000,
+        "missing": 5,
+        "review": 1,
+        "invalid": 14
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "met": 2,
+        "unmet": 1003,
+        "missing": 25011,
+        "review": 25012,
+        "invalid": 25013
+      },
+      "sequenceHash": "674e87b17814d4c9432969fb4ef0e7a12280b4b29053bd8748bffc85ec61990e",
+      "refs": [
+        "traffic.55.1",
+        "traffic.55.2",
+        "traffic.57.1",
+        "traffic.71.1",
+        "trafficOrder.22.1",
+        "trafficOrder.23.1"
       ]
     },
     {

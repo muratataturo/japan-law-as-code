@@ -70,6 +70,24 @@ const values: Record<string, Record<string, number[]>> = {
   parkuse: { orders: [0, 1, 2, 3, 4] },
   garagefit: { metres: [0, 500, 1000, 2000, 2001] },
   roadtime: { minutes: [60, 420, 480, 600, 719, 720, 1440], night: [0, 60, 240, 479, 480] },
+  loadlength: {
+    base: [400, 3400, 4500, 5000, 6000],
+    extent: [600, 3400, 5000, 5500, 6000],
+    first: [0, 100, 150, 300, 500],
+    second: [0, 100, 150, 300, 500],
+  },
+  loadwidth: {
+    base: [400, 1480, 1700, 1800, 2000],
+    extent: [600, 1480, 1800, 2000, 2160],
+    first: [0, 100, 150, 180, 200],
+    second: [0, 100, 150, 180, 200],
+  },
+  loadheight: {
+    designated: [3800, 3900, 4000, 4100],
+    bed: [500, 800, 1000, 1200],
+    height: [500, 1000, 1500, 2000, 2600],
+  },
+  loadmass: { capacity: [350, 1000, 1500, 2000, 4000], weight: [30000, 60000, 120000, 350000, 2000000] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },
@@ -332,6 +350,18 @@ export function formatValue(field: Field, value: Scalar) {
     return Object.hasOwn(field.choices, value) ? field.choices[value] : String(value)
   if (field.type === 'date' || typeof value !== 'number') return String(value)
   if (field.unit === '年' || field.unit === '年度' || field.unit === '年分') return String(value) + field.unit
+  if (field.unit === 'mm')
+    return value === 0
+      ? '0mm'
+      : value < 1000 && value % 10 === 0
+        ? value / 10 + 'cm'
+        : value >= 1000
+          ? value / 1000 + 'm'
+          : value + 'mm'
+  if (field.unit === 'g')
+    return value >= 1000
+      ? (value / 1000).toLocaleString('ja-JP', { maximumFractionDigits: 3 }) + 'kg'
+      : value + 'g'
   if (field.unit === 'cm') return (value / 100).toFixed(2).replace(/\.?0+$/, '') + 'm'
   if (field.unit === 'bp') return printPercent(value) + '%'
   if (field.unit === '分' && value >= 60)

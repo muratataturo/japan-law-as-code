@@ -1044,6 +1044,33 @@ const notes: Record<string, Overview> = {
     'storage.root_body.3',
     'storageOrder.root_body.3',
   ],
+  loadlength: [
+    '四輪車では積載物の長さは車長の1.2倍以内、前後はそれぞれ車長の1割以内です。二輪車や原付は装置を基準に別の上限を使います。',
+    'traffic.57.1',
+    'trafficOrder.22.1',
+    'trafficOrder.23.1',
+    'traffic.57.3',
+  ],
+  loadwidth: [
+    '四輪車では積載物の幅は車幅の1.2倍以内、左右はそれぞれ車幅の1割以内です。二輪車や原付は装置を基準に別の上限を使います。',
+    'traffic.57.1',
+    'trafficOrder.22.1',
+    'trafficOrder.23.1',
+    'traffic.57.3',
+  ],
+  loadheight: [
+    '地上からの制限から荷台などの高さを引きます。小型の普通車、二輪車、原付、公安委員会の指定を確認します。',
+    'traffic.57.1',
+    'trafficOrder.22.1',
+    'trafficOrder.23.1',
+    'trafficRules.7_14.1',
+  ],
+  loadmass: [
+    '検査証等に記された最大積載重量や、政令に定める車種別の上限を使います。車両総重量とは区別します。',
+    'traffic.57.1',
+    'trafficOrder.22.1',
+    'trafficOrder.23.1',
+  ],
   lessonready: [
     '免許更新時のオンライン講習は優良・一般の区分で利用できます。マイナ免許証の事前取得やマイナポータル連携などの条件も確認します。',
     'trafficRules.38.11',

@@ -550,5 +550,20 @@
   ["street_below_limits", ["roadtime"], "車庫代わりでない場合、時間の禁止に当たらないことと両方の時間が基準未満であることは同値。"],
   ["street_short_night", ["roadtime"], "連続駐車が8時間に達しなければ、その一部である夜間の連続駐車も8時間には達しない。"],
   ["street_night_needed", ["roadtime"], "夜間の内訳次第で判定が変わるのは全体が8時間以上12時間未満の場合に限る。"],
-  ["street_continuous_limits", ["roadtime"], "全体720分と夜間480分の境界を1分手前と比較する。"]
+  ["street_continuous_limits", ["roadtime"], "全体720分と夜間480分の境界を1分手前と比較する。"],
+  ["cargo_four_ratios", ["loadlength","loadwidth"], "全体1.2倍以下、両端各1割以下の判定が整数mmの上限との比較に一致する。"],
+  ["cargo_tenth_floor", ["loadlength","loadwidth"], "片側の整数mm上限は1割以下で、1mm加えると超える。"],
+  ["cargo_offset", ["loadlength","loadwidth"], "片側だけでも1割を超えると全体の長さに関係なく外れる。"],
+  ["cargo_two_limits", ["loadlength"], "二輪の全長は装置に300mm加えた値、前後は各300mmを上限とする。"],
+  ["cargo_two_width", ["loadwidth"], "二輪の幅は装置に300mm加えた値、左右は各150mmを上限とする。"],
+  ["cargo_axis_symmetry", ["loadlength","loadwidth"], "両端の入れ替えは適否を変えない。"],
+  ["cargo_projection", ["loadlength","loadwidth"], "同じ軸の両端を超えると全体は装置と両端の長さの合計に一致する。"],
+  ["cargo_four_size_of_sides", ["loadlength","loadwidth"], "整合する測定で四輪の両側が各1割以内なら全体も1.2倍に収まる。"],
+  ["cargo_device_total", ["loadlength"], "二輪で前後150mmと151mmでは合計301mmとなり、片側要件だけでは足りない。"],
+  ["cargo_bed", ["loadheight"], "積載面が上限以下なら荷物の高さと残りの比較は地上高の判定に一致する。"],
+  ["cargo_bed_order", ["loadheight"], "積載面を上げても荷物の高さの上限は増えない。"],
+  ["cargo_height_designation", ["loadheight"], "指定値を通常・小型・二輪区分に流用しない。"],
+  ["cargo_weight_units", ["loadmass"], "1kg未満の端数を落とさずグラム単位で検査証の値と比較する。"],
+  ["cargo_weight_excess", ["loadmass"], "超過グラムが0のときに限り重量は上限以内である。"],
+  ["cargo_weight_one", ["loadmass"], "上限を1グラム超えると超過分は1グラムである。"]
 ]

@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　312ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　316ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2853 件のうち、出典付きは 713 件です。公的設例 60 件、公的資料を基に設定した例 602 件、公表事例を再構成した例 51 件に分かれます。残り 2140 件は独自に作成しました。出典と補足資料は計 333 点です。
-- 収録した 2207 項のうち 976 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,581,192 件には、項目の欠落 11,949 件、入力エラー 260,224 件、個別確認 425,123 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 552 件です。TypeScript との比較は 2,519,476 行、延べ 2,760,760 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 515 種類中 515 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2918 件のうち、出典付きは 726 件です。公的設例 60 件、公的資料を基に設定した例 615 件、公表事例を再構成した例 51 件に分かれます。残り 2192 件は独自に作成しました。出典と補足資料は計 337 点です。
+- 収録した 2226 項のうち 985 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,738,651 件には、項目の欠落 11,974 件、入力エラー 260,660 件、個別確認 425,127 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 567 件です。TypeScript との比較は 2,528,773 行、延べ 2,770,057 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 536 種類中 536 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -213,6 +213,10 @@
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [積載物の長さと前後へのはみ出し](https://muratataturo.github.io/japan-law-as-code/#rule/loadlength) | [道路交通法施行令第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1) | [4 / 16](#loadlength) | [50,149](https://muratataturo.github.io/japan-law-as-code/#results/rule/loadlength) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/loadlength) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/loadlength) |
+| [積載物の幅と左右へのはみ出し](https://muratataturo.github.io/japan-law-as-code/#rule/loadwidth) | [道路交通法施行令第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1) | [4 / 16](#loadwidth) | [50,149](https://muratataturo.github.io/japan-law-as-code/#results/rule/loadwidth) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/loadwidth) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/loadwidth) |
+| [積載物の高さと積む場所の地上高](https://muratataturo.github.io/japan-law-as-code/#rule/loadheight) | [道路交通法施行令第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1) | [4 / 15](#loadheight) | [32,131](https://muratataturo.github.io/japan-law-as-code/#results/rule/loadheight) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/loadheight) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/loadheight) |
+| [積載物の重量と最大積載量](https://muratataturo.github.io/japan-law-as-code/#rule/loadmass) | [道路交通法第57条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.57.1) | [1 / 18](#loadmass) | [25,030](https://muratataturo.github.io/japan-law-as-code/#results/rule/loadmass) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/loadmass) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/loadmass) |
 | [車庫証明・軽の届出と路上保管の適用地域](https://muratataturo.github.io/japan-law-as-code/#rule/garagearea) | [自動車の保管場所の確保等に関する法律施行令附則第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.root_body.2) | [5 / 14](#garagearea) | [852](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagearea) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagearea) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagearea) |
 | [道路を車庫にする行為と長時間駐車](https://muratataturo.github.io/japan-law-as-code/#rule/roadtime) | [自動車の保管場所の確保等に関する法律第11条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storage.11.2) | [4 / 17](#roadtime) | [145,882](https://muratataturo.github.io/japan-law-as-code/#results/rule/roadtime) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/roadtime) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/roadtime) |
 | [車庫の距離と保管場所の要件](https://muratataturo.github.io/japan-law-as-code/#rule/garagefit) | [自動車の保管場所の確保等に関する法律施行令第1条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/storageOrder.1.1) | [4 / 14](#garagefit) | [4,636](https://muratataturo.github.io/japan-law-as-code/#results/rule/garagefit) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/garagefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/garagefit) |
@@ -857,6 +861,54 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### loadlength
+
+**積載物の長さと前後へのはみ出し**　[実装](../src/rules/cargo.ts#L96)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+一つの荷物または一体に計測した全体の長さと、前後それぞれのはみ出しを確認します。制限外の許可の可否、道路法の特殊車両通行手続や道路標識に基づく通行の可否は判定しません。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadlength-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadlength-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadlength-wrong)
+- 出典付きの例　[四輪車で長さの上限だけを確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadlength-limit)　[参照資料](https://www.police.pref.nara.jp/0000005068.html)
+- 生成方法　四輪車の長さと前後のはみ出しを整数の不等式で照合。自動二輪と原付で装置長と前後300mm、合計300mmを別に検査。
+- 各区分の件数と先頭の入力　[条件を満たす 29,057](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/2)　[条件に届かない 20,856](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/3)　[計算結果 27](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/50121)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/50122)　[入力エラー 201](https://muratataturo.github.io/japan-law-as-code/#probe/loadlength/49881)
+- Lean 照合 4,356 回　[cargo_four_ratios](../proofs/JapanLaw.lean#L3970)　[cargo_tenth_floor](../proofs/JapanLaw.lean#L3975)　[cargo_offset](../proofs/JapanLaw.lean#L3980)　[cargo_two_limits](../proofs/JapanLaw.lean#L3985)　[cargo_axis_symmetry](../proofs/JapanLaw.lean#L3993)　[cargo_projection](../proofs/JapanLaw.lean#L3997)　[cargo_four_size_of_sides](../proofs/JapanLaw.lean#L4000)　[cargo_device_total](../proofs/JapanLaw.lean#L4005)
+
+### loadwidth
+
+**積載物の幅と左右へのはみ出し**　[実装](../src/rules/cargo.ts#L96)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+一つの荷物または一体に計測した全体の幅と、左右それぞれのはみ出しを確認します。制限外の許可の可否、道路法の特殊車両通行手続や道路標識に基づく通行の可否は判定しません。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadwidth-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadwidth-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadwidth-wrong)
+- 出典付きの例　[四輪車で幅の上限だけを確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadwidth-limit)　[参照資料](https://www.police.pref.nara.jp/0000005068.html)
+- 生成方法　車幅の1.2倍と左右各1割を比較。自動二輪と原付で左右150mm、全体300mmの両側と測り方の矛盾を検査。
+- 各区分の件数と先頭の入力　[条件を満たす 28,051](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/2)　[条件に届かない 21,862](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/3)　[計算結果 27](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/50121)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/50122)　[入力エラー 201](https://muratataturo.github.io/japan-law-as-code/#probe/loadwidth/49881)
+- Lean 照合 4,356 回　[cargo_four_ratios](../proofs/JapanLaw.lean#L3970)　[cargo_tenth_floor](../proofs/JapanLaw.lean#L3975)　[cargo_offset](../proofs/JapanLaw.lean#L3980)　[cargo_two_width](../proofs/JapanLaw.lean#L3989)　[cargo_axis_symmetry](../proofs/JapanLaw.lean#L3993)　[cargo_projection](../proofs/JapanLaw.lean#L3997)　[cargo_four_size_of_sides](../proofs/JapanLaw.lean#L4000)
+
+### loadheight
+
+**積載物の高さと積む場所の地上高**　[実装](../src/rules/cargo.ts#L237)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.22.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+一般の積載制限と、公安委員会が対象車両・道路について定めた高さを確認済みの場合を扱います。道路標識・橋・トンネルの通行高さは別です。制限外の許可の可否、道路法の特殊車両通行手続や道路標識に基づく通行の可否は判定しません。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadheight-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadheight-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadheight-outside)
+- 出典付きの例　[積載面が1.2mのときの残り](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadheight-limit)　[参照資料](https://www.police.pref.nara.jp/0000005068.html)
+- 生成方法　車両区分ごとの地上高から積載面を1mmずつ動かし、荷物の上限の前後と指定値3,800〜4,100mmを網羅。
+- 各区分の件数と先頭の入力　[条件を満たす 21,198](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/1)　[条件に届かない 10,605](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/3)　[計算結果 301](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/30902)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/32107)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/32108)　[入力エラー 20](https://muratataturo.github.io/japan-law-as-code/#probe/loadheight/30901)
+- Lean 照合 375 回　[cargo_bed](../proofs/JapanLaw.lean#L4016)　[cargo_bed_order](../proofs/JapanLaw.lean#L4019)　[cargo_height_designation](../proofs/JapanLaw.lean#L4021)
+
+### loadmass
+
+**積載物の重量と最大積載量**　[実装](../src/rules/cargo.ts#L354)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.57.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+最大積載重量の記録・記載がある一般の車両と、政令に定める一部の車両の積載重量だけを扱います。特定普通自動車等、条約上の締約国登録自動車、牽引の可否は扱いません。
+
+- 公開ログ 18件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadmass-limit)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadmass-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadmass-empty)
+- 出典付きの例　[検査証の上限ちょうど](https://muratataturo.github.io/japan-law-as-code/#logs/public/loadmass-full)　[参照資料](https://www.police.pref.nara.jp/0000005068.html)
+- 生成方法　検査証の1〜5,000kgの1g境界と、車両別の政令上限の前後各1,000gを照合。
+- 各区分の件数と先頭の入力　[条件を満たす 15,005](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/2)　[条件に届かない 10,000](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/1003)　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/25012)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/25011)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/loadmass/25013)
+- Lean 照合 210 回　[cargo_weight_units](../proofs/JapanLaw.lean#L4034)　[cargo_weight_excess](../proofs/JapanLaw.lean#L4039)　[cargo_weight_one](../proofs/JapanLaw.lean#L4042)
 
 ### garagearea
 

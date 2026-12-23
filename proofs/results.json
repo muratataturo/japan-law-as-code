@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 552,
-  "rows": 2519476,
+  "theorems": 567,
+  "rows": 2528773,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -298,7 +298,11 @@
     "garageproof": 10,
     "garagekei": 5,
     "garagearea": 6,
-    "roadtime": 7205
+    "roadtime": 7205,
+    "loadlength": 4356,
+    "loadwidth": 4356,
+    "loadheight": 375,
+    "loadmass": 210
   },
   "byRule": {
     "accassist": 5,
@@ -482,6 +486,10 @@
     "lictemp": 72,
     "lifeallowance": 1028,
     "lightphase": 55,
+    "loadheight": 375,
+    "loadlength": 4356,
+    "loadmass": 210,
+    "loadwidth": 4356,
     "mail-return": 367,
     "marriage": 22801,
     "maternity": 802,
@@ -614,6 +622,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "741913fb80399ade4b26d374dea560a02a9e5b00007dea35b10a9b476bcb858b",
-  "witnessHash": "dcd0be095fd21e34b5548a45f9e85f72956b7af735a2bc431cd470bf6bc3a02c"
+  "proofHash": "e69583bd50f12c1a861564d429b102592ba22383e56937376fada9088a6c2ce1",
+  "witnessHash": "786146dc5543af4e62ce018cee374efb8c5d956e966a6afffc543b56508cca56"
 }

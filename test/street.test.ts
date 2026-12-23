@@ -10,6 +10,13 @@ import { decide } from '../src/registry.ts'
 
 // Development examples. They do not measure performance on unseen questions.
 const examples = {
+  'cargo-limits': ['制限外積載許可の申請方法', '制限外積載許可を受ける警察署はどこですか'],
+  'cargo-place': ['設備外積載許可の必要書類を確認したい', 'トラックの荷台以外に積む際の手続は？'],
+  'cargo-ride': ['貨物自動車の荷台乗車許可の手続き', '貨物を看守する人をトラックの荷台に乗せてもいい？'],
+  'cargo-secure': [
+    'トラックの荷物が飛散しないようにする義務は？',
+    'トラックに積んだ荷物で視界が遮られる場合は？',
+  ],
   'garage-certificate': ['車庫証明はどこに出すの？', '普通車の車庫証明を取るのに必要な書類は何？'],
   'garage-filing': [
     '登録車です。保管場所変更届はどこに提出しますか？',
@@ -173,15 +180,15 @@ const street = (q: string) =>
   guidesFor(q)
     .filter((x) => 'street' in x)
     .map((x) => x.id)
-test('放置駐車や道路台帳。対象56問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
+test('放置駐車や道路台帳。対象64問、複合12問を質問順に答え、近接40問で別の手続を案内しない', () => {
   assert.deepEqual(Object.keys(streetGuides).sort(), Object.keys(examples).sort())
   assert.deepEqual(
     [examples, combined].map((d) => Object.values(d).flat().length),
-    [56, 12],
+    [64, 12],
   )
   assert.equal(
     new Set([...Object.values(examples).flat(), ...Object.values(combined).flat(), ...outside]).size,
-    108,
+    116,
   )
   for (const [expected, qs] of Object.entries({ ...examples, ...combined })) {
     for (const q of qs.flatMap(variants)) {

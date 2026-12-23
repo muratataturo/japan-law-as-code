@@ -180,8 +180,10 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
         await enterAnswers(page, rule, prior, true)
       }
     } else await inspect(expected)
-    expect(seen, rule.id).toEqual(expected)
+    // inspect already checks the exact screen order on every path. A hidden field
+    // can precede initially visible fields, so discovery order differs from declaration order.
+    expect([...seen].sort(), rule.id).toEqual([...expected].sort())
     groups += seen.length
   }
-  expect(groups).toBe(356)
+  expect(groups).toBe(369)
 })
