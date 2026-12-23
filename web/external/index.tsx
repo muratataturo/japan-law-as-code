@@ -2,6 +2,7 @@ import { lazy, Suspense, useLayoutEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, ArrowLeft, BookOpen, FilePenLine, FileSearch } from 'lucide-react'
 import { assessment } from './navigation.ts'
 import './evaluation.css'
+const Eighth = lazy(() => import('./eighth.tsx'))
 const Seventh = lazy(() => import('./seventh.tsx'))
 const Sixth = lazy(() => import('./sixth.tsx'))
 const FifthKnown = lazy(() => import('./fifth-known.tsx'))
@@ -69,12 +70,19 @@ function Sessions({ links, active }: Pick<ReturnType<typeof assessment>, 'links'
 
 export default function ExternalResults({ fragment }: { fragment: string }) {
   const { key: active, name: key, id, child, title, description, links } = assessment(fragment)
-  const current = active === 'sixth' || active === 'seventh'
+  const current = active === 'eighth' || active === 'sixth' || active === 'seventh'
   const local = active === 'try',
     study = active === 'retrieval',
     repeat = active === 'again'
   return (
-    <div className={current ? 'faq faq-current' + (active === 'seventh' ? ' faq-seventh' : '') : 'faq'}>
+    <div
+      className={
+        current
+          ? 'faq faq-current' +
+            (active === 'seventh' ? ' faq-seventh' : active === 'eighth' ? ' faq-eighth' : '')
+          : 'faq'
+      }
+    >
       <div className="faq-back">
         <a className="text-link" href={local ? '#results/unknown' : '#results'}>
           <ArrowLeft size={16} />
@@ -122,7 +130,9 @@ export default function ExternalResults({ fragment }: { fragment: string }) {
       </div>
       {!local && !current && <Sessions links={links} active={active} />}
       <Suspense key={local ? 'local' : 'published'} fallback={<p role="status">読み込み中…</p>}>
-        {active === 'seventh' ? (
+        {active === 'eighth' ? (
+          <Eighth group={id} initial={child} key={id ?? 'single'} />
+        ) : active === 'seventh' ? (
           <Seventh key={fragment} group={id} initial={child} />
         ) : active === 'sixth' ? (
           <Sixth key={fragment} group={id} initial={child} />

@@ -140,7 +140,14 @@ function App() {
       const withinConsult = [new URL(event.oldURL).hash, location.hash].every((hash) =>
         /^#results\/consult(?:\/|$)/.test(hash),
       )
-      if (!withinReport && !withinConsult) {
+      // Keep the selected row and scroll position when opening a shareable audit record.
+      const previousAudit = new URL(event.oldURL).hash.match(
+        /^#results\/unknown\/eighth(?:\/([^/]+))?(?:\/[^/]+)?$/,
+      )
+      const nextAudit = location.hash.match(/^#results\/unknown\/eighth(?:\/([^/]+))?(?:\/[^/]+)?$/)
+      const withinAudit =
+        previousAudit && nextAudit && (previousAudit[1] ?? 'single') === (nextAudit[1] ?? 'single')
+      if (!withinReport && !withinConsult && !withinAudit) {
         window.scrollTo(0, 0)
         document.querySelector('main')?.focus({ preventScroll: true })
       }

@@ -13,7 +13,7 @@ test('相談の検査で誤開始と不足を区別し、要旨を検索して�
   test.setTimeout(90000)
   await page.setViewportSize({ width: 1310, height: 910 })
   await page.goto('./#ask')
-  await page.locator('a[href="#results/unknown/seventh"]').first().click()
+  await page.locator('a[href="#results/unknown/eighth"]').first().click()
   await page.getByLabel('検査を切り替える').selectOption('/fifth')
   await expect(page.locator('.fifth-scale b')).toHaveText(['2', '3', '5'])
   await page.getByText('集計の内訳と検証方法').click()

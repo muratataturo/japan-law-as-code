@@ -28,6 +28,8 @@ test('第7回の質問から転居日の不足と根拠を読み、初回の応�
   await page.setViewportSize({ width: 1372, height: 900 })
   await page.goto('./#ask')
   await page.getByRole('link', { name: '初見の質問での評価' }).click()
+  await expect(page.getByLabel('検査を切り替える')).toHaveValue('/eighth')
+  await page.getByLabel('検査を切り替える').selectOption('/seventh')
   await expect(page.getByLabel('検査を切り替える')).toHaveValue('/seventh')
   await expect(page.locator('.s7-value')).toContainText('52 / 144 問')
   await expect(page.locator('.s7-side b')).toHaveText(['13 / 320', '3 / 11', '68 / 131', '13 / 231'])

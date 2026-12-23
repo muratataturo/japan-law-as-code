@@ -1,5 +1,7 @@
 # 自治体の相談で見つかった見落とし　第8回初回
 
+[質問ごとの記録を開く](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth)　[道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth/road)　[秋田県警察を除いた道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth/roadsWithoutAkita)　[2件とも判定が必要な複合](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth/two)
+
 [質問を選ぶ前に固定した対象版](https://github.com/muratataturo/japan-law-as-code/tree/17034a99232ff1d05af5a86da53e765aa8b33d07)と[比較版](https://github.com/muratataturo/japan-law-as-code/tree/b461a179bf3d0f50013660bc7a566aa049639c13)で同じ質問を実行した。現行の入力画面で同じ内容を試しても、開発後の結果は異なる場合がある。
 
 **393問のうち、役立つ判定か案内が少なくとも一つあったのは108問（27.5%）。そのうち過不足なく選べたのは36問（33.3%）だった。** 8問は一部だけ合い、64問では必要な判定・案内が何も出なかった。事前に対象外とした285問で、余計な提案をせず保留したことを正解には加えていない。
@@ -37,3 +39,9 @@
 - [観測469件](../checks/external/eighth-audit-observed.jsonl)のSHA-256は `06d3c8b9edf30ebad906d84f044e7fcbe82c648302cd473035f370cf54275889`。[集計と案内内容](../checks/external/eighth-audit-report.json)、[判定名と条文の対応](../checks/external/eighth-audit-catalog.json)、[検査](../test/external-eighth-report.test.ts)も記録した。
 - 各行の `source` は質問の掲載先と掲載順・指紋、`expected` と `guides` は期待する判定・案内。`candidate` と `reference` の各 `parts` に元の質問との対応、案内、入力、次の確認欄、専用の聞き返しが記録される。別件は `parts` の各IDで単独の記録を引ける。実際の質問・回答は資料の掲載元で確認する。
 - 期待値はAIによる判断で、法的な正解の保証はない。初回の文面に似た相談で同じ結果を保証するものでもない。この観測を使った改善は既知の問題での再検査。別の10資料159問は今回の採点対象に含めていない。
+
+## 画面から検証する
+
+1. [記録一覧](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth)で分野か掲載元を選ぶ。上の集計はその範囲全体を示す。件数を押すと、下の一覧で該当する質問に絞り込める。入力値の指標は欄ごとに集計し、一覧は欄を含む質問ごとに表示する。
+2. [携帯義務の事例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth/road/akita-100)では、判定・案内が一致しても画像しかないという条件を取れていない。入力欄の期待値と実際の値を対比し、実際に次に聞いた項目も読む。「判定と案内の根拠」から条文と公的な解説に移れる。「比較版の記録」で以前の選択を確認できる。
+3. 掲載元のリンク、資料内の掲載順、原問の SHA-256 から出典を確認する。個別の「記録を保存」では期待値、両版の観測と採点、選んだ判定・案内の根拠、版情報を JSON に出す。一覧の「保存」では検索・絞り込みに該当する全ページを出す。どちらも原問本文は含めない。再実行には[再現手順](eighth-replay.md)を使う。
