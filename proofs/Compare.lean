@@ -1182,3 +1182,24 @@ def main (args : List String) : IO Unit := do
     for n in [0, min 479 m, min 480 m, m] do
       emit "roadtime" [m,n,0,bit (streetBan false m n)]
     emit "roadtime" [m,0,1,bit (streetBan true m 0)]
+  for w in [false,true] do
+    for k in [:3] do
+      let o := decide (k = 0)
+      for b in [9, 10, 100, 400, 1480, 1800, 1999, 2500, 3400, 5000, 6000, 12000] do
+        let edge := cargoSide o w b
+        let ends := [0, 1, 149, 150, 151, 299, 300, 301, edge-1, edge, edge+1]
+        for a in ends do
+          for c in ends do
+            emit (if w then "loadwidth" else "loadlength") [k,b,a,c,cargoSize o b,edge,
+              bit (cargoPass o w b (b+a+c) a c)]
+  for k in [:5] do
+    for v in [3800,3801,4000,4099,4100] do
+      let cap := cargoHeight k v
+      for b in [0,400,1200,1550,1800] do
+        for h in [cap-b-1,cap-b,cap-b+1] do
+          emit "loadheight" [k,v,b,h,cap,cap-b,bit (decide (h ≤ cap-b))]
+  for k in [:6] do
+    for m in [2,30,350,1500,2000,5000,10000] do
+      let g := cargoWeight k m
+      for n in [1,g-1,g,g+1,g+999] do
+        emit "loadmass" [k,m,n,g,n-g]

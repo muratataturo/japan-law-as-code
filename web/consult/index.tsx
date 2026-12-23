@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
+import { CargoResult } from './cargo.tsx'
+import { cargoIds } from '../../src/router/cargo.ts'
 import { RoadsideResult } from './roadside.tsx'
 import { GarageSummary } from './garage.tsx'
 import { ParkingComparison } from '../parking-table.tsx'
@@ -254,6 +256,7 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const loadOver = cargoIds.has(rule.id) && decision.status === 'unmet'
   const banCheck = rule.id === 'roadtime' && (decision.status === 'met' || decision.status === 'unmet')
   const banApplies = banCheck && decision.status === 'met'
   const districtResult = rule.id === 'garagearea' && decision.status === 'calculated'
@@ -286,7 +289,7 @@ function Closing({
               : 'blue'
             : garageProcedure
               ? 'blue'
-              : failedCondition || expired || notCarried
+              : loadOver || failedCondition || expired || notCarried
                 ? 'outside'
                 : statusTone(decision.status))
         }
@@ -296,14 +299,16 @@ function Closing({
             {banApplies ? <TriangleAlert size={16} /> : <Scale size={16} />}
             {districtResult ? '適用地域の照合' : banApplies ? '保管場所法11条の禁止' : '保管場所法11条の確認'}
           </span>
-        ) : failedCondition || expired || notCarried ? (
+        ) : loadOver || failedCondition || expired || notCarried ? (
           <span className="badge">
             <TriangleAlert size={16} />
-            {expired
-              ? '期限までに未更新'
-              : notCarried
-                ? '免許証の現物なし'
-                : '計算結果 ・ 条件を満たしません'}
+            {loadOver
+              ? '積載制限を超過'
+              : expired
+                ? '期限までに未更新'
+                : notCarried
+                  ? '免許証の現物なし'
+                  : '計算結果 ・ 条件を満たしません'}
           </span>
         ) : (
           <StatusBadge
@@ -351,6 +356,7 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      <CargoResult d={decision} facts={session.facts} />
       <RoadsideResult d={decision} facts={session.facts} />
       <GarageSummary decision={decision} facts={session.facts} />
       {rule.id === 'parkamount' && decision.status === 'calculated' && (

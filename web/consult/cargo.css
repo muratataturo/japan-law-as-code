@@ -1,0 +1,128 @@
+.cargo-sketch,
+.cargo-output {
+  color: #153a34;
+  border: 1px solid #d3e2df;
+  background: #f4f9f7;
+  margin: 14px 0;
+  padding: 15px;
+  border-radius: 16px;
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+.cargo-sketch svg[role='img'] {
+  display: block;
+  width: min(100%, 350px);
+  margin: 0 auto;
+}
+.cargo-sketch figcaption,
+.cargo-heading,
+.cargo-key b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.cargo-sketch figcaption {
+  justify-content: center;
+  color: #19564c;
+  font-size: 0.83rem;
+  margin-top: 9px;
+}
+.cargo-heading {
+  font-size: 0.94rem;
+  font-weight: 700;
+  gap: 8px;
+}
+.cargo-output ul {
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+.cargo-output li {
+  background: white;
+  border: 1px solid #e0e9e6;
+  border-radius: 11px;
+  padding: 11px 14px;
+  min-width: 0;
+}
+.cargo-key,
+.cargo-reading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.cargo-key {
+  font-weight: 600;
+}
+.cargo-reading {
+  margin-top: 5px;
+}
+.cargo-reading strong {
+  font-size: 1.1rem;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+}
+.cargo-reading span {
+  font-size: 0.82rem;
+  color: #465e58;
+}
+.cargo-reading span:only-child {
+  font-size: 1rem;
+  color: #103e35;
+  font-weight: 700;
+}
+.cargo-key b {
+  font-size: 0.81rem;
+  color: #00604a;
+  gap: 4px;
+}
+.cargo-bar {
+  height: 5px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #e3eeea;
+  margin-top: 9px;
+}
+.cargo-bar i {
+  display: block;
+  height: 100%;
+  background: #158470;
+  border-radius: 4px;
+}
+.cargo-output .cargo-over {
+  border-color: #efbea7;
+  background: #fff8f4;
+}
+.cargo-over .cargo-key b,
+.cargo-over .cargo-reading strong {
+  color: #9c3919;
+}
+.cargo-over .cargo-bar i {
+  background: #c94b20;
+}
+.cargo-output p {
+  font-size: 0.82rem;
+  color: #405953;
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+@media (min-width: 840px) {
+  .cargo-output ul:has(li:nth-child(2)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cargo-output ul:has(li:nth-child(3)) li:first-child {
+    grid-column: span 2;
+  }
+}
+@media (max-width: 380px) {
+  .cargo-sketch,
+  .cargo-output {
+    padding: 11px;
+  }
+  .cargo-output li {
+    padding: 10px;
+  }
+}

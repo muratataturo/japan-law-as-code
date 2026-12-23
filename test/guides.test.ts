@@ -14,6 +14,10 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'cargo-limits': '制限外積載許可の申請先と必要書類は？',
+  'cargo-place': '設備外積載の窓口を教えてください',
+  'cargo-ride': 'トラックの荷台に作業員を乗せられる？',
+  'cargo-secure': 'トラックの荷物の落下防止に必要なことを教えて',
   'garage-certificate': '登録自動車の車庫証明の申請先と必要書類を教えて',
   'garage-filing': '普通車の車庫だけを変えたときの変更届の提出先はどこですか',
   'garage-light': '軽自動車の保管場所届出書の提出先は？',

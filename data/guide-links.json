@@ -1854,5 +1854,21 @@
   "garageDirect": {
     "title": "大阪府警　保管場所と使用の本拠の直線距離",
     "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/shako/futsu/3776.html"
+  },
+  "cargoDesk": {
+    "title": "警視庁　制限外積載・設備外積載・荷台乗車の申請",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/seigengai/seigengai_sekisai.html"
+  },
+  "cargoFiles": {
+    "title": "神奈川県警　出発地と許可申請の添付書類",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1039.html"
+  },
+  "cargoMeasure": {
+    "title": "奈良県警　積載物の大きさとはみ出しの制限",
+    "url": "https://www.police.pref.nara.jp/0000005068.html"
+  },
+  "cargoFuk": {
+    "title": "福岡県警　分割できない貨物の制限外積載許可",
+    "url": "https://www.police.pref.fukuoka.jp/kotsu/kotsukisei/kyoka/010.html"
   }
 }

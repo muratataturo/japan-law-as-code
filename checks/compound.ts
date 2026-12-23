@@ -2105,6 +2105,371 @@ export const roadsideExamples: ConsultExample[] = [
   },
 ]
 
+export const cargoExamples: ConsultExample[] = [
+  {
+    question: '積載物の長さと幅の上限',
+    expected: ['loadlength', 'loadwidth'],
+    fields: {
+      loadlength: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+  },
+  {
+    question: 'トラックに積む荷物の幅と長さを比べたい',
+    expected: ['loadwidth', 'loadlength'],
+    fields: {
+      loadwidth: {
+        vehicle: 'car',
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadlength: {
+        vehicle: 'car',
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+  },
+  {
+    question: '車の荷物の高さと長さの制限は？',
+    expected: ['loadheight', 'loadlength'],
+    fields: {
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+      loadlength: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+  },
+  {
+    question: '原付の積載物の重量と高さはいくらまで',
+    expected: ['loadmass', 'loadheight'],
+    fields: {
+      loadmass: {
+        vehicle: null,
+        capacity: null,
+        mode: null,
+        weight: null,
+      },
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+    },
+  },
+  {
+    question: 'バイクの荷物の長さと幅と重さの制限',
+    expected: ['loadlength', 'loadwidth', 'loadmass'],
+    fields: {
+      loadlength: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadmass: {
+        vehicle: null,
+        capacity: null,
+        mode: null,
+        weight: null,
+      },
+    },
+  },
+  {
+    question: '原付に載せる荷物の長さと幅と高さと重さの制限',
+    expected: ['loadlength', 'loadwidth', 'loadheight', 'loadmass'],
+    fields: {
+      loadlength: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+      loadmass: {
+        vehicle: null,
+        capacity: null,
+        mode: null,
+        weight: null,
+      },
+    },
+  },
+  {
+    question: 'トラックの積載物の全長、幅、高さ、最大積載量の上限だけ教えて',
+    expected: ['loadlength', 'loadwidth', 'loadheight', 'loadmass'],
+    fields: {
+      loadlength: {
+        vehicle: 'car',
+        mode: 'limit',
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadwidth: {
+        vehicle: 'car',
+        mode: 'limit',
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: 'limit',
+        bed: null,
+        height: null,
+      },
+      loadmass: {
+        vehicle: null,
+        capacity: null,
+        mode: 'limit',
+        weight: null,
+      },
+    },
+  },
+  {
+    question: '車の荷物の高さと左右のはみ出しを教えて',
+    expected: ['loadheight', 'loadwidth'],
+    fields: {
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+  },
+  {
+    question:
+      'トラックの長さは5m、車幅は1.8m。荷物の長さは6m、荷物の幅は2.16m、前に50cm、後ろに50cm、左に18cm、右に18cmはみ出す。',
+    expected: ['loadlength', 'loadwidth'],
+    fields: {
+      loadlength: {
+        vehicle: 'car',
+        mode: null,
+        base: 5000,
+        extent: 6000,
+        first: 500,
+        second: 500,
+      },
+      loadwidth: {
+        vehicle: 'car',
+        mode: null,
+        base: 1800,
+        extent: 2160,
+        first: 180,
+        second: 180,
+      },
+    },
+  },
+  {
+    question: '年収5000万の税金とトラックに載せる荷物の長さの制限',
+    expected: ['salary', 'loadlength'],
+    fields: {
+      loadlength: {
+        vehicle: 'car',
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '車検証の最大積載量は350kg、荷物の重さは350.001kg。過積載と年収5000万の税金',
+    expected: ['loadmass', 'salary'],
+    fields: {
+      loadmass: {
+        vehicle: null,
+        capacity: 350,
+        mode: null,
+        weight: 350001,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と軽自動車の荷物の高さ制限',
+    expected: ['salary', 'loadheight'],
+    fields: {
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と原付に積める荷物の重さと幅を教えて',
+    expected: ['salary', 'loadmass', 'loadwidth'],
+    fields: {
+      loadmass: {
+        vehicle: null,
+        capacity: null,
+        mode: null,
+        weight: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と積載物の長さと幅と高さをまとめて教えて',
+    expected: ['salary', 'loadlength', 'loadwidth', 'loadheight'],
+    fields: {
+      loadlength: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadwidth: {
+        vehicle: null,
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: 'トラックの積載物の幅の上限と路上での長時間駐車',
+    expected: ['loadwidth', 'roadtime'],
+    fields: {
+      loadwidth: {
+        vehicle: 'car',
+        mode: null,
+        base: null,
+        extent: null,
+        first: null,
+        second: null,
+      },
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+    },
+  },
+  {
+    question: '路上での長時間駐車と積載物の高さの上限',
+    expected: ['roadtime', 'loadheight'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+      loadheight: {
+        vehicle: null,
+        designated: null,
+        mode: null,
+        bed: null,
+        height: null,
+      },
+    },
+  },
+]
+
 export const householdsExamples: ConsultExample[] = [
   {
     question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
@@ -8137,6 +8502,7 @@ export const compoundExamples = [
   ...parkingExamples,
   ...garageExamples,
   ...roadsideExamples,
+  ...cargoExamples,
   ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,

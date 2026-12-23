@@ -1729,6 +1729,56 @@ function compare(line: string) {
       )
       break
     }
+    case 'loadlength':
+    case 'loadwidth': {
+      const [k, base, first, second, sizeLimit, protrusionLimit, ok] = raw.map(Number)
+      const extent = base + first + second
+      const r = decide(kind, {
+        vehicle: ['car', 'bike', 'moped'][k],
+        mode: 'check',
+        base,
+        extent,
+        first,
+        second,
+      })
+      equal(r.status, ok ? 'met' : 'unmet')
+      assert.deepEqual(
+        r.values,
+        {
+          sizeLimit,
+          protrusionLimit,
+          withinSize: Number(extent <= sizeLimit),
+          withinFirst: Number(first <= protrusionLimit),
+          withinSecond: Number(second <= protrusionLimit),
+        },
+        line,
+      )
+      break
+    }
+    case 'loadheight': {
+      const [k, designated, bed, height, totalLimit, loadLimit, ok] = raw.map(Number)
+      const r = decide(kind, {
+        vehicle: ['car', 'mini', 'bike', 'moped', 'designated'][k],
+        mode: 'check',
+        bed,
+        height,
+        ...(k === 4 ? { designated } : {}),
+      })
+      equal(r.status, ok ? 'met' : 'unmet')
+      assert.deepEqual(r.values, { totalLimit, loadLimit, overall: bed + height }, line)
+      break
+    }
+    case 'loadmass': {
+      const r = decide(kind, {
+        vehicle: ['car', 'bike', 'moped', 'trailer', 'micro', 'small'][x],
+        ...(x === 0 ? { capacity: y } : {}),
+        mode: 'check',
+        weight: z,
+      })
+      equal(r.status, v === 0 ? 'met' : 'unmet')
+      assert.deepEqual(r.values, { weightLimit: u, excessWeight: v }, line)
+      break
+    }
     case 'garagearea': {
       const district = ['ward', 'town', '茨城県那珂郡東海村', 'otherCity', 'otherVillage', '新潟県新潟市'][x]
       const r = decide(kind, { district })
@@ -2860,6 +2910,10 @@ try {
   assert.equal(counts.garagekei, 5)
   assert.equal(counts.garagearea, 6)
   assert.equal(counts.roadtime, 7205)
+  assert.equal(counts.loadlength, 4356)
+  assert.equal(counts.loadwidth, 4356)
+  assert.equal(counts.loadheight, 375)
+  assert.equal(counts.loadmass, 210)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

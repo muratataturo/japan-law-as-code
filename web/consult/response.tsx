@@ -1,3 +1,4 @@
+import { CargoMeasure } from './cargo.tsx'
 import { DistrictHelp } from './roadside.tsx'
 import { StraightLine } from './garage.tsx'
 import { incompleteStart, yearOptions, yearReply } from '../../src/consult/plan/calendar.ts'
@@ -71,6 +72,9 @@ function hint(session: Dialog, id: string) {
   if (id === 'assistSpeed' || id === 'motorTop') return '例　時速17km、17km/h'
   if (rule.id === 'smallmotor') return id === 'motorLength' ? '例　180cm、1.8m' : '例　55cm、0.55m'
   if (rule.id === 'cyclefit') return id === 'longCm' ? '例　178cm、1.78m' : '例　55cm、0.55m'
+  if (unit === 'mm') return id === 'first' || id === 'second' ? '例　0mm、15cm' : '例　1.8m、1800mm'
+  if (unit === 'kg') return '例　350kg、1.5t'
+  if (unit === 'g') return '例　30.5kg、30500g'
   if (unit === 'cm') return '例　3.5m、350cm'
   if (rule.id === 'license' && id === 'months') return '例　0か月、6か月'
   if (unit === 'か月') return '例　18か月、1年半'
@@ -202,6 +206,7 @@ export function Response({
           {help}
         </p>
       )}
+      <CargoMeasure id={rule.id} field={id} facts={facts} />
       <DistrictHelp rule={rule.id} name={id} reply={reply} />
       {rule.id === 'garagefit' && id === 'metres' && <StraightLine />}
       {((['svcqual', 'svcfee', 'svcquit'].includes(rule.id) &&

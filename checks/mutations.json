@@ -27053,5 +27053,1666 @@
         ]
       }
     ]
+  },
+  {
+    "file": "cargo",
+    "title": "全体の1.2倍の端数を1mmに切り上げる",
+    "before": "Math.floor((f.base * 6) / 5)",
+    "after": "Math.ceil((f.base * 6) / 5)",
+    "caught": [
+      "loadlength-fraction",
+      "loadwidth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-fraction",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 2398,
+            "actual": 2399
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-fraction",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 2398,
+            "actual": 2399
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "片側1割の端数を1mmに切り上げる",
+    "before": "Math.floor(f.base / 10)",
+    "after": "Math.ceil(f.base / 10)",
+    "caught": [
+      "loadlength-fraction",
+      "loadwidth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-fraction",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 199,
+            "actual": 200
+          },
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-fraction",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 199,
+            "actual": 200
+          },
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "二輪車の長さと幅のはみ出しを逆にする",
+    "before": "wide ? 150 : 300",
+    "after": "wide ? 300 : 150",
+    "caught": [
+      "loadlength-bike",
+      "loadlength-moped",
+      "loadlength-sum",
+      "loadwidth-bike",
+      "loadwidth-moped",
+      "loadwidth-sum"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-bike",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 300,
+            "actual": 150
+          }
+        ]
+      },
+      {
+        "id": "loadlength-moped",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 300,
+            "actual": 150
+          },
+          {
+            "key": "withinSecond",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadlength-sum",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 300,
+            "actual": 150
+          },
+          {
+            "key": "withinSecond",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-bike",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 150,
+            "actual": 300
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-moped",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 150,
+            "actual": 300
+          },
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-sum",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "protrusionLimit",
+            "expected": 150,
+            "actual": 300
+          },
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "二輪の両端各300mmを全長にも加算する",
+    "before": "f.base + 300",
+    "after": "f.base + 600",
+    "caught": [
+      "loadlength-bike",
+      "loadlength-moped",
+      "loadlength-sum",
+      "loadwidth-bike",
+      "loadwidth-moped",
+      "loadwidth-sum"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-bike",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          }
+        ]
+      },
+      {
+        "id": "loadlength-moped",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          }
+        ]
+      },
+      {
+        "id": "loadlength-sum",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          },
+          {
+            "key": "withinSize",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-bike",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-moped",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-sum",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "sizeLimit",
+            "expected": 700,
+            "actual": 1000
+          },
+          {
+            "key": "withinSize",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "積載物が全体の上限ちょうどで不適合とする",
+    "before": "f.extent <= sizeLimit",
+    "after": "f.extent < sizeLimit",
+    "caught": [
+      "loadlength-both",
+      "loadlength-shift",
+      "loadlength-bike",
+      "loadlength-moped",
+      "loadwidth-both",
+      "loadwidth-shift",
+      "loadwidth-bike",
+      "loadwidth-moped"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-both",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadlength-shift",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadlength-bike",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadlength-moped",
+        "rule": "loadlength",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-both",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-shift",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-bike",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-moped",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSize",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "前または左へのはみ出しを見落とす",
+    "before": "f.first <= protrusionLimit",
+    "after": "true",
+    "caught": [
+      "loadlength-over",
+      "loadlength-fraction",
+      "loadwidth-over",
+      "loadwidth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-over",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadlength-fraction",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-over",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-fraction",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "withinFirst",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "後または右へのはみ出しを見落とす",
+    "before": "f.second <= protrusionLimit",
+    "after": "true",
+    "caught": [
+      "loadlength-shift",
+      "loadwidth-shift",
+      "loadwidth-moped",
+      "loadwidth-sum"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-shift",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-shift",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-moped",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "loadwidth-sum",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "withinSecond",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "片側だけ確認して全体の制限を外す",
+    "before": "const pass = whole && begin && end",
+    "after": "const pass = begin && end",
+    "caught": [
+      "loadlength-sum"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-sum",
+        "rule": "loadlength",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "両側にはみ出す測定の不整合を見逃す",
+    "before": "f.extent !== projected",
+    "after": "false",
+    "caught": [
+      "loadlength-wrong",
+      "loadwidth-wrong"
+    ],
+    "differences": [
+      {
+        "id": "loadlength-wrong",
+        "rule": "loadlength",
+        "status": {
+          "expected": "invalid",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadwidth-wrong",
+        "rule": "loadwidth",
+        "status": {
+          "expected": "invalid",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "一般の四輪でも指定の上限まで積めるとする",
+    "before": "? 3800",
+    "after": "? 4100",
+    "caught": [
+      "loadheight-limit",
+      "loadheight-exact",
+      "loadheight-over",
+      "loadheight-bed"
+    ],
+    "differences": [
+      {
+        "id": "loadheight-limit",
+        "rule": "loadheight",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 3800,
+            "actual": 4100
+          },
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 2900
+          }
+        ]
+      },
+      {
+        "id": "loadheight-exact",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 3800,
+            "actual": 4100
+          },
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 2900
+          }
+        ]
+      },
+      {
+        "id": "loadheight-over",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 3800,
+            "actual": 4100
+          },
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 2900
+          }
+        ]
+      },
+      {
+        "id": "loadheight-bed",
+        "rule": "loadheight",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "三輪・府令該当車の上限を3.8mにする",
+    "before": "? 2500",
+    "after": "? 3800",
+    "caught": [
+      "loadheight-mini",
+      "loadheight-miniover"
+    ],
+    "differences": [
+      {
+        "id": "loadheight-mini",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 2500,
+            "actual": 3800
+          },
+          {
+            "key": "loadLimit",
+            "expected": 1300,
+            "actual": 2600
+          }
+        ]
+      },
+      {
+        "id": "loadheight-miniover",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 2500,
+            "actual": 3800
+          },
+          {
+            "key": "loadLimit",
+            "expected": 1300,
+            "actual": 2600
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "二輪車と原付の高さの制限を緩める",
+    "before": ": 2000\n    if (totalLimit",
+    "after": ": 2500\n    if (totalLimit",
+    "caught": [
+      "loadheight-motor",
+      "loadheight-moped"
+    ],
+    "differences": [
+      {
+        "id": "loadheight-motor",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 2000,
+            "actual": 2500
+          },
+          {
+            "key": "loadLimit",
+            "expected": 800,
+            "actual": 1300
+          }
+        ]
+      },
+      {
+        "id": "loadheight-moped",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "totalLimit",
+            "expected": 2000,
+            "actual": 2500
+          },
+          {
+            "key": "loadLimit",
+            "expected": 800,
+            "actual": 1300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "地上高から積載面の高さを引かない",
+    "before": "const loadLimit = totalLimit - f.bed",
+    "after": "const loadLimit = totalLimit",
+    "caught": [
+      "loadheight-limit",
+      "loadheight-exact",
+      "loadheight-over",
+      "loadheight-mini",
+      "loadheight-miniover",
+      "loadheight-motor",
+      "loadheight-moped",
+      "loadheight-route",
+      "loadheight-shorter"
+    ],
+    "differences": [
+      {
+        "id": "loadheight-limit",
+        "rule": "loadheight",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 3800
+          }
+        ]
+      },
+      {
+        "id": "loadheight-exact",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 3800
+          }
+        ]
+      },
+      {
+        "id": "loadheight-over",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 2600,
+            "actual": 3800
+          }
+        ]
+      },
+      {
+        "id": "loadheight-mini",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 1300,
+            "actual": 2500
+          }
+        ]
+      },
+      {
+        "id": "loadheight-miniover",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 1300,
+            "actual": 2500
+          }
+        ]
+      },
+      {
+        "id": "loadheight-motor",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 800,
+            "actual": 2000
+          }
+        ]
+      },
+      {
+        "id": "loadheight-moped",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 800,
+            "actual": 2000
+          }
+        ]
+      },
+      {
+        "id": "loadheight-route",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 2900,
+            "actual": 4100
+          }
+        ]
+      },
+      {
+        "id": "loadheight-shorter",
+        "rule": "loadheight",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "loadLimit",
+            "expected": 2800,
+            "actual": 4000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "積載した高さが上限ちょうどでも超過とする",
+    "before": "pass = overall <= totalLimit",
+    "after": "pass = overall < totalLimit",
+    "caught": [
+      "loadheight-exact",
+      "loadheight-mini",
+      "loadheight-motor",
+      "loadheight-route"
+    ],
+    "differences": [
+      {
+        "id": "loadheight-exact",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "loadheight-mini",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "loadheight-motor",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "loadheight-route",
+        "rule": "loadheight",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "自動二輪を原付の重量までに制限する",
+    "before": "? 60\n",
+    "after": "? 30\n",
+    "caught": [
+      "loadmass-bike",
+      "loadmass-bikeover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-bike",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 60000,
+            "actual": 30000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-bikeover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 60000,
+            "actual": 30000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 30001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "原付に自動二輪の重量を認める",
+    "before": "? 30\n",
+    "after": "? 60\n",
+    "caught": [
+      "loadmass-moped",
+      "loadmass-mopedover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-moped",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 30000,
+            "actual": 60000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-mopedover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 30000,
+            "actual": 60000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "原付に牽引されるリヤカーと本体を同じ上限にする",
+    "before": "? 120\n",
+    "after": "? 30\n",
+    "caught": [
+      "loadmass-trailer",
+      "loadmass-trailerover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-trailer",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 120000,
+            "actual": 30000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 90000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-trailerover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 120000,
+            "actual": 30000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 90001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "ミニカーの重量上限を自動二輪と同じにする",
+    "before": "? 90\n",
+    "after": "? 60\n",
+    "caught": [
+      "loadmass-micro",
+      "loadmass-microover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-micro",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 90000,
+            "actual": 60000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 30000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-microover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 90000,
+            "actual": 60000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 30001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "小型特殊自動車の上限を200kg増やす",
+    "before": ": 700\n",
+    "after": ": 900\n",
+    "caught": [
+      "loadmass-small",
+      "loadmass-smallover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-small",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 700000,
+            "actual": 900000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-smallover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 700000,
+            "actual": 900000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "1kg未満の端数を捨て重量超過を見逃す",
+    "before": "f.weight <= grams",
+    "after": "Math.floor(f.weight/1000)<=limit",
+    "caught": [
+      "loadmass-over",
+      "loadmass-bikeover",
+      "loadmass-mopedover",
+      "loadmass-trailerover",
+      "loadmass-microover",
+      "loadmass-smallover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-over",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadmass-bikeover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadmass-mopedover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadmass-trailerover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadmass-microover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "loadmass-smallover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "cargo",
+    "title": "キログラムとグラムの換算を1桁誤る",
+    "before": "limit * 1000",
+    "after": "limit * 100",
+    "caught": [
+      "loadmass-limit",
+      "loadmass-full",
+      "loadmass-over",
+      "loadmass-bike",
+      "loadmass-bikeover",
+      "loadmass-moped",
+      "loadmass-mopedover",
+      "loadmass-trailer",
+      "loadmass-trailerover",
+      "loadmass-micro",
+      "loadmass-microover",
+      "loadmass-small",
+      "loadmass-smallover"
+    ],
+    "differences": [
+      {
+        "id": "loadmass-limit",
+        "rule": "loadmass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 2000000,
+            "actual": 200000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-full",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 350000,
+            "actual": 35000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 315000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-over",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 350000,
+            "actual": 35000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 315001
+          }
+        ]
+      },
+      {
+        "id": "loadmass-bike",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 60000,
+            "actual": 6000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 54000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-bikeover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 60000,
+            "actual": 6000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 54001
+          }
+        ]
+      },
+      {
+        "id": "loadmass-moped",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 30000,
+            "actual": 3000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 27000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-mopedover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 30000,
+            "actual": 3000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 27001
+          }
+        ]
+      },
+      {
+        "id": "loadmass-trailer",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 120000,
+            "actual": 12000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 108000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-trailerover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 120000,
+            "actual": 12000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 108001
+          }
+        ]
+      },
+      {
+        "id": "loadmass-micro",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 90000,
+            "actual": 9000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 81000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-microover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 90000,
+            "actual": 9000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 81001
+          }
+        ]
+      },
+      {
+        "id": "loadmass-small",
+        "rule": "loadmass",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 700000,
+            "actual": 70000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 0,
+            "actual": 630000
+          }
+        ]
+      },
+      {
+        "id": "loadmass-smallover",
+        "rule": "loadmass",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "weightLimit",
+            "expected": 700000,
+            "actual": 70000
+          },
+          {
+            "key": "excessWeight",
+            "expected": 1,
+            "actual": 630001
+          }
+        ]
+      }
+    ]
   }
 ]

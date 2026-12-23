@@ -4,6 +4,7 @@ import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
 import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
 import { roadsideIds, roadsideRequests } from './roadside.ts'
+import { cargoIds, cargoRequests } from './cargo.ts'
 import { parkingIds, parkingRequests } from './parking.ts'
 import { householdIds } from './households.ts'
 import { lifeRequests } from './life.ts'
@@ -88,6 +89,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const recordStop = contextual ? enrollmentStops(question.slice(0, 300)) : undefined
   const garage = contextual ? garageRequests(question.slice(0, 300)) : undefined
   const roadside = contextual ? roadsideRequests(question.slice(0, 300)) : undefined
+  const cargo = contextual ? cargoRequests(question.slice(0, 300)) : undefined
   const parking = contextual ? parkingRequests(question.slice(0, 300)) : undefined
   const life = contextual ? lifeRequests(question.slice(0, 300)) : undefined
   const wageFund = contextual ? insolvencyRequests(question.slice(0, 300)) : undefined
@@ -125,6 +127,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       const requested =
         garage?.get(id) ??
         roadside?.get(id) ??
+        cargo?.get(id) ??
         parking?.get(id) ??
         life?.hints.get(id) ??
         wageFund?.get(id) ??
@@ -165,6 +168,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       if (garage && garageIds.has(x.id) && !garage.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (roadside && roadsideIds.has(x.id) && !roadside.has(x.id) && text !== ruleTitles.get(x.id))
         return false
+      if (cargo && cargoIds.has(x.id) && !cargo.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (parking && parkingIds.has(x.id) && !parking.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (life && householdIds.has(x.id) && !life.hints.has(x.id) && text !== ruleTitles.get(x.id))
         return false

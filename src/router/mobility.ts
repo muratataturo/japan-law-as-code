@@ -26,6 +26,15 @@ const turn = /右折|右に曲が|小回り|2段階の右|二段階の右/
 const lane = /車道(?!路)|路側帯|左側(?:端)?通行|右側通行|逆走|どこを(?:走|通)|どの部分を/
 const pathway =
   /(?<!横断)歩道(?!橋)|歩行者専用の道|時速6(?:キロ|km)|6km\/h|歩道モード|特例特定小型|最高速度表示灯.{0,8}点滅/
+// Questions about a load's size and weight are not a vehicle-class test.
+function cargoOnly(q: string) {
+  return (
+    /荷物|積載物|積載量|積荷|積み荷|荷台|積載装置/.test(q) &&
+    !/最高速度|車両区分|車種|出力|右折|免許|時速|通行|歩道|ヘルメット|特定小型|キックボード|モペッド|電動アシスト|ペダル|ライト/.test(
+      q,
+    )
+  )
+}
 const specs =
   /基準|車両区分|車種|区別|該当|違い|構造|定義|分類|見分け|速度|時速|最高速|何キロ|出力|サイズ|寸法|大きさ|長さ|車幅|何センチ|幅は|AT機構|[0-9]+W|[0-9]+cm|最高速度表示灯|性能等確認|型式|条件.{0,8}特定|特定小型.{0,10}(?:とは|って何|の条件|の要件)/
 const assistRule =
@@ -77,6 +86,7 @@ export function separateMotor(q: string) {
 }
 
 export function mobilityClarify(q: string, text: string): Clarification | undefined {
+  if (cargoOnly(q)) return
   if (
     /^(?:一般原付|特定小型原付|ペダル付き電動バイク|基準に合う電動アシスト自転車)です。/.test(q) ||
     notThis.test(q) ||
@@ -160,6 +170,7 @@ export function definingBicycles(q: string) {
 }
 export function mobilityAnswers(q: string) {
   const output = new Set<Id>()
+  if (cargoOnly(q)) return output
   const add = (id: Id) => output.add(id)
   if (
     notThis.test(q) ||
@@ -263,6 +274,7 @@ export const mobilityIds = new Set([
 export function mobilityRequests(text: string) {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const asks = new Map<string, string>()
+  if (cargoOnly(q)) return asks
   const mode = kind(q)
   if (
     !mode ||

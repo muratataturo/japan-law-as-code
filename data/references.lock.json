@@ -1973,6 +1973,20 @@
       "htmlTitle": "保管場所届出手続（窓口での届出） 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/seigengai/seigengai_sekisai.html",
+      "examples": [],
+      "rules": [
+        "loadlength",
+        "loadmass",
+        "loadwidth"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20319,
+      "sha256": "38ebb616e0a4d8cd0ad26129cb069c21cc8d3d7865bddce6ded7c615e9293c22",
+      "htmlTitle": "制限外積載等許可申請手続きについて 警視庁"
+    },
+    {
       "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
       "examples": [
         "cooling-online",
@@ -3920,6 +3934,23 @@
       "sha256": "48bf74bad98e7a83afc8b5392d1ff38cf74e372b8b27492e9447bed97fcfe0c5"
     },
     {
+      "url": "https://www.npa.go.jp/laws/notification/koutuu/kisei/kisei20220217.pdf",
+      "examples": [
+        "loadlength-shift",
+        "loadlength-single",
+        "loadwidth-shift",
+        "loadwidth-single"
+      ],
+      "rules": [
+        "loadlength",
+        "loadwidth"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 80869,
+      "sha256": "db86fb5016b8e46b1ee12369c74d2710a46def17dd8316356541bcc492649ae5"
+    },
+    {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/ginoukensa.html",
       "examples": [
         "renewskill-none",
@@ -4755,6 +4786,19 @@
       "htmlTitle": "車両の使用制限命令制度/神奈川県警察"
     },
     {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1039.html",
+      "examples": [],
+      "rules": [
+        "loadheight",
+        "loadmass"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23571,
+      "sha256": "7aaedbd4d9568bc5a110593d958572e69a4747db860c30c099fe570d92470177",
+      "htmlTitle": "制限外積載・設備外積載・荷台乗車許可申請の手続/神奈川県警察"
+    },
+    {
       "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/kotsukankei/mesf1084.html",
       "examples": [
         "garagearea-kanagawa",
@@ -4787,6 +4831,31 @@
       "bytes": 34771,
       "sha256": "02398f748352524629e7393d4b4978ab16b5a62b60dbb7c5a29357de8f4847e7",
       "htmlTitle": "オンライン更新時講習について/神奈川県警察"
+    },
+    {
+      "url": "https://www.police.pref.nara.jp/0000005068.html",
+      "examples": [
+        "loadheight-exact",
+        "loadheight-limit",
+        "loadheight-mini",
+        "loadheight-route",
+        "loadlength-both",
+        "loadlength-limit",
+        "loadmass-full",
+        "loadwidth-both",
+        "loadwidth-limit"
+      ],
+      "rules": [
+        "loadheight",
+        "loadlength",
+        "loadmass",
+        "loadwidth"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17229,
+      "sha256": "5080df75cef8dc586092a5cafdb1ee15ebb25ccc64aedb93a5bfe5570939859c",
+      "htmlTitle": "制限外積載等許可申請 | 奈良県警察本部"
     },
     {
       "url": "https://www.police.pref.osaka.lg.jp/kotsu/14604.html",

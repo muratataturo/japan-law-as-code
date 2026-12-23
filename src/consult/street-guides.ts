@@ -1,3 +1,4 @@
+import { cargoAdvice } from './cargo-guides.ts'
 import { garageAdvice } from './garage-guides.ts'
 import type { StreetGuide } from '../router/street.ts'
 import { explain, type Notes } from './step-guidance.ts'
@@ -19,6 +20,7 @@ const pay = ['traffic.51_4.5', 'traffic.51_4.6', 'traffic.51_4.9']
 const border = '地図だけから、この画面で境界の位置・所有権・工事の可否を確定することはできません。'
 export const streetGuides: Record<StreetGuide, Notes> = {
   ...garageAdvice,
+  ...cargoAdvice,
   'park-meaning': explain(
     'どんな車が「放置車両」ですか',
     [

@@ -3958,4 +3958,87 @@ theorem street_continuous_limits :
     longPark 719 479 = false ∧ longPark 720 479 = true ∧ longPark 719 480 = true := by
   decide
 
+-- Horizontal projections are along a single axis. All lengths are measured in millimetres.
+def cargoSize (ordinary : Bool) (b : Nat) := if ordinary then b * 6 / 5 else b + 300
+def cargoSide (ordinary wide : Bool) (b : Nat) :=
+  if ordinary then b / 10 else if wide then 150 else 300
+def cargoPass (ordinary wide : Bool) (b d a c : Nat) :=
+  decide (d ≤ cargoSize ordinary b ∧ a ≤ cargoSide ordinary wide b ∧ c ≤ cargoSide ordinary wide b)
+def cargoShape (b d a c : Nat) :=
+  a + c ≤ d ∧ d ≤ b + a + c ∧ (0 < a → 0 < c → d = b + a + c)
+
+theorem cargo_four_ratios (wide : Bool) (b d a c : Nat) :
+    cargoPass true wide b d a c = true ↔ 5*d ≤ 6*b ∧ 10*a ≤ b ∧ 10*c ≤ b := by
+  simp [cargoPass, cargoSize, cargoSide]
+  omega
+
+theorem cargo_tenth_floor (b : Nat) :
+    10 * cargoSide true false b ≤ b ∧ b < 10 * (cargoSide true false b + 1) := by
+  simp [cargoSide]
+  omega
+
+theorem cargo_offset (wide : Bool) (b d a c : Nat) (h : b < 10*a) :
+    cargoPass true wide b d a c = false := by
+  simp [cargoPass, cargoSize, cargoSide]
+  omega
+
+theorem cargo_two_limits (b d a c : Nat) :
+    cargoPass false false b d a c = true ↔ d ≤ b + 300 ∧ a ≤ 300 ∧ c ≤ 300 := by
+  simp [cargoPass, cargoSide, cargoSize]
+
+theorem cargo_two_width (b d a c : Nat) :
+    cargoPass false true b d a c = true ↔ d ≤ b + 300 ∧ a ≤ 150 ∧ c ≤ 150 := by
+  simp [cargoPass, cargoSide, cargoSize]
+
+theorem cargo_axis_symmetry (o w : Bool) (b d a c : Nat) :
+    cargoPass o w b d a c = cargoPass o w b d c a := by
+  simp [cargoPass, and_comm]
+
+theorem cargo_projection (b d a c : Nat) (h : cargoShape b d a c)
+    (x : 0 < a) (y : 0 < c) : d = b + a + c := h.2.2 x y
+
+theorem cargo_four_size_of_sides (b d a c : Nat) (h : cargoShape b d a c)
+    (x : 10*a ≤ b) (y : 10*c ≤ b) : 5*d ≤ 6*b := by
+  unfold cargoShape at h
+  omega
+
+theorem cargo_device_total (b : Nat) :
+    cargoPass false false b (b + 301) 150 151 = false := by
+  simp [cargoPass, cargoSize, cargoSide]
+
+def cargoHeight (kind designation : Nat) : Nat :=
+  match kind with
+  | 0 => 3800
+  | 1 => 2500
+  | 2 | 3 => 2000
+  | _ => designation
+
+theorem cargo_bed (limit h d : Nat) (valid : h ≤ limit) :
+    d ≤ limit - h ↔ d + h ≤ limit := by omega
+
+theorem cargo_bed_order (limit a b : Nat) (h : a ≤ b) : limit - b ≤ limit - a := by omega
+
+theorem cargo_height_designation (n : Nat) :
+    cargoHeight 0 n = 3800 ∧ cargoHeight 1 n = 2500 ∧ cargoHeight 2 n = 2000 ∧
+    cargoHeight 3 n = 2000 ∧ cargoHeight 4 n = n := by simp [cargoHeight]
+
+def cargoWeight (kind stated : Nat) : Nat :=
+  match kind with
+  | 0 => stated * 1000
+  | 1 => 60000
+  | 2 => 30000
+  | 3 => 120000
+  | 4 => 90000
+  | _ => 700000
+
+theorem cargo_weight_units (kg g : Nat) :
+    g ≤ cargoWeight 0 kg ↔ (g + 999) / 1000 ≤ kg := by
+  simp [cargoWeight]
+  omega
+
+theorem cargo_weight_excess (k m g : Nat) :
+    g - cargoWeight k m = 0 ↔ g ≤ cargoWeight k m := by omega
+
+theorem cargo_weight_one (k m : Nat) : cargoWeight k m + 1 - cargoWeight k m = 1 := by omega
+
 end JapanLaw

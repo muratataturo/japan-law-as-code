@@ -33,6 +33,8 @@ type Unit =
   | '項目'
   | 'm'
   | 'cm'
+  | 'mm'
+  | 'g'
   | '条件'
   | '区分'
   | '分類'
@@ -415,6 +417,26 @@ const amounts: Record<string, Row> = {
     afterDark: ['夜間に連続8時間以上', '条件'],
     prohibited: ['長時間駐車の禁止に該当', '条件'],
   },
+  loadlength: {
+    sizeLimit: ['積載物の長さの上限（整数mm）', 'mm'],
+    protrusionLimit: ['片側の上限（整数mm）', 'mm'],
+    withinSize: ['全体の長さは上限以内', '条件'],
+    withinFirst: ['前側は上限以内', '条件'],
+    withinSecond: ['後側は上限以内', '条件'],
+  },
+  loadwidth: {
+    sizeLimit: ['積載物の幅の上限（整数mm）', 'mm'],
+    protrusionLimit: ['片側の上限（整数mm）', 'mm'],
+    withinSize: ['全体の幅は上限以内', '条件'],
+    withinFirst: ['左側は上限以内', '条件'],
+    withinSecond: ['右側は上限以内', '条件'],
+  },
+  loadheight: {
+    totalLimit: ['地上からの上限', 'mm'],
+    loadLimit: ['積載物自体の高さの上限', 'mm'],
+    overall: ['荷物の上端の地上高', 'mm'],
+  },
+  loadmass: { weightLimit: ['積載重量の上限', 'g'], excessWeight: ['積載重量の超過', 'g'] },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },
