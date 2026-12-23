@@ -191,7 +191,7 @@
 
 [離婚後の養育費・財産分与・年金分割・共同親権](docs/divorce.md)を追加しました。2026年4月1日の改正前後の[民法768条2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2)を見比べ、[質問する](https://muratataturo.github.io/japan-law-as-code/#ask)で「2026年4月1日に離婚。子ども2人の法定養育費と、財産分与と年金分割はいつまで？」を試せます。
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、79法令から1832項を抜粋し、条件を限定した296ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、79法令から1927項を抜粋し、条件を限定した296ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 

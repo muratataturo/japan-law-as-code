@@ -1,0 +1,172 @@
+.insurance-paths {
+  margin: 12px 0 14px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.insurance-paths > p,
+.insurance-source {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+.insurance-paths > p b {
+  color: var(--ink);
+  font-size: 14px;
+}
+.insurance-offices {
+  border-radius: 13px;
+  overflow: hidden;
+  border: 1px solid #caddd2;
+  margin: 7px 0;
+  background: #f4f9f6;
+}
+.insurance-offices > button,
+.insurance-family {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 9px;
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px 12px;
+  text-align: left;
+  color: var(--deep);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.insurance-offices > button {
+  border-bottom: 1px solid #dbe7df;
+}
+.insurance-offices > button:hover {
+  background: #e8f3eb;
+}
+.insurance-offices > button:focus-visible {
+  outline-offset: -4px;
+}
+.insurance-family {
+  grid-template-columns: auto minmax(0, 1fr);
+  background: #fff;
+}
+.insurance-offices small {
+  display: block;
+  color: #485f56;
+  font-size: 12px;
+  line-height: 1.58;
+}
+.insurance-due {
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.insurance-due b {
+  font-size: 23px;
+  font-variant-numeric: tabular-nums;
+  margin-right: 3px;
+  letter-spacing: -0.035em;
+}
+.insurance-source .external {
+  font-size: 12px;
+  color: var(--brand);
+  min-height: 24px;
+}
+.claim-review {
+  margin: 12px 0 5px;
+  min-width: 0;
+}
+.claim-review fieldset {
+  min-inline-size: 0;
+  margin: 0 0 10px;
+  padding: 0 9px 2px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+}
+.claim-review legend {
+  font-weight: 680;
+  color: var(--ink);
+  padding: 0 5px;
+  line-height: 1.6;
+  font-size: 13px;
+}
+.claim-review label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 3px;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+  color: var(--ink);
+  cursor: pointer;
+}
+.claim-review label + label {
+  border-top: 1px solid var(--fine);
+}
+.claim-review input {
+  position: absolute;
+  inset-inline-start: 0;
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+.claim-review input + span {
+  border: 1px solid #628476;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: transparent;
+}
+.claim-review input:checked + span {
+  background: var(--brand);
+  color: white;
+  border-color: var(--brand);
+}
+.claim-review label:has(input:focus-visible) {
+  outline: 3px solid #186859;
+  outline-offset: -1px;
+  border-radius: 5px;
+}
+.claim-review > small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+@media (max-width: 360px) {
+  .insurance-offices > button,
+  .insurance-family {
+    padding: 9px;
+    gap: 6px;
+  }
+  .insurance-offices > button > svg:first-child,
+  .insurance-family > svg {
+    display: none;
+  }
+  .insurance-offices > button {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+  }
+  .insurance-family {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (forced-colors: active) {
+  .claim-review input {
+    opacity: 1;
+  }
+  .claim-review input + span {
+    visibility: hidden;
+  }
+}

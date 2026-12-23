@@ -24,6 +24,8 @@ import { selectRoadView } from './road-views.ts'
 import { residentDetail, workerDetail, useGuideView, type GuideView } from './guide-views.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
+import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
+import { lifeGuides } from './life-guides.ts'
 import { paymentGuides } from './payment-guides.ts'
 import { paymentRequests, type NoticeTopic } from '../router/payment.ts'
 import { residentGuides } from './resident-guides.ts'
@@ -49,6 +51,7 @@ export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | Guid
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
     | { id: NoticeTopic; payment: true }
+    | { id: LifeGuide; life: true }
     | { id: ConsumerKey; consumer: true }
   )
 const domestic = /国外|外国|海外|在外|大使館|領事館|在留資格|帰化|国籍|米国|アメリカ/
@@ -88,6 +91,7 @@ export const guides: Guide[] = [
   ...provisionGuides,
   ...taxGuides,
   ...residentGuides,
+  ...Object.entries(lifeGuides).map(([id, g]) => ({ id: id as LifeGuide, life: true as const, ...g })),
   ...Object.entries(paymentGuides).map(([id, g]) => ({
     id: id as NoticeTopic,
     payment: true as const,
@@ -260,9 +264,9 @@ export const guides: Guide[] = [
     answer:
       'マイナポータルの引越し手続では、転出届の提出と、転入届・転居届のための来庁予定の連絡ができます。来庁予定の連絡だけでは転入届や転居届の提出は完了しません。',
     limit:
-      'これは制度上の取扱いです。最新の稼働状況や窓口での持ち物は公式案内と提出先で確認し、期限が近ければ窓口にも相談してください。',
-    refs: ['resident.22.1', 'resident.23.1', 'resident.24'],
-    sources: ['moving'],
+      '転出元に行けない場合は郵送で転出届を受け付ける自治体もあります。既に引っ越した場合や期限が近い場合は、使える方法や必要書類を早めに旧住所の役所に確認してください。',
+    refs: ['resident.22.1', 'resident.23.1', 'resident.24', 'resident.24_2.1'],
+    sources: ['moving', 'mailMove'],
   },
   {
     id: 'setagaya-application',
@@ -363,6 +367,7 @@ export function guidesFor(text: string) {
   const resident = phrases.map(residentContext)
   const cases = residentCases(q)
   const shop = shopIssue(q)
+  const life = lifeRequests(q)
   const payment = paymentRequests(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
@@ -392,6 +397,14 @@ export function guidesFor(text: string) {
       return false
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
+    if ('life' in g) return life.guides.has(g.id)
+    if (
+      g.id === 'move-online' &&
+      life.guides.has('moving-mail') &&
+      !/オンライン|マイナポータル|ネットで|電子申請/.test(q)
+    )
+      return false
+    if (g.id === 'move-online' && remoteMove(q)) return true
     if ('payment' in g) return payment.has(g.id) && !shop?.startsWith('fraud-')
     if ('consumer' in g) return shop === g.id
     if (

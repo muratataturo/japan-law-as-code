@@ -62,6 +62,17 @@ function isPublisher(u: URL) {
       u.hostname === 'www.e-tax.nta.go.jp' ||
       u.hostname === 'www.nta.go.jp' ||
       u.hostname === 'www.nenkin.go.jp' ||
+      u.hostname === 'www.city.kyoto.lg.jp' ||
+      u.hostname === 'www.town.tsubata.lg.jp' ||
+      u.hostname === 'www.city.shizuoka.lg.jp' ||
+      u.hostname === 'www.city.yachimata.lg.jp' ||
+      u.hostname === 'www.city.kawaguchi.lg.jp' ||
+      u.hostname === 'www.city.nagaokakyo.lg.jp' ||
+      u.hostname === 'www.city.hitachinaka.lg.jp' ||
+      u.hostname === 'www.city.toshima.lg.jp' ||
+      u.hostname === 'www.city.akashi.lg.jp' ||
+      u.hostname === 'www.city.takaishi.lg.jp' ||
+      u.hostname === 'www.city.shinjuku.lg.jp' ||
       u.hostname === 'www.city.asaka.lg.jp' ||
       u.hostname === 'web.pref.hyogo.lg.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||

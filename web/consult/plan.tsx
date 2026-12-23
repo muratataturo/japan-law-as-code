@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
+import { InsurancePaths } from './life.tsx'
 import { LeaveDates, TopUp } from './parent-benefits.tsx'
 import { SchoolCalendar } from './school-calendar.tsx'
 import { asOf } from '../../src/source.ts'
@@ -159,25 +160,29 @@ export function PlanBoard({
   const focus = !started && !concise
   const difference = comparison(ids)
   const benefitPreview = focus && canConfirmBenefits(plan)
+  const healthOptions = focus && ids.includes('voluntary') && ids.includes('nhi')
+  const insuranceIndex = healthOptions ? ids.findIndex((id) => id === 'voluntary' || id === 'nhi') : -1
   const deadlines = focus ? deadlineIndex(plan) : undefined
   return (
     <div className="ask-body plan-board">
       <div className="plan-kicker">
         <Layers size={18} />
         <h2 tabIndex={-1} data-ask-focus>
-          {started
-            ? '相談のまとめ'
-            : concise
-              ? '確認するテーマ'
-              : benefitPreview
-                ? '2つの非課税枠'
-                : deadlines
-                  ? '手続きと期限'
-                  : explain && difference
-                    ? '制度の違い'
-                    : hasTaxAgenda(plan)
-                      ? '確認する税金と手続き'
-                      : 'テーマ別の要点'}
+          {healthOptions && total === 2
+            ? '退職後の健康保険'
+            : started
+              ? '相談のまとめ'
+              : concise
+                ? '確認するテーマ'
+                : benefitPreview
+                  ? '2つの非課税枠'
+                  : deadlines
+                    ? '手続きと期限'
+                    : explain && difference
+                      ? '制度の違い'
+                      : hasTaxAgenda(plan)
+                        ? '確認する税金と手続き'
+                        : 'テーマ別の要点'}
         </h2>
         <span>
           {done} / {total} 確認済み
@@ -205,6 +210,7 @@ export function PlanBoard({
       )}
       {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
       <ResidentComparison plan={plan} choose={choose} />
+
       <TaxSumPanel plan={plan} update={update} />
       <Notices plan={plan} />
       {started && <Overview ids={ids} question={plan.question} open={open} expanded={false} />}
@@ -223,28 +229,30 @@ export function PlanBoard({
             const { rule } = item.session
             const { title } = peek(item, plan)
             return (
-              <TopicNote
-                key={rule.id}
-                id={rule.id}
-                question={item.session.question || plan.question}
-                index={i}
-                open={open}
-              >
-                <ReadCandidates item={item} />
-                <button
-                  type="button"
-                  className="plan-open"
-                  data-topic={rule.id}
-                  onClick={() => choose(rule.id)}
+              <Fragment key={rule.id}>
+                {i === insuranceIndex && <InsurancePaths choose={choose} />}
+                <TopicNote
+                  id={rule.id}
+                  question={item.session.question || plan.question}
+                  index={i}
+                  open={open}
                 >
-                  <span>{title}</span>
-                  <strong>
-                    条件を確認する
-                    <span className="sr-only">（{rule.name}）</span>
-                    <ChevronRight size={15} />
-                  </strong>
-                </button>
-              </TopicNote>
+                  <ReadCandidates item={item} />
+                  <button
+                    type="button"
+                    className="plan-open"
+                    data-topic={rule.id}
+                    onClick={() => choose(rule.id)}
+                  >
+                    <span>{title}</span>
+                    <strong>
+                      条件を確認する
+                      <span className="sr-only">（{rule.name}）</span>
+                      <ChevronRight size={15} />
+                    </strong>
+                  </button>
+                </TopicNote>
+              </Fragment>
             )
           })}
         </div>

@@ -1,3 +1,5 @@
+import { ClaimReview } from './life.tsx'
+import { claimForms, type ClaimPlan } from '../../src/consult/life-guides.ts'
 import { IncidentActions, ReportList } from './incident-result.tsx'
 import { ConsumerHelp } from './consumer-help.tsx'
 import { workLists, checklistText, type WorkList } from '../../src/consult/workplace-views.ts'
@@ -79,6 +81,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
+  if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
   if (topic.id === 'tax-credit-status') return <RefundTiming topic={topic} />
   if (topic.id === 'road-accident') return <IncidentActions />
@@ -343,6 +346,7 @@ export function GuideList({
         'road' in g ||
         'employment' in g ||
         'payment' in g ||
+        'life' in g ||
         g.id === 'hours-limits' ||
         /^(resident-|tax-|local-tax-)/.test(g.id),
     )

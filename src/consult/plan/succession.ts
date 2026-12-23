@@ -247,14 +247,17 @@ export function successionTopics(
   }
   const both = /転出(?:と|・|や|、)転入届|転入(?:と|・|や|、)転出届/
   for (const [id, pattern] of [
-    ['moveout', /転出届|転出の届|転出する前の届|旧住所の転出/],
+    ['moveout', /転出届|転出の届|転出する前の届|旧住所の転出|転出(?:の)?手続/],
     ['movein', /転入届|転入の届|転入の手続|新住所の転入/],
     ['movewithin', /転居届|転居の届|市内での住所変更届|同じ市内の引っ?越し/],
     ['household', /世帯(?:主)?(?:の)?(?:変更|分離|合併)(?:の)?届|世帯主が変わった(?:とき|際)/],
   ] as const) {
     const match = pattern.exec(s) ?? (id === 'movein' || id === 'moveout' ? both.exec(s) : null)
     if (!match && !topics.has(id)) continue
-    const focus = timeQuestion || !!moveOverview || /事前|前に|あと何日|引っ?越す前|いつ出/.test(s)
+    const focus =
+      timeQuestion ||
+      !!moveOverview ||
+      /事前|前に|前もって|あらかじめ|先に|あと何日|引っ?越す前|いつ出/.test(s)
     const exact = match && s.replace(match[0], '').match(/^(?:について)?(?:教えて)?[?。]*$/)
     if (
       (!focus && !exact && !itinerary) ||

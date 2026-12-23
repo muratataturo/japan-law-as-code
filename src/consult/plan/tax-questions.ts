@@ -123,6 +123,17 @@ export function separateTaxRequests(text: string) {
       !/[？?]|(?:いつ|何月)から/.test(before)
     )
       return joint
+    // A gross-income estimate can precede an independent local procedure.
+    // Keep lists of tax names and prices such as 税金と保険料の合計 intact.
+    if (
+      /(?:年収|年俸|給与収入|額面)(?:は|が)?[0-9,万千百億円]+(?:の|で|なら|の場合の?)?(?:それぞれの|各種の)?(?:税金|税額|手取り)$/.test(
+        before,
+      ) &&
+      /^(?:住民税|退職後|転出|転入|引っ?越し|国保|子ども|児童手当|健康保険|介護保険).{0,15}(?:手続|申請|転出先|納付先|窓口|加入|脱退|届出|届を|どこ|天引き|支払先)/.test(
+        text.slice(start + joint.length),
+      )
+    )
+      return '。'
     if (joint.length > 1 || boundary.test(before)) return '。'
     return joint
   })

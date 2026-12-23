@@ -1,6 +1,7 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
+import { lifeRequests } from './life.ts'
 import { insolvencyIds, insolvencyRequests, fundConflict } from './insolvency.ts'
 import { averageIds, averageRequests } from './average.ts'
 import { lectureIds, lectureRequests } from './lecture.ts'
@@ -79,6 +80,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const hiddenServices = services?.size
     ? serviceOverlap(question.normalize('NFKC').replace(/\s/g, ''), services)
     : undefined
+  const life = contextual ? lifeRequests(question.slice(0, 300)) : undefined
   const wageFund = contextual ? insolvencyRequests(question.slice(0, 300)) : undefined
   const averages = contextual ? averageRequests(question.slice(0, 300)) : undefined
   const lecture = contextual ? lectureRequests(question.slice(0, 300)) : undefined
@@ -112,6 +114,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        life?.hints.get(id) ??
         wageFund?.get(id) ??
         averages?.get(id) ??
         lecture?.get(id) ??
@@ -146,6 +149,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
     })
     .filter((x) => {
+      if (life?.stop.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (
         protections &&
         workProtectionIds.has(x.id) &&

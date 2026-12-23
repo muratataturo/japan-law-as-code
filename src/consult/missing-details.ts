@@ -195,13 +195,49 @@ export function extendsQuestion(original: string, combined: string) {
 // fully specified question follows it. A bare fact, quotation or follow-up
 // about the same subject must stay with its original question.
 export function splitMissingSubject(text: string): string[] {
+  // An explicit annual earnings estimate and a separate reimbursement
+  // procedure need different facts, even if joined by only と.
+  if (
+    text.length <= 300 &&
+    !/[「『“（(\n]|控除|差し引|含め|合計|関連|比較|影響|課税所得|入院日額/.test(text)
+  ) {
+    const coordinated = /それと|と[、,]?\s*|、それから|、あと|[、。]/g
+    const clean = text.normalize('NFKC')
+    if (
+      /(?:年収|年俸|給与収入|額面)(?:が|は|:)?[0-9,万億千円]+/.test(clean) &&
+      /税金|手取り|税額|所得税/.test(clean) &&
+      /受診|医療費|病院|装具|コルセット|療養費/.test(clean)
+    ) {
+      for (const sep of text.matchAll(coordinated)) {
+        const left = text.slice(0, sep.index).trim()
+        const right = text.slice(sep.index + sep[0].length).trim()
+        if (!left || !right) continue
+        for (const [claim, salary] of [
+          [left, right],
+          [right, left],
+        ]) {
+          if (
+            missingSubject(claim)?.retain?.topic === 'claimPlan' &&
+            !/税|年収|年俸|手取り|^き|^ころ/.test(claim) &&
+            /年収|年俸|給与収入|額面/.test(salary) &&
+            /税金|手取り|税額|所得税/.test(salary) &&
+            !/受診|医療費|装具|支払った|病院|領収/.test(salary) &&
+            independentSubject('claimPlan', salary)
+          )
+            return [left, right]
+        }
+      }
+    }
+  }
   // A reported instruction may end in a full stop rather than a question
   // mark. Keep a separate, explicit tax or traffic question accessible.
   if (
     text.length <= 300 &&
     !text.includes('\n') &&
     /。/.test(text) &&
-    /出社|出勤|来なくて|来るな|来ないで|納税通知|督促|還付|過誤納/.test(text)
+    /出社|出勤|来なくて|来るな|来ないで|納税通知|督促|還付|過誤納|治療用装具|コルセット|立て替え|10割|全額/.test(
+      text,
+    )
   ) {
     const chunks = text.split(/(?<=[。?？])\s*/).filter(Boolean)
     if (chunks.length === 2) {
@@ -217,7 +253,7 @@ export function splitMissingSubject(text: string): string[] {
         const kind = missingSubject(incident)?.retain?.topic
         if (
           kind &&
-          ['workEnd', 'estateBill', 'refundNotice', 'arrears'].includes(kind) &&
+          ['workEnd', 'estateBill', 'refundNotice', 'arrears', 'claimPlan'].includes(kind) &&
           independentSubject(kind, other)
         )
           return chunks
