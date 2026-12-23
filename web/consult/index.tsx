@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ContextChoices } from './context-choices.tsx'
 import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
 import { OccupationResult } from './occupation.tsx'
@@ -967,24 +968,11 @@ function Single({
                 {context && (
                   <>
                     <p className="ask-explain">{context.detail}</p>
-                    <div className="ask-options picker-answers" role="group" aria-label="前提を選ぶ">
-                      {context.options.map((option) => (
-                        <button key={option.label} onClick={() => go(openQuestions(option.question))}>
-                          <span>
-                            <strong>{option.label}</strong>
-                            <small>{option.hint}</small>
-                          </span>
-                          <ChevronRight size={17} />
-                        </button>
-                      ))}
-                      <button onClick={rewrite}>
-                        <span>
-                          <strong>別の状況</strong>
-                          <small>元の質問を編集する</small>
-                        </span>
-                        <ChevronRight size={17} />
-                      </button>
-                    </div>
+                    <ContextChoices
+                      options={context.options}
+                      pick={(q) => go(openQuestions(q))}
+                      edit={rewrite}
+                    />
                   </>
                 )}
                 <GuideList

@@ -504,6 +504,34 @@
     "bytes": 21350,
     "checked": "2026-12-21"
   },
+  "osakaAudio": {
+    "title": "大阪府警察　イヤホン等の使用と道路交通規則",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/taisakushitsu/flyer/bicycleflyer/18882.html",
+    "sha256": "7376ca95e1beffa5a9e7bdcf6816bd8749f39bbf655356fe396857b07bedb17c",
+    "bytes": 49093,
+    "checked": "2026-12-24"
+  },
+  "drivingScreen": {
+    "title": "警察庁　運転中の携帯電話等の使用と2秒間に進む距離",
+    "url": "https://www.npa.go.jp/bureau/traffic/keitai/info.html",
+    "sha256": "bd4a9daab2fff9f9cd5607dccecd169ee31cfba3c5c174c47153180dfe01e9f9",
+    "bytes": 15257,
+    "checked": "2026-12-24"
+  },
+  "ticketKinds": {
+    "title": "警視庁　反則行為の種別及び反則金一覧表",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html",
+    "sha256": "d76697d8ea60c398d0481028072feb14af322052768b76e8cd315e58f488bc7a",
+    "bytes": 51365,
+    "checked": "2026-12-24"
+  },
+  "hearingRule": {
+    "title": "警察庁　自転車利用時のイヤホン等使用に係る取締りの留意事項",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/shidou/iyahonryuuijikou.pdf",
+    "sha256": "d027a82245e305a1299a05bcca75e172259884bdda4970b384a6b45175d76a01",
+    "bytes": 82001,
+    "checked": "2026-12-24"
+  },
   "bikeSystem": {
     "title": "警察庁「自転車の新しい制度」青切符と手続",
     "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html",

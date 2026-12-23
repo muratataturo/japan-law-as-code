@@ -8,9 +8,11 @@ import { careClarify } from './care-clarify.ts'
 import { cityNotice, noticeMail, taxMail, taxTypes } from './plan/case-context.ts'
 import { changedShift } from './plan/work-questions.ts'
 import { confirmBicycleGear, vehicleQuestion } from '../router/cycle-practice.ts'
+import { askVehicle } from '../router/traffic-inquiry.ts'
 import { roadScope } from './plan/road-context.ts'
 
-export type ContextOption = { label: string; hint: string; question: string }
+export type VehicleIcon = 'cycle' | 'car' | 'motor' | 'moped' | 'scooter'
+export type ContextOption = { label: string; hint: string; question: string; vehicle?: VehicleIcon }
 export type Clarification = {
   subject:
     | 'road'
@@ -382,6 +384,8 @@ export function clarify(text: string): Clarification | undefined {
   const mobility = mobilityClarify(q, text)
   if (mobility) return mobility
   if (separateMotor(q)) return
+  const requestedVehicle = askVehicle(q, text)
+  if (requestedVehicle) return requestedVehicle
   const vehicle = vehicleQuestion(q)
   if (vehicle) {
     return {
@@ -574,6 +578,9 @@ export function clarify(text: string): Clarification | undefined {
   const context = roadScope(q)
   if (
     context.riding ||
+    /勤務先|職場|勤務中|会議中|教室|オフィス|職務|就業規則|校則|労働|助手席|スポーツ|小説|英訳|和訳|翻訳/.test(
+      q,
+    ) ||
     /(?:自動車|(?<!転)車|クルマ|人)(?:が|は|の|だと|も)(?:右|左)(?:側|を|端)|対面交通|右側通行の国|左側通行の国|なぜ.{0,30}右側通行.{0,16}国/.test(
       q,
     ) ||

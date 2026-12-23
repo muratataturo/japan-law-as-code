@@ -1,0 +1,102 @@
+.vehicle-choice {
+  container-type: inline-size;
+}
+.vehicle-choice .picker-answers {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 20px 0 4px;
+}
+.vehicle-choice .picker-answers button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 16px 14px;
+  border: 1px solid #cfdfd7;
+  border-radius: 15px;
+  color: var(--brand);
+  gap: 13px;
+}
+.vehicle-choice .picker-answers .vehicle-icon {
+  width: 48px;
+  height: 48px;
+  padding: 9px;
+  border-radius: 14px;
+  color: #14634f;
+  background: #eaf5ee;
+  stroke-width: 1.65;
+}
+.vehicle-choice .picker-answers strong {
+  color: var(--ink);
+  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 700;
+}
+.vehicle-choice .picker-answers small {
+  font-size: 13px;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+.vehicle-choice .picker-answers button:last-child {
+  border-style: dashed;
+  background: #fbfcfa;
+}
+.vehicle-choice .picker-answers button:last-child .vehicle-icon {
+  color: #50665d;
+  background: #eff2ed;
+  padding: 13px;
+}
+.vehicle-choice .picker-answers button:hover,
+.vehicle-choice .picker-answers button:focus-visible {
+  border-color: var(--brand);
+  background: #f3faf6;
+}
+.vehicle-choice .picker-answers button:hover .vehicle-icon,
+.vehicle-choice .picker-answers button:focus-visible .vehicle-icon {
+  background: var(--brand);
+  color: white;
+}
+.vehicle-choice .picker-answers button:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+@container (max-width: 505px) {
+  .vehicle-choice .picker-answers {
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .vehicle-choice .picker-answers button:not(:last-child:nth-child(odd)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .vehicle-choice .picker-answers .vehicle-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    padding: 6px;
+  }
+  .vehicle-choice .picker-answers button:last-child .vehicle-icon {
+    padding: 10px;
+  }
+  .vehicle-choice .picker-answers button:not(:last-child:nth-child(odd)) span {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .vehicle-choice .picker-answers strong {
+    font-size: 15px;
+  }
+  .vehicle-choice .picker-answers small {
+    font-size: 12px;
+  }
+}
+@container (max-width: 275px) {
+  .vehicle-choice .picker-answers button:not(:last-child:nth-child(odd)) {
+    padding: 9px;
+  }
+}
+@container (max-width: 223px) {
+  .vehicle-choice .picker-answers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

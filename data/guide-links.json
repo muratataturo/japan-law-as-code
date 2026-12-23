@@ -287,6 +287,22 @@
     "title": "警察庁「自転車の取締りなどのよくある質問」",
     "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html"
   },
+  "osakaAudio": {
+    "title": "大阪府警察　イヤホン等の使用と道路交通規則",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/taisakushitsu/flyer/bicycleflyer/18882.html"
+  },
+  "drivingScreen": {
+    "title": "警察庁　運転中の携帯電話等の使用と2秒間に進む距離",
+    "url": "https://www.npa.go.jp/bureau/traffic/keitai/info.html"
+  },
+  "ticketKinds": {
+    "title": "警視庁　反則行為の種別及び反則金一覧表",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html"
+  },
+  "hearingRule": {
+    "title": "警察庁　自転車利用時のイヤホン等使用に係る取締りの留意事項",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/shidou/iyahonryuuijikou.pdf"
+  },
   "bikeSystem": {
     "title": "警察庁「自転車の新しい制度」青切符と手続",
     "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html"
