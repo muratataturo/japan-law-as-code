@@ -1,3 +1,6 @@
+import { staffAdvice } from './staff-guides.ts'
+import { staffRequests } from '../router/staff.ts'
+import { heldBack } from './plan/work-situations.ts'
 import { situationalAdvice, workAdvice } from './work-advice.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { workDesks, deskAnswers } from './named-subjects.ts'
@@ -26,6 +29,7 @@ import {
 } from './plan/work-questions.ts'
 
 export const employmentAdvice = {
+  ...staffAdvice,
   ...careAdvice,
   ...workDesks,
   'shift-change': {
@@ -159,7 +163,7 @@ export const employmentAdvice = {
 } satisfies Record<string, Guidance>
 export type EmploymentKey = keyof typeof employmentAdvice
 
-export function employmentAnswers(q: string, help = workplaceHelp(q)) {
+export function employmentAnswers(q: string, help = workplaceHelp(q), more = staffRequests(q).guides) {
   const topics = new Set<EmploymentKey>()
   if (/外国法|海外勤務|外国の法律|国外で|海外の会社|国家公務員|地方公務員/.test(q)) return topics
   if (help.penalty) topics.add('pay-method')
@@ -254,5 +258,17 @@ export function employmentAnswers(q: string, help = workplaceHelp(q)) {
   )
     topics.add('continued-employment')
   situationalAdvice(q, topics)
+  for (const key of more) {
+    // Keep the final-payment rule and its payment explanation together.
+    // A hotline is an additional intent only if the reader asks for a contact.
+    if (
+      key === 'labor-hotline' &&
+      topics.has('pay-method') &&
+      heldBack(q) &&
+      !/窓口|相談|電話|連絡|どこに/.test(q)
+    )
+      continue
+    topics.add(key)
+  }
   return topics
 }

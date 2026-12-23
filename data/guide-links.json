@@ -1938,5 +1938,61 @@
   "healthElectronic": {
     "title": "厚生労働省　電子申請を行う報告と電子申請が困難な場合",
     "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html"
+  },
+  "ruleWorse": {
+    "title": "厚生労働省　就業規則を変えて労働条件を変更する場合",
+    "url": "https://roukeiseminar.mhlw.go.jp/alteration.html"
+  },
+  "seasonBonus": {
+    "title": "宮城県　賞与の支給条件と就業規則",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan2-5.html"
+  },
+  "moveStaff": {
+    "title": "宮城県　配置転換、出向、転籍と同意の違い",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan3-5.html"
+  },
+  "retireFund": {
+    "title": "宮城県　退職金の規程、合意、慣行を確認する",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan4-3.html"
+  },
+  "retireDue": {
+    "title": "茨城労働局　退職手当の支払時期",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/jigyounushi/jigyounushi_d/qa_jtaisyokukin.html"
+  },
+  "workInjury": {
+    "title": "宮城県　事業主が労災の手続きに協力しない場合",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan5-3.html"
+  },
+  "agencyInjury": {
+    "title": "宮城県　派遣先での災害と派遣元への連絡",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan6-1.html"
+  },
+  "agencyNotice": {
+    "title": "厚生労働省　労働者死傷病報告と派遣先での災害",
+    "url": "https://anzeninfo.mhlw.go.jp/yougo/yougo29_1.html"
+  },
+  "agencyBan": {
+    "title": "厚生労働省　労働者派遣の適用除外業務と医療関係業務の例外",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q12.html"
+  },
+  "workCompetitor": {
+    "title": "厚生労働省　退職後に競業を制限する契約の裁判例",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/kyougyou/kyougyou.html"
+  },
+  "workPledge": {
+    "title": "宮城県　在職中と退職後の競業避止義務",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-2.html"
+  },
+  "workerDamage": {
+    "title": "宮城県　業務で会社に損害を与えたとき",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-1.html"
+  },
+  "workerArrears": {
+    "title": "宮城県　賃金の未払いがあるとき",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudann2-2.html"
+  },
+  "endLeave": {
+    "title": "宮城県　退職の際の年次有給休暇",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan4-4.html"
   }
 }

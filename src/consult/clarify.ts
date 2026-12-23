@@ -1,3 +1,4 @@
+import { staffClarify } from './staff-clarify.ts'
 import { unclearGarage } from '../router/garage.ts'
 import { streetClarify } from './street-requests.ts'
 import { pensionPeriod } from '../router/collection.ts'
@@ -22,6 +23,7 @@ export type Clarification = {
     | 'pension-period'
     | 'slip'
     | 'care-work'
+    | 'staff'
     | 'occupation'
     | 'employer'
     | 'certificate'
@@ -153,6 +155,8 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const staff = staffClarify(q)
+  if (staff) return staff
   if (
     /^(?:(?:職場|勤務先|会社|事業場|従業員|社員)(?:での|の|で)?)?(?:一般)?(?:健康診断|健診)(?:について(?:教えて)?|を教えて|のこと)?[。?]*$/.test(
       q,

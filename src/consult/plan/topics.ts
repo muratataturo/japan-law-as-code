@@ -1,3 +1,4 @@
+import { staffRequests } from '../../router/staff.ts'
 import { mynaIntent } from '../../router/myna.ts'
 import { shopIssue } from '../../router/consumer-safety.ts'
 import {
@@ -522,6 +523,13 @@ export function topicsFor(question: string): Intake {
   if (certificateInquiryOnly(s)) for (const id of proofIds) if (topics.delete(id)) withheld.push(id)
   if (incidentStatement(s)) {
     for (const id of ['crashreport', 'crashaid']) if (topics.delete(id)) withheld.push(id)
+  }
+  const staff = staffRequests(s)
+  for (const id of staff.omit) if (topics.delete(id)) withheld.push(id)
+  for (const [id, word] of staff.rules) if (!staff.omit.has(id)) topics.set(id, word)
+  if (staff.guides.has('retire-terms') && !s.includes('離職票')) {
+    const i = notices.indexOf(severanceNotice)
+    if (i >= 0) notices.splice(i, 1)
   }
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
