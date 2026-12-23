@@ -3409,4 +3409,133 @@ theorem wage_early_needs_request_kind (w r p n : Nat) (h : wageEarly w r p n = 1
   unfold wageEarly at h
   repeat' first | omega | split at h
 
+-- Wage security. Codes use 0 unmet, 1 met, 2 review. These lemmas take
+-- the identity of the worker, the dates and the insolvency order as inputs.
+def wageGate (w b f : Nat) :=
+  if w ≥ 3 then 2 else if w ≠ 0 then 0 else if b ≥ 3 then 2 else if b ≠ 0 then 0
+  else if f < 2 then 1 else if f = 3 then 0 else 2
+
+theorem fund_gate (w b f : Nat) :
+    wageGate w b f = 1 ↔ w = 0 ∧ b = 0 ∧ f < 2 := by
+  unfold wageGate
+  repeat' first | omega | split
+
+theorem fund_pending : wageGate 0 0 2 = 2 ∧ wageGate 0 0 3 = 0 := by decide
+
+def wageStaff (sector : Nat) := if sector = 0 then 300 else if sector = 3 then 50 else 100
+def wageCapital (sector : Nat) := if sector = 0 then 300000000 else if sector = 1 then 100000000 else 50000000
+
+def wageSize (s form staff capital : Nat) :=
+  if staff ≤ wageStaff s then 1 else if form ≥ 2 then 2
+  else if form = 0 ∧ capital ≤ wageCapital s then 1 else 0
+
+theorem wage_corporate_either (s n c : Nat) :
+    wageSize s 0 n c = 1 ↔ n ≤ wageStaff s ∨ c ≤ wageCapital s := by
+  unfold wageSize
+  repeat' first | omega | split
+
+theorem wage_owner_staff_only (s n c : Nat) :
+    wageSize s 1 n c = 1 ↔ n ≤ wageStaff s := by
+  unfold wageSize
+  repeat' first | omega | split
+
+theorem wage_size_both_over (s n c : Nat) :
+    wageSize s 0 n c = 0 ↔ wageStaff s < n ∧ wageCapital s < c := by
+  unfold wageSize
+  repeat' first | omega | split
+
+-- Days are represented by a midnight index, using an inclusive last day
+-- for the employment window and an exclusive claim date for payment dates.
+def wageLeft (first last actual : Nat) := decide (first ≤ actual ∧ actual ≤ last)
+def wageDue (first claim actual : Nat) := decide (first ≤ actual ∧ actual < claim)
+def wageMonths (filing : Nat) := if filing = 0 then 6 else 24
+
+theorem wage_retirement_ends (a b : Nat) (h : a ≤ b) :
+    wageLeft a b a = true ∧ wageLeft a b b = true ∧ wageLeft a b (b+1) = false := by
+  simp [wageLeft,h]
+
+theorem wage_due_before_claim (a c d : Nat) (h : wageDue a c d = true) : d < c := by
+  simp [wageDue] at h
+  exact h.2
+
+theorem wage_due_final (a c : Nat) (h : a < c) :
+    wageDue a c (c-1) = true ∧ wageDue a c c = false := by
+  simp [wageDue]
+  omega
+
+theorem wage_filing_clock (k : Nat) (h : k ≠ 0) :
+    wageMonths k = 4 * wageMonths 0 := by simp [wageMonths,h]
+
+theorem wage_filing_end (base length d : Nat) (b : 0 < base) (m : 0 < length) : monthEnd base length d < base + length := by
+  unfold monthEnd
+  omega
+
+-- The cap applies to the total before multiplication. Compute once in yen.
+def wageCeiling (age : Nat) :=
+  if age < 30 then 1100000 else if age < 45 then 2200000 else 3700000
+def guarantee (age total : Nat) :=
+  if total < 20000 then 0 else min total (wageCeiling age) * 4 / 5
+
+theorem wage_caps_monotone (a b : Nat) (h : a ≤ b) : wageCeiling a ≤ wageCeiling b := by
+  unfold wageCeiling
+  repeat' first | omega | split
+
+theorem wage_advance_monotone (a b x y : Nat) (ha : a ≤ b) (hp : x ≤ y) :
+    guarantee a x ≤ guarantee b y := by
+  have h := wage_caps_monotone a b ha
+  unfold guarantee
+  repeat' first | omega | split
+
+theorem wage_payable (a x : Nat) : guarantee a x = 0 ↔ x < 20000 := by
+  have h : 1100000 ≤ wageCeiling a := by
+    unfold wageCeiling
+    repeat' first | omega | split
+  unfold guarantee
+  split <;> omega
+
+theorem wage_advance_max (a x : Nat) :
+    guarantee a x ≤ 2960000 ∧ guarantee a x ≤ x := by
+  have h : wageCeiling a ≤ 3700000 := by
+    unfold wageCeiling
+    repeat' first | omega | split
+  unfold guarantee
+  split <;> omega
+
+theorem wage_advance_floor (a x : Nat) (h : 20000 ≤ x) :
+    5 * guarantee a x ≤ 4 * min x (wageCeiling a) ∧
+    4 * min x (wageCeiling a) < 5 * (guarantee a x + 1) := by
+  unfold guarantee
+  split <;> omega
+
+theorem wage_reference_totals :
+    guarantee 32 (500000 + 1200000) = 1360000 ∧ guarantee 48 (1500000 + 3200000) = 2960000 ∧
+    guarantee 35 2000000 = 1600000 ∧ guarantee 35 3000000 = 1760000 := by decide
+
+theorem wage_round_once :
+    guarantee 30 (10001+9999) = 16000 ∧ guarantee 30 (10001+9999) ≠ (10001*4/5 + 9999*4/5 : Nat) := by decide
+
+def lateWageDays (left due paid : Nat) := paid - max left due
+def wageDailyUnits (principal days : Nat) := principal * days * 4
+theorem late_wage_trigger (left due paid : Nat) :
+    0 < lateWageDays left due paid ↔ left < paid ∧ due < paid := by
+  unfold lateWageDays
+  omega
+
+theorem late_wage_365 (p d : Nat) : 365 * wageDailyUnits p d = 1460 * (p*d) := by
+  unfold wageDailyUnits
+  omega
+
+def retirementWithheld (payment : Nat) := payment * 2042 / 10000
+theorem retirement_withheld_floor (p : Nat) :
+    10000 * retirementWithheld p ≤ 2042 * p ∧ 2042 * p < 10000 * (retirementWithheld p + 1) := by
+  unfold retirementWithheld
+  omega
+
+theorem retirement_withheld_monotone (x y : Nat) (h : x ≤ y) :
+    retirementWithheld x ≤ retirementWithheld y ∧ retirementWithheld x ≤ x := by
+  unfold retirementWithheld
+  omega
+
+theorem retirement_national_example : retirementWithheld 8000000 = 1633600 := by decide
+
 end JapanLaw

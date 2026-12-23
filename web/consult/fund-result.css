@@ -1,0 +1,98 @@
+.fund-calc .pay-label {
+  margin-block: 4px;
+}
+.fund-parts {
+  padding-bottom: 7px;
+  margin-bottom: 9px;
+  color: #425e56;
+  border-bottom: 1px solid #dce8e3;
+}
+.fund-parts strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+.fund-ratio {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #c9d6d3;
+  margin-top: 18px;
+}
+.fund-ratio i {
+  display: block;
+  height: 100%;
+  background: #087254;
+}
+.fund-key {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 7px;
+  font-size: 13px;
+  color: #425e56;
+}
+.fund-key span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+.fund-key span:before {
+  content: '';
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  background: #c9d6d3;
+}
+.fund-key span:first-child:before {
+  background: #087254;
+}
+.fund-dates {
+  display: grid;
+  gap: 11px;
+  border-radius: 11px;
+  background: #eff7f3;
+  padding: 13px 15px;
+  margin: 14px 0 8px;
+}
+.fund-dates > div {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  align-items: center;
+  padding-left: 18px;
+}
+.fund-dates > div:before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 0;
+  border: 2px solid #0a7154;
+  background: #fff;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  z-index: 1;
+}
+.fund-dates > div:first-child:after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 4px;
+  height: calc(100% + 11px);
+  width: 1px;
+  background: #669782;
+}
+.fund-dates dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 15px;
+}
+.fund-dates dt {
+  font-size: 13px;
+  color: #425e56;
+}

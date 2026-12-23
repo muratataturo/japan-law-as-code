@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　282ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　290ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2505 件のうち、出典付きは 635 件です。公的設例 50 件、公的資料を基に設定した例 534 件、公表事例を再構成した例 51 件に分かれます。残り 1870 件は独自に作成しました。出典と補足資料は計 289 点です。
-- 収録した 1736 項のうち 874 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 9,028,693 件には、項目の欠落 10,636 件、入力エラー 239,521 件、個別確認 401,220 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 463 件です。TypeScript との比較は 2,307,996 行、延べ 2,549,280 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 427 種類中 427 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2578 件のうち、出典付きは 648 件です。公的設例 55 件、公的資料を基に設定した例 542 件、公表事例を再構成した例 51 件に分かれます。残り 1930 件は独自に作成しました。出典と補足資料は計 296 点です。
+- 収録した 1793 項のうち 904 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 9,339,013 件には、項目の欠落 10,667 件、入力エラー 244,178 件、個別確認 410,316 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 485 件です。TypeScript との比較は 2,348,290 行、延べ 2,589,574 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 444 種類中 444 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -31,6 +31,13 @@
 | [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [8 / 14](#wage) | [255,650](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
 | [日給・月給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-conversion) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 8](#wage-conversion) | [158,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-conversion) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-conversion) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-conversion) |
 | [歩合給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-commission) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 6](#wage-commission) | [89,310](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-commission) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-commission) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-commission) |
+| [倒産時の未払賃金立替払の対象](https://muratataturo.github.io/japan-law-as-code/#rule/fundcase) | [賃金の支払の確保等に関する法律第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.7.1) | [1 / 9](#fundcase) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundcase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundcase) |
+| [事実上の倒産と中小企業の範囲](https://muratataturo.github.io/japan-law-as-code/#rule/fundsize) | [賃金の支払の確保等に関する法律施行令第2条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.2.2) | [1 / 7](#fundsize) | [46,242](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundsize) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundsize) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundsize) |
+| [立替払の対象になる退職時期](https://muratataturo.github.io/japan-law-as-code/#rule/fundend) | [賃金の支払の確保等に関する法律施行令第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.3.1) | [1 / 9](#fundend) | [32,386](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundend) |
+| [倒産の認定申請・立替払の請求期限](https://muratataturo.github.io/japan-law-as-code/#rule/fundwhen) | [賃金の支払の確保等に関する法律施行規則第17条第5項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurityRules.17.5) | [1 / 7](#fundwhen) | [6,582](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundwhen) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundwhen) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundwhen) |
+| [立替払に含める賃金と支払期日](https://muratataturo.github.io/japan-law-as-code/#rule/funditem) | [賃金の支払の確保等に関する法律施行令第4条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.4.2) | [1 / 10](#funditem) | [17,262](https://muratataturo.github.io/japan-law-as-code/#results/rule/funditem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/funditem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/funditem) |
+| [未払賃金の立替払額と年齢別上限](https://muratataturo.github.io/japan-law-as-code/#rule/fundsum) | [賃金の支払の確保等に関する法律施行令第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.4.1) | [5 / 14](#fundsum) | [116,487](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundsum) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundsum) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundsum) |
+| [退職後の未払賃金の遅延利息](https://muratataturo.github.io/japan-law-as-code/#rule/paylate) | [賃金の支払の確保等に関する法律第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.6.1) | [1 / 9](#paylate) | [46,248](https://muratataturo.github.io/japan-law-as-code/#results/rule/paylate) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paylate) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paylate) |
 | [平均賃金を計算する3か月間](https://muratataturo.github.io/japan-law-as-code/#rule/avgspan) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [3 / 13](#avgspan) | [32,902](https://muratataturo.github.io/japan-law-as-code/#results/rule/avgspan) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/avgspan) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/avgspan) |
 | [平均賃金に含めるもの](https://muratataturo.github.io/japan-law-as-code/#rule/wageitem) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [8 / 13](#wageitem) | [17](https://muratataturo.github.io/japan-law-as-code/#results/rule/wageitem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wageitem) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wageitem) |
 | [1日分の平均賃金](https://muratataturo.github.io/japan-law-as-code/#rule/avgwage) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [3 / 13](#avgwage) | [86,602](https://muratataturo.github.io/japan-law-as-code/#results/rule/avgwage) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/avgwage) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/avgwage) |
@@ -196,6 +203,13 @@
 | [クーリング・オフ後の費用](https://muratataturo.github.io/japan-law-as-code/#rule/coolcost) | [特定商取引に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4) | [4 / 12](#coolcost) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolcost) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolcost) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolcost) |
 | [一方的に届いた商品の返還請求](https://muratataturo.github.io/japan-law-as-code/#rule/unordered) | [特定商取引に関する法律第59条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1) | [2 / 12](#unordered) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/unordered) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unordered) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unordered) |
 
+### 所得税
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [立替払金・退職手当の所得区分と源泉徴収](https://muratataturo.github.io/japan-law-as-code/#rule/fundtax) | [租税特別措置法第29条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.29_5.1) | [2 / 8](#fundtax) | [45,023](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundtax) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundtax) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundtax) |
+| [育児・介護休業給付の非課税](https://muratataturo.github.io/japan-law-as-code/#rule/benefitfree) | [雇用保険法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.12.1) | [1 / 6](#benefitfree) | [53](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitfree) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitfree) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitfree) |
+
 ### 道路交通
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
@@ -354,12 +368,6 @@
 | [児童手当の年齢の区切り](https://muratataturo.github.io/japan-law-as-code/#rule/childage) | [児童手当法第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.3.1) | [1 / 7](#childage) | [12,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childage) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childage) |
 | [児童手当の申請と開始月](https://muratataturo.github.io/japan-law-as-code/#rule/childrequest) | [児童手当法第8条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.2) | [1 / 8](#childrequest) | [108,127](https://muratataturo.github.io/japan-law-as-code/#results/rule/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childrequest) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childrequest) |
 | [児童手当の支払月](https://muratataturo.github.io/japan-law-as-code/#rule/childmonth) | [児童手当法第8条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/childPay.8.4) | [1 / 7](#childmonth) | [2,124](https://muratataturo.github.io/japan-law-as-code/#results/rule/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childmonth) |
-
-### 所得税
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [育児・介護休業給付の非課税](https://muratataturo.github.io/japan-law-as-code/#rule/benefitfree) | [雇用保険法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.12.1) | [1 / 6](#benefitfree) | [53](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitfree) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitfree) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitfree) |
 
 ### 社会保険
 
@@ -827,6 +835,102 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### fundcase
+
+**倒産時の未払賃金立替払の対象**　[実装](../src/rules/insolvency.ts#L56)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000034/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+退職した本人について、労働者性・事業・倒産事由を確認します。船員等の特例、退職時期、金額、証明・請求手続は別に確認します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundcase-part)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundcase-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundcase-bad)
+- 出典付きの例　[パートを退職、勤め先に破産手続開始決定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundcase-part)　[参照資料](https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/)
+- 生成方法　退職・適用事業・倒産手続の全組合せで、対象条件と保留を比較
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/fundcase/1)　[条件に届かない 51](https://muratataturo.github.io/japan-law-as-code/#probe/fundcase/4)　[個別確認 27](https://muratataturo.github.io/japan-law-as-code/#probe/fundcase/3)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/fundcase/81)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/fundcase/82)
+- Lean 照合 80 回　[fund_gate](../proofs/JapanLaw.lean#L3418)　[fund_pending](../proofs/JapanLaw.lean#L3423)
+
+### fundsize
+
+**事実上の倒産と中小企業の範囲**　[実装](../src/rules/insolvency.ts#L169)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.2.2)　[e-Gov](https://laws.e-gov.go.jp/law/351CO0000000169/20100101_421CO0000000296)　[一覧へ](#ルールから探す)
+
+事業活動に著しい支障が生じた時のおおむね6か月前を基準にします。事実上の倒産の認定に使う規模の要件です。法律上の倒産にはこの規模要件がありません。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsize-capital)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsize-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsize-bad)
+- 出典付きの例　[小売業51人、資本金ちょうど5000万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsize-capital)　[参照資料](https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/)
+- 生成方法　4業種・3事業主区分で人数0〜320人、資本金の各境界を1円刻みで照合
+- 各区分の件数と先頭の入力　[条件を満たす 23,644](https://muratataturo.github.io/japan-law-as-code/#probe/fundsize/1)　[条件に届かない 13,820](https://muratataturo.github.io/japan-law-as-code/#probe/fundsize/1837)　[個別確認 8,761](https://muratataturo.github.io/japan-law-as-code/#probe/fundsize/1839)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/fundsize/46226)　[入力エラー 13](https://muratataturo.github.io/japan-law-as-code/#probe/fundsize/46227)
+- Lean 照合 1,200 回　[wage_corporate_either](../proofs/JapanLaw.lean#L3432)　[wage_owner_staff_only](../proofs/JapanLaw.lean#L3437)　[wage_size_both_over](../proofs/JapanLaw.lean#L3442)
+
+### fundend
+
+**立替払の対象になる退職時期**　[実装](../src/rules/insolvency.ts#L249)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.3.1)　[e-Gov](https://laws.e-gov.go.jp/law/351CO0000000169/20100101_421CO0000000296)　[一覧へ](#ルールから探す)
+
+同じ事実に基づく最初の申立日・認定申請日が分かり、退職が1回の場合。複数の退職、事実上の倒産後の法的手続などがある場合は基準日を確認してください。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundend-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundend-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundend-bad)
+- 出典付きの例　[申立ての6か月前に自己都合退職](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundend-first)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html)
+- 生成方法　6年分の日付から6か月前の応当日と2年後の前日を独立した日付表で検査
+- 各区分の件数と先頭の入力　[条件を満たす 19,350](https://muratataturo.github.io/japan-law-as-code/#probe/fundend/2)　[条件に届かない 12,900](https://muratataturo.github.io/japan-law-as-code/#probe/fundend/1)　[個別確認 124](https://muratataturo.github.io/japan-law-as-code/#probe/fundend/1336)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/fundend/32375)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/fundend/32376)
+- Lean 照合 4,324 回　[wage_retirement_ends](../proofs/JapanLaw.lean#L3453)
+
+### fundwhen
+
+**倒産の認定申請・立替払の請求期限**　[実装](../src/rules/insolvency.ts#L310)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurityRules.17.5)　[e-Gov](https://laws.e-gov.go.jp/law/351M50002000026/20260120_508M60000100004)　[一覧へ](#ルールから探す)
+
+書類の提出期限を暦で示します。閉庁日などの特例や郵送の扱い、本人の確認手続に必要な日数は含みません。期限前に提出先へ確認してください。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundwhen-six)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundwhen-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundwhen-bad)
+- 出典付きの例　[3月1日の退職後に監督署長へ認定申請](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundwhen-six)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html)
+- 生成方法　6年分の暦の各日で退職・開始決定・認定の翌日からの期間を比較
+- 各区分の件数と先頭の入力　[計算結果 6,573](https://muratataturo.github.io/japan-law-as-code/#probe/fundwhen/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/fundwhen/6574)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/fundwhen/6575)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/fundwhen/6576)
+- Lean 照合 3,288 回　[wage_filing_clock](../proofs/JapanLaw.lean#L3466)　[wage_filing_end](../proofs/JapanLaw.lean#L3469)
+
+### funditem
+
+**立替払に含める賃金と支払期日**　[実装](../src/rules/insolvency.ts#L376)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.4.2)　[e-Gov](https://laws.e-gov.go.jp/law/351CO0000000169/20100101_421CO0000000296)　[一覧へ](#ルールから探す)
+
+基準退職日以前の勤務、またはその退職による1項目について、種類と支払期日を確認します。退職時期や請求期限、未払合計額の条件は別です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/funditem-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/funditem-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/funditem-bad)
+- 出典付きの例　[定期賃金の支払期日が対象の初日](https://muratataturo.github.io/japan-law-as-code/#logs/public/funditem-first)　[参照資料](https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-overview/)
+- 生成方法　支払期日を6か月前・請求日の境界で動かし、退職金の矛盾や除外項目も検査
+- 各区分の件数と先頭の入力　[条件を満たす 8,600](https://muratataturo.github.io/japan-law-as-code/#probe/funditem/2)　[条件に届かない 4,304](https://muratataturo.github.io/japan-law-as-code/#probe/funditem/1)　[個別確認 42](https://muratataturo.github.io/japan-law-as-code/#probe/funditem/713)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/funditem/17247)　[入力エラー 4,312](https://muratataturo.github.io/japan-law-as-code/#probe/funditem/6)
+- Lean 照合 4,324 回　[wage_due_before_claim](../proofs/JapanLaw.lean#L3457)　[wage_due_final](../proofs/JapanLaw.lean#L3461)
+
+### fundsum
+
+**未払賃金の立替払額と年齢別上限**　[実装](../src/rules/insolvency.ts#L448)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.4.1)　[e-Gov](https://laws.e-gov.go.jp/law/351CO0000000169/20100101_421CO0000000296)　[一覧へ](#ルールから探す)
+
+退職・倒産・期間などの要件を別途満たす前提で、支払前の立替払額を計算します。基準退職日の年齢と対象の未払額を使い、年収・手取り・未払全額と区別します。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsum-split)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsum-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsum-bad)
+- 出典付きの例　[32歳・定期賃金50万円と退職手当120万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundsum-split)　[参照資料](https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-overview/)
+- 生成方法　0〜130歳で2万円と3つの上限を前後21円ずつ動かし、合計入力と4通りの内訳を整数で照合
+- 各区分の件数と先頭の入力　[条件に届かない 15,720](https://muratataturo.github.io/japan-law-as-code/#probe/fundsum/1)　[計算結果 100,346](https://muratataturo.github.io/japan-law-as-code/#probe/fundsum/16)　[個別確認 132](https://muratataturo.github.io/japan-law-as-code/#probe/fundsum/887)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/fundsum/116461)　[入力エラー 283](https://muratataturo.github.io/japan-law-as-code/#probe/fundsum/888)
+- Lean 照合 2,358 回　[wage_caps_monotone](../proofs/JapanLaw.lean#L3479)　[wage_advance_monotone](../proofs/JapanLaw.lean#L3483)　[wage_payable](../proofs/JapanLaw.lean#L3489)　[wage_advance_max](../proofs/JapanLaw.lean#L3496)　[wage_advance_floor](../proofs/JapanLaw.lean#L3504)　[wage_reference_totals](../proofs/JapanLaw.lean#L3510)　[wage_round_once](../proofs/JapanLaw.lean#L3514)
+
+### paylate
+
+**退職後の未払賃金の遅延利息**　[実装](../src/rules/insolvency.ts#L568)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/351AC0000000034/20250601_504AC0000000068)　[一覧へ](#ルールから探す)
+
+退職後の通常の賃金に対する賃金確保法の利息です。退職手当や退職前の遅延損害金は別です。同じ平年内の一定の元本に限り、年365日の場合の円未満を含む参考額も示します。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/paylate-due)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/paylate-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/paylate-bad)
+- 出典付きの例　[退職後に支払期日が来た25万円の10日分](https://muratataturo.github.io/japan-law-as-code/#logs/public/paylate-due)　[参照資料](https://www.mhlw.go.jp/web/t_doc?dataId=73044000&dataType=0&pageNo=1)
+- 生成方法　退職と期日の前後、同日、年越しとうるう年を含む暦で日数と平年内の参考額を検査
+- 各区分の件数と先頭の入力　[条件に届かない 13,207](https://muratataturo.github.io/japan-law-as-code/#probe/paylate/1)　[計算結果 33,015](https://muratataturo.github.io/japan-law-as-code/#probe/paylate/3)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/paylate/46223)　[情報不足 6](https://muratataturo.github.io/japan-law-as-code/#probe/paylate/46225)　[入力エラー 18](https://muratataturo.github.io/japan-law-as-code/#probe/paylate/46226)
+- Lean 照合 9,720 回　[late_wage_trigger](../proofs/JapanLaw.lean#L3519)　[late_wage_365](../proofs/JapanLaw.lean#L3524)
+
+### fundtax
+
+**立替払金・退職手当の所得区分と源泉徴収**　[実装](../src/rules/insolvency.ts#L667)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.29_5.1)　[e-Gov](https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年の日本の居住者に対する国内の支払いを扱います。定期賃金分の立替払、通常の退職手当、労基法20条の解雇予告手当です。所得税と復興特別所得税の源泉徴収のみで、住民税や最終税額は含みません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundtax-eight)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundtax-gap)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundtax-bad)
+- 出典付きの例　[受給申告書なし・退職手当800万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/fundtax-eight)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm)
+- 生成方法　3種類の支給と申告書の有無で、20.42％の全端数を3つの金額帯で照合
+- 各区分の件数と先頭の入力　[計算結果 45,004](https://muratataturo.github.io/japan-law-as-code/#probe/fundtax/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/fundtax/2)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/fundtax/45012)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/fundtax/45013)
+- Lean 照合 15,000 回　[retirement_withheld_floor](../proofs/JapanLaw.lean#L3529)　[retirement_withheld_monotone](../proofs/JapanLaw.lean#L3534)　[retirement_national_example](../proofs/JapanLaw.lean#L3539)
 
 ### avgspan
 

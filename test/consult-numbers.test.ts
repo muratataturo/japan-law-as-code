@@ -76,9 +76,22 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       const examples = optionsFor(rule, key, context, today)
       assert.ok(examples.length)
       for (const { value, label } of examples) {
+        let prefix = days ? '週の' : ''
+        if (rule.id === 'fundsize' && key === 'capital') {
+          prefix = '法人の'
+          context.organization = 'corporation'
+        }
+        if (rule.id === 'fundsum' && key !== 'ageAtExit')
+          context.accounting = key === 'arrears' ? 'total' : 'parts'
+        if (rule.id === 'paylate') context.kind = 'wage'
+        if (rule.id === 'fundtax') {
+          prefix = '国の立替払。受給申告書は未提出。'
+          context.payment = 'fund'
+          context.declaration = 'absent'
+        }
         const q: string = period
           ? '2026年9月1日から' + label + 'です'
-          : (days ? '週の' : '') + f.label + 'は' + label + 'です'
+          : prefix + f.label + 'は' + label + 'です'
         const expected: Facts = { ...context, [key]: value }
         if (period) expected.event = '2026-09-01'
         assert.deepEqual(values(rule.id, q), expected, rule.id + ' ' + q)
@@ -87,7 +100,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 248)
+  assert.equal(fields, 256)
   assert.ok(coverage >= 364)
 })
 

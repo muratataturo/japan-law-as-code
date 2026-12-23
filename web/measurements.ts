@@ -41,6 +41,7 @@ type Unit =
   | '年率'
   | '超過率'
   | '十分の一円'
+  | '一万分の一円'
   | '時間額'
   | '日付'
   | '月'
@@ -299,6 +300,37 @@ const amounts: Record<string, Row> = {
     payment: ['解雇予告手当の下限', '円'],
   },
   advancepay: { eligible: ['非常時払いの対象', '条件'] },
+  fundcase: { covers: ['退職・事業・倒産の条件', '条件'] },
+  fundsize: {
+    covers: ['中小企業の範囲', '条件'],
+    staffLimit: ['人数の上限', '人'],
+    capitalLimit: ['法人の資本の上限', '円'],
+  },
+  fundend: {
+    covers: ['退職時期の条件', '条件'],
+    start: ['対象の初日', '日付'],
+    through: ['対象の末日', '日付'],
+  },
+  fundwhen: { start: ['起算日', '日付'], through: ['暦上の期限', '日付'], months: ['期間', 'か月'] },
+  funditem: {
+    includes: ['種類と支払期日の条件', '条件'],
+    start: ['対象の初日', '日付'],
+    through: ['対象の末日', '日付'],
+  },
+  fundsum: {
+    paymentYen: ['立替払額', '円'],
+    total: ['対象の未払総額', '円'],
+    cap: ['年齢別の総額上限', '円'],
+    base: ['8割を掛ける額', '円'],
+  },
+  paylate: {
+    covers: ['この利息の対象', '条件'],
+    start: ['利息が生じる初日', '日付'],
+    days: ['対象日数', '日'],
+    annualBps: ['年率', '年率'],
+    interestUnits: ['端数処理前の参考額', '一万分の一円'],
+  },
+  fundtax: { category: ['所得区分', '文字'], withheld: ['所得税等の源泉徴収額', '円'] },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },
@@ -668,6 +700,12 @@ export function metricValue(rule: string, key: string, val: unknown): string {
       return format(val / 100) + '%'
     case '超過率':
       return format(val / 100) + 'ポイント'
+    case '一万分の一円': {
+      const digits = String(val % 10000)
+        .padStart(4, '0')
+        .replace(/0+$/, '')
+      return format(Math.floor(val / 10000)) + (digits ? '.' + digits : '') + '円'
+    }
     case '十分の一円':
       return format(val / 10) + '円'
     case '持分':

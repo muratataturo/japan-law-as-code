@@ -1,8 +1,15 @@
+import type { Facts } from '../../engine.ts'
 import type { Plan } from './index.ts'
 
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  [
+    'fundend',
+    'funditem',
+    ['left'],
+    '同じ人の同じ退職が基準退職日に当たる場合。申立日と請求日は別に確認します。',
+  ],
   ['fireamount', 'notice', ['notice', 'applicability'], '同じ人の同じ解雇について予告の期間を確認する場合'],
   [
     'avgwage',
@@ -87,7 +94,20 @@ const shared: [string, string, string[], string][] = [
   ['quorum', 'repass', ['seats', 'present'], '同じ衆議院の会議について確認する場合'],
 ]
 
-export function sharing(from: string, dest: string) {
+export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (
+    from === 'fundsum' &&
+    dest === 'fundtax' &&
+    target?.payment === 'fund' &&
+    target.declaration === 'absent'
+  )
+    return {
+      kind: 'result' as const,
+      keys: ['paymentYen'],
+      condition:
+        '同じ立替払の試算を使い、受給申告書を提出しない場合。機構の支給決定額が異なる場合は実額を入力してください。',
+    }
+  if (dest === 'funditem' && target?.wageType !== 'salary' && target?.wageType !== 'exit') return
   if (from === 'avgspan' && ['avgwage', 'fireamount', 'offamount'].includes(dest))
     return {
       kind: 'result' as const,

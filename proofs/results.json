@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 463,
-  "rows": 2307996,
+  "theorems": 485,
+  "rows": 2348290,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -268,7 +268,15 @@
     "avgwage": 51612,
     "offamount": 4000,
     "fireamount": 16000,
-    "advancepay": 384
+    "advancepay": 384,
+    "fundcase": 80,
+    "fundsize": 1200,
+    "fundwhen": 3288,
+    "fundend": 4324,
+    "funditem": 4324,
+    "fundsum": 2358,
+    "paylate": 9720,
+    "fundtax": 15000
   },
   "byRule": {
     "accassist": 5,
@@ -381,6 +389,13 @@
     "flexremote": 32,
     "flexwork": 6,
     "footcross": 36,
+    "fundcase": 80,
+    "fundend": 4324,
+    "funditem": 4324,
+    "fundsize": 1200,
+    "fundsum": 2358,
+    "fundtax": 15000,
+    "fundwhen": 3288,
     "funeral": 7,
     "gift": 100002,
     "giftadd": 35,
@@ -466,6 +481,7 @@
     "paycycle": 24,
     "paydeduct": 18,
     "payfile": 18432,
+    "paylate": 9720,
     "pedaluse": 15,
     "pensionbase": 19680,
     "pensiondue": 70,
@@ -554,6 +570,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "d963cb182d4c2c3b1771ce16638011f67a2a0511583381f4dcb09f55feca1724",
-  "witnessHash": "32c19a18f182fc87547ceed208fee9a46bd5ede6d55e4775053238e8398fc2c2"
+  "proofHash": "6550e07a4235a291ef68c4c3268ab593e54ec09eb2b18890c346100895df7bb4",
+  "witnessHash": "a0bb65fa1a479f607a141a7aec711efcdfab1453ece8b375ca852b3bdd04cdea"
 }

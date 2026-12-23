@@ -1454,6 +1454,83 @@ function compare(line: string) {
       equal(out.values.eligible, v === 2 ? undefined : v)
       break
     }
+    case 'fundcase': {
+      const a = decide(kind, {
+        employment: ['worker', 'still', 'independent', 'other'][x],
+        business: ['yes', 'no', 'short', 'other'][y],
+        failure: ['court', 'recognized', 'pending', 'none', 'other'][z],
+      })
+      equal(a.status, ['unmet', 'met', 'review'][u])
+      equal(a.values.covers, u === 2 ? undefined : u)
+      break
+    }
+    case 'fundsize': {
+      const a = decide(kind, {
+        industry: ['general', 'wholesale', 'service', 'retail'][x],
+        organization: ['corporation', 'owner', 'other'][y],
+        staff: z,
+        capital: u,
+      })
+      equal(a.status, ['unmet', 'met', 'review'][v])
+      equal(a.values.covers, v === 2 ? undefined : v)
+      break
+    }
+    case 'fundwhen': {
+      const a = decide(kind, { filing: ['recognition', 'claim', 'recognized'][x], trigger: iso(y) })
+      equal(a.status, 'calculated')
+      equal(a.values.start, iso(y + 1))
+      equal(a.values.through, iso(u))
+      equal(a.values.months, z)
+      break
+    }
+    case 'fundend':
+    case 'funditem': {
+      const a =
+        kind === 'fundend'
+          ? decide(kind, { origin: 'court', petition: iso(x), left: iso(y) })
+          : decide(kind, { wageType: 'salary', left: iso(x), demand: iso(u), due: iso(y) })
+      equal(a.status, ['unmet', 'met', 'review'][v])
+      if (v !== 2) {
+        equal(a.values.start, iso(z))
+        equal(a.values.through, iso(kind === 'fundend' ? u : u - 1))
+        equal(a.values[kind === 'fundend' ? 'covers' : 'includes'], v)
+      }
+      break
+    }
+    case 'fundsum': {
+      const a = decide(kind, { ageAtExit: x, accounting: 'total', arrears: y, verified: 'standard' })
+      equal(a.status, u === 0 ? 'unmet' : 'calculated')
+      equal(a.values.cap, u === 0 ? undefined : z)
+      equal(a.values.total, y)
+      equal(a.values.paymentYen, u)
+      break
+    }
+    case 'paylate': {
+      const t = Date.UTC(2026, 0, 1) / 86400000
+      const a = decide(kind, {
+        kind: 'wage',
+        exception: 'standard',
+        left: iso(t + x),
+        due: iso(t + y),
+        paid: iso(t + z),
+        principal: u,
+      })
+      equal(a.status, v === 0 ? 'unmet' : 'calculated')
+      equal(a.values.days, v)
+      equal(a.values.interestUnits, v === 0 ? undefined : Number(raw[5]))
+      break
+    }
+    case 'fundtax': {
+      const a = decide(kind, {
+        payment: ['fund', 'retiring', 'notice'][x],
+        declaration: 'absent',
+        paymentYen: y,
+      })
+      equal(a.status, 'calculated')
+      equal(a.values.withheld, z)
+      equal(a.values.category, '退職所得')
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2530,6 +2607,14 @@ try {
   assert.equal(counts.offamount, 4000)
   assert.equal(counts.fireamount, 16000)
   assert.equal(counts.advancepay, 384)
+  assert.equal(counts.fundcase, 80)
+  assert.equal(counts.fundsize, 1200)
+  assert.equal(counts.fundend, 4324)
+  assert.equal(counts.funditem, 4324)
+  assert.equal(counts.fundwhen, 3288)
+  assert.equal(counts.fundsum, 2358)
+  assert.equal(counts.paylate, 9720)
+  assert.equal(counts.fundtax, 15000)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

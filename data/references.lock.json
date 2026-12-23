@@ -426,8 +426,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 28114,
-      "sha256": "344b38701f727bd9f26a46658a4c4efb374635342b6722fbdf767ac338d84c26",
+      "bytes": 28136,
+      "sha256": "8dbf840e9de7d97a3c3c25c13803b4f75e2940eb380efac20abce3a6e203ca67",
       "htmlTitle": "妊娠・出産等を理由とする不利益取扱いの禁止｜母性健康管理に関するQ&A｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
@@ -446,8 +446,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 32401,
-      "sha256": "0d84f82028917af01bdc64f47f7d481f7370691e8d2ef5c17f845d65dec81d50",
+      "bytes": 32423,
+      "sha256": "14ef83a4604337e9b386071e569b1b5d8b7cb19f26cd096a9a53ddf8646cbdda",
       "htmlTitle": "妊産婦のための保健指導又は健康診査を受けるための時間の確保｜母性健康管理に関する用語辞典｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
@@ -460,8 +460,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 27264,
-      "sha256": "28fea842abb028781eb6019226efb8076491cecca41d152740a7bd207463c09e",
+      "bytes": 27286,
+      "sha256": "8c3c62896782bbabff991b8ef336130dcd62f5ccda4cf2b385664bdd15c98538",
       "htmlTitle": "育児時間｜母性健康管理に関する用語辞典｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
@@ -476,8 +476,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 34995,
-      "sha256": "c8cf73ca8213129317f6ca2a6315711f27225ced528cf2cdafc6f4048ff7e06b",
+      "bytes": 35017,
+      "sha256": "d10cac23123325bcb82d6bff27d78c5fd0b0c5c5ebe72f856705ee3a703aa40e",
       "htmlTitle": "産前・産後休業を取るときは｜働きながら妊娠・出産を迎えるために｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
@@ -488,8 +488,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 27452,
-      "sha256": "525793962322c9c6a266f88251a40e1f604304e60c80ec64c72fa1b932ba789b",
+      "bytes": 27474,
+      "sha256": "11ca030bca0820b66f0aee916832f355813e6ae1a7a924b31bc09215f4c4ba92",
       "htmlTitle": "帝王切開の場合の、産前休業の日数の算出方法を知りたい。｜専門家がお答えします｜働く女性の心とからだの応援サイト（厚生労働省）"
     },
     {
@@ -1240,6 +1240,59 @@
       "bytes": 6426,
       "sha256": "10620e8c1c0d3cf3fb24bc8fd6b5e9be0ac2193a9d2da340e4b2a2459cc67c6c",
       "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当の所定給付日数"
+    },
+    {
+      "url": "https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/",
+      "examples": [
+        "fundcase-part",
+        "fundsize-capital"
+      ],
+      "rules": [
+        "fundcase",
+        "funditem",
+        "fundsize",
+        "fundtax"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 215772,
+      "sha256": "98e9c6803e7e68359fdb0087981b04d8a406a8f0eb695afa53ab4854b17e4277",
+      "htmlTitle": "Ⅴ未払賃金立替払に関するQ&amp;A | JOHAS(労働者健康安全機構)"
+    },
+    {
+      "url": "https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-overview/",
+      "examples": [
+        "funditem-first",
+        "fundsum-limit",
+        "fundsum-split"
+      ],
+      "rules": [
+        "fundend",
+        "funditem",
+        "fundsize",
+        "fundsum",
+        "fundwhen"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 140321,
+      "sha256": "1ddedee0847d02d7c3a551bcc2f66a635ae96e39a78e23bf7ba93ff4f1d9481c",
+      "htmlTitle": "Ⅰ未払賃金の立替払制度の概要 | JOHAS(労働者健康安全機構)"
+    },
+    {
+      "url": "https://www.johas.go.jp/wp-content/uploads/2026/03/shomeisho_kinyurei-R4.8.pdf",
+      "examples": [
+        "fundsum-floor"
+      ],
+      "rules": [
+        "fundsum"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 284942,
+      "sha256": "2f15d7e860d90f27d1699421df9aa71cd741e835e23a4e237b71b49c22be9d7f"
     },
     {
       "url": "https://www.jsdc.or.jp/certificate/tabid/113/Default.aspx",
@@ -2442,6 +2495,26 @@
       "htmlTitle": "労働者死傷病報告の報告事項が改正され、電子申請が義務化されました(令和７年１月１日施行)｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html",
+      "examples": [
+        "fundend-first",
+        "fundsum-above",
+        "fundsum-below",
+        "fundwhen-six"
+      ],
+      "rules": [
+        "fundcase",
+        "fundend",
+        "fundsum",
+        "fundwhen"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 59937,
+      "sha256": "a2ed40874f9ad492d4c24fd000a6678a500ffda5eab6924f26ffbc2af6ef723e",
+      "htmlTitle": "未払賃金の立替払制度に関するQ&A ｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/roudouzikan/index.html",
       "examples": [
         "dayoff-one",
@@ -2522,6 +2595,20 @@
       "bytes": 52245,
       "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
       "htmlTitle": "争議行為について｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=73044000&dataType=0&pageNo=1",
+      "examples": [
+        "paylate-due"
+      ],
+      "rules": [
+        "paylate"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 56098,
+      "sha256": "2de24db72f5212be13ff6dda7989b44ee142a8557816b436563fdb6705817595",
+      "htmlTitle": "・賃金の支払の確保等に関する法律(◆昭和51年05月27日法律第34号)"
     },
     {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=75ac1190&dataType=0&pageNo=1",
@@ -3646,6 +3733,34 @@
       "bytes": 14160,
       "sha256": "d08a0e72797568f4ef9cbf5c3550c5ee780217fc979517d30ffc96057c5d5033",
       "htmlTitle": "No.2668 年末調整の対象となる給与｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm",
+      "examples": [
+        "fundtax-eight"
+      ],
+      "rules": [
+        "fundtax"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 31724,
+      "sha256": "77950c9854b3d68d7555e842152f4c19257661e126d9dc361fac48a6c4f0dc04",
+      "htmlTitle": "No.2732 退職手当等に対する源泉徴収｜国税庁"
+    },
+    {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2736.htm",
+      "examples": [
+        "fundtax-national"
+      ],
+      "rules": [
+        "fundtax"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13305,
+      "sha256": "788275e79aea3b7f1022e637c61bc307b8a640cdf80a6bcfac3291eed93bcb3a",
+      "htmlTitle": "No.2736 解雇予告手当や未払賃金立替払制度に基づき国が弁済する未払賃金を受け取ったとき（退職所得）｜国税庁"
     },
     {
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1000.htm",

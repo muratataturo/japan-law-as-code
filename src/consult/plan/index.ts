@@ -221,7 +221,7 @@ export function offers(plan: Plan): Offer[] {
       distinctLeavePeriods(source.session.question + '。' + target.session.question)
     )
       continue
-    const link = sharing(from, dest)
+    const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link
     const record = kind === 'result' ? progress(source.session).decision.values : source.session.facts

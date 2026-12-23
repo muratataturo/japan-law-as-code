@@ -551,6 +551,14 @@
     "title": "厚生労働省「争議行為と予告通知」",
     "url": "https://www.mhlw.go.jp/stf/sougikouinituite.html"
   },
+  "fundOffice": {
+    "title": "労働者健康安全機構「倒産の認定、証明と未払賃金の請求」",
+    "url": "https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/"
+  },
+  "fundOverview": {
+    "title": "厚生労働省「未払賃金の立替払制度に関するQ&A」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html"
+  },
   "workAbuse": {
     "title": "厚生労働省「パワーハラスメントの類型と具体例」",
     "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/"

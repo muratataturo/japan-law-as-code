@@ -16,7 +16,25 @@ import {
   workTrial,
   workerPress,
 } from './plan/work-situations.ts'
+import { companyOperating, fundPrecaution, insolvencyRequests } from '../router/insolvency.ts'
 export const workAdvice = {
+  'fund-desk': {
+    title: '未払いの記録を用意し、倒産の手続に合わせて相談できます',
+    answer:
+      '倒産のおそれがある段階では、まだ立替払を受けられるとは限りません。給与明細、通帳、勤務記録、退職日が分かる書類などを手元に残してください。裁判所で手続が始まった場合は破産管財人などに未払額等の証明を求めます。証明が得られないときや中小企業の事実上の倒産が疑われるときは、勤務先の所在地を管轄する労働基準監督署に早めに相談してください。',
+    limit:
+      '事実上の倒産の認定申請は退職翌日から6か月以内です。倒産の認定と本人ごとの金額等の確認は別です。立替払請求は開始決定・命令や倒産認定の翌日から2年以内に労働者健康安全機構へ。確認書類を待つ間も期限に注意してください。個人名や書類の画像は入力不要です。',
+    refs: [
+      'wageSecurity.7.1',
+      'wageSecurityRules.9.2',
+      'wageSecurityRules.9.4',
+      'wageSecurityRules.12.1',
+      'wageSecurityRules.17.1',
+      'wageSecurityRules.17.2',
+      'wageSecurityRules.17.5',
+    ],
+    sources: ['fundOffice', 'fundOverview', 'wageDue'],
+  },
   'job-terms': {
     title: '求人票と契約時の労働条件を見比べます',
     answer:
@@ -137,8 +155,38 @@ export const workAdvice = {
 } satisfies Record<string, Guidance>
 
 export function situationalAdvice(q: string, topics: Set<EmploymentKey>) {
+  const fund = insolvencyRequests(q)
   const chosen = speakerDecision(q)
   const target = <K extends EmploymentKey>(k: K) => topics.add(k)
+  if (
+    fundPrecaution(q) ||
+    ((fund.has('fundcase') ||
+      fund.has('fundwhen') ||
+      fund.has('fundend') ||
+      fund.has('fundsize') ||
+      fund.has('fundsum')) &&
+      /書類|手続.{0,5}(?:方法|知り|どう)|申請方法|請求方法|どこに|どこへ|窓口|問合|問い合わせ|連絡先|相談|貰えま?せん|もらえま?せん|もらえな|支払われな|払ってくれな|どうしたら|どうすれば|行方不明|夜逃げ|もらってな|どうしよう|準備|証明書|証明が/.test(
+        q,
+      ))
+  )
+    target('fund-desk')
+  if (
+    !fund.size &&
+    !/退職|辞め|最低賃金|遅延|倒産|破産|残業代|賃金台帳|給与明細|給料日を過ぎてもらえる|振り込まれた/.test(
+      q,
+    ) &&
+    /給料日|給与支払日|給料|賃金|バイト代|給与/.test(q) &&
+    /(?:給料日|給与支払日).{0,12}(?:払ってくれな|払われな|振り?込まれな|入らない|入って(?:いない|ない))|(?:給料|給与|バイト代|賃金).{0,7}(?:が未払い|未払いです|が振り?込まれな|がもらえません|がもらえない)/.test(
+      q,
+    )
+  )
+    target('labor-hotline')
+  if (
+    companyOperating(q) &&
+    /給料|給与|賃金|バイト代/.test(q) &&
+    /未払い|もらえな|払って|遅れ|滞って|出ません|払われ|振り込まれ/.test(q)
+  )
+    target('labor-hotline')
   if (dispatchedEnd(q)) {
     target('temp-stop')
     if (!/派遣元.{0,15}(?:解雇|雇い?止め)|雇用契約.{0,10}(?:解雇|終了)/.test(q)) {
@@ -162,6 +210,11 @@ export function situationalAdvice(q: string, topics: Set<EmploymentKey>) {
       !/税|相続|差し?押さ|退職所得|法人|労災|代位/.test(q))
   )
     target('pay-method')
+  if (
+    fund.has('funditem') &&
+    !/賃金の支払い|賃金支払の原則|相殺|減給|罰金|給与から|天引き|控除する|何回/.test(q)
+  )
+    topics.delete('pay-method')
   if (ruleMissing(q)) target('work-access')
   if (
     switching(q) ||

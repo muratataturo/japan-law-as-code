@@ -163,6 +163,8 @@ const names: Record<string, Record<string, string[]>> = {
   dayoff: { daysOff: ['期間中の休日数', '同じ週の休日数'] },
   overtime: { extended: ['法定休日を除く残業', '法定休日労働を除く時間外労働'] },
   workload: { span: ['確認期間の月数'], combined: ['時間外と休日労働の合計', '残業と休日労働の合計'] },
+  fundsize: { staff: [], capital: [] },
+  paylate: { principal: [] },
   avgspan: { cutDay: [] },
   avgwage: { spanDays: [], fixedPay: [], earnedPay: [], workDays: [] },
   offamount: {

@@ -920,8 +920,8 @@
   "pregnancyProtection": {
     "title": "厚生労働省「妊娠・出産等を理由とする不利益取扱いの禁止」",
     "url": "https://www.bosei-navi.mhlw.go.jp/faq/faq06.html",
-    "sha256": "344b38701f727bd9f26a46658a4c4efb374635342b6722fbdf767ac338d84c26",
-    "bytes": 28114,
+    "sha256": "8dbf840e9de7d97a3c3c25c13803b4f75e2940eb380efac20abce3a6e203ca67",
+    "bytes": 28136,
     "checked": "2026-12-23"
   },
   "tempStructure": {
@@ -964,6 +964,20 @@
     "url": "https://www.mhlw.go.jp/stf/sougikouinituite.html",
     "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
     "bytes": 52245,
+    "checked": "2026-12-23"
+  },
+  "fundOffice": {
+    "title": "労働者健康安全機構「倒産の認定、証明と未払賃金の請求」",
+    "url": "https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/",
+    "sha256": "98e9c6803e7e68359fdb0087981b04d8a406a8f0eb695afa53ab4854b17e4277",
+    "bytes": 215772,
+    "checked": "2026-12-23"
+  },
+  "fundOverview": {
+    "title": "厚生労働省「未払賃金の立替払制度に関するQ&A」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html",
+    "sha256": "a2ed40874f9ad492d4c24fd000a6678a500ffda5eab6924f26ffbc2af6ef723e",
+    "bytes": 59937,
     "checked": "2026-12-23"
   },
   "workAbuse": {

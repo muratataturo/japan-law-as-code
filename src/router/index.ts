@@ -1,6 +1,7 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
+import { insolvencyIds, insolvencyRequests, fundConflict } from './insolvency.ts'
 import { averageIds, averageRequests } from './average.ts'
 import { lectureIds, lectureRequests } from './lecture.ts'
 import { licenceIds, licenceRequests } from './licence.ts'
@@ -78,6 +79,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const hiddenServices = services?.size
     ? serviceOverlap(question.normalize('NFKC').replace(/\s/g, ''), services)
     : undefined
+  const wageFund = contextual ? insolvencyRequests(question.slice(0, 300)) : undefined
   const averages = contextual ? averageRequests(question.slice(0, 300)) : undefined
   const lecture = contextual ? lectureRequests(question.slice(0, 300)) : undefined
   const licence = contextual ? licenceRequests(question.slice(0, 300)) : undefined
@@ -110,6 +112,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        wageFund?.get(id) ??
         averages?.get(id) ??
         lecture?.get(id) ??
         licence?.get(id) ??
@@ -160,6 +163,9 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         return false
       if (hiddenServices?.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (services && serviceIds.has(x.id) && !services.has(x.id) && text !== ruleTitles.get(x.id))
+        return false
+      if (wageFund && fundConflict(text, x.id, wageFund) && text !== ruleTitles.get(x.id)) return false
+      if (wageFund && insolvencyIds.has(x.id) && !wageFund.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (averages && averageIds.has(x.id) && !averages.has(x.id) && text !== ruleTitles.get(x.id))
         return false

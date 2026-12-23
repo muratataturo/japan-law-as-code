@@ -1,17 +1,17 @@
 {
-  "engineId": "d30710e434dac24df1481e08c0f4d7c8b6a742223ca9f23504a281f42677e6d7",
-  "overall": 9028693,
+  "engineId": "45991fde4d708048e4966b5061fd0fa485c4e8b666f4fe765759ab374abb6eac",
+  "overall": 9339013,
   "counts": {
-    "unmet": 1991339,
-    "met": 3108863,
-    "review": 401220,
-    "missing": 10636,
-    "invalid": 239521,
-    "calculated": 3277114
+    "unmet": 2051341,
+    "met": 3160459,
+    "review": 410316,
+    "missing": 10667,
+    "invalid": 244178,
+    "calculated": 3462052
   },
-  "examples": 2505,
-  "exampleDigest": "80ec9b36ebdca989a5f70278d93974e70f723ef8dec97b9702cc41ffe50363e9",
-  "scenariosHash": "5e6ad61d2d827c37d228878738a31445ccb87211308b973d017fcc9359a4eeca",
+  "examples": 2578,
+  "exampleDigest": "fae27dc969144dfdaf99e82c1e3d211361f2d57ed12f2f4b9e2f29060ae2e58d",
+  "scenariosHash": "072dba2f9af0b3f3b001f4ac14607ed94ad54e131ba32cd02817c82fc37c200c",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,238 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "fundcase",
+      "source": "checks/insolvency.ts",
+      "method": "退職・適用事業・倒産手続の全組合せで、対象条件と保留を比較",
+      "rows": 90,
+      "counts": {
+        "met": 2,
+        "review": 27,
+        "unmet": 51,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 3,
+        "unmet": 4,
+        "missing": 81,
+        "invalid": 82
+      },
+      "sequenceHash": "11c08f37d39c437f4cb0b67116ab3e84c9058157b4482126d0c87f03f858be80",
+      "refs": [
+        "labor.9.1",
+        "wageBankruptcy.2.1",
+        "wageBankruptcy.2.2",
+        "wageSecurity.2.2",
+        "wageSecurity.7.1",
+        "wageSecurityRules.12.1",
+        "wageSecurityRules.17.2",
+        "wageSecurityRules.17.5",
+        "wageSecurityRules.7.1",
+        "wageSecurityRules.8.1",
+        "wageSecurityRules.9.1",
+        "wageSecurityRules.9.4",
+        "workAccident.3.1"
+      ]
+    },
+    {
+      "rule": "fundsize",
+      "source": "checks/insolvency.ts",
+      "method": "4業種・3事業主区分で人数0〜320人、資本金の各境界を1円刻みで照合",
+      "rows": 46242,
+      "counts": {
+        "met": 23644,
+        "unmet": 13820,
+        "review": 8761,
+        "missing": 4,
+        "invalid": 13
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 1837,
+        "review": 1839,
+        "missing": 46226,
+        "invalid": 46227
+      },
+      "sequenceHash": "53956de0aa5d61842f629c2160ff364737328d3afd60a42306a51e5fdd28a20f",
+      "refs": [
+        "wageBankruptcy.2.2",
+        "wageSecurityRules.10.1"
+      ]
+    },
+    {
+      "rule": "fundend",
+      "source": "checks/insolvency.ts",
+      "method": "6年分の日付から6か月前の応当日と2年後の前日を独立した日付表で検査",
+      "rows": 32386,
+      "counts": {
+        "unmet": 12900,
+        "met": 19350,
+        "review": 124,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 1336,
+        "missing": 32375,
+        "invalid": 32376
+      },
+      "sequenceHash": "410d4c4272e9d23f9bb4c939658ec23676aa59af90a1b7d28a1b2b3efe431436",
+      "refs": [
+        "civil.140.1",
+        "civil.143.1",
+        "civil.143.2",
+        "wageBankruptcy.3.1",
+        "wageSecurity.7.1"
+      ]
+    },
+    {
+      "rule": "fundwhen",
+      "source": "checks/insolvency.ts",
+      "method": "6年分の暦の各日で退職・開始決定・認定の翌日からの期間を比較",
+      "rows": 6582,
+      "counts": {
+        "calculated": 6573,
+        "review": 1,
+        "missing": 2,
+        "invalid": 6
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6574,
+        "missing": 6575,
+        "invalid": 6576
+      },
+      "sequenceHash": "f52f6e9c3964add7f59e1f8a3d4073ed2e38323a8e2254ac2581796547a4f743",
+      "refs": [
+        "civil.140.1",
+        "civil.141.1",
+        "civil.143.1",
+        "civil.143.2",
+        "wageSecurityRules.17.1",
+        "wageSecurityRules.17.5",
+        "wageSecurityRules.9.2",
+        "wageSecurityRules.9.4"
+      ]
+    },
+    {
+      "rule": "funditem",
+      "source": "checks/insolvency.ts",
+      "method": "支払期日を6か月前・請求日の境界で動かし、退職金の矛盾や除外項目も検査",
+      "rows": 17262,
+      "counts": {
+        "unmet": 4304,
+        "met": 8600,
+        "invalid": 4312,
+        "review": 42,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "invalid": 6,
+        "review": 713,
+        "missing": 17247
+      },
+      "sequenceHash": "c06817fd8200c40703b566ec0f2f250d27199af3110738dfebd79bb592aae975",
+      "refs": [
+        "labor.11.1",
+        "labor.24.2",
+        "wageBankruptcy.4.1",
+        "wageBankruptcy.4.2",
+        "wageSecurity.2.1"
+      ]
+    },
+    {
+      "rule": "fundsum",
+      "source": "checks/insolvency.ts",
+      "method": "0〜130歳で2万円と3つの上限を前後21円ずつ動かし、合計入力と4通りの内訳を整数で照合",
+      "rows": 116487,
+      "counts": {
+        "unmet": 15720,
+        "calculated": 100346,
+        "review": 132,
+        "invalid": 283,
+        "missing": 6
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 16,
+        "review": 887,
+        "invalid": 888,
+        "missing": 116461
+      },
+      "sequenceHash": "ac17ab78c3ce891b451d910d91b003b4aff61314d961362a15efcaccd76de49c",
+      "refs": [
+        "wageBankruptcy.4.1",
+        "wageBankruptcy.4.2",
+        "wageSecurity.7.1",
+        "wageSecurityRules.16.1"
+      ]
+    },
+    {
+      "rule": "paylate",
+      "source": "checks/insolvency.ts",
+      "method": "退職と期日の前後、同日、年越しとうるう年を含む暦で日数と平年内の参考額を検査",
+      "rows": 46248,
+      "counts": {
+        "unmet": 13207,
+        "calculated": 33015,
+        "review": 2,
+        "missing": 6,
+        "invalid": 18
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 3,
+        "review": 46223,
+        "missing": 46225,
+        "invalid": 46226
+      },
+      "sequenceHash": "d37042c763c5eaf047fe6845d3a9c1308c7171660be6bc6a8907e7addaac6bbe",
+      "refs": [
+        "wageBankruptcy.1.1",
+        "wageSecurity.2.1",
+        "wageSecurity.6.1",
+        "wageSecurity.6.2",
+        "wageSecurityRules.6.1"
+      ]
+    },
+    {
+      "rule": "fundtax",
+      "source": "checks/insolvency.ts",
+      "method": "3種類の支給と申告書の有無で、20.42％の全端数を3つの金額帯で照合",
+      "rows": 45023,
+      "counts": {
+        "calculated": 45004,
+        "review": 7,
+        "missing": 3,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 2,
+        "missing": 45012,
+        "invalid": 45013
+      },
+      "sequenceHash": "b42731d9a9ddca5d565b79d7b8fece9420a5e512bc10487a856c5a697c211283",
+      "refs": [
+        "income.199.1",
+        "income.201.3",
+        "income.203.1",
+        "income.28.1",
+        "income.30.1",
+        "labor.20.1",
+        "recovery.28.1",
+        "recovery.28.2",
+        "special.29_5.1",
+        "wageSecurity.7.1"
       ]
     },
     {

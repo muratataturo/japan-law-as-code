@@ -1,0 +1,86 @@
+import { test, expect, type Page } from '@playwright/test'
+import { ask, choose, check, fit, saved, reply } from './consult-actions.ts'
+import { checkA11y } from './support.ts'
+import { wageFundSources } from '../src/rules/insolvency.ts'
+const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
+const panel = (page: Page, name: string) => page.getByRole('region', { name, exact: true })
+const taxQuestion =
+  '会社が倒産。32歳で退職し、定期賃金50万円と退職手当120万円が未払い。立替払額と源泉徴収は？受給申告書は未提出。'
+
+test('立替額の試算と源泉徴収を分け、未払総額でなく承認した立替額を根拠ログに残す', async ({ page }) => {
+  await ask(page, taxQuestion, 320)
+  await expect(page.locator('.plan-open')).toHaveCount(2)
+  await page.locator('[data-topic="fundsum"]').click()
+  await expect(page.locator('[data-fact="verified"]')).toHaveAttribute('aria-current', 'step')
+  await choose(page, /対象の種類・期間/)
+  await check(page, '立替払額の試算は1,360,000円です')
+  const amount = panel(page, '未払額と立替払額の内訳')
+  for (const s of ['500,000円', '1,200,000円', '1,700,000円', '2,200,000円', '1,360,000円', '差 340,000円'])
+    await expect(amount).toContainText(s)
+  await expect(amount.locator('a')).toHaveAttribute('href', wageFundSources.fund.url)
+  await checkA11y(page)
+  await page.locator('.ask-next button').click()
+  const fact = page.locator('[data-fact="paymentYen"]')
+  await expect(fact).toHaveAttribute('aria-current', 'step')
+  await expect(fact).not.toContainText('136万')
+  await expect(page.locator('.plan-offer')).toContainText('136万円')
+  await button(page, 'この1項目を使う').click()
+  await expect(fact).toContainText('引き継ぎ')
+  await check(page, '退職所得の源泉徴収額は277,712円です')
+  const tax = panel(page, '国税の源泉徴収の内訳')
+  await expect(tax).toContainText('20.42％')
+  await expect(tax).toContainText('1,360,000円')
+  await expect(tax.locator('a').last()).toHaveAttribute('href', wageFundSources.noForm.url)
+  await checkA11y(page)
+  const r = await saved(page)
+  expect(r.facts).toEqual({ payment: 'fund', declaration: 'absent', paymentYen: 1360000 })
+  expect(r.decision.values).toEqual({ category: '退職所得', withheld: 277712 })
+  expect(r.decision.refs).toContain('special.29_5.1')
+  expect(r.decision.refs).toContain('recovery.28.2')
+})
+
+test('給与年収と未払額の桁の違いを保ち、35歳の上限を表示する', async ({ page }) => {
+  await ask(page, '給与年収5000万の税金と、未払賃金の立替払額は？退職時35歳、未払賃金の合計300万。')
+  const salary = page.locator('[data-overview="salary"]'),
+    fund = page.locator('[data-overview="fundsum"]')
+  await expect(salary).toContainText('5,000万円')
+  await expect(salary).not.toContainText('300万円')
+  await expect(fund).toContainText('300万円')
+  await expect(fund).not.toContainText('5,000万円')
+  await fund.locator('[data-topic="fundsum"]').click()
+  await choose(page, /対象の種類・期間/)
+  await check(page, '立替払額の試算は1,760,000円です')
+  await expect(panel(page, '未払額と立替払額の内訳')).toContainText('上限を適用した額2,200,000円')
+  await page.locator('[data-fact="ageAtExit"]').click()
+  await reply(page, '45歳')
+  await check(page, '立替払額の試算は2,400,000円です')
+  await expect(panel(page, '未払額と立替払額の内訳')).toContainText('45歳の限度額3,700,000円')
+})
+
+test('何を相談するか不明なら先に分野を選び、失業給付や住民税と区別する', async ({ page }) => {
+  await ask(page, '会社が倒産しました。どうしたらいいですか？', 320)
+  const options = page.getByRole('group', { name: '補足の候補' })
+  await expect(options.getByRole('button')).toHaveCount(6)
+  await expect(options).toContainText('失業給付')
+  await expect(options).toContainText('住民税')
+  await options.getByRole('button', { name: /未払いの給料/ }).click()
+  await button(page, '補足して続ける').click()
+  await expect(page.locator('[data-guide="fund-desk"]')).toContainText('労働基準監督署')
+  await expect(page.locator('.ask-result')).toHaveCount(0)
+  await fit(page)
+  await checkA11y(page)
+  await ask(page, '会社が倒産しそう。給料はどう守ればいい？', 320)
+  await expect(page.locator('[data-guide="fund-desk"]')).toContainText('倒産のおそれ')
+  await expect(page.locator('.ask-options')).toHaveCount(0)
+  await fit(page)
+})
+test('請求の初日と末日を分け、裁判所の決定日の翌日から期間を表示する', async ({ page }) => {
+  await ask(page, '未払賃金立替払の請求期限は？破産決定日は2026年9月1日。', 320)
+  await check(page, '立替払の請求の暦上の末日は2028年9月1日です')
+  const dates = panel(page, '立替払いを請求する期間')
+  expect(
+    await dates.locator('time').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('datetime'))),
+  ).toEqual(['2026-09-01', '2026-09-02', '2028-09-01'])
+  await expect(dates.locator('a')).toHaveAttribute('href', wageFundSources.ministry.url)
+  await checkA11y(page)
+})
