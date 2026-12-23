@@ -3787,4 +3787,77 @@ theorem drop_year_end (y : Nat) : reducedFrom (12*y+11) = 12*(y+1) := by
   unfold reducedFrom
   omega
 
+-- Art. 51-4. The row and vehicle class have to be confirmed externally.
+-- 0 motorcycle, 1 ordinary, 2 large. Row 4 is a separate timed-parking fee.
+def parkedFee (row vehicle : Nat) : Nat :=
+  let timed := if vehicle = 0 then 6000 else if vehicle = 1 then 10000 else 12000
+  let ordinary := if vehicle = 0 then 9000 else if vehicle = 1 then 15000 else 21000
+  let stop := if vehicle = 0 then 10000 else if vehicle = 1 then 18000 else 25000
+  if row = 4 then timed
+  else (if row < 2 then stop else ordinary) + (if row = 0 ∨ row = 2 then 2000 else 0)
+
+theorem parked_extra (v : Nat) :
+    parkedFee 0 v = parkedFee 1 v + 2000 ∧
+    parkedFee 2 v = parkedFee 3 v + 2000 := by
+  simp [parkedFee]
+
+theorem parked_order (v : Nat) :
+    parkedFee 4 v < parkedFee 3 v ∧ parkedFee 3 v < parkedFee 1 v ∧
+    parkedFee 2 v < parkedFee 0 v := by
+  by_cases ha : v = 0 <;> by_cases hb : v = 1 <;> simp [parkedFee, ha, hb]
+
+def markEnd (t : Nat) := inclusiveEnd (t+1) 30
+
+theorem parked_interval (t d : Nat) :
+    (t+1 ≤ d ∧ d ≤ markEnd t) ↔ (t < d ∧ d - t ≤ 30) := by
+  unfold markEnd inclusiveEnd
+  omega
+
+theorem parked_last (t : Nat) :
+    markEnd t = t+30 ∧ markEnd t - (t+1) = 29 := by
+  unfold markEnd inclusiveEnd
+  omega
+
+-- Count qualifying earlier orders only. History counts past restrictions.
+def useThreshold (past : Nat) := 3 - min past 2
+def useCeiling (vehicle : Nat) := 1 + min vehicle 2
+
+theorem past_orders_criterion (past prior : Nat) :
+    useThreshold past ≤ prior ↔ 3 ≤ prior + min past 2 := by
+  unfold useThreshold
+  omega
+
+theorem more_restrictions (h k : Nat) (hk : h ≤ k) :
+    1 ≤ useThreshold k ∧ useThreshold k ≤ useThreshold h ∧ useThreshold h ≤ 3 := by
+  unfold useThreshold
+  omega
+
+theorem use_first_ever (k : Nat) :
+    0 < useThreshold k ∧ useThreshold 0 = 3 ∧ (2 ≤ k → useThreshold k = 1) := by
+  unfold useThreshold
+  omega
+
+theorem use_period_ceiling (v : Nat) :
+    1 ≤ useCeiling v ∧ useCeiling v ≤ 3 ∧ (v ≤ 2 → useCeiling v = v+1) := by
+  unfold useCeiling
+  omega
+
+-- States: 0 pending, 1 written refusal after provisional payment,
+-- 2 ordered but unpaid, 3 ordered and collected. Events 1..3 qualify.
+def parkingRelief (state event : Nat) : Nat :=
+  if state = 1 then 1
+  else if 1 ≤ event ∧ event ≤ 3 ∧ (state = 2 ∨ state = 3) then state
+  else 0
+
+theorem relief_unconfirmed (s : Nat) (h : s ≠ 1) :
+    parkingRelief s 0 = 0 ∧ parkingRelief 0 s = 0 := by
+  simp [parkingRelief,h]
+
+theorem relief_stages (e : Nat) (ha : 1 ≤ e) (hb : e ≤ 3) :
+    parkingRelief 1 e = 1 ∧ parkingRelief 2 e = 2 ∧ parkingRelief 3 e = 3 := by
+  simp [parkingRelief,ha,hb]
+
+theorem relief_without_order (e : Nat) : parkingRelief 1 e = 1 := by
+  simp [parkingRelief]
+
 end JapanLaw

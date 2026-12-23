@@ -221,6 +221,14 @@ export function offers(plan: Plan): Offer[] {
       distinctLeavePeriods(source.session.question + '。' + target.session.question)
     )
       continue
+    if (
+      ((from === 'parkamount' && dest === 'parkuse') || (from === 'parkuse' && dest === 'parkamount')) &&
+      (source.session.facts.vehicle === 'unknown' ||
+        /別件|別の(?:自動)?車|違う車|異なる車|別々の車|複数台|[2-9二三四五六七八九]台|それぞれの車|他の車|もう一台|車を替/.test(
+          (source.session.question + '。' + target.session.question).normalize('NFKC').replace(/\s/g, ''),
+        ))
+    )
+      continue
     const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link

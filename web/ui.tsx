@@ -1,3 +1,4 @@
+import { ParkingTable } from './parking-table.tsx'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import {
@@ -264,6 +265,7 @@ export function Article({ id, close }: { id: string; close: () => void }) {
           <span className="muted">法令基準日 {baseline}</span>
         </div>
         <blockquote>{c.text}</blockquote>
+        {c.relatedTable && <ParkingTable table={c.relatedTable} />}
         <PeriodChange id={id} />
         <p className="small muted">
           出典はデジタル庁「e-Gov

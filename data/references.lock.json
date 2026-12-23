@@ -1589,6 +1589,18 @@
       "htmlTitle": "こんなときこそ110番 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/hairyo/korei_chusha.html",
+      "examples": [],
+      "rules": [
+        "parkamount"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 24756,
+      "sha256": "7ba645e57c971696a575da5650fa37e269e8ef8cfcedbe733fb866d64254e304",
+      "htmlTitle": "高齢運転者等専用駐車区間制度 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/jikoboshi/electric_mobility/pedal.html",
       "examples": [
         "assistcheck-double",
@@ -1604,6 +1616,20 @@
       "bytes": 23384,
       "sha256": "ce0e7c9d38926e8353bafbf82be024625045b2367b89d94cf36b738f7288b2b9",
       "htmlTitle": "「電動アシスト自転車」と「ペダル付き電動バイク」の違いについて 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hansoku.html",
+      "examples": [
+        "parkcredit-fine"
+      ],
+      "rules": [
+        "parkcredit"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 15345,
+      "sha256": "30a1c7e7169cd5788672586fc8237f7fc8beeebf7c56f8a35a789561f5d41c7c",
+      "htmlTitle": "反則告知を受けた方へ 警視庁"
     },
     {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html",
@@ -1860,6 +1886,34 @@
       "bytes": 35930,
       "sha256": "b50e43fb1234e844ded125e871ab124c08dcdaa3162dcdda5c6474a5baefbe7a",
       "htmlTitle": "マイナ免許証に伴う手数料改定 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html",
+      "examples": [
+        "parkamount-parking-bike",
+        "parkamount-parking-car",
+        "parkamount-parking-large",
+        "parkamount-specialpark-bike",
+        "parkamount-specialpark-car",
+        "parkamount-specialpark-large",
+        "parkamount-specialstop-bike",
+        "parkamount-specialstop-car",
+        "parkamount-specialstop-large",
+        "parkamount-standing-bike",
+        "parkamount-standing-car",
+        "parkamount-standing-large",
+        "parkamount-timed-bike",
+        "parkamount-timed-car",
+        "parkamount-timed-large"
+      ],
+      "rules": [
+        "parkamount"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 51365,
+      "sha256": "d76697d8ea60c398d0481028072feb14af322052768b76e8cd315e58f488bc7a",
+      "htmlTitle": "反則行為の種別及び反則金一覧表 警視庁"
     },
     {
       "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
@@ -4541,6 +4595,34 @@
       "sha256": "1ada41b93cd3678985080bcde56b67fa87985a5b9a64f77b52ab5022d4296786"
     },
     {
+      "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2022.html",
+      "examples": [],
+      "rules": [
+        "parkday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26845,
+      "sha256": "a012e4ac4923b56c1bf74166c4f7d2d947a2779192a9797bfddb63d66ff7be1e",
+      "htmlTitle": "放置駐車違反に対する責任追及の流れ/神奈川県警察"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2026.html",
+      "examples": [
+        "parkuse-bike",
+        "parkuse-example",
+        "parkuse-large"
+      ],
+      "rules": [
+        "parkuse"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23841,
+      "sha256": "5641dc4fdad5cbb7a55a400c38b41c515f52d7f33b04d7a440b010e4ab502519",
+      "htmlTitle": "車両の使用制限命令制度/神奈川県警察"
+    },
+    {
       "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html",
       "examples": [
         "lessonafter-desk",
@@ -4595,6 +4677,33 @@
       "bytes": 46844,
       "sha256": "2babb2522e54c6cb4607c8ccc2a7c09a0d6f964e22e535cf56caabbd3309a1e1",
       "htmlTitle": "駐車の定義／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/6042.html",
+      "examples": [],
+      "rules": [
+        "parkamount"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 44769,
+      "sha256": "e993f7c2bb1f9a6ac96687c98401a12fb8f389efd7ac22ec9bb981359d12907e",
+      "htmlTitle": "放置違反金の額／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/6043.html",
+      "examples": [
+        "parkday-middle"
+      ],
+      "rules": [
+        "parkcredit",
+        "parkday"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 46557,
+      "sha256": "cecd512c917480c8c5e2757c3677f2ffb67fbd6c2421d85084db3bb36cbeccac",
+      "htmlTitle": "放置違反金について／大阪府警本部"
     },
     {
       "url": "https://www.police.pref.osaka.lg.jp/material/files/group/2/shonenhiko_gaiyo_r07.pdf",
@@ -4705,8 +4814,8 @@
       "rules": [],
       "fragments": [],
       "type": "text/html",
-      "bytes": 20830,
-      "sha256": "5618d8bba61e020497e39deea03601bfe1fcf492fd9ccb863e9cbc8d9f981cf5",
+      "bytes": 28838,
+      "sha256": "97776cbac9f7326356fb641d37c503eda533ee219af196eafbc0dc81323cefc1",
       "htmlTitle": "２−４ 解雇予告手続き | 高知県"
     },
     {

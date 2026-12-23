@@ -524,5 +524,16 @@
   ["sibling_before_april", ["childrank"], "4月1日生まれの上限年度は4月2日生まれより1年前"],
   ["sibling_changes_total", ["childrank","childamount","childdrop"], "年長者1人の追加で月額が減らず、増加は最大2万円"],
   ["drop_after_change", ["childdrop","childmore"], "減額は事由発生月の翌月で、同月内の増額請求と同じ区切り"],
-  ["drop_year_end", ["childdrop"], "12月の事由なら翌年1月分から減額"]
+  ["drop_year_end", ["childdrop"], "12月の事由なら翌年1月分から減額"],
+  ["parked_extra", ["parkamount"], "どの車種でも、専用の区分は対応する一般区分より2,000円多い。"],
+  ["parked_order", ["parkamount"], "各車種で時間制限の区分、一般の駐車禁止、一般の駐停車禁止の順に高額となり、専用でも駐停車禁止の方が高い。"],
+  ["parked_interval", ["parkday"], "取付日の翌日から30日目までの範囲は、取付日より後で差が30日以内の暦日に一致する。"],
+  ["parked_last", ["parkday"], "取付日から30日後と起算日から29日後は一致する。"],
+  ["past_orders_criterion", ["parkuse"], "前歴を2で頭打ちにした数と過去の対象納付命令回数の合計が3以上であることと回数基準が同値になる。"],
+  ["more_restrictions", ["parkuse"], "前歴が増えても必要回数は増えず、1回から3回に収まる。"],
+  ["use_first_ever", ["parkuse"], "前歴があっても今回を除いた命令が0回なら基準未満。前歴なしは3回、前歴2回以上は1回が境界となる。"],
+  ["use_period_ceiling", ["parkuse"], "車種ごとの期間上限は1・2・3か月に対応する。"],
+  ["relief_unconfirmed", ["parkcredit"], "仮納付後に処理中のときや、命令後で運転者の手続が確認できないときは結論を保留する。"],
+  ["relief_stages", ["parkcredit"], "所定の3事由があれば、仮納付後の命令なし、命令後未納、命令後既納に応じて返還のみ、取消しのみ、取消しと還付に分かれる。"],
+  ["relief_without_order", ["parkcredit"], "仮納付後に命令しない旨の書面が来た場合の返還は、運転者側の手続に依存しない。"]
 ]

@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 526,
-  "rows": 2508957,
+  "theorems": 537,
+  "rows": 2512090,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -289,7 +289,11 @@
     "volend": 8766,
     "childdrop": 4017,
     "childmore": 28119,
-    "childrank": 29216
+    "childrank": 29216,
+    "parkamount": 15,
+    "parkday": 2922,
+    "parkuse": 180,
+    "parkcredit": 16
   },
   "byRule": {
     "accassist": 5,
@@ -497,6 +501,10 @@
     "parentparts": 100,
     "parentplus": 7305,
     "parentpublish": 1001,
+    "parkamount": 15,
+    "parkcredit": 16,
+    "parkday": 2922,
+    "parkuse": 180,
     "paycycle": 24,
     "paydeduct": 18,
     "payfile": 18432,
@@ -596,6 +604,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "850e3057a48ce43ee196e6b0c0341d3df7841b54f4031217ffeab4e985ef90d1",
-  "witnessHash": "40584a71b46885535ec84fdadb3ff44fd2131c398736a66621ab9b7b0f4c2694"
+  "proofHash": "61472beacec721c5266389f0bb4ae16fc619b57e0f103429eaabb7b58e79c71e",
+  "witnessHash": "65ed5f12c1c21307cab04fd639cfc2f79b16f2634f0be49fc12914e1270b2a32"
 }

@@ -1,17 +1,17 @@
 {
-  "engineId": "4301e9dc17ff75e45b2fa7b6718c1a7e3e93757a3fc4b460f9e82c738e535502",
-  "overall": 10275051,
+  "engineId": "dce51082933276aef9101c9385499cd12e4baa082a2e3911dc3058718c94fbf1",
+  "overall": 10429518,
   "counts": {
-    "unmet": 2218843,
-    "met": 3273217,
-    "review": 422668,
-    "missing": 10740,
-    "invalid": 257857,
-    "calculated": 4091726
+    "unmet": 2218867,
+    "met": 3363210,
+    "review": 422729,
+    "missing": 10781,
+    "invalid": 257938,
+    "calculated": 4155993
   },
-  "examples": 2729,
-  "exampleDigest": "b483d38b00831bab6ccd0c690da5969da2bed5f95eb5066b7819a27f5a46c7d8",
-  "scenariosHash": "2215803b70f0e0c7ec41d38682933bc48f4cbf4faaf38f47e0a705b6cc1b4064",
+  "examples": 2784,
+  "exampleDigest": "336d4385ca57308628b577614b78beda6eec56b7b454cd32ba850c976711febb",
+  "scenariosHash": "1cbe429923274c4af6d7362a683091032ac3bd411c4e467deee22b25c68983de",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,112 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "parkamount",
+      "source": "checks/parking.ts",
+      "method": "警視庁の額を千円単位で転記し、普通・専用の差額と時間制限の額を3車種で照合。放置以外や未確認も検査。",
+      "rows": 53,
+      "counts": {
+        "calculated": 15,
+        "missing": 11,
+        "review": 10,
+        "invalid": 17
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 6,
+        "review": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "75dd5982cbd46aee2907b00037fb5bba7a3ed5d1850758fc37e32d21aded7530",
+      "refs": [
+        "traffic.51_4.1",
+        "traffic.51_4.16",
+        "traffic.51_4.4",
+        "traffic.51_4.8",
+        "trafficOrder.17_3.1"
+      ]
+    },
+    {
+      "rule": "parkday",
+      "source": "checks/parking.ts",
+      "method": "2024〜2199年の暦日を列挙。標章取付日の1行後と30行後を比較し、うるう日・年越し・範囲外を点検。",
+      "rows": 64304,
+      "counts": {
+        "calculated": 64252,
+        "review": 33,
+        "invalid": 14,
+        "missing": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 64253,
+        "invalid": 64285,
+        "missing": 64292
+      },
+      "sequenceHash": "1fd8baf8850b61984d285e319b70c7872d3fba8c0749c7a448ef504fd66c651b",
+      "refs": [
+        "traffic.128.1",
+        "traffic.51_4.1",
+        "traffic.51_4.4"
+      ]
+    },
+    {
+      "rule": "parkuse",
+      "source": "checks/parking.ts",
+      "method": "対象の納付命令0〜9,999回、前歴3区分、車種3区分を全列挙。回数と前歴（最大2）の和が3に届くかと期間上限を確認。",
+      "rows": 90075,
+      "counts": {
+        "unmet": 24,
+        "invalid": 39,
+        "met": 89982,
+        "missing": 19,
+        "review": 11
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "invalid": 5,
+        "met": 16,
+        "missing": 19,
+        "review": 20
+      },
+      "sequenceHash": "d36a7ff9c6003d9281c41e5918f6d66df7ec6c26e155ce344756465a7eef4ab6",
+      "refs": [
+        "traffic.51_4.16",
+        "traffic.75.2",
+        "traffic.75_2.2",
+        "trafficOrder.26_8.1"
+      ]
+    },
+    {
+      "rule": "parkcredit",
+      "source": "checks/parking.ts",
+      "method": "仮納付・命令・納付の段階と運転者の手続を交差させ、命令の取消しと金銭の返還・還付の要否を別々に確認。",
+      "rows": 35,
+      "counts": {
+        "met": 11,
+        "review": 7,
+        "missing": 6,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "d882956d853e4991c045cfd35789f110bfce1dc36becef16bccc0dd69a9a9388",
+      "refs": [
+        "traffic.128.1",
+        "traffic.129.3",
+        "traffic.51_4.11",
+        "traffic.51_4.12",
+        "traffic.51_4.16",
+        "traffic.51_4.17",
+        "traffic.51_4.4",
+        "traffic.51_4.9"
       ]
     },
     {

@@ -1664,6 +1664,41 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'parkamount': {
+      const r = decide(kind, {
+        violation: ['specialStop', 'standing', 'specialPark', 'parking', 'timed'][x],
+        vehicle: ['bike', 'car', 'large'][y],
+      })
+      equal(r.status, 'calculated')
+      assert.deepEqual(r.values, { yen: z }, line)
+      break
+    }
+    case 'parkday': {
+      const r = decide(kind, { applicability, markedOn: iso(x) })
+      equal(r.status, 'calculated')
+      assert.deepEqual(r.values, { first: iso(y), day30: iso(z) }, line)
+      break
+    }
+    case 'parkuse': {
+      const r = decide(kind, {
+        applicability,
+        history: ['none', 'once', 'repeated'][Math.min(x, 2)],
+        orders: y,
+        vehicle: ['bike', 'car', 'large'][z],
+      })
+      equal(r.status, v ? 'met' : 'unmet')
+      assert.deepEqual(r.values, v ? { threshold: u, maxMonths: v } : { threshold: u }, line)
+      break
+    }
+    case 'parkcredit': {
+      const r = decide(kind, {
+        stage: ['wait', 'declined', 'unpaid', 'paid'][x],
+        driverEvent: ['unverified', 'fine', 'charged', 'family'][y],
+      })
+      equal(r.status, z ? 'met' : 'review')
+      assert.deepEqual(r.values, z ? { cancel: Math.floor(z / 2), repay: z % 2 } : {}, line)
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2761,6 +2796,10 @@ try {
   assert.equal(counts.childmore, 28119)
   assert.equal(counts.childrank, 29216)
   assert.equal(counts.childdrop, 4017)
+  assert.equal(counts.parkamount, 15)
+  assert.equal(counts.parkday, 2922)
+  assert.equal(counts.parkuse, 180)
+  assert.equal(counts.parkcredit, 16)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)

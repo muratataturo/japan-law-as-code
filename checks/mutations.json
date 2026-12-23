@@ -24864,5 +24864,1050 @@
         ]
       }
     ]
+  },
+  {
+    "file": "parking",
+    "title": "専用の駐停車禁止と一般の駐停車禁止の額を逆にする",
+    "before": "specialStop: 0, standing: 1",
+    "after": "specialStop: 1, standing: 0",
+    "caught": [
+      "parkamount-standing-large",
+      "parkamount-standing-car",
+      "parkamount-standing-bike",
+      "parkamount-specialstop-large",
+      "parkamount-specialstop-car",
+      "parkamount-specialstop-bike"
+    ],
+    "differences": [
+      {
+        "id": "parkamount-standing-large",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 25000,
+            "actual": 27000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-standing-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 18000,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-standing-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 10000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialstop-large",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 27000,
+            "actual": 25000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialstop-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 20000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialstop-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 12000,
+            "actual": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "専用の駐車禁止と一般の駐車禁止を逆にする",
+    "before": "specialPark: 2, parking: 3",
+    "after": "specialPark: 3, parking: 2",
+    "caught": [
+      "parkamount-parking-large",
+      "parkamount-parking-car",
+      "parkamount-parking-bike",
+      "parkamount-specialpark-large",
+      "parkamount-specialpark-car",
+      "parkamount-specialpark-bike"
+    ],
+    "differences": [
+      {
+        "id": "parkamount-parking-large",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 21000,
+            "actual": 23000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-parking-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 15000,
+            "actual": 17000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-parking-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 9000,
+            "actual": 11000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialpark-large",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 23000,
+            "actual": 21000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialpark-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 17000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialpark-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 11000,
+            "actual": 9000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "別表第一の五の時間超過を四の額にする",
+    "before": "timed: 4",
+    "after": "timed: 3",
+    "caught": [
+      "parkamount-timed-large",
+      "parkamount-timed-car",
+      "parkamount-timed-bike"
+    ],
+    "differences": [
+      {
+        "id": "parkamount-timed-large",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 12000,
+            "actual": 21000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-timed-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 10000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-timed-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 6000,
+            "actual": 9000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "普通車と二輪車・原付車を入れ替える",
+    "before": "large: 0, car: 1, bike: 2",
+    "after": "large: 0, car: 2, bike: 1",
+    "caught": [
+      "parkamount-standing-car",
+      "parkamount-standing-bike",
+      "parkamount-parking-car",
+      "parkamount-parking-bike",
+      "parkamount-specialstop-car",
+      "parkamount-specialstop-bike",
+      "parkamount-specialpark-car",
+      "parkamount-specialpark-bike",
+      "parkamount-timed-car",
+      "parkamount-timed-bike"
+    ],
+    "differences": [
+      {
+        "id": "parkamount-standing-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 18000,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-standing-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 10000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-parking-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 15000,
+            "actual": 9000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-parking-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 9000,
+            "actual": 15000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialstop-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 20000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialstop-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 12000,
+            "actual": 20000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialpark-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 17000,
+            "actual": 11000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-specialpark-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 11000,
+            "actual": 17000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-timed-car",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 10000,
+            "actual": 6000
+          }
+        ]
+      },
+      {
+        "id": "parkamount-timed-bike",
+        "rule": "parkamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "yen",
+            "expected": 6000,
+            "actual": 10000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "標章の取付日を1日目とする",
+    "before": "const first = dayAfter(markedOn)",
+    "after": "const first = markedOn",
+    "caught": [
+      "parkday-middle",
+      "parkday-leap",
+      "parkday-century",
+      "parkday-year",
+      "parkday-min",
+      "parkday-end"
+    ],
+    "differences": [
+      {
+        "id": "parkday-middle",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-10-02",
+            "actual": "2026-10-01"
+          }
+        ]
+      },
+      {
+        "id": "parkday-leap",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-01-31",
+            "actual": "2024-01-30"
+          }
+        ]
+      },
+      {
+        "id": "parkday-century",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2100-01-31",
+            "actual": "2100-01-30"
+          }
+        ]
+      },
+      {
+        "id": "parkday-year",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2026-12-03",
+            "actual": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "parkday-min",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2024-01-02",
+            "actual": "2024-01-01"
+          }
+        ]
+      },
+      {
+        "id": "parkday-end",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": "2199-12-01",
+            "actual": "2199-11-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "標章の翌日から30日目を1日早くする",
+    "before": "dayAfter(markedOn, 30)",
+    "after": "dayAfter(markedOn, 29)",
+    "caught": [
+      "parkday-middle",
+      "parkday-leap",
+      "parkday-century",
+      "parkday-year",
+      "parkday-min",
+      "parkday-end"
+    ],
+    "differences": [
+      {
+        "id": "parkday-middle",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2026-10-31",
+            "actual": "2026-10-30"
+          }
+        ]
+      },
+      {
+        "id": "parkday-leap",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2024-02-29",
+            "actual": "2024-02-28"
+          }
+        ]
+      },
+      {
+        "id": "parkday-century",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2100-03-01",
+            "actual": "2100-02-28"
+          }
+        ]
+      },
+      {
+        "id": "parkday-year",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          }
+        ]
+      },
+      {
+        "id": "parkday-min",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2024-01-31",
+            "actual": "2024-01-30"
+          }
+        ]
+      },
+      {
+        "id": "parkday-end",
+        "rule": "parkday",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "day30",
+            "expected": "2199-12-30",
+            "actual": "2199-12-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "今回を除く対象の納付命令数に今回分まで上乗せして基準を比較する",
+    "before": "none: 3, once: 2, repeated: 1",
+    "after": "none: 4, once: 3, repeated: 2",
+    "caught": [
+      "parkuse-example",
+      "parkuse-two",
+      "parkuse-one",
+      "parkuse-large",
+      "parkuse-clean",
+      "parkuse-bike",
+      "parkuse-over",
+      "parkuse-vehicle",
+      "parkuse-missing"
+    ],
+    "differences": [
+      {
+        "id": "parkuse-example",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 3,
+            "actual": 4
+          },
+          {
+            "key": "maxMonths",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-two",
+        "rule": "parkuse",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "parkuse-one",
+        "rule": "parkuse",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "parkuse-large",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 2,
+            "actual": 3
+          },
+          {
+            "key": "maxMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-clean",
+        "rule": "parkuse",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "parkuse-bike",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "maxMonths",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-over",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "threshold",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "parkuse-vehicle",
+        "rule": "parkuse",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "parkuse-missing",
+        "rule": "parkuse",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "使用制限の基準にちょうど達する事例を除外する",
+    "before": "if (orders < threshold)",
+    "after": "if (orders <= threshold)",
+    "caught": [
+      "parkuse-example",
+      "parkuse-large",
+      "parkuse-bike",
+      "parkuse-vehicle"
+    ],
+    "differences": [
+      {
+        "id": "parkuse-example",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-large",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-bike",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parkuse-vehicle",
+        "rule": "parkuse",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "全ての車種で最長3か月の使用制限とする",
+    "before": "large: 3, car: 2, bike: 1",
+    "after": "large: 3, car: 3, bike: 3",
+    "caught": [
+      "parkuse-example",
+      "parkuse-bike",
+      "parkuse-over"
+    ],
+    "differences": [
+      {
+        "id": "parkuse-example",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "parkuse-bike",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 1,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "parkuse-over",
+        "rule": "parkuse",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "maxMonths",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "命令をしない旨の書面による仮納付分の返還を命令取消しとみなす",
+    "before": "{ cancel: 0, repay: 1 }",
+    "after": "{ cancel: 1, repay: 1 }",
+    "caught": [
+      "parkcredit-prior"
+    ],
+    "differences": [
+      {
+        "id": "parkcredit-prior",
+        "rule": "parkcredit",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "cancel",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "未納の放置違反金を納付命令の取消しで還付する",
+    "before": "{ cancel: 1, repay: 0 }",
+    "after": "{ cancel: 1, repay: 1 }",
+    "caught": [
+      "parkcredit-unpaid"
+    ],
+    "differences": [
+      {
+        "id": "parkcredit-unpaid",
+        "rule": "parkcredit",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "repay",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "parking",
+    "title": "放置違反金を納めた後に命令が取り消されても還付しない",
+    "before": "{ cancel: 1, repay: 1 }",
+    "after": "{ cancel: 1, repay: 0 }",
+    "caught": [
+      "parkcredit-fine",
+      "parkcredit-charged",
+      "parkcredit-family"
+    ],
+    "differences": [
+      {
+        "id": "parkcredit-fine",
+        "rule": "parkcredit",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "repay",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parkcredit-charged",
+        "rule": "parkcredit",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "repay",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parkcredit-family",
+        "rule": "parkcredit",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "repay",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]

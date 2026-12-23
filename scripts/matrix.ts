@@ -87,6 +87,7 @@ if (target !== undefined) {
     'src/shape.ts',
     'data/cabinet-holidays.json',
     'data/wages.json',
+    'data/parking-table.json',
   ]
   const hash = createHash('sha256')
   for (const f of files)

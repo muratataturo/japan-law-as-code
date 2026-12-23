@@ -24,6 +24,7 @@ export function bundleFiles() {
   for (const path of [
     'data/catalog.jsonl',
     'data/articles.lock.json',
+    'data/parking-table.json',
     'data/wages.json',
     'data/sources.lock.json',
     'data/references.lock.json',

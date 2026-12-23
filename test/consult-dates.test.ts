@@ -73,6 +73,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
     ['careturn', '1961年4月1日生まれ。65歳になるので介護保険料は何月分から？', { born: '1961-04-01' }],
+    ['parkday', '放置車両確認標章の取付日は2026年12月2日。30日目は？', { markedOn: '2026-12-02' }],
     ['nhistart', '2026年4月1日に扶養から外れた。国民健康保険に何日以内に入る？', { lostOn: '2026-04-01' }],
     ['nhiexit', '就職で社保の資格取得日は2026年4月1日。国保はいつまで使える？', { joinedOn: '2026-04-01' }],
     [
@@ -286,7 +287,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 97)
+  assert.equal(checked.size, 98)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

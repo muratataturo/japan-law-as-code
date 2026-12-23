@@ -18,6 +18,40 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
         const c = cite(key)
         await page.goto('./' + articleLink(key))
         await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
+        if (key === 'trafficOrder.17_3.1') {
+          await expect(page.getByRole('heading', { name: '放置違反金の額', level: 2 })).toBeVisible()
+          const table = page.getByRole('table', { name: '放置違反金の額（円）' })
+          await expect(table.locator('tbody td')).toHaveText([
+            '27,000',
+            '20,000',
+            '12,000',
+            '25,000',
+            '18,000',
+            '10,000',
+            '23,000',
+            '17,000',
+            '11,000',
+            '21,000',
+            '15,000',
+            '9,000',
+            '12,000',
+            '10,000',
+            '6,000',
+          ])
+          await table.getByRole('button', { name: '普通車の列を強調' }).click()
+          await expect(table.locator('td[data-picked]')).toHaveText([
+            '20,000',
+            '18,000',
+            '17,000',
+            '15,000',
+            '10,000',
+          ])
+          await page.locator('.levy summary').click()
+          await expect(page.locator('.levy-original')).toContainText(c.relatedTable!.sha256)
+          await expect(page.locator('.levy-notes')).toContainText('小型特殊自動車及び原動機付自転車')
+          await expect(page.locator('.levy-original dd')).toHaveCount(15)
+          await checkA11y(page)
+        }
         if (key === 'trafficOrder.43.1') {
           const fees = page.locator('.licence-fees')
           await expect(fees.locator('thead th')).toHaveText([

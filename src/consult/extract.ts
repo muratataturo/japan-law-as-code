@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { parkingFacts } from './parking-inputs.ts'
 import { lectureFacts } from './lecture-inputs.ts'
 import { licenceFacts } from './licence-inputs.ts'
 import { renewalFacts } from './renewal-inputs.ts'
@@ -267,6 +268,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (insolvency) return insolvency
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
+  const parking = parkingFacts(rule.id, question === rule.name ? '' : question)
+  if (parking) return parking
   const lecture = lectureFacts(rule.id, question === rule.name ? '' : question)
   if (lecture) return lecture
   const licence = licenceFacts(rule.id, question)

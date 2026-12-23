@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { ParkingComparison } from '../parking-table.tsx'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { ArticleAnswer } from './read-article.tsx'
 import { EvidenceSearch } from '../related-articles.tsx'
@@ -317,6 +318,9 @@ function Closing({
             : decision.detail}
         </p>
       </div>
+      {rule.id === 'parkamount' && decision.status === 'calculated' && (
+        <ParkingComparison vehicle={session.facts.vehicle} amount={decision.values.yen} />
+      )}
       <FilingResult facts={session.facts} decision={decision} />
       {(rule.id === 'assistlimit' || rule.id === 'assistcheck') && decision.status === 'calculated' && (
         <AssistChart
