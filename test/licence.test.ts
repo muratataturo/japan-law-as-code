@@ -152,6 +152,9 @@ test('費用や期間の推測、本人以外の車、見込みや否定の取�
   assert.equal(facts('licproof', 'すべて自主返納して5年です。').span, undefined)
   assert.equal(facts('licproof', 'すべて自主返納して4年です。').span, 'inside')
   assert.deepEqual(facts('licaddress', '住所変更と氏名変更の届出をしたい'), {})
+  for (const q of ['住所・氏名・本籍の変更届', '住所と氏名を変更しました', '名字や本籍変更の手続'])
+    assert.deepEqual(facts('licaddress', q), {}, q)
+  for (const rule of licenceRules) assert.deepEqual(proposals(rule, rule.name), {}, rule.name)
   assert.deepEqual(facts('licreissue', '免許証を紛失したら何をすれば？'), {})
 })
 test('免許証の全選択肢で短い言い方を確認し、端数・概数と境目の申請日は聞き返す', () => {

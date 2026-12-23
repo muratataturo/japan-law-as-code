@@ -312,7 +312,12 @@ export function licenceFacts(id: string, question: string): Facts | undefined {
     if (/見つか|発見|再交付後|(?:紛失し|落とし|失くし|汚し|なくし|盗まれ|破損し)た(?:場合|ら)|身分証/.test(q))
       delete out.reason
   }
-  if (id === 'licaddress')
+  // A list such as "住所・氏名・本籍の変更" is not an answer to which
+  // one changed. Check independent mentions before attaching the verb.
+  if (
+    id === 'licaddress' &&
+    [/住所|引[っき]?越|転居/, /改姓|氏名|名前|苗字|名字/, /本籍/].filter((p) => p.test(q)).length === 1
+  )
     take(
       'change',
       one(q, {
