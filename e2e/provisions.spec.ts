@@ -19,6 +19,7 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
         await page.goto('./' + articleLink(key))
         await expect(page, key).toHaveTitle(c.label + ' | 条文ラボ')
         if (key === 'trafficOrder.17_3.1') {
+          await expect(page.getByRole('heading', { name: '放置違反金の額', level: 2 })).toBeVisible()
           const table = page.getByRole('table', { name: '放置違反金の額（円）' })
           await expect(table.locator('tbody td')).toHaveText([
             '27,000',

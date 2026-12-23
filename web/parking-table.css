@@ -18,7 +18,7 @@
   color: var(--brand);
   font-weight: 700;
 }
-.levy h3 {
+.levy :is(h2, h3) {
   font: 700 20px/1.45 var(--display);
   color: var(--ink);
   margin: 4px 0 0;
@@ -63,6 +63,8 @@
   text-align: left;
 }
 .levy-frame button {
+  /* Keep both text and background legible during a change of column. */
+  transition: none;
   border: 0;
   background: transparent;
   color: inherit;
@@ -180,7 +182,7 @@
   white-space: pre-line;
 }
 @container levy (max-width:420px) {
-  .levy h3 {
+  .levy :is(h2, h3) {
     font-size: 18px;
   }
   .levy-frame table,

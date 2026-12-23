@@ -17,9 +17,11 @@ const aliases = [
 export function ParkingTable({
   table,
   selected,
+  headingAs: Heading = 'h3',
 }: {
   table: NonNullable<Citation['relatedTable']>
   selected?: { column: number; amount: number }
+  headingAs?: 'h2' | 'h3'
 }) {
   const [column, setColumn] = useState<number | undefined>(selected?.column)
   const heading = useId()
@@ -28,7 +30,7 @@ export function ParkingTable({
       <header>
         <div>
           <small>道路交通法施行令　{table.title}</small>
-          <h3 id={heading}>放置違反金の額</h3>
+          <Heading id={heading}>放置違反金の額</Heading>
         </div>
         <span>1件あたり・円</span>
       </header>

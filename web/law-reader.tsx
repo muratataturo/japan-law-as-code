@@ -396,7 +396,7 @@ export function Reader({ entry, back }: { entry: IndexedParagraph; back: string 
               </button>
             </div>
             <StatuteText entry={entry} />
-            {c.relatedTable && <ParkingTable table={c.relatedTable} />}
+            {c.relatedTable && <ParkingTable table={c.relatedTable} headingAs="h2" />}
             <PeriodChange id={c.key} />
             <div className="page-citation">
               <p>
