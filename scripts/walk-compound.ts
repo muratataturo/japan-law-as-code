@@ -102,7 +102,8 @@ export async function walkCompound(page: Page, j: Journey) {
     }
     expect(actual.facts, e.id).toEqual(e.facts)
     const from = j.reuse?.[e.rule]
-    const link = from && sharing(from, e.rule)
+    const link = from && sharing(from, e.rule, e.facts)
+    if (from) expect(link, j.id + ' ' + e.rule + ' ' + from).toBeTruthy()
     if (link) {
       const keys = j.reuseKeys?.[e.rule] ?? link.keys
       expect(keys.length, j.id).toBeGreaterThan(0)
