@@ -1,3 +1,4 @@
+import { missingInsurer } from '../router/life.ts'
 import { unnamedRefund, unnamedEstate } from '../router/payment.ts'
 import { ambiguousWork, exclusionSetting } from './plan/work-situations.ts'
 import type { DetailPrompt } from './missing-details.ts'
@@ -51,6 +52,17 @@ const subjects = {
       ['家庭・近所', '家庭や近所での人間関係'],
     ],
     example: '同僚から仕事の連絡が来なくなった',
+  },
+  claimPlan: {
+    title: '受診時や装具を作ったとき、どの健康保険に入っていましたか？',
+    help: '当時の保険者によって、療養費の申請先や用意する書類が変わります。番号や病名は入力しないでください。',
+    label: '当時の医療保険',
+    values: [
+      ['市区町村の国保', '市区町村の国民健康保険', '住所地の市区町村で加入'],
+      ['勤務先の健康保険', '勤務先の健康保険', '協会けんぽや健康保険組合'],
+      ['後期高齢者医療', '後期高齢者医療制度', '広域連合の医療保険'],
+    ],
+    example: '共済組合に加入していました',
   },
   premium: {
     title: 'どの保険料についてですか？',
@@ -239,6 +251,7 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (missingInsurer(q)) return 'claimPlan'
   if (unnamedEstate(q)) return 'estateBill'
   if (unnamedRefund(q)) return 'refundNotice'
   if (
@@ -368,9 +381,16 @@ function subjectKey(question: string) {
   if (!question || question.length > 260 || question.includes(subjectJoin) || /\n補足　\S/.test(question))
     return
   const q = question.normalize('NFKC').replace(/\s/g, '')
+  // A past payment after sudden illness can be a reimbursement inquiry.
+  // Keep emergency cues for an ongoing event and for requests for help.
+  const subject =
+    /(?:支払|払|立て替え|負担し)(?:い?ました|った|た)/.test(q) &&
+    !/今も|緊急|今すぐ|助けて|救急|119|苦しい|意識が/.test(q)
+      ? q.replace(/急病で/g, '')
+      : q
   if (
     /第?[0-9一二三四五六七八九十百]+条|条文|条項|何条|判例|別件|もう(?:一|1)つの質問|急病|救急|詐欺|送金|事故|緊急|助けて|(?:など|や)ほかの/.test(
-      q,
+      subject,
     )
   )
     return
@@ -478,6 +498,8 @@ export function independentSubject(key: SubjectKey, other: string) {
 }
 
 const nextContext: Record<SubjectKey, string> = {
+  claimPlan:
+    '受診時の保険者、領収書、診療内容の明細などの有無を確認し、当時の保険者に申請方法を相談してください。',
   closure: '雇用されていたか、勤務先からの通知、退職日といつ何の支払いがあったかを確認してください。',
   workEnd: '誰と雇用契約を結び、誰がいつ何を伝えたか、通知や勤務表を確認してください。',
   people: '職場か学校か、相手との関係、いつからどんな出来事が続いたかを確認してください。',
@@ -527,7 +549,8 @@ export function notACalculation(text: string) {
     if (key === 'notice') return /出頭|弁明/.test(original)
     if (key === 'course' && supplied.detail !== '運転免許の更新時講習')
       return !/年齢|歳|誕生日|期間内|受けなければ/.test(original)
-    if (['certification', 'withholding', 'taxChange', 'arrears', 'estateBill'].includes(key)) return true
+    if (['claimPlan', 'certification', 'withholding', 'taxChange', 'arrears', 'estateBill'].includes(key))
+      return true
   }
   const q = text.normalize('NFKC').replace(/\s/g, '')
   if (

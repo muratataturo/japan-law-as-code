@@ -2793,5 +2793,166 @@
     "sha256": "b3fdd9358faffa50021950637af47f7f8545c51c7f4a620ef0ffd235cf66a1dc",
     "bytes": 14770,
     "checked": "2026-12-23"
+  },
+  "workingYouth": {
+    "title": "京都市　児童手当と就労・別居（問6）",
+    "url": "https://www.city.kyoto.lg.jp/hagukumi/page/0000322669.html",
+    "sha256": "006bcd8aef6471f74c50d8615718d3b35fdcba262d7ee0c2fa8a99a72cb3add8",
+    "bytes": 42274,
+    "checked": "2026-12-23"
+  },
+  "childOrder": {
+    "title": "津幡町　大学生年代の就職と多子加算",
+    "url": "https://www.town.tsubata.lg.jp/page/1742.html",
+    "sha256": "2ab2e0d46a1a13a0b703cea75f726c631c617f93ec683bbd0b32be720fd204c2",
+    "bytes": 19919,
+    "checked": "2026-12-23"
+  },
+  "separateChild": {
+    "title": "こども家庭庁　離婚協議中の児童手当と確認資料",
+    "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/faq/ippan2",
+    "sha256": "de1481613c2aa28440285056df0f52872b37cabe3a40dfc3b831ff2941430ee8",
+    "bytes": 59377,
+    "checked": "2026-12-23"
+  },
+  "afterHealth": {
+    "title": "協会けんぽ　退職後の3つの健康保険と申請先",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/001/",
+    "sha256": "d18036096923f3ba90a9175c2de66007319144fa6448dc63781b1829b3401f22",
+    "bytes": 34535,
+    "checked": "2026-12-23"
+  },
+  "joinLocalInsurance": {
+    "title": "静岡市　職場の健康保険や家族の扶養から外れたときの手続",
+    "url": "https://www.city.shizuoka.lg.jp/s8435/s000658.html",
+    "sha256": "a8f05c919b8e5041df6f30f5aa04bed292c889eaf03015ae4aca5bc5bd20ff29",
+    "bytes": 32035,
+    "checked": "2026-12-23"
+  },
+  "exitLocalInsurance": {
+    "title": "八街市　職場の健康保険に加入したときの国保の脱退",
+    "url": "https://www.city.yachimata.lg.jp/soshiki/10/51365.html",
+    "sha256": "00902f49cbdca9718c63799ed5d5e5f874e7a614a1d76637b4ca404536f9557f",
+    "bytes": 28452,
+    "checked": "2026-12-23"
+  },
+  "seniorWife": {
+    "title": "川口市　75歳になる会社員の被扶養者の健康保険",
+    "url": "https://www.city.kawaguchi.lg.jp/faq/kenko_kaigo/syogai/18029.html",
+    "sha256": "6a9eda37633e0d90708c10b6f09c0a15ec0bb5bb39c2216ea91df272a962dee9",
+    "bytes": 52832,
+    "checked": "2026-12-23"
+  },
+  "seniorMove": {
+    "title": "横浜市　75歳到達時の後期高齢者医療制度への加入",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/kenko-iryou/20211015171535412.html",
+    "sha256": "0b1910b0ad95545b93a2c67b739ae5c4d1dc809c750a2da1fbdbf3132c731221",
+    "bytes": 48796,
+    "checked": "2026-12-23"
+  },
+  "nhiAway": {
+    "title": "朝霞市　修学中の被保険者の特例（マル学）",
+    "url": "https://www.city.asaka.lg.jp/soshiki/59/marugaku.html",
+    "sha256": "29aeb9769a9ce97a34503b4d56b358701cfd4634373563a34c0b0939c507ade3",
+    "bytes": 17624,
+    "checked": "2026-12-23"
+  },
+  "nhiClaim": {
+    "title": "長岡京市　医療費の全額負担と治療用装具の療養費",
+    "url": "https://www.city.nagaokakyo.lg.jp/0000001530.html",
+    "sha256": "6e18f137e35b3753a1f92f38dc041cc8568cacf6b80c7864aa199c1fdde3b41e",
+    "bytes": 26760,
+    "checked": "2026-12-23"
+  },
+  "nhiOffice": {
+    "title": "厚生労働省　国民健康保険の加入・脱退の相談先",
+    "url": "https://www.mhlw.go.jp/stf/newpage_21539.html",
+    "sha256": "ce8dc0f6d5446f490a27df764dd665eeb31110a21d904702f7e72087f12cec6c",
+    "bytes": 103675,
+    "checked": "2026-12-23"
+  },
+  "careStart": {
+    "title": "ひたちなか市　65歳を迎えたときの介護保険料と納付方法",
+    "url": "https://www.city.hitachinaka.lg.jp/fukushi/kaigo/1005455/1005459.html",
+    "sha256": "4a15e54ac22a212e4a19152a8fe03fd04088a4aa9c37465be33638bdcc05e1f7",
+    "bytes": 53226,
+    "checked": "2026-12-23"
+  },
+  "mailMove": {
+    "title": "豊島区　郵送による転出届の例",
+    "url": "https://www.city.toshima.lg.jp/096/tetsuzuki/todokede/kiroku/1809081607.html",
+    "sha256": "55ff29c5fd85c946d6eea71c9310190d70df88f42ba36b724edf233b64cf228e",
+    "bytes": 24352,
+    "checked": "2026-12-23"
+  },
+  "beforeMove": {
+    "title": "明石市　新居に住み始める前の転入届・転居届",
+    "url": "https://www.city.akashi.lg.jp/shimin_kenkou/shimin_ka/faq/kurashi/jumin/023.html",
+    "sha256": "5a52149283c10e03b68eab4d3eacdf372521f06ce1b8c12afb5b57f6b9ea40d8",
+    "bytes": 35634,
+    "checked": "2026-12-23"
+  },
+  "kyokenRepay": {
+    "title": "協会けんぽ　立替払いと治療用装具の療養費",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/005/",
+    "sha256": "8f0c22d51d3936e480e09a11da4eb28a03329f2b0aaf6e369c37575b2ecc9a5a",
+    "bytes": 32550,
+    "checked": "2026-12-23"
+  },
+  "kyokenForm": {
+    "title": "協会けんぽ　療養費支給申請書と必要書類",
+    "url": "https://www.kyoukaikenpo.or.jp/application_form/benefit/002/index.html",
+    "sha256": "5e6915f76d2f925c85fdbf72de4f3d7fea5a51c7a042513db8226e121810d66e",
+    "bytes": 44180,
+    "checked": "2026-12-23"
+  },
+  "moveNewName": {
+    "title": "高石市　転入届と婚姻届を出す順序の違い",
+    "url": "https://www.city.takaishi.lg.jp/faq/kosekishomei/tennyukonin.html",
+    "sha256": "702895b2da5f990abbfb6ca9e1dada2df1429a15a8b2e26483e66146538b9569",
+    "bytes": 40117,
+    "checked": "2026-12-23"
+  },
+  "nhiTransfer": {
+    "title": "大阪市　引越しに伴う国民健康保険の手続き",
+    "url": "https://www.city.osaka.lg.jp/fukushi/page/0000369734.html",
+    "sha256": "4ae7392b33743c392134357dab26b9b92bdbb2d12c1bff518ab68dbc38c20a15",
+    "bytes": 35127,
+    "checked": "2026-12-23"
+  },
+  "seniorClaim": {
+    "title": "新宿区　後期高齢者医療の療養費と治療用装具",
+    "url": "https://www.city.shinjuku.lg.jp/hoken/koreiiryo01_002017.html",
+    "sha256": "30824fd6d86a3772e830d647fe88c10ccea8e952d110cd415abfd5c1eb9bf252",
+    "bytes": 75071,
+    "checked": "2026-12-23"
+  },
+  "kenpoEnds": {
+    "title": "協会けんぽ　任意継続の満了・再就職と資格喪失",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/009/",
+    "sha256": "aa167a8312f3b5d60ef4ffc26f7e34aefb658ac4aefddd62867ac7120336795f",
+    "bytes": 37747,
+    "checked": "2026-12-23"
+  },
+  "kenpoBack": {
+    "title": "協会けんぽ石川支部　退職時の資格確認書の返却",
+    "url": "https://www.kyoukaikenpo.or.jp/shibu/ishikawa/public_relations/010/index.html",
+    "sha256": "55dd60b5a82fc12b22a232d9f77d1e63d033fb5141f0ccfc1f632ce28b13ec6f",
+    "bytes": 41255,
+    "checked": "2026-12-23"
+  },
+  "careLate": {
+    "title": "さいたま市　介護保険料の滞納と給付制限",
+    "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110253.html",
+    "sha256": "1947084b16bf0fb4f6b9554784439eabe51540aa17f00a95876c41e9046dd913",
+    "bytes": 8853,
+    "checked": "2026-12-23"
+  },
+  "memberFamily": {
+    "title": "日本年金機構　健康保険の被扶養者と収入の確認方法",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html",
+    "sha256": "e090abd4c5550dfc0056e9797e5995ee5cc5c45a3ba6970a1161fc6773f319d3",
+    "bytes": 46959,
+    "checked": "2026-12-23"
   }
 }

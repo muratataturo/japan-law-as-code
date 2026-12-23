@@ -1,3 +1,4 @@
+import links from '../../../data/guide-links.json' with { type: 'json' }
 import { collectionIds } from '../../router/collection.ts'
 import { accidentIds } from '../../router/accident.ts'
 import { filingIds } from '../../router/filing.ts'
@@ -319,13 +320,13 @@ const notes: Record<string, Overview> = {
     'property.r3n24_5.7',
   ],
   movein: [
-    '国内の別の市区町村へ移ったら、実際に住み始めた日の翌日から数えて14日以内に、新住所の自治体へ届け出るのが原則です。',
+    '住み始める前に転入届は出せません。国内の別の市区町村へ移ったら、実際に住み始めた日の翌日から数えて14日以内に、新住所の自治体へ届け出るのが原則です。',
     'resident.22.1',
     'civil.138.1',
     'civil.140.1',
   ],
   movewithin: [
-    '同じ市区町村の中で住所を変えた場合は、実際に住み始めた日の翌日から数えて14日以内に届け出るのが原則です。',
+    '住み始める前に転居届は出せません。同じ市区町村の中で住所を変えた場合は、実際に住み始めた日の翌日から数えて14日以内に届け出るのが原則です。',
     'resident.23.1',
     'civil.138.1',
     'civil.140.1',
@@ -361,7 +362,7 @@ const notes: Record<string, Overview> = {
     'localTax.321_7.1',
   ],
   moveout: [
-    '別の市区町村へ移るときは、あらかじめ元の自治体に転出先や転出予定日などを届け出ます。転入届とは期限が異なります。',
+    '別の市区町村へ移るときは、あらかじめ元の自治体に転出先や転出予定日などを届け出ます。転入届とは期限が異なります。何日前から受け付けるかは転出元に確認してください。',
     'resident.24.1',
   ],
   household: [
@@ -399,7 +400,7 @@ const notes: Record<string, Overview> = {
     'health.193.1',
   ],
   voluntary: [
-    '退職前に継続2か月以上の加入が必要です。通常は退職翌日から20日以内に申し出ます。加入できる期間は原則2年で、就職や未納で資格を失う場合があります。',
+    '前の健康保険を任意継続する場合は、退職前に継続2か月以上の加入が必要です。通常は退職翌日から20日以内に申し出ます。加入できる期間は原則2年で、就職や未納で資格を失う場合があります。',
     'health.3.4',
     'health.36.1',
     'health.37.1',
@@ -407,12 +408,13 @@ const notes: Record<string, Overview> = {
     'health.38.1',
   ],
   nhi: [
-    '退職でほかの医療保険の対象から外れると、通常は退職翌日から国保に加入します。世帯主が原則14日以内に市区町村へ届け出ます。',
+    '退職後に任意継続や家族の扶養など、ほかの医療保険に入らない場合は通常、退職翌日から国保に加入します。世帯主が原則14日以内に住所地の市区町村へ届け出ます。資格喪失証明書などを確認してください。',
     'nationalHealth.5.1',
     'nationalHealth.6.1',
     'nationalHealth.7.1',
     'nationalHealth.9.1',
     'nationalHealthRules.3.1',
+    'health.3.7',
   ],
   copay: [
     '国保・健保の保険診療は就学前の子が原則2割、就学後は3割。70歳に達した月の翌月から74歳までは原則2割で、現役並み所得なら3割です。助成は別に確認します。',
@@ -431,8 +433,11 @@ const notes: Record<string, Overview> = {
     'seniorHealth.67.1',
   ],
   carecover: [
-    '通常、住所のある市区町村で65歳以上は第1号、40歳以上65歳未満の医療保険加入者は第2号被保険者です。介護サービスを受ける要件は別です。',
+    '通常、住所のある市区町村で65歳以上は第1号、40歳以上65歳未満の医療保険加入者は第2号被保険者です。第1号の保険料は原則、65歳の誕生日の前日が属する月からです。初めは納付書で納めることがあります。介護サービスの要件は別です。',
     'nursingInsurance.9.1',
+    'nursingInsurance.129.2',
+    'nursingInsurance.131.1',
+    'nursingInsurance.132.1',
   ],
   childamount: [
     '月額は第1子と第2子なら3歳の誕生月まで15,000円、翌月から高校生年代まで10,000円。第3子以降は30,000円です。年長のきょうだいを数える条件も確認します。',
@@ -442,15 +447,17 @@ const notes: Record<string, Overview> = {
     'childPay.9.3',
   ],
   childage: [
-    '児童手当は18歳に達した日以後の最初の3月31日までが対象です。監護相当・生計費負担などの条件を満たすきょうだいは22歳到達後の最初の年度末まで順位に含めます。',
+    '児童手当は18歳に達した日以後の最初の3月31日までが対象です。就職していても親が監護し、生計を同じくしていれば対象になり得ます。監護相当・生計費負担などの条件を満たすきょうだいは22歳到達後の最初の年度末まで順位に含めます。',
     'childPay.3.1',
+    'childPay.4.1',
     'childPay.6.2',
   ],
   childrequest: [
-    '児童手当は原則、申請した月の翌月分からです。こども家庭庁の案内では出生・転入などで申請が翌月になっても、異動日の翌日から15日以内なら申請月分から受け取れます。',
+    '児童手当は出生届とは別に、現住所の市区町村で認定請求します。公務員は原則勤務先です。支給は原則、申請した月の翌月分からです。こども家庭庁の案内では出生・転入などで申請が翌月になっても、異動日の翌日から15日以内なら申請月分から受け取れます。',
     'childPay.7.1',
     'childPay.8.2',
     'childPay.8.3',
+    'childPay.17.1',
   ],
   childmonth: [
     '通常、児童手当は偶数月に前月までの2か月分が支払われます。初回や実際の振込日は市区町村などの支給元で確認してください。',
@@ -1671,17 +1678,34 @@ const notes: Record<string, Overview> = {
     'company.309.2',
   ],
 }
+const lifeSources: Record<string, (keyof typeof links)[]> = {
+  movein: ['beforeMove'],
+  movewithin: ['beforeMove'],
+  nhi: ['afterHealth', 'joinLocalInsurance'],
+  voluntary: ['afterHealth'],
+  carecover: ['careStart'],
+  childage: ['workingYouth', 'childOrder'],
+}
 export function overview(id: string) {
   const rule = topicRule(id)
   if (!rule || !Object.hasOwn(notes, id)) throw Error('相談の概要が見つかりません。')
   const [summary, ...refs] = notes[id]
-  const guides = id === 'salary' ? [sources.pay, sources.local] : (rule.reading ?? [])
+  const guides =
+    id === 'salary'
+      ? [sources.pay, sources.local]
+      : [...(rule.reading ?? []), ...(lifeSources[id] ?? []).map((key) => links[key])]
   return { id, name: rule.name, summary, refs: refs.map(cite), guides }
 }
 
 // General questions can be answered without asking for personal facts. Keep a
 // concrete salary calculation on the fast path to the transparent estimate.
 export function showPrinciple(text: string, id: string) {
+  if (
+    ['movein', 'movewithin', 'moveout', 'childage', 'childrequest', 'voluntary', 'nhi', 'carecover'].includes(
+      id,
+    )
+  )
+    return true
   if (id === 'licshow' && /アプリ|暗証番号|専用端末/.test(text)) return true
   if (id === 'premium' && /深夜|夜勤/.test(text)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit', ...collectionIds].includes(id)) return true

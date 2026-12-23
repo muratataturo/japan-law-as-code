@@ -93,9 +93,18 @@
     "revision": "409AC0000000123_20261218_508AC0000000098",
     "articles": [
       "9",
+      "10",
+      "66",
+      "67",
+      "68",
+      "69",
+      "129",
+      "131",
+      "132",
+      "134",
       "135"
     ],
-    "paragraphs": 7,
-    "articlesSha256": "a0c513d5efce99b0caead1c59a5df95c386d43d906cf99437fa612fafda81a85"
+    "paragraphs": 47,
+    "articlesSha256": "986da2d530f9fe98f32479c326593fa5978b3c0403046a883dea4bf13470c314"
   }
 ]

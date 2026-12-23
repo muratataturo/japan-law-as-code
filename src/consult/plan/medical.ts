@@ -1,3 +1,4 @@
+import { lifeRequests } from '../../router/life.ts'
 // Decide which of the separate questions (amount, eligibility, deadline, payment)
 // is explicitly requested. Do not infer a recognition, income class or payer.
 const benefits = ['sick', 'maternity', 'baby']
@@ -9,7 +10,13 @@ const forms =
 const child = '児童手当'
 const singles = ['childrequest', 'childamount', 'childage', 'childmonth']
 const familyPay = /出産手当金|産休(?:中の)?手当|出産育児一時金|出産一時金/
-export function medicalTopics(s: string, topics: Map<string, string>, notices: string[], withheld: string[]) {
+export function medicalTopics(
+  s: string,
+  topics: Map<string, string>,
+  notices: string[],
+  withheld: string[],
+  life = lifeRequests(s),
+) {
   if (
     !/(?:医療|国保|健保|健康保険|けんぽ|保険診療|病院|後期高齢|任意継続|療養費|出産|産休|お産|傷病|介護保険|児童手当|標準報酬|報酬月額|休んだら)/.test(
       s,
@@ -114,10 +121,19 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
   ) {
     if (/(?:国保|国民健康保険).{0,5}加入する期限/.test(s) && /任意継続の保険料/.test(s)) drop('voluntary')
     else if (
+      !(
+        life.hints.has('voluntary') &&
+        life.hints.has('nhi') &&
+        /どこで|脱退|やめる|喪失手続/.test(s) &&
+        !/保険料|減免|保険税/.test(s)
+      ) &&
       !/加入期限|加入条件|[何0-9]+日以内|何か月以上|いつまでに|申出期限|加入の届出|切り?替えの?期限/.test(s)
     )
       drop('nhi', 'voluntary')
-    note('退職後の保険料の比較、減免や脱退の手続きは計算できません。通常の加入条件や届出期限を確認できます。')
+    if (!life.hints.has('nhi') && !life.guides.has('switch-health') && !life.stop.has('nhi'))
+      note(
+        '退職後の保険料の比較、減免や脱退の手続きは計算できません。通常の加入条件や届出期限を確認できます。',
+      )
   }
   if (/任意継続.{0,8}(?:終了|満了|喪失|やめ|から国保)/.test(s) && !/退職.{0,7}(?:翌日|時)/.test(s))
     drop('nhi', 'voluntary')
@@ -145,6 +161,7 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     drop('copay', 'seniorrate')
   if (
     topics.has('carecover') &&
+    !life.hints.has('carecover') &&
     /保険料|サービス|保険証|被保険者証|ケアマネ|要介護|認定申請|給付|保険施設|負担割合|更新/.test(s) &&
     !/何歳から(?:介護保険に)?入|加入年齢|加入条件|(?:第?[12]号).{0,11}(?:違い|年齢)|何号/.test(s)
   )
@@ -203,9 +220,11 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
       ) &&
       /加算|数え|含(?:め|ま)|カウント|対象に(?:なる|なり)|多子|何人目|第[3三]子/.test(s) &&
       !/所得制限|世帯主変更|受給者変更/.test(s)
-    if (olderChild) add('childage', child)
+    if (olderChild || life.guides.has('child-count')) add('childage', child)
     if (
-      (olderChild || /額改定.{0,20}(?:持ち物|書類|持参|添付|必要なもの|必要な物|持っていく)/.test(s)) &&
+      (olderChild ||
+        life.guides.has('child-count') ||
+        /額改定.{0,20}(?:持ち物|書類|持参|添付|必要なもの|必要な物|持っていく)/.test(s)) &&
       !/月額|いくら|何円|金額|支給額|計算|総額|試算/.test(s)
     )
       drop('childamount')
@@ -224,7 +243,7 @@ export function medicalTopics(s: string, topics: Map<string, string>, notices: s
     }
   }
   if (forms.test(s)) {
-    if (!/期限|加入条件|いつまで|何日以内|切り?替えの期限|何歳/.test(s))
+    if (!/期限|加入条件|いつまで|何日以内|切り?替えの期限|何歳/.test(s) && !life.hints.has('voluntary'))
       drop('voluntary', 'nhi', 'seniorcover', 'carecover')
     if (!/何割|申請期限|時効|何歳/.test(s)) drop('copay', 'seniorrate')
   }

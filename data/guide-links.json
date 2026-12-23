@@ -1570,5 +1570,97 @@
   "miniAfterDeath": {
     "title": "玉野市「亡くなっている人に軽自動車税の納税通知書が届いたのですが？」",
     "url": "https://www.city.tamano.lg.jp/soshiki/4/2452.html"
+  },
+  "workingYouth": {
+    "title": "京都市　児童手当と就労・別居（問6）",
+    "url": "https://www.city.kyoto.lg.jp/hagukumi/page/0000322669.html"
+  },
+  "childOrder": {
+    "title": "津幡町　大学生年代の就職と多子加算",
+    "url": "https://www.town.tsubata.lg.jp/page/1742.html"
+  },
+  "separateChild": {
+    "title": "こども家庭庁　離婚協議中の児童手当と確認資料",
+    "url": "https://www.cfa.go.jp/policies/kokoseido/jidouteate/faq/ippan2"
+  },
+  "afterHealth": {
+    "title": "協会けんぽ　退職後の3つの健康保険と申請先",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/001/"
+  },
+  "joinLocalInsurance": {
+    "title": "静岡市　職場の健康保険や家族の扶養から外れたときの手続",
+    "url": "https://www.city.shizuoka.lg.jp/s8435/s000658.html"
+  },
+  "exitLocalInsurance": {
+    "title": "八街市　職場の健康保険に加入したときの国保の脱退",
+    "url": "https://www.city.yachimata.lg.jp/soshiki/10/51365.html"
+  },
+  "seniorWife": {
+    "title": "川口市　75歳になる会社員の被扶養者の健康保険",
+    "url": "https://www.city.kawaguchi.lg.jp/faq/kenko_kaigo/syogai/18029.html"
+  },
+  "seniorMove": {
+    "title": "横浜市　75歳到達時の後期高齢者医療制度への加入",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/kenko-iryou/20211015171535412.html"
+  },
+  "nhiAway": {
+    "title": "朝霞市　修学中の被保険者の特例（マル学）",
+    "url": "https://www.city.asaka.lg.jp/soshiki/59/marugaku.html"
+  },
+  "nhiClaim": {
+    "title": "長岡京市　医療費の全額負担と治療用装具の療養費",
+    "url": "https://www.city.nagaokakyo.lg.jp/0000001530.html"
+  },
+  "nhiOffice": {
+    "title": "厚生労働省　国民健康保険の加入・脱退の相談先",
+    "url": "https://www.mhlw.go.jp/stf/newpage_21539.html"
+  },
+  "careStart": {
+    "title": "ひたちなか市　65歳を迎えたときの介護保険料と納付方法",
+    "url": "https://www.city.hitachinaka.lg.jp/fukushi/kaigo/1005455/1005459.html"
+  },
+  "mailMove": {
+    "title": "豊島区　郵送による転出届の例",
+    "url": "https://www.city.toshima.lg.jp/096/tetsuzuki/todokede/kiroku/1809081607.html"
+  },
+  "beforeMove": {
+    "title": "明石市　新居に住み始める前の転入届・転居届",
+    "url": "https://www.city.akashi.lg.jp/shimin_kenkou/shimin_ka/faq/kurashi/jumin/023.html"
+  },
+  "kyokenRepay": {
+    "title": "協会けんぽ　立替払いと治療用装具の療養費",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/benefit/005/"
+  },
+  "kyokenForm": {
+    "title": "協会けんぽ　療養費支給申請書と必要書類",
+    "url": "https://www.kyoukaikenpo.or.jp/application_form/benefit/002/index.html"
+  },
+  "moveNewName": {
+    "title": "高石市　転入届と婚姻届を出す順序の違い",
+    "url": "https://www.city.takaishi.lg.jp/faq/kosekishomei/tennyukonin.html"
+  },
+  "nhiTransfer": {
+    "title": "大阪市　引越しに伴う国民健康保険の手続き",
+    "url": "https://www.city.osaka.lg.jp/fukushi/page/0000369734.html"
+  },
+  "seniorClaim": {
+    "title": "新宿区　後期高齢者医療の療養費と治療用装具",
+    "url": "https://www.city.shinjuku.lg.jp/hoken/koreiiryo01_002017.html"
+  },
+  "kenpoEnds": {
+    "title": "協会けんぽ　任意継続の満了・再就職と資格喪失",
+    "url": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/009/"
+  },
+  "kenpoBack": {
+    "title": "協会けんぽ石川支部　退職時の資格確認書の返却",
+    "url": "https://www.kyoukaikenpo.or.jp/shibu/ishikawa/public_relations/010/index.html"
+  },
+  "careLate": {
+    "title": "さいたま市　介護保険料の滞納と給付制限",
+    "url": "https://www.city.saitama.lg.jp/faq/001/002/003/p110253.html"
+  },
+  "memberFamily": {
+    "title": "日本年金機構　健康保険の被扶養者と収入の確認方法",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20141202.html"
   }
 }

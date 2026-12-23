@@ -46,7 +46,13 @@ export function paymentWarning(q: string) {
   const live = now.test(s) || input.test(s)
   if (!live && (learn.test(s) || education.test(s))) return
   const alert = suspicious.test(s.replace(/詐欺(?:では|じゃ)な(?:い|かった)(?:と確認|ことが分か)/g, ''))
-  const refund = reimbursement.test(s)
+  const refund =
+    reimbursement.test(s) ||
+    (cashpoint.test(s) &&
+      caller.test(s) &&
+      /(?:療養費|医療費|治療費|診療費)(?:の|を|が|は)?.{0,10}(?:支払う|支給|受け取|振り?込む|戻る|返す|払い戻す)/.test(
+        s,
+      ))
   const directed = caller.test(s)
   const app = payApp.test(s) && refund
   const transfer =

@@ -10,8 +10,8 @@
     "calculated": 3633618
   },
   "examples": 2643,
-  "exampleDigest": "b245081fe50df821c2c10e6b8d2db1c80a317d7d46b0833bb73e230cdeb452f3",
-  "scenariosHash": "926e3cea95b114c3d324f90978a78627c250b64271e07386df581c34ea055d3a",
+  "exampleDigest": "2d68fe09d697cd90033d0d4471dc8b665c91378c6eb94656dd9588cc601f3129",
+  "scenariosHash": "7070db52a5fce9bcc0e2c808ed0313c5d62ca2995385f5d912096e13129b5584",
   "results": [
     {
       "rule": "wage",
