@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { inspectConsultation, recording, type Trace } from '../src/consult/inspection.ts'
+import { decide } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { replay } from '../src/receipt.ts'
 import { engineId } from '../scripts/engine-id.ts'
@@ -10,7 +11,7 @@ const sample = (id: string) => recording.rows.find((item) => item.id === id)!
 test('公開事例の全件で、質問の順序・回答の有無・条文・判定ログを復元できる', async () => {
   const ids = recording.rows.map((row) => row.id).sort()
   assert.deepEqual(ids, examples.map((e) => e.id).sort())
-  assert.equal(new Set(ids).size, 3267)
+  assert.equal(new Set(ids).size, 3332)
   const totals = { receipt: 0, input: 0, combination: 0, choice: 0 }
   let turns = 0,
     reviewed = 0,
@@ -49,12 +50,18 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
             'legalcare-before',
             'legalcare-settled',
             'carepriority-before',
-            'resexit-absent',
-            'resexit-may',
+            'wardencard-young',
+            'wardencard-hit',
+            'wardenwork-display',
+            'wardencorp-cancel',
+            'wardencorp-officer',
+            'wardencorp-equipment',
+            'wardencorp-team',
           ].includes(row.id)
-        )
-          assert.equal(row.status, 'unmet')
-        else assert.equal(row.status, 'review')
+        ) {
+          assert.equal(row.status, 'unmet', row.id)
+          assert.deepEqual(res.decision, decide(e.rule, e.facts), row.id)
+        } else assert.equal(row.status, 'review', row.id)
         early++
         omitted += res.omitted.length
         assert.ok(res.omitted.every((key) => !row.questions.includes(key)))
@@ -71,11 +78,11 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       }
     }
   }
-  assert.deepEqual(totals, { receipt: 2809, input: 381, combination: 62, choice: 15 })
+  assert.deepEqual(totals, { receipt: 2868, input: 387, combination: 62, choice: 15 })
   assert.deepEqual(totals, recording.totals)
   assert.deepEqual(
     { turns, reviewed, missing, early, omitted },
-    { turns: 8149, reviewed: 607, missing: 360, early: 32, omitted: 54 },
+    { turns: 8330, reviewed: 619, missing: 366, early: 40, omitted: 71 },
   )
 })
 
