@@ -73,6 +73,11 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
     [
+      'renewwindow',
+      '運転免許の更新はいつから？今回の誕生日は令和8年11月23日。',
+      { anniversary: '2026-11-23' },
+    ],
+    [
       'resplace',
       '令和8年1月2日に転居。令和8年度の住民税はどこに払う？',
       { moved: '2026-01-02', fiscal: 2026 },
@@ -230,7 +235,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 74)
+  assert.equal(checked.size, 75)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

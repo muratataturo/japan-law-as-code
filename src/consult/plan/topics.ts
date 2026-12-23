@@ -1,4 +1,5 @@
 import { shopIssue } from '../../router/consumer-safety.ts'
+import { licenceContext, renewalIds, renewalRequests } from '../../router/renewal.ts'
 import { incidentStatement, incidentNotice, certificateInquiryOnly, proofIds } from '../../router/incident.ts'
 import { serviceScope } from '../../router/services.ts'
 import { accidentScope } from './accident.ts'
@@ -146,6 +147,9 @@ export function topicsFor(question: string): Intake {
   }
   spokenTopics(s, topics, add, notices)
   calendarTopics(s, topics, add, notices)
+  // The licence has its own holiday and expiry rules. Only keep a
+  // separate civil-law period when the question also asks about it.
+  if (licenceContext(s) && !/民法|民事|契約期間|初日不算入|期間計算/.test(s)) topics.delete('period')
   if (/相続|遺産|亡くな/.test(s)) {
     const split = s.match(/取り分|分け方|分ければ|相続の割合|どう分け/)
     if (split) add('inheritance', split[0])
@@ -221,6 +225,7 @@ export function topicsFor(question: string): Intake {
     topics.delete('inheritance')
   for (const rule of [...rules, salary]) {
     const i = s.indexOf(rule.name)
+    if (i >= 0 && renewalIds.has(rule.id) && !renewalRequests(s).has(rule.id)) continue
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
   const withheld: string[] = skipSalary ? ['salary'] : []

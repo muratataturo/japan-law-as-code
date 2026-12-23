@@ -626,6 +626,45 @@ const prompts: Record<string, Record<string, string>> = {
     benefitDay: 'どの日の給付を確認しますか？',
     dailyBasis: '算定された休業給付基礎日額はいくらですか？',
   },
+  renewwindow: {
+    channel: '住所地で更新しますか？ 他の都道府県を経由しますか？',
+    anniversary: '今回の期限直前の誕生日は何年何月何日ですか？ 生まれた年は入力不要です。',
+  },
+  renewterm: {
+    category: '今回の通知に記載された運転者区分はどれですか？',
+    renewal: '通常の更新期間内に手続しますか？',
+    renewAge: '有効期限直前の誕生日で何歳になりますか？',
+  },
+  renewsenior: {
+    deadlineAge: '今回の更新期間の満了日に何歳ですか？',
+    equivalent: '認定講習などの法定の例外に該当しますか？',
+  },
+  renewmind: {
+    deadlineAge: '今回の更新期間の満了日に何歳ですか？',
+    exempt: '認知機能検査の免除を確認しましたか？',
+  },
+  renewskill: {
+    deadlineAge: '今回の更新期間の満了日に何歳ですか？',
+    vehicleClass: '普通自動車を運転できる免許を持っていますか？',
+    trigger: '運転技能検査の対象となる違反歴について確認しましたか？',
+  },
+  renewaway: {
+    notice: '今回の更新通知にある運転者区分はどれですか？',
+    limit: '経由申請を制限する条件や前回の免許の失効・再取得はありますか？',
+    operation: '更新と同時に、ほかの手続や持ち方の変更もしますか？',
+  },
+  renewearly: {
+    reason: '更新期間より前に手続したい理由は何ですか？',
+    difficult: 'その理由で、更新期間中に適性検査を受けるのが難しいですか？',
+  },
+  renewpair: {
+    requested: '現在2枚持ちですか？ どちらの免許証を更新しますか？',
+    timing: '両方の更新を同時に申請しますか？',
+  },
+  renewexpire: {
+    held: '免許の期限直前にはどの免許証を持っていましたか？',
+    completed: '期限までに更新を受けたのはどれですか？',
+  },
   crashcase: {
     traffic: '道路でどんな交通が関係しましたか？',
     loss: 'けがや物の破損はありますか？',

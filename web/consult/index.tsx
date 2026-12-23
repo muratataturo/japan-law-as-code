@@ -43,6 +43,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { RenewalHeadline, RenewalResult } from './renewal-result.tsx'
 import { IncidentResult } from './incident-result.tsx'
 import { ServiceResult } from './service-result.tsx'
 import { CutComparison } from './cut-comparison.tsx'
@@ -241,36 +242,44 @@ function Closing({
       <SalaryResult comparison={comparison} session={session} edit={edit} open={open} national={national} />
     )
   }
+  const expired = rule.id === 'renewexpire' && decision.values.lapsed === 1
   const failedCondition =
     decision.status === 'calculated' &&
     mobilityIds.has(rule.id) &&
     ['eligible', 'qualifies', 'within', 'permitted'].some((key) => decision.values[key] === 0)
   return (
     <>
-      <div className={'ask-result tone-' + (failedCondition ? 'outside' : statusTone(decision.status))}>
-        {failedCondition ? (
+      <div
+        className={
+          'ask-result tone-' + (failedCondition || expired ? 'outside' : statusTone(decision.status))
+        }
+      >
+        {failedCondition || expired ? (
           <span className="badge">
             <TriangleAlert size={16} />
-            計算結果 ・ 条件を満たしません
+            {expired ? '期限までに未更新' : '計算結果 ・ 条件を満たしません'}
           </span>
         ) : (
           <StatusBadge
             value={decision.status}
             label={
-              (rule.id === 'powercheck' || rule.id === 'customercheck') && decision.status === 'calculated'
-                ? '3要素の確認結果'
-                : rule.id === 'wagecut'
-                  ? decision.status === 'unmet'
-                    ? '上限を超過'
-                    : decision.status === 'met'
-                      ? '両方とも上限内'
-                      : undefined
-                  : undefined
+              rule.id === 'renewexpire' && decision.status === 'unmet'
+                ? '未更新による失効に該当せず'
+                : (rule.id === 'powercheck' || rule.id === 'customercheck') &&
+                    decision.status === 'calculated'
+                  ? '3要素の確認結果'
+                  : rule.id === 'wagecut'
+                    ? decision.status === 'unmet'
+                      ? '上限を超過'
+                      : decision.status === 'met'
+                        ? '両方とも上限内'
+                        : undefined
+                    : undefined
             }
           />
         )}
         <h2 tabIndex={-1} data-ask-focus>
-          {decision.headline}
+          {rule.id === 'renewwindow' ? <RenewalHeadline decision={decision} /> : decision.headline}
         </h2>
         <p>
           {rule.id === 'break' &&
@@ -303,6 +312,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <RenewalResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
@@ -495,25 +505,27 @@ function Single({
             : '住民税の相談'
           : lookup?.lookup
             ? '条文の確認'
-            : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-              ? '道路・交通の相談'
-              : guides.length &&
-                  guides.every(
-                    (g) =>
-                      'employment' in g ||
-                      [
-                        'hours-limits',
-                        'leave-bonus',
-                        'dismissal-exception',
-                        'leave-hours',
-                        'overtime-form',
-                        'work-rules',
-                      ].includes(g.id),
-                  )
-                ? '仕事と賃金の相談'
-                : guides.length
-                  ? '手続と制度の案内'
-                  : 'テーマの確認'
+            : context?.subject === 'renewal'
+              ? '更新の相談'
+              : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+                ? '道路・交通の相談'
+                : guides.length &&
+                    guides.every(
+                      (g) =>
+                        'employment' in g ||
+                        [
+                          'hours-limits',
+                          'leave-bonus',
+                          'dismissal-exception',
+                          'leave-hours',
+                          'overtime-form',
+                          'work-rules',
+                        ].includes(g.id),
+                    )
+                  ? '仕事と賃金の相談'
+                  : guides.length
+                    ? '手続と制度の案内'
+                    : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&

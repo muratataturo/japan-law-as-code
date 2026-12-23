@@ -132,6 +132,18 @@ def compareHolidays (path : String) : IO Unit := do
         let due := firstOfMonth (filingMonth m d length + 1) - 1
         let next := if due ≥ stop then 0 else (firstOpen closed due (stop-due)).getD 0
         emit (if length = 4 then "leavefile" else "carefile") [beginDay,due,next]
+  -- Explicit adjacent months, including an unsupported month at each edge.
+  -- The usual counter window and the specially shortened non-local one differ.
+  for m in [2022*12-1:2028*12+1] do
+    for d in [1:monthSize m + 1] do
+      let birthday := firstOfMonth m + d - 1
+      let first := firstOfMonth (m-1) + d - 1
+      let due := firstOfMonth (m+1) + d - 1
+      let adjusted := if d > monthSize (m-1) ∨ d > monthSize (m+1) ∨ due < start ∨ due ≥ stop then 0
+        else (firstOpen closed due (stop-due)).getD 0
+      for channel in [:4] do
+        let limit := renewalEnd channel birthday adjusted
+        emit "renewwindow" [birthday,channel,if limit = 0 then 0 else first,limit]
   for endDay in [start:stop] do
     let court := (firstOpen closed endDay (stop-endDay)).getD 0
     let civil := (firstOpen notTrading endDay (stop-endDay)).getD 0
@@ -927,3 +939,30 @@ def main (args : List String) : IO Unit := do
     for b in [:3] do
       for c in [:3] do
         emit "crashnet" [a,b,c,incidentOnline a b c]
+  for a in [:4] do
+    for b in [:3] do
+      for c in [:4] do
+        emit "renewterm" [a,b,c,licenceYears a b c]
+  for a in [:4] do
+    for b in [:3] do
+      emit "renewsenior" [a,b,licenceCourse a b]
+  for a in [:4] do
+    for b in [:3] do
+      emit "renewmind" [a,b,licenceMind a b]
+  for a in [:4] do
+    for b in [:3] do
+      for c in [:3] do
+        emit "renewskill" [a,b,c,licenceSkill a b c]
+  for a in [:5] do
+    for b in [:4] do
+      for c in [:5] do
+        emit "renewaway" [a,b,c,licenceAway a b c]
+  for a in [:7] do
+    for b in [:3] do
+      emit "renewearly" [a,b,licenceEarly a b]
+  for a in [:4] do
+    for b in [:3] do
+      emit "renewpair" [a,b,licenceBoth a b]
+  for a in [:4] do
+    for b in [:5] do
+      emit "renewexpire" [a,b,licenceLapsed a b]

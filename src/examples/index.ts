@@ -7,6 +7,7 @@ import { insuranceExamples } from './insurance.ts'
 import { workplaceExamples } from './workplace.ts'
 import { residentExamples } from './resident.ts'
 import { familyChangeExamples } from './familyChange.ts'
+import { renewalExamples } from './renewal.ts'
 import { incidentExamples } from './incident.ts'
 import { servicesExamples } from './services.ts'
 import { accidentExamples } from './accident.ts'
@@ -33,6 +34,7 @@ export const examples = [
   ...moneyExamples,
   ...residentExamples,
   ...contractExamples,
+  ...renewalExamples,
   ...incidentExamples,
   ...servicesExamples,
   ...publishedExamples,

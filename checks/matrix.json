@@ -1,17 +1,17 @@
 {
-  "engineId": "edc44a716aac5bfb35a95262ea9d6df24293655dee1f8234aee0a8728a4f52a0",
-  "overall": 8860692,
+  "engineId": "9bcb531b496b3c5713a92f98c57fa3c2bf77f343503c12b5af1d23920f288ca2",
+  "overall": 8870058,
   "counts": {
-    "unmet": 1990102,
-    "met": 3108647,
-    "review": 397278,
-    "missing": 10534,
-    "invalid": 239149,
-    "calculated": 3114982
+    "unmet": 1990191,
+    "met": 3108670,
+    "review": 400069,
+    "missing": 10555,
+    "invalid": 239205,
+    "calculated": 3121368
   },
-  "examples": 2086,
-  "exampleDigest": "0529a3454d4d679c3ad79a6ce3b0b8bdff4687b9dd4013b00d45a72a87f518d2",
-  "scenariosHash": "760b41ff01d9c4bec2060c357221ba6279d02c64534a8ea4a59b4de270bfc623",
+  "examples": 2186,
+  "exampleDigest": "5efb64d35baa65d651c2a04cf5a68c6bb432e72e9cdd7caa500b74c873181dc0",
+  "scenariosHash": "6bd9e02d0b058188fb1c1ed9f46e7c136eba116898694f6702a89e0dfe677c3d",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,242 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "renewwindow",
+      "source": "checks/renewal.ts",
+      "method": "2022〜2027年の全日と暦の境界を走査。内閣府の祝日表と土日・年末年始から別計算し、経由申請は書換えの申出で末日を区別。",
+      "rows": 9027,
+      "counts": {
+        "calculated": 6375,
+        "review": 2640,
+        "invalid": 10,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "invalid": 9016,
+        "missing": 9020
+      },
+      "sequenceHash": "f27e4dbaae8652e31b3bb682a98a08d3b049d56f9d86f304ad1a4ca492b778c6",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "traffic.101.1",
+        "traffic.101.2",
+        "traffic.101_2_2.1",
+        "traffic.101_2_2.2",
+        "traffic.101_2_2.3",
+        "traffic.95_6.1",
+        "traffic.95_6.3",
+        "trafficOrder.33_8.1"
+      ]
+    },
+    {
+      "rule": "renewterm",
+      "source": "checks/renewal.ts",
+      "method": "通常更新に関係する誕生日で達する年齢に直して有効年数の表を照合。運転者区分と手続の例外を組み合わせる。",
+      "rows": 60,
+      "counts": {
+        "calculated": 11,
+        "review": 39,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 51,
+        "invalid": 52
+      },
+      "sequenceHash": "c38d67a9f7f60f09f6d8cec0b8d9003944c1304ca5834642258c493f0267deee",
+      "refs": [
+        "traffic.95_6.1"
+      ]
+    },
+    {
+      "rule": "renewsenior",
+      "source": "checks/renewal.ts",
+      "method": "満了日の年齢4区分に、高齢者講習の例外3区分を掛け、例外を聞かない場合も検査。",
+      "rows": 20,
+      "counts": {
+        "unmet": 6,
+        "met": 2,
+        "review": 5,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 4,
+        "review": 6,
+        "missing": 14,
+        "invalid": 15
+      },
+      "sequenceHash": "a2b4833a7cd2b440a1472ef8ae56b89de1cc17a6741cc5f2e885bdcad729511e",
+      "refs": [
+        "traffic.101_4.1",
+        "trafficOrder.37_6_2.1"
+      ]
+    },
+    {
+      "rule": "renewmind",
+      "source": "checks/renewal.ts",
+      "method": "75歳未満の2区分、75歳以上と不明を、認知機能検査等の免除3区分と組み合わせる。",
+      "rows": 20,
+      "counts": {
+        "unmet": 8,
+        "met": 1,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 7,
+        "review": 9,
+        "missing": 14,
+        "invalid": 15
+      },
+      "sequenceHash": "c8d5fbc434e07fb522a849ffccce25ee0c179057f92ee3439453c8f11d1d8685",
+      "refs": [
+        "traffic.101_4.2",
+        "trafficRules.29_2_3.1"
+      ]
+    },
+    {
+      "rule": "renewskill",
+      "source": "checks/renewal.ts",
+      "method": "年齢と免許種類、所定の違反歴で運転技能検査の対象者を確認。二輪のみなどのときは違反歴を省く。",
+      "rows": 48,
+      "counts": {
+        "unmet": 24,
+        "met": 1,
+        "review": 13,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 19,
+        "review": 21,
+        "missing": 39,
+        "invalid": 40
+      },
+      "sequenceHash": "a9f19bb84c4f630a4d6b8e150d86750a233fbc1857f42ea24c693ff41adb7d40",
+      "refs": [
+        "traffic.101_4.3",
+        "traffic.101_4.4",
+        "trafficOrder.37_6_3.1"
+      ]
+    },
+    {
+      "rule": "renewaway",
+      "source": "checks/renewal.ts",
+      "method": "通知の区分、特別な制限と同時手続の直積。はがきが手元にない状態を、通知の対象外だと断定しない。",
+      "rows": 113,
+      "counts": {
+        "met": 2,
+        "unmet": 36,
+        "review": 65,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 4,
+        "missing": 104,
+        "invalid": 105
+      },
+      "sequenceHash": "fa90b31eb4d707c3f7e6d7a193e53d9670e38f3544eb1a15d5bb94a43df7e3e6",
+      "refs": [
+        "traffic.101.3",
+        "traffic.101_2_2.1",
+        "trafficRules.29.6",
+        "trafficRules.29_2_2.1"
+      ]
+    },
+    {
+      "rule": "renewearly",
+      "source": "checks/renewal.ts",
+      "method": "海外旅行と政令の4区分を別々に検査。予定があっても期間中に受検できる場合を分ける。",
+      "rows": 29,
+      "counts": {
+        "met": 5,
+        "unmet": 9,
+        "review": 8,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 23,
+        "invalid": 24
+      },
+      "sequenceHash": "07a54dae5f3ac44215715fef0e9b33f4f389e421f31c5b738204e8ce34d43c56",
+      "refs": [
+        "traffic.101_2.1",
+        "trafficOrder.37_5.1",
+        "trafficRules.29_2.2"
+      ]
+    },
+    {
+      "rule": "renewpair",
+      "source": "checks/renewal.ts",
+      "method": "2枚とも更新、片方だけ更新、未確認を分けて、申請日が同じか異なるか不明かを照合。",
+      "rows": 21,
+      "counts": {
+        "met": 9,
+        "unmet": 1,
+        "review": 4,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 15,
+        "invalid": 16
+      },
+      "sequenceHash": "ea0a137b9cf93e27de7b8928bafe516c6ad45a2b654ac45e1bdc7fa92af5975e",
+      "refs": [
+        "traffic.101.7",
+        "traffic.101_2.5",
+        "trafficRules.29.10"
+      ]
+    },
+    {
+      "rule": "renewexpire",
+      "source": "checks/renewal.ts",
+      "method": "保有媒体と更新した媒体の全組を照合。保有状態を変更した可能性と、どの更新も受けない場合を区別。",
+      "rows": 28,
+      "counts": {
+        "met": 3,
+        "review": 13,
+        "unmet": 5,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 2,
+        "unmet": 3,
+        "missing": 22,
+        "invalid": 23
+      },
+      "sequenceHash": "9aaa80da01d397246e5042a3d565a9a40887b9f1cb3acfafaa1226da65edf498",
+      "refs": [
+        "traffic.101.7",
+        "traffic.105.1",
+        "traffic.64.1"
       ]
     },
     {

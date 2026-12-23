@@ -22,6 +22,10 @@ import {
   compareDownload,
   seniorPage,
   nhiPage,
+  injuryDeniedGuide,
+  injuryPayGuide,
+  reportGuide,
+  workplaceGuide,
   benefitPeriodPage,
   careBenefitPage,
   injuryPortal,
@@ -172,6 +176,33 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.equal(guide(28), undefined)
   assert.equal(guide(30), undefined)
   assert.notDeepEqual(guide(29, alt.replace('休憩', '退職')), seniorInfo)
+  for (const [url, prefix, count] of [
+    [injuryDeniedGuide, '', 0],
+    [injuryPayGuide, '', 1],
+    [reportGuide, '', 5],
+    [workplaceGuide, '\r\n\r\n', 1],
+  ] as const) {
+    const bytes = Buffer.from(prefix + alt + '&nbsp;'.repeat(count))
+    const expected = fingerprint(Buffer.from(prefix + base + '&#160;'.repeat(count)))
+    assert.deepEqual(restoreBreakTemplate(url, bytes), expected)
+    assert.equal(restoreBreakTemplate(url + '?different', bytes), undefined)
+    assert.equal(restoreBreakTemplate(url, Buffer.concat([bytes, Buffer.from('&nbsp;')])), undefined)
+    assert.equal(
+      restoreBreakTemplate(url, Buffer.from((prefix ? '' : '\r\n\r\n') + alt + '&nbsp;'.repeat(count))),
+      undefined,
+    )
+    const changed = Buffer.from(prefix + alt.replace('時間', '時間外') + '&nbsp;'.repeat(count))
+    assert.equal(
+      compareDownload(
+        expected,
+        fingerprint(changed),
+        undefined,
+        undefined,
+        restoreBreakTemplate(url, changed),
+      ),
+      'changed',
+    )
+  }
   const nhi = Buffer.from(alt + '&nbsp;')
   const nhiBase = fingerprint(Buffer.from(base + '&#160;'))
   assert.deepEqual(restoreBreakTemplate(nhiPage, nhi), nhiBase)

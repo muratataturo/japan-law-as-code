@@ -1405,6 +1405,406 @@ export const parentBenefitExamples: ConsultExample[] = [
     fields: { shortpay: { baseMonth: 300000, shortWage: 280000 } },
   },
 ]
+export const expiredTripExamples: ConsultExample[] = [
+  {
+    question:
+      '運転免許が期限切れです。更新を忘れたら失効しますか？自分で自転車に乗るときのヘルメットの努力義務も教えて。',
+    expected: ['renewexpire', 'helmet'],
+    fields: {
+      renewexpire: {
+        held: null,
+        completed: null,
+      },
+      helmet: {
+        role: null,
+      },
+    },
+  },
+]
+
+export const renewalExamples: ConsultExample[] = [
+  {
+    question: '運転免許の満了日に75歳です。高齢者講習、認知機能検査、運転技能検査はそれぞれ必要ですか？',
+    expected: ['renewsenior', 'renewmind', 'renewskill'],
+    fields: {
+      renewsenior: {
+        deadlineAge: 'elder',
+        equivalent: null,
+      },
+      renewmind: {
+        deadlineAge: 'elder',
+        exempt: null,
+      },
+      renewskill: {
+        deadlineAge: 'elder',
+        vehicleClass: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question: '免許更新の有効期限当日に74歳。認知検査と運転技能検査、高齢者講習の条件を教えて。',
+    expected: ['renewmind', 'renewskill', 'renewsenior'],
+    fields: {
+      renewmind: {
+        deadlineAge: 'senior',
+        exempt: null,
+      },
+      renewskill: {
+        deadlineAge: 'senior',
+        vehicleClass: null,
+        trigger: null,
+      },
+      renewsenior: {
+        deadlineAge: 'senior',
+        equivalent: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の更新期間の満了日に69歳です。高齢者講習と認知機能検査の両方を受ける必要はある？',
+    expected: ['renewsenior', 'renewmind'],
+    fields: {
+      renewsenior: {
+        deadlineAge: 'young',
+        equivalent: null,
+      },
+      renewmind: {
+        deadlineAge: 'young',
+        exempt: null,
+      },
+    },
+  },
+  {
+    question:
+      '運転免許は通常の更新です。今回の誕生日で70歳。更新通知には優良と記載。更新後は何年有効で高齢者講習は必要？',
+    expected: ['renewterm', 'renewsenior'],
+    fields: {
+      renewterm: {
+        category: 'excellent',
+        renewal: 'usual',
+        renewAge: 'through70',
+      },
+      renewsenior: {
+        deadlineAge: null,
+        equivalent: null,
+      },
+    },
+  },
+  {
+    question:
+      '普通免許の更新通知は一般です。今回の誕生日で71歳になります。通常更新です。有効年数と高齢者講習が必要かを知りたい。',
+    expected: ['renewterm', 'renewsenior'],
+    fields: {
+      renewterm: {
+        category: 'ordinary',
+        renewal: 'usual',
+        renewAge: 'at71',
+      },
+      renewsenior: {
+        deadlineAge: null,
+        equivalent: null,
+      },
+    },
+  },
+  {
+    question: '更新の年の誕生日に72歳です。運転免許の更新後の有効年数と、認知機能検査は対象か教えて。',
+    expected: ['renewterm', 'renewmind'],
+    fields: {
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: 'over71',
+      },
+      renewmind: {
+        deadlineAge: null,
+        exempt: null,
+      },
+    },
+  },
+  {
+    question: '今回の更新通知は初回です。免許の更新後は何年有効？他県で更新できますか？',
+    expected: ['renewterm', 'renewaway'],
+    fields: {
+      renewterm: {
+        category: 'other',
+        renewal: null,
+        renewAge: null,
+      },
+      renewaway: {
+        notice: 'other',
+        limit: null,
+        operation: null,
+      },
+    },
+  },
+  {
+    question: '免許の更新通知に一般と記載。経由申請での更新は可能？更新できる期間はいつからいつまで？',
+    expected: ['renewaway', 'renewwindow'],
+    fields: {
+      renewaway: {
+        notice: 'ordinary',
+        limit: null,
+        operation: null,
+      },
+      renewwindow: {
+        channel: null,
+        anniversary: null,
+      },
+    },
+  },
+  {
+    question: 'マイナ免許証で他県を経由して免許更新できる？今回の誕生日は2026年3月3日。更新期間はいつまで？',
+    expected: ['renewaway', 'renewwindow'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      renewwindow: {
+        channel: null,
+        anniversary: '2026-03-03',
+      },
+    },
+  },
+  {
+    question: '従来の免許証を県外で更新したい。更新期限は？今回の誕生日は令和8年11月29日。',
+    expected: ['renewaway', 'renewwindow'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      renewwindow: {
+        channel: null,
+        anniversary: '2026-11-29',
+      },
+    },
+  },
+  {
+    question: '運転免許を住所地で更新します。今回の誕生日は2026-11-29。更新期間と更新後の有効年数を教えて。',
+    expected: ['renewwindow', 'renewterm'],
+    fields: {
+      renewwindow: {
+        channel: 'local',
+        anniversary: '2026-11-29',
+      },
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: null,
+      },
+    },
+  },
+  {
+    question: '免許の更新期間と更新後の有効年数は？今回の誕生日は2026年3月31日。',
+    expected: ['renewwindow', 'renewterm'],
+    fields: {
+      renewwindow: {
+        channel: null,
+        anniversary: '2026-03-31',
+      },
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の更新。今回の誕生日は2026年2月28日。更新はいつから？高齢者講習の対象年齢は？',
+    expected: ['renewwindow', 'renewsenior'],
+    fields: {
+      renewwindow: {
+        channel: null,
+        anniversary: '2026-02-28',
+      },
+      renewsenior: {
+        deadlineAge: null,
+        equivalent: null,
+      },
+    },
+  },
+  {
+    question: '今は74歳です。免許更新で運転技能検査と認知機能検査は必要ですか。',
+    expected: ['renewskill', 'renewmind'],
+    fields: {
+      renewskill: {
+        deadlineAge: null,
+        vehicleClass: null,
+        trigger: null,
+      },
+      renewmind: {
+        deadlineAge: null,
+        exempt: null,
+      },
+    },
+  },
+  {
+    question: '二輪免許だけの人が更新する時、認知機能検査と技能検査はどうなりますか。',
+    expected: ['renewmind', 'renewskill'],
+    fields: {
+      renewmind: {
+        deadlineAge: null,
+        exempt: null,
+      },
+      renewskill: {
+        deadlineAge: null,
+        vehicleClass: null,
+        trigger: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の更新のため高齢者講習の例外を確認中です。認知機能検査の免除は？',
+    expected: ['renewsenior', 'renewmind'],
+    fields: {
+      renewsenior: {
+        deadlineAge: null,
+        equivalent: null,
+      },
+      renewmind: {
+        deadlineAge: null,
+        exempt: null,
+      },
+    },
+  },
+  {
+    question: '免許証の2枚持ちです。両方更新するとき同時申請が必要？他県で更新できるかも確認したい。',
+    expected: ['renewpair', 'renewaway'],
+    fields: {
+      renewpair: {
+        requested: null,
+        timing: null,
+      },
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+    },
+  },
+  {
+    question: 'マイナ免許証と従来の免許証を別々に更新できる？更新期間も知りたい。',
+    expected: ['renewpair', 'renewwindow'],
+    fields: {
+      renewpair: {
+        requested: null,
+        timing: null,
+      },
+      renewwindow: {
+        channel: null,
+        anniversary: null,
+      },
+    },
+  },
+  {
+    question: '海外赴任で免許更新を前倒しできますか？経由申請による免許更新の条件も知りたい。',
+    expected: ['renewearly', 'renewaway'],
+    fields: {
+      renewearly: {
+        reason: null,
+        difficult: null,
+      },
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+    },
+  },
+  {
+    question: '入院予定で免許の期間前更新はできますか。高齢者講習も必要ですか？',
+    expected: ['renewearly', 'renewsenior'],
+    fields: {
+      renewearly: {
+        reason: null,
+        difficult: null,
+      },
+      renewsenior: {
+        deadlineAge: null,
+        equivalent: null,
+      },
+    },
+  },
+  {
+    question: '他県で免許を更新できる？2枚持ちで両方更新するなら同時申請ですか。更新はいつまで？',
+    expected: ['renewaway', 'renewpair', 'renewwindow'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      renewpair: {
+        requested: null,
+        timing: null,
+      },
+      renewwindow: {
+        channel: null,
+        anniversary: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の通常の更新期間はいつですか？積雪が心配で期間前更新も検討しています。',
+    expected: ['renewwindow', 'renewearly'],
+    fields: {
+      renewwindow: {
+        channel: null,
+        anniversary: null,
+      },
+      renewearly: {
+        reason: null,
+        difficult: null,
+      },
+    },
+  },
+  {
+    question:
+      '運転免許の満了日に78歳です。高齢者講習と認知機能検査と運転技能検査が必要ですか？更新後は何年有効？',
+    expected: ['renewsenior', 'renewmind', 'renewskill', 'renewterm'],
+    fields: {
+      renewsenior: {
+        deadlineAge: 'elder',
+        equivalent: null,
+      },
+      renewmind: {
+        deadlineAge: 'elder',
+        exempt: null,
+      },
+      renewskill: {
+        deadlineAge: 'elder',
+        vehicleClass: null,
+        trigger: null,
+      },
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: null,
+      },
+    },
+  },
+  {
+    question: '今はゴールド免許です。更新後の有効年数と県外での経由更新ができるかを教えて。',
+    expected: ['renewterm', 'renewaway'],
+    fields: {
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: null,
+      },
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+    },
+  },
+]
+
 export const incidentExamples: ConsultExample[] = [
   {
     question: '自転車を避けた人が転んだ場合は非接触事故ですか。救護義務と警察への報告先も知りたい。',
@@ -4097,6 +4497,8 @@ export const compoundExamples = [
   ...roadDutyExamples,
   ...travelExamples,
   ...cycleExamples,
+  ...expiredTripExamples,
+  ...renewalExamples,
   ...incidentExamples,
   ...servicesExamples,
   ...accidentExamples,

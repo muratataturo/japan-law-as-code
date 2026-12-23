@@ -2940,4 +2940,121 @@ theorem online_incident_party (r f d : Nat) :
   unfold incidentOnline
   repeat' first | omega | split
 
+-- Driver licence renewal. Day 0 is an unavailable result in the post-2021 calendar.
+def renewalEnd (channel birthday adjusted : Nat) : Nat :=
+  if adjusted = 0 ∨ channel ≥ 3 then 0
+  else if channel = 1 then birthday else adjusted
+
+-- Except for years, codes 0/1/2 denote false/true/review.
+def licenceYears (group procedure age : Nat) : Nat :=
+  if procedure ≠ 0 ∨ group ≥ 3 then 2
+  else if group = 2 then 3
+  else if age = 0 then 5 else if age = 1 then 4 else if age = 2 then 3 else 2
+
+def licenceCourse (age exc : Nat) : Nat :=
+  if age = 0 then 0 else if age ≥ 3 ∨ exc ≥ 2 then 2 else if exc = 1 then 0 else 1
+
+def licenceMind (age exc : Nat) : Nat :=
+  if age < 2 then 0 else if age ≠ 2 ∨ exc ≥ 2 then 2 else if exc = 1 then 0 else 1
+
+def licenceSkill (age vehicle history : Nat) : Nat :=
+  if age ≥ 3 then 2 else if age ≤ 1 ∨ vehicle = 1 then 0
+  else if vehicle ≠ 0 ∨ history ≥ 2 then 2 else if history = 0 then 1 else 0
+
+def licenceAway (notice restriction op : Nat) : Nat :=
+  if notice ≥ 3 then 2 else if notice = 2 ∨ restriction = 1 then 0
+  else if restriction ≠ 0 ∨ op ≥ 3 then 2 else if op = 0 then 1 else 0
+
+def licenceEarly (reason difficulty : Nat) : Nat :=
+  if reason = 5 then 0 else if reason > 5 ∨ difficulty ≥ 2 then 2
+  else if difficulty = 0 then 1 else 0
+
+def licenceBoth (request timing : Nat) : Nat :=
+  if request ≥ 3 then 2 else if request ≥ 1 ∨ timing = 0 then 1
+  else if timing = 1 then 0 else 2
+
+def licenceLapsed (held done : Nat) : Nat :=
+  if held ≥ 3 ∨ done ≥ 4 then 2
+  else if done = 0 then 1 else if held = 2 ∨ done = held + 1 then 0 else 2
+
+theorem renewal_closed_limit (b d : Nat) :
+    renewalEnd 1 b (d + 1) = b := by
+  unfold renewalEnd
+  repeat' first | omega | split
+
+theorem renewal_myna_period (b d : Nat) :
+    renewalEnd 2 b d = d := by
+  unfold renewalEnd
+  repeat' first | omega | split
+
+theorem renewal_no_calendar (c b : Nat) :
+    renewalEnd c b 0 = 0 := by
+  unfold renewalEnd
+  repeat' first | omega | split
+
+theorem renewal_term_long (g p a : Nat) :
+    licenceYears g p a = 5 ↔ g < 2 ∧ p = 0 ∧ a = 0 := by
+  unfold licenceYears
+  repeat' first | omega | split
+
+theorem renewal_term_four (g p a : Nat) :
+    licenceYears g p a = 4 ↔ g < 2 ∧ p = 0 ∧ a = 1 := by
+  unfold licenceYears
+  repeat' first | omega | split
+
+theorem renewal_term_three (g p a : Nat) :
+    licenceYears g p a = 3 ↔ p = 0 ∧ (g = 2 ∨ g < 2 ∧ a = 2) := by
+  unfold licenceYears
+  repeat' first | omega | split
+
+theorem renewal_course_trigger (a x : Nat) :
+    licenceCourse a x = 1 ↔ (a = 1 ∨ a = 2) ∧ x = 0 := by
+  unfold licenceCourse
+  repeat' first | omega | split
+
+theorem renewal_check_mind (a x : Nat) :
+    licenceMind a x = 1 ↔ a = 2 ∧ x = 0 := by
+  unfold licenceMind
+  repeat' first | omega | split
+
+theorem renewal_practical_trigger (a v h : Nat) :
+    licenceSkill a v h = 1 ↔ a = 2 ∧ v = 0 ∧ h = 0 := by
+  unfold licenceSkill
+  repeat' first | omega | split
+
+theorem renewal_practical_unknown (h : Nat) :
+    licenceSkill 2 0 (h + 2) = 2 := by
+  unfold licenceSkill
+  repeat' first | omega | split
+
+theorem renewal_nonlocal (n r o : Nat) :
+    licenceAway n r o = 1 ↔ n ≤ 1 ∧ r = 0 ∧ o = 0 := by
+  unfold licenceAway
+  repeat' first | omega | split
+
+theorem renewal_absent_notice (r o : Nat) :
+    licenceAway 3 r o = 2 := by
+  unfold licenceAway
+  repeat' first | omega | split
+
+theorem renewal_prior (r d : Nat) :
+    licenceEarly r d = 1 ↔ r < 5 ∧ d = 0 := by
+  unfold licenceEarly
+  repeat' first | omega | split
+
+theorem renewal_at_once (t : Nat) :
+    licenceBoth 0 t = 1 ↔ t = 0 := by
+  unfold licenceBoth
+  repeat' first | omega | split
+
+theorem renewal_expired (h d : Nat) :
+    licenceLapsed h d = 1 ↔ h < 3 ∧ d = 0 := by
+  unfold licenceLapsed
+  repeat' first | omega | split
+
+theorem renewal_any_of_two (d : Nat) :
+    licenceLapsed 2 d = 0 ↔ 1 ≤ d ∧ d ≤ 3 := by
+  unfold licenceLapsed
+  repeat' first | omega | split
+
 end JapanLaw

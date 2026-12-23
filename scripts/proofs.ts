@@ -1297,6 +1297,89 @@ function compare(line: string) {
       }
       break
     }
+    case 'renewterm':
+    case 'renewsenior':
+    case 'renewmind':
+    case 'renewskill':
+    case 'renewaway':
+    case 'renewearly':
+    case 'renewpair':
+    case 'renewexpire': {
+      const vectors = Object.entries(
+        {
+          renewterm: {
+            category: 'excellent ordinary other unknown',
+            renewal: 'usual special unclear',
+            renewAge: 'through70 at71 over71 unclear',
+          },
+          renewsenior: { deadlineAge: 'young senior elder unclear', equivalent: 'no yes unclear' },
+          renewmind: { deadlineAge: 'young senior elder unclear', exempt: 'none reviewed unclear' },
+          renewskill: {
+            deadlineAge: 'young senior elder unclear',
+            vehicleClass: 'vehicle narrow unclear',
+            trigger: 'yes no unclear',
+          },
+          renewaway: {
+            notice: 'excellent ordinary other missing unclear',
+            limit: 'none physical reinstated unclear',
+            operation: 'plain address reissue alter unclear',
+          },
+          renewearly: {
+            reason: 'abroad care detained obligation nature other unclear',
+            difficult: 'yes no unclear',
+          },
+          renewpair: { requested: 'both card paper unclear', timing: 'same split unclear' },
+          renewexpire: { held: 'paper my both unclear', completed: 'none paper my both unclear' },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 1)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const check = (result: Record<string, number>) => assert.deepEqual(d.values, result, line)
+      if (code === 2) {
+        equal(d.status, 'review')
+        check({})
+      } else if (kind === 'renewterm') {
+        equal(d.status, 'calculated')
+        check({ years: code })
+      } else {
+        equal(d.status, code === 1 ? 'met' : 'unmet')
+        check({
+          [{
+            renewsenior: 'course',
+            renewmind: 'cognitive',
+            renewskill: 'practical',
+            renewaway: 'outside',
+            renewearly: 'early',
+            renewpair: 'concurrent',
+            renewexpire: 'lapsed',
+          }[kind]]: code,
+        })
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -1794,6 +1877,17 @@ function compare(line: string) {
       equal(entry.values.end, iso(Number(raw[5])))
       break
     }
+    case 'renewwindow': {
+      equal(raw.length, 4)
+      const channels = ['local', 'paper', 'my', 'unclear']
+      const field = getRule(kind)!.fields.channel
+      assert.ok(field.type === 'choice')
+      assert.deepEqual(Object.keys(field.choices), channels, line)
+      const d = decide(kind, { anniversary: iso(x), channel: channels[y] })
+      equal(d.status, u ? 'calculated' : 'review')
+      assert.deepEqual(d.values, u ? { first: iso(z), end: iso(u) } : {}, line)
+      break
+    }
     case 'holiday': {
       const end = iso(x)
       equal(decide(kind, { day: end }).values.kind, ['ordinary', 'national', 'substitute', 'bridge'][y])
@@ -2142,6 +2236,14 @@ try {
   assert.equal(counts.crashcert, 60)
   assert.equal(counts.crashyears, 15)
   assert.equal(counts.crashnet, 36)
+  assert.equal(counts.renewterm, 48)
+  assert.equal(counts.renewsenior, 12)
+  assert.equal(counts.renewmind, 12)
+  assert.equal(counts.renewskill, 36)
+  assert.equal(counts.renewaway, 100)
+  assert.equal(counts.renewearly, 21)
+  assert.equal(counts.renewpair, 12)
+  assert.equal(counts.renewexpire, 20)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)
@@ -2175,6 +2277,7 @@ try {
   assert.equal(counts.stoptype, 3 * 2 * 5)
   assert.equal(counts.zone, 1201 * 4)
   assert.equal(counts.clearance, 1201)
+  assert.equal(counts.renewwindow, (2191 + 62) * 4)
   assert.equal(counts.holiday, 2191)
   assert.equal(counts.period, 2191 * 6)
   assert.equal(counts.dual, 2191 * 6 * 2)

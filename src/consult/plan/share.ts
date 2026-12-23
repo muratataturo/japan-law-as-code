@@ -3,6 +3,9 @@ import type { Plan } from './index.ts'
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  ['renewsenior', 'renewmind', ['deadlineAge'], '同じ人の同じ免許更新で満了日の年齢が同じ場合'],
+  ['renewsenior', 'renewskill', ['deadlineAge'], '同じ人の同じ免許更新で満了日の年齢が同じ場合'],
+  ['renewmind', 'renewskill', ['deadlineAge'], '同じ人の同じ免許更新で満了日の年齢が同じ場合'],
   [
     'svcqual',
     'svcfee',
