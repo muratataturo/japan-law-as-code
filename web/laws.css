@@ -1037,6 +1037,23 @@
   }
 }
 
+.statute-grid.resident-readings table {
+  min-width: 32rem;
+  table-layout: fixed;
+}
+.statute-grid.resident-readings thead th:first-child {
+  width: 26%;
+}
+.statute-grid.resident-readings thead th:nth-child(2) {
+  width: 29%;
+}
+.resident-readings tbody th {
+  background: #f4f7f2;
+  color: var(--deep);
+}
+.resident-readings tbody + tbody tr:first-child > * {
+  border-top: 1px solid var(--line);
+}
 .statute-grid.replacement-grid table {
   min-width: 44em;
 }
