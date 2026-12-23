@@ -1,5 +1,6 @@
 import { taxGuidePages, taxGuideDigest } from '../scripts/city-guides.ts'
 import { test } from 'node:test'
+import { restorePoliceLinks } from '../scripts/police-links.ts'
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import {
@@ -23,6 +24,8 @@ import {
   seniorPage,
   nhiPage,
   injuryDeniedGuide,
+  injuryInsuranceGuide,
+  injuryWaitGuide,
   injuryPayGuide,
   reportGuide,
   workplaceGuide,
@@ -178,6 +181,8 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.notDeepEqual(guide(29, alt.replace('休憩', '退職')), seniorInfo)
   for (const [url, prefix, count] of [
     [injuryDeniedGuide, '', 0],
+    [injuryInsuranceGuide, '', 1],
+    [injuryWaitGuide, '', 0],
     [injuryPayGuide, '', 1],
     [reportGuide, '', 5],
     [workplaceGuide, '\r\n\r\n', 1],
@@ -522,4 +527,49 @@ test('厚労省の3ページで同じフォント定義の並び替えだけを�
       assert.ok(!deliveryOnly(expected, read(s)))
     assert.equal(deliveryDigest(url + '?preview', Buffer.from(raw)), undefined)
   }
+})
+
+test('警視庁の関連リンク欄だけを戻し、本文・外部リンク・対象外ページの変更を一致として扱わない', () => {
+  const url = 'https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html'
+  const frame = (items: string[]) =>
+    Buffer.from(
+      [
+        '本文',
+        '<div class="lorecommend lobgbox">',
+        '<h2><span class="lobox_img">このページを見ている人はこんなページも見ています</span></h2>',
+        '<ul>',
+        ...items,
+        '</ul>',
+        '</div>',
+        '末尾',
+      ].join('\n'),
+    )
+  const initial = [
+    '<li class="pagelinkin"><a href="/menkyo/koshin/web.html"> 運転免許更新手続の完全予約制について</a></li>',
+    '<li class="pagelinkin"><a href="/menkyo/oshirase/individual_number.html"> マイナンバーカードと運転免許証の一体化について</a></li>',
+    '<li class="pagelinkin"><a href="/menkyo/oshirase/update.html"> マイナンバーカード更新関連</a></li>',
+  ]
+  const stored = fingerprint(frame(initial))
+  const latest = [...initial].reverse()
+  const live = frame(latest)
+  const compare = (bytes: Buffer) =>
+    compareDownload(
+      stored,
+      fingerprint(bytes),
+      undefined,
+      undefined,
+      undefined,
+      undefined,
+      restorePoliceLinks(url, bytes),
+    )
+  assert.equal(compare(live), 'police-links')
+  assert.equal(compare(frame(initial)), 'identical')
+  for (const s of ['本文', '末尾', '<ul>', 'このページを見ている人'])
+    assert.equal(compare(Buffer.from(live.toString().replace(s, '追記' + s))), 'changed')
+  assert.equal(restorePoliceLinks(url, frame(latest.slice(1))), undefined)
+  assert.equal(restorePoliceLinks(url + '?other', live), undefined)
+  assert.equal(restorePoliceLinks(url.replace('keishicho', 'other'), live), undefined)
+  assert.equal(restorePoliceLinks(url, Buffer.concat([live, live])), undefined)
+  for (const link of ['https://example.org/', '//example.org/path', '/a/../', '/b/" name="'])
+    assert.equal(compare(Buffer.from(live.toString().replace('href="/', 'href="' + link))), 'changed')
 })

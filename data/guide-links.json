@@ -351,6 +351,58 @@
     "title": "警視庁　運転免許の有効期限を過ぎた方へ",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/"
   },
+  "licOverview": {
+    "title": "警察庁　マイナンバーカードと運転免許証の一体化",
+    "url": "https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html"
+  },
+  "licLost": {
+    "title": "警視庁　運転免許証の再交付",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/saikofu01.html"
+  },
+  "licUpdate": {
+    "title": "警視庁　紛失等による再交付と更新を同時に行う場合",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/saikofu02.html"
+  },
+  "licAddress": {
+    "title": "警視庁　免許の住所・氏名などが変わったとき",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html"
+  },
+  "licReturn": {
+    "title": "警察庁　自主返納と運転経歴証明書",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html"
+  },
+  "licPartial": {
+    "title": "警察庁　運転免許の一部取消し",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/partial_revocation.html"
+  },
+  "licTokyo": {
+    "title": "警視庁　運転免許証の自主返納と運転経歴証明書",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html"
+  },
+  "licProof": {
+    "title": "警視庁　失効後の運転経歴証明書等の手続",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/jisyu_hennou/shikko_kohu.html"
+  },
+  "licPIN": {
+    "title": "警視庁　ICカード免許証の暗証番号の照会と解除",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/menkyo_annai/ic.html"
+  },
+  "licSix": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko01.html"
+  },
+  "licYear": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月を超え1年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko03.html"
+  },
+  "licBeyond": {
+    "title": "警視庁　やむを得ない理由があり失効から6か月を超え3年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko05.html"
+  },
+  "licPost": {
+    "title": "大阪府警察　更新連絡書の発送時期と予約",
+    "url": "https://www.police.pref.osaka.lg.jp/sodan/faq/kotsu/menkyo_yoyaku/10566.html"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2"

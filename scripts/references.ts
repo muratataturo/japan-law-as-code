@@ -1,3 +1,4 @@
+import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
@@ -14,6 +15,8 @@ import {
   childcarePage,
   nhiPage,
   injuryDeniedGuide,
+  injuryInsuranceGuide,
+  injuryWaitGuide,
   injuryPayGuide,
   reportGuide,
   workplaceGuide,
@@ -51,6 +54,8 @@ const sections = new Map<string, Fingerprint>()
 const reviewed: string[] = []
 const verifiedOrders = new Map<string, string[]>()
 const reordered: string[] = []
+const policeLinks = new Map<string, Fingerprint>()
+const recommendationDiff: string[] = []
 const cityTokens = new Map<string, Fingerprint>()
 const variants = new Map<string, Fingerprint>()
 const breakTemplates = new Map<string, Fingerprint>()
@@ -172,6 +177,8 @@ async function inspect(ref: Ref): Promise<Row> {
       const order = verifiedFaqOrder(ref.url, sample, section)
       if (order) verifiedOrders.set(ref.url, order)
     }
+    const police = restorePoliceLinks(ref.url, sample)
+    if (police) policeLinks.set(ref.url, police)
     const city = restoreCityToken(ref.url, sample)
     if (city) cityTokens.set(ref.url, city)
     const candidate = withoutTrailingScript(sample)
@@ -232,6 +239,7 @@ if (update) {
         wageTemplates.get(row.url),
         breakTemplates.get(row.url),
         cityTokens.get(row.url),
+        policeLinks.get(row.url),
       )
       assert.ok(
         result === 'identical' ||
@@ -240,6 +248,7 @@ if (update) {
               result === 'wage-template' ||
               result === 'break-template' ||
               result === 'city-token' ||
+              result === 'police-links' ||
               sameDelivery(base, row))),
         '既存の出典の変更は個別に確認してください ' + row.url,
       )
@@ -273,6 +282,7 @@ if (online) {
       wageTemplates.get(ref.url),
       breakTemplates.get(ref.url),
       cityTokens.get(ref.url),
+      policeLinks.get(ref.url),
     )
     if (result !== 'identical' && sameDelivery(ref, other)) {
       deliveries.push(ref.url)
@@ -317,6 +327,9 @@ if (online) {
         ref.url,
         other.sha256,
       )
+    } else if (result === 'police-links') {
+      recommendationDiff.push(ref.url)
+      console.warn('警視庁の関連リンク3件を保存版に戻すと全バイトが一致', ref.url, other.sha256)
     } else if (result === 'city-token') {
       deliveries.push(ref.url)
       console.warn('広島市FAQの末尾配信タグのcb値だけを復元すると全バイトが一致', ref.url, other.sha256)
@@ -334,7 +347,15 @@ if (online) {
           ? '厚生労働省の手続案内のHTMLに差分。既知のコメント11か所と空白文字参照' +
               (ref.url === reportGuide ? 5 : 1) +
               'か所を戻すと全バイトが一致'
-          : [injuryPortal, strikePortal, slidePortal, injuryDeniedGuide, injuryPayGuide].includes(ref.url)
+          : [
+                injuryPortal,
+                strikePortal,
+                slidePortal,
+                injuryDeniedGuide,
+                injuryInsuranceGuide,
+                injuryWaitGuide,
+                injuryPayGuide,
+              ].includes(ref.url)
             ? '厚生労働省のHTMLに差分。指定したページの端末向けコメントと空白の表記を復元すると全バイトが一致'
             : ref.url === seniorPage
               ? '後期高齢者医療の案内のHTMLに差分。既知のコメント9か所と空白文字参照11か所を戻すと全バイトが一致'
@@ -382,6 +403,7 @@ console.log({
           formatting.length -
           lunchChanges.length -
           deliveries.length -
+          recommendationDiff.length -
           different.length -
           reviewed.length -
           reordered.length,
@@ -391,6 +413,7 @@ console.log({
         wageTemplate: formatting,
         breakTemplate: lunchChanges,
         deliveryParameters: deliveries,
+        policeRecommendations: recommendationDiff,
         trailingScript: explained,
         changed: different,
       }

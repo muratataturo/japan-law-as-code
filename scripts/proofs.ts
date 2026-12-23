@@ -1380,6 +1380,122 @@ function compare(line: string) {
       }
       break
     }
+    case 'liccarry':
+    case 'licshow':
+    case 'licreissue':
+    case 'licfound':
+    case 'licaddress':
+    case 'licquit':
+    case 'licpartial':
+    case 'licproof':
+    case 'licagain':
+    case 'lictemp':
+    case 'licerasure': {
+      const vectors = Object.entries(
+        {
+          liccarry: {
+            vehicle: 'auto bicycle small unclear',
+            carried: 'paper my both image blank none unclear',
+          },
+          licshow: {
+            vehicle: 'auto bicycle small unclear',
+            demand: 'article incident private none unclear',
+            need: 'yes no unclear',
+          },
+          licreissue: {
+            form: 'paper both my inactive unclear',
+            reason: 'lost damage ic update photo condition other unclear',
+          },
+          licfound: { situation: 'replaced before lapsed revoked spent unclear' },
+          licaddress: {
+            change: 'address name domicile other',
+            form: 'paper both my unclear',
+            link: 'identity registry none unsure',
+          },
+          licquit: {
+            state: 'active suspension annul expired unclear',
+            bar: 'none limit novice young unknown',
+          },
+          licpartial: {
+            former:
+              'large mid semi ordinary heavy bigbike bike bigbus bus taxi heavysecond towsecond other unclear',
+            ask: 'large mid semi ordinary heavy small moped bike bus taxi tow other unclear',
+          },
+          licproof: {
+            endType: 'returned expired partial sanction unclear',
+            span: 'inside beyond unclear',
+            current: 'none active unclear',
+            bar: 'none excluded unclear',
+          },
+          licagain: {
+            gap: 'short middle long old unclear',
+            cause: 'timely ended absent old unclear',
+            bar: 'clear excluded unclear',
+            training: 'ready pending unclear',
+          },
+          lictemp: {
+            gap: 'short middle later unclear',
+            class: 'regular semi mid large narrow unclear',
+            bar: 'clear excluded unclear',
+          },
+          licerasure: {
+            event: 'revoked expired suspended ended other unclear',
+            kept: 'yes surrendered unclear',
+          },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      equal(raw.length, vectors.length + 1)
+      const inputs = Object.fromEntries(
+        vectors.map(([key, label], i) => {
+          const f = fields[key],
+            v = Number(raw[i])
+          if (!label) {
+            assert.equal(f.type, 'integer')
+            return [key, v]
+          }
+          const options = label.split(' ')
+          assert.ok(f.type === 'choice')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(v < options.length, line)
+          return [key, options[v]]
+        }),
+      )
+      const code = Number(raw[vectors.length])
+      const d = evaluate(kind, inputs)
+      byRule[kind] = (byRule[kind] ?? 0) + 1
+      const check = (result: Record<string, number>) => assert.deepEqual(d.values, result, line)
+      if (code === 2) {
+        equal(d.status, 'review')
+        check({})
+      } else if (kind === 'liccarry') {
+        equal(d.status, 'calculated')
+        if (code === 3) check({ required: 0 })
+        else check({ required: 1, carried: code })
+      } else {
+        equal(d.status, code === 1 ? 'met' : 'unmet')
+        check({
+          [{
+            licshow: 'presentation',
+            licreissue: 'request',
+            licfound: 'surrender',
+            licaddress: 'notify',
+            licquit: 'voluntary',
+            licpartial: 'listed',
+            licproof: 'proof',
+            licagain: 'waiver',
+            lictemp: 'provisional',
+            licerasure: 'erase',
+          }[kind]]: code,
+        })
+      }
+      break
+    }
     case 'wagecut':
     case 'workpenalty':
     case 'paydeduct':
@@ -2244,6 +2360,17 @@ try {
   assert.equal(counts.renewearly, 21)
   assert.equal(counts.renewpair, 12)
   assert.equal(counts.renewexpire, 20)
+  assert.equal(counts.liccarry, 28)
+  assert.equal(counts.licshow, 60)
+  assert.equal(counts.licreissue, 40)
+  assert.equal(counts.licfound, 6)
+  assert.equal(counts.licaddress, 64)
+  assert.equal(counts.licquit, 25)
+  assert.equal(counts.licpartial, 182)
+  assert.equal(counts.licproof, 135)
+  assert.equal(counts.licagain, 225)
+  assert.equal(counts.lictemp, 72)
+  assert.equal(counts.licerasure, 18)
   assert.equal(counts.wagecut, 3 * 8 * 9 * 10 * 13)
   assert.equal(counts.workpenalty, 3 * 4)
   assert.equal(counts.paydeduct, 3 * 6)

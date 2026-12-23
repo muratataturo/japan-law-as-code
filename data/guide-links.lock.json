@@ -58,9 +58,9 @@
   "setagayaChild": {
     "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
     "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
-    "sha256": "34094407c748b99414f157f94a8291afb1675e1c869d4e06c587217403d0aadc",
-    "bytes": 49631,
-    "checked": "2026-12-22"
+    "sha256": "36c5ad0088973103eb27957ccdb71928695b6cb7f517c17f80dce3be2629010e",
+    "bytes": 50143,
+    "checked": "2026-12-23"
   },
   "late": {
     "title": "こども家庭庁「児童手当制度のご案内」",
@@ -614,6 +614,97 @@
     "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/",
     "sha256": "8ddc8f821f5558acf8ad5c1a9f427fd5ccd259d032a4993a51187d307df02e0c",
     "bytes": 14479,
+    "checked": "2026-12-23"
+  },
+  "licOverview": {
+    "title": "警察庁　マイナンバーカードと運転免許証の一体化",
+    "url": "https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html",
+    "sha256": "90a63c197603b964930286d70e54a7bd8e0f5b07af652d6203909a13c60b410c",
+    "bytes": 13429,
+    "checked": "2026-12-23"
+  },
+  "licLost": {
+    "title": "警視庁　運転免許証の再交付",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/saikofu01.html",
+    "sha256": "f0b1e7b9f04c92b520ce3f49bfde5e2381a6920c52bd5751af4a9da3c72902f4",
+    "bytes": 27328,
+    "checked": "2026-12-23"
+  },
+  "licUpdate": {
+    "title": "警視庁　紛失等による再交付と更新を同時に行う場合",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/saikofu02.html",
+    "sha256": "7c269ad501676f0bf31b21fa60cf0289b9426755c531df7692a8885a7d6ae58e",
+    "bytes": 25324,
+    "checked": "2026-12-23"
+  },
+  "licAddress": {
+    "title": "警視庁　免許の住所・氏名などが変わったとき",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html",
+    "sha256": "9ca1945ae69bbaf44b80c9dd241b0167907d7e29ed967aefb2ebe94bc1688c8e",
+    "bytes": 31959,
+    "checked": "2026-12-23"
+  },
+  "licReturn": {
+    "title": "警察庁　自主返納と運転経歴証明書",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html",
+    "sha256": "9557fe6e1824c9b9e9e579d7549dc0d0c3894147f199d0a4b7f7adae5da19c65",
+    "bytes": 6964,
+    "checked": "2026-12-23"
+  },
+  "licPartial": {
+    "title": "警察庁　運転免許の一部取消し",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/partial_revocation.html",
+    "sha256": "e5f2a0184c7cb1f65ad946aa8786e66721f690424d6a389d4ee81a8a42528f3d",
+    "bytes": 4663,
+    "checked": "2026-12-23"
+  },
+  "licTokyo": {
+    "title": "警視庁　運転免許証の自主返納と運転経歴証明書",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/korei/henno_keireki.html",
+    "sha256": "fa23b24dbe55cff7e985ae47a2b2865523617dd16b9806105427c251e078f007",
+    "bytes": 17831,
+    "checked": "2026-12-23"
+  },
+  "licProof": {
+    "title": "警視庁　失効後の運転経歴証明書等の手続",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/jisyu_hennou/shikko_kohu.html",
+    "sha256": "56ed0233381a0a2856bce7dcf1cbe3a55141632025921848e84cad31b01db8d5",
+    "bytes": 21588,
+    "checked": "2026-12-23"
+  },
+  "licPIN": {
+    "title": "警視庁　ICカード免許証の暗証番号の照会と解除",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/menkyo_annai/ic.html",
+    "sha256": "d6bddccd3ddd74ed8a9403d5b6bab914dd6cac64411da47066d9cb7159a6ff6d",
+    "bytes": 18457,
+    "checked": "2026-12-23"
+  },
+  "licSix": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko01.html",
+    "sha256": "22606daff7a8947154d8e045ec793e5e466e9b8d3d863c48bb59cf960053a14a",
+    "bytes": 25115,
+    "checked": "2026-12-23"
+  },
+  "licYear": {
+    "title": "警視庁　やむを得ない理由がなく失効から6か月を超え1年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko03.html",
+    "sha256": "faa662dd795e1f957306434275c465f6af5e4e4995f53b0a04fd3c9c8c130cea",
+    "bytes": 21133,
+    "checked": "2026-12-23"
+  },
+  "licBeyond": {
+    "title": "警視庁　やむを得ない理由があり失効から6か月を超え3年以内",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko05.html",
+    "sha256": "e137124b93bef690b7d0e05d7e9b9a3d7c7cf0cadd93d4721fd7f75439afdd28",
+    "bytes": 29097,
+    "checked": "2026-12-23"
+  },
+  "licPost": {
+    "title": "大阪府警察　更新連絡書の発送時期と予約",
+    "url": "https://www.police.pref.osaka.lg.jp/sodan/faq/kotsu/menkyo_yoyaku/10566.html",
+    "sha256": "235d1ca9f8e7cdef75dff57b9e997506fd9b0c4a67aed67ebcc7679b97973857",
+    "bytes": 45983,
     "checked": "2026-12-23"
   },
   "roadAccident": {

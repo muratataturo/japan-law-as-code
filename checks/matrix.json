@@ -1,17 +1,17 @@
 {
-  "engineId": "9bcb531b496b3c5713a92f98c57fa3c2bf77f343503c12b5af1d23920f288ca2",
-  "overall": 8870058,
+  "engineId": "47977ffe04a8de52890b2bf91322313f8581090ff0497642c02fa4569822469d",
+  "overall": 8871018,
   "counts": {
-    "unmet": 1990191,
-    "met": 3108670,
-    "review": 400069,
-    "missing": 10555,
-    "invalid": 239205,
-    "calculated": 3121368
+    "unmet": 1990588,
+    "met": 3108785,
+    "review": 400401,
+    "missing": 10583,
+    "invalid": 239272,
+    "calculated": 3121389
   },
-  "examples": 2186,
-  "exampleDigest": "5efb64d35baa65d651c2a04cf5a68c6bb432e72e9cdd7caa500b74c873181dc0",
-  "scenariosHash": "6bd9e02d0b058188fb1c1ed9f46e7c136eba116898694f6702a89e0dfe677c3d",
+  "examples": 2359,
+  "exampleDigest": "b7eb1d686f8444c0c7718fee73577c8f19bec729c2f18714c7529f678ed3d329",
+  "scenariosHash": "e39e350b2c01aaadff0794bd032a532dacd22ee77285abf22ee4c41d6ce0423a",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,301 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "liccarry",
+      "source": "checks/licence.ts",
+      "method": "車両区分4種と原本・画像・記録前のカードなど7種を掛け合わせ、携帯義務と実際の携帯を別々に検査。",
+      "rows": 36,
+      "counts": {
+        "calculated": 21,
+        "review": 8,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 30,
+        "invalid": 31
+      },
+      "sequenceHash": "d2426dd2903d40c82fb1c204855b22155c72c57d2f6576d19ba9cc65c5b7706d",
+      "refs": [
+        "traffic.84.1",
+        "traffic.95.1",
+        "traffic.95_2.7"
+      ]
+    },
+    {
+      "rule": "licshow",
+      "source": "checks/licence.ts",
+      "method": "警察官の求めの根拠と運転継続の確認の要否を表にした上で、自転車などでは提示理由が不要なことも検査。",
+      "rows": 71,
+      "counts": {
+        "met": 5,
+        "review": 20,
+        "unmet": 36,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 5,
+        "unmet": 7,
+        "missing": 62,
+        "invalid": 63
+      },
+      "sequenceHash": "60dca42c00337d03863300db47e36823ea487a2bd41822c8462f206b2920dbaa",
+      "refs": [
+        "traffic.67.1",
+        "traffic.67.2",
+        "traffic.84.1",
+        "traffic.95.2",
+        "traffic.95_2.7",
+        "traffic.95_2.8"
+      ]
+    },
+    {
+      "rule": "licreissue",
+      "source": "checks/licence.ts",
+      "method": "保有5区分と再交付の事由8種。マイナ免許証だけを持つ人の交付と、従来免許証の再交付を区別。",
+      "rows": 48,
+      "counts": {
+        "met": 14,
+        "review": 27,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 8,
+        "missing": 42,
+        "invalid": 43
+      },
+      "sequenceHash": "40b053c5e519a383255adcc1a71c6799a1bbb1e679af0ec64f965bb0eaa10705",
+      "refs": [
+        "traffic.107.1",
+        "traffic.94.2",
+        "traffic.95_2.11",
+        "trafficRules.21.1"
+      ]
+    },
+    {
+      "rule": "licfound",
+      "source": "checks/licence.ts",
+      "method": "再交付を受けてから発見した場合と、申請もしていない場合を分け、失効・取消しと満了を照合。",
+      "rows": 10,
+      "counts": {
+        "met": 4,
+        "unmet": 1,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "7d8079c69d040614c20f167777e842485b7f7181af9aea7ec51e4292322b63bb",
+      "refs": [
+        "traffic.106_3.1"
+      ]
+    },
+    {
+      "rule": "licaddress",
+      "source": "checks/licence.ts",
+      "method": "変更の対象と保有方法ごとに必要な連携を独立の表で照合。本籍のオンライン申請を住所の連携と区別。",
+      "rows": 75,
+      "counts": {
+        "met": 28,
+        "unmet": 3,
+        "review": 34,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 9,
+        "review": 10,
+        "missing": 66,
+        "invalid": 67
+      },
+      "sequenceHash": "6eee8dba53cf29148d00aa462598c33a9cc80130d672b33f32f3c8e956eb7bf1",
+      "refs": [
+        "traffic.93.1",
+        "traffic.94.1",
+        "traffic.95_5.2",
+        "traffic.95_5.3",
+        "trafficRules.20.1",
+        "trafficRules.21_12.1",
+        "trafficRules.21_13.1",
+        "trafficRules.21_14.1",
+        "trafficRules.21_14.2"
+      ]
+    },
+    {
+      "rule": "licquit",
+      "source": "checks/licence.ts",
+      "method": "有効な免許、処分中、既に失った免許、不明の区分と除外基準を全組合せで照合。",
+      "rows": 33,
+      "counts": {
+        "met": 1,
+        "unmet": 19,
+        "review": 6,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 5,
+        "missing": 27,
+        "invalid": 28
+      },
+      "sequenceHash": "3ffac191f5622bbceb90baecd40169e292d486685f519ee59d4d0f9f494e3bb7",
+      "refs": [
+        "traffic.104_4.1",
+        "traffic.104_4.2",
+        "trafficOrder.39_2_4.1"
+      ]
+    },
+    {
+      "rule": "licpartial",
+      "source": "checks/licence.ts",
+      "method": "施行令39条の2の3の表を本文から読み、取消し14区分と申出13区分の全組合せを照合。",
+      "rows": 190,
+      "counts": {
+        "unmet": 116,
+        "met": 42,
+        "review": 25,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 2,
+        "review": 13,
+        "missing": 184,
+        "invalid": 185
+      },
+      "sequenceHash": "a3ef0958206c31dde344e29b27913e32a7bce4a169799f64d7f9baaa9f912577",
+      "refs": [
+        "traffic.104_4.1",
+        "traffic.104_4.3",
+        "trafficOrder.39_2_3.1"
+      ]
+    },
+    {
+      "rule": "licproof",
+      "source": "checks/licence.ts",
+      "method": "失効・自主返納などの理由別に申請日から5年の範囲と現在の免許の有無を掛け、失効の前日の処分基準を確認。",
+      "rows": 149,
+      "counts": {
+        "met": 5,
+        "unmet": 79,
+        "review": 52,
+        "missing": 4,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 4,
+        "review": 7,
+        "missing": 137,
+        "invalid": 138
+      },
+      "sequenceHash": "d7cdc3a457346cffc8e5476285b8ea59c8a505665cab9cfe9fd72d1616a4a453",
+      "refs": [
+        "traffic.105_2.1",
+        "traffic.105_2.3",
+        "trafficOrder.39_2_5.1",
+        "trafficOrder.39_2_6.1",
+        "trafficOrder.39_2_6.2"
+      ]
+    },
+    {
+      "rule": "licagain",
+      "source": "checks/licence.ts",
+      "method": "6か月、1年、3年の期間と理由解消後1か月の表を作り、試験の除外、講習や検査の状況をすべて検査。",
+      "rows": 239,
+      "counts": {
+        "met": 8,
+        "unmet": 91,
+        "review": 127,
+        "missing": 4,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 227,
+        "invalid": 228
+      },
+      "sequenceHash": "ae443a422cd11a705ae9c35d649400e72fa4e6a75f2914b0817a5342baf94bd5",
+      "refs": [
+        "traffic.105.1",
+        "traffic.97.1",
+        "traffic.97_2.1",
+        "trafficOrder.33_6_2.1",
+        "trafficOrder.34_3.2",
+        "trafficOrder.34_3.3",
+        "trafficRules.26_2.1"
+      ]
+    },
+    {
+      "rule": "lictemp",
+      "source": "checks/licence.ts",
+      "method": "普通・準中型・中型・大型と除外・不明を、6か月超1年以内の要件と照合。",
+      "rows": 83,
+      "counts": {
+        "unmet": 44,
+        "met": 4,
+        "review": 25,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 19,
+        "review": 21,
+        "missing": 74,
+        "invalid": 75
+      },
+      "sequenceHash": "fbaf9fd884e68ba4ce04eff01277d366f35ab1d0a2c23a4c74299524be7f09c3",
+      "refs": [
+        "traffic.97.1",
+        "traffic.97_2.1",
+        "trafficOrder.34_3.2"
+      ]
+    },
+    {
+      "rule": "licerasure",
+      "source": "checks/licence.ts",
+      "method": "取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。",
+      "rows": 26,
+      "counts": {
+        "met": 4,
+        "unmet": 8,
+        "review": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 2,
+        "review": 3,
+        "missing": 20,
+        "invalid": 21
+      },
+      "sequenceHash": "8da8e1f338af7a84f9058472d11ff912417445444dc894d6af7867b57f55c560",
+      "refs": [
+        "traffic.106_3.1",
+        "traffic.106_4.1"
       ]
     },
     {

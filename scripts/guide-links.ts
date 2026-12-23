@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
@@ -45,6 +46,7 @@ function isPublisher(u: URL) {
     (u.hostname.endsWith('.go.jp') ||
       u.hostname === 'www.city.setagaya.lg.jp' ||
       u.hostname === 'www.jsdc.or.jp' ||
+      u.hostname === 'www.police.pref.osaka.lg.jp' ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||
@@ -191,10 +193,17 @@ if (online || update || extend) {
             k === 'personalBonds' ? withoutTrailingScript(data) : undefined,
             restoreWageTemplate(l.url, data),
             restoreBreakTemplate(l.url, data),
+            undefined,
+            restorePoliceLinks(l.url, data),
           )
         const restored =
-          variant === 'trailing-script' || variant === 'wage-template' || variant === 'break-template'
-        if (restored)
+          variant === 'police-links' ||
+          variant === 'trailing-script' ||
+          variant === 'wage-template' ||
+          variant === 'break-template'
+        if (variant === 'police-links')
+          console.log(l.title + '　警視庁の関連リンク3件を戻すと全バイトが一致しました。')
+        else if (restored)
           console.log(l.title + '　配信時の書式差を復元すると保存した全バイトと一致します。', variant)
         const same =
           (raw && previous?.bodySha256 === result[k].bodySha256) ||

@@ -62,8 +62,11 @@ export async function walkCompound(page: Page, j: Journey) {
       await expect(confirm).toHaveCount(0)
       await expect(page.locator('.ask-result')).toHaveCount(0)
     } else {
-      if (e.status === 'review') await expect(confirm).toHaveCount(0)
-      else await confirm.click()
+      if (e.status === 'review') {
+        await expect(confirm).toHaveCount(0)
+        const ack = page.getByRole('button', { name: '読み取った条件を確認しました', exact: true })
+        if (await ack.count()) await ack.click()
+      } else await confirm.click()
       if (e.rule === 'salary') await expect(page.locator('.tax-total h2')).toContainText('21,150,681')
       else {
         const single = await issue(e.rule, e.facts, engineId)

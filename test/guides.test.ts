@@ -188,6 +188,19 @@ const examples: Record<string, string> = {
   'consumer-delivery': 'ネットショップで注文した財布が届かず振込先は個人名です。電話もつながりません',
   'consumer-quality': '通販で商品が届いたが一部が壊れている。返品できる？',
   'emergency-119': '通勤中の事故で救急車を呼びたい。今はどうすればいい？',
+  'lic-two': 'マイナ免許証と従来の免許証で2枚持ちとは？',
+  'lic-pin': '運転免許証の暗証番号を忘れました。どこで照会できますか？',
+  'lic-lost': '運転免許証を紛失。再交付の窓口はどこ？',
+  'lic-mylost': 'マイナ免許証を落としました。再交付の窓口を知りたい。',
+  'lic-together': '更新の時に免許証を紛失した場合は再交付の窓口も同じ？',
+  'lic-address': '運転免許証の住所変更に必要な書類は？',
+  'lic-quit': '運転免許の自主返納の受付はどこですか？',
+  'lic-part': '運転免許の一部取消しはどこで申請しますか？',
+  'lic-record': '運転経歴証明書の新規申請はどこでしますか？',
+  'lic-back': '運転免許の失効から6か月以内。再取得の必要書類は？',
+  'lic-provisional': '運転免許失効後の仮免許の手続はどこの窓口？',
+  'lic-cause': '入院で免許が失効した。再取得の必要書類は？',
+  'lic-post': '大阪府では免許の更新はがきの発送はいつですか？',
   'renew-expired': '運転免許が失効した後の再取得の手続を知りたい',
   'renew-card': 'マイナンバーカードの有効期限が切れたら、マイナ免許証も使えないの？',
   'renew-notice': '運転免許の更新はがきを紛失しても手続できる？',
@@ -363,6 +376,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'renew-expired': ['licagain'],
       'renew-early-docs': ['renewearly'],
       'injury-paid': ['accdays'],
       'resident-filing': ['townfile'],
@@ -702,7 +716,8 @@ test('児童手当の電子申請停止は自治体と日付を限定し、手�
   ]) {
     const advice = guidesFor(q).find((g) => g.id === 'setagaya-application')
     assert.ok(advice, q)
-    assert.match(advice.answer, /2026年12月22日/)
+    assert.match(advice.answer, /2026年12月22日時点/)
+    assert.match(advice.answer, /12月23日.*窓口に行くのが難しければ.*連絡/)
     assert.match(advice.limit, /再開状況/)
     assert.deepEqual(advice.sources, ['setagayaChild'])
   }

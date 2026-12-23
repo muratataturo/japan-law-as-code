@@ -14,6 +14,148 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'card-screen',
+    question: '普通車を運転。免許証の携帯義務はスマホの写真だけで満たせる？警察に提示を求められたら？',
+    cases: ['liccarry-copy', 'licshow-basis'],
+  },
+  {
+    id: 'card-bike',
+    question: '自転車で免許証の携帯は必要？警察官に免許証を見せる義務もありますか？',
+    cases: ['liccarry-ride', 'licshow-walk'],
+  },
+  {
+    id: 'card-both',
+    question: '検問での免許証の提示と、2枚持ちの免許証の携帯義務を教えて。',
+    cases: ['licshow-basis', 'liccarry-card'],
+  },
+  {
+    id: 'card-forgot',
+    question: '免許証を家に忘れました。車を運転できますか。警察から免許証を提示してと言われたら？',
+    cases: ['liccarry-home', 'licshow-unclear'],
+  },
+  {
+    id: 'card-wreck',
+    question: '従来の免許証が破損しました。再交付できる？マイナ免許証だけ持ち歩けばいい？',
+    cases: ['licreissue-both', 'liccarry-card'],
+  },
+  {
+    id: 'card-hand',
+    question: '免許証を紛失しました。再交付できるかと、免許不携帯で運転してもいいか教えて。',
+    cases: ['licreissue-lost', 'liccarry-home'],
+  },
+  {
+    id: 'card-lost2',
+    question: 'マイナ免許証のみを紛失したときの再交付と、運転時の免許証の携帯について聞きたい。',
+    cases: ['licreissue-myna', 'liccarry-home'],
+  },
+  {
+    id: 'card-change',
+    question: '引っ越したら免許証の住所変更は必要？写真を変えたいので再交付を申請できる？',
+    cases: ['licaddress-standard', 'licreissue-photo'],
+  },
+  {
+    id: 'card-chname',
+    question: '2枚持ちで改姓。免許の氏名変更の届出と、免許証を運転中に携帯する義務を教えて。',
+    cases: ['licaddress-both', 'liccarry-pair'],
+  },
+  {
+    id: 'card-loc',
+    question: 'マイナ免許証だけです。住所変更の届出と運転時の免許証の携帯はどうする？',
+    cases: ['licaddress-opt', 'liccarry-card'],
+  },
+  {
+    id: 'card-base',
+    question: '本籍を変更しました。マイナ免許証の変更届は必要？警察官に免許証を見せる義務は？',
+    cases: ['licaddress-registry', 'licshow-basis'],
+  },
+  {
+    id: 'card-locate',
+    question: '免許証の再交付後、元の免許証が見つかりました。旧証の返納と免許証の携帯はどうする？',
+    cases: ['licfound-after', 'liccarry-classic'],
+  },
+  {
+    id: 'card-return',
+    question: '運転免許の自主返納の条件と、運転経歴証明書の申請条件を確認したい。',
+    cases: ['licquit-clear', 'licproof-retired'],
+  },
+  {
+    id: 'card-after',
+    question: '運転経歴証明書がほしい。今の運転免許を自主返納できるかも確認したい。',
+    cases: ['licproof-retired', 'licquit-clear'],
+  },
+  {
+    id: 'card-lose',
+    question: '現在免停中です。運転免許を自主返納できる？マイナ免許証の記録の抹消は？',
+    cases: ['licquit-suspend', 'licerasure-suspend'],
+  },
+  {
+    id: 'card-reduce',
+    question: '普通免許を一部返納して原付だけ残せる？運転経歴証明書も申請できる？',
+    cases: ['licpartial-moped', 'licproof-part'],
+  },
+  {
+    id: 'card-mid',
+    question: '大型免許の一部取消しで普通免許だけ残せるか、運転免許の全部返納もできるか知りたい。',
+    cases: ['licpartial-large-ordinary', 'licquit-clear'],
+  },
+  {
+    id: 'card-keep',
+    question: '運転免許の一部取消しの条件は？マイナ経歴証明書も取得できる？',
+    cases: ['licpartial-different', 'licproof-part'],
+  },
+  {
+    id: 'card-erase',
+    question: '免許が失効しました。古い免許証を返す義務とマイナ免許証の免許情報を消す義務の両方を知りたい。',
+    cases: ['licfound-expired', 'licerasure-lost'],
+  },
+  {
+    id: 'card-react',
+    question: '免許が失効して3か月です。運転できるか、再取得の試験免除を受けられるか知りたい。',
+    cases: ['renewexpire-paper', 'licagain-six'],
+  },
+  {
+    id: 'card-8m',
+    question: '普通免許の失効から8か月です。更新を忘れただけです。再取得と仮免許の試験はそれぞれ免除される？',
+    cases: ['licagain-forget', 'lictemp-regular'],
+  },
+  {
+    id: 'card-12m',
+    question: '準中型免許の失効から1年です。仮免許の免除と本免許の再取得を知りたい。',
+    cases: ['lictemp-one', 'licagain-ill'],
+  },
+  {
+    id: 'card-long',
+    question: '入院中に免許が失効して2年です。本免許の試験免除と仮免許の試験免除の条件は？',
+    cases: ['licagain-abroad', 'lictemp-later'],
+  },
+  {
+    id: 'card-early',
+    question: '免許の失効から4か月。再取得時の試験免除の条件と仮免許の免除について教えて。',
+    cases: ['licagain-six', 'lictemp-six'],
+  },
+  {
+    id: 'card-old',
+    question:
+      '運転免許の失効から4年です。免許の再取得での試験免除は？運転経歴証明書を申請する条件も知りたい。',
+    cases: ['licagain-late', 'licproof-lapsed'],
+  },
+  {
+    id: 'card-two',
+    question: 'マイナ免許証と従来の免許証は同時に更新する必要がある？2枚持ちのときの携帯義務も教えて。',
+    cases: ['renewpair-joint', 'liccarry-pair'],
+  },
+  {
+    id: 'card-permit',
+    question: '中型免許が失効して10か月。再取得の免除の条件は？仮免許も試験免除はある？',
+    cases: ['licagain-month', 'lictemp-exclude'],
+  },
+  {
+    id: 'card-three',
+    question:
+      '免許の自主返納の条件、普通免許の一部取消しで原付だけ残せるか、運転経歴証明書は申請できるか教えて。',
+    cases: ['licquit-clear', 'licpartial-moped', 'licproof-part'],
+  },
+  {
     id: 'lic-switch',
     question:
       '運転免許が期限切れです。更新を忘れたら失効しますか？自分で自転車に乗るときのヘルメットの努力義務も教えて。',

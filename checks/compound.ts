@@ -1422,6 +1422,445 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const licenceExamples: ConsultExample[] = [
+  {
+    question: '普通車を運転。免許証の携帯義務はスマホの写真だけで満たせる？警察に提示を求められたら？',
+    expected: ['liccarry', 'licshow'],
+    fields: {
+      liccarry: {
+        vehicle: 'auto',
+        carried: null,
+      },
+      licshow: {
+        vehicle: 'auto',
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question: '自転車で免許証の携帯は必要？警察官に免許証を見せる義務もありますか？',
+    expected: ['liccarry', 'licshow'],
+    fields: {
+      liccarry: {
+        vehicle: 'bicycle',
+        carried: null,
+      },
+      licshow: {
+        vehicle: 'bicycle',
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question: '検問での免許証の提示と、2枚持ちの免許証の携帯義務を教えて。',
+    expected: ['licshow', 'liccarry'],
+    fields: {
+      licshow: {
+        vehicle: null,
+        demand: null,
+        need: null,
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '免許証を家に忘れました。車を運転できますか。警察から免許証を提示してと言われたら？',
+    expected: ['liccarry', 'licshow'],
+    fields: {
+      liccarry: {
+        vehicle: 'auto',
+        carried: 'none',
+      },
+      licshow: {
+        vehicle: 'auto',
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question: '従来の免許証が破損しました。再交付できる？マイナ免許証だけ持ち歩けばいい？',
+    expected: ['licreissue', 'liccarry'],
+    fields: {
+      licreissue: {
+        form: null,
+        reason: 'damage',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '免許証を紛失しました。再交付できるかと、免許不携帯で運転してもいいか教えて。',
+    expected: ['licreissue', 'liccarry'],
+    fields: {
+      licreissue: {
+        form: null,
+        reason: 'lost',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: 'マイナ免許証のみを紛失したときの再交付と、運転時の免許証の携帯について聞きたい。',
+    expected: ['licreissue', 'liccarry'],
+    fields: {
+      licreissue: {
+        form: 'my',
+        reason: null,
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '引っ越したら免許証の住所変更は必要？写真を変えたいので再交付を申請できる？',
+    expected: ['licaddress', 'licreissue'],
+    fields: {
+      licaddress: {
+        change: 'address',
+        form: null,
+        link: null,
+      },
+      licreissue: {
+        form: null,
+        reason: 'photo',
+      },
+    },
+  },
+  {
+    question: '2枚持ちで改姓。免許の氏名変更の届出と、免許証を運転中に携帯する義務を教えて。',
+    expected: ['licaddress', 'liccarry'],
+    fields: {
+      licaddress: {
+        change: 'name',
+        form: 'both',
+        link: null,
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: 'マイナ免許証だけです。住所変更の届出と運転時の免許証の携帯はどうする？',
+    expected: ['licaddress', 'liccarry'],
+    fields: {
+      licaddress: {
+        change: 'address',
+        form: 'my',
+        link: null,
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '本籍を変更しました。マイナ免許証の変更届は必要？警察官に免許証を見せる義務は？',
+    expected: ['licaddress', 'licshow'],
+    fields: {
+      licaddress: {
+        change: 'domicile',
+        form: null,
+        link: null,
+      },
+      licshow: {
+        vehicle: null,
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question: '免許証の再交付後、元の免許証が見つかりました。旧証の返納と免許証の携帯はどうする？',
+    expected: ['licfound', 'liccarry'],
+    fields: {
+      licfound: {
+        situation: 'replaced',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の自主返納の条件と、運転経歴証明書の申請条件を確認したい。',
+    expected: ['licquit', 'licproof'],
+    fields: {
+      licquit: {
+        state: null,
+        bar: null,
+      },
+      licproof: {
+        endType: null,
+        span: null,
+        current: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '運転経歴証明書がほしい。今の運転免許を自主返納できるかも確認したい。',
+    expected: ['licproof', 'licquit'],
+    fields: {
+      licproof: {
+        endType: null,
+        span: null,
+        current: null,
+        bar: null,
+      },
+      licquit: {
+        state: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '現在免停中です。運転免許を自主返納できる？マイナ免許証の記録の抹消は？',
+    expected: ['licquit', 'licerasure'],
+    fields: {
+      licquit: {
+        state: 'suspension',
+        bar: null,
+      },
+      licerasure: {
+        event: null,
+        kept: null,
+      },
+    },
+  },
+  {
+    question: '普通免許を一部返納して原付だけ残せる？運転経歴証明書も申請できる？',
+    expected: ['licpartial', 'licproof'],
+    fields: {
+      licpartial: {
+        former: 'ordinary',
+        ask: 'moped',
+      },
+      licproof: {
+        endType: null,
+        span: null,
+        current: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '大型免許の一部取消しで普通免許だけ残せるか、運転免許の全部返納もできるか知りたい。',
+    expected: ['licpartial', 'licquit'],
+    fields: {
+      licpartial: {
+        former: 'large',
+        ask: 'ordinary',
+      },
+      licquit: {
+        state: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の一部取消しの条件は？マイナ経歴証明書も取得できる？',
+    expected: ['licpartial', 'licproof'],
+    fields: {
+      licpartial: {
+        former: null,
+        ask: null,
+      },
+      licproof: {
+        endType: null,
+        span: null,
+        current: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '免許が失効しました。古い免許証を返す義務とマイナ免許証の免許情報を消す義務の両方を知りたい。',
+    expected: ['licfound', 'licerasure'],
+    fields: {
+      licfound: {
+        situation: 'lapsed',
+      },
+      licerasure: {
+        event: 'expired',
+        kept: null,
+      },
+    },
+  },
+  {
+    question: '免許が失効して3か月です。運転できるか、再取得の試験免除を受けられるか知りたい。',
+    expected: ['renewexpire', 'licagain'],
+    fields: {
+      renewexpire: {
+        held: null,
+        completed: null,
+      },
+      licagain: {
+        gap: 'short',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+    },
+  },
+  {
+    question: '普通免許の失効から8か月です。更新を忘れただけです。再取得と仮免許の試験はそれぞれ免除される？',
+    expected: ['licagain', 'lictemp'],
+    fields: {
+      licagain: {
+        gap: 'middle',
+        cause: 'absent',
+        bar: null,
+        training: null,
+      },
+      lictemp: {
+        gap: 'middle',
+        class: 'regular',
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '準中型免許の失効から1年です。仮免許の免除と本免許の再取得を知りたい。',
+    expected: ['lictemp', 'licagain'],
+    fields: {
+      lictemp: {
+        gap: 'middle',
+        class: 'semi',
+        bar: null,
+      },
+      licagain: {
+        gap: 'middle',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+    },
+  },
+  {
+    question: '入院中に免許が失効して2年です。本免許の試験免除と仮免許の試験免除の条件は？',
+    expected: ['licagain', 'lictemp'],
+    fields: {
+      licagain: {
+        gap: 'long',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+      lictemp: {
+        gap: 'later',
+        class: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: '免許の失効から4か月。再取得時の試験免除の条件と仮免許の免除について教えて。',
+    expected: ['licagain', 'lictemp'],
+    fields: {
+      licagain: {
+        gap: 'short',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+      lictemp: {
+        gap: 'short',
+        class: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question:
+      '運転免許の失効から4年です。免許の再取得での試験免除は？運転経歴証明書を申請する条件も知りたい。',
+    expected: ['licagain', 'licproof'],
+    fields: {
+      licagain: {
+        gap: 'old',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+      licproof: {
+        endType: 'expired',
+        span: 'inside',
+        current: null,
+        bar: null,
+      },
+    },
+  },
+  {
+    question: 'マイナ免許証と従来の免許証は同時に更新する必要がある？2枚持ちのときの携帯義務も教えて。',
+    expected: ['renewpair', 'liccarry'],
+    fields: {
+      renewpair: {
+        requested: null,
+        timing: null,
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '中型免許が失効して10か月。再取得の免除の条件は？仮免許も試験免除はある？',
+    expected: ['licagain', 'lictemp'],
+    fields: {
+      licagain: {
+        gap: 'middle',
+        cause: null,
+        bar: null,
+        training: null,
+      },
+      lictemp: {
+        gap: 'middle',
+        class: 'mid',
+        bar: null,
+      },
+    },
+  },
+  {
+    question:
+      '免許の自主返納の条件、普通免許の一部取消しで原付だけ残せるか、運転経歴証明書は申請できるか教えて。',
+    expected: ['licquit', 'licpartial', 'licproof'],
+    fields: {
+      licquit: {
+        state: null,
+        bar: null,
+      },
+      licpartial: {
+        former: 'ordinary',
+        ask: 'moped',
+      },
+      licproof: {
+        endType: null,
+        span: null,
+        current: null,
+        bar: null,
+      },
+    },
+  },
+]
+
 export const renewalExamples: ConsultExample[] = [
   {
     question: '運転免許の満了日に75歳です。高齢者講習、認知機能検査、運転技能検査はそれぞれ必要ですか？',
@@ -4498,6 +4937,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...licenceExamples,
   ...renewalExamples,
   ...incidentExamples,
   ...servicesExamples,
