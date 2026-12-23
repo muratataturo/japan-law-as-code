@@ -1,7 +1,7 @@
 import { phoneDispute } from '../router/sales-story.ts'
 import { recordSubjects, unclearEnrollment, recordTaxQuestion } from '../router/enrollment.ts'
 import { selectedParkingSubject } from '../router/parking.ts'
-import { needsParkingPaper, parkingDocuments } from '../router/street.ts'
+import { definesParkingNotice, needsParkingPaper, parkingDocuments } from '../router/street.ts'
 import { missingInsurer } from '../router/life.ts'
 import { unnamedRefund, unnamedEstate } from '../router/payment.ts'
 import { ambiguousWork, exclusionSetting } from './plan/work-situations.ts'
@@ -357,7 +357,7 @@ function topic(q: string): SubjectKey | undefined {
       return 'service'
   }
   if (!auth.test(q) && q.length <= 64) {
-    if (/出頭|弁明(?:通知)?書|検挙/.test(q)) return 'notice'
+    if (!definesParkingNotice(q) && /出頭|弁明(?:通知)?書|検挙/.test(q)) return 'notice'
     if (
       /使用者/.test(q) &&
       /責任|なぜ|なんで/.test(q) &&

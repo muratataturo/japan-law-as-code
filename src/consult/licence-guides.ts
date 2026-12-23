@@ -1,9 +1,11 @@
+import { otherApplicant, licenceSteps } from './licence-steps.ts'
 import { negatedLoss } from '../router/myna.ts'
 import {
   drivingCredential,
   licencePin,
   licenceProof,
   licenceRequests,
+  mergerOnly,
   notice,
   serviceDesk,
 } from '../router/licence.ts'
@@ -57,11 +59,11 @@ export const licenceAdvice = {
   'lic-address': {
     title: '免許の住所・氏名と本籍で手続が分かれます',
     answer:
-      '変更は原則として速やかに警察に届けます。次の特例はマイナ免許証だけを持つ人が対象です。\n住所・氏名　事前に警察で規約を確認し、提供する項目を選び、署名用電子証明書を提出します。ワンストップサービスで同意した項目は、市区町村で変更を届け、新しい署名用電子証明書の発行手続をすると自動で変更されます。\n本籍　市区町村で届け出るたびに、事前連携したマイナポータルから有効な署名用電子証明書で手続します。',
+      '変更は原則として速やかに警察に届けます。群馬県警では、従来の免許証に加えて、本籍変更なら本籍を記載した住民票の写し、氏名だけ・住所だけなら新しい氏名・住所が記載されたマイナンバーカードなどを案内しています。提出する住民票の写しは個人番号なしの原本を用意します。\n次の特例はマイナ免許証だけを持つ人が対象です。\n住所・氏名　事前に警察で規約を確認し、提供する項目を選び、署名用電子証明書を提出します。ワンストップサービスで同意した項目は、市区町村で変更を届け、新しい署名用電子証明書の発行手続をすると自動で変更されます。\n本籍　市区町村で届け出るたびに、事前連携したマイナポータルから有効な署名用電子証明書で手続します。',
     limit:
       '2枚持ちや同意していない項目の変更は、警察へ届け出ます。署名用電子証明書の期限が先に切れた場合は自動変更されません。再発行後の利用開始手続と、反映されていない変更の届出を確認してください。',
     refs: ['traffic.94.1', 'traffic.95_5.2', 'traffic.95_5.3', 'trafficRules.21_13.1'],
-    sources: ['licAddress', 'mynaConsent', 'mynaReflect', 'mynaDomicile'],
+    sources: ['licAddress', 'mynaConsent', 'mynaReflect', 'mynaDomicile', 'licMerge'],
   },
   'lic-quit': {
     title: '自主返納の前に、免許の状態を確認',
@@ -128,6 +130,8 @@ export const licenceAdvice = {
 export function licenceGuides(q: string) {
   const found = new Set<keyof typeof licenceAdvice>()
   if (!drivingCredential(q)) return found
+  const specific = otherApplicant(q)
+  if (specific) found.add(licenceSteps[specific].id)
   const ids = licenceRequests(q)
   const detail =
     serviceDesk.test(q) ||
@@ -173,6 +177,7 @@ export function licenceGuides(q: string) {
     !/経歴証|マイナンバーカードの住所変更/.test(q)
   )
     found.add('lic-address')
+  if (mergerOnly(q)) found.add('lic-address')
   const misplaced =
     ids.has('licreissue') ||
     /(?:マイナ)?免許証(?:だけ|のみ)?(?:の|を|が|も)?(?:なくし|失くし|紛失|盗まれ|なくな|落とし|再発行|再交付|破損)|(?:紛失|失くし|なくし|落とし)た(?:運転)?免許証/.test(

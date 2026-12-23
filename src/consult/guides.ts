@@ -36,7 +36,7 @@ import { copiesAdvice } from './copies-guides.ts'
 import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
 import { tradeRequests, type TradeGuide } from '../router/trade.ts'
 import { streetRequests, type StreetGuide } from '../router/street.ts'
-import { streetGuides } from './street-guides.ts'
+import { streetGuides, streetPoints } from './street-guides.ts'
 import { tradeGuides } from './trade-guides.ts'
 import { lifeGuides } from './life-guides.ts'
 import { paymentGuides } from './payment-guides.ts'
@@ -558,6 +558,7 @@ export function guidesFor(text: string) {
     // One office can answer two independent questions. Keep distinct receipts.
     if (g.id === 'labor-desk' && work.actualHarm && work.pressure)
       return [useGuideView(g, 'work-incident'), useGuideView(g, 'work-resign')]
+    if ('street' in g) return { ...g, steps: streetPoints(g.id, q) }
     if ('employment' in g) return workerDetail(g, work)
     if (g.id === 'road-office')
       return { ...g, initialOffice: initialOffice(q), initialIssue: initialIssue(q) }

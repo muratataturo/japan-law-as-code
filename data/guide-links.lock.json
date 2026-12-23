@@ -3577,5 +3577,47 @@
     "sha256": "a05fae10346e4786962af1c6e195b7a801b4b85d98e541e5a2df6b014442d687",
     "bytes": 22956,
     "checked": "2026-12-24"
+  },
+  "garageRoad": {
+    "title": "山口県警　保管場所の道路該当性と移転登録",
+    "url": "https://www.pref.yamaguchi.lg.jp/site/police/11175.html",
+    "sha256": "20a05e728603503cee28c2cc5acc68f0e82528d9415a8c0fc5118ee216a2d7bf",
+    "bytes": 25219,
+    "checked": "2026-12-24"
+  },
+  "parkQuestions": {
+    "title": "群馬県警　弁明通知、二つの納付書と車検拒否",
+    "url": "https://www.police.pref.gunma.jp/28638.html",
+    "sha256": "d08ce429e827ff36600f79bf0fb9d0ef9589c1600cbc575c3d072568bd4bf12f",
+    "bytes": 33277,
+    "checked": "2026-12-24"
+  },
+  "parkAsk": {
+    "title": "福岡県警　放置違反金滞納情報の照会方法",
+    "url": "https://www.police.pref.fukuoka.jp/kotsu/koshi/chusya/017.html",
+    "sha256": "88fc18f428a5d17c27a297ae02c216a3970815a6bdcce1fc1f70ba8e28b689b6",
+    "bytes": 22447,
+    "checked": "2026-12-24"
+  },
+  "parkIssue": {
+    "title": "大阪府警　納付・徴収済確認書交付申請",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/5000.html",
+    "sha256": "2a1759f36c748a152b94191e3091929fef3c4e78fa64eb64e424a1722b3c94ac",
+    "bytes": 49308,
+    "checked": "2026-12-24"
+  },
+  "licMerge": {
+    "title": "群馬県警　免許の変更・更新・再交付・返納に関するQ&A",
+    "url": "https://www.police.pref.gunma.jp/28667.html",
+    "sha256": "0495da55406097ff91d88577ba1609305d08892e9113e5f2e64dcef800c0f02d",
+    "bytes": 66040,
+    "checked": "2026-12-24"
+  },
+  "licAbroad": {
+    "title": "警察庁　海外滞在中の日本の免許の更新手続",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/living_abroad.html",
+    "sha256": "5c0149b87fd5aacfbb9b50417c9e06c23db7681c0931eeaf892f7a25c3446200",
+    "bytes": 44315,
+    "checked": "2026-12-24"
   }
 }

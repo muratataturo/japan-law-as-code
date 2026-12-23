@@ -9,7 +9,13 @@ import {
   transferOnly,
   certificateOnly,
 } from '../../router/lecture.ts'
-import { asksLicenceOffice, licenceIds, licenceRequests, otherDocument } from '../../router/licence.ts'
+import {
+  asksLicenceOffice,
+  licenceIds,
+  licenceRequests,
+  mergerOnly,
+  otherDocument,
+} from '../../router/licence.ts'
 import { licenceContext, renewalIds, renewalRequests } from '../../router/renewal.ts'
 import { incidentStatement, incidentNotice, certificateInquiryOnly, proofIds } from '../../router/incident.ts'
 import { serviceScope } from '../../router/services.ts'
@@ -192,6 +198,7 @@ export function topicsFor(question: string): Intake {
   // A lost digital card mentioned in the first sentence is background
   // when the actual request is about driving before it is replaced.
   if (mynaIntent(s).today && !/再交付や|再交付と|再交付でき|申請でき/.test(s)) topics.delete('licreissue')
+  if (mergerOnly(s)) topics.delete('licaddress')
   if (asksLicenceOffice(s)) {
     for (const id of licenceIds) topics.delete(id)
     topics.delete('renewexpire')

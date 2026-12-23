@@ -2018,5 +2018,29 @@
   "endLeave": {
     "title": "宮城県　退職の際の年次有給休暇",
     "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan4-4.html"
+  },
+  "garageRoad": {
+    "title": "山口県警　保管場所の道路該当性と移転登録",
+    "url": "https://www.pref.yamaguchi.lg.jp/site/police/11175.html"
+  },
+  "parkQuestions": {
+    "title": "群馬県警　弁明通知、二つの納付書と車検拒否",
+    "url": "https://www.police.pref.gunma.jp/28638.html"
+  },
+  "parkAsk": {
+    "title": "福岡県警　放置違反金滞納情報の照会方法",
+    "url": "https://www.police.pref.fukuoka.jp/kotsu/koshi/chusya/017.html"
+  },
+  "parkIssue": {
+    "title": "大阪府警　納付・徴収済確認書交付申請",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/5000.html"
+  },
+  "licMerge": {
+    "title": "群馬県警　免許の変更・更新・再交付・返納に関するQ&A",
+    "url": "https://www.police.pref.gunma.jp/28667.html"
+  },
+  "licAbroad": {
+    "title": "警察庁　海外滞在中の日本の免許の更新手続",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/living_abroad.html"
   }
 }

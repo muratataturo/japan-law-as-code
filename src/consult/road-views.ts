@@ -1,4 +1,6 @@
 import { mynaIntent, consentMismatch } from '../router/myna.ts'
+import { licenceSteps, otherApplicant, renewalStep } from './licence-steps.ts'
+import { mergerOnly } from '../router/licence.ts'
 import { definingBicycles } from '../router/mobility.ts'
 import type { Guidance } from './guides.ts'
 import type { RoadGuideKey } from './road-guides.ts'
@@ -34,6 +36,17 @@ export const ticketText = ticketWindows
   .map(({ type, from, days }) => type + 'は原則、' + from + days + '日以内です。')
   .join('')
 export const roadViews = {
+  ...licenceSteps,
+  'lic-merge': {
+    id: 'lic-address',
+    title: '市町村合併で表示だけが変わった場合',
+    answer:
+      '群馬県警は、本籍や住所の表示が合併によって変わっただけなら、免許更新などの機会に変更できると案内しています。通常は合併の証明書や住民票の写しは不要です。\n地番の変更や丁目への細分がある地区では、合併市町村の証明書、本籍記載の住民票の写しなどが必要です。',
+    limit:
+      '群馬県の手続例です。実際に引っ越した場合は原則として速やかな届出が必要です。ほかの地域やマイナ免許証の取扱いは住所地の警察で確認してください。',
+    refs: ['traffic.94.1'],
+    sources: ['licMerge', 'licAddress'],
+  },
   'myna-setup': {
     id: 'lic-address',
     title: 'まず住所地の免許センター、試験場や一部の警察署で手続します',
@@ -156,7 +169,10 @@ export const roadViews = {
   },
 } satisfies Record<string, Guidance & { id: RoadGuideKey }>
 export function selectRoadView(id: RoadGuideKey, q: string): keyof typeof roadViews | undefined {
+  const specific = otherApplicant(q) ?? renewalStep(q)
+  if (specific && licenceSteps[specific].id === id) return specific
   if (id === 'lic-address') {
+    if (mergerOnly(q)) return 'lic-merge'
     if (consentMismatch(q)) return 'myna-revise'
     if (mynaIntent(q).setup) return 'myna-setup'
   }

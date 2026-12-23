@@ -56,6 +56,10 @@ export const streetGuides: Record<StreetGuide, Notes> = {
     '運転者の反則金と、使用者の放置違反金',
     [
       [
+        '同じ違反で2種類の納付書が届いたら',
+        '群馬県警は、青切符の反則金が未納のまま放置違反金の納付書も届いた場合、運転者が反則金を納めるよう案内しています。行き違いで両方納めた場合、放置違反金は使用者に返されます。違反日時と宛名を照合し、期限が過ぎたときや別の違反なら、各書面の窓口へ確認してください。',
+      ],
+      [
         '運転した人',
         '駐車違反について、まず運転者の責任が問われます。出頭しない場合も、違反自体が消えるわけではありません。',
       ],
@@ -71,8 +75,8 @@ export const streetGuides: Record<StreetGuide, Notes> = {
       ['手続の確認', driver],
     ],
     notice,
-    [...order, 'traffic.74.2', 'traffic.74_2.1', 'traffic.126.1', 'traffic.128.1'],
-    ['parkDriver', 'parkMeaning', 'parkDriverTicket'],
+    [...order, ...revoke, 'traffic.74.2', 'traffic.74_2.1', 'traffic.126.1', 'traffic.128.1'],
+    ['parkDriver', 'parkMeaning', 'parkDriverTicket', 'parkQuestions'],
   ),
   'park-points': explain(
     '放置違反金を納めると点数が付きますか',
@@ -89,8 +93,12 @@ export const streetGuides: Record<StreetGuide, Notes> = {
     ['parkDriver', 'parkFlow', 'parkRestrict'],
   ),
   'park-explain': explain(
-    '弁明書を出すとどうなりますか',
+    '放置違反金の弁明通知書と、弁明書を出す手続',
     [
+      [
+        '通知書の意味',
+        '放置違反金の手続では、車の使用者に納付を命じる前に、事情を説明する機会を知らせる文書です。仮納付書と一緒に届きます。納付命令書とは段階が異なります。他の処分の通知であれば、発行元と処分の種類を確認してください。',
+      ],
       [
         '提出の効果',
         '弁明書を出しただけでは免除されません。使用者に納付を命じるべきでない具体的な事情と、その裏付けを示します。',
@@ -104,7 +112,7 @@ export const streetGuides: Record<StreetGuide, Notes> = {
     ],
     '運転者本人の反則告知への対応とは手続が異なります。自分が運転していなかったという事実だけで、使用者としての責任がなくなるとは限りません。',
     ['traffic.51_4.4', 'traffic.51_4.6', 'traffic.51_4.12', 'trafficRules.7_6.1'],
-    ['parkWritten', 'parkReasons'],
+    ['parkWritten', 'parkReasons', 'parkQuestions'],
   ),
   'park-pay': explain(
     '放置違反金を納める場所と期限',
@@ -168,20 +176,28 @@ export const streetGuides: Record<StreetGuide, Notes> = {
   ),
 
   'park-inspect': explain(
-    '車検の前に督促と納付の記録を確認してください',
+    '放置違反金で車検証の返付が止まる場合',
     [
       [
         '対象の車両',
         '直近の車検証の交付・返付後に、その車の放置違反金で督促を受けた場合、滞納したままでは車検証の返付を受けられないことがあります。取り消された命令は除きます。',
       ],
       [
-        '必要な書類',
-        '該当する場合は完納を示す領収書や、これに代わる証明書類を提示します。電子決済で領収書がない場合などは、納付先に確認してください。',
+        '自分の車が対象か調べる',
+        '管轄の警察に放置違反金の滞納情報を照会します。群馬・福岡では本人や代理人は窓口へ。電話やFAXでは照会できません。本人確認書類、代理なら委任状も用意してください。',
+      ],
+      [
+        '照会窓口の例',
+        '群馬では警察署の交通課か総合交通センターの駐車対策係、福岡では警察署の交通担当課か放置違反金収納センターです。受付場所や持ち物は地域ごとに確認してください。',
+      ],
+      [
+        '車検時の納付証明',
+        '該当する場合は完納を示す領収証書などを提示します。入金がまだ反映されていない場合に備え、半券を保管してください。紛失した場合、群馬や大阪では警察署等で「納付・徴収済確認書」の交付を申請できます。自動車税の納税証明とは別の書類です。',
       ],
     ],
     '標章の取付けだけで車検を受けられなくなるわけではありません。通知や納付の反映状況はこの画面では照会できません。',
     ['traffic.51_4.13', 'traffic.51_4.16', ...inspect],
-    ['parkInspection'],
+    ['parkInspection', 'parkQuestions', 'parkAsk', 'parkIssue'],
   ),
   'park-limit': explain(
     '繰り返すと、同じ車の使用が制限されることがあります',
@@ -308,4 +324,36 @@ export const streetGuides: Record<StreetGuide, Notes> = {
     ['property.123.1', 'property.131.1'],
     ['landTerm'],
   ),
+}
+
+// The original order remains canonical for exports. Highlight the point
+// the visitor asked about without changing or dropping any evidence.
+function focus(id: StreetGuide, q: string) {
+  if (id === 'park-inspect') {
+    if (/確認書|領収|納付証明|紛失|書類|半券|何を持/.test(q)) return '車検時の納付証明'
+    if (/調べ|照会|窓口|対象か|確認したい|電話|代理人/.test(q)) return '自分の車が対象か調べる'
+  }
+  if (id === 'park-user' && !/両方|どちら|二つ|2つ|同時に|両者|どっち|双方|二重/.test(q))
+    return /使用者|責任|車を貸|名義人|所有者/.test(q) ? '車の使用者' : '運転した人'
+  if (id === 'park-explain') {
+    if (/期限|提出先|いつまで|宛先/.test(q)) return '提出先と期限'
+    if (!/通知書/.test(q)) return '提出の効果'
+  }
+  if (id === 'garage-conditions') {
+    if (/路地|私有地|私道|私有の?通路/.test(q)) return '私有地や路地を使うとき'
+    if (/自認書|承諾|権原/.test(q)) return '権原の書類'
+    if (/配置図|所在図/.test(q)) return '図面'
+    if (/広さ|出入|はみ出|収ま/.test(q)) return '出入りと広さ'
+  }
+  if (id === 'garage-certificate') {
+    if (/期限|有効|期日|期間経過|古い|古すぎ|古くて/.test(q)) return '登録時に証明書が古いと言われたら'
+    if (/様式|用紙|訂正|記載ミス|誤記|書式|他府?県の申請書/.test(q)) return '他県の様式と交付後の訂正'
+    if (/窓口|申請先|どこで|どこに/.test(q)) return '窓口'
+  }
+}
+export function streetPoints(id: StreetGuide, q: string) {
+  const { steps } = streetGuides[id]
+  const first = focus(id, q)
+  const at = steps.findIndex(([label]) => label === first)
+  return at <= 0 ? steps : [steps[at], ...steps.slice(0, at), ...steps.slice(at + 1)]
 }

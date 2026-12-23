@@ -51,6 +51,8 @@ function isPublisher(u: URL) {
     u.protocol === 'https:' &&
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
+      u.hostname === 'www.pref.yamaguchi.lg.jp' ||
+      u.hostname === 'www.police.pref.gunma.jp' ||
       u.hostname === 'www.pref.osaka.lg.jp' ||
       u.hostname === 'www.pref.miyagi.jp' ||
       u.hostname === 'www.city.bunkyo.lg.jp' ||

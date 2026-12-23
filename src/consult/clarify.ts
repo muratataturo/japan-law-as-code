@@ -1,3 +1,4 @@
+import { procedureChoice } from './procedure-choice.ts'
 import { staffClarify } from './staff-clarify.ts'
 import { unclearGarage } from '../router/garage.ts'
 import { streetClarify } from './street-requests.ts'
@@ -12,7 +13,24 @@ import { askVehicle } from '../router/traffic-inquiry.ts'
 import { roadScope } from './plan/road-context.ts'
 
 export type VehicleIcon = 'cycle' | 'car' | 'motor' | 'moped' | 'scooter'
-export type ContextOption = { label: string; hint: string; question: string; vehicle?: VehicleIcon }
+export type ProcedureSymbol =
+  | 'id'
+  | 'home'
+  | 'city'
+  | 'desk'
+  | 'car'
+  | 'files'
+  | 'map'
+  | 'globe'
+  | 'clock'
+  | 'person'
+export type ContextOption = {
+  symbol?: ProcedureSymbol
+  label: string
+  hint: string
+  question: string
+  vehicle?: VehicleIcon
+}
 export type Clarification = {
   subject:
     | 'road'
@@ -309,6 +327,8 @@ export function clarify(text: string): Clarification | undefined {
         },
       ],
     }
+  const procedure = procedureChoice(q)
+  if (procedure) return procedure
   if (unclearGarage(q))
     return {
       subject: 'road',

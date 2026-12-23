@@ -1,4 +1,5 @@
 import { advanceRoute, cardExpiry, licenceContext, notExpired, pastDeadline } from '../router/renewal.ts'
+import { licenceSteps, renewalStep } from './licence-steps.ts'
 import type { Guidance } from './guides.ts'
 export const renewalAdvice = {
   'renew-expired': {
@@ -75,6 +76,8 @@ export const renewalAdvice = {
 } satisfies Record<string, Guidance>
 export function renewalGuides(q: string) {
   const found = new Set<keyof typeof renewalAdvice>()
+  const step = renewalStep(q)
+  if (step) found.add(licenceSteps[step].id)
   if (!licenceContext(q)) return found
   if (cardExpiry.test(q) && /マイナ免許証|免許(?:証)?(?:と|も|の記録|情報)|免許更新の違い|一体化/.test(q)) {
     found.add('renew-card')
