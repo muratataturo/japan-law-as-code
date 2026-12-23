@@ -27,6 +27,50 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/chiba-roudoukyoku/content/contents/heikinchingin.pdf",
+      "examples": [
+        "wageitem-birth",
+        "wageitem-bonus",
+        "wageitem-care",
+        "wageitem-extra",
+        "wageitem-injury",
+        "wageitem-off",
+        "wageitem-trial"
+      ],
+      "rules": [
+        "avgspan",
+        "avgwage",
+        "fireamount",
+        "offamount",
+        "wageitem"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 219465,
+      "sha256": "e2e07475a64025302de3f22210818dfbf2e84594db5d7498fd74963c3d8a5553"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_79870/chingin.html",
+      "examples": [
+        "advancepay-birth",
+        "advancepay-disaster",
+        "advancepay-family",
+        "advancepay-seven",
+        "advancepay-sick",
+        "advancepay-wedding"
+      ],
+      "rules": [
+        "advancepay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 47932,
+      "sha256": "69317e2634dc53798cbf1502f1db238afc0cace09647156431a97cba41c3e06d",
+      "htmlTitle": "賃金"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/ishikawa-roudoukyoku/hourei_seido_tetsuzuki/rousai_hoken/hourei_seido/kyufu/kyufu02.html",
       "examples": [
         "acccharge-day"
@@ -52,6 +96,34 @@
       "type": "application/pdf",
       "bytes": 2918437,
       "sha256": "aacc6e527089245945ed9989d859190c4432b547491a85dfa766120543130bf4"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html",
+      "examples": [
+        "avgspan-jan",
+        "avgspan-june",
+        "avgspan-march",
+        "avgwage-mixed",
+        "avgwage-monthly",
+        "avgwage-notice",
+        "fireamount-notice",
+        "fireamount-precise",
+        "offamount-mixed",
+        "offamount-monthly",
+        "wageitem-commute"
+      ],
+      "rules": [
+        "avgspan",
+        "avgwage",
+        "fireamount",
+        "offamount",
+        "wageitem"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 61166,
+      "sha256": "a860360d475cfe9b7fffa107a0ceb8ae9edd8714cd5b668b2c266948286a1d64",
+      "htmlTitle": "平均賃金について【賃金室】"
     },
     {
       "url": "https://jsite.mhlw.go.jp/miyazaki-roudoukyoku/content/contents/002913059.pdf",

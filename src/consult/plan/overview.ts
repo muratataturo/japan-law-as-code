@@ -5,6 +5,7 @@ import { workProtectionIds } from '../../router/work-protection.ts'
 import { mobilityIds } from '../../router/mobility.ts'
 import { cycleIds } from '../../router/cycle.ts'
 import { travelIds } from '../../router/travel.ts'
+import { averageIds } from '../../router/average.ts'
 import { dutyIds } from '../../router/road-duties.ts'
 import { sources } from '../salary/sources.ts'
 import { cite } from '../../source.ts'
@@ -811,6 +812,43 @@ const notes: Record<string, Overview> = {
     'accidentBenefit.3.1',
     'publicRound.2.1',
   ],
+  avgspan: [
+    '原則は休業の初日や解雇を通告した日の前の3か月間です。締め日がある場合、その日より前の最後の締め日までを使います。',
+    'labor.12.1',
+    'labor.12.2',
+    'labor.12.3',
+    'labor.12.6',
+  ],
+  wageitem: [
+    '臨時の賃金や3か月を超える期間ごとの賃金は総額から除きます。育児休業などは日数とその間の賃金を一緒に除きます。',
+    'labor.11.1',
+    'labor.12.3',
+    'labor.12.4',
+    'labor.12.5',
+  ],
+  avgwage: [
+    '原則は直前3か月の賃金総額を休日込みの暦日数で割ります。時給・日給などは実際に働いた日数を使う最低保障額と比べ、高い方を使います。',
+    'labor.12.1',
+    'labor.12.2',
+    'labor.12.3',
+    'labor.12.4',
+  ],
+  offamount: [
+    '会社側の責任による終日休業なら、原則は平均賃金の60％以上です。休業した所定労働日を数えて、一括で支払う額を計算します。',
+    'labor.26.1',
+    'labor.12.1',
+  ],
+  fireamount: [
+    '原則として30日に足りない日数分の平均賃金以上を支払います。解雇の有効性や予告の例外は別に確認します。',
+    'labor.20.1',
+    'labor.20.2',
+    'labor.12.1',
+  ],
+  advancepay: [
+    '出産・病気・災害などの費用に充てるため請求すると、すでに働いた分の賃金を支払期日前に受け取れる場合があります。',
+    'labor.25.1',
+    'workrules.9.1',
+  ],
   lessonready: [
     '免許更新時のオンライン講習は優良・一般の区分で利用できます。マイナ免許証の事前取得やマイナポータル連携などの条件も確認します。',
     'trafficRules.38.11',
@@ -1560,6 +1598,7 @@ export function showPrinciple(text: string, id: string) {
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit'].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
+    averageIds.has(id) ||
     accidentIds.has(id) ||
     filingIds.has(id) ||
     equalityIds.has(id) ||

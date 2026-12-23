@@ -1,7 +1,16 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { createInterface } from 'node:readline'
+import {
+  openSync,
+  closeSync,
+  createReadStream,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import holidays from '../data/cabinet-holidays.json' with { type: 'json' }
@@ -1380,6 +1389,71 @@ function compare(line: string) {
       }
       break
     }
+    case 'avgspan': {
+      const out = decide(kind, {
+        event: iso(x),
+        history: 'full',
+        ...(y === 0 ? { closing: 'end' } : { closing: 'fixed', cutDay: y }),
+      })
+      equal(out.status, 'calculated')
+      equal(out.values.start, iso(z))
+      equal(out.values.through, iso(u))
+      equal(out.values.spanDays, v)
+      break
+    }
+    case 'wageitem': {
+      const item =
+        'monthly commute quarter bonus temporary injury maternity employer care trial kind other'.split(' ')[
+          x
+        ]
+      const out = decide(kind, { item })
+      equal(out.status, y === 3 ? 'review' : 'calculated')
+      if (y !== 3) {
+        equal(out.values.include, Number(y === 0))
+        equal(out.values.subtractDays, Number(y === 2))
+      }
+      break
+    }
+    case 'avgwage': {
+      const out = decide(kind, {
+        payKind: x ? (y ? 'mixed' : 'fixed') : 'variable',
+        check: 'standard',
+        spanDays: z,
+        ...(x ? { fixedPay: x } : {}),
+        ...(y ? { earnedPay: y, workDays: u } : {}),
+      })
+      equal(out.status, 'calculated')
+      equal(out.values.ordinarySen, v)
+      equal(out.values.minimumSen, y ? Number(raw[5]) : undefined)
+      equal(out.values.averageSen, Number(raw[6]))
+      break
+    }
+    case 'offamount':
+    case 'fireamount': {
+      const out = decide(kind, {
+        ...(kind === 'offamount'
+          ? { offScope: 'full', offDays: z }
+          : { applicability: 'standard', notice: z }),
+        payKind: 'fraction',
+        dailyYen: x,
+        dailySen: y,
+      })
+      equal(out.status, 'calculated')
+      equal(out.values.payment, u)
+      equal(out.values.days, kind === 'offamount' ? z : Math.max(0, 30 - z))
+      break
+    }
+    case 'advancepay': {
+      const out = decide(kind, {
+        wages: ['earned', 'future', 'other'][x],
+        purpose: 'birth illness disaster marriage death return living other'.split(' ')[y],
+        person: 'self supported outside other'.split(' ')[z],
+        returnDays: u,
+      })
+      equal(out.status, ['unmet', 'met', 'review'][v])
+      equal(out.values.eligible, v === 2 ? undefined : v)
+      break
+    }
     case 'lessonready':
     case 'lessontime':
     case 'lessonafter':
@@ -2278,10 +2352,25 @@ try {
     .map(([day]) => ordinal(day))
   assert.equal(national.length, 96)
   writeFileSync(calendarPath, national.join('\n') + '\n')
-  const vectors = lean('--run', 'proofs/Compare.lean', path, calendarPath)
+  // Comparison output now exceeds 64 MiB. Keep the byte-for-byte witness
+  // digest, but avoid a bounded child-process pipe and a multi-million-line array.
+  const outFile = join(home, 'witness.csv')
+  const outFd = openSync(outFile, 'wx')
+  try {
+    execFileSync('lean', ['-DwarningAsError=true', '--run', 'proofs/Compare.lean', path, calendarPath], {
+      env: { ...process.env, LEAN_PATH: home },
+      stdio: ['ignore', outFd, 'inherit'],
+    })
+  } finally {
+    closeSync(outFd)
+  }
   const counts: Record<string, number> = {}
-  const rows = vectors.trim().split('\n')
-  for (const line of rows) {
+  const digest = createHash('sha256')
+  const witness = createReadStream(outFile)
+  witness.on('data', (chunk) => digest.update(chunk))
+  let rows = 0
+  for await (const line of createInterface({ input: witness, crlfDelay: Infinity })) {
+    rows++
     const key = compare(line)
     counts[key] = (counts[key] ?? 0) + 1
   }
@@ -2435,6 +2524,12 @@ try {
   assert.equal(counts.renewearly, 21)
   assert.equal(counts.renewpair, 12)
   assert.equal(counts.renewexpire, 20)
+  assert.equal(counts.avgspan, 7672)
+  assert.equal(counts.wageitem, 12)
+  assert.equal(counts.avgwage, 51612)
+  assert.equal(counts.offamount, 4000)
+  assert.equal(counts.fireamount, 16000)
+  assert.equal(counts.advancepay, 384)
   assert.equal(counts.lessonready, 576)
   assert.equal(counts.lessontime, 6)
   assert.equal(counts.lessonafter, 15)
@@ -2494,11 +2589,11 @@ try {
   const report = {
     version,
     theorems: names.length,
-    rows: rows.length,
+    rows,
     counts,
     byRule: Object.fromEntries(ruleNames.map((id) => [id, byRule[id]])),
     proofHash: sha(body),
-    witnessHash: sha(vectors),
+    witnessHash: digest.digest('hex'),
   }
   const rendered = JSON.stringify(report, null, 2) + '\n'
   if (process.argv.includes('--update')) writeFileSync('proofs/results.json', rendered)

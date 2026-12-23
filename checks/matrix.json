@@ -1,17 +1,17 @@
 {
-  "engineId": "c0d31eb82237baad11e8ffe15888f070a6b0f1ad123cd0552977d9e1fadbc9ff",
-  "overall": 8872155,
+  "engineId": "d30710e434dac24df1481e08c0f4d7c8b6a742223ca9f23504a281f42677e6d7",
+  "overall": 9028693,
   "counts": {
-    "unmet": 1991081,
-    "met": 3108803,
-    "review": 400936,
-    "missing": 10597,
-    "invalid": 239305,
-    "calculated": 3121433
+    "unmet": 1991339,
+    "met": 3108863,
+    "review": 401220,
+    "missing": 10636,
+    "invalid": 239521,
+    "calculated": 3277114
   },
-  "examples": 2428,
-  "exampleDigest": "b3a2fa959fb0cfa38ce79eb194cc28b9d2b5e651aa382e6bc1591878fa069d04",
-  "scenariosHash": "94093188780a8d5b836641a3c1663d44f6b5087b264eca224858949c0d8ad229",
+  "examples": 2505,
+  "exampleDigest": "80ec9b36ebdca989a5f70278d93974e70f723ef8dec97b9702cc41ffe50363e9",
+  "scenariosHash": "5e6ad61d2d827c37d228878738a31445ccb87211308b973d017fcc9359a4eeca",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,173 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "avgspan",
+      "source": "checks/average.ts",
+      "method": "2023〜2025年の全日について過去の月末・1〜28日の締め日を列挙。締め日なしは該当日があるか確認し、開始日と日数を照らす。",
+      "rows": 32902,
+      "counts": {
+        "calculated": 32866,
+        "review": 17,
+        "invalid": 15,
+        "missing": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4470,
+        "invalid": 32884,
+        "missing": 32887
+      },
+      "sequenceHash": "48bdc8f5a109ca828dbcf1bb4ba043189329d1a1b6675939e43ef03fcdc0033c",
+      "refs": [
+        "civil.140.1",
+        "civil.143.1",
+        "labor.12.1",
+        "labor.12.2",
+        "labor.12.3",
+        "labor.12.6",
+        "labor.12.7",
+        "labor.12.8"
+      ]
+    },
+    {
+      "rule": "wageitem",
+      "source": "checks/average.ts",
+      "method": "法11・12条から算入、賃金のみ除外、期間ごと除外、評価保留の4区分を作り、全選択肢を照らす。",
+      "rows": 17,
+      "counts": {
+        "calculated": 10,
+        "review": 2,
+        "invalid": 4,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 11,
+        "invalid": 13,
+        "missing": 14
+      },
+      "sequenceHash": "825c69bf9bc23e79357918d77859ce1c6d2bbd39a4c47ed35f22eb24dd609138",
+      "refs": [
+        "labor.11.1",
+        "labor.12.1",
+        "labor.12.3",
+        "labor.12.4",
+        "labor.12.5"
+      ]
+    },
+    {
+      "rule": "avgwage",
+      "source": "checks/average.ts",
+      "method": "暦日数1〜92と全ての合法な実働日数に対し固定額・変動額と混合給を生成。BigIntの分数で比較してから銭に直す。",
+      "rows": 86602,
+      "counts": {
+        "calculated": 86480,
+        "invalid": 113,
+        "review": 2,
+        "missing": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 86481,
+        "review": 86573,
+        "missing": 86575
+      },
+      "sequenceHash": "23a1a32992bd7d82a691724b0ac05e6fccd2a1c1d73f15ebb1cf408c74c7bcf5",
+      "refs": [
+        "labor.12.1",
+        "labor.12.3",
+        "labor.12.4",
+        "labor.12.6",
+        "labor.12.7",
+        "labor.12.8"
+      ]
+    },
+    {
+      "rule": "offamount",
+      "source": "checks/average.ts",
+      "method": "日数1〜366の代表点と全銭を交差し、日ごとの丸めを避けた合計の商と剰余を照合。混合給などからの連続計算も含む。",
+      "rows": 18465,
+      "counts": {
+        "calculated": 18415,
+        "missing": 11,
+        "review": 3,
+        "invalid": 36
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 18416,
+        "review": 18417,
+        "invalid": 18418
+      },
+      "sequenceHash": "44c6c21d4d33e798a782a13bbbdf3ab5b7b17588c404870c5147f4040428ec1f",
+      "refs": [
+        "labor.12.1",
+        "labor.12.3",
+        "labor.12.4",
+        "labor.12.6",
+        "labor.12.7",
+        "labor.12.8",
+        "labor.26.1"
+      ]
+    },
+    {
+      "rule": "fireamount",
+      "source": "checks/average.ts",
+      "method": "即日、30日前後、11日前などと全銭を組み合わせ、総額の商と剰余で支払額を確認。原則の適用外は保留。",
+      "rows": 17959,
+      "counts": {
+        "calculated": 17910,
+        "missing": 11,
+        "review": 2,
+        "invalid": 36
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 17911,
+        "review": 17912,
+        "invalid": 17913
+      },
+      "sequenceHash": "39b1f3cdfc964d0ae4ff7449c036dbc7f7e000fcf74ec7f3d7046dd25354e3e4",
+      "refs": [
+        "labor.12.1",
+        "labor.12.3",
+        "labor.12.4",
+        "labor.12.6",
+        "labor.12.7",
+        "labor.12.8",
+        "labor.19.1",
+        "labor.20.1",
+        "labor.20.2",
+        "labor.20.3",
+        "labor.21.1"
+      ]
+    },
+    {
+      "rule": "advancepay",
+      "source": "checks/average.ts",
+      "method": "請求範囲、使途、当事者、帰郷日数を組み合わせ、労基法25条と施行規則9条の要件表を照合する。",
+      "rows": 593,
+      "counts": {
+        "met": 60,
+        "unmet": 258,
+        "review": 258,
+        "missing": 5,
+        "invalid": 12
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 13,
+        "review": 19,
+        "missing": 577,
+        "invalid": 578
+      },
+      "sequenceHash": "ce06f1cda7dc6e4da454640afe83fa0a6bba5a3c1571404852c3e861063abcd1",
+      "refs": [
+        "labor.25.1",
+        "workrules.9.1"
       ]
     },
     {

@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 444,
-  "rows": 2228316,
+  "theorems": 463,
+  "rows": 2307996,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -262,7 +262,13 @@
     "lessonready": 576,
     "lessonafter": 15,
     "lessonskip": 45,
-    "lessonfee": 360
+    "lessonfee": 360,
+    "avgspan": 7672,
+    "wageitem": 12,
+    "avgwage": 51612,
+    "offamount": 4000,
+    "fireamount": 16000,
+    "advancepay": 384
   },
   "byRule": {
     "accassist": 5,
@@ -274,6 +280,7 @@
     "accmed": 12,
     "accpay": 44804,
     "adult": 4383,
+    "advancepay": 384,
     "alcohol": 126,
     "allowance": 101,
     "amendment": 1000,
@@ -281,6 +288,8 @@
     "assetlimit": 6836,
     "assistcheck": 22650,
     "assistlimit": 600,
+    "avgspan": 7672,
+    "avgwage": 51612,
     "baby": 20,
     "bargain": 12,
     "benefitdays": 35,
@@ -367,6 +376,7 @@
     "feeding": 241,
     "fileday": 20,
     "finalpay": 366,
+    "fireamount": 16000,
     "flexdays": 367,
     "flexremote": 32,
     "flexwork": 6,
@@ -443,6 +453,7 @@
     "notice": 3651,
     "nurseage": 1461,
     "nursecause": 9,
+    "offamount": 4000,
     "onestop": 140,
     "overtime": 46264,
     "papaleave": 705,
@@ -537,11 +548,12 @@
     "wage-commission": 26784,
     "wage-conversion": 39528,
     "wagecut": 28080,
+    "wageitem": 12,
     "walkedge": 5,
     "workload": 102366,
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "b346e40930ae639f4051b40172bb34f2fdcb94eb93277029abe65d8e24fdd185",
-  "witnessHash": "dd4e59ac437beb14719c1ca00574dd50f37e608e400aa38d9f6f511629789d4e"
+  "proofHash": "d963cb182d4c2c3b1771ce16638011f67a2a0511583381f4dcb09f55feca1724",
+  "witnessHash": "32c19a18f182fc87547ceed208fee9a46bd5ede6d55e4775053238e8398fc2c2"
 }

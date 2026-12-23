@@ -157,9 +157,12 @@
       margin-block: 8pt 4pt;
     }
   }
-  /* Four or more URLs (including the example source) need extra space below the comparison.
-     Reduce vertical spacing on these sheets without shrinking text or clipping sources. */
-  .print-sheet:has(.sheet-law + .sheet-law + .sheet-law + :is(.sheet-law, .sheet-source)) {
+  /* Keep long comparisons and sheets with four or more source URLs on A4.
+     Tighten the rhythm instead of clipping details or shrinking type. */
+  .print-sheet:has(
+    .sheet-law + .sheet-law + .sheet-law + :is(.sheet-law, .sheet-source),
+    thead + tbody tr:nth-child(9)
+  ) {
     font-size: 9.75pt;
     line-height: 1.31;
     & h3 {

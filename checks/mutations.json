@@ -449,6 +449,12 @@
     "caught": [
       "notice-twenty",
       "notice-now",
+      "fireamount-notice",
+      "fireamount-precise",
+      "fireamount-mixed",
+      "fireamount-instant",
+      "fireamount-one",
+      "fireamount-half",
       "notice-kochi"
     ],
     "differences": [
@@ -479,6 +485,136 @@
             "key": "days",
             "expected": 30,
             "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "fireamount-notice",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 19,
+            "actual": 18
+          },
+          {
+            "key": "payment",
+            "expected": 189223,
+            "actual": 179264
+          }
+        ]
+      },
+      {
+        "id": "fireamount-precise",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 19,
+            "actual": 18
+          },
+          {
+            "key": "payment",
+            "expected": 189223,
+            "actual": 179264
+          }
+        ]
+      },
+      {
+        "id": "fireamount-mixed",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 2,
+            "actual": 1
+          },
+          {
+            "key": "payment",
+            "expected": 11982,
+            "actual": 5991
+          }
+        ]
+      },
+      {
+        "id": "fireamount-instant",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "days",
+            "expected": 30,
+            "actual": 29
+          },
+          {
+            "key": "payment",
+            "expected": 300000,
+            "actual": 290000
+          }
+        ]
+      },
+      {
+        "id": "fireamount-one",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 917349,
+            "actual": null
+          },
+          {
+            "key": "days",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "payment",
+            "expected": 9173,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "fireamount-half",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 917350,
+            "actual": null
+          },
+          {
+            "key": "days",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "payment",
+            "expected": 9174,
+            "actual": 0
           }
         ]
       },
@@ -20698,6 +20834,465 @@
             "key": "outside",
             "expected": 0,
             "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "事由発生日と同日の締め日を利用",
+    "before": "d <= c ? 1 : 0",
+    "after": "d < c ? 1 : 0",
+    "caught": [
+      "avgspan-same"
+    ],
+    "differences": [
+      {
+        "id": "avgspan-same",
+        "rule": "avgspan",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "2026-02-21",
+            "actual": "2026-03-21"
+          },
+          {
+            "key": "through",
+            "expected": "2026-05-20",
+            "actual": "2026-06-20"
+          },
+          {
+            "key": "spanDays",
+            "expected": 89,
+            "actual": 92
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "3か月ちょうどの定期賃金を除外",
+    "before": "item === 'bonus' || item === 'temporary'",
+    "after": "item === 'quarter' || item === 'bonus' || item === 'temporary'",
+    "caught": [
+      "wageitem-quarter"
+    ],
+    "differences": [
+      {
+        "id": "wageitem-quarter",
+        "rule": "wageitem",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "試用期間の日数と賃金を算入",
+    "before": "'care', 'trial'].includes(item)",
+    "after": "'care'].includes(item)",
+    "caught": [
+      "wageitem-trial"
+    ],
+    "differences": [
+      {
+        "id": "wageitem-trial",
+        "rule": "wageitem",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "include",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "subtractDays",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "全暦日を勤務した場合にエラー",
+    "before": "f.workDays > span",
+    "after": "f.workDays >= span",
+    "caught": [
+      "avgwage-all"
+    ],
+    "differences": [
+      {
+        "id": "avgwage-all",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "ordinarySen",
+            "expected": 960000,
+            "actual": null
+          },
+          {
+            "key": "minimumSen",
+            "expected": 576000,
+            "actual": null
+          },
+          {
+            "key": "averageSen",
+            "expected": 960000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "最低保障の分母を暦日数に置換",
+    "before": "variable * 60 * span",
+    "after": "variable * 60 * work",
+    "caught": [
+      "avgwage-mixed",
+      "avgwage-rate",
+      "avgwage-equal",
+      "avgwage-high",
+      "offamount-mixed",
+      "fireamount-mixed"
+    ],
+    "differences": [
+      {
+        "id": "avgwage-mixed",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 599076,
+            "actual": 282593
+          },
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          }
+        ]
+      },
+      {
+        "id": "avgwage-rate",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 600000,
+            "actual": 200000
+          },
+          {
+            "key": "averageSen",
+            "expected": 600000,
+            "actual": 333333
+          }
+        ]
+      },
+      {
+        "id": "avgwage-equal",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 600000,
+            "actual": 360000
+          }
+        ]
+      },
+      {
+        "id": "avgwage-high",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 600000,
+            "actual": 400000
+          }
+        ]
+      },
+      {
+        "id": "offamount-mixed",
+        "rule": "offamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 599076,
+            "actual": 282593
+          },
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          },
+          {
+            "key": "payment",
+            "expected": 7189,
+            "actual": 5467
+          }
+        ]
+      },
+      {
+        "id": "fireamount-mixed",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumSen",
+            "expected": 599076,
+            "actual": 282593
+          },
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          },
+          {
+            "key": "payment",
+            "expected": 11982,
+            "actual": 9112
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "最低保障と原則のうち低い額を採用",
+    "before": "Math.max(ordinarySen, minimumSen)",
+    "after": "Math.min(ordinarySen, minimumSen)",
+    "caught": [
+      "avgwage-mixed",
+      "avgwage-rate",
+      "avgwage-all",
+      "avgwage-high",
+      "offamount-mixed",
+      "fireamount-mixed"
+    ],
+    "differences": [
+      {
+        "id": "avgwage-mixed",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          }
+        ]
+      },
+      {
+        "id": "avgwage-rate",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 600000,
+            "actual": 333333
+          }
+        ]
+      },
+      {
+        "id": "avgwage-all",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 960000,
+            "actual": 576000
+          }
+        ]
+      },
+      {
+        "id": "avgwage-high",
+        "rule": "avgwage",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 666666,
+            "actual": 600000
+          }
+        ]
+      },
+      {
+        "id": "offamount-mixed",
+        "rule": "offamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          },
+          {
+            "key": "payment",
+            "expected": 7189,
+            "actual": 5467
+          }
+        ]
+      },
+      {
+        "id": "fireamount-mixed",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "averageSen",
+            "expected": 599076,
+            "actual": 455604
+          },
+          {
+            "key": "payment",
+            "expected": 11982,
+            "actual": 9112
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "休業手当の合計が50銭ちょうどでも切り捨て",
+    "before": "a.averageSen * 3 * f.offDays + 250",
+    "after": "a.averageSen * 3 * f.offDays + 249",
+    "caught": [
+      "offamount-half"
+    ],
+    "differences": [
+      {
+        "id": "offamount-half",
+        "rule": "offamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "payment",
+            "expected": 6002,
+            "actual": 6001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "予告手当の50銭を切り捨て",
+    "before": "a.averageSen * days + 50",
+    "after": "a.averageSen * days + 49",
+    "caught": [
+      "fireamount-half"
+    ],
+    "differences": [
+      {
+        "id": "fireamount-half",
+        "rule": "fireamount",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "payment",
+            "expected": 9174,
+            "actual": 9173
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "average",
+    "title": "7日間の帰郷を非常時払から除外",
+    "before": "returnDays < 7",
+    "after": "returnDays <= 7",
+    "caught": [
+      "advancepay-seven"
+    ],
+    "differences": [
+      {
+        "id": "advancepay-seven",
+        "rule": "advancepay",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "eligible",
+            "expected": 1,
+            "actual": 0
           }
         ]
       }

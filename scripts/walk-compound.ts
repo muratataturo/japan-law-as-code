@@ -103,9 +103,14 @@ export async function walkCompound(page: Page, j: Journey) {
     expect(actual.facts, e.id).toEqual(e.facts)
     const from = j.reuse?.[e.rule]
     const link = from && sharing(from, e.rule)
-    if (link)
-      expect(actual.origins).toEqual(Object.fromEntries(link.keys.map((k) => [k, { from, kind: link.kind }])))
-    else expect(actual.origins).toBeUndefined()
+    if (link) {
+      const keys = j.reuseKeys?.[e.rule] ?? link.keys
+      expect(keys.length, j.id).toBeGreaterThan(0)
+      for (const key of keys) expect(link.keys, j.id).toContain(key)
+      expect(actual.origins, j.id + ' ' + e.rule).toEqual(
+        Object.fromEntries(keys.map((k) => [k, { from, kind: link.kind }])),
+      )
+    } else expect(actual.origins).toBeUndefined()
     expect(topic.decision?.status, e.id).toBe(e.status)
     expect(topic.decision?.values, e.id).toMatchObject(e.expected)
     if (e.rule !== 'salary') expect(topic.receipt).toEqual(await issue(e.rule, e.facts, engineId))

@@ -44,6 +44,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { AverageResult } from './average-result.tsx'
 import { LectureHeadline, LectureResult } from './lecture-result.tsx'
 import { LicenceResult, ViaReference } from './licence-result.tsx'
 import { RenewalHeadline, RenewalResult } from './renewal-result.tsx'
@@ -328,6 +329,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <AverageResult facts={session.facts} decision={decision} change={change} />
       <LectureResult facts={session.facts} decision={decision} change={change} />
       <LicenceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <RenewalResult id={rule.id} facts={session.facts} decision={decision} change={change} />

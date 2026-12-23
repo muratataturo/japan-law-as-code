@@ -17,6 +17,32 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  avgspan: { cutDay: [5, 10, 15, 20, 25] },
+  avgwage: {
+    spanDays: [89, 90, 91, 92],
+    fixedPay: [21000, 600000, 843990, 900000, 1200000],
+    earnedPay: [180000, 300000, 393600, 540000],
+    workDays: [30, 41, 54, 60, 66],
+  },
+  offamount: {
+    offDays: [1, 2, 3, 5, 10, 20],
+    spanDays: [89, 90, 91, 92],
+    fixedPay: [21000, 600000, 843990, 900000, 1200000],
+    earnedPay: [180000, 300000, 393600, 540000],
+    workDays: [30, 41, 54, 60, 66],
+    dailyYen: [5990, 8000, 9173, 10000, 15000],
+    dailySen: [0, 11, 50, 76, 80],
+  },
+  fireamount: {
+    notice: [0, 7, 11, 14, 29, 30],
+    spanDays: [89, 90, 91, 92],
+    fixedPay: [21000, 600000, 843990, 900000, 1200000],
+    earnedPay: [180000, 300000, 393600, 540000],
+    workDays: [30, 41, 54, 60, 66],
+    dailyYen: [5990, 8000, 9173, 10000, 15000],
+    dailySen: [0, 11, 50, 76, 80],
+  },
+  advancepay: { returnDays: [3, 6, 7, 10, 14] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },

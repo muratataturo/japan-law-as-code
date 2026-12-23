@@ -3,6 +3,25 @@ import type { Plan } from './index.ts'
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  ['fireamount', 'notice', ['notice', 'applicability'], '同じ人の同じ解雇について予告の期間を確認する場合'],
+  [
+    'avgwage',
+    'offamount',
+    ['payKind', 'check', 'spanDays', 'fixedPay', 'earnedPay', 'workDays'],
+    '同じ人、同じ算定期間で休業手当を計算する場合',
+  ],
+  [
+    'avgwage',
+    'fireamount',
+    ['payKind', 'check', 'spanDays', 'fixedPay', 'earnedPay', 'workDays'],
+    '同じ人、同じ算定期間で解雇予告手当を計算する場合',
+  ],
+  [
+    'offamount',
+    'fireamount',
+    ['payKind', 'check', 'spanDays', 'fixedPay', 'earnedPay', 'workDays', 'dailyYen', 'dailySen'],
+    '休業初日と解雇の通告日について、同じ人で算定期間と賃金が同じ場合',
+  ],
   ['lessonready', 'lessontime', ['group'], '同じ人の同じ免許更新で、通知書の講習区分が同じ場合'],
   ['lessonready', 'lessonfee', ['group'], '同じ人の同じ免許更新で、通知書の講習区分が同じ場合'],
   ['lessontime', 'lessonfee', ['group'], '同じ人の同じ免許更新で、通知書の講習区分が同じ場合'],
@@ -69,6 +88,12 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string) {
+  if (from === 'avgspan' && ['avgwage', 'fireamount', 'offamount'].includes(dest))
+    return {
+      kind: 'result' as const,
+      keys: ['spanDays'],
+      condition: '基準日と締め日が同じで、除外期間のない同じ人の給与に使う場合',
+    }
   const child = [
     'schoolstart',
     'nurseage',

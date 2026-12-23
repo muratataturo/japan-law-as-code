@@ -234,6 +234,10 @@ export function offers(plan: Plan): Offer[] {
         continue
       if (!fieldError(target.session.rule.fields[k], value)) facts[k] = value
     }
+    if (['avgwage', 'offamount', 'fireamount'].includes(dest)) {
+      const inactive = target.session.rule.inactive?.({ ...current, ...facts })
+      if (inactive?.some((k) => Object.hasOwn(facts, k))) continue
+    }
     if (Object.keys(facts).length) eligible.push({ from, kind, facts, condition })
   }
   return eligible
@@ -279,6 +283,7 @@ export function respond(plan: Plan, key: string, value?: Scalar): Plan {
   const session = answer(item.session, key, value)
   const origins = { ...item.origins }
   delete origins[key]
+  for (const k of Object.keys(origins)) if (!Object.hasOwn(session.facts, k)) delete origins[k]
   const changed = replace(plan, { session, origins, confirmed: false })
   if (idOf(item) === 'salary' && changed.compareGross !== undefined) {
     if (key === 'gross' || key === 'profile') delete changed.compareGross

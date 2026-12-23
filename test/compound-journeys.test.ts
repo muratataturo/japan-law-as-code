@@ -31,6 +31,15 @@ test('複合質問から公開事例で回答し、全テーマの判定と引�
       assert.deepEqual(entry.facts, e.facts, e.id)
       assert.equal(record.topics.find((p) => p.id === e.rule)?.decision?.status, e.status)
       assert.equal(!!entry.origins, !!sample.reuse?.[e.rule])
+      const subset = sample.reuseKeys?.[e.rule]
+      if (subset) {
+        assert.equal(new Set(subset).size, subset.length)
+        assert.deepEqual(
+          Object.keys(entry.origins ?? {}).sort(),
+          [...subset].sort(),
+          sample.id + ' ' + e.rule,
+        )
+      }
     }
     assert.equal(JSON.stringify(record).includes(sample.question), false)
     assert.equal((await verifyFile(record, engineId, undefined, consultId)).result, 'match')

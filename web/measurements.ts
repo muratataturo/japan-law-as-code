@@ -15,6 +15,7 @@ const classes = {
 } as Record<string, string>
 type Unit =
   | '円'
+  | '銭'
   | '人'
   | '歳'
   | '年'
@@ -272,6 +273,32 @@ const amounts: Record<string, Row> = {
   damages: rate,
   cancellation: { excess: ['超過分', '円'] },
   'consumer-delay': rate,
+  avgspan: {
+    start: ['対象期間の初日', '日付'],
+    through: ['対象期間の最終日', '日付'],
+    spanDays: ['暦日数', '日'],
+  },
+  wageitem: { include: ['賃金総額に含める', '条件'], subtractDays: ['期間の日数も除く', '条件'] },
+  avgwage: {
+    ordinarySen: ['暦日で割った原則額', '銭'],
+    minimumSen: ['最低保障額', '銭'],
+    averageSen: ['1日分の平均賃金', '銭'],
+  },
+  offamount: {
+    ordinarySen: ['暦日で割った原則額', '銭'],
+    minimumSen: ['最低保障額', '銭'],
+    averageSen: ['1日分の平均賃金', '銭'],
+    days: ['休業日数', '日'],
+    payment: ['休業手当の下限', '円'],
+  },
+  fireamount: {
+    ordinarySen: ['暦日で割った原則額', '銭'],
+    minimumSen: ['最低保障額', '銭'],
+    averageSen: ['1日分の平均賃金', '銭'],
+    days: ['予告の不足', '日'],
+    payment: ['解雇予告手当の下限', '円'],
+  },
+  advancepay: { eligible: ['非常時払いの対象', '条件'] },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },
@@ -612,6 +639,8 @@ const format = (n: number) => n.toLocaleString('ja-JP')
 export function metricValue(rule: string, key: string, val: unknown): string {
   const unit = metricUnit(rule, key)
   const s = String(val)
+  if (unit === '銭' && typeof val === 'number')
+    return format(Math.floor(val / 100)) + '円' + (val % 100 ? String(val % 100).padStart(2, '0') + '銭' : '')
   if (rule === 'resplace' && key === 'incomeYear') return s + '年'
   if (unit === '持分' && s === '1') return '全部（1）'
   if (unit === '分類') return Object.hasOwn(classes, s) ? classes[s] : s

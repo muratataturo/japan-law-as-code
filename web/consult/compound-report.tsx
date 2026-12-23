@@ -20,7 +20,7 @@ import { Article, External, SearchBox, downloadJson, github, normal } from '../u
 import { Overview } from './overview.tsx'
 import './compound-report.css'
 
-const report = inspectAllQuestions()
+const report = __INTAKE_REPORT__ ?? inspectAllQuestions()
 const { rows, matched, themes, amounts } = report
 const names = (ids: string[]) => ids.map((id) => topicRule(id)?.name ?? id).join('、') || 'なし'
 const clean = (s: string) => normal(s).replace(/[、,・。！？!?]/g, '')
@@ -211,7 +211,7 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
       <header className="intake-header">
         <div>
           <h1>複合質問の検査</h1>
-          <p>一つの質問から、必要なテーマを過不足なく選べるかをこの端末で確かめます。</p>
+          <p>一つの質問から、必要なテーマを過不足なく選べたかを確認できます。</p>
         </div>
         <div className={'intake-stat' + (matched !== rows.length ? ' has-error' : '')}>
           <span>期待値との一致</span>
@@ -224,7 +224,8 @@ export default function CompoundReport({ ask }: { ask: (s: string) => void }) {
       </header>
       <div className="intake-guide">
         <p>
-          検査用の質問例です。{amounts}文で給与年収を照合し、{report.checkedQuestions}文ではさらに
+          {__INTAKE_REPORT__ ? 'この版の公開前に計算した結果です。' : '開発中のコードで計算した結果です。'}
+          {amounts}文で給与年収を照合し、{report.checkedQuestions}文ではさらに
           {report.fields}項目の入力候補と{report.warnings}
           件の注意書きの文言を確かめます。各質問で表記を変えた場合も照合できます。実際の相談の正答率や法的結論の正しさを示す数値ではありません。
         </p>

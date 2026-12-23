@@ -72,6 +72,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    ['avgspan', '休業初日は令和8年6月29日。平均賃金の算定期間は？', { event: '2026-06-29' }],
     [
       'renewwindow',
       '運転免許の更新はいつから？今回の誕生日は令和8年11月23日。',
@@ -235,7 +236,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 75)
+  assert.equal(checked.size, 76)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

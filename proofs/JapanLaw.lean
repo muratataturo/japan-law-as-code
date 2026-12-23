@@ -3314,4 +3314,99 @@ theorem renewal_nonlocal_no_registration (n r o : Nat) (lower : 6 ≤ o) (upper 
   have := (renewal_nonlocal n r o).mp yes
   omega
 
+-- Labour Standards Act 12: the most recent strictly preceding close.
+-- Month indices are zero-based, day numbers start at 1. A cutoff of 0 means month end.
+def payCut (m d c : Nat) := if c = 0 ∨ d ≤ c then m - 1 else m
+
+theorem pay_cut_before_or_equal (m d c : Nat) (h : d ≤ c) : payCut m d c = m - 1 := by
+  simp [payCut,h]
+
+theorem pay_cut_after (m d c : Nat) (hp : 0 < c) (h : c < d) : payCut m d c = m := by
+  simp [payCut, Nat.not_le.mpr h, Nat.ne_of_gt hp]
+
+theorem pay_cut_month_end (m d : Nat) : payCut m d 0 = m - 1 := by
+  simp [payCut]
+
+-- Tags 0..2 are regular wages (including a regular quarterly payment),
+-- 3..4 are excluded payments, 5..9 are excluded periods. 10+ require review.
+def wageClass (k : Nat) := if k < 3 then 0 else if k < 5 then 1 else if k < 10 then 2 else 3
+
+theorem wage_quarter_boundary : wageClass 2 = 0 ∧ wageClass 3 = 1 := by decide
+
+theorem wage_skip_both (k : Nat) : wageClass k = 2 ↔ 5 ≤ k ∧ k < 10 := by
+  unfold wageClass
+  repeat' first | omega | split
+
+theorem wage_review (k : Nat) : wageClass k = 3 ↔ 10 ≤ k := by
+  unfold wageClass
+  repeat' first | omega | split
+
+def cashOrdinary (f v s : Nat) := (f + v) * 100 / s
+def cashMinimum (f v s d : Nat) := (100 * f * d + 60 * v * s) / (s * d)
+def cashDaily (f v s d : Nat) := max (cashOrdinary f v s) (cashMinimum f v s d)
+
+theorem daily_at_least_both (f v s d : Nat) :
+    cashOrdinary f v s ≤ cashDaily f v s d ∧ cashMinimum f v s d ≤ cashDaily f v s d := by
+  exact ⟨Nat.le_max_left _ _,Nat.le_max_right _ _⟩
+
+theorem daily_least_common_bound (f v s d t : Nat)
+    (a : cashOrdinary f v s ≤ t) (b : cashMinimum f v s d ≤ t) :
+    cashDaily f v s d ≤ t := by
+  unfold cashDaily
+  omega
+
+theorem daily_fixed (f s : Nat) : cashDaily f 0 s 0 = f * 100 / s := by
+  simp [cashDaily,cashOrdinary,cashMinimum]
+
+theorem daily_truncation (f v s : Nat) (h : 0 < s) :
+    (f + v) * 100 = s * cashOrdinary f v s + (f + v) * 100 % s ∧
+    (f + v) * 100 % s < s := by
+  exact ⟨(Nat.div_add_mod _ _).symm,Nat.mod_lt _ h⟩
+
+theorem daily_public_examples :
+    cashDaily 843990 0 92 0 = 917380 ∧ cashDaily 21000 393600 91 41 = 599076 ∧
+    cashDaily 896320 0 90 0 = 995911 := by decide
+
+-- Half-up rounding is applied just once per payment.
+def fullStopPay (sen days : Nat) := (sen * days * 60 + 5000) / 10000
+def shortPay (sen prior : Nat) := (sen * notice prior + 50) / 100
+
+theorem full_stop_rounding (sen days yen : Nat) :
+    fullStopPay sen days = yen ↔
+      10000 * yen ≤ sen * days * 60 + 5000 ∧ sen * days * 60 < 10000 * yen + 5000 := by
+  unfold fullStopPay
+  omega
+
+theorem short_rounding (sen n yen : Nat) :
+    shortPay sen n = yen ↔ 100 * yen ≤ sen * notice n + 50 ∧ sen * notice n < 100 * yen + 50 := by
+  unfold shortPay
+  omega
+
+theorem short_paid_by_time (sen n : Nat) (h : 30 ≤ n) : shortPay sen n = 0 := by
+  simp [shortPay,notice,Nat.sub_eq_zero_of_le h]
+
+theorem wage_public_payments :
+    fullStopPay (cashDaily 843990 0 92 0) 1 = 5504 ∧
+    fullStopPay (cashDaily 21000 393600 91 41) 2 = 7189 ∧
+    shortPay (cashDaily 896320 0 90 0) 11 = 189223 := by decide
+
+theorem once_per_payment : fullStopPay 599076 2 ≠ 2 * fullStopPay 599076 1 := by decide
+
+-- 0 no, 1 yes, 2 review. Eligibility only, never a determination of a beneficiary at death.
+def wageEarly (w r who n : Nat) :=
+  if w = 1 then 0 else if w ≠ 0 then 2 else if r = 6 then 0 else if 7 ≤ r then 2 else
+  if who = 2 then 0 else if 3 ≤ who ∨ (r = 4 ∧ who = 0) then 2 else
+  if r = 5 ∧ n < 7 then 0 else 1
+
+theorem no_future_wage (r p n : Nat) : wageEarly 1 r p n = 0 := by
+  simp [wageEarly]
+
+theorem wage_return_week (p n : Nat) (h : p ≤ 1) : wageEarly 0 5 p n = 1 ↔ 7 ≤ n := by
+  simp [wageEarly,show p ≠ 2 by omega,show ¬3 ≤ p by omega]
+
+theorem wage_early_needs_request_kind (w r p n : Nat) (h : wageEarly w r p n = 1) :
+    w = 0 ∧ r < 6 ∧ p ≤ 1 := by
+  unfold wageEarly at h
+  repeat' first | omega | split at h
+
 end JapanLaw

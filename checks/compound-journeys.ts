@@ -10,9 +10,146 @@ export type Journey = {
   question: string
   cases: string[]
   reuse?: Record<string, string>
+  // By default the full mapping is used. A conditional path or an already
+  // linked value can limit a transfer to an explicitly listed subset.
+  reuseKeys?: Record<string, string[]>
 }
 
 export const journeys: Journey[] = [
+  {
+    id: 'average-first',
+    reuseKeys: { offamount: ['payKind', 'check', 'fixedPay'] },
+    question: '休業初日は2026年6月29日で毎月20日締め。平均賃金の算定期間と最低保障額、休業手当はいくら？',
+    cases: ['avgspan-june', 'avgwage-monthly', 'offamount-monthly'],
+    reuse: {
+      avgwage: 'avgspan',
+      offamount: 'avgwage',
+    },
+  },
+  {
+    id: 'average-two',
+    question: '平均賃金と休業手当を計算したい。',
+    cases: ['avgwage-mixed', 'offamount-mixed'],
+    reuse: {
+      offamount: 'avgwage',
+    },
+  },
+  {
+    id: 'average-three',
+    reuseKeys: { fireamount: ['payKind', 'check', 'spanDays', 'fixedPay'] },
+    question: '平均賃金と解雇予告手当はいくら？11日前に通告された。',
+    cases: ['avgwage-notice', 'fireamount-notice'],
+    reuse: {
+      fireamount: 'avgwage',
+    },
+  },
+  {
+    id: 'average-payments',
+    question: '平均賃金と休業手当、解雇予告手当を計算したい',
+    cases: ['avgwage-mixed', 'offamount-mixed', 'fireamount-mixed'],
+    reuse: {
+      offamount: 'avgwage',
+      fireamount: 'avgwage',
+    },
+  },
+  {
+    id: 'average-terms',
+    question: '平均賃金の起算日はいつ？毎月の通勤手当は平均賃金に含める？',
+    cases: ['avgspan-same', 'wageitem-commute'],
+  },
+  {
+    id: 'average-trial',
+    question: '試用期間を平均賃金から除く？解雇予告手当の計算も知りたい',
+    cases: ['wageitem-trial', 'fireamount-trial'],
+  },
+  {
+    id: 'average-two-totals',
+    reuseKeys: { fireamount: ['payKind', 'dailyYen'] },
+    question: '休業手当と解雇予告手当はそれぞれいくら？',
+    cases: ['offamount-three', 'fireamount-instant'],
+    reuse: {
+      fireamount: 'offamount',
+    },
+  },
+  {
+    id: 'average-ready',
+    question:
+      '解雇予告手当はいくら？11日前に通告された。平均賃金は9959円11銭です。退職時の給料の支払期限は？',
+    cases: ['fireamount-precise', 'finalpay-seven'],
+  },
+  {
+    id: 'average-emergency',
+    question: '家族の出産費用で働いた分だけ給料日前に請求できる？毎月の通勤手当を平均賃金に含める？',
+    cases: ['advancepay-birth', 'wageitem-commute'],
+  },
+  {
+    id: 'average-week',
+    question: 'やむを得ず7日間帰郷する。賃金の非常時払いと退職時の賃金の支払期限は？',
+    cases: ['advancepay-seven', 'finalpay-eight'],
+  },
+  {
+    id: 'average-bonus',
+    question: '半年ごとの賞与を平均賃金に含める？平均賃金の算定期間も教えて',
+    cases: ['wageitem-bonus', 'avgspan-leap'],
+  },
+  {
+    id: 'average-short',
+    question: '平均賃金の算定期間は？ 育児休業は平均賃金に含める？',
+    cases: ['avgspan-short', 'wageitem-care'],
+  },
+  {
+    id: 'average-off',
+    question: '休業手当はいくら？半日だけ休業した。平均賃金の計算も頼みます',
+    cases: ['offamount-partial', 'avgwage-verify'],
+  },
+  {
+    id: 'average-none',
+    question: '時給制の平均賃金はいくら？ボーナスを平均賃金に含める？',
+    cases: ['avgwage-parts', 'wageitem-quarter'],
+  },
+  {
+    id: 'average-advance',
+    question: 'これから働く分だけ給与を前借りできますか。平均賃金の計算方法も教えて。',
+    cases: ['advancepay-loan', 'avgwage-high'],
+  },
+  {
+    id: 'average-gap',
+    question: '平均賃金の計算方法と、解雇予告手当はいくらになるかが知りたい',
+    cases: ['avgwage-conflict', 'fireamount-month'],
+  },
+  {
+    id: 'average-tax',
+    question: '給与年収5000万円のそれぞれの税金と、休業手当と解雇予告手当はいくら？',
+    cases: ['salary-50m', 'offamount-monthly', 'fireamount-notice'],
+  },
+  {
+    id: 'average-last',
+    question: '退職前の病気で給料日前に賃金をもらえますか？退職時の賃金の期限も教えて',
+    cases: ['advancepay-sick', 'finalpay-disputed'],
+  },
+  {
+    id: 'average-decimal',
+    question: '解雇予告手当の計算と休業手当の計算を比べたい',
+    cases: ['fireamount-half', 'offamount-below'],
+  },
+  {
+    id: 'average-partial',
+    question: '平均賃金と休業手当の計算、どちらも知りたい',
+    cases: ['avgwage-verify', 'offamount-unknown'],
+  },
+  {
+    id: 'average-fixed',
+    question: '休業初日は2026年1月6日で毎月25日締め。平均賃金の算定期間と最低保障額を知りたい。',
+    cases: ['avgspan-jan', 'avgwage-mixed'],
+    reuse: {
+      avgwage: 'avgspan',
+    },
+  },
+  {
+    id: 'average-unpaid',
+    question: '会社都合で休業したら休業手当はいくら？賃金の非常時払いも教えて',
+    cases: ['offamount-storm', 'advancepay-food'],
+  },
   {
     id: 'digital-return',
     question: '免許の経由申請で2枚からマイナ免許証だけにできますか？運転中の免許証の携帯義務も知りたい。',
@@ -1779,6 +1916,7 @@ export function scenarioDigest(j: Journey) {
     id: j.id,
     question: j.question,
     reuse: j.reuse ?? {},
+    ...(j.reuseKeys ? { reuseKeys: j.reuseKeys } : {}),
     cases: parts(j).map(({ id, rule, facts, status, expected }) => ({ id, rule, facts, status, expected })),
   })
 }
