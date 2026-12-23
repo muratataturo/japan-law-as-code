@@ -183,5 +183,5 @@ test('幅320pxで登録済みテーマの全入力例を表示。未回答の初
     expect(seen, rule.id).toEqual(expected)
     groups += seen.length
   }
-  expect(groups).toBe(353)
+  expect(groups).toBe(356)
 })

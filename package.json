@@ -19,7 +19,7 @@
     "revisions:check": "node scripts/check-revisions.ts",
     "revisions:verify": "node scripts/check-revisions.ts --online",
     "catalog:audit": "node scripts/sources.ts --audit-catalog",
-    "sources:verify": "node scripts/sources.ts --online && node scripts/transition.ts --online && npm run parking:verify",
+    "sources:verify": "node scripts/sources.ts --online && node scripts/transition.ts --online && npm run parking:verify && npm run garage:verify",
     "sources:refresh": "node scripts/sources.ts --refresh",
     "test": "node --test test/*.test.ts",
     "guide:verify": "node scripts/read-article.ts",
