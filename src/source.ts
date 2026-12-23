@@ -1,3 +1,4 @@
+import garageTables from '../data/garage-tables.json' with { type: 'json' }
 import parkingTariff from '../data/parking-table.json' with { type: 'json' }
 import histories from '../data/family-transition.json' with { type: 'json' }
 import ledger from '../data/provisions.json' with { type: 'json' }
@@ -18,6 +19,7 @@ export type Citation = {
   sha256: string
   text: string
   relatedTable?: typeof parkingTariff
+  garageTables?: typeof garageTables
   transition?: (typeof histories)[keyof typeof histories]
 }
 // The 2021 amendment is archived under 不動産登記法 in the e-Gov ledger.
@@ -90,6 +92,7 @@ export function cite(key: string): Citation {
     url: 'https://laws.e-gov.go.jp/law/' + law.id + '/' + law.revision.slice(law.id.length + 1),
     api: 'https://laws.e-gov.go.jp/api/2/law_data/' + law.revision + '?response_format=json',
     ...p,
+    ...(key === 'storageOrder.root_body.2' ? { garageTables: structuredClone(garageTables) } : {}),
     ...(key === 'trafficOrder.17_3.1' ? { relatedTable: structuredClone(parkingTariff) } : {}),
     ...(Object.hasOwn(histories, key) ? { transition: histories[key as keyof typeof histories] } : {}),
   }

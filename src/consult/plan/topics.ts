@@ -37,6 +37,7 @@ import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
+import { roadsideIds, roadsideRequests } from '../../router/roadside.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
@@ -374,6 +375,12 @@ export function topicsFor(question: string): Intake {
     topics.delete('nopark')
   for (const id of garageIds) {
     const hit = garage.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  const roadside = roadsideRequests(s)
+  for (const id of roadsideIds) {
+    const hit = roadside.get(id)
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }

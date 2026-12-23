@@ -67,7 +67,9 @@ export async function walkConsult(page: Page, e: Example) {
       return blocked('input', key)
     }
     const label = formatValue(field, value)
-    if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(value))
+    if (rule.id === 'garagearea' && key === 'district')
+      await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(value))
+    else if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(value))
     else if (field.type === 'choice')
       await page.locator('.ask-options').getByRole('button', { name: label, exact: true }).click()
     else {

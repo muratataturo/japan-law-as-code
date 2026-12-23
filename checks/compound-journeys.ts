@@ -17,6 +17,66 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'income-district',
+    question: '年収5000万の税金と車庫証明の適用地域を知りたい',
+    cases: ['salary-50m', 'garagearea-sapporo'],
+  },
+  {
+    id: 'district-income',
+    question: '軽自動車の届出の対象地域と年収5000万の税金',
+    cases: ['garagearea-town', 'salary-50m'],
+  },
+  {
+    id: 'income-long',
+    question: '年収5000万円の税金と路上の同じ場所に12時間駐車する場合の禁止',
+    cases: ['salary-50m', 'roadtime-noon'],
+  },
+  {
+    id: 'roadtime-income',
+    question: '道路を車庫代わりに使う場合と年収5000万円の税金',
+    cases: ['roadtime-store', 'salary-50m'],
+  },
+  {
+    id: 'roadtime-district',
+    question: '路上での長時間駐車の禁止と車庫証明の適用地域',
+    cases: ['roadtime-cross', 'garagearea-listed'],
+  },
+  {
+    id: 'district-roadtime',
+    question: '車庫証明の対象地域と路上での長時間駐車の禁止について',
+    cases: ['garagearea-other', 'roadtime-day'],
+  },
+  {
+    id: 'long-registered',
+    question: '道路上での長時間駐車と普通車の車庫証明の要否',
+    cases: ['roadtime-just', 'garageproof-new'],
+  },
+  {
+    id: 'registered-roadtime',
+    question: '登録車の車庫証明は必要か、路上で連続12時間駐車したらどうなるか',
+    cases: ['garageproof-parking', 'roadtime-noon'],
+  },
+  {
+    id: 'short-light',
+    question: '路上の同じ場所で7時間59分駐車する場合と軽自動車の保管場所届出の要否',
+    cases: ['roadtime-short', 'garagekei-changed'],
+  },
+  {
+    id: 'long-fit',
+    question: '路上で夜間の長時間駐車と車庫の距離要件',
+    cases: ['roadtime-dark', 'garagefit-limit'],
+  },
+  {
+    id: 'three-long',
+    question: '年収5000万の税金と普通車の車庫証明の要否と路上での長時間駐車',
+    cases: ['salary-50m', 'garageproof-outside', 'roadtime-store'],
+  },
+  {
+    id: 'income-road-ward',
+    question: '年収5000万円の税金と車庫証明の対象地域、道路上で連続12時間駐車する場合',
+    cases: ['salary-50m', 'garagearea-wards', 'roadtime-noon'],
+  },
+  {
     id: 'income-garage',
     question: '年収5000万円の税金と普通車の車庫証明の要否',
     cases: ['salary-50m', 'garageproof-new'],

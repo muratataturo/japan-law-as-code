@@ -1795,6 +1795,38 @@ const changes = [
     "if (f.event === 'start')\n        return review(",
     '転入後の区域の矛盾を通過させる',
   ],
+  [
+    'garage-districts',
+    "district !== 'otherVillage'",
+    "district !== 'otherVillage' && district !== 'town'",
+    '町を登録車の証明対象から外す',
+  ],
+  ['garage-districts', "district !== 'otherVillage'", 'true', '別表第一にない村にも証明を要求する'],
+  [
+    'garage-districts',
+    "district === 'ward' || p?.kind === 'city'",
+    "p?.kind === 'city'",
+    '特別区を軽の届出対象から外す',
+  ],
+  ['garage-districts', "p?.kind === 'city'", "p?.kind === 'village'", '二つの別表の役割を逆にする'],
+  ['garage-districts', 'road: registered', 'road: light', '路上保管の適用地域を軽の届出地域に狭める'],
+  [
+    'roadside',
+    'const long = f.minutes >= 720',
+    'const long = f.minutes > 720',
+    '12時間ちょうどを対象から外す',
+  ],
+  ['roadside', 'const long = f.minutes >= 720', 'const long = f.minutes >= 719', '12時間の1分前から禁止する'],
+  ['roadside', 'f.night >= 480', 'f.night > 480', '夜間8時間ちょうどを対象から外す'],
+  ['roadside', 'f.night >= 480', 'f.night >= 479', '夜間8時間の1分前から禁止する'],
+  ['roadside', 'f.night > f.minutes', 'false', '全体より多い夜間の時間を通す'],
+  ['roadside', 'storage: 1', 'storage: 0', '車庫代わりの行為を見落とす'],
+  [
+    'roadside',
+    'const banned = long || afterDark',
+    'const banned = long && afterDark',
+    '全体と夜間の基準の両方を要求する',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
@@ -1820,6 +1852,7 @@ try {
     cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
     cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
     cpSync('data/parking-table.json', join(dir, 'data/parking-table.json'))
+    cpSync('data/garage-tables.json', join(dir, 'data/garage-tables.json'))
     cpSync('data/wages.json', join(dir, 'data/wages.json'))
     writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
     const ruleFile = join(dir, 'src/rules/' + file + '.ts')

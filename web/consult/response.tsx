@@ -1,3 +1,4 @@
+import { DistrictHelp } from './roadside.tsx'
 import { StraightLine } from './garage.tsx'
 import { incompleteStart, yearOptions, yearReply } from '../../src/consult/plan/calendar.ts'
 import { GiftOffer } from './gift.tsx'
@@ -201,6 +202,7 @@ export function Response({
           {help}
         </p>
       )}
+      <DistrictHelp rule={rule.id} name={id} reply={reply} />
       {rule.id === 'garagefit' && id === 'metres' && <StraightLine />}
       {((['svcqual', 'svcfee', 'svcquit'].includes(rule.id) &&
         ['service', 'subject', 'applicability'].includes(id)) ||

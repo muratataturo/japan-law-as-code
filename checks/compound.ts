@@ -1901,6 +1901,210 @@ export const garageExamples: ConsultExample[] = [
   },
 ]
 
+export const roadsideExamples: ConsultExample[] = [
+  {
+    question: '年収5000万の税金と車庫証明の適用地域を知りたい',
+    expected: ['salary', 'garagearea'],
+    fields: {
+      garagearea: {
+        district: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '軽自動車の届出の対象地域と年収5000万の税金',
+    expected: ['garagearea', 'salary'],
+    fields: {
+      garagearea: {
+        district: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と路上の同じ場所に12時間駐車する場合の禁止',
+    expected: ['salary', 'roadtime'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: 720,
+        night: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '道路を車庫代わりに使う場合と年収5000万円の税金',
+    expected: ['roadtime', 'salary'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: 'yes',
+        minutes: null,
+        night: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '路上での長時間駐車の禁止と車庫証明の適用地域',
+    expected: ['roadtime', 'garagearea'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+      garagearea: {
+        district: null,
+      },
+    },
+  },
+  {
+    question: '車庫証明の対象地域と路上での長時間駐車の禁止について',
+    expected: ['garagearea', 'roadtime'],
+    fields: {
+      garagearea: {
+        district: null,
+      },
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+    },
+  },
+  {
+    question: '道路上での長時間駐車と普通車の車庫証明の要否',
+    expected: ['roadtime', 'garageproof'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '登録車の車庫証明は必要か、路上で連続12時間駐車したらどうなるか',
+    expected: ['garageproof', 'roadtime'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: 720,
+        night: null,
+      },
+    },
+  },
+  {
+    question: '路上の同じ場所で7時間59分駐車する場合と軽自動車の保管場所届出の要否',
+    expected: ['roadtime', 'garagekei'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: 479,
+        night: null,
+      },
+      garagekei: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+    },
+  },
+  {
+    question: '路上で夜間の長時間駐車と車庫の距離要件',
+    expected: ['roadtime', 'garagefit'],
+    fields: {
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+      garagefit: {
+        applicability: null,
+        metres: null,
+        offroad: null,
+        access: null,
+        whole: null,
+        right: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万の税金と普通車の車庫証明の要否と路上での長時間駐車',
+    expected: ['salary', 'garageproof', 'roadtime'],
+    fields: {
+      garageproof: {
+        applicability: null,
+        event: null,
+        zone: null,
+      },
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: null,
+        night: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万円の税金と車庫証明の対象地域、道路上で連続12時間駐車する場合',
+    expected: ['salary', 'garagearea', 'roadtime'],
+    fields: {
+      garagearea: {
+        district: null,
+      },
+      roadtime: {
+        applicability: null,
+        zone: null,
+        exception: null,
+        substitute: null,
+        minutes: 720,
+        night: null,
+      },
+    },
+    gross: 50000000,
+  },
+]
+
 export const householdsExamples: ConsultExample[] = [
   {
     question: '任意継続の資格取得日は2024年4月1日。2年満了で資格喪失日はいつ？国保の届出もいつまで？',
@@ -7932,6 +8136,7 @@ export const compoundExamples = [
   ...expiredTripExamples,
   ...parkingExamples,
   ...garageExamples,
+  ...roadsideExamples,
   ...householdsExamples,
   ...collectionExamples,
   ...insolvencyExamples,

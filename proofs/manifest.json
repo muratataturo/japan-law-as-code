@@ -542,5 +542,13 @@
   ["registered_garage_certificate", ["garageproof"], "登録車で証明が必要なのは適用地域内の新規登録と本拠を変える変更・移転登録に限る。"],
   ["registered_garage_period", ["garageproof"], "登録車の15日間の届出期間は適用地域内の車庫だけの変更に限る。"],
   ["light_garage_no_certificate", ["garagekei"], "軽四輪の各手続で登録車の証明書を要求しない。"],
-  ["light_garage_period", ["garagekei"], "軽四輪で15日の届出期間が付くのは適用地域内での二種の変更に限り、新規の運行を除く。"]
+  ["light_garage_period", ["garagekei"], "軽四輪で15日の届出期間が付くのは適用地域内での二種の変更に限り、新規の運行を除く。"],
+  ["garage_both_areas", ["garagearea"], "軽四輪の届出地域は登録車の証明と路上の規制の対象地域にも入る。"],
+  ["garage_only_areas", ["garagearea"], "登録車の証明の対象で軽の届出の対象外となる3種類の区域を確認する。"],
+  ["street_area_current", ["garagearea"], "6区分のうち11条の地域外は別表第一にない村だけ。"],
+  ["street_storage_regardless", ["roadtime"], "車庫代わりの行為は駐車時間の長さに関係なく11条の禁止に当たる。"],
+  ["street_below_limits", ["roadtime"], "車庫代わりでない場合、時間の禁止に当たらないことと両方の時間が基準未満であることは同値。"],
+  ["street_short_night", ["roadtime"], "連続駐車が8時間に達しなければ、その一部である夜間の連続駐車も8時間には達しない。"],
+  ["street_night_needed", ["roadtime"], "夜間の内訳次第で判定が変わるのは全体が8時間以上12時間未満の場合に限る。"],
+  ["street_continuous_limits", ["roadtime"], "全体720分と夜間480分の境界を1分手前と比較する。"]
 ]

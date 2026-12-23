@@ -1,17 +1,17 @@
 {
-  "engineId": "6aa76e235f6fe404584bffae5c679f9e22ba6c9756ffe4fbcf5ff48a37dda320",
-  "overall": 10434458,
+  "engineId": "4856a0e67743d26977f3c50ec63fcd46fd43f9f7043795d5fadcc922c0f8a151",
+  "overall": 10581192,
   "counts": {
-    "unmet": 2219059,
-    "met": 3363225,
-    "review": 425090,
-    "missing": 11701,
-    "invalid": 259390,
-    "calculated": 4155993
+    "unmet": 2334747,
+    "met": 3392874,
+    "review": 425123,
+    "missing": 11949,
+    "invalid": 260224,
+    "calculated": 4156275
   },
-  "examples": 2822,
-  "exampleDigest": "279a2146f87655ea3831af8002ef7d3a239d7d85a68f4e6be537f087ba670d4a",
-  "scenariosHash": "ece22d5378cfcf7a8d5304f3ba18a5909ef4cd6e975ff5ba015ef1db66c66ecf",
+  "examples": 2853,
+  "exampleDigest": "640722fd4c27c0ca9671099e19f3146de670b1cfa201556529fa64ff40531564",
+  "scenariosHash": "687dfea171eddc14a0d4b81a230c190c04b728f9352d73615c36e443bda4f10f",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,63 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "garagearea",
+      "source": "checks/roadside.ts",
+      "method": "別表の31村・247市を都道府県と郡も含めて全件確認し、修飾を欠く地名、現在の表記、当時の町と特別区などを検査。",
+      "rows": 852,
+      "counts": {
+        "calculated": 282,
+        "invalid": 567,
+        "review": 1,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 839,
+        "missing": 840
+      },
+      "sequenceHash": "1cf0ade4e259c8e8b4a131e868327be94f47ab1b7f483d0587a842909c02ed71",
+      "refs": [
+        "storage.root_body.2",
+        "storage.root_body.3",
+        "storageOrder.root_body.2",
+        "storageOrder.root_body.3"
+      ]
+    },
+    {
+      "rule": "roadtime",
+      "source": "checks/roadside.ts",
+      "method": "8時間から12時間未満の連続駐車で、夜間0分から全体を1分超えるまでの全組合せを確認。適用地域・例外・車庫代わり・不明も検査。",
+      "rows": 145882,
+      "counts": {
+        "unmet": 115688,
+        "missing": 246,
+        "met": 29649,
+        "invalid": 267,
+        "review": 32
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "missing": 481,
+        "met": 962,
+        "invalid": 963,
+        "review": 145803
+      },
+      "sequenceHash": "6cee1e7aff294e547197f2b5a4c9020293257591c53e3448759bb858436c87cf",
+      "refs": [
+        "storage.11.1",
+        "storage.11.2",
+        "storage.11.3",
+        "storage.2.1",
+        "storage.root_body.3",
+        "storageOrder.4.1",
+        "storageOrder.4.2",
+        "storageOrder.root_body.2",
+        "storageOrder.root_body.3"
       ]
     },
     {
