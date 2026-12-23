@@ -14,6 +14,15 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'terms-worse': '基本給を会社が一方的に引き下げるのは有効ですか？',
+  'award-terms': '会社から賞与が支給されない。請求できる？',
+  'staff-move': '会社から出向と転籍を提示された。何が違う？',
+  'retire-terms': '退職金を払ってもらえないときは？',
+  'injury-start': '労災保険に会社が協力してくれません',
+  'temp-injury': '派遣先でけがをしたら労災はどちらに連絡する？',
+  'temp-bar': '派遣では働けない業務には何がありますか？',
+  'work-competition': '退職後の競業避止義務は有効ですか？',
+  'staff-loss': '仕事のミスで会社に損害を与えた。全額弁償ですか？',
   'exam-fee': '健康診断の費用は会社と本人のどちらが負担する？',
   'exam-pay': '会社の健診を受けている間の賃金は？',
   'exam-refuse': '会社の指定する病院で健診を受けたくない',

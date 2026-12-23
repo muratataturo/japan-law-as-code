@@ -24,6 +24,7 @@ import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
 import { selectRoadView } from './road-views.ts'
 import { residentDetail, workerDetail, useGuideView, type GuideView } from './guide-views.ts'
+import { staffRequests } from '../router/staff.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { employerGuides, type EmployerGuide } from '../router/employer.ts'
@@ -397,6 +398,8 @@ export function guidesFor(text: string) {
     .filter(Boolean)
   const continuesReview = lines.map((line, i) => i > 0 && reviewContinuation(line, lines[i - 1]))
   const pension = pensionContext(q).tags
+  const staff = staffRequests(q)
+  if (staff.pension) pension['pension-workplace'] = true
   const phrases = residentPhrases(lines)
   const resident = phrases.map(residentContext)
   const cases = residentCases(q)
@@ -411,7 +414,8 @@ export function guidesFor(text: string) {
   const payment = paymentRequests(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
-  const employment = employmentAnswers(q, work)
+  if (staff.harassment) work.actualHarm = true
+  const employment = employmentAnswers(q, work, staff.guides)
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
   const matched = guides.filter((g) => {

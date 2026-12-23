@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
 import { OccupationResult } from './occupation.tsx'
 import { EmployerResult } from './employer.tsx'
@@ -109,7 +110,7 @@ type SingleScreen =
   | { kind: 'entry'; text: string }
   | { kind: 'plan'; plan: Plan; familyEdit?: boolean }
   | (Extract<ReturnType<typeof ask>, { kind: 'choose' }> & { notices?: string[] })
-  | { kind: 'dialog'; session: Dialog; shown?: boolean }
+  | { kind: 'dialog'; session: Dialog; shown?: boolean; fromGuide?: boolean }
 export type Screen = SingleScreen | Group
 export type Conversation = { current: Screen; past: Screen[] }
 export const fresh: Conversation = { current: { kind: 'entry', text: '' }, past: [] }
@@ -1020,6 +1021,18 @@ function Single({
                   </p>
                 )}
                 {followup && <SubjectCheck followup={followup} edit={rewrite} />}
+                {!urgent && !context && !missing && !current.matches.length && (
+                  <StaffNext
+                    guides={guides}
+                    open={(id, label) =>
+                      go({
+                        kind: 'dialog',
+                        session: start(getRule(id)!, label, {}),
+                        fromGuide: true,
+                      })
+                    }
+                  />
+                )}
                 {missing ? (
                   <MoreDetails key={text} prompt={missing} send={(value) => go(openQuestions(value))} />
                 ) : canSearch ? (
@@ -1274,13 +1287,15 @@ function Single({
                     {!session.editing && (
                       <button type="button" className="plain" onClick={back}>
                         <ArrowLeft size={15} />
-                        {canReselect
-                          ? '前提を選び直す'
-                          : fromResult
-                            ? '前の判定に戻る'
-                            : past.length > 1
-                              ? '一つ戻る'
-                              : '最初に戻る'}
+                        {current.kind === 'dialog' && current.fromGuide && previous?.kind === 'choose'
+                          ? '案内に戻る'
+                          : canReselect
+                            ? '前提を選び直す'
+                            : fromResult
+                              ? '前の判定に戻る'
+                              : past.length > 1
+                                ? '一つ戻る'
+                                : '最初に戻る'}
                       </button>
                     )}
                     <button

@@ -48,6 +48,15 @@ export const recordSubjects = {
   job: '雇用保険の加入記録',
   office: '会社自体の適用事業所検索',
 } as const
+// A missing past record is a distinct request even without a named employer.
+// Use the same corrections, exclusions and eligibility checks as longer enquiries.
+const pastJob = (q: string) =>
+  /(?:雇用保険|雇保)(?:を|に|の|が|は|も)?(?:加入(?:していた|した|の)?(?:記録|履歴)|加入漏れ|未加入|入って(?:い)?なかった|入れて(?:くれて)?(?:いなかった|もらえなかった)|加入(?:して|できて)(?:い)?なかった|加入させて(?:もらえなかった|くれていなかった)|届出?漏れ|手続き?漏れ|加入し忘れ)/.test(
+    q,
+  ) &&
+  !/仮定|未加入(?:で|だ|の)?(?:も|が|けど).{0,12}(?:入れる|適用|対象|条件)|失業給付|失業手当|封筒|書類の中|記録は不要|未加入でも|加入記録の保存|入っていなかったわけでは|ではありません|以外の|ないわけではな/.test(
+    q,
+  )
 export function enrollmentGuides(text: string) {
   const out = new Map<EnrollmentGuide, number>()
   const s = text.normalize('NFKC').replace(/\s/g, '')
@@ -70,6 +79,7 @@ export function enrollmentGuides(text: string) {
       )
     )
       add('office-record', s.indexOf(q) + o.index)
+    if (j && pastJob(q)) add('job-record', s.indexOf(q) + j.index)
     if (!problem(q)) continue
     if (
       !work.test(q) &&

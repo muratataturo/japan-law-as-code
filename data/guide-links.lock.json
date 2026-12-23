@@ -3437,5 +3437,103 @@
     "sha256": "195c0ccbe7e0b3fbe26a26ce2ce922f7a4b3274d484a0ab4579e70dfd5729afd",
     "bytes": 52273,
     "checked": "2026-12-24"
+  },
+  "ruleWorse": {
+    "title": "厚生労働省　就業規則を変えて労働条件を変更する場合",
+    "url": "https://roukeiseminar.mhlw.go.jp/alteration.html",
+    "sha256": "a45956980e898ed64e86344c88497c3329e3b5ea2b46488618f5859e82edc886",
+    "bytes": 33799,
+    "checked": "2026-12-24"
+  },
+  "seasonBonus": {
+    "title": "宮城県　賞与の支給条件と就業規則",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan2-5.html",
+    "sha256": "c7fada125a489d2eba300cb0b190b0e6cb1f24fbedf829986bedabeb61d2cb2d",
+    "bytes": 24211,
+    "checked": "2026-12-24"
+  },
+  "moveStaff": {
+    "title": "宮城県　配置転換、出向、転籍と同意の違い",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan3-5.html",
+    "sha256": "f0c7c492225206a59620f67170ab96624b5332cfebe8d353a328df201dc98315",
+    "bytes": 23248,
+    "checked": "2026-12-24"
+  },
+  "retireFund": {
+    "title": "宮城県　退職金の規程、合意、慣行を確認する",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan4-3.html",
+    "sha256": "8f962172f0c3f363337383175d9bcfb85bc66b937d2e79415277947f0de2675e",
+    "bytes": 23082,
+    "checked": "2026-12-24"
+  },
+  "retireDue": {
+    "title": "茨城労働局　退職手当の支払時期",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/jigyounushi/jigyounushi_d/qa_jtaisyokukin.html",
+    "sha256": "22fd9c86e9ba18bd8de0b0d4a71f9f3c7b9538c0800a3796a9e2708d0c0ff98d",
+    "bytes": 47147,
+    "checked": "2026-12-24"
+  },
+  "workInjury": {
+    "title": "宮城県　事業主が労災の手続きに協力しない場合",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan5-3.html",
+    "sha256": "8ec03b9d4ed81795ea3c0b1051353b7e977a37390e9260e0270dbc4c08fcd971",
+    "bytes": 22768,
+    "checked": "2026-12-24"
+  },
+  "agencyInjury": {
+    "title": "宮城県　派遣先での災害と派遣元への連絡",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan6-1.html",
+    "sha256": "577526a391ac5038f89dd17182562147998249a0e1790f7151a0ffdffe651521",
+    "bytes": 22923,
+    "checked": "2026-12-24"
+  },
+  "agencyNotice": {
+    "title": "厚生労働省　労働者死傷病報告と派遣先での災害",
+    "url": "https://anzeninfo.mhlw.go.jp/yougo/yougo29_1.html",
+    "sha256": "88f12451068539c59b12d0753380ba903bc688174d7ffc803f835deba84d08a0",
+    "bytes": 17383,
+    "checked": "2026-12-24"
+  },
+  "agencyBan": {
+    "title": "厚生労働省　労働者派遣の適用除外業務と医療関係業務の例外",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/pato/q12.html",
+    "sha256": "ad598328320390ce79c7d28cf1cd5173a0d5f5d4eed1c23117ca6d74f51e7794",
+    "bytes": 19198,
+    "checked": "2026-12-24"
+  },
+  "workCompetitor": {
+    "title": "厚生労働省　退職後に競業を制限する契約の裁判例",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/kyougyou/kyougyou.html",
+    "sha256": "9d532ec9fb6f18d8d14b2e3a0cc2dcb863df195239578c4e1d437a07252a1974",
+    "bytes": 12608,
+    "checked": "2026-12-24"
+  },
+  "workPledge": {
+    "title": "宮城県　在職中と退職後の競業避止義務",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-2.html",
+    "sha256": "b2a8e383fc1b2daad6441b0cbf36ee62af06c3212e25d756d0801c4b1d9b1bb6",
+    "bytes": 23349,
+    "checked": "2026-12-24"
+  },
+  "workerDamage": {
+    "title": "宮城県　業務で会社に損害を与えたとき",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-1.html",
+    "sha256": "71d63e223189d42cecf7eeec133f8e3c2e4806402ba4cd018e277986d8dffbbe",
+    "bytes": 23164,
+    "checked": "2026-12-24"
+  },
+  "workerArrears": {
+    "title": "宮城県　賃金の未払いがあるとき",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudann2-2.html",
+    "sha256": "a5c105de516eac172a9c7e93f6cf3873fee6926063677e04d4dee86ee06dfd9b",
+    "bytes": 22632,
+    "checked": "2026-12-24"
+  },
+  "endLeave": {
+    "title": "宮城県　退職の際の年次有給休暇",
+    "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan4-4.html",
+    "sha256": "a05fae10346e4786962af1c6e195b7a801b4b85d98e541e5a2df6b014442d687",
+    "bytes": 22956,
+    "checked": "2026-12-24"
   }
 }
