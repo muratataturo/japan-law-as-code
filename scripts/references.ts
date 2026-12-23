@@ -9,6 +9,7 @@ import {
   restoreContactCache,
   exitFaq,
   restoreCityToken,
+  gunmaGarage,
   deliveryOnly,
   injuryPortal,
   strikePortal,
@@ -346,7 +347,13 @@ if (online) {
       console.warn('警視庁の関連リンク3件を保存版に戻すと全バイトが一致', ref.url, other.sha256)
     } else if (result === 'city-token') {
       deliveries.push(ref.url)
-      console.warn('広島市FAQの末尾配信タグのcb値だけを復元すると全バイトが一致', ref.url, other.sha256)
+      console.warn(
+        ref.url === gunmaGarage
+          ? '群馬県警の車庫案内の末尾配信タグのns・cb両値だけを復元すると全バイトが一致'
+          : '広島市FAQの末尾配信タグのcb値だけを復元すると全バイトが一致',
+        ref.url,
+        other.sha256,
+      )
     } else if (result === 'trailing-script') {
       explained.push(ref.url)
       console.warn(

@@ -666,3 +666,38 @@ test('静岡市の児童手当のページで末尾に一つだけ付いた配�
     assert.equal(digest(page(s)), undefined)
   assert.equal(digest(a, supportPage + '?draft'), undefined)
 })
+
+test('群馬県警の車庫案内は末尾の配信タグ2変数だけを復元し、本文・属性・別URLの差は見逃さない', () => {
+  const url = 'https://www.police.pref.gunma.jp/28658.html'
+  const body = '車庫の適用地域　平成12年6月1日<a href="/file">手続</a>'
+  const trailer =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=2&cb=493706984" async></script></body>\n</html>'
+  const pinned = fingerprint(Buffer.from(body + trailer))
+  const compare = (s: string, u = url) => {
+    const bytes = Buffer.from(s)
+    return compareDownload(
+      pinned,
+      fingerprint(bytes),
+      undefined,
+      undefined,
+      undefined,
+      restoreCityToken(u, bytes),
+    )
+  }
+  const live = body + trailer.replace('ns=2&cb=493706984', 'ns=3&cb=429481383')
+  assert.equal(compare(live), 'city-token')
+  assert.equal(compare(live.replace('ns=3', 'ns=4').replace('429481383', '986483495')), 'city-token')
+  for (const [a, b] of [
+    ['6月', '7月'],
+    ['/file', '/link'],
+    ['ns=3', 'ns=abc'],
+    ['cb=', 'c='],
+    ['719d', '619d'],
+    [' async', ' defer'],
+    ['script>', 'script> '],
+    ['429481383', '1234567890123'],
+  ])
+    assert.equal(compare(live.replace(a, b)), 'changed')
+  assert.equal(compare(live, url + '?another'), 'changed')
+  assert.equal(compare(live + '追加'), 'changed')
+})
