@@ -1057,3 +1057,21 @@
 .statute-grid.grades-grid:not(.dates-grid):not(.leave-grid) td:last-child {
   width: 46%;
 }
+
+.statute-grid.term-grid table {
+  min-width: 33em;
+  table-layout: fixed;
+}
+.statute-grid.term-grid thead th:first-child {
+  width: 30%;
+}
+.statute-grid.term-grid thead th:nth-child(2) {
+  width: 22%;
+}
+.statute-grid.term-grid tbody + tbody th,
+.statute-grid.term-grid tbody + tbody td {
+  border-top: 1px solid var(--line);
+}
+.term-grid [scope='rowgroup'] {
+  background: #f6f9f5;
+}
