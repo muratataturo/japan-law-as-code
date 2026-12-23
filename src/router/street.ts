@@ -1,9 +1,11 @@
 // A sticker, a notice to the vehicle user, and a ticket to the driver
 // identify different procedures. An unspecified bill or summons does not
 // identify any of them. A supplied subject is joined before normalisation.
+import { wardenGuideRequests, type WardenGuide, wardenContext } from './warden.ts'
 import { cargoGuideRequests, type CargoGuide } from './cargo.ts'
 import { garageGuideRequests, type GarageGuide } from './garage.ts'
 export type StreetGuide =
+  | WardenGuide
   | GarageGuide
   | CargoGuide
   | 'park-meaning'
@@ -308,10 +310,23 @@ export function streetRequests(text: string, subject?: { key: string; detail: st
     if (scoped) return scoped
   }
   const out = new Set<StreetGuide>()
+  for (const k of wardenGuideRequests(text)) out.add(k)
   for (const k of cargoGuideRequests(text)) out.add(k)
   for (const k of garageGuideRequests(text)) out.add(k)
   if (needsParkingPaper(text)) return out
+  if (
+    /駐(?:車|禁)監視員/.test(text) &&
+    marker.test(text) &&
+    /貼られ|張られ|貼った|貼ってあ|剥が|はが|外せ|取って/.test(text) &&
+    !outsideStreet.test(text) &&
+    !/標章を貼った人|偽物|実在|服装|記章|資格|無効/.test(text)
+  )
+    out.add('park-mark')
   for (const part of text.normalize('NFKC').replace(/\s/g, '').split(separated))
-    for (const id of cluster(part)) out.add(id)
+    if (
+      !wardenContext(part) ||
+      /放置違反金|違反シール|弁明|督促|納付|反則金|車検|駐車違反|標章.{0,8}(?:剥|はが|貼られ)/.test(part)
+    )
+      for (const id of cluster(part)) out.add(id)
   return out
 }

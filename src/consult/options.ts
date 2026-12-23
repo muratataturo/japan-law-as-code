@@ -17,6 +17,8 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  wardencard: { age: [17, 18, 20, 40, 65] },
+  wardencareer: { fullYears: [0, 2, 3, 4, 5, 10] },
   avgspan: { cutDay: [5, 10, 15, 20, 25] },
   avgwage: {
     spanDays: [89, 90, 91, 92],

@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { wardenFacts } from './warden-inputs.ts'
 import { ticketFacts } from './ticket-inputs.ts'
 import { parkingFacts } from './parking-inputs.ts'
 import { garageFacts } from './garage-inputs.ts'
@@ -276,6 +277,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
   const ticketText = question === rule.name || question === rule.question ? '' : question
+  const warden = wardenFacts(rule.id, ticketText)
+  if (warden) return warden
   const payText =
     rule.id === 'ticketdays'
       ? normalizeDates(ticketText.normalize('NFKC').replace(/\s/g, ''))?.replace(

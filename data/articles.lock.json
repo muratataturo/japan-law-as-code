@@ -2,9 +2,9 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 166,
-    "articles": 28505,
-    "paragraphs": 68836,
+    "laws": 167,
+    "articles": 28519,
+    "paragraphs": 68862,
     "ranges": 153,
     "withLayout": 503
   },
@@ -2584,6 +2584,20 @@
       "withLayout": 4,
       "sha256": "e8184c98f598bb55e1c25735d452eb8f7616fc6081c96d7ad0cfc84be0a93787",
       "bytes": 22833
+    },
+    {
+      "key": "enforcement",
+      "id": "416M60400000023",
+      "title": "確認事務の委託の手続等に関する規則",
+      "revision": "416M60400000023_20261001_508M60400000021",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 14,
+      "paragraphs": 26,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "4675bfa2e3cf33a6b1a6e34af77a6625e1f7f2ca66b11f55dbab4fb6e4ceb3e7",
+      "bytes": 45968
     }
   ]
 }

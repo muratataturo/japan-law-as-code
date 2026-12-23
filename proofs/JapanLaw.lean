@@ -4420,4 +4420,99 @@ theorem pay_exception_iff (b s r : Nat) :
 theorem pay_bar_disputed (s r : Nat) : payBar 1 s r = 3 := by simp [payBar]
 theorem pay_bar_unknown : payBar 0 2 4 = 3 := by decide
 
+-- 0 excludes, 1 passes, 2 needs individual review. 3 is a second
+-- qualifying route (recognition in lieu of the course, or another display).
+def wardCheck (a b : Nat) : Nat :=
+  if a = 0 ∨ b = 0 then 0 else if a = 1 ∧ b = 1 then 1 else 2
+
+def wardOption (n : Nat) : Nat := if n = 3 then 1 else n
+
+def wardCard (age train clear prior : Nat) : Nat :=
+  if age < 18 then 0 else wardCheck (wardOption train) (wardCheck clear prior)
+
+theorem ward_minor (age t c p : Nat) (h : age < 18) : wardCard age t c p = 0 := by
+  simp [wardCard, h]
+theorem ward_card_iff (age t c p : Nat) :
+    wardCard age t c p = 1 ↔ 18 ≤ age ∧ (t = 1 ∨ t = 3) ∧ c = 1 ∧ p = 1 := by
+  unfold wardCard wardCheck wardOption
+  repeat' first | omega | split
+theorem ward_recognition (age c p : Nat) :
+    wardCard age 3 c p = wardCard age 1 c p := by simp [wardCard, wardOption]
+theorem ward_return (age t c : Nat) : wardCard age t c 0 = 0 := by
+  simp [wardCard, wardCheck]
+theorem ward_no_upper_cap (a b t c p : Nat) (ha : 18 ≤ a) (hb : 18 ≤ b) :
+    wardCard a t c p = wardCard b t c p := by
+  simp [wardCard, Nat.not_lt.mpr ha, Nat.not_lt.mpr hb]
+
+-- Only tests the duration of the one specified career; no inference of appointment.
+def wardYears (job years : Nat) : Option (Nat × Nat) :=
+  if job > 1 then none else
+    let low := if job = 0 then 3 else 5
+    some (if years < low then 0 else 1, low)
+theorem ward_control (y : Nat) : wardYears 0 y = some (1,3) ↔ 3 ≤ y := by
+  simp [wardYears]
+theorem ward_supervise (y : Nat) : wardYears 1 y = some (1,5) ↔ 5 ≤ y := by
+  simp [wardYears]
+theorem ward_equivalence (y : Nat) : wardYears 2 y = none := by simp [wardYears]
+theorem ward_different_roles (y : Nat) (h : 3 ≤ y) (l : y < 5) :
+    wardYears 0 y = some (1,3) ∧ wardYears 1 y = some (0,5) := by
+  simp [wardYears, Nat.not_lt.mpr h, l]
+
+-- 0 = review, 1 = reissue card, 2 = rewrite, 3 = unchanged,
+-- 4 = reissue completion certificate or recognition without specifying photo count.
+def wardPaper (doc reason : Nat) : Nat :=
+  if doc = 0 then (if reason ≤ 2 then reason + 1 else 0)
+  else if doc ≤ 2 ∧ reason = 0 then 4 else 0
+def wardPhotos (answer : Nat) : Option Nat :=
+  if answer = 1 ∨ answer = 2 then some 2 else none
+theorem ward_reissue (d r : Nat) :
+    wardPaper d r = 1 ↔ d = 0 ∧ r = 0 := by
+  unfold wardPaper
+  repeat' first | omega | split
+theorem ward_rewrite (d r : Nat) :
+    wardPaper d r = 2 ↔ d = 0 ∧ r = 1 := by
+  unfold wardPaper
+  repeat' first | omega | split
+theorem ward_certificate (d r : Nat) : wardPaper d r = 4 ↔ 1 ≤ d ∧ d ≤ 2 ∧ r = 0 := by
+  unfold wardPaper
+  repeat' first | omega | split
+theorem ward_photos (d r : Nat) :
+    wardPhotos (wardPaper d r) = some 2 ↔ d = 0 ∧ r ≤ 1 := by
+  simp only [wardPhotos, ward_reissue, ward_rewrite]
+  split <;> simp_all <;> omega
+
+def wardField (valid assigned display badge carry : Nat) : Nat :=
+  wardCheck (wardCheck valid assigned) (wardCheck (wardOption display) (wardCheck badge carry))
+theorem ward_check_pass (a b : Nat) : wardCheck a b = 1 ↔ a = 1 ∧ b = 1 := by
+  unfold wardCheck
+  repeat' first | omega | split
+theorem ward_field_iff (v a d b c : Nat) :
+    wardField v a d b c = 1 ↔ v = 1 ∧ a = 1 ∧ (d = 1 ∨ d = 3) ∧ b = 1 ∧ c = 1 := by
+  simp only [wardField, ward_check_pass, wardOption]
+  split <;> omega
+theorem ward_no_badge (v a d c : Nat) : wardField v a d 0 c = 0 := by
+  simp [wardField, wardCheck]
+theorem ward_other_display (v a b c : Nat) :
+    wardField v a 3 b c = wardField v a 1 b c := by simp [wardField, wardOption]
+
+def wardFirm (corp recent directors kit staff office : Nat) : Nat :=
+  wardCheck (wardCheck corp recent)
+    (wardCheck (wardCheck directors kit) (wardCheck staff office))
+def wardCycle (answer : Nat) : Nat := if answer = 1 then 3 else 0
+theorem ward_registration (a b c d e f : Nat) :
+    wardFirm a b c d e f = 1 ↔ a = 1 ∧ b = 1 ∧ c = 1 ∧ d = 1 ∧ e = 1 ∧ f = 1 := by
+  simp only [wardFirm, ward_check_pass, and_assoc]
+theorem ward_no_office (a b c d e : Nat) : wardFirm a b c d e 0 = 0 := by
+  simp [wardFirm, wardCheck]
+theorem ward_no_director (a b d e f : Nat) : wardFirm a b 0 d e f = 0 := by
+  simp [wardFirm, wardCheck]
+theorem ward_cycle_iff (n : Nat) : wardCycle n = 3 ↔ n = 1 := by
+  simp [wardCycle]
+
+theorem ward_no_photo (f : Nat) : wardCheck f 0 = 0 := by simp [wardCheck]
+theorem ward_unknown_photo : wardCheck 1 2 = 2 := by decide
+theorem ward_application (a b : Nat) : wardCheck a b = 0 ↔ a = 0 ∨ b = 0 := by
+  unfold wardCheck
+  repeat' first | omega | split
+
 end JapanLaw

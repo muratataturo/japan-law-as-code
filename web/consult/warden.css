@@ -1,0 +1,316 @@
+.warden-panel {
+  container-type: inline-size;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.94rem;
+  color: #15392e;
+  --line: #d6e4de;
+  line-height: 1.6;
+}
+.warden-panel svg {
+  flex: none;
+}
+.warden-body {
+  padding: 17px 20px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+.warden-panel h3,
+.warden-panel h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.02rem;
+  line-height: 1.6;
+}
+.warden-panel h3 svg {
+  color: #176a50;
+}
+.warden-panel p {
+  margin: 8px 0;
+  color: #445f55;
+  font-size: 0.91rem;
+  line-height: 1.7;
+}
+.warden-checks {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 5px;
+}
+.warden-checks li,
+.warden-compare a,
+.warden-panel details button,
+.warden-panel summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 9px 0;
+}
+.warden-checks li {
+  border-top: 1px solid var(--line);
+}
+.warden-checks strong,
+.warden-panel details b {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  font-size: 0.87rem;
+  color: #0b6448;
+}
+.warden-checks small {
+  font-size: inherit;
+  font-weight: 700;
+}
+.warden-checks [data-kind='empty'] strong {
+  color: #586963;
+}
+.warden-checks [data-kind='hold'] strong {
+  color: #794315;
+}
+.warden-checks [data-kind='no'] strong {
+  color: #9c3523;
+}
+.warden-destination,
+.warden-destination span,
+.warden-photos {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.warden-destination {
+  margin: 14px 0 8px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #e9f5ee;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.warden-destination span {
+  gap: 6px;
+}
+.warden-destination strong {
+  color: #0e573e;
+}
+.warden-photos {
+  gap: 25px;
+  justify-content: center;
+  padding: 12px 0 17px;
+}
+.warden-print {
+  position: relative;
+  display: grid;
+  place-items: end center;
+  color: #115b54;
+  width: 50px;
+  height: 62px;
+  border: 4px solid white;
+  background: #e0f3f2;
+  box-shadow: 0 0 0 1px #83aaa5;
+  margin-left: 9px;
+  isolation: isolate;
+  flex: none;
+  border-radius: 3px;
+}
+.warden-print:before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border: 1px solid #8eb2af;
+  transform: translate(-9px, 1px) rotate(-9deg);
+  background: #d7efea;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 3px white;
+}
+.warden-print:after {
+  position: absolute;
+  content: '';
+  inset: -4px;
+  z-index: -1;
+  border: 4px solid #fff;
+  outline: 1px solid #68968e;
+  background: #ddf2f0;
+  border-radius: 3px;
+}
+.warden-photos strong,
+.warden-photos span {
+  display: block;
+}
+.warden-photos b,
+.warden-years b {
+  font-size: 2rem;
+  line-height: 1.25;
+  letter-spacing: -0.04em;
+}
+.warden-photos span,
+.warden-years small {
+  font-size: 0.86rem;
+  color: #3c5b53;
+}
+.warden-compare {
+  padding: 14px 16px 10px;
+  border-radius: 11px;
+  background: #fff6e8;
+  color: #684019;
+  margin-bottom: 6px;
+}
+.warden-compare h4 {
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+.warden-compare a {
+  border-bottom: 1px solid #e3cdb0;
+  font-size: 0.89rem;
+  min-height: 43px;
+  color: #654012;
+  text-decoration: none;
+}
+.warden-compare span {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.warden-compare b {
+  flex: none;
+}
+.warden-compare p {
+  color: #67411c;
+}
+.warden-panel .warden-cite,
+.warden-panel details button {
+  width: 100%;
+  min-height: 45px;
+  border: 0;
+  padding-inline: 0;
+  background: transparent;
+  color: #145c47;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  text-align: left;
+}
+.warden-panel .warden-cite {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.91rem;
+  border-top: 1px solid var(--line);
+}
+.warden-cite svg:last-child {
+  margin-left: auto;
+}
+.warden-panel .warden-cite:hover,
+.warden-panel details button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.warden-panel details {
+  padding: 0 16px;
+  margin-top: 9px;
+  border-radius: 12px;
+  background: #f1f6f3;
+}
+.warden-panel summary {
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 49px;
+  list-style: none;
+}
+.warden-panel summary::-webkit-details-marker {
+  display: none;
+}
+.warden-panel summary span {
+  margin-left: auto;
+  color: #425d50;
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.warden-panel summary:after {
+  content: '';
+  display: block;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  padding: 3px;
+  transform: rotate(45deg) translateY(-2px);
+}
+.warden-panel details[open] summary:after {
+  transform: rotate(225deg);
+}
+.warden-panel details button {
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 550;
+}
+.warden-panel details button b {
+  margin-left: auto;
+}
+.warden-years {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin: 13px 0 8px;
+}
+.warden-years > div {
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.warden-years > div[data-chosen='true'] {
+  border-color: #438264;
+  background: #ecf7f1;
+}
+.warden-years > div strong {
+  font-size: 1rem;
+}
+@container (max-width:420px) {
+  .warden-body {
+    padding: 14px 13px 5px;
+  }
+  .warden-photos {
+    gap: 14px;
+    justify-content: start;
+  }
+  .warden-print {
+    width: 40px;
+    height: 51px;
+  }
+  .warden-years {
+    grid-template-columns: 1fr;
+  }
+  .warden-years > div {
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .warden-years > div small {
+    width: 100%;
+  }
+  .warden-years b {
+    font-size: 1.5rem;
+  }
+  .warden-destination {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3px 7px;
+  }
+  .warden-destination span {
+    grid-column: 1 / -1;
+  }
+  .warden-compare {
+    padding: 12px;
+  }
+  .warden-panel details button {
+    gap: 5px;
+  }
+  .warden-checks li {
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+}

@@ -115,6 +115,7 @@ export const additionalVolumes = {
   storageRules: '403M50400000001',
   safetyOrder: '347CO0000000318',
   office: '347M50002000043',
+  enforcement: '416M60400000023',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {

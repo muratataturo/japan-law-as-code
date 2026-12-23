@@ -2,6 +2,7 @@ import { discardedCargo } from './cargo-inputs.ts'
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
+import { wardenReplies } from './warden-inputs.ts'
 import { ticketReplies } from './ticket-inputs.ts'
 import { ticketIds } from '../router/ticket.ts'
 import { parkingReplies } from './parking-inputs.ts'
@@ -63,6 +64,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(householdReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(wardenReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(ticketReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(parkingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(garageReplies, rule.id + '.' + key)) return true
@@ -140,6 +142,10 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   ) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
+  if (changed && rule.id === 'wardencareer' && key === 'route' && facts.fullYears !== undefined)
+    cleared.push('fullYears')
+  if (changed && rule.id === 'wardendoc' && key === 'paper' && facts.event !== undefined)
+    cleared.push('event')
   if (changed && rule.id === 'ticketdays' && key === 'paper')
     for (const k of ['toldOn', 'received', 'stated', 'ended', 'hardship', 'correction'])
       if (Object.hasOwn(facts, k) && !cleared.includes(k)) cleared.push(k)

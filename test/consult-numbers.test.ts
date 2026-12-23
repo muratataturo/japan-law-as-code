@@ -83,6 +83,10 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
         }
         if (rule.id === 'fundsum' && key !== 'ageAtExit')
           context.accounting = key === 'arrears' ? 'total' : 'parts'
+        if (rule.id === 'wardencareer') {
+          prefix = '交通違反の取締り事務。'
+          context.route = 'control'
+        }
         if (rule.id === 'paylate') context.kind = 'wage'
         if (rule.id === 'jobletter') {
           prefix = '本人が離職票を希望しない。'
@@ -104,7 +108,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 292)
+  assert.equal(fields, 294)
   assert.ok(coverage >= 364)
 })
 

@@ -17,6 +17,96 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'warden-next',
+    question: '駐車監視員の資格者証の交付条件と、現場での選任は？',
+    cases: ['wardencard-adult', 'wardenwork-chosen'],
+  },
+  {
+    id: 'warden-duty',
+    question: '駐車監視員として働く制服と記章の条件、資格者証の取得条件も教えて',
+    cases: ['wardenwork-badge', 'wardencard-equal'],
+  },
+  {
+    id: 'warden-route',
+    question: '駐車監視員の認定審査の経歴と資格者証の交付条件を確認したい',
+    cases: ['wardencareer-control', 'wardencard-equal'],
+  },
+  {
+    id: 'warden-manager',
+    question: '駐車監視員資格者証の交付条件と認定審査。確認事務の管理を通算4年です',
+    cases: ['wardencard-notyet', 'wardencareer-four'],
+  },
+  {
+    id: 'warden-place',
+    question: '放置車両確認機関の法人登録と駐車監視員の選任について教えて',
+    cases: ['wardencorp-company', 'wardenwork-alternative'],
+  },
+  {
+    id: 'warden-office',
+    question: '駐車監視員の選任と放置車両の確認事務の法人登録を聞きたい',
+    cases: ['wardenwork-nohire', 'wardencorp-office'],
+  },
+  {
+    id: 'warden-apply',
+    question: '駐車監視員資格者講習の申込書と資格者証の交付条件は？',
+    cases: ['wardencourse-form', 'wardencard-old'],
+  },
+  {
+    id: 'warden-youth',
+    question: '駐車監視員資格者証の交付条件は？17歳です。講習の受講申込書も確認したい',
+    cases: ['wardencard-age', 'wardencourse-image'],
+  },
+  {
+    id: 'warden-renew',
+    question: '駐車監視員資格者証の再交付と現場での携帯義務は？',
+    cases: ['wardendoc-lost', 'wardenwork-absent'],
+  },
+  {
+    id: 'warden-name',
+    question: '駐車監視員が着用する記章と、資格者証の書き換えの手続は？',
+    cases: ['wardenwork-alternativebadge', 'wardendoc-name'],
+  },
+  {
+    id: 'warden-train',
+    question: '駐車監視員の認定審査に必要な職歴と、講習の受講申込書の記載事項は？',
+    cases: ['wardencareer-other', 'wardencourse-form'],
+  },
+  {
+    id: 'warden-compare',
+    question: '駐車監視員資格者講習の申込書と、認定に必要な取締り事務の経験を確認したい',
+    cases: ['wardencourse-no', 'wardencareer-short'],
+  },
+  {
+    id: 'warden-annual',
+    question: '給与年収5000万円の税金と駐車監視員資格者証の交付条件は？',
+    cases: ['salary-50m', 'wardencard-prior'],
+  },
+  {
+    id: 'warden-salary',
+    question: '駐車監視員の認定審査の職歴と年収5000万の税金を知りたい',
+    cases: ['wardencareer-supervise', 'salary-50m'],
+  },
+  {
+    id: 'warden-sum',
+    question: '駐車監視員の資格者証をなくしました。給与年収5000万の税金も教えて',
+    cases: ['wardendoc-lost', 'salary-50m'],
+  },
+  {
+    id: 'warden-three',
+    question: '駐車監視員の認定審査、資格者証の交付条件、現場の制服と選任の条件は？',
+    cases: ['wardencareer-manager', 'wardencard-equal', 'wardenwork-chosen'],
+  },
+  {
+    id: 'warden-job',
+    question: '放置車両確認機関の法人登録の更新と、駐車監視員の制服と記章、資格者証の再交付も知りたい',
+    cases: ['wardencorp-renew', 'wardenwork-chosen', 'wardendoc-damage'],
+  },
+  {
+    id: 'warden-multi',
+    question: '駐車監視員の受講申込書、認定審査と資格者証の交付条件、現場での選任を確認',
+    cases: ['wardencourse-form', 'wardencareer-control', 'wardencard-adult', 'wardenwork-chosen'],
+  },
+  {
     id: 'pay-again',
     question: '青切符の仮納付の期限と、納付書の再交付について聞きたい',
     cases: ['ticketdays-blue', 'ticketslip-blue'],

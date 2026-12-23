@@ -50,6 +50,7 @@ import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
 import { employerIds, employerRequests, employerGuides } from '../../router/employer.ts'
 import { occupationIds, occupationRequests } from '../../router/occupation.ts'
+import { wardenIds, wardenRequests } from '../../router/warden.ts'
 import { ticketIds, ticketRequests } from '../../router/ticket.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
@@ -457,6 +458,12 @@ export function topicsFor(question: string): Intake {
     !/有給休暇|年休|付与/.test(s)
   )
     topics.delete('leave')
+  const wardens = wardenRequests(s)
+  for (const id of wardenIds) {
+    const hit = wardens.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const tickets = ticketRequests(s)
   for (const id of ticketIds) {
     const hit = tickets.get(id)

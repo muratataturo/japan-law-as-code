@@ -1,3 +1,4 @@
+import { wardenAdvice } from './warden-guides.ts'
 import { cargoAdvice } from './cargo-guides.ts'
 import { garageAdvice } from './garage-guides.ts'
 import type { StreetGuide } from '../router/street.ts'
@@ -19,6 +20,7 @@ const inspect = ['traffic.51_6.2', 'traffic.51_7.1', 'traffic.51_7.2']
 const pay = ['traffic.51_4.5', 'traffic.51_4.6', 'traffic.51_4.9']
 const border = '地図だけから、この画面で境界の位置・所有権・工事の可否を確定することはできません。'
 export const streetGuides: Record<StreetGuide, Notes> = {
+  ...wardenAdvice,
   ...garageAdvice,
   ...cargoAdvice,
   'park-meaning': explain(
@@ -329,6 +331,18 @@ export const streetGuides: Record<StreetGuide, Notes> = {
 // The original order remains canonical for exports. Highlight the point
 // the visitor asked about without changing or dropping any evidence.
 function focus(id: StreetGuide, q: string) {
+  if (id === 'warden-oversight' && /取り?消|取消/.test(q)) return '取消しの事由'
+  if (id === 'warden-start' && /費用|手数料|いくら/.test(q)) return '費用の地域例'
+  if (id === 'warden-start' || id === 'warden-class') {
+    if (/何歳|年齢|定年/.test(q)) return '年齢の考え方'
+    if (/県外|都道府県|他県/.test(q)) return '他の都道府県で受ける場合'
+    if (/考査|難易度|時間|何問|試験/.test(q)) return '考査と時間'
+  }
+  if (id === 'warden-public' && /提示|見せ/.test(q)) return '資格者証の提示'
+  if (id === 'warden-public' && /秘密|守秘/.test(q)) return '退職後も続く義務'
+  if (id === 'warden-public' && /公務/.test(q)) return '罰則を適用するとき'
+  if (id === 'warden-application' && /写真/.test(q)) return '写真の条件'
+  if (id === 'warden-commission' && /入札/.test(q)) return '受託まで'
   if (id === 'park-inspect') {
     if (/確認書|領収|納付証明|紛失|書類|半券|何を持/.test(q)) return '車検時の納付証明'
     if (/調べ|照会|窓口|対象か|確認したい|電話|代理人/.test(q)) return '自分の車が対象か調べる'

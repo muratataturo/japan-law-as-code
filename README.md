@@ -82,7 +82,7 @@
 
 ## 試せること
 
-[民法709条と710条を読み比べる](docs/articles.md)こともできます。**166法令・68,836項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
+[民法709条と710条を読み比べる](docs/articles.md)こともできます。**167法令・68,862項**の本則を収録し、条文の版と出典を保存して照合できます。個別の条件から判定できる範囲は[実装の対応表](docs/coverage.md)に記載しています。
 
 [道路の質問をまとめて聞く](docs/road-questions.md)では、徒歩と自転車の選び直し、歩道通行と青切符の同時確認、事故と道路損傷の連絡先を試せます。
 
@@ -127,7 +127,7 @@
 | [配偶者と子が2人。遺産の分け方と相続税は？](docs/family.md) | 家族構成から法定相続分、基礎控除、相続税の総額を順に試算 |
 | [休憩時間のつじつまが合わない。時給だけでも確認できる？](https://muratataturo.github.io/japan-law-as-code/#results/compound/blocked) | 矛盾した条件の確定を止め、ほかのテーマを続行 |
 
-[複合質問の例と操作手順](docs/compound.md)　·　[1087文の判定と594通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[複数の金額と省略の検査](docs/compound.md#複数の金額と省略の検査)　·　[表記を変えて照合する](docs/compound.md#表記と挨拶を変えて照合する)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
+[複合質問の例と操作手順](docs/compound.md)　·　[1105文の判定と612通りの操作記録](https://muratataturo.github.io/japan-law-as-code/#results/compound)　·　[最初の口語検査で直した12例](docs/compound.md#口語の30文で見つかった抜けと取り違え)　·　[追加30文で直した8例](docs/compound.md#別の30文で確認した口語と省略)　·　[複数の金額と省略の検査](docs/compound.md#複数の金額と省略の検査)　·　[表記を変えて照合する](docs/compound.md#表記と挨拶を変えて照合する)　·　[スマホとPCの画面をたどる](docs/interface.md#相談する)
 
 ## 給与の税金と申告を一緒に確認する
 
@@ -199,6 +199,8 @@
 
 ## 道路の質問をまとめて試す
 
+「駐車監視員資格者証を紛失。写真は何枚？」では、[規則と県警の案内で枚数が違う箇所](docs/warden.md)を比較できます。受講・交付・選任・法人登録を区別し、書類名が曖昧なときは聞き返します。
+
 「電動キックボードの免許とヘルメットは必要？ 歩道は走れますか？」には、[車両区分の確認と項目別の案内](docs/road-questions.md#電動の乗り物で免許歩道装備を一度に確認する)を表示します。「区分がわからない」から型式の確認先へ移れます。
 
 「自転車に車検は必要？ ベルは必要？ ヘルメットのかぶり方は？」で[3件の案内を一度に確認](docs/road-questions.md#自転車の装備と交差点)できます。「交差点で右折するときはどこに寄ればいい？」では自転車か普通乗用車かを先に選びます。
@@ -233,7 +235,7 @@
 
 [離婚後の養育費・財産分与・年金分割・共同親権](docs/divorce.md)を追加しました。2026年4月1日の改正前後の[民法768条2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2)を見比べ、[質問する](https://muratataturo.github.io/japan-law-as-code/#ask)で「2026年4月1日に離婚。子ども2人の法定養育費と、財産分与と年金分割はいつまで？」を試せます。
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、89法令から2436項を抜粋し、条件を限定した343ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、90法令から2486項を抜粋し、条件を限定した349ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 
@@ -251,22 +253,22 @@
 
 ## 根拠から検証する
 
-- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、3267事例・8,149問を一問ずつ読めます。判定・保留のログ2809件を直接計算と照合し、入力エラー458件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
+- [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、3332事例・8,330問を一問ずつ読めます。判定・保留のログ2868件を直接計算と照合し、入力エラー464件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
 - [国税庁の設例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)にある課税所得700万円の本税を[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)で再計算できます。入力と計算手順、期待値、引用した各項、ハッシュを見比べてください。
 - [旧版との比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)では、同じ事実を保存時の記録と現在の再計算で比較します。旧ログ285件中、判定区分や数値が変わった1件について、[収録期間の延長と再現手順](data/refresh-2026-12-18.md)を記録しました。
 - [20件を資料と読み比べた記録](docs/review.md)では、出典から転記した内容と検査のために補った仮定を分けました。見直しで見つかった、株主総会の決議に関する引用先の修正も追えます。
-- [公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)で「照合を開始」を押すと、配信された3267件をブラウザ内で再計算します。
+- [公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)で「照合を開始」を押すと、配信された3332件をブラウザ内で再計算します。
 
 | 検査 | 規模 | 何を調べたか |
 | --- | ---: | --- |
-| [公開事例](docs/coverage.md) | 3267件 | 公的設例60件、公的資料に基づく693件、公表事例を再構成した55件、自作2459件 |
-| [生成した入力](checks/README.md) | 11,058,396件 | 各ルールの期待値と比較。入力エラー263,487件、欠落12,265件、個別確認434,613件を含む |
-| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 628種類中628種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
-| [Lean 4 と TypeScript](proofs/README.md) | 669定理 | [合計2,804,759行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[657定理・2,760,881行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
-| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作1087文 | テーマ、給与年収173文、[676文の入力候補・保留3493項目と注意書き41件](docs/compound.md#入力欄と注意書きの検査)を照合 |
-| [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の1087文から作成した5,181通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
-| [相談の再現](docs/compound-replay.json) | 594通り | 344テーマを組み合わせ、1295件の個別相談を計2839問で確認。引き継ぎ・保留・入力エラーを含む |
-| [質問の分類](docs/classifier.md) | 合成1062問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
+| [公開事例](docs/coverage.md) | 3332件 | 公的設例60件、公的資料に基づく703件、公表事例を再構成した55件、自作2514件 |
+| [生成した入力](checks/README.md) | 11,074,454件 | 各ルールの期待値と比較。入力エラー263,539件、欠落14,437件、個別確認437,454件を含む |
+| [誤りの検出](https://muratataturo.github.io/japan-law-as-code/#results/mutations/repass) | 650種類中650種類 | 比較演算子、税率、起算日などを意図的に変え、どの設例が違いを検出するか確認 |
+| [Lean 4 と TypeScript](proofs/README.md) | 693定理 | [合計2,810,676行](https://muratataturo.github.io/japan-law-as-code/#results/proofs)で実行結果を照合。うち基本ルールは[681定理・2,766,798行](proofs/results.json)。[給与](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary)と[相続](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family)は各6定理 |
+| [複合質問の読み取り](https://muratataturo.github.io/japan-law-as-code/#results/compound) | 自作1105文 | テーマ、給与年収176文、[694文の入力候補・保留3624項目と注意書き41件](docs/compound.md#入力欄と注意書きの検査)を照合 |
+| [表記と挨拶による変化](docs/compound.md#表記と挨拶を変えて照合する) | 上の1105文から作成した5,252通り | 全角・半角、空白、改行、依頼、挨拶で入力候補や聞き返しが変わらないかを検査 |
+| [相談の再現](docs/compound-replay.json) | 612通り | 350テーマを組み合わせ、1335件の個別相談を計2958問で確認。引き継ぎ・保留・入力エラーを含む |
+| [質問の分類](docs/classifier.md) | 合成1080問 | 単一・複数論点、対象外を確認。追加の対象内34問は33問が先頭一致、1問は候補なし |
 
 件数は検査ごとに重複します。証明は形式化した性質が対象です。法解釈の正しさ、事実の真偽、未知の質問への精度は保証しません。[検証範囲と限界](proofs/README.md)も参照してください。
 

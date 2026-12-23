@@ -3586,7 +3586,7 @@
     "checked": "2026-12-24"
   },
   "parkQuestions": {
-    "title": "群馬県警　弁明通知、二つの納付書と車検拒否",
+    "title": "群馬県警　駐車監視員、弁明通知、二つの納付書と車検拒否",
     "url": "https://www.police.pref.gunma.jp/28638.html",
     "sha256": "d08ce429e827ff36600f79bf0fb9d0ef9589c1600cbc575c3d072568bd4bf12f",
     "bytes": 33277,
@@ -3618,6 +3618,62 @@
     "url": "https://www.npa.go.jp/policies/application/license_renewal/living_abroad.html",
     "sha256": "5c0149b87fd5aacfbb9b50417c9e06c23db7681c0931eeaf892f7a25c3446200",
     "bytes": 44315,
+    "checked": "2026-12-24"
+  },
+  "wardenIdentify": {
+    "title": "警視庁　駐車監視員資格者証の交付・欠格事由",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/shikaku.html",
+    "sha256": "8e83b5b23abfe78e90940e58203a2a217d36cdc12b19bbcffa64c8ef0f673b18",
+    "bytes": 17801,
+    "checked": "2026-12-24"
+  },
+  "wardenCompany": {
+    "title": "群馬県警　放置車両の確認等に関する事務の法人登録",
+    "url": "https://www.police.pref.gunma.jp/site/police/28639.html",
+    "sha256": "7b094f966766504f9c96509ebfb93dab0c1e64a819c2a03689313d165bdd649b",
+    "bytes": 21301,
+    "checked": "2026-12-24"
+  },
+  "wardenField": {
+    "title": "警視庁　放置車両の確認・標章取付けと駐車監視員の活動",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hochi.html",
+    "sha256": "eff755015c5ef3a4e3623144e53e3234f7d040d3a0ac77e7bb0c7efe938ba6bc",
+    "bytes": 19391,
+    "checked": "2026-12-24"
+  },
+  "wardenYears": {
+    "title": "警視庁　駐車監視員資格者の認定",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/tetsuzuki/kotsu/chusha_kanshiin/nintei.html",
+    "sha256": "f25379d19a8cfa320c560bdbca6fb9600d8c209dc8174a6e2cbe6419eeaa88f8",
+    "bytes": 19126,
+    "checked": "2026-12-24"
+  },
+  "wardenEvidence": {
+    "title": "群馬県警　資格者証の交付と提出書類",
+    "url": "https://www.police.pref.gunma.jp/28641.html",
+    "sha256": "83877be9b4f4b72f37db1a61b7bbf19005b24c449c7265022dcb75a9138aae4c",
+    "bytes": 20518,
+    "checked": "2026-12-24"
+  },
+  "wardenCareer": {
+    "title": "大阪府警　資格者講習・認定審査と資格者証の申請",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/4/6046.html",
+    "sha256": "7f3a8473edffd78f5db0c66626d85e860c2baabf0f113d8b4b5c4bebde94115e",
+    "bytes": 45968,
+    "checked": "2026-12-24"
+  },
+  "wardenRenewal": {
+    "title": "大阪府警　駐車監視員資格者証の再交付申請",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12944.html",
+    "sha256": "bcc654179800352f70497351c7c1ed19d22bddd4585460981f7619e3c2e0f484",
+    "bytes": 50392,
+    "checked": "2026-12-24"
+  },
+  "wardenProcedure": {
+    "title": "大阪府警　駐車監視員資格者証の書換え交付申請",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12945.html",
+    "sha256": "7aa704e62c166107525cd9ae4b498988afab1637e81991f545a14f768c42f484",
+    "bytes": 50358,
     "checked": "2026-12-24"
   }
 }
