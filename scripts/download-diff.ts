@@ -10,10 +10,11 @@ export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint 
       encoded,
     )
   if (!extra) return
-  // The untagged official page is archived. On this URL only the observed
+  // The untagged official pages are archived. Only the observed
   // delivery resource and its two decimal parameters are an allowed variant.
   if (
-    url === 'https://www.police.pref.gunma.jp/28658.html' &&
+    (url === 'https://www.police.pref.gunma.jp/28658.html' ||
+      url === 'https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html') &&
     !/^<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=\d{1,2}&cb=\d{1,12}" async><\/script>$/.test(
       extra[0],
     )
