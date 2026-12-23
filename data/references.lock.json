@@ -157,7 +157,11 @@
     },
     {
       "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/no50-25122201.pdf",
-      "examples": [],
+      "examples": [
+        "jobexit-dec",
+        "jobexit-first",
+        "jobexit-march"
+      ],
       "rules": [
         "jobexit"
       ],
@@ -198,7 +202,10 @@
     },
     {
       "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html",
-      "examples": [],
+      "examples": [
+        "jobenter-april",
+        "jobenter-next"
+      ],
       "rules": [
         "jobenter"
       ],
@@ -296,7 +303,12 @@
     },
     {
       "url": "https://jsite.mhlw.go.jp/saitama-roudoukyoku/content/contents/002510667.pdf",
-      "examples": [],
+      "examples": [
+        "jobletter-after60",
+        "jobletter-before",
+        "jobletter-edge",
+        "jobletter-senior"
+      ],
       "rules": [
         "jobexit",
         "jobletter"
@@ -3004,7 +3016,15 @@
     },
     {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html",
-      "examples": [],
+      "examples": [
+        "jobenter-date",
+        "jobenter-last",
+        "jobexit-april",
+        "jobexit-eve",
+        "jobshift-april",
+        "jobshift-edge",
+        "jobshift-march"
+      ],
       "rules": [
         "jobenter",
         "jobexit",
@@ -3458,7 +3478,12 @@
     },
     {
       "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html",
-      "examples": [],
+      "examples": [
+        "hireout-april",
+        "hireout-first",
+        "hireout-march",
+        "hireout-winter"
+      ],
       "rules": [
         "hireout"
       ],
@@ -3470,7 +3495,11 @@
     },
     {
       "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html",
-      "examples": [],
+      "examples": [
+        "hirein-april",
+        "hirein-court",
+        "hirein-end"
+      ],
       "rules": [
         "hirein"
       ],
