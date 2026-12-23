@@ -87,7 +87,16 @@ export async function inspectConsultation(row: Trace, engine: string): Promise<I
           row.reason === 'input' && parsed.message === row.message,
           '回答を受け付けない理由が変わりました。',
         )
-      turns.push({ key, prompt, reply, kind: 'rejected' })
+      // Parse the original value above. Make an attempt consisting only of
+      // whitespace visible in the transcript, distinct from skipping a field.
+      const shown = reply.trim()
+        ? reply
+        : !reply
+          ? '空文字（0文字）'
+          : /^ +$/.test(reply)
+            ? '半角スペース' + reply.length + '文字'
+            : '空白文字のみ（' + Array.from(reply).length + '文字）'
+      turns.push({ key, prompt, reply: shown, kind: 'rejected' })
       return { turns, omitted: [] }
     } else {
       const reply = formatValue(field, value)

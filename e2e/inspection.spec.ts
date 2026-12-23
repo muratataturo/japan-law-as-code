@@ -127,3 +127,12 @@ test('幅320pxで矛盾・選択不能・入力拒否を読み分け、確定前
   await page.getByRole('link', { name: '一覧に戻る' }).click()
   await checkRow(page, 'break-overtime')
 })
+
+test('空白だけの入力も検査記録に残し、わからないと答えた場合と区別する', async ({ page }) => {
+  await page.goto('./' + path + '/standseat-bad')
+  await checkRow(page, 'standseat-bad')
+  const last = page.locator('.trace-turns li').last()
+  await expect(last.locator('b')).toHaveText('半角スペース1文字')
+  await expect(last).toContainText('入力を拒否')
+  await expect(page.locator('.trace-outcome')).toContainText('回答を入力するか、候補を選んでください。')
+})
