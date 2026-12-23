@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { BookOpenText, ChevronDown, FileText, Info, ListChecks } from 'lucide-react'
-import type { TradeGuide } from '../../src/router/trade.ts'
+import { streetGuides } from '../../src/consult/street-guides.ts'
 import { tradeSteps, showNotice, noticeExample, exampleLabel } from '../../src/consult/trade-guides.ts'
 import type { Guide } from '../../src/consult/guides.ts'
 import { CopyButton } from '../ui.tsx'
@@ -23,49 +23,57 @@ function Example() {
     </details>
   )
 }
-function Lines({ id, offset = 0 }: { id: TradeGuide; offset?: number }) {
+type WithSteps = Extract<Guide, { trade: true } | { street: true }>
+function steps(topic: WithSteps) {
+  return 'street' in topic ? streetGuides[topic.id].steps : tradeSteps[topic.id]
+}
+function Lines({ topic, offset = 0 }: { topic: WithSteps; offset?: number }) {
   return (
     <dl className="trade-lines">
-      {tradeSteps[id].slice(offset).map(([label, body]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{body}</dd>
-        </div>
-      ))}
+      {steps(topic)
+        .slice(offset)
+        .map(([label, body]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{body}</dd>
+          </div>
+        ))}
     </dl>
   )
 }
-export function TradeBody({ id }: { id: TradeGuide }) {
+export function StepsBody({ topic }: { topic: WithSteps }) {
   return (
     <>
-      <Lines id={id} />
-      {showNotice(id) && <Example />}
+      <Lines topic={topic} />
+      {'trade' in topic && showNotice(topic.id) && <Example />}
     </>
   )
 }
-export function TradeAnswer({
+export function StepsAnswer({
   topic,
   children,
   headed,
   compact,
 }: {
-  topic: Extract<Guide, { trade: true }>
+  topic: WithSteps
   children: ReactNode
   headed: boolean
   compact: boolean
 }) {
   const id = topic.id
-  const [[first, lead], ...rest] = tradeSteps[id]
+  const [[first, lead], ...rest] = steps(topic)
   const more = (
     <>
-      <Lines id={id} offset={1} />
-      {showNotice(id) && <Example />}
+      <Lines topic={topic} offset={1} />
+      {'trade' in topic && showNotice(topic.id) && <Example />}
     </>
   )
   return (
     <article
       aria-label={topic.title}
-      className={'trade-answer' + (compact ? ' trade-quick' : '')}
+      className={
+        'trade-answer' + ('street' in topic ? ' street-answer' : '') + (compact ? ' trade-quick' : '')
+      }
       data-guide={id}
     >
       {!headed && <h2>{topic.title}</h2>}

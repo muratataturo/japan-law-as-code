@@ -242,7 +242,10 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
   }
   const multiple = key === 'workrules.24_3.3'
   const pay = key === 'health.40.1'
-  const original = key === 'labor.39.2' || pay
+  // Both tables in Order 26-8 include their own header. Keep each
+  // legal heading in the text and identify the regions independently.
+  const transport = ['traffic.75_2.1', 'trafficOrder.26_8.1', 'trafficRules.7_9.1'].includes(key)
+  const original = key === 'labor.39.2' || pay || transport
   const rates = ['income.89.1', 'estate.16.1', 'estate.21_7.1', 'special.70_2_5.1']
   const headers =
     multiple || original
@@ -268,7 +271,7 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
         }
         tabIndex={0}
         role="region"
-        aria-label={label + 'の表'}
+        aria-label={label + 'の表' + (transport ? '　' + headers.join('と') : '')}
       >
         <table>
           <thead>

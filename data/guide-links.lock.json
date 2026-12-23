@@ -3045,5 +3045,110 @@
     "sha256": "2fbd55562aa3a5be15a392ba9b7a07229d840c89a6172b13e5124b46439e2de6",
     "bytes": 20624,
     "checked": "2026-12-23"
+  },
+  "parkMeaning": {
+    "title": "神奈川県警「放置駐車違反に対する責任追及の流れ」使用者と運転者",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2022.html",
+    "sha256": "a012e4ac4923b56c1bf74166c4f7d2d947a2779192a9797bfddb63d66ff7be1e",
+    "bytes": 26845,
+    "checked": "2026-12-23"
+  },
+  "parkDriver": {
+    "title": "石川県警「駐車違反取締りに関するQ&A」標章と違反点数",
+    "url": "https://www.pref.ishikawa.lg.jp/kenkei/p026/kotsu/ihochusha/trafficsafety11.html",
+    "sha256": "1c722de1781576f6ace81d59fb3b430b142f013f9e44efff1e744b77b63ba40e",
+    "bytes": 15402,
+    "checked": "2026-12-23"
+  },
+  "parkFlow": {
+    "title": "大阪府警「放置駐車違反に対する責任追及の流れ」",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/25366.html",
+    "sha256": "7a8a6ec6768f1e8aaba0baf977a76a8c63c97ff273a3d6b448f3df865289f6ea",
+    "bytes": 51342,
+    "checked": "2026-12-23"
+  },
+  "parkReasons": {
+    "title": "警視庁「放置駐車違反に対する責任追及の流れ」弁明と証拠",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/nagare.html",
+    "sha256": "203e73b4cba33bbf7ff45f25bf90fad76532501f0819a13a40d949e8933023ba",
+    "bytes": 19305,
+    "checked": "2026-12-23"
+  },
+  "parkWritten": {
+    "title": "大阪府警「弁明通知書について」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/karinofu/5003.html",
+    "sha256": "543b024fd160884cdfaacd791cf6cf78867d60383b7719cee5dba07200b177b6",
+    "bytes": 48713,
+    "checked": "2026-12-23"
+  },
+  "parkProvisional": {
+    "title": "大阪府警「放置違反金の仮納付について」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/karinofu/9734.html",
+    "sha256": "0bf03715da16892da6f0e5d0550e29fce8227777612326eed77258bb5d0ed875",
+    "bytes": 51722,
+    "checked": "2026-12-23"
+  },
+  "parkOrder": {
+    "title": "大阪府警「放置違反金納付命令書」",
+    "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochiihan/saikofu/9736.html",
+    "sha256": "fafe8a31f1edc76e1da4a107687a5e059acd8d393c8a472fbe8f07e40bc6d3c5",
+    "bytes": 49311,
+    "checked": "2026-12-23"
+  },
+  "parkDriverTicket": {
+    "title": "警視庁「反則告知を受けた方へ」反則金と放置違反金",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/hansoku.html",
+    "sha256": "30a1c7e7169cd5788672586fc8237f7fc8beeebf7c56f8a35a789561f5d41c7c",
+    "bytes": 15345,
+    "checked": "2026-12-23"
+  },
+  "parkInspection": {
+    "title": "神奈川県警「車検拒否制度」領収書等の提示",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/ihochusha/mesf2024.html",
+    "sha256": "f4d23552cd11bae3ba5d7565a02c6fc3b2fb8c27a9db9c402de79e4dcc71e41f",
+    "bytes": 29023,
+    "checked": "2026-12-23"
+  },
+  "parkRestrict": {
+    "title": "大阪府警「車両の使用制限について」",
+    "url": "https://www.police.pref.osaka.lg.jp/kotsu/tyusya/ihankin/6039.html",
+    "sha256": "5a347ca1ab4223b2871ab90f0b8e3d6d7c36d81a019cc84a4a28bb395ae22bcd",
+    "bytes": 46804,
+    "checked": "2026-12-23"
+  },
+  "roadMap": {
+    "title": "横浜市「道路が市道かどうか確認したい」認定路線図",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/doro/doro-chosa/20211014144003932.html",
+    "sha256": "0b6cd6ace2f30696f1215010493681f304eaeee18ea2d4fcd92a65537c41a32f",
+    "bytes": 42787,
+    "checked": "2026-12-23"
+  },
+  "roadEdge": {
+    "title": "横浜市「道路と自己所有地との境界」区域線図と境界調査図",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/doro/doro-chosa/20211014144256408.html",
+    "sha256": "f66c8f8f56926541b8d42aa1a2d5ac75b56e3d6363caae71564c2db0b0b02fee",
+    "bytes": 43195,
+    "checked": "2026-12-23"
+  },
+  "roadWater": {
+    "title": "横浜市「道水路等境界調査」境界明示と復元",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/tetsuzuki/kyoukai.html",
+    "sha256": "7bfeefcc69ca2a677cc26c27e77bca468502cdd3da2520099c1f7e4d7029c16f",
+    "bytes": 46754,
+    "checked": "2026-12-23"
+  },
+  "roadPrivate": {
+    "title": "横浜市「私道整備助成制度・私道整備制度」",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/doro/iji/shidouseibi.html",
+    "sha256": "973d3aa8f03b0408eddbe5ae11ebbcf8795ff31576bf9db09e15b30f3e063f64",
+    "bytes": 42321,
+    "checked": "2026-12-23"
+  },
+  "landTerm": {
+    "title": "坂出市「地籍調査の用語解説」筆界と所有権界",
+    "url": "https://www.city.sakaide.lg.jp/soshiki/nourinsuisan/chiseki-yougo.html",
+    "sha256": "c1f6612c2c2ae73e86ff480b83ebdea9b74583eb1c13d32eaf4cbe6b159cb824",
+    "bytes": 27785,
+    "checked": "2026-12-23"
   }
 }

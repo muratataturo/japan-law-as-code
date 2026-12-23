@@ -79,6 +79,15 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
           await expect(grid.locator('tbody th').last()).toHaveAttribute('colspan', '3')
           await checkA11y(page)
         }
+        if (key === 'trafficOrder.26_8.1') {
+          const grid = page.locator('.statute-grid')
+          await expect(grid).toHaveCount(2)
+          await expect(grid.first().locator('thead th')).toHaveText(['前歴の回数', '納付命令の回数'])
+          await expect(grid.first().locator('tbody td')).toHaveText(['三回', '二回', '一回'])
+          await expect(grid.last().locator('thead th')).toHaveText(['車両の種類', '期間'])
+          await expect(grid.last().locator('tbody td')).toHaveText(['三月', '二月', '一月'])
+          await checkA11y(page)
+        }
         if (key === 'realtor.35.6') {
           const table = page.locator('.replacement-grid')
           await expect(table.locator('thead th')).toHaveText([

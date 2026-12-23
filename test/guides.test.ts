@@ -14,6 +14,21 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'park-meaning': 'どういう状態を放置車両と呼ぶの？',
+  'park-mark': '駐車違反の標章が車に貼ってある。どうしたら？',
+  'park-user': '放置駐車で車の使用者の責任を問われる理由は？',
+  'park-points': '放置違反金を払ったら免許の点数はどうなる？',
+  'park-explain': '放置駐車違反で弁明書を送ったら免除されますか？',
+  'park-pay': '放置違反金を仮納付する方法は？',
+  'park-late': '放置違反金を滞納したらどうなる？',
+  'park-refund': '反則金と放置違反金を二重に払いました',
+  'park-inspect': '放置違反金で車検はどうなる？',
+  'park-limit': '放置車両の使用制限って何回から？',
+  'driver-notice': '交通反則通告書が届いたけど出頭しなかったら？',
+  'road-register': 'うちの前の道路が市道かどうか確認したい',
+  'road-private': '私道を舗装してもらえる？',
+  'road-border': '市道と敷地の境界を明らかにしたい',
+  'land-border': '隣の土地と自宅の境界はどう調べる？',
   'retirement-slip-office': '退職所得の源泉徴収票はどこで発行しますか',
   'pension-slip-office': '公的年金の源泉徴収票を再交付してほしいです',
   'estate-property': '亡くなった父に固定資産税の納税通知書が届きました',

@@ -178,7 +178,9 @@ export function ViaReference({
     ? example(one[0])
       ? 'ほかの条件を満たせば、同時に手続できます'
       : 'この変更は住所地で手続します'
-    : '免許の更新を住所地以外の都道府県で申請する方法です'
+    : facts.operation === 'alter'
+      ? '2枚から1枚へ変更するなら、残す免許証で手続が変わります'
+      : '免許の更新を住所地以外の都道府県で申請する方法です'
   return (
     <section className="via-note" aria-label="経由申請の要点">
       <strong>{summary}</strong>

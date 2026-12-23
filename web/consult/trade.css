@@ -197,3 +197,65 @@
     font-size: 14px;
   }
 }
+
+.street-answer .trade-lead {
+  background: #143d53;
+  padding: 15px 17px;
+}
+.street-answer .trade-lead strong {
+  color: #b9eff0;
+  font-size: 14px;
+}
+.street-answer .trade-lines dt {
+  color: #174660;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.street-answer .trade-lines dt::before {
+  content: '';
+  display: block;
+  background: #237b80;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  position: relative;
+  top: -2px;
+}
+@container (max-width:440px) {
+  .street-answer .trade-lines dd {
+    padding-left: 15px;
+  }
+  .street-answer .trade-lead {
+    padding: 13px 15px;
+  }
+}
+
+.ask-body:has(> .street-answer) > h2,
+.street-answer > h2 {
+  text-wrap: balance;
+}
+.guide.street-brief {
+  background: #f5f9fb;
+  border-color: #d2e4eb;
+}
+.guide.street-brief > summary {
+  color: #143d53;
+  font-weight: 700;
+  row-gap: 6px;
+}
+.guide.street-brief > summary .street-snippet {
+  grid-column: 1/-1;
+  line-height: 1.7;
+  font-weight: 430;
+  font-size: 14px;
+  color: #334c55;
+  text-wrap: pretty;
+}
+.guide.street-brief[open] > summary .street-snippet {
+  display: none;
+}
+.guide.street-brief .trade-lines > div:first-child {
+  padding-top: 0;
+}

@@ -26,6 +26,8 @@ import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
 import { tradeRequests, type TradeGuide } from '../router/trade.ts'
+import { streetRequests, type StreetGuide } from '../router/street.ts'
+import { streetGuides } from './street-guides.ts'
 import { tradeGuides } from './trade-guides.ts'
 import { lifeGuides } from './life-guides.ts'
 import { paymentGuides } from './payment-guides.ts'
@@ -54,6 +56,7 @@ export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | Guid
     | { id: EmploymentKey; employment: true }
     | { id: NoticeTopic; payment: true }
     | { id: TradeGuide; trade: true }
+    | { id: StreetGuide; street: true }
     | { id: LifeGuide; life: true }
     | { id: ConsumerKey; consumer: true }
   )
@@ -94,6 +97,7 @@ export const guides: Guide[] = [
   ...provisionGuides,
   ...taxGuides,
   ...residentGuides,
+  ...Object.entries(streetGuides).map(([id, g]) => ({ id: id as StreetGuide, street: true as const, ...g })),
   ...Object.entries(tradeGuides).map(([id, g]) => ({ id: id as TradeGuide, trade: true as const, ...g })),
   ...Object.entries(lifeGuides).map(([id, g]) => ({ id: id as LifeGuide, life: true as const, ...g })),
   ...Object.entries(paymentGuides).map(([id, g]) => ({
@@ -372,12 +376,13 @@ export function guidesFor(text: string) {
   const cases = residentCases(q)
   const shop = shopIssue(q)
   const life = lifeRequests(q)
+  const scope = suppliedSubject(text)
+  const street = streetRequests(q, scope)
   const trade = tradeRequests(q)
   const payment = paymentRequests(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
   const employment = employmentAnswers(q, work)
-  const scope = suppliedSubject(text)
   const schedule = pensionPeriod(q)
   const matched = guides.filter((g) => {
     if (schedule && g.id === 'resident-pension') return false
@@ -402,6 +407,9 @@ export function guidesFor(text: string) {
       return false
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
+    if ('street' in g) return street.has(g.id)
+    if (g.id === 'road-payment' && street.has('driver-notice') && !/その場|手渡|現場|署名|押印|指印/.test(q))
+      return false
     if ('trade' in g) return trade.guides.has(g.id)
     if (g.id === 'rent-restore' && trade.restore) return true
     if ('life' in g) return life.guides.has(g.id)
@@ -486,6 +494,13 @@ export function guidesFor(text: string) {
       )
     })
   })
+  // Keep the reader's order for compound traffic questions. Other
+  // guides, especially emergency actions, retain their existing slots.
+  if (street.size > 1) {
+    const ordered = [...street].flatMap((id) => matched.filter((g) => 'street' in g && g.id === id))
+    let next = 0
+    for (const [i, item] of matched.entries()) if ('street' in item) matched[i] = ordered[next++]
+  }
   // In a comparison start with the definition, before the vehicle examples.
   // Keep any emergency notices ahead of both.
   const concept = matched.findIndex((g) => g.id === 'bike-vehicle')

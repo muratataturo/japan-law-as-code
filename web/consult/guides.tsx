@@ -1,4 +1,5 @@
-import { TradeAnswer, TradeBody } from './trade.tsx'
+import { streetGuides } from '../../src/consult/street-guides.ts'
+import { StepsAnswer, StepsBody } from './trade.tsx'
 import { ClaimReview } from './life.tsx'
 import { claimForms, type ClaimPlan } from '../../src/consult/life-guides.ts'
 import { IncidentActions, ReportList } from './incident-result.tsx'
@@ -82,7 +83,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic }: { topic: Guide }) {
-  if ('trade' in topic) return <TradeBody id={topic.id} />
+  if ('trade' in topic || 'street' in topic) return <StepsBody topic={topic} />
   if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
   if (topic.id === 'tax-credit-status') return <RefundTiming topic={topic} />
@@ -239,7 +240,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
           <ReportList />
           <p className="guide-limit">責任割合の判断は別です。</p>
         </>
-      ) : preview && 'trade' in topic ? null : (
+      ) : preview && ('trade' in topic || 'street' in topic) ? null : (
         <p className="guide-limit">{topic.limit}</p>
       )}
       <div className={'guide-links' + (topic.refs.length >= 3 ? ' guide-links-long' : '')}>
@@ -337,12 +338,12 @@ export function GuideList({
   const list = useRef<HTMLDivElement>(null)
   const [allShown, setAllShown] = useState(false)
   if (!items.length) return null
-  if (expanded && items.length === 1 && 'trade' in items[0]) {
+  if (expanded && items.length === 1 && ('trade' in items[0] || 'street' in items[0])) {
     const topic = items[0]
     return (
-      <TradeAnswer key={topic.id} topic={topic} headed={headed} compact={preview}>
+      <StepsAnswer key={topic.id} topic={topic} headed={headed} compact={preview}>
         <Basis topic={topic} preview />
-      </TradeAnswer>
+      </StepsAnswer>
     )
   }
   if (preview && expanded && items.length === 1)
@@ -355,6 +356,7 @@ export function GuideList({
     items.length > 1 &&
     items.every(
       (g) =>
+        'street' in g ||
         'road' in g ||
         'employment' in g ||
         'payment' in g ||
@@ -383,7 +385,7 @@ export function GuideList({
       )}
       {items.map((g) => (
         <details
-          className="guide"
+          className={overview && 'street' in g ? 'guide street-brief' : 'guide'}
           data-guide={g.id}
           key={g.id + (g.view ?? '')}
           open={
@@ -400,6 +402,9 @@ export function GuideList({
             <BookOpenText size={17} />
             <span>{g.title}</span>
             <ChevronDown size={17} />
+            {overview && 'street' in g && (
+              <small className="street-snippet">{streetGuides[g.id].steps[0][1]}</small>
+            )}
           </summary>
           <Basis topic={g} />
         </details>

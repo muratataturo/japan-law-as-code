@@ -1,3 +1,4 @@
+import { needsParkingPaper, parkingDocuments } from '../router/street.ts'
 import { missingInsurer } from '../router/life.ts'
 import { unnamedRefund, unnamedEstate } from '../router/payment.ts'
 import { ambiguousWork, exclusionSetting } from './plan/work-situations.ts'
@@ -151,6 +152,18 @@ const subjects = {
     label: 'サービスの種類',
     values: ['介護保険サービス', '障害福祉サービス', '通信サービス', '電力の小売契約'],
   },
+  parkingBill: {
+    title: '駐車違反の書類はどれですか？',
+    label: '書類の名前や届いた状況',
+    help: '運転者と車の使用者で手続が異なります。書類の名前だけで十分です。車両番号や氏名は入力しないでください。',
+    values: [
+      ['車に付いた標章', parkingDocuments.mark, '車に付いた紙だけ'],
+      ['青切符・通告書', parkingDocuments.driver, '運転者宛ての反則金'],
+      ['弁明通知書', parkingDocuments.provisional, '車の使用者に届いた仮納付書'],
+      ['納付命令書', parkingDocuments.order, '車の使用者への納付命令'],
+      ['分からない', parkingDocuments.compare, '書類の見分け方を確認'],
+    ],
+  },
   notice: {
     title: '何の通知や違反についてですか？',
     help: '書類の表題か、何をしたとされているかを教えてください。氏名や車両番号、通知番号は入力しないでください。',
@@ -251,6 +264,7 @@ const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
 function topic(q: string): SubjectKey | undefined {
+  if (needsParkingPaper(q)) return 'parkingBill'
   if (missingInsurer(q)) return 'claimPlan'
   if (unnamedEstate(q)) return 'estateBill'
   if (unnamedRefund(q)) return 'refundNotice'
@@ -328,7 +342,7 @@ function topic(q: string): SubjectKey | undefined {
       return 'service'
   }
   if (!auth.test(q) && q.length <= 64) {
-    if (/出頭|弁明書|検挙/.test(q)) return 'notice'
+    if (/出頭|弁明(?:通知)?書|検挙/.test(q)) return 'notice'
     if (
       /使用者/.test(q) &&
       /責任|なぜ|なんで/.test(q) &&
@@ -464,7 +478,7 @@ export function independentSubject(key: SubjectKey, other: string) {
     'benefit',
     'borrowing',
   ].includes(key)
-  const hasRoad = ['course', 'notice', 'liability', 'land', 'arrears'].includes(key)
+  const hasRoad = ['course', 'notice', 'parkingBill', 'liability', 'land', 'arrears'].includes(key)
   if (/その|引き続き|あわせて|も含|そのとき|だと|の場合|それ(?!ぞれ)|この|上記|同じ|それなら/.test(other))
     return false
   if (/関連|比較|比べ|加え|差し引|関係|変わる|控除|含め/.test(other)) return false
@@ -513,6 +527,8 @@ const nextContext: Record<SubjectKey, string> = {
   child: '制度名と、数えたい子どもそれぞれの年齢や生活費の負担状況を整理してください。',
   certification: '申請の種類、申請日や更新日、問い合わせたい手続の段階を確認してください。',
   service: '利用中のサービス名と、契約書にある連絡先や変更の項目を確認してください。',
+  parkingBill:
+    '手元の標章や書類にある表題、宛名の立場を確認してください。個人名や通知番号をここに入力する必要はありません。',
   notice: '書類の表題と発行元、期限や連絡先を手元で確認してください。番号や名前の入力は不要です。',
   liability: '書類の宛先が誰の立場を指すのか、責任を問われた出来事や書類名を整理してください。',
   estateBill:
@@ -546,6 +562,7 @@ export function notACalculation(text: string) {
     const { key, original } = supplied
     if (key === 'agreement')
       return !/解除|取り消|取消|キャンセル|返品|解約|断り|撤回|届か|届きま/.test(original)
+    if (key === 'parkingBill') return true
     if (key === 'notice') return /出頭|弁明/.test(original)
     if (key === 'course' && supplied.detail !== '運転免許の更新時講習')
       return !/年齢|歳|誕生日|期間内|受けなければ/.test(original)

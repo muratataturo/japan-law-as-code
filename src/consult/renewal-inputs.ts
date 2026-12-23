@@ -121,6 +121,32 @@ export function renewalAgeReply(key: string, text: string) {
         ? 'senior'
         : 'elder'
 }
+// A single licence of either kind → two has the same answer whichever
+// card the applicant starts with. The reverse transition depends on which
+// card remains. Do not guess a direction from plans still being considered.
+function cardCountChange(q: string) {
+  if (
+    !/経由|住所地以外|県外|他県/.test(q) ||
+    /未定|決めて|にするか|にしようか|やめ|予定はな|迷[いっ]|悩|たくな|しな|しませ|するつもりはな|ではな|じゃな|でなく|でない|選べな|不要|見送|考えてい?な|保持したまま|据え置|除[いく]|のまま|わからな|分からな|再交付|紛失|記載事項|氏名変更|住所変更|訂正|家族|夫婦|親子|別件|[2二]人|[~〜]/.test(
+      q,
+    )
+  )
+    return
+  const single =
+    /(?:(?:従来の)?免許証(?:のみ|だけ)(?:又は|または|か|もしくは|若しくは)マイナ免許証(?:のみ|だけ)|(?:どちらか|いずれか)?(?:1|一)枚(?:だけ)?)(?:を?(?:持ってい|保有してい)|から|持ち(?:から|です))/
+  const both =
+    /(?:免許証(?:と|及び|および)マイナ免許証(?:の[2二]枚)?|[2二]枚|両方)(?:を?(?:持ってい|保有してい)|持ち|から)/
+  const toBoth =
+    /(?:[2二]枚(?:持ち)?|両方)(?:に(?:す|し|でき|変更)|へ(?:の変更|変更)|を(?:持つ|保有す|所持す))/
+  const toOne =
+    /(?:いずれか|どちらか)(?:片方|一方|[1一]枚)(?:だけ)?(?:に|へ)(?:保有(?:状況|形態)を?)?(?:変更|でき|する|し[たて])/
+  const gain = single.exec(q),
+    lose = both.exec(q)
+  const pair = toBoth.exec(q),
+    one = toOne.exec(q)
+  if (gain && pair && gain.index < pair.index && !one && !/したくない|できなければ/.test(q)) return 'addCard'
+  if (!gain && lose && one && lose.index < one.index && !pair) return 'alter'
+}
 // A present age, colour of the card or a birthday in a birth year cannot
 // establish the age on the statutory date or the next driver category.
 export function renewalFacts(id: string, question: string): Facts | undefined {
@@ -128,6 +154,11 @@ export function renewalFacts(id: string, question: string): Facts | undefined {
   if (/\d\s+\d/.test(question.normalize('NFKC'))) return {}
   const q = normalizeDates(question.normalize('NFKC').replace(/\s/g, ''))
   const out: Facts = {}
+  if (id === 'renewaway' && q) {
+    const change = cardCountChange(q)
+    if (change && !/両親|父と|母と|双方|場合分け|仮に|取り消|違います|かもしれ|だったら|不確か/.test(q))
+      out.operation = change
+  }
   if (
     !q ||
     /ではな|じゃな|でなく|でない|を除|除い|以外の人|未定|または|夫婦|両親|父と|母と|2人|二人|双方|場合分け|仮に|取り消|違います|訂正|かもしれ|だったら|わからな|不確か|[~〜]|から\d{1,3}歳/.test(
