@@ -3360,5 +3360,40 @@
     "sha256": "4968df91b52ac82008cf856638ffc4f0cd8d9c7ac3fde382b3cb47556c1f78e6",
     "bytes": 20433,
     "checked": "2026-12-23"
+  },
+  "noticeDesk": {
+    "title": "厚生労働省　雇用保険の届出先・期間・確認書類",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html",
+    "sha256": "4392ef051a7e46de7b8c2d2d5b82fbb1151fa49f570dfacaf157fcabda16f7ab",
+    "bytes": 55622,
+    "checked": "2026-12-24"
+  },
+  "noticeCheck": {
+    "title": "ハローワーク名古屋中　離職票が届かないときの確認先",
+    "url": "https://jsite.mhlw.go.jp/aichi-hellowork/list/naka/faq.html",
+    "sha256": "d42c915705602276f9f4d08e08babcb9af239e9475374600ebd1ecc9082dbb61",
+    "bytes": 53338,
+    "checked": "2026-12-24"
+  },
+  "noticeStart": {
+    "title": "日本年金機構　就職時の健康保険・厚生年金の資格取得届",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html",
+    "sha256": "44c1f255532fa6f0f0e0483578fd579ed515b399427b8e783a10469f27ca3ce0",
+    "bytes": 48831,
+    "checked": "2026-12-24"
+  },
+  "noticeEnd": {
+    "title": "日本年金機構　退職等の資格喪失日と届出",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html",
+    "sha256": "df3a627c5f4f671604b28382018d70281be3f49207810f12a85c7a5ca370d035",
+    "bytes": 34688,
+    "checked": "2026-12-24"
+  },
+  "noticeList": {
+    "title": "ハローワーク倉敷中央　雇用保険の取得届と行政機関の休日",
+    "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html",
+    "sha256": "638e4f4562f4de4a249fa8a38510ef2420cbc92e46bce88791fa2491f8549736",
+    "bytes": 43331,
+    "checked": "2026-12-24"
   }
 }

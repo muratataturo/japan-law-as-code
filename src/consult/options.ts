@@ -88,6 +88,7 @@ const values: Record<string, Record<string, number[]>> = {
     height: [500, 1000, 1500, 2000, 2600],
   },
   loadmass: { capacity: [350, 1000, 1500, 2000, 4000], weight: [30000, 60000, 120000, 350000, 2000000] },
+  jobletter: { age: [35, 58, 59, 60, 65] },
   legalcare: { minors: [1, 2, 3, 4] },
   resplace: { fiscal: [2025, 2026, 2027] },
   resbill: { annual: [54000, 119500, 120000, 194500] },
@@ -447,6 +448,25 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
       value,
       label: value,
     }))
+  }
+  if (
+    f.type === 'date' &&
+    key === 'eventDay' &&
+    ['jobenter', 'jobexit', 'jobshift', 'hirein', 'hireout'].includes(rule.id)
+  ) {
+    const first = today.slice(0, 7) + '-01'
+    const last = dayAfter(first, -1)
+    const from = last.slice(0, 7) + '-01'
+    const ends = rule.id === 'jobexit' || rule.id === 'hireout'
+    const choices = [
+      { value: first, label: '今月1日' },
+      { value: last, label: '先月末' },
+    ]
+    if (ends) choices.reverse()
+    return [
+      ...choices,
+      { value: today === first ? from : today, label: today === first ? '先月1日' : '今日' },
+    ]
   }
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {

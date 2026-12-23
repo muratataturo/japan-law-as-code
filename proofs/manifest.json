@@ -580,5 +580,21 @@
   ["copies_desk_registry", ["familywide"], "戸籍の広域交付で要件を満たす証明・請求者・本人確認の必要十分条件。"],
   ["copies_desk_agent", ["copywide","familywide"], "本人確認書類があっても代理人による広域交付を認めない。"],
   ["copies_desk_kind", ["copywide","familywide"], "本籍入りの広域住民票と、戸籍の広域交付での附票を対象から除く。"],
-  ["copies_desk_proof", ["copywide","familywide"], "必要な本人確認書類がない場合に基本条件を満たすとしない。"]
+  ["copies_desk_proof", ["copywide","familywide"], "必要な本人確認書類がない場合に基本条件を満たすとしない。"],
+  ["emp_ten_inclusive", ["jobexit","jobshift"], "事実発生日の翌日から末日まで両端を含めると10日。"],
+  ["emp_retirement_shift", ["jobexit"], "通常の退職日から休日調整前の末日までは11日の差。"],
+  ["emp_retirement_match", ["jobexit"], "退職日からの計算と翌日の資格喪失日からの計算は一致。"],
+  ["emp_retirement_first", ["jobexit"], "離職により翌日喪失なら10日間の初日は退職日の翌々日。"],
+  ["emp_tenth_days", ["jobenter"], "翌月1日を含めて10日目が繰越前の期限。"],
+  ["emp_open", ["jobenter","jobexit","jobshift"], "期限を繰り越した日は末日以降で最初の開庁日。確認済みの範囲を越えない。"],
+  ["emp_calendar_end", ["jobenter","jobexit","jobshift"], "末日が休日表の範囲を過ぎれば繰越日は確定しない。"],
+  ["emp_from_known_loss", ["jobexit"], "喪失日が判明していればそこにさらに退職分の1日を加えない。"],
+  ["emp_five_first", ["hirein","hireout"], "初日を数える場合、初日と末日を含む期間は5日。"],
+  ["emp_five_next", ["hirein","hireout"], "初日を除く場合、暦日上の5日目は事実発生日の5日後。"],
+  ["emp_five_compare", ["hirein","hireout"], "初日の扱いによる調整前の差は1日。"],
+  ["emp_five_exit", ["hireout"], "翌日の資格喪失から初日を含めた5日目は退職日の5日後。"],
+  ["emp_omit_iff", ["jobletter"], "通常の添付をこの規定で省けるのは離職票を希望せずかつ59歳未満のときに限る。"],
+  ["emp_required", ["jobletter"], "離職日に59歳以上なら希望しなくてもこの省略は不可。"],
+  ["emp_58_59", ["jobletter"], "58歳と59歳の希望の境目を照合。"],
+  ["emp_later", ["jobletter"], "後日の本人の求めによる交付義務と提出済みの例外。"]
 ]

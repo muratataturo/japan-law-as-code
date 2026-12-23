@@ -1,0 +1,216 @@
+.filing-panel {
+  container-type: inline-size;
+  margin: 16px 0 22px;
+  padding: 16px;
+  border: 1px solid #d4e3df;
+  border-radius: 16px;
+  color: #143e37;
+  background: #f7fbf9;
+  font-size: 0.94rem;
+}
+.filing-panel h3,
+.filing-panel .filing-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: inherit;
+  line-height: 1.55;
+  margin: 0;
+}
+.filing-panel svg {
+  flex: none;
+  margin-top: 2px;
+}
+.filing-panel ol {
+  padding: 0;
+  margin: 12px 0;
+  list-style: none;
+}
+.filing-line li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 9px 0 9px 22px;
+}
+.filing-line li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #caded6;
+}
+.filing-line li:first-child::before {
+  top: 50%;
+}
+.filing-line li:last-child::before {
+  bottom: 50%;
+}
+.filing-line li:only-child::before {
+  display: none;
+}
+.filing-line li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f7fbf9;
+  border: 1px solid #649487;
+  top: calc(50% - 5px);
+}
+.filing-line li:last-child::after {
+  background: #087663;
+  border-color: #087663;
+  box-shadow: 0 0 0 3px #d9ede6;
+}
+.filing-line li:last-child {
+  font-weight: 720;
+  color: #075b4d;
+}
+.filing-panel time {
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-weight: 680;
+}
+.filing-panel time small,
+.filing-panel time span {
+  font-size: 0.82rem;
+  font-weight: 530;
+}
+.filing-panel time small {
+  margin-right: 4px;
+}
+.filing-panel .filing-note {
+  font-size: 0.84rem;
+  color: #365f56;
+  padding-top: 10px;
+  border-top: 1px solid #d7e6e1;
+}
+.filing-options,
+.document-flow ol {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+.filing-options {
+  margin: 0 0 12px;
+}
+.filing-options > div,
+.document-flow li {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 4px;
+  background: white;
+  border: 1px solid #dae6e1;
+  border-radius: 11px;
+  padding: 12px;
+}
+.filing-options > div > span,
+.document-flow li > span,
+.document-flow li p,
+.filing-count p {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: #46645e;
+  margin: 0;
+}
+.document-flow li {
+  grid-template-rows: auto auto 1fr;
+}
+.filing-options time {
+  padding-top: 4px;
+}
+.filing-count {
+  border-top: 1px solid #d7e6e1;
+}
+.filing-count summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.5;
+  padding: 11px 2px;
+  color: #135c51;
+  font-weight: 650;
+  font-size: 0.88rem;
+}
+.filing-count summary:focus-visible {
+  outline: 3px solid #598574;
+  outline-offset: 2px;
+}
+.filing-count ol {
+  margin: 0 0 8px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.filing-count li {
+  display: grid;
+  place-items: center;
+  padding: 8px 0;
+  background: #fff;
+  border: 1px solid #d8e8e2;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+.filing-count li time {
+  font-size: 0.94rem;
+}
+.filing-count li[data-off] {
+  background: #fff6e9;
+  color: #814914;
+  border-color: #ecdabe;
+}
+.filing-count li:last-child {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.filing-count p {
+  margin-bottom: 12px;
+}
+@container (max-width:420px) {
+  .filing-options,
+  .document-flow ol {
+    grid-template-columns: 1fr;
+  }
+  .filing-options > div {
+    padding: 10px;
+  }
+  .filing-count ol {
+    gap: 3px;
+  }
+  .filing-count li time {
+    font-size: 0.82rem;
+  }
+}
+@container (max-width:271px) {
+  .filing-line li {
+    display: grid;
+    gap: 1px;
+  }
+  .filing-line li::after {
+    top: 17px;
+  }
+  .filing-line li:first-child::before {
+    top: 21px;
+  }
+  .filing-line li:last-child::before {
+    bottom: auto;
+    height: 20px;
+  }
+  .filing-count ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filing-count li {
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

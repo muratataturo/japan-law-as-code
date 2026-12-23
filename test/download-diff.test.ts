@@ -667,7 +667,7 @@ test('静岡市の児童手当のページで末尾に一つだけ付いた配�
   assert.equal(digest(a, supportPage + '?draft'), undefined)
 })
 
-test('群馬県警と広島県警の車庫案内は配信タグなしの記録と比較し、本文や属性の差を検出する', () => {
+test('群馬県警・広島県警の車庫案内と静岡市の住民票案内は配信タグなしの記録と比較し、本文や属性の差を検出する', () => {
   const url = 'https://www.police.pref.gunma.jp/28658.html'
   const body = '車庫の適用地域　平成12年6月1日<a href="/file">手続</a>'
   const trailer =
@@ -679,6 +679,10 @@ test('群馬県警と広島県警の車庫案内は配信タグなしの記録�
   }
   const live = body + trailer.replace('ns=2&cb=493706984', 'ns=3&cb=429481383')
   const hiroshima = 'https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html'
+  const shizuoka = 'https://www.city.shizuoka.lg.jp/s8436/s013606.html'
+  assert.equal(compare(live, shizuoka), 'trailing-script')
+  assert.equal(compare(live.replace('手続', '手数料'), shizuoka), 'changed')
+  assert.equal(compare(live.replace('719d', '619d'), shizuoka), 'changed')
   assert.equal(compare(live, hiroshima), 'trailing-script')
   assert.equal(compare(live.replace('719d', '619d'), hiroshima), 'changed')
   assert.equal(compare(live), 'trailing-script')

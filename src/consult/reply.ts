@@ -6,6 +6,7 @@ import { garageMetres, garageReplies } from './garage-inputs.ts'
 import { roadsideReplies } from './roadside-inputs.ts'
 import { cargoNumber, cargoReplies } from './cargo-inputs.ts'
 import { copiesReplies } from './copies-inputs.ts'
+import { employerReplies } from './employer-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceElapsed, licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
@@ -124,6 +125,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       roadsideReplies[rule.id + '.' + key] ??
       cargoReplies[rule.id + '.' + key] ??
       copiesReplies[rule.id + '.' + key] ??
+      employerReplies[rule.id + '.' + key] ??
       lectureReplies[rule.id + '.' + key] ??
       licenceReplies[rule.id + '.' + key] ??
       renewalReplies[rule.id + '.' + key] ??
@@ -145,7 +147,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
-    if (key === 'divorce' || key === 'arose') {
+    if (key === 'divorce' || key === 'arose' || key === 'eventDay') {
       const day = optionsFor(rule, key, facts, today).find((o) => o.label === s)?.value
       if (typeof day === 'string') s = day
     }

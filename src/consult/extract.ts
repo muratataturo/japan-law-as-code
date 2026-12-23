@@ -6,6 +6,7 @@ import { garageFacts } from './garage-inputs.ts'
 import { roadsideFacts } from './roadside-inputs.ts'
 import { cargoFacts } from './cargo-inputs.ts'
 import { copiesFacts } from './copies-inputs.ts'
+import { employerFacts } from './employer-inputs.ts'
 import { lectureFacts } from './lecture-inputs.ts'
 import { licenceFacts } from './licence-inputs.ts'
 import { renewalFacts } from './renewal-inputs.ts'
@@ -282,6 +283,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (cargo) return cargo
   const copies = copiesFacts(rule.id, question === rule.name ? '' : question)
   if (copies) return copies
+  const employer = employerFacts(rule.id, question === rule.name ? '' : question)
+  if (employer) return employer
   const lecture = lectureFacts(rule.id, question === rule.name ? '' : question)
   if (lecture) return lecture
   const licence = licenceFacts(rule.id, question)

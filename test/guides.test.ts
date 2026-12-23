@@ -14,6 +14,11 @@ import { taxGuides } from '../src/consult/tax-guides.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 
 const examples: Record<string, string> = {
+  'notice-arrival': '離職票が届かない。会社に言っても送ってくれない',
+  'notice-distinction': '離職票と離職証明書の違いは？',
+  'notice-job': '雇用保険の資格取得届の提出先と必要書類は？',
+  'notice-social-start': '健康保険と厚生年金の資格取得届はどこに提出する？',
+  'notice-social-end': '厚生年金の資格喪失届はどこに出す？',
   'copy-compare': '住民票と戸籍の違いを教えて',
   'copy-person': '住民票の写しを取れる人は誰ですか',
   'copy-written': '住民票の続柄とは？',

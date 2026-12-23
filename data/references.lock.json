@@ -27,6 +27,18 @@
       "sha256": "6de0e67e0107ff4fb980682759a8d837012f261e33e3b5b39134189be3d47d1c"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/aichi-hellowork/list/naka/faq.html",
+      "examples": [],
+      "rules": [
+        "jobletter"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 53338,
+      "sha256": "d42c915705602276f9f4d08e08babcb9af239e9475374600ebd1ecc9082dbb61",
+      "htmlTitle": "よくあるご質問（FAQ） | ハローワーク名古屋中"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/chiba-roudoukyoku/content/contents/heikinchingin.pdf",
       "examples": [
         "wageitem-birth",
@@ -144,6 +156,19 @@
       "sha256": "88d741e14a71a67db9c99b1b4338f095d8bc7a24b49f3c2bc73ba839c4e904b4"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/no50-25122201.pdf",
+      "examples": [],
+      "rules": [
+        "jobexit"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 431807,
+      "sha256": "20eee84dcada8495e378e8b1bc86936a68484dc60e4e53cc1466a360b45d166f"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/niigata-roudoukyoku/content/contents/NEW_all_R081102_tebiki.pdf",
       "examples": [],
       "rules": [
@@ -170,6 +195,18 @@
       "type": "application/pdf",
       "bytes": 1673568,
       "sha256": "84974d6a98b45d7de8c7ac72d6005c3433325c10f0494a05efdc8f6a40c13a5d"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html",
+      "examples": [],
+      "rules": [
+        "jobenter"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 43331,
+      "sha256": "638e4f4562f4de4a249fa8a38510ef2420cbc92e46bce88791fa2491f8549736",
+      "htmlTitle": "雇用保険手続きに必要な書類（ハローワーク倉敷中央）| 岡山労働局"
     },
     {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf",
@@ -256,6 +293,20 @@
       "bytes": 49844,
       "sha256": "b757d5d67a059887f77fed1f9267ef74ef7dc6ab2af637ecdb9051991e3878d2",
       "htmlTitle": "よくあるご質問（賃金・退職金・賞与関係）｜大阪労働局"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/saitama-roudoukyoku/content/contents/002510667.pdf",
+      "examples": [],
+      "rules": [
+        "jobexit",
+        "jobletter"
+      ],
+      "fragments": [
+        "#page=7"
+      ],
+      "type": "application/pdf",
+      "bytes": 8560021,
+      "sha256": "c21f1e4c6c4cae06d0483de2aaf8cde4fee794fdddebb4b6419d7936730b21b8"
     },
     {
       "url": "https://jsite.mhlw.go.jp/tokushima-roudoukyoku/newpage_02059.html",
@@ -1223,8 +1274,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 20942,
-      "sha256": "bea651ae9799b5d021e7a733c466a78a196ade36797d1da9aa39806fb682ee03",
+      "bytes": 20809,
+      "sha256": "76020b08f8fcf641deb885eef35e14781d2f56b224a865160998773c44abb8ad",
       "htmlTitle": "広域交付住民票の写し（静岡市以外の住民票の写し）がほしいとき：静岡市公式ホームページ"
     },
     {
@@ -2952,6 +3003,21 @@
       "htmlTitle": "後期高齢者の窓口負担割合の変更等（令和３年法律改正について） | 厚生労働省｜厚生労働省"
     },
     {
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html",
+      "examples": [],
+      "rules": [
+        "jobenter",
+        "jobexit",
+        "jobletter",
+        "jobshift"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 55911,
+      "sha256": "24bde80dba3d698b6585d2edb4741b56bae2d3c434db9b63b664d3bc25d6aacf",
+      "htmlTitle": "手続き一覧表 ｜厚生労働省"
+    },
+    {
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html",
       "examples": [
         "wage-commission-c",
@@ -3389,6 +3455,30 @@
       "bytes": 31862,
       "sha256": "5d92312051cf91b8f8059a9e5989354d5436400b24f987a9e014a05b392f8e82",
       "htmlTitle": "従業員（健康保険・厚生年金保険の被保険者）が育児休業等を取得・延長したときの手続き｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html",
+      "examples": [],
+      "rules": [
+        "hireout"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34688,
+      "sha256": "df3a627c5f4f671604b28382018d70281be3f49207810f12a85c7a5ca370d035",
+      "htmlTitle": "従業員が退職・死亡したとき（健康保険・厚生年金保険の資格喪失）の手続き｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html",
+      "examples": [],
+      "rules": [
+        "hirein"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 48831,
+      "sha256": "44c1f255532fa6f0f0e0483578fd579ed515b399427b8e783a10469f27ca3ce0",
+      "htmlTitle": "就職したとき（健康保険・厚生年金保険の資格取得）の手続き｜日本年金機構"
     },
     {
       "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/jigyosho/20150518.html",

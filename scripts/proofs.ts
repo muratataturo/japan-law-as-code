@@ -1768,6 +1768,47 @@ function compare(line: string) {
       assert.deepEqual(r.values, { totalLimit, loadLimit, overall: bed + height }, line)
       break
     }
+    case 'jobletter': {
+      const request = ['want', 'silent', 'decline', 'after', 'filed', 'review'][x]
+      const out = decide(kind, x === 2 ? { request, age: y } : { request })
+      equal(out.status, x === 5 ? 'review' : 'calculated')
+      assert.deepEqual(out.values, x === 5 ? {} : x < 3 ? { attach: z } : { provide: z }, line)
+      break
+    }
+    case 'jobenter':
+    case 'jobshift': {
+      if (kind === 'jobshift' && x === 0) {
+        const same = decide(kind, { basis: 'same' })
+        equal(same.status, 'unmet')
+        assert.deepEqual(same.values, { transfer: 0 }, line)
+        break
+      }
+      const out = decide(kind, { basis: kind === 'jobenter' ? 'normal' : 'other', eventDay: iso(x) })
+      equal(out.status, z ? 'calculated' : 'review')
+      const first = kind === 'jobenter' ? { acquired: iso(x) } : { firstDay: iso(x + 1) }
+      assert.deepEqual(out.values, z ? { ...first, nominal: iso(y), deadline: iso(z) } : {}, line)
+      break
+    }
+    case 'jobexit': {
+      const out = decide(kind, { basis: y ? 'leaving' : 'lost', eventDay: iso(x) })
+      equal(out.status, v ? 'calculated' : 'review')
+      assert.deepEqual(
+        out.values,
+        v ? { lost: iso(z), firstDay: iso(z + 1), nominal: iso(u), deadline: iso(v) } : {},
+        line,
+      )
+      break
+    }
+    case 'hirein':
+    case 'hireout': {
+      const out = decide(kind, {
+        basis: kind === 'hirein' ? 'normal' : y ? 'leaving' : 'lost',
+        eventDay: iso(x),
+      })
+      equal(out.status, 'calculated')
+      assert.deepEqual(out.values, { event: iso(z), included: iso(u), excluded: iso(v) }, line)
+      break
+    }
     case 'copyrequest': {
       const [record, caller, purpose, needed, route] = raw.map(Number)
       const check = route === 5 ? evaluate : decide
@@ -2962,6 +3003,12 @@ try {
   assert.equal(counts.loadwidth, 4356)
   assert.equal(counts.loadheight, 375)
   assert.equal(counts.loadmass, 210)
+  assert.equal(counts.jobenter, 2191)
+  assert.equal(counts.jobexit, 4382)
+  assert.equal(counts.jobshift, 2192)
+  assert.equal(counts.jobletter, 136)
+  assert.equal(counts.hirein, 2191)
+  assert.equal(counts.hireout, 4382)
   assert.equal(counts.copyrequest, 40)
   assert.equal(counts.copyentry, 24)
   assert.equal(counts.copywide, 13)
