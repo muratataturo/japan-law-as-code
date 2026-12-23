@@ -1,6 +1,7 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
+import { averageIds, averageRequests } from './average.ts'
 import { lectureIds, lectureRequests } from './lecture.ts'
 import { licenceIds, licenceRequests } from './licence.ts'
 import { renewalIds, renewalRequests } from './renewal.ts'
@@ -77,6 +78,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const hiddenServices = services?.size
     ? serviceOverlap(question.normalize('NFKC').replace(/\s/g, ''), services)
     : undefined
+  const averages = contextual ? averageRequests(question.slice(0, 300)) : undefined
   const lecture = contextual ? lectureRequests(question.slice(0, 300)) : undefined
   const licence = contextual ? licenceRequests(question.slice(0, 300)) : undefined
   const renewal = contextual ? renewalRequests(question.slice(0, 300)) : undefined
@@ -108,6 +110,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         }
       }
       const requested =
+        averages?.get(id) ??
         lecture?.get(id) ??
         licence?.get(id) ??
         renewal?.get(id) ??
@@ -147,8 +150,18 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         text !== ruleTitles.get(x.id)
       )
         return false
+      if (
+        averages?.has('fireamount') &&
+        x.id === 'notice' &&
+        !/予告(?:手当)?(?:の|は)?(?:期間|日数|何日|いつ|と)/.test(text)
+      )
+        return false
+      if (averages?.has('offamount') && x.id === 'suspension' && !/何割|割合|足り|下回/.test(text))
+        return false
       if (hiddenServices?.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (services && serviceIds.has(x.id) && !services.has(x.id) && text !== ruleTitles.get(x.id))
+        return false
+      if (averages && averageIds.has(x.id) && !averages.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (lecture && lectureIds.has(x.id) && !lecture.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (licence && licenceIds.has(x.id) && !licence.has(x.id) && text !== ruleTitles.get(x.id)) return false

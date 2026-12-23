@@ -1475,6 +1475,30 @@ const changes = [
     "if (o === 'retainMy' || o === 'addCard') {",
     '1枚から2枚への追加まで許可',
   ],
+  ['average', 'd <= c ? 1 : 0', 'd < c ? 1 : 0', '事由発生日と同日の締め日を利用'],
+  [
+    'average',
+    "item === 'bonus' || item === 'temporary'",
+    "item === 'quarter' || item === 'bonus' || item === 'temporary'",
+    '3か月ちょうどの定期賃金を除外',
+  ],
+  ['average', "'care', 'trial'].includes(item)", "'care'].includes(item)", '試用期間の日数と賃金を算入'],
+  ['average', 'f.workDays > span', 'f.workDays >= span', '全暦日を勤務した場合にエラー'],
+  ['average', 'variable * 60 * span', 'variable * 60 * work', '最低保障の分母を暦日数に置換'],
+  [
+    'average',
+    'Math.max(ordinarySen, minimumSen)',
+    'Math.min(ordinarySen, minimumSen)',
+    '最低保障と原則のうち低い額を採用',
+  ],
+  [
+    'average',
+    'a.averageSen * 3 * f.offDays + 250',
+    'a.averageSen * 3 * f.offDays + 249',
+    '休業手当の合計が50銭ちょうどでも切り捨て',
+  ],
+  ['average', 'a.averageSen * days + 50', 'a.averageSen * days + 49', '予告手当の50銭を切り捨て'],
+  ['average', 'returnDays < 7', 'returnDays <= 7', '7日間の帰郷を非常時払から除外'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

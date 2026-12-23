@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　276ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　282ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2428 件のうち、出典付きは 611 件です。公的設例 44 件、公的資料を基に設定した例 516 件、公表事例を再構成した例 51 件に分かれます。残り 1817 件は独自に作成しました。出典と補足資料は計 286 点です。
-- 収録した 1719 項のうち 867 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,872,155 件には、項目の欠落 10,597 件、入力エラー 239,305 件、個別確認 400,936 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 444 件です。TypeScript との比較は 2,228,316 行、延べ 2,469,600 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 418 種類中 418 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2505 件のうち、出典付きは 635 件です。公的設例 50 件、公的資料を基に設定した例 534 件、公表事例を再構成した例 51 件に分かれます。残り 1870 件は独自に作成しました。出典と補足資料は計 289 点です。
+- 収録した 1736 項のうち 874 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 9,028,693 件には、項目の欠落 10,636 件、入力エラー 239,521 件、個別確認 401,220 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 463 件です。TypeScript との比較は 2,307,996 行、延べ 2,549,280 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 427 種類中 427 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -31,6 +31,12 @@
 | [地域別最低賃金](https://muratataturo.github.io/japan-law-as-code/#rule/wage) | [最低賃金法第4条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wage.4.1) | [8 / 14](#wage) | [255,650](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage) |
 | [日給・月給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-conversion) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 8](#wage-conversion) | [158,147](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-conversion) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-conversion) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-conversion) |
 | [歩合給の時間換算](https://muratataturo.github.io/japan-law-as-code/#rule/wage-commission) | [最低賃金法施行規則第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageOrder.2.1) | [2 / 6](#wage-commission) | [89,310](https://muratataturo.github.io/japan-law-as-code/#results/rule/wage-commission) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wage-commission) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wage-commission) |
+| [平均賃金を計算する3か月間](https://muratataturo.github.io/japan-law-as-code/#rule/avgspan) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [3 / 13](#avgspan) | [32,902](https://muratataturo.github.io/japan-law-as-code/#results/rule/avgspan) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/avgspan) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/avgspan) |
+| [平均賃金に含めるもの](https://muratataturo.github.io/japan-law-as-code/#rule/wageitem) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [8 / 13](#wageitem) | [17](https://muratataturo.github.io/japan-law-as-code/#results/rule/wageitem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/wageitem) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/wageitem) |
+| [1日分の平均賃金](https://muratataturo.github.io/japan-law-as-code/#rule/avgwage) | [労働基準法第12条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1) | [3 / 13](#avgwage) | [86,602](https://muratataturo.github.io/japan-law-as-code/#results/rule/avgwage) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/avgwage) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/avgwage) |
+| [休業手当の支払額](https://muratataturo.github.io/japan-law-as-code/#rule/offamount) | [労働基準法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.26.1) | [2 / 12](#offamount) | [18,465](https://muratataturo.github.io/japan-law-as-code/#results/rule/offamount) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/offamount) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/offamount) |
+| [解雇予告手当の支払額](https://muratataturo.github.io/japan-law-as-code/#rule/fireamount) | [労働基準法第20条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.20.1) | [2 / 12](#fireamount) | [17,959](https://muratataturo.github.io/japan-law-as-code/#results/rule/fireamount) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fireamount) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fireamount) |
+| [非常時の賃金の前払い](https://muratataturo.github.io/japan-law-as-code/#rule/advancepay) | [労働基準法第25条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.25.1) | [6 / 14](#advancepay) | [593](https://muratataturo.github.io/japan-law-as-code/#results/rule/advancepay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/advancepay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/advancepay) |
 | [就業規則の届出](https://muratataturo.github.io/japan-law-as-code/#rule/regulations) | [労働基準法第89条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.89.1) | [1 / 5](#regulations) | [1,010](https://muratataturo.github.io/japan-law-as-code/#results/rule/regulations) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/regulations) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/regulations) |
 | [休業と解雇制限](https://muratataturo.github.io/japan-law-as-code/#rule/protection) | [労働基準法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.19.1) | [1 / 6](#protection) | [2,208](https://muratataturo.github.io/japan-law-as-code/#results/rule/protection) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/protection) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/protection) |
 | [法定労働時間](https://muratataturo.github.io/japan-law-as-code/#rule/hours) | [労働基準法第32条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.32.1) | [1 / 7](#hours) | [21,616](https://muratataturo.github.io/japan-law-as-code/#results/rule/hours) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hours) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hours) |
@@ -821,6 +827,78 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### avgspan
+
+**平均賃金を計算する3か月間**　[実装](../src/rules/average.ts#L56)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+雇入れ前の日を含まず、除外期間のない通常の3か月を扱います。締め日は月末、毎月同じ1〜28日、または締め日なしに対応します。支給日とは別です。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgspan-june)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgspan-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgspan-bad)
+- 出典付きの例　[6月29日の休業・20日締め](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgspan-june)　[参照資料](https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html)
+- 生成方法　2023〜2025年の全日について過去の月末・1〜28日の締め日を列挙。締め日なしは該当日があるか確認し、開始日と日数を照らす。
+- 各区分の件数と先頭の入力　[計算結果 32,866](https://muratataturo.github.io/japan-law-as-code/#probe/avgspan/1)　[個別確認 17](https://muratataturo.github.io/japan-law-as-code/#probe/avgspan/4470)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/avgspan/32887)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/avgspan/32884)
+- Lean 照合 7,672 回　[pay_cut_before_or_equal](../proofs/JapanLaw.lean#L3321)　[pay_cut_after](../proofs/JapanLaw.lean#L3324)　[pay_cut_month_end](../proofs/JapanLaw.lean#L3327)
+
+### wageitem
+
+**平均賃金に含めるもの**　[実装](../src/rules/average.ts#L148)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+労基法上の賃金であること、対象期間への帰属、除外期間との重複を確認した1項目を扱います。名称だけで実費弁償や臨時の賃金に当たるかは決めません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/wageitem-base)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/wageitem-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/wageitem-bad)
+- 出典付きの例　[月給に加算される通勤手当](https://muratataturo.github.io/japan-law-as-code/#logs/public/wageitem-commute)　[参照資料](https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html)
+- 生成方法　法11・12条から算入、賃金のみ除外、期間ごと除外、評価保留の4区分を作り、全選択肢を照らす。
+- 各区分の件数と先頭の入力　[計算結果 10](https://muratataturo.github.io/japan-law-as-code/#probe/wageitem/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/wageitem/11)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/wageitem/14)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/wageitem/13)
+- Lean 照合 12 回　[wage_quarter_boundary](../proofs/JapanLaw.lean#L3334)　[wage_skip_both](../proofs/JapanLaw.lean#L3336)　[wage_review](../proofs/JapanLaw.lean#L3340)
+
+### avgwage
+
+**1日分の平均賃金**　[実装](../src/rules/average.ts#L365)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.12.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+通常の算定期間と除外項目を確認した、税・保険料を引く前の賃金で計算します。端数処理に特約がある場合、日雇い、特殊な賃金制度、算定期間の全てが除外される場合などは対象外です。 混合給の最低保障は固定部分と変動部分の合算後に銭未満を切り捨てます。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgwage-monthly)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgwage-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgwage-conflict)
+- 出典付きの例　[月給と通勤手当から1日分](https://muratataturo.github.io/japan-law-as-code/#logs/public/avgwage-monthly)　[参照資料](https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html)
+- 生成方法　暦日数1〜92と全ての合法な実働日数に対し固定額・変動額と混合給を生成。BigIntの分数で比較してから銭に直す。
+- 各区分の件数と先頭の入力　[計算結果 86,480](https://muratataturo.github.io/japan-law-as-code/#probe/avgwage/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/avgwage/86573)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/avgwage/86575)　[入力エラー 113](https://muratataturo.github.io/japan-law-as-code/#probe/avgwage/86481)
+- Lean 照合 51,612 回　[daily_at_least_both](../proofs/JapanLaw.lean#L3348)　[daily_least_common_bound](../proofs/JapanLaw.lean#L3352)　[daily_fixed](../proofs/JapanLaw.lean#L3358)　[daily_truncation](../proofs/JapanLaw.lean#L3361)　[daily_public_examples](../proofs/JapanLaw.lean#L3366)
+
+### offamount
+
+**休業手当の支払額**　[実装](../src/rules/average.ts#L391)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.26.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+使用者の責めに帰すべき事由で所定労働日に終日休業し、同じ平均賃金で一括払いする場合です。通常の算定期間と除外項目を確認した、税・保険料を引く前の賃金で計算します。端数処理に特約がある場合、日雇い、特殊な賃金制度、算定期間の全てが除外される場合などは対象外です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/offamount-monthly)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/offamount-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/offamount-negative)
+- 出典付きの例　[月給制で終日休業1日](https://muratataturo.github.io/japan-law-as-code/#logs/public/offamount-monthly)　[参照資料](https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html)
+- 生成方法　日数1〜366の代表点と全銭を交差し、日ごとの丸めを避けた合計の商と剰余を照合。混合給などからの連続計算も含む。
+- 各区分の件数と先頭の入力　[計算結果 18,415](https://muratataturo.github.io/japan-law-as-code/#probe/offamount/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/offamount/18417)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/offamount/18416)　[入力エラー 36](https://muratataturo.github.io/japan-law-as-code/#probe/offamount/18418)
+- Lean 照合 4,000 回　[daily_at_least_both](../proofs/JapanLaw.lean#L3348)　[full_stop_rounding](../proofs/JapanLaw.lean#L3374)　[wage_public_payments](../proofs/JapanLaw.lean#L3388)　[once_per_payment](../proofs/JapanLaw.lean#L3393)
+
+### fireamount
+
+**解雇予告手当の支払額**　[実装](../src/rules/average.ts#L452)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.20.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+解雇予告の原則が適用され、同じ平均賃金で一括払いする場合です。通常の算定期間と除外項目を確認した、税・保険料を引く前の賃金で計算します。端数処理に特約がある場合、日雇い、特殊な賃金制度、算定期間の全てが除外される場合などは対象外です。
+
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/fireamount-notice)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/fireamount-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/fireamount-negative)
+- 出典付きの例　[11日前の予告・19日分](https://muratataturo.github.io/japan-law-as-code/#logs/public/fireamount-notice)　[参照資料](https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html)
+- 生成方法　即日、30日前後、11日前などと全銭を組み合わせ、総額の商と剰余で支払額を確認。原則の適用外は保留。
+- 各区分の件数と先頭の入力　[計算結果 17,910](https://muratataturo.github.io/japan-law-as-code/#probe/fireamount/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/fireamount/17912)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/fireamount/17911)　[入力エラー 36](https://muratataturo.github.io/japan-law-as-code/#probe/fireamount/17913)
+- Lean 照合 16,000 回　[daily_at_least_both](../proofs/JapanLaw.lean#L3348)　[short_rounding](../proofs/JapanLaw.lean#L3380)　[short_paid_by_time](../proofs/JapanLaw.lean#L3385)　[wage_public_payments](../proofs/JapanLaw.lean#L3388)
+
+### advancepay
+
+**非常時の賃金の前払い**　[実装](../src/rules/average.ts#L505)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.25.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+支払期日前に労働者が請求する場合の労基法25条の要件を確認します。支払い済みの額、死亡時の受取人や退職後の金品の返還、任意の貸付制度は別に確認してください。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/advancepay-sick)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/advancepay-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/advancepay-bad)
+- 出典付きの例　[本人の病気で給料日前に請求](https://muratataturo.github.io/japan-law-as-code/#logs/public/advancepay-sick)　[参照資料](https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_79870/chingin.html)
+- 生成方法　請求範囲、使途、当事者、帰郷日数を組み合わせ、労基法25条と施行規則9条の要件表を照合する。
+- 各区分の件数と先頭の入力　[条件を満たす 60](https://muratataturo.github.io/japan-law-as-code/#probe/advancepay/1)　[条件に届かない 258](https://muratataturo.github.io/japan-law-as-code/#probe/advancepay/13)　[個別確認 258](https://muratataturo.github.io/japan-law-as-code/#probe/advancepay/19)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/advancepay/577)　[入力エラー 12](https://muratataturo.github.io/japan-law-as-code/#probe/advancepay/578)
+- Lean 照合 384 回　[no_future_wage](../proofs/JapanLaw.lean#L3401)　[wage_return_week](../proofs/JapanLaw.lean#L3404)　[wage_early_needs_request_kind](../proofs/JapanLaw.lean#L3407)
 
 ### lessonready
 

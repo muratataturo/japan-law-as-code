@@ -87,7 +87,7 @@ test('全テーマの数値欄に項目名と単位つきの入力例を伝え�
       }
     }
   }
-  assert.equal(fields, 228)
+  assert.equal(fields, 248)
   assert.ok(coverage >= 364)
 })
 

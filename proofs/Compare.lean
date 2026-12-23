@@ -1026,3 +1026,29 @@ def main (args : List String) : IO Unit := do
           let other := if alt > 0 then courseSum p g 1 h else 0
           emit "lessonfee" [p,g,m,h,base,renewal,courseSum p g m h,alt,other,
             if alt > 0 then base - alt else 0]
+  for mon in [24276:24312] do
+    for d in [1:monthSize mon + 1] do
+      for c in [0,1,10,15,20,25,28] do
+        let m := payCut mon d c
+        let after := if c = 0 then firstOfMonth (m+1) else firstOfMonth m + c
+        let start := if c = 0 then firstOfMonth (m-2) else firstOfMonth (m-3) + c
+        emit "avgspan" [firstOfMonth mon + d - 1,c,start,after - 1,after - start]
+  for i in [:12] do emit "wageitem" [i,wageClass i]
+  for s in [1:93] do
+    for f in [0,1,21000,100000000] do
+      if f > 0 then emit "avgwage" [f,0,s,0,cashOrdinary f 0 s,0,cashDaily f 0 s 0]
+      for d in [1:s+1] do
+        for v in [12345,393600,100000000] do
+          emit "avgwage" [f,v,s,d,cashOrdinary f v s,cashMinimum f v s d,cashDaily f v s d]
+  for yen in [1,5990,9173,10002,100000000] do
+    for c in [:100] do
+      let t := yen * 100 + c
+      for n in [1,2,3,7,20,31,90,366] do
+        emit "offamount" [yen,c,n,fullStopPay t n]
+      for n in [:32] do
+        emit "fireamount" [yen,c,n,shortPay t n]
+  for w in [:3] do
+    for r in [:8] do
+      for p in [:4] do
+        for n in [1,6,7,8] do
+          emit "advancepay" [w,r,p,n,wageEarly w r p n]

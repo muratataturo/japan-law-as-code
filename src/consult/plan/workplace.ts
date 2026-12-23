@@ -1,3 +1,4 @@
+import { preferAmounts } from '../../router/average.ts'
 import { workProtectionRequests } from '../../router/work-protection.ts'
 import { nonWagePremium } from './night-work.ts'
 import { premiumOverview } from './employment-context.ts'
@@ -135,6 +136,7 @@ export function workTopics(s: string, topics: Map<string, string>, withheld: str
       topics.set('careleave', s.includes('介護休業') ? '介護休業' : '休業')
     }
   }
+  preferAmounts(s, topics, remove)
   for (const [id, re] of Object.entries(focus)) {
     if (!topics.has(id)) continue
     const cue = s.match(re)?.[0]

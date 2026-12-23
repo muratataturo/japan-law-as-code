@@ -1,3 +1,4 @@
+import { averageReplies } from './average-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceElapsed, licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalAgeReply, renewalReplies } from './renewal-inputs.ts'
@@ -106,6 +107,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (v === undefined && rule.id === 'crashyears' && key === 'elapsed') v = certificatePeriod(s)
     if (v === undefined && rule.id === 'svcqual' && key === 'period') v = periodReply(s)
     const replies =
+      averageReplies[rule.id + '.' + key] ??
       lectureReplies[rule.id + '.' + key] ??
       licenceReplies[rule.id + '.' + key] ??
       renewalReplies[rule.id + '.' + key] ??
