@@ -10,6 +10,8 @@ import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import { ticketProcess } from './road-views.ts'
+import { fixtureCrash } from '../router/incident.ts'
+import { adjustMynaAdvice, mynaAdvice } from './myna-guides.ts'
 import { lectureGuides, lectureAdvice } from './lecture-guides.ts'
 import { lectureContext, transferOnly, certificateOnly } from '../router/lecture.ts'
 import { licenceAdvice, licenceGuides } from './licence-guides.ts'
@@ -29,6 +31,7 @@ import { roadScope } from './plan/road-context.ts'
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
   ...signAdvice,
+  ...mynaAdvice,
   ...lectureAdvice,
   ...licenceAdvice,
   ...renewalAdvice,
@@ -184,13 +187,13 @@ export const roadAdvice = {
     sources: ['bikeHelp', 'bikeBook'],
   },
   'bike-umbrella': {
-    title: '傘を固定しても、視界・操作・積載制限を確認する必要があります',
+    title: '自転車で傘を使うときの視界と操作、取締り',
     answer:
       '傘が視野を遮ったり操作を妨げたりする場合や、都道府県ごとの積載制限を超える場合は違反になり得ます。手で持たず固定器具を使うだけで許されるとはいえません。',
     limit:
-      '雨具はハンドルとブレーキを両手で扱えるものを選び、地域の公安委員会規則も確認してください。危険が生じた場合などには取締りの可能性があります。',
+      '自転車では原則として指導警告、危険性や迷惑性の高い悪質な違反では検挙される場合があります。地域の公安委員会規則も確認し、雨の日には両手で操作できる雨具を選んでください。',
     refs: ['traffic.57.2', 'traffic.70.1', 'traffic.71.1'],
-    sources: ['bikeHelp', 'bikeBook'],
+    sources: ['bikeHelp', 'bikeBook', 'bikeResponse'],
   },
   'bike-load': {
     title: '荷物でハンドルやブレーキの操作を妨げないようにします',
@@ -314,6 +317,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
       continue
     result.add(key)
   }
+  adjustMynaAdvice(q, result)
   if (lectureContext(q)) {
     for (const id of lectureGuides(q)) result.add(id)
     if (transferOnly(q)) result.delete('lic-address')
@@ -332,6 +336,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     practiceAnswers(q, add)
   const scope = roadScope(q)
   for (const item of incidentInformation(q)) add(item)
+  if (fixtureCrash(q)) add('road-accident')
   if (!incidentNonQuestion.test(q) && incidentStatement(q)) add('road-accident')
   const urgent =
     !afterTransport(q) &&
@@ -357,7 +362,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
         )))
   )
     add('road-accident')
-  roadServiceAnswers(q, add)
+  if (!fixtureCrash(q) || /管理者|修理の窓口|道路の連絡先|補修|担当部署/.test(q)) roadServiceAnswers(q, add)
   trafficExplanations(q, add)
   if (
     !scope.earlier &&
@@ -394,6 +399,16 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     !/自転車|バイク|車椅子|車いす|横断歩道|事故|賠償|通行止め|駐車|停車|危険箇所/.test(q)
   )
     add('road-walk')
+  if (
+    !scope.earlier &&
+    !unrelatedRoadUse.test(q) &&
+    /傘(?:を|の)?(?:差|さ)|かさ差し/.test(q) &&
+    /運転|走行/.test(q) &&
+    /視野|視界|安定/.test(q) &&
+    /取り?締|違反|警告|危険|検挙/.test(q) &&
+    !/自動車|原付|トラック|バイク|四輪|二輪車|オートバイ|特定小型|キックボード/.test(q)
+  )
+    add('bike-umbrella')
   if (!scope.riding || scope.earlier || separateMotor(q)) return result
   const p = scope.purposes
   if (p.parking) add('bike-parking')
@@ -470,7 +485,9 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (
     device &&
     /スマホ|スマートフォン|携帯電話|携帯で通話|画面を注視/.test(q) &&
-    !/充電|盗難|失くし|紛失|落とし|なくし|スマホで(?:探|予約|払|決済|検索)|保険に加入/.test(q) &&
+    !/充電|盗難|失くし|紛失|落とし|なくし|スマホ(?:を|が)(?:壊|破損)|スマホで(?:探|予約|払|決済|検索)|保険に加入/.test(
+      q,
+    ) &&
     (/注視|通話|画面|地図|ナビ|取り?付け|操作|使用|見[るて]|ながら|固定/.test(q) || rule)
   )
     add('bike-phone')

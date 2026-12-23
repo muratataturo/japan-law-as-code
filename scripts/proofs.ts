@@ -1322,7 +1322,7 @@ function compare(line: string) {
           renewaway: {
             notice: 'excellent ordinary other missing unclear',
             limit: 'none physical reinstated unclear',
-            operation: 'plain address reissue alter unclear',
+            operation: 'plain address reissue alter unclear retainMy retainPaper addCard relink',
           },
           renewearly: {
             reason: 'abroad care detained obligation nature other unclear',
@@ -2431,7 +2431,7 @@ try {
   assert.equal(counts.renewsenior, 12)
   assert.equal(counts.renewmind, 12)
   assert.equal(counts.renewskill, 36)
-  assert.equal(counts.renewaway, 100)
+  assert.equal(counts.renewaway, 180)
   assert.equal(counts.renewearly, 21)
   assert.equal(counts.renewpair, 12)
   assert.equal(counts.renewexpire, 20)

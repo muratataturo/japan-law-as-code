@@ -1,12 +1,12 @@
 # 形式証明の範囲
 
-[JapanLaw.lean](JapanLaw.lean) には自然数や真偽値で表現した条件と、Lean が検査する442定理を置いています。[日本語の対応表](manifest.json) は定理名、関連するルール ID、内容の順です。対応表に挙げたルールにも未証明の部分があります。
+[JapanLaw.lean](JapanLaw.lean) には自然数や真偽値で表現した条件と、Lean が検査する444定理を置いています。[日本語の対応表](manifest.json) は定理名、関連するルール ID、内容の順です。対応表に挙げたルールにも未証明の部分があります。
 
-[検証画面](https://muratataturo.github.io/japan-law-as-code/#results/proofs)では、個別のルールと、相談で組み合わせて使う2つの計算を分けて表示します。合計454定理・2,272,114行です。行数は3つの出力ファイルの行数を足したもので、異なる相談や独立した利用者の数を表すものではありません。
+[検証画面](https://muratataturo.github.io/japan-law-as-code/#results/proofs)では、個別のルールと、相談で組み合わせて使う2つの計算を分けて表示します。合計456定理・2,272,194行です。行数は3つの出力ファイルの行数を足したもので、異なる相談や独立した利用者の数を表すものではありません。
 
 | 検査対象 | 定理数 | TypeScriptとの比較行数 | 比較の実行結果 |
 | --- | ---: | ---: | --- |
-| [個別ルール](JapanLaw.lean) | 442 | 2,228,236 | [結果とハッシュ](results.json) |
+| [個別ルール](JapanLaw.lean) | 444 | 2,228,316 | [結果とハッシュ](results.json) |
 | [給与年収の税額](https://muratataturo.github.io/japan-law-as-code/#results/proofs/salary) | 6 | 32,097 | [結果とハッシュ](salary-results.json) |
 | [家族構成と相続税の総額](https://muratataturo.github.io/japan-law-as-code/#results/proofs/family) | 6 | 11,781 | [結果とハッシュ](family-results.json) |
 

@@ -1422,6 +1422,257 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const digitalExamples: ConsultExample[] = [
+  {
+    question: '免許の経由申請で2枚からマイナ免許証だけにできますか？運転中の免許証の携帯義務も知りたい。',
+    expected: ['renewaway', 'liccarry'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: 'retainMy',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の経由申請で2枚から従来の免許証だけにすることは可能？運転時に免許証はどれを携帯する？',
+    expected: ['renewaway', 'liccarry'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: 'retainPaper',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '免許の経由申請で1枚から2枚持ちにしたい。運転時は免許証を2枚とも持ち歩く必要がありますか？',
+    expected: ['renewaway', 'liccarry'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: 'addCard',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の経由申請で持ち方を変更できますか？更新時講習の所要時間も聞きたい。',
+    expected: ['renewaway', 'lessontime'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      lessontime: {
+        group: null,
+      },
+    },
+  },
+  {
+    question: '免許の経由申請の条件は？運転中に警察官に免許証の提示を求められた場合の義務は？',
+    expected: ['renewaway', 'licshow'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      licshow: {
+        vehicle: null,
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の経由申請は可能ですか。オンライン講習の対象者と受講時間は？',
+    expected: ['renewaway', 'lessonready', 'lessontime'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      lessonready: {
+        group: null,
+        timing: null,
+        record: null,
+        login: null,
+      },
+      lessontime: {
+        group: null,
+      },
+    },
+  },
+  {
+    question: '運転免許の経由申請の対象者と、免許更新後の有効期間は？',
+    expected: ['renewaway', 'renewterm'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: null,
+      },
+      renewterm: {
+        category: null,
+        renewal: null,
+        renewAge: null,
+      },
+    },
+  },
+  {
+    question: '免許証とマイナ免許証は同時に更新する必要がありますか？車を運転中は両方の携帯が必要ですか？',
+    expected: ['renewpair', 'liccarry'],
+    fields: {
+      renewpair: {
+        requested: null,
+        timing: null,
+      },
+      liccarry: {
+        vehicle: 'auto',
+        carried: null,
+      },
+    },
+  },
+  {
+    question:
+      '免許の住所変更ワンストップで住所だけに同意。改姓したとき警察への届出は必要？運転中の免許証の携帯義務は？',
+    expected: ['licaddress', 'liccarry'],
+    fields: {
+      licaddress: {
+        change: 'name',
+        form: null,
+        link: 'none',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '免許の本籍のオンライン変更は毎回必要？車を運転中に免許証の携帯は必要？',
+    expected: ['licaddress', 'liccarry'],
+    fields: {
+      licaddress: {
+        change: 'domicile',
+        form: null,
+        link: null,
+      },
+      liccarry: {
+        vehicle: 'auto',
+        carried: null,
+      },
+    },
+  },
+  {
+    question:
+      'マイナ免許証をスマホに保存した画像だけで自動車を運転できますか。警察官に免許証を見せてと言われたときの提示義務は？',
+    expected: ['liccarry', 'licshow'],
+    fields: {
+      liccarry: {
+        vehicle: 'auto',
+        carried: 'image',
+      },
+      licshow: {
+        vehicle: 'auto',
+        demand: null,
+        need: null,
+      },
+    },
+  },
+  {
+    question:
+      '免許の経由申請で紛失後に再交付されたマイナンバーカードに免許情報を記録したい。運転時の携帯義務は？',
+    expected: ['renewaway', 'liccarry'],
+    fields: {
+      renewaway: {
+        notice: null,
+        limit: null,
+        operation: 'relink',
+      },
+      liccarry: {
+        vehicle: null,
+        carried: null,
+      },
+    },
+  },
+  {
+    question: '車で道路のガードレールを壊してしまいました。どうしたらいい？',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '車を道路標識にぶつけました。けが人なしの物損事故です。警察に報告しますか？',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: 'property',
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '自転車でカーブミラーを破損してしまった。何をすればいい？',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+  {
+    question: '運転中に信号柱にぶつかってしまいました。人にけががあるか分かりません。まずどうする？',
+    expected: ['crashaid', 'crashreport'],
+    fields: {
+      crashaid: {
+        rider: null,
+        setting: null,
+        victim: null,
+      },
+      crashreport: {
+        operator: null,
+        police: null,
+      },
+    },
+  },
+]
+
 export const lectureExamples: ConsultExample[] = [
   {
     question: '東京で免許更新です。オンラインで受けられる？いくらで何分？',
@@ -5274,6 +5525,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...digitalExamples,
   ...lectureExamples,
   ...licenceExamples,
   ...renewalExamples,

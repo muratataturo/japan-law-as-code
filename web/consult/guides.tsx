@@ -261,7 +261,7 @@ function GuidePreview({ topic }: { topic: Guide }) {
     )
   const list = topic.view && Object.hasOwn(workLists, topic.view) ? (topic.view as WorkList) : undefined
   return (
-    <article className="guide guide-brief">
+    <article className="guide guide-brief" data-guide={topic.id}>
       <strong>
         <BookOpenText size={16} />
         {topic.title}

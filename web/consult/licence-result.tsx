@@ -150,3 +150,63 @@ export function LicenceResult(props: Props) {
     )
   return null
 }
+
+const viaChanges = [
+  ['retainMy', '2枚からマイナ免許証だけにする'],
+  ['retainPaper', '2枚から従来の免許証だけにする'],
+  ['addCard', '1枚から2枚持ちにする'],
+  ['relink', '紛失で再交付されたカードに記録する'],
+] as const
+
+// A comparison of procedures under the same stated assumptions. Keep it
+// separate from the applicant's actual, possibly incomplete, inputs.
+export function ViaReference({
+  facts,
+  question,
+  open,
+}: {
+  facts: Facts
+  question: string
+  open: (key: string) => void
+}) {
+  const one = viaChanges.find(([id]) => id === facts.operation)
+  const comparing = !!one || /2枚|２枚|二枚|マイナ|同時|合わせて|変更|保有|持ち方/.test(question)
+  const rule = getRule('renewaway')!
+  const example = (operation: string) =>
+    decide(rule.id, { notice: 'ordinary', limit: 'none', operation }).status === 'met'
+  const summary = one
+    ? example(one[0])
+      ? 'ほかの条件を満たせば、同時に手続できます'
+      : 'この変更は住所地で手続します'
+    : '免許の更新を住所地以外の都道府県で申請する方法です'
+  return (
+    <section className="via-note" aria-label="経由申請の要点">
+      <strong>{summary}</strong>
+      {!one && <p>優良・一般運転者が対象です。通知書の区分、免許の条件、一緒に行う手続を確認します。</p>}
+      <details open={(comparing && !one) || undefined}>
+        <summary>
+          <CreditCard size={16} aria-hidden="true" />
+          持ち方を変える場合の早見表
+        </summary>
+        <p>一般運転者で経由申請に制限がない場合の例です。</p>
+        <ul>
+          {viaChanges.map(([id, label]) => (
+            <li key={id} aria-current={one?.[0] === id ? 'true' : undefined}>
+              <span>{label}</span>
+              <b>{example(id) ? '経由可' : '住所地で'}</b>
+            </li>
+          ))}
+        </ul>
+        <p>
+          別の都道府県を通じて申し込めるのは、住所変更を伴わない更新です。受付日や窓口は申請先で確認してください。
+        </p>
+      </details>
+      <div>
+        <button className="text-link" onClick={() => open(rule.primary)}>
+          道路交通法101条の2の2
+        </button>
+        <External href={guideLinks.renewRoute.url}>警察庁の案内</External>
+      </div>
+    </section>
+  )
+}

@@ -55,6 +55,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.jsdc.or.jp' ||
       u.hostname === 'www.police.pref.osaka.lg.jp' ||
       u.hostname === 'www.police.pref.wakayama.lg.jp' ||
+      u.hostname === 'www.city.nagoya.jp' ||
       u.hostname === 'www.kyoukaikenpo.or.jp' ||
       u.hostname === 'www.city.hiroshima.lg.jp' ||
       u.hostname === 'www.city.koshigaya.saitama.jp' ||

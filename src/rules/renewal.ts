@@ -457,8 +457,12 @@ const renewaway = conditionalRule({
       plain: '更新のみ。免許証の持ち方も変えない',
       address: '住所・氏名などの記載事項を変更',
       reissue: '免許証の再交付申請もする',
-      alter: '従来の免許証とマイナ免許証の持ち方を変更',
+      alter: '持ち方を変更するが、組み合わせは未定',
       unclear: unknown,
+      retainMy: '2枚からマイナ免許証のみへ。従来の免許証を返す',
+      retainPaper: '2枚から従来の免許証のみへ。免許情報を削除する',
+      addCard: '1枚から2枚持ちへ。もう一方を取得する',
+      relink: '紛失したカードの再交付後に免許情報を記録する',
     }),
   },
   inactive: ({ notice: n, limit: l }) =>
@@ -500,6 +504,41 @@ const renewaway = conditionalRule({
       return review(
         '保有状況の変更は組合せにより取扱いが異なります。住所地と申請先の両方に確認してください。',
       )
+    if (o === 'retainMy') {
+      step(
+        '2枚からマイナ免許証だけに',
+        '警察庁の経由申請の案内では、従来の免許証を返納し、マイナ免許証だけにできます。免許自体の自主返納とは異なります。',
+        via,
+        'traffic.95_2.7',
+      )
+      return result(
+        'met',
+        '経由申請でマイナ免許証だけにできます',
+        '従来の免許証を返納する手続です。2枚とも持参し、住所地と申請先に受付期間や予約を確認してください。',
+        { outside: 1 },
+      )
+    }
+    if (o === 'retainPaper' || o === 'addCard' || o === 'relink') {
+      const detail = {
+        retainPaper: '2枚持ちからマイナ免許証の免許情報を削除して従来の免許証だけにする手続',
+        addCard: '現在保有していないもう一方を新たに取得する手続',
+        relink: '紛失で再交付されたマイナンバーカードへ免許情報を記録する手続',
+      }[o]
+      step(
+        '経由先で扱わない手続',
+        '警察庁の案内では、' + detail + 'は経由申請と同時にはできません。',
+        via,
+        'trafficRules.29_2_2.1',
+      )
+      return result(
+        'unmet',
+        'その変更は住所地の窓口で行います',
+        detail +
+          'について住所地の警察にご相談ください。' +
+          (o === 'relink' ? '再交付されたカードだけで運転しないでください。' : ''),
+        { outside: 0 },
+      )
+    }
     if (o !== 'plain')
       return result('unmet', 'その手続と一緒に行う場合は住所地で申請します', office, { outside: 0 })
     return result(

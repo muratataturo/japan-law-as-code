@@ -48,7 +48,11 @@ export const renewalReplies: Record<string, Record<string, string[]>> = {
     plain: ['更新だけ', '更新のみ', '変更なし'],
     address: ['住所変更', '氏名変更', '改姓', '記載事項変更'],
     reissue: ['再交付', '再発行'],
-    alter: ['持ち方を変更', '2枚持ちに変更', '保有形態変更'],
+    alter: ['持ち方を変更', '保有形態変更', '組み合わせ未定'],
+    retainMy: ['マイナ免許証だけにする', '2枚からマイナだけに'],
+    retainPaper: ['従来の免許証だけにする', '2枚から従来だけに'],
+    addCard: ['2枚持ちに変更', '2枚に増やす'],
+    relink: ['再交付のカードに記録', '紛失後の再記録'],
   },
   'renewearly.reason': {
     abroad: ['海外旅行', '海外赴任', '海外出張', '留学', '海外留学', '海外転勤'],
@@ -157,6 +161,27 @@ export function renewalFacts(id: string, question: string): Facts | undefined {
       !/経由|他県|県外|住所地以外|他の都道府県|引[越っ]/.test(q)
     )
       out.channel = 'local'
+  }
+  if (
+    id === 'renewaway' &&
+    !/決めてい?な|にするか|にしようか|悩|迷っ|だけ(?:へ|に).{0,18}だけ(?:へ|に)|変更しない|予定はない|選べな|どちら|または|又は|か迷|いずれ|しない|未定|再交付.{0,8}(?:可能|受けた場合)|一方だけ/.test(
+      q,
+    )
+  ) {
+    const targets = [
+      [
+        'retainMy',
+        /(?:2枚|両方).{0,15}(?:から|をやめ|ですが|です。|で、).{0,8}マイナ免許証(?:のみ|だけ|1枚)(?:へ|に)/,
+      ],
+      [
+        'retainPaper',
+        /(?:2枚|両方).{0,15}(?:から|をやめ|ですが|です。|で、).{0,8}従来の免許証(?:のみ|だけ|1枚)(?:へ|に)/,
+      ],
+      ['addCard', /(?:1枚|従来の免許証(?:だけ|のみ)|マイナ免許証(?:だけ|のみ)).{0,18}2枚持ち(?:へ|に)/],
+      ['relink', /紛失.{0,20}再交付(?:された|を受けた)(?:個人番号|マイナンバー)カードに免許情報を記録したい/],
+    ] as const
+    const options = targets.filter(([, p]) => p.test(q))
+    if (options.length === 1 && !/氏名変更|住所変更/.test(q)) out.operation = options[0][0]
   }
   if (id === 'renewterm' || id === 'renewaway') {
     const groups = q.match(/優良|一般運転者|一般(?=です|と記載|[、。?]|$)|初回|違反運転者/g)

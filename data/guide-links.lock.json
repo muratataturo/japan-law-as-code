@@ -749,6 +749,104 @@
     "bytes": 335935,
     "checked": "2026-12-23"
   },
+  "mynaSwitch": {
+    "title": "警察庁　両方の現物を持つ場合の保有形態変更（2ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=2",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaLost": {
+    "title": "警察庁　紛失後の運転と旧カードの返納（5ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=5",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaConsent": {
+    "title": "警察庁　住所変更ワンストップの開始と同意（6ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=6",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaReflect": {
+    "title": "警察庁　住所変更と署名用電子証明書の再発行（7ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=7",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaLink": {
+    "title": "警察庁　マイナポータルとの連携（8ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=8",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaDomicile": {
+    "title": "警察庁　本籍のオンライン変更（9ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=9",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaHistory": {
+    "title": "警察庁　マイナ経歴証明書（11ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=11",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaApp": {
+    "title": "警察庁　読み取りアプリの機能と確認項目（13ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=13",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaBasics": {
+    "title": "警察庁　マイナ免許証に記録される情報（3ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=3",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
+  "mynaCertificate": {
+    "title": "警察庁　電子証明書の失効と一体化（1ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ12.pdf#page=1",
+    "sha256": "388c8eb95821a330243c56fe77da1f53b3b2f43fe17916ec5d965bfdfd015b45",
+    "bytes": 150521,
+    "checked": "2026-12-23"
+  },
+  "nagoyaBoard": {
+    "title": "名古屋市　道路上の立看板等の設置禁止",
+    "url": "https://www.city.nagoya.jp/kurashi/douro/1014724/1014725.html",
+    "sha256": "66342fa571b1990524938e6d29be23dab8dc82dd68f22e29c204c2228007c90c",
+    "bytes": 48578,
+    "checked": "2026-12-23"
+  },
+  "nagoyaCut": {
+    "title": "名古屋市　歩道への乗り入れ施設と看板の取扱い",
+    "url": "https://www.city.nagoya.jp/kurashi/douro/1015622/1015646/1015648.html",
+    "sha256": "e7a1edfc52bd705507f4cbb98d03f431937c9fbf6eca60bc1fe7aa2030fca781",
+    "bytes": 42931,
+    "checked": "2026-12-23"
+  },
+  "bikeResponse": {
+    "title": "警察庁　自転車の違反に対する指導警告と検挙",
+    "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/control.html",
+    "sha256": "3847fc83dbff8640ee85c651f746a71db178baeb16092c4e9d4ad2e0aca60074",
+    "bytes": 17100,
+    "checked": "2026-12-23"
+  },
+  "mynaFirst": {
+    "title": "警察庁　一体化の時期と窓口（1ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=1",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",

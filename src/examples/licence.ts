@@ -35,7 +35,7 @@ export const licenceExamples = [
     { vehicle: 'auto', carried: 'image' },
     'calculated',
     { required: 1, carried: 0 },
-    { ...source.myOffice, note: 'いずれの現物も携帯しない場合を想定。写真は原本の携帯に含めない。' },
+    { ...source.reader, note: 'いずれの現物も携帯しない場合を想定。写真は原本の携帯に含めない。' },
   ),
   e(
     'liccarry',
@@ -334,6 +334,16 @@ export const licenceExamples = [
     'unmet',
     { notify: 0 },
     { ...source.card, note: '利用申込みと有効な連携を前提とする。' },
+  ),
+  e(
+    'licaddress',
+    'rename',
+    '住所の提供だけに同意した後に改姓',
+    'table',
+    { change: 'name', form: 'my', link: 'none' },
+    'met',
+    { notify: 1 },
+    { ...source.consent, note: '同意のない氏名の変更は、住所地の警察に届け出る。' },
   ),
   e(
     'licaddress',

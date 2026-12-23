@@ -120,6 +120,23 @@ export function incidentStatement(q: string) {
     ((leave || work) && !/誰が|だれが|報告(?:先|者|事項|内容)|どこに報告|警察官は|何を伝え|報告方法/.test(q))
   )
 }
+// An actual collision with a road fixture can still need urgent
+// instructions even if the driver didn't write a question mark.
+export function fixtureCrash(q: string) {
+  return (
+    /(?:ガードレール|カーブミラー|防護柵|道路標識|信号(?:機|柱)|道路反射鏡|道路の(?:設備|施設))(?:など|等|の一部)?(?:を|に|と|も|へ|[、,])?(?:車(?:を|で)|自転車(?:を|で)|少し|うっかり)?(?:壊し|こわし|破損し|損傷し|当て|ぶつけ|ぶつかっ|接触し|衝突し|なぎ倒し)/.test(
+      q,
+    ) &&
+    /交通事故|接触事故|物損事故|自損事故|車(?:を|で)|運転中|運転して|バイクで|自転車(?:で|を)/.test(q) &&
+    /(?:壊し|こわし|破損し|損傷し|当て|ぶつけ|ぶつかっ|接触し|衝突し|なぎ倒し)(?:てしまっ|てしまい|ちゃっ|て(?!い?な|い?ません|おらず)|まし|た)/.test(
+      q,
+    ) &&
+    !incidentNonQuestion.test(q) &&
+    !/(?:破損|損傷|接触|衝突)し?てい?な|修理代を請求|報告済み|届出済|警察に(?:連絡|報告|届け)し?た|修理費|損害賠償|業務災害|保険金|証明書|目撃|過去の|撤去費|何年前|もし|した場合の罰|裁判|示談|壊され|交通事故の例/.test(
+      q,
+    )
+  )
+}
 export function incidentRequests(text: string) {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const out = new Map<string, string>()
@@ -128,6 +145,10 @@ export function incidentRequests(text: string) {
     if (word && !out.has(id)) out.set(id, word)
   }
   if (!q || otherAccident.test(q) || incidentNonQuestion.test(q)) return out
+  if (fixtureCrash(q)) {
+    add('crashaid', /交通事故|事故|車|運転|バイク/)
+    add('crashreport', /ガードレール|カーブミラー|防護柵|道路標識|信号|道路反射鏡|道路/)
+  }
   if (certificateQuery(q)) {
     const net = viaWeb.test(q),
       duration = interval.test(q)

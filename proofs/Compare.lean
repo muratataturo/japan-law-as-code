@@ -955,7 +955,7 @@ def main (args : List String) : IO Unit := do
         emit "renewskill" [a,b,c,licenceSkill a b c]
   for a in [:5] do
     for b in [:4] do
-      for c in [:5] do
+      for c in [:9] do
         emit "renewaway" [a,b,c,licenceAway a b c]
   for a in [:7] do
     for b in [:3] do

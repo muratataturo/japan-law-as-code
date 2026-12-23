@@ -18393,12 +18393,28 @@
     "after": "if (n === 'other' || n === 'ordinary')",
     "caught": [
       "renewaway-ordinary",
+      "renewaway-retain",
       "renewaway-matter",
       "renewaway-need"
     ],
     "differences": [
       {
         "id": "renewaway-ordinary",
+        "rule": "renewaway",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewaway-retain",
         "rule": "renewaway",
         "status": {
           "expected": "met",
@@ -19104,6 +19120,7 @@
     "caught": [
       "licaddress-opt",
       "licaddress-linked",
+      "licaddress-rename",
       "licaddress-unlinked",
       "licaddress-registry",
       "licaddress-plain"
@@ -19136,6 +19153,21 @@
             "key": "notify",
             "expected": 0,
             "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "licaddress-rename",
+        "rule": "licaddress",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "notify",
+            "expected": 1,
+            "actual": 0
           }
         ]
       },
@@ -20574,6 +20606,100 @@
           "actual": "missing"
         },
         "values": []
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "紛失後の再記録まで許可",
+    "before": "if (o === 'retainMy') {",
+    "after": "if (o === 'retainMy' || o === 'relink') {",
+    "caught": [
+      "renewaway-reload"
+    ],
+    "differences": [
+      {
+        "id": "renewaway-reload",
+        "rule": "renewaway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "2枚から残す免許証を逆に判定",
+    "before": "if (o === 'retainMy') {",
+    "after": "if (o === 'retainPaper') {",
+    "caught": [
+      "renewaway-retain",
+      "renewaway-drop"
+    ],
+    "differences": [
+      {
+        "id": "renewaway-retain",
+        "rule": "renewaway",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "renewaway-drop",
+        "rule": "renewaway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "renewal",
+    "title": "1枚から2枚への追加まで許可",
+    "before": "if (o === 'retainMy') {",
+    "after": "if (o === 'retainMy' || o === 'addCard') {",
+    "caught": [
+      "renewaway-double"
+    ],
+    "differences": [
+      {
+        "id": "renewaway-double",
+        "rule": "renewaway",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "outside",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
       }
     ]
   }

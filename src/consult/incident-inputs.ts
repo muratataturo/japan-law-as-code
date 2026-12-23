@@ -1,5 +1,5 @@
 import type { Facts } from '../engine.ts'
-import { incidentIds } from '../router/incident.ts'
+import { fixtureCrash, incidentIds } from '../router/incident.ts'
 
 const reported = {
   yes: ['届出済み', '届け出ました', '警察に届けた', '警察に届け出た', '警察に届出済み'],
@@ -112,6 +112,16 @@ export function incidentFacts(id: string, text: string): Facts | undefined {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const f: Facts = {}
   if (uncertain.test(q)) return f
+  // Do not infer the absence of injury from property damage alone.
+  if (
+    id === 'crashaid' &&
+    fixtureCrash(q) &&
+    /(?:けが|ケガ|怪我)人(?:は|が)?(?:なし|ゼロ|0人|いません|いない)/.test(q) &&
+    !/人身|負傷|けがを|怪我を|痛[みい]|救急|かもしれ|と思|あとから|後から|後で|はず|だったら|なら|の場合|不明/.test(
+      q,
+    )
+  )
+    f.victim = 'property'
   if (id === 'crashyears') {
     const injury = /人身(?:事故|扱い)/.test(q)
     const property = /物[件損](?:事故|扱い)/.test(q)

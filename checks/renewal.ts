@@ -134,10 +134,20 @@ export const renewalSuites: Suite[] = [
     generate(p) {
       for (const [i, notice] of ['excellent', 'ordinary', 'other', 'missing', 'unclear'].entries())
         for (const [j, limit] of ['none', 'physical', 'reinstated', 'unclear'].entries())
-          for (const [k, operation] of ['plain', 'address', 'reissue', 'alter', 'unclear'].entries()) {
+          for (const [k, operation] of [
+            'plain',
+            'address',
+            'reissue',
+            'alter',
+            'unclear',
+            'retainMy',
+            'retainPaper',
+            'addCard',
+            'relink',
+          ].entries()) {
             const f = { notice, limit, operation }
-            if (i >= 3 || (i < 2 && (j >= 2 || (j === 0 && k >= 3)))) p(f, 'review')
-            else binary(p, f, 'outside', i < 2 && j === 0 && k === 0)
+            if (i >= 3 || (i < 2 && (j >= 2 || (j === 0 && [3, 4].includes(k))))) p(f, 'review')
+            else binary(p, f, 'outside', i < 2 && j === 0 && (k === 0 || k === 5))
           }
       p({ notice: 'other' }, 'unmet', { outside: 0 })
       p({ notice: 'excellent', limit: 'physical' }, 'unmet', { outside: 0 })

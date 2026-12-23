@@ -1,3 +1,4 @@
+import { mynaIntent } from './myna.ts'
 export const renewalIds = new Set([
   'renewwindow',
   'renewterm',
@@ -16,6 +17,12 @@ export const foreignDriving =
 const renewalWord =
   /更新|書換|書き換|満了日|有効(?:期間|期限|年数)|期限|失効|何年ごと|何年おき|何年有効|何歳で講習|何歳から講習|認知(?:症|機能|検査)|実車検査|技能検査|特例更新|いつまで有効/
 export function licenceContext(q: string) {
+  if (
+    /(?:免許証は|免許証で).{0,6}(?:本人確認|身分証)/.test(q) &&
+    /パスポート|在留カード|旅券|銀行/.test(q) &&
+    !/免許(?:証)?(?:の|を|も)(?:更新|期限)/.test(q)
+  )
+    return false
   if (foreignDriving.test(q) || /仮免/.test(q) || otherLicence.test(q)) return false
   if (/(?:運転)?免許(?:証)?(?:を|の|は)?更新(?:のこと)?(?:ではな|じゃな|でなく)/.test(q)) return false
   if (
@@ -56,6 +63,10 @@ const requestTest =
 export function renewalRequests(text: string) {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const found = new Map<string, string>()
+  const m = mynaIntent(q)
+  if (m.viaGoal && (!m.papers || /同時に|一緒に|資格|対象者/.test(q)))
+    found.set('renewaway', q.match(awayRoute)?.[0] ?? '経由申請')
+  if (m.issue || m.consentExpired) return found
   if (!licenceContext(q)) return found
   const add = (id: string, p: RegExp, s = q) => {
     const m = p.exec(s)
@@ -94,14 +105,17 @@ export function renewalRequests(text: string) {
   if (!/更新手数料|講習時間|何年分の違反|何年間の違反/.test(q) || /何年有効|有効年数/.test(q))
     add(
       'renewterm',
-      /有効年数|有効期間(?:は.{1,8}何年|が何年|は?何年|を知りたい|$|\?|の違い)|(?:更新(?:後|したら|すると|した場合)?|免許(?:証)?)(?:の有効期限)?(?:は|で|から)?(?:何年(?:間|有効|おき|ごと)?|[345]年(?:間|有効|ごと))|何年(?:くらい)?(?:ごと|間?有効|おき|に一度|に1回)|更新サイクル|更新の頻度/,
+      /更新後(?:の)?有効期間(?:は|について|を教え|\?|$)|有効年数|有効期間(?:は.{1,8}何年|が何年|は?何年|を知りたい|$|\?|の違い)|(?:更新(?:後|したら|すると|した場合)?|免許(?:証)?)(?:の有効期限)?(?:は|で|から)?(?:何年(?:間|有効|おき|ごと)?|[345]年(?:間|有効|ごと))|何年(?:くらい)?(?:ごと|間?有効|おき|に一度|に1回)|更新サイクル|更新の頻度/,
     )
   const advance = advanceRoute.test(q) && /更新/.test(q)
   if (advance) add('renewearly', advanceRoute)
   if (/更新|書換|書き換/.test(q)) {
-    if (!/引越|引っ越|転居|住所変更/.test(q) || /経由申請|経由更新/.test(q)) add('renewaway', awayRoute)
+    if ((!m.papers || m.viaGoal) && (!/引越|引っ越|転居|住所変更/.test(q) || /経由申請|経由更新/.test(q)))
+      add('renewaway', awayRoute)
     if (
-      /2枚|二枚|マイナ免許証.{0,18}(?:従来|通常)|従来.{0,20}マイナ免許証/.test(q) &&
+      /2枚|二枚|(?<!マイナ)免許証(?:と|及び|・)マイナ免許証|マイナ免許証.{0,18}(?:従来|通常)|従来.{0,20}マイナ免許証/.test(
+        q,
+      ) &&
       !/費用|手数料|料金|持ち物|必要書類|いくら|に変更したい/.test(q)
     )
       add(

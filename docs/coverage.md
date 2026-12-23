@@ -6,11 +6,11 @@
 
 ## 数え方
 
-- 公開事例 2423 件のうち、出典付きは 606 件です。公的設例 44 件、公的資料を基に設定した例 511 件、公表事例を再構成した例 51 件に分かれます。残り 1817 件は独自に作成しました。出典と補足資料は計 286 点です。
+- 公開事例 2428 件のうち、出典付きは 611 件です。公的設例 44 件、公的資料を基に設定した例 516 件、公表事例を再構成した例 51 件に分かれます。残り 1817 件は独自に作成しました。出典と補足資料は計 286 点です。
 - 収録した 1719 項のうち 867 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,872,075 件には、項目の欠落 10,597 件、入力エラー 239,305 件、個別確認 400,888 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 442 件です。TypeScript との比較は 2,228,236 行、延べ 2,469,520 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 415 種類中 415 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- [生成した入力](../checks/README.md) 8,872,155 件には、項目の欠落 10,597 件、入力エラー 239,305 件、個別確認 400,936 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 444 件です。TypeScript との比較は 2,228,316 行、延べ 2,469,600 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 418 種類中 418 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -203,7 +203,7 @@
 | [警察官に対する免許証の提示](https://muratataturo.github.io/japan-law-as-code/#rule/licshow) | [道路交通法第95条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.2) | [1 / 12](#licshow) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/licshow) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licshow) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licshow) |
 | [運転免許証の再交付事由](https://muratataturo.github.io/japan-law-as-code/#rule/licreissue) | [道路交通法第94条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.2) | [5 / 13](#licreissue) | [48](https://muratataturo.github.io/japan-law-as-code/#results/rule/licreissue) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licreissue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licreissue) |
 | [従来の運転免許証の返納義務](https://muratataturo.github.io/japan-law-as-code/#rule/licfound) | [道路交通法第106条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_3.1) | [2 / 8](#licfound) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/licfound) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licfound) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licfound) |
-| [運転免許の住所・氏名・本籍の変更届](https://muratataturo.github.io/japan-law-as-code/#rule/licaddress) | [道路交通法第94条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.1) | [5 / 14](#licaddress) | [75](https://muratataturo.github.io/japan-law-as-code/#results/rule/licaddress) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licaddress) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licaddress) |
+| [運転免許の住所・氏名・本籍の変更届](https://muratataturo.github.io/japan-law-as-code/#rule/licaddress) | [道路交通法第94条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.1) | [6 / 15](#licaddress) | [75](https://muratataturo.github.io/japan-law-as-code/#results/rule/licaddress) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licaddress) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licaddress) |
 | [運転免許の自主返納の主な条件](https://muratataturo.github.io/japan-law-as-code/#rule/licquit) | [道路交通法第104条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1) | [4 / 11](#licquit) | [33](https://muratataturo.github.io/japan-law-as-code/#results/rule/licquit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licquit) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licquit) |
 | [免許の一部取消しと代わりに受ける種類](https://muratataturo.github.io/japan-law-as-code/#rule/licpartial) | [道路交通法第104条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1) | [3 / 51](#licpartial) | [190](https://muratataturo.github.io/japan-law-as-code/#results/rule/licpartial) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licpartial) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licpartial) |
 | [運転経歴証明書等の新規申請](https://muratataturo.github.io/japan-law-as-code/#rule/licproof) | [道路交通法第105条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105_2.1) | [5 / 14](#licproof) | [149](https://muratataturo.github.io/japan-law-as-code/#results/rule/licproof) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licproof) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licproof) |
@@ -215,7 +215,7 @@
 | [免許更新時の高齢者講習](https://muratataturo.github.io/japan-law-as-code/#rule/renewsenior) | [道路交通法第101条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_4.1) | [2 / 8](#renewsenior) | [20](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewsenior) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewsenior) |
 | [免許更新時の認知機能検査](https://muratataturo.github.io/japan-law-as-code/#rule/renewmind) | [道路交通法第101条の4第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_4.2) | [2 / 9](#renewmind) | [20](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewmind) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewmind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewmind) |
 | [免許更新時の運転技能検査](https://muratataturo.github.io/japan-law-as-code/#rule/renewskill) | [道路交通法第101条の4第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_4.3) | [3 / 10](#renewskill) | [48](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewskill) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewskill) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewskill) |
-| [住所地以外での免許の経由更新](https://muratataturo.github.io/japan-law-as-code/#rule/renewaway) | [道路交通法第101条の2の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_2_2.1) | [5 / 14](#renewaway) | [113](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewaway) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewaway) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewaway) |
+| [住所地以外での免許の経由更新](https://muratataturo.github.io/japan-law-as-code/#rule/renewaway) | [道路交通法第101条の2の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_2_2.1) | [9 / 18](#renewaway) | [193](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewaway) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewaway) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewaway) |
 | [運転免許の期間前更新](https://muratataturo.github.io/japan-law-as-code/#rule/renewearly) | [道路交通法第101条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_2.1) | [3 / 11](#renewearly) | [29](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewearly) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewearly) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewearly) |
 | [免許証の2枚持ちと同時更新](https://muratataturo.github.io/japan-law-as-code/#rule/renewpair) | [道路交通法第101条第7項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101.7) | [2 / 8](#renewpair) | [21](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewpair) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewpair) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewpair) |
 | [更新しなかった運転免許の失効](https://muratataturo.github.io/japan-law-as-code/#rule/renewexpire) | [道路交通法第105条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105.1) | [4 / 12](#renewexpire) | [28](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewexpire) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewexpire) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewexpire) |
@@ -832,7 +832,7 @@
 - 出典付きの例　[優良・連携済みで講習を受ける](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonready-gold)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html)
 - 生成方法　通知区分6通り、時期・免許の状態6通り、一体化と連携4通り、電子証明書4通りを全て組み合わせる。途中で確認が終わる例も検査。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/1)　[条件に届かない 437](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/3)　[個別確認 138](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/4)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/580)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/581)
-- Lean 照合 576 回　[course_eligible_iff](../proofs/JapanLaw.lean#L3243)　[course_signing_only](../proofs/JapanLaw.lean#L3248)　[course_ineligible_ends](../proofs/JapanLaw.lean#L3252)
+- Lean 照合 576 回　[course_eligible_iff](../proofs/JapanLaw.lean#L3244)　[course_signing_only](../proofs/JapanLaw.lean#L3249)　[course_ineligible_ends](../proofs/JapanLaw.lean#L3253)
 
 ### lessontime
 
@@ -844,7 +844,7 @@
 - 出典付きの例　[優良運転者の通常講習](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessontime-half)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html)
 - 生成方法　通知区分に対する通常の法定講習時間を分単位の期待値表と比較。高齢者と不明は保留。
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/8)
-- Lean 照合 6 回　[course_regular_table](../proofs/JapanLaw.lean#L3257)　[course_ordinary_only](../proofs/JapanLaw.lean#L3260)
+- Lean 照合 6 回　[course_regular_table](../proofs/JapanLaw.lean#L3258)　[course_ordinary_only](../proofs/JapanLaw.lean#L3261)
 
 ### lessonafter
 
@@ -856,7 +856,7 @@
 - 出典付きの例　[完了の確認後、別の都道府県へ](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonafter-moved)　[参照資料](https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=12)
 - 生成方法　本人確認を含む受講結果5通りと、受講後の引越し3通り。受講しただけで更新完了とは扱わない。
 - 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/1)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/4)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/18)
-- Lean 照合 15 回　[course_complete_iff](../proofs/JapanLaw.lean#L3264)　[course_move_keeps_result](../proofs/JapanLaw.lean#L3269)
+- Lean 照合 15 回　[course_complete_iff](../proofs/JapanLaw.lean#L3265)　[course_move_keeps_result](../proofs/JapanLaw.lean#L3270)
 
 ### lessonskip
 
@@ -868,7 +868,7 @@
 - 出典付きの例　[高齢者講習を満了日前6か月以内に受講](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonskip-senior)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html)
 - 生成方法　該当する講習・教育の区分と、満了日・申請日それぞれを基準にした6か月の内外・不明を交差させる。
 - 各区分の件数と先頭の入力　[条件を満たす 10](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/1)　[条件に届かない 19](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/4)　[個別確認 18](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/48)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/49)
-- Lean 照合 45 回　[course_waiver_iff](../proofs/JapanLaw.lean#L3273)　[course_senior_reference](../proofs/JapanLaw.lean#L3278)　[course_non_senior_reference](../proofs/JapanLaw.lean#L3281)
+- Lean 照合 45 回　[course_waiver_iff](../proofs/JapanLaw.lean#L3274)　[course_senior_reference](../proofs/JapanLaw.lean#L3279)　[course_non_senior_reference](../proofs/JapanLaw.lean#L3282)
 
 ### lessonfee
 
@@ -880,11 +880,11 @@
 - 出典付きの例　[警視庁の例１　優良・オンライン・マイナのみ](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonfee-my)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/fee.html)
 - 生成方法　更新窓口3通り、講習6区分、受け方4通り、更新後の保有形態等5通りの全組合せを警視庁の表から別に作った金額と比較。
 - 各区分の件数と先頭の入力　[計算結果 40](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/1)　[個別確認 322](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/5)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/363)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/364)
-- Lean 照合 360 回　[course_local_only](../proofs/JapanLaw.lean#L3285)　[course_comparison_condition](../proofs/JapanLaw.lean#L3288)　[course_fee_only](../proofs/JapanLaw.lean#L3293)　[course_equal_renewal](../proofs/JapanLaw.lean#L3296)　[course_tokyo_examples](../proofs/JapanLaw.lean#L3302)
+- Lean 照合 360 回　[course_local_only](../proofs/JapanLaw.lean#L3286)　[course_comparison_condition](../proofs/JapanLaw.lean#L3289)　[course_fee_only](../proofs/JapanLaw.lean#L3294)　[course_equal_renewal](../proofs/JapanLaw.lean#L3297)　[course_tokyo_examples](../proofs/JapanLaw.lean#L3303)
 
 ### liccarry
 
-**運転時の免許証の携帯**　[実装](../src/rules/licence.ts#L122)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転時の免許証の携帯**　[実装](../src/rules/licence.ts#L130)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。該当する車種の有効な免許がある前提で、道路で運転する際の携帯義務のみを確認します。免許の有効性や運転の可否の判定は含みません。
 
@@ -892,11 +892,11 @@
 - 出典付きの例　[マイナ免許証の現物だけを携帯](https://muratataturo.github.io/japan-law-as-code/#logs/public/liccarry-card)　[参照資料](https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html)
 - 生成方法　車両区分4種と原本・画像・記録前のカードなど7種を掛け合わせ、携帯義務と実際の携帯を別々に検査。
 - 各区分の件数と先頭の入力　[計算結果 21](https://muratataturo.github.io/japan-law-as-code/#probe/liccarry/1)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/liccarry/7)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/liccarry/30)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/liccarry/31)
-- Lean 照合 28 回　[carry_needs_physical_card](../proofs/JapanLaw.lean#L3117)　[carry_no_document_trigger](../proofs/JapanLaw.lean#L3122)
+- Lean 照合 28 回　[carry_needs_physical_card](../proofs/JapanLaw.lean#L3118)　[carry_no_document_trigger](../proofs/JapanLaw.lean#L3123)
 
 ### licshow
 
-**警察官に対する免許証の提示**　[実装](../src/rules/licence.ts#L172)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**警察官に対する免許証の提示**　[実装](../src/rules/licence.ts#L180)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。運転している場面での道路交通法67条に基づく求めだけを扱います。職務質問全般や個々の警察活動の適法性は判断しません。
 
@@ -904,11 +904,11 @@
 - 出典付きの例　[事故後に運転を続けられるか警察官が確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/licshow-crash)　[参照資料](https://www.pref.yamaguchi.lg.jp/site/police/10080.html)
 - 生成方法　警察官の求めの根拠と運転継続の確認の要否を表にした上で、自転車などでは提示理由が不要なことも検査。
 - 各区分の件数と先頭の入力　[条件を満たす 5](https://muratataturo.github.io/japan-law-as-code/#probe/licshow/1)　[条件に届かない 36](https://muratataturo.github.io/japan-law-as-code/#probe/licshow/7)　[個別確認 20](https://muratataturo.github.io/japan-law-as-code/#probe/licshow/5)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/licshow/62)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/licshow/63)
-- Lean 照合 60 回　[present_lawful_request](../proofs/JapanLaw.lean#L3127)　[present_not_private](../proofs/JapanLaw.lean#L3132)
+- Lean 照合 60 回　[present_lawful_request](../proofs/JapanLaw.lean#L3128)　[present_not_private](../proofs/JapanLaw.lean#L3133)
 
 ### licreissue
 
-**運転免許証の再交付事由**　[実装](../src/rules/licence.ts#L245)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転免許証の再交付事由**　[実装](../src/rules/licence.ts#L253)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。有効な従来の免許証を持っていた場合の再交付事由です。マイナ免許証のみの場合は、別の交付・記録の手続を案内します。
 
@@ -916,11 +916,11 @@
 - 出典付きの例　[従来の免許証を紛失して再交付を希望](https://muratataturo.github.io/japan-law-as-code/#logs/public/licreissue-lost)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/saikofu01.html)
 - 生成方法　保有5区分と再交付の事由8種。マイナ免許証だけを持つ人の交付と、従来免許証の再交付を区別。
 - 各区分の件数と先頭の入力　[条件を満たす 14](https://muratataturo.github.io/japan-law-as-code/#probe/licreissue/1)　[個別確認 27](https://muratataturo.github.io/japan-law-as-code/#probe/licreissue/8)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licreissue/42)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licreissue/43)
-- Lean 照合 40 回　[reissue_traditional](../proofs/JapanLaw.lean#L3137)
+- Lean 照合 40 回　[reissue_traditional](../proofs/JapanLaw.lean#L3138)
 
 ### licfound
 
-**従来の運転免許証の返納義務**　[実装](../src/rules/licence.ts#L316)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**従来の運転免許証の返納義務**　[実装](../src/rules/licence.ts#L324)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。従来の免許証の原本の返納義務です。免許を自分から取り消してほしいと申請する自主返納とは別です。
 
@@ -928,23 +928,23 @@
 - 出典付きの例　[再交付翌日に古い免許証が見つかった](https://muratataturo.github.io/japan-law-as-code/#logs/public/licfound-after)　[参照資料](https://www.pref.shiga.lg.jp/police/pa24/16047.html)
 - 生成方法　再交付を受けてから発見した場合と、申請もしていない場合を分け、失効・取消しと満了を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licfound/1)　[条件に届かない 1](https://muratataturo.github.io/japan-law-as-code/#probe/licfound/2)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/licfound/6)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/licfound/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/licfound/8)
-- Lean 照合 6 回　[found_before_application](../proofs/JapanLaw.lean#L3142)
+- Lean 照合 6 回　[found_before_application](../proofs/JapanLaw.lean#L3143)
 
 ### licaddress
 
-**運転免許の住所・氏名・本籍の変更届**　[実装](../src/rules/licence.ts#L417)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転免許の住所・氏名・本籍の変更届**　[実装](../src/rules/licence.ts#L425)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。国内に居住する日本人の住所、氏名又は本籍の変更を一つずつ確認します。海外転出、在留資格の確認、電子証明書の失効や再発行の途中は個別に確認します。
 
-- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-standard)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-invalid)
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-standard)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-invalid)
 - 出典付きの例　[転居後に従来の免許証の住所を変更](https://muratataturo.github.io/japan-law-as-code/#logs/public/licaddress-standard)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/kisai00.html)
 - 生成方法　変更の対象と保有方法ごとに必要な連携を独立の表で照合。本籍のオンライン申請を住所の連携と区別。
 - 各区分の件数と先頭の入力　[条件を満たす 28](https://muratataturo.github.io/japan-law-as-code/#probe/licaddress/1)　[条件に届かない 3](https://muratataturo.github.io/japan-law-as-code/#probe/licaddress/9)　[個別確認 34](https://muratataturo.github.io/japan-law-as-code/#probe/licaddress/10)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/licaddress/66)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/licaddress/67)
-- Lean 照合 64 回　[change_integrated_only](../proofs/JapanLaw.lean#L3147)　[change_two_cards](../proofs/JapanLaw.lean#L3152)
+- Lean 照合 64 回　[change_integrated_only](../proofs/JapanLaw.lean#L3148)　[change_two_cards](../proofs/JapanLaw.lean#L3153)
 
 ### licquit
 
-**運転免許の自主返納の主な条件**　[実装](../src/rules/licence.ts#L500)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転免許の自主返納の主な条件**　[実装](../src/rules/licence.ts#L508)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。本人がすべての免許の取消しを申請する場合です。代理申請や一部取消し、個別の処分基準・点数の判断は対象外です。
 
@@ -952,11 +952,11 @@
 - 出典付きの例　[すべての免許を自主返納する](https://muratataturo.github.io/japan-law-as-code/#logs/public/licquit-clear)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html)
 - 生成方法　有効な免許、処分中、既に失った免許、不明の区分と除外基準を全組合せで照合。
 - 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/licquit/1)　[条件に届かない 19](https://muratataturo.github.io/japan-law-as-code/#probe/licquit/2)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/licquit/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licquit/27)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licquit/28)
-- Lean 照合 25 回　[return_current_only](../proofs/JapanLaw.lean#L3157)
+- Lean 照合 25 回　[return_current_only](../proofs/JapanLaw.lean#L3158)
 
 ### licpartial
 
-**免許の一部取消しと代わりに受ける種類**　[実装](../src/rules/licence.ts#L582)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**免許の一部取消しと代わりに受ける種類**　[実装](../src/rules/licence.ts#L590)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.104_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。申請による取消しと併せて、これから受けたい別の免許を申し出る場合に、施行令の表の組合せだけを確認します。すでに別の種類を持っている場合、免許条件の引継ぎや取消し自体の要件は別に確認します。
 
@@ -964,11 +964,11 @@
 - 出典付きの例　[普通免許から小型特殊免許に切り替えたい](https://muratataturo.github.io/japan-law-as-code/#logs/public/licpartial-small)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/partial_revocation.html)
 - 生成方法　施行令39条の2の3の表を本文から読み、取消し14区分と申出13区分の全組合せを照合。
 - 各区分の件数と先頭の入力　[条件を満たす 42](https://muratataturo.github.io/japan-law-as-code/#probe/licpartial/2)　[条件に届かない 116](https://muratataturo.github.io/japan-law-as-code/#probe/licpartial/1)　[個別確認 25](https://muratataturo.github.io/japan-law-as-code/#probe/licpartial/13)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licpartial/184)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licpartial/185)
-- Lean 照合 182 回　[exchange_ordinary](../proofs/JapanLaw.lean#L3162)　[exchange_towing](../proofs/JapanLaw.lean#L3167)　[exchange_moped](../proofs/JapanLaw.lean#L3172)
+- Lean 照合 182 回　[exchange_ordinary](../proofs/JapanLaw.lean#L3163)　[exchange_towing](../proofs/JapanLaw.lean#L3168)　[exchange_moped](../proofs/JapanLaw.lean#L3173)
 
 ### licproof
 
-**運転経歴証明書等の新規申請**　[実装](../src/rules/licence.ts#L661)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転経歴証明書等の新規申請**　[実装](../src/rules/licence.ts#L669)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。通常の自主返納や更新を受けず失効した場合の初回の運転経歴証明書・経歴情報記録です。再交付、支援制度、運転記録証明書の申請は別です。
 
@@ -976,11 +976,11 @@
 - 出典付きの例　[3年前にすべての免許を自主返納した](https://muratataturo.github.io/japan-law-as-code/#logs/public/licproof-retired)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/jishuhennou.html)
 - 生成方法　失効・自主返納などの理由別に申請日から5年の範囲と現在の免許の有無を掛け、失効の前日の処分基準を確認。
 - 各区分の件数と先頭の入力　[条件を満たす 5](https://muratataturo.github.io/japan-law-as-code/#probe/licproof/1)　[条件に届かない 79](https://muratataturo.github.io/japan-law-as-code/#probe/licproof/4)　[個別確認 52](https://muratataturo.github.io/japan-law-as-code/#probe/licproof/7)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/licproof/137)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/licproof/138)
-- Lean 照合 135 回　[proof_after_expiry](../proofs/JapanLaw.lean#L3177)　[proof_partial_refused](../proofs/JapanLaw.lean#L3182)
+- Lean 照合 135 回　[proof_after_expiry](../proofs/JapanLaw.lean#L3178)　[proof_partial_refused](../proofs/JapanLaw.lean#L3183)
 
 ### licagain
 
-**失効後に同じ運転免許を再取得する際の試験免除**　[実装](../src/rules/licence.ts#L789)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**失効後に同じ運転免許を再取得する際の試験免除**　[実装](../src/rules/licence.ts#L797)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。更新を受けず失効した普通・準中型・中型・大型の第一種免許で、同じ区分の再取得に関する97条の2第1項3号を確認します。新たな取得が必要で、免許の自動復活や仮免許の試験は含みません。失効した免許では運転できません。
 
@@ -988,11 +988,11 @@
 - 出典付きの例　[失効から6か月以内に所定の講習などを完了](https://muratataturo.github.io/japan-law-as-code/#logs/public/licagain-six)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko01.html)
 - 生成方法　6か月、1年、3年の期間と理由解消後1か月の表を作り、試験の除外、講習や検査の状況をすべて検査。
 - 各区分の件数と先頭の入力　[条件を満たす 8](https://muratataturo.github.io/japan-law-as-code/#probe/licagain/1)　[条件に届かない 91](https://muratataturo.github.io/japan-law-as-code/#probe/licagain/2)　[個別確認 127](https://muratataturo.github.io/japan-law-as-code/#probe/licagain/3)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/licagain/227)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/licagain/228)
-- Lean 照合 225 回　[recover_condition](../proofs/JapanLaw.lean#L3187)　[recover_special_pending](../proofs/JapanLaw.lean#L3192)
+- Lean 照合 225 回　[recover_condition](../proofs/JapanLaw.lean#L3188)　[recover_special_pending](../proofs/JapanLaw.lean#L3193)
 
 ### lictemp
 
-**免許失効後の仮免許の試験免除**　[実装](../src/rules/licence.ts#L898)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**免許失効後の仮免許の試験免除**　[実装](../src/rules/licence.ts#L906)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の運転免許について、国外・外国免許、緊急時の例外を除きます。更新を受けず失効した場合の97条の2第1項4号に基づく仮免許試験の一部免除だけを確認します。仮免許での練習条件や本免許の再取得は別の確認が必要です。失効した免許では運転できません。
 
@@ -1000,11 +1000,11 @@
 - 出典付きの例　[普通免許が失効した後に8か月が経過](https://muratataturo.github.io/japan-law-as-code/#logs/public/lictemp-regular)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/shikko03.html)
 - 生成方法　普通・準中型・中型・大型と除外・不明を、6か月超1年以内の要件と照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/lictemp/19)　[条件に届かない 44](https://muratataturo.github.io/japan-law-as-code/#probe/lictemp/1)　[個別確認 25](https://muratataturo.github.io/japan-law-as-code/#probe/lictemp/21)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/lictemp/74)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/lictemp/75)
-- Lean 照合 72 回　[temporary_window](../proofs/JapanLaw.lean#L3197)
+- Lean 照合 72 回　[temporary_window](../proofs/JapanLaw.lean#L3198)
 
 ### licerasure
 
-**マイナ免許証の免許情報の抹消義務**　[実装](../src/rules/licence.ts#L357)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**マイナ免許証の免許情報の抹消義務**　[実装](../src/rules/licence.ts#L365)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_4.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本国内の通常の運転免許を扱います。仮免許、国外・外国免許、緊急時の例外を除きます。免許情報を記録したカードの提示と記録の抹消を受ける義務を確認します。カードそのものの返納義務、保有方法の任意変更や一部取消しの手続は対象外です。
 
@@ -1012,7 +1012,7 @@
 - 出典付きの例　[免許情報記録の期間だけが満了](https://muratataturo.github.io/japan-law-as-code/#logs/public/licerasure-end)　[参照資料](https://www.npa.go.jp/bureau/traffic/r4kaisei_main.html)
 - 生成方法　取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/1)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/20)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/21)
-- Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3202)
+- Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3203)
 
 ### renewwindow
 
@@ -1024,7 +1024,7 @@
 - 出典付きの例　[11月29日の誕生日で末日が年末](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewwindow-winter)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/japan.html)
 - 生成方法　2022〜2027年の全日と暦の境界を走査。内閣府の祝日表と土日・年末年始から別計算し、経由申請は書換えの申出で末日を区別。
 - 各区分の件数と先頭の入力　[計算結果 6,375](https://muratataturo.github.io/japan-law-as-code/#probe/renewwindow/1)　[個別確認 2,640](https://muratataturo.github.io/japan-law-as-code/#probe/renewwindow/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewwindow/9020)　[入力エラー 10](https://muratataturo.github.io/japan-law-as-code/#probe/renewwindow/9016)
-- Lean 照合 9,012 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[renewal_closed_limit](../proofs/JapanLaw.lean#L2980)　[renewal_myna_period](../proofs/JapanLaw.lean#L2985)　[renewal_no_calendar](../proofs/JapanLaw.lean#L2990)
+- Lean 照合 9,012 回　[firstOpen_minimal](../proofs/JapanLaw.lean#L451)　[firstOpen_exhausted](../proofs/JapanLaw.lean#L472)　[renewal_closed_limit](../proofs/JapanLaw.lean#L2981)　[renewal_myna_period](../proofs/JapanLaw.lean#L2986)　[renewal_no_calendar](../proofs/JapanLaw.lean#L2991)
 
 ### renewterm
 
@@ -1036,7 +1036,7 @@
 - 出典付きの例　[今回の誕生日で70歳の優良運転者](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewterm-gold)　[参照資料](https://www.police.pref.chiba.jp/menkyoka/licence_update-about.html)
 - 生成方法　通常更新に関係する誕生日で達する年齢に直して有効年数の表を照合。運転者区分と手続の例外を組み合わせる。
 - 各区分の件数と先頭の入力　[計算結果 11](https://muratataturo.github.io/japan-law-as-code/#probe/renewterm/1)　[個別確認 39](https://muratataturo.github.io/japan-law-as-code/#probe/renewterm/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/renewterm/51)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/renewterm/52)
-- Lean 照合 48 回　[renewal_term_long](../proofs/JapanLaw.lean#L2995)　[renewal_term_four](../proofs/JapanLaw.lean#L3000)　[renewal_term_three](../proofs/JapanLaw.lean#L3005)
+- Lean 照合 48 回　[renewal_term_long](../proofs/JapanLaw.lean#L2996)　[renewal_term_four](../proofs/JapanLaw.lean#L3001)　[renewal_term_three](../proofs/JapanLaw.lean#L3006)
 
 ### renewsenior
 
@@ -1048,7 +1048,7 @@
 - 出典付きの例　[満了日が70歳で代替の講習なし](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewsenior-start)　[参照資料](https://www.police.pref.osaka.lg.jp/tetsuduki/untenmenkyo/over70/3721.html)
 - 生成方法　満了日の年齢4区分に、高齢者講習の例外3区分を掛け、例外を聞かない場合も検査。
 - 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewsenior/4)　[条件に届かない 6](https://muratataturo.github.io/japan-law-as-code/#probe/renewsenior/1)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewsenior/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewsenior/14)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewsenior/15)
-- Lean 照合 12 回　[renewal_course_trigger](../proofs/JapanLaw.lean#L3010)
+- Lean 照合 12 回　[renewal_course_trigger](../proofs/JapanLaw.lean#L3011)
 
 ### renewmind
 
@@ -1060,7 +1060,7 @@
 - 出典付きの例　[満了日が75歳で免除に該当しない](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewmind-elder)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/ninchi.html)
 - 生成方法　75歳未満の2区分、75歳以上と不明を、認知機能検査等の免除3区分と組み合わせる。
 - 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/renewmind/7)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/renewmind/1)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/renewmind/9)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewmind/14)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewmind/15)
-- Lean 照合 12 回　[renewal_check_mind](../proofs/JapanLaw.lean#L3015)
+- Lean 照合 12 回　[renewal_check_mind](../proofs/JapanLaw.lean#L3016)
 
 ### renewskill
 
@@ -1072,7 +1072,7 @@
 - 出典付きの例　[満了日で75歳、普通免許、運転技能検査の通知あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewskill-notice)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/ginoukensa.html)
 - 生成方法　年齢と免許種類、所定の違反歴で運転技能検査の対象者を確認。二輪のみなどのときは違反歴を省く。
 - 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/renewskill/19)　[条件に届かない 24](https://muratataturo.github.io/japan-law-as-code/#probe/renewskill/1)　[個別確認 13](https://muratataturo.github.io/japan-law-as-code/#probe/renewskill/21)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/renewskill/39)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/renewskill/40)
-- Lean 照合 36 回　[renewal_practical_trigger](../proofs/JapanLaw.lean#L3020)　[renewal_practical_unknown](../proofs/JapanLaw.lean#L3025)
+- Lean 照合 36 回　[renewal_practical_trigger](../proofs/JapanLaw.lean#L3021)　[renewal_practical_unknown](../proofs/JapanLaw.lean#L3026)
 
 ### renewaway
 
@@ -1080,15 +1080,15 @@
 
 仮免許を除く日本の運転免許が対象です。通常の更新を扱い、期間前更新・期限切れ後の手続は対象外です。住所を移さずに他の都道府県を経由して申請する場合です。更新時の住所変更、保有形態の変更、予約の要否は窓口の運用も確認します。
 
-- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-gold)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-invalid)
+- 公開ログ 18件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-gold)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-invalid)
 - 出典付きの例　[優良運転者の通知あり、更新のみを申請](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewaway-gold)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/japan.html)
 - 生成方法　通知の区分、特別な制限と同時手続の直積。はがきが手元にない状態を、通知の対象外だと断定しない。
-- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/1)　[条件に届かない 36](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/2)　[個別確認 65](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/104)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/105)
-- Lean 照合 100 回　[renewal_nonlocal](../proofs/JapanLaw.lean#L3030)　[renewal_absent_notice](../proofs/JapanLaw.lean#L3035)
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/1)　[条件に届かない 66](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/2)　[個別確認 113](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/4)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/184)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/renewaway/185)
+- Lean 照合 180 回　[renewal_nonlocal](../proofs/JapanLaw.lean#L3031)　[renewal_absent_notice](../proofs/JapanLaw.lean#L3036)　[renewal_nonlocal_directions](../proofs/JapanLaw.lean#L3306)　[renewal_nonlocal_no_registration](../proofs/JapanLaw.lean#L3311)
 
 ### renewearly
 
-**運転免許の期間前更新**　[実装](../src/rules/renewal.ts#L515)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**運転免許の期間前更新**　[実装](../src/rules/renewal.ts#L554)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 仮免許を除く日本の運転免許が対象です。期間前の特例申請で確認する理由と適性検査の困難さを扱います。証明書類や個別事情を認めるのは申請先です。
 
@@ -1096,11 +1096,11 @@
 - 出典付きの例　[海外赴任のため通常の期間中に受検できない](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewearly-abroad)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html)
 - 生成方法　海外旅行と政令の4区分を別々に検査。予定があっても期間中に受検できる場合を分ける。
 - 各区分の件数と先頭の入力　[条件を満たす 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewearly/1)　[条件に届かない 9](https://muratataturo.github.io/japan-law-as-code/#probe/renewearly/2)　[個別確認 8](https://muratataturo.github.io/japan-law-as-code/#probe/renewearly/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewearly/23)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewearly/24)
-- Lean 照合 21 回　[renewal_prior](../proofs/JapanLaw.lean#L3040)
+- Lean 照合 21 回　[renewal_prior](../proofs/JapanLaw.lean#L3041)
 
 ### renewpair
 
-**免許証の2枚持ちと同時更新**　[実装](../src/rules/renewal.ts#L574)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101.7)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**免許証の2枚持ちと同時更新**　[実装](../src/rules/renewal.ts#L613)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101.7)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本の通常免許で、既に有効な従来の免許証とマイナ免許証の双方を持っている場合です。新たな一体化やマイナンバーカードそのものの更新は含みません。
 
@@ -1108,11 +1108,11 @@
 - 出典付きの例　[従来の免許証とマイナ免許証の更新を同時に申請](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewpair-joint)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/faq/koutuanzen/mynumber.html)
 - 生成方法　2枚とも更新、片方だけ更新、未確認を分けて、申請日が同じか異なるか不明かを照合。
 - 各区分の件数と先頭の入力　[条件を満たす 9](https://muratataturo.github.io/japan-law-as-code/#probe/renewpair/1)　[条件に届かない 1](https://muratataturo.github.io/japan-law-as-code/#probe/renewpair/2)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/renewpair/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewpair/15)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewpair/16)
-- Lean 照合 12 回　[renewal_at_once](../proofs/JapanLaw.lean#L3045)
+- Lean 照合 12 回　[renewal_at_once](../proofs/JapanLaw.lean#L3046)
 
 ### renewexpire
 
-**更新しなかった運転免許の失効**　[実装](../src/rules/renewal.ts#L625)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**更新しなかった運転免許の失効**　[実装](../src/rules/renewal.ts#L664)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.105.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 有効期間がすでに満了した日本の通常免許について、更新を受けなかったことによる失効だけを確認します。停止や取消し、カードの有効期限、再取得の可否や運転の許可は判定しません。
 
@@ -1120,7 +1120,7 @@
 - 出典付きの例　[従来の免許証だけを持ち、更新せず期限経過](https://muratataturo.github.io/japan-law-as-code/#logs/public/renewexpire-paper)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/shikko/)
 - 生成方法　保有媒体と更新した媒体の全組を照合。保有状態を変更した可能性と、どの更新も受けない場合を区別。
 - 各区分の件数と先頭の入力　[条件を満たす 3](https://muratataturo.github.io/japan-law-as-code/#probe/renewexpire/1)　[条件に届かない 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewexpire/3)　[個別確認 13](https://muratataturo.github.io/japan-law-as-code/#probe/renewexpire/2)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/renewexpire/22)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/renewexpire/23)
-- Lean 照合 20 回　[renewal_expired](../proofs/JapanLaw.lean#L3050)　[renewal_any_of_two](../proofs/JapanLaw.lean#L3055)
+- Lean 照合 20 回　[renewal_expired](../proofs/JapanLaw.lean#L3051)　[renewal_any_of_two](../proofs/JapanLaw.lean#L3056)
 
 ### crashcase
 

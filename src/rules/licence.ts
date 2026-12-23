@@ -1,6 +1,14 @@
 import { choice, conditionalRule, result, review, rule } from '../engine.ts'
 
 export const licenceSources = {
+  reader: {
+    title: '警察庁　読み取りアプリの機能と確認項目（13ページ）',
+    url: 'https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=13',
+  },
+  consent: {
+    title: '警察庁　住所変更ワンストップの開始と同意（6ページ）',
+    url: 'https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=6',
+  },
   present: {
     title: '山口県警察　交通違反・事故の際の免許証の提示',
     url: 'https://www.pref.yamaguchi.lg.jp/site/police/10080.html',
@@ -123,7 +131,7 @@ const liccarry = conditionalRule({
   area,
   name: '運転時の免許証の携帯',
   primary: duty,
-  reading: [g.myOffice, g.card],
+  reading: [g.myOffice, g.card, g.reader],
   question: '運転中は免許証を携帯する必要がある？マイナ免許証の画面だけでいい？',
   scope:
     scope +
@@ -173,7 +181,7 @@ const licshow = conditionalRule({
   area,
   name: '警察官に対する免許証の提示',
   primary: show,
-  reading: [g.present, g.myOffice],
+  reading: [g.present, g.myOffice, g.reader],
   question: '交通違反や事故で警察官に免許証を見せてと言われた。提示義務は？',
   scope:
     scope +
@@ -228,7 +236,7 @@ const licshow = conditionalRule({
       )
     step(
       'カードの確認',
-      'マイナ免許証を提示し、警察官から免許情報の確認に必要な措置を求められたときは応じます。',
+      'マイナ免許証を提示し、警察官から免許情報の確認に必要な措置を求められたときは応じます。警察の専用端末で読み取るため、提示のために自分のアプリを用意する必要はありません。',
       card,
       inspect,
     )
@@ -418,7 +426,7 @@ const licaddress = conditionalRule({
   area,
   name: '運転免許の住所・氏名・本籍の変更届',
   primary: update,
-  reading: [g.address, g.card],
+  reading: [g.address, g.card, g.consent],
   question: '引っ越したら運転免許証の住所変更は必要？マイナ免許証だけなら？',
   scope:
     scope +

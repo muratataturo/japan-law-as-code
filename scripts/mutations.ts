@@ -1462,6 +1462,19 @@ const changes = [
     '比較時の差額からオンライン講習料を引かない',
   ],
   ['lecture', "place !== 'tokyo'", "place === 'unclear'", '東京以外での通常更新も東京の額として扱う'],
+  [
+    'renewal',
+    "if (o === 'retainMy') {",
+    "if (o === 'retainMy' || o === 'relink') {",
+    '紛失後の再記録まで許可',
+  ],
+  ['renewal', "if (o === 'retainMy') {", "if (o === 'retainPaper') {", '2枚から残す免許証を逆に判定'],
+  [
+    'renewal',
+    "if (o === 'retainMy') {",
+    "if (o === 'retainMy' || o === 'addCard') {",
+    '1枚から2枚への追加まで許可',
+  ],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
