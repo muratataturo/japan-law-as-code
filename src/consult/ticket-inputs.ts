@@ -199,6 +199,20 @@ function paymentFacts(id: string, q: string, dates: Facts): Facts {
       if (dates.received) facts.received = dates.received
       if (/通常の期間|通常通り|特例なし|通常の場合/.test(q) && !/特例認定|災害|やむを得ない/.test(q))
         facts.hardship = 'regular'
+      // A date alone never establishes eligibility. Only propose the special
+      // period when the person states an affirmative, completed recognition.
+      if (
+        dates.ended &&
+        /(?:反則金(?:の納付期限)?の|法128条(?:1項)?の|交通反則通告センターで)(?:特例(?:の)?認定済み|特例(?:が|を)認められ(?:た|ました))(?=。|、|,|$)/.test(
+          q,
+        ) &&
+        !/通常|未認定|不認定|特例なし|取消|申請中|相談中|審査中|予定|もし|仮に|だったら|認められな|だった場合|解消してな|かも|認定待ち|まだ|多分|聞いた|取り消|ようだ|と思|だろう/.test(
+          q,
+        )
+      ) {
+        facts.hardship = 'accepted'
+        facts.ended = dates.ended
+      }
     }
   }
   if (id === 'ticketslip') {

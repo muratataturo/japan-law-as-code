@@ -171,3 +171,30 @@ test('返金の時期・導入時期・免停・紛失した別の物を納付�
     }
   }
 })
+test('事情がやんだ日だけ、申請中、仮定、否定や矛盾から特例を決めない', () => {
+  const prefix = '反則金の通告書を窓口で受け取った。受取日は2026年10月2日。'
+  const end = 'やむを得ない事由がやんだ日は2026年10月7日。'
+  const accepted = '反則金の特例認定済み。'
+  for (const hint of [
+    '',
+    '認定を申請中。',
+    '反則金の特例認定済みか不明。',
+    '取消。' + accepted,
+    '特例なし。' + accepted,
+    '仮に' + accepted,
+    '友人が' + accepted,
+    '反則金の特例認定済みではない。',
+    '審査中。' + accepted,
+    '通常の期間。' + accepted,
+  ]) {
+    const f = probe(prefix + hint + end)
+    assert.notEqual(f.hardship, 'accepted', hint)
+    assert.equal(f.ended, undefined, hint)
+  }
+  assert.deepEqual(probe(prefix + accepted + end), {
+    paper: 'direct',
+    received: '2026-10-02',
+    hardship: 'accepted',
+    ended: '2026-10-07',
+  })
+})

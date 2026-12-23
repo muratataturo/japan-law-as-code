@@ -72,6 +72,22 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    [
+      'ticketdays',
+      '青切符の告知日は令和8年12月28日です。仮納付の期限は？',
+      { paper: 'blue', toldOn: '2026-12-28' },
+    ],
+    [
+      'ticketdays',
+      '反則金の通告書が郵送で届いた。通告日は2026年9月30日、実際の受取日は2026年10月1日。反則金の特例認定済み。認められた事情がやんだ日は2026年10月5日。期限は？',
+      {
+        paper: 'mail',
+        stated: '2026-09-30',
+        received: '2026-10-01',
+        hardship: 'accepted',
+        ended: '2026-10-05',
+      },
+    ],
     ['jobenter', '入社日は令和8年4月1日。雇用保険の資格取得届の期限は？', { eventDay: '2026-04-01' }],
     [
       'jobexit',
@@ -300,7 +316,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 103)
+  assert.equal(checked.size, 107)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {
