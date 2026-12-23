@@ -11,6 +11,8 @@ import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
 import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
+import { taxSummary, type TaxSummaryKey } from '../../src/consult/resident-explanations.ts'
+import { TaxSummary } from './tax-summary.tsx'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
 import { officeIssues } from '../../src/consult/street-requests.ts'
@@ -111,6 +113,9 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
+  const key = topic.view ?? topic.id
+  if (Object.hasOwn(taxSummary, key))
+    return <TaxSummary key={key} name={key as TaxSummaryKey} answer={topic.answer} />
   if (hasSteps(topic)) return <StepsBody topic={topic} />
   if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />

@@ -22,6 +22,7 @@ test('本人・窓口・制度が違う断片では、選択後だけ手続に�
     ['引っ越した。住所変更は急がないとだめ？', ['licaddress lic-address', 'movewithin', 'movein']],
     ['住所や氏名を変更するときの手続は？', ['lic-address', 'movewithin', 'movein']],
     ['本籍が変わった。何か届出が必要？', ['lic-address', 'wardendoc']],
+    ['資格者講習は他県でも受講できるの？', ['warden-class', 'renewaway']],
     ['県外でも講習を受けられますか？', ['warden-class', 'renewaway']],
     ['修了考査はどんな内容の講習ですか？', ['warden-class']],
     ['住所変更を更新のついでにやっていい？', ['renew-papers@renew-move', 'licaddress lic-address']],

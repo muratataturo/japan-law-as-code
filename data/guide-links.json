@@ -2074,5 +2074,45 @@
   "wardenProcedure": {
     "title": "大阪府警　駐車監視員資格者証の書換え交付申請",
     "url": "https://www.police.pref.osaka.lg.jp/tetsuduki/hochisharyo/shikakushasho/12945.html"
+  },
+  "cityResidentReturn": {
+    "title": "横浜市　市民税・県民税申告の提出先、郵送、本人確認",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shiminzei-shinkoku.html"
+  },
+  "cityReturnAttachments": {
+    "title": "横浜市旭区　令和8年度の申告、収入資料と控除証明書の写し",
+    "url": "https://www.city.yokohama.lg.jp/asahi/kurashi/koseki_zei_hoken/zeikin/oshirase/20230105150806205.html"
+  },
+  "cityToPayroll": {
+    "title": "横浜市　普通徴収から特別徴収に切り替える期と添付物",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/hojin-kazei/20211022104935567.html"
+  },
+  "cityEmployeeChanges": {
+    "title": "横浜市　特別徴収に関する異動届・切替依頼書の提出",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/kirikaeiraisyo.html"
+  },
+  "cityPayMethods": {
+    "title": "横浜市　個人の市民税・県民税の納税方法",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shinkokunouzei.html"
+  },
+  "cityLocalNames": {
+    "title": "香美市　個人住民税の呼称、年金と退職、申告",
+    "url": "https://www.city.kami.lg.jp/soshiki/13-1/minzei.html"
+  },
+  "cityPensionParts": {
+    "title": "木更津市　年金から天引きする範囲と医療費控除",
+    "url": "https://www.city.kisarazu.lg.jp/kurashi/zeikin/shiminkemminzei/6035.html"
+  },
+  "incomeKinds": {
+    "title": "国税庁　所得の区分と種類ごとの計算方法",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1300.htm"
+  },
+  "incomeLiving": {
+    "title": "国税庁　生計を一にする意味、別居と送金",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180_qa.htm"
+  },
+  "incomePension": {
+    "title": "国税庁　公的年金等の所得区分と計算",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm"
   }
 }
