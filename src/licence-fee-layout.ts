@@ -44,3 +44,23 @@ export function feeGroups(lines: string[][]) {
   }
   if (at === lines.length) return groups
 }
+
+// 同条2項・3項は、3列目の空欄が先頭の区分と混ざらないように復元する。
+// 空欄を0円と読み替えず空欄のまま示す。
+export function reductionGroups(lines: string[][], paragraph: '2' | '3') {
+  if (lines[0]?.length !== 4) return
+  const groups: { name: string; rows: Row[] }[] = []
+  let at = 1
+  for (const count of [4, 4, 3, 3, 3, paragraph === '2' ? 4 : 3, 1]) {
+    const name = lines[at]?.[0]
+    if (!name) return
+    const rows: Row[] = []
+    for (let i = 0; i < count; i++) {
+      const line = lines[at++]?.slice(i ? 0 : 1)
+      if (!line || (line.length !== 2 && line.length !== 3)) return
+      rows.push({ category: line[0], span: 1, cost: line.length === 3 ? line[1] : '', staff: line.at(-1)! })
+    }
+    groups.push({ name, rows })
+  }
+  if (at === lines.length) return groups
+}

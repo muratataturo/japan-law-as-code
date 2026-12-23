@@ -1,4 +1,4 @@
-import { feeGroups } from '../src/licence-fee-layout.ts'
+import { feeGroups, reductionGroups } from '../src/licence-fee-layout.ts'
 import { useState } from 'react'
 import {
   ArrowRight,
@@ -131,8 +131,9 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
   if (key === 'traffic.95_6.1' && cells.map((row) => row.length).join() === '3,3,2,2,2')
     return <LicenceTermTable label={label} cells={cells} />
   if (key === 'childPay.6.1') return <ChildTable label={label} cells={cells} />
-  if (key === 'trafficOrder.43.1') {
-    const groups = feeGroups(cells)
+  if (key === 'trafficOrder.43.1' || key === 'trafficOrder.43.2' || key === 'trafficOrder.43.3') {
+    const main = key === 'trafficOrder.43.1'
+    const groups = main ? feeGroups(cells) : reductionGroups(cells, key === 'trafficOrder.43.2' ? '2' : '3')
     if (groups)
       return (
         <>
@@ -142,12 +143,16 @@ function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string
           <div className="statute-grid licence-fees" tabIndex={0} role="region" aria-label={label + 'の表'}>
             <table>
               <colgroup span={1} />
-              <colgroup span={2} />
+              <colgroup span={main ? 2 : 1} />
               <colgroup span={2} />
               <thead>
                 <tr>
                   {cells[0].map((text, i) => (
-                    <th key={text} scope={i === 1 ? 'colgroup' : 'col'} colSpan={i === 1 ? 2 : 1}>
+                    <th
+                      key={text}
+                      scope={main && i === 1 ? 'colgroup' : 'col'}
+                      colSpan={main && i === 1 ? 2 : 1}
+                    >
                       {text}
                     </th>
                   ))}

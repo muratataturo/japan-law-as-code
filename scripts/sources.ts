@@ -81,7 +81,7 @@ function extract(raw: unknown, id: string, numbers: string): Law {
       (n): n is ElementNode => typeof n !== 'string' && n.tag === 'Paragraph',
     )) {
       const key = p.attr.Num
-      if (id === selection.trafficOrder[0] && num === '43' && key === '1') checkFeeLayout(p)
+      if (id === selection.trafficOrder[0] && num === '43' && ['1', '2', '3'].includes(key)) checkFeeLayout(p)
       const text = render(p)
       assert.ok(key && !paragraphs[key] && text.length, rev.law_title + ' ' + num + '-' + key)
       paragraphs[key] = { text, sha256: hash(text) }

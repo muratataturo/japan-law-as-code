@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { find, render } from './law-text.ts'
 import type { ElementNode } from './source-format.ts'
-import { feeLayout, feeGroups } from '../src/licence-fee-layout.ts'
+import { feeLayout, feeGroups, reductionGroups } from '../src/licence-fee-layout.ts'
 
 // Read the source table before rendering removes blank cells. In the XML a
 // heading can continue via either rowspan or empty cells with no top border.
@@ -11,6 +11,29 @@ export function checkFeeLayout(paragraph: ElementNode) {
   const rows = [...find(tables[0], 'TableRow')].map((row) => [...find(row, 'TableColumn')])
   const width = (c: ElementNode) => Number(c.attr.colspan ?? 1)
   const value = (c: ElementNode) => render(c).trim()
+  if (paragraph.attr.Num === '2' || paragraph.attr.Num === '3') {
+    assert.deepEqual(rows[0].map(width), [1, 1, 1, 1])
+    assert.deepEqual(rows.at(-1)?.map(width), [4])
+    const groups = reductionGroups(
+      render(tables[0])
+        .split('\n')
+        .slice(0, -1)
+        .map((r) => r.split(' ｜ ')),
+      paragraph.attr.Num,
+    )
+    assert.ok(groups)
+    let at = 1
+    for (const { name, rows: group } of groups)
+      for (const row of group) {
+        const columns = rows[at++]
+        assert.equal(columns.length === 4 ? value(columns[0]) : '', group[0] === row ? name : '')
+        assert.equal(row.category, value(columns.at(-3)!))
+        assert.equal(row.cost, value(columns.at(-2)!))
+        assert.equal(row.staff, value(columns.at(-1)!))
+      }
+    assert.equal(at, rows.length - 1)
+    return
+  }
   assert.deepEqual(rows[0].map(width), [1, 2, 1, 1])
   assert.deepEqual(rows.at(-1)?.map(width), [5])
   const source: number[][] = []

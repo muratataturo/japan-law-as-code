@@ -36,6 +36,19 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
           await expect(fees.locator('tbody td[colspan="2"]')).toHaveCount(7)
           await checkA11y(page)
         }
+        if (key === 'trafficOrder.43.2' || key === 'trafficOrder.43.3') {
+          const fees = page.locator('.licence-fees')
+          await expect(fees.locator('thead th')).toHaveText([
+            '審査細目',
+            '区分',
+            '物件費及び施設費に対応する額から減ずる額',
+            '人件費に対応する額から減ずる額',
+          ])
+          await expect(fees.locator('tbody tr')).toHaveCount(key.endsWith('2') ? 22 : 21)
+          await expect(fees.locator('th[scope="rowgroup"]')).toHaveCount(7)
+          await expect(fees.locator('tbody td:first-of-type:empty')).toHaveCount(14)
+          await checkA11y(page)
+        }
         if (key === 'traffic.95_6.1') {
           const grid = page.locator('.term-grid')
           await expect(grid.locator('thead th')).toHaveCount(3)
