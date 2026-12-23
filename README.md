@@ -139,6 +139,8 @@
 
 ## 退職後の医療保険、出産と児童手当を比べる
 
+[手続き別の画面と根拠](docs/life-procedures.md)では、退職後の保険を3つの窓口で比較できます。「年収5000万円の税金と、病院で医療費を全額払ったときの申請先」では、受診時の医療保険を聞き返し、必要書類を表示します。
+
 [退職後の任意継続と国保](https://muratataturo.github.io/japan-law-as-code/#results/compound/health-options)は届出期限を、[出産の一時金と手当金](https://muratataturo.github.io/japan-law-as-code/#results/compound/childbirth-pay)は金額と期間を分けて確認します。「年収5,000万のそれぞれの税金と児童手当の月額」は、給与と子どもの人数を別に確認します。[手当の開始月と支給月、年齢の境界](docs/medical.md)には、出典と再生例があります。
 
 ## 年金と雇用保険を確認する
