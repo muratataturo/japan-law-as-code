@@ -311,7 +311,7 @@ export const tradeGuides: Record<TradeGuide, Guidance> = {
   ),
   'purchase-visit': help(
     'purchase-visit',
-    '訪問買取の勧誘を断りたい',
+    '訪問買取の勧誘と、売却を断った後の扱い',
     buy,
     ['sale.58_6.1', 'sale.58_6.2', 'sale.58_6.3', ...exclusions],
     ['buyDoor'],

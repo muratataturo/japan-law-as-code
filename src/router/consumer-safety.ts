@@ -40,11 +40,64 @@ const noBill =
 const thirdParty =
   /銀行|クレジット|金融|通販|携帯|カード会社|宅配|配達|運送会社|配送業者|税務署|国税局|国税庁|e-?tax/i
 
+// Lending scams often appear as a "deposit" before a loan. Bank, credit and
+// amount alone are routine banking language, so require the purpose and demand.
+function loanDemand(s: string) {
+  if (
+    !/融資|貸付け?|ローン|お金を貸|借金|借り?入れ?|債務の一本化|おまとめ/.test(s) ||
+    !/保証金|保証料|預り?金|供託金|担保金|前払[い金]|先払い|手付金|実績(?:を|が|作|の|代|金)|信用実績|信用(?:度|性|力)?(?:確認|調査|を|の)|審査(?:の)?ため|先に.{0,12}(?:入金|送金|振り?込)/.test(
+      s,
+    ) ||
+    !/(?:振り?込|入金|送金|銀行振替)/.test(s) ||
+    /融資実行済|融資を受けた後|初回返済|借りた後の返済|入金不要|振り?込む必要(?:は|が)?な|送金不要|返済用口座|保証料(?:の)?相場|借入時に差し?引|被害防止|手口の解説/.test(
+      s,
+    )
+  )
+    return
+  const silent =
+    /連絡(?:が|を|は|も)?(?:つか[なず]|付か[なず]|取れ[なず]|とれ[なず]|途絶|取れませ|とれませ)|音信不通|電話(?:が|に)?(?:つながら|繋がら|出な)|融資(?:が|は)?(?:実行)?され(?:てい)?な/.test(
+      s,
+    )
+  const paid =
+    /振り?込(?:んだ(?!ら|場合|時|とき|ことに)|み(?:まし|済|をし[たて])|んで(?:しま|から))|送金(?:済|し(?:まし|てしま|た(?!ら|場合)))|入金(?:済|し(?:た(?!ら|場合)|ました|てしま))/.test(
+      s,
+    )
+  const demand =
+    /振り?込(?:め[とっ]|むよう|んで[とく]|むこと|みを(?:求|要求|指示))|送金(?:しろ|せよ|するよう|して[とく]|を求)|(?:言われ|求められ|指示され|要請され|要求され)|入金(?:しろ|するよう|して[くと])/.test(
+      s,
+    )
+  if (!demand && !silent) return
+  const completed =
+    paid ||
+    (silent &&
+      /(?:振り?込んだら|送金したら|入金したら|振り?込み後|送金後).{0,20}(?:連絡|音信|電話|融資)/.test(s) &&
+      !/どうする|もしも|仮に|としたら|の場合|かもしれ/.test(s))
+  if (completed && (!noTransfer.test(s) || /(?:追加|二度目|2回目|残り).{0,10}(?:振り?込|送金)/.test(s)))
+    return 'fraud-transfer' as const
+  if (demand) return 'fraud-loan' as const
+}
+
+export function debtSupport(s: string) {
+  return (
+    /多重債務|借金|(?:消費者金融|カードローン|キャッシング|信販会社|サラ金|貸金業者)|借り?入れ?|お金を借り|(?:複数|何|\d+)社.{0,10}(?:返済|借り)/.test(
+      s,
+    ) &&
+    /返(?:せ|済(?:することが|が|を)?でき|済しきれ)(?:な|ず|ませ|無)|返済(?:が|に|は|も)?(?:難|困[難っ]|苦し|きつ|厳し|追われ|行き詰|つら|辛)|返済のために.{0,8}借|返済(?:の)?目途が立た|借金(?:が|で|に)(?:膨|苦し|困|首が回)|(?:多重債務|借金|返済).{0,10}(?:相談先|相談窓口|どこに相談|どこで相談|整理したい)/.test(
+      s,
+    ) &&
+    !/教材|小説|取材|貸した|貸主|連帯保証人|亡くな|相続|困っていな|苦しくな[いか]|返せないわけでは|返済できないわけでは|返済できなくはな|返済できないとは限ら|返済できなければならな/.test(
+      s,
+    )
+  )
+}
+
 export function paymentWarning(q: string) {
   const s = q.normalize('NFKC').replace(/\s/g, '')
   if (!s || q.length > 300 || /海外で|国外で|米国で|日本国外/.test(s)) return
   const live = now.test(s) || input.test(s)
   if (!live && (learn.test(s) || education.test(s))) return
+  const lending = loanDemand(s)
+  if (lending) return lending
   const alert = suspicious.test(s.replace(/詐欺(?:では|じゃ)な(?:い|かった)(?:と確認|ことが分か)/g, ''))
   const refund =
     reimbursement.test(s) ||
@@ -161,7 +214,30 @@ const shipment =
   /(?:商品|品物|物品|荷物|代引|代金引換|海産物|魚介|カニ|かに|健康食品|サプリ|マスク|お菓子|箱|小包|宅配|売主|販売業者|通販|契約|代金|送り主).{0,48}(?:届(?:い|き|く)|送付|送り?付|送り?つけ|送られ|送ってきた|配達|受け取)|(?:届(?:い|き)|送られ|送付|送り?付|送り?つけ|配達|受け取).{0,19}(?:荷物|品物|商品|代金|代金引換)|送り?付け商法|送りつけ商法|ネガティブオプション/
 const notShipment =
   /支払通知|発送通知|再配達の|SMS|通知だけ|メール(?:だけ|が|は|の|で)|(?:メール|ハガキ|はがき|請求書|明細|利用通知|連絡)(?:だけ)?(?:が|は)?届|商品は届いていな|未着|届かない|届いてない|まだ届いて|連絡先変更/i
+// The customer may have declined the offer by phone and still received a
+// package. Distinguish refusal of the offer from refusal of a later return.
+function afterRefusal(s: string) {
+  const refusal =
+    /(?:勧誘|電話|セールス|すすめられ|勧められ|買わない|頼まない|要らない|いりません|不要です|申込|注文|購入).{0,55}?(?:お?断[わっり]|拒否)|(?:購入|注文|契約|申し?込[みむ]?)(?:は|を)?(?:しません|しないと伝え|しなかった)/.exec(
+      s,
+    )
+  if (!refusal) return false
+  const later = s.slice(refusal.index + refusal[0].length)
+  return (
+    /(?:送られ|送り?付け|送り?つけ|送って|届[いき]|配達され|配送され|届けられ)/.test(later) &&
+    !/返送|返品|交換|解約|キャンセル|受取(?:り)?(?:を|は)?拒否|発送(?:案内|通知)|請求書だけ|メールのみ|DMだけ|資料(?:を|が)?(?:届|送)|広告|(?:改めて|その後|あとで|やっぱり|結局|結局は|後から).{0,9}(?:注文|申込|申し込|購入|契約)(?:を?し|ん)/i.test(
+      s,
+    ) &&
+    (shipment.test(s) ||
+      /(?:注文|購入|契約)(?:を)?し(?:なかった|ていな|てな).{0,12}(?:が|を)(?:突然)?(?:送られ|届い|配達され)/.test(
+        later,
+      ) ||
+      (/(?:会社|業者|お店|販売元|同社).{0,35}(?:が|から|より)/.test(s) &&
+        /使(?:え|う|って|い|わ)|試(?:し|す)|取り付け|品物|代金|製品|商品/.test(s)))
+  )
+}
 export function shopIssue(q: string) {
+  if (afterRefusal(q) && !notShipment.test(q)) return 'consumer-unordered' as const
   if (unrequested.test(q))
     return shipment.test(q) && !notShipment.test(q) ? ('consumer-unordered' as const) : undefined
   if (!online.test(q) || !vendor.test(q) || !goods.test(q) || notGoods.test(q)) return

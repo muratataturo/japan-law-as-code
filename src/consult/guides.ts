@@ -1,5 +1,5 @@
 import { consumerGuides, type ConsumerKey } from './consumer-guides.ts'
-import { shopIssue } from '../router/consumer-safety.ts'
+import { debtSupport, shopIssue } from '../router/consumer-safety.ts'
 import { injuryGuides, injurySick } from './injury-guides.ts'
 import { emergency } from './immediate.ts'
 import { mobilityAnswers, separateMotor } from '../router/mobility.ts'
@@ -458,6 +458,7 @@ export function guidesFor(text: string) {
       return false
     if (g.id === 'move-online' && remoteMove(q)) return true
     if ('payment' in g) return payment.has(g.id) && !shop?.startsWith('fraud-')
+    if (g.id === 'consumer-debt') return debtSupport(q)
     if ('consumer' in g) return shop === g.id
     if (
       g.id === 'resident-enquiry' &&
