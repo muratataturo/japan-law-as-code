@@ -52,6 +52,12 @@ function isPublisher(u: URL) {
     !u.port &&
     (u.hostname.endsWith('.go.jp') ||
       u.hostname === 'www.pref.osaka.lg.jp' ||
+      u.hostname === 'www.city.kasumigaura.lg.jp' ||
+      u.hostname === 'www4.city.kanazawa.lg.jp' ||
+      u.hostname === 'www.city.himeji.lg.jp' ||
+      u.hostname === 'www.city.ikoma.lg.jp' ||
+      u.hostname === 'www.city.utsunomiya.lg.jp' ||
+      u.hostname === 'www.city.kagoshima.lg.jp' ||
       u.hostname === 'www.pref.ishikawa.lg.jp' ||
       u.hostname === 'www.city.sakaide.lg.jp' ||
       u.hostname === 'www.shouhiseikatu.metro.tokyo.lg.jp' ||

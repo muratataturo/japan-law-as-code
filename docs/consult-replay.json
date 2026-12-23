@@ -1,11 +1,11 @@
 {
   "format": "jp-law-consult-replay/v1",
   "base": "http://127.0.0.1:4173/",
-  "commit": "e459dc50319901900d79fadc3c80cd14a5f63f27",
+  "commit": "c6fa26c98335889f3ce592b0dead278fad3aa103",
   "engine": "5a6450052b53c563e12a4bd0828e8e2888493d5c2b96e2cfb0beee381c0553fd",
   "browserName": "chromium",
   "browser": "159.0.8154.113",
-  "checkedAt": "2026-12-23T11:08:46.167Z",
+  "checkedAt": "2026-12-23T11:45:38.405Z",
   "totals": {
     "receipt": 2404,
     "combination": 52,

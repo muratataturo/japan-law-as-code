@@ -166,7 +166,11 @@ export function selectRoadView(id: RoadGuideKey, q: string): keyof typeof roadVi
   }
   if (id === 'bike-vehicle' && definingBicycles(q)) return 'bicycle-definition'
   if (id === 'road-payment' && ticketProcess(q)) return 'ticket-overview'
-  if (id === 'road-signal' && /横断歩道|規制標示|速度制限|速度規制|制限速度|最高速度/.test(q))
+  if (
+    id === 'road-signal' &&
+    !/信号機|青信号/.test(q) &&
+    /横断歩道|規制標示|速度制限|速度規制|制限速度|最高速度/.test(q)
+  )
     return 'road-marking'
   if (id === 'road-control' && signalCycle.test(q)) return 'signal-time'
   if (id !== 'road-maintenance') return

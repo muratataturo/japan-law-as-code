@@ -3192,5 +3192,54 @@
     "sha256": "7bfcb3ce4d4862917f1468a857e5f6af9db67a66c01be07173bc233b08881c96",
     "bytes": 47755,
     "checked": "2026-12-23"
+  },
+  "kasumiSafety": {
+    "title": "かすみがうら市　交通安全施設の設置と横断歩道の窓口",
+    "url": "https://www.city.kasumigaura.lg.jp/page/page002584.html",
+    "sha256": "f35c6278c9e97ec0c69bc3f6f079c3ee31775054acb8fb4beadd933ba8615208",
+    "bytes": 20738,
+    "checked": "2026-12-23"
+  },
+  "kanazawaLines": {
+    "title": "金沢市　区画線の設置・修繕",
+    "url": "https://www4.city.kanazawa.lg.jp/soshikikarasagasu/dorokanrika/gyomuannai/10/10-1/28373.html",
+    "sha256": "86b0886e27e7e81252c7aa76ba46a5dfd70061853a3957e628d29179bd575784",
+    "bytes": 41897,
+    "checked": "2026-12-23"
+  },
+  "himejiLid": {
+    "title": "姫路市　市道の側溝にふたを設置するときの承認",
+    "url": "https://www.city.himeji.lg.jp/sangyo/0000027585.html",
+    "sha256": "d7febd252ad895b827f582bccad444c399c5e54330942ca9f9874e80e9562108",
+    "bytes": 74050,
+    "checked": "2026-12-23"
+  },
+  "ikomaTree": {
+    "title": "生駒市　民有地から道路に張り出した枝や倒木",
+    "url": "https://www.city.ikoma.lg.jp/0000030300.html",
+    "sha256": "6bdeacfbb73e3f8b9de6d7a0a8f5be0b985c9ad879bd4d00e648fef5afcd56c3",
+    "bytes": 41137,
+    "checked": "2026-12-23"
+  },
+  "utsunomiyaControl": {
+    "title": "宇都宮市　一時停止・一方通行などの交通規制の要望先",
+    "url": "https://www.city.utsunomiya.lg.jp/faq/anzen/anzen/1001948.html",
+    "sha256": "3baa251252a502c091626552a8771719db83a24a7d10a0ee8996efe7182be08d",
+    "bytes": 32076,
+    "checked": "2026-12-23"
+  },
+  "himejiStreet": {
+    "title": "姫路市　生活道路の新設・拡幅と自治会からの要望",
+    "url": "https://www.city.himeji.lg.jp/sangyo/0000001423.html",
+    "sha256": "959d4a8909d9cba89051773ef51afb0d4c6780d31191da6c6a3bba9dcb22f1a2",
+    "bytes": 69910,
+    "checked": "2026-12-23"
+  },
+  "kagoshimaLamp": {
+    "title": "鹿児島市　道路照明灯の不点灯や昼間点灯の連絡先",
+    "url": "https://www.city.kagoshima.lg.jp/faq-kankyomachizukuri/dourokanri/q8.html",
+    "sha256": "5f0e1f09e946074d2b2c876f976d588bb47e0735827aeca925769229276a4687",
+    "bytes": 19020,
+    "checked": "2026-12-23"
   }
 }

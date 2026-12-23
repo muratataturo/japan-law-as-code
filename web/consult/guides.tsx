@@ -13,25 +13,54 @@ import { downloadJson, External } from '../ui.tsx'
 import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
+import { officeIssues } from '../../src/consult/street-requests.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import { FirstYear, NoticeComparison, RefundTiming } from './resident-ledger.tsx'
 import './guides.css'
 
-function RoadOffice({ initial = 0 }: { initial?: number }) {
-  const [selected, pick] = useState(initial)
+function useOffice(topic: Guide) {
+  const [selection, change] = useState({ road: topic.initialOffice ?? 0, issue: topic.initialIssue ?? 0 })
+  return { selection, change }
+}
+type OfficeState = ReturnType<typeof useOffice>
+function guideKey(topic: Guide) {
+  return [topic.id, topic.view, topic.initialIssue, topic.initialOffice].join('/')
+}
+function RoadOffice({ office: { selection, change } }: { office: OfficeState }) {
+  const { road: selected, issue: reason } = selection
   return (
     <div className="road-office">
+      <label className="office-reason">
+        相談したいこと
+        <select
+          value={reason}
+          onChange={(event) => change({ ...selection, issue: Number(event.target.value) })}
+        >
+          {officeIssues.map(({ label }, index) => (
+            <option value={index} key={label}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
       <p>{officeNote}</p>
       <div role="group" aria-label="道路の種類">
         {roadOffices.map(({ label }, index) => (
-          <button key={label} type="button" aria-pressed={selected === index} onClick={() => pick(index)}>
+          <button
+            key={label}
+            type="button"
+            aria-pressed={selected === index}
+            onClick={() => change({ ...selection, road: index })}
+          >
             {label}
           </button>
         ))}
       </div>
       <p aria-live="polite" aria-atomic="true">
-        {roadOffices[selected].detail}
+        <strong>{roadOffices[selected].detail}</strong>
+        <span>{officeIssues[reason].detail}</span>
       </p>
+      <small>選んだ項目と相談先、全候補の説明を根拠と一緒に保存できます。</small>
     </div>
   )
 }
@@ -81,7 +110,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
     </fieldset>
   )
 }
-function Answer({ topic }: { topic: Guide }) {
+function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
   if (hasSteps(topic)) return <StepsBody topic={topic} />
   if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
@@ -162,11 +191,7 @@ function Answer({ topic }: { topic: Guide }) {
         </dl>
       </>
     )
-  return topic.id === 'road-office' ? (
-    <RoadOffice key={topic.initialOffice} initial={topic.initialOffice} />
-  ) : (
-    <p>{topic.answer}</p>
-  )
+  return topic.id === 'road-office' ? <RoadOffice office={office} /> : <p>{topic.answer}</p>
 }
 function SourceGroup({ label, show, children }: { label: string; show: boolean; children: ReactNode }) {
   if (!show) return <>{children}</>
@@ -219,12 +244,27 @@ function ArticleLinks({ refs }: { refs: string[] }) {
   )
 }
 
-function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) {
+function Basis({
+  topic,
+  preview = false,
+  selected,
+}: {
+  topic: Guide
+  preview?: boolean
+  selected?: OfficeState
+}) {
+  const own = useOffice(topic)
+  const office = selected ?? own
   const [state, status] = useState<'waiting' | 'done' | 'failed'>()
   async function save() {
     status('waiting')
     try {
-      const data = await guideRecord(topic.id, loadVolume, topic.view)
+      const data = await guideRecord(
+        topic.id,
+        loadVolume,
+        topic.view,
+        topic.id === 'road-office' ? office.selection : undefined,
+      )
       downloadJson(data, 'guide-' + topic.id)
       status('done')
     } catch {
@@ -233,7 +273,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
   }
   return (
     <div className="guide-basis">
-      {!preview && <Answer topic={topic} />}
+      {!preview && <Answer topic={topic} office={office} />}
       {topic.id === 'road-accident' ? (
         <>
           <ReportList />
@@ -287,6 +327,7 @@ function Basis({ topic, preview = false }: { topic: Guide; preview?: boolean }) 
 // In a mixed question the answer stays readable while the next input
 // and its choices remain in reach. Keep every link and the receipt here.
 function GuidePreview({ topic }: { topic: Guide }) {
+  const office = useOffice(topic)
   if (topic.id === 'road-accident')
     return (
       <details className="guide aid-brief" data-guide={topic.id}>
@@ -309,7 +350,11 @@ function GuidePreview({ topic }: { topic: Guide }) {
         <BookOpenText size={16} />
         {topic.title}
       </strong>
-      {list ? <p>{topic.answer.replace(checklistText(list), '')}</p> : <Answer topic={topic} />}
+      {list ? (
+        <p>{topic.answer.replace(checklistText(list), '')}</p>
+      ) : (
+        <Answer topic={topic} office={office} />
+      )}
       <details>
         <summary>
           <span>{list ? '確認リストと根拠' : '注意点と根拠'}</span>
@@ -317,12 +362,59 @@ function GuidePreview({ topic }: { topic: Guide }) {
           <ChevronDown size={16} />
         </summary>
         {list && <WorkPreparation key={list} name={list} />}
-        <Basis topic={topic} preview />
+        <Basis topic={topic} preview selected={office} />
       </details>
     </article>
   )
 }
 
+function GuideRow({
+  topic: g,
+  overview,
+  expanded,
+  update,
+}: {
+  topic: Guide
+  overview: boolean
+  expanded: boolean
+  update: () => void
+}) {
+  const office = useOffice(g)
+  const snippet = !overview
+    ? undefined
+    : hasPoints(g)
+      ? g.steps[0][1]
+      : g.id === 'road-office'
+        ? roadOffices[office.selection.road].detail
+        : ['road-signal', 'road-use', 'road-occupation', 'road-construction', 'road-maintenance'].includes(
+              g.id,
+            )
+          ? g.answer.match(/^[^。]+。/)?.[0]
+          : undefined
+  return (
+    <details
+      className={snippet ? 'guide street-brief' : 'guide'}
+      data-guide={g.id}
+      open={
+        overview
+          ? g.id === 'road-accident' ||
+            g.id === 'road-damage' ||
+            g.view === 'tax-compare' ||
+            g.view === 'bicycle-definition'
+          : expanded || undefined
+      }
+      onToggle={overview ? update : undefined}
+    >
+      <summary>
+        <BookOpenText size={17} />
+        <span>{g.title}</span>
+        <ChevronDown size={17} />
+        {snippet && <small className="street-snippet">{snippet}</small>}
+      </summary>
+      <Basis topic={g} selected={office} />
+    </details>
+  )
+}
 export function GuideList({
   items,
   expanded = false,
@@ -348,7 +440,7 @@ export function GuideList({
   if (preview && expanded && items.length === 1)
     return (
       <div className="guide-list">
-        <GuidePreview key={items[0].id + (items[0].view ?? '')} topic={items[0]} />
+        <GuidePreview key={guideKey(items[0])} topic={items[0]} />
       </div>
     )
   const overview =
@@ -383,28 +475,7 @@ export function GuideList({
         </div>
       )}
       {items.map((g) => (
-        <details
-          className={overview && hasPoints(g) ? 'guide street-brief' : 'guide'}
-          data-guide={g.id}
-          key={g.id + (g.view ?? '')}
-          open={
-            overview
-              ? g.id === 'road-accident' ||
-                g.id === 'road-damage' ||
-                g.view === 'tax-compare' ||
-                g.view === 'bicycle-definition'
-              : expanded || undefined
-          }
-          onToggle={overview ? update : undefined}
-        >
-          <summary>
-            <BookOpenText size={17} />
-            <span>{g.title}</span>
-            <ChevronDown size={17} />
-            {overview && hasPoints(g) && <small className="street-snippet">{g.steps[0][1]}</small>}
-          </summary>
-          <Basis topic={g} />
-        </details>
+        <GuideRow key={guideKey(g)} topic={g} overview={overview} expanded={!!expanded} update={update} />
       ))}
     </div>
   )
@@ -414,7 +485,23 @@ export function ComparedGuide({ record: r }: { record: GuideRecord }) {
     <div className="guide-view">
       <p className="verified-probe">案内文・資料情報と収録した根拠が一致しました</p>
       <h3>{r.guidance.title}</h3>
-      <p>{r.guidance.answer}</p>
+      {r.office ? (
+        <>
+          <div className="office-receipt">
+            <h4>
+              {r.office.category} · {r.office.purpose}
+            </h4>
+            <p>{r.office.contact}</p>
+            <p>{r.office.detail}</p>
+          </div>
+          <details>
+            <summary>ほかの選択肢を含む説明</summary>
+            <p>{r.guidance.answer}</p>
+          </details>
+        </>
+      ) : (
+        <p>{r.guidance.answer}</p>
+      )}
       <p>{r.guidance.limit}</p>
       <small>法令基準日 {r.asOf}　個別事案への当てはまりは確認していません。</small>
       {r.references.map((ref, i) => (
