@@ -22,6 +22,8 @@
 
 ## 初めて見る質問での検査
 
+[第9回の初回210問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth)では、対応可能・部分対応90問のうち判定と案内の一致は **33問**、入力まで一致したのは **31問**。対応外81問のうち9問で判定を誤って開始しました。[道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth/road)での判定・案内の一致は8/16問。[別件をつないだ45組](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth/pairs)で両方の入力まで一致したのは6組です。[取り違えの例と再現方法](docs/ninth-results.md)で不足した項目と実行時の根拠を確認できます。
+
 [第8回の別資料159問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth-confirm)では、判定か案内が役立つ65問のうち、最初に過不足なく選べたのは変更前14問、変更後 **20問** です。[道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth-confirm/road)は6/18問、[複合](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth-confirm/pairs)は3/19組。対象外94問で余計な案内が3問、案内だけで足りるのに計算を始めたのが8問ありました。[採点と限界](docs/eighth-confirm-results.md)・[再現手順](docs/eighth-replay.md)を公開しています。
 
 [第8回の初回393問](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth)は、期待した判定・案内の両方がそろったのが **36/108問**、対象外で自動開始したのが **22/285問** です。道路・交通は14/40問、別件をつないだ相談は14/76組で一致しました。[採点結果と内訳](docs/eighth-results.md)・[判定は一致したが入力を取り損ねた例](https://muratataturo.github.io/japan-law-as-code/#results/unknown/eighth/road/akita-100)・[事前に決めた採点方法](docs/eighth-labels.md)・[再現手順](docs/eighth-replay.md)を公開しています。確認用の別の159問は初回に含めていません。
