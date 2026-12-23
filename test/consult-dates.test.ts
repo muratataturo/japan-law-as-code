@@ -72,6 +72,19 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    ['jobenter', '入社日は令和8年4月1日。雇用保険の資格取得届の期限は？', { eventDay: '2026-04-01' }],
+    [
+      'jobexit',
+      '2026年3月31日退職。雇用保険の資格喪失届の期限は？',
+      { basis: 'leaving', eventDay: '2026-03-31' },
+    ],
+    ['jobshift', '2026年12月19日付で転勤。雇用保険の転勤届はいつまで？', { eventDay: '2026-12-19' }],
+    ['hirein', '社会保険の資格取得日は2026年4月1日。取得届はいつまで？', { eventDay: '2026-04-01' }],
+    [
+      'hireout',
+      '健康保険の資格喪失日は2026年4月1日。会社の喪失届はいつまで？',
+      { basis: 'lost', eventDay: '2026-04-01' },
+    ],
     ['careturn', '1961年4月1日生まれ。65歳になるので介護保険料は何月分から？', { born: '1961-04-01' }],
     ['parkday', '放置車両確認標章の取付日は2026年12月2日。30日目は？', { markedOn: '2026-12-02' }],
     ['nhistart', '2026年4月1日に扶養から外れた。国民健康保険に何日以内に入る？', { lostOn: '2026-04-01' }],
@@ -287,7 +300,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 98)
+  assert.equal(checked.size, 103)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

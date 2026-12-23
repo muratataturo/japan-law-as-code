@@ -256,7 +256,11 @@ export function salaryWarnings(text: string) {
     notices.push('年収に複数の候補があります。まず一つの年収を選び、結果から別の年収とも比較できます。')
   if (/月給|月収|毎月[0-9,千百万]|月々[0-9,千百万]|月額[0-9,千百万]/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
+  const paperOnly =
+    /(?:資格)?(?:取得|喪失|転勤|加入)届|離職証明書/.test(s) &&
+    !/保険料|社保料|社会保険(?:は|の|を|も)?(?:金額|いくら|試算|計算|内訳|負担)|天引|手取り/.test(s)
   if (
+    !paperOnly &&
     /社会保険(?:料)?(?!料?控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険|厚生年金|介護保険|雇用保険|社保(?:料)?(?:は|も|を)?いくら/.test(
       s,
     )
@@ -291,7 +295,11 @@ export function salaryFacts(text: string): Facts {
   if (text.length > 300) return {}
   const normalized = text.normalize('NFKC')
   if (/\d\s+\d/.test(normalized)) return {}
-  const s = salaryContext(normalized.replace(/\s/g, ''))
+  // A worker's preference about the separation slip does not qualify
+  // the salary. Keep the guard for 希望年収 and other hypothetical values.
+  const s = salaryContext(
+    normalized.replace(/\s/g, '').replace(/(離職票(?:の交付|の発行)?を)希望(?=し|する|せ)/g, '$1要望'),
+  )
   if (
     /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|(?:賞与|ボーナス)(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(
       s,

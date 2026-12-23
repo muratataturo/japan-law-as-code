@@ -6,8 +6,10 @@ import { parkingReplies } from './parking-inputs.ts'
 import { garageReplies } from './garage-inputs.ts'
 import { roadsideReplies } from './roadside-inputs.ts'
 import { cargoReplies } from './cargo-inputs.ts'
+import { employerIds } from '../router/employer.ts'
 import { copiesIds } from '../router/copies.ts'
 import { copiesReplies } from './copies-inputs.ts'
+import { employerReplies } from './employer-inputs.ts'
 import { lectureReplies } from './lecture-inputs.ts'
 import { licenceReplies } from './licence-inputs.ts'
 import { renewalAgeField, renewalReplies } from './renewal-inputs.ts'
@@ -28,6 +30,13 @@ import type { Facts, Rule, Field, Scalar } from '../engine.ts'
 // The declared fields and the stored record stay unchanged. Only display the active unit in the editor.
 export function entryField(rule: Rule, key: string, facts: Facts): Field {
   const field = rule.fields[key]
+  if (
+    (rule.id === 'jobexit' || rule.id === 'hireout') &&
+    key === 'eventDay' &&
+    facts.basis &&
+    facts.basis !== 'review'
+  )
+    return { ...field, label: facts.basis === 'leaving' ? '退職日' : '資格喪失日' }
   if (field?.type === 'integer' && field.unit === 'bp') return { ...field, label: '契約年率' }
   if (rule.id === 'period' && key === 'amount' && field.type === 'integer' && facts.unit) {
     const units = rule.fields.unit
@@ -55,6 +64,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(roadsideReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(cargoReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(copiesReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(employerReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(lectureReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(licenceReplies, rule.id + '.' + key)) return true
   if (renewalAgeField(rule.id, key) || Object.hasOwn(renewalReplies, rule.id + '.' + key)) return true
@@ -108,7 +118,15 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     rule.id === 'svcfee' && changed && (key === 'service' || key === 'phase')
       ? ['servicePrice', 'monthFee', 'supplied', 'applicability']
       : []
-  if (copiesIds.has(rule.id)) {
+  if (
+    employerIds.has(rule.id) &&
+    changed &&
+    key === 'basis' &&
+    facts.eventDay !== undefined &&
+    (rule.id === 'jobexit' || rule.id === 'hireout' || value === 'review')
+  )
+    cleared.push('eventDay')
+  if (copiesIds.has(rule.id) || employerIds.has(rule.id)) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   cleared.push(...discardedCargo(rule.id, facts, key, changed))

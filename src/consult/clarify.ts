@@ -22,6 +22,7 @@ export type Clarification = {
     | 'pension-period'
     | 'slip'
     | 'care-work'
+    | 'employer'
     | 'certificate'
   prompt: string
   detail: string
@@ -151,6 +152,56 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^(?:被保険者)?(?:資格)?(?:取得|喪失)届(?:の提出先|の期限|の提出期限|はいつまで|について|について教えて)?[。?]*$/.test(
+      q,
+    )
+  ) {
+    const end = q.includes('喪失'),
+      subject = end ? '資格喪失届' : '資格取得届'
+    const aim = q.includes('提出先') ? 'の提出先を知りたい' : 'の提出期限を知りたい'
+    return {
+      subject: 'employer',
+      prompt: subject + 'はどの保険についてですか？',
+      detail: '会社が提出する届出を確認します。個人番号や被保険者番号は不要です。',
+      options: [
+        { label: '雇用保険', hint: 'ハローワークに出す届出', question: '雇用保険の' + subject + aim },
+        {
+          label: '健康保険・厚生年金',
+          hint: '年金事務所などに出す届出',
+          question: '健康保険と厚生年金の' + subject + aim,
+        },
+      ],
+    }
+  }
+  if (
+    /^(?:雇用保険の?)?(?:離職票|離職証明書)(?:のこと|の手続き?|について|の相談|を教えて|について教えて)?[。?]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'employer',
+      prompt: '離職票について何を確認しますか？',
+      detail: '会社側の手続と、退職した方の相談を分けます。',
+      options: [
+        { label: '離職票が届かない', hint: '本人からの確認先', question: '離職票が届かないときはどうする？' },
+        {
+          label: '書類の違い',
+          hint: '離職票・離職証明書・退職証明書',
+          question: '離職票と離職証明書、退職証明書の違いは？',
+        },
+        {
+          label: '会社が添付する条件',
+          hint: '本人の希望と離職時の年齢',
+          question: '離職証明書を添付しなければならない条件は？',
+        },
+        {
+          label: '後から必要になった',
+          hint: '提出済みかどうかを確認',
+          question: '離職票が後から必要になったので離職証明書を請求したい',
+        },
+      ],
+    }
   if (
     /^(?:住民票(?:の写し)?|除票(?:の写し)?|戸籍(?:謄本)?|広域交付|住民票と戸籍)(?:のこと|の手続き?|を取る|の取り方)?(?:について|の相談|を教えて|を知りたい|が必要|について知りたい|について教えて)?[。?]*$/.test(
       q,

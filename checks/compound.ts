@@ -2105,6 +2105,131 @@ export const roadsideExamples: ConsultExample[] = [
   },
 ]
 
+export const employerExamples: ConsultExample[] = [
+  {
+    question: '2026年4月1日入社。雇用保険と社会保険の取得届はいつまで？',
+    expected: ['jobenter', 'hirein'],
+    fields: {
+      jobenter: { basis: null, eventDay: '2026-04-01' },
+      hirein: { basis: null, eventDay: '2026-04-01' },
+    },
+  },
+  {
+    question: '2026年3月31日退職。雇用保険と社会保険の喪失届はいつまで？',
+    expected: ['jobexit', 'hireout'],
+    fields: {
+      jobexit: { basis: 'leaving', eventDay: '2026-03-31' },
+      hireout: { basis: 'leaving', eventDay: '2026-03-31' },
+    },
+  },
+  {
+    question: '雇用保険の資格取得届と社会保険の資格喪失届の期限',
+    expected: ['jobenter', 'hireout'],
+    fields: { jobenter: { basis: null, eventDay: null }, hireout: { basis: null, eventDay: null } },
+  },
+  {
+    question: '健康保険の資格取得届と雇用保険の資格喪失届の期限',
+    expected: ['hirein', 'jobexit'],
+    fields: { hirein: { basis: null, eventDay: null }, jobexit: { basis: null, eventDay: null } },
+  },
+  {
+    question: '事業主による雇用保険と社会保険の資格取得届、資格喪失届の期限を比較したい',
+    expected: ['jobenter', 'jobexit', 'hirein', 'hireout'],
+    fields: {
+      jobenter: { basis: null, eventDay: null },
+      jobexit: { basis: null, eventDay: null },
+      hirein: { basis: null, eventDay: null },
+      hireout: { basis: null, eventDay: null },
+    },
+  },
+  {
+    question: '雇用保険の取得と喪失の期限は？',
+    expected: ['jobenter', 'jobexit'],
+    fields: { jobenter: { basis: null, eventDay: null }, jobexit: { basis: null, eventDay: null } },
+  },
+  {
+    question: '健康保険の取得届と喪失届の提出期限はいつですか',
+    expected: ['hirein', 'hireout'],
+    fields: { hirein: { basis: null, eventDay: null }, hireout: { basis: null, eventDay: null } },
+  },
+  {
+    question: '雇用保険の喪失届はいつまでで、本人が離職票を希望しないとき、離職証明書を添付しますか？',
+    expected: ['jobexit', 'jobletter'],
+    fields: { jobexit: { basis: null, eventDay: null }, jobletter: { request: 'decline', age: null } },
+  },
+  {
+    question: '雇用保険の資格喪失届はいつまで？離職証明書を提出済みでも後日の請求に応じますか？',
+    expected: ['jobexit', 'jobletter'],
+    fields: { jobexit: { basis: null, eventDay: null }, jobletter: { request: null, age: null } },
+  },
+  {
+    question: '雇用保険の転勤届の期限と社会保険の資格取得届の提出期限',
+    expected: ['jobshift', 'hirein'],
+    fields: { jobshift: { basis: null, eventDay: null }, hirein: { basis: null, eventDay: null } },
+  },
+  {
+    question: '転勤日は2026年4月1日。雇用保険の転勤届と、社会保険の資格取得届の提出期限',
+    expected: ['jobshift', 'hirein'],
+    fields: { jobshift: { basis: null, eventDay: '2026-04-01' }, hirein: { basis: null, eventDay: null } },
+  },
+  {
+    question: '年収5000万の税金と、離職時59歳で本人が離職票を希望しない場合に離職証明書は必要？',
+    expected: ['salary', 'jobletter'],
+    fields: { jobletter: { request: 'decline', age: 59 } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万のそれぞれの税金、雇用保険の資格取得届の期限も教えて',
+    expected: ['salary', 'jobenter'],
+    fields: { jobenter: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と雇用保険の喪失届の提出期限は？',
+    expected: ['salary', 'jobexit'],
+    fields: { jobexit: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と雇用保険の転勤届の提出先を知りたい',
+    expected: ['salary', 'jobshift'],
+    fields: { jobshift: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の所得税と住民税、健康保険の取得届の期限を知りたい',
+    expected: ['salary', 'hirein'],
+    fields: { hirein: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金と厚生年金の資格喪失届の提出期限は？',
+    expected: ['salary', 'hireout'],
+    fields: { hireout: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+  {
+    question: '2026年4月1日入社。雇用保険と健康保険の資格取得届の期限、離職証明書の添付条件をそれぞれ教えて',
+    expected: ['jobenter', 'hirein', 'jobletter'],
+    fields: {
+      jobenter: { basis: null, eventDay: '2026-04-01' },
+      hirein: { basis: null, eventDay: '2026-04-01' },
+      jobletter: { request: null, age: null },
+    },
+  },
+  {
+    question: '雇用保険の資格喪失日は2026年4月1日、喪失届はいつまで？ 社会保険の資格取得届も知りたい',
+    expected: ['jobexit', 'hirein'],
+    fields: { jobexit: { basis: null, eventDay: null }, hirein: { basis: null, eventDay: null } },
+  },
+  {
+    question: '年収5000万の税金と、社員の雇用保険と社会保険の資格取得届はいつまでですか',
+    expected: ['salary', 'jobenter', 'hirein'],
+    fields: { jobenter: { basis: null, eventDay: null }, hirein: { basis: null, eventDay: null } },
+    gross: 50000000,
+  },
+]
+
 export const copiesExamples: ConsultExample[] = [
   {
     question: '住民票の広域交付と戸籍謄本の広域交付を利用したい',
@@ -8624,6 +8749,7 @@ export const compoundExamples = [
   ...parkingExamples,
   ...garageExamples,
   ...roadsideExamples,
+  ...employerExamples,
   ...copiesExamples,
   ...cargoExamples,
   ...householdsExamples,

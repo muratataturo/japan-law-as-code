@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　320ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　326ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2982 件のうち、出典付きは 746 件です。公的設例 60 件、公的資料を基に設定した例 635 件、公表事例を再構成した例 51 件に分かれます。残り 2236 件は独自に作成しました。出典と補足資料は計 344 点です。
-- 収録した 2279 項のうち 1006 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 10,738,828 件には、項目の欠落 12,005 件、入力エラー 260,687 件、個別確認 425,162 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 582 件です。TypeScript との比較は 2,528,893 行、延べ 2,770,176 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 552 種類中 552 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3069 件のうち、出典付きは 769 件です。公的設例 60 件、公的資料を基に設定した例 658 件、公表事例を再構成した例 51 件に分かれます。残り 2300 件は独自に作成しました。出典と補足資料は計 351 点です。
+- 収録した 2345 項のうち 1030 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 10,764,262 件には、項目の欠落 12,017 件、入力エラー 260,760 件、個別確認 425,252 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 598 件です。TypeScript との比較は 2,544,367 行、延べ 2,785,650 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 572 種類中 572 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -213,6 +213,45 @@
 | [クーリング・オフ後の費用](https://muratataturo.github.io/japan-law-as-code/#rule/coolcost) | [特定商取引に関する法律第9条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.9.4) | [4 / 12](#coolcost) | [40](https://muratataturo.github.io/japan-law-as-code/#results/rule/coolcost) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/coolcost) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/coolcost) |
 | [一方的に届いた商品の返還請求](https://muratataturo.github.io/japan-law-as-code/#rule/unordered) | [特定商取引に関する法律第59条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/sale.59.1) | [2 / 12](#unordered) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/unordered) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unordered) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unordered) |
 
+### 雇用保険
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [雇用保険の資格取得届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/jobenter) | [雇用保険法施行規則第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.6.1) | [4 / 15](#jobenter) | [2,201](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobenter) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobenter) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobenter) |
+| [雇用保険の資格喪失届の期限](https://muratataturo.github.io/japan-law-as-code/#rule/jobexit) | [雇用保険法施行規則第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.7.1) | [5 / 17](#jobexit) | [4,394](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobexit) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobexit) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobexit) |
+| [雇用保険の転勤届の期限と提出先](https://muratataturo.github.io/japan-law-as-code/#rule/jobshift) | [雇用保険法施行規則第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.13.1) | [3 / 15](#jobshift) | [2,203](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobshift) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobshift) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobshift) |
+| [離職票のための離職証明書の添付と後日の請求](https://muratataturo.github.io/japan-law-as-code/#rule/jobletter) | [雇用保険法施行規則第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.7.1) | [4 / 13](#jobletter) | [180](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobletter) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobletter) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobletter) |
+| [雇用保険の加入条件](https://muratataturo.github.io/japan-law-as-code/#rule/jobcover) | [雇用保険法第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.6.1) | [1 / 6](#jobcover) | [226,878](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobcover) |
+| [被保険者期間の1か月](https://muratataturo.github.io/japan-law-as-code/#rule/jobmonth) | [雇用保険法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.14.1) | [1 / 8](#jobmonth) | [384,079](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobmonth) |
+| [失業給付の受給資格期間](https://muratataturo.github.io/japan-law-as-code/#rule/jobqual) | [雇用保険法第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.13.1) | [1 / 8](#jobqual) | [665](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobqual) |
+| [基本手当の待期](https://muratataturo.github.io/japan-law-as-code/#rule/jobwait) | [雇用保険法第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.21.1) | [1 / 5](#jobwait) | [1,468](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobwait) |
+| [基本手当の所定給付日数](https://muratataturo.github.io/japan-law-as-code/#rule/jobdays) | [雇用保険法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.22.1) | [2 / 8](#jobdays) | [25,953](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobdays) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobdays) |
+| [高年齢求職者給付金](https://muratataturo.github.io/japan-law-as-code/#rule/jobsenior) | [雇用保険法第37条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.37_4.1) | [1 / 6](#jobsenior) | [42,105](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobsenior) |
+| [育児・介護休業給付の加入月数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitqual) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitqual) | [94](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitqual) |
+| [育児休業給付の年齢による最終日](https://muratataturo.github.io/japan-law-as-code/#rule/benefitend) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitend) | [35,076](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitend) |
+| [育児・介護休業給付の支給日数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitdays) | [雇用保険法第61条の7第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6) | [1 / 7](#benefitdays) | [24,172](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitdays) |
+| [育休給付と休業中の就業時間](https://muratataturo.github.io/japan-law-as-code/#rule/childwork) | [雇用保険法施行規則第101条の22第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_22.1) | [1 / 7](#childwork) | [425](https://muratataturo.github.io/japan-law-as-code/#results/rule/childwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childwork) |
+| [出生時育児休業給付の就業上限](https://muratataturo.github.io/japan-law-as-code/#rule/birthwork) | [雇用保険法施行規則第101条の31第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_31.1) | [1 / 9](#birthwork) | [11,496](https://muratataturo.github.io/japan-law-as-code/#results/rule/birthwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/birthwork) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/birthwork) |
+| [介護休業給付の就業日数](https://muratataturo.github.io/japan-law-as-code/#rule/carework) | [雇用保険法施行規則第101条の16第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_16.1) | [1 / 6](#carework) | [1,104](https://muratataturo.github.io/japan-law-as-code/#results/rule/carework) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carework) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carework) |
+| [育児休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/leavepay) | [雇用保険法第61条の7第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6) | [3 / 11](#leavepay) | [42,793](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavepay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavepay) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavepay) |
+| [出生時育児休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/birthpay) | [雇用保険法第61条の8第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_8.4) | [2 / 7](#birthpay) | [3,254](https://muratataturo.github.io/japan-law-as-code/#results/rule/birthpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/birthpay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/birthpay) |
+| [出生後休業支援給付金の上乗せ](https://muratataturo.github.io/japan-law-as-code/#rule/supportpay) | [雇用保険法第61条の10第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_10.6) | [1 / 7](#supportpay) | [4,410](https://muratataturo.github.io/japan-law-as-code/#results/rule/supportpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/supportpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/supportpay) |
+| [介護休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/carepay) | [雇用保険法第61条の4第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_4.4) | [1 / 6](#carepay) | [3,584](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepay) |
+| [育児時短就業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/shortpay) | [雇用保険法第61条の12第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_12.6) | [3 / 10](#shortpay) | [48,190](https://muratataturo.github.io/japan-law-as-code/#results/rule/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/shortpay) |
+| [初回の育児休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/leavefile) | [雇用保険法施行規則第101条の30第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_30.1) | [1 / 7](#leavefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavefile) |
+| [介護休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/carefile) | [雇用保険法施行規則第101条の19第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_19.1) | [1 / 6](#carefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/carefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carefile) |
+
+### 社会保険
+
+| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [健康保険・厚生年金の資格取得届の期間](https://muratataturo.github.io/japan-law-as-code/#rule/hirein) | [健康保険法施行規則第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/healthRules.24.1) | [3 / 13](#hirein) | [5,488](https://muratataturo.github.io/japan-law-as-code/#results/rule/hirein) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hirein) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hirein) |
+| [健康保険・厚生年金の資格喪失日と届出期間](https://muratataturo.github.io/japan-law-as-code/#rule/hireout) | [健康保険法施行規則第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/healthRules.29.1) | [4 / 14](#hireout) | [10,968](https://muratataturo.github.io/japan-law-as-code/#results/rule/hireout) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hireout) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hireout) |
+| [育休中の月額保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/leavepremium) | [健康保険法第159条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159.1) | [1 / 9](#leavepremium) | [24,901](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavepremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavepremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavepremium) |
+| [育休中の賞与保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/leavebonus) | [厚生年金保険法第81条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.81_2.1) | [1 / 8](#leavebonus) | [98,837](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavebonus) |
+| [産休中の保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/motherpremium) | [健康保険法第159条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159_3.1) | [1 / 5](#motherpremium) | [24,901](https://muratataturo.github.io/japan-law-as-code/#results/rule/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/motherpremium) |
+| [養育期間の年金特例を遡れる月](https://muratataturo.github.io/japan-law-as-code/#rule/carepension) | [厚生年金保険法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.26.1) | [1 / 7](#carepension) | [22,705](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepension) |
+
 ### 道路交通
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
@@ -374,39 +413,6 @@
 | [年金の定期振込日](https://muratataturo.github.io/japan-law-as-code/#rule/pensionpay) | [国民年金法第18条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.3) | [1 / 6](#pensionpay) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionpay) |
 | [国民年金の納付期限](https://muratataturo.github.io/japan-law-as-code/#rule/pensiondue) | [国民年金法第91条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.91.1) | [1 / 6](#pensiondue) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensiondue) |
 | [国民年金の保険料](https://muratataturo.github.io/japan-law-as-code/#rule/pensionfee) | [国民年金法第87条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.87.3) | [2 / 6](#pensionfee) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionfee) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionfee) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionfee) |
-
-### 雇用保険
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [雇用保険の加入条件](https://muratataturo.github.io/japan-law-as-code/#rule/jobcover) | [雇用保険法第6条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.6.1) | [1 / 6](#jobcover) | [226,878](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobcover) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobcover) |
-| [被保険者期間の1か月](https://muratataturo.github.io/japan-law-as-code/#rule/jobmonth) | [雇用保険法第14条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.14.1) | [1 / 8](#jobmonth) | [384,079](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobmonth) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobmonth) |
-| [失業給付の受給資格期間](https://muratataturo.github.io/japan-law-as-code/#rule/jobqual) | [雇用保険法第13条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.13.1) | [1 / 8](#jobqual) | [665](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobqual) |
-| [基本手当の待期](https://muratataturo.github.io/japan-law-as-code/#rule/jobwait) | [雇用保険法第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.21.1) | [1 / 5](#jobwait) | [1,468](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobwait) |
-| [基本手当の所定給付日数](https://muratataturo.github.io/japan-law-as-code/#rule/jobdays) | [雇用保険法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.22.1) | [2 / 8](#jobdays) | [25,953](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobdays) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobdays) |
-| [高年齢求職者給付金](https://muratataturo.github.io/japan-law-as-code/#rule/jobsenior) | [雇用保険法第37条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.37_4.1) | [1 / 6](#jobsenior) | [42,105](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobsenior) |
-| [育児・介護休業給付の加入月数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitqual) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitqual) | [94](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitqual) |
-| [育児休業給付の年齢による最終日](https://muratataturo.github.io/japan-law-as-code/#rule/benefitend) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitend) | [35,076](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitend) |
-| [育児・介護休業給付の支給日数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitdays) | [雇用保険法第61条の7第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6) | [1 / 7](#benefitdays) | [24,172](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitdays) |
-| [育休給付と休業中の就業時間](https://muratataturo.github.io/japan-law-as-code/#rule/childwork) | [雇用保険法施行規則第101条の22第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_22.1) | [1 / 7](#childwork) | [425](https://muratataturo.github.io/japan-law-as-code/#results/rule/childwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/childwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/childwork) |
-| [出生時育児休業給付の就業上限](https://muratataturo.github.io/japan-law-as-code/#rule/birthwork) | [雇用保険法施行規則第101条の31第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_31.1) | [1 / 9](#birthwork) | [11,496](https://muratataturo.github.io/japan-law-as-code/#results/rule/birthwork) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/birthwork) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/birthwork) |
-| [介護休業給付の就業日数](https://muratataturo.github.io/japan-law-as-code/#rule/carework) | [雇用保険法施行規則第101条の16第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_16.1) | [1 / 6](#carework) | [1,104](https://muratataturo.github.io/japan-law-as-code/#results/rule/carework) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carework) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carework) |
-| [育児休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/leavepay) | [雇用保険法第61条の7第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6) | [3 / 11](#leavepay) | [42,793](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavepay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavepay) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavepay) |
-| [出生時育児休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/birthpay) | [雇用保険法第61条の8第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_8.4) | [2 / 7](#birthpay) | [3,254](https://muratataturo.github.io/japan-law-as-code/#results/rule/birthpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/birthpay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/birthpay) |
-| [出生後休業支援給付金の上乗せ](https://muratataturo.github.io/japan-law-as-code/#rule/supportpay) | [雇用保険法第61条の10第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_10.6) | [1 / 7](#supportpay) | [4,410](https://muratataturo.github.io/japan-law-as-code/#results/rule/supportpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/supportpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/supportpay) |
-| [介護休業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/carepay) | [雇用保険法第61条の4第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_4.4) | [1 / 6](#carepay) | [3,584](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepay) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepay) |
-| [育児時短就業給付金の金額](https://muratataturo.github.io/japan-law-as-code/#rule/shortpay) | [雇用保険法第61条の12第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_12.6) | [3 / 10](#shortpay) | [48,190](https://muratataturo.github.io/japan-law-as-code/#results/rule/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/shortpay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/shortpay) |
-| [初回の育児休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/leavefile) | [雇用保険法施行規則第101条の30第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_30.1) | [1 / 7](#leavefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavefile) |
-| [介護休業給付の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/carefile) | [雇用保険法施行規則第101条の19第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.101_19.1) | [1 / 6](#carefile) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/carefile) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carefile) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carefile) |
-
-### 社会保険
-
-| ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
-| --- | --- | ---: | ---: | ---: | ---: |
-| [育休中の月額保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/leavepremium) | [健康保険法第159条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159.1) | [1 / 9](#leavepremium) | [24,901](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavepremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavepremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavepremium) |
-| [育休中の賞与保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/leavebonus) | [厚生年金保険法第81条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.81_2.1) | [1 / 8](#leavebonus) | [98,837](https://muratataturo.github.io/japan-law-as-code/#results/rule/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/leavebonus) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/leavebonus) |
-| [産休中の保険料の免除](https://muratataturo.github.io/japan-law-as-code/#rule/motherpremium) | [健康保険法第159条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.159_3.1) | [1 / 5](#motherpremium) | [24,901](https://muratataturo.github.io/japan-law-as-code/#results/rule/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/motherpremium) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/motherpremium) |
-| [養育期間の年金特例を遡れる月](https://muratataturo.github.io/japan-law-as-code/#rule/carepension) | [厚生年金保険法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employeePension.26.1) | [1 / 7](#carepension) | [22,705](https://muratataturo.github.io/japan-law-as-code/#results/rule/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/carepension) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/carepension) |
 
 ### 家族
 
@@ -865,6 +871,78 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### jobenter
+
+**雇用保険の資格取得届の期限**　[実装](../src/rules/employer.ts#L99)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.6.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+
+事業主が管轄のハローワークに行う通常の届出です。日雇・特例・遡及処理や加入の可否、個々の受理日は扱いません。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobenter-april)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobenter-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobenter-invalid)
+- 出典付きの例　[4月1日に資格を取得。翌月10日は日曜](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobenter-april)　[参照資料](https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html)
+- 生成方法　毎日の資格取得に対して翌月10日を別に生成。内閣府CSVと曜日・年末年始から逆順に作った開庁日表と照合。
+- 各区分の件数と先頭の入力　[計算結果 2,160](https://muratataturo.github.io/japan-law-as-code/#probe/jobenter/1)　[個別確認 33](https://muratataturo.github.io/japan-law-as-code/#probe/jobenter/2161)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/jobenter/2194)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/jobenter/2195)
+- Lean 照合 2,191 回　[emp_tenth_days](../proofs/JapanLaw.lean#L4143)　[emp_open](../proofs/JapanLaw.lean#L4145)　[emp_calendar_end](../proofs/JapanLaw.lean#L4150)
+
+### jobexit
+
+**雇用保険の資格喪失届の期限**　[実装](../src/rules/employer.ts#L129)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+
+通常の退職か、資格を喪失した日が確定した場合。事業主が管轄のハローワークに行う通常の届出です。日雇・特例・遡及処理や加入の可否、個々の受理日は扱いません。
+
+- 公開ログ 17件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobexit-march)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobexit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobexit-invalid)
+- 出典付きの例　[3月末に退職。10日目が土曜](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobexit-march)　[参照資料](https://jsite.mhlw.go.jp/nagasaki-roudoukyoku/content/contents/no50-25122201.pdf#page=2)
+- 生成方法　退職日と喪失日の2経路を全日付で比較。1日目を定め、9を足して開庁日表を参照。
+- 各区分の件数と先頭の入力　[計算結果 4,355](https://muratataturo.github.io/japan-law-as-code/#probe/jobexit/1)　[個別確認 31](https://muratataturo.github.io/japan-law-as-code/#probe/jobexit/2179)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/jobexit/4387)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/jobexit/4388)
+- Lean 照合 4,382 回　[emp_ten_inclusive](../proofs/JapanLaw.lean#L4135)　[emp_retirement_shift](../proofs/JapanLaw.lean#L4137)　[emp_retirement_match](../proofs/JapanLaw.lean#L4139)　[emp_retirement_first](../proofs/JapanLaw.lean#L4141)　[emp_open](../proofs/JapanLaw.lean#L4145)　[emp_calendar_end](../proofs/JapanLaw.lean#L4150)　[emp_from_known_loss](../proofs/JapanLaw.lean#L4153)
+
+### jobshift
+
+**雇用保険の転勤届の期限と提出先**　[実装](../src/rules/employer.ts#L177)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.13.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+
+同じ事業主の下で雇用保険の事業所を移ったとき。事業主が管轄のハローワークに行う通常の届出です。日雇・特例・遡及処理や加入の可否、個々の受理日は扱いません。
+
+- 公開ログ 15件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobshift-april)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobshift-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobshift-invalid)
+- 出典付きの例　[4月1日付で他の適用事業所に転勤](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobshift-april)　[参照資料](https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html)
+- 生成方法　転勤日を全日付で動かし、開庁日表に照合。同一事業所で不要な日付を指定すれば拒否。
+- 各区分の件数と先頭の入力　[条件に届かない 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobshift/2194)　[計算結果 2,178](https://muratataturo.github.io/japan-law-as-code/#probe/jobshift/1)　[個別確認 15](https://muratataturo.github.io/japan-law-as-code/#probe/jobshift/2179)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/jobshift/2196)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/jobshift/2195)
+- Lean 照合 2,192 回　[emp_ten_inclusive](../proofs/JapanLaw.lean#L4135)　[emp_open](../proofs/JapanLaw.lean#L4145)　[emp_calendar_end](../proofs/JapanLaw.lean#L4150)
+
+### jobletter
+
+**離職票のための離職証明書の添付と後日の請求**　[実装](../src/rules/employer.ts#L228)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employmentRules.7.1)　[e-Gov](https://laws.e-gov.go.jp/law/350M50002000003/20261022_508M60000100149)　[一覧へ](#ルールから探す)
+
+通常の離職に伴う雇用保険の資格喪失届と、本人からの後日の求め。特別な添付省略・遡及処理や再交付、労基法上の退職証明書は扱いません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobletter-want)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobletter-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobletter-invalid)
+- 出典付きの例　[離職時58歳で不要と明示](https://muratataturo.github.io/japan-law-as-code/#logs/public/jobletter-before)　[参照資料](https://jsite.mhlw.go.jp/saitama-roudoukyoku/content/contents/002510667.pdf#page=7)
+- 生成方法　本人が希望しないときの全年齢と、希望・明示なし・提出前後の表を照合。不要な年齢の混入を拒否。
+- 各区分の件数と先頭の入力　[計算結果 135](https://muratataturo.github.io/japan-law-as-code/#probe/jobletter/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobletter/164)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/jobletter/172)　[入力エラー 42](https://muratataturo.github.io/japan-law-as-code/#probe/jobletter/133)
+- Lean 照合 136 回　[emp_omit_iff](../proofs/JapanLaw.lean#L4163)　[emp_required](../proofs/JapanLaw.lean#L4166)　[emp_58_59](../proofs/JapanLaw.lean#L4168)　[emp_later](../proofs/JapanLaw.lean#L4170)
+
+### hirein
+
+**健康保険・厚生年金の資格取得届の期間**　[実装](../src/rules/employer.ts#L381)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/healthRules.24.1)　[e-Gov](https://laws.e-gov.go.jp/law/215M10000008036/20261028_508M60000100151)　[一覧へ](#ルールから探す)
+
+適用事業所の通常の被用者に関する健康保険・厚生年金の届出を扱います。該当する制度の資格と届出義務を確認済みとし、船員、任意継続、同日得喪、年齢到達や特例を除きます。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/hirein-april)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/hirein-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/hirein-invalid)
+- 出典付きの例　[4月1日に資格を取得](https://muratataturo.github.io/japan-law-as-code/#logs/public/hirein-april)　[参照資料](https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html)
+- 生成方法　15年分の日付を通算日に置き換え、取得当日を数える場合と数えない場合の5日目を比較。
+- 各区分の件数と先頭の入力　[計算結果 5,477](https://muratataturo.github.io/japan-law-as-code/#probe/hirein/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/hirein/5478)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/hirein/5481)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/hirein/5482)
+- Lean 照合 2,191 回　[emp_five_first](../proofs/JapanLaw.lean#L4155)　[emp_five_next](../proofs/JapanLaw.lean#L4157)　[emp_five_compare](../proofs/JapanLaw.lean#L4159)
+
+### hireout
+
+**健康保険・厚生年金の資格喪失日と届出期間**　[実装](../src/rules/employer.ts#L412)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/healthRules.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/215M10000008036/20261028_508M60000100151)　[一覧へ](#ルールから探す)
+
+適用事業所の通常の被用者に関する健康保険・厚生年金の届出を扱います。該当する制度の資格と届出義務を確認済みとし、船員、任意継続、同日得喪、年齢到達や特例を除きます。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/hireout-march)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/hireout-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/hireout-invalid)
+- 出典付きの例　[3月末に退職し4月1日に資格喪失](https://muratataturo.github.io/japan-law-as-code/#logs/public/hireout-march)　[参照資料](https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html)
+- 生成方法　退職と喪失の2経路。世紀末を含む15年分の暦日を通算日から逆算。
+- 各区分の件数と先頭の入力　[計算結果 10,953](https://muratataturo.github.io/japan-law-as-code/#probe/hireout/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/hireout/5477)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/hireout/10961)　[入力エラー 6](https://muratataturo.github.io/japan-law-as-code/#probe/hireout/10962)
+- Lean 照合 4,382 回　[emp_five_first](../proofs/JapanLaw.lean#L4155)　[emp_five_next](../proofs/JapanLaw.lean#L4157)　[emp_five_compare](../proofs/JapanLaw.lean#L4159)　[emp_five_exit](../proofs/JapanLaw.lean#L4161)
 
 ### copyrequest
 

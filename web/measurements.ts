@@ -448,6 +448,37 @@ const amounts: Record<string, Row> = {
   },
   copywide: { widePossible: ['住民票の広域交付の基本条件', '条件'] },
   familywide: { widePossible: ['戸籍の広域交付の基本条件', '条件'] },
+  jobenter: {
+    acquired: ['資格取得日', '日付'],
+    nominal: ['繰越前の末日', '日付'],
+    deadline: ['通常の届出期限', '日付'],
+  },
+  jobexit: {
+    lost: ['資格喪失日', '日付'],
+    firstDay: ['1日目', '日付'],
+    nominal: ['繰越前の末日', '日付'],
+    deadline: ['通常の届出期限', '日付'],
+  },
+  jobshift: {
+    firstDay: ['1日目', '日付'],
+    nominal: ['繰越前の末日', '日付'],
+    deadline: ['通常の届出期限', '日付'],
+    transfer: ['別の事業所への転勤', '条件'],
+  },
+  jobletter: {
+    attach: ['資格喪失届への添付が必要', '条件'],
+    provide: ['後日の請求に対する証明書の交付義務', '条件'],
+  },
+  hirein: {
+    event: ['資格取得日', '日付'],
+    included: ['初日算入なら5日目（休日調整前）', '日付'],
+    excluded: ['初日不算入なら5日目（休日調整前）', '日付'],
+  },
+  hireout: {
+    event: ['資格喪失日', '日付'],
+    included: ['初日算入なら5日目（休日調整前）', '日付'],
+    excluded: ['初日不算入なら5日目（休日調整前）', '日付'],
+  },
   lessonready: { ready: ['オンラインの主な条件', '条件'] },
   lessontime: { minutes: ['通常の講習時間', '分'] },
   lessonafter: { completed: ['講習の完了を確認', '条件'] },

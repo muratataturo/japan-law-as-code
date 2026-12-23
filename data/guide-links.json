@@ -1894,5 +1894,25 @@
   "copyPurpose": {
     "title": "文京区　第三者請求の理由と確認書類",
     "url": "https://www.city.bunkyo.lg.jp/b013/p000199.html"
+  },
+  "noticeDesk": {
+    "title": "厚生労働省　雇用保険の届出先・期間・確認書類",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/koyouhoken/tetsuduki_ichiran01.html"
+  },
+  "noticeCheck": {
+    "title": "ハローワーク名古屋中　離職票が届かないときの確認先",
+    "url": "https://jsite.mhlw.go.jp/aichi-hellowork/list/naka/faq.html"
+  },
+  "noticeStart": {
+    "title": "日本年金機構　就職時の健康保険・厚生年金の資格取得届",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150422.html"
+  },
+  "noticeEnd": {
+    "title": "日本年金機構　退職等の資格喪失日と届出",
+    "url": "https://www.nenkin.go.jp/service/kounen/tekiyo/hihokensha1/20150407-02.html"
+  },
+  "noticeList": {
+    "title": "ハローワーク倉敷中央　雇用保険の取得届と行政機関の休日",
+    "url": "https://jsite.mhlw.go.jp/okayama-roudoukyoku/news_topics/_70188/33030_00010.html"
   }
 }

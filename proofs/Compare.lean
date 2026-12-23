@@ -98,6 +98,18 @@ def compareHolidays (path : String) : IO Unit := do
   let weekend := fun (day : Nat) => dow day == 0 || dow day == 6
   let notTrading := fun (day : Nat) => weekend day || classify day != 0
   let closed := fun (day : Nat) => notTrading day || yearBreaks.contains day
+  let empRoll := fun due => (firstOpen closed due (stop-due)).getD 0
+  for m in [2022*12:2028*12] do
+    let inDate := empTenth (firstOfMonth (m+1))
+    for d in [:(monthSize m)] do
+      let event := firstOfMonth m + d
+      emit "jobenter" [event,inDate,empRoll inDate]
+      emit "jobshift" [event,empTen event,empRoll (empTen event)]
+      emit "hirein" [event,0,event,empFive event true,empFive event false]
+      for resign in [false,true] do
+        let loss := empLoss event resign
+        emit "jobexit" [event,bit resign,loss,empTen loss,empRoll (empTen loss)]
+        emit "hireout" [event,bit resign,loss,empFive loss true,empFive loss false]
   -- Bank closures on New Year's Eve and January 1-3 are not court recesses.
   let bankBreaks := (List.range 7).flatMap fun i =>
     let jan := firstOfMonth ((2022+i)*12)
@@ -1217,3 +1229,11 @@ def main (args : List String) : IO Unit := do
         let applyOK := recOK ∧ b < (if f then 3 else 2)
         for c in [:(if applyOK then 3 else 1)] do
           emit (if f then "familywide" else "copywide") [a,b,c,bit (decide recOK),bit (decide applyOK),copiesDesk f a b c]
+  emit "jobshift" [0,0,0]
+  for age in [:131] do
+    emit "jobletter" [2,age,empAttach true age]
+  for q in [0,1] do
+    emit "jobletter" [q,0,empAttach false 0]
+  for q in [3,4] do
+    emit "jobletter" [q,0,empGive (decide (q = 4))]
+  emit "jobletter" [5,0,2]

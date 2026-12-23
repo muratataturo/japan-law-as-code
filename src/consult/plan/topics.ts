@@ -40,6 +40,7 @@ import { garageIds, garageRequests } from '../../router/garage.ts'
 import { roadsideIds, roadsideRequests } from '../../router/roadside.ts'
 import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
+import { employerIds, employerRequests, employerGuides } from '../../router/employer.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
 import { householdIds } from '../../router/households.ts'
 import { tradeRequests } from '../../router/trade.ts'
@@ -398,6 +399,30 @@ export function topicsFor(question: string): Intake {
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }
+  const employer = employerRequests(s)
+  for (const id of employerIds) {
+    const hit = employer.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  const employerInfo = employerGuides(s)
+  if (employer.size || employerInfo.size) {
+    for (let i = notices.length - 1; i >= 0; i--) {
+      if (
+        notices[i] === severanceNotice &&
+        (employer.has('jobletter') ||
+          employerInfo.has('notice-arrival') ||
+          employerInfo.has('notice-distinction'))
+      ) {
+        if (/退職金/.test(s)) notices[i] = '退職金の手続は別に確認してください。'
+        else notices.splice(i, 1)
+      } else if (
+        notices[i].startsWith('雇用保険は所定時間') &&
+        ([...employer.keys()].some((k) => k.startsWith('job')) || employerInfo.has('notice-job'))
+      )
+        notices.splice(i, 1)
+    }
+  }
   const parking = parkingRequests(s)
   for (const id of parkingIds) {
     const hit = parking.get(id)
@@ -406,6 +431,18 @@ export function topicsFor(question: string): Intake {
   }
   const life = lifeRequests(s)
   medicalTopics(s, topics, notices, withheld, life)
+  // An employer's filing after a resignation does not by itself ask about the
+  // departing employee's options. Preserve either route when expressly asked.
+  if (
+    employer.has('jobletter') ||
+    employer.has('jobexit') ||
+    employer.has('hireout') ||
+    employerInfo.has('notice-social-end') ||
+    employerInfo.has('notice-job')
+  ) {
+    if (!/国保|国民健康保険|退職後の健康保険|本人の健康保険/.test(s)) life.stop.add('nhi')
+    if (!/任意継続|任継|退職後の健康保険|本人の健康保険/.test(s)) life.stop.add('voluntary')
+  }
   successionTopics(s, topics, notices, withheld)
   // Per-sentence matches cannot lose the scope of an earlier sentence.
   // For example, a work injury followed by an insurance question is not a
@@ -502,6 +539,13 @@ export function topicsFor(question: string): Intake {
     const end = s.indexOf(label)
     if (
       end >= 0 &&
+      // Declining a certificate can itself be the fact being assessed.
+      !(
+        id === 'jobletter' &&
+        /(?:社員|退職者|本人|従業員|離職者|と言|と答|と明|と言わ|と申|場合|離職証明書|添付|何歳|歳以|省略)/.test(
+          s,
+        )
+      ) &&
       // Asking whether a procedure is unnecessary still requests an answer.
       !(
         garageIds.has(id) &&

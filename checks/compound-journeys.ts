@@ -17,6 +17,102 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'notice-both',
+    question: '2026年4月1日入社。雇用保険と社会保険の取得届はいつまで？',
+    cases: ['jobenter-april', 'hirein-april'],
+  },
+  {
+    id: 'notice-leaving',
+    question: '2026年3月31日退職。雇用保険と社会保険の喪失届はいつまで？',
+    cases: ['jobexit-march', 'hireout-march'],
+  },
+  {
+    id: 'notice-different',
+    question: '雇用保険の資格取得届と社会保険の資格喪失届の期限',
+    cases: ['jobenter-last', 'hireout-march'],
+  },
+  {
+    id: 'notice-change',
+    question: '健康保険の資格取得届と雇用保険の資格喪失届の期限',
+    cases: ['hirein-april', 'jobexit-april'],
+  },
+  {
+    id: 'notice-all',
+    question: '事業主による雇用保険と社会保険の資格取得届、資格喪失届の期限を比較したい',
+    cases: ['jobenter-april', 'jobexit-march', 'hirein-april', 'hireout-march'],
+  },
+  { id: 'notice-year', question: '雇用保険の取得と喪失の期限は？', cases: ['jobenter-next', 'jobexit-dec'] },
+  {
+    id: 'notice-medical',
+    question: '健康保険の取得届と喪失届の提出期限はいつですか',
+    cases: ['hirein-leap', 'hireout-leap'],
+  },
+  {
+    id: 'notice-letter',
+    question: '雇用保険の喪失届はいつまでで、本人が離職票を希望しないとき、離職証明書を添付しますか？',
+    cases: ['jobexit-golden', 'jobletter-before'],
+  },
+  {
+    id: 'notice-submitted',
+    question: '雇用保険の資格喪失届はいつまで？離職証明書を提出済みでも後日の請求に応じますか？',
+    cases: ['jobexit-eve', 'jobletter-filed'],
+  },
+  {
+    id: 'notice-shift',
+    question: '雇用保険の転勤届の期限と社会保険の資格取得届の提出期限',
+    cases: ['jobshift-april', 'hirein-april'],
+  },
+  {
+    id: 'notice-shift-date',
+    question: '転勤日は2026年4月1日。雇用保険の転勤届と、社会保険の資格取得届の提出期限',
+    cases: ['jobshift-april', 'hirein-court'],
+  },
+  {
+    id: 'notice-retire-taxes',
+    question: '年収5000万の税金と、離職時59歳で本人が離職票を希望しない場合に離職証明書は必要？',
+    cases: ['salary-50m', 'jobletter-edge'],
+  },
+  {
+    id: 'notice-registration-taxes',
+    question: '年収5000万のそれぞれの税金、雇用保険の資格取得届の期限も教えて',
+    cases: ['salary-50m', 'jobenter-summer'],
+  },
+  {
+    id: 'notice-quit-taxes',
+    question: '年収5000万の税金と雇用保険の喪失届の提出期限は？',
+    cases: ['salary-50m', 'jobexit-bridge'],
+  },
+  {
+    id: 'notice-move-taxes',
+    question: '年収5000万の税金と雇用保険の転勤届の提出先を知りたい',
+    cases: ['salary-50m', 'jobshift-jan'],
+  },
+  {
+    id: 'notice-new-taxes',
+    question: '年収5000万の所得税と住民税、健康保険の取得届の期限を知りたい',
+    cases: ['salary-50m', 'hirein-end'],
+  },
+  {
+    id: 'notice-expiry-taxes',
+    question: '年収5000万の税金と厚生年金の資格喪失届の提出期限は？',
+    cases: ['salary-50m', 'hireout-winter'],
+  },
+  {
+    id: 'notice-same-day',
+    question: '2026年4月1日入社。雇用保険と健康保険の資格取得届の期限、離職証明書の添付条件をそれぞれ教えて',
+    cases: ['jobenter-april', 'hirein-april', 'jobletter-silent'],
+  },
+  {
+    id: 'notice-names',
+    question: '雇用保険の資格喪失日は2026年4月1日、喪失届はいつまで？ 社会保険の資格取得届も知りたい',
+    cases: ['jobexit-april', 'hirein-april'],
+  },
+  {
+    id: 'notice-tax-both',
+    question: '年収5000万の税金と、社員の雇用保険と社会保険の資格取得届はいつまでですか',
+    cases: ['salary-50m', 'jobenter-date', 'hirein-court'],
+  },
+  {
     id: 'copy-two',
     question: '住民票の広域交付と戸籍謄本の広域交付を利用したい',
     cases: ['copywide-self', 'familywide-self'],

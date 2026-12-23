@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
+import { EmployerResult } from './employer.tsx'
 import { CargoResult } from './cargo.tsx'
 import { copiesIds } from '../../src/router/copies.ts'
 import { cargoIds } from '../../src/router/cargo.ts'
@@ -318,7 +319,17 @@ function Closing({
                   : statusTone(decision.status))
         }
       >
-        {copyLabel ? (
+        {rule.id === 'jobletter' && decision.status === 'calculated' ? (
+          <span className="badge">
+            <Scale size={16} />
+            {decision.values.attach === undefined ? '後日の交付請求' : '離職証明書の添付条件'}
+          </span>
+        ) : (rule.id === 'hirein' || rule.id === 'hireout') && decision.status === 'calculated' ? (
+          <span className="badge">
+            <TriangleAlert size={16} />
+            暦日の比較 ・ 期限は要確認
+          </span>
+        ) : copyLabel ? (
           <span className="badge">
             {copyTone === 'blue' ? <Scale size={16} /> : <TriangleAlert size={16} />}
             {copyLabel}
@@ -389,6 +400,7 @@ function Closing({
       {rule.id === 'copyentry' && stage === 'ready' && (
         <CopyMarks rule={rule} facts={session.facts} inspect={compareMark} />
       )}
+      <EmployerResult d={decision} f={session.facts} />
       <CargoResult d={decision} facts={session.facts} />
       <RoadsideResult d={decision} facts={session.facts} />
       <GarageSummary decision={decision} facts={session.facts} />

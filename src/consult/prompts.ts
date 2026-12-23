@@ -873,6 +873,24 @@ const prompts: Record<string, Record<string, string>> = {
     who: '窓口で請求する人の資格は？',
     photo: '顔写真付きの本人確認書類を提示できますか？',
   },
+  jobenter: {
+    basis: '雇用保険の資格を取得した日を確認しましたか？',
+    eventDay: '雇用保険の資格取得日はいつですか？',
+  },
+  jobexit: {
+    basis: 'どちらの日付から雇用保険の期限を調べますか？',
+    eventDay: '選んだ退職日または雇用保険の資格喪失日はいつですか？',
+  },
+  jobshift: { basis: '同じ雇用主の別の適用事業所へ移りましたか？', eventDay: '転勤した日はいつですか？' },
+  jobletter: { request: '本人の希望や手続の段階はどれですか？', age: '離職した日の年齢は何歳ですか？' },
+  hirein: {
+    basis: '健康保険や厚生年金の資格取得日を確認しましたか？',
+    eventDay: '対象の資格取得日はいつですか？',
+  },
+  hireout: {
+    basis: 'どちらの日付から社会保険の期間を調べますか？',
+    eventDay: '選んだ退職日または社会保険の資格喪失日はいつですか？',
+  },
   lessonready: {
     group: '更新のお知らせにある講習区分はどれですか？',
     timing: '今は更新期間内で、窓口の手続を始める前ですか？',
@@ -1453,6 +1471,12 @@ export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
 }
 
 export function promptFor(rule: Rule, key: string, facts: Facts) {
+  if (
+    key === 'eventDay' &&
+    (rule.id === 'jobexit' || rule.id === 'hireout') &&
+    (facts.basis === 'leaving' || facts.basis === 'lost')
+  )
+    return facts.basis === 'leaving' ? '通常の退職日はいつですか？' : '確認した資格喪失日はいつですか？'
   if (
     rule.id === 'railstop' &&
     key === 'signal' &&

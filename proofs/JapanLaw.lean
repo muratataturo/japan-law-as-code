@@ -4120,4 +4120,54 @@ theorem copies_desk_proof (f : Bool) (a b : Nat) : copiesDesk f a b 1 ≠ 1 := b
   cases f <;> simp
   all_goals repeat' first | omega | split
 
+-- Day numbers denote Japanese civil dates. The availability of the right
+-- base date, kind of filing and a verified calendar are inputs to the model.
+def empTen (event : Nat) := event + 10
+def empLoss (day : Nat) (resignation : Bool) :=
+  if resignation then day + 1 else day
+def empTenth (nextMonthFirst : Nat) := nextMonthFirst + 9
+def empFive (event : Nat) (midnight : Bool) :=
+  if midnight then event + 4 else event + 5
+def empAttach (refused : Bool) (age : Nat) : Nat :=
+  if refused then if age < 59 then 0 else 1 else 1
+def empGive (filed : Bool) : Nat := if filed then 0 else 1
+
+theorem emp_ten_inclusive (e : Nat) :
+    empTen e + 1 - (e + 1) = 10 := by unfold empTen; omega
+theorem emp_retirement_shift (e : Nat) :
+    empTen (empLoss e true) = e + 11 := by simp [empLoss,empTen]
+theorem emp_retirement_match (e : Nat) :
+    empTen (empLoss e true) = empTen (empLoss (e+1) false) := by rfl
+theorem emp_retirement_first (e : Nat) :
+    empLoss e true + 1 = e + 2 := by rfl
+theorem emp_tenth_days (base : Nat) :
+    empTenth base + 1 - base = 10 := by unfold empTenth; omega
+theorem emp_open (closed : Nat → Bool) (due bound d : Nat)
+    (h : firstOpen closed due (bound-due) = some d) :
+    due ≤ d ∧ d < bound ∧ closed d = false ∧ ∀ j, due ≤ j → j < d → closed j = true := by
+  obtain ⟨lo, hi, op, before⟩ := firstOpen_minimal closed due (bound-due) d h
+  exact ⟨lo, by omega, op, before⟩
+theorem emp_calendar_end (closed : Nat → Bool) (due bound : Nat) (h : bound ≤ due) :
+    firstOpen closed due (bound-due) = none := by
+  rw [Nat.sub_eq_zero_of_le h]; rfl
+theorem emp_from_known_loss (e : Nat) :
+    empTen (empLoss e false) = e + 10 := by rfl
+theorem emp_five_first (e : Nat) :
+    empFive e true + 1 - e = 5 := by unfold empFive; simp <;> omega
+theorem emp_five_next (e : Nat) :
+    empFive e false - e = 5 := by simp [empFive]
+theorem emp_five_compare (e : Nat) :
+    empFive e true + 1 = empFive e false := by rfl
+theorem emp_five_exit (e : Nat) :
+    empFive (empLoss e true) true = empFive e false := by rfl
+theorem emp_omit_iff (refused : Bool) (age : Nat) :
+    empAttach refused age = 0 ↔ refused = true ∧ age < 59 := by
+  cases refused <;> simp [empAttach]
+theorem emp_required (age : Nat) (senior : 59 ≤ age) :
+    empAttach true age = 1 := by simp [empAttach, Nat.not_lt.mpr senior]
+theorem emp_58_59 :
+    empAttach true 58 = 0 ∧ empAttach true 59 = 1 ∧ empAttach false 58 = 1 := by decide
+theorem emp_later (filed : Bool) :
+    empGive filed = 1 ↔ filed = false := by cases filed <;> decide
+
 end JapanLaw

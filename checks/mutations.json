@@ -1053,6 +1053,7 @@
     "caught": [
       "holiday-bridge",
       "court-day-bridge",
+      "jobexit-bridge",
       "period-bridge",
       "court-day-september"
     ],
@@ -1087,6 +1088,21 @@
         "values": [
           {
             "key": "adjusted",
+            "expected": "2026-09-24",
+            "actual": "2026-09-22"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-bridge",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
             "expected": "2026-09-24",
             "actual": "2026-09-22"
           }
@@ -29567,6 +29583,2223 @@
             "key": "widePossible",
             "expected": 0,
             "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "雇用保険の資格取得届を翌月9日にする",
+    "before": "afterMonth(f.eventDay), 9",
+    "after": "afterMonth(f.eventDay), 8",
+    "caught": [
+      "jobenter-april",
+      "jobenter-last",
+      "jobenter-date",
+      "jobenter-august",
+      "jobenter-spring",
+      "jobenter-next",
+      "jobenter-autumn",
+      "jobenter-summer"
+    ],
+    "differences": [
+      {
+        "id": "jobenter-april",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-05-10",
+            "actual": "2026-05-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-last",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-05-10",
+            "actual": "2026-05-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-date",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-06-10",
+            "actual": "2026-06-09"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-06-10",
+            "actual": "2026-06-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-august",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-08-10",
+            "actual": "2026-08-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-spring",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2024-03-10",
+            "actual": "2024-03-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-next",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-01-10",
+            "actual": "2026-01-09"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-01-13",
+            "actual": "2026-01-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-autumn",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-10-10",
+            "actual": "2026-10-09"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-10-13",
+            "actual": "2026-10-09"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-summer",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2024-08-10",
+            "actual": "2024-08-09"
+          },
+          {
+            "key": "deadline",
+            "expected": "2024-08-13",
+            "actual": "2024-08-09"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "平日に当たる祝日を開庁日に含める",
+    "before": "if (!holiday && weekday",
+    "after": "if (weekday",
+    "caught": [
+      "jobenter-next",
+      "jobenter-autumn",
+      "jobenter-summer",
+      "jobexit-golden",
+      "jobexit-bridge",
+      "jobshift-golden",
+      "jobshift-jan"
+    ],
+    "differences": [
+      {
+        "id": "jobenter-next",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-01-13",
+            "actual": "2026-01-12"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-autumn",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-10-13",
+            "actual": "2026-10-12"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-summer",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2024-08-13",
+            "actual": "2024-08-12"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-golden",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-05-07",
+            "actual": "2026-05-04"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-bridge",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-09-24",
+            "actual": "2026-09-22"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-golden",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-05-07",
+            "actual": "2026-05-06"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-jan",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2027-01-12",
+            "actual": "2027-01-11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "土曜も開庁扱いにする",
+    "before": "weekday(deadline) % 6 !== 0",
+    "after": "weekday(deadline) !== 0",
+    "caught": [
+      "jobenter-next",
+      "jobenter-autumn",
+      "jobenter-summer",
+      "jobexit-march",
+      "jobexit-april",
+      "jobexit-spring",
+      "jobexit-golden",
+      "jobshift-april",
+      "jobshift-friday"
+    ],
+    "differences": [
+      {
+        "id": "jobenter-next",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-01-13",
+            "actual": "2026-01-10"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-autumn",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-10-13",
+            "actual": "2026-10-10"
+          }
+        ]
+      },
+      {
+        "id": "jobenter-summer",
+        "rule": "jobenter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2024-08-13",
+            "actual": "2024-08-10"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-march",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-11"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-april",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-11"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-spring",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2024-03-11",
+            "actual": "2024-03-09"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-golden",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-05-07",
+            "actual": "2026-05-02"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-april",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-11"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-friday",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2025-01-06",
+            "actual": "2025-01-04"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "行政機関の年始の休みを1日で切る",
+    "before": "md > '01-03'",
+    "after": "md > '01-01'",
+    "caught": [
+      "jobexit-january",
+      "jobshift-friday"
+    ],
+    "differences": [
+      {
+        "id": "jobexit-january",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2026-01-05",
+            "actual": "2026-01-02"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-friday",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2025-01-06",
+            "actual": "2025-01-03"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "12月29日に行政機関へ届け出られるとする",
+    "before": "md < '12-29'",
+    "after": "md < '12-30'",
+    "caught": [
+      "jobexit-dec",
+      "jobexit-beyond",
+      "jobshift-dec"
+    ],
+    "differences": [
+      {
+        "id": "jobexit-dec",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2027-01-04",
+            "actual": "2026-12-29"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-beyond",
+        "rule": "jobexit",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "jobshift-dec",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deadline",
+            "expected": "2027-01-04",
+            "actual": "2026-12-29"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "雇用保険の資格喪失日を退職日と取り違える",
+    "before": "const lost = f.basis === 'leaving' ? dayAfter(f.eventDay) : f.eventDay",
+    "after": "const lost = f.eventDay",
+    "caught": [
+      "jobexit-march",
+      "jobexit-exact",
+      "jobexit-first",
+      "jobexit-spring",
+      "jobexit-golden",
+      "jobexit-dec",
+      "jobexit-beyond",
+      "jobexit-january"
+    ],
+    "differences": [
+      {
+        "id": "jobexit-march",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-04-11",
+            "actual": "2026-04-10"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-10"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-exact",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2026-04-03",
+            "actual": "2026-04-02"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-04-12",
+            "actual": "2026-04-11"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-first",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-03",
+            "actual": "2026-04-02"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2026-04-04",
+            "actual": "2026-04-03"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-04-13",
+            "actual": "2026-04-12"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-spring",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2024-02-28",
+            "actual": "2024-02-27"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2024-02-29",
+            "actual": "2024-02-28"
+          },
+          {
+            "key": "nominal",
+            "expected": "2024-03-09",
+            "actual": "2024-03-08"
+          },
+          {
+            "key": "deadline",
+            "expected": "2024-03-11",
+            "actual": "2024-03-08"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-golden",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-22",
+            "actual": "2026-04-21"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2026-04-23",
+            "actual": "2026-04-22"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-05-02",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-05-07",
+            "actual": "2026-05-01"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-dec",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-12-19",
+            "actual": "2026-12-18"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2026-12-20",
+            "actual": "2026-12-19"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-12-29",
+            "actual": "2026-12-28"
+          },
+          {
+            "key": "deadline",
+            "expected": "2027-01-04",
+            "actual": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-beyond",
+        "rule": "jobexit",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "jobexit-january",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2025-12-23",
+            "actual": "2025-12-22"
+          },
+          {
+            "key": "firstDay",
+            "expected": "2025-12-24",
+            "actual": "2025-12-23"
+          },
+          {
+            "key": "nominal",
+            "expected": "2026-01-02",
+            "actual": "2026-01-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "雇用保険の資格喪失日を1日目と数える",
+    "before": "const firstDay = dayAfter(lost),",
+    "after": "const firstDay = lost,",
+    "caught": [
+      "jobexit-march",
+      "jobexit-april",
+      "jobexit-exact",
+      "jobexit-first",
+      "jobexit-spring",
+      "jobexit-golden",
+      "jobexit-bridge",
+      "jobexit-dec",
+      "jobexit-eve",
+      "jobexit-january"
+    ],
+    "differences": [
+      {
+        "id": "jobexit-march",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-april",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-exact",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-03",
+            "actual": "2026-04-02"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-first",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-04",
+            "actual": "2026-04-03"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-spring",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2024-02-29",
+            "actual": "2024-02-28"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-golden",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-23",
+            "actual": "2026-04-22"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-bridge",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-09-13",
+            "actual": "2026-09-12"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-dec",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-12-20",
+            "actual": "2026-12-19"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-eve",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-12-19",
+            "actual": "2026-12-18"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-january",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2025-12-24",
+            "actual": "2025-12-23"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "資格喪失届に1日余計に与える",
+    "before": "nominal = dayAfter(lost, 10)",
+    "after": "nominal = dayAfter(lost, 11)",
+    "caught": [
+      "jobexit-march",
+      "jobexit-april",
+      "jobexit-exact",
+      "jobexit-first",
+      "jobexit-spring",
+      "jobexit-golden",
+      "jobexit-bridge",
+      "jobexit-dec",
+      "jobexit-eve",
+      "jobexit-january"
+    ],
+    "differences": [
+      {
+        "id": "jobexit-march",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-11",
+            "actual": "2026-04-12"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-april",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-11",
+            "actual": "2026-04-12"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-exact",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-12",
+            "actual": "2026-04-13"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-first",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-13",
+            "actual": "2026-04-14"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-14"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-spring",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2024-03-09",
+            "actual": "2024-03-10"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-golden",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-05-02",
+            "actual": "2026-05-03"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-bridge",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-09-22",
+            "actual": "2026-09-23"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-dec",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-29",
+            "actual": "2026-12-30"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-eve",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-28",
+            "actual": "2026-12-29"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-12-28",
+            "actual": "2027-01-04"
+          }
+        ]
+      },
+      {
+        "id": "jobexit-january",
+        "rule": "jobexit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-01-02",
+            "actual": "2026-01-03"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "転勤日の翌々日を起算日とする",
+    "before": "const firstDay = dayAfter(f.eventDay),",
+    "after": "const firstDay = dayAfter(f.eventDay,2),",
+    "caught": [
+      "jobshift-april",
+      "jobshift-march",
+      "jobshift-golden",
+      "jobshift-dec",
+      "jobshift-edge",
+      "jobshift-jan",
+      "jobshift-friday"
+    ],
+    "differences": [
+      {
+        "id": "jobshift-april",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-02",
+            "actual": "2026-04-03"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-march",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-01",
+            "actual": "2026-04-02"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-golden",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-04-27",
+            "actual": "2026-04-28"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-dec",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-12-20",
+            "actual": "2026-12-21"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-edge",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2026-12-19",
+            "actual": "2026-12-20"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-jan",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2027-01-01",
+            "actual": "2027-01-02"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-friday",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDay",
+            "expected": "2024-12-25",
+            "actual": "2024-12-26"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "転勤届の期間を1日短くする",
+    "before": "nominal = dayAfter(f.eventDay, 10)",
+    "after": "nominal = dayAfter(f.eventDay, 9)",
+    "caught": [
+      "jobshift-april",
+      "jobshift-march",
+      "jobshift-golden",
+      "jobshift-dec",
+      "jobshift-edge",
+      "jobshift-jan",
+      "jobshift-friday"
+    ],
+    "differences": [
+      {
+        "id": "jobshift-april",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-11",
+            "actual": "2026-04-10"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-04-13",
+            "actual": "2026-04-10"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-march",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-04-10",
+            "actual": "2026-04-09"
+          },
+          {
+            "key": "deadline",
+            "expected": "2026-04-10",
+            "actual": "2026-04-09"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-golden",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-05-06",
+            "actual": "2026-05-05"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-dec",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-29",
+            "actual": "2026-12-28"
+          },
+          {
+            "key": "deadline",
+            "expected": "2027-01-04",
+            "actual": "2026-12-28"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-edge",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2026-12-28",
+            "actual": "2026-12-27"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-jan",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2027-01-10",
+            "actual": "2027-01-09"
+          }
+        ]
+      },
+      {
+        "id": "jobshift-friday",
+        "rule": "jobshift",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "nominal",
+            "expected": "2025-01-03",
+            "actual": "2025-01-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "同一適用事業所内でも転勤届の対象とする",
+    "before": "{ transfer: 0 }",
+    "after": "{ transfer: 1 }",
+    "caught": [
+      "jobshift-same"
+    ],
+    "differences": [
+      {
+        "id": "jobshift-same",
+        "rule": "jobshift",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "transfer",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "本人が希望しなければ59歳でも添付を省略できるとする",
+    "before": "f.age < 59",
+    "after": "f.age <= 59",
+    "caught": [
+      "jobletter-edge"
+    ],
+    "differences": [
+      {
+        "id": "jobletter-edge",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "58歳を離職証明書の省略から除く",
+    "before": "f.age < 59",
+    "after": "f.age < 58",
+    "caught": [
+      "jobletter-before"
+    ],
+    "differences": [
+      {
+        "id": "jobletter-before",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "離職証明書を提出せず、後日の交付請求も拒む",
+    "before": "{ provide: 1 }",
+    "after": "{ provide: 0 }",
+    "caught": [
+      "jobletter-asking"
+    ],
+    "differences": [
+      {
+        "id": "jobletter-asking",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "provide",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "提出済みの離職証明書を重ねて交付させる",
+    "before": "{ provide: 0 }",
+    "after": "{ provide: 1 }",
+    "caught": [
+      "jobletter-filed"
+    ],
+    "differences": [
+      {
+        "id": "jobletter-filed",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "provide",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "本人が希望するときも証明書の添付を省く",
+    "before": "{ attach: 1 }",
+    "after": "{ attach: 0 }",
+    "caught": [
+      "jobletter-want",
+      "jobletter-silent",
+      "jobletter-edge",
+      "jobletter-after60",
+      "jobletter-senior"
+    ],
+    "differences": [
+      {
+        "id": "jobletter-want",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "jobletter-silent",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "jobletter-edge",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "jobletter-after60",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "jobletter-senior",
+        "rule": "jobletter",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attach",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "初日算入の5日目を1日遅らせる",
+    "before": "dayAfter(event, 4)",
+    "after": "dayAfter(event, 5)",
+    "caught": [
+      "hirein-april",
+      "hirein-end",
+      "hirein-court",
+      "hirein-leap",
+      "hirein-winter",
+      "hirein-day",
+      "hireout-march",
+      "hireout-april",
+      "hireout-first",
+      "hireout-leap",
+      "hireout-winter",
+      "hireout-event",
+      "hireout-near"
+    ],
+    "differences": [
+      {
+        "id": "hirein-april",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-04-05",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "hirein-end",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-05-04",
+            "actual": "2026-05-05"
+          }
+        ]
+      },
+      {
+        "id": "hirein-court",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-05-05",
+            "actual": "2026-05-06"
+          }
+        ]
+      },
+      {
+        "id": "hirein-leap",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2024-02-29",
+            "actual": "2024-03-01"
+          }
+        ]
+      },
+      {
+        "id": "hirein-winter",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2027-01-02",
+            "actual": "2027-01-03"
+          }
+        ]
+      },
+      {
+        "id": "hirein-day",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-06-07",
+            "actual": "2026-06-08"
+          }
+        ]
+      },
+      {
+        "id": "hireout-march",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-04-05",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "hireout-april",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-04-05",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "hireout-first",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-04-06",
+            "actual": "2026-04-07"
+          }
+        ]
+      },
+      {
+        "id": "hireout-leap",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2024-03-04",
+            "actual": "2024-03-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-winter",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2027-01-05",
+            "actual": "2027-01-06"
+          }
+        ]
+      },
+      {
+        "id": "hireout-event",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-04-04",
+            "actual": "2026-04-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-near",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "included",
+            "expected": "2026-08-31",
+            "actual": "2026-09-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "初日不算入の5日目を1日早める",
+    "before": "dayAfter(event, 5)",
+    "after": "dayAfter(event, 4)",
+    "caught": [
+      "hirein-april",
+      "hirein-end",
+      "hirein-court",
+      "hirein-leap",
+      "hirein-winter",
+      "hirein-day",
+      "hireout-march",
+      "hireout-april",
+      "hireout-first",
+      "hireout-leap",
+      "hireout-winter",
+      "hireout-event",
+      "hireout-near"
+    ],
+    "differences": [
+      {
+        "id": "hirein-april",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-04-06",
+            "actual": "2026-04-05"
+          }
+        ]
+      },
+      {
+        "id": "hirein-end",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-05-05",
+            "actual": "2026-05-04"
+          }
+        ]
+      },
+      {
+        "id": "hirein-court",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-05-06",
+            "actual": "2026-05-05"
+          }
+        ]
+      },
+      {
+        "id": "hirein-leap",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2024-03-01",
+            "actual": "2024-02-29"
+          }
+        ]
+      },
+      {
+        "id": "hirein-winter",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2027-01-03",
+            "actual": "2027-01-02"
+          }
+        ]
+      },
+      {
+        "id": "hirein-day",
+        "rule": "hirein",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-06-08",
+            "actual": "2026-06-07"
+          }
+        ]
+      },
+      {
+        "id": "hireout-march",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-04-06",
+            "actual": "2026-04-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-april",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-04-06",
+            "actual": "2026-04-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-first",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-04-07",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "hireout-leap",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2024-03-05",
+            "actual": "2024-03-04"
+          }
+        ]
+      },
+      {
+        "id": "hireout-winter",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2027-01-06",
+            "actual": "2027-01-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-event",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-04-05",
+            "actual": "2026-04-04"
+          }
+        ]
+      },
+      {
+        "id": "hireout-near",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "excluded",
+            "expected": "2026-09-01",
+            "actual": "2026-08-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "健康保険等の通常の退職で退職日に資格を失わせる",
+    "before": "const day = f.basis === 'leaving' ? dayAfter(f.eventDay) : f.eventDay",
+    "after": "const day = f.eventDay",
+    "caught": [
+      "hireout-march",
+      "hireout-first",
+      "hireout-leap",
+      "hireout-winter",
+      "hireout-near"
+    ],
+    "differences": [
+      {
+        "id": "hireout-march",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "included",
+            "expected": "2026-04-05",
+            "actual": "2026-04-04"
+          },
+          {
+            "key": "excluded",
+            "expected": "2026-04-06",
+            "actual": "2026-04-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-first",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "included",
+            "expected": "2026-04-06",
+            "actual": "2026-04-05"
+          },
+          {
+            "key": "excluded",
+            "expected": "2026-04-07",
+            "actual": "2026-04-06"
+          }
+        ]
+      },
+      {
+        "id": "hireout-leap",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2024-02-29",
+            "actual": "2024-02-28"
+          },
+          {
+            "key": "included",
+            "expected": "2024-03-04",
+            "actual": "2024-03-03"
+          },
+          {
+            "key": "excluded",
+            "expected": "2024-03-05",
+            "actual": "2024-03-04"
+          }
+        ]
+      },
+      {
+        "id": "hireout-winter",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          },
+          {
+            "key": "included",
+            "expected": "2027-01-05",
+            "actual": "2027-01-04"
+          },
+          {
+            "key": "excluded",
+            "expected": "2027-01-06",
+            "actual": "2027-01-05"
+          }
+        ]
+      },
+      {
+        "id": "hireout-near",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2026-08-27",
+            "actual": "2026-08-26"
+          },
+          {
+            "key": "included",
+            "expected": "2026-08-31",
+            "actual": "2026-08-30"
+          },
+          {
+            "key": "excluded",
+            "expected": "2026-09-01",
+            "actual": "2026-08-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "employer",
+    "title": "確認した社会保険の喪失日にさらに1日加える",
+    "before": "const day = f.basis === 'leaving' ? dayAfter(f.eventDay) : f.eventDay",
+    "after": "const day = dayAfter(f.eventDay)",
+    "caught": [
+      "hireout-april",
+      "hireout-event"
+    ],
+    "differences": [
+      {
+        "id": "hireout-april",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2026-04-01",
+            "actual": "2026-04-02"
+          },
+          {
+            "key": "included",
+            "expected": "2026-04-05",
+            "actual": "2026-04-06"
+          },
+          {
+            "key": "excluded",
+            "expected": "2026-04-06",
+            "actual": "2026-04-07"
+          }
+        ]
+      },
+      {
+        "id": "hireout-event",
+        "rule": "hireout",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "event",
+            "expected": "2026-03-31",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "included",
+            "expected": "2026-04-04",
+            "actual": "2026-04-05"
+          },
+          {
+            "key": "excluded",
+            "expected": "2026-04-05",
+            "actual": "2026-04-06"
           }
         ]
       }

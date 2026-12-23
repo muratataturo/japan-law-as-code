@@ -6,6 +6,7 @@ import { garageIds, garageRequests } from './garage.ts'
 import { roadsideIds, roadsideRequests } from './roadside.ts'
 import { cargoIds, cargoRequests } from './cargo.ts'
 import { copiesIds, copiesRequests } from './copies.ts'
+import { employerIds, employerRequests } from './employer.ts'
 import { parkingIds, parkingRequests } from './parking.ts'
 import { householdIds } from './households.ts'
 import { lifeRequests } from './life.ts'
@@ -92,6 +93,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const roadside = contextual ? roadsideRequests(question.slice(0, 300)) : undefined
   const cargo = contextual ? cargoRequests(question.slice(0, 300)) : undefined
   const copies = contextual ? copiesRequests(question.slice(0, 300)) : undefined
+  const employer = contextual ? employerRequests(question.slice(0, 300)) : undefined
   const parking = contextual ? parkingRequests(question.slice(0, 300)) : undefined
   const life = contextual ? lifeRequests(question.slice(0, 300)) : undefined
   const wageFund = contextual ? insolvencyRequests(question.slice(0, 300)) : undefined
@@ -131,6 +133,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         roadside?.get(id) ??
         cargo?.get(id) ??
         copies?.get(id) ??
+        employer?.get(id) ??
         parking?.get(id) ??
         life?.hints.get(id) ??
         wageFund?.get(id) ??
@@ -173,6 +176,16 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         return false
       if (cargo && cargoIds.has(x.id) && !cargo.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (copies && copiesIds.has(x.id) && !copies.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (
+        x.id === 'jobcover' &&
+        employer?.has('jobenter') &&
+        !/加入(?:の)?(?:条件|要件|義務)|何時間|適用(?:条件|基準|要件)|入れる|入る必要|加入できる|加入すべき/.test(
+          text,
+        )
+      )
+        return false
+      if (employer && employerIds.has(x.id) && !employer.has(x.id) && text !== ruleTitles.get(x.id))
+        return false
       if (parking && parkingIds.has(x.id) && !parking.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (life && householdIds.has(x.id) && !life.hints.has(x.id) && text !== ruleTitles.get(x.id))
         return false

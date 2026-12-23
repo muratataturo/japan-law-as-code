@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 582,
-  "rows": 2528893,
+  "theorems": 598,
+  "rows": 2544367,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -138,6 +138,11 @@
     "period-days": 6573,
     "dual": 26292,
     "age": 13149,
+    "jobenter": 2191,
+    "jobshift": 2192,
+    "hirein": 2191,
+    "jobexit": 4382,
+    "hireout": 4382,
     "pensionpay": 71,
     "pensiondue": 70,
     "giftfile": 6,
@@ -306,7 +311,8 @@
     "copyrequest": 40,
     "copyentry": 24,
     "copywide": 13,
-    "familywide": 43
+    "familywide": 43,
+    "jobletter": 136
   },
   "byRule": {
     "accassist": 5,
@@ -445,6 +451,8 @@
     "giftperiod": 4380,
     "hardbrake": 12,
     "helmet": 3,
+    "hirein": 2191,
+    "hireout": 4382,
     "holiday": 2191,
     "horn": 5,
     "hours": 7617,
@@ -456,9 +464,13 @@
     "jamblock": 6,
     "jobcover": 25207,
     "jobdays": 3975,
+    "jobenter": 2191,
+    "jobexit": 4382,
+    "jobletter": 136,
     "jobmonth": 27338,
     "jobqual": 338,
     "jobsenior": 15738,
+    "jobshift": 2192,
     "jobwait": 1462,
     "jointcare": 4,
     "junction": 8,
@@ -630,6 +642,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "8ffe244954586752c3cc441efa927a86f1556978d27d7f80682b6b8663a3a8e3",
-  "witnessHash": "e8ce9ddd69cfd05939d48ac74466e043501abf3c2ae7417a96c49ffe6607d7f2"
+  "proofHash": "720d7ce5ae79c27d18a70d0d2cd37ab4337c2478bcf0e40b77479494ca842af2",
+  "witnessHash": "080eec5c193c18aaf570848acd57e9d3aa47bdcad46962251bad47af544430b7"
 }
