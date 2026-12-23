@@ -25,6 +25,8 @@ import { residentDetail, workerDetail, useGuideView, type GuideView } from './gu
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { residentContext, residentPhrases } from '../router/resident-context.ts'
 import { lifeRequests, remoteMove, type LifeGuide } from '../router/life.ts'
+import { tradeRequests, type TradeGuide } from '../router/trade.ts'
+import { tradeGuides } from './trade-guides.ts'
 import { lifeGuides } from './life-guides.ts'
 import { paymentGuides } from './payment-guides.ts'
 import { paymentRequests, type NoticeTopic } from '../router/payment.ts'
@@ -51,6 +53,7 @@ export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | Guid
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
     | { id: NoticeTopic; payment: true }
+    | { id: TradeGuide; trade: true }
     | { id: LifeGuide; life: true }
     | { id: ConsumerKey; consumer: true }
   )
@@ -91,6 +94,7 @@ export const guides: Guide[] = [
   ...provisionGuides,
   ...taxGuides,
   ...residentGuides,
+  ...Object.entries(tradeGuides).map(([id, g]) => ({ id: id as TradeGuide, trade: true as const, ...g })),
   ...Object.entries(lifeGuides).map(([id, g]) => ({ id: id as LifeGuide, life: true as const, ...g })),
   ...Object.entries(paymentGuides).map(([id, g]) => ({
     id: id as NoticeTopic,
@@ -368,6 +372,7 @@ export function guidesFor(text: string) {
   const cases = residentCases(q)
   const shop = shopIssue(q)
   const life = lifeRequests(q)
+  const trade = tradeRequests(q)
   const payment = paymentRequests(q)
   const road = roadAnswers(q)
   const work = workplaceHelp(q)
@@ -397,6 +402,8 @@ export function guidesFor(text: string) {
       return false
     if (g.id === 'emergency-119') return false
     if (g.id === 'injury-sick') return injurySick(q)
+    if ('trade' in g) return trade.guides.has(g.id)
+    if (g.id === 'rent-restore' && trade.restore) return true
     if ('life' in g) return life.guides.has(g.id)
     if (
       g.id === 'move-online' &&

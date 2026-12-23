@@ -24,6 +24,8 @@
 - [道路交通法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/335AC0000000105?response_format=json)では、第2回に版が変わった法令のうち、2026年7月21日版と12月18日版の採用77条237項が一致しました。
 - [介護保険法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/409AC0000000123?response_format=json)では、最初の更新に含まれた2026年10月1日版と12月18日版について、[被保険者を定めた9条](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.9.1)、10・66〜69・129・131・132・134条と[特別徴収の135条](https://muratataturo.github.io/japan-law-as-code/#laws/article/nursingInsurance.135.5)の見出し、項番号、採用した本文が一致しました。
 
+- [宅地建物取引業法の個別履歴](https://laws.e-gov.go.jp/api/2/law_revisions/327AC1000000176?response_format=json)で、2026年4月1日版と同年12月18日版を別々に取得しました。2・35・37・37条の2・38・39・46・47条の2・78条の33項で、対象の本文と構造が一致しました。比較対象に含めていない箇所の一致を示すものではありません。
+
 ## 検査を再実行する
 
 ```sh

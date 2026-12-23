@@ -235,10 +235,19 @@ function sale(rule: Rule, facts: Facts, text: string) {
   if (kinds.length !== 1) return
   const [value, label] = kinds[0]
   const rest = text.replace(label, '')
+  if (/ではな|ではありませ|でな(?:い|く)|じゃな|では無|に当たら|に該当しな|違う取引|未確認/.test(text)) return
+  if (
+    value === 'online' &&
+    /^(?:で|の|は|なら|から|、|。)/.test(text.slice(text.indexOf(label) + label.length)) &&
+    !/訪問|対面|店頭|店舗|電話勧誘|電話販売|マルチ|連鎖販売|特定継続|業務提供|オークション|フリマ/.test(rest)
+  ) {
+    facts.method = value
+    return
+  }
   if (/通販|ネット販売|ネットで|店頭|店舗購入|テレビ販売|電話勧誘|電話販売|訪問販売|訪問購入/.test(rest))
     return
   if (
-    /^(?:で(?:す|した|の|買|購|契|受|クーリ|解約)|の|契約|を|、|。)/.test(
+    /^(?:で(?:す|した|の|買|購|契|受|クーリ|解約)|で(?=[^。!?、]{0,14}(?:を買|を購|を契約|の契約|を注文|を売っ|を売却|工事を頼|工事が終|施工を依頼))|の|契約|を|、|。)/.test(
       text.slice(text.indexOf(label) + label.length),
     )
   )
@@ -299,6 +308,24 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   const precise =
     rule.id === 'visitweeks' ? input.replace(/ど(?:の|れ)?(?:くらい|ぐらい)/g, 'どれほど') : input
   const text = unambiguousText(precise.replace(/どう違う(?=[？?。]|$)/g, 'の違い'))
+  // "Within eight days" is a range, never a date. In a question about
+  // the difference between returns and cooling-off, a single unambiguous
+  // description can still identify the sales channel.
+  if (!text && rule.id === 'cooling') {
+    const about = precise.normalize('NFKC').replace(/\s/g, '')
+    if (/通信販売/.test(about) && /返品/.test(about) && /クーリング[・ー-]?オフ/.test(about)) {
+      const labels = unambiguousText(
+        about
+          .replace(/(?<![0-9])(?:[1-9]|[12][0-9]|30)日以内/g, '期間内')
+          .replace(/(クーリング[・ー-]?オフ)とは違う(?=の|ん|[?。]|$)/g, '$1との違い'),
+      )
+      if (labels) {
+        const f: Facts = {}
+        sale(rule, f, labels)
+        if (f.method === 'online') return f
+      }
+    }
+  }
   if (!text) return {}
   const hasDate = Object.values(rule.fields).some((field) => field.type === 'date')
   const s = hasDate ? normalizeDates(text) : text
