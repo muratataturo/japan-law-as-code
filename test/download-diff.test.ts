@@ -33,6 +33,7 @@ import {
   injuryInsuranceGuide,
   injuryWaitGuide,
   injuryPayGuide,
+  injuryClaimPage,
   reportGuide,
   workplaceGuide,
   benefitPeriodPage,
@@ -190,6 +191,7 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
     [injuryInsuranceGuide, '', 1],
     [injuryWaitGuide, '', 0],
     [injuryPayGuide, '', 1],
+    [injuryClaimPage, '', 5],
     [reportGuide, '', 5],
     [workplaceGuide, '\r\n\r\n', 1],
   ] as const) {

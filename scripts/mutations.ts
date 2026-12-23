@@ -1402,6 +1402,66 @@ const changes = [
   ['licence', "if (t === 'pending')", "if (t === 'ready')", '再取得時に必要な講習等の確認を逆転'],
   ['licence', "if (q !== 'middle')", "if (q === 'later')", '失効直後から仮免許試験免除を適用'],
   ['licence', "if (c === 'narrow')", "if (c === 'large')", '仮免許の対象大型と対象外の種類を誤認'],
+  [
+    'lecture',
+    "x === 'good' || x === 'regular'",
+    "x === 'good' || x === 'first'",
+    '初回を対象、一般を除外する',
+  ],
+  ['lecture', "if (t !== 'open')", "if (t !== 'open' && t !== 'applied')", '申請書の受領後も準備を進める'],
+  [
+    'lecture',
+    "if (l === 'expired')",
+    "if (l === 'expired' || l === 'signing')",
+    '連携後でも署名用の期限切れを一律に不可とする',
+  ],
+  [
+    'lecture',
+    "if (r !== 'linked')",
+    "if (r === 'unlinked')",
+    'マイナ免許証を今回初めて取得する場合も次へ進める',
+  ],
+  ['lecture', 'good: 30, regular: 60', 'good: 60, regular: 30', '優良と一般の所要時間を入れ替える'],
+  ['lecture', 'first: 120, violation: 120', 'first: 60, violation: 120', '初回の所要時間を半分にする'],
+  [
+    'lecture',
+    "if (p === 'paused')",
+    "if (p === 'paused' || p === 'unconfirmed')",
+    '受講結果が未確認の人も中断扱いにする',
+  ],
+  [
+    'lecture',
+    "if (!m || m === 'unclear') return review('受講後",
+    "if (!m || m !== 'no') return review('受講後",
+    '受講後の県外転居で完了判定を保留する',
+  ],
+  [
+    'lecture',
+    'const period = senior ? seniorTerm : applicantTerm',
+    'const period = senior ? applicantTerm : seniorTerm',
+    '受講の基準日を入れ替える',
+  ],
+  [
+    'lecture',
+    "if (period === 'outside')",
+    "if (period === 'within')",
+    '6か月以内とそれより前の免除を逆にする',
+  ],
+  ['lecture', 'const remote = 200', 'const remote = 500', 'オンライン受講の講習料を会場の優良と同じにする'],
+  ['lecture', 'good: 500, regular: 800', 'good: 500, regular: 500', '一般の会場料金を優良と同じにする'],
+  [
+    'lecture',
+    'my: 2100, both: 2950',
+    'my: 2100, both: 2850',
+    '2枚持ちを従来の免許証だけの更新料と同額にする',
+  ],
+  [
+    'lecture',
+    'const difference = venue - remote',
+    'const difference = venue',
+    '比較時の差額からオンライン講習料を引かない',
+  ],
+  ['lecture', "place !== 'tokyo'", "place === 'unclear'", '東京以外での通常更新も東京の額として扱う'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {

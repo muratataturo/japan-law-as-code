@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 427,
-  "rows": 2227234,
+  "theorems": 442,
+  "rows": 2228236,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -257,7 +257,12 @@
     "licproof": 135,
     "licagain": 225,
     "lictemp": 72,
-    "licerasure": 18
+    "licerasure": 18,
+    "lessontime": 6,
+    "lessonready": 576,
+    "lessonafter": 15,
+    "lessonskip": 45,
+    "lessonfee": 360
   },
   "byRule": {
     "accassist": 5,
@@ -403,6 +408,11 @@
     "leavepremium": 14610,
     "legalcare": 600,
     "legitime": 10955,
+    "lessonafter": 15,
+    "lessonfee": 360,
+    "lessonready": 576,
+    "lessonskip": 45,
+    "lessontime": 6,
     "licaddress": 64,
     "licagain": 225,
     "liccarry": 28,
@@ -532,6 +542,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "e7b08ba41ac60a8c269a6d29defa049245f331d751098f7d7ce7e7194f1834a3",
-  "witnessHash": "752f4e8fbeff10b4a2091aa447076f194d6c19ba55704a49273efe516f3d06b0"
+  "proofHash": "c3153183f0878d75344dee82dbdae2a428e0fb6b2eb5a6c019012365952860ed",
+  "witnessHash": "e85b8bd1391b5f6f7f11744f0ad81398d117fcaeec33eadf3d4aeb490fe3563c"
 }

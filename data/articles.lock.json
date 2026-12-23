@@ -2,9 +2,9 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 154,
-    "articles": 26842,
-    "paragraphs": 65706,
+    "laws": 155,
+    "articles": 26850,
+    "paragraphs": 65719,
     "ranges": 134,
     "withLayout": 419
   },
@@ -2394,6 +2394,20 @@
       "withLayout": 1,
       "sha256": "21957e63639fabb91b7e1297b7e368117e47be89ec26fdfac2f9220cd49f3019",
       "bytes": 8229
+    },
+    {
+      "key": "lectureLaw",
+      "id": "406M50400000004",
+      "title": "運転免許に係る講習等に関する規則",
+      "revision": "406M50400000004_20250324_506M60400000016",
+      "effectiveFrom": "2025-03-24",
+      "aliases": [],
+      "articles": 8,
+      "paragraphs": 13,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "97ef45bf4087df8945c05570d41ad6af96179b9a9d362ef64078c966fea1036c",
+      "bytes": 11172
     }
   ]
 }

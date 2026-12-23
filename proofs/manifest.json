@@ -425,5 +425,20 @@
   ["recover_condition", ["licagain"], "6か月以内又は理由解消後の特例期間内で、除外なしと必要な検査等が揃う場合に限り通常免許の免除対象"],
   ["recover_special_pending", ["licagain"], "失効から6か月を超えた古い経過措置は期間や受講状況で確定させない"],
   ["temporary_window", ["lictemp"], "仮免許の試験免除は6か月超1年以内、対応する4区分、除外なしが必要"],
-  ["erase_unless_returned", ["licerasure"], "法令上の事由に当たりカードが法令に基づき返納済みの場合を除き抹消義務を肯定"]
+  ["erase_unless_returned", ["licerasure"], "法令上の事由に当たりカードが法令に基づき返納済みの場合を除き抹消義務を肯定"],
+  ["course_eligible_iff", ["lessonready"], "優良か一般で時期・連携・利用者証明の全条件を満たす場合に限り受講準備済みと判定する"],
+  ["course_signing_only", ["lessonready"], "連携後に署名用だけ期限切れでも利用者証明用が有効なら同じ結果になる"],
+  ["course_ineligible_ends", ["lessonready"], "初回・違反・高齢者の講習は他の入力によらずオンライン対象外"],
+  ["course_regular_table", ["lessontime"], "通常の優良・一般・初回・違反の講習時間は順に30・60・120・120分"],
+  ["course_ordinary_only", ["lessontime"], "4区分に限って通常の所要時間を返す"],
+  ["course_complete_iff", ["lessonafter"], "本人の受講完了と結果を確認し、転居の有無も判明したときに限り講習完了と判定する"],
+  ["course_move_keeps_result", ["lessonafter"], "受講完了後の県外転居の有無で受講結果は変わらない"],
+  ["course_waiver_iff", ["lessonskip"], "対象の受講歴とそれに対応する基準日から前6か月以内の組合せだけで通常講習の免除を肯定する"],
+  ["course_senior_reference", ["lessonskip"], "高齢者講習の判定は申請日からの長さに依存しない"],
+  ["course_non_senior_reference", ["lessonskip"], "高齢者講習以外の判定は有効期間の満了日からの長さに依存しない"],
+  ["course_local_only", ["lessonfee"], "東京都の通常更新と確認できない場合は金額を出さない"],
+  ["course_comparison_condition", ["lessonfee"], "比較時に200円のオンライン講習料を併記するのは対象2区分で持ち方または講習料のみの指定がある場合"],
+  ["course_fee_only", ["lessonfee"], "講習料だけの指定では更新を含む合計を出さない"],
+  ["course_equal_renewal", ["lessonfee"], "同じ免許証を選べば会場とオンラインの合計額の差は優良300円・一般600円"],
+  ["course_tokyo_examples", ["lessonfee"], "警視庁の合計例でマイナのみ優良オンラインは2300円、2枚一般対面は3750円"]
 ]

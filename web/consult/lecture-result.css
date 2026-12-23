@@ -1,0 +1,230 @@
+.course-price-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-weight: 750;
+  font-size: clamp(20px, 5vw, 29px);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.course-price-pair > span {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--sans, system-ui), sans-serif;
+}
+.course-price-pair > span + span {
+  border-left: 1px solid #ffffff44;
+  padding-left: clamp(10px, 3vw, 24px);
+}
+.course-price-pair small {
+  font-size: 14px;
+  font-weight: 600;
+  color: #e0f5ec;
+}
+.course-sep {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(100%);
+  width: 1px;
+  height: 1px;
+}
+.course-result {
+  margin-block: 12px 16px;
+  padding: 16px 18px 10px;
+  background: #fff;
+  border: 1px solid #d3e2dc;
+  border-radius: 14px;
+  color: #183e32;
+  font-size: 14px;
+  container: course / inline-size;
+}
+.course-result h3 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 750;
+  margin: 0 0 12px;
+}
+.course-result h3 span {
+  font-size: 13px;
+  margin-left: auto;
+  color: #48665c;
+}
+.course-result h3 svg {
+  color: #15634e;
+}
+.course-fees {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-variant-numeric: tabular-nums;
+}
+.course-fees :where(th, td) {
+  padding: 5px 3px;
+  text-align: right;
+  vertical-align: middle;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.course-fees th:first-child {
+  padding-left: 0;
+  text-align: left;
+  font-weight: 550;
+}
+.course-fees :is(th, td):last-child {
+  padding-right: 0;
+}
+.course-fees thead {
+  border-block: 1px solid #e3ebe6;
+}
+.course-fees thead th {
+  font-size: 13px;
+  font-weight: 650;
+  color: #526961;
+}
+.course-fees tfoot {
+  border-top: 1px dashed #b3c9bf;
+}
+.course-fees tfoot td {
+  font-weight: 750;
+  font-size: 16px;
+}
+.course-result p {
+  margin: 0 0 6px;
+  line-height: 1.75;
+  color: #365d4e;
+  font-size: 14px;
+}
+.course-result .course-difference {
+  padding: 7px 10px;
+  margin: 7px 0;
+  background: #e6f4ed;
+  border-radius: 8px;
+  color: #0e593d;
+}
+.course-difference strong {
+  display: inline-block;
+  margin: 0 3px;
+  font-weight: 800;
+  font-size: 16px;
+}
+.course-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: 12px;
+}
+.course-more :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  padding: 5px 0;
+  color: #0d624d;
+  font-size: 14px;
+  font-weight: 650;
+  min-height: 42px;
+  text-decoration: none;
+}
+.course-more :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.course-checks {
+  isolation: isolate;
+  display: flex;
+  list-style: none;
+  align-items: start;
+  padding: 0;
+  margin: 5px 0 14px;
+}
+.course-checks li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  flex: 1;
+  color: #4f6860;
+  font-size: 13px;
+  text-align: center;
+  font-weight: 600;
+}
+.course-checks li + li:before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 11px 50% auto -50%;
+  border-top: 2px solid #dce5e1;
+}
+.course-checks li[data-stage='done']:before {
+  border-color: #15815c;
+}
+.course-checks li > span {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #eaf0ec;
+  box-shadow: 0 0 0 4px white;
+}
+.course-checks [data-stage='done'] > span {
+  background: #106e54;
+  color: #fff;
+}
+.course-checks [data-stage='check'] {
+  color: #8d3919;
+}
+.course-checks [data-stage='check'] > span {
+  color: #923c10;
+  background: #ffedcc;
+}
+.course-checks li[aria-current='step'][data-stage='later'] > span {
+  color: white;
+  background: #193f35;
+}
+@container course (max-width:260px) {
+  .course-checks li {
+    font-size: 12px;
+  }
+  .course-fees thead th {
+    font-size: 12px;
+  }
+  .course-fees tfoot td {
+    font-size: 15px;
+  }
+  .course-result h3 span {
+    margin-left: 0;
+  }
+  .course-more {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@media (max-width: 390px) {
+  .course-result {
+    padding: 14px 12px 8px;
+  }
+}
+@media (max-width: 345px) {
+  .course-price-pair {
+    font-size: 18px;
+  }
+  .course-price-pair small {
+    font-size: 13px;
+  }
+}
+@media print {
+  .course-result {
+    break-inside: avoid;
+  }
+  .course-more {
+    display: none;
+  }
+}

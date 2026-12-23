@@ -44,6 +44,7 @@ import { accidentIds } from '../../src/router/accident.ts'
 import { AccidentAnswer } from './accident-result.tsx'
 import { FilingResult } from './filing-result.tsx'
 import { VisitSchedule, WorkplaceChecklist } from './workplace-result.tsx'
+import { LectureHeadline, LectureResult } from './lecture-result.tsx'
 import { LicenceResult } from './licence-result.tsx'
 import { RenewalHeadline, RenewalResult } from './renewal-result.tsx'
 import { IncidentResult } from './incident-result.tsx'
@@ -69,6 +70,7 @@ import {
   editFact,
   focusTopic,
   includeTopic,
+  offers,
   isComplete,
   itemFor,
   previewSalary,
@@ -287,7 +289,13 @@ function Closing({
           />
         )}
         <h2 tabIndex={-1} data-ask-focus>
-          {rule.id === 'renewwindow' ? <RenewalHeadline decision={decision} /> : decision.headline}
+          {rule.id === 'renewwindow' ? (
+            <RenewalHeadline decision={decision} />
+          ) : rule.id === 'lessonfee' ? (
+            <LectureHeadline decision={decision} />
+          ) : (
+            decision.headline
+          )}
         </h2>
         <p>
           {rule.id === 'break' &&
@@ -320,6 +328,7 @@ function Closing({
       {rule.id === 'wagecut' && (decision.status === 'met' || decision.status === 'unmet') && (
         <CutComparison facts={session.facts} values={decision.values} />
       )}
+      <LectureResult facts={session.facts} decision={decision} change={change} />
       <LicenceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <RenewalResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
@@ -1052,9 +1061,24 @@ function Single({
                         national={(amount) =>
                           openDetails('income', { taxable: amount, applicability: 'standard' })
                         }
-                        change={(id) =>
-                          plan ? choose(id) : go({ kind: 'dialog', session: start(getRule(id)!) })
-                        }
+                        change={(id) => {
+                          if (id === 'lessonready' && session.rule.id === 'lessonfee') {
+                            // Explicitly reuse only the matching notice category. A
+                            // completed or edited topic already in the plan wins.
+                            const source = plan ?? {
+                              ...createPlan(text, ['lessonfee']),
+                              items: [{ session, confirmed: true, origins: {} }],
+                            }
+                            const target = includeTopic(source, id)
+                            if (
+                              !source.items.some((x) => x.session.rule.id === id) &&
+                              offers(target).some((o) => o.from === 'lessonfee')
+                            )
+                              update(reuse(target, 'lessonfee'))
+                            else update(target)
+                          } else if (plan) choose(id)
+                          else go({ kind: 'dialog', session: start(getRule(id)!) })
+                        }}
                         details={() => openDetails(session.rule.id, session.facts)}
                       />
                     )}

@@ -1305,6 +1305,27 @@
       "htmlTitle": "記載事項変更（住所、氏名、本籍（国籍等）の変更の方） 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html",
+      "examples": [
+        "lessonskip-approved",
+        "lessonskip-other",
+        "lessonskip-senior",
+        "lessontime-first",
+        "lessontime-half",
+        "lessontime-hour",
+        "lessontime-violation"
+      ],
+      "rules": [
+        "lessonskip",
+        "lessontime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 25951,
+      "sha256": "fde440822b771d0961f8307a36c7e4af47b429c0c82d630539395230f53da289",
+      "htmlTitle": "運転免許試験場での更新手続 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin06.html",
       "examples": [
         "renewearly-abroad"
@@ -1433,6 +1454,37 @@
       "htmlTitle": "やむを得ない理由があり、失効後6か月を超えて3年以内の手続 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshu/koshu/online.files/qa.pdf",
+      "examples": [
+        "lessonafter-paused"
+      ],
+      "rules": [
+        "lessonafter"
+      ],
+      "fragments": [
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 189266,
+      "sha256": "c870e7475e123b453c6b3a688b5f2de9ce8a7df61ccdd18b50b1df40fabed7c7"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshu/koshu/online.html",
+      "examples": [
+        "lessonafter-someone"
+      ],
+      "rules": [
+        "lessonafter",
+        "lessonready",
+        "lessontime"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29711,
+      "sha256": "1aea8b09e6bba2a9aa43857630b6b81154586a0585713527e2714e01bfbcd30f",
+      "htmlTitle": "オンライン更新時講習 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
       "examples": [
         "license-exam"
@@ -1445,6 +1497,24 @@
       "bytes": 23853,
       "sha256": "28143bd95448a79ac162ebe99ef81e5283f9ff199e90b122ff4fff47b07ffdbc",
       "htmlTitle": "受験資格に係る年齢要件の引き下げ 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/fee.html",
+      "examples": [
+        "lessonfee-both",
+        "lessonfee-compare",
+        "lessonfee-gold",
+        "lessonfee-goldcompare",
+        "lessonfee-my"
+      ],
+      "rules": [
+        "lessonfee"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 35930,
+      "sha256": "b50e43fb1234e844ded125e871ab124c08dcdaa3162dcdda5c6474a5baefbe7a",
+      "htmlTitle": "マイナ免許証に伴う手数料改定 警視庁"
     },
     {
       "url": "https://www.kokusen.go.jp/mimamori/kmj_mailmag/kmj-support211.html",
@@ -3017,6 +3087,26 @@
       "sha256": "1085617a2482c629775642f15ded54bb6816ce067ecb80f592b4bdc439d7e7f6"
     },
     {
+      "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf",
+      "examples": [
+        "lessonafter-moved",
+        "lessonready-age",
+        "lessonready-first",
+        "lessonready-offence"
+      ],
+      "rules": [
+        "lessonafter",
+        "lessonfee",
+        "lessonready"
+      ],
+      "fragments": [
+        "#page=12"
+      ],
+      "type": "application/pdf",
+      "bytes": 335935,
+      "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299"
+    },
+    {
       "url": "https://www.npa.go.jp/bureau/traffic/anzen/childseat.html",
       "examples": [
         "childseat-five"
@@ -4001,6 +4091,25 @@
       "sha256": "1ada41b93cd3678985080bcde56b67fa87985a5b9a64f77b52ab5022d4296786"
     },
     {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html",
+      "examples": [
+        "lessonafter-desk",
+        "lessonready-gold",
+        "lessonready-new",
+        "lessonready-suspended",
+        "lessonready-window"
+      ],
+      "rules": [
+        "lessonafter",
+        "lessonready"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 34771,
+      "sha256": "02398f748352524629e7393d4b4978ab16b5a62b60dbb7c5a29357de8f4847e7",
+      "htmlTitle": "オンライン更新時講習について/神奈川県警察"
+    },
+    {
       "url": "https://www.police.pref.osaka.lg.jp/kotsu/14604.html",
       "examples": [
         "crashaid-driver",
@@ -4083,6 +4192,20 @@
       "bytes": 52332,
       "sha256": "378b99ab9f17e64a98f0d16900b9203ac501b6d8140b69bfdb0b6b2b0cf212c7",
       "htmlTitle": "運転免許更新手続（70歳から74歳の方）／大阪府警本部"
+    },
+    {
+      "url": "https://www.police.pref.wakayama.lg.jp/02_koutsu/driverslicense/maina_online/",
+      "examples": [
+        "lessonready-signature"
+      ],
+      "rules": [
+        "lessonready"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19767,
+      "sha256": "a1554185aef344898128df6a6f758efcf5969f43cc823e324d7064308452c1b2",
+      "htmlTitle": "オンライン講習について|交通情報｜運転免許関係、統計情報等｜運転免許手続き・運転免許関連｜和歌山県警察ホームページ"
     },
     {
       "url": "https://www.pref.kagawa.lg.jp/_res/projects/default_project/_page_/001/010/350/5-1.pdf",

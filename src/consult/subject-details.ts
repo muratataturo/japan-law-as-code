@@ -418,7 +418,8 @@ export function notACalculation(text: string) {
     if (key === 'agreement')
       return !/解除|取り消|取消|キャンセル|返品|解約|断り|撤回|届か|届きま/.test(original)
     if (key === 'notice') return /出頭|弁明/.test(original)
-    if (key === 'course') return !/年齢|歳|誕生日|期間内|受けなければ/.test(original)
+    if (key === 'course' && supplied.detail !== '運転免許の更新時講習')
+      return !/年齢|歳|誕生日|期間内|受けなければ/.test(original)
     if (['certification', 'withholding', 'taxChange', 'arrears'].includes(key)) return true
   }
   const q = text.normalize('NFKC').replace(/\s/g, '')

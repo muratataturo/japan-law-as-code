@@ -1380,6 +1380,81 @@ function compare(line: string) {
       }
       break
     }
+    case 'lessonready':
+    case 'lessontime':
+    case 'lessonafter':
+    case 'lessonskip':
+    case 'lessonfee': {
+      const vectors = Object.entries(
+        {
+          lessonready: {
+            group: 'good regular first violation senior unclear',
+            timing: 'open early applied stop expired unclear',
+            record: 'linked unlinked paper unclear',
+            login: 'valid signing expired unclear',
+          },
+          lessontime: {
+            group: 'good regular first violation senior unclear',
+          },
+          lessonafter: {
+            progress: 'complete paused unconfirmed other unclear',
+            moved: 'yes no unclear',
+          },
+          lessonskip: {
+            prior: 'senior voluntary approved none unclear',
+            seniorTerm: 'within outside unclear',
+            applicantTerm: 'within outside unclear',
+          },
+          lessonfee: {
+            place: 'tokyo other unclear',
+            group: 'good regular first violation senior unclear',
+            method: 'venue online compare unclear',
+            holding: 'paper my both only unclear',
+          },
+        }[kind],
+      )
+      const fields = getRule(kind)!.fields
+      assert.deepEqual(
+        Object.keys(fields),
+        vectors.map(([key]) => key),
+        line,
+      )
+      const inputs = Object.fromEntries(
+        vectors.map(([key, labels], i) => {
+          const f = fields[key],
+            n = Number(raw[i])
+          assert.ok(f.type === 'choice', line)
+          const options = labels.split(' ')
+          assert.deepEqual(Object.keys(f.choices), options, line)
+          assert.ok(Number.isInteger(n) && n >= 0 && n < options.length, line)
+          return [key, options[n]]
+        }),
+      )
+      const d = decide(kind, inputs)
+      const values = raw.slice(vectors.length).map(Number)
+      const [code] = values
+      if (kind === 'lessonfee') {
+        equal(values.length, 6)
+        const keys = ['lectureFee', 'renewalFee', 'total', 'onlineFee', 'onlineTotal', 'saving']
+        equal(d.status, code === 0 ? 'review' : 'calculated')
+        assert.deepEqual(
+          d.values,
+          Object.fromEntries(keys.flatMap((k, i) => (values[i] ? [[k, values[i]]] : []))),
+          line,
+        )
+      } else {
+        equal(values.length, 1)
+        if (kind === 'lessontime') {
+          equal(d.status, code === 0 ? 'review' : 'calculated')
+          assert.deepEqual(d.values, code === 0 ? {} : { minutes: code }, line)
+        } else {
+          equal(d.status, code === 2 ? 'review' : code === 1 ? 'met' : 'unmet')
+          const key = { lessonready: 'ready', lessonafter: 'completed', lessonskip: 'exempt' }[kind]
+          assert.deepEqual(d.values, code === 2 ? {} : { [key]: code }, line)
+        }
+      }
+      break
+    }
     case 'liccarry':
     case 'licshow':
     case 'licreissue':
@@ -2360,6 +2435,11 @@ try {
   assert.equal(counts.renewearly, 21)
   assert.equal(counts.renewpair, 12)
   assert.equal(counts.renewexpire, 20)
+  assert.equal(counts.lessonready, 576)
+  assert.equal(counts.lessontime, 6)
+  assert.equal(counts.lessonafter, 15)
+  assert.equal(counts.lessonskip, 45)
+  assert.equal(counts.lessonfee, 360)
   assert.equal(counts.liccarry, 28)
   assert.equal(counts.licshow, 60)
   assert.equal(counts.licreissue, 40)

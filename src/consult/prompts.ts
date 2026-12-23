@@ -626,6 +626,28 @@ const prompts: Record<string, Record<string, string>> = {
     benefitDay: 'どの日の給付を確認しますか？',
     dailyBasis: '算定された休業給付基礎日額はいくらですか？',
   },
+  lessonready: {
+    group: '更新のお知らせにある講習区分はどれですか？',
+    timing: '今は更新期間内で、窓口の手続を始める前ですか？',
+    record: 'マイナ免許証とマイナポータルの連携は済みましたか？',
+    login: '利用者証明用の電子証明書は有効ですか？',
+  },
+  lessontime: { group: '更新の通知で指定された講習はどれですか？' },
+  lessonafter: {
+    progress: 'オンライン講習の受講結果はどう表示されていますか？',
+    moved: '講習を終えた後、別の都道府県に引っ越しましたか？',
+  },
+  lessonskip: {
+    prior: '更新時講習の代わりになる講習や教育を受けましたか？',
+    seniorTerm: '受けたのは、通常の更新期間が満了する日の前6か月以内ですか？',
+    applicantTerm: '終了したのは、更新を申請する日の前6か月以内ですか？',
+  },
+  lessonfee: {
+    place: '東京都で通常の免許更新をしますか？',
+    group: '通知書の講習区分はどれですか？',
+    method: 'どの受講方法の料金を確認しますか？',
+    holding: '更新後の免許証の持ち方を選んでください。講習料だけでも確認できます。',
+  },
   liccarry: { vehicle: '何を運転しますか？', carried: '運転する時に、手元にあるものはどれですか？' },
   licshow: {
     vehicle: '何を運転していましたか？',

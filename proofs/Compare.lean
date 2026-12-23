@@ -1005,3 +1005,24 @@ def main (args : List String) : IO Unit := do
   for a in [:6] do
     for b in [:3] do
       emit "licerasure" [a,b,licenceErase a b]
+  for g in [:6] do
+    emit "lessontime" [g,courseMinutes g]
+    for t in [:6] do
+      for r in [:4] do
+        for l in [:4] do
+          emit "lessonready" [g,t,r,l,courseOnline g t r l]
+  for p in [:5] do
+    for a in [:3] do
+      emit "lessonafter" [p,a,courseCompletion p a]
+      for b in [:3] do
+        emit "lessonskip" [p,a,b,courseWaiver p a b]
+  for p in [:3] do
+    for g in [:6] do
+      for m in [:4] do
+        for h in [:5] do
+          let base := coursePrice p g m h
+          let alt := courseAlt p g m h
+          let renewal := if base > 0 then courseRenew h else 0
+          let other := if alt > 0 then courseSum p g 1 h else 0
+          emit "lessonfee" [p,g,m,h,base,renewal,courseSum p g m h,alt,other,
+            if alt > 0 then base - alt else 0]
