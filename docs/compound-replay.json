@@ -1,8 +1,8 @@
 {
   "format": "jp-law-compound-replay/v1",
-  "commit": "7605f15dde5481d9495ad73744d5ddf393798aae",
+  "commit": "7f0a8e02612978c9eee30c59c26aeb0a50a29e32",
   "base": "http://127.0.0.1:4173/",
-  "checkedAt": "2026-12-23T06:21:56.362Z",
+  "checkedAt": "2026-12-23T06:52:06.846Z",
   "browserName": "chromium",
   "browser": "159.0.8154.113",
   "engineId": "45991fde4d708048e4966b5061fd0fa485c4e8b666f4fe765759ab374abb6eac",
