@@ -2,10 +2,31 @@ import { articleRecord, identical, selectArticle } from './article-record.ts'
 import { guides, resolveRef, guideLinks, onFootGuide, type Guide } from './consult/guides.ts'
 import type { ArticleText, VolumeEntry } from './law-volume.ts'
 import { useGuideView, validGuideView } from './consult/guide-views.ts'
+import { roadOffices } from './consult/road-infrastructure.ts'
+import { officeIssues } from './consult/street-requests.ts'
 import { asOf } from './source.ts'
 
 type Load = (v: VolumeEntry) => Promise<ArticleText[]>
-export async function guideRecord(id: string, read: Load, view?: Guide['view']) {
+export type OfficeSelection = { road: number; issue: number }
+function validSelection(s: OfficeSelection | undefined) {
+  return (
+    !!s &&
+    Number.isInteger(s.road) &&
+    s.road >= 0 &&
+    s.road < roadOffices.length &&
+    Number.isInteger(s.issue) &&
+    s.issue >= 0 &&
+    s.issue < officeIssues.length
+  )
+}
+function officeSnapshot({ road, issue }: OfficeSelection) {
+  const { label: category, detail: contact } = roadOffices[road]
+  const { label: purpose, detail } = officeIssues[issue]
+  return { road, issue, category, purpose, contact, detail }
+}
+export async function guideRecord(id: string, read: Load, view?: Guide['view'], selected?: OfficeSelection) {
+  if (selected !== undefined && (id !== 'road-office' || !validSelection(selected)))
+    throw Error('道路の相談先を確認してください。')
   const base = guides.find((g) => g.id === id)
   if (!base) throw Error('案内が見つかりません。')
   const guide = view === 'on-foot' ? onFootGuide(base) : view !== undefined ? useGuideView(base, view) : base
@@ -26,6 +47,7 @@ export async function guideRecord(id: string, read: Load, view?: Guide['view']) 
     ...(view ? { view } : {}),
     asOf,
     guidance,
+    ...(id === 'road-office' ? { office: officeSnapshot(selected ?? { road: 0, issue: 0 }) } : {}),
     sources: guide.sources.map((k) => guideLinks[k]),
     references,
   }
@@ -42,7 +64,8 @@ export async function verifyGuide(raw: unknown, read: Load) {
     !validGuideView(data.id!, data.view)
   )
     return false
+  if (data.id === 'road-office' ? !validSelection(data.office) : data.office !== undefined) return false
   // Rebuild only from local identifiers. User-supplied URLs, file names and data
   // must not influence what gets fetched, read or rendered in the viewer.
-  return identical(await guideRecord(data.id!, read, data.view), raw)
+  return identical(await guideRecord(data.id!, read, data.view, data.office), raw)
 }

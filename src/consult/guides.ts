@@ -16,6 +16,7 @@ import { caseContinuation, caseGuides, privacyGuides } from './case-guides.ts'
 import { pensionPeriod } from '../router/collection.ts'
 import { residentCases } from '../router/resident-cases.ts'
 import { residentCaseView } from './resident-case-views.ts'
+import { initialIssue } from './street-requests.ts'
 import { initialOffice } from './road-infrastructure.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
 import { volumes } from './articles.ts'
@@ -50,7 +51,11 @@ export type Guidance = {
   refs: string[]
   sources: SourceKey[]
 }
-export type Guide = Guidance & { initialOffice?: number; view?: 'on-foot' | GuideView } & (
+export type Guide = Guidance & {
+  initialOffice?: number
+  initialIssue?: number
+  view?: 'on-foot' | GuideView
+} & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -523,7 +528,8 @@ export function guidesFor(text: string) {
     if (g.id === 'labor-desk' && work.actualHarm && work.pressure)
       return [useGuideView(g, 'work-incident'), useGuideView(g, 'work-resign')]
     if ('employment' in g) return workerDetail(g, work)
-    if (g.id === 'road-office') return { ...g, initialOffice: initialOffice(q) }
+    if (g.id === 'road-office')
+      return { ...g, initialOffice: initialOffice(q), initialIssue: initialIssue(q) }
     if (g.id === 'bike-stop' && bicycleOnFoot(q).push) return onFootGuide(g)
     if ('road' in g) {
       const view = selectRoadView(g.id, q)

@@ -1,3 +1,4 @@
+import { officeIssues, streetNeeds, ditchLocation } from './street-requests.ts'
 import { publicDitch } from './road-views.ts'
 import type { Guidance } from './guides.ts'
 
@@ -13,11 +14,23 @@ export const roadServices = {
   ...roadInfrastructure,
   'road-office': {
     title: '修繕や設備の要望は、道路の種類から相談先を確認',
-    answer: officeNote + roadOffices.map((r) => r.detail).join(''),
+    answer:
+      officeNote + roadOffices.map((r) => r.detail).join('') + officeIssues.map((r) => r.detail).join(''),
     limit:
-      '案内標識、カーブミラー、騒音・振動、街路樹や街路灯の相談も道路管理者へ。規制標識や信号機の要望は警察が窓口です。',
+      '案内標識、騒音・振動、街路樹の相談も道路管理者へ。要望方法や採用基準は地域によって異なります。信号機や規制標識は警察が窓口です。',
     refs: managementRefs,
-    sources: ['roadConsult', 'roadNoise', 'roadSign', 'roadMirror', 'roadRules'],
+    sources: [
+      'roadConsult',
+      'roadNoise',
+      'roadSign',
+      'roadMirror',
+      'roadRules',
+      'himejiStreet',
+      'kasumiSafety',
+      'kanazawaLines',
+      'kagoshimaLamp',
+      'roadReport',
+    ],
   },
   'road-maintenance': {
     title: '草刈りや落下物の処理は、道路管理者が担当します',
@@ -31,19 +44,19 @@ export const roadServices = {
   'road-signal': {
     title: '信号機や規制標識の要望は警察へ',
     answer:
-      '青信号の時間や信号機の見え方は警察庁の「信号機BOX」、規制標識・標示や交通規制への意見は「標識BOX」で相談先を確認できます。',
+      '信号機や横断歩道の新設、一時停止・一方通行・進入禁止などの規制は、その場所を管轄する警察署に相談します。青信号の時間や見え方は警察庁の「信号機BOX」、規制標識・標示や交通規制への意見は「標識BOX」でも窓口を確認できます。',
     limit: '行き先や距離を示す案内標識の設置要望は道路管理者へ。意見箱は緊急通報の窓口ではありません。',
     refs: ['traffic.4.1'],
-    sources: ['roadSignal', 'roadSignRules', 'roadRules', 'roadSign'],
+    sources: ['roadSignal', 'roadSignRules', 'roadRules', 'roadSign', 'utsunomiyaControl', 'kasumiSafety'],
   },
   'road-construction': {
     title: '車の出入口を造るときは、工事前に道路管理者へ',
     answer:
-      '乗り入れのため公道の歩道を切り下げたりガードレールを撤去したりする場合、原則として道路管理者に申請し、工事の承認を受けます。費用は承認を受けた側が負担します。',
+      '出入りのため公道の歩道を切り下げる、ガードレールを撤去する、道路側溝にふたを設ける場合は、まず道路管理者に相談します。自分で行う工事には原則として事前の承認が必要で、費用は承認を受けた側が負担します。無断で鉄板を置かないでください。',
     limit:
       '道路法24条・57条の工事の案内です。施工条件は現地の管理者に、道路上で行う工事の道路使用許可は所轄警察署にも確認してください。',
     refs: ['roadlaw.24.1', 'roadlaw.57.1', 'traffic.77.1'],
-    sources: ['roadWorks', 'roadEvent', 'nagoyaCut'],
+    sources: ['roadWorks', 'roadEvent', 'nagoyaCut', 'himejiLid'],
   },
   'road-occupation': {
     title: '道路に物件を設けて継続して使う場合は占用許可を確認',
@@ -94,7 +107,7 @@ const routine =
 const privateArea =
   /私[道有]|私の家の中|庭の|庭に|私[のが]敷地|自宅内|敷地内|宅地内|屋内|農業用|用水路|農道|田んぼ|畑の|自宅の排水|マンションの|アパートの|駐車場の|駐車場内|隣家|[家屋]の屋根|排水管|下水道|[風浴]呂|台所|洗面所|床下|(?:自宅|家|我が家|会社|店|庭)の(?:防犯用の?)?(?:ミラー|カーブミラー)/
 const unrelatedRequest =
-  /車(?:体|両)?の修理|自転車の修理|事故の相手|補償|損害|保険|賠償|単価|修理代|費用|見積|予算|受注|入札|求人|就職|除雪車の運転|仕事を|自分で|勝手に|無断で|しては(?:だめ|いけない)|しないで|設置禁止|違法|しなくて|写真を|描[いき]|描画|イラスト|デザイン|の絵|工作|おもちゃ|電車|鉄道|ゲーム/
+  /車(?:体|両)?の修理|自転車の修理|事故の相手|補償|損害|保険|賠償|単価|修理代|費用|見積|予算|受注|入札|求人|就職|除雪車の運転|仕事を|自分で|勝手に|無断で|しては(?:だめ|いけない)|しないで|設置禁止|違法|しなくて|写真を|描[いき]|描画|イラスト|デザイン|の絵|工作|模型|おもちゃ|中止して|取り?やめ|設置をやめ|してほしくな|して欲しくな|しないでほし|電車|鉄道|ゲーム/
 const landscaping =
   /(?:草(?:木)?|樹木|枝|雑草|植[え栽]込?み?|生け垣|低木|街路樹|木(?:々)?)(?:が|を|の|は|も|まで)?(?:道路(?:に|へ))?.{0,13}(?:刈[っりる]|伐[採っ]|取り除|除去|剪定|せん定|切[っる]|処理)|(?:張り?出す?|はみ出[したて]|覆[うっ]).{0,8}(?:枝|草木|街路樹|樹木).{0,12}(?:除去|切|撤去|伐採)/
 const pavement = /舗装|アスファルトを(?:敷|引)|舗[装設]し直/
@@ -134,6 +147,12 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
         : ''
     const wants = routine.test(part + extension) || ask || request.test(extension)
     const ditch = publicDitch.test(part)
+    const needs = streetNeeds(part, extension, eligible, wants)
+    if (needs.crossing) add('road-construction')
+    if (needs.hazard) add('road-damage')
+    if (needs.office) add('road-office')
+    if (needs.signal) add('road-signal')
+    if (needs.roadWork) add('road-use')
     const care =
       eligible &&
       ((road &&
@@ -150,6 +169,8 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
     if (care) add('road-maintenance')
     if (
       !care &&
+      !needs.crossing &&
+      ditchLocation(part + extension) &&
       eligible &&
       /側溝|道路脇の溝/.test(part) &&
       /整備|付け替|新設|設け|改修/.test(part + extension) &&
@@ -163,7 +184,7 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
       eligible &&
       ((wants &&
         ((road && pavement.test(part) && !/穴|陥没|亀裂/.test(part)) ||
-          (ditch && installation.test(part)))) ||
+          (ditch && ditchLocation(part + extension) && !needs.crossing && installation.test(part)))) ||
         (mirror.test(part) &&
           (broken.test(part) ||
             /割れ|ひび|ひん曲が/.test(part) ||
@@ -178,7 +199,7 @@ export function roadServiceAnswers(q: string, add: (id: Service) => unknown) {
       /引[きい]?直|描き?直|塗[りっ]?直|再塗装|かすれ|塗装|消え|薄く|薄れ|補修|新設|設置|つけて|造って|作って|(?:標示|白線|線)が(?:よく)?見え(?:ない|ません|にく)|(?:規制|制限|通行|禁止)(?:を|に|と)?して(?:く|下|もら|ほし|欲し|いただ)|要望|規制を依頼|(?:制限速度|最高速度).{0,5}(?:下げ|見直し|見直して)/.test(
         part + extension,
       ) &&
-      !/横断歩道橋|停止義務|違反|罰金|事故|渡りた|渡ってほし|渡ってく|歩行者には|歩行者を|運転者に|止まって|横断して|守って|免許|塗料|通行禁止違反|イベント/.test(
+      !/横断歩道橋|停止義務|違反|罰金|事故|渡りた|渡ってほし|渡ってく|歩行者には|歩行者を|運転者に|止まって|一時停止して(?:ほし|欲し|く|もら)|横断して|守って|免許|塗料|通行禁止違反|イベント/.test(
         part,
       )
     )

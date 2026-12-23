@@ -1,3 +1,4 @@
+import { streetClarify } from './street-requests.ts'
 import { pensionPeriod } from '../router/collection.ts'
 import { moveInquiry } from '../router/resident-notice.ts'
 import { mobilityClarify, separateMotor } from '../router/mobility.ts'
@@ -148,6 +149,8 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const street = streetClarify(q)
+  if (street) return street
   if (pensionPeriod(q))
     return {
       subject: 'pension-period',

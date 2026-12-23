@@ -81,10 +81,10 @@ export const roadAdvice = {
   'road-damage': {
     title: '道路の穴や落下物の連絡先は #9910 です',
     answer:
-      '運転中は操作せず、安全な場所から道路緊急ダイヤルへ。全国共通で24時間、通話は無料です。道路名、進行方向、近くの建物や距離標など、場所が分かる情報を伝えてください。',
+      '道路の通行を妨げる倒木や枝も、無理に動かさず場所と状況を伝えてください。運転中は操作せず、安全な場所から道路緊急ダイヤルへ。全国共通で24時間、通話は無料です。道路名、進行方向、近くの建物や距離標など、場所が分かる情報を伝えてください。',
     limit: '道路の異状を知らせる窓口です。交通事故の連絡は110番、けが人がいる場合は119番にも連絡します。',
     refs: [],
-    sources: ['roadReport', 'roadHoles', 'roadAccident'],
+    sources: ['roadReport', 'roadHoles', 'roadAccident', 'ikomaTree'],
   },
   ...roadServices,
   ...trafficBackground,
