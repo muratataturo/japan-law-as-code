@@ -1,0 +1,389 @@
+{
+  "format": "jp-law-ask-ninth-labels/v1",
+  "side": "first",
+  "protocol": "0fa601b71bd057eef0a590c3df466ea3b31bf5e8",
+  "selection": "803ebeae8259785ea36554e1d14f1dbcfb4beccf",
+  "candidate": "d09ce7f724883bfdaff68b4cfdbea9f1676d1330",
+  "reference": "3bcdf2fbbe2dde7a89415b3b522a16771b3fc0f5",
+  "hash": "59e17e256f20ad20bdd5cc479282aa2ea602f59c2c4ef945bb1f1a7744f85b70",
+  "instruments": {
+    "checks/external/ninth-grade.ts": "8c9e01e858f075ada6aa3b8efce949ccef64451e9cde14bd5a70ced82fc827cd",
+    "checks/external/ninth-labels.ts": "fc7897614f922489e73f38b25fe0c506a82bc4640afbac6b809e28c69436ea31",
+    "scripts/ninth-version.ts": "d10ea2e57d67c85b5253a9d7dbd41bd38be5bd1b3c3d0faa8809fbc1c582b370",
+    "scripts/replay-ninth.ts": "525962b8f41017539622b9c7958a26e08ed142737ae0ceb2b514fe587fce3523"
+  },
+  "summary": {
+    "single": 210,
+    "byStatus": {
+      "full": 43,
+      "partial": 47,
+      "clarify": 39,
+      "outside": 81
+    },
+    "filled": 11,
+    "blank": 68,
+    "pairs": 45
+  },
+  "pairs": [
+    {
+      "id": "pair-kita-7-yama-4",
+      "ids": [
+        "kita-7",
+        "yama-4"
+      ],
+      "sha256": "64e1e5a63d6f41e5e920c454373ea0712405bbbf3b491165e79f196c9febbe8f"
+    },
+    {
+      "id": "pair-kita-31-ygarage-5",
+      "ids": [
+        "kita-31",
+        "ygarage-5"
+      ],
+      "sha256": "2574425bfce82633f2920cc5928ca9e5f9e8b4c0d41f044edd1f74b379f62fe0"
+    },
+    {
+      "id": "pair-kita-32-wak-11",
+      "ids": [
+        "kita-32",
+        "wak-11"
+      ],
+      "sha256": "eb95c4e2d8edbbe0944872ade005fa9e7f33d49723abca7307c9b0da5912094f"
+    },
+    {
+      "id": "pair-kita-10-shina-10",
+      "ids": [
+        "kita-10",
+        "shina-10"
+      ],
+      "sha256": "a128c4b3fd87e28d6907ead16fafe3fd0ff75a09f51fb94393b8dedded3bd054"
+    },
+    {
+      "id": "pair-kita-21-blue-11",
+      "ids": [
+        "kita-21",
+        "blue-11"
+      ],
+      "sha256": "c777d47396312e90032e451cb5043420b76ef437897cede2f084ee6ec1be7353"
+    },
+    {
+      "id": "pair-kita-1-wak-3",
+      "ids": [
+        "kita-1",
+        "wak-3"
+      ],
+      "sha256": "de62ef1118180a8e853ab403f22f6ae1f4a9d6429f052d4cc7c0b310af13db6a"
+    },
+    {
+      "id": "pair-kisa-4-yama-12",
+      "ids": [
+        "kisa-4",
+        "yama-12"
+      ],
+      "sha256": "bcca2c86e318578c90db3729d644dfc32624bec718c30d0d6efc3298a2e97647"
+    },
+    {
+      "id": "pair-kita-28-blue-12",
+      "ids": [
+        "kita-28",
+        "blue-12"
+      ],
+      "sha256": "6da82941f6ef2c5ab6afcb75230d2e344d5e48be97ccbaabe2567b5621aa57a3"
+    },
+    {
+      "id": "pair-kami-8-wak-12",
+      "ids": [
+        "kami-8",
+        "wak-12"
+      ],
+      "sha256": "a58640ad33c4e0fef1d364e9b303f2c0e825afec7bfaf97bb474b3a7a39db150"
+    },
+    {
+      "id": "pair-kami-2-yama-7",
+      "ids": [
+        "kami-2",
+        "yama-7"
+      ],
+      "sha256": "2dbad2c863e370cdf1739a9266a3ed9f30e6f203ed9d1e2ba8aff44d3d57ce6d"
+    },
+    {
+      "id": "pair-kita-8-mie-22",
+      "ids": [
+        "kita-8",
+        "mie-22"
+      ],
+      "sha256": "851670f1de95df7a862a3a8cc317a3928ef98df354df134705105d31e20a44df"
+    },
+    {
+      "id": "pair-kami-4-gpark-14",
+      "ids": [
+        "kami-4",
+        "gpark-14"
+      ],
+      "sha256": "5512125a749f5ef138822f5e1180d5376462054849d7cce71f0a540b0fbbdce9"
+    },
+    {
+      "id": "pair-kisa-1-wak-32",
+      "ids": [
+        "kisa-1",
+        "wak-32"
+      ],
+      "sha256": "c43cf524bc6b03ef62a314c8b90dd16c92a2a323c52cae6ca93c0da243ac9823"
+    },
+    {
+      "id": "pair-kami-10-shimo-8",
+      "ids": [
+        "kami-10",
+        "shimo-8"
+      ],
+      "sha256": "38ca5f221c3b68ec07d93a7424daab94a180d19de286c435436d965ae480abfb"
+    },
+    {
+      "id": "pair-kami-13-mie-34",
+      "ids": [
+        "kami-13",
+        "mie-34"
+      ],
+      "sha256": "bfcbfc82f2f93f4a86eee5acffe572b6f015880932e88d77ec183b838b07080a"
+    },
+    {
+      "id": "pair-gpark-20-wak-18",
+      "ids": [
+        "gpark-20",
+        "wak-18"
+      ],
+      "sha256": "08129fd071b53533f0da412709aad418352b3c4430715b35e1369fa3f694a3d5"
+    },
+    {
+      "id": "pair-kisa-2-yama-2",
+      "ids": [
+        "kisa-2",
+        "yama-2"
+      ],
+      "sha256": "a78b3a3389474fd80f33037352650faf2c83a91a51985aa67712c9cb2b598f29"
+    },
+    {
+      "id": "pair-mie-35-gpark-18",
+      "ids": [
+        "mie-35",
+        "gpark-18"
+      ],
+      "sha256": "44f0af1addae716bedd94b151955ec1a3de017c0ad20a1b5bc5e4defdf618f79"
+    },
+    {
+      "id": "pair-wak-15-kita-16",
+      "ids": [
+        "wak-15",
+        "kita-16"
+      ],
+      "sha256": "4c8191c8fbb6c88757ce3721182c2f72c8f0bc9b8941cfcd140e5f230e644304"
+    },
+    {
+      "id": "pair-shina-11-mie-12",
+      "ids": [
+        "shina-11",
+        "mie-12"
+      ],
+      "sha256": "ae08f036ad1a6f1a398f230500b28dec947d960ed016831b807e8e1baade6c7e"
+    },
+    {
+      "id": "pair-ygarage-8-wak-23",
+      "ids": [
+        "ygarage-8",
+        "wak-23"
+      ],
+      "sha256": "f3979752c2173a89c52f649fdbe6f849477d75b5f9187acaab0e84639717eae0"
+    },
+    {
+      "id": "pair-kami-12-shina-12",
+      "ids": [
+        "kami-12",
+        "shina-12"
+      ],
+      "sha256": "1b88ec1d07459fabd3c8495fb3eb0cce9590e29475a85bea365344c7221f1007"
+    },
+    {
+      "id": "pair-mie-14-gpark-11",
+      "ids": [
+        "mie-14",
+        "gpark-11"
+      ],
+      "sha256": "ad9b8e6a4369bdaa5a6e8a85515040d1a38bee5624930dfedc68883444be5144"
+    },
+    {
+      "id": "pair-wak-8-kita-18",
+      "ids": [
+        "wak-8",
+        "kita-18"
+      ],
+      "sha256": "a20b3d8264bd465651f182e7a021f7dc20e1adfae998f72faf8249afd0a4b342"
+    },
+    {
+      "id": "pair-shina-9-chiku-1",
+      "ids": [
+        "shina-9",
+        "chiku-1"
+      ],
+      "sha256": "9b156f2f40de4282d109fe0fd702a2302dd6d60935a46f7a1d3313088c942163"
+    },
+    {
+      "id": "pair-gpark-15-wak-7",
+      "ids": [
+        "gpark-15",
+        "wak-7"
+      ],
+      "sha256": "8da8acdb52542f2b1ca5ae7b7e9018faa605b34757cee3aaf4db5e82e1974f53"
+    },
+    {
+      "id": "pair-kami-1-shina-1",
+      "ids": [
+        "kami-1",
+        "shina-1"
+      ],
+      "sha256": "61d355493624319f4c9335a38a5d1d42154d608c2e5f2269119006df14f7b1af"
+    },
+    {
+      "id": "pair-mie-30-gunma-35",
+      "ids": [
+        "mie-30",
+        "gunma-35"
+      ],
+      "sha256": "07dca9cec8c16174f5464b03ab038b0e74fff890cdbf83dfb33753b921467abc"
+    },
+    {
+      "id": "pair-wak-30-kisa-5",
+      "ids": [
+        "wak-30",
+        "kisa-5"
+      ],
+      "sha256": "13088d8c4030758dd38a220a22ac1855a261ea741453a96071178aab7b2ea67c"
+    },
+    {
+      "id": "pair-yama-15-mie-19",
+      "ids": [
+        "yama-15",
+        "mie-19"
+      ],
+      "sha256": "9f912e8ebe3b3ef4f2206773268ad3498b983cbd086ca283ce57aca6a500af05"
+    },
+    {
+      "id": "pair-gpark-16-wak-17",
+      "ids": [
+        "gpark-16",
+        "wak-17"
+      ],
+      "sha256": "d57ba4bbe3f09d435c61c0a6f80f6f0cce5909f3c7105377321c049745168284"
+    },
+    {
+      "id": "pair-kisa-3-yama-1",
+      "ids": [
+        "kisa-3",
+        "yama-1"
+      ],
+      "sha256": "93dd6df4e379ed0fd3634a13c0a4d889be91a283d5503a7108280de4cddcfd0e"
+    },
+    {
+      "id": "pair-mie-25-gunma-14",
+      "ids": [
+        "mie-25",
+        "gunma-14"
+      ],
+      "sha256": "f57ae7a211f40c5dee80e1025068141a1dbfb3103c2303d49559d3d0c2cd7599"
+    },
+    {
+      "id": "pair-wak-31-kami-7",
+      "ids": [
+        "wak-31",
+        "kami-7"
+      ],
+      "sha256": "1ea55b7d69069ac5511fdbeb42a352cc5e522b1c8114bd66b878f5484ef1ce31"
+    },
+    {
+      "id": "pair-yama-11-mie-31",
+      "ids": [
+        "yama-11",
+        "mie-31"
+      ],
+      "sha256": "04414bc1be8731b6406619d77ab4ddd4d95c6b0e5211ff9506271293adcf3e18"
+    },
+    {
+      "id": "pair-gpark-17-nara-1",
+      "ids": [
+        "gpark-17",
+        "nara-1"
+      ],
+      "sha256": "9f75b82f21aad285cc4eb7209571dfbf10fbbcab73bdcfa5aea62bdf7e13fb80"
+    },
+    {
+      "id": "pair-kami-9-shina-5",
+      "ids": [
+        "kami-9",
+        "shina-5"
+      ],
+      "sha256": "8fa214e81bc635cc18288ffaf7e949fdc0e8af741b2afebc94cfdf1d75e56f27"
+    },
+    {
+      "id": "pair-mie-16-gpark-19",
+      "ids": [
+        "mie-16",
+        "gpark-19"
+      ],
+      "sha256": "b60b8d50422752f700136956cd7dae59d35b20e6fab1cc39ff99aae714a46d13"
+    },
+    {
+      "id": "pair-wak-16-kita-27",
+      "ids": [
+        "wak-16",
+        "kita-27"
+      ],
+      "sha256": "3f6c5226fade4e37e212141de066ee3dce2bf785abaccf2969ccf15181a32144"
+    },
+    {
+      "id": "pair-yama-10-naka-1",
+      "ids": [
+        "yama-10",
+        "naka-1"
+      ],
+      "sha256": "d9a46303207a1b0df838b4b03ef073c3d6c86c6a26fa682dcf04663400bdbfed"
+    },
+    {
+      "id": "pair-ygarage-3-wak-28",
+      "ids": [
+        "ygarage-3",
+        "wak-28"
+      ],
+      "sha256": "b0d58006c9bb1718aa590deb1e4775e67bda0747032cb5e5a3b33683545949aa"
+    },
+    {
+      "id": "pair-kita-3-yama-9",
+      "ids": [
+        "kita-3",
+        "yama-9"
+      ],
+      "sha256": "6b9acf93c396a8f039f205dc48c0ae90fcf6f82f95b6c7386afd3e61d3c5cfc0"
+    },
+    {
+      "id": "pair-naka-6-ygarage-6",
+      "ids": [
+        "naka-6",
+        "ygarage-6"
+      ],
+      "sha256": "b5ac887a60005ed15fd121fa39d448129bb5378f83cc05cccab83e0bf94143a8"
+    },
+    {
+      "id": "pair-wak-1-kami-5",
+      "ids": [
+        "wak-1",
+        "kami-5"
+      ],
+      "sha256": "86669d809d3e09d69da9083b8647615d6bb86c1d51c965bd5da15bc0d0194e17"
+    },
+    {
+      "id": "pair-yama-13-mie-38",
+      "ids": [
+        "yama-13",
+        "mie-38"
+      ],
+      "sha256": "cfa2e1a16688d769d618ebad1a3309e64582ab2561b70f1695e36a470ea24be5"
+    }
+  ]
+}
