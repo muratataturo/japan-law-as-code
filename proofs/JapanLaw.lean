@@ -3204,4 +3204,102 @@ theorem erase_unless_returned (e k : Nat) :
   unfold licenceErase
   repeat' first | omega | split
 
+-- The group supplied by the renewal notice is an input. "Ready" only
+-- describes the preparatory checks, not successful licence renewal.
+-- Results: 0 = unmet, 1 = met, 2 = review.
+def courseOnline (g t r l : Nat) : Nat :=
+  if g ≥ 5 then 2 else if g > 1 then 0 else
+  if t ≥ 5 then 2 else if t > 0 then 0 else
+  if r ≥ 3 then 2 else if r > 0 then 0 else
+  if l ≥ 3 then 2 else if l = 2 then 0 else 1
+
+-- For the ordinary course. Zero is a sentinel for a separate review.
+def courseMinutes (g : Nat) : Nat :=
+  if g ≥ 4 then 0 else if g ≥ 2 then 120 else if g = 1 then 60 else 30
+
+def courseCompletion (p m : Nat) : Nat :=
+  if p = 0 ∧ m ≤ 1 then 1 else if p = 1 ∨ p = 3 then 0 else 2
+
+-- s: six months up to ordinary expiry. a: six months up to application.
+def courseWaiver (k s a : Nat) : Nat :=
+  if k > 3 then 2 else if k = 3 then 0 else
+    let term := if k = 0 then s else a
+    if term = 0 then 1 else if term = 1 then 0 else 2
+
+-- Tokyo ordinary renewal fees (yen). 0 means "no such line item".
+def courseDesk (g : Nat) : Nat :=
+  if g = 0 then 500 else if g = 1 then 800 else 1400
+def courseRenew (h : Nat) : Nat :=
+  if h = 0 then 2850 else if h = 1 then 2100 else if h = 2 then 2950 else 0
+def coursePrice (p g m h : Nat) : Nat :=
+  if p ≠ 0 ∨ g ≥ 4 ∨ m ≥ 3 ∨ h ≥ 4 then 0
+  else if m = 1 then (if g ≤ 1 then 200 else 0) else courseDesk g
+def courseSum (p g m h : Nat) : Nat :=
+  let c := coursePrice p g m h
+  if c > 0 ∧ h < 3 then courseRenew h + c else 0
+def courseAlt (p g m h : Nat) : Nat :=
+  if m = 2 then coursePrice p g 1 h else 0
+
+theorem course_eligible_iff (g t r l : Nat) :
+    courseOnline g t r l = 1 ↔ g ≤ 1 ∧ t = 0 ∧ r = 0 ∧ l ≤ 1 := by
+  unfold courseOnline
+  repeat' first | omega | split
+
+theorem course_signing_only (g t r : Nat) :
+    courseOnline g t r 0 = courseOnline g t r 1 := by
+  simp [courseOnline]
+
+theorem course_ineligible_ends (g t r l : Nat) (lo : 2 ≤ g) (hi : g ≤ 4) :
+    courseOnline g t r l = 0 := by
+  unfold courseOnline
+  repeat' first | omega | split
+
+theorem course_regular_table :
+    [courseMinutes 0, courseMinutes 1, courseMinutes 2, courseMinutes 3] = [30,60,120,120] := by decide
+
+theorem course_ordinary_only (g : Nat) : courseMinutes g > 0 ↔ g < 4 := by
+  unfold courseMinutes
+  repeat' first | omega | split
+
+theorem course_complete_iff (p m : Nat) :
+    courseCompletion p m = 1 ↔ p = 0 ∧ m ≤ 1 := by
+  unfold courseCompletion
+  repeat' first | omega | split
+
+theorem course_move_keeps_result (p : Nat) :
+    courseCompletion p 0 = courseCompletion p 1 := by
+  simp [courseCompletion]
+
+theorem course_waiver_iff (k s a : Nat) :
+    courseWaiver k s a = 1 ↔ (k = 0 ∧ s = 0) ∨ (1 ≤ k ∧ k ≤ 2 ∧ a = 0) := by
+  simp only [courseWaiver]
+  repeat' first | omega | split
+
+theorem course_senior_reference (s a b : Nat) :
+    courseWaiver 0 s a = courseWaiver 0 s b := by rfl
+
+theorem course_non_senior_reference (k s t a : Nat) :
+    courseWaiver (k + 1) s a = courseWaiver (k + 1) t a := by
+  simp [courseWaiver]
+
+theorem course_local_only (p g m h : Nat) (other : p ≠ 0) : coursePrice p g m h = 0 := by
+  simp [coursePrice, other]
+
+theorem course_comparison_condition (p g m h : Nat) :
+    courseAlt p g m h = 200 ↔ p = 0 ∧ g ≤ 1 ∧ m = 2 ∧ h < 4 := by
+  unfold courseAlt coursePrice
+  repeat' first | omega | split
+
+theorem course_fee_only (p g m : Nat) : courseSum p g m 3 = 0 := by
+  simp [courseSum]
+
+theorem course_equal_renewal (g h : Nat) (ok : g ≤ 1) (hasCard : h < 3) :
+    courseSum 0 g 2 h = courseSum 0 g 1 h + (if g = 0 then 300 else 600) := by
+  have h4 : h < 4 := by omega
+  have cases : g = 0 ∨ g = 1 := by omega
+  rcases cases with rfl | rfl <;> simp [courseSum, coursePrice, courseDesk, hasCard, Nat.not_le.mpr h4] <;> omega
+
+theorem course_tokyo_examples :
+    courseSum 0 0 1 1 = 2300 ∧ courseSum 0 1 0 2 = 3750 := by decide
+
 end JapanLaw

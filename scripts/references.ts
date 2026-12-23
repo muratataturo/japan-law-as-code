@@ -18,6 +18,7 @@ import {
   injuryInsuranceGuide,
   injuryWaitGuide,
   injuryPayGuide,
+  injuryClaimPage,
   reportGuide,
   workplaceGuide,
   benefitPeriodPage,
@@ -355,6 +356,7 @@ if (online) {
                 injuryInsuranceGuide,
                 injuryWaitGuide,
                 injuryPayGuide,
+                injuryClaimPage,
               ].includes(ref.url)
             ? '厚生労働省のHTMLに差分。指定したページの端末向けコメントと空白の表記を復元すると全バイトが一致'
             : ref.url === seniorPage

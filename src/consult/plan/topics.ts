@@ -1,4 +1,11 @@
 import { shopIssue } from '../../router/consumer-safety.ts'
+import {
+  lectureIds,
+  lectureRequests,
+  lectureContext,
+  transferOnly,
+  certificateOnly,
+} from '../../router/lecture.ts'
 import { asksLicenceOffice, licenceIds, licenceRequests, otherDocument } from '../../router/licence.ts'
 import { licenceContext, renewalIds, renewalRequests } from '../../router/renewal.ts'
 import { incidentStatement, incidentNotice, certificateInquiryOnly, proofIds } from '../../router/incident.ts'
@@ -261,11 +268,21 @@ export function topicsFor(question: string): Intake {
     topics.delete('inheritance')
   for (const rule of [...rules, salary]) {
     const i = s.indexOf(rule.name)
+    if (i >= 0 && lectureIds.has(rule.id) && !lectureRequests(s).has(rule.id)) continue
     if (i >= 0 && licenceIds.has(rule.id) && !licenceRequests(s).has(rule.id)) continue
     if (i >= 0 && renewalIds.has(rule.id) && !renewalRequests(s).has(rule.id)) continue
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
   }
   const withheld: string[] = skipSalary ? ['salary'] : []
+  if (lectureContext(s)) {
+    if (transferOnly(s)) topics.delete('licaddress')
+    if (certificateOnly(s)) for (const id of ['renewexpire', 'licagain']) topics.delete(id)
+    if (
+      topics.has('lessonskip') &&
+      !/何歳|[0-9]歳|対象年齢|高齢者講習(?:も|を|は|が)?(?:受ける必要|必要|受けなければ)/.test(s)
+    )
+      topics.delete('renewsenior')
+  }
   // A delivery that has not happened supplies no receipt date. Damage or
   // a different product is not automatically a change-of-mind return.
   if (shopIssue(s)) {

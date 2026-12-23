@@ -10,6 +10,8 @@ import { walkConduct, textOnlyRoadGuides } from '../router/road-scenes.ts'
 import { signAdvice, signAnswers } from './named-subjects.ts'
 import { outsideCyclePassing, unrelatedRoadUse, pushingRule } from '../router/road-duties.ts'
 import { ticketProcess } from './road-views.ts'
+import { lectureGuides, lectureAdvice } from './lecture-guides.ts'
+import { lectureContext, transferOnly, certificateOnly } from '../router/lecture.ts'
 import { licenceAdvice, licenceGuides } from './licence-guides.ts'
 import { renewalAdvice, renewalGuides } from './renewal-guides.ts'
 import type { Guidance } from './guides.ts'
@@ -27,6 +29,7 @@ import { roadScope } from './plan/road-context.ts'
 // the law. Full article references are resolved from the dated local text.
 export const roadAdvice = {
   ...signAdvice,
+  ...lectureAdvice,
   ...licenceAdvice,
   ...renewalAdvice,
   'incident-cost': {
@@ -310,6 +313,15 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
     )
       continue
     result.add(key)
+  }
+  if (lectureContext(q)) {
+    for (const id of lectureGuides(q)) result.add(id)
+    if (transferOnly(q)) result.delete('lic-address')
+    if (certificateOnly(q)) result.delete('renew-expired')
+    if (result.has('course-privacy') && !/持参|写真のサイズ|証明写真|更新用/.test(q))
+      result.delete('renew-picture')
+    if (/講習|受講/.test(q) && !/持参|持ち物|窓口(?:に|へ)|必要書類|更新に必要/.test(q))
+      result.delete('renew-papers')
   }
   if (/海外|国外|外国の|米国|アメリカ|イギリス|フランス|ドイツ|韓国|中国で/.test(q)) return result
   const add = (id: RoadGuideKey) => result.add(id)

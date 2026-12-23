@@ -71,6 +71,7 @@ export const benefitPeriodPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bun
 export const injuryDeniedGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154445.html'
 export const injuryInsuranceGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154453.html'
 export const injuryWaitGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154475.html'
+export const injuryClaimPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154480.html'
 export const injuryPayGuide = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000154476.html'
 export const reportGuide =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html'
@@ -108,6 +109,7 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
     [injuryInsuranceGuide, 1],
     [injuryWaitGuide, 0],
     [injuryPayGuide, 1],
+    [injuryClaimPage, 5],
     [reportGuide, 5],
     [workplaceGuide, 1],
   ]).get(url)

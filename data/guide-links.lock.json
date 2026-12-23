@@ -707,6 +707,48 @@
     "bytes": 45983,
     "checked": "2026-12-23"
   },
+  "tokyoCourse": {
+    "title": "警視庁　オンライン更新時講習",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshu/koshu/online.html",
+    "sha256": "1aea8b09e6bba2a9aa43857630b6b81154586a0585713527e2714e01bfbcd30f",
+    "bytes": 29711,
+    "checked": "2026-12-23"
+  },
+  "courseAnswers": {
+    "title": "警視庁　オンライン更新時講習の質問と回答（2ページ）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshu/koshu/online.files/qa.pdf#page=2",
+    "sha256": "c870e7475e123b453c6b3a688b5f2de9ce8a7df61ccdd18b50b1df40fabed7c7",
+    "bytes": 189266,
+    "checked": "2026-12-23"
+  },
+  "courseSteps": {
+    "title": "神奈川県警察　オンライン更新時講習の対象と手続",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html",
+    "sha256": "02398f748352524629e7393d4b4978ab16b5a62b60dbb7c5a29357de8f4847e7",
+    "bytes": 34771,
+    "checked": "2026-12-23"
+  },
+  "courseLogin": {
+    "title": "和歌山県警察　オンライン講習の受講期間と電子証明書",
+    "url": "https://www.police.pref.wakayama.lg.jp/02_koutsu/driverslicense/maina_online/",
+    "sha256": "a1554185aef344898128df6a6f758efcf5969f43cc823e324d7064308452c1b2",
+    "bytes": 19767,
+    "checked": "2026-12-23"
+  },
+  "tokyoFee": {
+    "title": "警視庁　マイナ免許証に伴う手数料改定",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/fee.html",
+    "sha256": "b50e43fb1234e844ded125e871ab124c08dcdaa3162dcdda5c6474a5baefbe7a",
+    "bytes": 35930,
+    "checked": "2026-12-23"
+  },
+  "courseNpa": {
+    "title": "警察庁　マイナ免許証のよくある質問（12ページ、更新時のオンライン講習）",
+    "url": "https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=12",
+    "sha256": "f8f80309c3e92c49c9f205f52cb013f59d869de490fc4071b8b4f53e54ea3299",
+    "bytes": 335935,
+    "checked": "2026-12-23"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",

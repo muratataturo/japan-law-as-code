@@ -1,17 +1,17 @@
 {
-  "engineId": "47977ffe04a8de52890b2bf91322313f8581090ff0497642c02fa4569822469d",
-  "overall": 8871018,
+  "engineId": "fb6acae5493bc56f31b331965c7793af4e22fb46f4d0ec7b8ab10b48f8e51c4f",
+  "overall": 8872075,
   "counts": {
-    "unmet": 1990588,
-    "met": 3108785,
-    "review": 400401,
-    "missing": 10583,
-    "invalid": 239272,
-    "calculated": 3121389
+    "unmet": 1991051,
+    "met": 3108801,
+    "review": 400888,
+    "missing": 10597,
+    "invalid": 239305,
+    "calculated": 3121433
   },
-  "examples": 2359,
-  "exampleDigest": "b7eb1d686f8444c0c7718fee73577c8f19bec729c2f18714c7529f678ed3d329",
-  "scenariosHash": "e39e350b2c01aaadff0794bd032a532dacd22ee77285abf22ee4c41d6ce0423a",
+  "examples": 2423,
+  "exampleDigest": "143210b102c6618d8fa03006dffca71bd854c05ad7d15652e215b5a2d29072d9",
+  "scenariosHash": "06fdd880ed3f8de66def4e4c99004ef691b6fb5224c2b7730554f06d295d1112",
   "results": [
     {
       "rule": "wage",
@@ -3963,6 +3963,137 @@
         "civil.143.1",
         "civil.143.2",
         "employeePension.26.1"
+      ]
+    },
+    {
+      "rule": "lessonready",
+      "source": "checks/lecture.ts",
+      "method": "通知区分6通り、時期・免許の状態6通り、一体化と連携4通り、電子証明書4通りを全て組み合わせる。途中で確認が終わる例も検査。",
+      "rows": 592,
+      "counts": {
+        "met": 4,
+        "unmet": 437,
+        "review": 138,
+        "missing": 4,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 3,
+        "review": 4,
+        "missing": 580,
+        "invalid": 581
+      },
+      "sequenceHash": "7f4b685629ad602ce1732a6138ba8df5fbbad32054728249eef00eff6e57a7ba",
+      "refs": [
+        "lectureLaw.5.3",
+        "traffic.101.1",
+        "traffic.101.5",
+        "traffic.101_3.1",
+        "traffic.95_2.1",
+        "trafficRules.38.11"
+      ]
+    },
+    {
+      "rule": "lessontime",
+      "source": "checks/lecture.ts",
+      "method": "通知区分に対する通常の法定講習時間を分単位の期待値表と比較。高齢者と不明は保留。",
+      "rows": 10,
+      "counts": {
+        "calculated": 4,
+        "review": 2,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "ba0b73b204b4358fd0929efacf3676ba3e1345831b5c759a85894a3156552f6e",
+      "refs": [
+        "lectureLaw.5.1",
+        "traffic.108_2.1",
+        "trafficRules.38.11"
+      ]
+    },
+    {
+      "rule": "lessonafter",
+      "source": "checks/lecture.ts",
+      "method": "本人確認を含む受講結果5通りと、受講後の引越し3通り。受講しただけで更新完了とは扱わない。",
+      "rows": 23,
+      "counts": {
+        "met": 2,
+        "review": 7,
+        "unmet": 7,
+        "missing": 2,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "met": 1,
+        "review": 3,
+        "unmet": 4,
+        "missing": 17,
+        "invalid": 18
+      },
+      "sequenceHash": "75bc6751018f519d85ee982018481f08ba9e1eefeb8af6cf4c7ed6e534b6836b",
+      "refs": [
+        "lectureLaw.5.3",
+        "traffic.101.1",
+        "traffic.101.5",
+        "traffic.101.6",
+        "traffic.101_3.1",
+        "trafficRules.38.11"
+      ]
+    },
+    {
+      "rule": "lessonskip",
+      "source": "checks/lecture.ts",
+      "method": "該当する講習・教育の区分と、満了日・申請日それぞれを基準にした6か月の内外・不明を交差させる。",
+      "rows": 57,
+      "counts": {
+        "met": 10,
+        "unmet": 19,
+        "review": 18,
+        "missing": 3,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "met": 1,
+        "unmet": 4,
+        "review": 7,
+        "missing": 48,
+        "invalid": 49
+      },
+      "sequenceHash": "0b76ec3097e75b8bf969920cb46d17d8d3d6737749e6e95058ae1adda35760c0",
+      "refs": [
+        "traffic.101_3.1",
+        "trafficOrder.37_6.1"
+      ]
+    },
+    {
+      "rule": "lessonfee",
+      "source": "checks/lecture.ts",
+      "method": "更新窓口3通り、講習6区分、受け方4通り、更新後の保有形態等5通りの全組合せを警視庁の表から別に作った金額と比較。",
+      "rows": 375,
+      "counts": {
+        "calculated": 40,
+        "review": 322,
+        "missing": 4,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 363,
+        "invalid": 364
+      },
+      "sequenceHash": "16371b62f7b67b992229d5f4edb7bea2e542e908e612dfa6f28f338ce39203bf",
+      "refs": [
+        "traffic.112.1",
+        "trafficOrder.43.1",
+        "trafficRules.38.11"
       ]
     },
     {

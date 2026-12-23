@@ -5,7 +5,7 @@
 **出典**　デジタル庁 [e-Gov 法令検索](https://laws.e-gov.go.jp/) の [法令 API Version 2](https://laws.e-gov.go.jp/api/2/swagger-ui/)。2026-12-18（日本時間）の時点を指定して取得し、本プロジェクトが抜粋・整形・索引化したものです。公的機関による認証はありません。
 
 - `catalog.jsonl` は [法令一覧](https://laws.e-gov.go.jp/api/2/laws?asof=2026-12-18&limit=15000&omit_current_revision_info=true&response_format=json) のスナップショット。各行は法令 ID、名称、番号、分類、取得時の版状態、履歴 ID、略称、種別の順です。未施行、廃止を含み、状態の欄が空のこともあります。一覧に載るだけでは、適用可能性も実装済みであることも意味しません。
-- `articles.lock.json` と `articles/*.jsonl` は154法令の本則を[条ごとに整形した検索用データ](../docs/articles.md)です。判定で使う抜粋と同じ版を参照します。
+- `articles.lock.json` と `articles/*.jsonl` は155法令の本則を[条ごとに整形した検索用データ](../docs/articles.md)です。判定で使う抜粋と同じ版を参照します。
 - `provisions.json` は [選択リスト](../scripts/selection.ts) にある本則の条・項と、令和3年法律第24号・令和6年法律第33号・令和7年法律第74号の改正附則から選んだ条項です。附則は改正法の番号と条番号の両方を識別します。条のない本則は `body` とします。ルビの読みと項番号表示を除き、改行と表の区切りを整えました。列結合・インデント等の原レイアウトは保持しません。原文の確認には履歴 ID のリンクを使ってください。
 - `service-schedule.json` は特定商取引法施行令別表第四の見出し、関係条文と7行4列です。別表のため本則の検索件数には含めません。再取得時は[施行令の構造から抽出](../scripts/service-schedule.ts)して比較します。
 - `family-transition.json` は2026年3月31日と4月1日の請求期間関係8項を照合した[変更履歴](../docs/divorce.md)です。`npm run sources:transition` で両日の本文を再取得します。

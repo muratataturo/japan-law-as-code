@@ -14,6 +14,110 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'course-price',
+    reuse: { lessonfee: 'lessonready', lessontime: 'lessonready' },
+    question: '東京で免許更新です。オンラインで受けられる？いくらで何分？',
+    cases: ['lessonready-gold', 'lessonfee-my', 'lessontime-half'],
+  },
+  {
+    id: 'course-three',
+    reuse: { lessonfee: 'lessonready', lessontime: 'lessonready' },
+    question: '免許更新のオンライン講習の対象者と講習時間と手数料を知りたい',
+    cases: ['lessonready-regular', 'lessontime-hour', 'lessonfee-compare'],
+  },
+  {
+    id: 'course-two',
+    question: '東京で免許更新。一般運転者講習は何分？更新後も2枚持ちで会場とオンラインの料金を比較したい。',
+    cases: ['lessontime-hour', 'lessonfee-compare'],
+  },
+  {
+    id: 'course-gold',
+    question: '東京で免許更新。優良運転者講習で講習料だけを比較。講習時間は？',
+    cases: ['lessonfee-goldcompare', 'lessontime-half'],
+  },
+  {
+    id: 'course-first',
+    question: '免許更新で初回更新者講習はオンラインで受けられますか？講習は何分？',
+    cases: ['lessonready-first', 'lessontime-first'],
+  },
+  {
+    id: 'course-offence',
+    question: '東京で免許更新。違反運転者講習の料金と講習時間を知りたい。',
+    cases: ['lessonfee-offence', 'lessontime-violation'],
+  },
+  {
+    id: 'course-joint',
+    question: '東京での免許更新で手数料はいくら？今回初めて一体化します。更新講習をネットで受ける条件は？',
+    cases: ['lessonfee-both', 'lessonready-new'],
+  },
+  {
+    id: 'course-term',
+    question: '東京で運転免許の更新はいつから？料金と講習時間も。',
+    cases: ['renewwindow-plain', 'lessonfee-gold', 'lessontime-half'],
+  },
+  {
+    id: 'course-clock',
+    question: '運転免許の更新時に高齢者講習が必要？受講した場合、通常の更新時講習は免除？',
+    cases: ['renewsenior-start', 'lessonskip-senior'],
+  },
+  {
+    id: 'course-dates',
+    question: '免許の更新時講習は何分ですか？認定教育で受講を免除される条件も。',
+    cases: ['lessontime-hour', 'lessonskip-approved'],
+  },
+  {
+    id: 'course-again',
+    question:
+      '免許更新のオンライン講習を受けた後、他県へ転居しました。講習の受け直しと免許証の住所変更届は必要？',
+    cases: ['lessonafter-moved', 'licaddress-opt'],
+  },
+  {
+    id: 'course-suspend',
+    question: '運転免許のオンライン講習を中断した。後日再開できる？講習は何分ですか？',
+    cases: ['lessonafter-paused', 'lessontime-hour'],
+  },
+  {
+    id: 'course-short',
+    question: '免許のオンライン講習の受講結果が出ない場合は？東京での免許の更新手数料はいくら？',
+    cases: ['lessonafter-lag', 'lessonfee-my'],
+  },
+  {
+    id: 'course-unknown',
+    question: '運転免許の更新講習は何分？オンラインで受ける条件と講習費用も知りたい。',
+    cases: ['lessontime-unknown', 'lessonready-unknown', 'lessonfee-group'],
+  },
+  {
+    id: 'course-another',
+    question: '免許のオンライン講習の対象者は？更新にかかる費用も知りたい。',
+    cases: ['lessonready-access', 'lessonfee-local'],
+  },
+  {
+    id: 'course-late',
+    question: '運転免許の更新期間を過ぎたら運転できる？オンライン講習で受講できる条件も確認したい。',
+    cases: ['renewexpire-paper', 'lessonready-late'],
+  },
+  {
+    id: 'course-pause',
+    question: '免許のオンライン講習は途中で再開できますか。会場の講習手数料はいくらですか。',
+    cases: ['lessonafter-paused', 'lessonfee-first'],
+  },
+  {
+    id: 'course-credit',
+    question: '更新時講習を省略できる受講歴を知りたい。免許の更新費用も知りたい。',
+    cases: ['lessonskip-other', 'lessonfee-goldcompare'],
+  },
+  {
+    id: 'course-new',
+    question: '免許の更新時講習をオンラインで受けられる条件は？講習料金も教えて。',
+    cases: ['lessonready-offence', 'lessonfee-offence'],
+  },
+  {
+    id: 'course-proof',
+    reuse: { lessontime: 'lessonready' },
+    question: '署名用だけ期限切れ。運転免許のオンライン講習の受講条件は？何分かかる？',
+    cases: ['lessonready-signature', 'lessontime-hour'],
+  },
+  {
     id: 'card-screen',
     question: '普通車を運転。免許証の携帯義務はスマホの写真だけで満たせる？警察に提示を求められたら？',
     cases: ['liccarry-copy', 'licshow-basis'],

@@ -50,6 +50,7 @@
       "101",
       "105",
       "107",
+      "112",
       "125",
       "126",
       "17_2",
@@ -80,10 +81,11 @@
       "104_4",
       "105_2",
       "106_3",
-      "106_4"
+      "106_4",
+      "108_2"
     ],
-    "paragraphs": 237,
-    "articlesSha256": "bafb4510b8f58b3f6fe922c8f2a944af7e0c79c1312ea749e2c8c2d51ba2fed1"
+    "paragraphs": 242,
+    "articlesSha256": "edc6d9da8dbc48ca1b60f6450ab072a032cab2f3562cbf369b3902e4ca98a927"
   },
   {
     "name": "nursingInsurance",

@@ -19767,5 +19767,814 @@
         ]
       }
     ]
+  },
+  {
+    "file": "lecture",
+    "title": "初回を対象、一般を除外する",
+    "before": "x === 'good' || x === 'regular'",
+    "after": "x === 'good' || x === 'first'",
+    "caught": [
+      "lessonready-regular",
+      "lessonready-signature",
+      "lessonready-first",
+      "lessonready-reach",
+      "lessonready-timing",
+      "lessonfee-compare",
+      "lessonfee-online",
+      "lessonfee-unsupported"
+    ],
+    "differences": [
+      {
+        "id": "lessonready-regular",
+        "rule": "lessonready",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonready-signature",
+        "rule": "lessonready",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonready-first",
+        "rule": "lessonready",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonready-reach",
+        "rule": "lessonready",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "lessonready-timing",
+        "rule": "lessonready",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "lessonfee-compare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "onlineFee",
+            "expected": 200,
+            "actual": null
+          },
+          {
+            "key": "saving",
+            "expected": 600,
+            "actual": null
+          },
+          {
+            "key": "onlineTotal",
+            "expected": 3150,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-online",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lectureFee",
+            "expected": 200,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-unsupported",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "申請書の受領後も準備を進める",
+    "before": "if (t !== 'open')",
+    "after": "if (t !== 'open' && t !== 'applied')",
+    "caught": [
+      "lessonready-window"
+    ],
+    "differences": [
+      {
+        "id": "lessonready-window",
+        "rule": "lessonready",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "連携後でも署名用の期限切れを一律に不可とする",
+    "before": "if (l === 'expired')",
+    "after": "if (l === 'expired' || l === 'signing')",
+    "caught": [
+      "lessonready-signature"
+    ],
+    "differences": [
+      {
+        "id": "lessonready-signature",
+        "rule": "lessonready",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "マイナ免許証を今回初めて取得する場合も次へ進める",
+    "before": "if (r !== 'linked')",
+    "after": "if (r === 'unlinked')",
+    "caught": [
+      "lessonready-new"
+    ],
+    "differences": [
+      {
+        "id": "lessonready-new",
+        "rule": "lessonready",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "ready",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "優良と一般の所要時間を入れ替える",
+    "before": "good: 30, regular: 60",
+    "after": "good: 60, regular: 30",
+    "caught": [
+      "lessontime-half",
+      "lessontime-hour"
+    ],
+    "differences": [
+      {
+        "id": "lessontime-half",
+        "rule": "lessontime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minutes",
+            "expected": 30,
+            "actual": 60
+          }
+        ]
+      },
+      {
+        "id": "lessontime-hour",
+        "rule": "lessontime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minutes",
+            "expected": 60,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "初回の所要時間を半分にする",
+    "before": "first: 120, violation: 120",
+    "after": "first: 60, violation: 120",
+    "caught": [
+      "lessontime-first"
+    ],
+    "differences": [
+      {
+        "id": "lessontime-first",
+        "rule": "lessontime",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minutes",
+            "expected": 120,
+            "actual": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "受講結果が未確認の人も中断扱いにする",
+    "before": "if (p === 'paused')",
+    "after": "if (p === 'paused' || p === 'unconfirmed')",
+    "caught": [
+      "lessonafter-lag"
+    ],
+    "differences": [
+      {
+        "id": "lessonafter-lag",
+        "rule": "lessonafter",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "受講後の県外転居で完了判定を保留する",
+    "before": "if (!m || m === 'unclear') return review('受講後",
+    "after": "if (!m || m !== 'no') return review('受講後",
+    "caught": [
+      "lessonafter-moved"
+    ],
+    "differences": [
+      {
+        "id": "lessonafter-moved",
+        "rule": "lessonafter",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "completed",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "受講の基準日を入れ替える",
+    "before": "const period = senior ? seniorTerm : applicantTerm",
+    "after": "const period = senior ? applicantTerm : seniorTerm",
+    "caught": [
+      "lessonskip-senior",
+      "lessonskip-other",
+      "lessonskip-approved",
+      "lessonskip-onelater",
+      "lessonskip-twolater",
+      "lessonskip-threelater"
+    ],
+    "differences": [
+      {
+        "id": "lessonskip-senior",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-other",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-approved",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-onelater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-twolater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-threelater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "6か月以内とそれより前の免除を逆にする",
+    "before": "if (period === 'outside')",
+    "after": "if (period === 'within')",
+    "caught": [
+      "lessonskip-senior",
+      "lessonskip-other",
+      "lessonskip-approved",
+      "lessonskip-onelater",
+      "lessonskip-twolater",
+      "lessonskip-threelater"
+    ],
+    "differences": [
+      {
+        "id": "lessonskip-senior",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-other",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-approved",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-onelater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-twolater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "lessonskip-threelater",
+        "rule": "lessonskip",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "exempt",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "オンライン受講の講習料を会場の優良と同じにする",
+    "before": "const remote = 200",
+    "after": "const remote = 500",
+    "caught": [
+      "lessonfee-my",
+      "lessonfee-compare",
+      "lessonfee-goldcompare",
+      "lessonfee-online"
+    ],
+    "differences": [
+      {
+        "id": "lessonfee-my",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lectureFee",
+            "expected": 200,
+            "actual": 500
+          },
+          {
+            "key": "total",
+            "expected": 2300,
+            "actual": 2600
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-compare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "onlineFee",
+            "expected": 200,
+            "actual": 500
+          },
+          {
+            "key": "saving",
+            "expected": 600,
+            "actual": 300
+          },
+          {
+            "key": "onlineTotal",
+            "expected": 3150,
+            "actual": 3450
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-goldcompare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "onlineFee",
+            "expected": 200,
+            "actual": 500
+          },
+          {
+            "key": "saving",
+            "expected": 300,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-online",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lectureFee",
+            "expected": 200,
+            "actual": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "一般の会場料金を優良と同じにする",
+    "before": "good: 500, regular: 800",
+    "after": "good: 500, regular: 500",
+    "caught": [
+      "lessonfee-both",
+      "lessonfee-compare"
+    ],
+    "differences": [
+      {
+        "id": "lessonfee-both",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lectureFee",
+            "expected": 800,
+            "actual": 500
+          },
+          {
+            "key": "total",
+            "expected": 3750,
+            "actual": 3450
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-compare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lectureFee",
+            "expected": 800,
+            "actual": 500
+          },
+          {
+            "key": "total",
+            "expected": 3750,
+            "actual": 3450
+          },
+          {
+            "key": "saving",
+            "expected": 600,
+            "actual": 300
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "2枚持ちを従来の免許証だけの更新料と同額にする",
+    "before": "my: 2100, both: 2950",
+    "after": "my: 2100, both: 2850",
+    "caught": [
+      "lessonfee-both",
+      "lessonfee-compare"
+    ],
+    "differences": [
+      {
+        "id": "lessonfee-both",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "renewalFee",
+            "expected": 2950,
+            "actual": 2850
+          },
+          {
+            "key": "total",
+            "expected": 3750,
+            "actual": 3650
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-compare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "renewalFee",
+            "expected": 2950,
+            "actual": 2850
+          },
+          {
+            "key": "total",
+            "expected": 3750,
+            "actual": 3650
+          },
+          {
+            "key": "onlineTotal",
+            "expected": 3150,
+            "actual": 3050
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "比較時の差額からオンライン講習料を引かない",
+    "before": "const difference = venue - remote",
+    "after": "const difference = venue",
+    "caught": [
+      "lessonfee-compare",
+      "lessonfee-goldcompare"
+    ],
+    "differences": [
+      {
+        "id": "lessonfee-compare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "saving",
+            "expected": 600,
+            "actual": 800
+          },
+          {
+            "key": "onlineTotal",
+            "expected": 3150,
+            "actual": 2950
+          }
+        ]
+      },
+      {
+        "id": "lessonfee-goldcompare",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "saving",
+            "expected": 300,
+            "actual": 500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lecture",
+    "title": "東京以外での通常更新も東京の額として扱う",
+    "before": "place !== 'tokyo'",
+    "after": "place === 'unclear'",
+    "caught": [
+      "lessonfee-local"
+    ],
+    "differences": [
+      {
+        "id": "lessonfee-local",
+        "rule": "lessonfee",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
   }
 ]

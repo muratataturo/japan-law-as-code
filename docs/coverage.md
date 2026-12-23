@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　271ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　276ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 2359 件のうち、出典付きは 582 件です。公的設例 42 件、公的資料を基に設定した例 489 件、公表事例を再構成した例 51 件に分かれます。残り 1777 件は独自に作成しました。出典と補足資料は計 279 点です。
-- 収録した 1687 項のうち 856 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 8,871,018 件には、項目の欠落 10,583 件、入力エラー 239,272 件、個別確認 400,401 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 427 件です。TypeScript との比較は 2,227,234 行、延べ 2,468,518 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 400 種類中 400 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 2423 件のうち、出典付きは 606 件です。公的設例 44 件、公的資料を基に設定した例 511 件、公表事例を再構成した例 51 件に分かれます。残り 1817 件は独自に作成しました。出典と補足資料は計 286 点です。
+- 収録した 1719 項のうち 867 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 8,872,075 件には、項目の欠落 10,597 件、入力エラー 239,305 件、個別確認 400,888 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 442 件です。TypeScript との比較は 2,228,236 行、延べ 2,469,520 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 415 種類中 415 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -194,6 +194,11 @@
 
 | ルール | 主な根拠 | 出典 / 全例 | 生成入力 | 誤り検出 | 定理 |
 | --- | --- | ---: | ---: | ---: | ---: |
+| [オンライン更新時講習の受講前の確認](https://muratataturo.github.io/japan-law-as-code/#rule/lessonready) | [道路交通法施行規則第38条第11項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11) | [8 / 19](#lessonready) | [592](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonready) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonready) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonready) |
+| [免許更新の講習時間](https://muratataturo.github.io/japan-law-as-code/#rule/lessontime) | [道路交通法施行規則第38条第11項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11) | [4 / 8](#lessontime) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessontime) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessontime) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessontime) |
+| [オンライン講習の完了と免許更新](https://muratataturo.github.io/japan-law-as-code/#rule/lessonafter) | [運転免許に係る講習等に関する規則第5条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/lectureLaw.5.3) | [4 / 9](#lessonafter) | [23](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonafter) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonafter) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonafter) |
+| [通常の更新時講習の免除](https://muratataturo.github.io/japan-law-as-code/#rule/lessonskip) | [道路交通法施行令第37条の6第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.37_6.1) | [3 / 11](#lessonskip) | [57](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonskip) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonskip) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonskip) |
+| [東京都の免許更新と講習の手数料](https://muratataturo.github.io/japan-law-as-code/#rule/lessonfee) | [道路交通法施行令第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.43.1) | [5 / 17](#lessonfee) | [375](https://muratataturo.github.io/japan-law-as-code/#results/rule/lessonfee) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lessonfee) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lessonfee) |
 | [運転時の免許証の携帯](https://muratataturo.github.io/japan-law-as-code/#rule/liccarry) | [道路交通法第95条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.1) | [3 / 12](#liccarry) | [36](https://muratataturo.github.io/japan-law-as-code/#results/rule/liccarry) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/liccarry) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/liccarry) |
 | [警察官に対する免許証の提示](https://muratataturo.github.io/japan-law-as-code/#rule/licshow) | [道路交通法第95条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.2) | [1 / 12](#licshow) | [71](https://muratataturo.github.io/japan-law-as-code/#results/rule/licshow) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licshow) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licshow) |
 | [運転免許証の再交付事由](https://muratataturo.github.io/japan-law-as-code/#rule/licreissue) | [道路交通法第94条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.94.2) | [5 / 13](#licreissue) | [48](https://muratataturo.github.io/japan-law-as-code/#results/rule/licreissue) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licreissue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licreissue) |
@@ -816,6 +821,66 @@
 - 生成方法　双方の満年齢0〜150歳の組合せを個別の不等式で確認
 - 各区分の件数と先頭の入力　[条件を満たす 17,689](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/2737)　[条件に届かない 5,112](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22802)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/marriage/22803)
 - Lean 照合 22,801 回　[marriage_condition](../proofs/JapanLaw.lean#L295)
+
+### lessonready
+
+**オンライン更新時講習の受講前の確認**　[実装](../src/rules/lecture.ts#L63)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+国内の通常の免許更新を扱います。失効後の再取得、仮免許、国外運転免許、特別な講習の取扱いは申請先に確認してください。通常の更新期間中に窓口手続より先に受ける場合の主な条件です。区分や本人確認の仕組みは法令、利用方法や対象の制限は警察の案内に基づきます。端末やシステムの稼働は別に確認してください。
+
+- 公開ログ 19件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonready-gold)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonready-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonready-bad)
+- 出典付きの例　[優良・連携済みで講習を受ける](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonready-gold)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html)
+- 生成方法　通知区分6通り、時期・免許の状態6通り、一体化と連携4通り、電子証明書4通りを全て組み合わせる。途中で確認が終わる例も検査。
+- 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/1)　[条件に届かない 437](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/3)　[個別確認 138](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/4)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/580)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/lessonready/581)
+- Lean 照合 576 回　[course_eligible_iff](../proofs/JapanLaw.lean#L3243)　[course_signing_only](../proofs/JapanLaw.lean#L3248)　[course_ineligible_ends](../proofs/JapanLaw.lean#L3252)
+
+### lessontime
+
+**免許更新の講習時間**　[実装](../src/rules/lecture.ts#L187)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.38.11)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+国内の通常の免許更新を扱います。失効後の再取得、仮免許、国外運転免許、特別な講習の取扱いは申請先に確認してください。通知書にある通常の講習区分に対する規定時間です。窓口での待ち時間、適性検査・撮影、通信の中断や再受講にかかる時間は含みません。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessontime-half)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessontime-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessontime-bad)
+- 出典付きの例　[優良運転者の通常講習](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessontime-half)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html)
+- 生成方法　通知区分に対する通常の法定講習時間を分単位の期待値表と比較。高齢者と不明は保留。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/7)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/lessontime/8)
+- Lean 照合 6 回　[course_regular_table](../proofs/JapanLaw.lean#L3257)　[course_ordinary_only](../proofs/JapanLaw.lean#L3260)
+
+### lessonafter
+
+**オンライン講習の完了と免許更新**　[実装](../src/rules/lecture.ts#L224)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/lectureLaw.5.3)　[e-Gov](https://laws.e-gov.go.jp/law/406M50400000004/20250324_506M60400000016)　[一覧へ](#ルールから探す)
+
+有効な免許の通常の更新期間内で、窓口手続はこれからの場面です。本人による受講の確認と、更新申請とは別です。窓口での手続が済んだかは判定しません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonafter-moved)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonafter-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonafter-bad)
+- 出典付きの例　[完了の確認後、別の都道府県へ](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonafter-moved)　[参照資料](https://www.npa.go.jp/bureau/traffic/FAQ20250301.pdf#page=12)
+- 生成方法　本人確認を含む受講結果5通りと、受講後の引越し3通り。受講しただけで更新完了とは扱わない。
+- 各区分の件数と先頭の入力　[条件を満たす 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/1)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/4)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/17)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/lessonafter/18)
+- Lean 照合 15 回　[course_complete_iff](../proofs/JapanLaw.lean#L3264)　[course_move_keeps_result](../proofs/JapanLaw.lean#L3269)
+
+### lessonskip
+
+**通常の更新時講習の免除**　[実装](../src/rules/lecture.ts#L305)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.37_6.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+国内で通常の更新を申請し、該当し得る受講歴が一つ以下の方が対象です。事前の受講歴による通常の更新時講習の免除に限ります。高齢者講習、認知機能検査、技能検査の要否は別に確認してください。
+
+- 公開ログ 11件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonskip-senior)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonskip-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonskip-bad)
+- 出典付きの例　[高齢者講習を満了日前6か月以内に受講](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonskip-senior)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/koshin/koshin02.html)
+- 生成方法　該当する講習・教育の区分と、満了日・申請日それぞれを基準にした6か月の内外・不明を交差させる。
+- 各区分の件数と先頭の入力　[条件を満たす 10](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/1)　[条件に届かない 19](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/4)　[個別確認 18](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/7)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/48)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/lessonskip/49)
+- Lean 照合 45 回　[course_waiver_iff](../proofs/JapanLaw.lean#L3273)　[course_senior_reference](../proofs/JapanLaw.lean#L3278)　[course_non_senior_reference](../proofs/JapanLaw.lean#L3281)
+
+### lessonfee
+
+**東京都の免許更新と講習の手数料**　[実装](../src/rules/lecture.ts#L389)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.43.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+警視庁の通常更新の公表額です。運転免許試験場などでの一般的な更新で、経由更新、再交付や保有形態だけの変更、講習免除、高齢者講習等は含みません。選択した受講方法が使えるかは別途確認してください。
+
+- 公開ログ 17件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonfee-my)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonfee-need)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonfee-bad)
+- 出典付きの例　[警視庁の例１　優良・オンライン・マイナのみ](https://muratataturo.github.io/japan-law-as-code/#logs/public/lessonfee-my)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/fee.html)
+- 生成方法　更新窓口3通り、講習6区分、受け方4通り、更新後の保有形態等5通りの全組合せを警視庁の表から別に作った金額と比較。
+- 各区分の件数と先頭の入力　[計算結果 40](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/1)　[個別確認 322](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/5)　[情報不足 4](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/363)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/lessonfee/364)
+- Lean 照合 360 回　[course_local_only](../proofs/JapanLaw.lean#L3285)　[course_comparison_condition](../proofs/JapanLaw.lean#L3288)　[course_fee_only](../proofs/JapanLaw.lean#L3293)　[course_equal_renewal](../proofs/JapanLaw.lean#L3296)　[course_tokyo_examples](../proofs/JapanLaw.lean#L3302)
 
 ### liccarry
 
