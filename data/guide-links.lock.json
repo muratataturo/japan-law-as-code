@@ -847,6 +847,140 @@
     "bytes": 335935,
     "checked": "2026-12-23"
   },
+  "hiringTerms": {
+    "title": "厚生労働省「労働条件の明示　募集条件と契約時の交付事項」",
+    "url": "https://www.check-roudou.mhlw.go.jp/study/roudousya_roudoujouken.html",
+    "sha256": "589dde1f108ff4e16fe8f785a3335f094b91392a41c11d1ca3d7482299ab1d3e",
+    "bytes": 24393,
+    "checked": "2026-12-23"
+  },
+  "hiringChange": {
+    "title": "厚生労働省「2024年4月からの募集時の労働条件明示」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html",
+    "sha256": "020b6ddcac6e341426d3fd77792d0184b939e1197d5cd24969b1d33e10167a25",
+    "bytes": 51522,
+    "checked": "2026-12-23"
+  },
+  "offerWithdraw": {
+    "title": "厚生労働省「内定の取消しと契約の成立」",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/koyou/q4.html",
+    "sha256": "d04500a72725123b5934e10bc1dcd7562867f4a80ec6dc19a5fd5a9d524d6461",
+    "bytes": 21585,
+    "checked": "2026-12-23"
+  },
+  "managerStatus": {
+    "title": "大阪労働局「管理監督者の範囲と裁判例」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/hourei_seido/jikan2/kanri.html",
+    "sha256": "811d6e673bcb7d705b91f8f1813546adaf9a690e88be2e528bb1aaf27e6e51eb",
+    "bytes": 41419,
+    "checked": "2026-12-23"
+  },
+  "managerNight": {
+    "title": "厚生労働省「時間外・休日労働の割増賃金と管理監督者」",
+    "url": "https://www.check-roudou.mhlw.go.jp/study/roudousya_jikangai.html",
+    "sha256": "1ff614dafc7f97357c55f20132c47055d9b92c432f2fcb480dd291a08c4a0483",
+    "bytes": 114782,
+    "checked": "2026-12-23"
+  },
+  "fieldWork": {
+    "title": "厚生労働省「事業場外みなし労働時間制と具体的指示」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/roudoujikan/q10.html",
+    "sha256": "45914d0d00b264da2248e74809b5b0a3b9c702ff85ac5b9d591ef73f1b48dd4d",
+    "bytes": 17204,
+    "checked": "2026-12-23"
+  },
+  "fixedPremium": {
+    "title": "厚生労働省「固定残業代と超過分の支払い」",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/chingin/q11.html",
+    "sha256": "c8e513b6382560509f35a62c0f8f72c224257be59e54650d8b91f7a3f13823c4",
+    "bytes": 18288,
+    "checked": "2026-12-23"
+  },
+  "voluntaryExit": {
+    "title": "大阪労働局「期間の定めがない契約の退職」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
+    "sha256": "2c21cd4539edf8789a3281284fce67ca41b3be532d0867bd3c9d1692a2b7fc42",
+    "bytes": 51125,
+    "checked": "2026-12-23"
+  },
+  "wageDue": {
+    "title": "茨城労働局「給料が支払われない場合の相談先」",
+    "url": "https://jsite.mhlw.go.jp/ibaraki-roudoukyoku/yokuaru_goshitsumon/shurouchu/worker_b/qa_wmibarai.html",
+    "sha256": "ce29386d50e12b155d099c85112fc11976dbf550d84cbfb44c299d0862910be3",
+    "bytes": 46381,
+    "checked": "2026-12-23"
+  },
+  "workerLanguages": {
+    "title": "厚生労働省「外国人労働者向け相談ダイヤル・相談コーナー」",
+    "url": "https://www.check-roudou.mhlw.go.jp/soudan/foreigner.html",
+    "sha256": "253154801a2883ca5a01c3e57d7c6152623ae9731e5e53903c92c09e3e1d22b9",
+    "bytes": 105934,
+    "checked": "2026-12-23"
+  },
+  "pregnancyProtection": {
+    "title": "厚生労働省「妊娠・出産等を理由とする不利益取扱いの禁止」",
+    "url": "https://www.bosei-navi.mhlw.go.jp/faq/faq06.html",
+    "sha256": "344b38701f727bd9f26a46658a4c4efb374635342b6722fbdf767ac338d84c26",
+    "bytes": 28114,
+    "checked": "2026-12-23"
+  },
+  "tempStructure": {
+    "title": "厚生労働省「労働者派遣事業のしくみ」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/roudoushahakennjigyou.html",
+    "sha256": "f3a02fc5d775627abffe24e81b7e4ca5fc971d6c9a70fd55844d92826617ee5f",
+    "bytes": 107369,
+    "checked": "2026-12-23"
+  },
+  "tempHours": {
+    "title": "厚生労働省「派遣労働者に係る労働条件と36協定」",
+    "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb5424&dataType=1&pageNo=1",
+    "sha256": "a871e38b6b5772ddd089a217c62a28253cd2de22d3ac71f6f1adfe147c13b0d0",
+    "bytes": 76868,
+    "checked": "2026-12-23"
+  },
+  "tempTreat": {
+    "title": "厚生労働省「派遣労働者の同一労働同一賃金」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000077386_00001.html",
+    "sha256": "c616815e53ac9c30d31130f45fa5d5d467852b5ff0fc15a400f2e34a63acc2ce",
+    "bytes": 112554,
+    "checked": "2026-12-23"
+  },
+  "tempStop": {
+    "title": "大阪労働局「労働者派遣契約を解除する場合の措置」",
+    "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002658060.pdf#page=10",
+    "sha256": "7e34ce64a2094647cd81eec3c2f460dbc803e6c2f17124f6d6811dec4cf28e6c",
+    "bytes": 1187467,
+    "checked": "2026-12-23"
+  },
+  "wagePenalty": {
+    "title": "厚生労働省「就業規則の記載事項と減給の制限」",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudouseisaku/chushoukigyou/joken_kankyou_rule.html",
+    "sha256": "b4287307724fa7505f90c76c0a7c13fbbcb9692b3e2b5c8f0486ae0423e899f7",
+    "bytes": 78598,
+    "checked": "2026-12-23"
+  },
+  "strikeAction": {
+    "title": "厚生労働省「争議行為と予告通知」",
+    "url": "https://www.mhlw.go.jp/stf/sougikouinituite.html",
+    "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
+    "bytes": 52245,
+    "checked": "2026-12-23"
+  },
+  "workAbuse": {
+    "bodySha256": "27db3ca754ee10d3b413d59ecfcf019732628cbb5b92745bbdabe667c50d3c11",
+    "title": "厚生労働省「パワーハラスメントの類型と具体例」",
+    "url": "https://www.no-harassment.mhlw.go.jp/foundation/harassment_list/power-hara/",
+    "sha256": "3f6b4fc2040255531e828ceacb3214c2c2bddd4974d202e0e7ee8c70fd1dea2f",
+    "bytes": 502101,
+    "checked": "2026-12-23"
+  },
+  "salaryOffset": {
+    "title": "厚生労働省「賃金と他の債権の相殺」",
+    "url": "https://www.check-roudou.mhlw.go.jp/hanrei/chingin/sousai.html",
+    "sha256": "4917d62335ab8c10ebacf615e16cc3e437a514592f603acd5b181b893df988c1",
+    "bytes": 14820,
+    "checked": "2026-12-23"
+  },
   "roadAccident": {
     "title": "警察庁「ルールを守って日本で安全運転」2ページ",
     "url": "https://www.npa.go.jp/bureau/traffic/anzen/poster/r8_leaflet_japan_anzenunten_jp.pdf#page=2",

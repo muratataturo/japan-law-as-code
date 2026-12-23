@@ -312,7 +312,7 @@ export function topicsFor(question: string): Intake {
   roadTopics(s, topics, notices, withheld)
   workTopics(s, topics, withheld, notices)
   parentingTopics(s, topics, notices, withheld)
-  employmentScope(s, topics, withheld)
+  employmentScope(s, topics, withheld, notices)
   if (
     !/離職票/.test(s) &&
     notices.includes(severanceNotice) &&

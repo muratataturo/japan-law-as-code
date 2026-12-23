@@ -2,9 +2,9 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 155,
-    "articles": 26850,
-    "paragraphs": 65719,
+    "laws": 156,
+    "articles": 26904,
+    "paragraphs": 65797,
     "ranges": 134,
     "withLayout": 419
   },
@@ -2408,6 +2408,23 @@
       "withLayout": 0,
       "sha256": "97ef45bf4087df8945c05570d41ad6af96179b9a9d362ef64078c966fea1036c",
       "bytes": 11172
+    },
+    {
+      "key": "laborRelations",
+      "id": "321AC0000000025",
+      "title": "労働関係調整法",
+      "revision": "321AC0000000025_20160401_426AC0000000069",
+      "effectiveFrom": "2016-04-01",
+      "aliases": [
+        "労働三法",
+        "労調法"
+      ],
+      "articles": 54,
+      "paragraphs": 78,
+      "ranges": 0,
+      "withLayout": 0,
+      "sha256": "3bdec1020a3702a1fe2e32fde8fe58cb8e9a93319cb4e1295acb317b443ca17c",
+      "bytes": 24198
     }
   ]
 }

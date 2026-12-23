@@ -1,3 +1,4 @@
+import { situationalAdvice, workAdvice } from './work-advice.ts'
 import { workplaceHelp } from './plan/workplace-help.ts'
 import { workDesks, deskAnswers } from './named-subjects.ts'
 import { scenarioAnswers, workScenarios } from './work-scenarios.ts'
@@ -77,7 +78,7 @@ export const employmentAdvice = {
     limit:
       '法令や書面の労使協定に基づく一定の控除には例外があります。共済掛金などを引かれている場合は協定の内容と明細を確認してください。本人の同意を得た口座振込や賞与等の支払時期にも例外があります。',
     refs: ['labor.24.1', 'labor.24.2', 'workrules.7_2.1', 'wage.4.1'],
-    sources: ['payRules', 'commonDues', 'payGoods'],
+    sources: ['payRules', 'commonDues', 'payGoods', 'salaryOffset', 'wageDue'],
   },
   'yearly-salary': {
     title: '年俸制でも法定時間外の割増賃金は原則必要です',
@@ -151,6 +152,7 @@ export const employmentAdvice = {
     sources: ['pensionEmployer'],
   },
   ...workScenarios,
+  ...workAdvice,
 } satisfies Record<string, Guidance>
 export type EmploymentKey = keyof typeof employmentAdvice
 
@@ -247,5 +249,6 @@ export function employmentAnswers(q: string, help = workplaceHelp(q)) {
     /無効|有効|導入した(?:こと|という)|適法|選択(?:制|する)|要件を満た/.test(q)
   )
     topics.add('continued-employment')
+  situationalAdvice(q, topics)
   return topics
 }

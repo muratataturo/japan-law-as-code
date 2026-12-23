@@ -40,18 +40,22 @@ export function MoreDetails({ prompt, send }: { prompt: DetailPrompt; send: (s: 
     >
       {!!retained?.choices.length && (
         <div className="detail-choices" role="group" aria-label="補足の候補">
-          {retained.choices.map(({ detail, label }) => {
+          {retained.choices.map(({ detail, label, hint }) => {
             const selected = text === detail
             const Icon = selected ? Check : Plus
             return (
               <button
                 key={label}
+                className={hint ? 'detail-explained' : undefined}
                 type="button"
                 aria-pressed={selected}
                 onClick={() => suggest(selected ? '' : detail)}
               >
                 <Icon size={15} aria-hidden="true" />
-                <span>{label}</span>
+                <span>
+                  {label}
+                  {hint && <small>{hint}</small>}
+                </span>
               </button>
             )
           })}

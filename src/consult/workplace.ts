@@ -110,6 +110,15 @@ export function workplaceFacts(rule: Rule, s: string, facts: Facts, today: strin
       else facts[key] = r.value
     }
   }
+  if (
+    id === 'retirement' &&
+    !/今は|現在|本人は|従業員は|年金|私(?:は|が)|誕生日|定年後|再雇用の|希望|延長|引き上げ|廃止|以降|未満|以上|以下|ではな|じゃな/.test(
+      s,
+    )
+  ) {
+    const ages = [...s.matchAll(/(?<!\d)([1-9]\d)[歳才]/g)]
+    if (ages.length === 1 && /[1-9]\d[歳才](?:を|が|の)定年/.test(s)) apply('retirementAge', ages[0][1])
+  }
   for (const [key, pattern] of labels[id] ?? []) {
     const matches = [...s.matchAll(pattern)]
     if (matches.length !== 1) {

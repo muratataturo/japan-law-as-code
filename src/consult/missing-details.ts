@@ -11,7 +11,7 @@ export type DetailPrompt = {
     question: string
     kind: 'desk' | 'absence' | 'sign' | 'diagram' | 'subject'
     topic?: SubjectKey
-    choices: { label: string; detail: string }[]
+    choices: { label: string; detail: string; hint?: string }[]
   }
 }
 
@@ -195,6 +195,30 @@ export function extendsQuestion(original: string, combined: string) {
 // fully specified question follows it. A bare fact, quotation or follow-up
 // about the same subject must stay with its original question.
 export function splitMissingSubject(text: string): string[] {
+  // A reported instruction may end in a full stop rather than a question
+  // mark. Keep a separate, explicit tax or traffic question accessible.
+  if (
+    text.length <= 300 &&
+    !text.includes('\n') &&
+    /。/.test(text) &&
+    /出社|出勤|来なくて|来るな|来ないで/.test(text)
+  ) {
+    const chunks = text.split(/(?<=[。?？])\s*/).filter(Boolean)
+    if (chunks.length === 2) {
+      for (const i of [0, 1]) {
+        const incident = chunks[i],
+          other = chunks[1 - i]
+        if ((incident.match(/[「『]/g)?.length ?? 0) !== (incident.match(/[」』]/g)?.length ?? 0)) continue
+        if (
+          !/年収|所得税|住民税|贈与税|交通|運転免許|自転車|道路交通|横断歩道/.test(other) ||
+          !/[?？]|教えて|いくら|知りたい/.test(other)
+        )
+          continue
+        if (missingSubject(incident)?.retain?.topic === 'workEnd' && independentSubject('workEnd', other))
+          return chunks
+      }
+    }
+  }
   if (
     text.length > 300 ||
     !/[?？]|(?:ですか|ますか|知りたい|教えて(?:ください)?)。/.test(text) ||

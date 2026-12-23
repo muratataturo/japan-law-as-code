@@ -1,3 +1,5 @@
+import { excludedAtWork, strongPressure, leaveRefused, renewAfterTerms } from './work-situations.ts'
+
 // Short descriptions of events can name the purpose more clearly than a
 // topic keyword. The observations below select a next question or a guide.
 // They never supply salary, days, party, coverage or the effect of a notice.
@@ -19,7 +21,7 @@ const problem =
 const workSetting =
   /労働法|会社|職場|上司|同僚|先輩|管理職|部下|雇用|仕事|社内|バイト|勤務|働[いきく]|パワハラ|マタハラ|パワーハラ|カスハラ|カスタマーハラスメント/
 const scenario =
-  /された|されま|されて|言われ|受けて|受けま|受けた|してくる|してきま|どうすれ|どう対応|どうしたら|つらい|困る|我慢|辞め|やめ|訴え|相談|助け|休職|しつこ|怖い|行けない|できません|できない/
+  /された|されま|されて|言われ|受けて|受けま|受けた|(?:嫌がらせ|ハラ|暴言|罵倒|叱責|いじめ|人格否定)(?:を|に)(?:受け[、,]|受け続け|浴び|吐かれ|遭[いっ]|悩)|してくる|してきま|どうすれ|どう対応|どうしたら|つらい|困る|我慢|辞め|やめ|訴え|相談|助け|休職|しつこ|怖い|行けない|できません|できない/
 const offsetClause = (q: string) =>
   /給料|給与|賃金|月給|バイト代|時給/.test(q) &&
   /ミス|違約金|罰金|弁償|賠償|破損|修理(?:費|代)|不良品|ペナルティ|損害額|事故の損害|レジ(?:の)?(?:金|過不足|不足)|ノルマ未達/.test(
@@ -61,7 +63,7 @@ export function workplaceHelp(q: string) {
     problem.test(q) &&
     workSetting.test(q) &&
     (scenario.test(q) || trouble) &&
-    !/学校で|同級生|クラスメート|配偶者から|夫から|妻から|親から|退職済みの家族|研修資料|研修動画|ハラスメント講習|研修を受け|研修で|研修会|相談員研修/.test(
+    !/(?:暴言|叱責|嫌がらせ|いじめ|ハラ)(?:を)?(?:受けたわけでは|受けてい|されてい)(?:な|ませ|ありませ)|学校で|同級生|クラスメート|配偶者から|夫から|妻から|親から|退職済みの家族|窓口の設置|防止措置|研修資料|研修動画|ハラスメント講習|研修を受け|研修で|研修会|相談員研修/.test(
       q,
     )
   const transfer =
@@ -166,16 +168,19 @@ export function workplaceHelp(q: string) {
   return {
     penalty: workPenalty(q),
     mailed: mailedDismissal(q),
-    actualHarm,
+    actualHarm:
+      actualHarm ||
+      excludedAtWork(q) ||
+      /(?:セクハラ|性的嫌がらせ).{0,28}(?:退職|休職|上司|追い込まれ)/.test(q),
     transfer,
     minimum,
     trialExit,
     midTerm: midTerm && compelled,
-    pressure,
+    pressure: pressure || strongPressure(q),
     saleLeave,
-    requestedLeave,
+    requestedLeave: requestedLeave || leaveRefused(q),
     breakOutside,
-    renew,
+    renew: renew || renewAfterTerms(q),
     conversion,
     fixedHours,
     parentPressure,

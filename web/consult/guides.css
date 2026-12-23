@@ -522,3 +522,44 @@
     font-size: 22px;
   }
 }
+
+.guide-law-row {
+  display: flex;
+  flex: 1 0 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  min-width: 0;
+  padding-block: 2px;
+}
+.guide-law-row > span {
+  font-size: 13px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--ink);
+}
+.guide-law-row > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guide-links-long .guide-law-row a[href^='#laws/'] {
+  display: inline-flex;
+  min-height: 34px;
+  line-height: 1.4;
+  border: 1px solid #cbdfd6;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.guide-links-long .guide-law-row a:is(:hover, :focus-visible) {
+  border-color: var(--deep);
+}
+@media (max-width: 640px) {
+  .guide-law-row > span {
+    flex: 1 0 100%;
+  }
+  .guide-links-long .guide-law-row a[href^='#laws/'] {
+    min-height: 40px;
+  }
+}

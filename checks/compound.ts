@@ -1422,6 +1422,327 @@ export const expiredTripExamples: ConsultExample[] = [
   },
 ]
 
+export const workDialogueExamples: ConsultExample[] = [
+  {
+    question: '求人票の時給と面接の説明が違う。東京の最低賃金はいくら？休憩は何分必要？',
+    expected: ['wage', 'break'],
+    fields: {
+      wage: {
+        prefecture: null,
+        day: null,
+        hourly: null,
+        applicability: null,
+      },
+      break: {
+        work: null,
+        rest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '社長が就業規則なんてないと言う。突然辞めたので最後の給料は払わないと言われた。',
+    expected: ['regulations', 'finalpay'],
+    fields: {
+      regulations: {
+        workers: null,
+        applicability: null,
+      },
+      finalpay: {
+        afterRequest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '毎日残業が続いて体調が悪い。上限は？最低何分の休憩が必要？',
+    expected: ['overtime', 'workload', 'break'],
+    fields: {
+      overtime: {
+        regime: null,
+        window: null,
+        extended: null,
+      },
+      workload: {
+        span: null,
+        combined: null,
+        applicability: null,
+      },
+      break: {
+        work: null,
+        rest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '昼休みに電話当番を命じられ十分に休めない。週休2日制は必須ですか？',
+    expected: ['break', 'dayoff'],
+    fields: {
+      break: {
+        work: null,
+        rest: null,
+        applicability: null,
+      },
+      dayoff: {
+        cycle: null,
+        daysOff: null,
+      },
+    },
+  },
+  {
+    question: '入社後に有給休暇を請求したら拒否。何日もらえる？年5日の取得義務は？',
+    expected: ['leave', 'designation'],
+    fields: {
+      leave: {
+        months: null,
+        total: null,
+        attended: null,
+        minutes: null,
+        period: null,
+        days: null,
+        applicability: null,
+      },
+      designation: {
+        grant: null,
+        credited: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '何度も遅刻したので減給された。給料からは何が引かれるの？',
+    expected: ['wagecut', 'paydeduct'],
+    fields: {
+      wagecut: {
+        cutScope: null,
+        avgDaily: null,
+        grossPeriod: null,
+        largestCut: null,
+        allCuts: null,
+      },
+      paydeduct: {
+        deductKind: null,
+        deductBasis: null,
+      },
+    },
+  },
+  {
+    question: '受注が減ったので当分は工場を休んでと言われた。残業の上限は？',
+    expected: ['suspension', 'overtime'],
+    fields: {
+      suspension: {
+        averagePay: null,
+        paid: null,
+        applicability: null,
+      },
+      overtime: {
+        regime: null,
+        window: null,
+        extended: null,
+      },
+    },
+  },
+  {
+    question: '能力不足で明日から出社不要と言われた。解雇の理由証明書は請求できる？',
+    expected: ['notice', 'dismissproof'],
+    fields: {
+      notice: {
+        notice: null,
+        applicability: null,
+      },
+      dismissproof: {
+        proofTiming: null,
+        proofExit: null,
+      },
+    },
+  },
+  {
+    question: '女性だから営業職に採用しないと言われた。正社員と同じ仕事をするパートにだけ手当が出ない。',
+    expected: ['sexbias', 'equalpart'],
+    fields: {
+      sexbias: {
+        jobPhase: 'hire',
+        jobGround: null,
+      },
+      equalpart: {
+        shortKind: null,
+        sameDuties: null,
+        sameRange: null,
+      },
+    },
+  },
+  {
+    question: '正社員と同じ仕事でもパートの給料が低い。パートは年5日の年休取得義務の対象？',
+    expected: ['equalpart', 'designation'],
+    fields: {
+      equalpart: {
+        shortKind: null,
+        sameDuties: null,
+        sameRange: null,
+      },
+      designation: {
+        grant: null,
+        credited: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '定年が60歳です。再雇用は義務ですか？有給休暇は何日もらえますか？',
+    expected: ['retirement', 'leave'],
+    fields: {
+      retirement: {
+        retirementAge: 60,
+        applicability: null,
+      },
+      leave: {
+        months: null,
+        total: null,
+        attended: null,
+        minutes: null,
+        period: null,
+        days: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '子どもの看護や家族の介護のための短期休暇は何日取れる？',
+    expected: ['childcare', 'carebreak'],
+    fields: {
+      childcare: {
+        childrenCount: null,
+        childUsed: null,
+        applicability: null,
+      },
+      carebreak: {
+        familyCount: null,
+        careUsed: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '外回りの営業に残業代は出ない？深夜に仕事をしても時給が同じ。最低賃金は？',
+    expected: ['premium', 'wage'],
+    fields: {
+      premium: {
+        band: null,
+        night: 'yes',
+      },
+      wage: {
+        prefecture: null,
+        day: null,
+        hourly: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '退職したら違約金を払う約束です。最後の給与を支払わないと言われました。',
+    expected: ['workpenalty', 'finalpay'],
+    fields: {
+      workpenalty: {
+        breach: null,
+        damageTerm: null,
+      },
+      finalpay: {
+        afterRequest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '業務中にケガをしました。労災の補償は？上司から無理な仕事を命じられ責められた。',
+    expected: ['acccover', 'powercheck'],
+    fields: {
+      acccover: {
+        workerCase: null,
+        injuryCause: null,
+      },
+      powercheck: {
+        powerRelation: null,
+        powerRange: null,
+        powerImpact: null,
+      },
+    },
+  },
+  {
+    question: '給与年収5000万円のそれぞれの税金は？給料には固定残業代も入っています。深夜割増は何%？',
+    expected: ['salary', 'premium'],
+    fields: {
+      premium: {
+        band: null,
+        night: 'yes',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '閉店でもう来なくていいと店長に言われた。退職したら最後の給料を支払わないそうです。',
+    expected: ['notice', 'finalpay'],
+    fields: {
+      notice: {
+        notice: null,
+        applicability: null,
+      },
+      finalpay: {
+        afterRequest: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '労働組合でストライキを検討中。投票の条件は？残業の上限も知りたい。',
+    expected: ['strikevote', 'overtime'],
+    fields: {
+      strikevote: {
+        voteMethod: null,
+        voteMembers: null,
+        voteYes: null,
+      },
+      overtime: {
+        regime: null,
+        window: null,
+        extended: null,
+      },
+    },
+  },
+  {
+    question: '妊娠して産前休暇を断られた。有給休暇は年に何日もらえる？',
+    expected: ['prenatal', 'leave'],
+    fields: {
+      prenatal: {
+        pregnancy: null,
+      },
+      leave: {
+        months: null,
+        total: null,
+        attended: null,
+        minutes: null,
+        period: null,
+        days: null,
+        applicability: null,
+      },
+    },
+  },
+  {
+    question: '週休二日制は必要？休日に出勤したのに手当がついていない。',
+    expected: ['dayoff', 'premium'],
+    fields: {
+      dayoff: {
+        cycle: null,
+        daysOff: null,
+      },
+      premium: {
+        band: null,
+        night: null,
+      },
+    },
+  },
+]
+
 export const averageExamples: ConsultExample[] = [
   {
     question: '休業初日は2026年6月29日で毎月20日締め。平均賃金の算定期間と最低保障額、休業手当はいくら？',
@@ -6036,6 +6357,7 @@ export const compoundExamples = [
   ...travelExamples,
   ...cycleExamples,
   ...expiredTripExamples,
+  ...workDialogueExamples,
   ...averageExamples,
   ...digitalExamples,
   ...lectureExamples,

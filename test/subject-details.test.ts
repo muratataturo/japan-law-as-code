@@ -19,6 +19,12 @@ import { guidesFor } from '../src/consult/guides.ts'
 import { clarify } from '../src/consult/clarify.ts'
 
 const samples: Record<SubjectKey, string[]> = {
+  workEnd: [
+    '明日から出社しなくていいと会社に言われた',
+    '上司に「明日から来なくていい」と言われました。',
+    '職場からもう来るなと言われた。これって解雇ですか',
+  ],
+  people: ['人間関係に悩んでいて自分だけが孤立しています', 'みんなに無視されてつらい'],
   premium: [
     '保険料を口座から引き落としたいのですが、できますか？',
     '保険の掛金って地域で変わる？',

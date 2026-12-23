@@ -546,7 +546,11 @@ function Single({
                   ? '仕事と賃金の相談'
                   : guides.length
                     ? '手続と制度の案内'
-                    : 'テーマの確認'
+                    : missing?.retain?.topic === 'workEnd'
+                      ? '出勤の指示を確認'
+                      : missing?.retain?.topic === 'people'
+                        ? '相談する場面を確認'
+                        : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
