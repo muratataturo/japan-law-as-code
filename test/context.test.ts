@@ -23,7 +23,9 @@ test('欠落・不正な欄から分岐を推測せず、正常な入力で使�
           mode === 'missing' &&
           ((e.id === 'legalcare-before' && key !== 'divorce') ||
             (e.id === 'legalcare-settled' && ['care', 'minors'].includes(key)) ||
-            (e.id === 'carepriority-before' && key !== 'arose'))
+            (e.id === 'carepriority-before' && key !== 'arose') ||
+            // Article 126(1)(ii) is independent of identity under item (i).
+            (e.id === 'ticketnotice-risk' && key === 'identity'))
         ) {
           assert.equal(full.status, 'unmet', label)
           assert.deepEqual(partial, full, label)

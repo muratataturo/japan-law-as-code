@@ -33373,13 +33373,13 @@
         "rule": "ticketnotice",
         "status": {
           "expected": "unmet",
-          "actual": "missing"
+          "actual": "met"
         },
         "values": [
           {
             "key": "covers",
             "expected": 0,
-            "actual": null
+            "actual": 1
           }
         ]
       },

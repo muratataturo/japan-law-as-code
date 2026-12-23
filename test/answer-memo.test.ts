@@ -19,7 +19,7 @@ import { applyGift } from '../src/consult/plan/gift.ts'
 import { combineFamily } from '../src/consult/plan/family.ts'
 import { cite } from '../src/source.ts'
 
-test('全21相談例で回答メモと元の相談ログを照合し、根拠、未確定、個別確認、引き継ぎ元を区別する', async () => {
+test('全複合相談例で回答メモと元の相談ログを照合し、根拠、未確定、個別確認、引き継ぎ元を区別する', async () => {
   for (const sample of journeys) {
     const { record } = await replayJourney(sample, engineId, consultId)
     const text = answerMemo(record)
