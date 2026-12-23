@@ -139,7 +139,12 @@
     font-size: 8pt;
   }
   /* Keep the log digest and its sources on the same sheet for longer comparisons. */
-  .print-sheet:has(thead):has(.sheet-source, tbody tr:nth-child(6), li:nth-child(4)) {
+  .print-sheet:has(thead):has(
+      .sheet-source,
+      .sheet-law + .sheet-law + .sheet-law,
+      tbody tr:nth-child(6),
+      li:nth-child(4)
+    ) {
     font-size: 9.75pt;
     line-height: 1.45;
     & table {
@@ -152,9 +157,9 @@
       margin-block: 8pt 4pt;
     }
   }
-  /* Several distinct laws need a complete list of URLs below the comparison.
+  /* Four or more URLs (including the example source) need extra space below the comparison.
      Reduce vertical spacing on these sheets without shrinking text or clipping sources. */
-  .print-sheet:has(.sheet-law + .sheet-law + .sheet-law + .sheet-law) {
+  .print-sheet:has(.sheet-law + .sheet-law + .sheet-law + :is(.sheet-law, .sheet-source)) {
     font-size: 9.75pt;
     line-height: 1.31;
     & h3 {
