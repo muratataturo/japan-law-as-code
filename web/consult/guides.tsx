@@ -11,6 +11,8 @@ import { guideRecord, type GuideRecord } from '../../src/guide-record.ts'
 import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
 import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
+import { taxSummary, taxSummaryText, type TaxSummaryKey } from '../../src/consult/resident-explanations.ts'
+import { TaxSummary } from './tax-summary.tsx'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
 import { officeIssues } from '../../src/consult/street-requests.ts'
@@ -111,6 +113,9 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
+  const key = topic.view ?? topic.id
+  if (Object.hasOwn(taxSummary, key))
+    return <TaxSummary key={key} name={key as TaxSummaryKey} answer={topic.answer} />
   if (hasSteps(topic)) return <StepsBody topic={topic} />
   if (Object.hasOwn(claimForms, topic.id)) return <ClaimReview key={topic.id} name={topic.id as ClaimPlan} />
   if (topic.view === 'tax-bill-share') return <FirstYear answer={topic.answer} />
@@ -344,24 +349,38 @@ function GuidePreview({ topic }: { topic: Guide }) {
       </details>
     )
   const list = topic.view && Object.hasOwn(workLists, topic.view) ? (topic.view as WorkList) : undefined
+  const k = topic.view ?? topic.id
+  const tax = Object.hasOwn(taxSummary, k) ? (k as TaxSummaryKey) : undefined
+  const lead = tax ? topic.answer.replace(taxSummaryText(tax), '').trim() : ''
   return (
     <article className="guide guide-brief" data-guide={topic.id}>
       <strong>
         <BookOpenText size={16} />
         {topic.title}
       </strong>
-      {list ? (
+      {tax ? (
+        lead ? (
+          <p>{lead}</p>
+        ) : null
+      ) : list ? (
         <p>{topic.answer.replace(checklistText(list), '')}</p>
       ) : (
         <Answer topic={topic} office={office} />
       )}
       <details>
         <summary>
-          <span>{list ? '確認リストと根拠' : '注意点と根拠'}</span>
+          <span>
+            {list || tax === 'resident-post' || tax === 'tax-employer'
+              ? '確認リストと根拠'
+              : tax
+                ? '内訳と根拠'
+                : '注意点と根拠'}
+          </span>
           <small>{topic.refs.length + topic.sources.length}件</small>
           <ChevronDown size={16} />
         </summary>
         {list && <WorkPreparation key={list} name={list} />}
+        {tax && <TaxSummary key={tax} name={tax} answer={taxSummaryText(tax)} />}
         <Basis topic={topic} preview selected={office} />
       </details>
     </article>

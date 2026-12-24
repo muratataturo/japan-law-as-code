@@ -64,6 +64,7 @@ export type Guide = Guidance & {
   view?: 'on-foot' | GuideView
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
+    | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
@@ -469,6 +470,7 @@ export function guidesFor(text: string) {
     if ('employment' in g) return employment.has(g.id)
     if ('road' in g) return road.has(g.id)
     if ('pension' in g) return !!pension[g.id]
+    if ('explanation' in g) return cases.add.has(g.id) && !cases.skip.has(g.id)
     if (g.id === 'income-nonresident' && !lines.some(ownForeignStatus)) return false
     if (
       g.id === 'tax-visitor' &&

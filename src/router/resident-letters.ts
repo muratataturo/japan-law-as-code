@@ -24,6 +24,15 @@ const family = /扶養(?:の|の範囲|内|に入|だと|なら|され|と|や|�
 const taxes = /(?:住民|所得|[市区町村都道府県]民)税|税金|非課税/
 const transferTerms =
   /異動届|引き?継|続[くきけ]|引き?続|継続|必要|納付|手続|徴収|支払|変更|天引|どうな|どうす|方法|届出|どうしたら|どこへ/
+export type AnswerView =
+  | 'tax-compare'
+  | 'resident-groups'
+  | 'tax-employer'
+  | 'tax-switch'
+  | 'tax-pension-income'
+  | 'resident-medical-overview'
+  | 'no-income-filing'
+  | LetterView
 export type LetterView =
   | 'tax-job-change'
   | 'tax-annuity-share'
@@ -37,7 +46,7 @@ export type LetterView =
   | 'dependent-bill'
   | 'standard'
 export function residentLetters(s: string) {
-  const matched = new Map<string, LetterView>()
+  const matched = new Map<string, AnswerView>()
   const prevent = new Set<string>()
   const lines = s.split(/[。!?;\n]/).filter(Boolean)
   for (const [i, line] of lines.entries()) {

@@ -64,7 +64,7 @@ export function procedureChoice(q: string): Clarification | undefined {
     ...options: ContextOption[]
   ): Clarification => ({ subject, prompt, detail, options })
   if (
-    !clearDesk.test(q) &&
+    !clearDesk.test(q.replace(/^(?:この|その)?資格者講習/, '講習')) &&
     /講習|受講/.test(q) &&
     !/高齢|教習所|学校|安全衛生|教員|宅建|消防|介護|フォークリフト|衛生|医師|簿記|学科|衛生管理|運行管理|検定|研修/.test(
       q,

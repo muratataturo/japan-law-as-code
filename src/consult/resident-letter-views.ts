@@ -38,7 +38,7 @@ export const letterViews = {
       ledgerChecks.join('。') +
       '。内訳が合わないときや支払い済みの期が重なるときは、納期限前に通知元へ確認してください。',
     refs: ['localTax.321_7_2.1', 'localTax.321_7_5.1', 'localTax.319.1'],
-    sources: ['cityPensionMix', 'cityPensionStart', 'residentPension'],
+    sources: ['cityPensionMix', 'cityPensionStart', 'residentPension', 'cityPensionParts'],
   },
   'tax-payroll-share': {
     id: 'resident-salary',

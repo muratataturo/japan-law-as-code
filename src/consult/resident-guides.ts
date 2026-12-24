@@ -1,3 +1,4 @@
+import { residentExplanations } from './resident-explanations.ts'
 import type { Guide } from './guides.ts'
 import { residentTax } from './plan/tax-questions.ts'
 
@@ -34,6 +35,7 @@ const personal = /個人住民税|住民税|市県民税|[市区町村都道府�
 const certificate = /所得(?:金額)?証明|(?:非)?課税証明|課税台帳記載事項証明/
 const exclude = /法人(?:の)?(?:住民税|[市区町村都道府県]民税|市県民税|市[・、]県民税)|法人課税|法人税割/
 const entries: Guide[] = [
+  ...residentExplanations,
   {
     id: 'resident-liability',
     topic: personal,
@@ -435,4 +437,4 @@ const entries: Guide[] = [
     sources: ['nationalEnquiry', 'taxOffice', 'incomeReservation'],
   },
 ]
-export const residentGuides: Guide[] = entries.map((g) => ({ ...g, exclude }))
+export const residentGuides: Guide[] = entries.map((g) => ('explanation' in g ? g : { ...g, exclude }))

@@ -175,6 +175,39 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  if (
+    /^(?:(?:この|その)?[「『"]?)?(?:生計(?:を|が|は|の)?(?:一(?:にする|とする|にしている|である)?|同じ|同一)|同一生計)[」』"]?(?:とは|って|の意味|について|のこと|というのは)?(?:どういう意味|何|なに|どういうこと|どういう事|何のこと|どういう状態|どんな場合|詳しく|教えて|の意味を教えて)?(?:ですか|でしょうか|ください)?[?。!]*$/.test(
+      q,
+    )
+  ) {
+    return {
+      subject: 'resident',
+      prompt: 'どの制度の「生計」について知りたいですか？',
+      detail: '税の控除と健康保険では、確認する条件が違います。氏名や住所を入力する必要はありません。',
+      options: [
+        {
+          label: '所得税の扶養控除',
+          hint: '同居・別居や送金の考え方',
+          question: '所得税の扶養控除で生計を一にするとは？',
+        },
+        {
+          label: '住民税の扶養控除',
+          hint: '別居している家族と生活費の負担',
+          question: '別居の家族を住民税の扶養控除に入れられますか',
+        },
+        {
+          label: '医療費控除',
+          hint: '家族の医療費を含める条件',
+          question: '生計を一にする家族の医療費控除について知りたい',
+        },
+        {
+          label: '健康保険の扶養',
+          hint: '被扶養者になる収入・家計の条件',
+          question: '健康保険上の扶養に入る条件は？',
+        },
+      ],
+    }
+  }
   const staff = staffClarify(q)
   if (staff) return staff
   if (

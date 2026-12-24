@@ -85,6 +85,13 @@ test('副業の所得区分は推定しない。選び直した回答と保存�
 })
 test('同じ給与で異なる対象年を比べる。比較表の期間と案内の保存内容が一致', async ({ page }) => {
   await send(page, '所得税と住民税の違いは？', 320)
+  await expect(page.locator('.guide')).toHaveCount(1)
+  await expect(page.locator('.tax-years dd')).toHaveText(['2025年分', '2026年度'])
+  await expect(page.locator('.tax-years strong')).toHaveText('2026年6月〜2027年5月')
+  expect(JSON.parse(await download(page)).view).toBe('tax-compare')
+  await fit(page)
+  await page.goto('about:blank')
+  await send(page, '所得税と住民税の違いは？住民税は何年の所得が対象？', 320)
   await expect(page.locator('.guide')).toHaveCount(2)
   await expect(page.locator('.guide[open]')).toHaveCount(1)
   const years = page.locator('.tax-years')

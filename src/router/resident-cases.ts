@@ -1,3 +1,4 @@
+import { residentExplanationsFor } from './resident-explanations.ts'
 import { residentLetters } from './resident-letters.ts'
 import { localTaxName, taxNotice, moveInquiry, leavingPayroll } from './resident-notice.ts'
 
@@ -46,6 +47,14 @@ export function residentCases(q: string) {
   const { matched: letters, prevent } = residentLetters(q)
   for (const id of letters.keys()) show(id)
   for (const id of prevent) omit(id)
+  const detail = residentExplanationsFor(q)
+  for (const [id, view] of detail.chosen) {
+    if (view !== 'standard' || !letters.has(id)) letters.set(id, view)
+    show(id)
+    skip.delete(id)
+  }
+  for (const id of detail.avoid) if (!letters.has(id)) omit(id)
+  for (const id of detail.withhold) stop.add(id)
   const move = moveInquiry(q)
   if (move?.kind === 'duplicates') {
     show('resident-enquiry')
@@ -224,5 +233,7 @@ export function residentCases(q: string) {
       explain()
     }
   }
+  for (const id of detail.avoid) if (!letters.has(id)) omit(id)
+  for (const id of detail.chosen.keys()) skip.delete(id)
   return { add, skip, stop, letters }
 }

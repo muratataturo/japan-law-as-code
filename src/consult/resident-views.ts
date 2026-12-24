@@ -1,3 +1,4 @@
+import { taxSummaryText } from './resident-explanations.ts'
 import type { Guidance } from './guides.ts'
 import { sidePay, difference } from '../router/resident-context.ts'
 
@@ -110,11 +111,13 @@ export const residentViews = {
       !/(?:均等|所得)割/.test(s) && /(?:[市区町村]民税|[都道府県]民税|[市区町村]県民税|住民税)/.test(s),
     title: '個人住民税には市区町村分と都道府県分があります',
     answer:
-      '市民税と県民税は課税する自治体が異なります。個人分は市がまとめて課税・徴収し、県民税分は県の税収になります。いずれも均等割と所得割があり、合わせて個人住民税と呼びます。',
+      '個人の市県民税と個人住民税は同じものです。市民税だけを指す場合は、住民税の一部です。\n' +
+      taxSummaryText('resident-groups') +
+      '\n市民税と県民税は市がまとめて課税・徴収します。両方に均等割と所得割があります。',
     limit:
       '非課税の条件や税額は所得・家族の状況や地域で変わります。住民税と一緒に徴収する森林環境税は国税です。',
     refs: ['localTax.24.1', 'localTax.41.1', 'localTax.294.1'],
-    sources: ['residentParts', 'residentWho', 'forestTax'],
+    sources: ['residentParts', 'residentWho', 'forestTax', 'cityLocalNames'],
   },
   'two-notices': {
     id: 'resident-enquiry',

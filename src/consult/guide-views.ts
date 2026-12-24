@@ -1,4 +1,5 @@
 import { residentViews, type ResidentView } from './resident-views.ts'
+import { taxExplanationViews } from './resident-explanations.ts'
 import { letterViews } from './resident-letter-views.ts'
 import { residentCaseViews } from './resident-case-views.ts'
 import { roadViews } from './road-views.ts'
@@ -11,6 +12,7 @@ import type { Guide } from './guides.ts'
 export const guideViews = {
   ...residentViews,
   ...letterViews,
+  ...taxExplanationViews,
   ...residentCaseViews,
   ...workViews,
   ...roadViews,

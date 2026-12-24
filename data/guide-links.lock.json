@@ -3675,5 +3675,75 @@
     "sha256": "7aa704e62c166107525cd9ae4b498988afab1637e81991f545a14f768c42f484",
     "bytes": 50358,
     "checked": "2026-12-24"
+  },
+  "cityResidentReturn": {
+    "title": "横浜市　市民税・県民税申告の提出先、郵送、本人確認",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shiminzei-shinkoku.html",
+    "sha256": "e96b32043e2fb873a32f36bbad0daf1dff25da7535ed2465bfaa898d83f52301",
+    "bytes": 67723,
+    "checked": "2026-12-24"
+  },
+  "cityReturnAttachments": {
+    "title": "横浜市旭区　令和8年度の申告、収入資料と控除証明書の写し",
+    "url": "https://www.city.yokohama.lg.jp/asahi/kurashi/koseki_zei_hoken/zeikin/oshirase/20230105150806205.html",
+    "sha256": "d09bd47021d45555c4e1edd0bcdf48ef348fc7f4605e3af7c414fec0a0f9ee62",
+    "bytes": 44992,
+    "checked": "2026-12-24"
+  },
+  "cityToPayroll": {
+    "title": "横浜市　普通徴収から特別徴収に切り替える期と添付物",
+    "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/hojin-kazei/20211022104935567.html",
+    "sha256": "524b25fe27cf4034869c9751ed1a894ff21dd207675eb4f615a554a16492c04a",
+    "bytes": 57010,
+    "checked": "2026-12-24"
+  },
+  "cityEmployeeChanges": {
+    "title": "横浜市　特別徴収に関する異動届・切替依頼書の提出",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/jigyosya/shizei/choshu/kirikaeiraisyo.html",
+    "sha256": "943a4bdc9fbe9bb5ad5133f1a3cf8e4cc7eed7559a5a604128fb876a751b0f8b",
+    "bytes": 60922,
+    "checked": "2026-12-24"
+  },
+  "cityPayMethods": {
+    "title": "横浜市　個人の市民税・県民税の納税方法",
+    "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/y-shizei/kojin-shiminzei-kenminzei/kojin-shiminzei-shosai/shinkokunouzei.html",
+    "sha256": "3281cb6f513c617dd91284b40a80121614ba951bde987be314d9ec3737c7c167",
+    "bytes": 56214,
+    "checked": "2026-12-24"
+  },
+  "cityLocalNames": {
+    "title": "香美市　個人住民税の呼称、年金と退職、申告",
+    "url": "https://www.city.kami.lg.jp/soshiki/13-1/minzei.html",
+    "sha256": "ec609fe0e345b11067379ad0d23f82d89cb56adb6fe8a82bd265e3afb8573d07",
+    "bytes": 40685,
+    "checked": "2026-12-24"
+  },
+  "cityPensionParts": {
+    "title": "木更津市　年金から天引きする範囲と医療費控除",
+    "url": "https://www.city.kisarazu.lg.jp/kurashi/zeikin/shiminkemminzei/6035.html",
+    "sha256": "60770925b7fb3b1a2d786698c91f2ad362720889a8551f1f7f392a85a7c10f34",
+    "bytes": 63725,
+    "checked": "2026-12-24"
+  },
+  "incomeKinds": {
+    "title": "国税庁　所得の区分と種類ごとの計算方法",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1300.htm",
+    "sha256": "f08bcb01a4e78eb83caa5f7c1b3742d45eb36da8190d390add715c673e31a5c4",
+    "bytes": 18520,
+    "checked": "2026-12-24"
+  },
+  "incomeLiving": {
+    "title": "国税庁　生計を一にする意味、別居と送金",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1180_qa.htm",
+    "sha256": "02839cb155836ab2ed4396d6a72522f96c098999ff8c62a6d99c5e8a7143f9fd",
+    "bytes": 22492,
+    "checked": "2026-12-24"
+  },
+  "incomePension": {
+    "title": "国税庁　公的年金等の所得区分と計算",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm",
+    "sha256": "b1462536b3908406ac41af713c78cd69032b56ddad75bfeb26ff00afe2bca850",
+    "bytes": 19985,
+    "checked": "2026-12-24"
   }
 }
