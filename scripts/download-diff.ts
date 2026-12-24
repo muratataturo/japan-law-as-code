@@ -1,6 +1,44 @@
 import { createHash } from 'node:crypto'
 export type Fingerprint = { bytes: number; sha256: string }
 
+export const gunmaFaq = 'https://www.police.pref.gunma.jp/28638.html'
+export const gunmaUntagged: ReadonlySet<string> = new Set([
+  'https://www.police.pref.gunma.jp/28641.html',
+  'https://www.police.pref.gunma.jp/site/police/28639.html',
+])
+export const unpaidWageFaq =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/faq_miharaichingin.html'
+
+// Exact URLs that delivered the same terminal resource, or no tag.
+// These links are not generalized to other pages on the same host.
+export const guideFooters: ReadonlySet<string> = new Set([
+  gunmaFaq,
+  'https://web.pref.hyogo.lg.jp/kk22/qa10.html',
+  'https://www.city.shizuoka.lg.jp/s8435/s000658.html',
+  'https://www.city.yachimata.lg.jp/soshiki/10/51365.html',
+  'https://www.city.akashi.lg.jp/shimin_kenkou/shimin_ka/faq/kurashi/jumin/023.html',
+  'https://www.city.sakaide.lg.jp/soshiki/nourinsuisan/chiseki-yougo.html',
+  'https://www.city.kagoshima.lg.jp/faq-kankyomachizukuri/dourokanri/q8.html',
+  'https://www.city.kami.lg.jp/soshiki/13-1/minzei.html',
+  'https://www.city.kisarazu.lg.jp/kurashi/zeikin/shiminkemminzei/6035.html',
+  'https://www.city.himeji.lg.jp/sangyo/0000027585.html',
+  'https://www.city.himeji.lg.jp/sangyo/0000001423.html',
+  'https://www.police.pref.gunma.jp/28667.html',
+])
+export const insurerDelivery: ReadonlySet<string> = new Set([
+  'https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/001/',
+  'https://www.kyoukaikenpo.or.jp/faq/benefit/005/',
+  'https://www.kyoukaikenpo.or.jp/application_form/benefit/002/index.html',
+  'https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/009/',
+  'https://www.kyoukaikenpo.or.jp/shibu/ishikawa/public_relations/010/index.html',
+])
+export const payrollContact = 'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028115/1028118/1006250.html'
+export const reportingRules =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/newpage_50800.html'
+export const paidExam = 'https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/roudoukijun/faq/2.html'
+export const recordProcedure = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000147331.html'
+export const dispatchedWork = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/roudoushahakennjigyou.html'
+
 // Diagnostic only. Work on bytes so that the rest of the response, including
 // whitespace, original character encoding and the closing tags, must match.
 export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint | undefined {
@@ -13,7 +51,9 @@ export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint 
   // The untagged official pages are archived. Only the observed
   // delivery resource and its two decimal parameters are an allowed variant.
   if (
-    (url === 'https://www.city.shizuoka.lg.jp/s8436/s013606.html' ||
+    (url === payrollContact ||
+      (url !== undefined && (gunmaUntagged.has(url) || guideFooters.has(url))) ||
+      url === 'https://www.city.shizuoka.lg.jp/s8436/s013606.html' ||
       url === 'https://www.police.pref.gunma.jp/28658.html' ||
       url === 'https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html') &&
     !/^<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=\d{1,2}&cb=\d{1,12}" async><\/script>$/.test(
@@ -50,6 +90,9 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
     [conversionPage, 1],
     [employmentProcedurePage, 1],
     [hoursPage, 0],
+    [reportingRules, 0],
+    [paidExam, 0],
+    [workplaceGuide, 1],
     [childcarePage, 240],
     [transitionGuide, 2],
     [careBenefitPage, 38],
@@ -61,7 +104,9 @@ export function restoreWageTemplate(url: string, bytes: Buffer): Fingerprint | u
   const space = '&#160;'
   if (
     !html.startsWith(
-      [childcarePage, transitionGuide, careBenefitPage].includes(url) ? '\r\n\r\n' + gap : gap,
+      [childcarePage, transitionGuide, careBenefitPage, workplaceGuide].includes(url)
+        ? '\r\n\r\n' + gap
+        : gap,
     ) ||
     html.split(gap).length !== 7 ||
     html.split(br).length !== 6 ||
@@ -110,6 +155,10 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
     [strikePortal, 1],
     [slidePortal, 61],
     [breakPage, 0],
+    [unpaidWageFaq, 0],
+    [reportingRules, 0],
+    [recordProcedure, 2],
+    [dispatchedWork, 2],
     [suspensionPage, 0],
     [dismissGuide, 0],
     [pensionGuide, 29],
@@ -135,12 +184,18 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
   const br = '<!--\r\n<?ra break?>\r\n-->'
   if (
     !text.startsWith(
-      care || period || url === laborGuide || url === workplaceGuide ? '\r\n\r\n' + header : header,
+      care || period || url === laborGuide || url === workplaceGuide || url === dispatchedWork
+        ? '\r\n\r\n' + header
+        : header,
     ) ||
     text.split(header).length !== 2 ||
     text.split(mobile).length !== (senior ? 5 : 6) ||
     text.split(br).length !== (senior ? 5 : 6) ||
-    ((spaces > 0 || url === injuryDeniedGuide || url === injuryWaitGuide) &&
+    ((spaces > 0 ||
+      url === reportingRules ||
+      url === unpaidWageFaq ||
+      url === injuryDeniedGuide ||
+      url === injuryWaitGuide) &&
       text.split('&nbsp;').length !== spaces + 1)
   )
     return
@@ -227,6 +282,21 @@ export function restoreContactCache(url: string, bytes: Buffer) {
   if (html.split('/_Incapsula_Resource?').length !== 2) return bytes
   return Buffer.from(
     html.replace(tail, (_, prefix) => prefix + saved),
+    'latin1',
+  )
+}
+// On this one guide we also have a response without the footer. Restore
+// the previously reviewed literal only if there is no such resource at all.
+// Checked together with the stored length and contact digest, not on its own.
+export function guideContactBytes(url: string, bytes: Buffer) {
+  if (url !== payrollContact) return restoreContactCache(url, bytes)
+  const text = bytes.toString('latin1')
+  const closing = /<\/body>\s*<\/html>\s*$/
+  if (text.includes('/_Incapsula_Resource?') || !closing.test(text)) return restoreContactCache(url, bytes)
+  const old =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=1&cb=773832327" async></script>'
+  return Buffer.from(
+    text.replace(closing, (tail) => old + tail),
     'latin1',
   )
 }
@@ -338,12 +408,22 @@ export function bellPageDigest(url: string, data: Buffer) {
   return createHash('sha256').update(html, 'latin1').digest('hex')
 }
 
-// Two reviewed public pages vary outside their published answers. Preserve
+// Reviewed public pages vary outside their published answers. Preserve
 // the hash of the wire response on every fetch. This second digest is for
 // diagnostics on the exact URL, layout, and delivery fields observed here.
 export const accidentFaq = 'https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx'
 export const supportPage = 'https://www.city.shizuoka.lg.jp/s2873/s009123.html'
 export function publishedPage(url: string, bytes: Buffer) {
+  if (guideFooters.has(url)) {
+    // Historical responses can contain the changing footer.
+    // Compare a second digest, preserving the full response digest too.
+    const html = bytes.toString('latin1')
+    if (!/<\/body>\s*<\/html>\s*$/.test(html)) return
+    const count = html.split('/_Incapsula_Resource?').length - 1
+    if (!count) return createHash('sha256').update(bytes).digest('hex')
+    if (count !== 1) return
+    return withoutTrailingScript(bytes, url)?.sha256
+  }
   if (url !== accidentFaq && url !== supportPage) return
   const source = bytes.toString('latin1')
   let body: string

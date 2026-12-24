@@ -3,6 +3,11 @@ import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  guideFooters,
+  insurerDelivery,
+  guideContactBytes,
+  gunmaUntagged,
+  publishedPage,
   deliveryDigest,
   workFontPages,
   bellPage,
@@ -11,7 +16,6 @@ import {
   fiscalRatePage,
   contactPages,
   contactDigest,
-  restoreContactCache,
   compareDownload,
   restoreBreakTemplate,
   restoreWageTemplate,
@@ -22,6 +26,7 @@ import {
   taxGuideDigest,
   localTaxFaq,
   localTaxDigest,
+  beforeMaintenance,
   restoreMovingAsset,
 } from './city-guides.ts'
 import locations from '../data/guide-locations.json' with { type: 'json' }
@@ -145,6 +150,8 @@ for (const [k, l] of Object.entries(links)) {
     assert.match(row.sha256, /^[0-9a-f]{64}$/)
     if (
       l.url === sickFaq ||
+      insurerDelivery.has(l.url) ||
+      guideFooters.has(l.url) ||
       l.url === bellPage ||
       l.url === localTaxFaq ||
       workFontPages.has(l.url) ||
@@ -191,20 +198,25 @@ if (online || update || extend) {
     await Promise.all(
       rows.slice(start, start + 3).map(async ([k, l]) => {
         const data = await download(k, l.url)
-        const comparison = restoreContactCache(l.url, data)
+        const comparison = guideContactBytes(l.url, data)
         const contact = contactDigest(l.url, comparison)
         const font = workFontPages.has(l.url)
-        const delivery = l.url === sickFaq || font ? deliveryDigest(l.url, data) : undefined
+        const delivery =
+          l.url === sickFaq || insurerDelivery.has(l.url) || font ? deliveryDigest(l.url, data) : undefined
         if (font) assert.ok(delivery, '厚労省のフォント定義を確認してください。')
+        const footer = guideFooters.has(l.url) ? publishedPage(l.url, data) : undefined
+        if (guideFooters.has(l.url)) assert.ok(footer, k + ' の末尾タグを確認してください。')
         const kobe = localTaxDigest(l.url, data)
         if (l.url === localTaxFaq) assert.ok(kobe, '神戸市の案内のフォーム形式を確認してください。')
-        if (l.url === sickFaq) assert.ok(delivery, '協会けんぽFAQの配信タグの形式を確認してください。')
+        if (l.url === sickFaq || insurerDelivery.has(l.url))
+          assert.ok(delivery, '協会けんぽの配信タグの形式を確認してください。')
         const bell = bellPageDigest(l.url, data)
         if (l.url === bellPage) assert.ok(bell, '鳥取県のフォームの形式を確認してください。')
         const city = taxGuideDigest(l.url, data)
         if (contactPages.has(l.url)) assert.ok(contact, '広島市FAQの連絡先の形式を確認してください。')
         result[k] = {
           ...(delivery ? { bodySha256: delivery } : {}),
+          ...(footer ? { bodySha256: footer } : {}),
           ...(kobe ? { bodySha256: kobe } : {}),
           ...(bell ? { bodySha256: bell } : {}),
           ...(contact ? { bodySha256: contact } : {}),
@@ -218,9 +230,11 @@ if (online || update || extend) {
         const previous = saved[k]
         const raw = previous?.sha256 === result[k].sha256 && previous.bytes === data.length
         const sameBody =
-          (l.url === fiscalRatePage ||
+          (guideFooters.has(l.url) ||
+            l.url === fiscalRatePage ||
             taxGuidePages.has(l.url) ||
-            ((font || l.url === localTaxFaq || l.url === sickFaq) && previous?.bytes === data.length) ||
+            ((font || l.url === localTaxFaq || l.url === sickFaq || insurerDelivery.has(l.url)) &&
+              previous?.bytes === data.length) ||
             (l.url === bellPage && previous?.bytes === data.length) ||
             (contactPages.has(l.url) && previous?.bytes === comparison.length)) &&
           !!previous?.bodySha256 &&
@@ -228,17 +242,19 @@ if (online || update || extend) {
         if (sameBody && !raw)
           console.log(
             l.title +
-              (font
-                ? '　フォント定義484個の順序を揃えると全バイトが一致しました。'
-                : l.url === localTaxFaq
-                  ? '　定型の配信値3個を除く全バイトが一致しました。'
-                  : l.url === sickFaq
-                    ? '　配信ID・時刻以外は全バイトが一致しました。'
-                    : l.url === bellPage
-                      ? '　非表示フォームの指定した2つの値以外は全バイトが一致しました。'
-                      : contactPages.has(l.url)
-                        ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
-                        : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
+              (footer
+                ? '　末尾の指定配信タグ以外は全バイトが一致しました。'
+                : font
+                  ? '　フォント定義484個の順序を揃えると全バイトが一致しました。'
+                  : l.url === localTaxFaq
+                    ? '　定型の配信値3個を除く全バイトが一致しました。'
+                    : l.url === sickFaq || insurerDelivery.has(l.url)
+                      ? '　配信ID・時刻以外は全バイトが一致しました。'
+                      : l.url === bellPage
+                        ? '　非表示フォームの指定した2つの値以外は全バイトが一致しました。'
+                        : contactPages.has(l.url)
+                          ? '　連絡先の2属性と配信タグの既知の値を除く全バイトが一致。リンク先自体は未照合です。'
+                          : '　配信時の末尾タグだけが異なり、除外後の全バイトが一致しました。'),
           )
         const variant =
           previous &&
@@ -247,7 +263,9 @@ if (online || update || extend) {
           compareDownload(
             previous,
             result[k],
-            k === 'personalBonds' ? withoutTrailingScript(data) : undefined,
+            k === 'personalBonds' || gunmaUntagged.has(l.url)
+              ? withoutTrailingScript(data, l.url)
+              : undefined,
             restoreWageTemplate(l.url, data),
             restoreBreakTemplate(l.url, data),
             undefined,
@@ -256,13 +274,23 @@ if (online || update || extend) {
         const asset = restoreMovingAsset(l.url, data)
         const restoredAsset =
           !!asset && !!previous && asset.sha256 === previous.sha256 && asset.bytes === previous.bytes && !raw
+        const maintenance = beforeMaintenance(l.url, data)
+        const onlyNotice =
+          !!maintenance &&
+          !!previous &&
+          !raw &&
+          maintenance.sha256 === previous.sha256 &&
+          maintenance.bytes === previous.bytes
         const restored =
+          onlyNotice ||
           restoredAsset ||
           variant === 'police-links' ||
           variant === 'trailing-script' ||
           variant === 'wage-template' ||
           variant === 'break-template'
-        if (restoredAsset)
+        if (onlyNotice)
+          console.log(l.title + '　転出入届の緊急メンテナンス告知1件を除く全バイトが一致しました。')
+        else if (restoredAsset)
           console.log(l.title + '　スクリプト1件の配信パラメータを戻すと全バイトが一致しました。')
         else if (variant === 'police-links')
           console.log(l.title + '　警視庁の関連リンク3件を戻すと全バイトが一致しました。')

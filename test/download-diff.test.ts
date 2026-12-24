@@ -3,6 +3,7 @@ import {
   taxGuideDigest,
   localTaxDigest,
   localTaxFaq,
+  beforeMaintenance,
   restoreMovingAsset,
 } from '../scripts/city-guides.ts'
 import { test } from 'node:test'
@@ -12,6 +13,17 @@ import { createHash } from 'node:crypto'
 import {
   accidentFaq,
   supportPage,
+  gunmaFaq,
+  gunmaUntagged,
+  guideFooters,
+  guideContactBytes,
+  payrollContact,
+  insurerDelivery,
+  dispatchedWork,
+  recordProcedure,
+  paidExam,
+  reportingRules,
+  unpaidWageFaq,
   publishedPage,
   bellPage,
   bellPageDigest,
@@ -196,6 +208,10 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   assert.notDeepEqual(guide(29, alt.replace('休憩', '退職')), seniorInfo)
   for (const [url, prefix, count] of [
     [injuryDeniedGuide, '', 0],
+    [unpaidWageFaq, '', 0],
+    [reportingRules, '', 0],
+    [dispatchedWork, '\r\n\r\n', 2],
+    [recordProcedure, '', 2],
     [injuryInsuranceGuide, '', 1],
     [injuryWaitGuide, '', 0],
     [injuryPayGuide, '', 1],
@@ -683,6 +699,11 @@ test('群馬県警・広島県警の車庫案内と静岡市の住民票案内�
     return compareDownload(pinned, fingerprint(bytes), withoutTrailingScript(bytes, u))
   }
   const live = body + trailer.replace('ns=2&cb=493706984', 'ns=3&cb=429481383')
+  for (const page of gunmaUntagged) {
+    assert.equal(compare(live, page), 'trailing-script')
+    assert.equal(compare(live.replace('ns=3', 'other=3'), page), 'changed')
+    assert.equal(compare(live.replace('手続', '書類'), page), 'changed')
+  }
   const hiroshima = 'https://www.pref.hiroshima.lg.jp/site/police/055-05505-hokan.html'
   const shizuoka = 'https://www.city.shizuoka.lg.jp/s8436/s013606.html'
   assert.equal(compare(live, shizuoka), 'trailing-script')
@@ -705,4 +726,108 @@ test('群馬県警・広島県警の車庫案内と静岡市の住民票案内�
     assert.equal(compare(live.replace(a, b)), 'changed')
   assert.equal(compare(body + '</body>\n</html>'), 'identical')
   assert.equal(compare(live + '追加'), 'changed')
+})
+
+test('群馬県警の駐車監視員Q&Aは、本文・写真枚数・リンク・終端・スクリプトの属性の変更を検出する', () => {
+  const digest = (s: string, u = gunmaFaq) => publishedPage(u, Buffer.from(s))
+  const script =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=5&cb=2112872421" async></script>'
+  const doc = (s: string) => '<html><body><a href="/p">写真は1枚</a>' + s + '</body>\n</html>\n'
+  const original = doc(script)
+  const expected = digest(original)
+  assert.ok(expected)
+  assert.equal(expected, digest(doc('')))
+  assert.equal(expected, digest(original.replace('ns=5&cb=2112872421', 'ns=1&cb=5')))
+  assert.equal(digest(original, gunmaFaq + '?v=2'), undefined)
+  for (const [a, b] of [
+    ['1枚', '2枚'],
+    ['/p', '/q'],
+    ['写真', '本人写真'],
+    ['\n', '\r\n'],
+    ['719d', '119d'],
+    ['cb=', 'no='],
+    ['ns=5', 'ns=bad'],
+    ['async', 'defer'],
+  ])
+    assert.notEqual(digest(original.replace(a, b)), expected)
+  for (const bad of [
+    doc(script + script),
+    doc(script + ' '),
+    original + '追記',
+    doc(script.replace('2112872421', '2112872421987')),
+  ])
+    assert.equal(digest(bad), undefined)
+})
+
+test('名古屋市の道路2ページだけで所定の告知1件を分け、ほかの案内やリンクが変われば一致させない', () => {
+  const head = '<h2>重要なお知らせ</h2>\n<ul>\n'
+  const msg =
+    '<li><a href="/kurashi/todokede/1007833/1007834/1007837.html">マイナポータルの緊急メンテナンスによるオンライン転出届・転入届（転居届）の停止について</a></li>\n'
+  const end = '<li>市の案内</li>\n</ul>\n立看板の手続'
+  const expected = fingerprint(Buffer.from(head + end))
+  for (const u of [
+    'https://www.city.nagoya.jp/kurashi/douro/1014724/1014725.html',
+    'https://www.city.nagoya.jp/kurashi/douro/1015622/1015646/1015648.html',
+  ]) {
+    const compare = (s: string, url = u) => beforeMaintenance(url, Buffer.from(s))
+    const live = head + msg + end
+    assert.deepEqual(compare(live), expected)
+    for (const bad of [
+      msg + head + end,
+      head + msg + msg + end,
+      live.replace('h2', 'h1'),
+      live.replace('7837', '7838'),
+      live.replace('告', '別告') + '別の告知',
+      live.replace('立看板', '車両'),
+      live.replace('緊急', '臨時'),
+    ])
+      assert.notDeepEqual(compare(bad), expected)
+    assert.equal(compare(live, u + '?v=1'), undefined)
+  }
+})
+test('配信用タグのある公的ページのうち指定URLに限定し、リンク・空白・本文は残す', () => {
+  const open = '<html><body><a href="/form">申告</a>'
+  const close = '</body>\n</html>\n'
+  const tag =
+    '<script type="text/javascript" src="/_Incapsula_Resource?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=2&cb=122" async></script>'
+  for (const url of guideFooters) {
+    const digest = (s: string, u = url) => publishedPage(u, Buffer.from(s))
+    const v = open + tag + close
+    const body = digest(open + close)
+    assert.ok(body)
+    assert.equal(digest(v), body)
+    assert.equal(digest(v.replace('2&cb=122', '11&cb=0')), body)
+    for (const bad of [
+      open + tag + tag + close,
+      open + tag + ' ' + close,
+      v.replace('719d', '719e'),
+      v.replace('122', '123x'),
+      v.replace('/form', '/page'),
+      v.replace('申告', '証明'),
+    ])
+      assert.notEqual(digest(bad), body)
+    assert.equal(digest(v, url + '/another'), undefined)
+  }
+  const old = Buffer.from(open + tag.replace('2&cb=122', '1&cb=773832327') + close)
+  const b = Buffer.from(open + close)
+  assert.deepEqual(guideContactBytes(payrollContact, b), old)
+  assert.deepEqual(guideContactBytes(payrollContact + '?old', b), b)
+  assert.notDeepEqual(guideContactBytes(payrollContact, Buffer.from(open + '追記' + close)), old)
+  for (const url of insurerDelivery) assert.equal(deliveryDigest(url, b), undefined)
+})
+test('厚労省の健診等の案内は端末別コメントの有無以外の違いを検出する', () => {
+  for (const [url, blanks, prefix] of [
+    [reportingRules, 0, ''],
+    [paidExam, 0, ''],
+    [workplaceGuide, 1, '\r\n\r\n'],
+  ] as const) {
+    const gap = '<!--\r\n\r\n-->'
+    const raw = prefix + gap + ('本文' + gap + '<!---->').repeat(5) + '&#160;'.repeat(blanks)
+    const f = (s: string) => restoreWageTemplate(url, Buffer.from(s))
+    const restored = f(raw)
+    assert.ok(restored)
+    assert.notDeepEqual(f(raw.replace('本文', '追記')), restored)
+    assert.equal(f(raw + '<!---->'), undefined)
+    assert.equal(f(raw + '&#160;'), undefined)
+  }
 })

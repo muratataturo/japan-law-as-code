@@ -5208,9 +5208,10 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 33277,
-      "sha256": "6072e3274762f60b6798ba429dca4c9b5eabd48f7ca4bee733b68e2296ded1f0",
-      "htmlTitle": "放置駐車違反制度Ｑ＆Ａ - 群馬県警 - 群馬県ホームページ(県警本部)"
+      "bytes": 33278,
+      "sha256": "e28e5f4729c0d2e1085fea9bed8714bd21a38a5684c8d0b55aee4640f24f636d",
+      "htmlTitle": "放置駐車違反制度Ｑ＆Ａ - 群馬県警 - 群馬県ホームページ(県警本部)",
+      "deliverySha256": "f3c3475ee9019a23367b0192f92180c0d321294363130d942e50fd1232c62550"
     },
     {
       "url": "https://www.police.pref.gunma.jp/28641.html",

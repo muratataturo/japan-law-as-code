@@ -255,6 +255,8 @@
 
 ## 根拠から検証する
 
+[公的資料を再取得したときの差分](docs/publication-changes.md)では、写真の枚数など回答に関わる食い違いと、配信時に変わる箇所を区別しています。資料別の確認内容と、1文字の違いを検出するテストを追えます。
+
 - [相談の検査記録](https://muratataturo.github.io/japan-law-as-code/#results/consult)で、3332事例・8,330問を一問ずつ読めます。判定・保留のログ2868件を直接計算と照合し、入力エラー464件で確定が止まることを確認しました。[記録と再現手順](docs/consult-replay.md)を公開しています。
 - [国税庁の設例](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm)にある課税所得700万円の本税を[公開ログ](https://muratataturo.github.io/japan-law-as-code/#logs/public/income-nta)で再計算できます。入力と計算手順、期待値、引用した各項、ハッシュを見比べてください。
 - [旧版との比較](https://muratataturo.github.io/japan-law-as-code/#logs/compare/wage)では、同じ事実を保存時の記録と現在の再計算で比較します。旧ログ285件中、判定区分や数値が変わった1件について、[収録期間の延長と再現手順](data/refresh-2026-12-18.md)を記録しました。
