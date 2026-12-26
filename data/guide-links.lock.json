@@ -81,7 +81,8 @@
     "url": "https://www.city.shizuoka.lg.jp/s2873/s009123.html",
     "sha256": "12da3f32668b1c21cdee6504d801b16b9bff2d4f6461de6130b81b703e3ca73e",
     "bytes": 34962,
-    "checked": "2026-12-26"
+    "checked": "2026-12-26",
+    "bodySha256": "294e2a5641fa0fa9256b937b64381b75ad5ee4a727688edd6bf86b86b833ab48"
   },
   "setagayaChild": {
     "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
@@ -457,16 +458,16 @@
   "reviewHospital": {
     "title": "個人情報保護委員会「地方公共団体の病院等への開示請求と審査請求」",
     "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-9/",
-    "sha256": "d941a69ae22d3910b3b2ad63da4c16d1eae3e92b96362e6c9e957d95e148533b",
+    "sha256": "8c624adc8681d97b913bafe13bb12766a0770e01ebb241ff002bfd0ecd141398",
     "bytes": 43208,
-    "checked": "2026-12-20"
+    "checked": "2026-12-26"
   },
   "billing": {
     "title": "個人情報保護委員会「健保組合からのレセプト再審査請求と本人の同意（問304）」",
     "url": "https://www.ppc.go.jp/all_faq_index/faq4-q304/",
-    "sha256": "6a31ab9491281c33d10c318d1bf087bc59c204c0f006d5118ae9d88ff9399283",
+    "sha256": "8c7d1e653f1a58f1b976ac4b36b2c3760951574f176646b4d59cb2a57d3f95f2",
     "bytes": 42678,
-    "checked": "2026-12-20"
+    "checked": "2026-12-26"
   },
   "rentValue": {
     "title": "国税庁「No.4611 借地権の評価」",
@@ -997,9 +998,9 @@
   "tempTreat": {
     "title": "厚生労働省「派遣労働者の同一労働同一賃金」",
     "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000077386_00001.html",
-    "sha256": "c616815e53ac9c30d31130f45fa5d5d467852b5ff0fc15a400f2e34a63acc2ce",
-    "bytes": 112554,
-    "checked": "2026-12-23"
+    "sha256": "ad6a5b833d20a2f2ca5caf36cbf23d2ffd5b44584100c1dc7196d01af775de87",
+    "bytes": 112304,
+    "checked": "2026-12-26"
   },
   "tempStop": {
     "title": "大阪労働局「労働者派遣契約を解除する場合の措置」",
@@ -1299,16 +1300,16 @@
   "parentsTogether": {
     "title": "個人情報保護委員会「行政機関等編 Q5-3-5 父母の連名と開示請求」",
     "url": "https://www.ppc.go.jp/all_faq_index/faq7-q5-3-5_/",
-    "sha256": "8a4b1e02f53c8d310069e657f2fb605bd6f2bc1581382c971ff6a904af1d3628",
+    "sha256": "a22ac6823fd408c84a7d3d0a9773e17351dcee10c7322abcc38554224efad154",
     "bytes": 42337,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "dataConsent": {
     "title": "個人情報保護委員会「Q1-62 子どもの同意と年齢」",
     "url": "https://www.ppc.go.jp/all_faq_index/faq1-q1-62/",
-    "sha256": "90a0336bcae30e3699cb48606549ec3a5e1dad1f098e72070b41adfdd06a7e15",
+    "sha256": "08866907eae63a95a38d241e55c29d7acfa49173c3e1d04ac746346b722e75ab",
     "bytes": 41945,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "alcoholSales": {
     "title": "国税庁「20歳未満の飲酒防止のための酒販店への指導」",
@@ -1537,9 +1538,9 @@
   "forestTax": {
     "title": "林野庁　森林環境税及び森林環境譲与税",
     "url": "https://www.rinya.maff.go.jp/j/keikaku/kankyouzei/kankyouzei_jouyozei.html",
-    "sha256": "2111a0b3f92edab714c20aab1def617625e7c15eb183440f027613507d28ab0a",
-    "bytes": 34251,
-    "checked": "2026-12-22"
+    "sha256": "5c4451df80ed283c1a9d881cdc189d569314675d1775c1cbbebe52babc24d01f",
+    "bytes": 34245,
+    "checked": "2026-12-26"
   },
   "localTaxCity": {
     "title": "横浜市　令和8年度の市民税・県民税・森林環境税のよくある質問",
@@ -1551,37 +1552,37 @@
   "privacyAct": {
     "title": "個人情報保護委員会　個人情報保護法ガイドライン（通則編）",
     "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_tsusoku/",
-    "sha256": "1982d396cd125a9f171c16de6b75242040647ee2c9676ff11da3ac9cb7ec85e0",
+    "sha256": "0738b6b78594af73870f0b6ee70ab0c997d836f334606753d06056313df3b5b9",
     "bytes": 620298,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "privacyCall": {
     "title": "個人情報保護委員会　個人情報保護法相談ダイヤル",
     "url": "https://www.ppc.go.jp/personalinfo/pipldial/",
-    "sha256": "4033bebf50aa3a52ca1208cc0089062d2197e3908a9d5558dd8985ec0b0a55e1",
+    "sha256": "cd7729829816a7b24f0025064f486c3071f4ebf6dd2f0be2c893c3421163255b",
     "bytes": 87439,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "privacyPublic": {
     "title": "個人情報保護委員会　個人情報保護法ガイドライン（行政機関等編）",
     "url": "https://www.ppc.go.jp/personalinfo/legal/guidelines_administrative/",
-    "sha256": "ed623cf49625d5d6b279fc43219a222afb6182b7e12687deea77836389a9a0cf",
+    "sha256": "34c46b461edb8f6df851f9550ac3a73e1ff45481d78ba3f31ab0c8d8ddcd473a",
     "bytes": 256192,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "privacyMedical": {
     "title": "個人情報保護委員会　行政機関等Q&A・自治体の病院運営（問1-1-2）",
     "url": "https://www.ppc.go.jp/all_faq_index/faq7-q1-1-2/",
-    "sha256": "097bfbeac2341f65bf0e7dff0768c90d3980f5e8a83293868840c92cfaa16da0",
+    "sha256": "da23c24decaaa5d31a55e7d457aff553311b9220e3a9b7eae98bf20c94469274",
     "bytes": 42629,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "privacyDirectory": {
     "title": "個人情報保護委員会　名簿作成・配布の注意点（問4-18）",
     "url": "https://www.ppc.go.jp/all_faq_index/faq1-q4-18/",
-    "sha256": "2b244e46a3a11791f0bb2c8402bf4b2e37fdcc837b86b2b6df4ef830bc679161",
+    "sha256": "42d749487ce0f188e1e2951cd7b44a17854ae990018fa91bd3ca56d50062e781",
     "bytes": 42343,
-    "checked": "2026-12-21"
+    "checked": "2026-12-26"
   },
   "privacySchool": {
     "title": "個人情報保護委員会　公立学校とPTAの間で個人情報をやりとりする際のポイント（11頁）",
@@ -2607,9 +2608,9 @@
   "taxFamily": {
     "url": "https://www.city.ogaki.lg.jp/0000001834.html",
     "title": "大垣市　扶養と市・県民税、収入がない場合の申告",
-    "sha256": "a0099a0db9554e5708e184b99c30ef7218f9480cd2b5363e4f0261aab4e5646f",
+    "sha256": "2cd4e40f3cc1d76df2ac5f9de3ab198db65af02a07729bc4e31b68dad60d9a58",
     "bytes": 35765,
-    "checked": "2026-12-23"
+    "checked": "2026-12-26"
   },
   "taxByCity": {
     "url": "https://faq.city.kobe.lg.jp/faq/show/3498",
@@ -2790,23 +2791,23 @@
   "cityHardship": {
     "title": "横浜市「市税の支払いが難しい場合」",
     "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022111142637.html",
-    "sha256": "d239621e5edc6ca711b6ffbcd0d240682a451dfe9629323e41cfbfdb13960221",
-    "bytes": 55019,
-    "checked": "2026-12-23"
+    "sha256": "1d4f6ce4f4d866ee5fa6a6b741b139b1ef730871df07f17258af015d4c7e6852",
+    "bytes": 54927,
+    "checked": "2026-12-26"
   },
   "cityExt": {
     "title": "横浜市「市税の徴収猶予制度」",
     "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/choshu-yuyo.html",
-    "sha256": "9d4362bb07883a5ec8806bccbe2b6212a959d49d91a119d008036828e3fd9c78",
-    "bytes": 52370,
-    "checked": "2026-12-23"
+    "sha256": "bf540e5f399a7e3c537b534e5e439ead283751485e5868b9fc756d51db18d3de",
+    "bytes": 52307,
+    "checked": "2026-12-26"
   },
   "citySale": {
     "title": "横浜市「換価の猶予制度」",
     "url": "https://www.city.yokohama.lg.jp/kurashi/koseki-zei-hoken/zeikin/nouzei-soudan/nouzei-okomari/kanka-yuyo.html",
-    "sha256": "f042546e6777cd007993b9701fb2371fcf424e0769fec358c87b2d88547c86ee",
-    "bytes": 51416,
-    "checked": "2026-12-23"
+    "sha256": "c6b0d5c7509aba8567ba844696493a077650f4f4728ea3ecf73239d7e359abfb",
+    "bytes": 51384,
+    "checked": "2026-12-26"
   },
   "cityLatePay": {
     "title": "横浜市「市税を納期限内に支払えなかった場合」",
@@ -2818,9 +2819,9 @@
   "cityExcess": {
     "title": "横浜市「還付通知書・還付充当通知書」",
     "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022113039253.html",
-    "sha256": "97528dee9e64dd64215763b37ae1c07f163bba098c11652a338d05e9d1bc9a61",
-    "bytes": 46660,
-    "checked": "2026-12-23"
+    "sha256": "f2d472f86ecdd6a1a868b74f56ca1b6b4bc339238fa09a436d4d9253177fea3c",
+    "bytes": 46416,
+    "checked": "2026-12-26"
   },
   "eTaxError": {
     "title": "国税庁 e-Tax　受付結果とエラーが表示された場合の対応",
@@ -3163,9 +3164,9 @@
   "parkReasons": {
     "title": "警視庁「放置駐車違反に対する責任追及の流れ」弁明と証拠",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/kotsu/torishimari/ihan/nagare.html",
-    "sha256": "203e73b4cba33bbf7ff45f25bf90fad76532501f0819a13a40d949e8933023ba",
-    "bytes": 19305,
-    "checked": "2026-12-23"
+    "sha256": "1185a9c7849ddeeb21eedde2cbb3cd8f780214abecc8801463cc3e24a8bdc494",
+    "bytes": 19309,
+    "checked": "2026-12-26"
   },
   "parkWritten": {
     "title": "大阪府警「弁明通知書について」",
@@ -3302,12 +3303,12 @@
     "checked": "2026-12-23"
   },
   "himejiLid": {
-    "bodySha256": "f0c73730ce5d7db9daf927ad468da946d32230b609e75584f6baab8e40e9d76e",
+    "bodySha256": "00694e49346bc9774e343ca46fc78c0d2bab31a36ee5a1d4c7ff23c7c511704e",
     "title": "姫路市　市道の側溝にふたを設置するときの承認",
     "url": "https://www.city.himeji.lg.jp/sangyo/0000027585.html",
-    "sha256": "f0c73730ce5d7db9daf927ad468da946d32230b609e75584f6baab8e40e9d76e",
-    "bytes": 73916,
-    "checked": "2026-12-24"
+    "sha256": "b65080d80e20efc18bde05e3458cf318e9f12d8103326ef5edf112ca6185f2a7",
+    "bytes": 74253,
+    "checked": "2026-12-26"
   },
   "ikomaTree": {
     "title": "生駒市　民有地から道路に張り出した枝や倒木",
@@ -3906,8 +3907,8 @@
   "medicalCeiling": {
     "title": "厚生労働省　高額療養費制度と医療保険の上限",
     "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html",
-    "sha256": "21de5ed512796d53d80952b5c44d251432f32b46b32eebe181b026363d42d54a",
-    "bytes": 64015,
-    "checked": "2026-12-24"
+    "sha256": "90db616c3d52f71b90fa80667e39f553f4c056f99a940d4254ee80098e6b731c",
+    "bytes": 63726,
+    "checked": "2026-12-26"
   }
 }

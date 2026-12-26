@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-24",
+  "checkedOn": "2026-12-26",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -795,8 +795,8 @@
       "rules": [],
       "fragments": [],
       "type": "text/html",
-      "bytes": 29139,
-      "sha256": "43e2828d6d9e1322055b065f930547037f310381fa154bd6bb3d5a33f6f74def",
+      "bytes": 29555,
+      "sha256": "8387e42b553c444d52ad812528a17c0f6535aba22cc3ca8af607b360858658d1",
       "htmlTitle": "年次有給休暇をとる条件は？パート労働者でももらえますか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
@@ -1047,8 +1047,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 28968,
-      "sha256": "259dc08df701842f7f0825cb13eea57272d53e3e6ad8dbe416a1ebccafdf9d10",
+      "bytes": 29114,
+      "sha256": "b89aa1e19b1245ebabccf8406d0d01d0f64876e35eb63afdc8ad069aeccecca0",
       "htmlTitle": "市民税・県民税・森林環境税の公的年金からの特別徴収｜熊谷市ホームページ"
     },
     {
@@ -1143,8 +1143,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 38004,
-      "sha256": "53465e8d0c0a4c03f91cc355b9bd7cac4853753418c170d003f1a6c2cc2630a1",
+      "bytes": 38060,
+      "sha256": "86fe80f850ea90afa8744223f6d7217a4099d250c7c5eb75de4849ab9832d55d",
       "htmlTitle": "公的年金等からの市民税・都民税・森林環境税の特別徴収（引き落とし）&nbsp; 西東京市Web"
     },
     {
@@ -1329,8 +1329,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 31880,
-      "sha256": "547b484c1782fcfce334534a1c9b78a0b9afbe61b7e40f90b03595f2efb81e07",
+      "bytes": 31691,
+      "sha256": "071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3",
       "htmlTitle": "国民健康保険に加入するとき | 中野区"
     },
     {
@@ -2486,10 +2486,10 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 42325,
-      "sha256": "ff5b161498d070e416201a46206ebeff4e314ca94667a8a1976c35cfe86ed920",
+      "bytes": 42540,
+      "sha256": "034a43c339ac664d79980caf59edec08f8bdf32abd0cc1a3e29949fca01a70e5",
       "htmlTitle": "年末年始の業務について｜令和08年12月｜滋賀支部からのお知らせ｜滋賀支部｜都道府県支部｜協会けんぽ",
-      "deliverySha256": "5f9b52155ba23a956aa8a58d28c955f160e09f8f308a3ad1c79161206fb274a4"
+      "deliverySha256": "8924249cf14e0ba9727d98312356b97250c926ceccaacf7faa36fc8879526fd1"
     },
     {
       "url": "https://www.mext.go.jp/a_menu/shotou/shugaku/detail/1422233.htm",
@@ -4144,8 +4144,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 12970,
-      "sha256": "93316b955697ff03f504629247e2c4d7b0731817736643779f517d6f06e1674a",
+      "bytes": 13425,
+      "sha256": "970d9c737b22eaa8aa3164ca0f76c88382e68a2e42789b560ab33261b0b726af",
       "htmlTitle": "子供を守るチャイルドシート｜警察庁Webサイト"
     },
     {
