@@ -1,4 +1,6 @@
 import { cite, supplement } from '../source.ts'
+import { internationalRequest } from '../router/international.ts'
+import { internationalGuides, type InternationalGuide } from './international-guides.ts'
 import { jobRequest } from '../router/job-benefits.ts'
 import { jobGuides, type JobGuide } from './job-guides.ts'
 import { consumerGuides, type ConsumerKey } from './consumer-guides.ts'
@@ -73,6 +75,7 @@ export type Guide = Guidance & {
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
+    | { id: InternationalGuide; international: true }
     | { id: JobGuide; job: true }
     | { id: TimeGuide; time: true }
     | { id: PortalKey; portal: true }
@@ -104,6 +107,7 @@ const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}�
 export const guides: Guide[] = [
   ...consumerGuides,
   ...timeGuides,
+  ...internationalGuides,
   ...jobGuides,
   ...portalGuides,
   {
@@ -424,10 +428,12 @@ export function guidesFor(text: string) {
   const employment = employmentAnswers(q, work, staff.guides)
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
+  const international = internationalRequest(q).guides
   const jobAdvice = jobRequest(q).guides
   const portal = portalRequest(q)
   const times = workTimeRequest(q).guides
   const matched = guides.filter((g) => {
+    if ('international' in g) return international.has(g.id)
     // The income-tax and resident-tax guides already cover exempt benefits.
     // Keep the separate filing procedure and re-employment questions.
     if (g.id === 'job-tax' && cases.add.has('untaxed-income') && !/確定申告|再就職手当/.test(q)) return false

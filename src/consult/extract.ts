@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { internationalFacts } from './international-inputs.ts'
 import { basicInputs } from './basic-inputs.ts'
 import { rejobInputs } from './reemployment-inputs.ts'
 import { weekInputs } from './week-inputs.ts'
@@ -282,6 +283,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
   const ticketText = question === rule.name || question === rule.question ? '' : question
+  const overseas = internationalFacts(rule, ticketText)
+  if (overseas) return overseas
   const expense =
     rule.id === 'jobdaily'
       ? basicInputs(rule, ticketText)

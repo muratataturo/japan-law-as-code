@@ -115,12 +115,16 @@
       "106_3",
       "106_4",
       "107_2",
+      "107_7",
+      "107_8",
+      "107_9",
+      "107_10",
       "108_2",
       "117_2",
       "117_2_2"
     ],
-    "paragraphs": 365,
-    "articlesSha256": "5531c1fe03c1cc1fff4edb3809cc208eaa804d14691ad0f54c682b739cc0e326"
+    "paragraphs": 375,
+    "articlesSha256": "0504084fecac110e0dd638793a8df09cfc0f236283dc3fff56ffa4b3abca3468"
   },
   {
     "name": "nursingInsurance",

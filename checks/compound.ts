@@ -2302,6 +2302,211 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const internationalExamples: ConsultExample[] = [
+  {
+    question: '普通免許のみ。国外運転免許証を申請できますか？写真は縦45mm横35mmでよい？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '中型8t限定だけで国際免許は取れる？写真は縦4.5cm、横3.5cmでいいですか？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'eight', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mm・横24mmでもいい？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'five', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: 30, photoWidth: 24, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '普通二輪のみで国外免許を取れる？7か月前に撮った写真でいい？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'bike', domesticState: null, alsoDrive: null },
+      idpphoto: { photoHeight: null, photoWidth: null, photoPeriod: 'old', photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '普通二種とけん引免許があります。国外運転免許証を作れるか、横向きの写真も使えるか知りたい',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: 'tow' },
+      idpphoto: { photoHeight: null, photoWidth: null, photoPeriod: null, photoFace: 'no', photoBack: null },
+    },
+  },
+  {
+    question: '国際免許の写真は縦35mm・横45mmでいい？原付免許だけで申請できる？',
+    expected: ['idpphoto', 'idpissue'],
+    fields: {
+      idpphoto: { photoHeight: 35, photoWidth: 45, photoPeriod: null, photoFace: null, photoBack: null },
+      idpissue: { domesticClass: 'excluded', domesticState: null, alsoDrive: null },
+    },
+  },
+  {
+    question: '海外で国外運転免許証が満了しました。いつ返す？年収5000万のそれぞれの税金も教えて',
+    expected: ['idpreturn', 'salary'],
+    fields: { idpreturn: { permitEvent: 'expiry', atEvent: 'abroad', backDuring: null } },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万のそれぞれの税金と、国内免許の残りが半年でも国際免許を申請できるか教えて',
+    expected: ['salary', 'idpissue'],
+    fields: { idpissue: { domesticClass: null, domesticState: null, alsoDrive: null } },
+    gross: 50000000,
+  },
+  {
+    question: '国際免許の写真は縦45mm横35mmで合ってる？年収5000万の税金の内訳は？',
+    expected: ['idpphoto', 'salary'],
+    fields: {
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '海外赴任で国内免許の期間前更新と国外運転免許証の申請条件を知りたい',
+    expected: ['renewearly', 'idpissue'],
+    fields: {
+      renewearly: { reason: 'abroad', difficult: null },
+      idpissue: { domesticClass: null, domesticState: null, alsoDrive: null },
+    },
+  },
+  {
+    question: '国内免許の期間前更新はできる？原付だけで国外運転免許証を取得できる？',
+    expected: ['renewearly', 'idpissue'],
+    fields: {
+      renewearly: { reason: null, difficult: null },
+      idpissue: { domesticClass: 'excluded', domesticState: null, alsoDrive: null },
+    },
+  },
+  {
+    question:
+      '渡航中に日本の免許が失効。国外免許の返納はいつ？離職時29歳、賃金日額17000円なら基本手当はいくら？',
+    expected: ['idpreturn', 'jobdaily'],
+    fields: {
+      idpreturn: { permitEvent: 'lapse', atEvent: 'abroad', backDuring: null },
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 29,
+        statedWage: 17000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '普通免許と大型二輪があります。国外運転免許証の指定区分は？年収5000万の税金も知りたい',
+    expected: ['idpissue', 'salary'],
+    fields: { idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: 'bike' } },
+    gross: 50000000,
+  },
+  {
+    question: '渡航中に日本の免許が停止。停止中に帰国したら国外免許は提出する？年収5000万円の税金も知りたい',
+    expected: ['idpreturn', 'salary'],
+    fields: { idpreturn: { permitEvent: 'stop', atEvent: 'abroad', backDuring: 'yes' } },
+    gross: 50000000,
+  },
+  {
+    question: '大型特殊免許だけで国際免許を取れる？申請写真の裏面は未記入でいい？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'special', domesticState: null, alsoDrive: null },
+      idpphoto: {
+        photoHeight: null,
+        photoWidth: null,
+        photoPeriod: null,
+        photoFace: null,
+        photoBack: 'empty',
+      },
+    },
+  },
+  {
+    question: '普通免許で国外運転免許証の指定は？この写真を使えるかチェックしたい',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: null },
+      idpphoto: { photoHeight: null, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '免停中でも国外運転免許証を作れますか。写真の横は34mmでもいい？',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: null, domesticState: 'stopped', alsoDrive: null },
+      idpphoto: { photoHeight: null, photoWidth: 34, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '限定なしの中型だけなら国際免許はどの区分？この写真を使えるかチェックしたい',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'medium', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: null, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question:
+      '国際免許証の写真は縦46mmです。大丈夫？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    expected: ['idpphoto', 'rejob'],
+    fields: {
+      idpphoto: { photoHeight: 46, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
+      rejob: { applicability: null, jobDaily: 4000, benefitDays: 90, daysLeft: 90, lossAge: null },
+    },
+  },
+  {
+    question: '大型免許と二輪免許、けん引免許がある。国際免許の指定は？この写真を使えるかチェックして',
+    expected: ['idpissue', 'idpphoto'],
+    fields: {
+      idpissue: { domesticClass: 'medium', domesticState: null, alsoDrive: 'both' },
+      idpphoto: { photoHeight: null, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question: '国内免許の期間前更新と国際免許の申請条件は？普通免許のみ。写真は縦45mm横35mmです',
+    expected: ['renewearly', 'idpissue', 'idpphoto'],
+    fields: {
+      renewearly: { reason: null, difficult: null },
+      idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+  {
+    question:
+      '普通免許だけで国外免許を申請できる？写真は縦45mm横35mmでいい？年収5000万円のそれぞれの税金について教えて',
+    expected: ['idpissue', 'idpphoto', 'salary'],
+    fields: {
+      idpissue: { domesticClass: 'car', domesticState: null, alsoDrive: 'none' },
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '提出した国外運転免許証は免停が明けたら返してもらえますか？年収5000万の税金も教えて',
+    expected: ['idpreturn', 'salary'],
+    fields: { idpreturn: { permitEvent: 'claim', atEvent: null, backDuring: null } },
+    gross: 50000000,
+  },
+  {
+    question:
+      '日本で国内免許が取り消された。国外運転免許証の返納と、写真の縦45mm横35mmが合っていたかを知りたい',
+    expected: ['idpreturn', 'idpphoto'],
+    fields: {
+      idpreturn: { permitEvent: 'lapse', atEvent: 'japan', backDuring: null },
+      idpphoto: { photoHeight: 45, photoWidth: 35, photoPeriod: null, photoFace: null, photoBack: null },
+    },
+  },
+]
+
 export const dailyExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と失業手当はいくら？月給30万円、離職時35歳',
@@ -8452,7 +8657,7 @@ export const renewalExamples: ConsultExample[] = [
     expected: ['renewearly', 'renewaway'],
     fields: {
       renewearly: {
-        reason: null,
+        reason: 'abroad',
         difficult: null,
       },
       renewaway: {
@@ -11246,6 +11451,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...internationalExamples,
   ...dailyExamples,
   ...rejobExamples,
   ...weekExamples,

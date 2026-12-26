@@ -1,17 +1,17 @@
 {
-  "engineId": "de911315e2c8a5ad57ae8e88cd852ea09669dd99dd4160a9ef4693e9e1a1d8d2",
-  "overall": 11680142,
+  "engineId": "4590b70c1dde90163b42995ef2977225a485a0e732cd378cd3db3949884c4aca",
+  "overall": 11931625,
   "counts": {
-    "unmet": 2564417,
-    "met": 3517748,
-    "review": 448736,
-    "missing": 28314,
-    "invalid": 338493,
-    "calculated": 4782434
+    "unmet": 2815488,
+    "met": 3517793,
+    "review": 448910,
+    "missing": 28441,
+    "invalid": 338522,
+    "calculated": 4782471
   },
-  "examples": 3564,
-  "exampleDigest": "b2d66d9969621e8a47f1c88107f1b9bf998b150e0598498b6d5ac5cbe5a0fecb",
-  "scenariosHash": "c648f02ce0be3adb5b339b349257c5a8c4964a6fbdc3bf651d70dc7f142386f8",
+  "examples": 3619,
+  "exampleDigest": "e867d70dda9591385b843cec0b7893de99bc327ffa30eca7a27301574e83cb78",
+  "scenariosHash": "f3f5bba0bc8341494b575b5cd5e538284c59ce1140ec2e9e0f1f28960c419cbb",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,92 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "idpissue",
+      "source": "checks/international.ts",
+      "method": "警察庁の対比表と経過措置から行列を作り、停止・失効・追加免許・未回答を含む全組合せを検査",
+      "rows": 334,
+      "counts": {
+        "missing": 59,
+        "unmet": 156,
+        "review": 68,
+        "met": 44,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 19,
+        "review": 31,
+        "met": 151,
+        "invalid": 326
+      },
+      "sequenceHash": "63de405eba8d68620c1f407e71c9216c9c489c4724e89413f8e01b22983da309",
+      "refs": [
+        "traffic.107_7.1",
+        "traffic.107_7.2",
+        "traffic.107_7.3",
+        "traffic.107_7.4",
+        "traffic.107_8.1",
+        "traffic.107_9.1",
+        "trafficRules.37_10.1",
+        "trafficRules.37_8.1",
+        "trafficRules.37_9.1",
+        "trafficRules.37_9.2",
+        "trafficRules.h18co4_body.15",
+        "trafficRules.h28co49_16.1"
+      ]
+    },
+    {
+      "rule": "idpreturn",
+      "source": "checks/international.ts",
+      "method": "事由、発生時の所在、停止期間内の帰国有無を未回答も含めて列挙。返納・提出・返還の請求と各起点の対応表で照合",
+      "rows": 106,
+      "counts": {
+        "missing": 32,
+        "calculated": 37,
+        "review": 30,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 17,
+        "review": 33,
+        "invalid": 98
+      },
+      "sequenceHash": "d39fa65a64bcbcd43520937506fa4441ea1d1206bb3f2f91b4af2f8fcce85433",
+      "refs": [
+        "traffic.107_10.1",
+        "traffic.107_10.2",
+        "traffic.107_10.3",
+        "traffic.107_8.1",
+        "traffic.107_9.1",
+        "traffic.107_9.2"
+      ]
+    },
+    {
+      "rule": "idpphoto",
+      "source": "checks/international.ts",
+      "method": "縦横各1〜500mmの全対を走査。境界・未回答・撮影時期・正面と背景・裏面の記入の組合せは不適合条件を優先して照合",
+      "rows": 251043,
+      "counts": {
+        "unmet": 250915,
+        "met": 1,
+        "missing": 36,
+        "review": 76,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "met": 22035,
+        "missing": 250001,
+        "review": 250049,
+        "invalid": 251025
+      },
+      "sequenceHash": "392e92e50b935483378f1962c0b22d0bcb51c03346707d20d6083886169ae6d3",
+      "refs": [
+        "trafficRules.37_9.2"
       ]
     },
     {

@@ -29,6 +29,18 @@ export function supplement(num: string) {
   if (num === 'root_body') return { article: 'body', descriptor: undefined, prefix: '附則' }
   const original = num.match(/^root_(\d+(?:_\d+)*)$/)
   if (original) return { article: original[1], descriptor: undefined, prefix: '附則' }
+  if (num === 'h18co4_body')
+    return {
+      article: 'body',
+      descriptor: '平成一八年二月二〇日内閣府令第四号',
+      prefix: '附則（平成18年内閣府令第4号）',
+    }
+  if (num === 'h28co49_16')
+    return {
+      article: '16',
+      descriptor: '平成二八年七月一五日内閣府令第四九号',
+      prefix: '附則（平成28年内閣府令第49号）',
+    }
   const family = num.match(/^r6n33_(\d+)$/)
   if (family)
     return {
@@ -71,7 +83,7 @@ export function cite(key: string): Citation {
   const [n, ...branches] = (appendix?.article ?? num).split('_')
   const label =
     (appendix?.prefix ?? '') +
-    (num === 'root_body'
+    (appendix?.article === 'body'
       ? ''
       : num === 'body'
         ? '本則'

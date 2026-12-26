@@ -1,3 +1,4 @@
+import { internationalReplies } from './international-inputs.ts'
 import { basicReplies } from './basic-inputs.ts'
 import { rejobReplies } from './reemployment-inputs.ts'
 import { discardedCargo } from './cargo-inputs.ts'
@@ -75,6 +76,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(internationalReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(basicReplies, rule.id + '.' + key) || Object.hasOwn(rejobReplies, rule.id + '.' + key))
     return true
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
@@ -165,6 +167,8 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     for (const k of other) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   if (
+    rule.id === 'idpreturn' ||
+    rule.id === 'idpissue' ||
     ticketIds.has(rule.id) ||
     copiesIds.has(rule.id) ||
     employerIds.has(rule.id) ||

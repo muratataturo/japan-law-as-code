@@ -1,3 +1,4 @@
+import { internationalReplies } from '../../src/consult/international-inputs.ts'
 import { CargoMeasure } from './cargo.tsx'
 import { DistrictHelp } from './roadside.tsx'
 import { StraightLine } from './garage.tsx'
@@ -13,6 +14,7 @@ import { licenceReplies } from '../../src/consult/licence-inputs.ts'
 import { renewalReplies } from '../../src/consult/renewal-inputs.ts'
 import { incidentReplies } from '../../src/consult/incident-inputs.ts'
 import { serviceReplies } from '../../src/consult/service-inputs.ts'
+import { PermitPicture } from './international.tsx'
 import { VisitSchedule } from './workplace-result.tsx'
 import { AssistChart } from './assist-chart.tsx'
 import { mobilityReplies } from '../../src/consult/mobility-inputs.ts'
@@ -46,6 +48,7 @@ function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor
     if (rule.id === 'rejob' && id === 'applicability') return '例　支給率だけ'
     if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
+      internationalReplies[rule.id + '.' + id] ??
       licenceReplies[rule.id + '.' + id] ??
       renewalReplies[rule.id + '.' + id] ??
       incidentReplies[rule.id + '.' + id] ??
@@ -81,6 +84,7 @@ function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor
   if (id === 'assistSpeed' || id === 'motorTop') return '例　時速17km、17km/h'
   if (rule.id === 'smallmotor') return id === 'motorLength' ? '例　180cm、1.8m' : '例　55cm、0.55m'
   if (rule.id === 'cyclefit') return id === 'longCm' ? '例　178cm、1.78m' : '例　55cm、0.55m'
+  if (rule.id === 'idpphoto') return id === 'photoHeight' ? '例　45mm、4.5cm' : '例　35mm、3.5cm'
   if (unit === 'mm') return id === 'first' || id === 'second' ? '例　0mm、15cm' : '例　1.8m、1800mm'
   if (unit === 'kg') return '例　350kg、1.5t'
   if (unit === 'g') return '例　30.5kg、30500g'
@@ -216,6 +220,9 @@ export function Response({
         <p className="ask-explain" id="ask-hint">
           {help}
         </p>
+      )}
+      {rule.id === 'idpphoto' && (id === 'photoHeight' || id === 'photoWidth') && (
+        <PermitPicture axis={id} facts={facts} />
       )}
       {rule.id === 'copyentry' && id === 'mark' && (
         <p className="ask-explain">最初に確認する項目を選んでください。判定後にほかの項目も比較できます。</p>

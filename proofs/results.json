@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 795,
-  "rows": 2985716,
+  "theorems": 818,
+  "rows": 2987167,
   "counts": {
+    "idpissue": 112,
+    "idpreturn": 16,
+    "idpphoto": 1323,
     "jobdaily": 146772,
     "rejob": 63283,
     "weekextra": 5400,
@@ -496,6 +499,9 @@
     "horn": 5,
     "hours": 7617,
     "household": 2191,
+    "idpissue": 112,
+    "idpphoto": 1323,
+    "idpreturn": 16,
     "income": 50001,
     "inheritance": 40600,
     "injuryreport": 13176,
@@ -710,6 +716,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "8795a0253994055159142526f97c4ceb70c65b584c81e37fc5de1888315571b9",
-  "witnessHash": "e034fd78b329eb4b83ada4460a2790535b24a4ef02c44342c8eb8e76b05dcbfc"
+  "proofHash": "b0dd20648bd198678b13a64bf3b37dc24d039f7ae0b017d1302672c1b7f5b99a",
+  "witnessHash": "9203c3f02bcca3594a9110aaa002557aad4cd9b3e38912a509f7ef209df1cbf9"
 }

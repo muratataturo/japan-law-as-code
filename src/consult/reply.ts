@@ -35,6 +35,7 @@ import { smallNumbers } from './numbers.ts'
 import { japanDay, optionsFor } from './options.ts'
 import { weekReplies, shiftMinutes } from './week-inputs.ts'
 import { weekNames, type WeekKey } from '../rules/week-overtime.ts'
+import { internationalReplies } from './international-inputs.ts'
 import { basicReplies, basicReply } from './basic-inputs.ts'
 import { rejobReplies, rejobReply } from './reemployment-inputs.ts'
 import { payMinutes, payReplies, payYen } from './pay-inputs.ts'
@@ -136,6 +137,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
+      internationalReplies[rule.id + '.' + key] ??
       basicReplies[rule.id + '.' + key] ??
       rejobReplies[rule.id + '.' + key] ??
       weekReplies[rule.id + '.' + key] ??

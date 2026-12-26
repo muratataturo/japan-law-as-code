@@ -120,6 +120,8 @@ const priority: Record<string, string[]> = {
   jobcover: ['applicability'],
   jobmonth: ['applicability'],
   jobqual: ['applicability'],
+  idpissue: ['domesticClass', 'domesticState'],
+  idpreturn: ['permitEvent', 'atEvent'],
   jobdaily: ['basis', 'basicAge'],
   jobdays: ['applicability'],
   jobsenior: ['applicability'],

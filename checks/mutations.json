@@ -1,5 +1,921 @@
 [
   {
+    "file": "international",
+    "title": "原付・仮免許などを普通免許とみなす",
+    "before": "if (c === 'excluded' || c === 'special') {",
+    "after": "if (c === 'special') {",
+    "caught": [
+      "idpissue-excluded"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-excluded",
+        "rule": "idpissue",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "大型特殊だけにBを指定する",
+    "before": "if (c === 'excluded' || c === 'special') {",
+    "after": "if (c === 'excluded') {",
+    "caught": [
+      "idpissue-special"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-special",
+        "rule": "idpissue",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "国内免許の停止中でも申請できるとする",
+    "before": "if (s === 'lost' || s === 'stopped') {",
+    "after": "if (s === 'lost') {",
+    "caught": [
+      "idpissue-stopped"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-stopped",
+        "rule": "idpissue",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "失効した国内免許を有効扱いする",
+    "before": "if (s === 'lost' || s === 'stopped') {",
+    "after": "if (s === 'stopped') {",
+    "caught": [
+      "idpissue-lost"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-lost",
+        "rule": "idpissue",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "有効期間が残り1年未満なら必ず断る",
+    "before": "if (s === 'lost' || s === 'stopped') {",
+    "after": "if (s === 'lost' || s === 'stopped' || s === 'soon') {",
+    "caught": [
+      "idpissue-short"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-short",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "B",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "種類が不明でも普通免許扱い",
+    "before": "if (c === 'other' || s === 'review')",
+    "after": "if (s === 'review')",
+    "caught": [
+      "idpissue-unknown"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-unknown",
+        "rule": "idpissue",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "処分予定を無視して発給可",
+    "before": "if (c === 'other' || s === 'review')",
+    "after": "if (c === 'other')",
+    "caught": [
+      "idpissue-future"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-future",
+        "rule": "idpissue",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "追加免許が不明でも指定を確定",
+    "before": "c !== 'bike' && a === 'review'",
+    "after": "false",
+    "caught": [
+      "idpissue-extra"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-extra",
+        "rule": "idpissue",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "自動二輪単独にB欄を指定",
+    "before": "c === 'bike'\n        ? 'A'",
+    "after": "c === 'bike'\n        ? 'B'",
+    "caught": [
+      "idpissue-motor"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-motor",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "A",
+            "actual": "B"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "普通免許に加え二輪があってもAを落とす",
+    "before": "a === 'bike' || a === 'both'",
+    "after": "a === 'both'",
+    "caught": [
+      "idpissue-bike-car",
+      "idpissue-four"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-bike-car",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "AB",
+            "actual": "B"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-four",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABCD",
+            "actual": "BCD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "牽引と二輪を両方持つ人からEを落とす",
+    "before": "a === 'tow' || a === 'both'",
+    "after": "a === 'tow'",
+    "caught": [
+      "idpissue-bike-limited",
+      "idpissue-all"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-bike-limited",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABE",
+            "actual": "AB"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-all",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABCDE",
+            "actual": "ABCD"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "中型8t限定の附則を無視する",
+    "before": "c === 'medium' ? 'BCD'",
+    "after": "c === 'medium' || c === 'eight' ? 'BCD'",
+    "caught": [
+      "idpissue-eight",
+      "idpissue-bike-limited"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-eight",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "B",
+            "actual": "BCD"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-bike-limited",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABE",
+            "actual": "ABCDE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "準中型5t限定の附則を無視する",
+    "before": "c === 'medium' ? 'BCD'",
+    "after": "c === 'medium' || c === 'five' ? 'BCD'",
+    "caught": [
+      "idpissue-five",
+      "idpissue-bike-five"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-five",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "B",
+            "actual": "BCD"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-bike-five",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "BE",
+            "actual": "BCDE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "中型以上のD欄を落とす",
+    "before": "c === 'medium' ? 'BCD'",
+    "after": "c === 'medium' ? 'BC'",
+    "caught": [
+      "idpissue-cargo",
+      "idpissue-heavy",
+      "idpissue-four",
+      "idpissue-all"
+    ],
+    "differences": [
+      {
+        "id": "idpissue-cargo",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "BCD",
+            "actual": "BC"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-heavy",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "BCDE",
+            "actual": "BCE"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-four",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABCD",
+            "actual": "ABC"
+          }
+        ]
+      },
+      {
+        "id": "idpissue-all",
+        "rule": "idpissue",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "category",
+            "expected": "ABCDE",
+            "actual": "ABCE"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "提出者の返還請求を返納と取り違える",
+    "before": "action: 'claim'",
+    "after": "action: 'return'",
+    "caught": [
+      "idpreturn-claim"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-claim",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "claim",
+            "actual": "return"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "失効・停止の区別がつかなくても返納を確定",
+    "before": "if (e === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "idpreturn-unsure"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-unsure",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "免許取消しと停止を逆にする",
+    "before": "const paused = e === 'stop'",
+    "after": "const paused = e === 'lapse'",
+    "caught": [
+      "idpreturn-cancel",
+      "idpreturn-expired",
+      "idpreturn-stop",
+      "idpreturn-during",
+      "idpreturn-after",
+      "idpreturn-uncertain"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-cancel",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "return",
+            "actual": "submit"
+          },
+          {
+            "key": "start",
+            "expected": "失効時",
+            "actual": "停止時"
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-expired",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "return",
+            "actual": null
+          },
+          {
+            "key": "start",
+            "expected": "帰国時",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-stop",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "submit",
+            "actual": "return"
+          },
+          {
+            "key": "start",
+            "expected": "停止時",
+            "actual": "失効時"
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-during",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "submit",
+            "actual": "return"
+          },
+          {
+            "key": "start",
+            "expected": "停止中の帰国時",
+            "actual": "帰国時"
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-after",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "idpreturn-uncertain",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "発生時の所在が不明でも国内の手続を指示",
+    "before": "place === 'unknown' || (paused",
+    "after": "(paused",
+    "caught": [
+      "idpreturn-place"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-place",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "停止期間内に帰国しなくても帰国時の提出を指示",
+    "before": "back !== 'yes'",
+    "after": "back === 'unknown'",
+    "caught": [
+      "idpreturn-after"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-after",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "渡航中の停止に対し帰国前の提出を要求",
+    "before": "? '停止中の帰国時'",
+    "after": "? '停止時'",
+    "caught": [
+      "idpreturn-during"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-during",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "停止中の帰国時",
+            "actual": "停止時"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "国外で失効しても直ちに返納を要求",
+    "before": ": '帰国時'",
+    "after": ": '失効時'",
+    "caught": [
+      "idpreturn-travel",
+      "idpreturn-expired"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-travel",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "帰国時",
+            "actual": "失効時"
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-expired",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "帰国時",
+            "actual": "失効時"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "期間満了と国内免許の失効の起点を混同",
+    "before": "? '満了時'",
+    "after": "? '失効時'",
+    "caught": [
+      "idpreturn-home"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-home",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "start",
+            "expected": "満了時",
+            "actual": "失効時"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "停止中でも証書の返納扱い",
+    "before": "action: paused ? 'submit' : 'return'",
+    "after": "action: 'return'",
+    "caught": [
+      "idpreturn-stop",
+      "idpreturn-during"
+    ],
+    "differences": [
+      {
+        "id": "idpreturn-stop",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "submit",
+            "actual": "return"
+          }
+        ]
+      },
+      {
+        "id": "idpreturn-during",
+        "rule": "idpreturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "action",
+            "expected": "submit",
+            "actual": "return"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "縦46mmの申請写真を受け入れる",
+    "before": "h !== 45) || (w !== undefined && w !== 35))",
+    "after": "h < 45) || (w !== undefined && w !== 35))",
+    "caught": [
+      "idpphoto-large"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-large",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "横34mmの申請写真を受け入れる",
+    "before": "h !== 45) || (w !== undefined && w !== 35))",
+    "after": "h !== 45) || (w !== undefined && w > 35))",
+    "caught": [
+      "idpphoto-off"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-off",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "6か月を超えた写真を許す",
+    "before": "if (p === 'old') issues",
+    "after": "if (false) issues",
+    "caught": [
+      "idpphoto-old"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-old",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "横向きの写真を許す",
+    "before": "if (f === 'no') issues",
+    "after": "if (false) issues",
+    "caught": [
+      "idpphoto-profile"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-profile",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "裏面の氏名・撮影日欠落を見落とす",
+    "before": "if (b === 'empty') issues",
+    "after": "if (false) issues",
+    "caught": [
+      "idpphoto-empty"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-empty",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "覆いに理由がある場合も無条件で受理とする",
+    "before": "f === 'check' || b === 'unknown')\n      return review",
+    "after": "b === 'unknown')\n      return review",
+    "caught": [
+      "idpphoto-medical"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-medical",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "review",
+          "actual": "met"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "international",
+    "title": "写真を2枚必要とする",
+    "before": "{ photos: 1 }",
+    "after": "{ photos: 2 }",
+    "caught": [
+      "idpphoto-ready"
+    ],
+    "differences": [
+      {
+        "id": "idpphoto-ready",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "photos",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "basic-benefit",
     "title": "各項で小数第3位を切り捨てる",
     "before": "200 * n + d",

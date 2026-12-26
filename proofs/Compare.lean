@@ -646,6 +646,28 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareIDP : IO Unit := do
+  let domestic : Array IDPDomestic := #[.passenger, .heavy, .eight, .five, .bike, .excluded, .special]
+  for i in [:domestic.size] do
+    let some c := domestic[i]? | throw (IO.userError "domestic class")
+    for s in [:4] do
+      for m in [false,true] do
+        for t in [false,true] do
+          emit "idpissue" [i,s,bit m,bit t,idpMark c (decide (s < 2)) m t]
+  let events : Array IDPCause := #[.expiry, .lapse, .suspend, .reclaim]
+  for j in [:events.size] do
+    let some event := events[j]? | throw (IO.userError "cause")
+    for away in [false,true] do
+      for back in [false,true] do
+        let act := idpAction event away back
+        emit "idpreturn" [j,bit away,bit back,act.1,act.2]
+  for h in [1, 30, 35, 44, 45, 46, 500] do
+    for w in [1, 24, 34, 35, 36, 45, 500] do
+      for age in [1:4] do
+        for face in [1:4] do
+          for note in [1:4] do
+            emit "idpphoto" [h,w,age,face,note,idpPicture h w age face note]
+
 def compareJobDaily : IO Unit := do
   for a in [29,30,44,45,59,60,64,65] do
     for w in [1:18222] do
@@ -705,6 +727,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareIDP
   compareJobDaily
   compareRejob
   compareWeekExtra
