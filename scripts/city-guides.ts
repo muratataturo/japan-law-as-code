@@ -87,3 +87,32 @@ export function restoreMovingAsset(url: string, bytes: Buffer) {
       .digest('hex'),
   }
 }
+
+// This exact notice was inserted before the first item on two roads pages.
+// Reconstruct the previous response only for that pair. Verify the full
+// byte count and digest after removal, including all other announcements.
+const roads = new Set([
+  'https://www.city.nagoya.jp/kurashi/douro/1014724/1014725.html',
+  'https://www.city.nagoya.jp/kurashi/douro/1015622/1015646/1015648.html',
+])
+export function beforeMaintenance(url: string, bytes: Buffer) {
+  if (!roads.has(url)) return
+  const mark = Buffer.from('<h2>重要なお知らせ</h2>\n<ul>\n')
+  const item = Buffer.from(
+    '<li><a href="/kurashi/todokede/1007833/1007834/1007837.html">マイナポータルの緊急メンテナンスによるオンライン転出届・転入届（転居届）の停止について</a></li>\n',
+  )
+  const at = bytes.indexOf(item)
+  if (
+    at < mark.length ||
+    bytes.lastIndexOf(item) !== at ||
+    !bytes.subarray(at - mark.length, at).equals(mark)
+  )
+    return
+  return {
+    bytes: bytes.length - item.length,
+    sha256: createHash('sha256')
+      .update(bytes.subarray(0, at))
+      .update(bytes.subarray(at + item.length))
+      .digest('hex'),
+  }
+}
