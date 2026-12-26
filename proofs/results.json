@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 818,
-  "rows": 2987167,
+  "theorems": 841,
+  "rows": 3034179,
   "counts": {
+    "visitdocs": 74,
+    "visituse": 180,
+    "visitperiod": 46758,
     "idpissue": 112,
     "idpreturn": 16,
     "idpphoto": 1323,
@@ -695,7 +698,10 @@
     "unionharm": 20,
     "unmarked": 3,
     "unordered": 60,
+    "visitdocs": 74,
     "visitkind": 48,
+    "visitperiod": 46758,
+    "visituse": 180,
     "visitweeks": 184,
     "volend": 8766,
     "voluntary": 365,
@@ -716,6 +722,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "b0dd20648bd198678b13a64bf3b37dc24d039f7ae0b017d1302672c1b7f5b99a",
-  "witnessHash": "9203c3f02bcca3594a9110aaa002557aad4cd9b3e38912a509f7ef209df1cbf9"
+  "proofHash": "4e13b3c7e4a0a20baea2f5ffadd1032c3e18dc95e49cb135eb39ac85ac7245d7",
+  "witnessHash": "151adf27f983aacbb696ebe305ffb667eb1d8f42910da892828103f57a4d4ea4"
 }

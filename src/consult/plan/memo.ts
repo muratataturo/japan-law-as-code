@@ -34,6 +34,8 @@ export function answerMemo(record: WithFamily): string {
       '   ' + (d ? statusNames[d.status] + '　' + d.headline : '未確定のため入力を除外'),
     )
   }
+  if (record.visitor)
+    out.push('', '【外国免許等での日本での運転】', record.visitor.headline, record.visitor.note)
   if (record.expense) {
     const c = record.expense
     out.push(

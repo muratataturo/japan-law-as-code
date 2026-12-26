@@ -17,6 +17,137 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'visitor-german',
+    question: 'ドイツの免許とADACの翻訳文で日本を運転する場合、必要な書類と運転期間は？',
+    cases: ['visitdocs-german', 'visitperiod-long-local'],
+  },
+  {
+    id: 'visitor-taiwan',
+    question: '台湾の免許で日本を運転。日本語訳は必要ですか。いつまで運転できますか？',
+    cases: ['visitdocs-taiwan', 'visitperiod-local'],
+  },
+  {
+    id: 'visitor-french',
+    question: 'フランスの免許で日本を走るには、翻訳文が必要？私用のレンタカーで原本の携帯は？',
+    cases: ['visitdocs-french', 'visituse-rent'],
+  },
+  {
+    id: 'visitor-vienna',
+    question: 'ウィーン条約の様式だけの国際免許で日本を運転できますか。タクシーで乗客を運べますか。',
+    cases: ['visitdocs-vienna', 'visituse-taxi'],
+  },
+  {
+    id: 'visitor-adac',
+    question:
+      'フランスの運転免許証にドイツ自動車連盟の日本語訳をつけた。日本で使う翻訳文と携帯の条件を知りたい',
+    cases: ['visitdocs-adac', 'visituse-image'],
+  },
+  {
+    id: 'visitor-belgium',
+    question: 'ベルギーの免許とJAFの訳文で日本を運転できる？運転代行で顧客の普通車を運転してもいい？',
+    cases: ['visitdocs-belgian', 'visituse-agent'],
+  },
+  {
+    id: 'visitor-swiss',
+    question: 'スイスの免許で日本を走るとき、翻訳文の条件と期限は？免許の有効期限は2026年11月30日です。',
+    cases: ['visitdocs-swiss', 'visitperiod-local'],
+  },
+  {
+    id: 'visitor-doc-date',
+    question:
+      '初来日で上陸日が2026年4月1日、国際免許の発給日が2026年3月10日。日本でいつまで運転できる？携帯は必要？',
+    cases: ['visitperiod-arrival', 'visituse-rent'],
+  },
+  {
+    id: 'visitor-same',
+    question:
+      '国際免許の発給日は2026年4月1日、上陸日は2026年4月1日。日本でいつまで運転できる？車両の条件は？',
+    cases: ['visitperiod-same', 'visituse-outside'],
+  },
+  {
+    id: 'visitor-return',
+    question: '住民票があり出国確認を受けて2か月で帰国。国際免許で日本を運転できる期間と携帯の条件を知りたい',
+    cases: ['visitperiod-earlier', 'visituse-rent'],
+  },
+  {
+    id: 'visitor-past',
+    question:
+      '住民登録ありで再入国許可を得て2ヶ月で再入国。国際免許で日本で運転するときの期間と携帯を確認したい',
+    cases: ['visitperiod-past', 'visituse-unclear'],
+  },
+  {
+    id: 'visitor-three',
+    question:
+      '住民登録ありで出国確認を受けて3か月で帰国。国際免許は日本でいつまで有効？タクシーで乗客を乗せられる？',
+    cases: ['visitperiod-three', 'visituse-taxi'],
+  },
+  {
+    id: 'visitor-photo',
+    question:
+      '国際運転免許証で日本でいつまで運転できる？旅行でレンタカーを借りたらスマホの写真だけでも良い？',
+    cases: ['visitperiod-no-register', 'visituse-image'],
+  },
+  {
+    id: 'visitor-local',
+    question:
+      '台湾の免許と日本語訳で2026年5月2日に初めて日本に上陸。免許の有効期限は2026年11月30日。いつまで運転できる？免許の原本を忘れたら？',
+    cases: ['visitperiod-local', 'visituse-missing'],
+  },
+  {
+    id: 'visitor-tax',
+    question: '国際運転免許証の日本での有効期限と年収5000万円の税金を教えて',
+    cases: ['visitperiod-arrival', 'salary-50m'],
+  },
+  {
+    id: 'visitor-here',
+    question: '日本発給の国外運転免許証を日本でも使えますか？年収5000万のそれぞれの税金について教えて',
+    cases: ['visitdocs-japan', 'salary-50m'],
+  },
+  {
+    id: 'visitor-wage',
+    question: '英国の国際免許は日本で使える？離職時29歳、賃金日額17000円なら基本手当はいくら？',
+    cases: ['visitdocs-geneva', 'jobdaily-mhlw'],
+  },
+  {
+    id: 'visitor-job',
+    question:
+      '台湾の免許で日本を運転したい。日本語訳なしでもいい？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    cases: ['visitdocs-language', 'rejob-nara-90'],
+  },
+  {
+    id: 'visitor-agency',
+    question: '日本で外国の国際免許で顧客の普通車を代行運転できる？年収5000万の税金は？',
+    cases: ['visituse-agent', 'salary-50m'],
+  },
+  {
+    id: 'visitor-leap',
+    question: '国際免許の発給日は2024年2月29日。日本で運転できる期間は？年収5000万の税金も教えて。',
+    cases: ['visitperiod-leap', 'salary-50m'],
+  },
+  {
+    id: 'visitor-all',
+    reuse: { visitperiod: 'visitdocs' },
+    question: '外国免許で日本を運転するとき、証書の種類と上陸後の運転期間と携帯の条件を確認したい',
+    cases: ['visitdocs-taiwan', 'visitperiod-local', 'visituse-rent'],
+  },
+  {
+    id: 'visitor-abc',
+    question: '国際免許で日本で運転するとき、有効な様式、運転できる期間と用途の制限を確認したい',
+    cases: ['visitdocs-geneva', 'visitperiod-arrival', 'visituse-agent'],
+  },
+  {
+    id: 'visitor-island',
+    question:
+      '台湾の免許と台湾日本関係協会の日本語訳で日本を運転する場合、必要な書類と期限は？年収5000万の税金も知りたい',
+    cases: ['visitdocs-taiwan', 'visitperiod-long-local', 'salary-50m'],
+  },
+  {
+    id: 'visitor-money',
+    question:
+      '国際免許で日本でいつまで運転できる？携帯は必要？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    cases: ['visitperiod-same', 'visituse-rent', 'rejob-nara-90'],
+  },
+  {
     id: 'idp-apply-photo',
     question: '普通免許のみ。国外運転免許証を申請できますか？写真は縦45mm横35mmでよい？',
     cases: ['idpissue-car', 'idpphoto-ready'],

@@ -6,6 +6,7 @@ import guideLock from '../../../data/salary-sources.lock.json' with { type: 'jso
 import { salary, salaryBreakdown } from '../salary/model.ts'
 import { sources } from '../salary/sources.ts'
 import type { Origin, Plan } from './index.ts'
+import { visitorSummary } from './visitor-summary.ts'
 import { compareExpense } from './expense-comparison.ts'
 import { sharing } from './share.ts'
 
@@ -121,6 +122,7 @@ export async function issueConsult(raw: unknown, engine: string, consult: string
   const inputs = readEntries(structuredClone(raw))
   const topics = await Promise.all(inputs.map((entry) => explain(entry, engine)))
   const expense = compareExpense(topics)
+  const visitor = visitorSummary(topics, inputs)
   const record = {
     format,
     engine,
@@ -129,6 +131,7 @@ export async function issueConsult(raw: unknown, engine: string, consult: string
     inputs,
     topics,
     ...(expense ? { expense } : {}),
+    ...(visitor ? { visitor } : {}),
   }
   return { ...record, sha256: await digest(record) }
 }

@@ -1,3 +1,4 @@
+import { visitorAdvice } from './visitor-guides.ts'
 import { explain, type Notes } from './step-guidance.ts'
 
 const issue = 'traffic.107_7.1'
@@ -10,6 +11,7 @@ const papers = 'trafficRules.37_9.2'
 const classRule = 'trafficRules.37_8.1'
 const destination = '渡航先の大使館・領事館等にも、運転できる期間、車種や必要な書類を確認してください。'
 export const internationalAdvice = {
+  ...visitorAdvice,
   'idp-arrival': explain(
     '外国で取得した国際運転免許証で日本で運転する前に',
     [

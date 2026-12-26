@@ -125,9 +125,17 @@ function salaryContext(text: string) {
 export function salaryScopeWarnings(text: string) {
   const s = salaryContext(text.normalize('NFKC').replace(/\s/g, ''))
   const notices: string[] = []
+  // A dated licence in a separate sentence is not the salary year.
+  // Preserve all actual tax-year references, including links to that date.
+  const salaryYear = /同年|当時|その年|その時|当年/.test(s)
+    ? s
+    : s.replace(
+        /((?:国際|国外)(?:運転)?免許(?:証)?の(?:発給日|発行日)(?:は|が|:)?)(?:19|20)\d{2}年\d{1,2}月\d{1,2}日(?=(?:です)?(?:[。!?;]|$))/g,
+        '$1',
+      )
   if (
     /(?:19|20)(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|[0-9一二三四五六七八九十]+)年|平成|昨年|去年|来年|翌年|前年|前年度/.test(
-      s,
+      salaryYear,
     )
   )
     notices.push(

@@ -621,7 +621,12 @@ export function topicsFor(question: string): Intake {
       )
     )
       topics.delete('renewexpire')
-    if (!/携帯|持参|持ち歩|不携帯|忘れ/.test(s)) topics.delete('liccarry')
+    if (
+      international.has('visituse') ||
+      overseas.guides.has('visitor-carry') ||
+      !/携帯|持参|持ち歩|不携帯|忘れ/.test(s)
+    )
+      topics.delete('liccarry')
   }
   if (
     (international.size || overseas.guides.size) &&

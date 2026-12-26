@@ -173,7 +173,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       )
     if (v === undefined) return fail('どの選択肢か特定できません。該当するものを選んでください。')
   } else if (field.type === 'date') {
-    if (key === 'divorce' || key === 'arose' || key === 'eventDay') {
+    if (rule.id === 'visitperiod' || key === 'divorce' || key === 'arose' || key === 'eventDay') {
       const day = optionsFor(rule, key, facts, today).find((o) => o.label === s)?.value
       if (typeof day === 'string') s = day
     }

@@ -96,6 +96,13 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (from === 'visitdocs' && dest === 'visitperiod')
+    return {
+      kind: 'result' as const,
+      keys: ['termPaper'],
+      condition:
+        '同じ人が同じ証書を使う場合だけ、確認済みの証書の種類を使います。発給日や有効期限は原本で確認します。',
+    }
   if (from === 'jobdaily' && dest === 'rejob' && target?.applicability === 'standard')
     return {
       kind: 'result' as const,

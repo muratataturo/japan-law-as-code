@@ -2289,6 +2289,23 @@
       "htmlTitle": "国外運転免許証取得手続（本人による申請） 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html",
+      "examples": [
+        "visitdocs-geneva",
+        "visitdocs-vienna",
+        "visitperiod-earlier"
+      ],
+      "rules": [
+        "visitdocs",
+        "visitperiod"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20763,
+      "sha256": "85fedd6b27f46bfa5ef82b40fe4acdeecc9c2d2c74f619a0a7f90a71a6b2acc9",
+      "htmlTitle": "外国で取得した国際運転免許証で日本国内を運転するには 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
       "examples": [
         "license-exam"
@@ -4698,6 +4715,19 @@
       "sha256": "db86fb5016b8e46b1ee12369c74d2710a46def17dd8316356541bcc492649ae5"
     },
     {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/QA.html",
+      "examples": [],
+      "rules": [
+        "visitdocs",
+        "visituse"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20602,
+      "sha256": "2cc3ca67975eb423184584c1f7ca5980942b0f4a59ba151605f0731c59c5214f",
+      "htmlTitle": "Q&A｜警察庁Webサイト"
+    },
+    {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/ginoukensa.html",
       "examples": [
         "renewskill-none",
@@ -4711,6 +4741,30 @@
       "bytes": 6314,
       "sha256": "e4aebc68daa242d69aa2cf25178793c14bf1cfec69a08657de50e12bc7af1ab6",
       "htmlTitle": "運転技能検査について｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+      "examples": [
+        "visitdocs-belgian",
+        "visitdocs-french",
+        "visitdocs-german",
+        "visitdocs-monaco",
+        "visitdocs-self",
+        "visitdocs-support",
+        "visitdocs-swiss",
+        "visitdocs-taiwan",
+        "visituse-missing"
+      ],
+      "rules": [
+        "visitdocs",
+        "visitperiod",
+        "visituse"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14505,
+      "sha256": "93c0751fe0b785c2b0cc849fb79b49f53542f25c5c4560045d736f7f2f3cb365",
+      "htmlTitle": "外国の運転免許をお持ちの方｜警察庁Webサイト"
     },
     {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
@@ -4795,6 +4849,21 @@
       "bytes": 4663,
       "sha256": "e5f2a0184c7cb1f65ad946aa8786e66721f690424d6a389d4ee81a8a42528f3d",
       "htmlTitle": "運転免許の一部取消しについて｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/policies/application/license_renewal/pdf/HP3monthpicture.pdf",
+      "examples": [
+        "visitperiod-none",
+        "visitperiod-past",
+        "visitperiod-three"
+      ],
+      "rules": [
+        "visitperiod"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 35460,
+      "sha256": "c8ceabc36e1e4f8ad43a3275cab2d17c34e632130f274678dcc948f874c372f4"
     },
     {
       "url": "https://www.nta.go.jp/about/organization/ntc/kohon/tuusoku/pdf/all.pdf",

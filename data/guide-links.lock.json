@@ -1,4 +1,25 @@
 {
+  "visitorNpa": {
+    "title": "警察庁　外国の免許・日本語の翻訳文・上陸からの運転期間",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",
+    "sha256": "93c0751fe0b785c2b0cc849fb79b49f53542f25c5c4560045d736f7f2f3cb365",
+    "bytes": 14505,
+    "checked": "2026-12-27"
+  },
+  "visitorDate": {
+    "title": "警察庁　国際運転免許証等による運転可能期間の図（1〜2ページ）",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/pdf/HP3monthpicture.pdf",
+    "sha256": "c8ceabc36e1e4f8ad43a3275cab2d17c34e632130f274678dcc948f874c372f4",
+    "bytes": 35460,
+    "checked": "2026-12-27"
+  },
+  "visitorQa": {
+    "title": "警察庁　国際運転免許証での運転と外国免許からの切替え",
+    "url": "https://www.npa.go.jp/policies/application/license_renewal/QA.html",
+    "sha256": "2cc3ca67975eb423184584c1f7ca5980942b0f4a59ba151605f0731c59c5214f",
+    "bytes": 20602,
+    "checked": "2026-12-27"
+  },
   "idpArrival": {
     "title": "警視庁　外国発給の国際運転免許証で日本国内を運転する条件",
     "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html",

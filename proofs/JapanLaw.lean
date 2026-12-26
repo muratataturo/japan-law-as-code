@@ -5125,4 +5125,144 @@ theorem idp_unclear (a f n : Nat) (amb : a = 3 ∨ f = 3 ∨ n = 3)
   unfold idpPicture
   split <;> simp_all <;> omega
 
+-- Traffic Act 107-2 and 107-3, Order 39-4 and 39-5.
+-- 1 = within the checked branch, 0 = unmet, 2 = local review. These
+-- predicates do not grant permission to drive or certify authenticity.
+inductive VisitState where
+  | swiss | german | french | belgian | monaco | taiwan | other
+  deriving DecidableEq
+inductive VisitText where
+  | authority | consulate | jaf | zip | support | taa | adac | unlisted | missing | unknown
+  deriving DecidableEq
+
+def visitTranslated (s : VisitState) (t : VisitText) : Nat :=
+  if s = .other then 0 else
+  match t with
+  | .authority | .jaf | .zip | .support => 1
+  | .consulate => if s = .taiwan then 2 else 1
+  | .taa => if s = .taiwan then 1 else 0
+  | .adac => if s = .german then 1 else 0
+  | .unlisted | .missing => 0
+  | .unknown => 2
+
+def visitTreaty (authority form : Bool) : Bool := authority && form
+
+theorem visit_both (authority form : Bool) :
+    visitTreaty authority form = true ↔ authority = true ∧ form = true := by
+  cases authority <;> cases form <;> decide
+
+theorem visit_exact_states (s : VisitState) :
+    (∃ t, visitTranslated s t = 1) ↔ s ≠ .other := by
+  constructor
+  · rintro ⟨t,h⟩ rfl
+    simp [visitTranslated] at h
+  · intro h
+    exact ⟨.authority, by simp [visitTranslated,h]⟩
+
+theorem visit_excluded (t : VisitText) : visitTranslated .other t = 0 := by
+  simp [visitTranslated]
+
+theorem visit_tw (s : VisitState) : visitTranslated s .taa = 1 ↔ s = .taiwan := by
+  cases s <;> decide
+
+theorem visit_de (s : VisitState) : visitTranslated s .adac = 1 ↔ s = .german := by
+  cases s <;> decide
+
+theorem visit_designated (s : VisitState) (h : s ≠ .other) :
+    visitTranslated s .jaf = 1 ∧ visitTranslated s .zip = 1 ∧ visitTranslated s .support = 1 := by
+  simp [visitTranslated,h]
+
+theorem visit_translator (s : VisitState) :
+    visitTranslated s .unlisted = 0 ∧ visitTranslated s .missing = 0 := by
+  cases s <;> decide
+
+-- 'months' denotes completed months of a single trip, never days or the
+-- sum of several trips. 'prior' may already skip other short returns.
+def visitBase (registered : Bool) (months : Nat) (prior : Option Nat) (arrival : Nat) :=
+  if registered = true ∧ months < 3 then prior else some arrival
+
+theorem visit_short (n d : Nat) (h : n < 3) (p : Option Nat) :
+    visitBase true n p d = p := by simp [visitBase,h]
+
+theorem visit_three (n d : Nat) (h : 3 ≤ n) (p : Option Nat) :
+    visitBase true n p d = some d := by
+  simp [visitBase, Nat.not_lt.mpr h]
+
+theorem visit_new (n d : Nat) (p : Option Nat) :
+    visitBase false n p d = some d := by simp [visitBase]
+
+theorem visit_no_start (r : Bool) (n d : Nat) (p : Option Nat) :
+    visitBase r n p d = none ↔ r = true ∧ n < 3 ∧ p = none := by
+  unfold visitBase
+  split
+  · next h => exact ⟨fun e => ⟨h.1, h.2, e⟩, fun e => e.2.2⟩
+  · next h => exact ⟨fun e => by contradiction, fun e => (h ⟨e.1,e.2.1⟩).elim⟩
+
+theorem visit_repeat (n m a b : Nat) (p : Option Nat) (hn : n < 3) (hm : m < 3) :
+    visitBase true m (visitBase true n p a) b = p := by
+  rw [visit_short _ _ hm,visit_short _ _ hn]
+
+def visitThrough (landingEnd paperEnd : Nat) := min landingEnd paperEnd
+
+theorem visit_intersection (day l e : Nat) :
+    day ≤ visitThrough l e ↔ day ≤ l ∧ day ≤ e := by
+  unfold visitThrough
+  omega
+
+theorem visit_no_time (day l e : Nat) :
+    visitThrough l e < day ↔ l < day ∨ e < day := by
+  unfold visitThrough
+  omega
+
+theorem visit_last_day (l e : Nat) :
+    let t := visitThrough l e
+    t ≤ l ∧ t ≤ e ∧ (l < t+1 ∨ e < t+1) := by
+  dsimp [visitThrough]
+  omega
+
+theorem visit_new_paper (l e e' : Nat) (h : l ≤ e) (h' : e ≤ e') :
+    visitThrough l e' = visitThrough l e := by
+  unfold visitThrough
+  omega
+
+theorem visit_cannot_extend (l e : Nat) : visitThrough l e ≤ l ∧ visitThrough l e ≤ e := by
+  unfold visitThrough
+  omega
+
+theorem visit_anniversary (base size d : Nat) (hb : 0 < base) (hd : 0 < d) (he : d ≤ size) :
+    monthEnd base size d + 1 = base+d-1 := monthEnd_exists base size d hb hd he
+
+theorem visit_feb29 (base : Nat) : monthEnd base 28 29 = base + 27 := by
+  unfold monthEnd
+  omega
+
+-- 0 at a given stage means the checked requirement holds.
+def visitUse (purpose marked ban carry : Nat) : Nat :=
+  if purpose ≠ 0 then (if purpose = 4 then 2 else 0)
+  else if marked ≠ 0 then (if marked = 2 then 2 else 0)
+  else if ban ≠ 0 then (if ban = 2 then 2 else 0)
+  else if carry = 3 then 2 else if carry = 0 then 1 else 0
+
+theorem visit_use_iff (p m b c : Nat) :
+    visitUse p m b c = 1 ↔ p = 0 ∧ m = 0 ∧ b = 0 ∧ c = 0 := by
+  unfold visitUse
+  split
+  · split <;> omega
+  split
+  · split <;> omega
+  split
+  · split <;> omega
+  split
+  · omega
+  split <;> omega
+
+theorem visit_passenger (m b c : Nat) :
+    visitUse 1 m b c = 0 ∧ visitUse 2 m b c = 0 ∧ visitUse 3 m b c = 0 := by
+  simp [visitUse]
+
+theorem visit_ban (c : Nat) : visitUse 0 0 1 c = 0 := by simp [visitUse]
+
+theorem visit_presentation :
+    visitUse 0 0 0 1 = 0 ∧ visitUse 0 0 0 2 = 0 ∧ visitUse 0 0 0 3 = 2 := by decide
+
 end JapanLaw

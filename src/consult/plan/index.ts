@@ -247,6 +247,14 @@ export function offers(plan: Plan): Offer[] {
           target.session.facts.lossAge !== source.session.facts.basicAge))
     )
       continue
+    if (
+      from === 'visitdocs' &&
+      dest === 'visitperiod' &&
+      /別の|別件|違う|夫婦|2人|二人|他の|友人|家族|比較|それぞれ|別々/.test(
+        (source.session.question + '。' + target.session.question).normalize('NFKC').replace(/\s/g, ''),
+      )
+    )
+      continue
     const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link
@@ -260,7 +268,7 @@ export function offers(plan: Plan): Offer[] {
         continue
       if (!fieldError(target.session.rule.fields[k], value)) facts[k] = value
     }
-    if (['avgwage', 'offamount', 'fireamount', 'rejob'].includes(dest)) {
+    if (['avgwage', 'offamount', 'fireamount', 'rejob', 'visitperiod'].includes(dest)) {
       const inactive = target.session.rule.inactive?.({ ...current, ...facts })
       if (inactive?.some((k) => Object.hasOwn(facts, k))) continue
     }

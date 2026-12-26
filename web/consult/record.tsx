@@ -2,6 +2,7 @@ import { BasicBenefitResult } from './basic-benefit.tsx'
 import { RejobResult } from './reemployment.tsx'
 import { WeekResult } from './week.tsx'
 import { PayBreakdown } from './month-pay.tsx'
+import { VisitorSummaryView } from './visitors.tsx'
 import { ExpenseTable } from './expenses.tsx'
 import { TaxSumView } from './tax-sum.tsx'
 import { selectedSum } from '../../src/consult/plan/tax-sum.ts'
@@ -31,6 +32,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.visitor && <VisitorSummaryView value={record.visitor} />}
       {record.expense && <ExpenseTable value={record.expense} />}
       {record.sum && (
         <details className="record-part sum-link">

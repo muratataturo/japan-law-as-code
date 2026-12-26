@@ -646,6 +646,42 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareVisitors : IO Unit := do
+  let countries : Array VisitState := #[.swiss, .german, .french, .belgian, .monaco, .taiwan, .other]
+  let translations : Array VisitText := #[.authority, .consulate, .jaf, .zip, .support, .taa, .adac, .unlisted, .missing, .unknown]
+  for i in [:countries.size] do
+    let some s := countries[i]? | throw (IO.userError "issuer")
+    for j in [:translations.size] do
+      let some t := translations[j]? | throw (IO.userError "translator")
+      emit "visitdocs" [i,j,visitTranslated s t]
+  for a in [false,true] do
+    for f in [false,true] do
+      emit "visitdocs" [7,2*bit a+bit f,bit (visitTreaty a f)]
+  for p in [:5] do
+    for m in [:3] do
+      for b in [:3] do
+        for c in [:4] do
+          emit "visituse" [p,m,b,c,visitUse p m b c]
+  for i in [24000:24384] do
+    for day in [1:monthSize i+1] do
+      let a := firstOfMonth i + day - 1
+      let previous := firstOfMonth (i-11)
+      let issueDay := min day (monthSize (i-2))
+      let issue := firstOfMonth (i-2) + issueDay - 1
+      let idpEnd := advanceMonths (i-2) issueDay 12
+      let directEnd := advanceMonths i day 12
+      let oldEnd := advanceMonths (i-11) 1 12
+      for mode in [:4] do
+        let registered := decide (mode ≠ 0)
+        let months := if mode = 1 then 3 else 2
+        let some start := visitBase registered months (some previous) a | throw (IO.userError "start")
+        let l := if start = a then directEnd else oldEnd
+        let paper := if mode = 3 then a+120 else idpEnd
+        emit "visitperiod" [mode,a,previous,issue,start,l,paper,visitThrough l paper]
+  for n in [:6] do
+    let a := firstOfMonth 24308
+    emit "visitperiod" [4,n,a,(visitBase true n none a).getD 0]
+
 def compareIDP : IO Unit := do
   let domestic : Array IDPDomestic := #[.passenger, .heavy, .eight, .five, .bike, .excluded, .special]
   for i in [:domestic.size] do
@@ -727,6 +763,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareVisitors
   compareIDP
   compareJobDaily
   compareRejob
