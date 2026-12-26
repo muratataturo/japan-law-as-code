@@ -20,6 +20,7 @@ import { officeIssues } from '../../src/consult/street-requests.ts'
 import { officeNote, roadOffices } from '../../src/consult/road-infrastructure.ts'
 import { FirstYear, NoticeComparison, RefundTiming } from './resident-ledger.tsx'
 import './guides.css'
+import { hasServiceUpdate, ServiceEvidence, ServiceUpdate } from './portal.tsx'
 
 function useOffice(topic: Guide) {
   const [selection, change] = useState({ road: topic.initialOffice ?? 0, issue: topic.initialIssue ?? 0 })
@@ -114,6 +115,8 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
+  if (topic.id === 'portal-expense' || topic.id === 'etax-receipt') return <ServiceEvidence topic={topic} />
+  if (hasServiceUpdate(topic)) return <ServiceUpdate topic={topic} />
   if (topic.id === 'expense-covered') return <ExpenseExamples intro={topic.answer} />
   const key = topic.view ?? topic.id
   if (Object.hasOwn(taxSummary, key))
@@ -403,15 +406,23 @@ function GuideRow({
   const office = useOffice(g)
   const snippet = !overview
     ? undefined
-    : hasPoints(g)
-      ? g.steps[0][1]
-      : g.id === 'road-office'
-        ? roadOffices[office.selection.road].detail
-        : ['road-signal', 'road-use', 'road-occupation', 'road-construction', 'road-maintenance'].includes(
-              g.id,
-            )
-          ? g.answer.match(/^[^。]+。/)?.[0]
-          : undefined
+    : g.id === 'portal-expense'
+      ? g.answer.split('\n')[0]
+      : hasServiceUpdate(g) || g.id === 'etax-receipt'
+        ? g.answer.split('。')[0] + '。'
+        : hasPoints(g)
+          ? g.steps[0][1]
+          : g.id === 'road-office'
+            ? roadOffices[office.selection.road].detail
+            : [
+                  'road-signal',
+                  'road-use',
+                  'road-occupation',
+                  'road-construction',
+                  'road-maintenance',
+                ].includes(g.id)
+              ? g.answer.match(/^[^。]+。/)?.[0]
+              : undefined
   return (
     <details
       className={snippet ? 'guide street-brief' : 'guide'}
@@ -468,6 +479,8 @@ export function GuideList({
     items.length > 1 &&
     items.every(
       (g) =>
+        'portal' in g ||
+        hasServiceUpdate(g) ||
         'street' in g ||
         'road' in g ||
         'employment' in g ||

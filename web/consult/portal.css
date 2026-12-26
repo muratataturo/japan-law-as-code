@@ -1,0 +1,75 @@
+.guide .service-details {
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.guide .service-update {
+  border: 1px solid #e6cf9b;
+  background: #fffaec;
+  border-radius: 12px;
+  padding: 15px 17px;
+}
+.guide .service-update.is-available {
+  border-color: #c3dbd0;
+  background: #f0f8f4;
+}
+.guide .service-update > div {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  color: #805005;
+  font-size: 14px;
+}
+.guide .service-update.is-available > div {
+  color: var(--brand);
+}
+.guide-list .guide .service-update p {
+  margin: 6px 0 8px;
+  color: var(--ink);
+  line-height: 1.82;
+}
+.guide .service-update > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 650;
+  padding-block: 5px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guide-list .guide .service-follow {
+  margin: 14px 2px 0;
+}
+@media (max-width: 480px) {
+  .guide .service-update {
+    padding: 13px;
+  }
+}
+
+.guide .service-proof {
+  margin: 14px 0;
+  display: grid;
+  gap: 16px;
+}
+.guide .service-proof dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: 700;
+  color: var(--brand);
+}
+.guide .service-proof dd {
+  margin: 5px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.guide .service-proof div + div {
+  border-top: 1px solid #cbded7;
+  padding-top: 13px;
+}
+.guide .service-proof svg {
+  flex-shrink: 0;
+}

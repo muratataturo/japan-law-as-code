@@ -55,6 +55,34 @@
     "bytes": 60871,
     "checked": "2026-12-22"
   },
+  "digitalStatus": {
+    "title": "デジタル庁　電子申請等の停止対象と代替手続（2026年12月25日）",
+    "url": "https://www.digital.go.jp/press/20261225_01",
+    "sha256": "93bc3fa923d8794a82ee76018e7f5d53d9afbd87099f4f683c4c85d75e106e3e",
+    "bytes": 58151,
+    "checked": "2026-12-26"
+  },
+  "digitalStatusFaq": {
+    "title": "デジタル庁　申請状況の確認と不審な連絡への注意点",
+    "url": "https://www.digital.go.jp/press/20261225_01/FAQ",
+    "sha256": "6327116f7921bbbea7027793a8a147ba0e88eb68b4c517de3c21f435e802aaa6",
+    "bytes": 57400,
+    "checked": "2026-12-26"
+  },
+  "bunkyoChild": {
+    "title": "文京区　児童手当の電子申請についての案内と郵送の受付日",
+    "url": "https://www.city.bunkyo.lg.jp/b022/p001470.html",
+    "sha256": "9a2b48f379e995a874de017b9699b67e9b57097f36523ae235509055469b1352",
+    "bytes": 37467,
+    "checked": "2026-12-26"
+  },
+  "shizuokaChild": {
+    "title": "静岡市　児童手当の電子申請と受付確認メールの注意点",
+    "url": "https://www.city.shizuoka.lg.jp/s2873/s009123.html",
+    "sha256": "12da3f32668b1c21cdee6504d801b16b9bff2d4f6461de6130b81b703e3ca73e",
+    "bytes": 34962,
+    "checked": "2026-12-26"
+  },
   "setagayaChild": {
     "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
     "url": "https://www.city.setagaya.lg.jp/02413/18187.html",
@@ -2793,6 +2821,20 @@
     "sha256": "97528dee9e64dd64215763b37ae1c07f163bba098c11652a338d05e9d1bc9a61",
     "bytes": 46660,
     "checked": "2026-12-23"
+  },
+  "eTaxError": {
+    "title": "国税庁 e-Tax　受付結果とエラーが表示された場合の対応",
+    "url": "https://www.e-tax.nta.go.jp/toiawase/qa/yokuaru05/03.htm",
+    "sha256": "6cff20922fe232f31a602f95be4e1c3fcc82a376924b4828d0a2e57a1676d02e",
+    "bytes": 6946,
+    "checked": "2026-12-26"
+  },
+  "eTaxReceipt": {
+    "title": "国税庁 e-Tax　正常に送信できたかを即時通知と受信通知で確認",
+    "url": "https://www.e-tax.nta.go.jp/toiawase/faq/sousin/11.htm",
+    "sha256": "096e6cb695dd9d3df9efb9f45620e2e8afd3c1fd9434bcdbe411f8eb42b7dbe0",
+    "bytes": 6146,
+    "checked": "2026-12-26"
   },
   "eReturnStatus": {
     "title": "国税庁 e-Tax「還付金処理状況確認」",

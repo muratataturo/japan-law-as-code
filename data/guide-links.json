@@ -31,6 +31,22 @@
     "title": "デジタル庁「オンラインの引越し手続」",
     "url": "https://www.digital.go.jp/policies/moving_onestop_service/faq-01"
   },
+  "digitalStatus": {
+    "title": "デジタル庁　電子申請等の停止対象と代替手続（2026年12月25日）",
+    "url": "https://www.digital.go.jp/press/20261225_01"
+  },
+  "digitalStatusFaq": {
+    "title": "デジタル庁　申請状況の確認と不審な連絡への注意点",
+    "url": "https://www.digital.go.jp/press/20261225_01/FAQ"
+  },
+  "bunkyoChild": {
+    "title": "文京区　児童手当の電子申請についての案内と郵送の受付日",
+    "url": "https://www.city.bunkyo.lg.jp/b022/p001470.html"
+  },
+  "shizuokaChild": {
+    "title": "静岡市　児童手当の電子申請と受付確認メールの注意点",
+    "url": "https://www.city.shizuoka.lg.jp/s2873/s009123.html"
+  },
   "setagayaChild": {
     "title": "世田谷区「児童手当のご案内」電子申請と窓口の案内",
     "url": "https://www.city.setagaya.lg.jp/02413/18187.html"
@@ -1570,6 +1586,14 @@
   "cityExcess": {
     "title": "横浜市「還付通知書・還付充当通知書」",
     "url": "https://www.city.yokohama.lg.jp/faq/kukyoku/somu/choshu-taisaku/20211022113039253.html"
+  },
+  "eTaxError": {
+    "title": "国税庁 e-Tax　受付結果とエラーが表示された場合の対応",
+    "url": "https://www.e-tax.nta.go.jp/toiawase/qa/yokuaru05/03.htm"
+  },
+  "eTaxReceipt": {
+    "title": "国税庁 e-Tax　正常に送信できたかを即時通知と受信通知で確認",
+    "url": "https://www.e-tax.nta.go.jp/toiawase/faq/sousin/11.htm"
   },
   "eReturnStatus": {
     "title": "国税庁 e-Tax「還付金処理状況確認」",

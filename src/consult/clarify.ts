@@ -1,4 +1,5 @@
 import { procedureChoice } from './procedure-choice.ts'
+import { portalQuestion } from './portal-guides.ts'
 import { staffClarify } from './staff-clarify.ts'
 import { unclearGarage } from '../router/garage.ts'
 import { streetClarify } from './street-requests.ts'
@@ -43,6 +44,7 @@ export type Clarification = {
     | 'pension-period'
     | 'slip'
     | 'care-work'
+    | 'child-office'
     | 'staff'
     | 'occupation'
     | 'employer'
@@ -208,6 +210,8 @@ export function clarify(text: string): Clarification | undefined {
       ],
     }
   }
+  const portal = portalQuestion(q)
+  if (portal) return portal
   const staff = staffClarify(q)
   if (staff) return staff
   if (
