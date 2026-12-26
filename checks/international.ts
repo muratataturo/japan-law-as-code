@@ -23,7 +23,7 @@ const issuing: Suite = {
         for (const a of [undefined, 'review', ...extras]) {
           const f = provided({ domesticClass: c, domesticState: s, alsoDrive: a })
           if (['special', 'excluded'].includes(c ?? '') || ['stopped', 'lost'].includes(s ?? ''))
-            p(f, 'unmet')
+            p(f, 'unmet', { covers: 0 })
           else if (c === 'other' || s === 'review') p(f, 'review')
           else if (!c || !s) p(f, 'missing')
           else if (c === 'bike') p(f, 'met', { category: 'A' })
@@ -72,7 +72,7 @@ const images: Suite = {
       for (let w = 1; w <= 500; w++) {
         const f = { ...ok, photoHeight: h, photoWidth: w }
         if (h === 45 && w === 35) p(f, 'met', { photos: 1 })
-        else p(f, 'unmet')
+        else p(f, 'unmet', { covers: 0 })
       }
     for (const photoPeriod of [undefined, 'recent', 'old', 'unknown'])
       for (const photoFace of [undefined, 'ok', 'no', 'check'])
@@ -83,7 +83,8 @@ const images: Suite = {
               if (h) f.photoHeight = h
               if (w) f.photoWidth = w
               const answers = Object.values(f)
-              if ([44, 46, 34, 36, 'old', 'no', 'empty'].some((v) => answers.includes(v))) p(f, 'unmet')
+              if ([44, 46, 34, 36, 'old', 'no', 'empty'].some((v) => answers.includes(v)))
+                p(f, 'unmet', { covers: 0 })
               else if (answers.includes('unknown') || answers.includes('check')) p(f, 'review')
               else if (answers.length !== 5) p(f, 'missing')
             }

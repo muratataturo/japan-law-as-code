@@ -15,7 +15,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -35,7 +41,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -55,7 +67,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -75,7 +93,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -785,7 +809,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -806,7 +836,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       },
       {
         "id": "idpphoto-two",
@@ -815,7 +851,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -835,7 +877,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -855,7 +903,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },
@@ -875,7 +929,13 @@
           "expected": "unmet",
           "actual": "met"
         },
-        "values": []
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
       }
     ]
   },

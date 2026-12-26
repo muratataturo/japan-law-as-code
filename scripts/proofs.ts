@@ -1673,6 +1673,7 @@ function compare(line: string) {
       const marks = [...'ABCDE'].filter((_, i) => (v & (1 << i)) !== 0).join('')
       equal(d.status, marks ? 'met' : 'unmet')
       equal(d.values.category, marks || undefined)
+      equal(d.values.covers, marks ? undefined : 0)
       break
     }
     case 'idpreturn': {
@@ -1698,6 +1699,7 @@ function compare(line: string) {
       const status = ['', 'met', 'unmet', 'review'][Number(raw[5])]
       equal(d.status, status)
       equal(d.values.photos, status === 'met' ? 1 : undefined)
+      equal(d.values.covers, status === 'unmet' ? 0 : undefined)
       break
     }
     case 'jobdaily': {

@@ -74,7 +74,7 @@ const idpIssue = conditionalRule({
         bike: '普通二輪・大型二輪',
         tow: '牽引・牽引二種',
         both: '二輪と牽引の両方',
-        review: '分からない',
+        review: '追加免許の有無が不明',
       },
       '原付は二輪免許に含めません。',
     ),
@@ -101,6 +101,7 @@ const idpIssue = conditionalRule({
         'unmet',
         'その免許だけでは申請の対象外です',
         'ほかに有効な普通免許・二輪免許などを受けている場合は種類を選び直してください。',
+        { covers: 0 },
       )
     }
     if (s === 'lost' || s === 'stopped') {
@@ -113,6 +114,7 @@ const idpIssue = conditionalRule({
         'unmet',
         s === 'stopped' ? '免許停止中は申請できません' : '有効な日本の免許が必要です',
         '日本の免許を基にした国外運転免許証の手続です。',
+        { covers: 0 },
       )
     }
     if (c === 'other' || s === 'review') {
@@ -200,7 +202,7 @@ const idpReturn = conditionalRule({
       {
         japan: '日本にいた',
         abroad: '外国にいた',
-        unknown: '分からない',
+        unknown: 'その時の場所が不明',
       },
       '今いる場所ではなく、満了や失効、停止が発生した場所です。',
     ),
@@ -305,15 +307,18 @@ const idpPhoto = conditionalRule({
   },
   inactive({ photoHeight: h, photoWidth: w, photoPeriod: p, photoFace: f, photoBack: b }) {
     const fields = ['photoHeight', 'photoWidth', 'photoPeriod', 'photoFace', 'photoBack'] as const
+    const supplied = { photoHeight: h, photoWidth: w, photoPeriod: p, photoFace: f, photoBack: b }
     if (
       (h !== undefined && h !== 45) ||
       (w !== undefined && w !== 35) ||
       p === 'old' ||
       f === 'no' ||
-      b === 'empty'
+      b === 'empty' ||
+      p === 'unknown' ||
+      f === 'check' ||
+      b === 'unknown'
     )
-      return fields
-    if (p === 'unknown' || f === 'check' || b === 'unknown') return fields
+      return fields.filter((key) => supplied[key] === undefined)
     return []
   },
   run({ photoHeight: h, photoWidth: w, photoPeriod: p, photoFace: f, photoBack: b }, step) {
@@ -331,6 +336,7 @@ const idpPhoto = conditionalRule({
         'unmet',
         '写真に準備が必要です',
         issues.join('') + 'ほかの条件も提出前に確認してください。',
+        { covers: 0 },
       )
     }
     if (p === 'unknown' || f === 'check' || b === 'unknown')
