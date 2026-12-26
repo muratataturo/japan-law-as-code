@@ -196,3 +196,18 @@ test('写真の縦横や撮影時期を補わず、逆転と古い写真を1項�
     [35, 24, 30, 45],
   )
 })
+
+test('画面が後続項目を省いても、直接渡された不正値は拒み、複数の不備はすべて表示する', () => {
+  assert.equal(decide(issue.id, { domesticState: 'stopped', alsoDrive: 'cc' }).status, 'invalid')
+  assert.equal(decide(duty.id, { permitEvent: 'claim', atEvent: 'Mars' }).status, 'invalid')
+  assert.equal(decide(photo.id, { photoHeight: 30, photoWidth: -1 }).status, 'invalid')
+  const multiple = decide(photo.id, {
+    photoHeight: 45,
+    photoWidth: 33,
+    photoPeriod: 'old',
+    photoBack: 'empty',
+    photoFace: 'ok',
+  })
+  assert.equal(multiple.status, 'unmet')
+  for (const word of ['縦45mm', '6か月以内', '裏面']) assert.ok(multiple.detail.includes(word))
+})

@@ -795,11 +795,21 @@
     "before": "h !== 45) || (w !== undefined && w !== 35))",
     "after": "h !== 45) || (w !== undefined && w > 35))",
     "caught": [
-      "idpphoto-off"
+      "idpphoto-off",
+      "idpphoto-two"
     ],
     "differences": [
       {
         "id": "idpphoto-off",
+        "rule": "idpphoto",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": []
+      },
+      {
+        "id": "idpphoto-two",
         "rule": "idpphoto",
         "status": {
           "expected": "unmet",
