@@ -13,7 +13,8 @@ import { metricLabel, metricValue, compareAmount } from './measurements.ts'
 export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
-  if (d.rule === 'rejob') return <RejobResult decision={d} facts={facts} />
+  if (d.rule === 'rejob' && (d.status === 'calculated' || d.status === 'unmet'))
+    return <RejobResult decision={d} facts={facts} />
   if (d.rule === 'weekextra' && d.status === 'calculated') return <WeekResult decision={d} facts={facts} />
   if (d.rule === 'paymonth' && d.status === 'calculated') return <PayBreakdown decision={d} facts={facts} />
   if (d.rule === 'break' && d.values.required !== undefined) {
