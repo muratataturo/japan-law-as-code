@@ -1,3 +1,4 @@
+import { rejobRequest, rejobTax, bonusBalance, bonusCap, bonusDeposit } from './reemployment.ts'
 import type { JobGuide } from '../consult/job-guides.ts'
 import type { Clarification } from '../consult/clarify.ts'
 
@@ -37,10 +38,39 @@ const privateOnly =
 const postJob =
   /再就職先.{0,12}(?:決ま|決定)|次の(?:勤務先|就職先|仕事)が決ま|就職が決ま|就職決定|採用が決ま|就職の申告|就職日の前日|採用証明書/
 const quitAgain =
-  /再び(?:退職|離職|失業)|再離職|再就職(?:先|して|後).{0,45}(?:退職|辞め|離職|やめ|解雇)|再就職手当の後.{0,12}(?:失業|辞め|退職)/
+  /再び(?:退職|離職|失業)|再離職|再就職(?:先|して|後).{0,45}(?:退職|辞め|離職|やめ|解雇)|再就職手当.{0,25}(?:を?もら|を?貰|受給|受け取|を受けた|を受けて|の後|取った).{0,25}(?:失業|辞め|やめ|退職|離職|解雇)/
 const reason = /特定受給資格者|特定理由離職者/
 export function jobQuestion(q: string): Clarification | undefined {
   if (q.length > 165 || simple.test(q) || privateOnly.test(q) || negate.test(q)) return
+  if (
+    /^(?:雇用保険の)?再就職手当(?:金)?(?:について|って|のこと|とは|を|は)?(?:教えて|知りたい)?(?:ください)?[!?。]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'staff',
+      prompt: '再就職手当のどこを確認しますか？',
+      detail:
+        '支給率だけなら所定日数と残日数で確認できます。申請先や提出物を調べるときに金額の入力は不要です。',
+      options: [
+        { label: 'いくら受け取れるか', hint: '日額と残日数で試算する', question: '再就職手当はいくら？' },
+        {
+          label: '支給率だけを確認',
+          hint: '60％と70％の境界',
+          question: '再就職手当の支給率だけを確認したい',
+        },
+        {
+          label: '受け取るための条件',
+          hint: '内定の時期や再就職先など',
+          question: '再就職手当の支給条件は？',
+        },
+        {
+          label: '申請期限・必要書類',
+          hint: 'いつ、どこに提出するか',
+          question: '再就職手当の申請期限と提出書類は？',
+        },
+      ],
+    }
   if (
     /^(?:退職(?:後|したら)[、,]?)?(?:失業(?:給付|保険|手当)|雇用保険の?(?:給付|基本手当)|基本手当)(?:の支給|の受給)?(?:は|を|って)?いつから(?:受け取れ|支給され|貰え|もらえ|受給でき|出|振り込まれ|入[りる])?(?:ますか|るの|る|ですか|の)?[?。!]*$/.test(
       q,
@@ -154,7 +184,11 @@ export function jobRequest(text: string) {
   for (const [index, s] of clauses.entries()) {
     const before = clauses[index - 1] ?? '',
       next = clauses[index + 1] ?? ''
-    if (negate.test(s) || privateOnly.test(s)) continue
+    if (negate.test(s) || privateOnly.test(s)) {
+      if (/再就職手当(?:の(?:金額|計算|試算))?(?:は)?ではなく就業促進定着手当/.test(s)) add('job-stay')
+      if (/再就職手当の(?:金額|支給率)(?:は)?ではなく(?:申請|期限|書類|提出)/.test(s)) add('job-bonus-file')
+      continue
+    }
     const nearby = before + s + next
     const linked = benefits.test(s) || benefits.test(before) || benefits.test(next)
     const separation = /離職|退職|会社を辞め|仕事を辞め/.test(s)
@@ -338,21 +372,54 @@ export function jobRequest(text: string) {
       /再就職手当(?:と|や|・|、|および|及び)就業促進定着手当|就業促進定着手当(?:と|や|・|、|および|及び)再就職手当/.test(
         s,
       )
-    if (
+    // A qualification or a deadline for a neighbouring benefit is not a
+    // question about this grant. Retain a shared predicate for an explicit pair.
+    const grant =
       /再就職手当/.test(s) &&
-      (two || !/就業促進定着|受給期間|再離職|廃業/.test(s)) &&
-      /申請先|申請期限|申請書|申請期間|申請方法|いつ(?:まで|申請)|いつから申請|申請したい|提出|添付|書類|手続き|時効|期限|申請を忘れ/.test(
-        s + (/^(?:申請|提出|必要書類|手続)/.test(next) ? next : ''),
+      !/再就職手当(?:は|については|のことは|の申請は)?(?:不要|除い|いらない|しない)/.test(s)
+    const domain =
+      /(?:雇用保険|基本手当(?!日額)|失業(?:手当|給付|保険)|健康保険|国保|年金|高年齢求職者|就業促進定着手当|(?:所得|住民|贈与|相続)税|確定申告|離職票|運転免許|医療費控除|所得控除|有給|育児休業|傷病手当|労災|退職金)/
+    const local = two ? s : (s.split('再就職手当')[1] ?? '').split(domain)[0]
+    const subject =
+      local +
+      (/^(?:申請|提出|必要書類|何が必要|手続|振り?込|入金|いつ支給|(?:受給|支給)?(?:条件|要件))/.test(next) &&
+      !domain.test(next) &&
+      !domain.test(s.slice(s.indexOf('再就職手当') + 5))
+        ? next
+        : '')
+    if (
+      grant &&
+      !/受給期間|再離職|廃業/.test(local) &&
+      /申請先|申請期限|申請書|申請期間|申請方法|申請できるまで|申請(?:に|には|するのに|のときに)?何が必要|申請に必要|申請時の持|いつ(?:まで|申請)|いつから申請|申請したい|提出|添付|書類|手続き|時効|期限|申請を忘れ/.test(
+        subject,
       )
     )
       add('job-bonus-file')
+    if (grant && !quitAgain.test(s)) {
+      if (bonusDeposit.test(subject) && !/基本手当の|失業手当の|支給される額|支給される金額/.test(subject))
+        add('job-bonus-paid')
+      if (bonusCap.test(s)) add('job-bonus-cap')
+      if (bonusBalance.test(s)) add('job-bonus-days')
+    }
+    if (rejobTax(s)) add('job-tax')
     if (/就業促進定着手当/.test(s)) add('job-stay')
-    else if (quitAgain.test(s)) add('job-return')
+    else if (
+      quitAgain.test(s) ||
+      (/再就職手当/.test(s) &&
+        /基本手当|失業(?:保険|手当|給付)/.test(s) &&
+        /併給|両方|一緒に|同時|二重/.test(s))
+    )
+      add('job-return')
     else if (postJob.test(s) && !/再就職手当の条件|受給前|手続(?:き)?前/.test(s)) add('job-new')
     if (
-      /再就職手当/.test(s) &&
-      (two || !/就業促進定着|廃業|特例|再離職|再び|再就職先を(?:退職|辞め)|申請後の振込/.test(s)) &&
-      /対象|要件|条件|計算|何割|金額|どのくらい|いくら|もらえ|受給でき|内定|手続前/.test(s)
+      grant &&
+      !quitAgain.test(s) &&
+      !/廃業|特例|再離職|再び|再就職先を(?:退職|辞め)|申請後の振込/.test(s) &&
+      (/(?<!課税)対象|要件|条件|受給でき|内定|手続前/.test(subject) ||
+        /内定|手続前|受給手続き?前/.test(s) ||
+        (!rejobRequest(s) &&
+          /(?:もらえ|貰え|受け取れ)/.test(local) &&
+          !/同時|併給|両方|入金|いつ|振り?込/.test(s)))
     )
       add('job-bonus')
   }
@@ -367,7 +434,7 @@ export function jobRequest(text: string) {
     remove.add('sick')
   if (guides.size) {
     if (
-      !/(?:基本手当|雇用保険|失業(?:保険|手当|給付))の?(?:受給要件|受給資格|資格期間|必要な加入期間)|加入期間.{0,10}足り|被保険者期間|受給資格があるか/.test(
+      !/(?:基本手当|雇用保険|失業(?:保険|手当|給付))の?(?:受給要件|受給条件|受給資格|資格期間|必要な加入期間)|加入期間.{0,10}足り|被保険者期間|受給資格があるか/.test(
         q,
       )
     )

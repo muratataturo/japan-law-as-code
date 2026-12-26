@@ -3,6 +3,7 @@ import { parentingRules } from './rules/parenting.ts'
 import { inheritanceTaxRules } from './rules/inheritanceTax.ts'
 import { successionRules } from './rules/succession.ts'
 import { medicalRules } from './rules/medical.ts'
+import { reemployment } from './rules/reemployment.ts'
 import { insuranceRules } from './rules/insurance.ts'
 import { workplaceRules, familyWorkRules } from './rules/workplace.ts'
 import { familyChangeRules } from './rules/familyChange.ts'
@@ -84,6 +85,7 @@ export const rules = [
   ...workplaceRules,
   ...familyWorkRules,
   ...insuranceRules,
+  reemployment,
   ...medicalRules,
   ...successionRules,
   ...inheritanceTaxRules,

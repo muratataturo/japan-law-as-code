@@ -3,6 +3,7 @@ import { parentingExamples } from './parenting.ts'
 import { inheritanceTaxExamples } from './inheritanceTax.ts'
 import { successionExamples } from './succession.ts'
 import { medicalExamples } from './medical.ts'
+import { reemploymentExamples } from './reemployment.ts'
 import { insuranceExamples } from './insurance.ts'
 import { workplaceExamples } from './workplace.ts'
 import { residentExamples } from './resident.ts'
@@ -83,6 +84,7 @@ export const examples = [
   ...roadExamples,
   ...workplaceExamples,
   ...insuranceExamples,
+  ...reemploymentExamples,
   ...medicalExamples,
   ...successionExamples,
   ...inheritanceTaxExamples,

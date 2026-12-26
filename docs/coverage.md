@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　358ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　359ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3466 件のうち、出典付きは 842 件です。公的設例 61 件、公的資料を基に設定した例 726 件、公表事例を再構成した例 55 件に分かれます。残り 2624 件は独自に作成しました。出典と補足資料は計 404 点です。
-- 収録した 2663 項のうち 1158 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,399,211 件には、項目の欠落 25,260 件、入力エラー 316,938 件、個別確認 448,114 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 748 件です。TypeScript との比較は 2,775,661 行、延べ 3,016,944 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 713 種類中 713 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3510 件のうち、出典付きは 845 件です。公的設例 64 件、公的資料を基に設定した例 726 件、公表事例を再構成した例 55 件に分かれます。残り 2665 件は独自に作成しました。出典と補足資料は計 407 点です。
+- 収録した 2663 項のうち 1166 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,527,861 件には、項目の欠落 28,285 件、入力エラー 338,379 件、個別確認 448,118 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 770 件です。TypeScript との比較は 2,838,944 行、延べ 3,080,227 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 736 種類中 736 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -245,6 +245,7 @@
 | [基本手当の待期](https://muratataturo.github.io/japan-law-as-code/#rule/jobwait) | [雇用保険法第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.21.1) | [1 / 5](#jobwait) | [1,468](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobwait) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobwait) |
 | [基本手当の所定給付日数](https://muratataturo.github.io/japan-law-as-code/#rule/jobdays) | [雇用保険法第22条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.22.1) | [2 / 8](#jobdays) | [25,953](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobdays) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobdays) |
 | [高年齢求職者給付金](https://muratataturo.github.io/japan-law-as-code/#rule/jobsenior) | [雇用保険法第37条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.37_4.1) | [1 / 6](#jobsenior) | [42,105](https://muratataturo.github.io/japan-law-as-code/#results/rule/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/jobsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/jobsenior) |
+| [再就職手当の金額と支給率](https://muratataturo.github.io/japan-law-as-code/#rule/rejob) | [雇用保険法第56条の3第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.56_3.3) | [3 / 44](#rejob) | [128,650](https://muratataturo.github.io/japan-law-as-code/#results/rule/rejob) | [23](https://muratataturo.github.io/japan-law-as-code/#results/mutations/rejob) | [22](https://muratataturo.github.io/japan-law-as-code/#results/proofs/rejob) |
 | [育児・介護休業給付の加入月数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitqual) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitqual) | [94](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitqual) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitqual) |
 | [育児休業給付の年齢による最終日](https://muratataturo.github.io/japan-law-as-code/#rule/benefitend) | [雇用保険法第61条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.1) | [1 / 6](#benefitend) | [35,076](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitend) |
 | [育児・介護休業給付の支給日数](https://muratataturo.github.io/japan-law-as-code/#rule/benefitdays) | [雇用保険法第61条の7第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.61_7.6) | [1 / 7](#benefitdays) | [24,172](https://muratataturo.github.io/japan-law-as-code/#results/rule/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/benefitdays) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/benefitdays) |
@@ -2955,6 +2956,18 @@
 - 生成方法　算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。
 - 各区分の件数と先頭の入力　[計算結果 42,090](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42091)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42092)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42093)
 - Lean 照合 15,738 回　[senior_cap](../proofs/JapanLaw.lean#L908)
+
+### rejob
+
+**再就職手当の金額と支給率**　[実装](../src/rules/reemployment.ts#L42)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/employment.56_3.3)　[e-Gov](https://laws.e-gov.go.jp/law/349AC0000000116/20260513_507AC0000000032)　[一覧へ](#ルールから探す)
+
+2026年8月改定後、離職時65歳未満の一般の基本手当の受給資格者が雇用される場合です。延長給付分や起業は含めません。待期後の就職、前職との関係、紹介の要否、内定時期、1年を超える雇用見込み、保険加入や過去3年の受給歴など、残日数以外の要件を満たす前提です。支給はハローワークが判断します。
+
+- 公開ログ 44件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/rejob-nara-90)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/rejob-no-age)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/rejob-too-many)
+- 出典付きの例　[公表例①　待期後に90日残して就職](https://muratataturo.github.io/japan-law-as-code/#logs/public/rejob-nara-90)　[参照資料](https://jsite.mhlw.go.jp/nara-roudoukyoku/content/contents/002882421.pdf#page=4)
+- 生成方法　奈良労働局の所定給付日数10行と各行の残日数を1日ずつ検査。支給率の前後、4つの年齢区分、2つの上限と1円単位の端数を表と整数演算で照合
+- 各区分の件数と先頭の入力　[条件に届かない 1,500](https://muratataturo.github.io/japan-law-as-code/#probe/rejob/1)　[計算結果 102,680](https://muratataturo.github.io/japan-law-as-code/#probe/rejob/61)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/rejob/128622)　[情報不足 3,025](https://muratataturo.github.io/japan-law-as-code/#probe/rejob/62)　[入力エラー 21,441](https://muratataturo.github.io/japan-law-as-code/#probe/rejob/68)
+- Lean 照合 63,283 回　[re_below](../proofs/JapanLaw.lean#L4837)　[re_medium](../proofs/JapanLaw.lean#L4842)　[re_upper](../proofs/JapanLaw.lean#L4847)　[re_one_third](../proofs/JapanLaw.lean#L4852)　[re_two_thirds](../proofs/JapanLaw.lean#L4855)　[re_one_short](../proofs/JapanLaw.lean#L4858)　[re_high_short](../proofs/JapanLaw.lean#L4861)　[re_tier_mono](../proofs/JapanLaw.lean#L4864)　[re_under_cap](../proofs/JapanLaw.lean#L4867)　[re_age_bracket](../proofs/JapanLaw.lean#L4870)　[re_age_free](../proofs/JapanLaw.lean#L4873)　[re_age_matters](../proofs/JapanLaw.lean#L4876)　[re_under_same](../proofs/JapanLaw.lean#L4879)　[re_daily_mono](../proofs/JapanLaw.lean#L4883)　[re_floor](../proofs/JapanLaw.lean#L4886)　[re_mono](../proofs/JapanLaw.lean#L4892)　[re_yen_mono](../proofs/JapanLaw.lean#L4895)　[re_nara_first](../proofs/JapanLaw.lean#L4898)　[re_nara_second](../proofs/JapanLaw.lean#L4902)　[re_nara_third](../proofs/JapanLaw.lean#L4906)　[re_carry](../proofs/JapanLaw.lean#L4910)　[re_senior](../proofs/JapanLaw.lean#L4911)
 
 ### standardpay
 

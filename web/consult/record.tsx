@@ -1,3 +1,4 @@
+import { RejobResult } from './reemployment.tsx'
 import { WeekResult } from './week.tsx'
 import { PayBreakdown } from './month-pay.tsx'
 import { ExpenseTable } from './expenses.tsx'
@@ -92,6 +93,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
               <span>{decision.headline}</span>
             </summary>
             <p>{decision.detail}</p>
+            <RejobResult facts={facts} decision={decision} />
             <WeekResult facts={facts} decision={decision} />
             <PayBreakdown facts={facts} decision={decision} />
             <dl>

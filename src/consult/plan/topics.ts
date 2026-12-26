@@ -1,4 +1,5 @@
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
+import { rejobRequest, alsoBenefitDays, rejobTax } from '../../router/reemployment.ts'
 import { jobRequest } from '../../router/job-benefits.ts'
 import { workTimeRequest } from '../../router/work-time.ts'
 import { staffRequests } from '../../router/staff.ts'
@@ -91,6 +92,8 @@ const supplements: Record<string, RegExp> = {
   repass: /再可決|再議決/,
   amendment: /改憲/,
 }
+const benefitNotice =
+  '基本手当の個別の日額・総額や、実際の入金日、給付制限の最終日は確定できません。受給資格者証などで確認してください。'
 const severanceNotice = '退職金や離職票の手続は対象外です。'
 const overtimeNotice =
   '残業代・割増賃金の金額は一般の月給制で試算できます。賃金の形態が異なる場合は勤務の区分から法定の割増率を確認してください。'
@@ -103,7 +106,7 @@ const noticePatterns: [RegExp, string][] = [
   [/(?<!死亡)退職金|離職票/, severanceNotice],
   [
     /(?:失業(?:保険|手当|給付)|基本手当).{0,7}(?:日額|いくら|総額|金額|振り?込|給付制限)|給付制限期間/,
-    '基本手当の個別の日額・総額や、実際の入金日、給付制限の最終日は確定できません。受給資格者証などで確認してください。',
+    benefitNotice,
   ],
   [/不当解雇|解雇の(?:有効|正当)|解雇(?:できる|していい)/, '解雇自体の有効性は判定できません。'],
   [/雇止め|雇い止め/, '雇止めの可否は判定できません。無期転換の申込要件とは別に確認してください。'],
@@ -611,6 +614,28 @@ export function topicsFor(question: string): Intake {
     const i = notices.indexOf(severanceNotice)
     if (i >= 0) notices.splice(i, 1)
   }
+  const rejob = rejobRequest(s)
+  if (rejob) {
+    topics.set('rejob', rejob)
+    const i = notices.indexOf(benefitNotice)
+    if (
+      i >= 0 &&
+      !/振り?込|給付制限|総額|基本手当(?:の?日額)?(?:が|は|って|を|の)?(?:いくら|何円|計算|知りたい|教えて|金額)/.test(
+        s,
+      )
+    )
+      notices.splice(i, 1)
+    if (!alsoBenefitDays(s) && topics.delete('jobdays')) withheld.push('jobdays')
+    if (
+      !/受給資格(?!者証)|加入期間|被保険者期間|(?:基本手当|失業(?:保険|手当|給付)|雇用保険)の?受給(?:要件|条件)/.test(
+        s,
+      ) &&
+      topics.delete('jobqual')
+    )
+      withheld.push('jobqual')
+  } else if (/再就職手当/.test(s) && topics.delete('rejob')) withheld.push('rejob')
+  if (rejobTax(s) && !/年収|払う税|給与|退職金|課税所得|年末調整|副業|事業所得|贈与税/.test(s))
+    for (const id of ['payfile', 'income', 'townfile']) if (topics.delete(id)) withheld.push(id)
   const benefits = jobRequest(s)
   for (const id of benefits.remove) if (topics.delete(id)) withheld.push(id)
   const time = workTimeRequest(s)

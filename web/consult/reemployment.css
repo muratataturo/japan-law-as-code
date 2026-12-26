@@ -1,0 +1,120 @@
+.grant-bands {
+  margin: 14px 0;
+  border-radius: 15px;
+  border: 1px solid #ccdfd4;
+  padding: clamp(12px, 2.4vw, 20px);
+  container-type: inline-size;
+  color: #15392f;
+  background: #fafdfb;
+  font-variant-numeric: tabular-nums;
+  break-inside: avoid;
+}
+.grant-bands h3 {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+.grant-bands h3 strong {
+  margin-left: auto;
+  font-size: 20px;
+}
+.grant-track {
+  height: 9px;
+  border-radius: 6px;
+  position: relative;
+  margin: 18px 3px 13px;
+  background: linear-gradient(to right, #c6ccc8 0 33.333%, #54a994 33.333% 66.666%, #0b6256 66.666%);
+}
+.grant-track i {
+  display: block;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 8px;
+  height: 23px;
+  background: #17392f;
+  border: 2px solid white;
+  border-radius: 5px;
+  box-shadow: 0 1px 2px #002e1e44;
+}
+.grant-bands ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  gap: 5px;
+  padding: 0;
+  margin: 0;
+}
+.grant-bands li {
+  display: grid;
+  justify-items: center;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: #475f57;
+  font-size: 13px;
+  gap: 1px;
+  padding: 5px 0;
+}
+.grant-bands li strong {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 16px;
+}
+.grant-bands li[aria-current] {
+  border-color: #0f7761;
+  background: #e2f4eb;
+  color: #005943;
+  font-weight: 650;
+}
+.grant-bands li:first-child[aria-current] {
+  border-color: #98591d;
+  color: #804112;
+  background: #fff2de;
+}
+.grant-total {
+  display: flex;
+  align-items: center;
+  gap: 3px 9px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  border-top: 1px solid #cedfd4;
+  padding-top: 11px;
+  margin-top: 14px;
+}
+.grant-total strong {
+  color: #005943;
+  font-size: 18px;
+  margin-left: auto;
+}
+.grant-bands p {
+  font-size: 12px;
+  color: #40594f;
+  margin: 8px 0 0;
+  line-height: 1.75;
+}
+@container (max-width: 291px) {
+  .grant-bands ol {
+    gap: 2px;
+  }
+  .grant-bands li {
+    font-size: 11px;
+  }
+  .grant-bands li strong {
+    gap: 2px;
+    font-size: 14px;
+  }
+  .grant-bands li strong svg {
+    width: 12px;
+  }
+}
+@media print {
+  .grant-track,
+  .grant-track i {
+    print-color-adjust: exact;
+  }
+}

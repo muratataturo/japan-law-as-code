@@ -646,6 +646,17 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareRejob : IO Unit := do
+  for n in [90,120,150,180,210,240,270,300,330,360] do
+    for d in [0:n+1] do
+      for age in [29,59,60,64] do
+        for w in [2562,4001,5454,5455,6745,6746,7450] do
+          emit "rejob" [n,d,age,w,reTier n d,reUsed age w,reAmount age w n d]
+  -- A zero age here only tells the checker to leave the field absent.
+  -- Both caps agree on 4,000 yen as proved by re_under_same.
+  for (n,d) in [(90,90),(270,228),(270,178)] do
+    emit "rejob" [n,d,0,4000,reTier n d,reUsed 59 4000,reAmount 59 4000 n d]
+
 def compareWeekExtra : IO Unit := do
   for m in [0,1,419,420,479,480,481,540,600,1440] do
     for x in [0,1,419,420,479,480,481,540,600,1440] do
@@ -675,6 +686,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareRejob
   compareWeekExtra
   compareMonthPay
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")

@@ -200,6 +200,12 @@ const values: Record<string, Record<string, number[]>> = {
   jobmonth: { paidDays: [8, 10, 11, 15, 20], paidMinutes: [3600, 4799, 4800, 7200] },
   jobqual: { recentTwo: [6, 11, 12, 18, 24], recentOne: [0, 5, 6, 11, 12] },
   jobwait: { idle: [0, 1, 6, 7, 8] },
+  rejob: {
+    benefitDays: [90, 120, 150, 180, 270, 360],
+    daysLeft: [0, 30, 59, 60, 90],
+    jobDaily: [2562, 4000, 5000, 5454, 6745],
+    lossAge: [29, 35, 45, 59, 60, 64],
+  },
   jobdays: { separation: [29, 35, 45, 60, 64], earnedYears: [0, 1, 5, 10, 20] },
   jobsenior: { seniorMonths: [6, 11, 12, 60], daysLeft: [7, 30, 50, 90] },
   regulations: { workers: [5, 9, 10, 15, 30] },
@@ -409,6 +415,15 @@ export function formatValue(field: Field, value: Scalar) {
 function examples(rule: Rule, key: string, facts: Facts) {
   const id = rule.id
   const all = values[id]?.[key] ?? []
+  if (
+    id === 'rejob' &&
+    key === 'daysLeft' &&
+    typeof facts.benefitDays === 'number' &&
+    facts.benefitDays % 30 === 0
+  ) {
+    const t = facts.benefitDays / 3
+    return [0, t - 1, t, 2 * t - 1, 2 * t, facts.benefitDays]
+  }
   if (id === 'liespace' && key === 'women' && typeof facts.workers === 'number') {
     const total = facts.workers
     // Always include the two sides of the legal boundary, never more than the total.
