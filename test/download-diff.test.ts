@@ -41,6 +41,8 @@ import {
   restoreContactCache,
   fiscalText,
   deliveryOnly,
+  nakanoEnrollment,
+  reviewedEnrollment,
   compareDownload,
   seniorPage,
   tempTreatPage,
@@ -855,5 +857,29 @@ test('厚労省の健診等の案内は端末別コメントの有無以外の�
     assert.notDeepEqual(f(raw.replace('本文', '追記')), restored)
     assert.equal(f(raw + '<!---->'), undefined)
     assert.equal(f(raw + '&#160;'), undefined)
+  }
+})
+
+test('中野区の類似ページ欄は同一URLの確認済みの二版に限る。未確認の差分は通さない', () => {
+  const a = {
+    url: nakanoEnrollment,
+    bytes: 30836,
+    sha256: 'fc2205416cbdf4497ef7d46222dd589db56cf47c8e558b9ce389827d1a64d9b9',
+  }
+  const b = {
+    url: nakanoEnrollment,
+    bytes: 31691,
+    sha256: '071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3',
+  }
+  assert.ok(reviewedEnrollment(a, b))
+  assert.ok(reviewedEnrollment(b, a))
+  for (const other of [
+    a,
+    { ...b, bytes: a.bytes },
+    { ...b, sha256: '9'.repeat(64) },
+    { ...b, url: b.url + '?other' },
+  ]) {
+    assert.ok(!reviewedEnrollment(a, other))
+    assert.ok(!reviewedEnrollment(other, a))
   }
 })

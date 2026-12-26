@@ -1,3 +1,4 @@
+import { basicInfo } from './basic-benefit.ts'
 import { rejobRequest, rejobTax, bonusBalance, bonusCap, bonusDeposit } from './reemployment.ts'
 import type { JobGuide } from '../consult/job-guides.ts'
 import type { Clarification } from '../consult/clarify.ts'
@@ -42,6 +43,30 @@ const quitAgain =
 const reason = /特定受給資格者|特定理由離職者/
 export function jobQuestion(q: string): Clarification | undefined {
   if (q.length > 165 || simple.test(q) || privateOnly.test(q) || negate.test(q)) return
+  if (
+    /^(?:雇用保険の)?(?:失業(?:給付|手当|保険)(?:金)?|基本手当)(?:のこと|について|って|とは|を|は)?(?:教えて|知りたい)?(?:ください)?[!?。]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'staff',
+      prompt: '失業したときの給付について、何を確認しますか？',
+      detail: '賃金から1日分の額を試算できます。申込みに必要なものだけを調べることもできます。',
+      options: [
+        {
+          label: '1日いくらか',
+          hint: '離職時の年齢と賃金から試算',
+          question: '雇用保険の基本手当は1日いくら？',
+        },
+        { label: '何日分か', hint: '算定基礎期間と離職区分', question: '失業手当の所定給付日数は何日？' },
+        { label: '受給条件', hint: '離職までの加入期間を確認', question: '失業手当の受給条件を確認したい' },
+        {
+          label: '申込みに必要な書類',
+          hint: 'ハローワークでの手続き',
+          question: '基本手当の申込みに必要な書類は？',
+        },
+      ],
+    }
   if (
     /^(?:雇用保険の)?再就職手当(?:金)?(?:について|って|のこと|とは|を|は)?(?:教えて|知りたい)?(?:ください)?[!?。]*$/.test(
       q,
@@ -176,7 +201,7 @@ export function jobRequest(text: string) {
     !q ||
     q.length > 420 ||
     simple.test(q) ||
-    (!benefits.test(q) && !/(?:会社|仕事|職場).{0,30}(?:離職|退職)|給付制限/.test(q))
+    (!benefits.test(q) && !basicInfo(q) && !/(?:会社|仕事|職場).{0,30}(?:離職|退職)|給付制限/.test(q))
   )
     return out
   const add = (k: JobGuide) => guides.add(k)
@@ -189,6 +214,8 @@ export function jobRequest(text: string) {
       if (/再就職手当の(?:金額|支給率)(?:は)?ではなく(?:申請|期限|書類|提出)/.test(s)) add('job-bonus-file')
       continue
     }
+    const info = basicInfo(s)
+    if (info) add(info)
     const nearby = before + s + next
     const linked = benefits.test(s) || benefits.test(before) || benefits.test(next)
     const separation = /離職|退職|会社を辞め|仕事を辞め/.test(s)
@@ -226,7 +253,7 @@ export function jobRequest(text: string) {
       !special.test(nearby) &&
       !business.test(nearby) &&
       !received.test(nearby) &&
-      (/受給手続|(?:基本手当|失業(?:保険|手当|給付))(?:の|を)?(?:申請|申し込|手続)|(?:離職|退職)後の?雇用保険(?:の|を)?(?:申請|申し込|手続)|求職(?:の)?申(?:し)?込/.test(
+      (/受給手続|(?:基本手当|失業(?:保険|手当|給付))(?:の|を)?(?:申請|申し?込|手続)|(?:離職|退職)後の?雇用保険(?:の|を)?(?:申請|申し?込|手続)|求職(?:の)?申(?:し)?込/.test(
         nearby,
       ) ||
         (workBenefits && /(?:と|や|、)(?:必要な?)?手続き?/.test(s))) &&
@@ -235,7 +262,7 @@ export function jobRequest(text: string) {
     ) {
       if (
         /どこ|申請先|窓口|場所|初めて|手順|いつまで|どのよう|どうす|どうした|手続き?(?:と|や|、)/.test(s) ||
-        (!paper.test(s) && /申請|申し込|何を|必要/.test(s))
+        (!paper.test(s) && /申請|申し?込|何を|必要/.test(s))
       )
         add('apply-job')
       if (paper.test(s)) add('apply-papers')
@@ -254,7 +281,10 @@ export function jobRequest(text: string) {
     if (
       (/基本手当|失業(?:保険|手当|給付)|雇用保険の?(?:各種給付|給付金?|失業等給付)/.test(s) ||
         (workBenefits && /受け取|受給|もら[っい]/.test(before) && /^(?:所得税の)?確定申告/.test(s))) &&
-      /確定申告/.test(s) &&
+      (/確定申告/.test(s) ||
+        /(?:基本手当|失業(?:手当|給付|保険))(?:の?日額|を受給|の受給額|が|も|は|って|の|に|をもらう|すると|として|いくら|何円|から|以上|に対して){0,7}(?:非?課税|税金(?:が|は|を)?(?:かか|掛か|必要|払)|所得税)/.test(
+          s,
+        )) &&
       !/(?:給与|退職金|事業所得|住民税|消費税|遺産).{0,5}(?:は|で|に|の)?(?:確定申告|非課税|課税)/.test(s)
     )
       add('job-tax')
@@ -390,6 +420,7 @@ export function jobRequest(text: string) {
     if (
       grant &&
       !/受給期間|再離職|廃業/.test(local) &&
+      !(info === 'job-card-pay' && !/申請|手続|提出|添付/.test(subject)) &&
       /申請先|申請期限|申請書|申請期間|申請方法|申請できるまで|申請(?:に|には|するのに|のときに)?何が必要|申請に必要|申請時の持|いつ(?:まで|申請)|いつから申請|申請したい|提出|添付|書類|手続き|時効|期限|申請を忘れ/.test(
         subject,
       )

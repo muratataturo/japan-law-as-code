@@ -1,8 +1,9 @@
 {
   "version": "4.37.0",
-  "theorems": 770,
-  "rows": 2838944,
+  "theorems": 795,
+  "rows": 2985716,
   "counts": {
+    "jobdaily": 146772,
     "rejob": 63283,
     "weekextra": 5400,
     "paymonth": 2250,
@@ -501,6 +502,7 @@
     "interest": 11,
     "jamblock": 6,
     "jobcover": 25207,
+    "jobdaily": 146772,
     "jobdays": 3975,
     "jobenter": 2191,
     "jobexit": 4382,
@@ -708,6 +710,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "c072a11d0dcbd107b54dd19c2e18810a8b3226879496a418a2dc6df203c832c3",
-  "witnessHash": "ca6734858bfa1a6a6185f23c8947dae9a8e6c82b4ea63badcd58dc857b55f507"
+  "proofHash": "8795a0253994055159142526f97c4ceb70c65b584c81e37fc5de1888315571b9",
+  "witnessHash": "e034fd78b329eb4b83ada4460a2790535b24a4ef02c44342c8eb8e76b05dcbfc"
 }

@@ -442,6 +442,15 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  jobdaily: {
+    basis: '賃金はどの方法で確認できますか？',
+    basicAge: '今の年齢ではなく、離職した日に満何歳でしたか？',
+    statedWage: '受給資格者証の14欄などで確認した「賃金日額」はいくらですか？',
+    monthlyWage: '離職前の対象6か月で、毎月同じ額の賃金はいくらでしたか？',
+    sixWages: '離職前の対象6か月で、対象になる賃金の合計はいくらですか？',
+    basisDays: '対象6か月で、賃金の支払いの基礎になった日数は合計何日ですか？',
+    fixedWages: 'その合計に含まれる月給部分は6か月でいくらですか？',
+  },
   rejob: {
     applicability: '2026年8月改定後、離職時65歳未満での再就職ですか？',
     benefitDays: '受給資格者証などの「所定給付日数」は何日ですか？',
@@ -1621,6 +1630,14 @@ export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
 }
 
 export function promptFor(rule: Rule, key: string, facts: Facts) {
+  if (rule.id === 'jobdaily' && key === 'basis') {
+    if (typeof facts.monthlyWage === 'number')
+      return '月給' + facts.monthlyWage.toLocaleString('ja-JP') + '円は、対象の6か月とも同じでしたか？'
+    if (typeof facts.sixWages === 'number')
+      return (
+        '6か月で' + facts.sixWages.toLocaleString('ja-JP') + '円ですね。賃金の支払い方を確認してください。'
+      )
+  }
   if (
     key === 'eventDay' &&
     (rule.id === 'jobexit' || rule.id === 'hireout') &&

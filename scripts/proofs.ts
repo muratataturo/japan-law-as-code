@@ -1664,6 +1664,39 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'jobdaily': {
+      const [mode, basicAge, a, b, c, d, e, t] = raw.map(Number)
+      const key = basicAge >= 65 ? 'seniorDaily' : 'jobDaily'
+      if (mode === 0) {
+        equal(raw.length, 7)
+        const r = decide(kind, { basis: 'daily', basicAge, statedWage: a })
+        equal(r.values.wageLimit, b)
+        equal(r.values.usedWage, c)
+        equal(r.values[key], d)
+        const basis = r.steps.find((s) => s.label === '低い方を適用')?.detail
+        if (e > 0) equal(basis?.includes(['', '①を採り', '②を採り', '同額のため'][e]), true)
+        else equal(basis, undefined)
+      } else if (mode === 1) {
+        equal(raw.length, 6)
+        const v = decide(kind, { basis: 'month', basicAge, monthlyWage: a }).values
+        equal(v.rawWage, b)
+        equal(v.usedWage, c)
+        equal(v[key], d)
+      } else {
+        equal(mode, 2)
+        equal(raw.length, 8)
+        const v = decide(kind, {
+          basicAge,
+          sixWages: a + b,
+          basisDays: c,
+          ...(a ? { basis: 'mixed', fixedWages: a } : { basis: 'time' }),
+        }).values
+        equal(v.guaranteedWage, d)
+        equal(v.rawWage, e)
+        equal(v[key], t)
+      }
+      break
+    }
     case 'rejob': {
       equal(raw.length, 7)
       const [benefitDays, daysLeft, lossAge, jobDaily, rate, used, amount] = raw.map(Number)
@@ -3346,6 +3379,7 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.jobdaily, 8 * 18221 + 8 * 13 + 4 * 5 * 5 * 9)
   assert.equal(counts.rejob, 2260 * 4 * 7 + 3)
   assert.equal(counts.weekextra, 10 * 10 * 9 * 6)
   assert.equal(counts.paymonth, 6 * 5 * (10 * 7 + 5))

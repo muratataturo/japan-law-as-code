@@ -38,10 +38,12 @@ import { formatValue, optionsFor, japanDay } from '../../src/consult/options.ts'
 import { readReply } from '../../src/consult/reply.ts'
 import { mayLeaveUnconfirmed, promptFor } from '../../src/consult/prompts.ts'
 
-function hint(session: Dialog, id: string) {
+function hint(session: Dialog, id: string, options: ReturnType<typeof optionsFor>) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
+    if (rule.id === 'jobdaily' && id === 'basis') return '例　時給のみ、同じ月給'
+    if (rule.id === 'rejob' && id === 'applicability') return '例　支給率だけ'
     if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
       licenceReplies[rule.id + '.' + id] ??
@@ -65,7 +67,14 @@ function hint(session: Dialog, id: string) {
   const unit = field.unit
   if (rule.id === 'leave' && id === 'minutes') return '例　週15時間、週20時間'
   if (unit === '分') return id === 'rest' ? '例　45分、1時間' : '例　7時間半、450分'
-  if (unit === '円') return id === 'hourly' ? '例　1,250円' : '例　300万円'
+  if (unit === '円') {
+    // Reuse a selectable amount that respects the other answers, including a partial wage.
+    const amounts = options.filter((o) => typeof o.value === 'number' && o.value > 0)
+    const target =
+      id === 'jobDaily' ? 4000 : id === 'hourly' ? 1250 : id === 'fixedWages' ? amounts[0]?.value : undefined
+    const example = amounts.find((o) => o.value === target) ?? amounts[Math.floor(amounts.length / 2)]
+    return example ? '例　' + formatValue(field, example.value) : '円単位の金額を入力'
+  }
   if (unit === 'bp') return '例　14.6%'
   if (id === 'assistPercent') return '例　1.2倍、120%'
   if (id === 'motorWatts') return '例　600W、0.6kW'
@@ -82,6 +91,8 @@ function hint(session: Dialog, id: string) {
 }
 function guidance(session: Dialog, id: string) {
   const { rule } = session
+  if (rule.id === 'jobdaily' && id === 'basis' && session.facts.monthlyWage !== undefined)
+    return '離職票で、対象になる6か月の額面を確認してください。臨時の賃金や3か月を超える期間ごとの賞与は除きます。'
   if (rule.id === 'income' && id === 'taxable')
     return '年収や売上は使いません。所得控除後、千円未満を切り捨てる前の金額です。'
   if (id === 'rate') return '年率を％で入力してください。小数第2位まで扱えます。'
@@ -349,7 +360,7 @@ export function Response({
                 if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229))
                   e.preventDefault()
               }}
-              placeholder={year ? '例　2026年' : place ? '例　東京です' : hint(session, id)}
+              placeholder={year ? '例　2026年' : place ? '例　東京です' : hint(session, id, options)}
             />
             {hasCalendar && (
               <label className="ask-calendar" title="カレンダーから回答を選ぶ">

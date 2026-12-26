@@ -1,3 +1,4 @@
+import { basicRequest, basicInfo } from '../../router/basic-benefit.ts'
 import { rejobRequest } from '../../router/reemployment.ts'
 
 // Pension contributions, eligibility, accrual and deposit are different intents.
@@ -70,7 +71,18 @@ export function insuranceTopics(
     add('pensionfee', '国民年金')
   if (/国民年金(?:の?保険料)?.{0,15}(?:納期限|納付期限|いつまでに納|いつまでに払|支払期限)/.test(s))
     add('pensiondue', '国民年金')
+  if (
+    /国民年金の?保険料(?:を|も)(?:知りたい|教え|試算|計算|確認)/.test(s) &&
+    !/免除|猶予|納付方法|加入手続/.test(s)
+  )
+    add('pensionfee', '国民年金')
   if (/(?:失業(?:保険|手当|給付)|基本手当|雇用保険)/.test(s)) {
+    if (
+      /(?:被保険者期間|加入期間)(?:は|の|を|で|に)?.{0,8}1[ヶカか箇]月(?:分)?(?:と|として|に)(?:数え|カウント|含|算入|扱)/.test(
+        s,
+      )
+    )
+      add('jobmonth', '被保険者期間')
     if (
       /所定給付日数|給付日数|受給日数|支給日数|何日(?:分|間)(?:くらい|ぐらい)?(?:受け|出る|もらえ|貰え)/.test(
         s,
@@ -80,7 +92,7 @@ export function insuranceTopics(
       add('jobdays', s.match(/給付日数|受給日数|支給日数|何日/)![0])
     if (
       /雇用保険.{0,6}(?:支給日数|給付日数|受給日数).{0,6}受給(?:資格|条件|要件)/.test(s) ||
-      /(?:失業(?:保険|手当|給付)|基本手当).{0,20}(?:受給資格|加入期間は何|受給(?:条件|要件)|何か月必要|何ヶ月必要)|失業(?:手当|給付|保険)(?:は|って)?(?:もらえ|対象に)/.test(
+      /(?:失業(?:保険|手当|給付)|基本手当).{0,20}(?:受給資格(?!者証)|加入期間は何|受給(?:条件|要件)|何か月必要|何ヶ月必要)|失業(?:手当|給付|保険)(?:は|って)?(?:もらえ|対象に)/.test(
         s,
       )
     )
@@ -185,7 +197,9 @@ export function insuranceTopics(
   if (
     /(?:失業(?:保険|手当|給付)|基本手当|高年齢求職者給付金).{0,9}(?:日額|いくら|何円|金額)/.test(s) &&
     !/何日分|給付日数|所定給付日数|受給資格|受給要件|受給条件/.test(s) &&
-    !rejobRequest(s)
+    !rejobRequest(s) &&
+    !basicRequest(s) &&
+    !basicInfo(s)
   ) {
     drop('jobqual')
     drop('jobsenior')

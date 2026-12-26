@@ -1,4 +1,5 @@
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
+import { basicRequest } from '../../router/basic-benefit.ts'
 import { rejobRequest, alsoBenefitDays, rejobTax } from '../../router/reemployment.ts'
 import { jobRequest } from '../../router/job-benefits.ts'
 import { workTimeRequest } from '../../router/work-time.ts'
@@ -614,6 +615,28 @@ export function topicsFor(question: string): Intake {
     const i = notices.indexOf(severanceNotice)
     if (i >= 0) notices.splice(i, 1)
   }
+  const basic = basicRequest(s)
+  if (basic) {
+    topics.set('jobdaily', basic)
+    if (
+      !/時給に|時間額に|時給換算|最低賃金|最賃|1時間あたり|換算時給|時給はいくら/.test(s) &&
+      topics.delete('wage-conversion')
+    )
+      withheld.push('wage-conversion')
+    const pos = notices.indexOf(benefitNotice)
+    if (pos >= 0) notices.splice(pos, 1)
+    if (/月額|月にいくら|毎月|総額|全部で|合計|振り?込|入金|給付制限/.test(s))
+      notices.push(
+        'ここで試算する基本手当は1日分です。実際に認定される日数や就労の状況で支給額が変わります。振込日や給付制限の最終日は受給資格者証やハローワークで確認してください。',
+      )
+    if (
+      !/受給資格(?!者証)|加入期間|被保険者期間|受給要件|受給条件|(?:基本手当|失業(?:手当|給付|保険))の?条件|何か月必要|もらえるか(?:どうか)?と|対象に|休業手当/.test(
+        s,
+      ) &&
+      topics.delete('jobqual')
+    )
+      withheld.push('jobqual')
+  } else if (topics.delete('jobdaily')) withheld.push('jobdaily')
   const rejob = rejobRequest(s)
   if (rejob) {
     topics.set('rejob', rejob)
@@ -637,6 +660,12 @@ export function topicsFor(question: string): Intake {
   if (rejobTax(s) && !/年収|払う税|給与|退職金|課税所得|年末調整|副業|事業所得|贈与税/.test(s))
     for (const id of ['payfile', 'income', 'townfile']) if (topics.delete(id)) withheld.push(id)
   const benefits = jobRequest(s)
+  if (
+    (benefits.guides.has('job-card-pay') || benefits.guides.has('job-daily-limits')) &&
+    notices.includes(benefitNotice) &&
+    !/振り?込|制限/.test(s)
+  )
+    notices.splice(notices.indexOf(benefitNotice), 1)
   for (const id of benefits.remove) if (topics.delete(id)) withheld.push(id)
   const time = workTimeRequest(s)
   for (const id of time.remove) if (topics.delete(id)) withheld.push(id)

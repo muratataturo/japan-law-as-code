@@ -1,5 +1,15 @@
 import { explain, type Notes } from './step-guidance.ts'
 
+// 2026年8月改定。比較表と保存する案内文で年齢の並びと金額を共有する。
+export const dailyLimits = [
+  ['29歳以下', '7,255円', '7,450円'],
+  ['30〜44歳', '8,055円', '8,270円'],
+  ['45〜59歳', '8,870円', '9,110円'],
+  ['60〜64歳', '7,623円', '7,830円'],
+] as const
+export const previousLimitHeading = '2026年7月までの改定前と比較'
+export const dailyMinimum = ['2,411円', '2,562円'] as const
+
 export const jobAdvice = {
   'apply-job': explain(
     '離職票が届いた後の基本手当の手続き',
@@ -453,6 +463,56 @@ export const jobAdvice = {
     '就職日や申請日から7日以内という意味ではありません。個別の着金日は金融機関にもご確認ください。',
     ['employment.56_3.1', 'employmentRules.82_5.1', 'employmentRules.83.1'],
     ['jobDecision'],
+  ),
+  'job-card-pay': explain(
+    '受給資格者証で2つの日額を見分ける',
+    [
+      [
+        '14欄は賃金日額',
+        '離職前の賃金から算定した、給付率を掛ける前の額です。ここから基本手当日額を試算できます。',
+      ],
+      [
+        '19欄は基本手当日額',
+        '失業の認定を受けた1日あたりの給付額です。再就職手当の試算では、この欄の額に再就職手当用の上限を適用します。',
+      ],
+      [
+        '改定時に再確認',
+        '2026年8月の改定で額が変わる方は、8月1日以降の認定日に返される資格者証で新しい額を確認します。',
+      ],
+    ],
+    '雇用保険受給資格者証の第1面の欄です。実際の支給日数や振込額は別に確認します。',
+    ['employment.16.1', 'employment.17.1', 'employment.18.1'],
+    ['jobAmount', 'jobIndex'],
+  ),
+  'job-daily-limits': explain(
+    '基本手当日額の上限と下限',
+    [
+      [
+        '離職時の年齢で上限を確認',
+        '2026年8月1日以降の1日分は、' +
+          dailyLimits.map(([age, , now]) => age + now).join('、') +
+          'が上限です。',
+      ],
+      [
+        '下限は年齢を問わず' + dailyMinimum[1],
+        '計算のもとになる賃金日額は下限3,203円です。給付率を掛けた後の基本手当日額と区別します。',
+      ],
+      [
+        previousLimitHeading,
+        '直前の基本手当日額は同じ年齢順に上限' +
+          dailyLimits.map(([, old]) => old).join('、') +
+          '、下限は' +
+          dailyMinimum[0] +
+          'でした。変更日は離職日ではなく給付の対象日で見ます。',
+      ],
+      [
+        '29歳の公表例',
+        '賃金日額が17,000円なら同じ年齢区分の上限14,900円を使い、その50％の7,450円が基本手当日額です。',
+      ],
+    ],
+    '再就職手当に使う上限とは異なります。離職時65歳以上の高年齢求職者給付金は別の一時金です。',
+    ['employment.16.1', 'employment.16.2', 'employment.17.4', 'employment.18.1', 'employment.37_4.1'],
+    ['jobAmount'],
   ),
   'job-bonus-cap': explain(
     '再就職手当に使う基本手当日額の上限',

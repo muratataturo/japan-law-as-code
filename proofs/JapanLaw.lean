@@ -4910,4 +4910,121 @@ theorem re_nara_third (a : Nat) : reAmount a 4000 270 178 = 427200 := by
 theorem re_carry : reAmount 59 8000 90 61 = 288011 := by decide
 theorem re_senior : reAmount 60 7830 90 60 = 229068 := by decide
 
+-- Basic benefit. The wage in each band is a whole-yen amount after clamping.
+-- Percentages are interpolated from the statutory endpoints, using naturals.
+def ebCeil (a : Nat) : Nat :=
+  if a < 30 then 14900 else if a < 45 then 16540 else if a < 60 then 18220
+  else if a < 65 then 17400 else 14900
+def ebWage (a w : Nat) := min (ebCeil a) (max 3203 w)
+def ebNormal (w : Nat) := w * (8*(13490-w) + 5*(w-5480)) / 80100
+def ebFirstNum (w : Nat) := w * (16*(12120-w) + 9*(w-5480))
+def ebSecondNum (w : Nat) := (w + 96960)*6640
+def ebSenior (w : Nat) := min (ebFirstNum w / 132800) (ebSecondNum w / 132800)
+def ebRate (a w : Nat) : Nat :=
+  if w < 5480 then w * 4 / 5
+  else if 60 ≤ a ∧ a < 65 then
+    if w ≤ 12120 then ebSenior w else w * 9 / 20
+  else if w ≤ 13490 then ebNormal w else w / 2
+def ebDaily (a w : Nat) := ebRate a (ebWage a w)
+def ebCent (n d : Nat) := (200*n + d) / (2*d)
+def ebFixed (six : Nat) := ebCent six 180 / 100
+def ebGuarantee (fixed variablePay days : Nat) :=
+  (ebCent fixed 180 + ebCent (7*variablePay) (10*days)) / 100
+def ebMixed (fixed variablePay days : Nat) :=
+  max (ebFixed (fixed+variablePay)) (ebGuarantee fixed variablePay days)
+
+theorem eb_limit_age (a : Nat) : 14900 ≤ ebCeil a ∧ ebCeil a ≤ 18220 := by
+  unfold ebCeil
+  repeat' first | omega | split
+theorem eb_no_below_min (a w : Nat) : 3203 ≤ ebWage a w := by
+  have := eb_limit_age a
+  unfold ebWage
+  omega
+theorem eb_no_above_max (a w : Nat) : ebWage a w ≤ ebCeil a := by
+  exact Nat.min_le_left _ _
+theorem eb_wage_mono (a x y : Nat) (h : x ≤ y) : ebWage a x ≤ ebWage a y := by
+  unfold ebWage
+  omega
+theorem eb_stable (a w : Nat) : ebWage a (ebWage a w) = ebWage a w := by
+  have := eb_limit_age a
+  unfold ebWage
+  omega
+theorem eb_low (a w : Nat) (h : w ≤ 3203) : ebDaily a w = 2562 := by
+  have lim := eb_limit_age a
+  have v : ebWage a w = 3203 := by unfold ebWage; omega
+  unfold ebDaily
+  rw [v]
+  rfl
+theorem eb_ceiling (a w : Nat) (h : ebCeil a ≤ w) : ebDaily a w = ebDaily a (ebCeil a) := by
+  have lim := eb_limit_age a
+  have v : ebWage a w = ebWage a (ebCeil a) := by unfold ebWage; omega
+  exact congrArg (ebRate a) v
+theorem eb_normal_equation (w : Nat) (lo : 5480 ≤ w) (hi : w ≤ 13490) :
+    ebNormal w = w * (8*8010 - 3*(w-5480)) / 80100 := by
+  unfold ebNormal
+  rw [show 8*(13490-w)+5*(w-5480) = 8*8010 - 3*(w-5480) by omega]
+theorem eb_first_equation (w : Nat) (lo : 5480 ≤ w) (hi : w ≤ 12120) :
+    ebFirstNum w = w * (16*6640 - 7*(w-5480)) := by
+  unfold ebFirstNum
+  rw [show 16*(12120-w) + 9*(w-5480) = 16*6640 - 7*(w-5480) by omega]
+theorem eb_second_equation (w : Nat) : ebSecondNum w / 132800 = w / 20 + 4848 := by
+  unfold ebSecondNum
+  omega
+theorem eb_round_later (w : Nat) :
+    ebSenior w = min (ebFirstNum w) (ebSecondNum w) / 132800 := by
+  unfold ebSenior
+  omega
+theorem eb_crossover_identity (w : Nat) (lo : 5480 ≤ w) (hi : w ≤ 12120) :
+    (ebFirstNum w : Int) - ebSecondNum w =
+      (12120 - (w : Int)) * (7*(w : Int) - 53120) := by
+  unfold ebFirstNum ebSecondNum
+  simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_sub hi, Int.natCast_sub lo]
+  grind
+theorem eb_first_below (w : Nat) (lo : 5480 ≤ w) (hi : w ≤ 7588) :
+    ebFirstNum w < ebSecondNum w := by
+  have h := eb_crossover_identity w lo (by omega)
+  have neg : (12120 - (w : Int)) * (7*(w : Int) - 53120) < 0 :=
+    Int.mul_neg_of_pos_of_neg (by omega) (by omega)
+  omega
+theorem eb_second_below (w : Nat) (lo : 7589 ≤ w) (hi : w < 12120) :
+    ebSecondNum w < ebFirstNum w := by
+  have h := eb_crossover_identity w (by omega) (by omega)
+  have pos : 0 < (12120 - (w : Int)) * (7*(w : Int) - 53120) :=
+    Int.mul_pos (by omega) (by omega)
+  omega
+theorem eb_lower_start (a : Nat) : ebDaily a 5480 = 4384 := by
+  have lim := eb_limit_age a
+  have v : ebWage a 5480 = 5480 := by unfold ebWage; omega
+  unfold ebDaily
+  rw [v]
+  unfold ebRate
+  split <;> first | omega | (split <;> rfl)
+theorem eb_upper_meet : ebFirstNum 12120 = ebSecondNum 12120 ∧ ebSenior 12120 = 5454 := by decide
+theorem eb_normal_meet : ebNormal 13490 = 13490 / 2 ∧ ebNormal 13490 = 6745 := by decide
+theorem eb_one_off (a w : Nat) (h : 65 ≤ a) : ebDaily a w = ebDaily 29 w := by
+  have v : ebCeil a = ebCeil 29 := by unfold ebCeil; repeat' first | omega | split
+  unfold ebDaily ebWage ebRate
+  rw [v]
+  simp [show ¬ a < 65 by omega]
+theorem eb_six_floor (n : Nat) : ebFixed n = n / 180 := by
+  unfold ebFixed ebCent
+  omega
+theorem eb_month_floor (n : Nat) : ebFixed (6*n) = n / 30 := by
+  rw [eb_six_floor]
+  omega
+theorem eb_guarantee (x y d : Nat) :
+    ebGuarantee x y d ≤ ebMixed x y d ∧ ebFixed (x+y) ≤ ebMixed x y d := by
+  unfold ebMixed
+  omega
+theorem eb_proportion (n d : Nat) (positive : 0 < n) :
+    (n * 180 * 7 ≤ n * d * 10) ↔ 126 ≤ d := by
+  rw [Nat.mul_assoc, Nat.mul_assoc, Nat.mul_le_mul_left_iff positive]
+  omega
+theorem eb_yen_interval (x y : Nat) (h : 0 < y) :
+    y * (x/y) ≤ x ∧ x < y * (x/y+1) := by
+  exact ⟨Nat.mul_div_le x y, Nat.lt_mul_div_succ x h⟩
+theorem eb_examples : ebDaily 29 6666 = 5036 ∧ ebDaily 59 10000 = 6307 ∧
+    ebDaily 60 10000 = 5348 ∧ ebDaily 65 20000 = 7450 := by decide
+theorem eb_hourly_example : ebMixed 600000 600000 100 = 7533 ∧ ebDaily 63 7533 = 5211 := by decide
+
 end JapanLaw

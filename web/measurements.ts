@@ -847,6 +847,18 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  jobdaily: {
+    jobDaily: ['基本手当日額', '円'],
+    seniorDaily: ['一時金の1日相当額', '円'],
+    rawWage: ['上下限適用前の賃金日額', '円'],
+    wageLimit: ['年齢別の賃金日額上限', '円'],
+    usedWage: ['計算に使った賃金日額', '円'],
+    standardWage: ['6か月の原則額', '円'],
+    guaranteedWage: ['日給等の最低保障', '円'],
+    firstDaily: ['逓減式の額', '円'],
+    secondDaily: ['5％と加算額の式', '円'],
+    sixTotal: ['対象6か月の賃金', '円'],
+  },
   rejob: {
     rejobYen: ['再就職手当の試算', '円'],
     rejobRate: ['残日数による支給率', '%'],

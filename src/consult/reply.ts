@@ -35,6 +35,7 @@ import { smallNumbers } from './numbers.ts'
 import { japanDay, optionsFor } from './options.ts'
 import { weekReplies, shiftMinutes } from './week-inputs.ts'
 import { weekNames, type WeekKey } from '../rules/week-overtime.ts'
+import { basicReplies, basicReply } from './basic-inputs.ts'
 import { rejobReplies, rejobReply } from './reemployment-inputs.ts'
 import { payMinutes, payReplies, payYen } from './pay-inputs.ts'
 import { yenAmount } from './plan/salary-input.ts'
@@ -120,6 +121,13 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
+    if (
+      rule.id === 'jobdaily' &&
+      key === 'basis' &&
+      facts.monthlyWage !== undefined &&
+      /^(?:はい|はい、同じ|同じ|ずっと同じ|変わりません)$/.test(s)
+    )
+      v = 'month'
     if (v === undefined) v = licenceElapsed(rule.id, key, s)
     if (v === undefined && renewalAgeField(rule.id, key)) v = renewalAgeReply(key, s)
     if (v === undefined && rule.id === 'crashyears' && key === 'elapsed') v = certificatePeriod(s)
@@ -128,6 +136,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
+      basicReplies[rule.id + '.' + key] ??
       rejobReplies[rule.id + '.' + key] ??
       weekReplies[rule.id + '.' + key] ??
       payReplies[rule.id + '.' + key] ??
@@ -221,6 +230,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     )
       s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
     if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')
+    if (rule.id === 'jobdaily') s = basicReply(key, s)
     if (rule.id === 'rejob') s = rejobReply(key, s)
     if (rule.id === 'weekextra' && unit === '分') {
       s = s

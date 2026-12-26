@@ -459,3 +459,18 @@ export function publishedPage(url: string, bytes: Buffer) {
   }
   return createHash('sha256').update(body, 'latin1').digest('hex')
 }
+
+// The Nakano NHI page was observed alternating between these two exact
+// responses. The complete diff was confined to the suggested-links block.
+// Do not skip any markup when an unseen version appears.
+export const nakanoEnrollment = 'https://www.city.tokyo-nakano.lg.jp/kurashi/hoken/tetsuduki/kanyu.html'
+const enrollmentVersions = new Set([
+  '30836/fc2205416cbdf4497ef7d46222dd589db56cf47c8e558b9ce389827d1a64d9b9',
+  '31691/071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3',
+])
+export function reviewedEnrollment(a: Fingerprint & { url: string }, b: Fingerprint & { url: string }) {
+  return (
+    a.sha256 !== b.sha256 &&
+    [a, b].every((x) => x.url === nakanoEnrollment && enrollmentVersions.has(x.bytes + '/' + x.sha256))
+  )
+}

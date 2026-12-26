@@ -2302,6 +2302,380 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const dailyExamples: ConsultExample[] = [
+  {
+    question: '年収5000万のそれぞれの税金と失業手当はいくら？月給30万円、離職時35歳',
+    expected: ['salary', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 35,
+        statedWage: null,
+        monthlyWage: 300000,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '40歳で会社を辞めた、賃金日額5,000円。基本手当と再就職手当の金額は？所定90日、残り90日',
+    expected: ['jobdaily', 'rejob'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 40,
+        statedWage: 5000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+      rejob: { applicability: null, benefitDays: 90, daysLeft: 90, jobDaily: null, lossAge: null },
+    },
+  },
+  {
+    question:
+      '基本手当の日額と再就職手当を試算したい。40歳のときに退職、賃金日額5000円、所定給付日数270日、支給残日数178日',
+    expected: ['jobdaily', 'rejob'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 40,
+        statedWage: 5000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+      rejob: { applicability: null, benefitDays: 270, daysLeft: 178, jobDaily: null, lossAge: null },
+    },
+  },
+  {
+    question: '失業給付の所定給付日数と日額を確認したい',
+    expected: ['jobdays', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '失業保険の待期期間と基本手当日額は？賃金日額17,000円。29歳で退職',
+    expected: ['jobwait', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 29,
+        statedWage: 17000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '失業手当の受給条件と金額は？月給20万円です',
+    expected: ['jobqual', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: 200000,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '失業給付の受給資格と待期期間と給付日数と日額、全部教えて',
+    expected: ['jobqual', 'jobwait', 'jobdays', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question:
+      '月給と日給の混合給、6か月の賃金総額120万円、うち月給部分60万円。労働日数100日で離職時63歳。基本手当の試算と国民年金保険料を教えて',
+    expected: ['jobdaily', 'pensionfee'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 63,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: 1200000,
+        basisDays: 100,
+        fixedWages: 600000,
+      },
+    },
+  },
+  {
+    question:
+      '離職時60歳、時給制で6か月の賃金総額120万円、労働日数100日。基本手当はいくら？東京都の最低賃金も調べたい',
+    expected: ['jobdaily', 'wage'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 60,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: 1200000,
+        basisDays: 100,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '高年齢求職者給付金は何日分？1日いくら？70歳で退職、月給30万です',
+    expected: ['jobsenior', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 70,
+        statedWage: null,
+        monthlyWage: 300000,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '雇用保険の基本手当日額と受給資格を確認。離職時は29歳、賃金日額は17,000円です',
+    expected: ['jobdaily', 'jobqual'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 29,
+        statedWage: 17000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '雇用保険の加入条件と、失業した時の基本手当の金額を教えて',
+    expected: ['jobcover', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '法定時間外の割増賃金を月給制で計算したい。失業したら基本手当は1日いくら？',
+    expected: ['paymonth', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除はいくら？あと、離職時60歳の失業手当はいくら？月給30万円です',
+    expected: ['medcost', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 60,
+        statedWage: null,
+        monthlyWage: 300000,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '失業手当の金額と受給条件は？月給20万ではなく30万円、離職時35歳です',
+    expected: ['jobdaily', 'jobqual'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '手取り20万円、60歳で退職。失業保険はいくらもらえる？待期は何日？',
+    expected: ['jobdaily', 'jobwait'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: 60,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万円の税金を教えて。失業保険の給付率も知りたい',
+    expected: ['salary', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '自転車の青切符は何歳から？失業給付の日額計算もお願いします',
+    expected: ['blueticket', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question:
+      '雇用保険の被保険者期間は1か月として数えられる？月給制で6か月の賃金総額150万円、47歳で離職。基本手当日額は？',
+    expected: ['jobmonth', 'jobdaily'],
+    fields: {
+      jobdaily: {
+        basis: 'six',
+        basicAge: 47,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: 1500000,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '短時間労働者に該当。6か月の賃金合計120万円。失業保険の給付額と所定給付日数を確認したい',
+    expected: ['jobdaily', 'jobdays'],
+    fields: {
+      jobdaily: {
+        basis: 'short',
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: 1200000,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '基本手当の日額と待期を知りたい。64歳で離職、賃金日額は７，５８９円です',
+    expected: ['jobdaily', 'jobwait'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 64,
+        statedWage: 7589,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question: '失業手当の金額は？別の人の再就職手当も計算したい',
+    expected: ['jobdaily', 'rejob'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+      rejob: { applicability: null, benefitDays: null, daysLeft: null, jobDaily: null, lossAge: null },
+    },
+  },
+  {
+    question: '失業手当の日額の試算と給与の確定申告義務を確認',
+    expected: ['jobdaily', 'payfile'],
+    fields: {
+      jobdaily: {
+        basis: null,
+        basicAge: null,
+        statedWage: null,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+    },
+  },
+  {
+    question:
+      '再就職手当の金額を知りたい。基本手当の日額も試算して。40歳の時に離職。基本手当日額4,000円、賃金日額5,000円',
+    expected: ['jobdaily', 'rejob'],
+    fields: {
+      jobdaily: {
+        basis: 'daily',
+        basicAge: 40,
+        statedWage: 5000,
+        monthlyWage: null,
+        sixWages: null,
+        basisDays: null,
+        fixedWages: null,
+      },
+      rejob: { applicability: null, benefitDays: null, daysLeft: null, jobDaily: 4000, lossAge: null },
+    },
+  },
+]
+
 export const rejobExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と再就職手当の金額は？基本手当日額4000円、所定90日で残り90日',
@@ -10872,6 +11246,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...dailyExamples,
   ...rejobExamples,
   ...weekExamples,
   ...payMonthExamples,

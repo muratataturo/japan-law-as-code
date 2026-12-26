@@ -1,17 +1,17 @@
 {
-  "engineId": "eb2d78d4b6bcf37d177ba90b4939230736b4281a98b6d294f66b5c0c9d9bc63d",
-  "overall": 11527861,
+  "engineId": "de911315e2c8a5ad57ae8e88cd852ea09669dd99dd4160a9ef4693e9e1a1d8d2",
+  "overall": 11680142,
   "counts": {
     "unmet": 2564417,
     "met": 3517748,
-    "review": 448118,
-    "missing": 28285,
-    "invalid": 338379,
-    "calculated": 4630914
+    "review": 448736,
+    "missing": 28314,
+    "invalid": 338493,
+    "calculated": 4782434
   },
-  "examples": 3510,
-  "exampleDigest": "443729339328721031c141408e58df6da6820a347257eb735d3c5be07ad28c9e",
-  "scenariosHash": "1039ba9533e9de1fafda43b0380f8b2efa1e483ddd408ef0d4d9474c6c597084",
+  "examples": 3564,
+  "exampleDigest": "b2d66d9969621e8a47f1c88107f1b9bf998b150e0598498b6d5ac5cbe5a0fecb",
+  "scenariosHash": "c648f02ce0be3adb5b339b349257c5a8c4964a6fbdc3bf651d70dc7f142386f8",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,42 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "jobdaily",
+      "source": "checks/basic-benefit.ts",
+      "method": "年齢区分の両端で賃金日額を1円ずつ走査。区間両端の給付率から内挿し、60〜64歳はもう一つの式とも比較する。月給・日給・月給と日給の混合、労働日数、端数と入力誤りをBigIntで検査",
+      "rows": 152281,
+      "counts": {
+        "calculated": 151520,
+        "invalid": 114,
+        "missing": 29,
+        "review": 618
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 18402,
+        "missing": 18412,
+        "review": 151617
+      },
+      "sequenceHash": "4dd457025ee8e9bb81b41b4642057b465ba01ea3c45f785bddde6118a8ec271f",
+      "refs": [
+        "employment.14.1",
+        "employment.16.1",
+        "employment.16.2",
+        "employment.17.1",
+        "employment.17.2",
+        "employment.17.3",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.18.3",
+        "employment.37_4.1",
+        "employment.37_4.2",
+        "employmentRules.28_3.1",
+        "employmentRules.28_3.2",
+        "employmentRules.28_5.1",
+        "publicRound.2.1"
       ]
     },
     {

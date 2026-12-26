@@ -34,6 +34,12 @@ export function rejobRequest(input: string) {
     const before = part.slice(0, found.index)
     if (notBonus.test(part) || /就業促進定着手当.{0,12}(?:もらった後|もらう前|受給後)/.test(part)) continue
     const pair = /(?:再就職手当[とや、・]就業促進定着手当|就業促進定着手当[とや、・]再就職手当)/.test(part)
+    if (
+      /^[とや・、](?:失業(?:保険|手当|給付)|基本手当)(?:の|を|は|って|が|も|それぞれ){0,2}(?:いくら|何円|金額|支給額|額|計算|試算)/.test(
+        after,
+      )
+    )
+      return found[0]
     if (pair && /(?:の|それぞれ|両方の)(?:いくら|何円|金額|支給額|額|計算|試算)/.test(part)) return found[0]
     if (
       (bonusCap.test(part) || bonusBalance.test(part)) &&

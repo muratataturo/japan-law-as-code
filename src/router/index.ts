@@ -8,6 +8,7 @@ import { cargoIds, cargoRequests } from './cargo.ts'
 import { copiesIds, copiesRequests } from './copies.ts'
 import { employerIds, employerRequests } from './employer.ts'
 import { occupationIds, occupationRequests } from './occupation.ts'
+import { basicRequest } from './basic-benefit.ts'
 import { rejobRequest } from './reemployment.ts'
 import { workTimeRequest } from './work-time.ts'
 import { expenseRequest, expenseIds } from './health-expenses.ts'
@@ -103,6 +104,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const occupation = contextual ? occupationRequests(question.slice(0, 300)) : undefined
   const timeRules = contextual ? workTimeRequest(question.slice(0, 300)).rules : undefined
   const payMonth = timeRules?.get('paymonth')
+  const jobdaily = contextual ? basicRequest(question.slice(0, 300)) : undefined
   const rejob = contextual ? rejobRequest(question.slice(0, 300)) : undefined
   const expenses = contextual ? expenseRequest(question.slice(0, 300)).rules : undefined
   const wardens = contextual ? wardenRequests(question.slice(0, 300)) : undefined
@@ -148,6 +150,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         copies?.get(id) ??
         employer?.get(id) ??
         occupation?.get(id) ??
+        (id === 'jobdaily' ? jobdaily : undefined) ??
         (id === 'rejob' ? rejob : undefined) ??
         (id === 'paymonth' ? payMonth : id === 'weekextra' ? timeRules?.get('weekextra') : undefined) ??
         expenses?.get(id) ??
@@ -215,6 +218,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         return false
       if (contextual && x.id === 'weekextra' && !timeRules?.has('weekextra') && text !== ruleTitles.get(x.id))
         return false
+      if (contextual && x.id === 'jobdaily' && !jobdaily && text !== ruleTitles.get(x.id)) return false
       if (contextual && x.id === 'rejob' && !rejob && text !== ruleTitles.get(x.id)) return false
       if (contextual && x.id === 'paymonth' && !payMonth && text !== ruleTitles.get(x.id)) return false
       if (expenses && expenseIds.has(x.id) && !expenses.has(x.id) && text !== ruleTitles.get(x.id))

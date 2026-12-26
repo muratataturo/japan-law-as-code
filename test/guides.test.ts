@@ -16,6 +16,8 @@ import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 const examples: Record<string, string> = {
   'job-health': '失業手当と健康保険の傷病手当金を同時にもらえる？',
   'job-bonus-paid': '再就職手当が振り込まれるのはいつですか？',
+  'job-card-pay': '賃金日額と基本手当日額の違いは？',
+  'job-daily-limits': '基本手当日額の上限と下限は？',
   'job-bonus-cap': '再就職手当の日額の上限は？',
   'job-bonus-days': '再就職手当の支給残日数の数え方を教えて',
   'job-bonus-file': '再就職手当の申請期限と提出書類は？',

@@ -169,7 +169,7 @@ test('計算できる相談に不足した理由が埋もれない。年収や�
 const read = async (v: VolumeEntry) => parseVolume(readFileSync(volumePath(v), 'utf8'))
 test('案内に表示した期限・起点と但し書きを保存し、説明・出典・日付の改変を検出', async () => {
   let count = 0
-  assert.equal(Object.keys(jobAdvice).length, 31)
+  assert.equal(Object.keys(jobAdvice).length, 33)
   for (const [id, g] of Object.entries(jobAdvice)) {
     const timing = jobTiming(id)
     const record = await guideRecord(id, read)
