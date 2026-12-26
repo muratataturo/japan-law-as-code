@@ -268,3 +268,14 @@ test('支給決定は申請と起点が異なる。上限を引用した計算�
     assert.ok(ref.rules.includes('rejob'))
   }
 })
+
+test('率だけの経路で画面が求めない日額を直接渡した場合も、不正値を無視しない', async () => {
+  const entry = { applicability: 'rate', benefitDays: 90, daysLeft: 60, jobDaily: 0 }
+  assert.equal(progress(start(r, '', { ...plain, applicability: 'rate' })).stage, 'ready')
+  const d = decide('rejob', entry)
+  assert.equal(d.status, 'invalid')
+  assert.deepEqual(d.values, {})
+  const receipt = await issue('rejob', entry, engineId)
+  assert.equal(receipt.record.decision.status, 'invalid')
+  assert.equal(await replay(receipt, engineId), 'match')
+})

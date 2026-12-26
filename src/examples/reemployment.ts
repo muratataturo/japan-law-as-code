@@ -468,10 +468,10 @@ export const reemploymentExamples = [
   {
     ...e(
       id,
-      'unused',
-      '日額が不要な経路でも不正な入力を拒む',
+      'zero',
+      '金額の試算で基本手当日額に0円を指定',
       'invalid',
-      { applicability: 'rate', benefitDays: 90, daysLeft: 60, jobDaily: 0 },
+      { applicability: 'standard', benefitDays: 90, daysLeft: 60, jobDaily: 0 },
       'invalid',
       {},
     ),
