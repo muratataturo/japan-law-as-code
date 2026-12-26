@@ -14,7 +14,7 @@ test('複合質問の検査。期待値は手作業の入力と照合し、過�
   assert.equal(checkedQuestions, 818)
   assert.equal(fields, 4500)
   assert.equal(warnings, 43)
-  assert.equal(rows.flatMap((r) => r.fieldChecks).filter((c) => c.expected === null).length, 3558)
+  assert.equal(rows.flatMap((r) => r.fieldChecks).filter((c) => c.expected === null).length, 3560)
   assert.equal(rows.filter((r) => r.expectedGross === null).length, 21)
   assert.equal(rows.length, 1229)
   assert.ok(rows.every((r) => r.parts.length >= 1 && r.parts.every((p) => p.first || p.proposed.length)))

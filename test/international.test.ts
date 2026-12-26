@@ -211,3 +211,16 @@ test('画面が後続項目を省いても、直接渡された不正値は拒�
   assert.equal(multiple.status, 'unmet')
   for (const word of ['縦45mm', '6か月以内', '裏面']) assert.ok(multiple.detail.includes(word))
 })
+
+test('複合相談で縦だけで不適合と判定できても、質問に横があれば両方の長さを記録する', () => {
+  for (const [question, height, width] of [
+    ['準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mm・横24mmでもいい？', 30, 24],
+    ['国際免許の写真は縦35mm・横45mmでいい？原付免許だけで申請できる？', 35, 45],
+  ] as const) {
+    const entry = begin(question)
+    assert.equal(entry.kind, 'plan')
+    const d = entry.plan.items.find((x) => x.session.rule.id === photo.id)!.session
+    assert.deepEqual(d.facts, { photoHeight: height, photoWidth: width })
+    assert.equal(progress(d).decision.status, 'unmet')
+  }
+})

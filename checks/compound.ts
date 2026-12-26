@@ -2320,11 +2320,11 @@ export const internationalExamples: ConsultExample[] = [
     },
   },
   {
-    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mm・横24mmでもいい？',
+    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mmでもいい？',
     expected: ['idpissue', 'idpphoto'],
     fields: {
       idpissue: { domesticClass: 'five', domesticState: null, alsoDrive: 'none' },
-      idpphoto: { photoHeight: 30, photoWidth: 24, photoPeriod: null, photoFace: null, photoBack: null },
+      idpphoto: { photoHeight: 30, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
     },
   },
   {
@@ -2344,10 +2344,10 @@ export const internationalExamples: ConsultExample[] = [
     },
   },
   {
-    question: '国際免許の写真は縦35mm・横45mmでいい？原付免許だけで申請できる？',
+    question: '国際免許の写真は縦35mmでいい？原付免許だけで申請できる？',
     expected: ['idpphoto', 'idpissue'],
     fields: {
-      idpphoto: { photoHeight: 35, photoWidth: 45, photoPeriod: null, photoFace: null, photoBack: null },
+      idpphoto: { photoHeight: 35, photoWidth: null, photoPeriod: null, photoFace: null, photoBack: null },
       idpissue: { domesticClass: 'excluded', domesticState: null, alsoDrive: null },
     },
   },

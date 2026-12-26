@@ -4,7 +4,7 @@ export const titles: Record<string, string> = {
   'idp-five': '準中型5t限定と国内免許用の写真',
   'idp-moto': '二輪だけで申請し写真の新しさも確認',
   'idp-tow': '普通二種に牽引を追加し撮影条件を確認',
-  'idp-orientation': '縦横の逆転と原付だけの申請',
+  'idp-orientation': '縦35mmの写真と原付だけの申請',
   'idp-expiry': '有効期間の満了と給与の税金',
   'idp-salary': '年収の税金と国内免許の有効期間',
   'idp-salary-photo': '年収と証明写真の寸法',

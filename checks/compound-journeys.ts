@@ -28,7 +28,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'idp-five',
-    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mm・横24mmでもいい？',
+    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mmでもいい？',
     cases: ['idpissue-five', 'idpphoto-domestic'],
   },
   {
@@ -43,7 +43,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'idp-orientation',
-    question: '国際免許の写真は縦35mm・横45mmでいい？原付免許だけで申請できる？',
+    question: '国際免許の写真は縦35mmでいい？原付免許だけで申請できる？',
     cases: ['idpphoto-reverse', 'idpissue-excluded'],
   },
   {
