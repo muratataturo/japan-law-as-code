@@ -291,6 +291,8 @@ test('受給資格者証、年齢別の上限と振込の案内。個別の試�
     ['基本手当日額の上限はいくらですか？', '', 'job-daily-limits'],
     ['再就職手当の計算に使う基本手当日額の上限は？', '', 'job-bonus-cap'],
     ['失業手当はいくらから課税？', '', 'job-tax'],
+    ['失業手当はいくらから課税所得になりますか', '', 'resident-exempt-income untaxed-income'],
+    ['失業給付は所得税の課税対象？確定申告は必要？', '', 'job-tax untaxed-income'],
     ['基本手当の変更前と変更後。日額の上限は？', '', 'job-daily-limits'],
     ['失業給付の金額と振込を教えて', 'jobdaily', 'job-deposit'],
     ['失業手当はいくらで、いつ振り込まれる？', 'jobdaily', 'job-deposit'],

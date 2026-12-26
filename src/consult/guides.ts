@@ -428,6 +428,9 @@ export function guidesFor(text: string) {
   const portal = portalRequest(q)
   const times = workTimeRequest(q).guides
   const matched = guides.filter((g) => {
+    // The income-tax and resident-tax guides already cover exempt benefits.
+    // Keep the separate filing procedure and re-employment questions.
+    if (g.id === 'job-tax' && cases.add.has('untaxed-income') && !/確定申告|再就職手当/.test(q)) return false
     if ('job' in g) return jobAdvice.has(g.id)
     if (
       g.id === 'notice-arrival' &&
