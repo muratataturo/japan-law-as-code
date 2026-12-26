@@ -1,17 +1,17 @@
 {
-  "engineId": "1fa9c5adaaa058b3b33a910551495faa03b7b291163749253f940988fdcf33be",
-  "overall": 11305713,
+  "engineId": "1a95198cbe892528c64898385625dbf8f3fe401a41bf39a24b27352eae281ffc",
+  "overall": 11399211,
   "counts": {
     "unmet": 2562917,
     "met": 3517748,
-    "review": 447346,
-    "missing": 24485,
-    "invalid": 301345,
-    "calculated": 4451872
+    "review": 448114,
+    "missing": 25260,
+    "invalid": 316938,
+    "calculated": 4528234
   },
-  "examples": 3436,
-  "exampleDigest": "3bb2993a2270f6f0390c369f53bb025cdd3e87ee18012ac1ec689c885208c4f2",
-  "scenariosHash": "f1d13b09afccea1d005e74152cc35620d36aed74c1ca866ca71ef89776191e52",
+  "examples": 3466,
+  "exampleDigest": "c52c8c5c226c1c238b2d3f73b8d4801a07bd57a3acc452c228eaffa3595812bc",
+  "scenariosHash": "5ca5761262600f80e5c65f1c51110ec6cac23cadf89e1e6aea04345b0e421cd7",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,42 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "weekextra",
+      "source": "checks/week-overtime.ts",
+      "method": "各日を8時間で切った合計と勤務総分の差、休日を除く40時間超の大きい方を独立に求め、全曜日の法定休日、日・週の前後1分と欠落・保留を照合",
+      "rows": 93498,
+      "counts": {
+        "calculated": 76362,
+        "invalid": 15593,
+        "missing": 775,
+        "review": 768
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 4,
+        "missing": 91585,
+        "review": 92053
+      },
+      "sequenceHash": "4fc57dae958a98f8acee6d19d4495c189649e611ad3ec5e1dc4e12086653335a",
+      "refs": [
+        "labor.32.1",
+        "labor.32.2",
+        "labor.32_2.1",
+        "labor.32_3.1",
+        "labor.32_4.1",
+        "labor.32_5.1",
+        "labor.34.1",
+        "labor.35.1",
+        "labor.35.2",
+        "labor.37.1",
+        "labor.38.1",
+        "labor.40.1",
+        "labor.41.1",
+        "labor.41_2.1",
+        "workrules.25_2.1"
       ]
     },
     {

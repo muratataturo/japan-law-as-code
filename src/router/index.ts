@@ -100,7 +100,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const copies = contextual ? copiesRequests(question.slice(0, 300)) : undefined
   const employer = contextual ? employerRequests(question.slice(0, 300)) : undefined
   const occupation = contextual ? occupationRequests(question.slice(0, 300)) : undefined
-  const payMonth = contextual ? workTimeRequest(question.slice(0, 300)).rules.get('paymonth') : undefined
+  const timeRules = contextual ? workTimeRequest(question.slice(0, 300)).rules : undefined
+  const payMonth = timeRules?.get('paymonth')
   const expenses = contextual ? expenseRequest(question.slice(0, 300)).rules : undefined
   const wardens = contextual ? wardenRequests(question.slice(0, 300)) : undefined
   const tickets = contextual ? ticketRequests(question.slice(0, 300)) : undefined
@@ -145,7 +146,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         copies?.get(id) ??
         employer?.get(id) ??
         occupation?.get(id) ??
-        (id === 'paymonth' ? payMonth : undefined) ??
+        (id === 'paymonth' ? payMonth : id === 'weekextra' ? timeRules?.get('weekextra') : undefined) ??
         expenses?.get(id) ??
         wardens?.get(id) ??
         tickets?.get(id) ??
@@ -208,6 +209,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         x.id === 'blueticket' &&
         !/(?:何歳|何才|対象年齢|年齢条件|年齢の条件|年齢も)/.test(question)
       )
+        return false
+      if (contextual && x.id === 'weekextra' && !timeRules?.has('weekextra') && text !== ruleTitles.get(x.id))
         return false
       if (contextual && x.id === 'paymonth' && !payMonth && text !== ruleTitles.get(x.id)) return false
       if (expenses && expenseIds.has(x.id) && !expenses.has(x.id) && text !== ruleTitles.get(x.id))

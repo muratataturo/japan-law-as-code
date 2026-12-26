@@ -646,6 +646,15 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareWeekExtra : IO Unit := do
+  for m in [0,1,419,420,479,480,481,540,600,1440] do
+    for x in [0,1,419,420,479,480,481,540,600,1440] do
+      for s in [0,1,179,180,479,480,481,600,1440] do
+        for h in [0,1,240,480,481,1440] do
+          let days := [m,x,x,x,x,s]
+          emit "weekextra" [m,x,s,h,days.sum+h,days.sum,shiftDaily days,shiftWeekly days,
+            shiftLegal days,shiftOrdinary days]
+
 def compareMonthPay : IO Unit := do
   for b in [1,170000,192000,240000,300000,50000000] do
     for (year,m) in [(false,9600),(false,10200),(true,115200),(true,115201),(true,527040)] do
@@ -666,6 +675,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareWeekExtra
   compareMonthPay
   let [path, calendarPath] := args | throw (IO.userError "Expected two input paths")
   compareRoad

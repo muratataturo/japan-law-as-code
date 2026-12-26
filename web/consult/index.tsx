@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { WeekAnswer, WeekResult, type WeekEntries } from './week.tsx'
 import { PayBreakdown, PayNext } from './month-pay.tsx'
 import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
@@ -438,6 +439,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <WeekResult facts={session.facts} decision={decision} />
       <PayBreakdown facts={session.facts} decision={decision} />
       <AverageResult facts={session.facts} decision={decision} change={change} />
       <LectureResult facts={session.facts} decision={decision} change={change} />
@@ -602,6 +604,19 @@ function Single({
     if (session.editing)
       set({ ...conversation, current: { kind: 'dialog', session: { ...session, editing: key } } })
     else change({ ...session, editing: key })
+  }
+  function replyWeek(entries: WeekEntries) {
+    if (!session || session.rule.id !== 'weekextra' || !entries.length) return
+    if (plan) {
+      update(
+        entries.reduce((current, [key, value]) => respond(current, key, value), plan),
+        !!session.editing,
+      )
+    } else {
+      const next = entries.reduce((current, [key, value]) => answer(current, key, value), session)
+      if (session.editing) set({ current: { kind: 'dialog', session: next }, past })
+      else change(next)
+    }
   }
   function reply(value?: Scalar) {
     if (!session || !step?.key) return
@@ -1198,30 +1213,37 @@ function Single({
                       <PairNote gross={plan.compareGross} />
                     )}
                     {step.stage === 'question' ? (
-                      <Response
-                        key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
+                      <WeekAnswer
+                        key={[session.rule.id, step.key, past.length, session.editing].join('-')}
                         session={session}
-                        giftGuide={giftCandidate ? () => setGiftOpen(true) : undefined}
-                        offer={
-                          plan && pair
-                            ? { amounts: pair, start: (mode) => update(startComparison(plan, mode)) }
-                            : undefined
-                        }
-                        preview={
-                          plan && canPreviewSalary(plan) ? () => update(previewSalary(plan)) : undefined
-                        }
                         id={step.key}
-                        references={step.decision.refs}
-                        open={setArticle}
-                        reply={reply}
-                        edit={edit}
-                        cancel={back}
-                        problem={
-                          step.decision.status === 'invalid'
-                            ? { detail: step.decision.detail, keys: step.decision.fieldsToCheck ?? [] }
-                            : undefined
-                        }
-                      />
+                        apply={replyWeek}
+                      >
+                        <Response
+                          key={session.rule.id + '-' + step.key + '-' + past.length + '-' + session.editing}
+                          session={session}
+                          giftGuide={giftCandidate ? () => setGiftOpen(true) : undefined}
+                          offer={
+                            plan && pair
+                              ? { amounts: pair, start: (mode) => update(startComparison(plan, mode)) }
+                              : undefined
+                          }
+                          preview={
+                            plan && canPreviewSalary(plan) ? () => update(previewSalary(plan)) : undefined
+                          }
+                          id={step.key}
+                          references={step.decision.refs}
+                          open={setArticle}
+                          reply={reply}
+                          edit={edit}
+                          cancel={back}
+                          problem={
+                            step.decision.status === 'invalid'
+                              ? { detail: step.decision.detail, keys: step.decision.fieldsToCheck ?? [] }
+                              : undefined
+                          }
+                        />
+                      </WeekAnswer>
                     ) : (
                       <Closing
                         comparison={

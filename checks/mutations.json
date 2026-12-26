@@ -1,5 +1,1963 @@
 [
   {
+    "file": "week-overtime",
+    "title": "1日の上限を1分広げる",
+    "before": "    1440,",
+    "after": "    1441,",
+    "caught": [
+      "weekextra-long"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-long",
+        "rule": "weekextra",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "1日の上限ちょうどを除く",
+    "before": "    1440,",
+    "after": "    1439,",
+    "caught": [
+      "weekextra-upper"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-upper",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 1440,
+            "actual": null
+          },
+          {
+            "key": "dayExtra",
+            "expected": 960,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 960,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "勤務なしの0分を拒否する",
+    "before": "    0,\n    1440,",
+    "after": "    1,\n    1440,",
+    "caught": [
+      "weekextra-swap",
+      "weekextra-scheduled",
+      "weekextra-variable",
+      "weekextra-long-days",
+      "weekextra-daily",
+      "weekextra-short",
+      "weekextra-wed",
+      "weekextra-sun",
+      "weekextra-holiday",
+      "weekextra-six",
+      "weekextra-zero",
+      "weekextra-before-day",
+      "weekextra-exact-day",
+      "weekextra-above-day",
+      "weekextra-before-week",
+      "weekextra-exact-week",
+      "weekextra-above-week",
+      "weekextra-two-minutes",
+      "weekextra-equal",
+      "weekextra-upper",
+      "weekextra-incomplete"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-swap",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 2880,
+            "actual": null
+          },
+          {
+            "key": "dayExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 480,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": null
+          },
+          {
+            "key": "holidayWork",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-scheduled",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 480,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-variable",
+        "rule": "weekextra",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "weekextra-long-days",
+        "rule": "weekextra",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "weekextra-daily",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 2700,
+            "actual": null
+          },
+          {
+            "key": "dayExtra",
+            "expected": 300,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-short",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 2265,
+            "actual": null
+          },
+          {
+            "key": "dayExtra",
+            "expected": 105,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 105,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 2160,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "holidayWork",
+            "expected": 600,
+            "actual": null
+          },
+          {
+            "key": "all",
+            "expected": 3000,
+            "actual": null
+          },
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-sun",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 300,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": null
+          },
+          {
+            "key": "holidayWork",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-holiday",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "holidayWork",
+            "expected": 600,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-six",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 120,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 120,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-zero",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "holidayWork",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "normal",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-before-day",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 479,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-exact-day",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 480,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-day",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-before-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 2399,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-exact-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-equal",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "holidayWork",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-upper",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 1440,
+            "actual": null
+          },
+          {
+            "key": "dayExtra",
+            "expected": 960,
+            "actual": null
+          },
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "legalExtra",
+            "expected": 960,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "weekextra-incomplete",
+        "rule": "weekextra",
+        "status": {
+          "expected": "missing",
+          "actual": "invalid"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "7日すべて働いたのに法定休日の勤務なしとして集計",
+    "before": "holiday === 'none' && workdays.every",
+    "after": "false && workdays.every",
+    "caught": [
+      "weekextra-seven"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-seven",
+        "rule": "weekextra",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "法定休日に働いたと答えて0分でもそのまま集計",
+    "before": "holiday !== 'none' && f[holiday] === 0",
+    "after": "false",
+    "caught": [
+      "weekextra-conflict"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-conflict",
+        "rule": "weekextra",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "法定休日不明のとき7日間の入力を先に求める",
+    "before": "holiday === 'review' ? 'review' : applicability",
+    "after": "applicability",
+    "caught": [
+      "weekextra-unknown"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-unknown",
+        "rule": "weekextra",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "日曜の実働を落とす",
+    "before": "workdays.map((k) => f[k])",
+    "after": "workdays.slice(0,6).map((k) => f[k])",
+    "caught": [
+      "weekextra-both",
+      "weekextra-sun"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "all",
+            "expected": 3120,
+            "actual": 2880
+          },
+          {
+            "key": "counted",
+            "expected": 2880,
+            "actual": 2640
+          },
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 300
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2340
+          }
+        ]
+      },
+      {
+        "id": "weekextra-sun",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 300,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "法定休日を日曜に固定",
+    "before": "holiday === 'none' ? 0 : f[holiday]",
+    "after": "holiday === 'none' ? 0 : f.sun",
+    "caught": [
+      "weekextra-wed",
+      "weekextra-holiday",
+      "weekextra-equal"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holidayWork",
+            "expected": 600,
+            "actual": 0
+          },
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": 3000
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-holiday",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": 600
+          },
+          {
+            "key": "normal",
+            "expected": 0,
+            "actual": 600
+          },
+          {
+            "key": "holidayWork",
+            "expected": 600,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-equal",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "holidayWork",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": 2401
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "法定休日も週40時間に算入",
+    "before": "all - holidayWork",
+    "after": "all",
+    "caught": [
+      "weekextra-both",
+      "weekextra-wed",
+      "weekextra-holiday",
+      "weekextra-equal"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 2880,
+            "actual": 3120
+          },
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 420
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 720
+          }
+        ]
+      },
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": 3000
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-holiday",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 0,
+            "actual": 600
+          },
+          {
+            "key": "normal",
+            "expected": 0,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-equal",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "counted",
+            "expected": 2400,
+            "actual": 2401
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "法定休日にも日超過を重ねる",
+    "before": "k !== holiday && f[k] > 480",
+    "after": "f[k] > 480",
+    "caught": [
+      "weekextra-wed",
+      "weekextra-holiday"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 120
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2280
+          }
+        ]
+      },
+      {
+        "id": "weekextra-holiday",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 0,
+            "actual": -120
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "1日8時間1分の超過を見逃す",
+    "before": "f[k] > 480",
+    "after": "f[k] > 481",
+    "caught": [
+      "weekextra-above-day",
+      "weekextra-two-minutes"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-above-day",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "日超過を1分多く取る",
+    "before": "daily.map((k) => f[k] - 480",
+    "after": "daily.map((k) => f[k] - 479",
+    "caught": [
+      "weekextra-scheduled",
+      "weekextra-both",
+      "weekextra-daily",
+      "weekextra-short",
+      "weekextra-above-day",
+      "weekextra-two-minutes",
+      "weekextra-upper"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-scheduled",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 60,
+            "actual": 61
+          },
+          {
+            "key": "legalExtra",
+            "expected": 60,
+            "actual": 61
+          },
+          {
+            "key": "normal",
+            "expected": 480,
+            "actual": 479
+          }
+        ]
+      },
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 300,
+            "actual": 305
+          },
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 175
+          }
+        ]
+      },
+      {
+        "id": "weekextra-daily",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 300,
+            "actual": 305
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 305
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2395
+          }
+        ]
+      },
+      {
+        "id": "weekextra-short",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 105,
+            "actual": 106
+          },
+          {
+            "key": "legalExtra",
+            "expected": 105,
+            "actual": 106
+          },
+          {
+            "key": "normal",
+            "expected": 2160,
+            "actual": 2159
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-day",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-upper",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dayExtra",
+            "expected": 960,
+            "actual": 961
+          },
+          {
+            "key": "legalExtra",
+            "expected": 960,
+            "actual": 961
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "週の再計算から日超過を引かず二重計上",
+    "before": "const net = counted - dayExtra",
+    "after": "const net = counted",
+    "caught": [
+      "weekextra-scheduled",
+      "weekextra-both",
+      "weekextra-daily",
+      "weekextra-short",
+      "weekextra-two-minutes"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-scheduled",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 480,
+            "actual": 540
+          }
+        ]
+      },
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 480
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 780
+          }
+        ]
+      },
+      {
+        "id": "weekextra-daily",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": 300
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-short",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 2160,
+            "actual": 2265
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "週40時間1分を超過なしとする",
+    "before": "net - 2400",
+    "after": "net - 2401",
+    "caught": [
+      "weekextra-swap",
+      "weekextra-both",
+      "weekextra-sun",
+      "weekextra-six",
+      "weekextra-above-week",
+      "weekextra-two-minutes"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-swap",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 480,
+            "actual": 479
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 479
+          }
+        ]
+      },
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 179
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 479
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2401
+          }
+        ]
+      },
+      {
+        "id": "weekextra-sun",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 300,
+            "actual": 299
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 299
+          }
+        ]
+      },
+      {
+        "id": "weekextra-six",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 120,
+            "actual": 119
+          },
+          {
+            "key": "legalExtra",
+            "expected": 120,
+            "actual": 119
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "週40時間ちょうどを超過扱い",
+    "before": "net - 2400",
+    "after": "net - 2399",
+    "caught": [
+      "weekextra-swap",
+      "weekextra-both",
+      "weekextra-daily",
+      "weekextra-wed",
+      "weekextra-sun",
+      "weekextra-six",
+      "weekextra-exact-week",
+      "weekextra-above-week",
+      "weekextra-two-minutes",
+      "weekextra-equal"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-swap",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 480,
+            "actual": 481
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 481
+          }
+        ]
+      },
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 181
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 481
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2399
+          }
+        ]
+      },
+      {
+        "id": "weekextra-daily",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 301
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2399
+          }
+        ]
+      },
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2399
+          }
+        ]
+      },
+      {
+        "id": "weekextra-sun",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 300,
+            "actual": 301
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 301
+          }
+        ]
+      },
+      {
+        "id": "weekextra-six",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 120,
+            "actual": 121
+          },
+          {
+            "key": "legalExtra",
+            "expected": 120,
+            "actual": 121
+          }
+        ]
+      },
+      {
+        "id": "weekextra-exact-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2399
+          },
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "weekextra-equal",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "通常制なのに44時間制の枠を採用",
+    "before": "net - 2400",
+    "after": "net - 2640",
+    "caught": [
+      "weekextra-swap",
+      "weekextra-both",
+      "weekextra-sun",
+      "weekextra-six",
+      "weekextra-above-week",
+      "weekextra-two-minutes"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-swap",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 480,
+            "actual": 240
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 240
+          }
+        ]
+      },
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 180,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 300
+          },
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2580
+          }
+        ]
+      },
+      {
+        "id": "weekextra-sun",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 300,
+            "actual": 60
+          },
+          {
+            "key": "legalExtra",
+            "expected": 300,
+            "actual": 60
+          }
+        ]
+      },
+      {
+        "id": "weekextra-six",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 120,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 120,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-above-week",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "weekExtra",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "日と週で追加した分を合算せず片方だけ採用",
+    "before": "dayExtra + weekExtra",
+    "after": "Math.max(dayExtra,weekExtra)",
+    "caught": [
+      "weekextra-both",
+      "weekextra-two-minutes"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 300
+          }
+        ]
+      },
+      {
+        "id": "weekextra-two-minutes",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "時間外の合計に法定休日労働を加える",
+    "before": "dayExtra + weekExtra",
+    "after": "dayExtra + weekExtra + holidayWork",
+    "caught": [
+      "weekextra-both",
+      "weekextra-wed",
+      "weekextra-holiday",
+      "weekextra-equal"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 480,
+            "actual": 720
+          }
+        ]
+      },
+      {
+        "id": "weekextra-wed",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-holiday",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "weekextra-equal",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "legalExtra",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "week-overtime",
+    "title": "週で追加した時間外を通常部分に残す",
+    "before": "net - weekExtra",
+    "after": "net",
+    "caught": [
+      "weekextra-both"
+    ],
+    "differences": [
+      {
+        "id": "weekextra-both",
+        "rule": "weekextra",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "normal",
+            "expected": 2400,
+            "actual": 2580
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "month-premium",
     "title": "月ごとに異なる所定時間を年間のまま割る",
     "before": "variable ? 12 : 1",

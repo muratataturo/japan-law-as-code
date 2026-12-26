@@ -1,6 +1,7 @@
 import { parts, type Journey } from './compound-journeys.ts'
 import {
   acknowledgeReview,
+  canPreviewSalary,
   begin,
   focusTopic,
   offers,
@@ -51,6 +52,15 @@ export async function replayJourney(sample: Journey, engine: string, consult: st
       }
       if (!key || questions.includes(key) || example.facts[key] === undefined)
         throw Error('回答できない確認項目があります。' + example.id + ' ' + key)
+      // When the one-click example is offered, the individual profile
+      // button is absent. It would also fill unprovided insurance as 0.
+      if (
+        example.rule === 'salary' &&
+        key === 'profile' &&
+        example.facts[key] === 'example' &&
+        canPreviewSalary(plan)
+      )
+        throw Error('試算例と個別の回答を混在させず、画面で選べる条件を指定してください。' + example.id)
       if (
         example.rule === 'salary' &&
         key === 'profile' &&

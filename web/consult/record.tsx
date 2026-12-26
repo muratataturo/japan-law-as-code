@@ -1,3 +1,4 @@
+import { WeekResult } from './week.tsx'
 import { PayBreakdown } from './month-pay.tsx'
 import { ExpenseTable } from './expenses.tsx'
 import { TaxSumView } from './tax-sum.tsx'
@@ -91,6 +92,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
               <span>{decision.headline}</span>
             </summary>
             <p>{decision.detail}</p>
+            <WeekResult facts={facts} decision={decision} />
             <PayBreakdown facts={facts} decision={decision} />
             <dl>
               {Object.entries(rule.fields).map(([key]) => {

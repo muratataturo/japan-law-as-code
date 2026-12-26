@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　357ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　358ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3436 件のうち、出典付きは 838 件です。公的設例 61 件、公的資料を基に設定した例 722 件、公表事例を再構成した例 55 件に分かれます。残り 2598 件は独自に作成しました。出典と補足資料は計 397 点です。
-- 収録した 2521 項のうち 1153 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,305,713 件には、項目の欠落 24,485 件、入力エラー 301,345 件、個別確認 447,346 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 728 件です。TypeScript との比較は 2,770,261 行、延べ 3,011,544 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 694 種類中 694 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3466 件のうち、出典付きは 842 件です。公的設例 61 件、公的資料を基に設定した例 726 件、公表事例を再構成した例 55 件に分かれます。残り 2624 件は独自に作成しました。出典と補足資料は計 404 点です。
+- 収録した 2532 項のうち 1158 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,399,211 件には、項目の欠落 25,260 件、入力エラー 316,938 件、個別確認 448,114 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 748 件です。TypeScript との比較は 2,775,661 行、延べ 3,016,944 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 713 種類中 713 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -40,6 +40,7 @@
 | [横になれる休養室・休養所の設置人数](https://muratataturo.github.io/japan-law-as-code/#rule/liespace) | [労働安全衛生規則第618条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.618.1) | [3 / 17](#liespace) | [3,682](https://muratataturo.github.io/japan-law-as-code/#results/rule/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/liespace) |
 | [勤務中に仮眠や睡眠を取るための設備](https://muratataturo.github.io/japan-law-as-code/#rule/napspace) | [労働安全衛生規則第616条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.616.1) | [2 / 10](#napspace) | [21](https://muratataturo.github.io/japan-law-as-code/#results/rule/napspace) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/napspace) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/napspace) |
 | [立ち仕事の途中で座るためのいす](https://muratataturo.github.io/japan-law-as-code/#rule/standseat) | [労働安全衛生規則第615条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.615.1) | [1 / 9](#standseat) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standseat) |
+| [曜日別の実働と週の法定時間外労働](https://muratataturo.github.io/japan-law-as-code/#rule/weekextra) | [労働基準法第32条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.32.1) | [4 / 30](#weekextra) | [93,498](https://muratataturo.github.io/japan-law-as-code/#results/rule/weekextra) | [19](https://muratataturo.github.io/japan-law-as-code/#results/mutations/weekextra) | [20](https://muratataturo.github.io/japan-law-as-code/#results/proofs/weekextra) |
 | [月給制の残業代・休日と深夜の割増賃金](https://muratataturo.github.io/japan-law-as-code/#rule/paymonth) | [労働基準法第37条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.37.1) | [4 / 29](#paymonth) | [106,401](https://muratataturo.github.io/japan-law-as-code/#results/rule/paymonth) | [21](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paymonth) | [18](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paymonth) |
 | [倒産時の未払賃金立替払の対象](https://muratataturo.github.io/japan-law-as-code/#rule/fundcase) | [賃金の支払の確保等に関する法律第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.7.1) | [1 / 9](#fundcase) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundcase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundcase) |
 | [事実上の倒産と中小企業の範囲](https://muratataturo.github.io/japan-law-as-code/#rule/fundsize) | [賃金の支払の確保等に関する法律施行令第2条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.2.2) | [1 / 7](#fundsize) | [46,242](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundsize) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundsize) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundsize) |
@@ -1442,6 +1443,18 @@
 - 生成方法　通知に載る額が実額より多い・同じ・少ない場合、通知外の支出と実額だけを集計する
 - 各区分の件数と先頭の入力　[計算結果 2,197](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/2956)　[個別確認 2,744](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/5489)　[情報不足 3,295](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/1)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/8234)
 - Lean 照合 433 回　[med_paid_independent](../proofs/JapanLaw.lean#L4648)　[med_paid_diff](../proofs/JapanLaw.lean#L4650)　[med_paid_sample](../proofs/JapanLaw.lean#L4652)
+
+### weekextra
+
+**曜日別の実働と週の法定時間外労働**　[実装](../src/rules/week-overtime.ts#L73)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.32.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+一般の1日8時間・週40時間制、毎週1日の法定休日、1つの勤務先で、確定した同じ週の実働を集計します。休憩は除き、日をまたぐ勤務、複数の勤務先、変形制・特例は個別確認です。残業の可否や1か月の割増額は判定しません。
+
+- 公開ログ 30件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/weekextra-swap)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/weekextra-incomplete)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/weekextra-seven)
+- 出典付きの例　[週をまたぐ休日振替　先の週に土曜も8時間働く](https://muratataturo.github.io/japan-law-as-code/#logs/public/weekextra-swap)　[参照資料](https://jsite.mhlw.go.jp/okinawa-roudoukyoku/yokuaru_goshitsumon/jigyounushi/question_1_kyujitu.html)
+- 生成方法　各日を8時間で切った合計と勤務総分の差、休日を除く40時間超の大きい方を独立に求め、全曜日の法定休日、日・週の前後1分と欠落・保留を照合
+- 各区分の件数と先頭の入力　[計算結果 76,362](https://muratataturo.github.io/japan-law-as-code/#probe/weekextra/1)　[個別確認 768](https://muratataturo.github.io/japan-law-as-code/#probe/weekextra/92053)　[情報不足 775](https://muratataturo.github.io/japan-law-as-code/#probe/weekextra/91585)　[入力エラー 15,593](https://muratataturo.github.io/japan-law-as-code/#probe/weekextra/4)
+- Lean 照合 5,400 回　[shift_each](../proofs/JapanLaw.lean#L4756)　[shift_split](../proofs/JapanLaw.lean#L4757)　[shift_net](../proofs/JapanLaw.lean#L4763)　[shift_daily_bound](../proofs/JapanLaw.lean#L4766)　[shift_weekly_exact](../proofs/JapanLaw.lean#L4769)　[shift_two_limits](../proofs/JapanLaw.lean#L4772)　[shift_no_overlap](../proofs/JapanLaw.lean#L4777)　[shift_holiday_partition](../proofs/JapanLaw.lean#L4782)　[shift_holiday_separate](../proofs/JapanLaw.lean#L4787)　[shift_regular_cap](../proofs/JapanLaw.lean#L4790)　[shift_bounded](../proofs/JapanLaw.lean#L4793)　[shift_zero](../proofs/JapanLaw.lean#L4797)　[shift_day_only](../proofs/JapanLaw.lean#L4801)　[shift_week_only](../proofs/JapanLaw.lean#L4805)　[shift_small_week](../proofs/JapanLaw.lean#L4809)　[shift_minute](../proofs/JapanLaw.lean#L4813)　[shift_sample](../proofs/JapanLaw.lean#L4824)　[shift_six_days](../proofs/JapanLaw.lean#L4825)　[shift_scheduled](../proofs/JapanLaw.lean#L4826)　[shift_two_minutes](../proofs/JapanLaw.lean#L4827)
 
 ### paymonth
 

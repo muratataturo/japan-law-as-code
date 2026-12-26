@@ -390,6 +390,15 @@ const amounts: Record<string, Row> = {
     sibling: ['年長のきょうだい枠', '条件'],
   },
   childdrop: { first: ['減額の開始月', '月分'] },
+  weekextra: {
+    all: ['7日間の実働', '分'],
+    counted: ['法定休日を除く実働', '分'],
+    holidayWork: ['法定休日労働', '分'],
+    dayExtra: ['1日8時間を超えた分', '分'],
+    weekExtra: ['週で追加する分', '分'],
+    legalExtra: ['重複を除いた法定時間外', '分'],
+    normal: ['法定内の実働', '分'],
+  },
   paymonth: {
     addition: ['月給への加算', '円'],
     additionRatio: ['月給への加算', '端数処理前'],

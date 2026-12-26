@@ -13,6 +13,7 @@ import { copiesExamples } from './copies.ts'
 import { cargoExamples } from './cargo.ts'
 import { roadsideExamples } from './roadside.ts'
 import { garageExamples } from './garage.ts'
+import { weekExamples } from './week-overtime.ts'
 import { monthPayExamples } from './month-premium.ts'
 import { healthExpenseExamples } from './health-expenses.ts'
 import { wardenExamples } from './warden.ts'
@@ -61,6 +62,7 @@ export const examples = [
   ...parkingExamples,
   ...wardenExamples,
   ...healthExpenseExamples,
+  ...weekExamples,
   ...monthPayExamples,
   ...ticketCalendarExamples,
   ...ticketExamples,
