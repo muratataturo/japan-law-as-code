@@ -104,6 +104,8 @@
 
 [「明日から来なくていい」の聞き返し](docs/work-dialogue.md)で、派遣先での仕事の終了、雇用主の解雇通知、休業、退職の勧めを区別します。指示の意味が分からないときの確認方法も案内します。
 
+[失業給付の申請から再就職まで](docs/job-benefits.md)では「年収5000万の税金と失業保険の受給期間延長の申請期限は？」に、年収を残して延長理由を聞き返します。再就職手当と就業促進定着手当の[申請期限を比較する画面](docs/screenshots/jobs-pair.png)や、附則を含む根拠ログも試せます。
+
 [曜日別の実働から残業時間を計算する](docs/week-overtime.md)では、週52時間の実働を法定内40時間・日超過5時間・週の追加3時間・法定休日4時間に分けます。年収と同時に質問でき、[勤務表の設例](https://muratataturo.github.io/japan-law-as-code/#case/weekextra-both)から内訳と条文をたどれます。
 
 [月給から残業代を試算する](docs/month-premium.md)では、月給30万円・月160時間で、法定時間外65時間・法定休日8時間・うち深夜2時間の例を試せます。通常分と割増分を分け、[労働局資料の式と掲載額に差があった例](https://muratataturo.github.io/japan-law-as-code/#case/paymonth-gifu-expression)も両方の金額から検算できます。
@@ -247,7 +249,7 @@
 
 [離婚後の養育費・財産分与・年金分割・共同親権](docs/divorce.md)を追加しました。2026年4月1日の改正前後の[民法768条2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/civil.768.2)を見比べ、[質問する](https://muratataturo.github.io/japan-law-as-code/#ask)で「2026年4月1日に離婚。子ども2人の法定養育費と、財産分与と年金分割はいつまで？」を試せます。
 
-**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、93法令から2532項を抜粋し、条件を限定した358ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
+**法令基準日は2026年12月18日です。** 労働、暮らし、公法、相続、税金、契約、会社、道路交通、刑事、年金、雇用保険、医療・介護、子育て、所得税、社会保険、家族の16分野で、93法令から2663項を抜粋し、条件を限定した358ルールを実装しています。[9,593件の名称索引](https://muratataturo.github.io/japan-law-as-code/#laws)は検索用です。[同じ基準日で後から反映された49件と復元方法](data/catalog-followup.md)を記録しています。
 
 通常の休憩規定を適用でき、休憩を自由に使えたと仮定したとき、[労働基準法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.34.1)の時間要件を次のように検査します。[厚生労働省の法令本文](https://www.mhlw.go.jp/web/t_doc?dataId=73022000&dataType=0)と各事例の入力・根拠を見比べてください。
 
