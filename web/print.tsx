@@ -21,7 +21,7 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
     laws.set(c.url, group)
   })
   return (
-    <article className="print-sheet">
+    <article className="print-sheet" data-rule={d.rule}>
       <div className="sheet-meta">
         <b>条文ラボ　／　判定記録</b>
         <span>

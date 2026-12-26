@@ -4826,4 +4826,88 @@ theorem shift_six_days : shiftLegal [480,480,480,480,480,480] = 480 := by decide
 theorem shift_scheduled : shiftLegal [540,0,0,0,0,0,0] = 60 := by decide
 theorem shift_two_minutes : shiftLegal [481,480,480,480,480,1,0] = 2 := by decide
 
+-- 雇用保険法56条の3。残日数以外の要件・対象時点は確認済みとする。
+-- A zero rate marks an unmet condition. It is never a payable zero-yen award.
+def reTier (total left : Nat) : Nat :=
+  if 3*left < total then 0 else if 3*left < 2*total then 60 else 70
+def reUsed (age daily : Nat) := min daily (if age < 60 then 6745 else 5454)
+def reAmount (age daily total left : Nat) :=
+  reUsed age daily * left * reTier total left / 100
+
+theorem re_below (n d : Nat) : reTier n d = 0 ↔ 3*d < n := by
+  unfold reTier
+  split
+  · omega
+  · split <;> omega
+theorem re_medium (n d : Nat) : reTier n d = 60 ↔ n ≤ 3*d ∧ 3*d < 2*n := by
+  unfold reTier
+  split
+  · omega
+  · split <;> omega
+theorem re_upper (n d : Nat) : reTier n d = 70 ↔ 2*n ≤ 3*d := by
+  unfold reTier
+  split
+  · omega
+  · split <;> omega
+theorem re_one_third (k : Nat) (h : 0 < k) : reTier (3*k) k = 60 := by
+  rw [re_medium]
+  omega
+theorem re_two_thirds (k : Nat) : reTier (3*k) (2*k) = 70 := by
+  rw [re_upper]
+  omega
+theorem re_one_short (k : Nat) (h : 0 < k) : reTier (3*k) (k-1) = 0 := by
+  rw [re_below]
+  omega
+theorem re_high_short (k : Nat) (h : 0 < k) : reTier (3*k) (2*k-1) = 60 := by
+  rw [re_medium]
+  omega
+theorem re_tier_mono (n a b : Nat) (h : a ≤ b) : reTier n a ≤ reTier n b := by
+  unfold reTier
+  repeat' first | omega | split
+theorem re_under_cap (a w : Nat) : reUsed a w ≤ w ∧ reUsed a w ≤ 6745 := by
+  unfold reUsed
+  split <;> omega
+theorem re_age_bracket (a w : Nat) (h : 60 ≤ a) : reUsed a w ≤ 5454 := by
+  unfold reUsed
+  split <;> omega
+theorem re_age_free (a w : Nat) (h : w ≤ 5454) : reUsed a w = w := by
+  unfold reUsed
+  split <;> omega
+theorem re_age_matters (w : Nat) (h : 5454 < w) : reUsed 60 w < reUsed 59 w := by
+  change min w 5454 < min w 6745
+  omega
+theorem re_under_same (a b w n d : Nat) (h : w ≤ 5454) :
+    reAmount a w n d = reAmount b w n d := by
+  unfold reAmount
+  rw [re_age_free _ _ h, re_age_free _ _ h]
+theorem re_daily_mono (a x y : Nat) (h : x ≤ y) : reUsed a x ≤ reUsed a y := by
+  unfold reUsed
+  omega
+theorem re_floor (a w n d : Nat) :
+    let raw := reUsed a w * d * reTier n d
+    100 * reAmount a w n d ≤ raw ∧ raw < 100 * (reAmount a w n d + 1) := by
+  unfold reAmount
+  dsimp
+  omega
+theorem re_mono (a w n x y : Nat) (h : x ≤ y) :
+    reAmount a w n x ≤ reAmount a w n y := by
+  exact Nat.div_le_div_right (Nat.mul_le_mul (Nat.mul_le_mul_left _ h) (re_tier_mono n x y h))
+theorem re_yen_mono (a w z n d : Nat) (h : w ≤ z) :
+    reAmount a w n d ≤ reAmount a z n d := by
+  exact Nat.div_le_div_right (Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (re_daily_mono a w z h)))
+theorem re_nara_first (a : Nat) : reAmount a 4000 90 90 = 252000 := by
+  unfold reAmount
+  rw [re_age_free _ _ (by decide)]
+  decide
+theorem re_nara_second (a : Nat) : reAmount a 4000 270 228 = 638400 := by
+  unfold reAmount
+  rw [re_age_free _ _ (by decide)]
+  decide
+theorem re_nara_third (a : Nat) : reAmount a 4000 270 178 = 427200 := by
+  unfold reAmount
+  rw [re_age_free _ _ (by decide)]
+  decide
+theorem re_carry : reAmount 59 8000 90 61 = 288011 := by decide
+theorem re_senior : reAmount 60 7830 90 60 = 229068 := by decide
+
 end JapanLaw

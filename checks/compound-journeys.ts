@@ -17,6 +17,95 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'rejob-tax',
+    question: '年収5000万のそれぞれの税金と再就職手当の金額は？基本手当日額4000円、所定90日で残り90日',
+    cases: ['salary-50m', 'rejob-nara-90'],
+  },
+  {
+    id: 'rejob-days',
+    question: '基本手当の所定給付日数は？再就職手当の計算もして',
+    cases: ['jobdays-twenty', 'rejob-floor'],
+  },
+  {
+    id: 'rejob-wait',
+    question: '失業手当の受給条件と待期期間と再就職手当の金額を教えて',
+    cases: ['jobqual-twelve', 'jobwait-seven', 'rejob-first'],
+  },
+  {
+    id: 'rejob-rate',
+    question: '再就職手当の支給率だけを確認したい。所定120日、残り40日。年収5000万円の税金も。',
+    cases: ['rejob-rate', 'salary-50m'],
+  },
+  {
+    id: 'rejob-med',
+    question: '基本手当日額4,000円。所定270日のうち残り178日なら再就職手当いくら？医療費控除も試算したい',
+    cases: ['rejob-nara-178', 'medcost-low'],
+  },
+  {
+    id: 'rejob-bike',
+    question: '再就職手当の金額を教えて。自転車の青切符は何歳から？',
+    cases: ['rejob-uncertain', 'blueticket-sixteen'],
+  },
+  {
+    id: 'rejob-pension',
+    question:
+      '所定給付日数90日、残り60日、基本手当日額7,830円。離職時60歳。再就職手当を試算して。国民年金保険料は月いくら？',
+    cases: ['rejob-sixty', 'pensionfee-eight'],
+  },
+  {
+    id: 'rejob-leave',
+    question: '年次有給休暇は何日？再就職手当の金額も計算したい',
+    cases: ['leave-full', 'rejob-before'],
+  },
+  {
+    id: 'rejob-cover',
+    question: '再就職手当はいくら？残り29日、所定90日。雇用保険の加入条件も確認したい',
+    cases: ['rejob-short', 'jobcover-both'],
+  },
+  {
+    id: 'rejob-time',
+    question: '今週の残業は何時間？再就職手当はいくら？',
+    cases: ['weekextra-both', 'rejob-fork'],
+  },
+  {
+    id: 'rejob-paid',
+    question: '雇用保険の賃金支払基礎日数と再就職手当の支給額を知りたい',
+    cases: ['jobmonth-eleven', 'rejob-fork-up'],
+  },
+  {
+    id: 'rejob-past',
+    question: '再就職手当の計算をお願いします。2025年に再就職。最低賃金は？',
+    cases: ['rejob-uncertain', 'wage-tokyo'],
+  },
+  {
+    id: 'rejob-nara',
+    question:
+      '雇用保険の待期日数は？ 再就職手当はいくらになりますか。所定給付日数270日。基本手当日額4000円。残り228日',
+    cases: ['jobwait-seven', 'rejob-nara-228'],
+  },
+  {
+    id: 'rejob-nhi',
+    question: '再就職手当の金額と国民健康保険の加入期限を教えて',
+    cases: ['rejob-older', 'nhi-lost'],
+  },
+  {
+    id: 'rejob-pay',
+    question:
+      '月給制の割増賃金と再就職手当の額を試算して。退職時48歳。基本手当日額は8,000円、所定給付日数は90日、支給残日数は61日',
+    cases: ['paymonth-kawasaki', 'rejob-fraction'],
+  },
+  {
+    id: 'rejob-three',
+    question: '再就職手当の支給率と雇用保険の所定給付日数、最低賃金も調べて',
+    cases: ['rejob-rate70', 'jobdays-twenty', 'wage-tokyo'],
+  },
+  {
+    id: 'rejob-vol',
+    question:
+      '再就職手当はいくら？所定給付日数90日、残り60日、基本手当日額5,455円です。任意継続の2年満了で資格を失う日も知りたい',
+    cases: ['rejob-extra', 'volend-leap'],
+  },
+  {
     id: 'week-tax',
     question:
       '年収5000万のそれぞれの税金と今週の残業時間を計算して。月〜金9時間、土曜3時間、日曜は法定休日で4時間',

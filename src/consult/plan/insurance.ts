@@ -1,3 +1,5 @@
+import { rejobRequest } from '../../router/reemployment.ts'
+
 // Pension contributions, eligibility, accrual and deposit are different intents.
 // Keep the stated benefit in scope even when only the second clause has a verb.
 export function insuranceTopics(
@@ -182,7 +184,8 @@ export function insuranceTopics(
   }
   if (
     /(?:失業(?:保険|手当|給付)|基本手当|高年齢求職者給付金).{0,9}(?:日額|いくら|何円|金額)/.test(s) &&
-    !/何日分|給付日数|所定給付日数|受給資格|受給要件/.test(s)
+    !/何日分|給付日数|所定給付日数|受給資格|受給要件|受給条件/.test(s) &&
+    !rejobRequest(s)
   ) {
     drop('jobqual')
     drop('jobsenior')

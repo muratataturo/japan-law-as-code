@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { rejobInputs } from './reemployment-inputs.ts'
 import { weekInputs } from './week-inputs.ts'
 import { payInputs } from './pay-inputs.ts'
 import { expenseFacts } from './expense-inputs.ts'
@@ -281,11 +282,13 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (household) return household
   const ticketText = question === rule.name || question === rule.question ? '' : question
   const expense =
-    rule.id === 'weekextra'
-      ? weekInputs(ticketText)
-      : rule.id === 'paymonth'
-        ? payInputs(rule, ticketText)
-        : expenseFacts(rule, ticketText)
+    rule.id === 'rejob'
+      ? rejobInputs(rule, ticketText)
+      : rule.id === 'weekextra'
+        ? weekInputs(ticketText)
+        : rule.id === 'paymonth'
+          ? payInputs(rule, ticketText)
+          : expenseFacts(rule, ticketText)
   if (expense) {
     // An isolated field read-back must also work for the longer form labels.
     // Require a complete reply, and leave a multi-clause query to the scoped reader.

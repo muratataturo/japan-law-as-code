@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { RejobResult } from './reemployment.tsx'
 import { WeekAnswer, WeekResult, type WeekEntries } from './week.tsx'
 import { PayBreakdown, PayNext } from './month-pay.tsx'
 import { StaffNext } from './staff.tsx'
@@ -439,6 +440,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <RejobResult facts={session.facts} decision={decision} />
       <WeekResult facts={session.facts} decision={decision} />
       <PayBreakdown facts={session.facts} decision={decision} />
       <AverageResult facts={session.facts} decision={decision} change={change} />

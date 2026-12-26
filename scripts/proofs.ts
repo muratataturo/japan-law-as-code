@@ -1664,6 +1664,28 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'rejob': {
+      equal(raw.length, 7)
+      const [benefitDays, daysLeft, lossAge, jobDaily, rate, used, amount] = raw.map(Number)
+      const out = decide(kind, {
+        applicability,
+        benefitDays,
+        daysLeft,
+        jobDaily,
+        ...(lossAge ? { lossAge } : {}),
+      })
+      equal(out.status, rate ? 'calculated' : 'unmet')
+      if (rate) {
+        equal(out.values.rejobRate, rate)
+        equal(out.values.usedDaily, used)
+        equal(out.values.rejobYen, amount)
+      } else {
+        // Zero denotes no eligible rate in Lean. The UI must suppress amounts.
+        equal(amount, 0)
+        for (const k of ['rejobRate', 'usedDaily', 'rejobYen']) equal(Object.hasOwn(out.values, k), false)
+      }
+      break
+    }
     case 'weekextra': {
       equal(raw.length, 10)
       const [mon, x, sat, sun, all, counted, dayExtra, weekExtra, legalExtra, normal] = raw.map(Number)
@@ -3324,6 +3346,7 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.rejob, 2260 * 4 * 7 + 3)
   assert.equal(counts.weekextra, 10 * 10 * 9 * 6)
   assert.equal(counts.paymonth, 6 * 5 * (10 * 7 + 5))
   assert.equal(counts.medcost, 16 * 12)

@@ -442,6 +442,13 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  rejob: {
+    applicability: '2026年8月改定後、離職時65歳未満での再就職ですか？',
+    benefitDays: '受給資格者証などの「所定給付日数」は何日ですか？',
+    daysLeft: '就職の前日までの失業認定後、支給残日数は何日ですか？',
+    jobDaily: '再就職前の「基本手当日額」はいくらですか？',
+    lossAge: '基本手当の受給資格に係る離職時の満年齢は何歳ですか？',
+  },
   jobdays: {
     separation: '離職した日の年齢は何歳ですか？',
     earnedYears: '確認済みの算定基礎期間は満何年ですか？ 1年未満は0年です。',

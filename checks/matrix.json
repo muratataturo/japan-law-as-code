@@ -1,17 +1,17 @@
 {
-  "engineId": "65d7411436aee8e15d364e51baac2951e7a4c0f6cced4052a9aa63d2549fe6f6",
-  "overall": 11399211,
+  "engineId": "eb2d78d4b6bcf37d177ba90b4939230736b4281a98b6d294f66b5c0c9d9bc63d",
+  "overall": 11527861,
   "counts": {
-    "unmet": 2562917,
+    "unmet": 2564417,
     "met": 3517748,
-    "review": 448114,
-    "missing": 25260,
-    "invalid": 316938,
-    "calculated": 4528234
+    "review": 448118,
+    "missing": 28285,
+    "invalid": 338379,
+    "calculated": 4630914
   },
-  "examples": 3466,
-  "exampleDigest": "fb457cd07cfa2f22b3bdd9ad6e54970c48148f836694d0b52d1f67b15cb452cc",
-  "scenariosHash": "6ca985ae25faeab747dda06db01d42737616a9a6de8f1279c45c27df8086a41c",
+  "examples": 3510,
+  "exampleDigest": "443729339328721031c141408e58df6da6820a347257eb735d3c5be07ad28c9e",
+  "scenariosHash": "1039ba9533e9de1fafda43b0380f8b2efa1e483ddd408ef0d4d9474c6c597084",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,42 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "rejob",
+      "source": "checks/reemployment.ts",
+      "method": "奈良労働局の所定給付日数10行と各行の残日数を1日ずつ検査。支給率の前後、4つの年齢区分、2つの上限と1円単位の端数を表と整数演算で照合",
+      "rows": 128650,
+      "counts": {
+        "unmet": 1500,
+        "calculated": 102680,
+        "missing": 3025,
+        "invalid": 21441,
+        "review": 4
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 61,
+        "missing": 62,
+        "invalid": 68,
+        "review": 128622
+      },
+      "sequenceHash": "de935d073b43ce0892743bbbd9a3db9307ad50875b5d28e83a46ed39df9da873",
+      "refs": [
+        "employment.16.1",
+        "employment.16.2",
+        "employment.17.4",
+        "employment.18.1",
+        "employment.22.1",
+        "employment.22.2",
+        "employment.23.1",
+        "employment.56_3.1",
+        "employment.56_3.2",
+        "employment.56_3.3",
+        "employmentRules.82.1",
+        "employmentRules.82_2.1",
+        "employmentRules.82_4.1"
       ]
     },
     {

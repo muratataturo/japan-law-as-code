@@ -245,6 +245,24 @@
       "sha256": "20eee84dcada8495e378e8b1bc86936a68484dc60e4e53cc1466a360b45d166f"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/nara-roudoukyoku/content/contents/002882421.pdf",
+      "examples": [
+        "rejob-nara-178",
+        "rejob-nara-228",
+        "rejob-nara-90"
+      ],
+      "rules": [
+        "rejob"
+      ],
+      "fragments": [
+        "#page=3",
+        "#page=4"
+      ],
+      "type": "application/pdf",
+      "bytes": 246743,
+      "sha256": "dd9d81d373d4047625a8714e0ac2d3dfc4a8ce7c4e73bd2a573836f6d0a7006f"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/niigata-roudoukyoku/content/contents/NEW_all_R081102_tebiki.pdf",
       "examples": [],
       "rules": [
@@ -1434,8 +1452,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 31691,
-      "sha256": "071388d0fdf5cae21a5d1db57be220867644e5282feb452616f9861c0db861a3",
+      "bytes": 30836,
+      "sha256": "fc2205416cbdf4497ef7d46222dd589db56cf47c8e558b9ce389827d1a64d9b9",
       "htmlTitle": "国民健康保険に加入するとき | 中野区"
     },
     {
@@ -1788,6 +1806,18 @@
       "bytes": 6426,
       "sha256": "10620e8c1c0d3cf3fb24bc8fd6b5e9be0ac2193a9d2da340e4b2a2459cc67c6c",
       "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;基本手当の所定給付日数"
+    },
+    {
+      "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_stepup.html",
+      "examples": [],
+      "rules": [
+        "rejob"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 28062,
+      "sha256": "75ed9d6aab45d7d5cf063e83e725cc812830624cfd3cc846a51f998dc21b980d",
+      "htmlTitle": "ハローワークインターネットサービス&nbsp;-&nbsp;就職促進給付"
     },
     {
       "url": "https://www.johas.go.jp/financial/unpaid-wage-payment/unpaid-wage-faq/",
@@ -2732,6 +2762,19 @@
       "type": "application/pdf",
       "bytes": 5148984,
       "sha256": "34b5d5e4b39f80785067893abc60a4bacdf330d642caf133e0dc20235b94056a"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/001726934.pdf",
+      "examples": [],
+      "rules": [
+        "rejob"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 170623,
+      "sha256": "9a0b3893dac44d415ca78a5ef48d5cc75167d11a9938e91641a54f4b79b4dfb5"
     },
     {
       "url": "https://www.mhlw.go.jp/content/11200000/001628619.pdf",

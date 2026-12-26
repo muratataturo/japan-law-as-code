@@ -1,5 +1,4577 @@
 [
   {
+    "file": "reemployment",
+    "title": "所定の3分の1を半分に変更",
+    "before": "benefitDays / 3",
+    "after": "benefitDays / 2",
+    "caught": [
+      "rejob-nara-90",
+      "rejob-nara-228",
+      "rejob-nara-178",
+      "rejob-first",
+      "rejob-second",
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-maximum",
+      "rejob-senior",
+      "rejob-fork",
+      "rejob-fork-up",
+      "rejob-rate",
+      "rejob-rate70",
+      "rejob-short",
+      "rejob-nil"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-90",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-228",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": 135
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 270
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 638400,
+            "actual": 547200
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-178",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": 135
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 270
+          }
+        ]
+      },
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 72000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 168000,
+            "actual": 144000
+          }
+        ]
+      },
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": 146436
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 196380
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 246867
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 50,
+            "actual": 75
+          },
+          {
+            "key": "higherDays",
+            "expected": 100,
+            "actual": 150
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 2562,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": 180
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": 360
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": 180
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": 360
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": 135
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 270
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": 135
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 270
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 504000,
+            "actual": 432000
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 40,
+            "actual": 60
+          },
+          {
+            "key": "higherDays",
+            "expected": 80,
+            "actual": 120
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate70",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "higherDays",
+            "expected": 120,
+            "actual": 180
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          }
+        ]
+      },
+      {
+        "id": "rejob-short",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "shortBy",
+            "expected": 1,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "rejob-nil",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": 45
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 90
+          },
+          {
+            "key": "shortBy",
+            "expected": 30,
+            "actual": 45
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "所定の3分の2を最小日数の翌日に変更",
+    "before": "minimumDays * 2",
+    "after": "minimumDays + 1",
+    "caught": [
+      "rejob-nara-90",
+      "rejob-nara-228",
+      "rejob-nara-178",
+      "rejob-first",
+      "rejob-second",
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-maximum",
+      "rejob-senior",
+      "rejob-fork",
+      "rejob-fork-up",
+      "rejob-rate",
+      "rejob-rate70",
+      "rejob-short",
+      "rejob-nil"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-90",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-228",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 91
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-178",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 91
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 427200,
+            "actual": 498400
+          }
+        ]
+      },
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 141635,
+            "actual": 165241
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 100,
+            "actual": 51
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": 121
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": 121
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 91
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 429600,
+            "actual": 501200
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": 91
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 80,
+            "actual": 41
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate70",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 120,
+            "actual": 61
+          }
+        ]
+      },
+      {
+        "id": "rejob-short",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "rejob-nil",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": 31
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "所定の3分の1ちょうどを残日数不足とする",
+    "before": "if (daysLeft < minimumDays)",
+    "after": "if (daysLeft <= minimumDays)",
+    "caught": [
+      "rejob-first",
+      "rejob-floor",
+      "rejob-rate"
+    ],
+    "differences": [
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 72000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 2562,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "所定の3分の2ちょうどを60％とする",
+    "before": "daysLeft >= higherDays ? 70",
+    "after": "daysLeft > higherDays ? 70",
+    "caught": [
+      "rejob-second",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fork-up",
+      "rejob-rate70"
+    ],
+    "differences": [
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 168000,
+            "actual": 144000
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 196380
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 504000,
+            "actual": 432000
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate70",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "支給率の区分を逆にする",
+    "before": "higherDays ? 70 : 60",
+    "after": "higherDays ? 60 : 70",
+    "caught": [
+      "rejob-nara-90",
+      "rejob-nara-228",
+      "rejob-nara-178",
+      "rejob-first",
+      "rejob-second",
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-maximum",
+      "rejob-senior",
+      "rejob-fork",
+      "rejob-fork-up",
+      "rejob-rate",
+      "rejob-rate70"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-90",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 252000,
+            "actual": 216000
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-228",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 638400,
+            "actual": 547200
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-178",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 427200,
+            "actual": 498400
+          }
+        ]
+      },
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 72000,
+            "actual": 84000
+          }
+        ]
+      },
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 168000,
+            "actual": 144000
+          }
+        ]
+      },
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 141635,
+            "actual": 165241
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": 146436
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 242820
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 196344
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 196380
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 246867
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": 89670
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": 1456920
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": 1178064
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          },
+          {
+            "key": "rejobYen",
+            "expected": 429600,
+            "actual": 501200
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          },
+          {
+            "key": "rejobYen",
+            "expected": 504000,
+            "actual": 432000
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": 70
+          }
+        ]
+      },
+      {
+        "id": "rejob-rate70",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": 60
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "所定日数を全て残す就職を不正入力にする",
+    "before": "if (daysLeft > benefitDays)",
+    "after": "if (daysLeft >= benefitDays)",
+    "caught": [
+      "rejob-nara-90",
+      "rejob-maximum",
+      "rejob-senior"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-90",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 252000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "所定日数を60日刻みに限定する",
+    "before": "if (benefitDays % 30 !== 0)",
+    "after": "if (benefitDays % 60 !== 0)",
+    "caught": [
+      "rejob-nara-90",
+      "rejob-nara-228",
+      "rejob-nara-178",
+      "rejob-first",
+      "rejob-second",
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-fork",
+      "rejob-fork-up",
+      "rejob-short",
+      "rejob-nil"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-90",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 252000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-228",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 638400,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-178",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 427200,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 72000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 168000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4001,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 141635,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4001,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5455,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 50,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 100,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 2562,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 429600,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 90,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 180,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 4000,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 504000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-short",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "shortBy",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-nil",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "shortBy",
+            "expected": 30,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "足りない日数を1日大きく表示",
+    "before": "shortBy: minimumDays - daysLeft",
+    "after": "shortBy: minimumDays - daysLeft + 1",
+    "caught": [
+      "rejob-short",
+      "rejob-nil"
+    ],
+    "differences": [
+      {
+        "id": "rejob-short",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "shortBy",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "rejob-nil",
+        "rule": "rejob",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "shortBy",
+            "expected": 30,
+            "actual": 31
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "65歳の確認を他の値の入力まで遅らせる",
+    "before": "(f.lossAge ?? 0) >= 65",
+    "after": "(f.lossAge ?? 0) > 65",
+    "caught": [
+      "rejob-age65"
+    ],
+    "differences": [
+      {
+        "id": "rejob-age65",
+        "rule": "rejob",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "離職時65歳を一般の金額計算に含める",
+    "before": "lossAge !== undefined && lossAge >= 65",
+    "after": "lossAge !== undefined && lossAge > 65",
+    "caught": [
+      "rejob-age65-all"
+    ],
+    "differences": [
+      {
+        "id": "rejob-age65-all",
+        "rule": "rejob",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": null,
+            "actual": 232885
+          },
+          {
+            "key": "usedDaily",
+            "expected": null,
+            "actual": 5454
+          },
+          {
+            "key": "rejobRate",
+            "expected": null,
+            "actual": 70
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "5,454円でも年齢を聞く",
+    "before": "jobDaily <= 5454",
+    "after": "jobDaily < 5454",
+    "caught": [
+      "rejob-just"
+    ],
+    "differences": [
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "30歳の基本手当日額上限を一つ下の年齢区分に変更",
+    "before": "lossAge < 30",
+    "after": "lossAge <= 30",
+    "caught": [
+      "rejob-thirty"
+    ],
+    "differences": [
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "45歳に44歳の基本手当日額上限を適用",
+    "before": "lossAge < 45",
+    "after": "lossAge <= 45",
+    "caught": [
+      "rejob-forty-five"
+    ],
+    "differences": [
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "離職時60歳の基本手当日額上限を9,110円とする",
+    "before": ": lossAge < 60\n",
+    "after": ": lossAge <= 60\n",
+    "caught": [
+      "rejob-cap60"
+    ],
+    "differences": [
+      {
+        "id": "rejob-cap60",
+        "rule": "rejob",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": null,
+            "actual": 229068
+          },
+          {
+            "key": "usedDaily",
+            "expected": null,
+            "actual": 5454
+          },
+          {
+            "key": "rejobRate",
+            "expected": null,
+            "actual": 70
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "基本手当日額ちょうどを入力不備にする",
+    "before": "jobDaily > max",
+    "after": "jobDaily >= max",
+    "caught": [
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-sixty",
+      "rejob-maximum",
+      "rejob-senior"
+    ],
+    "differences": [
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 30,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 60,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "minimumDays",
+            "expected": 120,
+            "actual": null
+          },
+          {
+            "key": "higherDays",
+            "expected": 240,
+            "actual": null
+          },
+          {
+            "key": "rejobRate",
+            "expected": 70,
+            "actual": null
+          },
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": null
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "再就職手当用の上限の境界を61歳にずらす",
+    "before": "lossAge < 60 ? 6745",
+    "after": "lossAge <= 60 ? 6745",
+    "caught": [
+      "rejob-sixty"
+    ],
+    "differences": [
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 6745
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 283290
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "59歳以下で2025年の上限を適用",
+    "before": "? 6745 : 5454",
+    "after": "? 6570 : 5454",
+    "caught": [
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-fraction",
+      "rejob-maximum"
+    ],
+    "differences": [
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 275940
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 275940
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 275940
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 275940
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 275940
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 280539
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 6570
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": 1655640
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "60歳以上で2025年の上限を適用",
+    "before": "? 6745 : 5454",
+    "after": "? 6745 : 5310",
+    "caught": [
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-senior"
+    ],
+    "differences": [
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 5310
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 223020
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 5310
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 223020
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 5310
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": 1338120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "再就職手当用の上限額を常に使う",
+    "before": "Math.min(jobDaily, ceiling)",
+    "after": "ceiling",
+    "caught": [
+      "rejob-extra"
+    ],
+    "differences": [
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5455,
+            "actual": 6745
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 283290
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "基本手当日額を上限適用なしで使う",
+    "before": "Math.min(jobDaily, ceiling)",
+    "after": "jobDaily",
+    "caught": [
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-fraction",
+      "rejob-maximum",
+      "rejob-senior"
+    ],
+    "differences": [
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 7450
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 312900
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 8270
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 347340
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 8270
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 347340
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 9110
+          },
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 382620
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 7830
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 328860
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 5455
+          },
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 229110
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 8000
+          },
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 341600
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 6745,
+            "actual": 9110
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": 2295720
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedDaily",
+            "expected": 5454,
+            "actual": 7830
+          },
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": 1973160
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "円未満を最後に四捨五入",
+    "before": "Math.floor((usedDaily * daysLeft * rejobRate) / 100)",
+    "after": "Math.round((usedDaily * daysLeft * rejobRate) / 100)",
+    "caught": [
+      "rejob-after",
+      "rejob-fraction"
+    ],
+    "differences": [
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": 170843
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 288012
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "先に日額へ率を掛けて円未満を切り捨てる",
+    "before": "Math.floor((usedDaily * daysLeft * rejobRate) / 100)",
+    "after": "Math.floor((usedDaily * rejobRate) / 100) * daysLeft",
+    "caught": [
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-maximum",
+      "rejob-senior"
+    ],
+    "differences": [
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 141635,
+            "actual": 141600
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": 170800
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 283260
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 283260
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 283260
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 283260
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 283260
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 229020
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 229020
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 229020
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 229080
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 287981
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": 76850
+          }
+        ]
+      },
+      {
+        "id": "rejob-maximum",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 1699740,
+            "actual": 1699560
+          }
+        ]
+      },
+      {
+        "id": "rejob-senior",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 1374408,
+            "actual": 1374120
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "reemployment",
+    "title": "残日数を所定給付日数にすり替える",
+    "before": "(usedDaily * daysLeft * rejobRate)",
+    "after": "(usedDaily * benefitDays * rejobRate)",
+    "caught": [
+      "rejob-nara-228",
+      "rejob-nara-178",
+      "rejob-first",
+      "rejob-second",
+      "rejob-before",
+      "rejob-after",
+      "rejob-young",
+      "rejob-thirty",
+      "rejob-forty-four",
+      "rejob-forty-five",
+      "rejob-fifty-nine",
+      "rejob-sixty",
+      "rejob-older",
+      "rejob-just",
+      "rejob-extra",
+      "rejob-fraction",
+      "rejob-floor",
+      "rejob-fork",
+      "rejob-fork-up"
+    ],
+    "differences": [
+      {
+        "id": "rejob-nara-228",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 638400,
+            "actual": 756000
+          }
+        ]
+      },
+      {
+        "id": "rejob-nara-178",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 427200,
+            "actual": 648000
+          }
+        ]
+      },
+      {
+        "id": "rejob-first",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 72000,
+            "actual": 216000
+          }
+        ]
+      },
+      {
+        "id": "rejob-second",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 168000,
+            "actual": 252000
+          }
+        ]
+      },
+      {
+        "id": "rejob-before",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 141635,
+            "actual": 216054
+          }
+        ]
+      },
+      {
+        "id": "rejob-after",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 170842,
+            "actual": 252063
+          }
+        ]
+      },
+      {
+        "id": "rejob-young",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-thirty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-four",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-forty-five",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-fifty-nine",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 283290,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-sixty",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 343602
+          }
+        ]
+      },
+      {
+        "id": "rejob-older",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 343602
+          }
+        ]
+      },
+      {
+        "id": "rejob-just",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229068,
+            "actual": 343602
+          }
+        ]
+      },
+      {
+        "id": "rejob-extra",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 229110,
+            "actual": 343665
+          }
+        ]
+      },
+      {
+        "id": "rejob-fraction",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 288011,
+            "actual": 424935
+          }
+        ]
+      },
+      {
+        "id": "rejob-floor",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 76860,
+            "actual": 230580
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 429600,
+            "actual": 648000
+          }
+        ]
+      },
+      {
+        "id": "rejob-fork-up",
+        "rule": "rejob",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rejobYen",
+            "expected": 504000,
+            "actual": 756000
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "week-overtime",
     "title": "1日の上限を1分広げる",
     "before": "    1440,",
