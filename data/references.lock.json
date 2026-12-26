@@ -92,6 +92,18 @@
       "sha256": "f588251a13b6ca72b26d0cd12c83c4fc236dafa573d4cf12fe32cc6e8a83088d"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/koyou_hoken/_122497_00004.html",
+      "examples": [],
+      "rules": [
+        "jobdaily"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 47853,
+      "sha256": "9a26a1159bb4a4dffbae1102fec17c2d98209d880ccdd7517505ec23b062d731",
+      "htmlTitle": "基本手当日額シミュレーター"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_79870/chingin.html",
       "examples": [
         "advancepay-birth",
@@ -2764,13 +2776,50 @@
       "sha256": "34b5d5e4b39f80785067893abc60a4bacdf330d642caf133e0dc20235b94056a"
     },
     {
-      "url": "https://www.mhlw.go.jp/content/001726934.pdf",
+      "url": "https://www.mhlw.go.jp/content/001689749.pdf",
       "examples": [],
       "rules": [
+        "jobdaily"
+      ],
+      "fragments": [
+        "#page=17",
+        "#page=60",
+        "#page=78",
+        "#page=9"
+      ],
+      "type": "application/pdf",
+      "bytes": 3331283,
+      "sha256": "b3a0b522a9688eff32884993f5086ccced0003b13e3ff5cbe1599f9f5f869507"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/001726934.pdf",
+      "examples": [
+        "jobdaily-cap29",
+        "jobdaily-cap30",
+        "jobdaily-cap44",
+        "jobdaily-cap45",
+        "jobdaily-cap59",
+        "jobdaily-cap64",
+        "jobdaily-cap65",
+        "jobdaily-end60",
+        "jobdaily-half",
+        "jobdaily-less",
+        "jobdaily-low",
+        "jobdaily-mhlw",
+        "jobdaily-min",
+        "jobdaily-over60",
+        "jobdaily-sen-first",
+        "jobdaily-sen-low",
+        "jobdaily-start",
+        "jobdaily-under"
+      ],
+      "rules": [
+        "jobdaily",
         "rejob"
       ],
       "fragments": [
-        "#page=1"
+        "#page=1",
+        "#page=2"
       ],
       "type": "application/pdf",
       "bytes": 170623,

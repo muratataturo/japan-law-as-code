@@ -200,6 +200,14 @@ const values: Record<string, Record<string, number[]>> = {
   jobmonth: { paidDays: [8, 10, 11, 15, 20], paidMinutes: [3600, 4799, 4800, 7200] },
   jobqual: { recentTwo: [6, 11, 12, 18, 24], recentOne: [0, 5, 6, 11, 12] },
   jobwait: { idle: [0, 1, 6, 7, 8] },
+  jobdaily: {
+    basicAge: [29, 35, 45, 60, 64, 65],
+    statedWage: [3203, 5000, 5480, 8000, 10000, 13490],
+    monthlyWage: [150000, 200000, 250000, 300000, 400000, 500000],
+    sixWages: [900000, 1200000, 1500000, 1800000, 2400000, 3000000],
+    basisDays: [90, 100, 110, 120, 126, 130],
+    fixedWages: [300000, 450000, 600000, 750000, 900000, 1200000],
+  },
   rejob: {
     benefitDays: [90, 120, 150, 180, 270, 360],
     daysLeft: [0, 30, 59, 60, 90],
@@ -415,6 +423,18 @@ export function formatValue(field: Field, value: Scalar) {
 function examples(rule: Rule, key: string, facts: Facts) {
   const id = rule.id
   const all = values[id]?.[key] ?? []
+  if (id === 'jobdaily' && key === 'fixedWages' && typeof facts.sixWages === 'number') {
+    const total = facts.sixWages
+    return [...new Set([Math.floor(total / 2), ...all])].filter((v) => v > 0 && v < total)
+  }
+  if (
+    id === 'jobdaily' &&
+    key === 'statedWage' &&
+    typeof facts.basicAge === 'number' &&
+    facts.basicAge >= 60 &&
+    facts.basicAge < 65
+  )
+    return [5480, 7588, 7589, 10000, 12120, 17400]
   if (
     id === 'rejob' &&
     key === 'daysLeft' &&
@@ -522,6 +542,25 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
   }
   if (f.type === 'date') return dates(key, facts, today)
   if (f.type === 'choice') {
+    if (rule.id === 'jobdaily' && key === 'basis') {
+      const pay = facts.monthlyWage !== undefined
+      const priority = pay
+        ? ['month', 'six']
+        : facts.sixWages !== undefined
+          ? facts.fixedWages !== undefined
+            ? ['mixed', 'time', 'short']
+            : facts.basisDays !== undefined
+              ? ['time', 'mixed', 'short']
+              : ['six', 'time', 'mixed', 'short']
+          : []
+      const labels: Record<string, string> = pay
+        ? { month: 'はい、6か月とも同じ月給', six: '月によって違うので合計額を使う' }
+        : {}
+      return [...new Set([...priority, ...Object.keys(f.choices)])].map((value) => ({
+        value,
+        label: labels[value] ?? f.choices[value],
+      }))
+    }
     const keys =
       key === 'district' && rule.id === 'garagearea'
         ? ['ward', 'town', 'unknown']

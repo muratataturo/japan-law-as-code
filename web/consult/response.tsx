@@ -42,6 +42,8 @@ function hint(session: Dialog, id: string) {
   const { rule, facts } = session
   const field = entryField(rule, id, facts)
   if (field.type === 'choice') {
+    if (rule.id === 'jobdaily' && id === 'basis') return '例　時給のみ、同じ月給'
+    if (rule.id === 'rejob' && id === 'applicability') return '例　支給率だけ'
     if (rule.id === 'svcqual' && id === 'period') return '例　2か月'
     const replies =
       licenceReplies[rule.id + '.' + id] ??
@@ -82,6 +84,8 @@ function hint(session: Dialog, id: string) {
 }
 function guidance(session: Dialog, id: string) {
   const { rule } = session
+  if (rule.id === 'jobdaily' && id === 'basis' && session.facts.monthlyWage !== undefined)
+    return '離職票で、対象になる6か月の額面を確認してください。臨時の賃金や3か月を超える期間ごとの賞与は除きます。'
   if (rule.id === 'income' && id === 'taxable')
     return '年収や売上は使いません。所得控除後、千円未満を切り捨てる前の金額です。'
   if (id === 'rate') return '年率を％で入力してください。小数第2位まで扱えます。'

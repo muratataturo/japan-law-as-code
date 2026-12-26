@@ -8,6 +8,7 @@
   },
   "scripts": {
     "sources:check": "node scripts/sources.ts && node scripts/transition.ts && node scripts/parking-table.ts && node scripts/garage-tables.ts",
+    "jobdaily:verify": "node scripts/check-basic-simulator.ts",
     "garage:verify": "node scripts/garage-tables.ts --online",
     "garage:refresh": "node scripts/garage-tables.ts --refresh",
     "parking:verify": "node scripts/parking-table.ts --online",

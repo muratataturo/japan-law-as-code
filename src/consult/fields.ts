@@ -1,3 +1,5 @@
+import { basicReplies } from './basic-inputs.ts'
+import { rejobReplies } from './reemployment-inputs.ts'
 import { discardedCargo } from './cargo-inputs.ts'
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
@@ -36,6 +38,8 @@ import type { Facts, Rule, Field, Scalar } from '../engine.ts'
 // The declared fields and the stored record stay unchanged. Only display the active unit in the editor.
 export function entryField(rule: Rule, key: string, facts: Facts): Field {
   const field = rule.fields[key]
+  if (rule.id === 'jobdaily' && key === 'monthlyWage' && !facts.basis)
+    return { ...field, label: '月給（1か月分）' }
   if (rule.id === 'meditem' && key === 'basis' && field.type === 'choice') {
     const labels = itemLabels(facts)
     if (labels)
@@ -71,6 +75,8 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(basicReplies, rule.id + '.' + key) || Object.hasOwn(rejobReplies, rule.id + '.' + key))
+    return true
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(householdReplies, rule.id + '.' + key)) return true
@@ -164,6 +170,9 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     employerIds.has(rule.id) ||
     occupationIds.has(rule.id)
   ) {
+    for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
+  }
+  if (rule.id === 'jobdaily' && key === 'basis') {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   if (changed && rule.id === 'meditem' && key === 'item' && facts.basis !== undefined) cleared.push('basis')

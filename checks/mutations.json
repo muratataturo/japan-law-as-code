@@ -1,5 +1,2851 @@
 [
   {
+    "file": "basic-benefit",
+    "title": "各項で小数第3位を切り捨てる",
+    "before": "200 * n + d",
+    "after": "200 * n",
+    "caught": [
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7966,
+            "actual": 7965
+          },
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 7965
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 5630
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "6か月を181日で割る",
+    "before": "cents(total, 180)",
+    "after": "cents(total, 181)",
+    "caught": [
+      "jobdaily-monthly",
+      "jobdaily-older",
+      "jobdaily-salary",
+      "jobdaily-salaried",
+      "jobdaily-round",
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-mix",
+      "jobdaily-part",
+      "jobdaily-short",
+      "jobdaily-oneoff",
+      "jobdaily-higher"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-monthly",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "usedWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "jobDaily",
+            "expected": 6307,
+            "actual": 6292
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5617,
+            "actual": 5615
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5348,
+            "actual": 5345
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 5345
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-salary",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5017
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-salaried",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 8333,
+            "actual": 8287
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5775,
+            "actual": 5758
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-round",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 9945
+          },
+          {
+            "key": "jobDaily",
+            "expected": 6307,
+            "actual": 6292
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6629
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5017
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-short",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6629
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6629
+          },
+          {
+            "key": "jobDaily",
+            "expected": 4916,
+            "actual": 4901
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-oneoff",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 9944
+          },
+          {
+            "key": "seniorDaily",
+            "expected": 6307,
+            "actual": 6292
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-higher",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 3333333,
+            "actual": 3314917
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "原則の賃金日額を円単位に四捨五入",
+    "before": "Math.floor(ordinary / 100)",
+    "after": "Math.round(ordinary / 100)",
+    "caught": [
+      "jobdaily-salary",
+      "jobdaily-round",
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-mix",
+      "jobdaily-part",
+      "jobdaily-short"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-salary",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5037
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-round",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 10001
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5037
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5037
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-short",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 6667
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6667
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "時間給のみの最低保障を除外",
+    "before": "basis === 'time' || basis === 'mixed'",
+    "after": "basis === 'mixed'",
+    "caught": [
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-age-time"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 8400,
+            "actual": null
+          },
+          {
+            "key": "rawWage",
+            "expected": 8400,
+            "actual": 6666
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": 4916
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": 5181
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 4916
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6720,
+            "actual": null
+          },
+          {
+            "key": "rawWage",
+            "expected": 6720,
+            "actual": 6666
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5063,
+            "actual": 5036
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6666,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6614,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-age-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "日給部分に月給を重ねて加算",
+    "before": "total - monthPart",
+    "after": "total",
+    "caught": [
+      "jobdaily-mix",
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7533,
+            "actual": 11733
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": 5519
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": 5434
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 5434
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7966,
+            "actual": 10069
+          },
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 10069
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 6324
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "6か月の月給部分を30で割る",
+    "before": "monthPart, 180",
+    "after": "monthPart, 30",
+    "caught": [
+      "jobdaily-mix",
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7533,
+            "actual": 24200
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 7830
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7966,
+            "actual": 16312
+          },
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 16312
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 8156
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "日給部分に80％の割合を使う",
+    "before": "timePart * 7",
+    "after": "timePart * 8",
+    "caught": [
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-mix",
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 8400,
+            "actual": 9600
+          },
+          {
+            "key": "rawWage",
+            "expected": 8400,
+            "actual": 9600
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": 5595
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": 5328
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 5328
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6720,
+            "actual": 7680
+          },
+          {
+            "key": "rawWage",
+            "expected": 6720,
+            "actual": 7680
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5063,
+            "actual": 5511
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6666,
+            "actual": 7619
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 7619
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5484
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6614,
+            "actual": 7559
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 7559
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5458
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7533,
+            "actual": 8133
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": 5369
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": 5254
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 5254
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7966,
+            "actual": 8865
+          },
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 8865
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 5968
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "労働日数を常に120日とする",
+    "before": "days * 10",
+    "after": "120 * 10",
+    "caught": [
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-mix",
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 8400,
+            "actual": 7000
+          },
+          {
+            "key": "rawWage",
+            "expected": 8400,
+            "actual": 7000
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": 5039
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": 5198
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 5039
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6720,
+            "actual": 7000
+          },
+          {
+            "key": "rawWage",
+            "expected": 6720,
+            "actual": 7000
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5063,
+            "actual": 5201
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6666,
+            "actual": 7000
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 7000
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5201
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 6614,
+            "actual": 7000
+          },
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 7000
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5201
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7533,
+            "actual": 6833
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": 4979
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": 5189
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 4979
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "guaranteedWage",
+            "expected": 7966,
+            "actual": 6916
+          },
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 6916
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 5160
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "最低保障と原則の低い方を使う",
+    "before": "Math.max(standardWage, guaranteedWage)",
+    "after": "Math.min(standardWage, guaranteedWage)",
+    "caught": [
+      "jobdaily-time",
+      "jobdaily-hour",
+      "jobdaily-above",
+      "jobdaily-mix",
+      "jobdaily-part"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 8400,
+            "actual": 6666
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": 4916
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": 5181
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 4916
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 6720,
+            "actual": 6666
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5063,
+            "actual": 5036
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 6666,
+            "actual": 6614
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5010
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": 4916
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": 5181
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 4916
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 7966,
+            "actual": 6666
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 5036
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "80％の区分を60％にする",
+    "before": "(4 * w) / 5",
+    "after": "(3 * w) / 5",
+    "caught": [
+      "jobdaily-min",
+      "jobdaily-under",
+      "jobdaily-low",
+      "jobdaily-sen-low",
+      "jobdaily-supported",
+      "jobdaily-small"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-min",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 2562,
+            "actual": 1921
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-under",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 2562,
+            "actual": 1921
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-low",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4383,
+            "actual": 3287
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-sen-low",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4383,
+            "actual": 3287
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-supported",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4000,
+            "actual": 3000
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-small",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 2562,
+            "actual": 1921
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "60歳以上の45％区分を8,000円超からにする",
+    "before": "w > 12120",
+    "after": "w > 8000",
+    "caught": [
+      "jobdaily-older",
+      "jobdaily-time"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5617,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5348,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 4500
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 3780
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "高い賃金の60〜64歳に50％を適用",
+    "before": "(9 * w) / 20",
+    "after": "(10 * w) / 20",
+    "caught": [
+      "jobdaily-over60",
+      "jobdaily-cap64"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-over60",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5454,
+            "actual": 6060
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap64",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 7830,
+            "actual": 8700
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "二式の逓減率を35％から30％へ変更",
+    "before": "7 * (w - 5480)",
+    "after": "6 * (w - 5480)",
+    "caught": [
+      "jobdaily-older",
+      "jobdaily-time",
+      "jobdaily-mix",
+      "jobdaily-short",
+      "jobdaily-curve",
+      "jobdaily-tie-a",
+      "jobdaily-tie-b",
+      "jobdaily-line"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5617,
+            "actual": 5957
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": 5611
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5211,
+            "actual": 5327
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 5224
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-short",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4916,
+            "actual": 4975
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-curve",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5226,
+            "actual": 5347
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5226,
+            "actual": 5227
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-tie-a",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5227,
+            "actual": 5347
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-tie-b",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5227,
+            "actual": 5348
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-line",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5230,
+            "actual": 5352
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "二式の直線の定額を1円上げる",
+    "before": "w + 96960",
+    "after": "w + 96980",
+    "caught": [
+      "jobdaily-older",
+      "jobdaily-time",
+      "jobdaily-mix",
+      "jobdaily-curve",
+      "jobdaily-tie-a",
+      "jobdaily-tie-b",
+      "jobdaily-line"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5348,
+            "actual": 5349
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 5349
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": 5269
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 5269
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5224,
+            "actual": 5225
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-curve",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5227,
+            "actual": 5228
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-tie-a",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5227,
+            "actual": 5228
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-tie-b",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5227,
+            "actual": 5228
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-line",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "secondDaily",
+            "expected": 5228,
+            "actual": 5229
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5228,
+            "actual": 5229
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "60〜64歳の二式で高い方を採用",
+    "before": "Math.min(curve, line)",
+    "after": "Math.max(curve, line)",
+    "caught": [
+      "jobdaily-sen-first",
+      "jobdaily-older",
+      "jobdaily-time",
+      "jobdaily-mix",
+      "jobdaily-short",
+      "jobdaily-curve",
+      "jobdaily-line"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-sen-first",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4384,
+            "actual": 5122
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 5617
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 5427
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-mix",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5211,
+            "actual": 5224
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-short",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4916,
+            "actual": 5181
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-curve",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5226,
+            "actual": 5227
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-line",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5228,
+            "actual": 5230
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "50％の額を円単位に四捨五入",
+    "before": "Math.floor(w / 2)",
+    "after": "Math.round(w / 2)",
+    "caught": [
+      "jobdaily-half"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-half",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 6745,
+            "actual": 6746
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "60歳未満の逓減率を20％に下げる",
+    "before": "3 * (w - 5480)",
+    "after": "2 * (w - 5480)",
+    "caught": [
+      "jobdaily-less",
+      "jobdaily-monthly",
+      "jobdaily-salary",
+      "jobdaily-salaried",
+      "jobdaily-round",
+      "jobdaily-hour",
+      "jobdaily-equal",
+      "jobdaily-above",
+      "jobdaily-part",
+      "jobdaily-oneoff"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-less",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 6745,
+            "actual": 8094
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-monthly",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 6307,
+            "actual": 6871
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-salary",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5135
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-salaried",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5775,
+            "actual": 6072
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-round",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 6307,
+            "actual": 6871
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-hour",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5063,
+            "actual": 5167
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-equal",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5135
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-above",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 5135
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-part",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5631,
+            "actual": 5878
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-oneoff",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "seniorDaily",
+            "expected": 6307,
+            "actual": 6871
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "例外の申告でも年齢入力まで保留を待つ",
+    "before": "if (basis === 'review') return confirm.hold",
+    "after": "if (false) return confirm.hold",
+    "caught": [
+      "jobdaily-review"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-review",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "65歳の時間給で賃金入力を求め続ける",
+    "before": "(basicAge ?? 0) >= 65",
+    "after": "(basicAge ?? 0) > 65",
+    "caught": [
+      "jobdaily-age-time"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-age-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "65歳離職を基本手当として計算",
+    "before": "senior = age >= 65",
+    "after": "senior = age > 65",
+    "caught": [
+      "jobdaily-cap65"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-cap65",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 14900,
+            "actual": 14901
+          },
+          {
+            "key": "wageLimit",
+            "expected": 14900,
+            "actual": 17400
+          },
+          {
+            "key": "seniorDaily",
+            "expected": 7450,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "60歳で離職しても通常の給付率を適用",
+    "before": "sixties = age >= 60",
+    "after": "sixties = age > 60",
+    "caught": [
+      "jobdaily-end60",
+      "jobdaily-over60",
+      "jobdaily-older",
+      "jobdaily-time",
+      "jobdaily-short",
+      "jobdaily-curve",
+      "jobdaily-line"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-end60",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5454,
+            "actual": 6681
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-over60",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 5454,
+            "actual": 6681
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5617,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5348,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 6307
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-time",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5427,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5268,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5268,
+            "actual": 5801
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-short",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "jobDaily",
+            "expected": 4916,
+            "actual": 5036
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-curve",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5226,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5227,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5226,
+            "actual": 5470
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-line",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "firstDaily",
+            "expected": 5230,
+            "actual": null
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5228,
+            "actual": null
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5228,
+            "actual": 5476
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "6か月分の月給から1か月を除く",
+    "before": "monthlyWage * 6",
+    "after": "monthlyWage * 5",
+    "caught": [
+      "jobdaily-monthly",
+      "jobdaily-older",
+      "jobdaily-salary",
+      "jobdaily-oneoff",
+      "jobdaily-higher"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-monthly",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sixTotal",
+            "expected": 1800000,
+            "actual": 1500000
+          },
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "usedWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "jobDaily",
+            "expected": 6307,
+            "actual": 5775
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-older",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sixTotal",
+            "expected": 1800000,
+            "actual": 1500000
+          },
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "firstDaily",
+            "expected": 5617,
+            "actual": 5413
+          },
+          {
+            "key": "secondDaily",
+            "expected": 5348,
+            "actual": 5264
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5348,
+            "actual": 5264
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-salary",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sixTotal",
+            "expected": 1200000,
+            "actual": 1000000
+          },
+          {
+            "key": "standardWage",
+            "expected": 6666,
+            "actual": 5555
+          },
+          {
+            "key": "jobDaily",
+            "expected": 5036,
+            "actual": 4428
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-oneoff",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "standardWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "rawWage",
+            "expected": 10000,
+            "actual": 8333
+          },
+          {
+            "key": "seniorDaily",
+            "expected": 6307,
+            "actual": 5775
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-higher",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rawWage",
+            "expected": 3333333,
+            "actual": 2777777
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "月給部分が総額と一致する混合給を許容",
+    "before": "fixedWages >= sixWages",
+    "after": "fixedWages > sixWages",
+    "caught": [
+      "jobdaily-part-full"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-part-full",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": null,
+            "actual": 6666
+          },
+          {
+            "key": "jobDaily",
+            "expected": null,
+            "actual": 5036
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "30歳に29歳の賃金上限を適用",
+    "before": "age < 30",
+    "after": "age <= 30",
+    "caught": [
+      "jobdaily-low",
+      "jobdaily-cap30"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-low",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "wageLimit",
+            "expected": 16540,
+            "actual": 14900
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap30",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 16540,
+            "actual": 14900
+          },
+          {
+            "key": "wageLimit",
+            "expected": 16540,
+            "actual": 14900
+          },
+          {
+            "key": "jobDaily",
+            "expected": 8270,
+            "actual": 7450
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "45歳に44歳の賃金上限を適用",
+    "before": "age < 45",
+    "after": "age <= 45",
+    "caught": [
+      "jobdaily-half",
+      "jobdaily-cap45"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-half",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "wageLimit",
+            "expected": 18220,
+            "actual": 16540
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap45",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 18220,
+            "actual": 16540
+          },
+          {
+            "key": "wageLimit",
+            "expected": 18220,
+            "actual": 16540
+          },
+          {
+            "key": "jobDaily",
+            "expected": 9110,
+            "actual": 8270
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "59歳を60〜64歳の賃金上限で計算",
+    "before": "age < 60",
+    "after": "age < 59",
+    "caught": [
+      "jobdaily-cap59",
+      "jobdaily-higher"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-cap59",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 18220,
+            "actual": 17400
+          },
+          {
+            "key": "wageLimit",
+            "expected": 18220,
+            "actual": 17400
+          },
+          {
+            "key": "jobDaily",
+            "expected": 9110,
+            "actual": 8700
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-higher",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 18220,
+            "actual": 17400
+          },
+          {
+            "key": "jobDaily",
+            "expected": 9110,
+            "actual": 8700
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "2025年の下限を適用",
+    "before": "Math.max(3203, rawWage)",
+    "after": "Math.max(3014, rawWage)",
+    "caught": [
+      "jobdaily-under",
+      "jobdaily-small"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-under",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 3203,
+            "actual": 3202
+          },
+          {
+            "key": "jobDaily",
+            "expected": 2562,
+            "actual": 2561
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-small",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 3203,
+            "actual": 3014
+          },
+          {
+            "key": "jobDaily",
+            "expected": 2562,
+            "actual": 2411
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "basic-benefit",
+    "title": "年齢別の上限を外す",
+    "before": "Math.min(wageLimit, Math.max(3203, rawWage))",
+    "after": "Math.max(3203, rawWage)",
+    "caught": [
+      "jobdaily-mhlw",
+      "jobdaily-cap29",
+      "jobdaily-cap30",
+      "jobdaily-cap45",
+      "jobdaily-cap64",
+      "jobdaily-cap65",
+      "jobdaily-higher"
+    ],
+    "differences": [
+      {
+        "id": "jobdaily-mhlw",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 14900,
+            "actual": 17000
+          },
+          {
+            "key": "jobDaily",
+            "expected": 7450,
+            "actual": 8500
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap29",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 14900,
+            "actual": 14901
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap30",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 16540,
+            "actual": 16541
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap45",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 18220,
+            "actual": 18221
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap64",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 17400,
+            "actual": 17401
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-cap65",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 14900,
+            "actual": 14901
+          }
+        ]
+      },
+      {
+        "id": "jobdaily-higher",
+        "rule": "jobdaily",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "usedWage",
+            "expected": 18220,
+            "actual": 3333333
+          },
+          {
+            "key": "jobDaily",
+            "expected": 9110,
+            "actual": 1666666
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "reemployment",
     "title": "所定の3分の1を半分に変更",
     "before": "benefitDays / 3",

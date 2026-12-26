@@ -646,6 +646,25 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareJobDaily : IO Unit := do
+  for a in [29,30,44,45,59,60,64,65] do
+    for w in [1:18222] do
+      let selected := ebWage a w
+      let band := if 60 ≤ a ∧ a < 65 ∧ 5480 ≤ selected ∧ selected ≤ 12120 then
+                    if ebFirstNum selected < ebSecondNum selected then 1
+                    else if ebSecondNum selected < ebFirstNum selected then 2 else 3
+                  else 0
+      emit "jobdaily" [0,a,w,ebCeil a,selected,ebDaily a w,band]
+    for m in [1,96089,96090,164399,164400,200000,250000,300000,363600,404700,522001,546600,100000000] do
+      let w := ebFixed (6*m)
+      emit "jobdaily" [1,a,m,w,ebWage a w,ebDaily a w]
+  for a in [29,59,60,64] do
+    for x in [0,1,100000,600000,1200000] do
+      for y in [1,119999,600000,1200000,1500123] do
+        for d in [66,67,100,120,125,126,127,180,186] do
+          let w := ebMixed x y d
+          emit "jobdaily" [2,a,x,y,d,ebGuarantee x y d,w,ebDaily a w]
+
 def compareRejob : IO Unit := do
   for n in [90,120,150,180,210,240,270,300,330,360] do
     for d in [0:n+1] do
@@ -686,6 +705,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareJobDaily
   compareRejob
   compareWeekExtra
   compareMonthPay

@@ -6,6 +6,13 @@
     "bytes": 178506,
     "checked": "2026-12-27"
   },
+  "jobAmount": {
+    "title": "厚生労働省　受給資格者証の14・19欄と2026年8月からの上下限（1頁）",
+    "url": "https://www.mhlw.go.jp/content/001726934.pdf#page=1",
+    "sha256": "9a0b3893dac44d415ca78a5ef48d5cc75167d11a9938e91641a54f4b79b4dfb5",
+    "bytes": 170623,
+    "checked": "2026-12-27"
+  },
   "jobIndex": {
     "title": "厚生労働省　2026年8月からの再就職手当に用いる年齢別上限（2頁）",
     "url": "https://www.mhlw.go.jp/content/001726934.pdf#page=2",

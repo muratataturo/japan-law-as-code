@@ -96,6 +96,13 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (from === 'jobdaily' && dest === 'rejob' && target?.applicability === 'standard')
+    return {
+      kind: 'result' as const,
+      keys: ['jobDaily'],
+      condition:
+        '同じ人・同じ受給資格の分で、受給資格者証19欄の基本手当日額と試算が一致する場合だけ使います。',
+    }
   if (from === 'mednet' && dest === 'medcost' && target?.applicability === 'standard')
     return {
       kind: 'result' as const,

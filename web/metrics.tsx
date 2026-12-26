@@ -2,6 +2,7 @@ import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
 import { collectionIds } from '../src/router/collection.ts'
+import { BasicBenefitResult } from './consult/basic-benefit.tsx'
 import { RejobResult } from './consult/reemployment.tsx'
 import { WeekResult } from './consult/week.tsx'
 import { PayBreakdown } from './consult/month-pay.tsx'
@@ -13,6 +14,8 @@ import { metricLabel, metricValue, compareAmount } from './measurements.ts'
 export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
+  if (d.rule === 'jobdaily' && d.status === 'calculated')
+    return <BasicBenefitResult decision={d} facts={facts} />
   if (d.rule === 'rejob' && (d.status === 'calculated' || d.status === 'unmet'))
     return <RejobResult decision={d} facts={facts} />
   if (d.rule === 'weekextra' && d.status === 'calculated') return <WeekResult decision={d} facts={facts} />

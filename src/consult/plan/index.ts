@@ -237,6 +237,16 @@ export function offers(plan: Plan): Offer[] {
       )
     )
       continue
+    if (
+      from === 'jobdaily' &&
+      dest === 'rejob' &&
+      (/別件|別の人|別の離職|別の受給資格|夫婦|配偶者|夫[のはが]|妻[のはが]|私と|家族|同僚|友人|2人|二人|別々|転職を繰り返/.test(
+        (source.session.question + '。' + target.session.question).normalize('NFKC').replace(/\s/g, ''),
+      ) ||
+        (target.session.facts.lossAge !== undefined &&
+          target.session.facts.lossAge !== source.session.facts.basicAge))
+    )
+      continue
     const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link
@@ -250,7 +260,7 @@ export function offers(plan: Plan): Offer[] {
         continue
       if (!fieldError(target.session.rule.fields[k], value)) facts[k] = value
     }
-    if (['avgwage', 'offamount', 'fireamount'].includes(dest)) {
+    if (['avgwage', 'offamount', 'fireamount', 'rejob'].includes(dest)) {
       const inactive = target.session.rule.inactive?.({ ...current, ...facts })
       if (inactive?.some((k) => Object.hasOwn(facts, k))) continue
     }
@@ -299,6 +309,19 @@ export function respond(plan: Plan, key: string, value?: Scalar): Plan {
   const session = answer(item.session, key, value)
   const origins = { ...item.origins }
   delete origins[key]
+  // A change to the recipient's facts may invalidate a previously offered
+  // result even though the source calculation has not been edited.
+  if (
+    idOf(item) === 'rejob' &&
+    origins.jobDaily?.from === 'jobdaily' &&
+    (session.facts.applicability !== 'standard' ||
+      (session.facts.lossAge !== undefined &&
+        session.facts.lossAge !== itemFor(plan, 'jobdaily').session.facts.basicAge) ||
+      session.rule.inactive?.(session.facts).includes('jobDaily'))
+  ) {
+    delete session.facts.jobDaily
+    delete origins.jobDaily
+  }
   for (const k of Object.keys(origins)) if (!Object.hasOwn(session.facts, k)) delete origins[k]
   const changed = replace(plan, { session, origins, confirmed: false })
   if (idOf(item) === 'salary' && changed.compareGross !== undefined) {

@@ -17,6 +17,133 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'jobdaily-tax',
+    question: '年収5000万のそれぞれの税金と失業手当はいくら？月給30万円、離職時35歳',
+    cases: ['salary-50m', 'jobdaily-monthly'],
+  },
+  {
+    id: 'jobdaily-share',
+    question: '40歳で会社を辞めた、賃金日額5,000円。基本手当と再就職手当の金額は？所定90日、残り90日',
+    cases: ['jobdaily-supported', 'rejob-nara-90'],
+    reuse: { rejob: 'jobdaily' },
+  },
+  {
+    id: 'jobdaily-transfer',
+    question:
+      '基本手当の日額と再就職手当を試算したい。40歳のときに退職、賃金日額5000円、所定給付日数270日、支給残日数178日',
+    cases: ['jobdaily-supported', 'rejob-nara-178'],
+    reuse: { rejob: 'jobdaily' },
+  },
+  {
+    id: 'jobdaily-days',
+    question: '失業給付の所定給付日数と日額を確認したい',
+    cases: ['jobdays-twenty', 'jobdaily-salary'],
+  },
+  {
+    id: 'jobdaily-wait',
+    question: '失業保険の待期期間と基本手当日額は？賃金日額17,000円。29歳で退職',
+    cases: ['jobwait-seven', 'jobdaily-mhlw'],
+  },
+  {
+    id: 'jobdaily-qual',
+    question: '失業手当の受給条件と金額は？月給20万円です',
+    cases: ['jobqual-twelve', 'jobdaily-salary'],
+  },
+  {
+    id: 'jobdaily-both',
+    question: '失業給付の受給資格と待期期間と給付日数と日額、全部教えて',
+    cases: ['jobqual-twelve', 'jobwait-seven', 'jobdays-twenty', 'jobdaily-monthly'],
+  },
+  {
+    id: 'jobdaily-mixed',
+    question:
+      '月給と日給の混合給、6か月の賃金総額120万円、うち月給部分60万円。労働日数100日で離職時63歳。基本手当の試算と国民年金保険料を教えて',
+    cases: ['jobdaily-mix', 'pensionfee-eight'],
+  },
+  {
+    id: 'jobdaily-time',
+    question:
+      '離職時60歳、時給制で6か月の賃金総額120万円、労働日数100日。基本手当はいくら？東京都の最低賃金も調べたい',
+    cases: ['jobdaily-time', 'wage-tokyo'],
+  },
+  {
+    id: 'jobdaily-senior',
+    question: '高年齢求職者給付金は何日分？1日いくら？70歳で退職、月給30万です',
+    cases: ['jobsenior-year', 'jobdaily-oneoff'],
+  },
+  {
+    id: 'jobdaily-cut',
+    question: '雇用保険の基本手当日額と受給資格を確認。離職時は29歳、賃金日額は17,000円です',
+    cases: ['jobdaily-mhlw', 'jobqual-twelve'],
+  },
+  {
+    id: 'jobdaily-cover',
+    question: '雇用保険の加入条件と、失業した時の基本手当の金額を教えて',
+    cases: ['jobcover-both', 'jobdaily-salaried'],
+  },
+  {
+    id: 'jobdaily-wage',
+    question: '法定時間外の割増賃金を月給制で計算したい。失業したら基本手当は1日いくら？',
+    cases: ['paymonth-kawasaki', 'jobdaily-monthly'],
+  },
+  {
+    id: 'jobdaily-medical',
+    question: '医療費控除はいくら？あと、離職時60歳の失業手当はいくら？月給30万円です',
+    cases: ['medcost-low', 'jobdaily-older'],
+  },
+  {
+    id: 'jobdaily-negative',
+    question: '失業手当の金額と受給条件は？月給20万ではなく30万円、離職時35歳です',
+    cases: ['jobdaily-monthly', 'jobqual-twelve'],
+  },
+  {
+    id: 'jobdaily-net',
+    question: '手取り20万円、60歳で退職。失業保険はいくらもらえる？待期は何日？',
+    cases: ['jobdaily-older', 'jobwait-seven'],
+  },
+  {
+    id: 'jobdaily-taxagain',
+    question: '年収5000万円の税金を教えて。失業保険の給付率も知りたい',
+    cases: ['salary-50m', 'jobdaily-less'],
+  },
+  {
+    id: 'jobdaily-road',
+    question: '自転車の青切符は何歳から？失業給付の日額計算もお願いします',
+    cases: ['blueticket-sixteen', 'jobdaily-round'],
+  },
+  {
+    id: 'jobdaily-month',
+    question:
+      '雇用保険の被保険者期間は1か月として数えられる？月給制で6か月の賃金総額150万円、47歳で離職。基本手当日額は？',
+    cases: ['jobmonth-eleven', 'jobdaily-salaried'],
+  },
+  {
+    id: 'jobdaily-timecut',
+    question: '短時間労働者に該当。6か月の賃金合計120万円。失業保険の給付額と所定給付日数を確認したい',
+    cases: ['jobdaily-short', 'jobdays-twenty'],
+  },
+  {
+    id: 'jobdaily-boundary',
+    question: '基本手当の日額と待期を知りたい。64歳で離職、賃金日額は７，５８９円です',
+    cases: ['jobdaily-tie-b', 'jobwait-seven'],
+  },
+  {
+    id: 'jobdaily-separate',
+    question: '失業手当の金額は？別の人の再就職手当も計算したい',
+    cases: ['jobdaily-supported', 'rejob-nara-90'],
+  },
+  {
+    id: 'jobdaily-income',
+    question: '失業手当の日額の試算と給与の確定申告義務を確認',
+    cases: ['jobdaily-salary', 'payfile-single'],
+  },
+  {
+    id: 'jobdaily-notice',
+    question:
+      '再就職手当の金額を知りたい。基本手当の日額も試算して。40歳の時に離職。基本手当日額4,000円、賃金日額5,000円',
+    cases: ['jobdaily-supported', 'rejob-nara-90'],
+  },
+  {
     id: 'rejob-tax',
     question: '年収5000万のそれぞれの税金と再就職手当の金額は？基本手当日額4000円、所定90日で残り90日',
     cases: ['salary-50m', 'rejob-nara-90'],
