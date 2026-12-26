@@ -1,3 +1,4 @@
+import { licenceUpdate } from './portal-guides.ts'
 import { mynaIntent, negativeMyna } from '../router/myna.ts'
 import type { Guidance } from './guides.ts'
 export const mynaAdvice = {
@@ -54,13 +55,14 @@ export const mynaAdvice = {
     sources: ['mynaLink'],
   },
   'myna-origin': {
-    title: 'マイナポータルの「運転免許」から本籍の変更を申請します',
+    title: '運転免許の本籍変更とオンラインの受付状況',
     answer:
-      'マイナ免許証だけを持つ人が対象です。市区町村で届け出た後、事前に連携したマイナポータルで「本籍のオンライン変更の申請」を選択。本籍や筆頭者の氏名を確認し、同意の上で有効な署名用電子証明書を提出します。',
+      licenceUpdate +
+      '\n通常はマイナ免許証だけを持つ人が対象です。市区町村で届け出た後、事前に連携したマイナポータルで「本籍のオンライン変更の申請」を選択。本籍や筆頭者の氏名を確認し、同意の上で有効な署名用電子証明書を提出します。',
     limit:
       '本籍が変わるたびに申請が必要です。変更後の本籍もマイナポータルで確認できます。この画面に本籍や暗証番号を書かないでください。',
     refs: ['traffic.95_5.3', 'trafficRules.21_13.1'],
-    sources: ['mynaDomicile'],
+    sources: ['mynaDomicile', 'digitalStatus'],
   },
   'myna-switch': {
     title: '免許を残して、持ち方だけを変更できます',
@@ -108,13 +110,14 @@ export const mynaAdvice = {
     sources: ['mynaReflect', 'mynaConsent'],
   },
   'myna-domicile': {
-    title: '本籍は毎回申請し、反映の目安は約20分',
+    title: '運転免許の本籍変更は毎回申請が必要です',
     answer:
-      'マイナ免許証だけを持つ人が、市区町村で本籍を届け出るたびにマイナポータルから手続します。警察庁はこのオンライン手続から約20分を目安としています。',
+      licenceUpdate +
+      '\n通常はマイナ免許証だけを持つ人が、市区町村で本籍を届け出るたびにマイナポータルから手続します。警察庁はこのオンライン手続から約20分を目安としています。',
     limit:
       '事前連携と有効な署名用電子証明書が必要です。マイナポータルで反映を確認し、変更されない場合は窓口に相談してください。',
     refs: ['traffic.95_5.3', 'trafficRules.21_13.1'],
-    sources: ['mynaDomicile'],
+    sources: ['mynaDomicile', 'digitalStatus'],
   },
   'myna-optional': {
     title: 'ワンストップサービスの利用は選べます',

@@ -893,8 +893,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 36483,
-      "sha256": "a02f6e398c95c9a6dd6adf0ba7457fb2dd443abdb7280f877e0a909debb316a6",
+      "bytes": 37467,
+      "sha256": "9a2b48f379e995a874de017b9699b67e9b57097f36523ae235509055469b1352",
       "htmlTitle": "児童手当の請求手続き | 文京区"
     },
     {
@@ -1285,10 +1285,10 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 32817,
-      "sha256": "d4e49b636d90e4d8864b8b8aa2004004b223e7ba3e18cbe4b52a76daf9fbfd18",
+      "bytes": 34962,
+      "sha256": "12da3f32668b1c21cdee6504d801b16b9bff2d4f6461de6130b81b703e3ca73e",
       "htmlTitle": "児童手当制度のご案内：静岡市公式ホームページ",
-      "deliverySha256": "bd5c7d8f9e9ca271ba2a021b02fa5373ab93af863b50b4e22dfebaab8316dbfa"
+      "deliverySha256": "294e2a5641fa0fa9256b937b64381b75ad5ee4a727688edd6bf86b86b833ab48"
     },
     {
       "url": "https://www.city.shizuoka.lg.jp/s8436/s013606.html",

@@ -35,7 +35,7 @@
 .guide summary:focus-visible {
   outline-offset: -4px;
 }
-.guide[open] summary svg:last-child {
+.guide[open] > summary > svg:last-of-type {
   transform: rotate(180deg);
 }
 .guide-basis {

@@ -19,6 +19,7 @@ import { residentCaseView } from './resident-case-views.ts'
 import { initialIssue } from './street-requests.ts'
 import { initialOffice } from './road-infrastructure.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
+import { portalGuides, portalRequest, transferUpdate, type PortalKey } from './portal-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
 import { contextGuides } from './context-guides.ts'
@@ -67,6 +68,7 @@ export type Guide = Guidance & {
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
+    | { id: PortalKey; portal: true }
     | { id: ExpenseAdvice; expense: true }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
@@ -94,6 +96,7 @@ const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
   ...consumerGuides,
+  ...portalGuides,
   {
     id: 'emergency-119',
     topic: /救急車|119/,
@@ -300,26 +303,14 @@ export const guides: Guide[] = [
     topic: move,
     goal: /オンライン|マイナポータル|ネットで|電子申請|来庁|窓口に行か|役所に行か|手続き?について/,
     exclude: domestic,
-    title: '引越し手続でオンラインにできること',
+    title: '引越しの電子申請と、窓口で必要な手続',
     answer:
-      'マイナポータルの引越し手続では、転出届の提出と、転入届・転居届のための来庁予定の連絡ができます。来庁予定の連絡だけでは転入届や転居届の提出は完了しません。',
+      transferUpdate +
+      '\n通常、マイナポータルの引越し手続では、転出届の提出と、転入届・転居届のための来庁予定の連絡ができます。来庁予定の連絡だけでは転入届や転居届の提出は完了しません。',
     limit:
       '転出元に行けない場合は郵送で転出届を受け付ける自治体もあります。既に引っ越した場合や期限が近い場合は、使える方法や必要書類を早めに旧住所の役所に確認してください。',
     refs: ['resident.22.1', 'resident.23.1', 'resident.24', 'resident.24_2.1'],
-    sources: ['moving', 'mailMove'],
-  },
-  {
-    id: 'setagaya-application',
-    topic: /(?=.*世田谷)(?=.*児童手当)/,
-    goal: /オンライン|電子申請|マイナポータル|ネットで申請|申請機能|申請サイト/,
-    exclude: /世田谷区?(?:以外|ではな|から転出|から引っ?越|を除)|ほかの自治体|他の自治体|児童扶養手当/,
-    title: '世田谷区の児童手当は、電子申請の稼働状況を確認してください',
-    answer:
-      '世田谷区は2026年12月22日時点でマイナポータルでの電子申請を停止し、急ぎの申請には各総合支所の子ども家庭支援課か子ども家庭課の窓口を案内しています。12月23日の更新で、窓口に行くのが難しければ区の問い合わせ先に連絡するよう追記されました。',
-    limit:
-      '現在の再開状況は区の公式ページで確認してください。自動的に期限が延びるとは限りません。出生や転入などで申請を急ぐ場合は、区へ早めに相談してください。',
-    refs: ['childPay.8.2', 'childPay.8.3'],
-    sources: ['setagayaChild'],
+    sources: ['moving', 'mailMove', 'digitalStatus'],
   },
   {
     id: 'child-delay',
@@ -424,11 +415,13 @@ export function guidesFor(text: string) {
   const employment = employmentAnswers(q, work, staff.guides)
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
+  const portal = portalRequest(q)
   const matched = guides.filter((g) => {
+    if ('portal' in g) return portal.has(g.id)
     if ('expense' in g) return expenses.guides.has(g.id)
     if (
       g.id === 'resident-medical' &&
-      (expenses.rules.size || expenses.guides.size) &&
+      (expenses.rules.size || expenses.guides.size || portal.has('portal-expense')) &&
       !/住民税(?:への|の|に).{0,8}医療費|ワンストップ/.test(q)
     )
       return false
