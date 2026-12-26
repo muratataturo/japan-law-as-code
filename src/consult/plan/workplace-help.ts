@@ -1,3 +1,4 @@
+import { sideJobRestriction } from '../../router/work-concerns.ts'
 import { excludedAtWork, strongPressure, leaveRefused, renewAfterTerms } from './work-situations.ts'
 
 // Short descriptions of events can name the purpose more clearly than a
@@ -38,7 +39,7 @@ export const workPenalty = (q: string) => {
   const sentences = clauses(q)
   return sentences.some(
     (s, i) =>
-      offsetClause(s) ||
+      (offsetClause(s) && !/(?:理解|納得)(?:した|しました|できました)|分かりました|わかりました/.test(s)) ||
       (i > 0 &&
         /^(?:その分|そのため|そのせいで|すると|結局|今月|今回|その後|会社が|会社から|給料|給与|賃金|月給)/.test(
           s,
@@ -74,7 +75,10 @@ export function workplaceHelp(q: string) {
     /最低賃金|最低時給/.test(q) &&
     /より(?:も)?(?:安い|低い|少な)|下回|未満|最低(?:賃金|時給)以下|足りない|割[っる]|達していな/.test(q) &&
     trouble
-  const compelled = exit.test(q) && !ownExit.test(q)
+  const pressureFacts = clauses(q)
+    .filter((s) => !/迫られたわけでは|迫られてい(?:な|ませ)|退職勧奨(?:でな|ではな)|退職を迫られな/.test(s))
+    .join('。')
+  const compelled = exit.test(pressureFacts) && !ownExit.test(q)
   const trialExit = compelled && /試用(?:中|期間)|本採用/.test(q)
   const midTerm =
     shortTerm.test(q) &&
@@ -120,9 +124,11 @@ export function workplaceHelp(q: string) {
     /何年|何回|申し込|申込|条件|要件|義務|転換しなけれ|必要|対応|いつから|可能|できる|できます/.test(q) &&
     !/賃貸|転換後.{0,8}(?:賃金|給料|労働条件)|通知書の記載|申込書の(?:様式|書き方)/.test(q)
   const fixedHours =
+    (!clauses(q).some(sideJobRestriction) ||
+      /就業規則.{0,18}(?:就業時間|労働時間|始業|終業|シフト).{0,9}(?:記載|書|定め)/.test(q)) &&
+    /就業時間|労働時間|始業|終業|不定期|まちまち|一定でない|シフト/.test(q) &&
     /パート(?!ナー)|短時間労働者|アルバイト/.test(q) &&
     /就業規則/.test(q) &&
-    /就業時間|労働時間|始業|終業|不定期|まちまち|一定でない|シフト/.test(q) &&
     /どう|規定|定め|記載|書け|作れば/.test(q)
   const parentPressure =
     /育児休業(?!給付)|育休(?!給付)/.test(q) &&
@@ -176,7 +182,7 @@ export function workplaceHelp(q: string) {
     minimum,
     trialExit,
     midTerm: midTerm && compelled,
-    pressure: pressure || strongPressure(q),
+    pressure: pressure || strongPressure(pressureFacts),
     saleLeave,
     requestedLeave: requestedLeave || leaveRefused(q),
     breakOutside,

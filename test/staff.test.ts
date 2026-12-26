@@ -540,15 +540,16 @@ test('論点が分からない短い相談。どの選択肢からも表示ど�
   }
   assert.equal(n, 38)
 })
-test('九つの案内の見出し・注記・公的資料は保存した案内と一致し、別の職場の例を混ぜたら止める', async () => {
-  assert.equal(Object.keys(staffAdvice).length, 9)
+test('十の案内の見出し・注記・公的資料は保存した案内と一致し、別の職場の例を混ぜたら止める', async () => {
+  assert.equal(Object.keys(staffAdvice).length, 10)
   for (const [id, g] of Object.entries(staffAdvice)) {
     const r = await guideRecord(id, async (v) => parseVolume(readFileSync(volumePath(v), 'utf8')))
     assert.equal(r.guidance.answer, g.steps.map((x) => x.join('　')).join('\n'))
     assert.equal(r.guidance.limit, g.limit)
     assert.equal(r.references.length, g.refs.length)
     assert.ok(r.references.length && r.sources.length)
-    assert.equal(new Set(g.steps.map((x) => x[0])).size, 3)
+    assert.equal(new Set(g.steps.map((x) => x[0])).size, g.steps.length)
+    assert.equal(g.steps.length, id === 'staff-loss' || id === 'award-terms' ? 4 : 3)
     const altered = structuredClone(r)
     altered.guidance.answer += '他の事業場にもそのまま適用します。'
     assert.equal(
@@ -556,4 +557,128 @@ test('九つの案内の見出し・注記・公的資料は保存した案内�
       false,
     )
   }
+})
+
+const conversations: [string, string][] = [
+  ['terms-worse', '賃金を引き下げると社長に言われ、納得できません'],
+  ['terms-worse', '来月から基本給を減額するそうです。労働者の同意はいる？'],
+  ['terms-worse', '会社から給料を減らすと通告されました'],
+  ['terms-worse', '社長が給与カットを言い渡した。拒める？'],
+  ['terms-worse', '人事から賃下げの連絡。どうしたら？'],
+  ['award-terms', 'ボーナスを突然減らされた'],
+  ['award-terms', '賞与が減額された。認められる？'],
+  ['award-terms', '会社の業績でボーナスをカットされそう'],
+  ['terms-worse+award-terms', '給料もボーナスも勝手に下げると言われた'],
+  ['terms-worse+award-terms', '会社が給料カットを通告。ボーナスの減額もできる？'],
+  ['job-terms', '入社したのに仕事内容を何も聞かされていません'],
+  ['job-terms', '仕事の内容について説明がありませんでした'],
+  ['job-terms', '雇用主から勤務地も業務内容も知らされなかった'],
+  ['staff-loss', '仕事で客先の機械を壊した。全額を会社に弁償する必要ある？'],
+  ['staff-loss', '勤務先が取引先に支払った損害賠償の全額を私に請求した'],
+  ['staff-loss', '得意先の商品を壊しました。会社に全額払いますか'],
+  ['staff-loss', '私が顧客に与えた損害を勤務先に全額支払うの？'],
+  ['staff-loss+pay-method@work-offset', '配送でお客様の店舗を破損し、会社が修理代を給料から引くそうです'],
+  ['@powercheck', '職場でいうパワーハラスメントとはどのようなもの？'],
+  ['@powercheck', '何をパワハラといいますか'],
+  ['@reportharm+labor-desk@work-incident+labor-desk@work-resign', 'セクハラの相談をしたら退職に追い込まれた'],
+  ['@reportharm+labor-desk@work-incident', '上司のパワハラを窓口に相談。問題児扱いされ、辞めざるをえません'],
+  ['side-work', '勤務先の就業規則で副業禁止。夜にバイトをしても良い？'],
+  ['side-work', '会社が兼業を全面禁止するのは有効？'],
+  ['side-work', '副業を始めるのに会社の許可が要る？'],
+  ['side-work', '副業は会社へ届け出る必要がありますか'],
+  ['side-work', '終業後に他社で働くには就業規則の届出が必要？'],
+  ['@salary+side-work', '年収5000万の税金と会社での副業禁止が有効かを知りたい'],
+  [
+    '@powercheck+@reportharm+labor-desk@work-incident',
+    '職場のパワハラの定義と、通報した後に辞めさせられた件を教えて',
+  ],
+  ['terms-worse+award-terms', '社長が社員の給与と賞与を引き下げると発表。個別合意は必要ですか'],
+  ['@salary+side-work', '年収5000万円で税金と、副業を禁止されている会社での届出について'],
+  ['award-terms', '勤務先が賞与を減らす根拠を示してくれない'],
+  ['@salary+side-work', '夜に副業をする際、会社の就業規則と税金の両方を確認したい。年収は5000万'],
+  ['staff-loss', '勤務先から損害賠償を求められました。営業中のミスで取引先の物を壊しました'],
+  ['terms-worse+award-terms', '会社が賃金と賞与をカットすると通知した。黙って従う必要は？'],
+]
+test('勤務先からの通告、取引先への損害と相談後の扱いを聞き分け、別の目的も残す', () => {
+  for (const [ids, q] of conversations) {
+    check(q, ids)
+    check(q.replaceAll('。', '。 ').replaceAll('？', '?'), ids)
+  }
+})
+
+const exclusions = [
+  '来月から給与所得控除が減るって本当？',
+  '最低賃金が下がるというニュース',
+  '基本給が下がった後の保険料',
+  '今年の賞与支払届に書く額を減らしたい',
+  'カードのボーナス払いを減額する',
+  '商品のボーナスポイントが減った',
+  '年末の賞与から所得税が引かれた',
+  '賞与減額の話は不要',
+  '給料を下げられたわけではありません',
+  '賃金を引き下げるという文章を英訳して',
+  '会社の給料が増えると住民税は？',
+  'バイトでお客様に商品を壊された',
+  '配送業者がうちの会社の商品を壊しました。全額請求するには？',
+  '取引先への請求書の書き方',
+  '委託で仕事を受けたが業務内容の詳しい説明がなかった',
+  '客先で事故を起こした会社の自賠責保険',
+  '副業の住民税は会社にばれる？',
+  '兼業の確定申告が必要ですか',
+  '公務員の副業許可',
+  '副業ができる会社の求人を探して',
+  '勤務先が兼業を禁止していません',
+  '勤務先の副業禁止については聞いていない',
+  '副業禁止という言葉を英訳して',
+  '仕事の内容を履歴書にどう書く',
+  '上司にセクハラを相談したら退職する必要はないと言われた',
+  'パワハラとはどのようなものかをテーマにした研修動画を作って',
+  '社外の副業禁止についての海外勤務の英訳',
+  '賞与が下がった。税金は？',
+  '会社に副業が知られるか税の手続を知りたい',
+  '副業のために必要な開業届の提出先',
+  '就業規則では副業は禁止されていません',
+  '副業禁止とは言われていない',
+  '会社から兼業を認められた。保険はどうする？',
+  '会社の備品を取引先に壊された。賠償金はいくら取れる？',
+  '取引先が私の会社に損害賠償を請求。どんな書類が必要ですか？',
+  '会社の顧客データ漏えいによる損害賠償の総額を知りたい',
+  '勤務先の賃金カットはなかった',
+  '再雇用で給与が減額された場合の傷病手当金に影響は？',
+  '賞与が減額されると健康保険料はどうなりますか',
+  '再就職で賃金を減額された際の雇用継続給付金の扱いを教えて',
+  '上司から給与が減額されたときの所得税の説明を聞いた',
+  '賞与の減額はしないそうです',
+  '仕事の内容の説明はされていました',
+  '職場で嫌がらせがあり、ハラスメントの窓口に相談。家族が別の職場で退職に追い込まれた',
+  '会社でのパワハラを相談したが、退職を迫られたわけではない',
+]
+test('賞与払い、相手の過失、否定、別人の退職、税の届出から勤務条件を推測しない', () => {
+  for (const text of exclusions) {
+    const rejected = new Set(['terms-worse', 'award-terms', 'job-terms', 'staff-loss', 'side-work'])
+    const guides = guidesFor(text)
+    assert.deepEqual(
+      guides.filter((g) => rejected.has(g.id) || g.view === 'work-resign').map((g) => g.id),
+      [],
+      text,
+    )
+    assert.deepEqual(
+      observe(text).selected.filter((id) => ['powercheck', 'reportharm'].includes(id)),
+      [],
+      text,
+    )
+  }
+})
+
+test('従業員が取引先に与えた損害と、賃金からの控除を分けて保存する', async () => {
+  const find = async (v: Parameters<typeof volumePath>[0]) => parseVolume(readFileSync(volumePath(v), 'utf8'))
+  const loss = await guideRecord('staff-loss', find)
+  assert.match(loss.guidance.answer, /求償/)
+  assert.match(loss.guidance.answer, /一方的/)
+  assert.match(loss.guidance.limit, /負担割合/)
+  assert.ok(await verifyGuide(loss, find))
+  const other = await guideRecord('side-work', find)
+  assert.ok(await verifyGuide(other, find))
+  assert.equal(await verifyGuide({ ...loss, references: other.references }, find), false)
+  assert.equal(await verifyGuide({ ...loss, sources: other.sources }, find), false)
 })

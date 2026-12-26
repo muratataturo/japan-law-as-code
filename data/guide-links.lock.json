@@ -3494,11 +3494,11 @@
     "checked": "2026-12-24"
   },
   "ruleWorse": {
-    "title": "厚生労働省　就業規則を変えて労働条件を変更する場合",
-    "url": "https://roukeiseminar.mhlw.go.jp/alteration.html",
-    "sha256": "a45956980e898ed64e86344c88497c3329e3b5ea2b46488618f5859e82edc886",
-    "bytes": 33799,
-    "checked": "2026-12-24"
+    "title": "厚生労働省　就業規則の変更と不利益な変更の合理性",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q7.html",
+    "sha256": "520b56614bd578e56467f7bc2000f34e1ab4a2cd27bf1aad1df567e176ee833d",
+    "bytes": 17870,
+    "checked": "2026-12-26"
   },
   "seasonBonus": {
     "title": "宮城県　賞与の支給条件と就業規則",
@@ -3569,6 +3569,20 @@
     "sha256": "b2a8e383fc1b2daad6441b0cbf36ee62af06c3212e25d756d0801c4b1d9b1bb6",
     "bytes": 23349,
     "checked": "2026-12-24"
+  },
+  "workExamples": {
+    "title": "和歌山労働局　勤務中の損害、賃金・賞与、労働時間と労災の例",
+    "url": "https://jsite.mhlw.go.jp/wakayama-roudoukyoku/yokuaru_goshitsumon/shurouchu.html",
+    "sha256": "1dd9b63d73ace422bd31c6d2f0c898fb0eb41e550aab4d53930c544b7fabf95d",
+    "bytes": 83775,
+    "checked": "2026-12-26"
+  },
+  "sideJobLimits": {
+    "title": "厚生労働省　副業・兼業の禁止と許可制を検討するとき",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/sonota/q5.html",
+    "sha256": "7c1a8cb3c94e9e6c97f8fcacbea30e704d132212095130fd21fa00b38e44e668",
+    "bytes": 19578,
+    "checked": "2026-12-26"
   },
   "workerDamage": {
     "title": "宮城県　業務で会社に損害を与えたとき",
