@@ -47,6 +47,16 @@ function parseIndex(s: string, last: number) {
   return Number.isSafeInteger(index) && index <= last ? index : undefined
 }
 
+// The visible row count is grouped. Accept a copied value from that
+// label, while keeping URL parsing strict and rejecting malformed groups.
+function enteredIndex(raw: string, last: number) {
+  const input = raw.trim()
+  if (!/^[0-9０-９,，]+$/.test(input)) return
+  const digits = input.normalize('NFKC')
+  if (digits.includes(',') && !/^[1-9]\d{0,2}(,\d{3})+$/.test(digits)) return
+  return parseIndex(digits.replaceAll(',', ''), last)
+}
+
 export function Probe({ path, edit }: { path: string; edit: StartEdit }) {
   const parts = path.split('/')
   const [, rule, n, hash] = parts
@@ -80,7 +90,9 @@ export function Probe({ path, edit }: { path: string; edit: StartEdit }) {
 }
 function LinePicker({ meta, index }: { meta: Source; index: number }) {
   const [value, setValue] = useState(String(index))
-  const [error, setError] = useState(false)
+  const [composing, setComposing] = useState(false)
+  const [submitted, setSubmitted] = useState(false)
+  const error = !composing && (submitted || value.trim() !== '') && !enteredIndex(value, meta.rows)
   return (
     <div className="line-picker">
       <label className="pick-rule">
@@ -105,11 +117,12 @@ function LinePicker({ meta, index }: { meta: Source; index: number }) {
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            const i = parseIndex(value.normalize('NFKC').trim(), meta.rows)
-            if (i) {
-              setError(false)
-              location.hash = rowLink(meta, i)
-            } else setError(true)
+            if (composing) return
+            const current = String(new FormData(e.currentTarget).get('line') ?? '')
+            const i = enteredIndex(current, meta.rows)
+            setSubmitted(true)
+            setValue(i ? String(i) : current)
+            if (i) location.hash = rowLink(meta, i)
           }}
         >
           <button
@@ -126,12 +139,19 @@ function LinePicker({ meta, index }: { meta: Source; index: number }) {
           <input
             inputMode="numeric"
             id="line-number"
+            name="line"
+            enterKeyHint="go"
             value={value}
+            onCompositionStart={() => setComposing(true)}
+            onCompositionEnd={(e) => {
+              setComposing(false)
+              setValue(e.currentTarget.value)
+            }}
             aria-invalid={error}
             aria-describedby={error ? 'line-error' : undefined}
             onChange={(e) => {
-              setValue(e.target.value)
-              setError(false)
+              setValue(e.currentTarget.value)
+              setSubmitted(false)
             }}
           />
           <button
@@ -152,7 +172,7 @@ function LinePicker({ meta, index }: { meta: Source; index: number }) {
         </form>
         {error && (
           <p role="alert" className="red-text small" id="line-error">
-            1〜{number(meta.rows)} の整数を入力してください。
+            1〜{number(meta.rows)} の整数を入力してください。先頭の0は不要です。
           </p>
         )}
       </div>
