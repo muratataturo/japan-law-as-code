@@ -104,10 +104,7 @@ function Sources({
               {g.refs.map((k) => {
                 const r = resolveRef(k)
                 return (
-                  <a
-                    key={k}
-                    href={'#laws/text/' + r.volume.key + '/' + r.num + (r.paragraph ? '/' + r.paragraph : '')}
-                  >
+                  <a key={k} href={r.href}>
                     {r.title}
                   </a>
                 )

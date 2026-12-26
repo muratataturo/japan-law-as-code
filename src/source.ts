@@ -27,7 +27,7 @@ export type Citation = {
 export function supplement(num: string) {
   // The original supplementary provisions have no AmendLawNum in e-Gov.
   if (num === 'root_body') return { article: 'body', descriptor: undefined, prefix: '附則' }
-  const original = num.match(/^root_(\d+)$/)
+  const original = num.match(/^root_(\d+(?:_\d+)*)$/)
   if (original) return { article: original[1], descriptor: undefined, prefix: '附則' }
   const family = num.match(/^r6n33_(\d+)$/)
   if (family)

@@ -13,6 +13,16 @@ const catalog = parseCatalog(readFileSync('data/catalog.jsonl', 'utf8'))
 const keys = (q: string) =>
   [...paragraphs.values()].filter(paragraphMatcher(q, catalog)).map((p) => p.citation.key)
 
+test('制定附則の枝番号を本則・改正附則と分離し、第1項と複数桁の条を引ける', () => {
+  for (const [name, key] of [
+    ['第七条の四第1項', 'root_7_4.1'],
+    ['第11条の5第1項', 'root_11_5.1'],
+    ['第13条の6第3項', 'root_13_6.3'],
+  ]) {
+    assert.deepEqual(keys('厚生年金保険法 附則' + name), ['employeePension.' + key])
+    assert.ok(!keys('厚生年金保険法 ' + name).includes('employeePension.' + key))
+  }
+})
 test('地方税法本則と制定時の附則を分ける', () => {
   assert.deepEqual(keys('地方税法 附則第7条第13項'), ['localTax.root_7.13'])
   assert.ok(!keys('地方税法第7条').includes('localTax.root_7.13'))

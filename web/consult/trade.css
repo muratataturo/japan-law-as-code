@@ -259,3 +259,49 @@
 .guide.street-brief .trade-lines > div:first-child {
   padding-top: 0;
 }
+
+.job-timing {
+  display: grid;
+  gap: 3px;
+  margin: 4px 0 0;
+  padding: 15px 17px;
+  background: #103e34;
+  color: #fff;
+  border-radius: 13px;
+  font-size: 14px;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.job-timing > div {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c6f2dd;
+  font-size: 13px;
+  font-weight: 620;
+}
+.job-timing > strong {
+  font-size: 23px;
+  line-height: 1.48;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+}
+.job-timing > small {
+  font-size: 13px;
+  margin-top: 6px;
+  border-block-start: 1px solid #ffffff38;
+  padding-top: 8px;
+  color: #e6f6ee;
+}
+@media print {
+  .job-timing {
+    border: 1px solid currentColor;
+    break-inside: avoid;
+    background: transparent;
+  }
+  .job-timing,
+  .job-timing :is(div, small) {
+    color: #12201d;
+  }
+}

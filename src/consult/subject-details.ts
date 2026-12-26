@@ -315,6 +315,7 @@ function topic(q: string): SubjectKey | undefined {
   if (
     /確定申告|^(?:自分は|私も)?申告/.test(q) &&
     broadReturn.test(q) &&
+    !/雇用保険(?:の)?(?:各種給付|基本手当|給付)|失業(?:手当|保険|給付)|再就職手当/.test(q) &&
     !income.test(q) &&
     !taxes.test(q.replace(/所得税/g, '')) &&
     !/書類|どこ|いつ|期限|手続|窓口|手段|添付|方法|場所|送付|様式|提出先/.test(q)

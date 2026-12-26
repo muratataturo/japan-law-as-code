@@ -1,4 +1,5 @@
 import { PayMethod } from './month-pay.tsx'
+import { jobTiming } from '../../src/consult/job-timing.ts'
 import { StepsAnswer, StepsBody, hasSteps, hasPoints } from './trade.tsx'
 import { ClaimReview } from './life.tsx'
 import { claimForms, type ClaimPlan } from '../../src/consult/life-guides.ts'
@@ -228,17 +229,13 @@ function ArticleLinks({ refs }: { refs: string[] }) {
   const groups: Array<{ law: string; links: ReactNode[] }> = []
   const compact = refs.length >= 3
   for (const ref of refs) {
-    const { title, volume, num, paragraph } = resolveRef(ref)
+    const { title, volume, href } = resolveRef(ref)
     const law = volume.title
     const last = groups.at(-1)
     const group = last && last.law === law ? last : { law, links: [] }
     if (group !== last) groups.push(group)
     group.links.push(
-      <a
-        key={ref}
-        href={'#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')}
-        title={title}
-      >
+      <a key={ref} href={href} title={title}>
         {compact ? (
           <>
             <span className="sr-only">{law} </span>
@@ -414,25 +411,32 @@ function GuideRow({
   update: () => void
 }) {
   const office = useOffice(g)
+  const schedule = jobTiming(g.id)
   const snippet = !overview
     ? undefined
-    : g.id === 'portal-expense'
-      ? g.answer.split('\n')[0]
-      : hasServiceUpdate(g) || g.id === 'etax-receipt'
-        ? g.answer.split('。')[0] + '。'
-        : hasPoints(g)
-          ? g.steps[0][1]
-          : g.id === 'road-office'
-            ? roadOffices[office.selection.road].detail
-            : [
-                  'road-signal',
-                  'road-use',
-                  'road-occupation',
-                  'road-construction',
-                  'road-maintenance',
-                ].includes(g.id)
-              ? g.answer.match(/^[^。]+。/)?.[0]
-              : undefined
+    : schedule
+      ? schedule[2] + '、' + schedule[1] + '。' + (schedule[3] || '')
+      : 'job' in g && hasPoints(g)
+        ? g.id === 'job-sick'
+          ? g.steps.map(([name]) => name).join('・') + 'で確認する内容が変わります。'
+          : g.steps[0][0] + '。' + g.steps[0][1].split('。')[0] + '。'
+        : g.id === 'portal-expense'
+          ? g.answer.split('\n')[0]
+          : hasServiceUpdate(g) || g.id === 'etax-receipt'
+            ? g.answer.split('。')[0] + '。'
+            : hasPoints(g)
+              ? g.steps[0][1]
+              : g.id === 'road-office'
+                ? roadOffices[office.selection.road].detail
+                : [
+                      'road-signal',
+                      'road-use',
+                      'road-occupation',
+                      'road-construction',
+                      'road-maintenance',
+                    ].includes(g.id)
+                  ? g.answer.match(/^[^。]+。/)?.[0]
+                  : undefined
   return (
     <details
       className={snippet ? 'guide street-brief' : 'guide'}
@@ -489,6 +493,7 @@ export function GuideList({
     items.length > 1 &&
     items.every(
       (g) =>
+        'job' in g ||
         'time' in g ||
         'portal' in g ||
         hasServiceUpdate(g) ||
@@ -533,6 +538,7 @@ export function ComparedGuide({ record: r }: { record: GuideRecord }) {
     <div className="guide-view">
       <p className="verified-probe">案内文・資料情報と収録した根拠が一致しました</p>
       <h3>{r.guidance.title}</h3>
+      {r.guidance.timing && <p>{r.guidance.timing.join('　')}</p>}
       {r.office ? (
         <>
           <div className="office-receipt">

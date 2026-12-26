@@ -1,3 +1,6 @@
+import { cite, supplement } from '../source.ts'
+import { jobRequest } from '../router/job-benefits.ts'
+import { jobGuides, type JobGuide } from './job-guides.ts'
 import { consumerGuides, type ConsumerKey } from './consumer-guides.ts'
 import { debtSupport, shopIssue } from '../router/consumer-safety.ts'
 import { injuryGuides, injurySick } from './injury-guides.ts'
@@ -70,6 +73,7 @@ export type Guide = Guidance & {
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
+    | { id: JobGuide; job: true }
     | { id: TimeGuide; time: true }
     | { id: PortalKey; portal: true }
     | { id: ExpenseAdvice; expense: true }
@@ -100,6 +104,7 @@ const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}�
 export const guides: Guide[] = [
   ...consumerGuides,
   ...timeGuides,
+  ...jobGuides,
   ...portalGuides,
   {
     id: 'emergency-119',
@@ -419,9 +424,17 @@ export function guidesFor(text: string) {
   const employment = employmentAnswers(q, work, staff.guides)
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
+  const jobAdvice = jobRequest(q).guides
   const portal = portalRequest(q)
   const times = workTimeRequest(q).guides
   const matched = guides.filter((g) => {
+    if ('job' in g) return jobAdvice.has(g.id)
+    if (
+      g.id === 'notice-arrival' &&
+      jobAdvice.has('apply-job') &&
+      !/届かない|届いていない|まだ届|未着/.test(q)
+    )
+      return false
     if ('time' in g) return times.has(g.id)
     if (g.id === 'leave-timing' && times.has('shift-leave') && !/退職|時季変更/.test(q)) return false
     if ('portal' in g) return portal.has(g.id)
@@ -602,17 +615,15 @@ export function resolveRef(ref: string) {
   const volume = volumes.find((v) => v.key === key)
   if (!volume) throw Error('案内の法令が見つかりません。')
   const paragraph = n ? Number(n) : undefined
-  return {
-    volume,
-    num,
-    paragraph,
-    title:
-      volume.title +
-      ' 第' +
-      num.replaceAll('_', '条の') +
-      (num.includes('_') ? '' : '条') +
-      (n ? '第' + n + '項' : ''),
-  }
+  const appendix = !!supplement(num)
+  const [article, ...branches] = num.split('_')
+  const location = appendix
+    ? cite(ref).location
+    : '第' + article + '条' + branches.map((x) => 'の' + x).join('') + (n ? '第' + n + '項' : '')
+  const href = appendix
+    ? '#laws/article/' + ref
+    : '#laws/text/' + volume.key + '/' + num + (paragraph ? '/' + paragraph : '')
+  return { volume, num, paragraph, title: volume.title + ' ' + location, appendix, href }
 }
 
 export function otherNotices(notices: string[], items: Guide[]) {
@@ -624,6 +635,7 @@ export function otherNotices(notices: string[], items: Guide[]) {
       /^(?:給与以外の所得|国内の居住者を前提として|日本に居住|同じ給与に対応|給与の試算では)/.test(text)
     )
       return false
+    if (has('job-rest') && text.startsWith('一般の民間事業主が定年')) return false
     if (has('support-') && text.startsWith('通常の養育費')) return false
     if ((has('parent-') || has('joint-disclosure')) && text.startsWith('既に父母双方が親権者')) return false
     if ((has('pension-division') || has('pension-deadline')) && text.startsWith('離婚時の年金分割'))

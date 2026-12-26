@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { BookOpenText, ChevronDown, FileText, Info, ListChecks } from 'lucide-react'
+import { jobTiming, type JobTiming } from '../../src/consult/job-timing.ts'
+import { CalendarClock, BookOpenText, ChevronDown, FileText, Info, ListChecks } from 'lucide-react'
 import type { Notes } from '../../src/consult/step-guidance.ts'
 import { tradeSteps, showNotice, noticeExample, exampleLabel } from '../../src/consult/trade-guides.ts'
 import type { Guide } from '../../src/consult/guides.ts'
@@ -47,9 +48,24 @@ function Lines({ topic, offset = 0 }: { topic: WithSteps; offset?: number }) {
     </dl>
   )
 }
+function Timing({ date: [purpose, period, start, caution] }: { date: JobTiming }) {
+  return (
+    <div role="group" aria-label={purpose} className="job-timing">
+      <div>
+        <CalendarClock size={17} aria-hidden />
+        {purpose}
+      </div>
+      <strong>{period}</strong>
+      <span>{start}</span>
+      {caution && <small>{caution}</small>}
+    </div>
+  )
+}
 export function StepsBody({ topic }: { topic: WithSteps }) {
+  const date = jobTiming(topic.id)
   return (
     <>
+      {date && <Timing date={date} />}
       <Lines topic={topic} />
       {'trade' in topic && showNotice(topic.id) && <Example />}
     </>
@@ -67,10 +83,11 @@ export function StepsAnswer({
   compact: boolean
 }) {
   const id = topic.id
+  const date = jobTiming(id)
   const [[first, lead], ...rest] = steps(topic)
   const more = (
     <>
-      <Lines topic={topic} offset={1} />
+      <Lines topic={topic} offset={date ? 0 : 1} />
       {'trade' in topic && showNotice(topic.id) && <Example />}
     </>
   )
@@ -85,15 +102,19 @@ export function StepsAnswer({
       data-guide={id}
     >
       {!headed && <h2>{topic.title}</h2>}
-      <div className="trade-lead">
-        <strong>{first}</strong>
-        <span>{lead}</span>
-      </div>
+      {date ? (
+        <Timing date={date} />
+      ) : (
+        <div className="trade-lead">
+          <strong>{first}</strong>
+          <span>{lead}</span>
+        </div>
+      )}
       {compact ? (
         <details className="trade-more">
           <summary>
             <ListChecks size={18} aria-hidden />
-            <span>{rest.map(([t]) => t).join('・')}</span>
+            <span>{date ? '条件と手続きの詳細' : rest.map(([t]) => t).join('・')}</span>
             <ChevronDown size={16} aria-hidden />
           </summary>
           {more}

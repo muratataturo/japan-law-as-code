@@ -1,4 +1,67 @@
 {
+  "jobHealth": {
+    "title": "沖縄労働局　健康保険の傷病手当金と失業保険の手続き（問10-1）",
+    "url": "https://jsite.mhlw.go.jp/okinawa-roudoukyoku/content/contents/002570574.pdf#page=1",
+    "sha256": "69a819e56dcb9103ed1b2eecb593fdc4f20ab76baf6762921124201425333305",
+    "bytes": 303913,
+    "checked": "2026-12-27"
+  },
+  "jobLimit": {
+    "title": "厚生労働省　再就職手当・就業促進定着手当などの申請期限と時効（1頁）",
+    "url": "https://www.mhlw.go.jp/content/001571595.pdf#page=1",
+    "sha256": "802b6a1d11fe9fdefcbc1c17cdb5d195f11ec8bb754b06561c351a14ee35bdb1",
+    "bytes": 460947,
+    "checked": "2026-12-27"
+  },
+  "jobStay": {
+    "title": "ハローワーク　就業促進定着手当の対象と支給申請（1・2頁）",
+    "url": "https://www.hellowork.mhlw.go.jp/doc/syuugyousokushin.pdf#page=1",
+    "sha256": "8139c7d912a169cb78cfa0cf653616004d5de3dceebb66da0e6c401a6359e92e",
+    "bytes": 134241,
+    "checked": "2026-12-27"
+  },
+  "jobTraining": {
+    "title": "厚生労働省　自己都合退職と教育訓練等による給付制限の解除",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00045.html",
+    "sha256": "c77e7b686259af6bf80174a9256d0a427f0ab226b1fb2c44fb900af577de7c6d",
+    "bytes": 53463,
+    "checked": "2026-12-27"
+  },
+  "jobPension": {
+    "title": "日本年金機構　年金と雇用保険の失業給付との調整",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/koyou-chosei/20140421-03.html",
+    "sha256": "bad580dfb5b62c2d97a9fc00c29bef51030ff9cc90030d49f926720c1d562000",
+    "bytes": 26493,
+    "checked": "2026-12-27"
+  },
+  "jobBenefits": {
+    "title": "厚生労働省　基本手当と再就職手当のQ＆A（受給期間、認定、傷病手当）",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000139508.html",
+    "sha256": "1e6d6b576471aae592cf00e327716e7e3a42b79d52c7ef0ee8f2c134fb033704",
+    "bytes": 114349,
+    "checked": "2026-12-27"
+  },
+  "jobBusiness": {
+    "title": "厚生労働省　離職後の事業開始による受給期間の特例（要件と申請）",
+    "url": "https://www.mhlw.go.jp/content/11600000/000952085.pdf#page=1",
+    "sha256": "73548a20755f9ffadb7a7b135f4f9e1ec6ab40c89ca425ec9e8fea3f121f4b28",
+    "bytes": 151685,
+    "checked": "2026-12-27"
+  },
+  "jobRegistration": {
+    "title": "ハローワーク　雇用保険の具体的な手続き",
+    "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_procedure.html",
+    "sha256": "d4846b3b718fc3f5117cd5064c56ac759c0921bd1d345fd9662509c3f63cf7f8",
+    "bytes": 15796,
+    "checked": "2026-12-27"
+  },
+  "jobPeriod": {
+    "title": "兵庫労働局　受給期間の延長申請について",
+    "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/roudoukyoku/_105009/_111627_00165.html",
+    "sha256": "4c2469260ae9026418fd7df3c68ec54ec0817adc01385c478bd874803de5690f",
+    "bytes": 55200,
+    "checked": "2026-12-27"
+  },
   "birth": {
     "title": "法務省「出生届」",
     "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html",
