@@ -11,7 +11,7 @@ import { metricLabel, metricValue, compareAmount } from './measurements.ts'
 export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
-  if (d.rule === 'paymonth') return <PayBreakdown decision={d} facts={facts} />
+  if (d.rule === 'paymonth' && d.status === 'calculated') return <PayBreakdown decision={d} facts={facts} />
   if (d.rule === 'break' && d.values.required !== undefined) {
     const required = Number(d.values.required),
       rest = Number(facts.rest),

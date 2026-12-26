@@ -159,3 +159,14 @@ test('原資料の式の再計算と掲載額を分け、原資料のページ�
   await fit(page)
   await checkA11y(page)
 })
+
+test('月給が抜けた設例では金額の代わりに不足欄を示し、そこに移動できる', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('./#case/paymonth-missing')
+  const target = page.getByRole('complementary', { name: '不足している情報' })
+  const button = target.getByRole('button', { name: '割増の基礎に入る月給' })
+  await expect(button).toBeVisible()
+  await button.click()
+  await expect(page.locator('#fact-basePay')).toBeFocused()
+  await fit(page)
+})
