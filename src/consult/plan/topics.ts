@@ -1,4 +1,5 @@
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
+import { jobRequest } from '../../router/job-benefits.ts'
 import { workTimeRequest } from '../../router/work-time.ts'
 import { staffRequests } from '../../router/staff.ts'
 import { mynaIntent } from '../../router/myna.ts'
@@ -102,7 +103,7 @@ const noticePatterns: [RegExp, string][] = [
   [/(?<!死亡)退職金|離職票/, severanceNotice],
   [
     /(?:失業(?:保険|手当|給付)|基本手当).{0,7}(?:日額|いくら|総額|金額|振り?込|給付制限)|給付制限期間/,
-    '基本手当の日額や入金日、給付制限期間は対象外です。受給資格の月数、待期、所定給付日数を確認できます。',
+    '基本手当の個別の日額・総額や、実際の入金日、給付制限の最終日は確定できません。受給資格者証などで確認してください。',
   ],
   [/不当解雇|解雇の(?:有効|正当)|解雇(?:できる|していい)/, '解雇自体の有効性は判定できません。'],
   [/雇止め|雇い止め/, '雇止めの可否は判定できません。無期転換の申込要件とは別に確認してください。'],
@@ -610,6 +611,8 @@ export function topicsFor(question: string): Intake {
     const i = notices.indexOf(severanceNotice)
     if (i >= 0) notices.splice(i, 1)
   }
+  const benefits = jobRequest(s)
+  for (const id of benefits.remove) if (topics.delete(id)) withheld.push(id)
   const time = workTimeRequest(s)
   for (const id of time.remove) if (topics.delete(id)) withheld.push(id)
   for (const [id, word] of time.rules) if (!topics.has(id)) topics.set(id, word)

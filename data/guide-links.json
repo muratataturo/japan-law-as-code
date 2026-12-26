@@ -1,4 +1,40 @@
 {
+  "jobHealth": {
+    "title": "沖縄労働局　健康保険の傷病手当金と失業保険の手続き（問10-1）",
+    "url": "https://jsite.mhlw.go.jp/okinawa-roudoukyoku/content/contents/002570574.pdf#page=1"
+  },
+  "jobLimit": {
+    "title": "厚生労働省　再就職手当・就業促進定着手当などの申請期限と時効（1頁）",
+    "url": "https://www.mhlw.go.jp/content/001571595.pdf#page=1"
+  },
+  "jobStay": {
+    "title": "ハローワーク　就業促進定着手当の対象と支給申請（1・2頁）",
+    "url": "https://www.hellowork.mhlw.go.jp/doc/syuugyousokushin.pdf#page=1"
+  },
+  "jobTraining": {
+    "title": "厚生労働省　自己都合退職と教育訓練等による給付制限の解除",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000160564_00045.html"
+  },
+  "jobPension": {
+    "title": "日本年金機構　年金と雇用保険の失業給付との調整",
+    "url": "https://www.nenkin.go.jp/service/jukyu/seido/roureinenkin/koyou-chosei/20140421-03.html"
+  },
+  "jobBenefits": {
+    "title": "厚生労働省　基本手当と再就職手当のQ＆A（受給期間、認定、傷病手当）",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000139508.html"
+  },
+  "jobBusiness": {
+    "title": "厚生労働省　離職後の事業開始による受給期間の特例（要件と申請）",
+    "url": "https://www.mhlw.go.jp/content/11600000/000952085.pdf#page=1"
+  },
+  "jobRegistration": {
+    "title": "ハローワーク　雇用保険の具体的な手続き",
+    "url": "https://www.hellowork.mhlw.go.jp/insurance/insurance_procedure.html"
+  },
+  "jobPeriod": {
+    "title": "兵庫労働局　受給期間の延長申請について",
+    "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/roudoukyoku/_105009/_111627_00165.html"
+  },
   "birth": {
     "title": "法務省「出生届」",
     "url": "https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-1.html"

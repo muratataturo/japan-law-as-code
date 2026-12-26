@@ -495,8 +495,15 @@ const expected: [string[], string[]][] = [
     ['@accmed', '@accdays', '@accassist', 'temp-injury'],
   ],
   [
-    ['雇用保険', '雇用保険の手続き', '失業保険の手続き', '雇用保険について'],
-    ['@jobcover', 'job-record', '@jobenter', '@jobqual', '@jobdays'],
+    [
+      '雇用保険',
+      '雇用保険の手続き',
+      '失業保険の手続き',
+      '雇用保険について',
+      '雇用保険の申請',
+      '失業手当の手続きは？',
+    ],
+    ['apply-job+apply-papers', '@jobcover', 'job-record', '@jobenter', '@jobqual', '@jobdays'],
   ],
   [
     ['労働相談', '仕事の悩み', '会社でのトラブル', '職場の相談先'],
@@ -535,7 +542,7 @@ test('論点が分からない短い相談。どの選択肢からも表示ど�
       }
     }
   }
-  assert.equal(n, 42)
+  assert.equal(n, 43)
 })
 test('十の案内の見出し・注記・公的資料は保存した案内と一致し、別の職場の例を混ぜたら止める', async () => {
   assert.equal(Object.keys(staffAdvice).length, 10)

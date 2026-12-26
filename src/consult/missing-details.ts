@@ -1,3 +1,4 @@
+import { splitBenefitQuestion } from '../router/job-benefits.ts'
 import { describedWalkSign } from '../router/road-scenes.ts'
 
 import { independentSubject, missingSubject, subjectJoin, type SubjectKey } from './subject-details.ts'
@@ -195,6 +196,8 @@ export function extendsQuestion(original: string, combined: string) {
 // fully specified question follows it. A bare fact, quotation or follow-up
 // about the same subject must stay with its original question.
 export function splitMissingSubject(text: string): string[] {
+  const benefits = splitBenefitQuestion(text)
+  if (benefits) return benefits
   // An explicit annual earnings estimate and a separate reimbursement
   // procedure need different facts, even if joined by only と.
   if (

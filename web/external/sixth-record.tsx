@@ -13,7 +13,7 @@ import report from '../../checks/external/sixth-report.json' with { type: 'json'
 function Law({ code }: { code: string }) {
   const r = resolveRef(code)
   return (
-    <a href={'#laws/text/' + r.volume.key + '/' + r.num + (r.paragraph ? '/' + r.paragraph : '')}>
+    <a href={r.href}>
       {r.title}
       <ArrowUpRight aria-hidden size={14} />
     </a>

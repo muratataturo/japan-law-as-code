@@ -1,4 +1,5 @@
-import { articleRecord, identical, selectArticle } from './article-record.ts'
+import { jobTiming } from './consult/job-timing.ts'
+import { articleRecord, identical, selectArticle, supplementRecord } from './article-record.ts'
 import { guides, resolveRef, guideLinks, onFootGuide, type Guide } from './consult/guides.ts'
 import type { ArticleText, VolumeEntry } from './law-volume.ts'
 import { useGuideView, validGuideView } from './consult/guide-views.ts'
@@ -33,14 +34,16 @@ export async function guideRecord(id: string, read: Load, view?: Guide['view'], 
   const { title, answer, limit } = guide
   const references = await Promise.all(
     guide.refs.map(async (ref) => {
-      const { volume, num, paragraph, title } = resolveRef(ref)
+      const { volume, num, paragraph, title, appendix } = resolveRef(ref)
+      if (appendix) return supplementRecord(volume, num, paragraph!)
       const request = { num, paragraph, prefix: volume.title, title, appendix: false }
       const selection = selectArticle(request, await read(volume))
       if (!selection) throw Error('案内の参照位置が見つかりません。')
       return articleRecord(volume, request, selection)
     }),
   )
-  const guidance = { title, answer, limit }
+  const timing = jobTiming(id)
+  const guidance = { title, answer, limit, ...(timing ? { timing: [...timing] } : {}) }
   return {
     format: 'jp-law-guide/v1' as const,
     id,
