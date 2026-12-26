@@ -45,6 +45,7 @@ test('上陸日・発給日の早い期限を比較。原文の根拠をログ�
     '国際運転免許証の発給日が2026年3月10日、初めて日本に上陸したのが2026年4月1日。いつまで運転できますか？',
     320,
   )
+  await choose(page, /附属書10/)
   await check(page, '期間の上限は2027年3月9日です')
   const panel = page.getByRole('region', { name: '上陸日と証書の期限を比較' })
   await expect(panel.locator('.visit-row time')).toHaveText(['2027.03.31', '2027.03.09'])
@@ -64,6 +65,7 @@ test('3か月未満で新たに起算しない。前の上陸を表示し、満�
   const q =
     '住民登録ありで出国確認を受けて2か月で帰国。前の起算日は2025年8月5日。今回の上陸日は2026年4月1日、国際免許の発給日は2026年3月10日。日本を運転できるのはいつまで？'
   await ask(page, q)
+  await choose(page, /附属書10/)
   await check(page, '期間の上限は2026年8月4日です')
   const limits = page.locator('.visit-limits')
   await expect(limits).toContainText('今回の再上陸日')
@@ -74,6 +76,7 @@ test('3か月未満で新たに起算しない。前の上陸を表示し、満�
   ])
   await expect(limits.locator('.visit-row[data-first=true]')).toContainText('前の起算日から1年')
   await ask(page, q.replace('2025年8月5日', '2025年4月1日'), 320)
+  await choose(page, /附属書10/)
   await check(page, '今回の上陸後に期間は残っていません')
   await expect(limits).toHaveAttribute('data-visit', 'excluded')
   await expect(limits).toContainText('今回の上陸前に満了')
@@ -82,6 +85,7 @@ test('3か月未満で新たに起算しない。前の上陸を表示し、満�
 test('日付候補は上陸日を基準にし、うるう日もボタンから入力', async ({ page }) => {
   await ask(page, '国際免許で日本でいつまで運転できますか？', 320)
   await choose(page, '初めての上陸')
+  await choose(page, /附属書10/)
   await reply(page, '2024年3月1日')
   await choose(page, /上陸の前日\s*2024\/02\/29/)
   await check(page, '期間の上限は2025年2月28日です')
@@ -121,4 +125,21 @@ test('事例画面とAskで同じ上限を表示し、未入力時は比較を�
   await fit(page)
   await page.goto('./#case/visitperiod-no-answer')
   await expect(page.locator('.visit-limits')).toHaveCount(0)
+})
+
+test('国際免許の様式が不明なら聞き返す。附属書9は発給国の期限で比較する', async ({ page }) => {
+  await ask(page, '国際免許で初めて日本に上陸したのが2026年5月2日。いつまで運転できる？', 320)
+  await expect(page.locator('.visit-limits')).toHaveCount(0)
+  await choose(page, /附属書9/)
+  await reply(page, '2026年11月30日')
+  await check(page, '期間の上限は2026年11月30日です')
+  await expect(page.locator('.visit-row[data-first=true]')).toContainText('附属書9の期限')
+  expect((await saved(page)).facts).toEqual({
+    landingKind: 'first',
+    termPaper: 'annex9',
+    arrived: '2026-05-02',
+    printedEnd: '2026-11-30',
+  })
+  await fit(page)
+  await checkA11y(page)
 })

@@ -454,9 +454,9 @@ const prompts: Record<string, Record<string, string>> = {
     priorLanding: '以前の起算できる上陸日を確認できますか？',
     arrived: '今回、日本に上陸した日はいつですか？',
     lastEffective: '以前の起算できる上陸日はいつですか？',
-    termPaper: 'どの証書の期限と比べますか？',
+    termPaper: 'どの証書の期限を確認しますか？',
     issuedAbroad: 'その国際運転免許証はいつ発給されましたか？',
-    printedEnd: '現地免許の有効期間の最終日はいつですか？',
+    printedEnd: '発給国・地域が定めた免許の有効最終日はいつですか？',
   },
   visituse: {
     drivePurpose: '日本ではどのような目的で運転しますか？',

@@ -141,7 +141,15 @@ function Limits({ decision: d, facts }: { decision: Decision; facts: Facts }) {
       <div className="visit-lines">
         {[
           [previous ? '前の起算日から1年' : '上陸から1年', landEnd, first],
-          [facts.termPaper === 'idp' ? '発給から1年' : '現地免許の期限', paperEnd, paperStart],
+          [
+            facts.termPaper === 'idp'
+              ? '発給から1年'
+              : facts.termPaper === 'annex9'
+                ? '附属書9の期限'
+                : '現地免許の期限',
+            paperEnd,
+            paperStart,
+          ],
         ].map(([name, end, start]) => (
           <div className="visit-row" key={name} data-first={through === end}>
             <div>

@@ -839,5 +839,10 @@
   ["visit_use_iff", ["visituse"], "用途・車種・欠格事由・携帯の全条件が必要十分"],
   ["visit_passenger", ["visituse"], "旅客の運送・旅客用車両の牽引・代行運転普通車を除外"],
   ["visit_ban", ["visituse"], "運転禁止中なら原本を携帯しても特例を使えない"],
-  ["visit_presentation", ["visituse"], "画像のみ・不携帯と不明を区別"]
+  ["visit_presentation", ["visituse"], "画像のみ・不携帯と不明を区別"],
+  ["visit_nine", ["visitperiod"], "附属書9の上限は発給国等の期限と上陸からの上限だけで決まる"],
+  ["visit_ten", ["visitperiod"], "附属書10の上限は発給からの期限と上陸からの上限の早い方"],
+  ["visit_overlap_iff", ["visitperiod"], "上陸日と発給日の遅い方が双方の上限以内なら共通期間がある"],
+  ["visit_after_limit", ["visitperiod"], "上陸からの上限後の発給では共通期間はない"],
+  ["visit_on_limit", ["visitperiod"], "上陸からの最終日にその日有効な証書の発給を受けると共通の上限は当日"]
 ]

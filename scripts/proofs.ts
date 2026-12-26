@@ -1692,6 +1692,20 @@ function compare(line: string) {
       break
     }
     case 'visitperiod': {
+      if (x === 5 || x === 6) {
+        equal(raw.length, 4)
+        const d = decide(kind, {
+          landingKind: 'first',
+          arrived: iso(y),
+          ...(x === 5
+            ? { termPaper: 'annex9', printedEnd: iso(z) }
+            : { termPaper: 'idp', issuedAbroad: iso(z) }),
+        })
+        equal(d.status, u ? 'calculated' : 'unmet')
+        if (x === 5) equal(d.values.through, iso(u))
+        if (!u) equal(d.values.covers, 0)
+        break
+      }
       if (x === 4) {
         equal(raw.length, 4)
         const d = decide(kind, {
@@ -3492,7 +3506,7 @@ try {
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
   assert.equal(counts.visitdocs, 7 * 10 + 4)
-  assert.equal(counts.visitperiod, 11688 * 4 + 6)
+  assert.equal(counts.visitperiod, 11688 * 8 + 6)
   assert.equal(counts.visituse, 5 * 3 * 3 * 4)
   assert.equal(counts.idpissue, 7 * 4 * 2 * 2)
   assert.equal(counts.idpreturn, 4 * 2 * 2)

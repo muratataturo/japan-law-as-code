@@ -56,11 +56,13 @@ const changes = [
   ['visitors', 'if (through < arrival)', 'if (through <= arrival)', '以前の期間の最終日に再上陸しても除外'],
   [
     'visitors',
-    'if (intl && paper > arrival)',
-    'if (intl && paper >= arrival)',
-    '当日発給まで上陸後として保留',
+    'if (intl && paper > through)',
+    'if (intl && paper >= through)',
+    '上陸からの最終日に得た証書を除外',
   ],
-  ['visitors', 'if (intl && paper > arrival)', 'if (false)', '上陸後の発給を無条件で受け入れる'],
+  ['visitors', 'if (intl && paper > through)', 'if (false)', '期間満了後の発給も通過させる'],
+  ['visitors', "{ termPaper: 'annex9' }", "{termPaper:'idp'}", '附属書9を附属書10の期間へ誘導'],
+  ['visitors', "const intl = t === 'idp'", "const intl = t !== 'local'", '附属書9の発給国の期限を無視'],
   [
     'visitors',
     "if (p !== 'private')",

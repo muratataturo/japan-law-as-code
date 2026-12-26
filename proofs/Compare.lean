@@ -678,6 +678,10 @@ def compareVisitors : IO Unit := do
         let l := if start = a then directEnd else oldEnd
         let paper := if mode = 3 then a+120 else idpEnd
         emit "visitperiod" [mode,a,previous,issue,start,l,paper,visitThrough l paper]
+      emit "visitperiod" [5,a,a+120,visitThrough directEnd (visitExpiry false idpEnd (a+120))]
+      for delta in [:3] do
+        let issued := directEnd + delta - 1
+        emit "visitperiod" [6,a,issued,bit (visitOverlap a issued directEnd (issued+364))]
   for n in [:6] do
     let a := firstOfMonth 24308
     emit "visitperiod" [4,n,a,(visitBase true n none a).getD 0]

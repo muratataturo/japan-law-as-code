@@ -84,9 +84,10 @@ test('日本発給は日本での期限計算に送らず、外国の国名だ�
     assert.deepEqual(select(q), [docs.id])
     assert.equal(decide(docs.id, area(q)).status, 'unmet')
   }
-  const form = '国際免許証はジュネーヴ条約の締約国で同条約の様式を確認済み。日本で車を運転できる？'
+  const form = '国際免許証はジュネーヴ条約の締約国で附属書10の様式を確認済み。日本で車を運転できる？'
   assert.deepEqual(area(form), ex('visitdocs-geneva'))
   for (const q of [
+    form.replace('附属書10', '同条約'),
     '英国の国際免許は日本で使える？',
     '国際免許証を日本で使える？ジュネーブ条約の締約国です。',
   ]) {
@@ -153,13 +154,13 @@ test('3か月ルールの境界は出国単位。日数、合算、未確認の�
 test('今回の上陸と以前の起算日を区別、他の書類の日付は使わず、複数の日を一つに絞らない', () => {
   assert.deepEqual(
     date(
-      '住民登録ありで出国確認を受けて2か月で帰国。前の起算日は2025年8月5日。今回の上陸日は2026年4月1日、国際免許の発給日は2026年3月10日。日本を運転できるのはいつまで？',
+      '住民登録ありで出国確認を受けて2か月で帰国。前の起算日は2025年8月5日。今回の上陸日は2026年4月1日、附属書10の国際免許の発給日は2026年3月10日。日本を運転できるのはいつまで？',
     ),
     ex('visitperiod-earlier'),
   )
   assert.deepEqual(
     date(
-      '国際運転免許証の発給日が2026年3月10日、初めて日本に上陸したのが2026年4月1日。いつまで運転できますか？',
+      '附属書10の国際運転免許証の発給日が2026年3月10日、初めて日本に上陸したのが2026年4月1日。いつまで運転できますか？',
     ),
     ex('visitperiod-arrival'),
   )
@@ -200,6 +201,10 @@ test('発給日からの期限と上陸日からの期限。うるう日、前�
     'one-day': '2026-04-01',
     leap: '2025-02-28',
     'leap-arrival': '2025-02-28',
+    'post-entry': '2027-03-31',
+    'post-last': '2027-03-31',
+    annex9: '2026-11-30',
+    'annex9-long': '2027-05-01',
   })) {
     const d = decide(term.id, ex('visitperiod-' + id))
     assert.equal(d.status, 'calculated', id)
@@ -212,7 +217,6 @@ test('発給日からの期限と上陸日からの期限。うるう日、前�
   for (const [field, x, status] of [
     ['lastEffective', '2026-04-01', 'invalid'],
     ['issuedAbroad', '2026-02-29', 'invalid'],
-    ['issuedAbroad', '2026-04-02', 'review'],
     ['arrived', '2201-01-01', 'review'],
   ] as const) {
     const d = decide(term.id, { ...ex('visitperiod-earlier'), [field]: x })
@@ -332,4 +336,29 @@ test('3項目の整合性を画面・回答メモ・再検証可能な記録で�
       consultId,
     ),
   )
+})
+
+test('様式の確認前に発給日を期限へ変換しない。附属書9では発給国の期限を確認', () => {
+  const generic =
+    '国際免許の発給日は2026年3月10日、初めて日本に上陸したのが2026年4月1日。いつまで運転できる？'
+  assert.deepEqual(date(generic), { landingKind: 'first', arrived: '2026-04-01', issuedAbroad: '2026-03-10' })
+  for (const prefix of ['', '附属書9か10の', '附属書10と附属書9の', '附属書100の']) {
+    assert.equal(date(prefix + generic).termPaper, undefined)
+  }
+  const initial = start(term, '', date(generic))
+  assert.equal(progress(initial).key, 'termPaper')
+  assert.equal(progress(initial).decision.values.through, undefined)
+  const nine = answer(initial, 'termPaper', 'annex9')
+  assert.equal(nine.facts.issuedAbroad, undefined)
+  assert.equal(progress(nine).key, 'printedEnd')
+  assert.equal(progress(answer(nine, 'printedEnd', '2026-12-29')).decision.values.through, '2026-12-29')
+  assert.equal(progress(answer(initial, 'termPaper', 'idp')).decision.values.through, '2027-03-09')
+  assert.equal(decide(term.id, ex('visitperiod-post-limit')).status, 'unmet')
+  const today = '2026-04-01'
+  assert.notEqual(readReply(term, 'termPaper', {}, '国際免許', today).kind, 'answer')
+  for (const [text, value] of [
+    ['附属書九', 'annex9'],
+    ['附属書10', 'idp'],
+  ])
+    assert.deepEqual(readReply(term, 'termPaper', {}, text, today), { kind: 'answer', value })
 })

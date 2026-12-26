@@ -132,6 +132,7 @@ export const journeys: Journey[] = [
   },
   {
     id: 'visitor-abc',
+    reuse: { visitperiod: 'visitdocs' },
     question: '国際免許で日本で運転するとき、有効な様式、運転できる期間と用途の制限を確認したい',
     cases: ['visitdocs-geneva', 'visitperiod-arrival', 'visituse-agent'],
   },

@@ -18,7 +18,7 @@ const papers: Suite = {
       taiwan: ['taa'],
     }
     for (const visitorPaper of [undefined, 'issuedHere', 'other', 'foreign', 'international'])
-      for (const visitorForm of [undefined, 'geneva', 'vienna', 'nonparty', 'unknown'])
+      for (const visitorForm of [undefined, 'geneva', 'annex9', 'vienna', 'nonparty', 'unknown'])
         for (const visitorState of [undefined, ...Object.keys(allowed), 'other', 'unknown'])
           for (const translator of [
             undefined,
@@ -39,6 +39,7 @@ const papers: Suite = {
             else if (visitorPaper === 'other') check(f, 'review')
             else if (visitorPaper === 'international') {
               if (visitorForm === 'geneva') check(f, 'met', { termPaper: 'idp' })
+              else if (visitorForm === 'annex9') check(f, 'met', { termPaper: 'annex9' })
               else check(f, !visitorForm ? 'missing' : visitorForm === 'unknown' ? 'review' : 'unmet')
             } else if (!visitorState) check(f, 'missing')
             else if (visitorState === 'unknown') check(f, 'review')
@@ -106,6 +107,23 @@ const periods: Suite = {
           through: paperEnd,
         })
       }
+      for (const off of [-1, 0, 1]) {
+        const issuedAbroad = iso(Date.parse(landEnd) + off * tick)
+        if (off > 0) check({ ...first, termPaper: 'idp', issuedAbroad }, 'unmet', { covers: 0 })
+        else
+          check({ ...first, termPaper: 'idp', issuedAbroad }, 'calculated', {
+            first: arrived,
+            landEnd,
+            paperEnd: endOfYear(issuedAbroad),
+            through: landEnd,
+          })
+        check({ ...first, termPaper: 'annex9', printedEnd: issuedAbroad }, 'calculated', {
+          first: arrived,
+          landEnd,
+          paperEnd: issuedAbroad,
+          through: off < 0 ? issuedAbroad : landEnd,
+        })
+      }
       // A long departure uses the current landing, even when an older one exists.
       for (const offset of [-1, 0, 1]) {
         const printedEnd = iso(Date.parse(landEnd) + offset * tick)
@@ -142,7 +160,7 @@ const periods: Suite = {
     for (const landingKind of [undefined, 'first', 'unlisted', 'listed', 'unknown'])
       for (const continuousAway of [undefined, 'long', 'short', 'unknown'])
         for (const priorLanding of [undefined, 'known', 'none', 'unknown'])
-          for (const termPaper of [undefined, 'idp', 'local', 'unknown']) {
+          for (const termPaper of [undefined, 'idp', 'annex9', 'local', 'unknown']) {
             const f = { ...defined({ landingKind, continuousAway, priorLanding, termPaper }), ...fixed }
             const reentry = landingKind === 'listed'
             const previous = reentry && continuousAway === 'short'
@@ -165,7 +183,7 @@ const periods: Suite = {
                 first,
                 landEnd,
                 paperEnd,
-                through: previous || termPaper === 'local' ? landEnd : paperEnd,
+                through: previous || termPaper !== 'idp' ? landEnd : paperEnd,
               })
             }
           }

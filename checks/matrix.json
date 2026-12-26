@@ -1,17 +1,17 @@
 {
-  "engineId": "5209666eb16894e64d77ef9946c6bda15b862774342b74a59c9f94f27c5ca69a",
-  "overall": 12097135,
+  "engineId": "f3b68251251a7ff96347bc79be7cf73adbbdbe8cebfc8589be5867f07e79d294",
+  "overall": 12178800,
   "counts": {
-    "unmet": 2876990,
-    "met": 3518048,
-    "review": 449821,
-    "missing": 29363,
+    "unmet": 2890638,
+    "met": 3518178,
+    "review": 449959,
+    "missing": 29500,
     "invalid": 338561,
-    "calculated": 4884352
+    "calculated": 4951964
   },
-  "examples": 3685,
-  "exampleDigest": "50328cac46e4a8a8306b6bd43ca14c7a4d1544edc67c5b648632f8de4161b6f0",
-  "scenariosHash": "5923b49a8ac116f74d751e6ccc2f88b9729adec446bbd48de1452c027b16c7f1",
+  "examples": 3691,
+  "exampleDigest": "c182914715c23f35d1ff73a3f21d1102ee4128a679f0213ee1958af4156f3ad7",
+  "scenariosHash": "e37a1b22a3346730b69960d21084a3e17914a26dc04c06488bf5a6f4f8c04d14",
   "results": [
     {
       "rule": "wage",
@@ -4861,22 +4861,22 @@
       "rule": "visitdocs",
       "source": "checks/visitors.ts",
       "method": "発給元と様式、政令の6か国・地域と作成者の対応表を照合。非該当・不明・未入力を区別",
-      "rows": 2488,
+      "rows": 2983,
       "counts": {
-        "missing": 683,
-        "unmet": 858,
-        "review": 684,
-        "met": 254,
+        "missing": 799,
+        "unmet": 990,
+        "review": 801,
+        "met": 384,
         "invalid": 9
       },
       "firstByStatus": {
         "missing": 1,
-        "unmet": 496,
-        "review": 991,
-        "met": 1498,
-        "invalid": 2477
+        "unmet": 595,
+        "review": 1189,
+        "met": 1795,
+        "invalid": 2972
       },
-      "sequenceHash": "a7fcb5760f29b1ab53f0e5eb297e000f55782f7facca1e11772ab94e0bc95b7a",
+      "sequenceHash": "426a9850a4ff9e8b467e570c6e24fcc7346e43846dbb7ea1bf5e759fe132d3b7",
       "refs": [
         "traffic.107_2.1",
         "traffic.107_7.1",
@@ -4888,22 +4888,22 @@
       "rule": "visitperiod",
       "source": "checks/visitors.ts",
       "method": "1996〜2032年の全上陸日で、うるう日と発給・再上陸・満了の前日、同日、翌日を独立した暦計算と照合",
-      "rows": 162529,
+      "rows": 243699,
       "counts": {
-        "calculated": 101881,
-        "unmet": 60377,
-        "missing": 129,
-        "review": 121,
+        "calculated": 169493,
+        "unmet": 73893,
+        "missing": 150,
+        "review": 142,
         "invalid": 21
       },
       "firstByStatus": {
         "calculated": 1,
         "unmet": 4,
-        "missing": 162181,
-        "review": 162248,
-        "invalid": 162502
+        "missing": 243271,
+        "review": 243355,
+        "invalid": 243672
       },
-      "sequenceHash": "38496b51736fd7e55de37b93ac731276b0ce8b07928ebfe2f4f7962fa247e162",
+      "sequenceHash": "c7596510a0ae11f5e091fc1cf93ab32fec54cc8408b11af1ebc5d048b2fba40d",
       "refs": [
         "civil.138.1",
         "civil.141.1",

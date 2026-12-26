@@ -5265,4 +5265,35 @@ theorem visit_ban (c : Nat) : visitUse 0 0 1 c = 0 := by simp [visitUse]
 theorem visit_presentation :
     visitUse 0 0 0 1 = 0 ∧ visitUse 0 0 0 2 = 0 ∧ visitUse 0 0 0 3 = 2 := by decide
 
+def visitExpiry (ten : Bool) (fromIssue localEnd : Nat) : Nat :=
+  if ten then fromIssue else localEnd
+
+theorem visit_nine (l e a b : Nat) :
+    visitThrough l (visitExpiry false a e) = visitThrough l (visitExpiry false b e) ∧
+    visitThrough l (visitExpiry false a e) = min l e := by simp [visitExpiry, visitThrough]
+
+theorem visit_ten (l e f : Nat) :
+    visitThrough l (visitExpiry true f e) = min l f := by simp [visitExpiry, visitThrough]
+
+def visitOverlap (arrived issued landEnd paperEnd : Nat) : Bool :=
+  decide (max arrived issued ≤ visitThrough landEnd paperEnd)
+
+theorem visit_overlap_iff (a i l e : Nat) :
+    visitOverlap a i l e = true ↔ a ≤ l ∧ a ≤ e ∧ i ≤ l ∧ i ≤ e := by
+  unfold visitOverlap visitThrough
+  rw [decide_eq_true_iff]
+  omega
+
+theorem visit_after_limit (a i l e : Nat) (h : l < i) :
+    visitOverlap a i l e = false := by
+  unfold visitOverlap visitThrough
+  rw [decide_eq_false_iff_not]
+  omega
+
+theorem visit_on_limit (a l e : Nat) (ha : a ≤ l) (he : l ≤ e) :
+    visitOverlap a l l e = true ∧ visitThrough l e = l := by
+  rw [visit_overlap_iff]
+  unfold visitThrough
+  omega
+
 end JapanLaw

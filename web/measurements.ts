@@ -15,7 +15,8 @@ const classes = {
   prompt: '遅滞なく',
   return: '返納',
   submit: '提出',
-  idp: 'ジュネーブ条約の国際運転免許証',
+  idp: 'ジュネーブ条約の附属書10',
+  annex9: 'ジュネーブ条約の附属書9',
   local: '現地免許と日本語訳',
   claim: '返還請求',
   none: '報告不要',
@@ -855,7 +856,7 @@ const amounts: Record<string, Row> = {
   visituse: { covers: ['確認した利用条件に該当', '条件'] },
   visitdocs: { covers: ['この証書が対象', '条件'], termPaper: ['証書の種類', '分類'] },
   visitperiod: {
-    covers: ['起算できる上陸日がある', '条件'],
+    covers: ['今回の期間がある', '条件'],
     first: ['起算する上陸日', '日付'],
     landEnd: ['上陸から1年の最終日', '日付'],
     paperEnd: ['証書による上限日', '日付'],

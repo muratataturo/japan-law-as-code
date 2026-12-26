@@ -6,11 +6,11 @@
 
 ## 数え方
 
-- 公開事例 3685 件のうち、出典付きは 888 件です。公的設例 66 件、公的資料を基に設定した例 767 件、公表事例を再構成した例 55 件に分かれます。残り 2797 件は独自に作成しました。出典と補足資料は計 416 点です。
+- 公開事例 3691 件のうち、出典付きは 892 件です。公的設例 66 件、公的資料を基に設定した例 771 件、公表事例を再構成した例 55 件に分かれます。残り 2799 件は独自に作成しました。出典と補足資料は計 417 点です。
 - 収録した 2721 項のうち 1195 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,097,135 件には、項目の欠落 29,363 件、入力エラー 338,561 件、個別確認 449,821 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 841 件です。TypeScript との比較は 3,034,179 行、延べ 3,275,462 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 824 種類中 824 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- [生成した入力](../checks/README.md) 12,178,800 件には、項目の欠落 29,500 件、入力エラー 338,561 件、個別確認 449,959 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 846 件です。TypeScript との比較は 3,080,931 行、延べ 3,322,214 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 826 種類中 826 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -319,8 +319,8 @@
 | [失効後に同じ運転免許を再取得する際の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/licagain) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [5 / 15](#licagain) | [239](https://muratataturo.github.io/japan-law-as-code/#results/rule/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licagain) |
 | [免許失効後の仮免許の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/lictemp) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [4 / 13](#lictemp) | [83](https://muratataturo.github.io/japan-law-as-code/#results/rule/lictemp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lictemp) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lictemp) |
 | [マイナ免許証の免許情報の抹消義務](https://muratataturo.github.io/japan-law-as-code/#rule/licerasure) | [道路交通法第106条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_4.1) | [1 / 10](#licerasure) | [26](https://muratataturo.github.io/japan-law-as-code/#results/rule/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licerasure) |
-| [外国の免許で日本を運転するための証書](https://muratataturo.github.io/japan-law-as-code/#rule/visitdocs) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [10 / 25](#visitdocs) | [2,488](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitdocs) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitdocs) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitdocs) |
-| [日本での国際免許等の上陸日と運転期間](https://muratataturo.github.io/japan-law-as-code/#rule/visitperiod) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [4 / 26](#visitperiod) | [162,529](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitperiod) | [10](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitperiod) | [12](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitperiod) |
+| [外国の免許で日本を運転するための証書](https://muratataturo.github.io/japan-law-as-code/#rule/visitdocs) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [11 / 26](#visitdocs) | [2,983](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitdocs) | [13](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitdocs) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitdocs) |
+| [日本での国際免許等の上陸日と運転期間](https://muratataturo.github.io/japan-law-as-code/#rule/visitperiod) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [7 / 31](#visitperiod) | [243,699](https://muratataturo.github.io/japan-law-as-code/#results/rule/visitperiod) | [11](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visitperiod) | [17](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visitperiod) |
 | [国際免許等で日本を運転する用途と携帯](https://muratataturo.github.io/japan-law-as-code/#rule/visituse) | [道路交通法第107条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1) | [1 / 15](#visituse) | [493](https://muratataturo.github.io/japan-law-as-code/#results/rule/visituse) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/visituse) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/visituse) |
 | [国外運転免許証の申請と指定区分](https://muratataturo.github.io/japan-law-as-code/#rule/idpissue) | [道路交通法第107条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_7.1) | [7 / 24](#idpissue) | [334](https://muratataturo.github.io/japan-law-as-code/#results/rule/idpissue) | [14](https://muratataturo.github.io/japan-law-as-code/#results/mutations/idpissue) | [11](https://muratataturo.github.io/japan-law-as-code/#results/proofs/idpissue) |
 | [国外運転免許証の失効・停止と返納](https://muratataturo.github.io/japan-law-as-code/#rule/idpreturn) | [道路交通法第107条の10第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_10.1) | [1 / 14](#idpreturn) | [106](https://muratataturo.github.io/japan-law-as-code/#results/rule/idpreturn) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/idpreturn) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/idpreturn) |
@@ -2090,31 +2090,31 @@
 
 ### visitdocs
 
-**外国の免許で日本を運転するための証書**　[実装](../src/rules/visitors.ts#L40)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**外国の免許で日本を運転するための証書**　[実装](../src/rules/visitors.ts#L44)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本の免許を使わず、外国で得た免許で日本を運転するための書類の種類を確認します。発給元や原本の真正、具体的な運転可否、外免切替の審査は対象外です。
 
-- 公開ログ 25件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-geneva)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-no-doc)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-bad-key)
-- 出典付きの例　[締約国等とジュネーブ条約様式を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-geneva)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html)
+- 公開ログ 26件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-geneva)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-no-doc)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-bad-key)
+- 出典付きの例　[締約国等と附属書10の様式を確認](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitdocs-geneva)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html)
 - 生成方法　発給元と様式、政令の6か国・地域と作成者の対応表を照合。非該当・不明・未入力を区別
-- 各区分の件数と先頭の入力　[条件を満たす 254](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/1498)　[条件に届かない 858](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/496)　[個別確認 684](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/991)　[情報不足 683](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/1)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/2477)
+- 各区分の件数と先頭の入力　[条件を満たす 384](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/1795)　[条件に届かない 990](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/595)　[個別確認 801](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/1189)　[情報不足 799](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/1)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/visitdocs/2972)
 - Lean 照合 74 回　[visit_both](../proofs/JapanLaw.lean#L5150)　[visit_exact_states](../proofs/JapanLaw.lean#L5154)　[visit_excluded](../proofs/JapanLaw.lean#L5162)　[visit_tw](../proofs/JapanLaw.lean#L5165)　[visit_de](../proofs/JapanLaw.lean#L5168)　[visit_designated](../proofs/JapanLaw.lean#L5171)　[visit_translator](../proofs/JapanLaw.lean#L5175)
 
 ### visitperiod
 
-**日本での国際免許等の上陸日と運転期間**　[実装](../src/rules/visitors.ts#L177)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**日本での国際免許等の上陸日と運転期間**　[実装](../src/rules/visitors.ts#L189)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本で使える種類の外国の証書について、今回の上陸以後の期間の上限を試算します。日本での日付を使います。原本の効力や実際の運転は別に確認します。外免切替の滞在日数計算には使えません。
 
-- 公開ログ 26件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-arrival)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-no-answer)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-future)
+- 公開ログ 31件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-arrival)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-form-absent)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-future)
 - 出典付きの例　[警察庁の図（3）短期の帰国でほかの起算日がない](https://muratataturo.github.io/japan-law-as-code/#logs/public/visitperiod-none)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/pdf/HP3monthpicture.pdf)
 - 生成方法　1996〜2032年の全上陸日で、うるう日と発給・再上陸・満了の前日、同日、翌日を独立した暦計算と照合
-- 各区分の件数と先頭の入力　[条件に届かない 60,377](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/4)　[計算結果 101,881](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/1)　[個別確認 121](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/162248)　[情報不足 129](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/162181)　[入力エラー 21](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/162502)
-- Lean 照合 46,758 回　[visit_short](../proofs/JapanLaw.lean#L5184)　[visit_three](../proofs/JapanLaw.lean#L5187)　[visit_new](../proofs/JapanLaw.lean#L5191)　[visit_no_start](../proofs/JapanLaw.lean#L5194)　[visit_repeat](../proofs/JapanLaw.lean#L5201)　[visit_intersection](../proofs/JapanLaw.lean#L5207)　[visit_no_time](../proofs/JapanLaw.lean#L5212)　[visit_last_day](../proofs/JapanLaw.lean#L5217)　[visit_new_paper](../proofs/JapanLaw.lean#L5223)　[visit_cannot_extend](../proofs/JapanLaw.lean#L5228)　[visit_anniversary](../proofs/JapanLaw.lean#L5232)　[visit_feb29](../proofs/JapanLaw.lean#L5235)
+- 各区分の件数と先頭の入力　[条件に届かない 73,893](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/4)　[計算結果 169,493](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/1)　[個別確認 142](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/243355)　[情報不足 150](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/243271)　[入力エラー 21](https://muratataturo.github.io/japan-law-as-code/#probe/visitperiod/243672)
+- Lean 照合 93,510 回　[visit_short](../proofs/JapanLaw.lean#L5184)　[visit_three](../proofs/JapanLaw.lean#L5187)　[visit_new](../proofs/JapanLaw.lean#L5191)　[visit_no_start](../proofs/JapanLaw.lean#L5194)　[visit_repeat](../proofs/JapanLaw.lean#L5201)　[visit_intersection](../proofs/JapanLaw.lean#L5207)　[visit_no_time](../proofs/JapanLaw.lean#L5212)　[visit_last_day](../proofs/JapanLaw.lean#L5217)　[visit_new_paper](../proofs/JapanLaw.lean#L5223)　[visit_cannot_extend](../proofs/JapanLaw.lean#L5228)　[visit_anniversary](../proofs/JapanLaw.lean#L5232)　[visit_feb29](../proofs/JapanLaw.lean#L5235)　[visit_nine](../proofs/JapanLaw.lean#L5271)　[visit_ten](../proofs/JapanLaw.lean#L5275)　[visit_overlap_iff](../proofs/JapanLaw.lean#L5281)　[visit_after_limit](../proofs/JapanLaw.lean#L5287)　[visit_on_limit](../proofs/JapanLaw.lean#L5293)
 
 ### visituse
 
-**国際免許等で日本を運転する用途と携帯**　[実装](../src/rules/visitors.ts#L337)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**国際免許等で日本を運転する用途と携帯**　[実装](../src/rules/visitors.ts#L374)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 有効な外国発給の証書があり、運転期間内であることが前提です。用途・車種の指定・処分・証書の携帯を確認します。年齢や個別の許可、国際協定、処分の執行や罰則は別に確認します。
 

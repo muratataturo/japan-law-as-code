@@ -1,4 +1,11 @@
 {
+  "visitorNotice": {
+    "title": "警察庁　外国免許等関係事務取扱い要領（令和8年1月8日）",
+    "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf",
+    "sha256": "2aa45fd7fcf027ab61fe6c62a1112e444865115e38a69f75eab959fd8a15e25d",
+    "bytes": 6392923,
+    "checked": "2026-12-27"
+  },
   "visitorNpa": {
     "title": "警察庁　外国の免許・日本語の翻訳文・上陸からの運転期間",
     "url": "https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html",

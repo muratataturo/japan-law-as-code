@@ -45,7 +45,9 @@ export function visitorSummary(topics: readonly Topic[], entries: readonly Entry
     period = find('visitperiod')
   const paper = period && entries.find((e) => e.id === 'visitperiod')?.facts?.termPaper
   const mismatch =
-    docs?.status === 'met' && (paper === 'idp' || paper === 'local') && docs.values.termPaper !== paper
+    docs?.status === 'met' &&
+    (paper === 'idp' || paper === 'annex9' || paper === 'local') &&
+    docs.values.termPaper !== paper
   const excluded = checks.some((c) => c.status === 'unmet')
   const state: State = excluded
     ? 'excluded'

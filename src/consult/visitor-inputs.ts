@@ -12,7 +12,8 @@ export const visitorReplies: Record<string, Record<string, string[]>> = {
     other: ['不明', '分からない'],
   },
   'visitdocs.visitorForm': {
-    geneva: ['締約国でジュネーブ条約の様式', '両方確認', '締約国と様式を確認済み'],
+    geneva: ['締約国と附属書10を確認済み', '締約国で附属書10の様式', '締約国・附属書10'],
+    annex9: ['締約国と附属書9を確認済み', '締約国で附属書9の様式', '締約国・附属書9'],
     vienna: ['ウィーン条約だけ', 'ウィーン条約の様式', 'ウィーン条約'],
     nonparty: ['非加盟国', '非締約国'],
     unknown: ['未確認', '不明'],
@@ -51,7 +52,8 @@ export const visitorReplies: Record<string, Record<string, string[]>> = {
     unknown: ['不明', '未確認'],
   },
   'visitperiod.termPaper': {
-    idp: ['外国の国際免許', '国際免許', '国際免許証', '国際運転免許証', 'IDP'],
+    idp: ['附属書10', '付属書10', '附属書十', '附属書第10', '発給から1年の国際免許'],
+    annex9: ['附属書9', '付属書9', '附属書九', '附属書第9', '発給国の期限の国際免許'],
     local: ['翻訳文', '現地免許と訳文', '現地免許', '外国免許', '現地の免許', '現地免許と日本語訳'],
     unknown: ['分からない', '期限不明', '不明'],
   },
@@ -101,7 +103,9 @@ function document(s: string) {
   if (p === 'international') {
     const form = one(s, {
       geneva:
-        /(?:ジュネー(?:ブ|ヴ)条約(?:の)?(?:締約国|加盟国)|締約国発給).{0,10}(?:同条約|ジュネー(?:ブ|ヴ)条約)(?:の)?様式(?:も|を)?確認済/,
+        /(?:ジュネー(?:ブ|ヴ)条約(?:の)?(?:締約国|加盟国)|締約国発給).{0,10}(?:附|付)属書(?:第)?(?:10|十)(?:の様式)?(?:も|を)?確認済/,
+      annex9:
+        /(?:ジュネー(?:ブ|ヴ)条約(?:の)?(?:締約国|加盟国)|締約国発給).{0,10}(?:附|付)属書(?:第)?(?:9|九)(?:の様式)?(?:も|を)?確認済/,
       vienna: /ウィーン条約(?:の)?(?:様式|形式|書式)(?:のみ|だけ|で|です|しか)/,
       nonparty: /ジュネー(?:ブ|ヴ)条約(?:の)?非(?:締約国|加盟国)/,
     })
@@ -222,8 +226,19 @@ function period(s: string) {
   }
   if (dates.arrived) f.arrived = dates.arrived
   if (p === 'international') {
-    f.termPaper = 'idp'
-    if (dates.issuedAbroad) f.issuedAbroad = dates.issuedAbroad
+    const form = one(s, {
+      idp: /[附付]属書第?(?:10|十)(?![0-9一二三四五六七八九十])/,
+      annex9: /[附付]属書第?(?:9|九)(?![0-9十])/,
+    })
+    if (
+      form &&
+      !/違い|ですか|どっち|かどうか|[9九](?:か|と|や)(?:10|十)|(?:10|十)(?:か|と|や)(?:9|九)/.test(
+        s.replace(/いつまでですか/g, ''),
+      )
+    )
+      f.termPaper = form
+    if (dates.issuedAbroad && form !== 'annex9') f.issuedAbroad = dates.issuedAbroad
+    if (dates.printedEnd && form === 'annex9') f.printedEnd = dates.printedEnd
   }
   if (p === 'foreign' && (/訳文|日本語訳/.test(s) || /台湾|ドイツ|ベルギー|スイス|フランス|モナコ/.test(s))) {
     f.termPaper = 'local'

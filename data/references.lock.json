@@ -4715,6 +4715,23 @@
       "sha256": "db86fb5016b8e46b1ee12369c74d2710a46def17dd8316356541bcc492649ae5"
     },
     {
+      "url": "https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf",
+      "examples": [
+        "visitdocs-austrian",
+        "visitperiod-annex9",
+        "visitperiod-annex9-long",
+        "visitperiod-post-last"
+      ],
+      "rules": [
+        "visitdocs",
+        "visitperiod"
+      ],
+      "fragments": [],
+      "type": "application/pdf",
+      "bytes": 6392923,
+      "sha256": "2aa45fd7fcf027ab61fe6c62a1112e444865115e38a69f75eab959fd8a15e25d"
+    },
+    {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/QA.html",
       "examples": [],
       "rules": [

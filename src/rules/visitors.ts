@@ -2,6 +2,10 @@ import { choice, conditionalRule, date, invalid, result, review, type Facts } fr
 import { civilRange, displayDate, lastDay } from './dates.ts'
 
 export const visitorSources = {
+  visitorNotice: {
+    title: '警察庁　外国免許等関係事務取扱い要領（令和8年1月8日）',
+    url: 'https://www.npa.go.jp/laws/notification/koutuu/menkyo/menkyo20260108_059.pdf',
+  },
   visitorNpa: {
     title: '警察庁　外国の免許・日本語の翻訳文・上陸からの運転期間',
     url: 'https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html',
@@ -25,7 +29,7 @@ const access = 'traffic.107_2.1',
   translators = 'trafficOrder.39_5.1',
   carry = 'traffic.107_3.1',
   bar = 'traffic.88.1'
-const { visitorNpa, visitorDate, visitorQa, idpArrival } = visitorSources
+const { visitorNpa, visitorDate, visitorQa, idpArrival, visitorNotice } = visitorSources
 export const translatedLicences = {
   swiss: 'スイス',
   german: 'ドイツ',
@@ -42,7 +46,7 @@ const visitDocs = conditionalRule({
   name: '外国の免許で日本を運転するための証書',
   question: '日本で運転したい。外国の免許と日本語の翻訳文か、国際運転免許証が必要？',
   primary: access,
-  reading: [visitorNpa, visitorQa, idpArrival],
+  reading: [visitorNpa, visitorQa, idpArrival, visitorNotice],
   scope:
     '日本の免許を使わず、外国で得た免許で日本を運転するための書類の種類を確認します。発給元や原本の真正、具体的な運転可否、外免切替の審査は対象外です。',
   fields: {
@@ -59,7 +63,8 @@ const visitDocs = conditionalRule({
     visitorForm: choice(
       '国際運転免許証の発給元と様式',
       {
-        geneva: 'ジュネーブ条約の締約国等・同条約の様式を確認済み',
+        geneva: 'ジュネーブ条約の締約国等・附属書10の様式を確認済み',
+        annex9: 'ジュネーブ条約の締約国等・附属書9の様式を確認済み',
         vienna: 'ウィーン条約等の様式のみ',
         nonparty: 'ジュネーブ条約の締約国等ではない',
         unknown: '発給権限・様式が不明',
@@ -114,6 +119,13 @@ const visitDocs = conditionalRule({
       step('発給元と様式', 'ジュネーブ条約に基づく発給と同条約の附属書9または10の様式が必要です。', access)
       if (t === 'unknown')
         return review('原本の様式と発給機関を確認してください。締約国名だけでは判断できません。')
+      if (t === 'annex9')
+        return result(
+          'met',
+          '附属書9の発給元と様式の条件に該当',
+          '発給国・地域が定める免許の期間を確認します。' + next,
+          { termPaper: 'annex9' },
+        )
       if (t !== 'geneva')
         return result(
           'unmet',
@@ -179,7 +191,7 @@ const visitPeriod = conditionalRule({
   name: '日本での国際免許等の上陸日と運転期間',
   question: '外国で発給された国際運転免許証で日本ではいつまで運転できる？再入国したら？',
   primary: access,
-  reading: [visitorNpa, visitorDate, idpArrival],
+  reading: [visitorNpa, visitorDate, idpArrival, visitorNotice],
   scope:
     '日本で使える種類の外国の証書について、今回の上陸以後の期間の上限を試算します。日本での日付を使います。原本の効力や実際の運転は別に確認します。外免切替の滞在日数計算には使えません。',
   fields: {
@@ -209,18 +221,23 @@ const visitPeriod = conditionalRule({
     ),
     arrived: date('今回の上陸日', '旅券や出入国記録で確認します。入国予定日での試算もできます。'),
     lastEffective: date('以前の起算できる上陸日', '短期の再上陸を除いて最後に起算できた日です。'),
-    termPaper: choice('期間を確認する証書', {
-      idp: '外国発給の国際運転免許証',
-      local: '対象の外国・地域の免許と日本語訳',
-      unknown: '種類や期限が不明',
-    }),
+    termPaper: choice(
+      '期間を確認する証書',
+      {
+        idp: '国際運転免許証（附属書10・発給から1年）',
+        annex9: '国際運転免許証（附属書9・発給国の期限）',
+        local: '対象の外国・地域の免許と日本語訳',
+        unknown: '種類や期限が不明',
+      },
+      '原本の記載を確認してください。様式を特定できなければ「種類や期限が不明」を選びます。',
+    ),
     issuedAbroad: date('国際運転免許証の発給日', '海外の現地免許の取得日とは別です。'),
     printedEnd: date(
-      '現地の運転免許証の有効最終日',
+      '発給国・地域が定める免許の有効最終日',
       '日本語訳の作成日ではありません。期限のないもの、期限が不明なものは窓口にご確認ください。',
     ),
   },
-  inactive({ landingKind: k, continuousAway: g, priorLanding: p, termPaper: t }) {
+  inactive({ landingKind: k, continuousAway: g, priorLanding: p, termPaper: t, issuedAbroad, printedEnd }) {
     const inactive: (
       | 'continuousAway'
       | 'priorLanding'
@@ -238,8 +255,8 @@ const visitPeriod = conditionalRule({
       k === 'unknown' || (k === 'listed' && g === 'unknown') || (short && (p === 'none' || p === 'unknown'))
     if (noStart) inactive.push('termPaper')
     if (noStart || t === 'unknown') inactive.push('arrived', 'lastEffective')
-    if (noStart || t !== 'idp') inactive.push('issuedAbroad')
-    if (noStart || t !== 'local') inactive.push('printedEnd')
+    if (noStart || (t !== 'idp' && (t || !issuedAbroad))) inactive.push('issuedAbroad')
+    if (noStart || (t !== 'local' && t !== 'annex9' && (t || !printedEnd))) inactive.push('printedEnd')
     return [...new Set(inactive)]
   },
   inputRefs: () => [access, ...periodLimits],
@@ -276,7 +293,9 @@ const visitPeriod = conditionalRule({
         access,
       )
     if (t === 'unknown')
-      return review('国際運転免許証の発給日または対象の外国免許の有効期間を証書で確認してください。')
+      return review(
+        '国際運転免許証は附属書10なら発給日から1年、附属書9なら発給国・地域が定める期限です。原本の様式が分からない場合は運転免許窓口で確認してください。',
+      )
     const arrival = f.arrived!,
       first = short ? f.lastEffective! : arrival
     const intl = t === 'idp'
@@ -295,8 +314,10 @@ const visitPeriod = conditionalRule({
     step(
       '証書の上限',
       intl
-        ? '発給日' + displayDate(paper) + 'から1年で、' + displayDate(paperEnd) + 'までです。'
-        : '現地の免許の有効最終日は' + displayDate(paperEnd) + 'です。',
+        ? '附属書10の発給日' + displayDate(paper) + 'から1年で、' + displayDate(paperEnd) + 'までです。'
+        : (t === 'annex9' ? '附属書9の発給国等が定める期限は' : '現地の免許の有効最終日は') +
+            displayDate(paperEnd) +
+            'です。',
       access,
       ...(intl ? periodLimits : []),
     )
@@ -316,12 +337,21 @@ const visitPeriod = conditionalRule({
         values,
       )
     }
-    if (intl && paper > arrival) {
-      step('上陸後の発給', '上陸日より後の発給のため、発給の経緯と条件を確認する必要があります。', access)
-      return review(
-        '上陸後に発給された場合の有効性は、運転免許窓口で確認してください。発給が新しい上陸日に代わるわけではありません。',
+    if (intl && paper > through) {
+      step('発給前に満了', '証書の発給よりも前に、上陸日からの期間が終わっています。', access)
+      return result(
+        'unmet',
+        '発給時には上陸からの期間が満了しています',
+        '新しい証書を得ても、起算する上陸日は変わりません。',
+        { covers: 0 },
       )
     }
+    if (intl && paper > arrival)
+      step(
+        '上陸後の発給',
+        '後から証書を得ても、上陸日からの期間は延びません。未所持の間は運転できません。',
+        access,
+      )
     step(
       '両方を満たす上限',
       landEnd === paperEnd
@@ -329,7 +359,14 @@ const visitPeriod = conditionalRule({
         : (landEnd < paperEnd ? '上陸日からの1年' : '証書の有効期間') + 'が先に終わります。',
       access,
     )
-    return result('calculated', '期間の上限は' + displayDate(through) + 'です', normalScope, values)
+    return result(
+      'calculated',
+      '期間の上限は' + displayDate(through) + 'です',
+      (intl && paper > arrival
+        ? '上陸後の発給でも起算日は変わりません。証書の入手前は運転できません。'
+        : '') + normalScope,
+      values,
+    )
   },
 })
 
