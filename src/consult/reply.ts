@@ -33,6 +33,8 @@ import { minutes, yen } from '../router/inputs.ts'
 import { calendar } from './dates.ts'
 import { smallNumbers } from './numbers.ts'
 import { japanDay, optionsFor } from './options.ts'
+import { weekReplies, shiftMinutes } from './week-inputs.ts'
+import { weekNames, type WeekKey } from '../rules/week-overtime.ts'
 import { payMinutes, payReplies, payYen } from './pay-inputs.ts'
 import { yenAmount } from './plan/salary-input.ts'
 import { parsePercent } from './percent.ts'
@@ -125,6 +127,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
+      weekReplies[rule.id + '.' + key] ??
       payReplies[rule.id + '.' + key] ??
       expenseReplies[rule.id + '.' + key] ??
       wardenReplies[rule.id + '.' + key] ??
@@ -216,6 +219,13 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     )
       s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
     if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')
+    if (rule.id === 'weekextra' && unit === '分') {
+      s = s
+        .replace(new RegExp('^' + weekNames[key as WeekKey] + '(?:曜日?)?(?:は|が|:)?'), '')
+        .replace(/^(?:実働|勤務時間|実労働時間)(?:は|が|:)?/, '')
+      const n = shiftMinutes(s)
+      if (n !== undefined) s = String(n)
+    }
     if (rule.id === 'paymonth') {
       if (key === 'basePay') s = s.replace(/^(?:割増の基礎は?|算入額|月給)(?:は|が|:)?/, '')
       if (key === 'basePay' && /^\d+\.\d+万円?$/.test(s)) {

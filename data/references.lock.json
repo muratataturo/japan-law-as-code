@@ -78,6 +78,20 @@
       "sha256": "ff0446e6773ac9104e9d94a1e3144804a83a8c16726e9886fecfa250a7e848f0"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/content/contents/002482234.pdf",
+      "examples": [
+        "weekextra-long-days",
+        "weekextra-variable"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=3"
+      ],
+      "type": "application/pdf",
+      "bytes": 1028183,
+      "sha256": "f588251a13b6ca72b26d0cd12c83c4fc236dafa573d4cf12fe32cc6e8a83088d"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_79870/chingin.html",
       "examples": [
         "advancepay-birth",
@@ -274,6 +288,18 @@
       "htmlTitle": "雇用保険手続きに必要な書類（ハローワーク倉敷中央）| 岡山労働局"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/okinawa-roudoukyoku/yokuaru_goshitsumon/jigyounushi/question_1_kyujitu.html",
+      "examples": [
+        "weekextra-swap"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 39019,
+      "sha256": "71457817bcf1a80564992cf16ad910eeb43ec1bad74afa7a1762b359c147f789",
+      "htmlTitle": "労働相談事例 労働時間・休日Q1 ｜沖縄労働局"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/content/contents/002356503.pdf",
       "examples": [
         "benefitdays-feb",
@@ -328,6 +354,18 @@
       "bytes": 45153,
       "sha256": "fe813873d6e6b1d72cb8434f38d8394c89c9451574fbc45afcf144ce1fc5b2da",
       "htmlTitle": "男女雇用機会均等法 ｜ 大阪労働局"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/hourei_seido/jikan2/kihon.html",
+      "examples": [],
+      "rules": [
+        "weekextra"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 42470,
+      "sha256": "db6698fc78ffd72abf20fd8594010dd5a76b1e14a69b4f2b159b0972b4022749",
+      "htmlTitle": "法定労働時間と法定休日、時間外労働の基本｜大阪労働局"
     },
     {
       "url": "https://jsite.mhlw.go.jp/osaka-roudoukyoku/yokuaru_goshitsumon/jigyounushi/taisyoku.html",
@@ -811,6 +849,18 @@
       "htmlTitle": "アルバイトで10時間休憩なし！問題ないですか？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/roudoujikan/q7.html",
+      "examples": [],
+      "rules": [
+        "weekextra"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 9903,
+      "sha256": "b9e3df32df6645f9e358603d179d3baf344640a139691384084167b336ff38bf",
+      "htmlTitle": "週休2日制ですが、土日の手当に差があります。問題はない？｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
+    },
+    {
       "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/sonota/q10.html",
       "examples": [
         "commuteway-movie",
@@ -1198,8 +1248,8 @@
       ],
       "fragments": [],
       "type": "text/html",
-      "bytes": 38060,
-      "sha256": "86fe80f850ea90afa8744223f6d7217a4099d250c7c5eb75de4849ab9832d55d",
+      "bytes": 38006,
+      "sha256": "30fd5a78f6f4362b28526f663e7b548c0d3dd66fda08d2402b832fe23c1fc48b",
       "htmlTitle": "公的年金等からの市民税・都民税・森林環境税の特別徴収（引き落とし）&nbsp; 西東京市Web"
     },
     {
@@ -2658,6 +2708,32 @@
       "sha256": "cb24710396fc98f30cfb1e10089a68d84ceaf07ab80e2d7bdd979875c029c1b0"
     },
     {
+      "url": "https://www.mhlw.go.jp/content/001195139.pdf",
+      "examples": [
+        "weekextra-scheduled"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=14"
+      ],
+      "type": "application/pdf",
+      "bytes": 6297893,
+      "sha256": "254ce52f33762ada07bb53391b6e335a3b13712a8c3eeda54fc29666a94ca6d1"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/content/001684461.pdf",
+      "examples": [],
+      "rules": [
+        "weekextra"
+      ],
+      "fragments": [
+        "#page=38"
+      ],
+      "type": "application/pdf",
+      "bytes": 5148984,
+      "sha256": "34b5d5e4b39f80785067893abc60a4bacdf330d642caf133e0dc20235b94056a"
+    },
+    {
       "url": "https://www.mhlw.go.jp/content/11200000/001628619.pdf",
       "examples": [
         "accassist-retired",
@@ -3404,6 +3480,18 @@
       "bytes": 52245,
       "sha256": "420966abf8d6c5a44ca54f2ca7743af66d4759996349a5043e6bdac351fea9f4",
       "htmlTitle": "争議行為について｜厚生労働省"
+    },
+    {
+      "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tb1899&dataType=1&pageNo=1",
+      "examples": [],
+      "rules": [
+        "weekextra"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 66088,
+      "sha256": "e3f70523b83889d23db131b19239463f72b4b3ecc794f08a7dd6bdb338419202",
+      "htmlTitle": "・改正労働基準法の施行について(◆昭和63年01月01日基発第1号婦発第1号)"
     },
     {
       "url": "https://www.mhlw.go.jp/web/t_doc?dataId=00tc4731&dataType=1&pageNo=1",

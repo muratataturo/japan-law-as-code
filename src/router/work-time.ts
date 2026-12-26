@@ -1,7 +1,7 @@
 // Distinguish definitions and pay components from the ceiling under a
 // 36 agreement. A monthly salary alone is no request for a wage floor.
 export type TimeGuide = 'pay-month' | 'pay-items' | 'pay-rounding' | 'shift-leave'
-type Topic = 'hours' | 'dayoff' | 'premium' | 'paymonth'
+type Topic = 'weekextra' | 'hours' | 'dayoff' | 'premium' | 'paymonth'
 const overtime = /(?:法定)?時間外(?:の)?(?:労働|勤務|労務)|法定外残業|法定内残業|所定外労働|法内残業|法外残業/
 const holiday = /(?:所定|法定|法定外)?休日(?:の)?(?:勤務|出勤|労働)|法定休日|所定休日/
 const night = /深夜(?:労働|勤務|時間帯|割増|帯)/
@@ -41,6 +41,38 @@ const personalAmount =
   /(?:月給|月俸|月額(?:賃金|給与))[^!?。]{0,6}\d+(?:,\d{3}|\.\d+)?(?:万|円)|\d+(?:万|万?円)の?月給|(?:残業|法定時間外|法定休日|深夜|所定)(?:労働|勤務)?(?:時間)?(?:が|は|月)?\d+(?:時間|分)/
 const times = /時間外(?:労働|勤務)|法定(外|内)残業|休日(?:出勤|労働|勤務)|所定休日|法定休日|深夜労働/
 const countLeave = /付与|何日|日数[はをが]|何年|出勤率|半年|6か月|6ヶ月|年5日|比例付与|繰り越/
+const weekContext =
+  /今週|先週|その週|同じ週|この週|[一1]週間|週(?:の|で|に|40時間|ごと|合計|当たり|あたり)|曜日別|曜日ごと|日と週|月(?:曜日?)?(?:~|〜|から|[-ー])金|(?:[月火水木金土日]曜(?:日)?(?:は|に)?[0-9]+時間.*){2}|平日.{0,10}(?:土日|土曜|日曜)/
+const extraTime =
+  /法定(?:時間外|外残業|外労働)|時間外(?:勤務|労働|の時間|何時間|は|を)|残業(?:代(?=は何時間分)|(?!代|単価|手当))|1日8時間.{0,10}週40時間.{0,6}(?:重複|二重)/
+const durationQuestion =
+  /何時間(?!まで|以下|以内|を超えたら|から|以上)|何分(?!まで|単位|ずつ)|集計|算出|計算|合わせて|数え|重複|二重|ダブ[らるっ]|合計|実働から|求めて/
+function weeklyQuestion(q: string) {
+  if (!weekContext.test(q) || !extraTime.test(q) || !durationQuestion.test(q)) return
+  if (
+    /(?:残業(?:時間)?|法定時間外|時間外労働)(?:の計算)?(?:は|が|については|の話は)?(?:不要|聞いてない|どうでも|関係な|いらな|なしで)|勤務表の作成|勤務表を作|シフトを作|(?:休日|残業)(?:代|手当)の計算(?:方法|式)だけ|睡眠時間|在留資格|学校の宿題/.test(
+      q,
+    )
+  )
+    return
+  if (
+    /(?:協定|上限|限度|制限|規制|違反|適法|違法|何時間(?:の)?(?:残業|時間外(?:労働)?)(?:が)?(?:でき|出来|させられ)|認められ|許さ|可能|まで[可許]|副業の許可|[0-9]+分単位)/.test(
+      q,
+    ) &&
+    !/(?:週|実働|曜日|勤務表).{0,33}(?:集計|重複|二重|法定時間外(?:労働)?(?:は|が|が合計|を)?(?:何時間(?!まで)|計算))/.test(
+      q,
+    )
+  )
+    return
+  if (
+    /計算.{0,4}(?:時給|いくら|金額)|給与計算|残業代|月給|時給|割増賃金|時間外手当|端数/.test(q) &&
+    !/(?:時間外(?:労働)?|残業(?:時間|代(?=は何時間分))?)(?:は|を|が|の|も)?(?:計算|合計|集計|重複|何時間|何分|算出|どれだけ)|何時間(?:分)?(?:の|が)?(?:残業|法定時間外)|重複|二重/.test(
+      q,
+    )
+  )
+    return
+  return q.match(extraTime)?.[0]
+}
 export function workTimeRequest(text: string) {
   const q = text.normalize('NFKC').replace(/\s/g, '')
   const rules = new Map<Topic, string>()
@@ -53,6 +85,34 @@ export function workTimeRequest(text: string) {
       remove.add('premium')
     }
     return { rules, guides, remove }
+  }
+  const weekly = weeklyQuestion(q)
+  if (
+    !weekly &&
+    /(?:労基法|労働基準法|法定|法律上).{0,12}(?:[1一]日.{0,6}[1一]?週|[1一]週間.{0,6}[1一]日).{0,5}(?:労働時間|勤務時間)/.test(
+      q,
+    ) &&
+    !/変形|フレックス|法定休日|残業|何分の休憩|上乗せ/.test(q)
+  )
+    rules.set('hours', '労働時間')
+  if (weekly) {
+    rules.set('weekextra', weekly)
+    if (!/過労|体調|健康|限度|許され|違法|上限|制限|複数月|単月|休日労働を含|100時間|36協定/.test(q))
+      remove.add('workload')
+    if (!limit.test(q)) remove.add('overtime')
+    if (!/割り?増し?率|何[%倍割]|何パーセント|深夜帯|深夜労働とは/.test(q)) remove.add('premium')
+    if (
+      !/休日(?:は何日|は週|の最低|とは|って|のルール|の定義|は足り|の違い|の決め方|が必要|は必要)|何日休|週休|休日数|連続勤務|法定休日と所定休日/.test(
+        q,
+      )
+    )
+      remove.add('dayoff')
+    if (
+      !/何時間まで|法定労働時間とは|上限|週40時間制とは|違法|違反|時間外労働とは|法定時間外とは|所定外と|法律上の原則/.test(
+        q,
+      )
+    )
+      remove.add('hours')
   }
   const payPeriod =
     month.test(q) &&
@@ -159,7 +219,7 @@ export function workTimeRequest(text: string) {
     if (directRate.test(s) && !/割増率を上げる理由/.test(s)) add('premium', pay)
   }
   if (
-    rules.has('paymonth') &&
+    (rules.has('weekextra') || rules.has('paymonth')) &&
     /休憩(?:時間)?\d+分/.test(q) &&
     !/休憩(?:時間)?(?:\d+分)?(?:が必要|の最低|の長さ|は十分|は足り|は適法|が足り|の基準|のルール|は何|はどの|も確認|を確認|の扱い|は違法|で大丈夫|で十分|を(?:とれ|取れ))/.test(
       q,

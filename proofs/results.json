@@ -1,8 +1,9 @@
 {
   "version": "4.37.0",
-  "theorems": 728,
-  "rows": 2770261,
+  "theorems": 748,
+  "rows": 2775661,
   "counts": {
+    "weekextra": 5400,
     "paymonth": 2250,
     "thresholds": 126,
     "childseat": 252,
@@ -700,10 +701,11 @@
     "wardencourse": 9,
     "wardendoc": 16,
     "wardenwork": 324,
+    "weekextra": 5400,
     "workload": 102366,
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "c171a8ea95bafb30ea7ce90a2e1791aa765a015b06dce0fa6fb5ae72b621296e",
-  "witnessHash": "11606573afe8ef1df67dd41ed79c2be3041e244b917837012c289e5b7c566bbd"
+  "proofHash": "622b9a0e3e5e403147c82a299ec36b026f997c5712ae782c3d12868030096c1a",
+  "witnessHash": "831c7acc249cd46c81b48021baf506a810f85f82eba06d2ac681fe8f0f0c1978"
 }

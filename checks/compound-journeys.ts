@@ -17,6 +17,85 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'week-tax',
+    question:
+      '年収5000万のそれぞれの税金と今週の残業時間を計算して。月〜金9時間、土曜3時間、日曜は法定休日で4時間',
+    cases: ['salary-50m', 'weekextra-both'],
+  },
+  {
+    id: 'week-pay',
+    question: '今週の残業は何時間？月給30万円だと残業代はいくら？',
+    cases: ['weekextra-daily', 'paymonth-monthly'],
+  },
+  {
+    id: 'week-six',
+    question:
+      '今週の残業時間を計算して。月〜金は8時間、土曜も8時間、日曜休み。法定休日勤務なし。時間外労働の割増率は？',
+    cases: ['weekextra-swap', 'premium-sixty'],
+  },
+  {
+    id: 'week-time',
+    question: '法定休日とは何ですか？今週の勤務表で法定時間外を集計したいです',
+    cases: ['dayoff-one', 'weekextra-wed'],
+  },
+  {
+    id: 'week-limit',
+    question: '36協定の上限と、今週の法定時間外を計算したい',
+    cases: ['overtime-month', 'weekextra-above-week'],
+  },
+  { id: 'week-min', question: '最低賃金と週の残業時間を計算したい', cases: ['wage-tokyo', 'weekextra-six'] },
+  {
+    id: 'week-break',
+    question: '休憩は何分必要？月〜金は毎日9時間、土日休み。週の時間外労働を集計したい',
+    cases: ['break-overtime', 'weekextra-daily'],
+  },
+  {
+    id: 'week-leave',
+    question: '年次有給休暇は何日？週の残業時間を計算。法定休日は休み',
+    cases: ['leave-full', 'weekextra-short'],
+  },
+  {
+    id: 'week-med',
+    question: '今週の残業は何時間？医療費控除も計算したい',
+    cases: ['weekextra-system', 'medcost-low'],
+  },
+  {
+    id: 'week-road',
+    question: '今週の法定時間外を集計したい。自転車の青切符は何歳から？',
+    cases: ['weekextra-unknown', 'blueticket-sixteen'],
+  },
+  {
+    id: 'week-one',
+    question:
+      '月給24万円、年間所定1920時間、法定時間外1時間と深夜1時間の残業代はいくら？週の勤務表でも法定時間外を計算。月曜は9時間、火曜から日曜まで休み。法定休日勤務なし',
+    cases: ['weekextra-scheduled', 'paymonth-kawasaki'],
+  },
+  {
+    id: 'week-triple',
+    question: '年収5,000万円の税金、今週の法定時間外は何時間？月給制の割増賃金の金額も試算',
+    cases: ['salary-50m-example', 'weekextra-two-minutes', 'paymonth-minute'],
+  },
+  {
+    id: 'week-hours',
+    question: '法定労働時間とは何ですか？今週の残業時間を集計。月〜金8時間、土日休み、法定休日の勤務なし',
+    cases: ['hours-exact', 'weekextra-exact-week'],
+  },
+  {
+    id: 'week-night',
+    question: '週の残業を計算。深夜労働とは何時からですか？',
+    cases: ['weekextra-holiday', 'premium-night'],
+  },
+  {
+    id: 'week-holiday',
+    question: '日と週の残業の重複を除いて計算したい。法定休日の割増率も確認したい',
+    cases: ['weekextra-equal', 'premium-holiday'],
+  },
+  {
+    id: 'week-long',
+    question: '雇用保険の加入要件は？今週の法定時間外を勤務表から計算。変形労働時間制です',
+    cases: ['jobcover-both', 'weekextra-system'],
+  },
+  {
     id: 'pay-tax',
     question: '年収5,000万円のそれぞれの税金と月給制の残業代の金額を試算したい',
     cases: ['salary-50m', 'paymonth-mixed'],

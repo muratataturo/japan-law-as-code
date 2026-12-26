@@ -614,7 +614,9 @@ export function topicsFor(question: string): Intake {
   for (const id of time.remove) if (topics.delete(id)) withheld.push(id)
   for (const [id, word] of time.rules) if (!topics.has(id)) topics.set(id, word)
   if (
-    (topics.has('paymonth') || [...time.guides].some((k) => k !== 'shift-leave')) &&
+    (topics.has('weekextra') ||
+      topics.has('paymonth') ||
+      [...time.guides].some((k) => k !== 'shift-leave')) &&
     notices.includes(overtimeNotice)
   )
     notices.splice(notices.indexOf(overtimeNotice), 1)

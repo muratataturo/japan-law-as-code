@@ -1664,6 +1664,33 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'weekextra': {
+      equal(raw.length, 10)
+      const [mon, x, sat, sun, all, counted, dayExtra, weekExtra, legalExtra, normal] = raw.map(Number)
+      const d = decide(kind, {
+        applicability,
+        holiday: sun ? 'sun' : 'none',
+        mon,
+        tue: x,
+        wed: x,
+        thu: x,
+        fri: x,
+        sat,
+        sun,
+      })
+      equal(d.status, 'calculated')
+      for (const [key, n] of Object.entries({
+        all,
+        counted,
+        holidayWork: sun,
+        dayExtra,
+        weekExtra,
+        legalExtra,
+        normal,
+      }))
+        equal(d.values[key], n)
+      break
+    }
     case 'paymonth': {
       equal(raw.length, 15)
       const [year, b, m, k, t, h, n, first, over, duration, hour, premium, gross, addition, den] =
@@ -3297,6 +3324,7 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.weekextra, 10 * 10 * 9 * 6)
   assert.equal(counts.paymonth, 6 * 5 * (10 * 7 + 5))
   assert.equal(counts.medcost, 16 * 12)
   assert.equal(counts.mednet, 8 * 9 * 6)

@@ -4744,4 +4744,86 @@ theorem pay_gifu_night :
 theorem pay_kawasaki :
     payNumerator 240000 true (payGross 60 0 60) / (100 * 115200) = 2250 := by decide
 
+-- Counted shifts exclude the statutory holiday. The list need not be
+-- sorted. Day and week limits are nonnegative deductions from successive
+-- subtotals, with no minute charged twice.
+def shiftDaily (xs : List Nat) := (xs.map (fun m => m - 480)).sum
+def shiftCapped (xs : List Nat) := (xs.map (fun m => min m 480)).sum
+def shiftWeekly (xs : List Nat) := shiftCapped xs - 2400
+def shiftOrdinary (xs : List Nat) := min (shiftCapped xs) 2400
+def shiftLegal (xs : List Nat) := shiftDaily xs + shiftWeekly xs
+
+theorem shift_each (m : Nat) : min m 480 + (m - 480) = m := by omega
+theorem shift_split (xs : List Nat) : shiftCapped xs + shiftDaily xs = xs.sum := by
+  induction xs with
+  | nil => rfl
+  | cons x xs h =>
+    simp only [shiftCapped, shiftDaily, List.map_cons, List.sum_cons] at *
+    omega
+theorem shift_net (xs : List Nat) : xs.sum - shiftDaily xs = shiftCapped xs := by
+  have := shift_split xs
+  omega
+theorem shift_daily_bound (xs : List Nat) : shiftDaily xs ≤ xs.sum := by
+  have := shift_split xs
+  omega
+theorem shift_weekly_exact (xs : List Nat) : shiftWeekly xs = xs.sum - shiftDaily xs - 2400 := by
+  rw [shift_net]
+  rfl
+theorem shift_two_limits (xs : List Nat) :
+    shiftLegal xs = max (shiftDaily xs) (xs.sum - 2400) := by
+  have := shift_split xs
+  unfold shiftLegal shiftWeekly
+  omega
+theorem shift_no_overlap (xs : List Nat) :
+    shiftOrdinary xs + shiftDaily xs + shiftWeekly xs = xs.sum := by
+  have := shift_split xs
+  unfold shiftOrdinary shiftWeekly
+  omega
+theorem shift_holiday_partition (xs : List Nat) (holiday : Nat) :
+    shiftOrdinary xs + shiftLegal xs + holiday = xs.sum + holiday := by
+  have := shift_no_overlap xs
+  unfold shiftLegal
+  omega
+theorem shift_holiday_separate (xs : List Nat) (holiday : Nat) :
+    max (shiftDaily xs) (xs.sum + holiday - holiday - 2400) = shiftLegal xs := by
+  rw [Nat.add_sub_cancel, shift_two_limits]
+theorem shift_regular_cap (xs : List Nat) : shiftOrdinary xs ≤ 2400 := by
+  unfold shiftOrdinary
+  omega
+theorem shift_bounded (xs : List Nat) : shiftLegal xs ≤ xs.sum := by
+  have := shift_no_overlap xs
+  unfold shiftLegal
+  omega
+theorem shift_zero (xs : List Nat) :
+    shiftLegal xs = 0 ↔ shiftDaily xs = 0 ∧ xs.sum ≤ 2400 := by
+  rw [shift_two_limits]
+  omega
+theorem shift_day_only (xs : List Nat) :
+    shiftLegal xs = shiftDaily xs ↔ shiftCapped xs ≤ 2400 := by
+  unfold shiftLegal shiftWeekly
+  omega
+theorem shift_week_only (xs : List Nat) (h : shiftDaily xs = 0) :
+    shiftLegal xs = xs.sum - 2400 := by
+  rw [shift_two_limits, h]
+  omega
+theorem shift_small_week (xs : List Nat) (h : xs.sum ≤ 2400) :
+    shiftLegal xs = shiftDaily xs := by
+  rw [shift_two_limits]
+  omega
+theorem shift_minute (xs : List Nat) (m : Nat) (h : 480 ≤ m) :
+    shiftLegal ((m + 1) :: xs) = shiftLegal (m :: xs) + 1 := by
+  have d : shiftDaily ((m+1)::xs) = shiftDaily (m::xs) + 1 := by
+    change (m+1-480) + shiftDaily xs = (m-480 + shiftDaily xs) + 1
+    omega
+  have w : shiftCapped ((m+1)::xs) = shiftCapped (m::xs) := by
+    change min (m+1) 480 + shiftCapped xs = min m 480 + shiftCapped xs
+    omega
+  unfold shiftLegal shiftWeekly
+  rw [d, w]
+  exact Nat.add_right_comm _ _ _
+theorem shift_sample : shiftLegal [540,540,540,540,540,180] = 480 := by decide
+theorem shift_six_days : shiftLegal [480,480,480,480,480,480] = 480 := by decide
+theorem shift_scheduled : shiftLegal [540,0,0,0,0,0,0] = 60 := by decide
+theorem shift_two_minutes : shiftLegal [481,480,480,480,480,1,0] = 2 := by decide
+
 end JapanLaw

@@ -298,7 +298,14 @@ export function salaryFacts(text: string): Facts {
   // A worker's preference about the separation slip does not qualify
   // the salary. Keep the guard for 希望年収 and other hypothetical values.
   const s = salaryContext(
-    normalized.replace(/\s/g, '').replace(/(離職票(?:の交付|の発行)?を)希望(?=し|する|せ)/g, '$1要望'),
+    normalized
+      .replace(/\s/g, '')
+      // A range of named weekdays in a second question is not a salary range.
+      .replace(
+        /([月火水木金土日](?:曜日?)?)[~〜-](?=[月火水木金土日](?:曜日?)?(?:まで|毎日|各日|各|は|が|に|:|実働|[0-9]+時間))/g,
+        '$1から',
+      )
+      .replace(/(離職票(?:の交付|の発行)?を)希望(?=し|する|せ)/g, '$1要望'),
   )
   if (
     /(?:違って|ではなく|じゃなく|でなく|もしくは|又は|または|あるいは|かどうか|らしい|たぶん|およそ|約\d|希望|見込|予定|目標|世帯|夫婦|合算|[~〜−+]|-\d|(?:賞与|ボーナス)(?:が|は|を)?[0-9一二三四五六七八九]|[万億円](?:から|か|と|や|、|,)\d|[万億円][～〜~-])/.test(

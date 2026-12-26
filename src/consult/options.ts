@@ -17,6 +17,9 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  weekextra: Object.fromEntries(
+    ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map((day) => [day, [0, 240, 420, 450, 480, 540]]),
+  ),
   paymonth: {
     basePay: [170000, 240000, 300000, 400000, 500000],
     monthMinutes: [9000, 9600, 10080, 10200],
