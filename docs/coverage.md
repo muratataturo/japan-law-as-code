@@ -2099,7 +2099,7 @@
 
 ### idpreturn
 
-**国外運転免許証の失効・停止と返納**　[実装](../src/rules/international.ts#L182)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_10.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+**国外運転免許証の失効・停止と返納**　[実装](../src/rules/international.ts#L184)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_10.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
 日本で発給された国外運転免許証の効力と返納・提出を確認します。複数の事情が重なる場合は、満了や失効の有無を優先して確認してください。
 
@@ -2111,7 +2111,7 @@
 
 ### idpphoto
 
-**国外運転免許証の申請写真**　[実装](../src/rules/international.ts#L279)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.37_9.2)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+**国外運転免許証の申請写真**　[実装](../src/rules/international.ts#L281)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.37_9.2)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
 
 本人申請の通常の写真1枚について、寸法・時期・撮影条件・裏面の記載を確認します。写真そのものや個人情報は送らず、適否が分からないときは窓口に確認してください。
 
