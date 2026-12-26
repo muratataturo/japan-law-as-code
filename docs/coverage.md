@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　349ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　356ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3332 件のうち、出典付きは 818 件です。公的設例 60 件、公的資料を基に設定した例 703 件、公表事例を再構成した例 55 件に分かれます。残り 2514 件は独自に作成しました。出典と補足資料は計 379 点です。
-- 収録した 2486 項のうち 1139 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,074,454 件には、項目の欠落 14,437 件、入力エラー 263,539 件、個別確認 437,454 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 681 件です。TypeScript との比較は 2,766,798 行、延べ 3,008,081 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 650 種類中 650 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3407 件のうち、出典付きは 834 件です。公的設例 60 件、公的資料を基に設定した例 719 件、公表事例を再構成した例 55 件に分かれます。残り 2573 件は独自に作成しました。出典と補足資料は計 393 点です。
+- 収録した 2518 項のうち 1150 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,199,312 件には、項目の欠落 23,909 件、入力エラー 263,604 件、個別確認 446,626 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 710 件です。TypeScript との比較は 2,768,011 行、延べ 3,009,294 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 673 種類中 673 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -182,6 +182,13 @@
 | [給与天引きの住民税の月額](https://muratataturo.github.io/japan-law-as-code/#rule/respay) | [地方税法第321条の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_5.1) | [2 / 8](#respay) | [60,015](https://muratataturo.github.io/japan-law-as-code/#results/rule/respay) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/respay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/respay) |
 | [年金から引く住民税の本徴収額](https://muratataturo.github.io/japan-law-as-code/#rule/respension) | [地方税法第321条の7の8第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.2) | [2 / 8](#respension) | [48,001](https://muratataturo.github.io/japan-law-as-code/#results/rule/respension) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/respension) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/respension) |
 | [退職時の住民税の一括徴収](https://muratataturo.github.io/japan-law-as-code/#rule/resexit) | [地方税法第321条の5第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_5.2) | [1 / 10](#resexit) | [60,023](https://muratataturo.github.io/japan-law-as-code/#results/rule/resexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resexit) |
+| [通常の医療費控除の金額](https://muratataturo.github.io/japan-law-as-code/#rule/medcost) | [所得税法第73条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1) | [1 / 16](#medcost) | [7,952](https://muratataturo.github.io/japan-law-as-code/#results/rule/medcost) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/medcost) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/medcost) |
+| [医療費ごとの保険金と差引額](https://muratataturo.github.io/japan-law-as-code/#rule/mednet) | [所得税法第73条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1) | [2 / 9](#mednet) | [8,251](https://muratataturo.github.io/japan-law-as-code/#results/rule/mednet) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/mednet) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/mednet) |
+| [セルフメディケーション税制の控除額](https://muratataturo.github.io/japan-law-as-code/#rule/medotc) | [租税特別措置法第41条の17第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.41_17.1) | [2 / 13](#medotc) | [100,254](https://muratataturo.github.io/japan-law-as-code/#results/rule/medotc) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/medotc) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/medotc) |
+| [医療費控除の明細書と領収書の保存](https://muratataturo.github.io/japan-law-as-code/#rule/medfile) | [所得税法第120条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.120.4) | [2 / 7](#medfile) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/medfile) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/medfile) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/medfile) |
+| [医療費控除に含める通院費](https://muratataturo.github.io/japan-law-as-code/#rule/medvisit) | [所得税法第73条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.2) | [3 / 10](#medvisit) | [110](https://muratataturo.github.io/japan-law-as-code/#results/rule/medvisit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/medvisit) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/medvisit) |
+| [医療費控除の対象となる薬・歯列矯正・入院費](https://muratataturo.github.io/japan-law-as-code/#rule/meditem) | [所得税法第73条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.2) | [5 / 13](#meditem) | [31](https://muratataturo.github.io/japan-law-as-code/#results/rule/meditem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/meditem) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/meditem) |
+| [医療費通知と実際に支払った医療費](https://muratataturo.github.io/japan-law-as-code/#rule/mednotice) | [所得税法第73条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1) | [1 / 7](#mednotice) | [8,251](https://muratataturo.github.io/japan-law-as-code/#results/rule/mednotice) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/mednotice) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/mednotice) |
 | [住民税の年税額と内訳の照合](https://muratataturo.github.io/japan-law-as-code/#rule/resmatch) | [地方税法第321条の7の5第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_5.1) | [1 / 10](#resmatch) | [974](https://muratataturo.github.io/japan-law-as-code/#results/rule/resmatch) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resmatch) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resmatch) |
 | [住民税の年金天引き初年度の5回分](https://muratataturo.github.io/japan-law-as-code/#rule/resstart) | [地方税法第321条の7の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_2.1) | [2 / 11](#resstart) | [65,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/resstart) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resstart) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resstart) |
 | [年金から引く住民税の仮徴収額](https://muratataturo.github.io/japan-law-as-code/#rule/resprior) | [地方税法第321条の7の8第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/localTax.321_7_8.1) | [1 / 9](#resprior) | [42,011](https://muratataturo.github.io/japan-law-as-code/#results/rule/resprior) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/resprior) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/resprior) |
@@ -1350,6 +1357,90 @@
 - 生成方法　申込書の記載と写真それぞれの適合・不足・未確認・未記入の直積
 - 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/6)　[条件に届かない 7](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/3)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/8)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/1)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/wardencourse/18)
 - Lean 照合 9 回　[ward_no_photo](../proofs/JapanLaw.lean#L4512)　[ward_unknown_photo](../proofs/JapanLaw.lean#L4513)　[ward_application](../proofs/JapanLaw.lean#L4514)
+
+### medcost
+
+**通常の医療費控除の金額**　[実装](../src/rules/health-expenses.ts#L85)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年中に居住者本人が、自分か生計を一にする配偶者・親族のために支払った分です。 通常の医療費控除を選ぶ場合の所得控除額を求めます。総所得金額等は別途計算済みとし、税額は求めません。
+
+- 公開ログ 16件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/medcost-low)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/medcost-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/medcost-invalid)
+- 出典付きの例　[総所得金額等120万円で負担9万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/medcost-low)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm)
+- 生成方法　5％を100分の1円単位で計算。所得200万円前後の全端数と負担額の下限・上限、未記入と保留
+- 各区分の件数と先頭の入力　[計算結果 1,578](https://muratataturo.github.io/japan-law-as-code/#probe/medcost/2774)　[個別確認 3,568](https://muratataturo.github.io/japan-law-as-code/#probe/medcost/2901)　[情報不足 2,795](https://muratataturo.github.io/japan-law-as-code/#probe/medcost/1)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/medcost/7940)
+- Lean 照合 192 回　[med_excess_floor](../proofs/JapanLaw.lean#L4527)　[med_excess_cap](../proofs/JapanLaw.lean#L4531)　[med_excess_paid_mono](../proofs/JapanLaw.lean#L4535)　[med_excess_income_anti](../proofs/JapanLaw.lean#L4539)　[med_exact_iff](../proofs/JapanLaw.lean#L4543)　[med_exact_ceiling](../proofs/JapanLaw.lean#L4550)　[med_high_income](../proofs/JapanLaw.lean#L4555)　[med_low_income](../proofs/JapanLaw.lean#L4560)
+
+### mednet
+
+**医療費ごとの保険金と差引額**　[実装](../src/rules/health-expenses.ts#L150)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年中に居住者本人が、自分か生計を一にする配偶者・親族のために支払った分です。 保険金や給付金とその対象費用を一組にし、ほかの費用には別の補てんを反映済みとします。所得控除の基準を引く前の金額です。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednet-excess)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednet-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednet-invalid)
+- 出典付きの例　[入院費12万円に給付15万円、ほかの通院費4万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednet-excess)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1120.htm)
+- 生成方法　一組の医療費と給付、別支出の1円差から10億円まで。給付が余っても別支出は減らさない
+- 各区分の件数と先頭の入力　[計算結果 2,197](https://muratataturo.github.io/japan-law-as-code/#probe/mednet/2956)　[個別確認 2,744](https://muratataturo.github.io/japan-law-as-code/#probe/mednet/5489)　[情報不足 3,295](https://muratataturo.github.io/japan-law-as-code/#probe/mednet/1)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/mednet/8234)
+- Lean 照合 432 回　[med_net_conservation](../proofs/JapanLaw.lean#L4569)　[med_net_excess](../proofs/JapanLaw.lean#L4573)　[med_net_local](../proofs/JapanLaw.lean#L4577)　[med_net_bounds](../proofs/JapanLaw.lean#L4581)
+
+### medotc
+
+**セルフメディケーション税制の控除額**　[実装](../src/rules/health-expenses.ts#L210)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/special.41_17.1)　[e-Gov](https://laws.e-gov.go.jp/law/332AC0000000026/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年中に居住者本人が、自分か生計を一にする配偶者・親族のために支払った分です。 2026年分の特例を選ぶ場合の試算です。対象品目や健診の適否、申告後の変更は別に確認します。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/medotc-work)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/medotc-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/medotc-invalid)
+- 出典付きの例　[申告者本人が職場の定期健康診断を受け、対象薬が年5万円](https://muratataturo.github.io/japan-law-as-code/#logs/public/medotc-work)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1133.htm)
+- 生成方法　0円〜10万1円の購入額を全数確認し、家族のみ・本人要件・対象品の未確認と入力欠落を別に検査
+- 各区分の件数と先頭の入力　[条件に届かない 96](https://muratataturo.github.io/japan-law-as-code/#probe/medotc/100099)　[計算結果 100,017](https://muratataturo.github.io/japan-law-as-code/#probe/medotc/1)　[個別確認 80](https://muratataturo.github.io/japan-law-as-code/#probe/medotc/100035)　[情報不足 52](https://muratataturo.github.io/japan-law-as-code/#probe/medotc/100003)　[入力エラー 9](https://muratataturo.github.io/japan-law-as-code/#probe/medotc/100244)
+- Lean 照合 88 回　[med_otc_formula](../proofs/JapanLaw.lean#L4589)　[med_otc_floor](../proofs/JapanLaw.lean#L4592)　[med_otc_cap](../proofs/JapanLaw.lean#L4595)　[med_self_action](../proofs/JapanLaw.lean#L4598)　[med_no_family_substitute](../proofs/JapanLaw.lean#L4602)
+
+### medfile
+
+**医療費控除の明細書と領収書の保存**　[実装](../src/rules/health-expenses.ts#L287)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.120.4)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年分の通常の医療費控除で、紙で申告する場合です。通知を添付する部分と、領収書を基に明細を作る部分を分けます。別の証明書や電子申告は別途確認します。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/medfile-manual)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/medfile-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/medfile-invalid)
+- 出典付きの例　[領収書から明細書を作る](https://muratataturo.github.io/japan-law-as-code/#logs/public/medfile-manual)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/008.pdf)
+- 生成方法　通常の申告での内訳別に、通知添付の有無と領収書の保存を独立に検査
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/medfile/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/medfile/5)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/medfile/6)　[入力エラー 3](https://muratataturo.github.io/japan-law-as-code/#probe/medfile/7)
+- Lean 照合 5 回　[med_all_notice](../proofs/JapanLaw.lean#L4609)　[med_other_receipts](../proofs/JapanLaw.lean#L4613)　[med_incomplete_notice](../proofs/JapanLaw.lean#L4617)
+
+### medvisit
+
+**医療費控除に含める通院費**　[実装](../src/rules/health-expenses.ts#L371)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.2)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+通常の医療費控除で治療のための交通費が対象費目かを確認します。診療の必要性、支払者や家族の要件、控除額の算定は別です。
+
+- 公開ログ 10件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/medvisit-rail)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/medvisit-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/medvisit-invalid)
+- 出典付きの例　[小さい子の通院に必要な付添人のバス代](https://muratataturo.github.io/japan-law-as-code/#logs/public/medvisit-child)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1128.htm)
+- 生成方法　4種類の手段、必要性、代替交通の確認。自家用車・目的外を除き、タクシーだけ追加確認
+- 各区分の件数と先頭の入力　[条件を満たす 10](https://muratataturo.github.io/japan-law-as-code/#probe/medvisit/25)　[条件に届かない 40](https://muratataturo.github.io/japan-law-as-code/#probe/medvisit/13)　[個別確認 30](https://muratataturo.github.io/japan-law-as-code/#probe/medvisit/17)　[情報不足 23](https://muratataturo.github.io/japan-law-as-code/#probe/medvisit/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/medvisit/102)
+- Lean 照合 48 回　[med_travel_iff](../proofs/JapanLaw.lean#L4626)　[med_car_excluded](../proofs/JapanLaw.lean#L4630)　[med_public_independent](../proofs/JapanLaw.lean#L4632)　[med_taxi_missing](../proofs/JapanLaw.lean#L4634)
+
+### meditem
+
+**医療費控除の対象となる薬・歯列矯正・入院費**　[実装](../src/rules/health-expenses.ts#L452)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.2)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+通常の医療費控除に含む支出の例を確認します。必要性の医学的判断、支払者や費用の額、セルフメディケーション税制は含みません。
+
+- 公開ログ 13件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/meditem-cold)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/meditem-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/meditem-invalid)
+- 出典付きの例　[風邪を治療するための薬](https://muratataturo.github.io/japan-law-as-code/#logs/public/meditem-cold)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm)
+- 生成方法　薬、矯正、病室、食事、付添いの5種類。対象例、対象外例、未確認と空欄を分ける
+- 各区分の件数と先頭の入力　[条件を満たす 5](https://muratataturo.github.io/japan-law-as-code/#probe/meditem/6)　[条件に届かない 5](https://muratataturo.github.io/japan-law-as-code/#probe/meditem/7)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/meditem/8)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/meditem/1)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/meditem/26)
+- Lean 照合 15 回　[med_item_positive](../proofs/JapanLaw.lean#L4641)　[med_item_uncertain](../proofs/JapanLaw.lean#L4644)
+
+### mednotice
+
+**医療費通知と実際に支払った医療費**　[実装](../src/rules/health-expenses.ts#L502)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/income.73.1)　[e-Gov](https://laws.e-gov.go.jp/law/340AC0000000033/20261201_508AC0000000012)　[一覧へ](#ルールから探す)
+
+2026年中に居住者本人が、自分か生計を一にする配偶者・親族のために支払った分です。 令和8年分の明細書で実際の支払額を使って集計する場合です。通知を添付し、別途補てん金を引く前の額を求めます。
+
+- 公開ログ 7件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednotice-sample)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednotice-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednotice-invalid)
+- 出典付きの例　[通知176,584円のうち年内支払153,300円、ほかに診療12,000円と交通費1,560円](https://muratataturo.github.io/japan-law-as-code/#logs/public/mednotice-sample)　[参照資料](https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/008.pdf)
+- 生成方法　通知に載る額が実額より多い・同じ・少ない場合、通知外の支出と実額だけを集計する
+- 各区分の件数と先頭の入力　[計算結果 2,197](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/2956)　[個別確認 2,744](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/5489)　[情報不足 3,295](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/1)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/8234)
+- Lean 照合 433 回　[med_paid_independent](../proofs/JapanLaw.lean#L4648)　[med_paid_diff](../proofs/JapanLaw.lean#L4650)　[med_paid_sample](../proofs/JapanLaw.lean#L4652)
 
 ### ticketdays
 

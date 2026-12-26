@@ -4515,4 +4515,140 @@ theorem ward_application (a b : Nat) : wardCheck a b = 0 ↔ a = 0 ∨ b = 0 := 
   unfold wardCheck
   repeat' first | omega | split
 
+-- Ordinary medical deduction in twentieths of a yen. Exact yen results
+-- alone can be compared. Presentation and evidence remain outside the model.
+def medExcess (paid income : Nat) : Nat :=
+  min ((paid * 20) - min income 2000000) 40000000
+
+def medExact (paid income : Nat) : Option Nat :=
+  let n := medExcess paid income
+  if n % 20 = 0 then some (n / 20) else none
+
+theorem med_excess_floor (p i : Nat) :
+    medExcess p i = 0 ↔ p * 20 ≤ i ∧ p ≤ 100000 := by
+  unfold medExcess
+  omega
+theorem med_excess_cap (p i : Nat) :
+    medExcess p i = 40000000 ↔ min i 2000000 + 40000000 ≤ p * 20 := by
+  unfold medExcess
+  omega
+theorem med_excess_paid_mono (p q i : Nat) (h : p ≤ q) :
+    medExcess p i ≤ medExcess q i := by
+  unfold medExcess
+  omega
+theorem med_excess_income_anti (p i j : Nat) (h : i ≤ j) :
+    medExcess p j ≤ medExcess p i := by
+  unfold medExcess
+  omega
+theorem med_exact_iff (p i v : Nat) : medExact p i = some v ↔ medExcess p i = 20 * v := by
+  simp only [medExact]
+  split
+  · simp only [Option.some.injEq]
+    omega
+  · simp only [reduceCtorEq, false_iff]
+    omega
+theorem med_exact_ceiling (p i v : Nat) (h : medExact p i = some v) :
+    v ≤ 2000000 ∧ v ≤ p := by
+  rw [med_exact_iff] at h
+  unfold medExcess at h
+  omega
+theorem med_high_income (p i : Nat) (h : 2000000 ≤ i) :
+    medExact p i = some (min (p - 100000) 2000000) := by
+  rw [med_exact_iff]
+  unfold medExcess
+  omega
+theorem med_low_income (p i : Nat) (h : i ≤ 100000) :
+    medExact p (i * 20) = some (min (p - i) 2000000) := by
+  rw [med_exact_iff]
+  unfold medExcess
+  omega
+
+-- A benefit attaches to one group of related costs. Even when the
+-- benefit exceeds those costs, it cannot erase other expenditure.
+def medNet (cost benefit other : Nat) : Nat := other + (cost - benefit)
+theorem med_net_conservation (c b u : Nat) :
+    medNet c b u + min c b = c + u := by
+  unfold medNet
+  omega
+theorem med_net_excess (c b u : Nat) (h : c ≤ b) :
+    medNet c b u = u := by
+  unfold medNet
+  omega
+theorem med_net_local (c b u v : Nat) :
+    medNet c b (u + v) = medNet c b u + v := by
+  unfold medNet
+  omega
+theorem med_net_bounds (c b u : Nat) :
+    u ≤ medNet c b u ∧ medNet c b u ≤ c + u := by
+  unfold medNet
+  omega
+
+def medOTC (p : Nat) : Nat := min p 100000 - 12000
+def medAction (action cleared : Nat) : Nat :=
+  if action = 1 ∨ action = 2 then 0 else if action = 0 ∧ cleared = 1 then 1 else 2
+theorem med_otc_formula (p : Nat) : medOTC p = min (p - 12000) 88000 := by
+  unfold medOTC
+  omega
+theorem med_otc_floor (p : Nat) : medOTC p = 0 ↔ p ≤ 12000 := by
+  unfold medOTC
+  omega
+theorem med_otc_cap (p : Nat) : medOTC p = 88000 ↔ p ≥ 100000 := by
+  unfold medOTC
+  omega
+theorem med_self_action (a r : Nat) :
+    medAction a r = 1 ↔ a = 0 ∧ r = 1 := by
+  unfold medAction
+  (repeat' split) <;> omega
+theorem med_no_family_substitute (r : Nat) : medAction 2 r = 0 := by
+  simp [medAction]
+
+-- The flags denote coverage by an attached notice and ordinary retention
+-- years for the receipt-based portion. No date claim about a special extension.
+def medPaper (k : Nat) : Option (Nat × Nat) :=
+  if k ≥ 4 then none else some (if k = 1 ∨ k = 2 then 1 else 0, if k = 1 then 0 else 5)
+theorem med_all_notice (k a : Nat) :
+    medPaper k = some (a,0) ↔ k = 1 ∧ a = 1 := by
+  unfold medPaper
+  (repeat' split) <;> simp <;> omega
+theorem med_other_receipts (k a n : Nat) (h : medPaper k = some (a,n)) :
+    k ≠ 1 → n = 5 := by
+  unfold medPaper at h
+  (repeat' split at h) <;> simp at h <;> omega
+theorem med_incomplete_notice (k : Nat) : medPaper k = none ↔ 4 ≤ k := by
+  simp [medPaper]
+
+-- Travel: 0 public, 1 taxi, 2 private car costs, 3 unknown.
+-- Necessity: 0 patient, 1 necessary escort, 2 personal, 3 unknown.
+-- Alternatives: 0 unavailable, 1 available, 2 unknown.
+def medTravel (m n a : Nat) : Nat :=
+  if m = 2 ∨ n = 2 ∨ (m = 1 ∧ a = 1) then 0
+  else if n < 2 ∧ (m = 0 ∨ (m = 1 ∧ a = 0)) then 1 else 2
+theorem med_travel_iff (m n a : Nat) :
+    medTravel m n a = 1 ↔ n < 2 ∧ (m = 0 ∨ (m = 1 ∧ a = 0)) := by
+  unfold medTravel
+  (repeat' split) <;> omega
+theorem med_car_excluded (n a : Nat) : medTravel 2 n a = 0 := by
+  simp [medTravel]
+theorem med_public_independent (n a b : Nat) : medTravel 0 n a = medTravel 0 n b := by
+  simp [medTravel]
+theorem med_taxi_missing (n : Nat) (h : n < 2) : medTravel 1 n 2 = 2 := by
+  unfold medTravel
+  (repeat' split) <;> omega
+
+-- The classification of purpose is supplied by the user, not proved here.
+def medKind (i purpose : Nat) : Nat :=
+  if i < 5 ∧ purpose < 2 then purpose else 2
+theorem med_item_positive (i p : Nat) : medKind i p = 1 ↔ i < 5 ∧ p = 1 := by
+  unfold medKind
+  (repeat' split) <;> omega
+theorem med_item_uncertain (i : Nat) : medKind i 2 = 2 := by
+  simp [medKind]
+
+def medPaid (_listed actual other : Nat) : Nat := actual + other
+theorem med_paid_independent (l k a u : Nat) : medPaid l a u = medPaid k a u := by
+  rfl
+theorem med_paid_diff (l a u : Nat) : medPaid l a u - a = u := by
+  simp [medPaid]
+theorem med_paid_sample : medPaid 176584 153300 13560 = 166860 := by decide
+
 end JapanLaw

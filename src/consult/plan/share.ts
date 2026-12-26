@@ -96,6 +96,13 @@ const shared: [string, string, string[], string][] = [
 ]
 
 export function sharing(from: string, dest: string, target?: Readonly<Facts>) {
+  if (from === 'mednet' && dest === 'medcost' && target?.applicability === 'standard')
+    return {
+      kind: 'result' as const,
+      keys: ['netMedical'],
+      condition:
+        '同じ人・2026年分で、ほかの対象医療費も全て含めた補てん後の年計として確認できた場合だけ使います。',
+    }
   if (from === 'volend' && dest === 'nhistart' && target?.applicability === 'standard')
     return {
       kind: 'result' as const,

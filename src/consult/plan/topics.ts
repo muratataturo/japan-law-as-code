@@ -50,6 +50,8 @@ import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
 import { employerIds, employerRequests, employerGuides } from '../../router/employer.ts'
 import { occupationIds, occupationRequests } from '../../router/occupation.ts'
+import { salaryExpenseCaution } from './expense-comparison.ts'
+import { expenseRequest, expenseIds } from '../../router/health-expenses.ts'
 import { wardenIds, wardenRequests } from '../../router/warden.ts'
 import { ticketIds, ticketRequests } from '../../router/ticket.ts'
 import { parkingIds, parkingRequests } from '../../router/parking.ts'
@@ -458,6 +460,33 @@ export function topicsFor(question: string): Intake {
     !/有給休暇|年休|付与/.test(s)
   )
     topics.delete('leave')
+  const expenses = expenseRequest(s).rules
+  if (
+    expenses.has('medcost') &&
+    topics.has('income') &&
+    /課税所得/.test(s) &&
+    !/所得税|税率|復興税|税額|所得割|国税/.test(s)
+  ) {
+    topics.delete('income')
+    withheld.push('income')
+  }
+  if (
+    topics.has('salary') &&
+    ((/医療費控除/.test(s) &&
+      /住民税/.test(s) &&
+      !/年収|年俸|給与|手取り|給料|税金の内訳|復興特別所得税/.test(s)) ||
+      (expenses.has('medcost') &&
+        /課税所得/.test(s) &&
+        !/税金|所得税|復興税|税率|税額|国税|住民税|市民税|特別区民税|手取り|手元|各税|諸税/.test(s)))
+  ) {
+    topics.delete('salary')
+    withheld.push('salary')
+  }
+  for (const id of expenseIds) {
+    const hit = expenses.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const wardens = wardenRequests(s)
   for (const id of wardenIds) {
     const hit = wardens.get(id)
@@ -663,11 +692,19 @@ export function topicsFor(question: string): Intake {
     if (pension) topics.set('resmove', pension[0])
   }
   const at = (label: string) => (s.includes(label) ? s.indexOf(label) : s.length)
+  const ordered = [...topics]
+    .map(([id, trigger]) => ({ id, trigger }))
+    .sort((a, b) => at(a.trigger) - at(b.trigger))
+  // Ask for the reimbursement calculation first so its verified total can
+  // be offered to the ordinary deduction. Keep unrelated topics stable.
+  const net = ordered.findIndex((t) => t.id === 'mednet')
+  const cost = ordered.findIndex((t) => t.id === 'medcost')
+  if (cost >= 0 && net > cost) ordered.splice(cost, 0, ...ordered.splice(net, 1))
+  if (topics.has('salary') && (topics.has('medcost') || topics.has('medotc')))
+    notices.push(salaryExpenseCaution)
   return {
     ...(withheld.length ? { withheld } : {}),
-    topics: [...topics]
-      .map(([id, trigger]) => ({ id, trigger }))
-      .sort((a, b) => at(a.trigger) - at(b.trigger)),
+    topics: ordered,
     notices,
   }
 }

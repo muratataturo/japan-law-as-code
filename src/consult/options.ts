@@ -17,6 +17,21 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  medcost: {
+    netMedical: [0, 90000, 100000, 150000, 180000, 300000],
+    incomeTotal: [1000000, 1500000, 2000000, 3000000, 5000000],
+  },
+  mednet: {
+    coveredCost: [50000, 100000, 120000, 200000, 500000],
+    benefit: [0, 30000, 50000, 100000, 150000],
+    unrelated: [0, 10000, 30000, 40000, 100000],
+  },
+  medotc: { otcPaid: [0, 12000, 30000, 50000, 100000] },
+  mednotice: {
+    listed: [50000, 100000, 150000, 200000],
+    actual: [0, 50000, 100000, 150000, 200000],
+    outsideNotice: [0, 5000, 10000, 20000, 50000],
+  },
   wardencard: { age: [17, 18, 20, 40, 65] },
   wardencareer: { fullYears: [0, 2, 3, 4, 5, 10] },
   avgspan: { cutDay: [5, 10, 15, 20, 25] },

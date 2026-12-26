@@ -2,6 +2,7 @@ import { discardedCargo } from './cargo-inputs.ts'
 import { averageReplies, discardedWages } from './average-inputs.ts'
 import { insolvencyReplies, discardedFund } from './insolvency-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
+import { expenseReplies, itemLabels } from './expense-inputs.ts'
 import { wardenReplies } from './warden-inputs.ts'
 import { ticketReplies } from './ticket-inputs.ts'
 import { ticketIds } from '../router/ticket.ts'
@@ -35,6 +36,15 @@ import type { Facts, Rule, Field, Scalar } from '../engine.ts'
 // The declared fields and the stored record stay unchanged. Only display the active unit in the editor.
 export function entryField(rule: Rule, key: string, facts: Facts): Field {
   const field = rule.fields[key]
+  if (rule.id === 'meditem' && key === 'basis' && field.type === 'choice') {
+    const labels = itemLabels(facts)
+    if (labels)
+      return {
+        ...field,
+        ...labels,
+        help: '通常必要な水準を著しく超えない範囲に限ります。判断に迷ったら未確認を選べます。',
+      }
+  }
   if (
     (rule.id === 'jobexit' || rule.id === 'hireout') &&
     key === 'eventDay' &&
@@ -64,6 +74,7 @@ export function acceptsText(field: Field, key: string, rule: Rule) {
   if (Object.hasOwn(averageReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(insolvencyReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(householdReplies, rule.id + '.' + key)) return true
+  if (Object.hasOwn(expenseReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(wardenReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(ticketReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(parkingReplies, rule.id + '.' + key)) return true
@@ -142,6 +153,9 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
   ) {
     for (const k of rule.inactive?.(facts) ?? []) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
+  if (changed && rule.id === 'meditem' && key === 'item' && facts.basis !== undefined) cleared.push('basis')
+  if (changed && rule.id === 'medvisit' && key === 'mode' && facts.alternative !== undefined)
+    cleared.push('alternative')
   if (changed && rule.id === 'wardencareer' && key === 'route' && facts.fullYears !== undefined)
     cleared.push('fullYears')
   if (changed && rule.id === 'wardendoc' && key === 'paper' && facts.event !== undefined)

@@ -1664,6 +1664,59 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'medcost': {
+      const d = decide(kind, { applicability, netMedical: x, incomeTotal: y })
+      equal(d.status, z ? 'calculated' : 'review')
+      assert.deepEqual(d.values, z ? { deduction: u } : {}, line)
+      break
+    }
+    case 'mednet':
+    case 'mednotice': {
+      const net = kind === 'mednet'
+      const d = decide(
+        kind,
+        net
+          ? { applicability, coveredCost: x, benefit: y, unrelated: z }
+          : { applicability, listed: x, actual: y, outsideNotice: z },
+      )
+      equal(d.status, 'calculated')
+      assert.deepEqual(d.values, net ? { netMedical: u, left: u - z, offset: v } : { paid: u }, line)
+      break
+    }
+    case 'medotc': {
+      const d = decide(kind, {
+        applicability: y ? applicability : 'review',
+        action: ['done', 'none', 'family', 'check'][x],
+        otcPaid: z,
+      })
+      equal(d.status, ['unmet', 'calculated', 'review'][u])
+      assert.deepEqual(d.values, u === 1 ? { deduction: v } : u === 0 ? { covers: 0 } : {}, line)
+      break
+    }
+    case 'medfile': {
+      const d = decide(kind, { filing: ['manual', 'full', 'part', 'missing', 'check'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      assert.deepEqual(d.values, y ? { attachNotice: z, keepYears: u } : {}, line)
+      break
+    }
+    case 'medvisit':
+    case 'meditem': {
+      const travel = kind === 'medvisit'
+      const code = travel ? u : z
+      const d = decide(
+        kind,
+        travel
+          ? {
+              mode: ['public', 'taxi', 'car', 'check'][x],
+              necessity: ['patient', 'child', 'personal', 'check'][y],
+              alternative: ['unable', 'available', 'check'][z],
+            }
+          : { item: ['drug', 'dental', 'bed', 'meal', 'care'][x], basis: ['other', 'required', 'check'][y] },
+      )
+      equal(d.status, ['unmet', 'met', 'review'][code])
+      assert.deepEqual(d.values, code === 2 ? {} : { covers: code }, line)
+      break
+    }
     case 'wardencard':
     case 'wardencourse':
     case 'wardenwork':
@@ -3216,6 +3269,13 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.medcost, 16 * 12)
+  assert.equal(counts.mednet, 8 * 9 * 6)
+  assert.equal(counts.mednotice, 8 * 9 * 6 + 1)
+  assert.equal(counts.medotc, 4 * 2 * 11)
+  assert.equal(counts.medfile, 5)
+  assert.equal(counts.meditem, 5 * 3)
+  assert.equal(counts.medvisit, 4 * 4 * 3)
   assert.equal(counts.wardencard, 126 * 4 * 3 * 3)
   assert.equal(counts.wardencareer, 303)
   assert.equal(counts.wardendoc, 16)

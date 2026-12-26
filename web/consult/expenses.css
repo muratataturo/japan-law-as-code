@@ -1,0 +1,294 @@
+.expense-compare,
+.expense-receipt,
+.expense-items {
+  container-type: inline-size;
+  line-height: 1.65;
+  font-size: 14px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.expense-compare,
+.expense-receipt {
+  margin: 12px 0 18px;
+  padding: clamp(15px, 2.4vw, 22px);
+  background: linear-gradient(132deg, #e8f4eb, #f4f8f6);
+  border: 1px solid #cee3d8;
+  border-radius: 17px;
+}
+.expense-compare header,
+.expense-receipt header,
+.expense-compare summary,
+.expense-compare a,
+.expense-side button,
+.expense-receipt button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--deep);
+  font-weight: 680;
+}
+.expense-compare header span {
+  margin-left: auto;
+  font-size: 12px;
+  color: #49665b;
+  font-weight: 560;
+}
+.expense-compare h3 {
+  margin: 5px 0 14px;
+  font-size: clamp(17px, 3.7cqw, 22px);
+  letter-spacing: 0.005em;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.expense-pair {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 1fr 1fr;
+}
+.expense-side {
+  background: white;
+  border: 1px solid #dce7df;
+  border-radius: 12px;
+  padding: 13px clamp(11px, 2.8cqw, 17px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+}
+.expense-side.higher {
+  box-shadow: inset 0 0 0 1px #25816b;
+  border-color: #25816b;
+}
+.expense-type {
+  display: block;
+  margin-bottom: auto;
+  color: #37534a;
+  font-size: 14px;
+  font-weight: 660;
+}
+.expense-side strong {
+  font-size: clamp(21px, 5cqw, 29px);
+  line-height: 1.32;
+  margin: 5px 0 1px;
+  font-weight: 720;
+  letter-spacing: -0.022em;
+  color: #103a32;
+}
+.expense-side strong.expense-review {
+  font-size: 16px;
+  color: #774e22;
+}
+.expense-track {
+  display: block;
+  background: #e9eff0;
+  margin: 6px 0;
+  height: 6px;
+  border-radius: 9px;
+}
+.expense-track span {
+  display: block;
+  height: 100%;
+  background: #7896a2;
+  border-radius: 9px;
+}
+.higher .expense-track span {
+  background: #11765f;
+}
+.expense-side small {
+  display: block;
+  color: #54665e;
+  font-size: 12.5px;
+  margin-top: 3px;
+}
+.expense-side button,
+.expense-receipt button {
+  justify-content: center;
+  padding: 4px 6px;
+  margin: 12px 0 0;
+  min-height: 42px;
+  color: white;
+  background: var(--brand);
+  border-radius: 9px;
+  border: 1px solid var(--brand);
+  font-size: 13px;
+}
+.expense-side button:hover {
+  background: #0c4f40;
+}
+.expense-side:has(strong) button,
+.expense-receipt button {
+  color: var(--brand);
+  background: transparent;
+  border-color: #c4dbd1;
+}
+.expense-side:has(strong) button:hover,
+.expense-receipt button:hover {
+  background: #e6f3eb;
+}
+.expense-compare p,
+.expense-receipt p {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 12px 0 0;
+  color: #415d54;
+}
+.expense-compare details {
+  margin-top: 11px;
+  border-top: 1px solid #cfdfd7;
+}
+.expense-compare summary {
+  padding-top: 10px;
+  cursor: pointer;
+  font-size: 13px;
+  list-style: none;
+}
+.expense-compare summary::-webkit-details-marker {
+  display: none;
+}
+.expense-compare summary svg {
+  margin-left: auto;
+}
+.expense-compare details[open] summary svg {
+  transform: rotate(180deg);
+}
+.expense-compare details div,
+.expense-next {
+  display: flex;
+  gap: 4px 16px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.expense-compare a {
+  font-size: 13px;
+  min-height: 34px;
+  text-underline-offset: 4px;
+}
+.expense-next {
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+.expense-next button {
+  min-height: 44px;
+  white-space: normal;
+  text-align: left;
+}
+.expense-items dl {
+  margin: 8px 0 12px;
+}
+.expense-items dl div {
+  display: grid;
+  grid-template-columns: minmax(85px, 0.65fr) 1fr 1fr;
+  gap: 6px 12px;
+  padding: 13px 0;
+  border-top: 1px solid #dbe7e0;
+}
+.expense-items dt {
+  font-weight: 670;
+  color: var(--deep);
+}
+.expense-items dd {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  font-size: 13px;
+}
+.expense-items dd svg {
+  margin-top: 2px;
+  flex: none;
+  color: #11725c;
+}
+.expense-items dd:last-child svg {
+  color: #966126;
+}
+.expense-items b {
+  display: block;
+  color: #0f6e58;
+  font-weight: 620;
+}
+.expense-items dd:last-child b {
+  color: #7b4f21;
+}
+.expense-receipt {
+  background: #f5f9f7;
+}
+.expense-receipt dl {
+  margin: 12px 0 4px;
+}
+.expense-receipt dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 6px 0;
+  align-items: baseline;
+}
+.expense-receipt dd {
+  margin: 0;
+  font-size: 16px;
+  white-space: nowrap;
+}
+.expense-receipt dl div:last-child {
+  border-top: 1px dashed #aec9bc;
+  font-weight: 670;
+  color: #105642;
+  margin-top: 10px;
+  padding-top: 8px;
+}
+.expense-receipt dl div:last-child dd {
+  font-size: clamp(18px, 4.5cqw, 23px);
+}
+.expense-receipt button {
+  min-height: 40px;
+  padding: 5px 10px;
+}
+@container (max-width: 507px) {
+  .expense-pair,
+  .expense-items dl div {
+    grid-template-columns: 1fr;
+  }
+  .expense-side {
+    padding: 10px 13px;
+  }
+  .expense-side button {
+    margin-top: 8px;
+  }
+  .expense-items b {
+    display: inline-block;
+    margin-right: 7px;
+  }
+  .expense-items dd {
+    gap: 8px;
+  }
+}
+@container (max-width: 290px) {
+  .expense-receipt dl div {
+    flex-wrap: wrap;
+    gap: 1px 8px;
+  }
+  .expense-receipt dd {
+    margin-left: auto;
+  }
+}
+.expense-draft {
+  margin-top: 8px;
+  border-left: 2px solid #a6c8bb;
+  padding: 2px 0 2px 9px;
+  color: #153c34;
+  font-weight: 620;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.expense-draft span {
+  display: block;
+  color: #49665b;
+  font-weight: 520;
+  font-size: 12px;
+}
+.expense-compare h3 {
+  text-wrap: balance;
+}
+.expense-draft b {
+  display: block;
+  font-weight: 620;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

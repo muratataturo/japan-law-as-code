@@ -11,6 +11,7 @@ import {
 } from '../src/consult/plan/index.ts'
 import { confirmedInputs } from '../src/consult/plan/record.ts'
 import { issueLinked } from '../src/consult/plan/family-record.ts'
+import { salaryScopeWarnings } from '../src/consult/plan/salary-input.ts'
 import { progress } from '../src/consult/dialog.ts'
 
 // Reconstruct a synthetic scenario in memory. The independent browser walk uses
@@ -50,6 +51,13 @@ export async function replayJourney(sample: Journey, engine: string, consult: st
       }
       if (!key || questions.includes(key) || example.facts[key] === undefined)
         throw Error('回答できない確認項目があります。' + example.id + ' ' + key)
+      if (
+        example.rule === 'salary' &&
+        key === 'profile' &&
+        example.facts[key] === 'standard' &&
+        salaryScopeWarnings(itemFor(plan).session.question).length
+      )
+        throw Error('給与の試算前提が質問と一致しません。' + example.id)
       questions.push(key)
       plan = respond(plan, key, example.facts[key])
     }

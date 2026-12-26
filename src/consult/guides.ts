@@ -41,6 +41,8 @@ import { tradeGuides } from './trade-guides.ts'
 import { lifeGuides } from './life-guides.ts'
 import { paymentGuides } from './payment-guides.ts'
 import { paymentRequests, type NoticeTopic } from '../router/payment.ts'
+import { expenseRequest, type ExpenseAdvice } from '../router/health-expenses.ts'
+import { expenseGuides } from './expense-guides.ts'
 import { residentGuides } from './resident-guides.ts'
 import { taxGuides } from './tax-guides.ts'
 import { procedureGuides, reviewContinuation } from './procedure-guides.ts'
@@ -65,6 +67,7 @@ export type Guide = Guidance & {
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
+    | { id: ExpenseAdvice; expense: true }
     | { id: PensionGuideKey; pension: true }
     | { id: RoadGuideKey; road: true }
     | { id: EmploymentKey; employment: true }
@@ -113,6 +116,7 @@ export const guides: Guide[] = [
   ...procedureGuides,
   ...provisionGuides,
   ...taxGuides,
+  ...expenseGuides,
   ...residentGuides,
   ...Object.entries(streetGuides).map(([id, g]) => ({ id: id as StreetGuide, street: true as const, ...g })),
   ...Object.entries(tradeGuides).map(([id, g]) => ({ id: id as TradeGuide, trade: true as const, ...g })),
@@ -403,6 +407,7 @@ export function guidesFor(text: string) {
   if (staff.pension) pension['pension-workplace'] = true
   const phrases = residentPhrases(lines)
   const resident = phrases.map(residentContext)
+  const expenses = expenseRequest(q)
   const cases = residentCases(q)
   const shop = shopIssue(q)
   const employer = employerGuides(q)
@@ -420,6 +425,13 @@ export function guidesFor(text: string) {
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
   const matched = guides.filter((g) => {
+    if ('expense' in g) return expenses.guides.has(g.id)
+    if (
+      g.id === 'resident-medical' &&
+      (expenses.rules.size || expenses.guides.size) &&
+      !/住民税(?:への|の|に).{0,8}医療費|ワンストップ/.test(q)
+    )
+      return false
     if (schedule && g.id === 'resident-pension') return false
     // An address in a course question may identify where it was taken.
     // Expiry can refer to a digital certificate, not to the licence.

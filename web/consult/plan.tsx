@@ -7,6 +7,7 @@ import { ArrowRight, ChevronsRight, Check, ChevronRight, Layers, Plus, X, Lightb
 import { canConfirmBenefits } from '../../src/consult/plan/death-benefits.ts'
 import { BenefitComparison } from './death-benefits.tsx'
 import { Deadlines, deadlineIndex } from './deadlines.tsx'
+import { ExpensePlan } from './expenses.tsx'
 import { ResidentComparison } from './resident.tsx'
 import { TaxAgenda, hasTaxAgenda } from './tax-agenda.tsx'
 import { TaxSumPanel } from './tax-sum.tsx'
@@ -209,6 +210,7 @@ export function PlanBoard({
         <LeaveDates key={'leave-' + plan.question} plan={plan} update={update} open={open} />
       )}
       {(focus || started) && <TopUp key={'topup-' + plan.question} plan={plan} update={update} open={open} />}
+      <ExpensePlan plan={plan} choose={choose} />
       <ResidentComparison plan={plan} choose={choose} />
 
       <TaxSumPanel plan={plan} update={update} />
@@ -380,11 +382,13 @@ export function Links({ plan, apply }: { plan: Plan; apply: (id: string) => void
             })}
           </ul>
           <button type="button" className="button soft" onClick={() => apply(offer.from)}>
-            {offer.from === 'resprior'
-              ? '明細と一致した額を使う'
-              : offer.from === 'volend'
-                ? '通知と一致する資格喪失日を使う'
-                : 'この' + Object.keys(offer.facts).length + '項目を使う'}
+            {offer.from === 'mednet'
+              ? '確認した年計を使う'
+              : offer.from === 'resprior'
+                ? '明細と一致した額を使う'
+                : offer.from === 'volend'
+                  ? '通知と一致する資格喪失日を使う'
+                  : 'この' + Object.keys(offer.facts).length + '項目を使う'}
             <ChevronsRight size={17} />
           </button>
         </div>

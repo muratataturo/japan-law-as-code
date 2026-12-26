@@ -1,6 +1,7 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
+import { expenseFacts } from './expense-inputs.ts'
 import { wardenFacts } from './warden-inputs.ts'
 import { ticketFacts } from './ticket-inputs.ts'
 import { parkingFacts } from './parking-inputs.ts'
@@ -277,6 +278,19 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   const household = householdFacts(rule.id, question === rule.name ? '' : question)
   if (household) return household
   const ticketText = question === rule.name || question === rule.question ? '' : question
+  const expense = expenseFacts(rule, ticketText)
+  if (expense) {
+    // An isolated field read-back must also work for the longer form labels.
+    // Require a complete reply, and leave a multi-clause query to expenseFacts.
+    const one = ticketText.normalize('NFKC').trim()
+    for (const [key, field] of Object.entries(rule.fields)) {
+      if (field.type !== 'integer' || !one.startsWith(field.label)) continue
+      const raw = one.slice(field.label.length).replace(/^\s*[はが:]\s*/, '')
+      const parsed = readReply(rule, key, {}, raw, today)
+      if (parsed.kind === 'answer') return { [key]: parsed.value }
+    }
+    return expense
+  }
   const warden = wardenFacts(rule.id, ticketText)
   if (warden) return warden
   const payText =

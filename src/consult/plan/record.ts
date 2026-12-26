@@ -6,6 +6,7 @@ import guideLock from '../../../data/salary-sources.lock.json' with { type: 'jso
 import { salary, salaryBreakdown } from '../salary/model.ts'
 import { sources } from '../salary/sources.ts'
 import type { Origin, Plan } from './index.ts'
+import { compareExpense } from './expense-comparison.ts'
 import { sharing } from './share.ts'
 
 const format = 'jp-law-consult/v1'
@@ -119,7 +120,16 @@ async function explain(entry: Entry, engine: string) {
 export async function issueConsult(raw: unknown, engine: string, consult: string) {
   const inputs = readEntries(structuredClone(raw))
   const topics = await Promise.all(inputs.map((entry) => explain(entry, engine)))
-  const record = { format, engine, consult, ledger: lawLock.provisionsSha256, inputs, topics }
+  const expense = compareExpense(topics)
+  const record = {
+    format,
+    engine,
+    consult,
+    ledger: lawLock.provisionsSha256,
+    inputs,
+    topics,
+    ...(expense ? { expense } : {}),
+  }
   return { ...record, sha256: await digest(record) }
 }
 export type ConsultRecord = Awaited<ReturnType<typeof issueConsult>>

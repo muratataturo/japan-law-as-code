@@ -2114,5 +2114,57 @@
   "incomePension": {
     "title": "国税庁　公的年金等の所得区分と計算",
     "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1600.htm"
+  },
+  "medicalScope": {
+    "title": "国税庁　通常の医療費控除の対象範囲と通院費",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1122.htm"
+  },
+  "medicalChosen": {
+    "title": "国税庁　通常と特例の選択、選択後の変更",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1131.htm"
+  },
+  "medicalOTC": {
+    "title": "国税庁　セルフメディケーション税制の金額と対象者",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1129.htm"
+  },
+  "medicalOtcList": {
+    "title": "国税庁　セルフメディケーション税制の対象医薬品",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1132.htm"
+  },
+  "medicalHealth": {
+    "title": "国税庁　特例の対象になる健診や予防接種",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1133.htm"
+  },
+  "medicalProof": {
+    "title": "国税庁　特例の取組を示す書類の例",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm"
+  },
+  "medicalFile": {
+    "title": "国税庁　医療費控除の申告と医療費通知の6項目",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1119.htm"
+  },
+  "medicalNotice": {
+    "title": "国税庁　明細書・通知・実際に支払った額のQ&A",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1119_qa.htm"
+  },
+  "medicalExamples": {
+    "title": "国税庁　令和8年分の医療費控除の明細と補てん金の記載例",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/008.pdf"
+  },
+  "medicalTable": {
+    "title": "国税庁　令和8年分の医療費の範囲と対象外の支出例",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/009.pdf"
+  },
+  "medicalStay": {
+    "title": "国税庁　入院費と入院中の支出の例",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1126.htm"
+  },
+  "medicalTransport": {
+    "title": "国税庁　歯の治療、子どもの付添いと通院費",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1128.htm"
+  },
+  "medicalCeiling": {
+    "title": "厚生労働省　高額療養費制度と医療保険の上限",
+    "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html"
   }
 }

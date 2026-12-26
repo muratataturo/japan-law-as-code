@@ -12,7 +12,10 @@ import { differentRecipientNotice } from '../../src/consult/plan/shared.ts'
 import { giftReading } from '../../src/rules/tax.ts'
 import { studentNotice, studentSource } from '../../src/consult/plan/salary-input.ts'
 
+import { salaryExpenseCaution } from '../../src/consult/plan/expense-comparison.ts'
+import { expenseSources } from '../../src/rules/health-expenses.ts'
 const links = new Map<string, [string, string]>([
+  [salaryExpenseCaution, [expenseSources.ordinary.url, '国税庁　医療費控除の計算']],
   [estateNotices.life, [guides.life.url, '死亡保険金の課税関係']],
   [estateNotices.paid, [guides.life.url, '死亡保険金の課税関係']],
   [estateNotices.spouse, [guides.spouse.url, '配偶者の税額の軽減']],

@@ -12,6 +12,7 @@ import { loadVolume } from '../volume-loader.ts'
 import { downloadJson, External } from '../ui.tsx'
 import { sideIncomeChoices, taxYears, taxYearCaption } from '../../src/consult/resident-views.ts'
 import { taxSummary, taxSummaryText, type TaxSummaryKey } from '../../src/consult/resident-explanations.ts'
+import { ExpenseExamples } from './expenses.tsx'
 import { TaxSummary } from './tax-summary.tsx'
 import { thresholdIllustration } from '../../src/consult/resident-guides.ts'
 import { ticketText, ticketWindows } from '../../src/consult/road-views.ts'
@@ -113,6 +114,7 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
+  if (topic.id === 'expense-covered') return <ExpenseExamples intro={topic.answer} />
   const key = topic.view ?? topic.id
   if (Object.hasOwn(taxSummary, key))
     return <TaxSummary key={key} name={key as TaxSummaryKey} answer={topic.answer} />

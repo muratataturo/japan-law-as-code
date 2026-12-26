@@ -1,17 +1,17 @@
 {
-  "engineId": "3c91d8f4e3355803811cc0016fd523ed9939a75b5f37c1210cfaa98c8c1d7790",
-  "overall": 11074454,
+  "engineId": "2e05906b62b73e1c87f66e0559483801a001feb0f9f5f4e6715c7c3706512a35",
+  "overall": 11199312,
   "counts": {
-    "unmet": 2562776,
-    "met": 3517733,
-    "review": 437454,
-    "missing": 14437,
-    "invalid": 263539,
-    "calculated": 4278515
+    "unmet": 2562917,
+    "met": 3517748,
+    "review": 446626,
+    "missing": 23909,
+    "invalid": 263604,
+    "calculated": 4384508
   },
-  "examples": 3332,
-  "exampleDigest": "64f94d66154fe7e9b6738625cfe8afaa3d863295f3c600c2289d4da5bb2dc7a9",
-  "scenariosHash": "ee3277a65942f0249d9f56dee057b6173013afd08521899a1e16098a6d9188c4",
+  "examples": 3407,
+  "exampleDigest": "af1f1c730b634410887dee205f9a466f8d1000852c2584697c04e5e1ebe2f022",
+  "scenariosHash": "6936419bdc6abd0d4e79bbf59b0280931c2c8024a7787efbdb6f13781e9d5250",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,180 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "medcost",
+      "source": "checks/health-expenses.ts",
+      "method": "5％を100分の1円単位で計算。所得200万円前後の全端数と負担額の下限・上限、未記入と保留",
+      "rows": 7952,
+      "counts": {
+        "missing": 2795,
+        "calculated": 1578,
+        "review": 3568,
+        "invalid": 11
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 2774,
+        "review": 2901,
+        "invalid": 7940
+      },
+      "sequenceHash": "11b52431ee53b90866d153ae83fda47d13e2db9e9d4670ebad912c1b60427a29",
+      "refs": [
+        "income.73.1",
+        "income.73.2",
+        "incomeOrder.207.1"
+      ]
+    },
+    {
+      "rule": "mednet",
+      "source": "checks/health-expenses.ts",
+      "method": "一組の医療費と給付、別支出の1円差から10億円まで。給付が余っても別支出は減らさない",
+      "rows": 8251,
+      "counts": {
+        "missing": 3295,
+        "calculated": 2197,
+        "review": 2744,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 2956,
+        "review": 5489,
+        "invalid": 8234
+      },
+      "sequenceHash": "ddc008d11f41de3c84ccd7f01943f858f62825067b8bd7dbc311b9de3c8a3258",
+      "refs": [
+        "income.73.1"
+      ]
+    },
+    {
+      "rule": "medotc",
+      "source": "checks/health-expenses.ts",
+      "method": "0円〜10万1円の購入額を全数確認し、家族のみ・本人要件・対象品の未確認と入力欠落を別に検査",
+      "rows": 100254,
+      "counts": {
+        "calculated": 100017,
+        "missing": 52,
+        "review": 80,
+        "unmet": 96,
+        "invalid": 9
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 100003,
+        "review": 100035,
+        "unmet": 100099,
+        "invalid": 100244
+      },
+      "sequenceHash": "2537bbe6a68980ce08a4b9214111016804736f314ab5bd250fe1a7a757accd33",
+      "refs": [
+        "income.120.5",
+        "special.41_17.1",
+        "special.41_17.2",
+        "special.41_17.4",
+        "specialOrder.26_27_3.1"
+      ]
+    },
+    {
+      "rule": "medfile",
+      "source": "checks/health-expenses.ts",
+      "method": "通常の申告での内訳別に、通知添付の有無と領収書の保存を独立に検査",
+      "rows": 9,
+      "counts": {
+        "calculated": 4,
+        "review": 1,
+        "missing": 1,
+        "invalid": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 5,
+        "missing": 6,
+        "invalid": 7
+      },
+      "sequenceHash": "48cc0705b6ca63c157005294f1cfe1e87b1115a08b4ac89aadbbcdd80207a70f",
+      "refs": [
+        "income.120.4",
+        "income.120.5",
+        "incomeRules.47_2.12",
+        "incomeRules.47_2.13"
+      ]
+    },
+    {
+      "rule": "medvisit",
+      "source": "checks/health-expenses.ts",
+      "method": "4種類の手段、必要性、代替交通の確認。自家用車・目的外を除き、タクシーだけ追加確認",
+      "rows": 110,
+      "counts": {
+        "missing": 23,
+        "unmet": 40,
+        "review": 30,
+        "met": 10,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "unmet": 13,
+        "review": 17,
+        "met": 25,
+        "invalid": 102
+      },
+      "sequenceHash": "20570f3c86797e168ba160567d0e95c7e61d95cea236a54d31974048b9e3a808",
+      "refs": [
+        "income.73.2",
+        "incomeOrder.207.1"
+      ]
+    },
+    {
+      "rule": "meditem",
+      "source": "checks/health-expenses.ts",
+      "method": "薬、矯正、病室、食事、付添いの5種類。対象例、対象外例、未確認と空欄を分ける",
+      "rows": 31,
+      "counts": {
+        "missing": 11,
+        "met": 5,
+        "unmet": 5,
+        "review": 5,
+        "invalid": 5
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "met": 6,
+        "unmet": 7,
+        "review": 8,
+        "invalid": 26
+      },
+      "sequenceHash": "e9341c0af39fb69c312b43b9fecd78b1f86196d57efe1c8105b0d7198d47afa4",
+      "refs": [
+        "income.73.2",
+        "incomeOrder.207.1"
+      ]
+    },
+    {
+      "rule": "mednotice",
+      "source": "checks/health-expenses.ts",
+      "method": "通知に載る額が実額より多い・同じ・少ない場合、通知外の支出と実額だけを集計する",
+      "rows": 8251,
+      "counts": {
+        "missing": 3295,
+        "calculated": 2197,
+        "review": 2744,
+        "invalid": 15
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 2956,
+        "review": 5489,
+        "invalid": 8234
+      },
+      "sequenceHash": "ad9a3432279cfc41e2b7dd95a6733fcdcc1d2d742c966b1212d740ef5fd50e7c",
+      "refs": [
+        "income.120.4",
+        "income.73.1",
+        "incomeRules.47_2.12",
+        "incomeRules.47_2.13"
       ]
     },
     {

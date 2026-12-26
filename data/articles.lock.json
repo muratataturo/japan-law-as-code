@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 167,
-    "articles": 28519,
-    "paragraphs": 68862,
-    "ranges": 153,
-    "withLayout": 503
+    "laws": 170,
+    "articles": 29759,
+    "paragraphs": 75119,
+    "ranges": 166,
+    "withLayout": 547
   },
   "entries": [
     {
@@ -2598,6 +2598,50 @@
       "withLayout": 0,
       "sha256": "4675bfa2e3cf33a6b1a6e34af77a6625e1f7f2ca66b11f55dbab4fb6e4ceb3e7",
       "bytes": 45968
+    },
+    {
+      "key": "incomeOrder",
+      "id": "340CO0000000096",
+      "title": "所得税法施行令",
+      "revision": "340CO0000000096_20261201_508CO0000000093",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [],
+      "articles": 462,
+      "paragraphs": 1184,
+      "ranges": 6,
+      "withLayout": 2,
+      "sha256": "9a05c197ecdeda8f20564e23fc4bdaaeaee162f8c7c0f72124dffd1fe2307ac7",
+      "bytes": 1350811
+    },
+    {
+      "key": "incomeRules",
+      "id": "340M50000040011",
+      "title": "所得税法施行規則",
+      "revision": "340M50000040011_20261211_508M60000040017",
+      "effectiveFrom": "2026-12-11",
+      "aliases": [],
+      "articles": 251,
+      "paragraphs": 638,
+      "ranges": 1,
+      "withLayout": 2,
+      "sha256": "0c81536b22b638fbb4c8302c77e5e9730b92c2c2024fa978ae6befc3183f0c8c",
+      "bytes": 763106
+    },
+    {
+      "key": "specialOrder",
+      "id": "332CO0000000043",
+      "title": "租税特別措置法施行令",
+      "revision": "332CO0000000043_20261201_508CO0000000098",
+      "effectiveFrom": "2026-12-01",
+      "aliases": [
+        "租特法施行令"
+      ],
+      "articles": 527,
+      "paragraphs": 4435,
+      "ranges": 6,
+      "withLayout": 40,
+      "sha256": "2157e14a93af3c96f60c20f7531702cc7496e71a94ac9aca228815d3aea6b31f",
+      "bytes": 4665281
     }
   ]
 }

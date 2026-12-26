@@ -36341,5 +36341,1391 @@
         "values": []
       }
     ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "所得200万円未満でも10万円を引く",
+    "before": "Math.min(incomeTotal, 2_000_000)",
+    "after": "2_000_000",
+    "caught": [
+      "medcost-low",
+      "medcost-cross",
+      "medcost-fraction"
+    ],
+    "differences": [
+      {
+        "id": "medcost-low",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 30000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medcost-cross",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medcost-fraction",
+        "rule": "medcost",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "基準を加算する",
+    "before": "netMedical * 20 - base20",
+    "after": "netMedical * 20 + base20",
+    "caught": [
+      "medcost-low",
+      "medcost-usual",
+      "medcost-zero",
+      "medcost-five",
+      "medcost-cross",
+      "medcost-line",
+      "medcost-over"
+    ],
+    "differences": [
+      {
+        "id": "medcost-low",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 30000,
+            "actual": 150000
+          }
+        ]
+      },
+      {
+        "id": "medcost-usual",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 80000,
+            "actual": 280000
+          }
+        ]
+      },
+      {
+        "id": "medcost-zero",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 0,
+            "actual": 100000
+          }
+        ]
+      },
+      {
+        "id": "medcost-five",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 0,
+            "actual": 140000
+          }
+        ]
+      },
+      {
+        "id": "medcost-cross",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1,
+            "actual": 140001
+          }
+        ]
+      },
+      {
+        "id": "medcost-line",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 0,
+            "actual": 200000
+          }
+        ]
+      },
+      {
+        "id": "medcost-over",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1,
+            "actual": 200001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "200万円の限度を外す",
+    "before": "Math.min(40_000_000, excess20)",
+    "after": "excess20",
+    "caught": [
+      "medcost-roof",
+      "medcost-capped"
+    ],
+    "differences": [
+      {
+        "id": "medcost-roof",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 2000000,
+            "actual": 2000001
+          }
+        ]
+      },
+      {
+        "id": "medcost-capped",
+        "rule": "medcost",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 2000000,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "端数を円単位の確定結果にする",
+    "before": "amount20 % 20 !== 0",
+    "after": "false",
+    "caught": [
+      "medcost-fraction"
+    ],
+    "differences": [
+      {
+        "id": "medcost-fraction",
+        "rule": "medcost",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "給付の余剰まで引く",
+    "before": "Math.min(coveredCost, benefit)",
+    "after": "benefit",
+    "caught": [
+      "mednet-excess",
+      "mednet-larger"
+    ],
+    "differences": [
+      {
+        "id": "mednet-excess",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "offset",
+            "expected": 120000,
+            "actual": 150000
+          },
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": -30000
+          },
+          {
+            "key": "netMedical",
+            "expected": 40000,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "mednet-larger",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "offset",
+            "expected": 48000,
+            "actual": 48001
+          },
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": -1
+          },
+          {
+            "key": "netMedical",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "補てんを引かない",
+    "before": "const left = coveredCost - offset",
+    "after": "const left = coveredCost",
+    "caught": [
+      "mednet-excess",
+      "mednet-part",
+      "mednet-birth",
+      "mednet-equal",
+      "mednet-larger"
+    ],
+    "differences": [
+      {
+        "id": "mednet-excess",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": 120000
+          },
+          {
+            "key": "netMedical",
+            "expected": 40000,
+            "actual": 160000
+          }
+        ]
+      },
+      {
+        "id": "mednet-part",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "left",
+            "expected": 150000,
+            "actual": 200000
+          },
+          {
+            "key": "netMedical",
+            "expected": 180000,
+            "actual": 230000
+          }
+        ]
+      },
+      {
+        "id": "mednet-birth",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "left",
+            "expected": 80000,
+            "actual": 580000
+          },
+          {
+            "key": "netMedical",
+            "expected": 80000,
+            "actual": 580000
+          }
+        ]
+      },
+      {
+        "id": "mednet-equal",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": 90000
+          },
+          {
+            "key": "netMedical",
+            "expected": 0,
+            "actual": 90000
+          }
+        ]
+      },
+      {
+        "id": "mednet-larger",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "left",
+            "expected": 0,
+            "actual": 48000
+          },
+          {
+            "key": "netMedical",
+            "expected": 2,
+            "actual": 48002
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "別件の自己負担を捨てる",
+    "before": "left + unrelated",
+    "after": "left",
+    "caught": [
+      "mednet-excess",
+      "mednet-part",
+      "mednet-none",
+      "mednet-larger"
+    ],
+    "differences": [
+      {
+        "id": "mednet-excess",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "netMedical",
+            "expected": 40000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "mednet-part",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "netMedical",
+            "expected": 180000,
+            "actual": 150000
+          }
+        ]
+      },
+      {
+        "id": "mednet-none",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "netMedical",
+            "expected": 120000,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "mednet-larger",
+        "rule": "mednet",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "netMedical",
+            "expected": 2,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "家族の取組だけを本人の取組として扱う",
+    "before": "f.action === 'family' || f.action === 'none'",
+    "after": "f.action === 'none'",
+    "caught": [
+      "medotc-family"
+    ],
+    "differences": [
+      {
+        "id": "medotc-family",
+        "rule": "medotc",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "本人の取組が不明な場合も金額を要求する",
+    "before": "f.action === 'check' ?",
+    "after": "false ?",
+    "caught": [
+      "medotc-check"
+    ],
+    "differences": [
+      {
+        "id": "medotc-check",
+        "rule": "medotc",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "特例の下限を1万円にする",
+    "before": "otcPaid - 12_000",
+    "after": "otcPaid - 10_000",
+    "caught": [
+      "medotc-work",
+      "medotc-same",
+      "medotc-line",
+      "medotc-plus"
+    ],
+    "differences": [
+      {
+        "id": "medotc-work",
+        "rule": "medotc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 38000,
+            "actual": 40000
+          }
+        ]
+      },
+      {
+        "id": "medotc-same",
+        "rule": "medotc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 80000,
+            "actual": 82000
+          }
+        ]
+      },
+      {
+        "id": "medotc-line",
+        "rule": "medotc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 0,
+            "actual": 2000
+          }
+        ]
+      },
+      {
+        "id": "medotc-plus",
+        "rule": "medotc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 1,
+            "actual": 2001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "特例の上限を10万円にする",
+    "before": "Math.min(excess, 88_000)",
+    "after": "Math.min(excess, 100_000)",
+    "caught": [
+      "medotc-over"
+    ],
+    "differences": [
+      {
+        "id": "medotc-over",
+        "rule": "medotc",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "deduction",
+            "expected": 88000,
+            "actual": 88001
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "一部通知を添付しない",
+    "before": "filing === 'full' || filing === 'part'",
+    "after": "filing === 'full'",
+    "caught": [
+      "medfile-part"
+    ],
+    "differences": [
+      {
+        "id": "medfile-part",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "attachNotice",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "通知にない部分の領収書まで保存不要にする",
+    "before": "filing !== 'full'",
+    "after": "filing === 'manual'",
+    "caught": [
+      "medfile-part",
+      "medfile-lack"
+    ],
+    "differences": [
+      {
+        "id": "medfile-part",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medfile-lack",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "保存期間を3年とする",
+    "before": "keepYears: hasReceipts ? 5 : 0",
+    "after": "keepYears: hasReceipts ? 3 : 0",
+    "caught": [
+      "medfile-manual",
+      "medfile-part",
+      "medfile-lack"
+    ],
+    "differences": [
+      {
+        "id": "medfile-manual",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "medfile-part",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "medfile-lack",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "電子申告等の保留を外す",
+    "before": "if (filing === 'check')",
+    "after": "if (filing === 'missing')",
+    "caught": [
+      "medfile-lack",
+      "medfile-check"
+    ],
+    "differences": [
+      {
+        "id": "medfile-lack",
+        "rule": "medfile",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "attachNotice",
+            "expected": 0,
+            "actual": null
+          },
+          {
+            "key": "keepYears",
+            "expected": 5,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "medfile-check",
+        "rule": "medfile",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "電車と自家用車を入れ替える",
+    "before": "if (f.mode === 'car')",
+    "after": "if (f.mode === 'public')",
+    "caught": [
+      "medvisit-rail",
+      "medvisit-child",
+      "medvisit-car"
+    ],
+    "differences": [
+      {
+        "id": "medvisit-rail",
+        "rule": "medvisit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medvisit-child",
+        "rule": "medvisit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medvisit-car",
+        "rule": "medvisit",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "子の付添いを一律に除く",
+    "before": "if (f.necessity === 'personal')",
+    "after": "if (f.necessity === 'child')",
+    "caught": [
+      "medvisit-child",
+      "medvisit-home"
+    ],
+    "differences": [
+      {
+        "id": "medvisit-child",
+        "rule": "medvisit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medvisit-home",
+        "rule": "medvisit",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "公共交通を利用できないときの扱いを逆にする",
+    "before": "f.mode === 'taxi' && f.alternative === 'available'",
+    "after": "f.mode === 'taxi' && f.alternative === 'unable'",
+    "caught": [
+      "medvisit-taxi",
+      "medvisit-bus"
+    ],
+    "differences": [
+      {
+        "id": "medvisit-taxi",
+        "rule": "medvisit",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "medvisit-bus",
+        "rule": "medvisit",
+        "status": {
+          "expected": "unmet",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "費目の不明と対象外を混同する",
+    "before": "if (basis === 'check')",
+    "after": "if (basis === 'other')",
+    "caught": [
+      "meditem-vitamin",
+      "meditem-look",
+      "meditem-room",
+      "meditem-outside",
+      "meditem-family",
+      "meditem-check"
+    ],
+    "differences": [
+      {
+        "id": "meditem-vitamin",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "meditem-look",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "meditem-room",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "meditem-outside",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "meditem-family",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "meditem-check",
+        "rule": "meditem",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "美容と治療・対象と対象外を逆転する",
+    "before": "const yes = basis === 'required'",
+    "after": "const yes = basis === 'other'",
+    "caught": [
+      "meditem-cold",
+      "meditem-vitamin",
+      "meditem-child",
+      "meditem-look",
+      "meditem-room",
+      "meditem-usual",
+      "meditem-lunch",
+      "meditem-outside",
+      "meditem-assist",
+      "meditem-family"
+    ],
+    "differences": [
+      {
+        "id": "meditem-cold",
+        "rule": "meditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "meditem-vitamin",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "meditem-child",
+        "rule": "meditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "meditem-look",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "meditem-room",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "meditem-usual",
+        "rule": "meditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "meditem-lunch",
+        "rule": "meditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "meditem-outside",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "meditem-assist",
+        "rule": "meditem",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "meditem-family",
+        "rule": "meditem",
+        "status": {
+          "expected": "unmet",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "covers",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "実際の支払いに通知額を代入する",
+    "before": "actual + outsideNotice",
+    "after": "listed + outsideNotice",
+    "caught": [
+      "mednotice-sample",
+      "mednotice-none",
+      "mednotice-round"
+    ],
+    "differences": [
+      {
+        "id": "mednotice-sample",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 166860,
+            "actual": 190144
+          }
+        ]
+      },
+      {
+        "id": "mednotice-none",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 2000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "mednotice-round",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 1290,
+            "actual": 1288
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "通知額と年内支払額を二重に加算する",
+    "before": "actual + outsideNotice",
+    "after": "actual + listed + outsideNotice",
+    "caught": [
+      "mednotice-sample",
+      "mednotice-same",
+      "mednotice-none",
+      "mednotice-round"
+    ],
+    "differences": [
+      {
+        "id": "mednotice-sample",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 166860,
+            "actual": 343444
+          }
+        ]
+      },
+      {
+        "id": "mednotice-same",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 60000,
+            "actual": 120000
+          }
+        ]
+      },
+      {
+        "id": "mednotice-none",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 2000,
+            "actual": 12000
+          }
+        ]
+      },
+      {
+        "id": "mednotice-round",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 1290,
+            "actual": 2578
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "health-expenses",
+    "title": "通知にない費用を集計から落とす",
+    "before": "actual + outsideNotice",
+    "after": "actual",
+    "caught": [
+      "mednotice-sample",
+      "mednotice-none"
+    ],
+    "differences": [
+      {
+        "id": "mednotice-sample",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 166860,
+            "actual": 153300
+          }
+        ]
+      },
+      {
+        "id": "mednotice-none",
+        "rule": "mednotice",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "paid",
+            "expected": 2000,
+            "actual": 0
+          }
+        ]
+      }
+    ]
   }
 ]
