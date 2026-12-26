@@ -103,3 +103,65 @@ test('年収と支給されなかった退職金を分け、給与だけを候�
   await expect(card(page, 'retire-terms')).not.toContainText('5,000万円')
   await fit(page)
 })
+
+test('取引先への損害は負担額を断定しない。根拠を保存し、質問を書き出さずに再照合できる', async ({ page }) => {
+  const q = '仕事で客先の機械を壊した。全額を会社に弁償する必要ある？'
+  await ask(page, q, 320)
+  const root = card(page, 'staff-loss')
+  await expect(root.locator('.trade-lead')).toContainText('全額をそのまま負担するとは限りません')
+  await expect(root.locator('dt')).toHaveText(['取引先などの損害', '給料からの天引き', '先に決めた罰金'])
+  await expect(root).toContainText('求償')
+  await root.locator('summary').filter({ hasText: '根拠を読む' }).click()
+  await expect(root).toContainText('民法 第715条')
+  await expect(root).toContainText('労働基準法 第24条')
+  await checkA11y(page)
+  await fit(page)
+  const file = page.waitForEvent('download')
+  await root.getByRole('button', { name: '案内と根拠を保存' }).click()
+  const path = await (await file).path()
+  const raw = await readFile(path, 'utf8')
+  const log: GuideRecord = JSON.parse(raw)
+  expect(log.guidance.answer).toBe(staffAdvice['staff-loss'].answer)
+  expect(log.references).toHaveLength(6)
+  expect(log.sources).toHaveLength(4)
+  expect(raw).not.toContain(q)
+  await root.getByRole('link', { name: '履歴でJSONを照合' }).click()
+  await page.locator('input[type=file]').setInputFiles(path)
+  await expect(page.locator('.import-result')).toContainText('案内文・資料情報と収録した根拠が一致')
+})
+
+test('賃下げと賞与の減額、取引先への弁償と給料の控除は二つの目的を残す', async ({ page }) => {
+  for (const [q, first, second, detail] of [
+    ['会社が給料カットを通告。ボーナスの減額もできる？', 'terms-worse', 'award-terms', '変更手順'],
+    ['配送でお客様の店舗を破損し、会社が修理代を給料から引くそうです', 'staff-loss', 'pay-method', '求償'],
+  ]) {
+    await ask(page, q, 390)
+    await expect(card(page, first)).toBeVisible()
+    await expect(card(page, second)).toBeVisible()
+    await page.getByRole('button', { name: 'すべて開く' }).first().click()
+    await expect(card(page, first)).toContainText(detail)
+    if (second === 'award-terms') await expect(card(page, second)).toContainText('査定')
+    else await expect(card(page, second)).toContainText('天引き')
+    await fit(page)
+  }
+})
+test('副業の制限と年収5000万円の税を一緒に聞き、税額試算の仮定を先に確認する', async ({ page }) => {
+  await ask(page, '年収5000万の税金と会社での副業禁止が有効かを知りたい', 360)
+  const root = card(page, 'side-work')
+  await expect(root).toContainText('民間企業')
+  await expect(root).toContainText('個別の制限や懲戒')
+  await expect(card(page, 'part-rules')).toHaveCount(0)
+  await expect(page.locator('.ask-options')).toContainText('給与のみの仮定')
+  await expect(page.getByText(/給与以外の所得・家族構成/).first()).toBeVisible()
+  await fit(page)
+  await checkA11y(page)
+})
+test('相談後の退職で因果関係を補わず、理由が未確認なら保留できる', async ({ page }) => {
+  await ask(page, 'セクハラの相談をしたら退職に追い込まれた', 390)
+  await expect(page.getByText('職場のセクハラ', { exact: false }).first()).toBeVisible()
+  await choose(page, /雇用されている労働者/)
+  await choose(page, /時期が近い/)
+  await expect(page.locator('.ask-result h2')).toHaveText('個別の確認が必要です')
+  await expect(page.locator('.ask-result')).toContainText('時間的な前後だけでは判断できません')
+  await fit(page)
+})

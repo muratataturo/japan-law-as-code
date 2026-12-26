@@ -1,3 +1,4 @@
+import { bonusCut, missingTerms, sideJobRestriction, thirdPartyLoss, wageCut } from './work-concerns.ts'
 import { accidentRequests } from './accident.ts'
 import type { EmploymentKey } from '../consult/employment-guides.ts'
 
@@ -73,7 +74,7 @@ export function staffRequests(text: string) {
   if (text.length > 300 || specialist.test(text)) return result
   const q = text.normalize('NFKC').replace(/\s/g, '')
   if (
-    !/労|働|契約|求人|募集|解雇|クビ|退職|離職|辞め|やめ|雇|給|金|手当|賃|天引|残業|時間外|出産|産休|育休|ハラ|嫌がらせ|いじめ|休憩室|休養室|パート|転籍|配置転換|配転|出向|派遣|賞与|ボーナス|競業|競合|同業|弁償|損害|賠償|修理費|全額負担|未払い|就業規則|顧客|客から|産前|育児/.test(
+    !/副業|兼業|掛け持ち|かけもち|ダブルワーク|仕事の?内容|業務の?内容|勤務地|就業場所|得意先|取引先|破損|壊し|求償|労|働|契約|求人|募集|解雇|クビ|退職|離職|辞め|やめ|雇|給|金|手当|賃|天引|残業|時間外|出産|産休|育休|ハラ|嫌がらせ|いじめ|休憩室|休養室|パート|転籍|配置転換|配転|出向|派遣|賞与|ボーナス|競業|競合|同業|弁償|損害|賠償|修理費|全額負担|未払い|就業規則|顧客|客から|産前|育児/.test(
       q,
     )
   )
@@ -84,6 +85,24 @@ export function staffRequests(text: string) {
     const line = subject(raw)
     // Only a directly adjoining, subjectless follow-up may provide the goal.
     const next = lines[i + 1] || ''
+    const related =
+      /^(?:それ|この変更|労働者|本人|私|同意|承諾|いきなり|突然|拒否)/.test(next) &&
+      /承諾|合意|同意|納得|不利益|拒否/.test(next)
+    if (wageCut(related && !ignore.test(next) ? raw + next : raw)) guides.add('terms-worse')
+    if (bonusCut(raw)) guides.add('award-terms')
+    if (missingTerms(raw)) guides.add('job-terms')
+    const previous = i < lines.length ? (lines[i - 1] ?? '') : ''
+    const requestBefore =
+      /(?:会社|勤務先|上司|職場)から.{0,10}(?:損害賠償|弁償|求償).{0,7}(?:求め|請求|言われ)/.test(previous)
+    const accident =
+      requestBefore && !ignore.test(previous) && /(?:勤務|営業|配送|業務|仕事|配達)中/.test(raw)
+        ? previous + raw
+        : raw
+    if (thirdPartyLoss(accident, ignore.test(next) ? '' : next)) guides.add('staff-loss')
+    if (sideJobRestriction(raw)) {
+      guides.add('side-work')
+      if (!/何人|人数|常時|人以上|作成義務|労基署|監督署/.test(q)) omit.add('regulations')
+    }
     const follow =
       /^(?:その場合[、,]?|この場合[、,]?)?(?:全額|一部|弁償|賠償|修理費|派遣(?:元|先)(?:に|ですか|と)|どちらに|どっちに)/.test(
         next,
@@ -224,6 +243,8 @@ export function staffRequests(text: string) {
         const found = part.match(term)
         if (
           !found ||
+          (key === 'award-terms' &&
+            /(?:減額|カット|引き?下げ)(?:を|は)?(?:しない|なかった|しません|されていない)/.test(part)) ||
           /死亡|遺族|カード|ローン|ボーナス払い|チャンス|スロット|パチンコ|申告書|支払届|支払報告|支給届|課税|仕入れ|減税|控除額|労働保険料|ゲーム|ポイント|宝くじ|投資|ボーナスステージ|ボーナス確率|児童手当|公務員|企業年金|退職手当等申告書/.test(
             line,
           )

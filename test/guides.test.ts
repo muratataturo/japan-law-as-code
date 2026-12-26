@@ -22,6 +22,7 @@ const examples: Record<string, string> = {
   'temp-injury': '派遣先でけがをしたら労災はどちらに連絡する？',
   'temp-bar': '派遣では働けない業務には何がありますか？',
   'work-competition': '退職後の競業避止義務は有効ですか？',
+  'side-work': '副業を始めるのに勤務先の許可が必要？',
   'staff-loss': '仕事のミスで会社に損害を与えた。全額弁償ですか？',
   'exam-fee': '健康診断の費用は会社と本人のどちらが負担する？',
   'exam-pay': '会社の健診を受けている間の賃金は？',

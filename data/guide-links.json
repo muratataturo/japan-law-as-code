@@ -1964,8 +1964,8 @@
     "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/denshishinsei_00002.html"
   },
   "ruleWorse": {
-    "title": "厚生労働省　就業規則を変えて労働条件を変更する場合",
-    "url": "https://roukeiseminar.mhlw.go.jp/alteration.html"
+    "title": "厚生労働省　就業規則の変更と不利益な変更の合理性",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/syuugyoukisoku/q7.html"
   },
   "seasonBonus": {
     "title": "宮城県　賞与の支給条件と就業規則",
@@ -2006,6 +2006,14 @@
   "workPledge": {
     "title": "宮城県　在職中と退職後の競業避止義務",
     "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-2.html"
+  },
+  "workExamples": {
+    "title": "和歌山労働局　勤務中の損害、賃金・賞与、労働時間と労災の例",
+    "url": "https://jsite.mhlw.go.jp/wakayama-roudoukyoku/yokuaru_goshitsumon/shurouchu.html"
+  },
+  "sideJobLimits": {
+    "title": "厚生労働省　副業・兼業の禁止と許可制を検討するとき",
+    "url": "https://www.startup-roudou.mhlw.go.jp/qa/zigyonushi/sonota/q5.html"
   },
   "workerDamage": {
     "title": "宮城県　業務で会社に損害を与えたとき",
