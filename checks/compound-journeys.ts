@@ -73,7 +73,7 @@ export const journeys: Journey[] = [
   {
     id: 'week-triple',
     question: '年収5,000万円の税金、今週の法定時間外は何時間？月給制の割増賃金の金額も試算',
-    cases: ['salary-50m-example', 'weekextra-two-minutes', 'paymonth-minute'],
+    cases: ['salary-50m', 'weekextra-two-minutes', 'paymonth-minute'],
   },
   {
     id: 'week-hours',

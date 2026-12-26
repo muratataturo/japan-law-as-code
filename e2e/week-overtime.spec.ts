@@ -143,3 +143,16 @@ test('判定タブでも同じ内訳。入力漏れには訂正ボタンを表�
   await expect(page.locator('.complete-figure button')).toHaveText(['日曜日の実労働時間'])
   await fit(page)
 })
+
+test('3テーマでも給与例は明示して試算し、週と月の数字は空欄から始める', async ({ page }) => {
+  await ask(page, '年収5,000万円の税金、今週の法定時間外は何時間？月給制の割増賃金の金額も試算', 375)
+  await expect(page.locator('.plan-open')).toHaveCount(3)
+  await page.locator('.plan-open[data-topic=salary]').click()
+  await page.getByRole('button', { name: 'この例で試算する', exact: true }).click()
+  await expect(page.locator('.tax-total h2')).toContainText('21,989,856')
+  await page.locator('.plan-switch').click()
+  await page.locator('.plan-open[data-topic=weekextra]').click()
+  const grid = await table(page)
+  await expect(grid).toContainText('0 / 7日')
+  await fit(page)
+})

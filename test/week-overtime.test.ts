@@ -6,7 +6,9 @@ import { answer, start, progress, proposals } from '../src/consult/dialog.ts'
 import { readReply } from '../src/consult/reply.ts'
 import { clarify } from '../src/consult/clarify.ts'
 import { issue, replay } from '../src/receipt.ts'
-import { engineId } from '../scripts/engine-id.ts'
+import { engineId, consultId } from '../scripts/engine-id.ts'
+import { journeys } from '../checks/compound-journeys.ts'
+import { replayJourney } from '../checks/replay-journey.ts'
 import { salaryFacts } from '../src/consult/plan/salary-input.ts'
 import { observe } from '../checks/external/score.ts'
 import { weekInputs } from '../src/consult/week-inputs.ts'
@@ -189,4 +191,14 @@ test('年収の範囲と曜日の範囲を区別する', () => {
     '年収5000万-6000万の税金',
   ])
     assert.equal(salaryFacts(q).gross, undefined)
+})
+
+test('給与例への近道がある画面で、表示されない選択肢と保険料150万円を組み合わせない', async () => {
+  const row = journeys.find((j) => j.id === 'week-triple')!
+  const replay = await replayJourney(row, engineId, consultId)
+  assert.equal(replay.record.inputs.find((x) => x.id === 'salary')?.facts.insurance, 1500000)
+  await assert.rejects(
+    replayJourney({ ...row, cases: ['salary-50m-example', ...row.cases.slice(1)] }, engineId, consultId),
+    /画面で選べる/,
+  )
 })
