@@ -1,17 +1,17 @@
 {
-  "engineId": "2e05906b62b73e1c87f66e0559483801a001feb0f9f5f4e6715c7c3706512a35",
-  "overall": 11199312,
+  "engineId": "1fa9c5adaaa058b3b33a910551495faa03b7b291163749253f940988fdcf33be",
+  "overall": 11305713,
   "counts": {
     "unmet": 2562917,
     "met": 3517748,
-    "review": 446626,
-    "missing": 23909,
-    "invalid": 263604,
-    "calculated": 4384508
+    "review": 447346,
+    "missing": 24485,
+    "invalid": 301345,
+    "calculated": 4451872
   },
-  "examples": 3407,
-  "exampleDigest": "af1f1c730b634410887dee205f9a466f8d1000852c2584697c04e5e1ebe2f022",
-  "scenariosHash": "6936419bdc6abd0d4e79bbf59b0280931c2c8024a7787efbdb6f13781e9d5250",
+  "examples": 3436,
+  "exampleDigest": "3bb2993a2270f6f0390c369f53bb025cdd3e87ee18012ac1ec689c885208c4f2",
+  "scenariosHash": "f1d13b09afccea1d005e74152cc35620d36aed74c1ca866ca71ef89776191e52",
   "results": [
     {
       "rule": "wage",
@@ -4819,6 +4819,38 @@
         "storageOrder.root_body.2",
         "storageOrder.root_body.4",
         "storageRules.3.1"
+      ]
+    },
+    {
+      "rule": "paymonth",
+      "source": "checks/month-premium.ts",
+      "method": "20分の1単位で通常分込みの金額を先に求め、通常分を引き算。年・月、4区分、月60時間前後、深夜の重なり、入力欠落と保留を独立に照合",
+      "rows": 106401,
+      "counts": {
+        "calculated": 67364,
+        "invalid": 37741,
+        "missing": 576,
+        "review": 720
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 3,
+        "missing": 105031,
+        "review": 105063
+      },
+      "sequenceHash": "89bc8f322896d8e0fafb5d0f2fb4e714a9ed44fd4e039f06180d1b7a449db5bf",
+      "refs": [
+        "labor.35.1",
+        "labor.35.2",
+        "labor.37.1",
+        "labor.37.3",
+        "labor.37.4",
+        "labor.37.5",
+        "premium.body.1",
+        "workrules.19.1",
+        "workrules.20.1",
+        "workrules.20.2",
+        "workrules.21.1"
       ]
     },
     {

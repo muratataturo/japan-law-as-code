@@ -1,5 +1,5 @@
 {
-  "checkedOn": "2026-12-26",
+  "checkedOn": "2026-12-27",
   "documents": [
     {
       "url": "https://eco.mtk.nao.ac.jp/koyomi/yoko/",
@@ -64,6 +64,20 @@
       "sha256": "e2e07475a64025302de3f22210818dfbf2e84594db5d7498fd74963c3d8a5553"
     },
     {
+      "url": "https://jsite.mhlw.go.jp/gifu-roudoukyoku/content/contents/001321035.pdf",
+      "examples": [
+        "paymonth-gifu-expression",
+        "paymonth-gifu-night"
+      ],
+      "rules": [],
+      "fragments": [
+        "#page=34"
+      ],
+      "type": "application/pdf",
+      "bytes": 3933286,
+      "sha256": "ff0446e6773ac9104e9d94a1e3144804a83a8c16726e9886fecfa250a7e848f0"
+    },
+    {
       "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/hourei_seido_tetsuzuki/roudoukijun_keiyaku/_79870/chingin.html",
       "examples": [
         "advancepay-birth",
@@ -108,6 +122,35 @@
       "type": "application/pdf",
       "bytes": 2918437,
       "sha256": "aacc6e527089245945ed9989d859190c4432b547491a85dfa766120543130bf4"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/kagoshima-roudoukyoku/yokuaru_goshitsumon/kyushokuchu/0308.html",
+      "examples": [],
+      "rules": [
+        "paymonth"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36789,
+      "sha256": "b237d3faadc82d1497fd128589b5975963d249a76f6456a37b27017656de51ac",
+      "htmlTitle": "時間外労働・休日労働・深夜労働 Q8｜鹿児島労働局"
+    },
+    {
+      "url": "https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/content/contents/001107232.pdf",
+      "examples": [
+        "paymonth-average",
+        "paymonth-kawasaki"
+      ],
+      "rules": [
+        "paymonth"
+      ],
+      "fragments": [
+        "#page=1",
+        "#page=2"
+      ],
+      "type": "application/pdf",
+      "bytes": 149742,
+      "sha256": "85cef9c5e800fca2e3bd4e6711205200dceea6dd76a562a4dba51c65109f8bb8"
     },
     {
       "url": "https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/hourei_seido_tetsuzuki/saiteichingin_chinginseido/heikinchi.html",
@@ -663,6 +706,18 @@
       "type": "application/pdf",
       "bytes": 1322810,
       "sha256": "2a330e76e30e080ae0de765f9c12e5f24e3a19fe1bbfff7d7c666b05653ddf99"
+    },
+    {
+      "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q3.html",
+      "examples": [],
+      "rules": [
+        "paymonth"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 17723,
+      "sha256": "76ed9abf6789b354bfff09e54edc265117809dc18af875e1f3b7a4840b6f3c34",
+      "htmlTitle": "残業、早出や休日出勤による割増賃金のチェック方法を教えてください。｜Q&amp;A｜確かめよう労働条件｜厚生労働省"
     },
     {
       "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q7.html",

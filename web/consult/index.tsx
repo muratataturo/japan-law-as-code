@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { PayBreakdown, PayNext } from './month-pay.tsx'
 import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
 import { expenseIds } from '../../src/router/health-expenses.ts'
@@ -437,6 +438,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <PayBreakdown facts={session.facts} decision={decision} />
       <AverageResult facts={session.facts} decision={decision} change={change} />
       <LectureResult facts={session.facts} decision={decision} change={change} />
       <LicenceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
@@ -989,6 +991,7 @@ function Single({
                 )}
                 <GuideList
                   items={guides}
+                  preview={guides.some((g) => 'time' in g)}
                   expanded={!context}
                   headed={!missing && !context && !current.matches.length}
                 />
@@ -998,6 +1001,11 @@ function Single({
                 {!context && !missing && (
                   <ExpenseNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                 )}
+                {!context &&
+                  !missing &&
+                  guides.some(
+                    (g) => g.id === 'pay-month' || g.id === 'pay-items' || g.id === 'pay-rounding',
+                  ) && <PayNext choose={choose} />}
                 {!context && !missing && <ResidentNext guides={guides} choose={choose} />}
                 {!!helpNotices.length && (
                   <div className="plan-notices">
@@ -1106,7 +1114,10 @@ function Single({
                             ? '回答を変更'
                             : step.decision.status === 'invalid'
                               ? '入力の確認'
-                              : '残り' + step.decision.fieldsToCheck?.length + '項目'}
+                              : session.rule.id === 'paymonth' &&
+                                  (!session.facts['basis'] || !session.facts['work'])
+                                ? '計算方法の確認'
+                                : '残り' + step.decision.fieldsToCheck?.length + '項目'}
                         </span>
                       )}
                     </div>
@@ -1117,6 +1128,7 @@ function Single({
                         separate.some(
                           (g) =>
                             hasSteps(g) ||
+                            'time' in g ||
                             'pension' in g ||
                             g.view?.startsWith('work-') ||
                             g.id === 'shift-swap' ||
@@ -1131,9 +1143,17 @@ function Single({
                         !shown &&
                         !session.editing &&
                         !residentIds.has(session.rule.id) &&
+                        session.rule.id !== 'paymonth' &&
                         !(duty && separate.length === 1 && separate[0].refs.includes(session.rule.primary))
                       }
                     />
+                    {!last &&
+                      !session.editing &&
+                      session.rule.id === 'premium' &&
+                      separate.some((g) => g.id === 'pay-month') &&
+                      !plan?.items.some((i) => i.session.rule.id === 'paymonth') && (
+                        <PayNext choose={choose} />
+                      )}
                     {session.rule.id === 'renewaway' &&
                       !session.last &&
                       !session.editing &&
@@ -1145,7 +1165,7 @@ function Single({
                       <Overview
                         ids={[session.rule.id]}
                         question={session.question}
-                        expanded={!separate.some((g) => g.view?.startsWith('work-'))}
+                        expanded={!separate.some((g) => g.view?.startsWith('work-') || g.id === 'pay-month')}
                         open={setArticle}
                         related={related.length ? <GuideList items={related} /> : undefined}
                       />

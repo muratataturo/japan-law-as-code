@@ -1,5 +1,2100 @@
 [
   {
+    "file": "month-premium",
+    "title": "月ごとに異なる所定時間を年間のまま割る",
+    "before": "variable ? 12 : 1",
+    "after": "1",
+    "caught": [
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": 125
+          },
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 750,
+            "actual": null
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": 125
+          },
+          {
+            "key": "addition",
+            "expected": 18750,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 3750,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourlyRatio",
+            "expected": "172800000/115201",
+            "actual": "14400000/115201"
+          },
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": "1800000000/11520100"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "60時間の最後の1分も超過扱いにする",
+    "before": "Math.min(3_600, extra)",
+    "after": "Math.min(3_599, extra)",
+    "caught": [
+      "paymonth-mixed",
+      "paymonth-exact",
+      "paymonth-above",
+      "paymonth-midnight",
+      "paymonth-holidaylimit"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "over",
+            "expected": 300,
+            "actual": 301
+          },
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-exact",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 3600,
+            "actual": 3599
+          },
+          {
+            "key": "over",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "addition",
+            "expected": 90000,
+            "actual": 90005
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "first",
+            "expected": 3600,
+            "actual": 3599
+          },
+          {
+            "key": "over",
+            "expected": 1,
+            "actual": 2
+          },
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 90035
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 90040
+          }
+        ]
+      },
+      {
+        "id": "paymonth-holidaylimit",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "over",
+            "expected": 0,
+            "actual": 1
+          },
+          {
+            "key": "addition",
+            "expected": 171600,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 35600,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "月60時間を超えた分の割増を外す",
+    "before": "extra - first",
+    "after": "0",
+    "caught": [
+      "paymonth-mixed",
+      "paymonth-above",
+      "paymonth-midnight"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "over",
+            "expected": 300,
+            "actual": 0
+          },
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 183100
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": 37100
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "over",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 90020
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 90025
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "法定休日労働も月60時間に算入する",
+    "before": "Math.min(3_600, extra)",
+    "after": "Math.min(3_600, extra + holiday)",
+    "caught": [
+      "paymonth-rest",
+      "paymonth-longrest",
+      "paymonth-overlap"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 13950
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4950,
+            "actual": 1950
+          }
+        ]
+      },
+      {
+        "id": "paymonth-longrest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18225,
+            "actual": 14850
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4725,
+            "actual": 1350
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 2025
+          },
+          {
+            "key": "premiumPay",
+            "expected": 900,
+            "actual": 525
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "通常時間外の25％を外す",
+    "before": "const units = first * 25 + over",
+    "after": "const units = first * 0 + over",
+    "caught": [
+      "paymonth-gifu-expression",
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-monthly",
+      "paymonth-mixed",
+      "paymonth-below",
+      "paymonth-exact",
+      "paymonth-above",
+      "paymonth-midnight",
+      "paymonth-holidaylimit",
+      "paymonth-minute",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-expression",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 12500,
+            "actual": 10000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 2500,
+            "actual": 0
+          },
+          {
+            "key": "grossPay",
+            "expected": 12500,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": 1875
+          },
+          {
+            "key": "premiumPay",
+            "expected": 750,
+            "actual": 375
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": 1875
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18750,
+            "actual": 15000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 3750,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "paymonth-monthly",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 37500,
+            "actual": 30000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 7500,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 158100
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": 12100
+          }
+        ]
+      },
+      {
+        "id": "paymonth-below",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 89975,
+            "actual": 71980
+          }
+        ]
+      },
+      {
+        "id": "paymonth-exact",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90000,
+            "actual": 72000
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 72030
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 72035
+          }
+        ]
+      },
+      {
+        "id": "paymonth-holidaylimit",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 171600,
+            "actual": 141600
+          },
+          {
+            "key": "premiumPay",
+            "expected": 35600,
+            "actual": 5600
+          }
+        ]
+      },
+      {
+        "id": "paymonth-minute",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "30000000/960000",
+            "actual": null
+          },
+          {
+            "key": "premiumPayRatio",
+            "expected": "6000000/960000",
+            "actual": null
+          },
+          {
+            "key": "addition",
+            "expected": null,
+            "actual": 25
+          },
+          {
+            "key": "grossPay",
+            "expected": null,
+            "actual": 25
+          },
+          {
+            "key": "premiumPay",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": "17280000000/11520100"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "60時間超も25％に据え置く",
+    "before": "over * 50 + holiday",
+    "after": "over * 25 + holiday",
+    "caught": [
+      "paymonth-mixed",
+      "paymonth-above",
+      "paymonth-midnight"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 185600
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": 39600
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 90025
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 90030
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "法定休日を法定時間外と同じ率にする",
+    "before": "holiday * 35 + night",
+    "after": "holiday * 25 + night",
+    "caught": [
+      "paymonth-mixed",
+      "paymonth-rest",
+      "paymonth-longrest",
+      "paymonth-overlap",
+      "paymonth-holidaylimit"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 186500
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": 40500
+          }
+        ]
+      },
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 15750
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4950,
+            "actual": 3750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-longrest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18225,
+            "actual": 16875
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4725,
+            "actual": 3375
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 2250
+          },
+          {
+            "key": "premiumPay",
+            "expected": 900,
+            "actual": 750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-holidaylimit",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 171600,
+            "actual": 170000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 35600,
+            "actual": 34000
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "時間外や法定休日に重なる深夜分を外す",
+    "before": "+ night * 25",
+    "after": "+ night * 0",
+    "caught": [
+      "paymonth-gifu-night",
+      "paymonth-kawasaki",
+      "paymonth-mixed",
+      "paymonth-midnight",
+      "paymonth-rest",
+      "paymonth-overlap"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-night",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2500,
+            "actual": 0
+          },
+          {
+            "key": "premiumPay",
+            "expected": 2500,
+            "actual": 0
+          },
+          {
+            "key": "grossPay",
+            "expected": 12500,
+            "actual": 10000
+          }
+        ]
+      },
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": 1875
+          },
+          {
+            "key": "premiumPay",
+            "expected": 750,
+            "actual": 375
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": 1875
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 186600
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": 40600
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 90030
+          }
+        ]
+      },
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 16200
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4950,
+            "actual": 4200
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 2025
+          },
+          {
+            "key": "premiumPay",
+            "expected": 900,
+            "actual": 525
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "深夜を実労働時間にもう一度加える",
+    "before": "inside ? night : extra + holiday",
+    "after": "inside ? night : extra + holiday + night",
+    "caught": [
+      "paymonth-kawasaki",
+      "paymonth-mixed",
+      "paymonth-midnight",
+      "paymonth-rest",
+      "paymonth-overlap"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": 3750
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": 3750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duration",
+            "expected": 4380,
+            "actual": 4560
+          },
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 194100
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 90055
+          }
+        ]
+      },
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 19950
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 3900
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "月給に含まれる所定内深夜の通常分を再加算",
+    "before": "inside ? premiumNumerator : grossNumerator",
+    "after": "grossNumerator",
+    "caught": [
+      "paymonth-gifu-night"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-night",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2500,
+            "actual": 12500
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "時間外にも通常賃金を含めず割増分だけを払う",
+    "before": "inside ? premiumNumerator : grossNumerator",
+    "after": "premiumNumerator",
+    "caught": [
+      "paymonth-gifu-expression",
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-monthly",
+      "paymonth-mixed",
+      "paymonth-below",
+      "paymonth-exact",
+      "paymonth-above",
+      "paymonth-midnight",
+      "paymonth-rest",
+      "paymonth-longrest",
+      "paymonth-overlap",
+      "paymonth-holidaylimit",
+      "paymonth-minute",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-expression",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 12500,
+            "actual": 2500
+          }
+        ]
+      },
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": 750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18750,
+            "actual": 3750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-monthly",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 37500,
+            "actual": 7500
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 42100
+          }
+        ]
+      },
+      {
+        "id": "paymonth-below",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 89975,
+            "actual": 17995
+          }
+        ]
+      },
+      {
+        "id": "paymonth-exact",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90000,
+            "actual": 18000
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 18010
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": 18015
+          }
+        ]
+      },
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 4950
+          }
+        ]
+      },
+      {
+        "id": "paymonth-longrest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18225,
+            "actual": 4725
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 900
+          }
+        ]
+      },
+      {
+        "id": "paymonth-holidaylimit",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 171600,
+            "actual": 35600
+          }
+        ]
+      },
+      {
+        "id": "paymonth-minute",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "30000000/960000",
+            "actual": "6000000/960000"
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": "4320000000/11520100"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "分と百分率の単位を混同",
+    "before": "const denominator = minutes * 100",
+    "after": "const denominator = minutes * 60",
+    "caught": [
+      "paymonth-gifu-expression",
+      "paymonth-gifu-night",
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-monthly",
+      "paymonth-mixed",
+      "paymonth-below",
+      "paymonth-exact",
+      "paymonth-above",
+      "paymonth-midnight",
+      "paymonth-rest",
+      "paymonth-longrest",
+      "paymonth-overlap",
+      "paymonth-holidaylimit",
+      "paymonth-minute",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-expression",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 12500,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 2500,
+            "actual": null
+          },
+          {
+            "key": "grossPay",
+            "expected": 12500,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-gifu-night",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2500,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 2500,
+            "actual": null
+          },
+          {
+            "key": "grossPay",
+            "expected": 12500,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": 3750
+          },
+          {
+            "key": "premiumPay",
+            "expected": 750,
+            "actual": 1250
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": 3750
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18750,
+            "actual": 31250
+          },
+          {
+            "key": "premiumPay",
+            "expected": 3750,
+            "actual": 6250
+          }
+        ]
+      },
+      {
+        "id": "paymonth-monthly",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 37500,
+            "actual": 62500
+          },
+          {
+            "key": "premiumPay",
+            "expected": 7500,
+            "actual": 12500
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 188100,
+            "actual": 313500
+          },
+          {
+            "key": "premiumPay",
+            "expected": 42100,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-below",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 89975,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-exact",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90000,
+            "actual": 150000
+          }
+        ]
+      },
+      {
+        "id": "paymonth-above",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90030,
+            "actual": 150050
+          }
+        ]
+      },
+      {
+        "id": "paymonth-midnight",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 90035,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-rest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 16950,
+            "actual": 28250
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4950,
+            "actual": 8250
+          }
+        ]
+      },
+      {
+        "id": "paymonth-longrest",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 18225,
+            "actual": 30375
+          },
+          {
+            "key": "premiumPay",
+            "expected": 4725,
+            "actual": 7875
+          }
+        ]
+      },
+      {
+        "id": "paymonth-overlap",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 2400,
+            "actual": 4000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 900,
+            "actual": 1500
+          }
+        ]
+      },
+      {
+        "id": "paymonth-holidaylimit",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "addition",
+            "expected": 171600,
+            "actual": 286000
+          },
+          {
+            "key": "premiumPay",
+            "expected": 35600,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-minute",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "30000000/960000",
+            "actual": "30000000/576000"
+          },
+          {
+            "key": "premiumPayRatio",
+            "expected": "6000000/960000",
+            "actual": "6000000/576000"
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": "21600000000/6912060"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "割り切れない金額も整数円として扱う",
+    "before": "if (n % d !== 0)",
+    "after": "if (false)",
+    "caught": [
+      "paymonth-minute",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-minute",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "additionRatio",
+            "expected": "30000000/960000",
+            "actual": null
+          },
+          {
+            "key": "premiumPayRatio",
+            "expected": "6000000/960000",
+            "actual": null
+          },
+          {
+            "key": "addition",
+            "expected": null,
+            "actual": 31.25
+          },
+          {
+            "key": "grossPay",
+            "expected": null,
+            "actual": 31.25
+          },
+          {
+            "key": "premiumPay",
+            "expected": null,
+            "actual": 6.25
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourlyRatio",
+            "expected": "172800000/115201",
+            "actual": null
+          },
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": null
+          },
+          {
+            "key": "hourly",
+            "expected": null,
+            "actual": 1499.9869792796937
+          },
+          {
+            "key": "addition",
+            "expected": null,
+            "actual": 1874.9837240996171
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "31日を超える時間の重複を見逃す",
+    "before": "if (extra + holiday > 44_640)",
+    "after": "if (false)",
+    "caught": [
+      "paymonth-double"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-double",
+        "rule": "paymonth",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "内数を超える深夜時間を受け入れる",
+    "before": "if (!inside && night > extra + holiday)",
+    "after": "if (false)",
+    "caught": [
+      "paymonth-excess"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-excess",
+        "rule": "paymonth",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "所定時間を超える所定内深夜を受け入れる",
+    "before": "if (inside && !variable && night > f.monthMinutes!)",
+    "after": "if (false)",
+    "caught": [
+      "paymonth-schedule"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-schedule",
+        "rule": "paymonth",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "深夜時間の入力上限を1分増やす",
+    "before": "13_020,",
+    "after": "13_021,",
+    "caught": [
+      "paymonth-other"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-other",
+        "rule": "paymonth",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "適用不明の場合にも所定時間を要求する",
+    "before": "basis === 'review' || work === 'review' ? 'review' : undefined",
+    "after": "undefined",
+    "caught": [
+      "paymonth-unknown",
+      "paymonth-review"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-unknown",
+        "rule": "paymonth",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      },
+      {
+        "id": "paymonth-review",
+        "rule": "paymonth",
+        "status": {
+          "expected": "review",
+          "actual": "missing"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "計算途中で時間単価を四捨五入する",
+    "before": "const normal = base * scale",
+    "after": "const normal = Math.round(base * scale * 60 / minutes) * minutes / 60",
+    "caught": [
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourlyRatio",
+            "expected": "172800000/115201",
+            "actual": null
+          },
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": null
+          },
+          {
+            "key": "hourly",
+            "expected": null,
+            "actual": 1500
+          },
+          {
+            "key": "addition",
+            "expected": null,
+            "actual": 1875
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "年の時間が分かっていても月の所定時間を要求する",
+    "before": "if (basis === 'year') skip.push('monthMinutes')",
+    "after": "if (false) skip.push('monthMinutes')",
+    "caught": [
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": null
+          },
+          {
+            "key": "addition",
+            "expected": 2250,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 750,
+            "actual": null
+          },
+          {
+            "key": "grossPay",
+            "expected": 2250,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": null
+          },
+          {
+            "key": "addition",
+            "expected": 18750,
+            "actual": null
+          },
+          {
+            "key": "premiumPay",
+            "expected": 3750,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "hourlyRatio",
+            "expected": "172800000/115201",
+            "actual": null
+          },
+          {
+            "key": "additionRatio",
+            "expected": "21600000000/11520100",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "month-premium",
+    "title": "時間単価を59分で計算する",
+    "before": "payValues(normal * 60, minutes",
+    "after": "payValues(normal * 59, minutes",
+    "caught": [
+      "paymonth-gifu-expression",
+      "paymonth-gifu-night",
+      "paymonth-kawasaki",
+      "paymonth-average",
+      "paymonth-monthly",
+      "paymonth-mixed",
+      "paymonth-fraction"
+    ],
+    "differences": [
+      {
+        "id": "paymonth-gifu-expression",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-gifu-night",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-kawasaki",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": 1475
+          }
+        ]
+      },
+      {
+        "id": "paymonth-average",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1500,
+            "actual": 1475
+          }
+        ]
+      },
+      {
+        "id": "paymonth-monthly",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 1875,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-mixed",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourly",
+            "expected": 2000,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "paymonth-fraction",
+        "rule": "paymonth",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "hourlyRatio",
+            "expected": "172800000/115201",
+            "actual": "169920000/115201"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "wages",
     "title": "最低賃金を発効日の翌日から適用する",
     "before": "entry.from <= day",

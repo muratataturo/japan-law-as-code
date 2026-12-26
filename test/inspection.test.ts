@@ -11,7 +11,7 @@ const sample = (id: string) => recording.rows.find((item) => item.id === id)!
 test('公開事例の全件で、質問の順序・回答の有無・条文・判定ログを復元できる', async () => {
   const ids = recording.rows.map((row) => row.id).sort()
   assert.deepEqual(ids, examples.map((e) => e.id).sort())
-  assert.equal(new Set(ids).size, 3407)
+  assert.equal(new Set(ids).size, 3436)
   const totals = { receipt: 0, input: 0, combination: 0, choice: 0 }
   let turns = 0,
     reviewed = 0,

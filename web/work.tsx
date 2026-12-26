@@ -53,6 +53,7 @@ import {
   proofs,
   report,
 } from './ui.tsx'
+import { PayDifference } from './consult/month-pay.tsx'
 import { ExampleAudit } from './evidence.tsx'
 import { ContourLines } from './ornament.tsx'
 import { RateField } from './rate-field.tsx'
@@ -490,6 +491,7 @@ export function Workbench({ draft, change, load, save, openLog, saved, guide }: 
             <p className="muted small">仮入力を含む結果です。入力欄と適用の前提を確認してください。</p>
           )}
         </div>
+        {!altered && scenario?.id === 'paymonth-gifu-expression' && <PayDifference />}
         <Metrics decision={data} facts={facts} />
       </section>
       {(error || fixedError) && (

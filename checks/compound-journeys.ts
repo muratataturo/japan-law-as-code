@@ -17,6 +17,92 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'pay-tax',
+    question: '年収5,000万円のそれぞれの税金と月給制の残業代の金額を試算したい',
+    cases: ['salary-50m', 'paymonth-mixed'],
+  },
+  {
+    id: 'pay-night-tax',
+    question:
+      '月給24万円、年間所定1,920時間、法定時間外1時間、深夜1時間の残業代はいくら？年収5000万の所得税と住民税も教えて',
+    cases: ['paymonth-kawasaki', 'salary-50m'],
+  },
+  {
+    id: 'pay-rate',
+    question: '月給制の残業代の金額と割増率をそれぞれ確認したい',
+    cases: ['paymonth-exact', 'premium-sixty'],
+  },
+  {
+    id: 'pay-holiday',
+    question: '月給制の法定休日手当はいくら？法定休日は週に何日必要？',
+    cases: ['paymonth-rest', 'dayoff-one'],
+  },
+  {
+    id: 'pay-ceiling',
+    question: '36協定の残業上限と月給制の残業代はいくらになるか知りたい',
+    cases: ['overtime-month', 'paymonth-above'],
+  },
+  {
+    id: 'pay-threshold',
+    question: '月給の最低賃金を確認して、月給制の残業代も試算したい',
+    cases: ['wage-conversion-a', 'paymonth-monthly'],
+  },
+  {
+    id: 'pay-hours',
+    question: '時間外労働とは何ですか？月給で残業代を計算したい',
+    cases: ['hours-day', 'paymonth-gifu-expression'],
+  },
+  {
+    id: 'pay-deep',
+    question: '月給17万円、所定170時間、所定内の深夜10時間。深夜手当を計算して。深夜の割増率も教えて',
+    cases: ['paymonth-gifu-night', 'premium-night'],
+  },
+  {
+    id: 'pay-break',
+    question: '月給制の割増賃金の金額を計算したい。休憩は何分必要？',
+    cases: ['paymonth-mixed', 'break-overtime'],
+  },
+  {
+    id: 'pay-leave',
+    question: '有給休暇の付与日数と月給制の残業代の金額を試算',
+    cases: ['leave-full', 'paymonth-fraction'],
+  },
+  {
+    id: 'pay-check',
+    question: '月給制の残業代を計算して。医療費控除額も知りたい',
+    cases: ['paymonth-unknown', 'medcost-low'],
+  },
+  {
+    id: 'pay-road',
+    question: '月給制の休日出勤手当を試算。自転車の青切符は何歳から？',
+    cases: ['paymonth-overlap', 'blueticket-sixteen'],
+  },
+  {
+    id: 'time-of-work',
+    question: '時間外労働と休日労働はどう違いますか',
+    cases: ['hours-week', 'dayoff-zero'],
+  },
+  {
+    id: 'time-of-limits',
+    question: '休日労働とは何ですか。時間外労働の上限と残業代の割増率も知りたい',
+    cases: ['dayoff-four', 'overtime-year', 'premium-holiday'],
+  },
+  {
+    id: 'pay-defs',
+    question: '年収5000万円の所得税と住民税、時間外労働の定義、休日労働の定義を教えて',
+    cases: ['salary-50m', 'hours-exact', 'dayoff-one'],
+  },
+  {
+    id: 'pay-3',
+    question: '年収5000万の税金、月給制の残業代の金額、医療費控除額を別々に計算して',
+    cases: ['salary-50m-example', 'paymonth-minute', 'medcost-usual'],
+  },
+  {
+    id: 'pay-retired',
+    question: '月給制の残業代を試算したい。退職後も労災の給付を受けられる？',
+    cases: ['paymonth-review', 'accassist-retired'],
+  },
+  {
     id: 'expense-compare',
     question:
       '通常の医療費控除とセルフメディケーション税制を比較したい。総所得金額等300万円、補填後の医療費18万円、対象薬5万円です。',

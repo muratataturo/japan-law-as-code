@@ -212,6 +212,39 @@ export function clarify(text: string): Clarification | undefined {
   }
   const portal = portalQuestion(q)
   if (portal) return portal
+  if (
+    /^(?:(?:今月(?:分)?|今回|私)の)?(?:残業代|残業手当|割増賃金|休日出勤手当|深夜手当)(?:が|は|を|の)?(?:いくら(?:払われる|になる)?(?:か|の)?|何円|金額|計算方法)?(?:を|が|の)?(?:計算して|計算したい|試算して|計算|知りたい|教えて|出して|もらえますか)?(?:ほしい|ください|ですか|ますか)?[?!。]*$/.test(
+      q,
+    )
+  )
+    return {
+      subject: 'staff',
+      prompt: '残業代や割増賃金のどこを確かめますか？',
+      detail:
+        '月給制の試算では割増の基礎になる金額と、所定時間・実際の時間を確認します。給与明細や会社名の入力は不要です。',
+      options: [
+        {
+          label: '月給で試算する',
+          hint: '残業・法定休日・深夜の金額',
+          question: '月給制の割増賃金の金額を試算して',
+        },
+        {
+          label: '割増率を調べる',
+          hint: '時給制などでも確認できます',
+          question: '時間外・休日・深夜の割増率は？',
+        },
+        {
+          label: '月給に入れる手当',
+          hint: '基礎から除く手当と一律支給の違い',
+          question: '残業代の算定基礎に入る手当は？',
+        },
+        {
+          label: '固定残業代がある',
+          hint: '含まれている時間を超えた場合',
+          question: '固定残業代に含まれる時間を超えても追加が出ない',
+        },
+      ],
+    }
   const staff = staffClarify(q)
   if (staff) return staff
   if (

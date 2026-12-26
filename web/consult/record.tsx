@@ -1,3 +1,4 @@
+import { PayBreakdown } from './month-pay.tsx'
 import { ExpenseTable } from './expenses.tsx'
 import { TaxSumView } from './tax-sum.tsx'
 import { selectedSum } from '../../src/consult/plan/tax-sum.ts'
@@ -90,6 +91,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
               <span>{decision.headline}</span>
             </summary>
             <p>{decision.detail}</p>
+            <PayBreakdown facts={facts} decision={decision} />
             <dl>
               {Object.entries(rule.fields).map(([key]) => {
                 if (!Object.hasOwn(facts, key)) return null
