@@ -5,6 +5,7 @@ import { rules } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
 import { issue } from '../src/receipt.ts'
 import { engineId } from '../scripts/engine-id.ts'
+import { entryField } from '../src/consult/fields.ts'
 import { formatValue } from '../src/consult/options.ts'
 
 const button = (p: Page, name: string) => p.getByRole('button', { name, exact: true })
@@ -221,7 +222,8 @@ for (const { rows: group, range } of batches(rules, 40)) {
           expect(needed.has(key), rule.id + ' ' + key).toBe(true)
           expect(answered.has(key), rule.id + ' ' + key).toBe(false)
           answered.add(key)
-          const field = rule.fields[key]
+          // Option labels can depend on earlier answers (e.g. drug vs dental costs).
+          const field = entryField(rule, key, e.facts)
           const value = e.facts[key]
           const text = formatValue(field, value)
           await checkWidth(page)
@@ -229,8 +231,11 @@ for (const { rows: group, range } of batches(rules, 40)) {
             await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(value))
           else if (key === 'prefecture')
             await page.locator('.ask-prefecture select').selectOption(String(value))
-          else if (field.type === 'choice') await option(page, text).click()
-          else await reply(page, text)
+          else if (field.type === 'choice') {
+            const target = option(page, text)
+            await expect(target, rule.id + ' ' + key + ' ' + text).toBeVisible()
+            await target.click()
+          } else await reply(page, text)
           await expect(facts(page, key), rule.id + ' ' + key).not.toHaveAttribute('aria-current', 'step')
         }
         expect(answered, rule.id).toEqual(needed)
