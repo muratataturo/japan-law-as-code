@@ -305,3 +305,49 @@
     color: #12201d;
   }
 }
+
+.daily-rates {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  line-height: 1.6;
+}
+.daily-rates table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(13px, 4.4cqi, 15px);
+  font-variant-numeric: tabular-nums;
+}
+.daily-rates caption {
+  background: var(--deep);
+  color: white;
+  text-align: left;
+  font-weight: 650;
+  font-size: clamp(13px, 4.3cqi, 15px);
+  padding: 11px 4%;
+}
+.daily-rates :is(th, td) {
+  text-align: right;
+  padding: 7px 3.5%;
+  border-bottom: 1px solid var(--line);
+}
+.daily-rates th:first-child {
+  text-align: left;
+}
+.daily-rates thead th {
+  color: var(--muted);
+  font-size: 0.9em;
+}
+.daily-rates :is(th, td):last-child {
+  background: #e7f4ed;
+  color: #074c3e;
+  font-weight: 720;
+}
+.daily-rates tfoot {
+  border-top: 2px solid #b1cbbd;
+}
+.daily-rates p {
+  margin: 0;
+  padding: 9px 4%;
+  font-size: 13px;
+}
