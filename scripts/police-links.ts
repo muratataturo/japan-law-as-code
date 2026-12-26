@@ -88,6 +88,79 @@ const original: Record<string, [string, string][]> = {
     ['/menkyo/oshirase/individual_number.html', 'マイナンバーカードと運転免許証の一体化について'],
     ['/menkyo/menkyo/web.html', '学科試験の完全予約制について'],
   ],
+  '/menkyo/koshin/jisyu_hennou/shikko_kohu.html': [
+    ['/menkyo/koshin/koshin/koshin02_2.html', '申請用写真及び持参写真のご案内'],
+    ['/menkyo/koshin/koshin/disaster.html', '令和2年7月豪雨により被災された方へ'],
+    ['/menkyo/koshin/koshin/koshin02.html', '運転免許試験場での更新手続'],
+  ],
+  '/menkyo/koshin/shikko/shikko05.html': [
+    ['/menkyo/koshin/shikko/shikko02.html', 'やむを得ない理由があり、失効後6か月以内の手続'],
+    ['/menkyo/koshin/shikko/shikko03.html', 'やむを得ない理由がなく、失効後6か月を超えて1年以内の手続'],
+    ['/menkyo/koshin/web.html', '運転免許更新手続の完全予約制について'],
+  ],
+  '/menkyo/koshu/koshu/online.html': [
+    ['/menkyo/koshin/web.html', '運転免許更新手続の完全予約制について'],
+    ['/menkyo/koshu/kyoshujo/kyoshu00.html', '自動車教習所'],
+    ['/menkyo/oshirase/individual_number.html', 'マイナンバーカードと運転免許証の一体化について'],
+  ],
+  '/menkyo/oshirase/fee.html': [
+    ['/menkyo/koshin/web.html', '運転免許更新手続の完全予約制について'],
+    ['/menkyo/oshirase/individual_number.html', 'マイナンバーカードと運転免許証の一体化について'],
+    ['/menkyo/koshin/koshin/koshin02_2.html', '申請用写真及び持参写真のご案内'],
+  ],
+  '/kotsu/jikoboshi/bicycle/menu/bicycle_quiz.html': [
+    ['/kotsu/jikoboshi/bicycle/menu/leaflet.html', '自転車交通安全教育用リーフレット'],
+    ['/kotsu/jikoboshi/bicycle/menu/helmet.html', '自転車用ヘルメットの着用'],
+    ['/kotsu/jikoboshi/bicycle/menu/nav_route.html', '自転車ナビルート'],
+  ],
+  '/kotsu/jikoboshi/electric_mobility/pedal.html': [
+    [
+      '/kotsu/jikoboshi/electric_mobility/electric_kickboard.html',
+      '特定小型原動機付自転車に関する交通ルール等について',
+    ],
+    ['/sodan/madoguchi/sogo.html', '相談ホットラインのご案内'],
+    ['/kotsu/jikoboshi/bicycle/cycle_kaisei.html', '自転車の交通反則通告制度（青切符）の導入'],
+  ],
+  '/kotsu/torishimari/ihan/nagare.html': [
+    ['/kotsu/torishimari/ihan/nofu.html', '放置違反金の納付先'],
+    ['/kotsu/torishimari/ihan/shaken.html', '車検拒否制度'],
+    ['/kotsu/torishimari/ihan/hochi.html', '東京都内全域で駐車監視員が活動中！！'],
+  ],
+  '/kotsu/torishimari/ihan/hansoku.html': [
+    ['/kotsu/torishimari/ihan/nofu.html', '放置違反金の納付先'],
+    ['/kotsu/torishimari/ihan/hochi.html', '東京都内全域で駐車監視員が活動中！！'],
+    ['/kotsu/torishimari/ihan/nagare.html', '放置駐車違反に対する責任追及の流れ'],
+  ],
+  '/tetsuzuki/kotsu/seigengai/seigengai_sekisai.html': [
+    ['/sodan/nettrouble/jirei/cryptocurrency_fraud.html', '暗号資産（仮想通貨）の投資詐欺に注意'],
+    ['/tetsuzuki/kotsu/shinsei_jikosyomei.html', '交通事故証明書及び運転経歴に係る証明書の申請手続について'],
+    ['/tetsuzuki/kotsu/stroller_jimu.html', '原動機を用いる乳母車に係る確認申請手続'],
+  ],
+  '/tetsuzuki/kotsu/chusha_kanshiin/shikaku.html': [
+    ['/tetsuzuki/kotsu/daiko_menu/daiko_gaiyo.html', '概要'],
+    ['/tetsuzuki/kotsu/daiko_menu/fail.html', '欠格要件'],
+    ['/tetsuzuki/kotsu/daiko_menu/junshu.html', '遵守事項'],
+  ],
+  '/kotsu/torishimari/ihan/hochi.html': [
+    ['/kotsu/torishimari/ihan/nagare.html', '放置駐車違反に対する責任追及の流れ'],
+    ['/kotsu/torishimari/ihan/nofu.html', '放置違反金の納付先'],
+    ['/kotsu/torishimari/ihan/shaken.html', '車検拒否制度'],
+  ],
+  '/kotsu/torishimari/tetsuzuki/tsukoku.html': [
+    ['/menkyo/torishimari/tetsuzuki/hansoku.html', '反則行為の種別及び反則金一覧表'],
+    ['/menkyo/torishimari/tetsuzuki/shoritetsuzuki.html', '交通違反で取締りを受けた後の手続き'],
+    ['/menkyo/torishimari/tetsuzuki/nofu.html', '反則金の納付'],
+  ],
+  '/kotsu/hairyo/korei_chusha.html': [
+    ['/kotsu/hairyo/pollution.html', '交通公害低減システムの試験的運用について'],
+    ['/kotsu/jikoboshi/bicycle/menu/navimark.html', '自転車ナビマーク・自転車ナビライン'],
+    ['/kotsu/iken_yobo/notice.html', 'お知らせ'],
+  ],
+  '/menkyo/torishimari/tetsuzuki/nofu.html': [
+    ['/menkyo/torishimari/tetsuzuki/shoritetsuzuki.html', '交通違反で取締りを受けた後の手続き'],
+    ['/menkyo/torishimari/tetsuzuki/sumida_b.html', '墨田分室'],
+    ['/menkyo/torishimari/tetsuzuki/tachikawa_c.html', '立川通告センター案内図'],
+  ],
 }
 const header =
   '<div class="lorecommend lobgbox">\n<h2><span class="lobox_img">このページを見ている人はこんなページも見ています</span></h2>\n<ul>\n'

@@ -146,11 +146,19 @@ export const slidePortal =
   'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/rousai/topics/rousainenkin-slideinfo.html'
 export const breakPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_11.html'
 export const suspensionPage = 'https://www.mhlw.go.jp/bunya/roudoukijun/faq_kijyunhou_26.html'
+export const hiringChangePage =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/haken-shoukai/r0604anteisokukaisei1.html'
+export const tempTreatPage = 'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000077386_00001.html'
+export const medicalCeilingPage =
+  'https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryouhoken/juuyou/kougakuiryou/index.html'
 export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | undefined {
-  const senior = url === seniorPage
+  const shortTemplate = url === seniorPage || url === tempTreatPage
   const care = url === careBenefitPage
   const period = url === benefitPeriodPage
   const spaces = new Map([
+    [hiringChangePage, 0],
+    [tempTreatPage, 67],
+    [medicalCeilingPage, 1],
     [injuryPortal, 122],
     [strikePortal, 1],
     [slidePortal, 61],
@@ -189,9 +197,10 @@ export function restoreBreakTemplate(url: string, bytes: Buffer): Fingerprint | 
         : header,
     ) ||
     text.split(header).length !== 2 ||
-    text.split(mobile).length !== (senior ? 5 : 6) ||
-    text.split(br).length !== (senior ? 5 : 6) ||
+    text.split(mobile).length !== (shortTemplate ? 5 : 6) ||
+    text.split(br).length !== (shortTemplate ? 5 : 6) ||
     ((spaces > 0 ||
+      url === hiringChangePage ||
       url === reportingRules ||
       url === unpaidWageFaq ||
       url === injuryDeniedGuide ||
@@ -261,7 +270,7 @@ export const contactPages: ReadonlySet<string> = new Set([
   'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html',
 ])
 // These five archived pages contain a separate per-delivery decimal cache
-// value. Only the last, exact script URL was observed to vary. One page also
+// value. Only the last, exact script URL was observed to vary. Two pages also
 // switched between ns=1 and ns=2. Restore the archived values before the
 // secondary comparison, leaving the wire fingerprint and byte count intact.
 const cacheByPage = new Map([
@@ -271,6 +280,10 @@ const cacheByPage = new Map([
   ['https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028123/1036101/1006237.html', '1&cb=912468849'],
   ['https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html', '1&cb=1677036289'],
 ])
+const variableNamespace = new Set([
+  'https://www.city.hiroshima.lg.jp/faq/life/1001690/1002967.html',
+  'https://www.city.hiroshima.lg.jp/faq/zei/1002291/1028120/1028121/1003139.html',
+])
 export function restoreContactCache(url: string, bytes: Buffer) {
   const saved = cacheByPage.get(url)
   if (!saved) return bytes
@@ -278,7 +291,7 @@ export function restoreContactCache(url: string, bytes: Buffer) {
   const tail =
     /(<script type="text\/javascript" src="\/_Incapsula_Resource\?SWJIYLWA=719d34d31c8e3a6e6fffd425f7e032f3&ns=)([12])&cb=\d{1,12}(?=" async><\/script><\/body>\s*<\/html>\s*$)/
   const token = tail.exec(html)
-  if (!token || (token[2] !== saved[0] && !saved.startsWith('2&'))) return bytes
+  if (!token || (token[2] !== saved[0] && !variableNamespace.has(url))) return bytes
   if (html.split('/_Incapsula_Resource?').length !== 2) return bytes
   return Buffer.from(
     html.replace(tail, (_, prefix) => prefix + saved),

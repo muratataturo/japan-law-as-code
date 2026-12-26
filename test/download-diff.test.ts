@@ -43,6 +43,9 @@ import {
   deliveryOnly,
   compareDownload,
   seniorPage,
+  tempTreatPage,
+  medicalCeilingPage,
+  hiringChangePage,
   nhiPage,
   injuryDeniedGuide,
   injuryInsuranceGuide,
@@ -213,6 +216,8 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
     [dispatchedWork, '\r\n\r\n', 2],
     [recordProcedure, '', 2],
     [injuryInsuranceGuide, '', 1],
+    [medicalCeilingPage, '', 1],
+    [hiringChangePage, '', 0],
     [injuryWaitGuide, '', 0],
     [injuryPayGuide, '', 1],
     [injuryClaimPage, '', 5],
@@ -273,6 +278,15 @@ test('昼当番のFAQは既知の11か所のコメント以外に違いがない
   const expected = '<!--\r\n\r\n-->'.repeat(5) + '<!---->'.repeat(4) + '<p>休憩時間</p>' + '&#160;'.repeat(11)
   assert.deepEqual(restoreBreakTemplate(seniorPage, Buffer.from(senior)), fingerprint(Buffer.from(expected)))
   assert.equal(restoreBreakTemplate(seniorPage, Buffer.from(senior + '&nbsp;')), undefined)
+  const temp = senior + '&nbsp;'.repeat(56)
+  const template = (text: string) => restoreBreakTemplate(tempTreatPage, Buffer.from(text))
+  const target = fingerprint(Buffer.from(expected + '&#160;'.repeat(56)))
+  assert.deepEqual(template(temp), target)
+  assert.notDeepEqual(template(temp.replace('時間', '期間')), target)
+  assert.equal(template(temp + '&nbsp;'), undefined)
+  assert.equal(template(temp.slice(0, -6)), undefined)
+  assert.equal(template(alt + '&nbsp;'.repeat(67)), undefined)
+  assert.equal(restoreBreakTemplate(tempTreatPage + '?v=2', Buffer.from(temp)), undefined)
 })
 
 test('協会けんぽは末尾の配信識別値だけを区別し、金額や他の属性の変更を検出する', () => {
@@ -434,7 +448,10 @@ test('広島市5ページの既知の末尾タグに限り配信値を復元し�
     assert.notEqual(pinned, live)
     assert.equal(restored(url, head + script('7392104685') + end), pinned)
     assert.equal(restored(url, pinned), pinned)
-    assert.equal(restored(url, head + script('823', 2) + end) === pinned, url.endsWith('/1002967.html'))
+    assert.equal(
+      restored(url, head + script('823', 2) + end) === pinned,
+      url.endsWith('/1002967.html') || url.endsWith('/1003139.html'),
+    )
     for (const text of [
       live.replace('5月', '6月'),
       live + '追記',
@@ -594,6 +611,15 @@ test('警視庁の関連リンク欄だけを戻し、本文・外部リンク�
       undefined,
       restorePoliceLinks(url, bytes),
     )
+  const expiry = 'https://www.keishicho.metro.tokyo.lg.jp/menkyo/koshin/jisyu_hennou/shikko_kohu.html'
+  const proof = frame([
+    '<li class="pagelinkin"><a href="/menkyo/koshin/koshin/koshin02_2.html"> 申請用写真及び持参写真のご案内</a></li>',
+    '<li class="pagelinkin"><a href="/menkyo/koshin/koshin/disaster.html"> 令和2年7月豪雨により被災された方へ</a></li>',
+    '<li class="pagelinkin"><a href="/menkyo/koshin/koshin/koshin02.html"> 運転免許試験場での更新手続</a></li>',
+  ])
+  assert.deepEqual(restorePoliceLinks(expiry, live), fingerprint(proof))
+  assert.notDeepEqual(restorePoliceLinks(expiry, Buffer.from('追加' + live.toString())), fingerprint(proof))
+  assert.notDeepEqual(restorePoliceLinks(url, live), fingerprint(proof))
   assert.equal(compare(live), 'police-links')
   assert.equal(compare(frame(initial)), 'identical')
   for (const s of ['本文', '末尾', '<ul>', 'このページを見ている人'])
