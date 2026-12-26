@@ -46,7 +46,7 @@ test('索引は版・項・ルールを逆引きでき、本文を収録した�
   )
   assert.equal(paragraphs.get('labor.34.2')!.rules.length, 0)
   assert.ok(paragraphs.get('labor.41.1')!.examples.some((e) => e.id === 'break-nap'))
-  assert.deepEqual(paragraphs.get('labor.41.1')!.matrixRules, ['hours'])
+  assert.deepEqual(paragraphs.get('labor.41.1')!.matrixRules, ['hours', 'weekextra'])
 })
 
 test('条番号・枝番号・2桁の項・略称と本文を区別する', () => {

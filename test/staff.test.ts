@@ -482,9 +482,10 @@ const expected: [string[], string[]][] = [
     ['staff-loss', '@workpenalty', '@cancellation'],
   ],
   [
-    ['残業', '残業について教えてください', '残業時間', '時間外の仕事'],
+    ['残業', '残業について教えてください', '時間外の仕事'],
     ['@overtime', '@premium', 'labor-hotline'],
   ],
+  [['残業時間'], ['@weekextra', '@paymonth', '@premium', '@overtime']],
   [
     ['退職', '退職手続き', '仕事を辞めるとき', '退職の手続', '会社を退職するとき'],
     ['own-resignation', 'leave-timing', '@finalpay', 'retire-terms', 'notice-arrival', '@exitproof'],
@@ -534,7 +535,7 @@ test('論点が分からない短い相談。どの選択肢からも表示ど�
       }
     }
   }
-  assert.equal(n, 38)
+  assert.equal(n, 42)
 })
 test('十の案内の見出し・注記・公的資料は保存した案内と一致し、別の職場の例を混ぜたら止める', async () => {
   assert.equal(Object.keys(staffAdvice).length, 10)
