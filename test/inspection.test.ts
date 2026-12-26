@@ -79,11 +79,11 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       }
     }
   }
-  assert.deepEqual(totals, { receipt: 2935, input: 395, combination: 62, choice: 15 })
+  assert.deepEqual(totals, { receipt: 2956, input: 400, combination: 65, choice: 15 })
   assert.deepEqual(totals, recording.totals)
   assert.deepEqual(
     { turns, reviewed, missing, early, omitted },
-    { turns: 8517, reviewed: 630, missing: 373, early: 43, omitted: 76 },
+    { turns: 8677, reviewed: 632, missing: 375, early: 43, omitted: 76 },
   )
 })
 
