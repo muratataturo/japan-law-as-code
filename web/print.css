@@ -182,4 +182,27 @@
       margin-top: 6pt;
     }
   }
+  /* A comparison with eight or more inputs needs the whole width for
+     its heading. Keep all source URLs, notes, table rows and digest. */
+  .print-sheet:has(thead + tbody tr:nth-child(9)) {
+    & .sheet-title {
+      column-gap: 7pt;
+      margin-block: 5pt 3pt;
+    }
+    & .sheet-title h2 {
+      font-size: 17pt;
+    }
+    & .sheet-outcome {
+      margin-bottom: 5pt;
+    }
+    & .sheet-values {
+      gap: 1pt 8pt;
+    }
+    & :is(th, td) {
+      padding-block: 1.25pt;
+    }
+    & .sheet-verify {
+      margin-top: 5pt;
+    }
+  }
 }

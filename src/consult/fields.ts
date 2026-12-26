@@ -145,6 +145,19 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     (rule.id === 'jobexit' || rule.id === 'hireout' || value === 'review')
   )
     cleared.push('eventDay')
+  if (rule.id === 'paymonth' && (key === 'basis' || key === 'work')) {
+    // Changing the set of shifts also changes which late hours are the
+    // overlap. Keep a proposed count only while its scope stays the same.
+    const other = rule.inactive?.(facts) ?? []
+    if (
+      key === 'work' &&
+      (changed ||
+        other.some((k) => (k === 'overtimeMinutes' || k === 'holidayMinutes') && Number(facts[k]) > 0)) &&
+      Object.hasOwn(facts, 'nightMinutes')
+    )
+      cleared.push('nightMinutes')
+    for (const k of other) if (Object.hasOwn(facts, k)) cleared.push(k)
+  }
   if (
     ticketIds.has(rule.id) ||
     copiesIds.has(rule.id) ||

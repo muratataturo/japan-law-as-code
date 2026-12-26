@@ -1,3 +1,5 @@
+import { payFigure } from '../src/rules/month-premium.ts'
+
 // A field name is local to a rule. For example, required can be a duration,
 // a number of qualifying months, or a decision about an obligation. This
 // catalogue also drives the printed report and before/after comparisons.
@@ -46,6 +48,7 @@ type Unit =
   | '超過率'
   | '十分の一円'
   | '一万分の一円'
+  | '端数処理前'
   | '時間額'
   | '日付'
   | '月'
@@ -387,6 +390,19 @@ const amounts: Record<string, Row> = {
     sibling: ['年長のきょうだい枠', '条件'],
   },
   childdrop: { first: ['減額の開始月', '月分'] },
+  paymonth: {
+    addition: ['月給への加算', '円'],
+    additionRatio: ['月給への加算', '端数処理前'],
+    premiumPay: ['割増分だけ', '円'],
+    premiumPayRatio: ['割増分だけ', '端数処理前'],
+    grossPay: ['通常分を含む対象時間の賃金', '円'],
+    grossPayRatio: ['通常分を含む対象時間の賃金', '端数処理前'],
+    hourly: ['通常の1時間分', '円'],
+    hourlyRatio: ['通常の1時間分', '端数処理前'],
+    first: ['月60時間以内の法定時間外', '分'],
+    over: ['月60時間を超えた分', '分'],
+    duration: ['対象の合計時間', '分'],
+  },
   medcost: { deduction: ['通常の所得控除額', '円'] },
   mednet: {
     offset: ['医療費から引く給付', '円'],
@@ -880,12 +896,19 @@ export function metricUnit(rule: string, key: string) {
 }
 export function compareAmount(rule: string, key: string) {
   const unit = metricUnit(rule, key)
-  return unit && !['条', '項', '条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字'].includes(unit)
+  return (
+    unit &&
+    !['条', '項', '条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字', '端数処理前'].includes(unit)
+  )
 }
 const format = (n: number) => n.toLocaleString('ja-JP')
 export function metricValue(rule: string, key: string, val: unknown): string {
   const unit = metricUnit(rule, key)
   const s = String(val)
+  if (unit === '端数処理前' && /^\d+\/[1-9]\d*$/.test(s)) {
+    const [n, d] = s.split('/').map(Number)
+    if (Number.isSafeInteger(n) && Number.isSafeInteger(d)) return payFigure(n, d) + '（端数処理前）'
+  }
   if (unit === '銭' && typeof val === 'number')
     return format(Math.floor(val / 100)) + '円' + (val % 100 ? String(val % 100).padStart(2, '0') + '銭' : '')
   if (rule === 'resplace' && key === 'incomeYear') return s + '年'

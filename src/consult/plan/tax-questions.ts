@@ -146,7 +146,9 @@ export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
     .split(/[。!?;]/)
     .map((s) => (compareLocalRate(s) ? s : separateTaxRequests(s)))
     .join('。')
-    .split(/[。!?;]|それと|それから|、(?:あと|また|一方|別に)|(?:別件|別の質問)(?:で)?[、,]?/)
+    .split(
+      /[。!?;]|それと|それから|[、,](?=(?:法定)?(?:時間外労働|休日労働|深夜労働|残業代|割増賃金)(?:の(?:定義|意味|額|金額|計算)|とは|について))|、(?:あと|また|一方|別に)|(?:別件|別の質問)(?:で)?[、,]?/,
+    )
     .filter(Boolean)
   if (
     clauses.some(paymentTopic) &&

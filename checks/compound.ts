@@ -2302,6 +2302,263 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const payMonthExamples: ConsultExample[] = [
+  {
+    question: '年収5,000万円のそれぞれの税金と月給制の残業代の金額を試算したい',
+    expected: ['salary', 'paymonth'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '月給24万円、年間所定1,920時間、法定時間外1時間、深夜1時間の残業代はいくら？年収5000万の所得税と住民税も教えて',
+    expected: ['paymonth', 'salary'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: 240000,
+        monthMinutes: null,
+        yearMinutes: 115200,
+        overtimeMinutes: 60,
+        holidayMinutes: null,
+        nightMinutes: 60,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '月給制の残業代の金額と割増率をそれぞれ確認したい',
+    expected: ['paymonth', 'premium'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+      premium: { band: null, night: null },
+    },
+  },
+  {
+    question: '月給制の法定休日手当はいくら？法定休日は週に何日必要？',
+    expected: ['paymonth', 'dayoff'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+      dayoff: { daysOff: null, cycle: null },
+    },
+  },
+  {
+    question: '36協定の残業上限と月給制の残業代はいくらになるか知りたい',
+    expected: ['overtime', 'paymonth'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '月給の最低賃金を確認して、月給制の残業代も試算したい',
+    expected: ['wage-conversion', 'paymonth'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '時間外労働とは何ですか？月給で残業代を計算したい',
+    expected: ['hours', 'paymonth'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+      hours: { longest: null, weekly: null, applicability: null },
+    },
+  },
+  {
+    question: '月給17万円、所定170時間、所定内の深夜10時間。深夜手当を計算して。深夜の割増率も教えて',
+    expected: ['paymonth', 'premium'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: 170000,
+        monthMinutes: 10200,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: 600,
+      },
+      premium: { band: null, night: null },
+    },
+  },
+  {
+    question: '月給制の割増賃金の金額を計算したい。休憩は何分必要？',
+    expected: ['paymonth', 'break'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '有給休暇の付与日数と月給制の残業代の金額を試算',
+    expected: ['leave', 'paymonth'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '月給制の残業代を計算して。医療費控除額も知りたい',
+    expected: ['paymonth', 'medcost'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '月給制の休日出勤手当を試算。自転車の青切符は何歳から？',
+    expected: ['paymonth', 'blueticket'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+  },
+  {
+    question: '時間外労働と休日労働はどう違いますか',
+    expected: ['hours', 'dayoff'],
+    fields: {
+      hours: { longest: null, weekly: null, applicability: null },
+      dayoff: { daysOff: null, cycle: null },
+    },
+  },
+  {
+    question: '休日労働とは何ですか。時間外労働の上限と残業代の割増率も知りたい',
+    expected: ['dayoff', 'overtime', 'premium'],
+    fields: { dayoff: { daysOff: null, cycle: null }, premium: { band: null, night: null } },
+  },
+  {
+    question: '年収5000万円の所得税と住民税、時間外労働の定義、休日労働の定義を教えて',
+    expected: ['salary', 'hours', 'dayoff'],
+    fields: {
+      hours: { longest: null, weekly: null, applicability: null },
+      dayoff: { daysOff: null, cycle: null },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '年収5000万の税金、月給制の残業代の金額、医療費控除額を別々に計算して',
+    expected: ['salary', 'paymonth', 'medcost'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '月給制の残業代を試算したい。退職後も労災の給付を受けられる？',
+    expected: ['paymonth', 'accassist'],
+    fields: {
+      paymonth: {
+        basis: null,
+        work: null,
+        basePay: null,
+        monthMinutes: null,
+        yearMinutes: null,
+        overtimeMinutes: null,
+        holidayMinutes: null,
+        nightMinutes: null,
+      },
+      accassist: { difficulty: 'retired' },
+    },
+  },
+]
 export const expenseExamples: ConsultExample[] = [
   {
     question:
@@ -10187,6 +10444,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...payMonthExamples,
   ...expenseExamples,
   ...wardenExamples,
   ...tickettimeExamples,

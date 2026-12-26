@@ -4651,4 +4651,97 @@ theorem med_paid_diff (l a u : Nat) : medPaid l a u - a = u := by
   simp [medPaid]
 theorem med_paid_sample : medPaid 176584 153300 13560 = 166860 := by decide
 
+-- 月給制。確定した同一月の時間区分を分単位で受け取る。
+-- payUnits counts percentage points × minutes. The split is before
+-- multiplying by pay or dividing by the schedule; no rounding is needed.
+def payFirst (t : Nat) := min t 3600
+def payOver (t : Nat) := t - 3600
+def payUnits (t h n : Nat) :=
+  25 * payFirst t + 50 * payOver t + 35 * h + 25 * n
+def payGross (t h n : Nat) := 100 * (t + h) + payUnits t h n
+def payScale (annual : Bool) := if annual then 12 else 1
+def payNumerator (b : Nat) (annual : Bool) (u : Nat) := b * payScale annual * u
+
+theorem pay_split (t : Nat) : payFirst t + payOver t = t := by
+  unfold payFirst payOver
+  omega
+
+theorem pay_boundary (t : Nat) : payOver t = 0 ↔ t ≤ 3600 := by
+  unfold payOver
+  omega
+
+theorem pay_by_bands (t h n : Nat) :
+    payGross t h n = 125 * payFirst t + 150 * payOver t + 135 * h + 25 * n := by
+  have := pay_split t
+  unfold payGross payUnits
+  omega
+
+theorem pay_before_hour60 (t h n : Nat) (a : t < 3600) :
+    payGross (t+1) h n = payGross t h n + 125 := by
+  unfold payGross payUnits payFirst payOver
+  omega
+
+theorem pay_after_hour60 (t h n : Nat) (a : t ≥ 3600) :
+    payGross (t+1) h n = payGross t h n + 150 := by
+  unfold payGross payUnits payFirst payOver
+  omega
+
+theorem pay_holiday_separate (t h n k : Nat) :
+    payGross t (h+k) n = payGross t h n + 135*k := by
+  unfold payGross payUnits
+  omega
+
+theorem pay_night_increment (t h n k : Nat) :
+    payGross t h (n+k) = payGross t h n + 25*k := by
+  unfold payGross payUnits
+  omega
+
+theorem pay_holiday_night (t h n k : Nat) :
+    payGross t (h+k) (n+k) = payGross t h n + 160*k := by
+  unfold payGross payUnits
+  omega
+
+theorem pay_late_night (t h n k : Nat) (a : 3600 ≤ t) :
+    payGross (t+k) h (n+k) = payGross t h n + 175*k := by
+  unfold payGross payUnits payFirst payOver
+  omega
+
+theorem pay_inside (n : Nat) : payUnits 0 0 n = 25*n := by
+  unfold payUnits payFirst payOver
+  omega
+
+theorem pay_bounds (t h n : Nat) (a : n ≤ t + h) :
+    125*(t+h) ≤ payGross t h n ∧ payGross t h n ≤ 175*(t+h) := by
+  have := pay_split t
+  unfold payGross payUnits
+  omega
+
+theorem pay_annual_equivalent (b m u : Nat) :
+    payNumerator b true u * (100*m) = payNumerator b false u * (100*(12*m)) := by
+  simp [payNumerator,payScale]
+  <;> ac_rfl
+
+theorem pay_no_intermediate_rounding (b m u : Nat) (annual : Bool) (a : 0 < m) :
+    let v := payNumerator b annual u
+    (100*m) * (v / (100*m)) + v % (100*m) = v ∧ v % (100*m) < 100*m := by
+  exact ⟨Nat.div_add_mod _ _,Nat.mod_lt _ (by omega)⟩
+
+theorem pay_safe_integer (b u : Nat) (annual : Bool)
+    (a : b ≤ 50000000) (c : u ≤ 175*44640) :
+    payNumerator b annual u < 9007199254740992 := by
+  have k : payScale annual ≤ 12 := by cases annual <;> decide
+  calc
+    payNumerator b annual u ≤ 50000000 * 12 * (175*44640) :=
+      Nat.mul_le_mul (Nat.mul_le_mul a k) c
+    _ < 9007199254740992 := by decide
+
+theorem pay_gifu_recompute :
+    payNumerator 170000 false (payGross 600 0 0) / (100 * 10200) = 12500 := by decide
+theorem pay_gifu_discrepancy :
+    payNumerator 170000 false (payGross 600 0 0) ≠ 10000 * (100 * 10200) := by decide
+theorem pay_gifu_night :
+    payNumerator 170000 false (payUnits 0 0 600) / (100 * 10200) = 2500 := by decide
+theorem pay_kawasaki :
+    payNumerator 240000 true (payGross 60 0 60) / (100 * 115200) = 2250 := by decide
+
 end JapanLaw

@@ -1,4 +1,5 @@
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
+import { workTimeRequest } from '../../router/work-time.ts'
 import { staffRequests } from '../../router/staff.ts'
 import { mynaIntent } from '../../router/myna.ts'
 import { debtSupport, shopIssue } from '../../router/consumer-safety.ts'
@@ -90,7 +91,8 @@ const supplements: Record<string, RegExp> = {
   amendment: /改憲/,
 }
 const severanceNotice = '退職金や離職票の手続は対象外です。'
-const overtimeNotice = '残業代・割増賃金の金額は計算できません。法定の割増率は勤務の区分から確認できます。'
+const overtimeNotice =
+  '残業代・割増賃金の金額は一般の月給制で試算できます。賃金の形態が異なる場合は勤務の区分から法定の割増率を確認してください。'
 const noticePatterns: [RegExp, string][] = [
   [/残業(?:代|手当)(?!の?割増率|は何[%割倍])|割増賃金(?!率|の率|は何[%割倍])|休日出勤手当/, overtimeNotice],
   [
@@ -608,6 +610,14 @@ export function topicsFor(question: string): Intake {
     const i = notices.indexOf(severanceNotice)
     if (i >= 0) notices.splice(i, 1)
   }
+  const time = workTimeRequest(s)
+  for (const id of time.remove) if (topics.delete(id)) withheld.push(id)
+  for (const [id, word] of time.rules) if (!topics.has(id)) topics.set(id, word)
+  if (
+    (topics.has('paymonth') || [...time.guides].some((k) => k !== 'shift-leave')) &&
+    notices.includes(overtimeNotice)
+  )
+    notices.splice(notices.indexOf(overtimeNotice), 1)
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {

@@ -17,6 +17,14 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  paymonth: {
+    basePay: [170000, 240000, 300000, 400000, 500000],
+    monthMinutes: [9000, 9600, 10080, 10200],
+    yearMinutes: [108000, 115200, 120000, 124800],
+    overtimeMinutes: [0, 600, 1200, 2700, 3600, 3900],
+    holidayMinutes: [0, 240, 480, 960],
+    nightMinutes: [0, 60, 120, 300, 600],
+  },
   medcost: {
     netMedical: [0, 90000, 100000, 150000, 180000, 300000],
     incomeTotal: [1000000, 1500000, 2000000, 3000000, 5000000],

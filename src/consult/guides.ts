@@ -19,6 +19,8 @@ import { residentCaseView } from './resident-case-views.ts'
 import { initialIssue } from './street-requests.ts'
 import { initialOffice } from './road-infrastructure.ts'
 import { roadAdvice, roadAnswers, type RoadGuideKey } from './road-guides.ts'
+import { workTimeRequest, type TimeGuide } from '../router/work-time.ts'
+import { timeGuides } from './time-guides.ts'
 import { portalGuides, portalRequest, transferUpdate, type PortalKey } from './portal-guides.ts'
 import { volumes } from './articles.ts'
 import { ownForeignStatus, relativeAbroad } from './plan/context-goals.ts'
@@ -68,6 +70,7 @@ export type Guide = Guidance & {
 } & (
     | { id: string; topic: RegExp; goal: RegExp; exclude?: RegExp; excludeClause?: RegExp }
     | { id: 'resident-post' | 'resident-common-life' | 'resident-income-words'; explanation: true }
+    | { id: TimeGuide; time: true }
     | { id: PortalKey; portal: true }
     | { id: ExpenseAdvice; expense: true }
     | { id: PensionGuideKey; pension: true }
@@ -96,6 +99,7 @@ const paid = /年次有給休暇|有給休暇|年休|有休|有給(?!の?扱い)
 const move = /転出届|転入届|転居届|引っ?越し|転[入出居].{0,10}手続/
 export const guides: Guide[] = [
   ...consumerGuides,
+  ...timeGuides,
   ...portalGuides,
   {
     id: 'emergency-119',
@@ -416,7 +420,10 @@ export function guidesFor(text: string) {
   const records = enrollmentGuides(q)
   const schedule = pensionPeriod(q)
   const portal = portalRequest(q)
+  const times = workTimeRequest(q).guides
   const matched = guides.filter((g) => {
+    if ('time' in g) return times.has(g.id)
+    if (g.id === 'leave-timing' && times.has('shift-leave') && !/退職|時季変更/.test(q)) return false
     if ('portal' in g) return portal.has(g.id)
     if ('expense' in g) return expenses.guides.has(g.id)
     if (

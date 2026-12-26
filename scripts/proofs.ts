@@ -1664,6 +1664,34 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'paymonth': {
+      equal(raw.length, 15)
+      const [year, b, m, k, t, h, n, first, over, duration, hour, premium, gross, addition, den] =
+        raw.map(Number)
+      const d = decide(kind, {
+        basis: year ? 'year' : 'month',
+        basePay: b,
+        [year ? 'yearMinutes' : 'monthMinutes']: m,
+        work: ['extra', 'holiday', 'mixed', 'night'][k],
+        ...(k === 0 || k === 2 ? { overtimeMinutes: t } : {}),
+        ...(k === 1 || k === 2 ? { holidayMinutes: h } : {}),
+        nightMinutes: n,
+      })
+      equal(d.status, 'calculated')
+      const values: Record<string, string | number> = { first, over, duration }
+      for (const [key, num, divisor] of [
+        ['addition', addition, den],
+        ['premiumPay', premium, den],
+        ['grossPay', gross, den],
+        ['hourly', hour, m],
+      ] as const) {
+        const q = BigInt(num) / BigInt(divisor)
+        if (q * BigInt(divisor) === BigInt(num)) values[key] = Number(q)
+        else values[key + 'Ratio'] = num + '/' + divisor
+      }
+      assert.deepEqual(d.values, values, line)
+      break
+    }
     case 'medcost': {
       const d = decide(kind, { applicability, netMedical: x, incomeTotal: y })
       equal(d.status, z ? 'calculated' : 'review')
@@ -3269,6 +3297,7 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.paymonth, 6 * 5 * (10 * 7 + 5))
   assert.equal(counts.medcost, 16 * 12)
   assert.equal(counts.mednet, 8 * 9 * 6)
   assert.equal(counts.mednotice, 8 * 9 * 6 + 1)

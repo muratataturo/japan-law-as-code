@@ -2031,6 +2031,22 @@
     "title": "宮城県　在職中と退職後の競業避止義務",
     "url": "https://www.pref.miyagi.jp/site/soudannqa/soudan10-2.html"
   },
+  "payMonth": {
+    "title": "鹿児島労働局 Q8　月給制の割増賃金の計算方法",
+    "url": "https://jsite.mhlw.go.jp/kagoshima-roudoukyoku/yokuaru_goshitsumon/kyushokuchu/0308.html"
+  },
+  "payRates": {
+    "title": "神奈川労働局　割増賃金の計算方法と賃金の範囲（PDF）",
+    "url": "https://jsite.mhlw.go.jp/kanagawa-roudoukyoku/content/contents/001107232.pdf"
+  },
+  "payFractions": {
+    "title": "厚生労働省　残業代、割増の基礎と月単位の端数処理",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/chingin/q3.html"
+  },
+  "leaveShift": {
+    "title": "厚生労働省　年休の付与とシフト制での取得",
+    "url": "https://www.check-roudou.mhlw.go.jp/qa/roudousya/yukyu/q1.html"
+  },
   "workExamples": {
     "title": "和歌山労働局　勤務中の損害、賃金・賞与、労働時間と労災の例",
     "url": "https://jsite.mhlw.go.jp/wakayama-roudoukyoku/yokuaru_goshitsumon/shurouchu.html"

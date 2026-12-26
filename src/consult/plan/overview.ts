@@ -553,16 +553,18 @@ const notes: Record<string, Overview> = {
     'labor.65.2',
   ],
   hours: [
-    '原則は休憩を除いて1日8時間・週40時間です。変形制や一部の事業場の特例などは別に確認します。日と週の超過分が重なる場合、単純に合計しません。',
+    '法定時間外労働は、休憩を除き原則1日8時間・週40時間のいずれかを超えて働くことです。所定7時間の日に8時間働いても、週の枠内ならその1時間は法定内の残業です。重なる超過分は二重に数えません。変形制・特例等は別途確認します。',
     'labor.32.1',
     'labor.32.2',
     'workrules.25_2.1',
   ],
   dayoff: [
-    '休日は原則毎週1日以上です。就業規則などで4週間の起算日を明らかにして4週間に4日以上の休日を与える方法もあります。',
+    '休日労働は、法律上確保する休日に働くことです。原則毎週1日以上、起算日を定めた4週4日制なら4週間で4日以上が必要です。会社が決めた休日や祝日がすべて法定休日になるわけではありません。法定休日以外でも時間外や深夜の割増が生じることがあります。',
     'labor.35.1',
     'labor.35.2',
     'workrules.12_2.2',
+    'labor.37.1',
+    'labor.37.4',
   ],
   overtime: [
     '一般の36協定の時間外労働は原則月45時間・年360時間が限度です。3か月超の1年単位の変形制では月42時間・年320時間です。特別条項等は別に確認します。',
@@ -987,6 +989,17 @@ const notes: Record<string, Overview> = {
     'childPay.9.3',
     'childPayRules.3.1',
     'childPayRules.1_3_2.2',
+  ],
+  paymonth: [
+    '月給を所定時間で割り、時間外は通常分の1.25倍、月60時間を超える部分は1.5倍、法定休日は1.35倍で計算します。深夜は通常分の0.25倍を加算します。所定内深夜は通常分が月給に含まれます。',
+    'labor.37.1',
+    'premium.body.1',
+    'labor.37.4',
+    'labor.37.5',
+    'workrules.19.1',
+    'workrules.20.1',
+    'workrules.20.2',
+    'workrules.21.1',
   ],
   medcost: [
     '通常の控除は補てん後の対象医療費から、総所得金額等の5％と10万円の少ない方を引き、上限200万円です。還付額とは異なります。',
@@ -2087,7 +2100,7 @@ export function showPrinciple(text: string, id: string) {
   )
     return true
   if (id === 'licshow' && /アプリ|暗証番号|専用端末/.test(text)) return true
-  if (id === 'premium' && /深夜|夜勤/.test(text)) return true
+  if (['hours', 'dayoff', 'premium'].includes(id)) return true
   if (['resplace', 'resbill', 'respay', 'respension', 'resexit', ...collectionIds].includes(id)) return true
   if (['legalcare', 'carepriority', 'assetlimit', 'splitlimit', 'jointcare'].includes(id)) return true
   if (
