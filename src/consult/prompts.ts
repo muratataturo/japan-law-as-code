@@ -783,6 +783,16 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '上の子の自立などで実際に減額となり、理由が生じた日も確認済みですか？',
     changedOn: '支給元に確認した、減額の理由が発生した日はいつですか？',
   },
+  paymonth: {
+    basis: '割増の基礎になる月給と、所定時間の数え方を確認できますか？',
+    work: 'どの時間の賃金を月給に加えますか？',
+    basePay: '割増の基礎に入る月給はいくらですか？',
+    monthMinutes: '毎月の所定労働時間は何時間ですか？',
+    yearMinutes: '年間の所定労働時間は何時間ですか？',
+    overtimeMinutes: 'その月の法定時間外労働は合計何時間ですか？',
+    holidayMinutes: 'その月の法定休日に何時間働きましたか？',
+    nightMinutes: '今回の対象のうち、深夜に働いたのは何時間ですか？',
+  },
   medcost: {
     applicability: '対象年・支払者と補てんを確認しましたか？',
     netMedical: '補てん後の対象医療費は年間いくらですか？',

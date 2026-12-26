@@ -33,6 +33,7 @@ import { minutes, yen } from '../router/inputs.ts'
 import { calendar } from './dates.ts'
 import { smallNumbers } from './numbers.ts'
 import { japanDay, optionsFor } from './options.ts'
+import { payMinutes, payReplies, payYen } from './pay-inputs.ts'
 import { yenAmount } from './plan/salary-input.ts'
 import { parsePercent } from './percent.ts'
 
@@ -124,6 +125,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
+      payReplies[rule.id + '.' + key] ??
       expenseReplies[rule.id + '.' + key] ??
       wardenReplies[rule.id + '.' + key] ??
       ticketReplies[rule.id + '.' + key] ??
@@ -214,6 +216,23 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     )
       s = s.replace(/^(?:1週間に|週に?|週の所定労働時間は?)(?=\d+時間)/, '')
     if (rule.id === 'jobcover' && key === 'prospect') s = s.replace(/日間$/, '日')
+    if (rule.id === 'paymonth') {
+      if (key === 'basePay') s = s.replace(/^(?:割増の基礎は?|算入額|月給)(?:は|が|:)?/, '')
+      if (key === 'basePay' && /^\d+\.\d+万円?$/.test(s)) {
+        const n = payYen(s)
+        if (n !== undefined) s = String(n)
+      }
+      if (unit === '分') {
+        if (key === 'nightMinutes') s = s.replace(/^深夜(?:労働|勤務|分)?(?:は|が|:)?/, '')
+        if (key === 'holidayMinutes') s = s.replace(/^法定休日(?:労働|出勤)?(?:は|が|:)?/, '')
+        if (key === 'overtimeMinutes') s = s.replace(/^法定時間外(?:労働)?(?:は|が|:)?/, '')
+        if (key === 'yearMinutes') s = s.replace(/^年間(?:の?所定(?:労働)?時間)?(?:は|が|:)?/, '')
+        if (key === 'monthMinutes') s = s.replace(/^(?:毎月の?|月の?)?(?:所定(?:労働)?時間)(?:は|が|:)?/, '')
+        if (/^(?:なし|無し|ない|ゼロ|ありません)$/.test(s)) s = '0'
+        const n = payMinutes(s)
+        if (n !== undefined) s = String(n)
+      }
+    }
     if (rule.id === 'break') {
       if (key === 'work') {
         if (/週/.test(s)) return fail('休憩を除いた1日分の実働時間を「8時間」のように入力してください。')

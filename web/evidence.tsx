@@ -99,7 +99,7 @@ export function ExampleAudit({ example: e, altered }: { example: Example; altere
         ) : matches ? (
           <>
             <Check size={15} />
-            期待値と一致
+            {e.id === 'paymonth-gifu-expression' ? '再計算と一致' : '期待値と一致'}
           </>
         ) : (
           '期待値と不一致'

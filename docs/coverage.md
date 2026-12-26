@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　356ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　357ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3407 件のうち、出典付きは 834 件です。公的設例 60 件、公的資料を基に設定した例 719 件、公表事例を再構成した例 55 件に分かれます。残り 2573 件は独自に作成しました。出典と補足資料は計 393 点です。
-- 収録した 2518 項のうち 1150 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,199,312 件には、項目の欠落 23,909 件、入力エラー 263,604 件、個別確認 446,626 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 710 件です。TypeScript との比較は 2,768,011 行、延べ 3,009,294 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 673 種類中 673 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3436 件のうち、出典付きは 838 件です。公的設例 61 件、公的資料を基に設定した例 722 件、公表事例を再構成した例 55 件に分かれます。残り 2598 件は独自に作成しました。出典と補足資料は計 397 点です。
+- 収録した 2521 項のうち 1153 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,305,713 件には、項目の欠落 24,485 件、入力エラー 301,345 件、個別確認 447,346 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 728 件です。TypeScript との比較は 2,770,261 行、延べ 3,011,544 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 694 種類中 694 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -40,6 +40,7 @@
 | [横になれる休養室・休養所の設置人数](https://muratataturo.github.io/japan-law-as-code/#rule/liespace) | [労働安全衛生規則第618条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.618.1) | [3 / 17](#liespace) | [3,682](https://muratataturo.github.io/japan-law-as-code/#results/rule/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/liespace) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/liespace) |
 | [勤務中に仮眠や睡眠を取るための設備](https://muratataturo.github.io/japan-law-as-code/#rule/napspace) | [労働安全衛生規則第616条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.616.1) | [2 / 10](#napspace) | [21](https://muratataturo.github.io/japan-law-as-code/#results/rule/napspace) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/napspace) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/napspace) |
 | [立ち仕事の途中で座るためのいす](https://muratataturo.github.io/japan-law-as-code/#rule/standseat) | [労働安全衛生規則第615条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyRules.615.1) | [1 / 9](#standseat) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/standseat) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/standseat) |
+| [月給制の残業代・休日と深夜の割増賃金](https://muratataturo.github.io/japan-law-as-code/#rule/paymonth) | [労働基準法第37条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.37.1) | [4 / 29](#paymonth) | [106,401](https://muratataturo.github.io/japan-law-as-code/#results/rule/paymonth) | [21](https://muratataturo.github.io/japan-law-as-code/#results/mutations/paymonth) | [18](https://muratataturo.github.io/japan-law-as-code/#results/proofs/paymonth) |
 | [倒産時の未払賃金立替払の対象](https://muratataturo.github.io/japan-law-as-code/#rule/fundcase) | [賃金の支払の確保等に関する法律第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageSecurity.7.1) | [1 / 9](#fundcase) | [90](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundcase) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundcase) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundcase) |
 | [事実上の倒産と中小企業の範囲](https://muratataturo.github.io/japan-law-as-code/#rule/fundsize) | [賃金の支払の確保等に関する法律施行令第2条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.2.2) | [1 / 7](#fundsize) | [46,242](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundsize) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundsize) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundsize) |
 | [立替払の対象になる退職時期](https://muratataturo.github.io/japan-law-as-code/#rule/fundend) | [賃金の支払の確保等に関する法律施行令第3条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/wageBankruptcy.3.1) | [1 / 9](#fundend) | [32,386](https://muratataturo.github.io/japan-law-as-code/#results/rule/fundend) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/fundend) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/fundend) |
@@ -1441,6 +1442,18 @@
 - 生成方法　通知に載る額が実額より多い・同じ・少ない場合、通知外の支出と実額だけを集計する
 - 各区分の件数と先頭の入力　[計算結果 2,197](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/2956)　[個別確認 2,744](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/5489)　[情報不足 3,295](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/1)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/mednotice/8234)
 - Lean 照合 433 回　[med_paid_independent](../proofs/JapanLaw.lean#L4648)　[med_paid_diff](../proofs/JapanLaw.lean#L4650)　[med_paid_sample](../proofs/JapanLaw.lean#L4652)
+
+### paymonth
+
+**月給制の残業代・休日と深夜の割増賃金**　[実装](../src/rules/month-premium.ts#L48)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/labor.37.1)　[e-Gov](https://laws.e-gov.go.jp/law/322AC0000000049/20260717_508AC0000000060)　[一覧へ](#ルールから探す)
+
+一般の月給制で、同じ1か月の法定最低率による試算です。所定内深夜だけの場合は通常分を月給に含めます。法定内残業、固定残業代、複数の賃金形態、代替休暇、上乗せや支払済み額は含めません。
+
+- 公開ログ 29件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/paymonth-gifu-expression)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/paymonth-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/paymonth-excess)
+- 出典付きの例　[所定時間の中で深夜に10時間　通常分は月給に含む](https://muratataturo.github.io/japan-law-as-code/#logs/public/paymonth-gifu-night)　[参照資料](https://jsite.mhlw.go.jp/gifu-roudoukyoku/content/contents/001321035.pdf#page=34)
+- 生成方法　20分の1単位で通常分込みの金額を先に求め、通常分を引き算。年・月、4区分、月60時間前後、深夜の重なり、入力欠落と保留を独立に照合
+- 各区分の件数と先頭の入力　[計算結果 67,364](https://muratataturo.github.io/japan-law-as-code/#probe/paymonth/1)　[個別確認 720](https://muratataturo.github.io/japan-law-as-code/#probe/paymonth/105063)　[情報不足 576](https://muratataturo.github.io/japan-law-as-code/#probe/paymonth/105031)　[入力エラー 37,741](https://muratataturo.github.io/japan-law-as-code/#probe/paymonth/3)
+- Lean 照合 2,250 回　[pay_split](../proofs/JapanLaw.lean#L4665)　[pay_boundary](../proofs/JapanLaw.lean#L4669)　[pay_by_bands](../proofs/JapanLaw.lean#L4673)　[pay_before_hour60](../proofs/JapanLaw.lean#L4679)　[pay_after_hour60](../proofs/JapanLaw.lean#L4684)　[pay_holiday_separate](../proofs/JapanLaw.lean#L4689)　[pay_night_increment](../proofs/JapanLaw.lean#L4694)　[pay_holiday_night](../proofs/JapanLaw.lean#L4699)　[pay_late_night](../proofs/JapanLaw.lean#L4704)　[pay_inside](../proofs/JapanLaw.lean#L4709)　[pay_bounds](../proofs/JapanLaw.lean#L4713)　[pay_annual_equivalent](../proofs/JapanLaw.lean#L4719)　[pay_no_intermediate_rounding](../proofs/JapanLaw.lean#L4724)　[pay_safe_integer](../proofs/JapanLaw.lean#L4729)　[pay_gifu_recompute](../proofs/JapanLaw.lean#L4738)　[pay_gifu_discrepancy](../proofs/JapanLaw.lean#L4740)　[pay_gifu_night](../proofs/JapanLaw.lean#L4742)　[pay_kawasaki](../proofs/JapanLaw.lean#L4744)
 
 ### ticketdays
 

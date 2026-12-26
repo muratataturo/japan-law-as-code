@@ -1,3 +1,4 @@
+import { PayMethod } from './month-pay.tsx'
 import { StepsAnswer, StepsBody, hasSteps, hasPoints } from './trade.tsx'
 import { ClaimReview } from './life.tsx'
 import { claimForms, type ClaimPlan } from '../../src/consult/life-guides.ts'
@@ -115,6 +116,15 @@ function WorkPreparation({ name }: { name: WorkList }) {
   )
 }
 function Answer({ topic, office }: { topic: Guide; office: OfficeState }) {
+  if (topic.id === 'pay-month') return <PayMethod answer={topic.answer} />
+  if ('time' in topic)
+    return (
+      <>
+        {topic.answer.split('\n').map((s) => (
+          <p key={s}>{s}</p>
+        ))}
+      </>
+    )
   if (topic.id === 'portal-expense' || topic.id === 'etax-receipt') return <ServiceEvidence topic={topic} />
   if (hasServiceUpdate(topic)) return <ServiceUpdate topic={topic} />
   if (topic.id === 'expense-covered') return <ExpenseExamples intro={topic.answer} />
@@ -479,6 +489,7 @@ export function GuideList({
     items.length > 1 &&
     items.every(
       (g) =>
+        'time' in g ||
         'portal' in g ||
         hasServiceUpdate(g) ||
         'street' in g ||
