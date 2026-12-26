@@ -1,3 +1,4 @@
+import { PermitPicture } from './international.tsx'
 import { dailyLimits, dailyMinimum, previousLimitHeading } from '../../src/consult/job-guides.ts'
 import type { ReactNode } from 'react'
 import { jobTiming, type JobTiming } from '../../src/consult/job-timing.ts'
@@ -140,6 +141,7 @@ export function StepsAnswer({
       data-guide={id}
     >
       {!headed && <h2>{topic.title}</h2>}
+      {id === 'idp-picture' && <PermitPicture />}
       {rates ? (
         <DailyLimits />
       ) : date ? (

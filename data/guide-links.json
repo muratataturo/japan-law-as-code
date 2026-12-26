@@ -1,4 +1,24 @@
 {
+  "idpArrival": {
+    "title": "警視庁　外国発給の国際運転免許証で日本国内を運転する条件",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html"
+  },
+  "idpSelf": {
+    "title": "警視庁　国外運転免許証の本人申請・有効期間と手数料（東京）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai01.html"
+  },
+  "idpProxy": {
+    "title": "警視庁　渡航中の親族等による代理申請（東京）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai02.html"
+  },
+  "idpReturn": {
+    "title": "群馬県警察　国外運転免許証の効力と返納の注意点",
+    "url": "https://www.police.pref.gunma.jp/692944.html"
+  },
+  "idpPhoto": {
+    "title": "神奈川県警察　国外運転免許証の必要書類と申請用写真",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83008.html"
+  },
   "jobDecision": {
     "title": "兵庫労働局　再就職手当の申請から審査・決定通知・入金まで（4頁）",
     "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/content/contents/002491990.pdf#page=4"

@@ -1,4 +1,5 @@
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
+import { internationalIds, internationalRequest } from '../../router/international.ts'
 import { basicRequest } from '../../router/basic-benefit.ts'
 import { rejobRequest, alsoBenefitDays, rejobTax } from '../../router/reemployment.ts'
 import { jobRequest } from '../../router/job-benefits.ts'
@@ -306,6 +307,7 @@ export function topicsFor(question: string): Intake {
   for (const rule of [...rules, salary]) {
     const i = s.indexOf(rule.name)
     if (i >= 0 && lectureIds.has(rule.id) && !lectureRequests(s).has(rule.id)) continue
+    if (i >= 0 && internationalIds.has(rule.id) && !internationalRequest(s).rules.has(rule.id)) continue
     if (i >= 0 && licenceIds.has(rule.id) && !licenceRequests(s).has(rule.id)) continue
     if (i >= 0 && renewalIds.has(rule.id) && !renewalRequests(s).has(rule.id)) continue
     if (i >= 0 && (!i || /[。、?・「やと:]/.test(s[i - 1]))) add(rule.id, rule.name)
@@ -607,6 +609,32 @@ export function topicsFor(question: string): Intake {
   if (certificateInquiryOnly(s)) for (const id of proofIds) if (topics.delete(id)) withheld.push(id)
   if (incidentStatement(s)) {
     for (const id of ['crashreport', 'crashaid']) if (topics.delete(id)) withheld.push(id)
+  }
+  const overseas = internationalRequest(s)
+  const international = overseas.rules
+  if (international.size || overseas.guides.size) {
+    // A lapse or an additional licence may be a fact about the Japanese permit,
+    // not a second request to restore the licence or to analyse a traffic offence.
+    if (
+      !/国内で(?:も|の)?運転|失効後.{0,8}(?:手続|再取得|更新)|期限切れ.{0,8}更新|更新をし忘れ|更新を忘れ|取り直|再取得|更新期限|再交付/.test(
+        s,
+      )
+    )
+      topics.delete('renewexpire')
+    if (!/携帯|持参|持ち歩|不携帯|忘れ/.test(s)) topics.delete('liccarry')
+  }
+  if (
+    (international.size || overseas.guides.size) &&
+    /(?:日本|国内)(?:の)?(?:運転)?免許証?.{0,14}(期間前更新|特例更新|前倒し更新|更新期間前|早めに更新)/.test(
+      s,
+    )
+  ) {
+    topics.set('renewearly', s.match(/期間前更新|特例更新|前倒し更新|更新期間前|早めに更新/)![0])
+  }
+  for (const id of internationalIds) {
+    const hit = international.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
   }
   const staff = staffRequests(s)
   for (const id of staff.omit) if (topics.delete(id)) withheld.push(id)

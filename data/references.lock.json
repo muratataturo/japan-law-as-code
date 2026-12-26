@@ -2276,6 +2276,19 @@
       "htmlTitle": "オンライン更新時講習 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai01.html",
+      "examples": [],
+      "rules": [
+        "idpissue",
+        "idpreturn"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20143,
+      "sha256": "1c17a5832311f331001a990b685c640f64945f052257e2e633fc8b73be12f8ad",
+      "htmlTitle": "国外運転免許証取得手続（本人による申請） 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/oshirase/exam_age.html",
       "examples": [
         "license-exam"
@@ -4702,6 +4715,13 @@
     {
       "url": "https://www.npa.go.jp/policies/application/license_renewal/japan.html",
       "examples": [
+        "idpissue-car",
+        "idpissue-cargo",
+        "idpissue-eight",
+        "idpissue-five",
+        "idpissue-heavy",
+        "idpissue-motor",
+        "idpissue-trailer",
         "renewaway-address",
         "renewaway-gold",
         "renewearly-care",
@@ -4710,6 +4730,8 @@
         "renewwindow-winter"
       ],
       "rules": [
+        "idpissue",
+        "idpphoto",
         "renewaway",
         "renewearly",
         "renewpair",
@@ -5677,6 +5699,21 @@
       "htmlTitle": "自動車保管場所に関する諸手続 - 群馬県警 - 群馬県ホームページ(県警本部)"
     },
     {
+      "url": "https://www.police.pref.gunma.jp/692944.html",
+      "examples": [
+        "idpreturn-home"
+      ],
+      "rules": [
+        "idpissue",
+        "idpreturn"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26449,
+      "sha256": "75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b",
+      "htmlTitle": "国外運転免許証の申請手続きについて - 群馬県警 - 群馬県ホームページ(県警本部)"
+    },
+    {
       "url": "https://www.police.pref.gunma.jp/site/police/28639.html",
       "examples": [
         "wardencorp-company"
@@ -5825,6 +5862,21 @@
       "bytes": 40274,
       "sha256": "3428d87e96cc8092bd11b993769b2d0203d239db440688ed3d18f4c98b414a9d",
       "htmlTitle": "自動車の保管場所（車庫）証明等の手続/神奈川県警察"
+    },
+    {
+      "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83008.html",
+      "examples": [
+        "idpphoto-ready",
+        "idpphoto-reverse"
+      ],
+      "rules": [
+        "idpphoto"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 29036,
+      "sha256": "422ca278d9b18485de924f72814131725a555840039168e47bfb7b4e1fddf1c7",
+      "htmlTitle": "国外(国際)運転免許証の申請手続について(本人による申請の場合) /神奈川県警察"
     },
     {
       "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83022.html",

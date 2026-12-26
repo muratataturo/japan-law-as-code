@@ -5027,4 +5027,102 @@ theorem eb_examples : ebDaily 29 6666 = 5036 ∧ ebDaily 59 10000 = 6307 ∧
     ebDaily 60 10000 = 5348 ∧ ebDaily 65 20000 = 7450 := by decide
 theorem eb_hourly_example : ebMixed 600000 600000 100 = 7533 ∧ ebDaily 63 7533 = 5211 := by decide
 
+-- A B C D E correspond to 1 2 4 8 16, respectively. Only a Japanese
+-- licence that is in force is considered. The two legacy restrictions
+-- designate passenger vehicles for the purpose of the Article 37-8 table.
+inductive IDPDomestic where
+  | passenger | heavy | eight | five | bike | excluded | special
+  deriving DecidableEq
+
+def idpMark (c : IDPDomestic) (active moto tow : Bool) : Nat :=
+  if active then
+    match c with
+    | .excluded | .special => 0
+    | .bike => 1
+    | k => (if k = .heavy then 14 else 2) +
+      (if moto then 1 else 0) + (if tow then 16 else 0)
+  else 0
+
+theorem idp_unavailable (c : IDPDomestic) (m t : Bool) :
+    idpMark c false m t = 0 := by simp [idpMark]
+theorem idp_excluded (a m t : Bool) :
+    idpMark .excluded a m t = 0 ∧ idpMark .special a m t = 0 := by
+  cases a <;> exact ⟨rfl,rfl⟩
+theorem idp_bike (m t : Bool) : idpMark .bike true m t = 1 := by rfl
+theorem idp_eight (a m t : Bool) :
+    idpMark .eight a m t = idpMark .passenger a m t := by
+  cases a <;> rfl
+theorem idp_five (a m t : Bool) :
+    idpMark .five a m t = idpMark .passenger a m t := by
+  cases a <;> rfl
+theorem idp_heavy (m t : Bool) :
+    idpMark .heavy true m t = idpMark .passenger true m t + 12 := by
+  cases m <;> cases t <;> decide
+theorem idp_max (c : IDPDomestic) (a m t : Bool) : idpMark c a m t ≤ 31 := by
+  cases c <;> cases a <;> cases m <;> cases t <;> decide
+theorem idp_tow (c : IDPDomestic) (m : Bool) :
+    16 ≤ idpMark c true m true ↔ 2 ≤ idpMark c true m false := by
+  cases c <;> cases m <;> decide
+theorem idp_no_tow (c : IDPDomestic) (m : Bool) : idpMark c true m false < 16 := by
+  cases c <;> cases m <;> decide
+theorem idp_moto (c : IDPDomestic) (t : Bool) :
+    2 ≤ idpMark c true false t → idpMark c true true t = idpMark c true false t + 1 := by
+  cases c <;> cases t <;> decide
+theorem idp_cd (c : IDPDomestic) (m t : Bool) :
+    idpMark c true m t / 4 % 2 = idpMark c true m t / 8 % 2 := by
+  cases c <;> cases m <;> cases t <;> decide
+
+-- First component: 0 hold, 1 surrender, 2 submit, 3 request return.
+-- Second: 0 no fixed point, 1 expiry, 2 lapse, 3 return to Japan,
+-- 4 suspension, 5 return during suspension.
+inductive IDPCause where
+  | expiry | lapse | suspend | reclaim
+def idpAction (event : IDPCause) (away back : Bool) : Nat × Nat :=
+  match event with
+  | .expiry => (1, if away then 3 else 1)
+  | .lapse => (1, if away then 3 else 2)
+  | .suspend => if away then (if back then (2,5) else (0,0)) else (2,4)
+  | .reclaim => (3,0)
+theorem idp_expired_away (b : Bool) :
+    idpAction .expiry true b = (1,3) ∧ idpAction .lapse true b = (1,3) := by
+  exact ⟨rfl,rfl⟩
+theorem idp_expired_home (b : Bool) :
+    idpAction .expiry false b = (1,1) ∧ idpAction .lapse false b = (1,2) := by
+  exact ⟨rfl,rfl⟩
+theorem idp_stop_later (a b : Bool) : (idpAction .suspend a b).1 ≠ 1 := by
+  cases a <;> cases b <;> decide
+theorem idp_suspend_home (b : Bool) : idpAction .suspend false b = (2,4) := by rfl
+theorem idp_back (b : Bool) :
+    idpAction .suspend true b = (2,5) ↔ b = true := by cases b <;> decide
+theorem idp_review (e : IDPCause) (a b : Bool) :
+    (idpAction e a b).1 = 0 ↔ e = .suspend ∧ a = true ∧ b = false := by
+  cases e <;> cases a <;> cases b <;> simp [idpAction]
+theorem idp_claim (a b : Bool) : idpAction .reclaim a b = (3,0) := by rfl
+
+-- 1 is fulfilled, 2 known defect, 3 uncertain. Unlike elapsed days,
+-- the six-month condition is supplied as an already verified fact.
+def idpPicture (h w age face note : Nat) : Nat :=
+  if h ≠ 45 ∨ w ≠ 35 ∨ age = 2 ∨ face = 2 ∨ note = 2 then 2
+  else if age = 1 ∧ face = 1 ∧ note = 1 then 1 else 3
+theorem idp_photo_iff (h w a f n : Nat) :
+    idpPicture h w a f n = 1 ↔ h = 45 ∧ w = 35 ∧ a = 1 ∧ f = 1 ∧ n = 1 := by
+  unfold idpPicture
+  split <;> simp_all <;> omega
+theorem idp_dimension (h w a f n : Nat) (bad : h ≠ 45 ∨ w ≠ 35) :
+    idpPicture h w a f n = 2 := by
+  unfold idpPicture
+  split <;> omega
+theorem idp_transpose (h w a f n : Nat) (ok : idpPicture h w a f n = 1) :
+    idpPicture w h a f n = 2 := by
+  have := (idp_photo_iff h w a f n).mp ok
+  exact idp_dimension w h a f n (by omega)
+theorem idp_defect (a f n : Nat) (bad : a = 2 ∨ f = 2 ∨ n = 2) :
+    idpPicture 45 35 a f n = 2 := by
+  unfold idpPicture
+  split <;> omega
+theorem idp_unclear (a f n : Nat) (amb : a = 3 ∨ f = 3 ∨ n = 3)
+    (no : a ≠ 2 ∧ f ≠ 2 ∧ n ≠ 2) : idpPicture 45 35 a f n = 3 := by
+  unfold idpPicture
+  split <;> simp_all <;> omega
+
 end JapanLaw

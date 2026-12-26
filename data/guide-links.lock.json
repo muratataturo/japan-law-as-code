@@ -1,4 +1,39 @@
 {
+  "idpArrival": {
+    "title": "警視庁　外国発給の国際運転免許証で日本国内を運転する条件",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokusaimenkyo.html",
+    "sha256": "85fedd6b27f46bfa5ef82b40fe4acdeecc9c2d2c74f619a0a7f90a71a6b2acc9",
+    "bytes": 20763,
+    "checked": "2026-12-27"
+  },
+  "idpSelf": {
+    "title": "警視庁　国外運転免許証の本人申請・有効期間と手数料（東京）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai01.html",
+    "sha256": "1c17a5832311f331001a990b685c640f64945f052257e2e633fc8b73be12f8ad",
+    "bytes": 20143,
+    "checked": "2026-12-27"
+  },
+  "idpProxy": {
+    "title": "警視庁　渡航中の親族等による代理申請（東京）",
+    "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai02.html",
+    "sha256": "81308965b846cc16ff0a89fd470505939d8c258f47e2c4b8eb08f2705168b70e",
+    "bytes": 19789,
+    "checked": "2026-12-27"
+  },
+  "idpReturn": {
+    "title": "群馬県警察　国外運転免許証の効力と返納の注意点",
+    "url": "https://www.police.pref.gunma.jp/692944.html",
+    "sha256": "75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b",
+    "bytes": 26449,
+    "checked": "2026-12-27"
+  },
+  "idpPhoto": {
+    "title": "神奈川県警察　国外運転免許証の必要書類と申請用写真",
+    "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83008.html",
+    "sha256": "422ca278d9b18485de924f72814131725a555840039168e47bfb7b4e1fddf1c7",
+    "bytes": 29036,
+    "checked": "2026-12-27"
+  },
   "jobDecision": {
     "title": "兵庫労働局　再就職手当の申請から審査・決定通知・入金まで（4頁）",
     "url": "https://jsite.mhlw.go.jp/hyogo-roudoukyoku/content/contents/002491990.pdf#page=4",

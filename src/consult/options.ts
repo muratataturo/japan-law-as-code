@@ -200,6 +200,7 @@ const values: Record<string, Record<string, number[]>> = {
   jobmonth: { paidDays: [8, 10, 11, 15, 20], paidMinutes: [3600, 4799, 4800, 7200] },
   jobqual: { recentTwo: [6, 11, 12, 18, 24], recentOne: [0, 5, 6, 11, 12] },
   jobwait: { idle: [0, 1, 6, 7, 8] },
+  idpphoto: { photoHeight: [45, 30, 40, 35], photoWidth: [35, 24, 30, 45] },
   jobdaily: {
     basicAge: [29, 35, 45, 60, 64, 65],
     statedWage: [3203, 5000, 5480, 8000, 10000, 13490],
@@ -576,16 +577,18 @@ export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanD
     .map((value) => ({
       value,
       label:
-        f.unit === '%'
-          ? value + '%'
-          : f.unit === 'km/h'
-            ? '時速' + value + 'km'
-            : f.unit === 'W'
-              ? value + 'W'
-              : rule.id === 'cyclefit' || rule.id === 'smallmotor'
-                ? value + 'cm'
-                : rule.id === 'break' && key === 'rest'
-                  ? value + '分'
-                  : formatValue(f, value),
+        rule.id === 'idpphoto'
+          ? value + 'mm'
+          : f.unit === '%'
+            ? value + '%'
+            : f.unit === 'km/h'
+              ? '時速' + value + 'km'
+              : f.unit === 'W'
+                ? value + 'W'
+                : rule.id === 'cyclefit' || rule.id === 'smallmotor'
+                  ? value + 'cm'
+                  : rule.id === 'break' && key === 'rest'
+                    ? value + '分'
+                    : formatValue(f, value),
     }))
 }

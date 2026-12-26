@@ -1,5 +1,6 @@
 import { procedureChoice } from './procedure-choice.ts'
 import { portalQuestion } from './portal-guides.ts'
+import { internationalQuestion } from '../router/international.ts'
 import { jobQuestion } from '../router/job-benefits.ts'
 import { staffClarify } from './staff-clarify.ts'
 import { unclearGarage } from '../router/garage.ts'
@@ -211,6 +212,8 @@ export function clarify(text: string): Clarification | undefined {
       ],
     }
   }
+  const international = internationalQuestion(q)
+  if (international) return international
   const benefit = jobQuestion(q)
   if (benefit) return benefit
   const portal = portalQuestion(q)

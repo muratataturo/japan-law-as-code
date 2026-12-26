@@ -442,6 +442,23 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  idpissue: {
+    domesticClass: '今お持ちの日本の免許はどれですか？',
+    domesticState: '申請するとき、日本の免許は有効で、免許停止を受けていませんか？',
+    alsoDrive: 'ほかに二輪または牽引の免許も持っていますか？',
+  },
+  idpreturn: {
+    permitEvent: '発給済みの国外運転免許証について、どの状況ですか？',
+    atEvent: 'その出来事があったとき、どこにいましたか？',
+    backDuring: '免許の停止期間が終わる前に、日本に帰国しますか？',
+  },
+  idpphoto: {
+    photoHeight: '写真の縦の長さは何mmですか？',
+    photoWidth: '写真の横の長さは何mmですか？',
+    photoPeriod: '申請前6か月以内に撮った写真ですか？',
+    photoFace: '顔の向きや背景などは、どれに当てはまりますか？',
+    photoBack: '裏に氏名と撮影年月日を書きましたか？',
+  },
   jobdaily: {
     basis: '賃金はどの方法で確認できますか？',
     basicAge: '今の年齢ではなく、離職した日に満何歳でしたか？',

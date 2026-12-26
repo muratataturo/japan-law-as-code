@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　360ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　363ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3564 件のうち、出典付きは 863 件です。公的設例 65 件、公的資料を基に設定した例 743 件、公表事例を再構成した例 55 件に分かれます。残り 2701 件は独自に作成しました。出典と補足資料は計 409 点です。
-- 収録した 2667 項のうち 1173 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 11,680,142 件には、項目の欠落 28,314 件、入力エラー 338,493 件、個別確認 448,736 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 795 件です。TypeScript との比較は 2,985,716 行、延べ 3,226,999 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 764 種類中 764 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3619 件のうち、出典付きは 873 件です。公的設例 65 件、公的資料を基に設定した例 753 件、公表事例を再構成した例 55 件に分かれます。残り 2746 件は独自に作成しました。出典と補足資料は計 412 点です。
+- 収録した 2702 項のうち 1189 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 11,931,625 件には、項目の欠落 28,441 件、入力エラー 338,522 件、個別確認 448,910 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 818 件です。TypeScript との比較は 2,987,167 行、延べ 3,228,450 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 794 種類中 794 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -319,6 +319,9 @@
 | [失効後に同じ運転免許を再取得する際の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/licagain) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [5 / 15](#licagain) | [239](https://muratataturo.github.io/japan-law-as-code/#results/rule/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licagain) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licagain) |
 | [免許失効後の仮免許の試験免除](https://muratataturo.github.io/japan-law-as-code/#rule/lictemp) | [道路交通法第97条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.97_2.1) | [4 / 13](#lictemp) | [83](https://muratataturo.github.io/japan-law-as-code/#results/rule/lictemp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lictemp) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lictemp) |
 | [マイナ免許証の免許情報の抹消義務](https://muratataturo.github.io/japan-law-as-code/#rule/licerasure) | [道路交通法第106条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.106_4.1) | [1 / 10](#licerasure) | [26](https://muratataturo.github.io/japan-law-as-code/#results/rule/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licerasure) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licerasure) |
+| [国外運転免許証の申請と指定区分](https://muratataturo.github.io/japan-law-as-code/#rule/idpissue) | [道路交通法第107条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_7.1) | [7 / 24](#idpissue) | [334](https://muratataturo.github.io/japan-law-as-code/#results/rule/idpissue) | [14](https://muratataturo.github.io/japan-law-as-code/#results/mutations/idpissue) | [11](https://muratataturo.github.io/japan-law-as-code/#results/proofs/idpissue) |
+| [国外運転免許証の失効・停止と返納](https://muratataturo.github.io/japan-law-as-code/#rule/idpreturn) | [道路交通法第107条の10第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_10.1) | [1 / 14](#idpreturn) | [106](https://muratataturo.github.io/japan-law-as-code/#results/rule/idpreturn) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/idpreturn) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/idpreturn) |
+| [国外運転免許証の申請写真](https://muratataturo.github.io/japan-law-as-code/#rule/idpphoto) | [道路交通法施行規則第37条の9第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.37_9.2) | [2 / 17](#idpphoto) | [251,043](https://muratataturo.github.io/japan-law-as-code/#results/rule/idpphoto) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/idpphoto) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/idpphoto) |
 | [運転免許の更新期間](https://muratataturo.github.io/japan-law-as-code/#rule/renewwindow) | [道路交通法第101条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101.1) | [6 / 16](#renewwindow) | [9,027](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewwindow) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewwindow) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewwindow) |
 | [更新後の運転免許の有効年数](https://muratataturo.github.io/japan-law-as-code/#rule/renewterm) | [道路交通法第95条の6第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95_6.1) | [5 / 12](#renewterm) | [60](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewterm) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewterm) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewterm) |
 | [免許更新時の高齢者講習](https://muratataturo.github.io/japan-law-as-code/#rule/renewsenior) | [道路交通法第101条の4第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.101_4.1) | [2 / 8](#renewsenior) | [20](https://muratataturo.github.io/japan-law-as-code/#results/rule/renewsenior) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/renewsenior) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/renewsenior) |
@@ -2081,6 +2084,42 @@
 - 生成方法　取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/1)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/20)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/21)
 - Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3203)
+
+### idpissue
+
+**国外運転免許証の申請と指定区分**　[実装](../src/rules/international.ts#L40)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_7.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+日本の免許で本人が申請する場合の免許要件と、指定印の目安です。渡航書類や本人確認、実際の発給・外国での運転可否は別に確認します。
+
+- 公開ログ 24件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpissue-car)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpissue-partial)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpissue-wrong)
+- 出典付きの例　[普通免許だけならB欄](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpissue-car)　[参照資料](https://www.npa.go.jp/policies/application/license_renewal/japan.html)
+- 生成方法　警察庁の対比表と経過措置から行列を作り、停止・失効・追加免許・未回答を含む全組合せを検査
+- 各区分の件数と先頭の入力　[条件を満たす 44](https://muratataturo.github.io/japan-law-as-code/#probe/idpissue/151)　[条件に届かない 156](https://muratataturo.github.io/japan-law-as-code/#probe/idpissue/19)　[個別確認 68](https://muratataturo.github.io/japan-law-as-code/#probe/idpissue/31)　[情報不足 59](https://muratataturo.github.io/japan-law-as-code/#probe/idpissue/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/idpissue/326)
+- Lean 照合 112 回　[idp_unavailable](../proofs/JapanLaw.lean#L5046)　[idp_excluded](../proofs/JapanLaw.lean#L5048)　[idp_bike](../proofs/JapanLaw.lean#L5051)　[idp_eight](../proofs/JapanLaw.lean#L5052)　[idp_five](../proofs/JapanLaw.lean#L5055)　[idp_heavy](../proofs/JapanLaw.lean#L5058)　[idp_max](../proofs/JapanLaw.lean#L5061)　[idp_tow](../proofs/JapanLaw.lean#L5063)　[idp_no_tow](../proofs/JapanLaw.lean#L5066)　[idp_moto](../proofs/JapanLaw.lean#L5068)　[idp_cd](../proofs/JapanLaw.lean#L5071)
+
+### idpreturn
+
+**国外運転免許証の失効・停止と返納**　[実装](../src/rules/international.ts#L184)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.107_10.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+日本で発給された国外運転免許証の効力と返納・提出を確認します。複数の事情が重なる場合は、満了や失効の有無を優先して確認してください。
+
+- 公開ログ 14件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpreturn-home)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpreturn-pending)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpreturn-not-event)
+- 出典付きの例　[発給から1年。国内で満了](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpreturn-home)　[参照資料](https://www.police.pref.gunma.jp/692944.html)
+- 生成方法　事由、発生時の所在、停止期間内の帰国有無を未回答も含めて列挙。返納・提出・返還の請求と各起点の対応表で照合
+- 各区分の件数と先頭の入力　[計算結果 37](https://muratataturo.github.io/japan-law-as-code/#probe/idpreturn/17)　[個別確認 30](https://muratataturo.github.io/japan-law-as-code/#probe/idpreturn/33)　[情報不足 32](https://muratataturo.github.io/japan-law-as-code/#probe/idpreturn/1)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/idpreturn/98)
+- Lean 照合 16 回　[idp_expired_away](../proofs/JapanLaw.lean#L5086)　[idp_expired_home](../proofs/JapanLaw.lean#L5089)　[idp_stop_later](../proofs/JapanLaw.lean#L5092)　[idp_suspend_home](../proofs/JapanLaw.lean#L5094)　[idp_back](../proofs/JapanLaw.lean#L5095)　[idp_review](../proofs/JapanLaw.lean#L5097)　[idp_claim](../proofs/JapanLaw.lean#L5100)
+
+### idpphoto
+
+**国外運転免許証の申請写真**　[実装](../src/rules/international.ts#L281)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficRules.37_9.2)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000002060/20260901_506M60000002067)　[一覧へ](#ルールから探す)
+
+本人申請の通常の写真1枚について、寸法・時期・撮影条件・裏面の記載を確認します。写真そのものや個人情報は送らず、適否が分からないときは窓口に確認してください。
+
+- 公開ログ 17件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpphoto-ready)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpphoto-size)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpphoto-zero)
+- 出典付きの例　[縦45mm、横35mmで裏面も記入](https://muratataturo.github.io/japan-law-as-code/#logs/public/idpphoto-ready)　[参照資料](https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83008.html)
+- 生成方法　縦横各1〜500mmの全対を走査。境界・未回答・撮影時期・正面と背景・裏面の記入の組合せは不適合条件を優先して照合
+- 各区分の件数と先頭の入力　[条件を満たす 1](https://muratataturo.github.io/japan-law-as-code/#probe/idpphoto/22035)　[条件に届かない 250,915](https://muratataturo.github.io/japan-law-as-code/#probe/idpphoto/1)　[個別確認 76](https://muratataturo.github.io/japan-law-as-code/#probe/idpphoto/250049)　[情報不足 36](https://muratataturo.github.io/japan-law-as-code/#probe/idpphoto/250001)　[入力エラー 15](https://muratataturo.github.io/japan-law-as-code/#probe/idpphoto/251025)
+- Lean 照合 1,323 回　[idp_photo_iff](../proofs/JapanLaw.lean#L5107)　[idp_dimension](../proofs/JapanLaw.lean#L5111)　[idp_transpose](../proofs/JapanLaw.lean#L5115)　[idp_defect](../proofs/JapanLaw.lean#L5119)　[idp_unclear](../proofs/JapanLaw.lean#L5123)
 
 ### renewwindow
 

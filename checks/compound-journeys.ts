@@ -17,6 +17,130 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'idp-apply-photo',
+    question: '普通免許のみ。国外運転免許証を申請できますか？写真は縦45mm横35mmでよい？',
+    cases: ['idpissue-car', 'idpphoto-ready'],
+  },
+  {
+    id: 'idp-restricted',
+    question: '中型8t限定だけで国際免許は取れる？写真は縦4.5cm、横3.5cmでいいですか？',
+    cases: ['idpissue-eight', 'idpphoto-ready'],
+  },
+  {
+    id: 'idp-five',
+    question: '準中型5t限定のみで国外運転免許証の指定区分は？写真は縦30mmでもいい？',
+    cases: ['idpissue-five', 'idpphoto-domestic'],
+  },
+  {
+    id: 'idp-moto',
+    question: '普通二輪のみで国外免許を取れる？7か月前に撮った写真でいい？',
+    cases: ['idpissue-motor', 'idpphoto-old'],
+  },
+  {
+    id: 'idp-tow',
+    question: '普通二種とけん引免許があります。国外運転免許証を作れるか、横向きの写真も使えるか知りたい',
+    cases: ['idpissue-trailer', 'idpphoto-profile'],
+  },
+  {
+    id: 'idp-orientation',
+    question: '国際免許の写真は縦35mmでいい？原付免許だけで申請できる？',
+    cases: ['idpphoto-reverse', 'idpissue-excluded'],
+  },
+  {
+    id: 'idp-expiry',
+    question: '海外で国外運転免許証が満了しました。いつ返す？年収5000万のそれぞれの税金も教えて',
+    cases: ['idpreturn-travel', 'salary-50m'],
+  },
+  {
+    id: 'idp-salary',
+    question: '年収5000万のそれぞれの税金と、国内免許の残りが半年でも国際免許を申請できるか教えて',
+    cases: ['salary-50m', 'idpissue-short'],
+  },
+  {
+    id: 'idp-salary-photo',
+    question: '国際免許の写真は縦45mm横35mmで合ってる？年収5000万の税金の内訳は？',
+    cases: ['idpphoto-ready', 'salary-50m'],
+  },
+  {
+    id: 'idp-early',
+    question: '海外赴任で国内免許の期間前更新と国外運転免許証の申請条件を知りたい',
+    cases: ['renewearly-abroad', 'idpissue-car'],
+  },
+  {
+    id: 'idp-moped',
+    question: '国内免許の期間前更新はできる？原付だけで国外運転免許証を取得できる？',
+    cases: ['renewearly-abroad', 'idpissue-excluded'],
+  },
+  {
+    id: 'idp-loss',
+    question:
+      '渡航中に日本の免許が失効。国外免許の返納はいつ？離職時29歳、賃金日額17000円なら基本手当はいくら？',
+    cases: ['idpreturn-expired', 'jobdaily-mhlw'],
+  },
+  {
+    id: 'idp-grant',
+    question: '普通免許と大型二輪があります。国外運転免許証の指定区分は？年収5000万の税金も知りたい',
+    cases: ['idpissue-bike-car', 'salary-50m'],
+  },
+  {
+    id: 'idp-stop',
+    question: '渡航中に日本の免許が停止。停止中に帰国したら国外免許は提出する？年収5000万円の税金も知りたい',
+    cases: ['idpreturn-during', 'salary-50m'],
+  },
+  {
+    id: 'idp-special',
+    question: '大型特殊免許だけで国際免許を取れる？申請写真の裏面は未記入でいい？',
+    cases: ['idpissue-special', 'idpphoto-empty'],
+  },
+  {
+    id: 'idp-unclear',
+    question: '普通免許で国外運転免許証の指定は？この写真を使えるかチェックしたい',
+    cases: ['idpissue-extra', 'idpphoto-medical'],
+  },
+  {
+    id: 'idp-health',
+    question: '免停中でも国外運転免許証を作れますか。写真の横は34mmでもいい？',
+    cases: ['idpissue-stopped', 'idpphoto-off'],
+  },
+  {
+    id: 'idp-car',
+    question: '限定なしの中型だけなら国際免許はどの区分？この写真を使えるかチェックしたい',
+    cases: ['idpissue-cargo', 'idpphoto-back'],
+  },
+  {
+    id: 'idp-two',
+    question:
+      '国際免許証の写真は縦46mmです。大丈夫？基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？',
+    cases: ['idpphoto-large', 'rejob-nara-90'],
+  },
+  {
+    id: 'idp-large',
+    question: '大型免許と二輪免許、けん引免許がある。国際免許の指定は？この写真を使えるかチェックして',
+    cases: ['idpissue-all', 'idpphoto-ready'],
+  },
+  {
+    id: 'idp-three',
+    question: '国内免許の期間前更新と国際免許の申請条件は？普通免許のみ。写真は縦45mm横35mmです',
+    cases: ['renewearly-abroad', 'idpissue-car', 'idpphoto-ready'],
+  },
+  {
+    id: 'idp-taxall',
+    question:
+      '普通免許だけで国外免許を申請できる？写真は縦45mm横35mmでいい？年収5000万円のそれぞれの税金について教えて',
+    cases: ['idpissue-car', 'idpphoto-ready', 'salary-50m'],
+  },
+  {
+    id: 'idp-after',
+    question: '提出した国外運転免許証は免停が明けたら返してもらえますか？年収5000万の税金も教えて',
+    cases: ['idpreturn-claim', 'salary-50m'],
+  },
+  {
+    id: 'idp-domestic',
+    question:
+      '日本で国内免許が取り消された。国外運転免許証の返納と、写真の縦45mm横35mmが合っていたかを知りたい',
+    cases: ['idpreturn-cancel', 'idpphoto-ready'],
+  },
+  {
     id: 'jobdaily-tax',
     question: '年収5000万のそれぞれの税金と失業手当はいくら？月給30万円、離職時35歳',
     cases: ['salary-50m', 'jobdaily-monthly'],

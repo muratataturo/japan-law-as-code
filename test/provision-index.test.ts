@@ -85,3 +85,13 @@ test('条番号・枝番号・2桁の項・略称と本文を区別する', () =
   assert.equal(keys('   ').length, lock.paragraphs)
   for (const { citation: c } of paragraphs.values()) assert.ok(keys(c.label).includes(c.key), c.label)
 })
+
+test('道路交通法施行規則の8t・5tの経過措置をそれぞれ改正時の附則で引ける', () => {
+  assert.deepEqual(keys('道路交通法施行規則附則（平成18年内閣府令第4号）第15項'), [
+    'trafficRules.h18co4_body.15',
+  ])
+  assert.deepEqual(keys('道路交通法施行規則附則（平成28年内閣府令第49号）第16条第1項'), [
+    'trafficRules.h28co49_16.1',
+  ])
+  assert.ok(!keys('道路交通法施行規則第16条第1項').includes('trafficRules.h28co49_16.1'))
+})

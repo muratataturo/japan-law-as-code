@@ -70,7 +70,7 @@ function extract(raw: unknown, id: string, numbers: string): Law {
       : [main]
     assert.equal(roots.length, 1, rev.law_title + ' ' + num + ' 本則・附則')
     const matches =
-      num === 'body' || num === 'root_body'
+      num === 'body' || appendix?.article === 'body'
         ? [roots[0]]
         : [...find(roots[0], 'Article')].filter((a) => a.attr.Num === (appendix?.article ?? num))
     assert.equal(matches.length, 1, rev.law_title + ' ' + num)

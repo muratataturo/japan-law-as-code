@@ -1664,6 +1664,44 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'idpissue': {
+      equal(raw.length, 5)
+      const domesticClass = ['car', 'medium', 'eight', 'five', 'bike', 'excluded', 'special'][x]
+      const domesticState = ['valid', 'soon', 'stopped', 'lost'][y]
+      const alsoDrive = ['none', 'bike', 'tow', 'both'][z + 2 * u]
+      const d = decide(kind, { domesticClass, domesticState, alsoDrive })
+      const marks = [...'ABCDE'].filter((_, i) => (v & (1 << i)) !== 0).join('')
+      equal(d.status, marks ? 'met' : 'unmet')
+      equal(d.values.category, marks || undefined)
+      equal(d.values.covers, marks ? undefined : 0)
+      break
+    }
+    case 'idpreturn': {
+      equal(raw.length, 5)
+      const permitEvent = ['expiry', 'lapse', 'stop', 'claim'][x]
+      const atEvent = y ? 'abroad' : 'japan'
+      const backDuring = z ? 'yes' : 'no'
+      const d = decide(kind, { permitEvent, atEvent, backDuring })
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.action, [undefined, 'return', 'submit', 'claim'][u])
+      equal(d.values.start, [undefined, '満了時', '失効時', '帰国時', '停止時', '停止中の帰国時'][v])
+      break
+    }
+    case 'idpphoto': {
+      equal(raw.length, 6)
+      const d = decide(kind, {
+        photoHeight: x,
+        photoWidth: y,
+        photoPeriod: ['', 'recent', 'old', 'unknown'][z],
+        photoFace: ['', 'ok', 'no', 'check'][u],
+        photoBack: ['', 'written', 'empty', 'unknown'][v],
+      })
+      const status = ['', 'met', 'unmet', 'review'][Number(raw[5])]
+      equal(d.status, status)
+      equal(d.values.photos, status === 'met' ? 1 : undefined)
+      equal(d.values.covers, status === 'unmet' ? 0 : undefined)
+      break
+    }
     case 'jobdaily': {
       const [mode, basicAge, a, b, c, d, e, t] = raw.map(Number)
       const key = basicAge >= 65 ? 'seniorDaily' : 'jobDaily'
@@ -3379,6 +3417,9 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.idpissue, 7 * 4 * 2 * 2)
+  assert.equal(counts.idpreturn, 4 * 2 * 2)
+  assert.equal(counts.idpphoto, 7 * 7 * 3 * 3 * 3)
   assert.equal(counts.jobdaily, 8 * 18221 + 8 * 13 + 4 * 5 * 5 * 9)
   assert.equal(counts.rejob, 2260 * 4 * 7 + 3)
   assert.equal(counts.weekextra, 10 * 10 * 9 * 6)

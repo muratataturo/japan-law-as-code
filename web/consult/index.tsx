@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { PermitResult } from './international.tsx'
 import { BasicBenefitResult } from './basic-benefit.tsx'
 import { RejobResult } from './reemployment.tsx'
 import { WeekAnswer, WeekResult, type WeekEntries } from './week.tsx'
@@ -365,20 +366,24 @@ function Closing({
           <StatusBadge
             value={decision.status}
             label={
-              garageProcedure
-                ? '保管場所の手続'
-                : rule.id === 'renewexpire' && decision.status === 'unmet'
-                  ? '未更新による失効に該当せず'
-                  : (rule.id === 'powercheck' || rule.id === 'customercheck') &&
-                      decision.status === 'calculated'
-                    ? '3要素の確認結果'
-                    : rule.id === 'wagecut'
-                      ? decision.status === 'unmet'
-                        ? '上限を超過'
-                        : decision.status === 'met'
-                          ? '両方とも上限内'
+              rule.id === 'idpreturn' && decision.status === 'calculated'
+                ? '証書の手続'
+                : rule.id === 'idpphoto' && decision.status === 'unmet'
+                  ? '写真の要件を確認'
+                  : garageProcedure
+                    ? '保管場所の手続'
+                    : rule.id === 'renewexpire' && decision.status === 'unmet'
+                      ? '未更新による失効に該当せず'
+                      : (rule.id === 'powercheck' || rule.id === 'customercheck') &&
+                          decision.status === 'calculated'
+                        ? '3要素の確認結果'
+                        : rule.id === 'wagecut'
+                          ? decision.status === 'unmet'
+                            ? '上限を超過'
+                            : decision.status === 'met'
+                              ? '両方とも上限内'
+                              : undefined
                           : undefined
-                      : undefined
             }
           />
         )}
@@ -441,6 +446,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <PermitResult facts={session.facts} decision={decision} />
       <BasicBenefitResult facts={session.facts} decision={decision} />
       <RejobResult facts={session.facts} decision={decision} />
       <WeekResult facts={session.facts} decision={decision} />

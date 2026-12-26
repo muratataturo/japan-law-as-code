@@ -1,5 +1,6 @@
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
+import { internationalIds, internationalRequest } from './international.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
 import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
@@ -104,6 +105,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const occupation = contextual ? occupationRequests(question.slice(0, 300)) : undefined
   const timeRules = contextual ? workTimeRequest(question.slice(0, 300)).rules : undefined
   const payMonth = timeRules?.get('paymonth')
+  const international = contextual ? internationalRequest(question.slice(0, 300)).rules : undefined
   const jobdaily = contextual ? basicRequest(question.slice(0, 300)) : undefined
   const rejob = contextual ? rejobRequest(question.slice(0, 300)) : undefined
   const expenses = contextual ? expenseRequest(question.slice(0, 300)).rules : undefined
@@ -150,6 +152,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         copies?.get(id) ??
         employer?.get(id) ??
         occupation?.get(id) ??
+        international?.get(id) ??
         (id === 'jobdaily' ? jobdaily : undefined) ??
         (id === 'rejob' ? rejob : undefined) ??
         (id === 'paymonth' ? payMonth : id === 'weekextra' ? timeRules?.get('weekextra') : undefined) ??
@@ -217,6 +220,13 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       )
         return false
       if (contextual && x.id === 'weekextra' && !timeRules?.has('weekextra') && text !== ruleTitles.get(x.id))
+        return false
+      if (
+        contextual &&
+        internationalIds.has(x.id) &&
+        !international?.has(x.id) &&
+        text !== ruleTitles.get(x.id)
+      )
         return false
       if (contextual && x.id === 'jobdaily' && !jobdaily && text !== ruleTitles.get(x.id)) return false
       if (contextual && x.id === 'rejob' && !rejob && text !== ruleTitles.get(x.id)) return false

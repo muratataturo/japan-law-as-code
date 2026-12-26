@@ -166,6 +166,16 @@ export function renewalFacts(id: string, question: string): Facts | undefined {
     )
   )
     return out
+  // A planned trip can identify the reason. It does not establish that the
+  // applicant is unable to attend throughout the ordinary renewal window.
+  if (
+    id === 'renewearly' &&
+    /(?:海外(?:赴任|旅行|留学|出張|転勤|渡航)|国外滞在)(?:の?(?:ため|予定)|で)(?:に|のため|、)?(?:日本の|国内の?|運転)?免許(?:証)?(?:の|を)?.{0,9}(?:更新|前倒し)/.test(
+      q,
+    ) &&
+    !/中止|キャンセル|別の人|同僚|子ども|父親|母親|入院|病気|更新できないわけ/.test(q)
+  )
+    out.reason = 'abroad'
   const ages = q.match(/\d+(?:歳|才)/g) ?? []
   if (ages.length === 1) {
     const key = id === 'renewterm' ? 'renewAge' : 'deadlineAge'

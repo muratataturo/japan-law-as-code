@@ -13,6 +13,9 @@ const classes = {
   ordinary: '該当なし',
   quarter: '四半期の翌月末日まで',
   prompt: '遅滞なく',
+  return: '返納',
+  submit: '提出',
+  claim: '返還請求',
   none: '報告不要',
 } as Record<string, string>
 type Unit =
@@ -847,6 +850,9 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  idpissue: { covers: ['申請の対象', '条件'], category: ['指定区分の目安', '文字'] },
+  idpreturn: { action: ['手続', '分類'], start: ['手続の起点', '文字'] },
+  idpphoto: { covers: ['写真の条件を満たす', '条件'], photos: ['申請用の写真', '枚'] },
   jobdaily: {
     jobDaily: ['基本手当日額', '円'],
     seniorDaily: ['一時金の1日相当額', '円'],
@@ -940,6 +946,7 @@ export function metricValue(rule: string, key: string, val: unknown): string {
   }
   if (unit === '銭' && typeof val === 'number')
     return format(Math.floor(val / 100)) + '円' + (val % 100 ? String(val % 100).padStart(2, '0') + '銭' : '')
+  if (rule === 'idpissue' && key === 'category') return '指定欄 ' + s.split('').join('・')
   if (rule === 'resplace' && key === 'incomeYear') return s + '年'
   if (unit === '持分' && s === '1') return '全部（1）'
   if (unit === '分類') return Object.hasOwn(classes, s) ? classes[s] : s
