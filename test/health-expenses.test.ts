@@ -361,3 +361,15 @@ test('非整数の境界は保留し、上限やゼロで端数が消えると�
     assert.ok(d.refs.includes('income.73.1'))
   }
 })
+test('医療費があるのに「ほかの控除なし」を選ぶ複合再生は、ブラウザーを開く前にも失敗する', async () => {
+  const { replayJourney } = await import('../checks/replay-journey.ts')
+  const { journeys } = await import('../checks/compound-journeys.ts')
+  const sample = journeys.find((j) => j.id === 'expense-salary')!
+  await assert.rejects(
+    replayJourney({ ...sample, cases: ['salary-50m', 'medcost-usual'] }, engineId, consultId),
+    /給与の試算前提/,
+  )
+  const { record } = await replayJourney(sample, engineId, consultId)
+  assert.equal(record.inputs.find((t) => t.id === 'salary')?.facts?.profile, 'example')
+  assert.ok(answerMemo(record).includes('医療費控除を加える前'))
+})

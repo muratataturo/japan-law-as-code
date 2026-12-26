@@ -129,12 +129,12 @@ export const journeys: Journey[] = [
   {
     id: 'expense-salary',
     question: '年収5000万のそれぞれの税金と医療費控除額を試算したい',
-    cases: ['salary-50m', 'medcost-usual'],
+    cases: ['salary-50m-example', 'medcost-usual'],
   },
   {
     id: 'expense-and-salary',
     question: '医療費控除額も教えて。年収5000万円の税金と手取りはいくら？',
-    cases: ['medcost-low', 'salary-50m'],
+    cases: ['medcost-low', 'salary-50m-example'],
   },
   {
     id: 'expense-ticket',
@@ -3336,9 +3336,12 @@ const pay: Case = {
     remainder: 27349319,
   } satisfies Facts,
 }
+// An expense question is outside the assumptions of the standard salary
+// profile. Choose the explicit baseline illustration that the UI offers.
+const payExample: Case = { ...pay, id: 'salary-50m-example', facts: { ...pay.facts, profile: 'example' } }
 export function parts(j: Journey): Case[] {
   return j.cases.map((id) => {
-    const item = id === pay.id ? pay : examples.find((e) => e.id === id)
+    const item = id === pay.id ? pay : id === payExample.id ? payExample : examples.find((e) => e.id === id)
     if (!item) throw Error('事例が見つかりません。' + id)
     return item
   })
