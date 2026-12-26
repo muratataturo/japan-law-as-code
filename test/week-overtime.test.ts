@@ -196,7 +196,7 @@ test('年収の範囲と曜日の範囲を区別する', () => {
 test('給与例への近道がある画面で、表示されない選択肢と保険料150万円を組み合わせない', async () => {
   const row = journeys.find((j) => j.id === 'week-triple')!
   const replay = await replayJourney(row, engineId, consultId)
-  assert.equal(replay.record.inputs.find((x) => x.id === 'salary')?.facts.insurance, 1500000)
+  assert.equal(replay.record.inputs.find((x) => x.id === 'salary')?.facts?.insurance, 1500000)
   await assert.rejects(
     replayJourney({ ...row, cases: ['salary-50m-example', ...row.cases.slice(1)] }, engineId, consultId),
     /画面で選べる/,
