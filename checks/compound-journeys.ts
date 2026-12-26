@@ -17,6 +17,142 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
+    id: 'expense-compare',
+    question:
+      '通常の医療費控除とセルフメディケーション税制を比較したい。総所得金額等300万円、補填後の医療費18万円、対象薬5万円です。',
+    cases: ['medcost-usual', 'medotc-work'],
+  },
+  {
+    id: 'expense-person',
+    question: 'セルフメディケーション税制と通常の医療費控除ではどっちが得？',
+    cases: ['medotc-work', 'medcost-low'],
+  },
+  {
+    id: 'expense-equal',
+    question: '通常の医療費控除とセルフメディケーション税制でそれぞれの控除額を試算したい',
+    cases: ['medcost-usual', 'medotc-same'],
+  },
+  {
+    id: 'expense-limit',
+    question: 'セルフメディケーションと通常の医療費控除の控除額の差を教えて',
+    cases: ['medotc-max', 'medcost-cap'],
+  },
+  {
+    id: 'expense-zero',
+    question: '医療費控除とセルフメディケーションを比較したい',
+    cases: ['medcost-line', 'medotc-line'],
+  },
+  {
+    id: 'expense-family',
+    question: '家族だけが健診を受けた。通常の医療費控除とセルフメディケーション税制ならどちらが得ですか？',
+    cases: ['medcost-usual', 'medotc-family'],
+  },
+  {
+    id: 'expense-unknown',
+    question: '医療費控除とセルフメディケーション税制でどちらが有利ですか。健診が該当するかは確認中です',
+    cases: ['medcost-low', 'medotc-check'],
+  },
+  {
+    id: 'expense-rounding',
+    question: '通常の医療費控除とセルフメディケーション税制の金額を比べたい',
+    cases: ['medcost-fraction', 'medotc-plus'],
+  },
+  {
+    id: 'expense-link',
+    question:
+      '入院費20万円と入院給付金5万円、ほかの医療費3万円。補てん後の医療費の計算と通常の医療費控除額を試算したい',
+    cases: ['mednet-part', 'medcost-usual'],
+    reuse: { medcost: 'mednet' },
+  },
+  {
+    id: 'expense-order',
+    question: '医療費控除はどう計算する？入院費に対する入院給付金も差し引きたい',
+    cases: ['mednet-part', 'medcost-usual'],
+    reuse: { medcost: 'mednet' },
+  },
+  {
+    id: 'expense-terms',
+    question: '医療費控除での給付の控除と、所得からの控除額を知りたい',
+    cases: ['mednet-part', 'medcost-usual'],
+    reuse: { medcost: 'mednet' },
+  },
+  {
+    id: 'expense-pay',
+    question: '医療費控除の金額と、2026年分の確定申告期限は？',
+    cases: ['medcost-usual', 'fileday-2026'],
+  },
+  {
+    id: 'expense-receipt',
+    question: '医療費控除の額とレシートは何年保管するの？',
+    cases: ['medcost-low', 'medfile-manual'],
+  },
+  {
+    id: 'expense-attached',
+    question: '医療費通知の額と実際の支払額が違う。医療費控除の申告でほかの領収書は保存が必要？',
+    cases: ['mednotice-sample', 'medfile-part'],
+  },
+  {
+    id: 'expense-move',
+    question: 'タクシー代と歯列矯正も医療費控除に含めていいの？',
+    cases: ['medvisit-taxi', 'meditem-child'],
+  },
+  {
+    id: 'expense-parking',
+    question: '差額ベッド代と通院の駐車場代も医療費控除の対象になりますか',
+    cases: ['meditem-room', 'medvisit-car'],
+  },
+  {
+    id: 'expense-meals',
+    question: '医療費控除の対象はどれ？治療に必要なバス代と病院の食事代',
+    cases: ['medvisit-rail', 'meditem-lunch'],
+  },
+  {
+    id: 'expense-drug',
+    question: '市販のかぜ薬を医療費控除に入れられるかと領収書の保存期間を教えて',
+    cases: ['meditem-cold', 'medfile-manual'],
+  },
+  {
+    id: 'expense-visit-doc',
+    question: '通院の交通費も医療費控除になる？医療費通知を添付する場合も領収書は保管が必要？',
+    cases: ['medvisit-child', 'medfile-part'],
+  },
+  {
+    id: 'expense-cover',
+    question: '入院給付金が医療費より多い。医療費控除での差し引き方と明細書の添付について知りたい',
+    cases: ['mednet-excess', 'medfile-manual'],
+  },
+  {
+    id: 'expense-triple',
+    question: '通院の電車代と歯の矯正が医療費控除の対象か、領収書は保存するかも教えて',
+    cases: ['medvisit-rail', 'meditem-look', 'medfile-full'],
+  },
+  {
+    id: 'expense-salary',
+    question: '年収5000万のそれぞれの税金と医療費控除額を試算したい',
+    cases: ['salary-50m', 'medcost-usual'],
+  },
+  {
+    id: 'expense-and-salary',
+    question: '医療費控除額も教えて。年収5000万円の税金と手取りはいくら？',
+    cases: ['medcost-low', 'salary-50m'],
+  },
+  {
+    id: 'expense-ticket',
+    question: '駐車監視員の資格者証を紛失しました。医療費控除での領収書の保管期間も知りたい',
+    cases: ['wardendoc-lost', 'medfile-manual'],
+  },
+  {
+    id: 'expense-licence',
+    question: '医療費控除はどう計算する？運転免許の更新講習の手数料も教えて',
+    cases: ['medcost-over', 'lessonfee-gold'],
+  },
+  {
+    id: 'expense-bothfile',
+    question:
+      '通常の医療費控除の明細書は必要？セルフメディケーション税制と通常の医療費控除の控除額を比較して',
+    cases: ['medcost-usual', 'medfile-full', 'medotc-work'],
+  },
+  {
     id: 'warden-next',
     question: '駐車監視員の資格者証の交付条件と、現場での選任は？',
     cases: ['wardencard-adult', 'wardenwork-chosen'],

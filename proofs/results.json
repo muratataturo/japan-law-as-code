@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 681,
-  "rows": 2766798,
+  "theorems": 710,
+  "rows": 2768011,
   "counts": {
     "thresholds": 126,
     "childseat": 252,
@@ -326,6 +326,13 @@
     "ticketnotice": 15,
     "ticketsend": 16,
     "ticketcredit": 6,
+    "medcost": 192,
+    "mednet": 432,
+    "mednotice": 433,
+    "medotc": 88,
+    "medfile": 5,
+    "meditem": 15,
+    "medvisit": 48,
     "wardencard": 4536,
     "wardencareer": 303,
     "wardendoc": 16,
@@ -542,6 +549,13 @@
     "mail-return": 367,
     "marriage": 22801,
     "maternity": 802,
+    "medcost": 192,
+    "medfile": 5,
+    "meditem": 15,
+    "mednet": 432,
+    "mednotice": 433,
+    "medotc": 88,
+    "medvisit": 48,
     "minor": 5,
     "minorcredit": 126,
     "motherpremium": 14610,
@@ -688,6 +702,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "b4f457634384e5904aaa5669f264684bc941ff91d0cbc20accffbde57723c41e",
-  "witnessHash": "62b510f3b1f2c600c1c3703f8818dd8ad571d3ab7ccced0d606ad1488eb108f0"
+  "proofHash": "8c5fcde699608c11dfe6ba72d78f4d6a13755e4e616d90cf52d04e237cc5f161",
+  "witnessHash": "1977da124c5810ed33b178b69b20d8a242ccaefcd134cdd1ca534b517eca16ef"
 }

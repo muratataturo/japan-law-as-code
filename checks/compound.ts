@@ -2302,6 +2302,409 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const expenseExamples: ConsultExample[] = [
+  {
+    question:
+      '通常の医療費控除とセルフメディケーション税制を比較したい。総所得金額等300万円、補填後の医療費18万円、対象薬5万円です。',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: 180000,
+        incomeTotal: 3000000,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: 50000,
+      },
+    },
+  },
+  {
+    question: 'セルフメディケーション税制と通常の医療費控除ではどっちが得？',
+    expected: ['medotc', 'medcost'],
+    fields: {
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question: '通常の医療費控除とセルフメディケーション税制でそれぞれの控除額を試算したい',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+  {
+    question: 'セルフメディケーションと通常の医療費控除の控除額の差を教えて',
+    expected: ['medotc', 'medcost'],
+    fields: {
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除とセルフメディケーションを比較したい',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+  {
+    question: '家族だけが健診を受けた。通常の医療費控除とセルフメディケーション税制ならどちらが得ですか？',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除とセルフメディケーション税制でどちらが有利ですか。健診が該当するかは確認中です',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+  {
+    question: '通常の医療費控除とセルフメディケーション税制の金額を比べたい',
+    expected: ['medcost', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+  {
+    question:
+      '入院費20万円と入院給付金5万円、ほかの医療費3万円。補てん後の医療費の計算と通常の医療費控除額を試算したい',
+    expected: ['mednet', 'medcost'],
+    fields: {
+      mednet: {
+        applicability: null,
+        coveredCost: 200000,
+        benefit: 50000,
+        unrelated: 30000,
+      },
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除はどう計算する？入院費に対する入院給付金も差し引きたい',
+    expected: ['mednet', 'medcost'],
+    fields: {
+      mednet: {
+        applicability: null,
+        coveredCost: null,
+        benefit: null,
+        unrelated: null,
+      },
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除での給付の控除と、所得からの控除額を知りたい',
+    expected: ['mednet', 'medcost'],
+    fields: {
+      mednet: {
+        applicability: null,
+        coveredCost: null,
+        benefit: null,
+        unrelated: null,
+      },
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除の金額と、2026年分の確定申告期限は？',
+    expected: ['medcost', 'fileday'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      fileday: {
+        incomeYear: 2026,
+        returnKind: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除の額とレシートは何年保管するの？',
+    expected: ['medcost', 'medfile'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '医療費通知の額と実際の支払額が違う。医療費控除の申告でほかの領収書は保存が必要？',
+    expected: ['mednotice', 'medfile'],
+    fields: {
+      mednotice: {
+        applicability: null,
+        listed: null,
+        actual: null,
+        outsideNotice: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: 'タクシー代と歯列矯正も医療費控除に含めていいの？',
+    expected: ['medvisit', 'meditem'],
+    fields: {
+      medvisit: {
+        mode: 'taxi',
+        necessity: null,
+        alternative: null,
+      },
+      meditem: {
+        item: 'dental',
+        basis: null,
+      },
+    },
+  },
+  {
+    question: '差額ベッド代と通院の駐車場代も医療費控除の対象になりますか',
+    expected: ['meditem', 'medvisit'],
+    fields: {
+      meditem: {
+        item: 'bed',
+        basis: null,
+      },
+      medvisit: {
+        mode: 'car',
+        necessity: null,
+        alternative: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除の対象はどれ？治療に必要なバス代と病院の食事代',
+    expected: ['medvisit', 'meditem'],
+    fields: {
+      medvisit: {
+        mode: 'public',
+        necessity: null,
+        alternative: null,
+      },
+      meditem: {
+        item: 'meal',
+        basis: null,
+      },
+    },
+  },
+  {
+    question: '市販のかぜ薬を医療費控除に入れられるかと領収書の保存期間を教えて',
+    expected: ['meditem', 'medfile'],
+    fields: {
+      meditem: {
+        item: 'drug',
+        basis: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '通院の交通費も医療費控除になる？医療費通知を添付する場合も領収書は保管が必要？',
+    expected: ['medvisit', 'medfile'],
+    fields: {
+      medvisit: {
+        mode: null,
+        necessity: null,
+        alternative: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '入院給付金が医療費より多い。医療費控除での差し引き方と明細書の添付について知りたい',
+    expected: ['mednet', 'medfile'],
+    fields: {
+      mednet: {
+        applicability: null,
+        coveredCost: null,
+        benefit: null,
+        unrelated: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '通院の電車代と歯の矯正が医療費控除の対象か、領収書は保存するかも教えて',
+    expected: ['medvisit', 'meditem', 'medfile'],
+    fields: {
+      medvisit: {
+        mode: 'public',
+        necessity: null,
+        alternative: null,
+      },
+      meditem: {
+        item: 'dental',
+        basis: null,
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '年収5000万のそれぞれの税金と医療費控除額を試算したい',
+    expected: ['salary', 'medcost'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+    warnings: ['医療費控除を加える前'],
+    gross: 50000000,
+  },
+  {
+    question: '医療費控除額も教えて。年収5000万円の税金と手取りはいくら？',
+    expected: ['medcost', 'salary'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+    warnings: ['医療費控除を加える前'],
+    gross: 50000000,
+  },
+  {
+    question: '駐車監視員の資格者証を紛失しました。医療費控除での領収書の保管期間も知りたい',
+    expected: ['wardendoc', 'medfile'],
+    fields: {
+      wardendoc: {
+        paper: 'card',
+        event: 'loss',
+      },
+      medfile: {
+        filing: null,
+      },
+    },
+  },
+  {
+    question: '医療費控除はどう計算する？運転免許の更新講習の手数料も教えて',
+    expected: ['medcost', 'lessonfee'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+    },
+  },
+  {
+    question:
+      '通常の医療費控除の明細書は必要？セルフメディケーション税制と通常の医療費控除の控除額を比較して',
+    expected: ['medcost', 'medfile', 'medotc'],
+    fields: {
+      medcost: {
+        applicability: null,
+        netMedical: null,
+        incomeTotal: null,
+      },
+      medfile: {
+        filing: null,
+      },
+      medotc: {
+        action: null,
+        applicability: null,
+        otcPaid: null,
+      },
+    },
+  },
+]
+
 export const parkingExamples: ConsultExample[] = [
   {
     question: '年収5000万のそれぞれの税金と普通車の放置違反金はいくら？',
@@ -9784,6 +10187,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...expenseExamples,
   ...wardenExamples,
   ...tickettimeExamples,
   ...ticketExamples,

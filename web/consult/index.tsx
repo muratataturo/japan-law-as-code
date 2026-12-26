@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { StaffNext } from './staff.tsx'
 import { CopiesNext, CopiesResult, CopyMarks } from './copies.tsx'
+import { expenseIds } from '../../src/router/health-expenses.ts'
+import { ExpenseNext, ExpenseResult } from './expenses.tsx'
 import { WardenResult } from './warden.tsx'
 import { TicketResult } from './ticket.tsx'
 import { OccupationResult } from './occupation.tsx'
@@ -406,6 +408,7 @@ function Closing({
         <CopyMarks rule={rule} facts={session.facts} inspect={compareFacts} />
       )}
       {stage === 'ready' && <OccupationResult d={decision} f={session.facts} inspect={compareFacts} />}
+      <ExpenseResult d={decision} f={session.facts} open={open} />
       <WardenResult d={decision} f={session.facts} open={open} inspect={compareFacts} />
       <TicketResult d={decision} f={session.facts} open={open} inspect={compareFacts} />
       <EmployerResult d={decision} f={session.facts} />
@@ -620,44 +623,49 @@ function Single({
   const shown = current.kind === 'dialog' ? !!current.shown : !!part?.confirmed && !session?.editing
   const title = session?.rule.name
   const localPlan = plan?.items.length && plan.items.every((item) => residentIds.has(item.session.rule.id))
+  const expenseTopic =
+    plan?.items?.every((p) => expenseIds.has(p.session.rule.id)) ||
+    (!plan && guides.length > 0 && guides.every((g) => 'expense' in g))
   const sectionTitle = safety
     ? 'お金と情報を守る'
     : urgent
       ? '緊急時の案内'
-      : plan && hasTaxAgenda(plan)
-        ? '税金の相談'
-        : localPlan
-          ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
-            plan.items.some((t) => t.session.rule.id === 'respay')
-            ? '住民税の払い方を比較'
-            : '住民税の相談'
-          : lookup?.lookup
-            ? '条文の確認'
-            : context?.subject === 'renewal'
-              ? '更新の相談'
-              : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
-                ? '道路・交通の相談'
-                : guides.length &&
-                    guides.every(
-                      (g) =>
-                        'employment' in g ||
-                        [
-                          'hours-limits',
-                          'leave-bonus',
-                          'dismissal-exception',
-                          'leave-hours',
-                          'overtime-form',
-                          'work-rules',
-                        ].includes(g.id),
-                    )
-                  ? '仕事と賃金の相談'
-                  : guides.length
-                    ? '手続と制度の案内'
-                    : missing?.retain?.topic === 'workEnd'
-                      ? '出勤の指示を確認'
-                      : missing?.retain?.topic === 'people'
-                        ? '相談する場面を確認'
-                        : 'テーマの確認'
+      : expenseTopic
+        ? '医療費控除の相談'
+        : plan && hasTaxAgenda(plan)
+          ? '税金の相談'
+          : localPlan
+            ? plan?.items.some((t) => t.session.rule.id === 'resbill') &&
+              plan.items.some((t) => t.session.rule.id === 'respay')
+              ? '住民税の払い方を比較'
+              : '住民税の相談'
+            : lookup?.lookup
+              ? '条文の確認'
+              : context?.subject === 'renewal'
+                ? '更新の相談'
+                : context?.subject === 'road' || (guides.length && guides.every((g) => 'road' in g))
+                  ? '道路・交通の相談'
+                  : guides.length &&
+                      guides.every(
+                        (g) =>
+                          'employment' in g ||
+                          [
+                            'hours-limits',
+                            'leave-bonus',
+                            'dismissal-exception',
+                            'leave-hours',
+                            'overtime-form',
+                            'work-rules',
+                          ].includes(g.id),
+                      )
+                    ? '仕事と賃金の相談'
+                    : guides.length
+                      ? '手続と制度の案内'
+                      : missing?.retain?.topic === 'workEnd'
+                        ? '出勤の指示を確認'
+                        : missing?.retain?.topic === 'people'
+                          ? '相談する場面を確認'
+                          : 'テーマの確認'
   const previous = past.at(-1)
   const canReselect =
     previous?.kind === 'choose' &&
@@ -986,6 +994,9 @@ function Single({
                 />
                 {!context && !missing && !current.matches.length && (
                   <CopiesNext guides={guides} choose={choose} />
+                )}
+                {!context && !missing && (
+                  <ExpenseNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                 )}
                 {!context && !missing && <ResidentNext guides={guides} choose={choose} />}
                 {!!helpNotices.length && (

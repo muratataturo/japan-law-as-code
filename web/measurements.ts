@@ -387,6 +387,17 @@ const amounts: Record<string, Row> = {
     sibling: ['年長のきょうだい枠', '条件'],
   },
   childdrop: { first: ['減額の開始月', '月分'] },
+  medcost: { deduction: ['通常の所得控除額', '円'] },
+  mednet: {
+    offset: ['医療費から引く給付', '円'],
+    left: ['該当費用の残額', '円'],
+    netMedical: ['補てん後の医療費', '円'],
+  },
+  medotc: { deduction: ['特例の所得控除額', '円'], covers: ['本人の取組', '条件'] },
+  medfile: { attachNotice: ['適格な通知を添付する', '条件'], keepYears: ['領収書の原則保存期間', '年'] },
+  medvisit: { covers: ['通院費に含める', '条件'] },
+  meditem: { covers: ['対象費用に含める', '条件'] },
+  mednotice: { paid: ['補てん前の支払合計', '円'] },
   wardencard: { covers: ['資格者証の交付要件', '条件'] },
   wardencareer: { threshold: ['選んだ経歴の下限', '年'] },
   wardendoc: {

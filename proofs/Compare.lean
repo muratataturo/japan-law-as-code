@@ -1284,6 +1284,32 @@ def main (args : List String) : IO Unit := do
     match ticketAfter k with
     | some (p,r,o) => emit "ticketcredit" [k,1,p,r,o]
     | none => emit "ticketcredit" [k,0,0,0,0]
+  for p in [0,1,123,59999,60000,60001,99999,100000,100001,1999999,2000000,
+      2000001,2099999,2100000,2100001,1000000000] do
+    for i in [0,1,19,20,21,1200000,1200001,1999980,1999999,2000000,2000001,1000000000] do
+      match medExact p i with
+      | none => emit "medcost" [p,i,0,0]
+      | some v => emit "medcost" [p,i,1,v]
+  for c in [0,1,50000,99999,100000,100001,999999999,1000000000] do
+    for b in [0,1,49999,50000,50001,99999,100000,100001,1000000000] do
+      for u in [0,1,13560,50000,100000,1000000000] do
+        emit "mednet" [c,b,u,medNet c b u,min b c]
+        emit "mednotice" [c,b,u,medPaid c b u]
+  for a in [:4] do
+    for k in [:2] do
+      for p in [0,1,11999,12000,12001,40000,50000,99999,100000,100001,1000000000] do
+        emit "medotc" [a,k,p,medAction a k,medOTC p]
+  for k in [:5] do
+    match medPaper k with
+    | some (a,y) => emit "medfile" [k,1,a,y]
+    | none => emit "medfile" [k,0,0,0]
+    for p in [:3] do
+      emit "meditem" [k,p,medKind k p]
+  for m in [:4] do
+    for n in [:4] do
+      for a in [:3] do
+        emit "medvisit" [m,n,a,medTravel m n a]
+  emit "mednotice" [176584,153300,13560,medPaid 176584 153300 13560]
   for a in [:126] do
     for t in [:4] do
       for c in [:3] do

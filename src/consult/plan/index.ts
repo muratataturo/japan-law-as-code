@@ -229,6 +229,14 @@ export function offers(plan: Plan): Offer[] {
         ))
     )
       continue
+    if (
+      from === 'mednet' &&
+      dest === 'medcost' &&
+      /別件|別の人|夫婦別|別々に|別の年|異なる年|前年度|昨年(?:の|分)|去年(?:の|分)|来年(?:の|分)|別に計算|2人分|二人分/.test(
+        (source.session.question + '。' + target.session.question).normalize('NFKC').replace(/\s/g, ''),
+      )
+    )
+      continue
     const link = sharing(from, dest, target.session.facts)
     if (!link) continue
     const { kind, keys, condition } = link

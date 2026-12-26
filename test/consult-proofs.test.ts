@@ -9,7 +9,7 @@ import catalog from '../proofs/manifest.json' with { type: 'json' }
 import { getRule } from '../src/registry.ts'
 
 test('集計に使う証明の版・定理名・行番号・説明文が一致し、再現できる事例がある', () => {
-  assert.deepEqual(proofTotals, { theorems: 693, rows: 2810676 })
+  assert.deepEqual(proofTotals, { theorems: 722, rows: 2811889 })
   assert.equal(Object.keys(proofLines).length, proofTotals.theorems)
   for (const [name] of catalog) assert.ok(proofLines['JapanLaw.' + name] > 0)
   for (const g of consultProofs) {

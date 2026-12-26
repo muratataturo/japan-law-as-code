@@ -1,3 +1,4 @@
+import { ExpenseTable } from './expenses.tsx'
 import { TaxSumView } from './tax-sum.tsx'
 import { selectedSum } from '../../src/consult/plan/tax-sum.ts'
 import { SourceReview } from './source-review.tsx'
@@ -26,6 +27,7 @@ export function RecordView({ record }: { record: ConsultRecord }) {
           {record.topics.filter((t) => !t.decision).length}件
         </span>
       </div>
+      {record.expense && <ExpenseTable value={record.expense} />}
       {record.sum && (
         <details className="record-part sum-link">
           <summary>参考合計と内訳</summary>

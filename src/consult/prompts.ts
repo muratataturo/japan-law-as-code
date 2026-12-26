@@ -783,6 +783,35 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '上の子の自立などで実際に減額となり、理由が生じた日も確認済みですか？',
     changedOn: '支給元に確認した、減額の理由が発生した日はいつですか？',
   },
+  medcost: {
+    applicability: '対象年・支払者と補てんを確認しましたか？',
+    netMedical: '補てん後の対象医療費は年間いくらですか？',
+    incomeTotal: '総所得金額等はいくらですか？',
+  },
+  mednet: {
+    applicability: '給付の対象費用と金額は確認できましたか？',
+    coveredCost: '給付の対象の医療費はいくらですか？',
+    benefit: 'その費用を補う給付はいくらですか？',
+    unrelated: 'それ以外の対象医療費は補てん後でいくらですか？',
+  },
+  medotc: {
+    action: '申告する本人が対象の取組をしましたか？',
+    applicability: '特例の年・支払者・対象商品は確認済みですか？',
+    otcPaid: '対象の薬の購入費は補てん後で年間いくらですか？',
+  },
+  medfile: { filing: '紙の申告に医療費通知を添付しますか？' },
+  medvisit: {
+    mode: '通院に何を使いましたか？',
+    necessity: '受診のために必要な移動でしたか？',
+    alternative: '電車やバスを利用できましたか？',
+  },
+  meditem: { item: 'どの支出を確認しますか？', basis: 'どのような目的・支払先ですか？' },
+  mednotice: {
+    applicability: '支払った年と重複の有無を確認しましたか？',
+    listed: '医療費通知の自己負担額の合計はいくらですか？',
+    actual: 'そのうち2026年中に実際に支払った対象額は？',
+    outsideNotice: '通知のほかに実際に支払った対象額は？',
+  },
   wardencard: {
     age: '資格者証の交付時点で満何歳ですか？',
     training: '講習の修了か同等以上の認定がありますか？',

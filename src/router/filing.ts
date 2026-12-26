@@ -82,7 +82,14 @@ export function filingRequests(raw: string) {
       !/納税通知|予定納税|振替納税|還付金|年末調整の?(?:提出)?期限|住民税の?(?:申告|納付)?(?:期限|期間)|特例の?(?:申請)?期限|源泉所得税|源泉徴収税額/.test(
         q,
       )
-    if (wantsDate && (!formal || /申告期間|申告期限/.test(q))) add('fileday', nationalDue)
+    if (
+      wantsDate &&
+      (!formal ||
+        /申告期間|申告期限|医療費控除(?:の|を受けるための)?確定申告書(?:は|の提出は|の提出期限は)(?:いつまで|何月何日)/.test(
+          q,
+        ))
+    )
+      add('fileday', nationalDue)
     const required = exempt.test(q)
     const returnList = list?.nationalOnly && dual.test(q)
     const local =

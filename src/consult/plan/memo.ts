@@ -1,3 +1,4 @@
+import { expenseAmount, expenseSummary, expenseCaution, salaryExpenseCaution } from './expense-comparison.ts'
 import { names as sumNames } from './tax-sum.ts'
 import { statusNames } from '../../engine.ts'
 import { asOf, cite as article } from '../../source.ts'
@@ -33,6 +34,18 @@ export function answerMemo(record: WithFamily): string {
       '   ' + (d ? statusNames[d.status] + '　' + d.headline : '未確定のため入力を除外'),
     )
   }
+  if (record.expense) {
+    const c = record.expense
+    out.push(
+      '',
+      '【医療費控除の比較】',
+      '通常　' + expenseAmount(c.ordinary) + '　／　特例　' + expenseAmount(c.otc),
+      expenseSummary(c),
+      expenseCaution,
+    )
+  }
+  if (inputs.some((t) => t.id === 'salary') && inputs.some((t) => t.id === 'medcost' || t.id === 'medotc'))
+    out.push('', salaryExpenseCaution)
   if (record.sum) {
     out.push('', '【選んだ税額の参考合計】')
     for (const row of record.sum.rows) {
@@ -151,6 +164,10 @@ export function answerMemo(record: WithFamily): string {
     for (const key of refs) {
       const c = article(key)
       out.push('・' + c.label + ' ' + cite(c.label, c.url))
+    }
+    // Use the reading list bound to the verified receipt, not a mutable web catalogue.
+    for (const source of t.receipt?.record.reading ?? []) {
+      out.push('・参考資料　' + source.title + ' ' + cite(source.title, source.url))
     }
     if (t.id === 'salary' && 'references' in t) {
       const s = t.references.sources.filing

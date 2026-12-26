@@ -1,4 +1,5 @@
 import { mkdtempSync, cpSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -2247,6 +2248,59 @@ const changes = [
   ['warden', 'cycle: 3', 'cycle: 2', '法人登録の更新を2年周期にする'],
   ['warden', "f.info === 'no'", "f.info === 'yes'", '申込書の不足と記載済みを交換する'],
   ['warden', "f.image === 'no'", "f.image === 'valid'", '要件を満たす写真を拒否する'],
+  ['health-expenses', 'Math.min(incomeTotal, 2_000_000)', '2_000_000', '所得200万円未満でも10万円を引く'],
+  ['health-expenses', 'netMedical * 20 - base20', 'netMedical * 20 + base20', '基準を加算する'],
+  ['health-expenses', 'Math.min(40_000_000, excess20)', 'excess20', '200万円の限度を外す'],
+  ['health-expenses', 'amount20 % 20 !== 0', 'false', '端数を円単位の確定結果にする'],
+  ['health-expenses', 'Math.min(coveredCost, benefit)', 'benefit', '給付の余剰まで引く'],
+  ['health-expenses', 'const left = coveredCost - offset', 'const left = coveredCost', '補てんを引かない'],
+  ['health-expenses', 'left + unrelated', 'left', '別件の自己負担を捨てる'],
+  [
+    'health-expenses',
+    "f.action === 'family' || f.action === 'none'",
+    "f.action === 'none'",
+    '家族の取組だけを本人の取組として扱う',
+  ],
+  ['health-expenses', "f.action === 'check' ?", 'false ?', '本人の取組が不明な場合も金額を要求する'],
+  ['health-expenses', 'otcPaid - 12_000', 'otcPaid - 10_000', '特例の下限を1万円にする'],
+  ['health-expenses', 'Math.min(excess, 88_000)', 'Math.min(excess, 100_000)', '特例の上限を10万円にする'],
+  ['health-expenses', "filing === 'full' || filing === 'part'", "filing === 'full'", '一部通知を添付しない'],
+  ['health-expenses', "filing !== 'full'", "filing === 'manual'", '通知にない部分の領収書まで保存不要にする'],
+  [
+    'health-expenses',
+    'keepYears: hasReceipts ? 5 : 0',
+    'keepYears: hasReceipts ? 3 : 0',
+    '保存期間を3年とする',
+  ],
+  ['health-expenses', "if (filing === 'check')", "if (filing === 'missing')", '電子申告等の保留を外す'],
+  ['health-expenses', "if (f.mode === 'car')", "if (f.mode === 'public')", '電車と自家用車を入れ替える'],
+  [
+    'health-expenses',
+    "if (f.necessity === 'personal')",
+    "if (f.necessity === 'child')",
+    '子の付添いを一律に除く',
+  ],
+  [
+    'health-expenses',
+    "f.mode === 'taxi' && f.alternative === 'available'",
+    "f.mode === 'taxi' && f.alternative === 'unable'",
+    '公共交通を利用できないときの扱いを逆にする',
+  ],
+  ['health-expenses', "if (basis === 'check')", "if (basis === 'other')", '費目の不明と対象外を混同する'],
+  [
+    'health-expenses',
+    "const yes = basis === 'required'",
+    "const yes = basis === 'other'",
+    '美容と治療・対象と対象外を逆転する',
+  ],
+  ['health-expenses', 'actual + outsideNotice', 'listed + outsideNotice', '実際の支払いに通知額を代入する'],
+  [
+    'health-expenses',
+    'actual + outsideNotice',
+    'actual + listed + outsideNotice',
+    '通知額と年内支払額を二重に加算する',
+  ],
+  ['health-expenses', 'actual + outsideNotice', 'actual', '通知にない費用を集計から落とす'],
 ]
 function failures(evaluate: typeof decide) {
   return examples.flatMap((e) => {
@@ -2261,40 +2315,77 @@ function failures(evaluate: typeof decide) {
     return [{ id: e.id, rule: e.rule, status: { expected: e.status, actual: d.status }, values }]
   })
 }
-assert.deepEqual(failures(decide), [])
-const output = []
-const parent = mkdtempSync(join(tmpdir(), 'jp-law-mutations-'))
-try {
-  for (const [i, [file, before, after, title]] of changes.entries()) {
-    const dir = join(parent, 'case' + i)
-    mkdirSync(join(dir, 'data'), { recursive: true })
-    cpSync('src', join(dir, 'src'), { recursive: true })
-    cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
-    cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
-    cpSync('data/parking-table.json', join(dir, 'data/parking-table.json'))
-    cpSync('data/garage-tables.json', join(dir, 'data/garage-tables.json'))
-    cpSync('data/wages.json', join(dir, 'data/wages.json'))
-    writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
-    const ruleFile = join(dir, 'src/rules/' + file + '.ts')
-    const source = readFileSync(ruleFile, 'utf8')
-    assert.equal(source.split(before).length, 2, 'Expected exactly one target: ' + before)
-    writeFileSync(ruleFile, source.replace(before, after))
-    const changed = await import(pathToFileURL(join(dir, 'src/registry.ts')).href)
-    const differences = failures(changed.decide)
-    const caught = differences.map((d) => d.id)
-    output.push({ file, title, before, after, caught, differences })
-    console.log(i + 1, title, caught.length, caught[0] ?? 'MISSED')
+// A fresh ES module graph is required for each single substitution. The
+// module cache lives for an isolate's lifetime. Retire each worker before
+// starting the next batch so memory and scratch space are bounded.
+async function runBatch(start: number, end: number) {
+  const output = []
+  const parent = mkdtempSync(join(tmpdir(), 'jp-law-mutations-'))
+  try {
+    for (const [i, [file, before, after, title]] of changes.slice(start, end).entries()) {
+      const dir = join(parent, 'case' + i)
+      mkdirSync(join(dir, 'data'), { recursive: true })
+      cpSync('src', join(dir, 'src'), { recursive: true })
+      cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
+      cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
+      cpSync('data/parking-table.json', join(dir, 'data/parking-table.json'))
+      cpSync('data/garage-tables.json', join(dir, 'data/garage-tables.json'))
+      cpSync('data/wages.json', join(dir, 'data/wages.json'))
+      writeFileSync(join(dir, 'package.json'), '{"type":"module"}')
+      const ruleFile = join(dir, 'src/rules/' + file + '.ts')
+      const source = readFileSync(ruleFile, 'utf8')
+      assert.equal(source.split(before).length, 2, 'Expected exactly one target: ' + before)
+      writeFileSync(ruleFile, source.replace(before, after))
+      const changed = await import(pathToFileURL(join(dir, 'src/registry.ts')).href)
+      const differences = failures(changed.decide)
+      const caught = differences.map((d) => d.id)
+      output.push({ file, title, before, after, caught, differences })
+      console.log(start + i + 1, title, caught.length, caught[0] ?? 'MISSED')
+    }
+  } finally {
+    rmSync(parent, { recursive: true, force: true })
   }
-} finally {
-  rmSync(parent, { recursive: true, force: true })
+
+  return output
 }
-assert.ok(
-  output.every((x) => x.caught.length > 0),
-  'Mutation was not caught',
-)
-const covered = new Set(output.flatMap((m) => m.differences.map((d) => d.rule)))
-assert.deepEqual(covered, new Set(rules.map((r) => r.id)), '検出に使われないルールがあります。')
-console.log('差を検出したルール', covered.size, '/', rules.length)
-const result = JSON.stringify(output, null, 2) + '\n'
-if (process.argv.includes('--update')) writeFileSync('checks/mutations.json', result)
-else assert.equal(readFileSync('checks/mutations.json', 'utf8'), result)
+type Rows = Awaited<ReturnType<typeof runBatch>>
+function isolated(start: number, end: number): Promise<Rows> {
+  return new Promise((resolve, reject) => {
+    const thread = new Worker(new URL(import.meta.url), { workerData: { start, end } })
+    let results: Rows | undefined
+    thread.once('message', (data: Rows) => {
+      results = data
+    })
+    thread.once('error', reject)
+    thread.once('exit', (code) => {
+      if (code !== 0 || !results || results.length !== end - start)
+        reject(new Error('Incomplete mutation batch ' + start + '–' + end + ' (exit ' + code + ')'))
+      else resolve(results)
+    })
+  })
+}
+if (isMainThread) {
+  assert.deepEqual(failures(decide), [])
+  const output: Rows = []
+  const limit = 64
+  for (let start = 0; start < changes.length; start += limit) {
+    output.push(...(await isolated(start, Math.min(start + limit, changes.length))))
+  }
+  assert.deepEqual(
+    output.map((x) => [x.file, x.before, x.after, x.title]),
+    changes,
+  )
+  assert.ok(
+    output.every((x) => x.caught.length > 0),
+    'Mutation was not caught',
+  )
+  const covered = new Set(output.flatMap((m) => m.differences.map((d) => d.rule)))
+  assert.deepEqual(covered, new Set(rules.map((r) => r.id)), '検出に使われないルールがあります。')
+  console.log('差を検出したルール', covered.size, '/', rules.length)
+  const result = JSON.stringify(output, null, 2) + '\n'
+  if (process.argv.includes('--update')) writeFileSync('checks/mutations.json', result)
+  else assert.equal(readFileSync('checks/mutations.json', 'utf8'), result)
+} else {
+  const { start, end } = workerData
+  parentPort!.postMessage(await runBatch(start, end))
+}

@@ -50,6 +50,15 @@ const examples: Record<string, string> = {
   'copy-old': '除票の写しとは何ですか',
   'copy-evidence': '住民票の第三者請求に必要な書類を教えて',
   'copy-ancestry': '戸籍謄本の広域交付は誰が請求できますか',
+  'expense-insurance': '医療費控除と高額療養費って同じですか',
+  'expense-election': '医療費控除とセルフメディケーションは両方使える？',
+  'expense-action': 'セルフメディケーション税制とは？',
+  'expense-receipts': '通常の医療費控除で領収書を紛失した。添付は必要？',
+  'expense-covered': '風邪薬と歯の矯正、どちらも医療費控除の対象ですか',
+  'expense-offset': '医療費控除で入院給付金が未確定ならどう計算すればいい？',
+  'expense-statement': '医療費通知の額と実際に支払った額が違うけど、医療費控除はどっち？',
+  'expense-prevention': 'インフルエンザ予防接種の費用自体が医療費控除になる？',
+  'expense-amount': '医療費控除はいくら戻ってきますか？',
   'warden-oversight': '放置車両確認機関の登録が取り消される事由は？',
   'warden-start': '駐車監視員になるにはどうしたらいい？',
   'warden-class': '駐車監視員資格者講習の考査は何問？',
@@ -552,6 +561,7 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       question,
     )
     const selected: Record<string, string[]> = {
+      'expense-statement': ['mednotice'],
       'park-limit': ['parkuse'],
       'renew-expired': ['licagain'],
       'course-move': ['lessonafter'],

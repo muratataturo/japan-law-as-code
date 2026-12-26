@@ -9,6 +9,7 @@ import { engineId } from '../scripts/engine-id.ts'
 // Independently list cases settled by a single supplied condition. Removing
 // that very condition must give a missing input. An invalid value must still fail.
 const decisive: Record<string, string> = {
+  'medotc-none': 'action',
   'wardencard-young': 'age',
   'wardencard-notyet': 'training',
   'wardencard-hit': 'bar',

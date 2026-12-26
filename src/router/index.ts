@@ -8,6 +8,7 @@ import { cargoIds, cargoRequests } from './cargo.ts'
 import { copiesIds, copiesRequests } from './copies.ts'
 import { employerIds, employerRequests } from './employer.ts'
 import { occupationIds, occupationRequests } from './occupation.ts'
+import { expenseRequest, expenseIds } from './health-expenses.ts'
 import { wardenIds, wardenRequests } from './warden.ts'
 import { ticketIds, ticketRequests } from './ticket.ts'
 import { parkingIds, parkingRequests } from './parking.ts'
@@ -98,6 +99,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const copies = contextual ? copiesRequests(question.slice(0, 300)) : undefined
   const employer = contextual ? employerRequests(question.slice(0, 300)) : undefined
   const occupation = contextual ? occupationRequests(question.slice(0, 300)) : undefined
+  const expenses = contextual ? expenseRequest(question.slice(0, 300)).rules : undefined
   const wardens = contextual ? wardenRequests(question.slice(0, 300)) : undefined
   const tickets = contextual ? ticketRequests(question.slice(0, 300)) : undefined
   const parking = contextual ? parkingRequests(question.slice(0, 300)) : undefined
@@ -141,6 +143,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         copies?.get(id) ??
         employer?.get(id) ??
         occupation?.get(id) ??
+        expenses?.get(id) ??
         wardens?.get(id) ??
         tickets?.get(id) ??
         parking?.get(id) ??
@@ -202,6 +205,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         x.id === 'blueticket' &&
         !/(?:何歳|何才|対象年齢|年齢条件|年齢の条件|年齢も)/.test(question)
       )
+        return false
+      if (expenses && expenseIds.has(x.id) && !expenses.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (wardens && wardenIds.has(x.id) && !wardens.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (tickets && ticketIds.has(x.id) && !tickets.has(x.id) && text !== ruleTitles.get(x.id)) return false

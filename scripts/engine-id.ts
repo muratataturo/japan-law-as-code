@@ -27,6 +27,7 @@ const consult = createHash('sha256')
 for (const path of [
   'src/consult/plan/record.ts',
   'src/consult/plan/share.ts',
+  'src/consult/plan/expense-comparison.ts',
   'src/consult/salary/model.ts',
   'src/consult/salary/tax.ts',
   'src/consult/salary/sources.ts',

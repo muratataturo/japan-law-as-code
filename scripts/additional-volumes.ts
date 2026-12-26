@@ -116,6 +116,9 @@ export const additionalVolumes = {
   safetyOrder: '347CO0000000318',
   office: '347M50002000043',
   enforcement: '416M60400000023',
+  incomeOrder: '340CO0000000096',
+  incomeRules: '340M50000040011',
+  specialOrder: '332CO0000000043',
 } as const
 
 export function articleVolumes(snapshot: Snapshot, catalog: ReadonlyMap<string, CatalogRow>) {
