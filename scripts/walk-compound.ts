@@ -2,7 +2,8 @@ import { expect, type Page } from '@playwright/test'
 import { replayJourney } from '../checks/replay-journey.ts'
 import { parts, type Journey } from '../checks/compound-journeys.ts'
 import { entryField } from '../src/consult/fields.ts'
-import { formatValue } from '../src/consult/options.ts'
+import { formatValue, optionsFor } from '../src/consult/options.ts'
+import { proposals } from '../src/consult/extract.ts'
 import { topicRule } from '../src/consult/plan/topics.ts'
 import { sharing } from '../src/consult/plan/share.ts'
 import type { WithFamily } from '../src/consult/plan/family-record.ts'
@@ -45,7 +46,12 @@ export async function walkCompound(page: Page, j: Journey) {
       const answer = e.facts[key]
       expect(answer, e.id + ' ' + key).toBeDefined()
       const field = entryField(rule, key, e.facts)
-      const label = formatValue(field, answer)
+      // Some choices have contextual labels when the question supplied
+      // a wage. Use the initial proposal, not facts filled after this turn.
+      const label =
+        rule.id === 'jobdaily' && key === 'basis'
+          ? optionsFor(rule, key, proposals(rule, j.question)).find((x) => x.value === answer)!.label
+          : formatValue(field, answer)
       if (rule.id === 'garagearea' && key === 'district')
         await page.getByLabel('当時の区域を一覧から選ぶ', { exact: true }).selectOption(String(answer))
       else if (key === 'prefecture') await page.locator('.ask-prefecture select').selectOption(String(answer))
