@@ -457,6 +457,11 @@ const prompts: Record<string, Record<string, string>> = {
     creditHistory: '行政処分の前歴は何回ですか？',
     noticeTotal: '今回の違反を含めた累積点数は何点ですか？',
   },
+  licfine: {
+    licenceCase: '国内での通常の1件ですか？',
+    licenceIssue: 'どの区分を確認しますか？',
+    licenceCar: '運転した車種はどれですか？',
+  },
   phonefine: {
     mobileUse: '事故や他の違反がない通常の1件として表を見ますか？',
     mobileKind: '確認したい区分はどれですか？',

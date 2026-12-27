@@ -1,6 +1,6 @@
 import type { Facts } from '../engine.ts'
 import { phoneInactive } from '../rules/phone-fine.ts'
-import { jointCharge, tariffSubject } from '../router/offences.ts'
+import { jointCharge, tariffSubject, tariffContext } from '../router/offences.ts'
 import { phoneRequest } from '../router/phone-fine.ts'
 import { roadQuestion } from '../router/velocity.ts'
 import { speedReplies, useCandidate, vehicleCandidate } from './velocity.ts'
@@ -60,7 +60,7 @@ export function phoneFacts(text: string): Facts {
   const q = tariffSubject(local, 'phonefine')
   if (jointCharge(clean)) return { mobileUse: 'combined' }
   const f: Facts = {}
-  const use = useCandidate(local)
+  const use = useCandidate(tariffContext(local, 'phonefine'))
   if (use) f.mobileUse = use
   const k = kind(q)
   if (k) f.mobileKind = k

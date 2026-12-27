@@ -668,6 +668,16 @@ const notes: Record<string, Overview> = {
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
   ],
+  licfine: [
+    '不携帯は有効な免許があって現物がない場合、条件違反は免許に付いた条件に従わない場合です。必要な免許を受けていない場合や効力停止中の運転は無免許運転の問題です。',
+    'traffic.95.1',
+    'traffic.95_2.7',
+    'traffic.91.1',
+    'traffic.91_2.2',
+    'traffic.64.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
   phonefine: [
     '「保持」は手持ち通話や手持ちの画面注視、「交通の危険」は違反により道路で交通の危険を生じさせた場合です。後者に反則金の適用はありません。',
     'traffic.71.1',
@@ -2549,6 +2559,7 @@ export function showPrinciple(text: string, id: string) {
     dutyIds.has(id) ||
     creditIds.has(id) ||
     offenceIds.has(id) ||
+    id === 'licfine' ||
     id === 'phonefine' ||
     id === 'speedfine' ||
     spacingIds.has(id) ||

@@ -10,6 +10,14 @@ function anchor(d: Decision) {
   if (offenceIds.has(d.rule))
     return d.steps.find((s) => s.label === '該当する種別')?.refs[0] ?? d.steps.at(-1)?.refs[0]
   switch (d.rule) {
+    case 'licfine':
+      return d.values.forgotYen
+        ? 'traffic.121.1'
+        : d.values.conditionYen
+          ? 'traffic.119.1'
+          : d.values.absentMax
+            ? 'traffic.117_2_2.1'
+            : d.steps.at(-1)?.refs[0]
     case 'phonefine':
       return d.values.dangerMax
         ? 'traffic.117_4.1'

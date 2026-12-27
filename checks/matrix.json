@@ -1,17 +1,17 @@
 {
-  "engineId": "6728b563fa6d13591aae7b76b400ab9bc208a4c6135db231f42f4e0a3f9f19a7",
-  "overall": 13381022,
+  "engineId": "4a3af21f1680da454242ec28fa511a4e22b716bc92198d05b301dc7dbaf40548",
+  "overall": 13381326,
   "counts": {
     "unmet": 3078435,
     "met": 3640784,
-    "review": 547739,
-    "missing": 36552,
-    "invalid": 415343,
-    "calculated": 5662169
+    "review": 547750,
+    "missing": 36566,
+    "invalid": 415602,
+    "calculated": 5662189
   },
-  "examples": 5052,
-  "exampleDigest": "f62bce3a9d0359d0fb81816f8710bec0eaa7e15595ca8f488dbed52322a78033",
-  "scenariosHash": "88c850f6facbe3007281a5eebdf7fe2f23325208230f9f6d51f837079ddf0a68",
+  "examples": 5088,
+  "exampleDigest": "13497959a38daf0d1fcaa5755d78a577bc41743220a38a8c2dca7d1fed30aff7",
+  "scenariosHash": "0fec9d569a826616f44f7640240ec8cbf41bd52137cdaecd45c45e84766ea85c",
   "results": [
     {
       "rule": "wage",
@@ -5487,6 +5487,43 @@
         "traffic.125.3",
         "traffic.128.2",
         "traffic.71.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "licfine",
+      "source": "checks/lic-fine.ts",
+      "method": "免許の3区分、比較・不明・未回答、5車種と対象外・未回答、通常の1件と6つの除外を全交差。不要になった値も残して検査。",
+      "rows": 304,
+      "counts": {
+        "calculated": 20,
+        "review": 11,
+        "missing": 14,
+        "invalid": 259
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 29
+      },
+      "sequenceHash": "210ba25737d588ea7cbd14ad5108b168ce306211fac5560175375fa5990b9e03",
+      "refs": [
+        "traffic.107_2.1",
+        "traffic.107_3.1",
+        "traffic.117_2_2.1",
+        "traffic.119.1",
+        "traffic.121.1",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.128.2",
+        "traffic.64.1",
+        "traffic.91.1",
+        "traffic.91_2.2",
+        "traffic.95.1",
+        "traffic.95_2.7",
         "trafficOrder.33_2.3",
         "trafficOrder.45.1"
       ]

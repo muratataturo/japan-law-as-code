@@ -9,6 +9,12 @@ import { engineId } from '../scripts/engine-id.ts'
 
 // Keep each print run short even on WebKit with tracing enabled. Wait for
 // the expected case via its hash and read the whole sheet in one round trip.
+function pagesFor(e: (typeof examples)[number]) {
+  return (e.rule === 'taitofee' || (e.rule === 'licfine' && e.facts.licenceIssue === 'compare')) &&
+    e.status === 'calculated'
+    ? 2
+    : 1
+}
 for (const { rows: group, range } of batches(examples, 140)) {
   test('印刷用の全事例で入力、判定手順、引用と照合用ハッシュを確認する' + range, async ({ page }) => {
     test.setTimeout(180_000)
@@ -47,7 +53,7 @@ for (const { rows: group, range } of batches(examples, 140)) {
       )
       expect(row.hashes, e.id).toEqual([sha256])
       expect(row.overflow, e.id).toBe(false)
-      if (e.rule === 'taitofee' && e.status === 'calculated') {
+      if (pagesFor(e) === 2) {
         expect(row.folios, e.id).toHaveLength(2)
         for (const [index, x] of row.folios.entries()) {
           expect(x.height, e.id).toBeLessThanOrEqual(1007)
@@ -146,8 +152,8 @@ for (const { rows: group, range } of batches(sameRulePairs(examples), 500)) {
       const route = './#pair/' + fixed.id + '/' + current.id
       await page.goto(route)
       await expect(sheets.locator('code'), route).toHaveText([hashes.get(current.id)!, hashes.get(fixed.id)!])
-      // A two-page statement is allowed only for a calculated annual NHI
-      // premium. Bound each physical page independently, with no dropped
+      // Use a numbered second sheet for annual NHI or three licence offences.
+      // Bound each physical page independently, with no dropped
       // children and a mandatory break before the second page.
       const size = await sheets.evaluateAll((els) => {
         const counts: number[] = [],
@@ -174,9 +180,7 @@ for (const { rows: group, range } of batches(sameRulePairs(examples), 500)) {
           ),
         }
       })
-      expect(size.counts, route).toEqual(
-        [current, fixed].map((e) => (e.rule === 'taitofee' && e.status === 'calculated' ? 2 : 1)),
-      )
+      expect(size.counts, route).toEqual([current, fixed].map(pagesFor))
       expect(size.complete, route).toBe(true)
       expect(size.width, route).toBeLessThanOrEqual(678)
       expect(size.height, route).toBeLessThanOrEqual(1007)

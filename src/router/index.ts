@@ -6,6 +6,7 @@ import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
 import { creditIds, creditRequests, creditContext } from './credits.ts'
 import { offenceIds, offenceRequests, offenceContext } from './offences.ts'
+import { licenceFineRequest } from './lic-fine.ts'
 import { phoneRequest } from './phone-fine.ts'
 import { velocityRequest, speedContext } from './velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from './spacing.ts'
@@ -109,6 +110,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const omitCredits = credits?.size ? creditContext(question, credits) : undefined
   const charges = contextual ? offenceRequests(question) : undefined
   const ignoredCharges = charges?.size ? offenceContext(question, charges) : undefined
+  const licenceFine = contextual ? licenceFineRequest(question) : undefined
   const phone = contextual ? phoneRequest(question) : undefined
   const velocity = contextual ? velocityRequest(question) : undefined
   const skipVelocity = velocity ? speedContext(question) : undefined
@@ -168,6 +170,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         garage?.get(id) ??
         credits?.get(id) ??
         charges?.get(id) ??
+        (id === 'licfine' ? licenceFine?.word : undefined) ??
         (id === 'phonefine' ? phone?.word : undefined) ??
         (id === 'speedfine' ? velocity : undefined) ??
         spacing?.get(id) ??
@@ -230,7 +233,10 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       if (
         contextual &&
         text !== ruleTitles.get(x.id) &&
-        ((x.id === 'phonefine' && !phone) || (x.id === 'drivephone' && phone && !phone.conduct))
+        ((x.id === 'licfine' && !licenceFine) ||
+          (x.id === 'liccarry' && licenceFine && !licenceFine.carry) ||
+          (x.id === 'phonefine' && !phone) ||
+          (x.id === 'drivephone' && phone && !phone.conduct))
       )
         return false
       if (credits && creditIds.has(x.id) && !credits.has(x.id) && text !== ruleTitles.get(x.id)) return false

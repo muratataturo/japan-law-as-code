@@ -1,5 +1,5 @@
 import type { Facts } from '../engine.ts'
-import { tariffSubject, jointCharge } from '../router/offences.ts'
+import { tariffSubject, jointCharge, tariffContext } from '../router/offences.ts'
 import { independentGap, roadQuestion } from '../router/velocity.ts'
 import { speedInactive } from '../rules/velocity.ts'
 import { smallNumbers } from './numbers.ts'
@@ -253,7 +253,7 @@ export function speedFacts(text: string): Facts {
   const subject = tariffSubject(q, 'speedfine')
   const road = roadCandidate(subject),
     car = vehicleCandidate(subject),
-    use = jointCharge(q) ? 'combined' : useCandidate(q)
+    use = jointCharge(q) ? 'combined' : useCandidate(tariffContext(q, 'speedfine'))
   if (road) f.paceRoad = road
   if (car) f.paceCar = car
   if (use) f.paceUse = use

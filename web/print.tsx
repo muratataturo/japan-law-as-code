@@ -22,9 +22,14 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
     laws.set(c.url, group)
   })
   const annual = d.rule === 'taitofee' && d.status === 'calculated'
+  const licenceCompare =
+    d.rule === 'licfine' && d.status === 'calculated' && !!d.values.absentMax && !!d.values.forgotMax
+  const split = annual || licenceCompare
   const header = (n: number) => (
     <div className="sheet-folio">
-      <b>台東区　国保料 2026年度　{other ? position : '判定記録'}</b>
+      <b>
+        {annual ? '台東区　国保料 2026年度' : '運転免許　3区分の比較'}　{other ? position : '判定記録'}
+      </b>
       <span>ログ番号 {sha256.slice(0, 12)}</span>
       <b>{n} / 2</b>
     </div>
@@ -52,7 +57,8 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
             <div className="sheet-values">
               {values.map(([key, value]) => (
                 <span key={key}>
-                  {metricLabel(d.rule, key)}　<b>{metricValue(d.rule, key, value)}</b>
+                  {metricLabel(d.rule, key)}　
+                  <b data-amount={licenceCompare ? key : undefined}>{metricValue(d.rule, key, value)}</b>
                 </span>
               ))}
             </div>
@@ -137,9 +143,9 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
       className="print-sheet"
       data-rule={d.rule}
       data-tariff={record.schedule || d.rule === 'speedfine' ? 'yes' : undefined}
-      data-folio={annual ? 'two' : undefined}
+      data-folio={split ? 'two' : undefined}
     >
-      {annual ? (
+      {split ? (
         <>
           <div className="sheet-page">
             {opening}
