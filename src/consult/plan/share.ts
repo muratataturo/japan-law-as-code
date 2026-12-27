@@ -4,6 +4,12 @@ import type { Plan } from './index.ts'
 // Only these fields can be offered for explicit reuse. Same spelling alone (applicability,
 // taxable, kind, period, months, rate, ...) never means the same thing.
 const shared: [string, string, string[], string][] = [
+  [
+    'termnotice',
+    'termletter',
+    ['termPrior', 'termCount', 'termService'],
+    '同じ勤務先で、同じ有期労働契約の満了と更新履歴を確認する場合',
+  ],
   ['parkamount', 'parkuse', ['vehicle'], '放置違反金の額と使用制限の期間上限を、同じ車について確認する場合'],
   [
     'fundend',

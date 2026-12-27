@@ -4,11 +4,13 @@ import { offencesJourneys } from './offences-consult.ts'
 import { creditsJourneys } from './credits-consult.ts'
 import { mobileJourneys } from './mobile-consult.ts'
 import { permitJourneys } from './permit-consult.ts'
+import { fixedJourneys } from './fixed-consult.ts'
 import { passingJourneys } from './passing-consult.ts'
 import { movementJourneys } from './manoeuvre-consult.ts'
 import { reliefJourneys } from './pension-relief-consult.ts'
 import { lossJourneys } from './loss-consult.ts'
 import { feeJourneys } from './taito-consult.ts'
+import { getRule } from '../src/registry.ts'
 import { digest } from '../src/receipt.ts'
 import type { Facts } from '../src/engine.ts'
 import { examples } from '../src/examples/index.ts'
@@ -24,6 +26,8 @@ export type Journey = {
   // By default the full mapping is used. A conditional path or an already
   // linked value can limit a transfer to an explicitly listed subset.
   reuseKeys?: Record<string, string[]>
+  // Already supplied facts can end a branch before a standalone question is reached.
+  omitInactive?: Record<string, string[]>
 }
 
 export const journeys: Journey[] = [
@@ -35,6 +39,7 @@ export const journeys: Journey[] = [
   ...creditsJourneys,
   ...mobileJourneys,
   ...permitJourneys,
+  ...fixedJourneys,
   ...passingJourneys,
   ...movementJourneys,
   ...feeJourneys,
@@ -4317,7 +4322,16 @@ export function parts(j: Journey): Case[] {
   return j.cases.map((id) => {
     const item = id === pay.id ? pay : id === payExample.id ? payExample : examples.find((e) => e.id === id)
     if (!item) throw Error('事例が見つかりません。' + id)
-    return item
+    const omitted = j.omitInactive?.[id]
+    if (!omitted) return item
+    const facts = { ...item.facts }
+    for (const k of omitted) {
+      if (!Object.hasOwn(facts, k)) throw Error('事例にない回答は省略できません。' + id + ' ' + k)
+      delete facts[k]
+    }
+    const inactive = getRule(item.rule)?.inactive?.(facts) ?? []
+    if (!omitted.every((k) => inactive.includes(k))) throw Error('有効な回答は省略できません。' + id)
+    return { ...item, facts }
   })
 }
 

@@ -1,0 +1,333 @@
+.expiry {
+  --seal: #11604e;
+  --line: #dce6df;
+  --muted: #495f57;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  margin-block: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  container-type: inline-size;
+}
+.expiry :is(p, ol) {
+  margin: 0;
+}
+.expiry :is(svg) {
+  flex: none;
+}
+.expiry .expiry-flag,
+.expiry-note,
+.expiry-source,
+.expiry-slip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.expiry .expiry-flag {
+  color: #854717;
+  font-weight: 750;
+  margin-bottom: 6px;
+}
+.expiry-grid {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  overflow: hidden;
+}
+.expiry-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 14px 4px 15px;
+  font-variant-numeric: tabular-nums;
+}
+.expiry-grid > div + div {
+  border-left: 1px solid var(--line);
+}
+.expiry-grid span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.expiry-grid time {
+  margin-top: 5px;
+  display: block;
+  text-align: center;
+  font-weight: 720;
+  font-size: clamp(16px, 4.7cqw, 24px);
+  line-height: 1.5;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.expiry-grid small {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 540;
+}
+.expiry-grid .expiry-late {
+  color: #823808;
+  background: #fff2e5;
+}
+.expiry-grid .expiry-fine {
+  color: #095740;
+  background: #ebf7f2;
+}
+.expiry-days {
+  margin: 16px 0 10px;
+  color: var(--seal);
+  font-size: 14px;
+  font-weight: 700;
+}
+.expiry-days.short {
+  color: #91420d;
+}
+.expiry-days > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px;
+}
+.expiry-days strong {
+  font-size: 21px;
+  font-variant-numeric: tabular-nums;
+}
+.expiry-markers {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.expiry-bar {
+  border-radius: 4px;
+  margin: 5px 0 6px;
+  height: 8px;
+  background: #e3eae6;
+  overflow: hidden;
+}
+.expiry-days.short .expiry-bar {
+  background: repeating-linear-gradient(-45deg, #f8d7b6 0 3px, #fff2e4 3px 6px);
+}
+.expiry-bar i {
+  display: block;
+  height: 100%;
+  background: var(--seal);
+}
+.expiry p.expiry-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 10px 0;
+  align-items: flex-start;
+}
+.expiry-note svg {
+  margin-top: 3px;
+}
+.expiry-condition,
+.expiry-slip {
+  padding: 13px 0;
+  align-items: flex-start;
+}
+.expiry-condition p,
+.expiry-slip p,
+.expiry-route p {
+  margin-top: 4px;
+  color: #3b554b;
+}
+.expiry-condition p strong {
+  color: #154f43;
+  white-space: nowrap;
+}
+.expiry-slip {
+  border-top: 1px solid var(--line);
+}
+.expiry-slip svg {
+  color: var(--seal);
+}
+.expiry .expiry-lab {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  margin: 12px 0;
+  background: white;
+}
+.expiry-lab summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  list-style: none;
+  color: #124d3d;
+  cursor: pointer;
+  font-weight: 650;
+  padding: 12px 14px;
+  min-height: 46px;
+}
+.expiry-lab summary::-webkit-details-marker {
+  display: none;
+}
+.expiry-lab[open] summary svg {
+  transform: rotate(180deg);
+}
+.expiry-lab > div {
+  padding: 0 14px 15px;
+}
+.expiry-lab p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #354e46;
+}
+.expiry-lab p + p {
+  margin-top: 10px;
+  color: var(--muted);
+}
+.expiry-try {
+  margin: 14px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.expiry-try > span {
+  font-weight: 650;
+  font-size: 13px;
+}
+.expiry-try > div {
+  display: flex;
+  gap: 6px;
+}
+.expiry-try button {
+  text-align: center;
+  justify-content: center;
+  font: inherit;
+  color: #174c41;
+  background: white;
+  border: 1px solid #afc8bd;
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 6px 11px;
+  min-width: 64px;
+  cursor: pointer;
+  line-height: 1.5;
+}
+.expiry-try button[aria-pressed='true'] {
+  color: white;
+  background: #165e4e;
+  border-color: #165e4e;
+  font-weight: 670;
+}
+.expiry-lab output {
+  padding: 12px 14px;
+  background: #edf6f0;
+  color: #184c3e;
+  display: block;
+  font-size: 13px;
+  border-radius: 10px;
+}
+.expiry-lab output strong {
+  display: block;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+.expiry-lab article {
+  border-top: 1px solid var(--line);
+  margin-top: 13px;
+  padding-top: 12px;
+}
+.expiry-lab article > div,
+.expiry-route li > div > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.expiry-lab article > div span,
+.expiry-route small {
+  font-size: 12px;
+  background: #edf5f1;
+  color: var(--seal);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-weight: 640;
+}
+.expiry-route small.pending {
+  background: #fbf2e4;
+  color: #773a0d;
+}
+.expiry-lab article small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.expiry-lab article p {
+  margin-block: 7px;
+}
+.expiry-lab article a {
+  font-size: 13px;
+}
+.expiry-route {
+  padding: 0;
+  list-style: none;
+}
+.expiry-route li {
+  display: grid;
+  grid-template-columns: 26px 1fr;
+  gap: 10px;
+  padding: 12px 0;
+}
+.expiry-route li + li {
+  border-top: 1px solid var(--line);
+}
+.expiry-route li > span {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: #e7f3ed;
+  color: #174c41;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 13px;
+}
+.expiry .expiry-caution {
+  border-left: 3px solid #5d8f77;
+  background: #f4f8f6;
+  padding: 12px;
+  color: #2e4d40;
+  margin-block: 6px 15px;
+}
+.expiry-source {
+  width: fit-content;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--seal);
+  font-weight: 620;
+  min-height: 44px;
+  text-underline-offset: 4px;
+  text-decoration-color: #8baea1;
+}
+@container (max-width:390px) {
+  .expiry-try {
+    display: block;
+  }
+  .expiry-try > div {
+    margin-top: 5px;
+  }
+  .expiry-try button {
+    flex: 1;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  .expiry-grid span {
+    font-size: 12px;
+  }
+  .expiry-grid > div {
+    padding-block: 10px;
+  }
+  .expiry-grid time {
+    font-size: clamp(14px, 4.8cqw, 18px);
+  }
+}

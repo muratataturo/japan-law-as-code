@@ -4,6 +4,11 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['termnotice-stale', { hidden: ['termCount'], status: 'review', values: {} }],
+  ['termletter-stale', { hidden: ['letterAsked'], status: 'review', values: {} }],
+  ['termcap-stale', { hidden: ['capChange'], status: 'review', values: {} }],
+  ['termlong-stale', { hidden: ['termService'], status: 'unmet', values: { longer: 0 } }],
+  ['termrenew-stale', { hidden: ['renewRefusal'], status: 'review', values: {} }],
   ['licfine-stale', { hidden: ['licenceIssue', 'licenceCar'], status: 'review', values: {} }],
   ['licfine-stale-car', { hidden: ['licenceCar'], status: 'review', values: {} }],
   ['phonefine-stale', { hidden: ['mobileKind', 'mobileCar'], status: 'review', values: {} }],

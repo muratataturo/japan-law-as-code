@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { showsTerm, TermBadge, TermResult } from './term.tsx'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
@@ -335,7 +336,8 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showLicenceFine(decision) ||
+          (showsTerm(decision) ||
+          showLicenceFine(decision) ||
           showPhone(decision) ||
           showVelocity(decision) ||
           showOffence(decision) ||
@@ -362,7 +364,9 @@ function Closing({
                         : statusTone(decision.status))
         }
       >
-        {showLicenceFine(decision) ? (
+        {showsTerm(decision) ? (
+          <TermBadge d={decision} />
+        ) : showLicenceFine(decision) ? (
           <LicenceFineBadge />
         ) : showPhone(decision) ? (
           <PhoneBadge />
@@ -505,6 +509,7 @@ function Closing({
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
       <CreditsResult decision={decision} facts={session.facts} edit={edit} />
+      <TermResult d={decision} f={session.facts} />
       <LicenceFineResult decision={decision} facts={session.facts} />
       <PhoneResult decision={decision} facts={session.facts} />
       <OffenceResult decision={decision} facts={session.facts} />

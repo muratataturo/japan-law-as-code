@@ -1,3 +1,4 @@
+import { termRequests, termIds, uncertainTerm } from '../../router/term.ts'
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
 import { internationalIds, internationalRequest } from '../../router/international.ts'
 import { basicRequest } from '../../router/basic-benefit.ts'
@@ -808,6 +809,26 @@ export function topicsFor(question: string): Intake {
     notices.includes(overtimeNotice)
   )
     notices.splice(notices.indexOf(overtimeNotice), 1)
+  const fixedTerms = termRequests(s)
+  for (const id of termIds) {
+    const label = fixedTerms.get(id)
+    if (label) topics.set(id, label)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  if (
+    fixedTerms.size &&
+    /(?:契約)?満了日|雇い?止め/.test(s) &&
+    !/初日不算入|期間計算|民法|から(?:の)?\d+(?:日|年|週間|か月)(?:後|間の満了)|契約期間の計算/.test(s) &&
+    topics.delete('period')
+  )
+    withheld.push('period')
+  if (fixedTerms.size || uncertainTerm(s)) {
+    const idx = notices.findIndex((n) => n.startsWith('雇止めの可否'))
+    if (idx >= 0) notices.splice(idx, 1)
+    if (!/無期(?:転換|雇用|契約|に)|5年|五年/.test(s) && topics.delete('conversion'))
+      withheld.push('conversion')
+    if (!/解雇|予告手当/.test(s) && topics.delete('notice')) withheld.push('notice')
+  }
   if (pay && topics.has('salary')) notices.push(...salaryWarnings(s))
   // A quote for a different tax year must not silently reuse the 2026 rates.
   for (const id of ['income', 'salary']) {

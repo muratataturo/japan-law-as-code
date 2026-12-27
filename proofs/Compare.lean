@@ -669,6 +669,27 @@ def compareLicfine : IO Unit := do
         let outputs := [0,1,2].flatMap fun b => fields.map fun f => (f u k v b).getD 0
         emit "licfine" ([u,k,v,licenceState u k v] ++ outputs)
 
+def compareTerms : IO Unit := do
+  for p in [:3] do
+    for c in [:5] do
+      for y in [:4] do
+        let gate := termGate p c y
+        for d in [0,29,30,31] do
+          emit "termnotice" [p,c,y,d,gate,termCheck p c y d,(termShort p c y d).getD 4000]
+        for t in [:2] do
+          for r in [:2] do
+            emit "termletter" [p,c,y,t,r,gate,(termPart p c y t).getD 0]
+        emit "termlong" [p,c,y,termExtend p c y]
+  for d in [:3661] do
+    emit "termnotice" [0,3,0,d,1,termCheck 0 3 0 d,(termShort 0 3 0 d).getD 4000]
+  for s in [:2] do
+    for k in [:5] do
+      emit "termcap" [s,k,termCap k]
+  for a in [:4] do
+    for g in [:5] do
+      for r in [:3] do
+        emit "termrenew" [a,g,r,termDeemed a g r]
+
 def compareCredits : IO Unit := do
   for prior in [:37] do
     for span in [:37] do
@@ -1038,6 +1059,7 @@ def compareMonthPay : IO Unit := do
 def main (args : List String) : IO Unit := do
   compareMobile
   compareLicfine
+  compareTerms
   compareCredits
   compareOffences
   compareVelocity

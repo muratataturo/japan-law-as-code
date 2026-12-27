@@ -1,3 +1,5 @@
+import { separateNotice } from '../router/term.ts'
+import { fixedFacts } from './term.ts'
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
 import { creditFacts } from './credits.ts'
@@ -286,8 +288,19 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   // In an ISO date followed by a duration, the final digit before から belongs to
   // the day. Keep ordinary numeric ranges subject to the shared ambiguity guard.
   if (question.length > 300) return {}
+  if (question !== rule.name && rule.id !== 'salary') {
+    const scoped = separateNotice(question, rule.id)
+    if (
+      question !== scoped &&
+      (!scoped || question.length > 300 || /発送|送付|郵送|投函|消印|届いていない/.test(question))
+    )
+      return {}
+    question = scoped
+  }
   // The sender's dispatch date is not evidence of receipt.
   if (rule.id === 'notice' && mailedDismissal(question.normalize('NFKC').replace(/\s/g, ''))) return {}
+  const fixed = fixedFacts(rule, question === rule.name ? '' : question, today)
+  if (fixed) return fixed
   const average = averageFacts(rule.id, question === rule.name ? '' : question, today)
   if (average) return average
   const insolvency = insolvencyFacts(rule.id, question === rule.name ? '' : question, today)
