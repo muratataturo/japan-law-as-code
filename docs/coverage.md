@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　381ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　389ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 4091 件のうち、出典付きは 1063 件です。公的設例 73 件、公的資料を基に設定した例 935 件、公表事例を再構成した例 55 件に分かれます。残り 3028 件は独自に作成しました。出典と補足資料は計 439 点です。
-- 収録した 2859 項のうち 1233 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,835,714 件には、項目の欠落 31,571 件、入力エラー 367,242 件、個別確認 540,945 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 983 件です。TypeScript との比較は 3,396,523 行、延べ 3,637,806 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 1008 種類中 1008 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 4238 件のうち、出典付きは 1097 件です。公的設例 73 件、公的資料を基に設定した例 969 件、公表事例を再構成した例 55 件に分かれます。残り 3141 件は独自に作成しました。出典と補足資料は計 442 点です。
+- 収録した 2883 項のうち 1256 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 12,836,940 件には、項目の欠落 31,869 件、入力エラー 367,980 件、個別確認 540,968 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 1038 件です。TypeScript との比較は 3,396,713 行、延べ 3,637,996 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 1068 種類中 1068 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -379,6 +379,14 @@
 | [飲酒運転と車・酒の提供、同乗](https://muratataturo.github.io/japan-law-as-code/#rule/drivealcohol) | [道路交通法第65条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.65.1) | [1 / 8](#drivealcohol) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/drivealcohol) |
 | [急ブレーキの禁止と危険回避](https://muratataturo.github.io/japan-law-as-code/#rule/hardbrake) | [道路交通法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.24.1) | [1 / 7](#hardbrake) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hardbrake) |
 | [自転車で横に並んで走る条件](https://muratataturo.github.io/japan-law-as-code/#rule/sidebyside) | [道路交通法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.19.1) | [1 / 7](#sidebyside) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidebyside) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidebyside) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidebyside) |
+| [右左折や転回の合図と距離](https://muratataturo.github.io/japan-law-as-code/#rule/sigturn) | [道路交通法第53条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1) | [5 / 8](#sigturn) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/sigturn) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sigturn) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sigturn) |
+| [車線変更などの合図と秒数](https://muratataturo.github.io/japan-law-as-code/#rule/siglane) | [道路交通法第53条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1) | [3 / 6](#siglane) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/siglane) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/siglane) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/siglane) |
+| [環状交差点の出口と左の合図](https://muratataturo.github.io/japan-law-as-code/#rule/siground) | [道路交通法第53条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.2) | [3 / 6](#siground) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/siground) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/siground) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/siground) |
+| [方向指示器・ブレーキ灯・後退灯と手の合図](https://muratataturo.github.io/japan-law-as-code/#rule/siglamp) | [道路交通法施行令第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.21.1) | [6 / 9](#siglamp) | [13](https://muratataturo.github.io/japan-law-as-code/#results/rule/siglamp) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/siglamp) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/siglamp) |
+| [3秒の距離と30mの所要時間](https://muratataturo.github.io/japan-law-as-code/#rule/sigscale) | [道路交通法施行令第21条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.21.1) | [3 / 45](#sigscale) | [268](https://muratataturo.github.io/japan-law-as-code/#results/rule/sigscale) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sigscale) | [13](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sigscale) |
+| [進路変更の禁止と黄色の境界線](https://muratataturo.github.io/japan-law-as-code/#rule/lanechange) | [道路交通法第26条の2第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.26_2.3) | [5 / 28](#lanechange) | [685](https://muratataturo.github.io/japan-law-as-code/#results/rule/lanechange) | [15](https://muratataturo.github.io/japan-law-as-code/#results/mutations/lanechange) | [10](https://muratataturo.github.io/japan-law-as-code/#results/proofs/lanechange) |
+| [右左折の前に寄る位置と徐行](https://muratataturo.github.io/japan-law-as-code/#rule/turnpath) | [道路交通法第34条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.1) | [7 / 22](#turnpath) | [122](https://muratataturo.github.io/japan-law-as-code/#results/rule/turnpath) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/turnpath) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/turnpath) |
+| [合図した前車と後続車の進路変更の妨害禁止](https://muratataturo.github.io/japan-law-as-code/#rule/laneassist) | [道路交通法第34条第6項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.6) | [2 / 23](#laneassist) | [106](https://muratataturo.github.io/japan-law-as-code/#results/rule/laneassist) | [8](https://muratataturo.github.io/japan-law-as-code/#results/mutations/laneassist) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/laneassist) |
 | [普通自転車の大きさ・構造・けん引](https://muratataturo.github.io/japan-law-as-code/#rule/cyclefit) | [道路交通法第63条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_3.1) | [1 / 10](#cyclefit) | [57,098](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclefit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclefit) |
 | [自転車のブレーキの基準](https://muratataturo.github.io/japan-law-as-code/#rule/cyclebrake) | [道路交通法第63条の9第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.63_9.1) | [1 / 9](#cyclebrake) | [27](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclebrake) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclebrake) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclebrake) |
 | [自転車の夜間と昼間の点灯義務](https://muratataturo.github.io/japan-law-as-code/#rule/cyclelamp) | [道路交通法第52条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.52.1) | [1 / 10](#cyclelamp) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/cyclelamp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/cyclelamp) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/cyclelamp) |
@@ -4430,6 +4438,102 @@
 - 生成方法　第19条の原則と第63条の5の台数・自転車の種類・指定の例外。情報不足を一部含む
 - 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/17)
 - Lean 照合 15 回　[parallel_only_pair](../proofs/JapanLaw.lean#L1836)　[parallel_exclusion](../proofs/JapanLaw.lean#L1839)
+
+### sigturn
+
+**右左折や転回の合図と距離**　[実装](../src/rules/manoeuvres.ts#L42)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合の原則です。別の標識や警察官の指示、緊急時、事故の責任や点数は別に確認してください。 環状交差点の出口、同じ方向に進みながらの進路変更には別の基準があります。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigturn-left)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigturn-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigturn-back)
+- 出典付きの例　[通常の交差点で左折](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigturn-left)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=52)
+- 生成方法　動作ごとの合図の方向と起点、30mの組を令21条1項の表から列挙。
+- 各区分の件数と先頭の入力　[計算結果 5](https://muratataturo.github.io/japan-law-as-code/#probe/sigturn/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/sigturn/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sigturn/7)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/sigturn/8)
+- Lean 照合 6 回　[turn_signal_left](../proofs/JapanLaw.lean#L6169)　[turn_signal_right](../proofs/JapanLaw.lean#L6175)　[turn_signal_edge](../proofs/JapanLaw.lean#L6181)　[turn_signal_place](../proofs/JapanLaw.lean#L6187)　[turn_signal_u](../proofs/JapanLaw.lean#L6193)　[turn_signal_distance](../proofs/JapanLaw.lean#L6199)　[turn_signal_irregular](../proofs/JapanLaw.lean#L6205)
+
+### siglane
+
+**車線変更などの合図と秒数**　[実装](../src/rules/manoeuvres.ts#L101)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合の原則です。別の標識や警察官の指示、緊急時、事故の責任や点数は別に確認してください。 同じ方向に進行したまま進路を変える場合です。右折・左折・転回そのものは別に確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglane-left)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglane-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglane-turn)
+- 出典付きの例　[左に寄る進路変更](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglane-left)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=52)
+- 生成方法　進路変更する向きによらず3秒前。未確定と表外も確認。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/siglane/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/siglane/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/siglane/5)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/siglane/6)
+- Lean 照合 4 回　[shift_time_fixed](../proofs/JapanLaw.lean#L6211)　[shift_direction_fixed](../proofs/JapanLaw.lean#L6217)　[shift_direction_map](../proofs/JapanLaw.lean#L6223)
+
+### siground
+
+**環状交差点の出口と左の合図**　[実装](../src/rules/manoeuvres.ts#L141)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.2)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合の原則です。別の標識や警察官の指示、緊急時、事故の責任や点数は別に確認してください。 標識で環状交差点と指定された場所が対象です。単に円形の駅前ロータリーかどうかでは決められません。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/siground-first)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/siground-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/siground-nonexit)
+- 出典付きの例　[進入直後の出口](https://muratataturo.github.io/japan-law-as-code/#logs/public/siground-first)　[参照資料](https://www.pref.nagano.lg.jp/police/anshin/koutsu/roundabout.html)
+- 生成方法　環状交差点の出口を第1、第2以降、比較の3通りと未確定・異常に分ける。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/siground/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/siground/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/siground/5)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/siground/6)
+- Lean 照合 4 回　[ring_first_signal](../proofs/JapanLaw.lean#L6229)　[ring_next_signal](../proofs/JapanLaw.lean#L6235)　[ring_left_signal](../proofs/JapanLaw.lean#L6241)
+
+### siglamp
+
+**方向指示器・ブレーキ灯・後退灯と手の合図**　[実装](../src/rules/manoeuvres.ts#L587)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.21.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合の原則です。別の標識や警察官の指示、緊急時、事故の責任や点数は別に確認してください。 灯火は法定の装備がある場合です。手の合図が定められていても、灯火が故障した車での走行や危険な動作を認めるものではありません。
+
+- 公開ログ 9件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglamp-left)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglamp-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglamp-invalid)
+- 出典付きの例　[左折・左への進路変更の手と灯火](https://muratataturo.github.io/japan-law-as-code/#logs/public/siglamp-left)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=52)
+- 生成方法　令21条の2表の合図の方法を、通常時・環状交差点の出口・徐行・停止・後退で照合。
+- 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/siglamp/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/siglamp/7)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/siglamp/8)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/siglamp/9)
+- Lean 照合 7 回　[lamp_left_iff](../proofs/JapanLaw.lean#L6247)　[lamp_right_iff](../proofs/JapanLaw.lean#L6253)　[lamp_brake_iff](../proofs/JapanLaw.lean#L6259)　[lamp_back_iff](../proofs/JapanLaw.lean#L6265)　[lamp_action_iff](../proofs/JapanLaw.lean#L6271)
+
+### sigscale
+
+**3秒の距離と30mの所要時間**　[実装](../src/rules/manoeuvres.ts#L199)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/trafficOrder.21.1)　[e-Gov](https://laws.e-gov.go.jp/law/335CO0000000270/20260901_506CO0000000248)　[一覧へ](#ルールから探す)
+
+1～120km/hの整数で一定の速度を仮定した単位換算です。制限速度、車間距離、制動距離、合図の適法性の判断には使えません。
+
+- 公開ログ 45件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigscale-v1)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigscale-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigscale-zero)
+- 出典付きの例　[時速40kmと仮定した3秒と30mの比較](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigscale-v40)　[参照資料](https://www.police.pref.saga.jp/koutsu/jikoboshi/_6705.html)
+- 生成方法　速度を−5から125まで0.5刻み。距離と時間を実数の別式で四捨五入し、3秒間の距離の大小も確認。
+- 各区分の件数と先頭の入力　[計算結果 120](https://muratataturo.github.io/japan-law-as-code/#probe/sigscale/13)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sigscale/262)　[入力エラー 146](https://muratataturo.github.io/japan-law-as-code/#probe/sigscale/1)
+- Lean 照合 120 回　[signal_distance_round](../proofs/JapanLaw.lean#L6277)　[signal_distance_short](../proofs/JapanLaw.lean#L6282)　[signal_distance_equal](../proofs/JapanLaw.lean#L6290)　[signal_distance_long](../proofs/JapanLaw.lean#L6298)　[signal_distance_grows](../proofs/JapanLaw.lean#L6306)　[signal_distance_bounds](../proofs/JapanLaw.lean#L6311)　[signal_time_round](../proofs/JapanLaw.lean#L6460)　[signal_time_over](../proofs/JapanLaw.lean#L6468)　[signal_time_under](../proofs/JapanLaw.lean#L6473)　[signal_time_exact](../proofs/JapanLaw.lean#L6478)　[signal_time_bounds](../proofs/JapanLaw.lean#L6483)　[signal_time_distance_agree](../proofs/JapanLaw.lean#L6489)　[signal_time_nonincreasing](../proofs/JapanLaw.lean#L6495)
+
+### lanechange
+
+**進路変更の禁止と黄色の境界線**　[実装](../src/rules/manoeuvres.ts#L236)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.26_2.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+同じ方向に走る普通乗用車の進路変更です。対向車線へのはみ出し、追越しの可否、交差点の指定通行区分、事故の責任・違反点数は別に確認します。
+
+- 公開ログ 28件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/lanechange-idle)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/lanechange-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/lanechange-old-purpose)
+- 出典付きの例　[後ろの車に急ハンドルをさせるおそれ](https://muratataturo.github.io/japan-law-as-code/#logs/public/lanechange-unsafe)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=53)
+- 生成方法　変更の必要性・急操作のおそれ・線の位置・理由の全組と空欄。禁止標示の例外で先に成立する禁止を消さない。不要になった情報が残る場合も検査。
+- 各区分の件数と先頭の入力　[条件に届かない 4](https://muratataturo.github.io/japan-law-as-code/#probe/lanechange/1)　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/lanechange/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/lanechange/5)　[情報不足 222](https://muratataturo.github.io/japan-law-as-code/#probe/lanechange/6)　[入力エラー 445](https://muratataturo.github.io/japan-law-as-code/#probe/lanechange/13)
+- Lean 照合 18 回　[lane_idle_iff](../proofs/JapanLaw.lean#L6316)　[lane_danger_iff](../proofs/JapanLaw.lean#L6322)　[lane_marked_barrier](../proofs/JapanLaw.lean#L6328)　[lane_unspecified_iff](../proofs/JapanLaw.lean#L6334)　[lane_mark_exception](../proofs/JapanLaw.lean#L6340)　[lane_works](../proofs/JapanLaw.lean#L6346)　[lane_emergency](../proofs/JapanLaw.lean#L6352)　[lane_restore](../proofs/JapanLaw.lean#L6358)　[lane_notice_hold](../proofs/JapanLaw.lean#L6364)　[lane_both_yellow](../proofs/JapanLaw.lean#L6370)
+
+### turnpath
+
+**右左折の前に寄る位置と徐行**　[実装](../src/rules/manoeuvres.ts#L360)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合の原則です。別の標識や警察官の指示、緊急時、事故の責任や点数は別に確認してください。 あらかじめ寄る位置を確認します。専用通行帯、標識の例外、転回の可否、進行を許す信号や通行の優先関係は別に確認します。
+
+- 公開ログ 22件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/turnpath-left)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/turnpath-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/turnpath-old-street)
+- 出典付きの例　[交差点の左折はできる限り左端に沿う](https://muratataturo.github.io/japan-law-as-code/#logs/public/turnpath-left)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=56)
+- 生成方法　場所と方向、指定通行区分、一方通行を未入力も含め直積。交差点の右折と敷地へ出る右折を区別。
+- 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/turnpath/4)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/turnpath/12)　[情報不足 32](https://muratataturo.github.io/japan-law-as-code/#probe/turnpath/13)　[入力エラー 76](https://muratataturo.github.io/japan-law-as-code/#probe/turnpath/1)
+- Lean 照合 14 回　[turn_directed](../proofs/JapanLaw.lean#L6376)　[turn_left_approach](../proofs/JapanLaw.lean#L6382)　[turn_right_center](../proofs/JapanLaw.lean#L6388)　[turn_right_one_way](../proofs/JapanLaw.lean#L6394)　[turn_course_round](../proofs/JapanLaw.lean#L6400)　[turn_course_near](../proofs/JapanLaw.lean#L6406)　[turn_course_inside](../proofs/JapanLaw.lean#L6412)　[turn_course_outside](../proofs/JapanLaw.lean#L6418)
+
+### laneassist
+
+**合図した前車と後続車の進路変更の妨害禁止**　[実装](../src/rules/manoeuvres.ts#L499)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.34.6)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車どうしで、前車が右左折の位置に寄る場合と指定通行区分に従う場合を扱います。路線バスの発進、合流の優先、緊急自動車や事故の過失割合は別に確認します。
+
+- 公開ログ 23件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/laneassist-cross-seen)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/laneassist-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/laneassist-old-sign)
+- 出典付きの例　[敷地へ入る前車が合図をした](https://muratataturo.github.io/japan-law-as-code/#logs/public/laneassist-exit-seen)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
+- 生成方法　後続車の妨害禁止を前車の動作5通りと合図・急操作の有無、判断保留、空欄の組で検証。
+- 各区分の件数と先頭の入力　[計算結果 10](https://muratataturo.github.io/japan-law-as-code/#probe/laneassist/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/laneassist/3)　[情報不足 34](https://muratataturo.github.io/japan-law-as-code/#probe/laneassist/4)　[入力エラー 55](https://muratataturo.github.io/japan-law-as-code/#probe/laneassist/5)
+- Lean 照合 17 回　[follow_protect_iff](../proofs/JapanLaw.lean#L6424)　[follow_exception_iff](../proofs/JapanLaw.lean#L6430)　[follow_no_sign](../proofs/JapanLaw.lean#L6436)　[follow_ordinary_iff](../proofs/JapanLaw.lean#L6442)　[follow_check_sign](../proofs/JapanLaw.lean#L6448)　[follow_check_urgency](../proofs/JapanLaw.lean#L6454)
 
 ### cyclefit
 

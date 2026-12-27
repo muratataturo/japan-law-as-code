@@ -6107,4 +6107,407 @@ theorem pen_open_same_day (closed : Nat → Bool) (d n : Nat) (hc : closed d = f
     penReverse closed d (n+1) = some 0 := by
   simp [penReverse, firstOpen, hc]
 
+-- 普通乗用車の合図。各設問の選択肢を0から順に番号化する。
+-- 0 は要確認。方向は1 左、2 右、3 左右共通。起点は1 側端、2 地点、3 転回。
+def turnSideCode (t : Nat) : Nat :=
+  if t < 5 then if t = 0 ∨ t = 2 then 1 else 2 else 0
+
+def turnBaseCode (t : Nat) : Nat :=
+  if t < 2 then 1 else if t < 4 then 2 else if t = 4 then 3 else 0
+
+def turnMetres (t : Nat) : Nat := if turnBaseCode t = 0 then 0 else 30
+def shiftSideCode (d : Nat) : Nat := if d < 3 then d+1 else 0
+def shiftSeconds (d : Nat) : Nat := if d < 3 then 3 else 0
+
+-- 環状交差点。1 入った時、2 直前の出口を過ぎた時、3 両方を説明
+def ringMoment (e : Nat) : Nat := if e < 3 then e + 1 else 0
+def ringSide (e : Nat) : Nat := if ringMoment e > 0 then 1 else 0
+
+-- 灯火 1 左の方向指示器、2 右の方向指示器、3 制動灯、4 後退灯
+def lampCode (t : Nat) : Nat :=
+  if t = 0 ∨ t = 2 then 1 else if t = 1 then 2 else if t = 3 ∨ t = 4 then 3
+  else if t = 5 then 4 else 0
+
+def lampMoment (t : Nat) : Nat :=
+  if t < 2 then 1 else if t = 2 then 2 else if t < 6 then 3 else 0
+
+-- 時速 v km。0.1 m と 0.1 秒の単位で最も近い値、ちょうど半分なら上へ。
+def signalDistance (v : Nat) : Nat := (50 * v + 3) / 6
+def signalTravelTime (v : Nat) : Nat := (2160 + v) / (2 * v)
+def signalRelation (v : Nat) : Nat :=
+  if signalDistance v < 300 then 1 else if signalDistance v = 300 then 2 else 3
+
+-- 進路変更。0 保留、1 みだり、2 危険、3 標示で禁止、4 この禁止なし、
+-- 5 通行不能、6 緊急車、7 復帰。後三者は標示の例外だけを表す。
+def laneRestriction (p d l x : Nat) : Nat :=
+  if p = 1 then 1 else if p ≠ 0 then 0 else
+  if d = 1 then 2 else if d ≠ 0 then 0 else
+  if l = 2 then 4 else if l < 2 then
+    if x = 0 then 3 else if x < 4 then x + 4 else 0
+  else 0
+
+-- 右左折。位置は 1 左端、2 中央、3 右端、4 指定。
+-- 経路は 1 左端沿い、2 中心の直近の内側、3 中心の内側、
+-- 4 道路外、5 環状交差点、6 指定。a は指定の有無、s は手前の道路。
+def turnApproach (t a s : Nat) : Nat :=
+  if t < 2 ∧ a ≠ 0 then if a = 1 then 4 else 0 else
+  if t = 0 ∨ t = 2 ∨ t = 4 then 1 else
+  if (t = 1 ∨ t = 3) ∧ s < 2 then s + 2 else 0
+def turnCourse (t a s : Nat) : Nat :=
+  let k := turnApproach t a s
+  if k = 0 then 0 else if k = 4 then 6 else
+  if t < 2 then k else if t = 4 then 5 else 4
+
+-- 後続車。0 保留、1 進路変更を妨げてはならない、2 急操作の例外、
+-- 3 合図要件欠如、4 ここで扱う3規定の場面外
+def followerDuty (m s a : Nat) : Nat :=
+  if m < 3 then
+    if s = 0 then if a = 0 then 1 else if a = 1 then 2 else 0
+    else if s = 1 then 3 else 0
+  else if m = 3 then 4 else 0
+
+theorem turn_signal_left (t : Nat) :
+    turnSideCode t = 1 ↔ t = 0 ∨ t = 2 := by
+  simp only [turnSideCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_right (t : Nat) :
+    turnSideCode t = 2 ↔ t = 1 ∨ t = 3 ∨ t = 4 := by
+  simp only [turnSideCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_edge (t : Nat) :
+    turnBaseCode t = 1 ↔ t < 2 := by
+  simp only [turnBaseCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_place (t : Nat) :
+    turnBaseCode t = 2 ↔ t = 2 ∨ t = 3 := by
+  simp only [turnBaseCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_u (t : Nat) :
+    turnBaseCode t = 3 ↔ t = 4 := by
+  simp only [turnBaseCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_distance (t : Nat) :
+    turnMetres t = 30 ↔ t < 5 := by
+  simp only [turnMetres, turnBaseCode]
+  repeat' split
+  all_goals omega
+
+theorem turn_signal_irregular (t : Nat) (h : 5 ≤ t) :
+    turnSideCode t = 0 ∧ turnMetres t = 0 := by
+  simp only [turnSideCode, turnMetres, turnBaseCode]
+  repeat' split
+  all_goals omega
+
+theorem shift_time_fixed (d : Nat) :
+    shiftSeconds d = 3 ↔ d < 3 := by
+  simp only [shiftSeconds]
+  repeat' split
+  all_goals omega
+
+theorem shift_direction_fixed (d : Nat) :
+    shiftSideCode d > 0 ↔ shiftSeconds d = 3 := by
+  simp only [shiftSideCode, shiftSeconds]
+  repeat' split
+  all_goals omega
+
+theorem shift_direction_map (d : Nat) (h : d < 3) :
+    shiftSideCode d = d + 1 := by
+  simp only [shiftSideCode]
+  repeat' split
+  all_goals omega
+
+theorem ring_first_signal (e : Nat) :
+    ringMoment e = 1 ↔ e = 0 := by
+  simp only [ringMoment]
+  repeat' split
+  all_goals omega
+
+theorem ring_next_signal (e : Nat) :
+    ringMoment e = 2 ↔ e = 1 := by
+  simp only [ringMoment]
+  repeat' split
+  all_goals omega
+
+theorem ring_left_signal (e : Nat) :
+    ringSide e = 1 ↔ e < 3 := by
+  simp only [ringSide, ringMoment]
+  repeat' split
+  all_goals omega
+
+theorem lamp_left_iff (t : Nat) :
+    lampCode t = 1 ↔ t = 0 ∨ t = 2 := by
+  simp only [lampCode]
+  repeat' split
+  all_goals omega
+
+theorem lamp_right_iff (t : Nat) :
+    lampCode t = 2 ↔ t = 1 := by
+  simp only [lampCode]
+  repeat' split
+  all_goals omega
+
+theorem lamp_brake_iff (t : Nat) :
+    lampCode t = 3 ↔ t = 3 ∨ t = 4 := by
+  simp only [lampCode]
+  repeat' split
+  all_goals omega
+
+theorem lamp_back_iff (t : Nat) :
+    lampCode t = 4 ↔ t = 5 := by
+  simp only [lampCode]
+  repeat' split
+  all_goals omega
+
+theorem lamp_action_iff (t : Nat) :
+    lampMoment t = 3 ↔ lampCode t = 3 ∨ lampCode t = 4 := by
+  simp only [lampMoment, lampCode]
+  repeat' split
+  all_goals omega
+
+theorem signal_distance_round (v : Nat) :
+    6 * signalDistance v ≤ 50 * v + 3 ∧ 50 * v < 6 * signalDistance v + 3 := by
+  unfold signalDistance
+  omega
+
+theorem signal_distance_short (v : Nat) :
+    signalRelation v = 1 ↔ v < 36 := by
+  have lt : signalDistance v < 300 ↔ v < 36 := by unfold signalDistance; omega
+  have eq : signalDistance v = 300 ↔ v = 36 := by unfold signalDistance; omega
+  simp only [signalRelation, lt, eq]
+  repeat' split
+  all_goals omega
+
+theorem signal_distance_equal (v : Nat) :
+    signalRelation v = 2 ↔ v = 36 := by
+  have lt : signalDistance v < 300 ↔ v < 36 := by unfold signalDistance; omega
+  have eq : signalDistance v = 300 ↔ v = 36 := by unfold signalDistance; omega
+  simp only [signalRelation, lt, eq]
+  repeat' split
+  all_goals omega
+
+theorem signal_distance_long (v : Nat) :
+    signalRelation v = 3 ↔ 36 < v := by
+  have lt : signalDistance v < 300 ↔ v < 36 := by unfold signalDistance; omega
+  have eq : signalDistance v = 300 ↔ v = 36 := by unfold signalDistance; omega
+  simp only [signalRelation, lt, eq]
+  repeat' split
+  all_goals omega
+
+theorem signal_distance_grows (v w : Nat) (h : v < w) :
+    signalDistance v < signalDistance w := by
+  unfold signalDistance
+  omega
+
+theorem signal_distance_bounds (v : Nat) (h : 0 < v) (k : v ≤ 120) :
+    8 ≤ signalDistance v ∧ signalDistance v ≤ 1000 := by
+  unfold signalDistance
+  omega
+
+theorem lane_idle_iff (p d l x : Nat) :
+    laneRestriction p d l x = 1 ↔ p = 1 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_danger_iff (p d l x : Nat) :
+    laneRestriction p d l x = 2 ↔ p = 0 ∧ d = 1 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_marked_barrier (p d l x : Nat) :
+    laneRestriction p d l x = 3 ↔ p = 0 ∧ d = 0 ∧ l < 2 ∧ x = 0 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_unspecified_iff (p d l x : Nat) :
+    laneRestriction p d l x = 4 ↔ p = 0 ∧ d = 0 ∧ l = 2 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_mark_exception (p d l x : Nat) (h : 5 ≤ laneRestriction p d l x) :
+    p = 0 ∧ d = 0 ∧ l < 2 ∧ 1 ≤ x ∧ x ≤ 3 := by
+  simp only [laneRestriction] at h
+  repeat' split at h
+  all_goals omega
+
+theorem lane_works (p d l x : Nat) :
+    laneRestriction p d l x = 5 ↔ p = 0 ∧ d = 0 ∧ l < 2 ∧ x = 1 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_emergency (p d l x : Nat) :
+    laneRestriction p d l x = 6 ↔ p = 0 ∧ d = 0 ∧ l < 2 ∧ x = 2 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_restore (p d l x : Nat) :
+    laneRestriction p d l x = 7 ↔ p = 0 ∧ d = 0 ∧ l < 2 ∧ x = 3 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_notice_hold (l x : Nat) (h : 3 ≤ l) :
+    laneRestriction 0 0 l x = 0 := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem lane_both_yellow (p d x : Nat) :
+    laneRestriction p d 0 x = laneRestriction p d 1 x := by
+  simp only [laneRestriction]
+  repeat' split
+  all_goals omega
+
+theorem turn_directed (t a s : Nat) :
+    turnApproach t a s = 4 ↔ t < 2 ∧ a = 1 := by
+  simp only [turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_left_approach (t a s : Nat) :
+    turnApproach t a s = 1 ↔ (t = 0 ∧ a = 0) ∨ t = 2 ∨ t = 4 := by
+  simp only [turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_right_center (t a s : Nat) :
+    turnApproach t a s = 2 ↔ ((t = 1 ∧ a = 0) ∨ t = 3) ∧ s = 0 := by
+  simp only [turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_right_one_way (t a s : Nat) :
+    turnApproach t a s = 3 ↔ ((t = 1 ∧ a = 0) ∨ t = 3) ∧ s = 1 := by
+  simp only [turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_course_round (t a s : Nat) :
+    turnCourse t a s = 5 ↔ t = 4 := by
+  simp only [turnCourse, turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_course_near (t a s : Nat) :
+    turnCourse t a s = 2 ↔ t = 1 ∧ a = 0 ∧ s = 0 := by
+  simp only [turnCourse, turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_course_inside (t a s : Nat) :
+    turnCourse t a s = 3 ↔ t = 1 ∧ a = 0 ∧ s = 1 := by
+  simp only [turnCourse, turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem turn_course_outside (t a s : Nat) :
+    turnCourse t a s = 4 ↔ t = 2 ∨ (t = 3 ∧ s < 2) := by
+  simp only [turnCourse, turnApproach]
+  repeat' split
+  all_goals omega
+
+theorem follow_protect_iff (m s a : Nat) :
+    followerDuty m s a = 1 ↔ m < 3 ∧ s = 0 ∧ a = 0 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem follow_exception_iff (m s a : Nat) :
+    followerDuty m s a = 2 ↔ m < 3 ∧ s = 0 ∧ a = 1 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem follow_no_sign (m s a : Nat) :
+    followerDuty m s a = 3 ↔ m < 3 ∧ s = 1 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem follow_ordinary_iff (m s a : Nat) :
+    followerDuty m s a = 4 ↔ m = 3 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem follow_check_sign (m s a : Nat) (h : m < 3) (k : 2 ≤ s) :
+    followerDuty m s a = 0 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem follow_check_urgency (m a : Nat) (h : m < 3) (k : 2 ≤ a) :
+    followerDuty m 0 a = 0 := by
+  simp only [followerDuty]
+  repeat' split
+  all_goals omega
+
+theorem signal_time_round (v : Nat) (h : 0 < v) :
+    2 * v * signalTravelTime v ≤ 2160 + v ∧ 2160 < 2 * v * signalTravelTime v + v := by
+  unfold signalTravelTime
+  have h₁ := Nat.mul_div_le (2160 + v) (2 * v)
+  have h₂ := Nat.lt_mul_div_succ (2160 + v) (show 0 < 2 * v by omega)
+  rw [Nat.mul_add, Nat.mul_one] at h₂
+  omega
+
+theorem signal_time_over (v : Nat) (h : 0 < v) : 30 < signalTravelTime v ↔ v < 36 := by
+  change 31 ≤ (2160 + v) / (2 * v) ↔ v < 36
+  rw [Nat.le_div_iff_mul_le (by omega)]
+  omega
+
+theorem signal_time_under (v : Nat) (h : 0 < v) : signalTravelTime v < 30 ↔ 36 < v := by
+  unfold signalTravelTime
+  rw [Nat.div_lt_iff_lt_mul (by omega)]
+  omega
+
+theorem signal_time_exact (v : Nat) (h : 0 < v) : signalTravelTime v = 30 ↔ v = 36 := by
+  have h₁ := signal_time_over v h
+  have h₂ := signal_time_under v h
+  omega
+
+theorem signal_time_bounds (v : Nat) (h : 0 < v) (k : v ≤ 120) :
+    9 ≤ signalTravelTime v ∧ signalTravelTime v < 1081 := by
+  unfold signalTravelTime
+  rw [Nat.le_div_iff_mul_le (by omega), Nat.div_lt_iff_lt_mul (by omega)]
+  omega
+
+theorem signal_time_distance_agree (v : Nat) (h : 0 < v) :
+    signalDistance v = 300 ↔ signalTravelTime v = 30 := by
+  rw [signal_time_exact v h]
+  unfold signalDistance
+  omega
+
+theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
+    signalTravelTime w ≤ signalTravelTime v := by
+  by_cases hz : signalTravelTime w = 0
+  · omega
+  let m := signalTravelTime w
+  have p : 1 ≤ 2*m := by unfold m; omega
+  have l : m * (2*w) ≤ 2160 + w := (Nat.le_div_iff_mul_le (by omega : 0 < 2*w)).mp (Nat.le_refl _)
+  have k : (2*m-1) * v ≤ (2*m-1) * w := Nat.mul_le_mul_left _ hw
+  have t : (2*m-1).succ = 2*m := by omega
+  have pv : 2*m*v = (2*m-1)*v+v := by
+    rw [← Nat.succ_mul, t]
+  have pw : 2*m*w = (2*m-1)*w+w := by
+    rw [← Nat.succ_mul, t]
+  rw [← Nat.mul_assoc, Nat.mul_comm m 2] at l
+  change m ≤ (2160 + v) / (2*v)
+  rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
+  omega
+
 end JapanLaw

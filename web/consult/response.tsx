@@ -144,7 +144,14 @@ export function Response({
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
   const roadChoice =
-    id === 'assistKind' || id === 'pedalMotion' || id === 'slowMode'
+    (rule.id === 'lanechange' && id === 'laneLine') ||
+    (rule.id === 'sigturn' && id === 'indicatorTurn') ||
+    (rule.id === 'turnpath' && id === 'turnPlace') ||
+    (rule.id === 'siglane' && id === 'signalLane') ||
+    (rule.id === 'siground' && id === 'ringExit') ||
+    id === 'assistKind' ||
+    id === 'pedalMotion' ||
+    id === 'slowMode'
       ? id
       : rule.id === 'speedlimit' && id === 'posted'
         ? 'speed'

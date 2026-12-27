@@ -226,6 +226,7 @@ const values: Record<string, Record<string, number[]>> = {
   jobmonth: { paidDays: [8, 10, 11, 15, 20], paidMinutes: [3600, 4799, 4800, 7200] },
   jobqual: { recentTwo: [6, 11, 12, 18, 24], recentOne: [0, 5, 6, 11, 12] },
   jobwait: { idle: [0, 1, 6, 7, 8] },
+  sigscale: { signalSpeed: [20, 30, 36, 40, 50, 60, 80, 100] },
   idpphoto: { photoHeight: [45, 30, 40, 35], photoWidth: [35, 24, 30, 45] },
   jobdaily: {
     basicAge: [29, 35, 45, 60, 64, 65],

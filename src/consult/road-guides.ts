@@ -23,6 +23,8 @@ import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
 import { definingBicycles, mobilityAnswers, separateMotor } from '../router/mobility.ts'
+import { movementGuides, signalInformation } from './manoeuvre-guides.ts'
+import { manoeuvreRequests } from '../router/manoeuvres.ts'
 import { cyclePractice } from './cycle-practice.ts'
 import { practiceAnswers } from '../router/cycle-practice.ts'
 import { bicycleGuides } from './bicycle-guides.ts'
@@ -94,6 +96,7 @@ export const roadAdvice = {
   ...trafficBackground,
   ...mobilityGuides,
   ...cyclePractice,
+  ...movementGuides,
   ...bicycleGuides,
   'bike-lane': {
     title: '自転車は車道の左側が原則です',
@@ -348,6 +351,14 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   signAnswers(q, add)
   if (!separateMotor(q) || /^(?:普通)?自転車(?:が|は|も|って).{0,18}(?:原動機付自転車|原付)/.test(q))
     practiceAnswers(q, add)
+  for (const key of signalInformation(q)) add(key)
+  const moves = manoeuvreRequests(q)
+  if (
+    moves.has('sigturn') &&
+    !moves.has('turnpath') &&
+    !/通行方法|どこに寄|位置取り|どこを通|右折方法|優先/.test(q)
+  )
+    result.delete('car-corner')
   const scope = roadScope(q)
   for (const item of incidentInformation(q)) add(item)
   if (fixtureCrash(q)) add('road-accident')

@@ -1,8 +1,16 @@
 {
   "version": "4.37.0",
-  "theorems": 983,
-  "rows": 3396523,
+  "theorems": 1038,
+  "rows": 3396713,
   "counts": {
+    "sigturn": 6,
+    "siglane": 4,
+    "siground": 4,
+    "siglamp": 7,
+    "sigscale": 120,
+    "lanechange": 18,
+    "turnpath": 14,
+    "laneassist": 17,
     "penrelief": 88,
     "penwindow": 4384,
     "penyear": 2434,
@@ -543,6 +551,8 @@
     "landdivide": 3561,
     "landheir": 13146,
     "landname": 2191,
+    "laneassist": 17,
+    "lanechange": 18,
     "lastreturn": 2556,
     "leave": 67527,
     "leavebonus": 29220,
@@ -689,6 +699,11 @@
     "sidebyside": 15,
     "sideprofit": 320,
     "sidewalk": 1008,
+    "siglamp": 7,
+    "siglane": 4,
+    "siground": 4,
+    "sigscale": 120,
+    "sigturn": 6,
     "slowzone": 8,
     "smallage": 393,
     "smallmotor": 6480,
@@ -725,6 +740,7 @@
     "ticketslip": 30,
     "tobacco": 126,
     "townfile": 24,
+    "turnpath": 14,
     "unionharm": 20,
     "unmarked": 3,
     "unordered": 60,
@@ -752,6 +768,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "6d79cb1212e8b52bfbfc1c30291962252202c7d717c81ca2ba01781432d62ac4",
-  "witnessHash": "40efd60947fbb9d40e5f64089b28fb625581b16df25f50738d7b9443d624731a"
+  "proofHash": "198f1213f4ae6801a4a4718d34a4da3db376e02efd5ac200b471a954ec487070",
+  "witnessHash": "b40664baf4e21f9302514c79e4529388e2faafb79a40de00244b2b2f311b4059"
 }

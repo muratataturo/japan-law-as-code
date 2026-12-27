@@ -14,6 +14,9 @@ test('事例から一問ずつ回答し、早期の個別確認、入力拒否�
     ['consumer-delay-malformed', 'input'],
     ['minor-malformed', 'choice'],
     ['break-impossible', 'combination'],
+    ['lanechange-old-line', 'inactive'],
+    ['turnpath-old-street', 'inactive'],
+    ['laneassist-old-operation', 'inactive'],
   ] as const) {
     const source = examples.find((e) => e.id === id)!
     const row = await walkConsult(page, source)

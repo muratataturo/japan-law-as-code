@@ -4,6 +4,7 @@ import { internationalIds, internationalRequest } from './international.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
 import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
+import { manoeuvreIds, manoeuvreRequests } from './manoeuvres.ts'
 import { roadsideIds, roadsideRequests } from './roadside.ts'
 import { cargoIds, cargoRequests } from './cargo.ts'
 import { copiesIds, copiesRequests } from './copies.ts'
@@ -98,6 +99,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
     : undefined
   const recordStop = contextual ? enrollmentStops(question.slice(0, 300)) : undefined
   const garage = contextual ? garageRequests(question.slice(0, 300)) : undefined
+  const manoeuvres = contextual ? manoeuvreRequests(question) : undefined
   const roadside = contextual ? roadsideRequests(question.slice(0, 300)) : undefined
   const cargo = contextual ? cargoRequests(question.slice(0, 300)) : undefined
   const copies = contextual ? copiesRequests(question.slice(0, 300)) : undefined
@@ -147,6 +149,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
       const requested =
         garage?.get(id) ??
+        manoeuvres?.get(id) ??
         roadside?.get(id) ??
         cargo?.get(id) ??
         copies?.get(id) ??
@@ -197,6 +200,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
     .filter((x) => {
       if (recordStop?.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (garage && garageIds.has(x.id) && !garage.has(x.id) && text !== ruleTitles.get(x.id)) return false
+      if (manoeuvres && manoeuvreIds.has(x.id) && !manoeuvres.has(x.id) && text !== ruleTitles.get(x.id))
+        return false
       if (roadside && roadsideIds.has(x.id) && !roadside.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (cargo && cargoIds.has(x.id) && !cargo.has(x.id) && text !== ruleTitles.get(x.id)) return false

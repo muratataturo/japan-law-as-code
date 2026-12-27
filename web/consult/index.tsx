@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { RoadSources } from './road-sources.tsx'
+import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { MovementResult, MovementNext } from './manoeuvres.tsx'
 import { ReliefNext, ReliefResult } from './pension-relief.tsx'
 import { BillingResult, BillingNext } from './billing.tsx'
 import { ExchangeResult, ExchangeNext } from './exchange.tsx'
@@ -450,6 +453,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <MovementResult facts={session.facts} decision={decision} />
       <ReliefResult facts={session.facts} decision={decision} />
       <BillingResult facts={session.facts} decision={decision} />
       <ExchangeResult facts={session.facts} decision={decision} />
@@ -466,7 +470,9 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (
+      {manoeuvreIds.has(rule.id) && decision.refs.length ? (
+        <RoadSources decision={decision} rule={rule} open={open} />
+      ) : householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (
         <HouseholdSources rule={rule} decision={decision} open={open} />
       ) : accidentIds.has(rule.id) ? (
         <AccidentAnswer key={rule.id} rule={rule} facts={session.facts} decision={decision} open={open} />
@@ -1034,6 +1040,7 @@ function Single({
                 {!context && !missing && (
                   <>
                     <ExpenseNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
+                    <MovementNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                     <ReliefNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                     <BillingNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                     <ExchangeNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />

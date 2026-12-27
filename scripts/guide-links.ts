@@ -69,6 +69,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.pref.miyagi.jp' ||
       u.hostname === 'www.city.bunkyo.lg.jp' ||
       u.hostname === 'www.police.pref.nara.jp' ||
+      (u.hostname === 'www.pref.nagano.lg.jp' && u.pathname.startsWith('/police/')) ||
       u.hostname === 'www.police.pref.fukuoka.jp' ||
       u.hostname === 'www.city.kasumigaura.lg.jp' ||
       u.hostname === 'www4.city.kanazawa.lg.jp' ||

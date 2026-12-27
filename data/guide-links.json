@@ -1,4 +1,44 @@
 {
+  "driversWalk": {
+    "title": "警察庁「交通の方法に関する教則」道路に面した場所に出入りする場合の一時停止（48ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=48"
+  },
+  "driversCentre": {
+    "title": "警察庁「交通の方法に関する教則」追越しのための右側部分はみ出し通行禁止の標示（128ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=128"
+  },
+  "bikeSignals": {
+    "title": "警察庁「交通の方法に関する教則」自転車の合図と片手運転（23ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=23"
+  },
+  "driversSignal": {
+    "title": "警察庁「交通の方法に関する教則」安全の確認と合図（52ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=52"
+  },
+  "driversChange": {
+    "title": "警察庁「交通の方法に関する教則」合図をやめるとき・進路変更（53ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=53"
+  },
+  "driversTurn": {
+    "title": "警察庁「交通の方法に関する教則」交差点の通り方（56ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=56"
+  },
+  "driversOut": {
+    "title": "警察庁「交通の方法に関する教則」道路外に出るとき・追越しの禁止（54ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54"
+  },
+  "driversArrow": {
+     "title": "警察庁　進路変更禁止の注意喚起表示の概要と矢羽根型の図",
+     "url": "https://www.npa.go.jp/bureau/traffic/seibi2/kisei/mokuteki/shinnrohennkoukinnshi/gaiyo.pdf"
+  },
+  "driversAdvance": {
+    "title": "警察庁「進路変更禁止」の注意喚起表示の新設について",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/kisei/mokuteki/shinnrohennkoukinnshi/shinnrohennkoukinnshi.html"
+  },
+  "driversCircle": {
+    "title": "長野県警察「環状交差点の交通方法について」",
+    "url": "https://www.pref.nagano.lg.jp/police/anshin/koutsu/roundabout.html"
+  },
   "penSwitch": {
     "title": "日本年金機構「国民年金に加入するための手続き」第1号の提出期限と第3号の手続き",
     "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html"

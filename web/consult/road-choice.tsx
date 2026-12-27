@@ -1,3 +1,4 @@
+import { RoadCue, type MotionField } from './road-diagrams.tsx'
 import { MobilitySymbol } from './mobility-symbol.tsx'
 import { WheelSketch } from './cycle-sketch.tsx'
 import {
@@ -61,11 +62,37 @@ export function RoadChoice({
   label,
   checked,
 }: {
-  kind: 'slowMode' | 'assistKind' | 'pedalMotion' | 'speed' | 'light' | 'braking' | 'phase' | 'turn'
+  kind:
+    | MotionField
+    | 'slowMode'
+    | 'assistKind'
+    | 'pedalMotion'
+    | 'speed'
+    | 'light'
+    | 'braking'
+    | 'phase'
+    | 'turn'
   value: string
   label: string
   checked: boolean
 }) {
+  if (
+    kind === 'laneLine' ||
+    kind === 'ringExit' ||
+    kind === 'signalLane' ||
+    kind === 'indicatorTurn' ||
+    kind === 'turnPlace'
+  ) {
+    return (
+      <>
+        <i className="mv-cue" aria-hidden>
+          <RoadCue id={kind} value={value} />
+        </i>
+        <span>{label}</span>
+        {checked ? <Check aria-hidden size={17} /> : <ChevronRight aria-hidden size={17} />}
+      </>
+    )
+  }
   const speed = kind === 'speed' && /^k\d+$/.test(value)
   if (speed)
     return (

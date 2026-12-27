@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { manoeuvreReplies } from './manoeuvres.ts'
 import { reliefBand, reliefReplies } from './pension-relief.ts'
 import { billingReplies } from './billing-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
@@ -251,6 +252,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      manoeuvreReplies[rule.id + '.' + key] ??
       reliefReplies[rule.id + '.' + key] ??
       billingReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??

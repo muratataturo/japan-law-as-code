@@ -3,7 +3,7 @@ import { entryField } from '../src/consult/fields.ts'
 import { formatValue } from '../src/consult/options.ts'
 import { fieldError, type Facts } from '../src/engine.ts'
 import { type Example } from '../src/examples/types.ts'
-import { getRule } from '../src/registry.ts'
+import { decide, getRule } from '../src/registry.ts'
 import { issue } from '../src/receipt.ts'
 import { engineId } from './engine-id.ts'
 
@@ -80,7 +80,33 @@ export async function walkConsult(page: Page, e: Example) {
     }
     facts[key] = value
   }
-  expect(e.status).not.toBe('invalid')
+  if (e.status === 'invalid') {
+    // A stale JSON field can never be entered by following the visible questions.
+    // Inspect the actual list, then submit the untouched fixture to the engine
+    // separately. Do not confirm a different (trimmed) case on the user's behalf.
+    const hidden = Object.keys(e.facts).filter((k) => !Object.hasOwn(facts, k))
+    expect(hidden.length).toBeGreaterThan(0)
+    const inactive = rule.inactive?.(facts) ?? []
+    for (const k of hidden) {
+      expect(inactive).toContain(k)
+      expect(rule.fields).toHaveProperty(k)
+      expect(fieldError(rule.fields[k], e.facts[k])).toBeUndefined()
+    }
+    expect(inactive.filter((k) => Object.hasOwn(facts, k))).toEqual([])
+    const visible = await page
+      .locator('.ask-list [data-fact]')
+      .evaluateAll((els) => els.map((x) => x.getAttribute('data-fact')))
+    expect(visible).toEqual(Object.keys(rule.fields).filter((k) => !inactive.includes(k)))
+    expect([...questions].sort()).toEqual([...visible].sort())
+    await expect(confirm).toBeVisible()
+    await expect(result).toHaveCount(0)
+    await expect(button('判定の詳細・ログを見る')).toHaveCount(0)
+    const raw = decide(e.rule, e.facts)
+    expect(raw.status).toBe('invalid')
+    expect(raw.values).toEqual({})
+    expect(decide(e.rule, facts).status).not.toBe('invalid')
+    return { questions, reason: 'inactive' as const, key: hidden[0], inactive: hidden, message: raw.detail }
+  }
   if (e.status === 'unmet' && rule.excludeCoverage?.(facts)) {
     expect(e.facts).toMatchObject(facts)
     const complete = await issue(rule.id, e.facts, engineId)

@@ -12,7 +12,7 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
   const ids = recording.rows.map((row) => row.id).sort()
   assert.deepEqual(ids, examples.map((e) => e.id).sort())
   assert.equal(new Set(ids).size, 4091)
-  const totals = { receipt: 0, input: 0, combination: 0, choice: 0 }
+  const totals = { receipt: 0, input: 0, combination: 0, choice: 0, inactive: 0 }
   let turns = 0,
     reviewed = 0,
     missing = 0,
@@ -70,7 +70,16 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
     } else {
       assert.equal(row.status, 'invalid')
       assert.equal(res.receipt, undefined)
-      if (row.reason === 'combination') {
+      if (row.reason === 'inactive') {
+        assert.equal(res.decision?.status, 'invalid')
+        assert.deepEqual(res.decision, decide(e.rule, e.facts), row.id)
+        assert.ok(res.inactive?.length)
+        assert.ok(!row.questions.includes(row.key!))
+        assert.equal(
+          res.turns.some((t) => t.kind === 'rejected'),
+          false,
+        )
+      } else if (row.reason === 'combination') {
         assert.equal(res.decision?.status, 'invalid')
         assert.equal(res.decision.detail, row.message)
       } else {
@@ -79,7 +88,7 @@ test('公開事例の全件で、質問の順序・回答の有無・条文・�
       }
     }
   }
-  assert.deepEqual(totals, { receipt: 3514, input: 483, combination: 79, choice: 15 })
+  assert.deepEqual(totals, { receipt: 3514, input: 483, combination: 79, choice: 15, inactive: 8 })
   assert.deepEqual(totals, recording.totals)
   assert.deepEqual(
     { turns, reviewed, missing, early, omitted },
@@ -145,4 +154,25 @@ test('空白だけの入力は未回答と区別し、元の値を拒否して�
   assert.equal(turns.at(-1)?.kind, 'rejected')
   assert.equal(turns.at(-1)?.reply, '半角スペース1文字')
   assert.equal(e.facts.standing, ' ')
+})
+
+test('非表示の古い値を、入力できた値や画面での拒否と取り違えない', async () => {
+  const entry = sample('lanechange-old-line')
+  const ok = await inspectConsultation(entry, engineId)
+  assert.deepEqual(entry.questions, ['lanePurpose', 'laneDanger'])
+  assert.equal(ok.receipt, undefined)
+  assert.deepEqual(
+    ok.inactive?.map((x) => x.value),
+    ['同じ方向の車両通行帯を区切る黄色の実線', '緊急自動車に道を譲るため法40条に従って寄る'],
+  )
+  for (const changed of [
+    { inactive: ['laneLine'] },
+    { inactive: ['laneException', 'laneLine'] },
+    { key: 'laneDanger' },
+    { message: '承認' },
+    { reason: 'combination' },
+    { questions: [...entry.questions, 'laneLine'] },
+    { inactive: undefined },
+  ])
+    await assert.rejects(inspectConsultation({ ...entry, ...changed } as Trace, engineId))
 })

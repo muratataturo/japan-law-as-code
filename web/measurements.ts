@@ -52,6 +52,9 @@ type Unit =
   | '日分'
   | '回'
   | '分'
+  | '秒'
+  | '十分の一秒'
+  | '十分の一m'
   | '%'
   | '枚'
   | '個'
@@ -872,6 +875,18 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  sigturn: { side: ['合図の向き', '分類'], origin: ['30mの基準点', '分類'], metres: ['手前の距離', 'm'] },
+  siglane: { side: ['合図の向き', '分類'], seconds: ['動作の何秒前', '秒'] },
+  siground: { side: ['合図の向き', '分類'], moment: ['合図の開始', '分類'] },
+  siglamp: { lamp: ['灯火の方法', '分類'], moment: ['合図の開始', '分類'] },
+  sigscale: {
+    distanceTenths: ['3秒で進む距離', '十分の一m'],
+    timeTenths: ['30mの所要時間', '十分の一秒'],
+    relation: ['3秒で進む距離と30mの比較', '分類'],
+  },
+  lanechange: { reason: ['禁止・例外の確認', '分類'] },
+  turnpath: { approach: ['あらかじめ寄る位置', '分類'], path: ['進み方', '分類'] },
+  laneassist: { duty: ['後続車の妨害禁止', '分類'] },
   penrelief: {
     path: ['制度の候補', '分類'],
     familyKey: ['免除・学生特例の審査', '分類'],
@@ -1058,6 +1073,52 @@ export function compareAmount(rule: string, key: string) {
     !['条', '項', '条件', '付与', '区分', '分類', '持分', '日付', '月分', '文字', '端数処理前'].includes(unit)
   )
 }
+const roadLabels: Record<string, Record<string, string>> = {
+  sigturn: { left: '左', right: '右', edge: '交差点の手前の側端', return: '転回地点', place: '曲がる地点' },
+  siglane: { left: '左', right: '右', either: '進路を変える側' },
+  siground: {
+    left: '左',
+    first: '進入時',
+    later: '直前の出口の横を通過した時',
+    both: '進入時または直前の出口の通過時',
+  },
+  siglamp: {
+    left: '左の方向指示器',
+    right: '右の方向指示器',
+    brake: '制動灯',
+    reverse: '後退灯',
+    exit: '出口の位置による',
+    turnOrLane: '30m手前または3秒前',
+    action: 'その動作をしようとする時',
+  },
+  sigscale: { equal: '同じ距離', shorter: '30m未満', longer: '30m超' },
+  lanechange: {
+    idle: 'みだりな変更',
+    danger: '急な操作のおそれ',
+    line: '禁止標示あり',
+    clear: 'この条文の禁止に非該当',
+    blocked: '障害で通行できない',
+    yield: '緊急自動車に譲る',
+    return: '通行区分に戻る',
+  },
+  turnpath: {
+    left: '左側端',
+    right: '右側端',
+    middle: '道路の中央',
+    marked: '指定通行区分',
+    circle: '環状交差点の側端に沿う',
+    exit: '徐行して道路外へ',
+    edge: '左側端に沿う',
+    inside: '中心の内側',
+    near: '中心の直近の内側',
+  },
+  laneassist: {
+    ordinary: '3規定の場面外',
+    none: '合図の条件を満たさない',
+    abrupt: '急な操作が必要な例外',
+    protect: '妨げてはいけない',
+  },
+}
 const format = (n: number) => n.toLocaleString('ja-JP')
 export function metricValue(rule: string, key: string, val: unknown): string {
   const unit = metricUnit(rule, key)
@@ -1070,6 +1131,8 @@ export function metricValue(rule: string, key: string, val: unknown): string {
     return format(Math.floor(val / 100)) + '円' + (val % 100 ? String(val % 100).padStart(2, '0') + '銭' : '')
   if (rule === 'idpissue' && key === 'category') return '指定欄 ' + s.split('').join('・')
   if ((rule === 'resplace' || rule === 'penyear') && key === 'incomeYear') return s + '年'
+  if (unit === '分類' && Object.hasOwn(roadLabels, rule) && Object.hasOwn(roadLabels[rule], s))
+    return roadLabels[rule][s]
   if (rule === 'penrelief' && unit === '分類') {
     const labels: Record<string, string> = {
       solo: '本人',
@@ -1123,6 +1186,10 @@ export function metricValue(rule: string, key: string, val: unknown): string {
         .replace(/0+$/, '')
       return format(Math.floor(val / 10000)) + (digits ? '.' + digits : '') + '円'
     }
+    case '十分の一m':
+      return (val / 10).toFixed(1) + 'm'
+    case '十分の一秒':
+      return (val / 10).toFixed(1) + '秒'
     case '十分の一円':
       return format(val / 10) + '円'
     case '持分':

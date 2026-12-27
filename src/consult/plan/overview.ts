@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { manoeuvreIds } from '../../router/manoeuvres.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { accidentIds } from '../../router/accident.ts'
 import { filingIds } from '../../router/filing.ts'
@@ -526,6 +527,60 @@ const notes: Record<string, Overview> = {
   jobwait: [
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
+  ],
+  sigturn: [
+    '普通車で通常の交差点を曲がる合図は、交差点の手前の側端から30m手前です。交差点以外での右左折と転回は、その地点の30m手前です。',
+    'traffic.53.1',
+    'traffic.53.3',
+    'traffic.53.4',
+    'trafficOrder.21.1',
+  ],
+  siglane: [
+    '同じ方向に進みながら進路を変えるときは、進路を変える3秒前から、その動作を終えるまで合図します。',
+    'traffic.53.1',
+    'traffic.53.4',
+    'trafficOrder.21.1',
+  ],
+  siground: [
+    '環状交差点の出口では左に合図します。最初の出口なら進入時、それ以外は直前の出口の横を通過した時からです。',
+    'traffic.53.2',
+    'trafficOrder.21.2',
+    'traffic.37_2.2',
+  ],
+  siglamp: [
+    '合図に使う手の動きや灯火は動作によって異なります。徐行と停止は制動灯、後退は後退灯でも合図できます。',
+    'traffic.53.1',
+    'traffic.53.2',
+    'trafficOrder.21.1',
+    'trafficOrder.21.2',
+  ],
+  sigscale: [
+    '一定速度と仮定し、3秒で進む距離と30mの所要時間を比較します。実際の制限速度や安全な車間距離は判断しません。',
+    'trafficOrder.21.1',
+    'traffic.70.1',
+  ],
+  lanechange: [
+    'みだりな変更や後ろの車に急な操作をさせるおそれのある変更は禁止です。進路変更禁止の標示を越える場合の例外も別に確認します。',
+    'traffic.26_2.1',
+    'traffic.26_2.2',
+    'traffic.26_2.3',
+  ],
+  turnpath: [
+    '普通乗用車で曲がるとき、あらかじめ寄る場所は道路の向きや指定通行区分、交差点か道路外かなどで変わります。',
+    'traffic.34.1',
+    'traffic.34.2',
+    'traffic.34.4',
+    'traffic.35.1',
+    'traffic.25.1',
+    'traffic.25.2',
+    'traffic.35_2.1',
+  ],
+  laneassist: [
+    '前車が右左折の所定の位置に寄る、または指定通行区分に従うために合図をしたとき、後続車の妨害禁止と急な操作の例外を確認します。',
+    'traffic.25.3',
+    'traffic.34.6',
+    'traffic.35.2',
+    'traffic.26_2.2',
   ],
   penrelief: [
     '国民年金の免除では本人・配偶者・世帯主、納付猶予では本人・配偶者、学生納付特例では本人の所得を確認します。失業した人には特例があります。',
@@ -2260,6 +2315,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    manoeuvreIds.has(id) ||
     wantsExplanation(text)
   )
     return true
@@ -2284,6 +2340,18 @@ export function wantsExplanation(text: string) {
 }
 
 const comparisons: [string, string, string][] = [
+  [
+    'sigturn',
+    'siglane',
+    '曲がる前に車線を移るときは、進路変更を始める3秒前と、右左折の30m手前を別々に確認します。',
+  ],
+  ['siground', 'turnpath', '環状交差点へは徐行して入り、左の合図は出る出口の位置に合わせます。'],
+  [
+    'siglane',
+    'lanechange',
+    '合図を3秒前に出しても、禁止の標示や後続車への危険がなくなるわけではありません。',
+  ],
+  ['laneassist', 'lanechange', '進路を変える側の義務と、後ろの車に適用される妨害禁止は別々に確認します。'],
   [
     'maternity',
     'baby',

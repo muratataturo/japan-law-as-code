@@ -1,3 +1,4 @@
+import { signalClarification } from './manoeuvre-guides.ts'
 import { procedureChoice } from './procedure-choice.ts'
 import { portalQuestion } from './portal-guides.ts'
 import { internationalQuestion } from '../router/international.ts'
@@ -179,6 +180,8 @@ function paymentClarify(q: string): Clarification | undefined {
 export function clarify(text: string): Clarification | undefined {
   const q = text.trim().normalize('NFKC').replace(/\s/g, '')
   if (!q || text.length > 280) return
+  const movement = signalClarification(text, q)
+  if (movement) return movement
   if (
     /^(?:(?:この|その)?[「『"]?)?(?:生計(?:を|が|は|の)?(?:一(?:にする|とする|にしている|である)?|同じ|同一)|同一生計)[」』"]?(?:とは|って|の意味|について|のこと|というのは)?(?:どういう意味|何|なに|どういうこと|どういう事|何のこと|どういう状態|どんな場合|詳しく|教えて|の意味を教えて)?(?:ですか|でしょうか|ください)?[?。!]*$/.test(
       q,
