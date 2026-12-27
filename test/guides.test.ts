@@ -463,6 +463,18 @@ const examples: Record<string, string> = {
   'road-lamp-actions': '普通車の徐行・停止・後退の合図の違いは？',
   'road-yellow-centre': '追い越す時に黄色の中央線をまたげる？',
   'road-access': '駐車場から出るとき、歩道の手前で一時停止が必要？',
+  'pass-speed': '追い越すときだけ制限速度を超えてもいいの？',
+  'pass-markers': '追越し禁止と追越しのための右側部分はみ出し通行禁止、どう違う？',
+  'pass-along': '進路を変えない追い抜きも交差点の前では違反？',
+  'pass-threshold': '追越車線を2km走ると違反になるの？',
+  'pass-definition': '追越しと追い抜きはどう違う？',
+  'pass-range': '追越しを禁止している場所はどこ？',
+  'pass-priority': '幅員が広い道路の交差点なら追い越しはできる？',
+  'pass-lane-rule': '高速の追越車線を走り続けてもいい？',
+  'pass-bicycle': '黄色のセンターラインを越えて自転車を追い越してもいい？',
+  'pass-left': '普通車で前の車をどちら側から追い越す？',
+  'pass-wait': '右折待ちの車の左側を追い抜いていい？',
+  'pass-double': '二重追い越しは法律で禁止？',
   'road-turn-zone': '交差点の30m手前からは車線変更禁止？',
   'road-line-notice': '進路変更禁止の注意喚起表示はどういう意味？',
   'bike-hand-sign': '自転車の左折の合図を手で出すには？',
@@ -664,7 +676,11 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
     assert.ok(question, g.id)
     assert.deepEqual(
       guidesFor(question).map((x) => x.id),
-      ['economic-dismissal', 'dismissal-bans'].includes(g.id) ? ['dismissal-validity', g.id] : [g.id],
+      g.id === 'pass-bicycle'
+        ? [g.id, 'road-yellow-centre']
+        : ['economic-dismissal', 'dismissal-bans'].includes(g.id)
+          ? ['dismissal-validity', g.id]
+          : [g.id],
       question,
     )
     const selected: Record<string, string[]> = {
@@ -683,6 +699,17 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
       'road-walk': ['walkedge'],
       'road-lamp-actions': ['siglamp'],
       'road-signal-pair': ['sigscale'],
+      'road-yellow-centre': ['passcentre'],
+      'pass-markers': ['passcentre'],
+      'pass-threshold': ['passkeep'],
+      'pass-definition': ['passkind'],
+      'pass-range': ['passzone'],
+      'pass-priority': ['passzone'],
+      'pass-lane-rule': ['passkeep'],
+      'pass-bicycle': ['passcentre'],
+      'pass-left': ['passside'],
+      'pass-wait': ['passside'],
+      'pass-double': ['passdouble'],
       'road-turn-zone': ['lanechange'],
       'road-line-notice': ['lanechange'],
       'pedal-drive': ['pedaluse'],

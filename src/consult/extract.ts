@@ -1,5 +1,6 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
+import { passingFacts } from './passing.ts'
 import { manoeuvreFacts } from './manoeuvres.ts'
 import { reliefFacts } from './pension-relief.ts'
 import { billingFacts } from './billing-inputs.ts'
@@ -283,6 +284,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (average) return average
   const insolvency = insolvencyFacts(rule.id, question === rule.name ? '' : question, today)
   if (insolvency) return insolvency
+  const overtaking = passingFacts(rule.id, question === rule.name ? '' : question)
+  if (overtaking) return overtaking
   const movement = manoeuvreFacts(rule.id, question === rule.name ? '' : question)
   if (movement) return movement
   const relief = reliefFacts(rule.id, question === rule.name ? '' : question)

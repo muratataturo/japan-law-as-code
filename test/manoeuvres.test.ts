@@ -260,7 +260,7 @@ test('後続車の危険と自分側の黄線。否定、別の運転者、矛�
 test('曖昧な線・動作・ロータリーから案内と質問へ。対象外に普通車の条件を補わない', () => {
   for (const [q, expected] of [
     ['ウインカーはいつ', ['sigturn', 'siglane', 'sigturn', 'siground', 'siglane,sigturn,sigscale']],
-    ['黄色い線', ['lanechange', 'road-yellow-centre', 'lanechange']],
+    ['黄色い線', ['lanechange', 'passcentre', 'lanechange']],
     ['駅前ロータリーのウインカーはいつ？', ['siground', 'sigturn']],
   ] as const) {
     const c = clarify(q)!
@@ -319,4 +319,42 @@ test('70件の自然文から145の論点と入力247欄を確認。未確定85�
     358,
   )
   for (const r of v) assert.equal(r.matched, r.rows.length)
+})
+
+import { sagaTable, sagaDelivery } from '../scripts/saga-cache.ts'
+test('佐賀県警のURL・末尾コメント・実在する日時だけを識別し、数値・追記・余白の変更まで除外しない', () => {
+  const block = (stamp: string) =>
+    '33.33m\n</html>\n<!-- cache datetime:' + stamp + ', cache file name:koutsu/jikoboshi/_6705.html --> '
+  const src = block('2026/12/27 15:38:20')
+  const digest = (s: string, url = sagaTable) => sagaDelivery(url, Buffer.from(s))
+  const base = digest(src)
+  assert.ok(base)
+  assert.equal(digest(block('2028/02/29 23:59:59')), base)
+  for (const t of [
+    '2026/02/29 15:38:20',
+    '2026/12/27 24:00:00',
+    '2026/12/27 15:60:20',
+    '2026/12/27 15:38:20 UTC',
+    '2026/12/7 5:08:00',
+  ])
+    assert.equal(digest(block(t)), undefined)
+  for (const s of [
+    src + ' ',
+    src + '\n',
+    src + src,
+    src + '注',
+    src.replace('6705', '6704'),
+    src.replace('</html>', '</body>'),
+    src.replace(' datetime', '  datetime'),
+  ])
+    assert.equal(digest(s), undefined)
+  for (const s of [
+    '\uFEFF' + src,
+    src.replace('33.33m', '33.34m'),
+    src.replace('33.33m', '33.33m '),
+    src.replace('33.33m', '33.33秒'),
+  ])
+    assert.notEqual(digest(s), base)
+  assert.equal(digest(src, sagaTable + '?x'), undefined)
+  assert.equal(digest(src, sagaTable.replace('police', 'www')), undefined)
 })

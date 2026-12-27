@@ -258,6 +258,8 @@ const values: Record<string, Record<string, number[]>> = {
   carebreak: { familyCount: [1, 2, 3], careUsed: [0, 1, 3, 5] },
   careleave: { careDays: [14, 30, 60, 93, 94], careTimes: [1, 2, 3, 4] },
   papaleave: { birthDays: [7, 14, 28, 29], birthTimes: [1, 2, 3] },
+  passzone: { passDistance: [0, 1000, 2500, 2999, 3000, 3001, 5000] },
+  passcentre: { leftWidth: [250, 300, 400, 500, 550, 599, 600, 601, 700] },
   crosspass: { distance: [0, 2999, 3000, 3001, 5000] },
   childseat: { age: [0, 3, 5, 6, 7] },
   payfile: {

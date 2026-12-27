@@ -21,6 +21,11 @@ function analyze(raw: string) {
   const s = raw.normalize('NFKC').replace(/\s/g, '')
   for (const q of s.split(/別件|ところで|話は変わ|[;]|(?:また|ついでに)[、,]/)) {
     if (ignore.test(q) || !object.test(q) || (!car.test(q) && !special.test(q))) continue
+    if (
+      /中央線|センターライン|追い?[越こ]|左側部分の?幅|対向車/.test(q) &&
+      !object.test(q.replace(/はみ出(?:す|し|て)/g, ''))
+    )
+      continue
     const bed =
       /荷台に.{0,11}(?:人|作業員|同僚|子供|子ども|乗客|乗っ|乗る)|荷台乗車|(?:人|作業員|従業員)を.{0,6}荷台|貨物を看守/.test(
         q,

@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { passingReplies } from './passing.ts'
 import { manoeuvreReplies } from './manoeuvres.ts'
 import { reliefBand, reliefReplies } from './pension-relief.ts'
 import { billingReplies } from './billing-inputs.ts'
@@ -230,7 +231,13 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     )
   if (/^(?:あとで|スキップ)$/.test(s)) return { kind: 'skip' }
   if (/^(?:わからない|分からない|わかりません|分かりません|不明)$/.test(s)) {
-    // For these two questions, unknown is an explicit answer that leads to a review.
+    // Unknown and deferred are distinct when the question explicitly offers a review.
+    if (
+      field.type === 'choice' &&
+      Object.hasOwn(passingReplies, rule.id + '.' + key) &&
+      Object.hasOwn(field.choices, 'other')
+    )
+      return { kind: 'answer', value: 'other' }
     if (rule.id === 'nhibill' && (key === 'filedExit' || key === 'familyNhi'))
       return { kind: 'answer', value: 'unknown' }
     return { kind: 'skip' }
@@ -252,6 +259,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      passingReplies[rule.id + '.' + key] ??
       manoeuvreReplies[rule.id + '.' + key] ??
       reliefReplies[rule.id + '.' + key] ??
       billingReplies[rule.id + '.' + key] ??

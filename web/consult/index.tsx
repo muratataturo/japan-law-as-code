@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { PassingResult, passingView, showPassing, blocked, PassingBadge } from './passing.tsx'
 import { MovementResult, MovementNext } from './manoeuvres.tsx'
 import { ReliefNext, ReliefResult } from './pension-relief.tsx'
 import { BillingResult, BillingNext } from './billing.tsx'
@@ -325,20 +326,26 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (copyLabel
-            ? copyTone
-            : banCheck
-              ? decision.status === 'met'
-                ? 'outside'
-                : 'blue'
-              : garageProcedure
-                ? 'blue'
-                : loadOver || failedCondition || expired || notCarried
+          (showPassing(decision)
+            ? blocked(decision)
+              ? 'outside'
+              : 'blue'
+            : copyLabel
+              ? copyTone
+              : banCheck
+                ? decision.status === 'met'
                   ? 'outside'
-                  : statusTone(decision.status))
+                  : 'blue'
+                : garageProcedure
+                  ? 'blue'
+                  : loadOver || failedCondition || expired || notCarried
+                    ? 'outside'
+                    : statusTone(decision.status))
         }
       >
-        {rule.id === 'jobletter' && decision.status === 'calculated' ? (
+        {showPassing(decision) ? (
+          <PassingBadge d={decision} />
+        ) : rule.id === 'jobletter' && decision.status === 'calculated' ? (
           <span className="badge">
             <Scale size={16} />
             {decision.values.attach === undefined ? '後日の交付請求' : '離職証明書の添付条件'}
@@ -453,6 +460,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <PassingResult decision={decision} facts={session.facts} />
       <MovementResult facts={session.facts} decision={decision} />
       <ReliefResult facts={session.facts} decision={decision} />
       <BillingResult facts={session.facts} decision={decision} />
@@ -470,7 +478,7 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {manoeuvreIds.has(rule.id) && decision.refs.length ? (
+      {(manoeuvreIds.has(rule.id) || passingView(rule.id)) && decision.refs.length ? (
         <RoadSources decision={decision} rule={rule} open={open} />
       ) : householdIds.has(rule.id) && stage !== 'review' && decision.refs.length ? (
         <HouseholdSources rule={rule} decision={decision} open={open} />

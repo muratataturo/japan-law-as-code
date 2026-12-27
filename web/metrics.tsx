@@ -2,6 +2,7 @@ import type { Facts, Decision } from '../src/engine.ts'
 import { describe, number } from './ui.tsx'
 import { ArrowLeftRight, ChevronRight, X, ArrowDown, ArrowUp } from 'lucide-react'
 import { collectionIds } from '../src/router/collection.ts'
+import { PassingResult, showPassing } from './consult/passing.tsx'
 import { MovementResult, showMovement } from './consult/manoeuvres.tsx'
 import { ReliefResult, showRelief } from './consult/pension-relief.tsx'
 import { BillingResult, showBilling } from './consult/billing.tsx'
@@ -20,6 +21,7 @@ import { metricLabel, metricValue, compareAmount } from './measurements.ts'
 export { metricLabel, metricValue } from './measurements.ts'
 
 export function Metrics({ decision: d, facts }: { decision: Decision; facts: Facts }) {
+  if (showPassing(d)) return <PassingResult decision={d} facts={facts} />
   if (showMovement(d)) return <MovementResult decision={d} facts={facts} />
   if (showRelief(d)) return <ReliefResult decision={d} facts={facts} />
   if (showBilling(d)) return <BillingResult decision={d} facts={facts} />

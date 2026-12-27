@@ -98,9 +98,24 @@ export async function walkConsult(page: Page, e: Example) {
       .evaluateAll((els) => els.map((x) => x.getAttribute('data-fact')))
     expect(visible).toEqual(Object.keys(rule.fields).filter((k) => !inactive.includes(k)))
     expect([...questions].sort()).toEqual([...visible].sort())
-    await expect(confirm).toBeVisible()
-    await expect(result).toHaveCount(0)
-    await expect(button('判定の詳細・ログを見る')).toHaveCount(0)
+    const shown = decide(e.rule, facts)
+    if (shown.status === 'review') {
+      // A review may be immediate. Only the visible answers can be in its
+      // record. Never use that receipt as the invalid fixture's result.
+      await expect(confirm).toHaveCount(0)
+      await expect(result).toHaveText(shown.headline)
+      const separate = await issue(e.rule, facts, engineId)
+      await button('判定の詳細・ログを見る').click()
+      await page.locator('.tabs').getByRole('button', { name: 'JSON', exact: true }).click()
+      const log = page.locator('.tab-body pre')
+      await expect(log).toContainText(separate.sha256)
+      expect(JSON.parse(await log.innerText())).toEqual(separate)
+      await page.locator('nav a[href="#ask"]').click()
+    } else {
+      await expect(confirm).toBeVisible()
+      await expect(result).toHaveCount(0)
+      await expect(button('判定の詳細・ログを見る')).toHaveCount(0)
+    }
     const raw = decide(e.rule, e.facts)
     expect(raw.status).toBe('invalid')
     expect(raw.values).toEqual({})

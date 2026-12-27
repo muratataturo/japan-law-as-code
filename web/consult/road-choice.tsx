@@ -1,3 +1,4 @@
+import { PassCue, pictorial, type PassingField } from './passing.tsx'
 import { RoadCue, type MotionField } from './road-diagrams.tsx'
 import { MobilitySymbol } from './mobility-symbol.tsx'
 import { WheelSketch } from './cycle-sketch.tsx'
@@ -64,6 +65,7 @@ export function RoadChoice({
 }: {
   kind:
     | MotionField
+    | PassingField
     | 'slowMode'
     | 'assistKind'
     | 'pedalMotion'
@@ -76,6 +78,14 @@ export function RoadChoice({
   label: string
   checked: boolean
 }) {
+  if (pictorial(kind))
+    return (
+      <>
+        <PassCue kind={kind} value={value} />
+        <span>{label}</span>
+        {checked ? <Check aria-hidden size={17} /> : <ChevronRight aria-hidden size={17} />}
+      </>
+    )
   if (
     kind === 'laneLine' ||
     kind === 'ringExit' ||

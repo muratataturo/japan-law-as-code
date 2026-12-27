@@ -442,6 +442,28 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  passkind: { passAction: '追い付いたあと、前の車の横をどう通りますか？' },
+  passzone: {
+    passPlace: '追越しのために進路を変えたり、前車の横を通ったりするのはどこですか？',
+    passTarget: '追い越す相手はどの車両ですか？',
+    passDistance:
+      '追越しの動作をする位置から、手前の縁までの距離は？ 「30m」「2999cm」のように答えてください。',
+    passPriority: 'あなたが走る道路は、どの表示で優先道路と確認できますか？',
+    tunnelBands: 'トンネルに車両通行帯がありますか？',
+  },
+  passcentre: {
+    centreMark: '自分の側に、追越しのためのはみ出しを禁止する標識・標示がありますか？',
+    leftWidth: '道路の左側部分だけの幅は？ 「6m」「599cm」のように答えてください。',
+    passView: '中央より右の部分を見通せますか？',
+    passConflict: '反対方向の交通を妨げるおそれがありますか？',
+  },
+  passside: { frontPosition: '前車は今どの位置を走っていますか？' },
+  passdouble: { doubleTarget: '前の車が追い越そうとしているのは何ですか？' },
+  passkeep: {
+    passBands: '自分の進行方向に、車両通行帯はいくつありますか？',
+    bandAction: '追越しのために移るときですか、終えた後ですか？',
+    slowBlock: '最高速度より著しく遅く、他の自動車の通行を妨げますか？',
+  },
   sigturn: { indicatorTurn: 'どこで、どの方向へ曲がりますか？ 転回も選べます。' },
   siglane: { signalLane: '進路を変える向きはどちらですか？' },
   siground: { ringExit: '環状交差点に入ってから、どの出口で出ますか？' },

@@ -4,6 +4,17 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ['passzone-old-target', { hidden: ['passTarget'], status: 'review', values: {} }],
+  ['passzone-old-small', { hidden: ['passDistance'], status: 'calculated', values: { zone: 'small' } }],
+  ['passzone-old-distance', { hidden: ['passDistance'], status: 'unmet', values: { zone: 'tunnel' } }],
+  ['passzone-old-rail', { hidden: ['passPriority'], status: 'unmet', values: { zone: 'rail' } }],
+  ['passzone-old-priority', { hidden: ['passPriority'], status: 'calculated', values: { zone: 'far' } }],
+  ['passzone-old-bands', { hidden: ['tunnelBands'], status: 'unmet', values: { zone: 'junction' } }],
+  ['passcentre-old-width', { hidden: ['leftWidth'], status: 'unmet', values: { centre: 'mark' } }],
+  ['passcentre-old-view', { hidden: ['passView'], status: 'unmet', values: { centre: 'width' } }],
+  ['passcentre-old-risk', { hidden: ['passConflict'], status: 'unmet', values: { centre: 'view' } }],
+  ['passkeep-old-start', { hidden: ['bandAction'], status: 'review', values: {} }],
+  ['passkeep-old-slow', { hidden: ['slowBlock'], status: 'calculated', values: { band: 'next' } }],
   ['lanechange-old-purpose', { hidden: ['laneDanger'], status: 'unmet', values: { reason: 'idle' } }],
   [
     'lanechange-old-line',

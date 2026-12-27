@@ -652,6 +652,28 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def comparePassing : IO Unit := do
+  for a in [:4] do
+    emit "passkind" [a, passingAction a]
+  -- 0...100000 for each measured site. No redundant answers to inactive fields.
+  for p in [:9] do
+    for t in [:(if p = 8 then 1 else 3)] do
+      for d in [:(if p ≤ 2 ∧ t = 0 then 100001 else 1)] do
+        for e in [:(if t > 0 then 1 else if p = 0 ∧ d ≤ 3000 then 4 else if p = 3 then 3 else 1)] do
+          emit "passzone" [p,t,d,e,passingPlace p t d e]
+  for m in [:3] do
+    for w in [1:(if m = 1 then 10001 else 2)] do
+      for v in [:(if m = 1 ∧ w < 600 then 3 else 1)] do
+        for r in [:(if m = 1 ∧ w < 600 ∧ v = 0 then 3 else 1)] do
+          emit "passcentre" [m,w,v,r,passingCentre m w v r]
+  for p in [:6] do
+    emit "passside" [p, passingSide p]
+    emit "passdouble" [p, passingDouble p]
+  for b in [:4] do
+    for a in [:(if b < 2 then 4 else 1)] do
+      for s in [:(if b = 1 ∧ (a = 1 ∨ a = 2) then 3 else 1)] do
+        emit "passkeep" [b,a,s,passingBand b a s]
+
 def compareManoeuvres : IO Unit := do
   for t in [:6] do
     emit "sigturn" [t, turnSideCode t, turnBaseCode t, turnMetres t]
@@ -917,6 +939,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  comparePassing
   compareManoeuvres
   comparePensionRelief
   compareLoss

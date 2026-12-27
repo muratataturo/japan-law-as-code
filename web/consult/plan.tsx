@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { PassingNotice, PassingBadge, showPassing } from './passing.tsx'
 import { MovementNotice } from './manoeuvres.tsx'
 import { ReliefNotice } from './pension-relief.tsx'
 import { LossNotice } from './nhi-loss.tsx'
@@ -166,6 +167,7 @@ export function PlanBoard({
   const started = done > 0 || plan.items.some((p) => p.session.last || p.session.skipped.length)
   const total = plan.items.length
   const ids = plan.items.map((p) => p.session.rule.id)
+  const allTraffic = plan.items.every((i) => i.session.rule.area === '道路交通')
   const explain = !started && wantsExplanation(plan.question)
   const [concise, setConcise] = useState(false)
   const focus = !started && !concise
@@ -183,17 +185,19 @@ export function PlanBoard({
             ? '退職後の健康保険'
             : started
               ? '相談のまとめ'
-              : concise
-                ? '確認するテーマ'
-                : benefitPreview
-                  ? '2つの非課税枠'
-                  : deadlines
-                    ? '手続きと期限'
-                    : explain && difference
-                      ? '制度の違い'
-                      : hasTaxAgenda(plan)
-                        ? '確認する税金と手続き'
-                        : 'テーマ別の要点'}
+              : allTraffic
+                ? '運転する場面ごとの確認'
+                : concise
+                  ? '確認するテーマ'
+                  : benefitPreview
+                    ? '2つの非課税枠'
+                    : deadlines
+                      ? '手続きと期限'
+                      : explain && difference
+                        ? '制度の違い'
+                        : hasTaxAgenda(plan)
+                          ? '確認する税金と手続き'
+                          : 'テーマ別の要点'}
         </h2>
         <span>
           {done} / {total} 確認済み
@@ -202,6 +206,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <PassingNotice plan={plan} choose={choose} />
       <MovementNotice plan={plan} />
       <ReliefNotice plan={plan} />
       <LossNotice plan={plan} />
@@ -293,7 +298,15 @@ export function PlanBoard({
                   <span className="plan-copy">
                     <span className="plan-label">
                       <strong>{rule.name}</strong>
-                      {complete ? <StatusBadge value={decision.status} /> : <small>{title}</small>}
+                      {complete ? (
+                        showPassing(decision) ? (
+                          <PassingBadge d={decision} />
+                        ) : (
+                          <StatusBadge value={decision.status} />
+                        )
+                      ) : (
+                        <small>{title}</small>
+                      )}
                     </span>
                     {complete && <b>{title}</b>}
                     <span className="plan-desc">{complete || started ? text : rule.question}</span>

@@ -1,8 +1,14 @@
 {
   "version": "4.37.0",
-  "theorems": 1038,
-  "rows": 3396713,
+  "theorems": 1077,
+  "rows": 3718171,
   "counts": {
+    "passkind": 4,
+    "passzone": 309030,
+    "passcentre": 12398,
+    "passside": 6,
+    "passdouble": 6,
+    "passkeep": 14,
     "sigturn": 6,
     "siglane": 4,
     "siground": 4,
@@ -631,6 +637,12 @@
     "parkcredit": 16,
     "parkday": 2922,
     "parkuse": 180,
+    "passcentre": 12398,
+    "passdouble": 6,
+    "passkeep": 14,
+    "passkind": 4,
+    "passside": 6,
+    "passzone": 309030,
     "paycycle": 24,
     "paydeduct": 18,
     "payfile": 18432,
@@ -768,6 +780,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "198f1213f4ae6801a4a4718d34a4da3db376e02efd5ac200b471a954ec487070",
-  "witnessHash": "b40664baf4e21f9302514c79e4529388e2faafb79a40de00244b2b2f311b4059"
+  "proofHash": "3ec539f716e674d5e076b530b78b91ea3fe1c0667f970c2faa3831fd385988e4",
+  "witnessHash": "da74cfcf3354b6a7e279c7416caba71bde6826bd642d9d5bab3b0df0b9704de4"
 }
