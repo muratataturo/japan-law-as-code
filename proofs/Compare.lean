@@ -125,6 +125,12 @@ def compareHolidays (path : String) : IO Unit := do
       emit "pensionpay" [firstOfMonth m,nominal,nominal-adjustment]
     if 0 < due then
       emit "pensiondue" [firstOfMonth m,limit,due]
+      if 2024*12+2 ≤ m ∧ m < 2025*12+2 then
+        let base := if due < firstOfMonth (m+2) then m+1 else m+2
+        let anniversary := firstOfMonth (base+24) + (due - firstOfMonth base)
+        let retreat := (penReverse bankClosed anniversary 16).getD 16
+        for day in [firstOfMonth m:firstOfMonth (m+1)] do
+          emit "penlimit" [day,due,anniversary,anniversary-retreat]
   -- Use the same dates as court closures for ordinary domestic tax filings.
   -- The independent enumeration is limited to consecutive, verified calendar years.
   for yr in [2021:2027] do
@@ -646,6 +652,26 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def comparePensionRelief : IO Unit := do
+  for c in [:6] do
+    for a in [:(if c = 0 then 4 else 1)] do
+      for h in [:(if c = 0 then 5 else 1)] do
+        for j in [:(if c ≤ 1 then 4 else 1)] do
+          let r := penRoute c a h j
+          emit "penrelief" [c,a,h,j,r,penWho r h,penWait r h]
+  for s in [false,true] do
+    for m in [2023*12:2029*12] do
+      let last := monthSize m
+      for d in [1:last+1] do
+        let lost := lossStartMonth m d last
+        let event := firstOfMonth m + d - 1
+        emit "penwindow" [bit s,event,event+1,firstOfMonth (penInitial lost),
+          firstOfMonth (penExclusive lost s) - 1,penLength lost s,penYears lost s]
+    for m in [2024*12+2:2027*12+6] do
+      let start := penStart m s
+      for day in [firstOfMonth m:firstOfMonth (m+1)] do
+        emit "penyear" [bit s,day,firstOfMonth start,firstOfMonth (start+12)-1,penIncome m s]
+
 def compareLoss : IO Unit := do
   for p in [:4] do
     for a in [0,14,15,16,30,40,55,63,64,65,66,75,120] do
@@ -867,6 +893,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  comparePensionRelief
   compareLoss
   compareTaito
   compareBilling

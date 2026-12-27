@@ -167,7 +167,11 @@ export function lossFacts(id: string, s: string): Facts {
   const raw = s.normalize('NFKC')
   if (/\d\s+\d/.test(raw)) return {}
   const q = quantityWords(raw.replace(/\s/g, ''))
-  if (unsafe.test(q.replace(/税金(?:は|を)?それぞれ|それぞれの税金/g, '税金'))) return {}
+  const target =
+    (id === 'nhispan' || id === 'nhiloss') && /国民年金/.test(q) && /国保|国民健康保険/.test(q)
+      ? q.replace(/それぞれ(?=いつ|の期間|対象)/g, '')
+      : q
+  if (unsafe.test(target.replace(/税金(?:は|を)?それぞれ|それぞれの税金/g, '税金'))) return {}
   if (id === 'nhispan') return event(q)
   if (id === 'nhiloss') return status(q)
   return income(q)

@@ -1254,6 +1254,24 @@
       "htmlTitle": "市民税・県民税・森林環境税の公的年金からの特別徴収｜熊谷市ホームページ"
     },
     {
+      "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000267/267759/R07gakutoku.pdf",
+      "examples": [
+        "penwindow-school",
+        "penwindow-schooldec",
+        "penwindow-schoolyear",
+        "penwindow-spring"
+      ],
+      "rules": [
+        "penwindow"
+      ],
+      "fragments": [
+        "#page=5"
+      ],
+      "type": "application/pdf",
+      "bytes": 1584311,
+      "sha256": "9770b7d867622a4a32b40eec04b90237427c09f5f01d2b666fb1b6c593a61679"
+    },
+    {
       "url": "https://www.city.mito.lg.jp/page/2885.html",
       "examples": [
         "resmatch-mito",
@@ -4241,6 +4259,89 @@
       "htmlTitle": "国民年金に加入するための手続き｜日本年金機構"
     },
     {
+      "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html",
+      "examples": [
+        "penlimit-202403",
+        "penlimit-202404",
+        "penlimit-202405",
+        "penlimit-202406",
+        "penlimit-202407",
+        "penlimit-202408",
+        "penlimit-202409",
+        "penlimit-202410",
+        "penlimit-202411",
+        "penlimit-202412",
+        "penlimit-202501",
+        "penlimit-202502",
+        "penyear-april",
+        "penyear-begin",
+        "penyear-end",
+        "penyear-july",
+        "penyear-june",
+        "penyear-march",
+        "penyear-next",
+        "penyear-old",
+        "penyear-oldschool",
+        "penyear-oldstudent",
+        "penyear-student",
+        "penyear-studentmay"
+      ],
+      "rules": [
+        "penlimit",
+        "penrelief",
+        "penwindow",
+        "penyear"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 38133,
+      "sha256": "974194bf20b9d73b24c4c7b3d336c58d4123fe2a885d1d694e366dcaa8c2a0f5",
+      "htmlTitle": "国民年金保険料の免除等の申請が可能な期間｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html",
+      "examples": [
+        "penrelief-alone",
+        "penrelief-both",
+        "penrelief-fifty",
+        "penrelief-fiftytwo",
+        "penrelief-many",
+        "penrelief-married",
+        "penrelief-parent",
+        "penrelief-single",
+        "penrelief-young"
+      ],
+      "rules": [
+        "penlimit",
+        "penrelief",
+        "penwindow",
+        "penyear"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 50405,
+      "sha256": "5967f32d5e453d1776128acd6d6a74c51997703d399f3f4f9ea2c704e7743406",
+      "htmlTitle": "国民年金保険料の免除制度・納付猶予制度｜日本年金機構"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
+      "examples": [
+        "penrelief-student",
+        "penrelief-studentjob"
+      ],
+      "rules": [
+        "penlimit",
+        "penrelief",
+        "penwindow",
+        "penyear"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 41915,
+      "sha256": "cefed8451ba8780082a86f98b2426b73ee54018d5fe507f91e542f10386e6ce8",
+      "htmlTitle": "国民年金保険料の学生納付特例制度｜日本年金機構"
+    },
+    {
       "url": "https://www.nenkin.go.jp/service/kounen/hokenryo/menjo/ikuji-menjo/20140327-05.html",
       "examples": [
         "leavebonus-month",
@@ -4317,6 +4418,30 @@
       "type": "application/pdf",
       "bytes": 4013520,
       "sha256": "7544756636c89e2d9c973945ae4b9397cfded06082e5f0415126bb456f6101d8"
+    },
+    {
+      "url": "https://www.nenkin.go.jp/service/pamphlet/kokuminnenkin.files/LN07.pdf",
+      "examples": [
+        "penwindow-april",
+        "penwindow-dec",
+        "penwindow-eve",
+        "penwindow-feb",
+        "penwindow-jan",
+        "penwindow-july",
+        "penwindow-june",
+        "penwindow-leap",
+        "penwindow-march",
+        "penwindow-new"
+      ],
+      "rules": [
+        "penwindow"
+      ],
+      "fragments": [
+        "#page=1"
+      ],
+      "type": "application/pdf",
+      "bytes": 416429,
+      "sha256": "b6748606137a63d61ddf456750d2409352d1076b76b9021937ce1b14544936db"
     },
     {
       "url": "https://www.nenkin.go.jp/shinsei/kounen/tekiyo/menjo/20140326-01.html",

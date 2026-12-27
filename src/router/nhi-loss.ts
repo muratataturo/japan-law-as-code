@@ -23,6 +23,20 @@ export function lossRequest(
   guides: Set<LifeGuide>,
   stop: Set<string>,
 ) {
+  const otherPension =
+    /国民年金|年金保険料|学生納付特例/.test(q) && /免除|納付猶予|失業特例|学生納付特例/.test(q)
+  const shared =
+    /(?:国保(?:料)?|国民健康保険(?:料)?)(?:と|や|・|、)(?:国民)?年金|(?:国民)?年金(?:保険料)?(?:と|や|・|、)(?:国保|国民健康保険)/.test(
+      q,
+    )
+  if (
+    otherPension &&
+    !shared &&
+    !/(?:国保|国民健康保険)(?:料|の保険料)?(?:の|を|も|は|が|にも)?(?:非自発|軽減|減免|免除|失業|離職|[安下])|(?:失業|離職)による国保|非自発的失業者(?:の)?国保|国保.{0,16}離職理由|離職理由.{0,16}国保/.test(
+      q,
+    )
+  )
+    return false
   if (
     /任意継続/.test(q) &&
     /どちら|どっち|比較|比べ|安い方/.test(q) &&
@@ -38,6 +52,7 @@ export function lossRequest(
   )
     return false
   if (
+    !shared &&
     /国民年金(?:保険料)?の?(?:特例|免除|減免|猶予)|住民税(?:の)?(?:軽減|免除|減免)|介護保険料(?:の)?(?:軽減|減免|免除)/.test(
       q,
     ) &&
@@ -96,7 +111,11 @@ export function lossRequest(
       incomeQuery,
     )
   const qualify =
-    confirm.test(q.replace(/(?:軽減|減免)(?:が|を)?(?:適用されたら|受けられる期間|適用されると)/g, '')) ||
+    confirm.test(
+      q
+        .replace(/(?:離職票|受給資格者証|受給資格通知)(?:の写し)?(?:は|が|を|でも)?使える/g, '')
+        .replace(/(?:軽減|減免)(?:が|を)?(?:適用されたら|受けられる期間|適用されると)/g, ''),
+    ) ||
     (evidence.test(q) && !form) ||
     (!when && !money && !form && !back)
   if (!/病院|受診|入院|自己負担|窓口負担|医療費|診療/.test(q)) {

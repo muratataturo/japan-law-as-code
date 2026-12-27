@@ -541,6 +541,11 @@ function examples(rule: Rule, key: string, facts: Facts) {
 
 export function optionsFor(rule: Rule, key: string, facts: Facts, today = japanDay()): Option[] {
   const f = entryField(rule, key, facts)
+  if (rule.id === 'penlimit' && key === 'coveredDay')
+    return ['2024-04', '2024-09', '2024-11', '2024-12', '2025-01', '2025-02'].map((d) => ({
+      value: d + '-01',
+      label: d.slice(0, 4) + '年' + Number(d.slice(5)) + '月分',
+    }))
   if (rule.id === 'resplace' && key === 'moved' && typeof facts.fiscal === 'number') {
     const y = facts.fiscal
     return [String(y - 1) + '-12-31', String(y) + '-01-01', String(y) + '-01-02'].map((value) => ({

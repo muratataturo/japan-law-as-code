@@ -1,4 +1,5 @@
 import type { BillingGuide } from '../consult/billing-guides.ts'
+import { pensionReliefRequest } from './pension-relief.ts'
 import { billingRequest } from './billing.ts'
 import { householdDates } from './households.ts'
 // A family may be asking about several people at once. Keep the payer,
@@ -470,6 +471,16 @@ export function lifeRequests(text: string) {
   if (/保険|国保|健保/.test(q))
     for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/))
       billingRequest(part, hints, guides, stop)
+  const relief = pensionReliefRequest(q)
+  if (
+    relief.active &&
+    /退職|離職|仕事を辞め/.test(q) &&
+    /(?:国保|国民健康保険)(?:への?|の|に)(?:加入(?:方法|手続き?|届|期限)|切り?替え?|手続き?)/.test(q) &&
+    !/脱退|国保をやめ|保険税|国保税|再就職|国保組合|任意継続|転出|海外|加入した|入った|国保.{0,4}不要/.test(q)
+  )
+    guides.add('nhi-signup')
+  for (const [key, value] of relief.hints) hints.set(key, value)
+  for (const key of relief.stop) stop.add(key)
   if (hints.has('volend') && /再就職|終了の申出|資格喪失申出|本人の申出/.test(q) && !/[2二]年満了/.test(q))
     guides.delete('after-voluntary')
   for (const id of hints.keys()) stop.delete(id)

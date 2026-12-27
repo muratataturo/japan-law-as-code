@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { reliefBand, reliefReplies } from './pension-relief.ts'
 import { billingReplies } from './billing-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { expenseReplies } from './expense-inputs.ts'
@@ -119,6 +120,28 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     .replace(/[。!！]$/, '')
     .replace(/(?:です|でした)$/, '')
   if (!s) return fail('回答を入力するか、候補を選んでください。')
+  if (rule.id === 'penrelief') {
+    if (key === 'reliefAge') {
+      if (/^(?:現在|いま|今|申請日)/.test(s))
+        return fail('調べたい月の末日に達している年齢を確認してください。')
+      const a = /^(?:(?:対象)?月末(?:時点)?(?:は|で)?)?(?:満)?(\d{1,3})[歳才]?$/.exec(smallNumbers(s))
+      if (a && Number(a[1]) <= 120) return { kind: 'answer', value: reliefBand(Number(a[1])) }
+    }
+    if (key === 'reliefClass' && /^(?:学生|第[一1]号|未納|失業中)$/.test(s))
+      return fail('その月の加入区分、在学と納付状況を合わせて下の候補から選んでください。')
+    if (
+      key === 'reliefFamily' &&
+      /^(?:独身|未婚|配偶者あり|配偶者なし|自分が世帯主|親が世帯主|父が世帯主|母が世帯主)$/.test(s)
+    )
+      return fail('配偶者の有無と、世帯主が誰かを合わせて確認します。')
+  }
+  if (rule.id === 'penwindow' && key === 'reliefLeft') {
+    if (/失業日|喪失日|最終出勤|翌日/.test(s))
+      return fail('離職票で「離職年月日」を確認してください。失業日はその翌日です。')
+    s = s
+      .replace(/^(?:離職日|退職日|離職年月日)(?:は|:)?/, '')
+      .replace(/(?:に|付で)?(?:退職|離職)(?:しました|した)?$/, '')
+  }
   if (rule.id === 'nhiloss') {
     if (key === 'lossCode') {
       const value =
@@ -228,6 +251,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      reliefReplies[rule.id + '.' + key] ??
       billingReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
       internationalReplies[rule.id + '.' + key] ??

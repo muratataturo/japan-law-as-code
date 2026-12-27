@@ -5,6 +5,7 @@ import { successionRules } from './rules/succession.ts'
 import { medicalRules } from './rules/medical.ts'
 import { basicBenefit } from './rules/basic-benefit.ts'
 import { reemployment } from './rules/reemployment.ts'
+import { pensionReliefRules } from './rules/pension-relief.ts'
 import { insuranceRules } from './rules/insurance.ts'
 import { workplaceRules, familyWorkRules } from './rules/workplace.ts'
 import { familyChangeRules } from './rules/familyChange.ts'
@@ -98,6 +99,7 @@ export const rules = [
   ...workplaceRules,
   ...familyWorkRules,
   ...insuranceRules,
+  ...pensionReliefRules,
   basicBenefit,
   reemployment,
   ...medicalRules,

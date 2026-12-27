@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　377ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　381ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3994 件のうち、出典付きは 1014 件です。公的設例 73 件、公的資料を基に設定した例 886 件、公表事例を再構成した例 55 件に分かれます。残り 2980 件は独自に作成しました。出典と補足資料は計 434 点です。
-- 収録した 2771 項のうち 1217 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,813,796 件には、項目の欠落 31,325 件、入力エラー 360,242 件、個別確認 533,498 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 954 件です。TypeScript との比較は 3,389,252 行、延べ 3,630,535 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 970 種類中 970 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 4091 件のうち、出典付きは 1063 件です。公的設例 73 件、公的資料を基に設定した例 935 件、公表事例を再構成した例 55 件に分かれます。残り 3028 件は独自に作成しました。出典と補足資料は計 439 点です。
+- 収録した 2859 項のうち 1233 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 12,835,714 件には、項目の欠落 31,571 件、入力エラー 367,242 件、個別確認 540,945 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 983 件です。TypeScript との比較は 3,396,523 行、延べ 3,637,806 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 1008 種類中 1008 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -464,6 +464,10 @@
 | [年金の定期振込日](https://muratataturo.github.io/japan-law-as-code/#rule/pensionpay) | [国民年金法第18条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.18.3) | [1 / 6](#pensionpay) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionpay) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionpay) |
 | [国民年金の納付期限](https://muratataturo.github.io/japan-law-as-code/#rule/pensiondue) | [国民年金法第91条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.91.1) | [1 / 6](#pensiondue) | [2,200](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensiondue) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensiondue) |
 | [国民年金の保険料](https://muratataturo.github.io/japan-law-as-code/#rule/pensionfee) | [国民年金法第87条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.87.3) | [2 / 6](#pensionfee) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/pensionfee) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pensionfee) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pensionfee) |
+| [国民年金の免除と所得の審査対象](https://muratataturo.github.io/japan-law-as-code/#rule/penrelief) | [国民年金法第90条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.90.1) | [11 / 30](#penrelief) | [1,063](https://muratataturo.github.io/japan-law-as-code/#results/rule/penrelief) | [15](https://muratataturo.github.io/japan-law-as-code/#results/mutations/penrelief) | [10](https://muratataturo.github.io/japan-law-as-code/#results/proofs/penrelief) |
+| [失業による国民年金の特例期間](https://muratataturo.github.io/japan-law-as-code/#rule/penwindow) | [国民年金法施行規則第77条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pensionRules.77_7.1) | [14 / 26](#penwindow) | [8,937](https://muratataturo.github.io/japan-law-as-code/#results/rule/penwindow) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/penwindow) | [10](https://muratataturo.github.io/japan-law-as-code/#results/proofs/penwindow) |
+| [国民年金の免除等の年度と所得の年](https://muratataturo.github.io/japan-law-as-code/#rule/penyear) | [国民年金法施行規則第77条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pensionRules.77_2.1) | [12 / 21](#penyear) | [8,937](https://muratataturo.github.io/japan-law-as-code/#results/rule/penyear) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/penyear) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/penyear) |
+| [国民年金の免除等の申請期限](https://muratataturo.github.io/japan-law-as-code/#rule/penlimit) | [国民年金法第102条第4項](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.102.4) | [12 / 20](#penlimit) | [2,981](https://muratataturo.github.io/japan-law-as-code/#results/rule/penlimit) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/penlimit) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/penlimit) |
 
 ### 家族
 
@@ -3178,6 +3182,54 @@
 - 生成方法　算定基礎期間6〜120か月で、受給期限までの全日数を上限と比較。
 - 各区分の件数と先頭の入力　[計算結果 42,090](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42091)　[情報不足 3](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42092)　[入力エラー 11](https://muratataturo.github.io/japan-law-as-code/#probe/jobsenior/42093)
 - Lean 照合 15,738 回　[senior_cap](../proofs/JapanLaw.lean#L908)
+
+### penrelief
+
+**国民年金の免除と所得の審査対象**　[実装](../src/rules/pension-relief.ts#L60)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.90.1)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+国民年金の第1号の保険料についての申請です。法定免除・産前産後の免除、厚生年金、国保料の軽減とは扱いが異なります。 2024年4月～2027年3月分の申請先の目安です。所得額、資格の期間や証明書類の審査、免除の決定は行いません。
+
+- 公開ログ 30件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/penrelief-single)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/penrelief-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/penrelief-bad)
+- 出典付きの例　[20代・配偶者なしで本人が世帯主、離職票あり](https://muratataturo.github.io/japan-law-as-code/#logs/public/penrelief-single)　[参照資料](https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html)
+- 生成方法　加入と支払の6区分、年齢4区分、世帯5区分、失業資料4区分を未入力も含めて直積。別の世帯主の所得は納付猶予で除外。変更前の不要な情報を含む組み合わせも検査。
+- 各区分の件数と先頭の入力　[条件に届かない 3](https://muratataturo.github.io/japan-law-as-code/#probe/penrelief/450)　[計算結果 39](https://muratataturo.github.io/japan-law-as-code/#probe/penrelief/1)　[個別確認 18](https://muratataturo.github.io/japan-law-as-code/#probe/penrelief/4)　[情報不足 241](https://muratataturo.github.io/japan-law-as-code/#probe/penrelief/5)　[入力エラー 762](https://muratataturo.github.io/japan-law-as-code/#probe/penrelief/21)
+- Lean 照合 88 回　[pen_both_iff](../proofs/JapanLaw.lean#L5951)　[pen_older_iff](../proofs/JapanLaw.lean#L5957)　[pen_student_iff](../proofs/JapanLaw.lean#L5963)　[pen_exclusions](../proofs/JapanLaw.lean#L5969)　[pen_unclear](../proofs/JapanLaw.lean#L5975)　[pen_student_alone](../proofs/JapanLaw.lean#L5980)　[pen_who_fixed](../proofs/JapanLaw.lean#L5983)　[pen_no_head](../proofs/JapanLaw.lean#L5986)　[pen_spouse](../proofs/JapanLaw.lean#L5991)　[pen_wait_iff](../proofs/JapanLaw.lean#L5994)
+
+### penwindow
+
+**失業による国民年金の特例期間**　[実装](../src/rules/pension-relief.ts#L307)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pensionRules.77_7.1)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000100012/20261001_508M60000100121)　[一覧へ](#ルールから探す)
+
+2023～2028年に離職した場合。失業の事実が確認され、保険料の納付が困難な場合の期間の上限です。加入・在学期間や納付の有無、過去分の申請期限、実際に承認される月は別に確認します。
+
+- 公開ログ 26件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/penwindow-jan)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/penwindow-empty)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/penwindow-impossible)
+- 出典付きの例　[1月中旬の離職・失業した月の前月は前年12月](https://muratataturo.github.io/japan-law-as-code/#logs/public/penwindow-jan)　[参照資料](https://www.nenkin.go.jp/service/pamphlet/kokuminnenkin.files/LN07.pdf#page=1)
+- 生成方法　2022～2029年の各月の1～31日を全て試す。月末の場合だけ離職月を初月にし、失業年の翌々年まで1か月ずつ進めて申請年度の数と総月数を集計。
+- 各区分の件数と先頭の入力　[計算結果 4,384](https://muratataturo.github.io/japan-law-as-code/#probe/penwindow/1117)　[個別確認 1,461](https://muratataturo.github.io/japan-law-as-code/#probe/penwindow/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/penwindow/8930)　[入力エラー 3,090](https://muratataturo.github.io/japan-law-as-code/#probe/penwindow/3)
+- Lean 照合 4,384 回　[pen_last_day](../proofs/JapanLaw.lean#L6042)　[pen_before_last](../proofs/JapanLaw.lean#L6045)　[pen_end_year](../proofs/JapanLaw.lean#L6049)　[pen_end_request](../proofs/JapanLaw.lean#L6053)　[pen_span_regular](../proofs/JapanLaw.lean#L6057)　[pen_span_study](../proofs/JapanLaw.lean#L6062)　[pen_extra_quarter](../proofs/JapanLaw.lean#L6067)　[pen_cross_december](../proofs/JapanLaw.lean#L6072)　[pen_two_or_three](../proofs/JapanLaw.lean#L6077)　[pen_third_request](../proofs/JapanLaw.lean#L6081)
+
+### penyear
+
+**国民年金の免除等の年度と所得の年**　[実装](../src/rules/pension-relief.ts#L248)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pensionRules.77_2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335M50000100012/20261001_508M60000100121)　[一覧へ](#ルールから探す)
+
+国民年金の2024年3月～2027年6月分について、通常の申請書の年度と審査する所得の年を確認します。各月の申請期限や特例の可否は別に確認します。
+
+- 公開ログ 21件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/penyear-begin)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/penyear-unknown)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/penyear-bad)
+- 出典付きの例　[2024年3月分・一般の審査は2022年の所得](https://muratataturo.github.io/japan-law-as-code/#logs/public/penyear-begin)　[参照資料](https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html)
+- 生成方法　免除・猶予と学生納付特例で異なる年度表を2022～2029年の全月全日候補と照合。年度の初日と末日、参照する前年を検査。
+- 各区分の件数と先頭の入力　[計算結果 2,434](https://muratataturo.github.io/japan-law-as-code/#probe/penyear/2419)　[個別確認 3,411](https://muratataturo.github.io/japan-law-as-code/#probe/penyear/1)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/penyear/8930)　[入力エラー 3,090](https://muratataturo.github.io/japan-law-as-code/#probe/penyear/3)
+- Lean 照合 2,434 回　[pen_year_contains](../proofs/JapanLaw.lean#L6004)　[pen_income_preceding](../proofs/JapanLaw.lean#L6009)　[pen_same_request](../proofs/JapanLaw.lean#L6014)　[pen_income_next_year](../proofs/JapanLaw.lean#L6020)　[pen_spring_split](../proofs/JapanLaw.lean#L6025)　[pen_rest_aligned](../proofs/JapanLaw.lean#L6030)
+
+### penlimit
+
+**国民年金の免除等の申請期限**　[実装](../src/rules/pension-relief.ts#L380)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/pension.102.4)　[e-Gov](https://laws.e-gov.go.jp/law/334AC0000000141/20261001_507AC0000000074)　[一覧へ](#ルールから探す)
+
+令和8年度に期限が来る、2024年3月～2025年2月分の未納付の第1号保険料を扱います。免除、納付猶予、学生納付特例について窓口・郵送で受理される日を示します。電子申請の締切時刻、追納・口座振替、時効の更新や例外は別に確認してください。
+
+- 公開ログ 20件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/penlimit-202403)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/penlimit-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/penlimit-bad)
+- 出典付きの例　[2024年3月分・納付期限の2年後までに受理](https://muratataturo.github.io/japan-law-as-code/#logs/public/penlimit-202403)　[参照資料](https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html)
+- 生成方法　年金機構の表と別に、土日・振替休日・年末年始を除いて納付期限を翌営業日へ、窓口と郵送の受理期限を直前の営業日へ移す。対象月中の全日候補で同じ日になるか照合。
+- 各区分の件数と先頭の入力　[計算結果 365](https://muratataturo.github.io/japan-law-as-code/#probe/penlimit/807)　[個別確認 2,557](https://muratataturo.github.io/japan-law-as-code/#probe/penlimit/1)　[情報不足 1](https://muratataturo.github.io/japan-law-as-code/#probe/penlimit/2977)　[入力エラー 58](https://muratataturo.github.io/japan-law-as-code/#probe/penlimit/60)
+- Lean 照合 365 回　[pen_receipt_latest](../proofs/JapanLaw.lean#L6089)　[pen_closed_advance](../proofs/JapanLaw.lean#L6098)　[pen_open_same_day](../proofs/JapanLaw.lean#L6106)
 
 ### jobdaily
 

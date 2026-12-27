@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 171,
-    "articles": 29831,
-    "paragraphs": 75291,
-    "ranges": 168,
-    "withLayout": 574
+    "laws": 173,
+    "articles": 30232,
+    "paragraphs": 76091,
+    "ranges": 171,
+    "withLayout": 585
   },
   "entries": [
     {
@@ -543,6 +543,34 @@
       "withLayout": 4,
       "sha256": "aaf462055bd88ae4e7ab621e9425f65ce447d4a059347bbc059e2827037c2b87",
       "bytes": 289075
+    },
+    {
+      "key": "pensionOrder",
+      "id": "334CO0000000184",
+      "title": "国民年金法施行令",
+      "revision": "334CO0000000184_20261001_508CO0000000226",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 114,
+      "paragraphs": 162,
+      "ranges": 0,
+      "withLayout": 10,
+      "sha256": "d535dd86a6bdaca565a40dfb3453dc97d15c2ea4e7a6beda3f8fda1a5ebc6ed9",
+      "bytes": 160768
+    },
+    {
+      "key": "pensionRules",
+      "id": "335M50000100012",
+      "title": "国民年金法施行規則",
+      "revision": "335M50000100012_20261001_508M60000100121",
+      "effectiveFrom": "2026-10-01",
+      "aliases": [],
+      "articles": 287,
+      "paragraphs": 638,
+      "ranges": 3,
+      "withLayout": 1,
+      "sha256": "40873bb582950a9574a510458f0f65b5ebf3314fd764a75f01a1dc28f354aca7",
+      "bytes": 511353
     },
     {
       "key": "pensionRate",

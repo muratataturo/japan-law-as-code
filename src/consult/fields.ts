@@ -1,3 +1,5 @@
+import { reliefReplies } from './pension-relief.ts'
+import { pensionReliefIds } from '../router/pension-relief.ts'
 import { billingReplies } from './billing-inputs.ts'
 import { internationalReplies } from './international-inputs.ts'
 import { basicReplies } from './basic-inputs.ts'
@@ -77,6 +79,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(reliefReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(billingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(internationalReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(basicReplies, rule.id + '.' + key) || Object.hasOwn(rejobReplies, rule.id + '.' + key))
@@ -169,6 +172,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     for (const k of other) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   if (
+    pensionReliefIds.has(rule.id) ||
     rule.id === 'nhiloss' ||
     rule.id === 'nhispan' ||
     rule.id === 'nhiincome' ||

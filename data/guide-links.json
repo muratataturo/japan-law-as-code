@@ -1,4 +1,32 @@
 {
+  "penSwitch": {
+    "title": "日本年金機構「国民年金に加入するための手続き」第1号の提出期限と第3号の手続き",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html"
+  },
+  "penCriteria": {
+    "title": "日本年金機構　国民年金保険料の免除・納付猶予、失業の証明と所得の審査",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html"
+  },
+  "penPeriods": {
+    "title": "日本年金機構　令和8年度の申請期限、所得の年と特例免除の対象期間",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html"
+  },
+  "penStudy": {
+    "title": "日本年金機構　学生納付特例の対象者・申請時期と証明書類",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html"
+  },
+  "penLoss": {
+    "title": "日本年金機構　退職・失業時の特例免除と年度ごとの申請（PDF 1ページ）",
+    "url": "https://www.nenkin.go.jp/service/pamphlet/kokuminnenkin.files/LN07.pdf#page=1"
+  },
+  "penSchoolLoss": {
+    "title": "京都市　学生納付特例申請書の失業等の対象期間（PDF 5ページ）",
+    "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000267/267759/R07gakutoku.pdf#page=5"
+  },
+  "penCatch": {
+    "title": "日本年金機構　国民年金保険料の追納制度と加算額",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html"
+  },
   "lossKoto": {
     "title": "江東区　離職による国保料の軽減・期間の2例と再加入",
     "url": "https://www.city.koto.lg.jp/250100/hijihatu.html"

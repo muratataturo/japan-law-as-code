@@ -1,8 +1,8 @@
 {
   "format": "jp-law-consult/v1",
-  "engine": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
+  "engine": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
   "consult": "b137b3511da3dbf066b99c76550c8f9486808ed885e0ecebd83a73b44479eeef",
-  "ledger": "ca1f7d86d7d062fbc3fb74ae97b440d7f67b9de3be00b3967d4da9f62651097b",
+  "ledger": "947c9bdbf7e704d4f10a6e95068a4a16d130402806b98b7f06796357828a1695",
   "inputs": [
     {
       "id": "salary",
@@ -221,8 +221,8 @@
       "income": {
         "record": {
           "format": "jp-law-receipt/v1",
-          "engine": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
-          "ledger": "ca1f7d86d7d062fbc3fb74ae97b440d7f67b9de3be00b3967d4da9f62651097b",
+          "engine": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
+          "ledger": "947c9bdbf7e704d4f10a6e95068a4a16d130402806b98b7f06796357828a1695",
           "facts": {
             "taxable": 46550000,
             "applicability": "standard"
@@ -466,7 +466,7 @@
             }
           ]
         },
-        "sha256": "4b3aa86520bb9def2e647a3d52f2ee956e8bdc3fe314e4a89717770e1a5e9480"
+        "sha256": "2feb38510e23afdfab8e95933028cd6d17438b5c40d83b33fb121c4be9e973b8"
       }
     },
     {
@@ -513,8 +513,8 @@
       "receipt": {
         "record": {
           "format": "jp-law-receipt/v1",
-          "engine": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
-          "ledger": "ca1f7d86d7d062fbc3fb74ae97b440d7f67b9de3be00b3967d4da9f62651097b",
+          "engine": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
+          "ledger": "947c9bdbf7e704d4f10a6e95068a4a16d130402806b98b7f06796357828a1695",
           "facts": {
             "general": 0,
             "preferred": 5000000,
@@ -628,7 +628,7 @@
             }
           ]
         },
-        "sha256": "2ebf68ee2fb3ee5f0c28945ea172f76835765f9e36136c9993cfa1d451de757e"
+        "sha256": "2b5dade145e156cb2257b74cb16362d7b6461a9edddb06cb9b1b4bff482f4c77"
       }
     }
   ],
@@ -794,8 +794,8 @@
     "income": {
       "record": {
         "format": "jp-law-receipt/v1",
-        "engine": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
-        "ledger": "ca1f7d86d7d062fbc3fb74ae97b440d7f67b9de3be00b3967d4da9f62651097b",
+        "engine": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
+        "ledger": "947c9bdbf7e704d4f10a6e95068a4a16d130402806b98b7f06796357828a1695",
         "facts": {
           "taxable": 56550000,
           "applicability": "standard"
@@ -1039,7 +1039,7 @@
           }
         ]
       },
-      "sha256": "ee23204b510011ceb04f6f8125c196ca7716c08187426faaf45ab666e491039c"
+      "sha256": "c89621ff49c866268fafdd6b10fb1719c36c9852cae54968d564a5e96c8f1821"
     }
   },
   "gift": {
@@ -1131,5 +1131,5 @@
     ],
     "detail": "給与の試算から選んだ税額と贈与税です。社会保険料は加えません。住民税・森林環境税のうち選んだ分は、2027年度の台東区の例です。どちらの年収にも同じ贈与税を1回ずつ加え、年収ごとに表示します。2026年分の試算を使った参考値です。源泉徴収との精算や納付時の端数処理は含みません。"
   },
-  "sha256": "e53248e0c453406ff6a110b9bc795d0c0f54795f1a2c2049fcc8fd0fea538e1a"
+  "sha256": "52ae812bbab83927c4dd760a60f86ecf53e438ea4f230fcb9d575c3b67d3c90c"
 }

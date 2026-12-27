@@ -1,5 +1,5514 @@
 [
   {
+    "file": "pension-relief",
+    "title": "納付済みの月を含める",
+    "before": "if (c === 'paid')",
+    "after": "if (false)",
+    "caught": [
+      "penrelief-paid"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-paid",
+        "rule": "penrelief",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "paid",
+            "actual": "both"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "任意加入の月を含める",
+    "before": "if (c === 'voluntary')",
+    "after": "if (false)",
+    "caught": [
+      "penrelief-voluntary"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-voluntary",
+        "rule": "penrelief",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "voluntary",
+            "actual": "both"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "第2号・第3号だけの月を含める",
+    "before": "if (c === 'employee')",
+    "after": "if (false)",
+    "caught": [
+      "penrelief-employee"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-employee",
+        "rule": "penrelief",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "employee",
+            "actual": "both"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "すべての申請を他の制度と混同",
+    "before": "if (c === 'other') {",
+    "after": "if (true) {",
+    "caught": [
+      "penrelief-single",
+      "penrelief-young",
+      "penrelief-parent",
+      "penrelief-both",
+      "penrelief-married",
+      "penrelief-many",
+      "penrelief-alone",
+      "penrelief-fifty",
+      "penrelief-fiftytwo",
+      "penrelief-senior",
+      "penrelief-student",
+      "penrelief-studentjob",
+      "penrelief-studentpaper"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-single",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-young",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-parent",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-both",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "three",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-married",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "pair",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-many",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "three",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-alone",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fifty",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fiftytwo",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "pair",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-senior",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-student",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "study",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-studentjob",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "study",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "job",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "penrelief-studentpaper",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "study",
+            "actual": null
+          },
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": null
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": null
+          },
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "年齢区分が不明でも年齢を確定",
+    "before": "if (a === 'other')\n        return review",
+    "after": "if (false)\n        return review",
+    "caught": [
+      "penrelief-age"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-age",
+        "rule": "penrelief",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "世帯が不明でも対象者を決める",
+    "before": "if (h === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "penrelief-family"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-family",
+        "rule": "penrelief",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "失業者不明でも案内を確定",
+    "before": "if (j === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "penrelief-spouse",
+      "penrelief-studentcheck"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-spouse",
+        "rule": "penrelief",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "penrelief-studentcheck",
+        "rule": "penrelief",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "学生の配偶者の所得も審査",
+    "before": "? 'solo' : h!",
+    "after": "? 'pair' : h!",
+    "caught": [
+      "penrelief-student",
+      "penrelief-studentjob",
+      "penrelief-studentpaper"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-student",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": "pair"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-studentjob",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": "pair"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-studentpaper",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "solo",
+            "actual": "pair"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "免除を本人だけで審査",
+    "before": "? 'solo' : h!",
+    "after": "? 'solo' : 'solo'",
+    "caught": [
+      "penrelief-young",
+      "penrelief-parent",
+      "penrelief-both",
+      "penrelief-married",
+      "penrelief-many",
+      "penrelief-fifty",
+      "penrelief-fiftytwo"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-young",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-parent",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-both",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "three",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-married",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "pair",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-many",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "three",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fifty",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "head",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fiftytwo",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "familyKey",
+            "expected": "pair",
+            "actual": "solo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "50歳の境界を誤る",
+    "before": "a !== 'senior'",
+    "after": "a !== 'middle'",
+    "caught": [
+      "penrelief-parent",
+      "penrelief-both",
+      "penrelief-married",
+      "penrelief-alone",
+      "penrelief-fifty",
+      "penrelief-fiftytwo",
+      "penrelief-senior"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-parent",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": "exempt"
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": "off"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-both",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": "exempt"
+          },
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": "off"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-married",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": "exempt"
+          },
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": "off"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-alone",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "both",
+            "actual": "exempt"
+          },
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": "off"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fifty",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fiftytwo",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "pair"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-senior",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "solo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "50歳以上にも納付猶予を案内",
+    "before": "a !== 'senior'",
+    "after": "true",
+    "caught": [
+      "penrelief-fifty",
+      "penrelief-fiftytwo",
+      "penrelief-senior"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-fifty",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fiftytwo",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "pair"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-senior",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exempt",
+            "actual": "both"
+          },
+          {
+            "key": "waitKey",
+            "expected": "off",
+            "actual": "solo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "別の世帯主がいる場合は配偶者を除外",
+    "before": "h === 'pair' || h === 'three'",
+    "after": "h === 'pair'",
+    "caught": [
+      "penrelief-both",
+      "penrelief-many"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-both",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": "solo"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-many",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": "solo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "本人か配偶者が世帯主のときに配偶者を除外",
+    "before": "h === 'pair' || h === 'three'",
+    "after": "h === 'three'",
+    "caught": [
+      "penrelief-married"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-married",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waitKey",
+            "expected": "pair",
+            "actual": "solo"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "世帯主の親を配偶者として扱う",
+    "before": "h === 'pair' || h === 'three'",
+    "after": "h !== 'solo'",
+    "caught": [
+      "penrelief-young",
+      "penrelief-parent"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-young",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": "pair"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-parent",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "waitKey",
+            "expected": "solo",
+            "actual": "pair"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "失業の資料を一律にありとする",
+    "before": "evidence: j!",
+    "after": "evidence: 'job'",
+    "caught": [
+      "penrelief-young",
+      "penrelief-both",
+      "penrelief-alone",
+      "penrelief-fiftytwo",
+      "penrelief-senior",
+      "penrelief-student",
+      "penrelief-studentpaper"
+    ],
+    "differences": [
+      {
+        "id": "penrelief-young",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-both",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-alone",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-fiftytwo",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-senior",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-student",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "usual",
+            "actual": "job"
+          }
+        ]
+      },
+      {
+        "id": "penrelief-studentpaper",
+        "rule": "penrelief",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "evidence",
+            "expected": "pending",
+            "actual": "job"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "学生の年度を7月から始める",
+    "before": "study ? 4 : 7",
+    "after": "study ? 7 : 7",
+    "caught": [
+      "penwindow-spring",
+      "penyear-oldschool",
+      "penyear-oldstudent",
+      "penyear-march",
+      "penyear-student",
+      "penyear-studentmay"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldschool",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2023-04-01",
+            "actual": "2023-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2024-03-31",
+            "actual": "2024-06-30"
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldstudent",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-04-01",
+            "actual": "2024-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": "2025-06-30"
+          }
+        ]
+      },
+      {
+        "id": "penyear-march",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2025-04-01",
+            "actual": "2025-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2026-03-31",
+            "actual": "2026-06-30"
+          }
+        ]
+      },
+      {
+        "id": "penyear-student",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2025-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-06-30"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2024
+          }
+        ]
+      },
+      {
+        "id": "penyear-studentmay",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2025-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-06-30"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2024
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "免除・猶予の年度を4月から始める",
+    "before": "study ? 4 : 7",
+    "after": "study ? 4 : 4",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-old",
+      "penwindow-end",
+      "penyear-begin",
+      "penyear-old",
+      "penyear-april",
+      "penyear-june",
+      "penyear-july",
+      "penyear-next",
+      "penyear-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penyear-begin",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2023-07-01",
+            "actual": "2023-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2024-06-30",
+            "actual": "2024-03-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-old",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-07-01",
+            "actual": "2024-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2025-06-30",
+            "actual": "2025-03-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-april",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2025-07-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2024,
+            "actual": 2025
+          }
+        ]
+      },
+      {
+        "id": "penyear-june",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2025-07-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2024,
+            "actual": 2025
+          }
+        ]
+      },
+      {
+        "id": "penyear-july",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-next",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2027-03-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-end",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2027-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "年度の初月を前年度に含める",
+    "before": "slice(5, 7)) < start",
+    "after": "slice(5, 7)) <= start",
+    "caught": [
+      "penwindow-july",
+      "penwindow-spring",
+      "penyear-student",
+      "penyear-july"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penyear-student",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2025-04-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2024
+          }
+        ]
+      },
+      {
+        "id": "penyear-july",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2025-07-01"
+          },
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2026-06-30"
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2024
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "年度開始年の所得を使う",
+    "before": "incomeYear: year - 1",
+    "after": "incomeYear: year",
+    "caught": [
+      "penyear-begin",
+      "penyear-oldschool",
+      "penyear-old",
+      "penyear-oldstudent",
+      "penyear-march",
+      "penyear-student",
+      "penyear-studentmay",
+      "penyear-april",
+      "penyear-june",
+      "penyear-july",
+      "penyear-next",
+      "penyear-end"
+    ],
+    "differences": [
+      {
+        "id": "penyear-begin",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2022,
+            "actual": 2023
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldschool",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2022,
+            "actual": 2023
+          }
+        ]
+      },
+      {
+        "id": "penyear-old",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2023,
+            "actual": 2024
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldstudent",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2023,
+            "actual": 2024
+          }
+        ]
+      },
+      {
+        "id": "penyear-march",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2024,
+            "actual": 2025
+          }
+        ]
+      },
+      {
+        "id": "penyear-student",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      },
+      {
+        "id": "penyear-studentmay",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      },
+      {
+        "id": "penyear-april",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2024,
+            "actual": 2025
+          }
+        ]
+      },
+      {
+        "id": "penyear-june",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2024,
+            "actual": 2025
+          }
+        ]
+      },
+      {
+        "id": "penyear-july",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      },
+      {
+        "id": "penyear-next",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      },
+      {
+        "id": "penyear-end",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": 2026
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "年度末を1か月早める",
+    "before": "lastDay(from, 12)",
+    "after": "lastDay(from, 11)",
+    "caught": [
+      "penyear-begin",
+      "penyear-oldschool",
+      "penyear-old",
+      "penyear-oldstudent",
+      "penyear-march",
+      "penyear-student",
+      "penyear-studentmay",
+      "penyear-april",
+      "penyear-june",
+      "penyear-july",
+      "penyear-next",
+      "penyear-end"
+    ],
+    "differences": [
+      {
+        "id": "penyear-begin",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2024-06-30",
+            "actual": "2024-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldschool",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2024-03-31",
+            "actual": "2024-02-29"
+          }
+        ]
+      },
+      {
+        "id": "penyear-old",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-06-30",
+            "actual": "2025-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-oldstudent",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-03-31",
+            "actual": "2025-02-28"
+          }
+        ]
+      },
+      {
+        "id": "penyear-march",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-03-31",
+            "actual": "2026-02-28"
+          }
+        ]
+      },
+      {
+        "id": "penyear-student",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2027-02-28"
+          }
+        ]
+      },
+      {
+        "id": "penyear-studentmay",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-03-31",
+            "actual": "2027-02-28"
+          }
+        ]
+      },
+      {
+        "id": "penyear-april",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2026-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-june",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2026-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-july",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2027-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-next",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2027-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penyear-end",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": "2027-05-31"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "申請年度で公開期間の初日を除く",
+    "before": "d! < '2024-03-01'",
+    "after": "d! <= '2024-03-01'",
+    "caught": [
+      "penyear-begin"
+    ],
+    "differences": [
+      {
+        "id": "penyear-begin",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2023-07-01",
+            "actual": null
+          },
+          {
+            "key": "until",
+            "expected": "2024-06-30",
+            "actual": null
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2022,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "申請年度で公開期間の最終日を除く",
+    "before": "d! > '2027-06-30'",
+    "after": "d! >= '2027-06-30'",
+    "caught": [
+      "penyear-end"
+    ],
+    "differences": [
+      {
+        "id": "penyear-end",
+        "rule": "penyear",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": null
+          },
+          {
+            "key": "until",
+            "expected": "2027-06-30",
+            "actual": null
+          },
+          {
+            "key": "incomeYear",
+            "expected": 2025,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "離職日を失業日とする",
+    "before": "dayAfter(left)",
+    "after": "left",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-01-15",
+            "actual": "2026-01-14"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2024-02-29",
+            "actual": "2024-02-28"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2024-03-01",
+            "actual": "2024-02-29"
+          },
+          {
+            "key": "from",
+            "expected": "2024-02-01",
+            "actual": "2024-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-03-31",
+            "actual": "2026-03-30"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-02-01"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-02",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-07-01",
+            "actual": "2026-06-30"
+          },
+          {
+            "key": "from",
+            "expected": "2026-06-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 26
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-08-01",
+            "actual": "2026-07-31"
+          },
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2026-06-01"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 25
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-12-31",
+            "actual": "2026-12-30"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          },
+          {
+            "key": "from",
+            "expected": "2026-12-01",
+            "actual": "2026-11-01"
+          },
+          {
+            "key": "until",
+            "expected": "2029-06-30",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 20
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-04-01",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-02-01"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 26
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-05-01",
+            "actual": "2026-04-30"
+          },
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2026-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 25
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2026-12-31",
+            "actual": "2026-12-30"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2027-01-01",
+            "actual": "2026-12-31"
+          },
+          {
+            "key": "from",
+            "expected": "2026-12-01",
+            "actual": "2026-11-01"
+          },
+          {
+            "key": "until",
+            "expected": "2029-03-31",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 17
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2023-01-02",
+            "actual": "2023-01-01"
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2029-01-01",
+            "actual": "2028-12-31"
+          },
+          {
+            "key": "from",
+            "expected": "2028-12-01",
+            "actual": "2028-11-01"
+          },
+          {
+            "key": "until",
+            "expected": "2031-06-30",
+            "actual": "2030-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 20
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "期間を失業日の属する月から始める",
+    "before": "month(dayAfter(month(lost), -1))",
+    "after": "month(lost)",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2025-12-01",
+            "actual": "2026-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-01-01",
+            "actual": "2024-02-01"
+          },
+          {
+            "key": "months",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2024-02-01",
+            "actual": "2024-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-02-01",
+            "actual": "2026-03-01"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-06-01",
+            "actual": "2026-07-01"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 24
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-07-01",
+            "actual": "2026-08-01"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-11-01",
+            "actual": "2026-12-01"
+          },
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 19
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-12-01",
+            "actual": "2027-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-03-01",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 24
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-04-01",
+            "actual": "2026-05-01"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-11-01",
+            "actual": "2026-12-01"
+          },
+          {
+            "key": "months",
+            "expected": 17,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2026-12-01",
+            "actual": "2027-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2022-12-01",
+            "actual": "2023-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "from",
+            "expected": "2028-12-01",
+            "actual": "2029-01-01"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "特例が翌年に終了する",
+    "before": "Number(lost.slice(0, 4)) + 2",
+    "after": "Number(lost.slice(0, 4)) + 1",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2025-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 30,
+            "actual": 18
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2025-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 17
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 17
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 16
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 16
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 13
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 12
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2027-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 8
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-06-30",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 13
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 12
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2027-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 17,
+            "actual": 5
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-03-31",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 16
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-06-30",
+            "actual": "2024-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2031-06-30",
+            "actual": "2030-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "年末の翌日を前年と取り違える",
+    "before": "Number(lost.slice(0, 4))",
+    "after": "Number(left.slice(0, 4))",
+    "caught": [
+      "penwindow-new",
+      "penwindow-schoolyear",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-06-30",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-03-31",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 16
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2031-06-30",
+            "actual": "2030-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 19
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "一般と学生の終期を逆にする",
+    "before": "study ? '-03-31' : '-06-30'",
+    "after": "study ? '-06-30' : '-03-31'",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 30,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2026-06-30",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 26
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 26
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 25
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 22
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 21
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-06-30",
+            "actual": "2028-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 17
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-06-30",
+            "actual": "2029-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 28
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 27
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2028-03-31",
+            "actual": "2028-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 17,
+            "actual": 20
+          },
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2029-03-31",
+            "actual": "2029-06-30"
+          },
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 31
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 4
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2025-06-30",
+            "actual": "2025-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "until",
+            "expected": "2031-06-30",
+            "actual": "2031-03-31"
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 28
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "特例の月数から最初の月を落とす",
+    "before": "calendarIndex(from) + 1",
+    "after": "calendarIndex(from)",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 30,
+            "actual": 29
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 29,
+            "actual": 28
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 24
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 20,
+            "actual": 19
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 25,
+            "actual": 24
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 24,
+            "actual": 23
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 17,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 28,
+            "actual": 27
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "申請の年度数を1つ少なくする",
+    "before": "reliefYear(from, study).incomeYear + 1",
+    "after": "reliefYear(from, study).incomeYear",
+    "caught": [
+      "penwindow-jan",
+      "penwindow-leap",
+      "penwindow-feb",
+      "penwindow-eve",
+      "penwindow-march",
+      "penwindow-april",
+      "penwindow-june",
+      "penwindow-july",
+      "penwindow-dec",
+      "penwindow-new",
+      "penwindow-school",
+      "penwindow-spring",
+      "penwindow-schooldec",
+      "penwindow-schoolyear",
+      "penwindow-old",
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-jan",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-leap",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-feb",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-eve",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-march",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-april",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-june",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-july",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-dec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-new",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-school",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-spring",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schooldec",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 2,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "penwindow-schoolyear",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "対象離職日の初日を除く",
+    "before": "l! < '2023-01-01'",
+    "after": "l! <= '2023-01-01'",
+    "caught": [
+      "penwindow-old"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-old",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2023-01-02",
+            "actual": null
+          },
+          {
+            "key": "from",
+            "expected": "2022-12-01",
+            "actual": null
+          },
+          {
+            "key": "until",
+            "expected": "2025-06-30",
+            "actual": null
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": null
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "対象離職日の最終日を除く",
+    "before": "l! > '2028-12-31'",
+    "after": "l! >= '2028-12-31'",
+    "caught": [
+      "penwindow-end"
+    ],
+    "differences": [
+      {
+        "id": "penwindow-end",
+        "rule": "penwindow",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lost",
+            "expected": "2029-01-01",
+            "actual": null
+          },
+          {
+            "key": "from",
+            "expected": "2028-12-01",
+            "actual": null
+          },
+          {
+            "key": "until",
+            "expected": "2031-06-30",
+            "actual": null
+          },
+          {
+            "key": "months",
+            "expected": 31,
+            "actual": null
+          },
+          {
+            "key": "years",
+            "expected": 3,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "翌月末を当月末とする",
+    "before": "lastDay(month(d), 2)",
+    "after": "lastDay(month(d), 1)",
+    "caught": [
+      "penlimit-202403",
+      "penlimit-202404",
+      "penlimit-202405",
+      "penlimit-202406",
+      "penlimit-202407",
+      "penlimit-202408",
+      "penlimit-202409",
+      "penlimit-202410",
+      "penlimit-202411",
+      "penlimit-202412",
+      "penlimit-202501",
+      "penlimit-202502",
+      "penlimit-end"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202403",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-04-30",
+            "actual": "2024-04-01"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-04-30",
+            "actual": "2026-04-01"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-04-30",
+            "actual": "2026-04-01"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202404",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-05-31",
+            "actual": "2024-04-30"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-05-31",
+            "actual": "2026-04-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-05-29",
+            "actual": "2026-04-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202405",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-07-01",
+            "actual": "2024-05-31"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-07-01",
+            "actual": "2026-05-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-07-01",
+            "actual": "2026-05-29"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202406",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-07-31",
+            "actual": "2024-07-01"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-07-31",
+            "actual": "2026-07-01"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-07-31",
+            "actual": "2026-07-01"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202407",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-09-02",
+            "actual": "2024-07-31"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-09-02",
+            "actual": "2026-07-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-09-02",
+            "actual": "2026-07-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202408",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-09-30",
+            "actual": "2024-09-02"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-09-30",
+            "actual": "2026-09-02"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-09-30",
+            "actual": "2026-09-02"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202409",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-10-31",
+            "actual": "2024-09-30"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-10-31",
+            "actual": "2026-09-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-10-30",
+            "actual": "2026-09-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202410",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-12-02",
+            "actual": "2024-10-31"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-12-02",
+            "actual": "2026-10-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-12-02",
+            "actual": "2026-10-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202411",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-01-06",
+            "actual": "2024-12-02"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-12-02"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-12-02"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202412",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-01-31",
+            "actual": "2025-01-06"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-01-31",
+            "actual": "2027-01-06"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-29",
+            "actual": "2027-01-06"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202501",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-02-28",
+            "actual": "2025-01-31"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-02-28",
+            "actual": "2027-01-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-02-26",
+            "actual": "2027-01-29"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202502",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-03-31",
+            "actual": "2025-02-28"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-03-31",
+            "actual": "2027-02-28"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-03-31",
+            "actual": "2027-02-26"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-end",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-01-06",
+            "actual": "2024-12-02"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-12-02"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-12-02"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "納付期限も前の営業日に移す",
+    "before": "lastDay(month(d), 2), 1",
+    "after": "lastDay(month(d), 2), -1",
+    "caught": [
+      "penlimit-202405",
+      "penlimit-202407",
+      "penlimit-202410",
+      "penlimit-202411",
+      "penlimit-end"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202405",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-07-01",
+            "actual": "2024-06-28"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-07-01",
+            "actual": "2026-06-28"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-07-01",
+            "actual": "2026-06-26"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202407",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-09-02",
+            "actual": "2024-08-30"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-09-02",
+            "actual": "2026-08-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-09-02",
+            "actual": "2026-08-28"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202410",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-12-02",
+            "actual": "2024-11-29"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-12-02",
+            "actual": "2026-11-29"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-12-02",
+            "actual": "2026-11-27"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202411",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-01-06",
+            "actual": "2024-12-30"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-12-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-12-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-end",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-01-06",
+            "actual": "2024-12-30"
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-12-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-12-30"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "納付期限から1年後を使う",
+    "before": "Number(due.slice(0, 4)) + 2",
+    "after": "Number(due.slice(0, 4)) + 1",
+    "caught": [
+      "penlimit-202403",
+      "penlimit-202404",
+      "penlimit-202405",
+      "penlimit-202406",
+      "penlimit-202407",
+      "penlimit-202408",
+      "penlimit-202409",
+      "penlimit-202410",
+      "penlimit-202411",
+      "penlimit-202412",
+      "penlimit-202501",
+      "penlimit-202502",
+      "penlimit-end"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202403",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-04-30",
+            "actual": "2025-04-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-04-30",
+            "actual": "2025-04-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202404",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-05-31",
+            "actual": "2025-05-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-05-29",
+            "actual": "2025-05-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202405",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-07-01",
+            "actual": "2025-07-01"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-07-01",
+            "actual": "2025-07-01"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202406",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-07-31",
+            "actual": "2025-07-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-07-31",
+            "actual": "2025-07-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202407",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-09-02",
+            "actual": "2025-09-02"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-09-02",
+            "actual": "2025-09-02"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202408",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-09-30",
+            "actual": "2025-09-30"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-09-30",
+            "actual": "2025-09-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202409",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-10-31",
+            "actual": "2025-10-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-10-30",
+            "actual": "2025-10-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202410",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2026-12-02",
+            "actual": "2025-12-02"
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-12-02",
+            "actual": "2025-12-02"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202411",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-01-06"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-01-06"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202412",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2027-01-31",
+            "actual": "2026-01-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-29",
+            "actual": "2026-01-30"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202501",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2027-02-28",
+            "actual": "2026-02-28"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-02-26",
+            "actual": "2026-02-27"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202502",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-03-31",
+            "actual": "2026-03-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-end",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "anniversary",
+            "expected": "2027-01-06",
+            "actual": "2026-01-06"
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-01-06",
+            "actual": "2026-01-06"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "受理期限の休日を調整しない",
+    "before": "shiftOpen(anniversary, -1)!",
+    "after": "anniversary",
+    "caught": [
+      "penlimit-202404",
+      "penlimit-202409",
+      "penlimit-202412",
+      "penlimit-202501"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202404",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2026-05-29",
+            "actual": "2026-05-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202409",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2026-10-30",
+            "actual": "2026-10-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202412",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2027-01-29",
+            "actual": "2027-01-31"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202501",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2027-02-26",
+            "actual": "2027-02-28"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "受理期限を翌営業日へ延長",
+    "before": "shiftOpen(anniversary, -1)!",
+    "after": "shiftOpen(anniversary, 1)!",
+    "caught": [
+      "penlimit-202404",
+      "penlimit-202409",
+      "penlimit-202412",
+      "penlimit-202501"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202404",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2026-05-29",
+            "actual": "2026-06-01"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202409",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2026-10-30",
+            "actual": "2026-11-02"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202412",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2027-01-29",
+            "actual": "2027-02-01"
+          }
+        ]
+      },
+      {
+        "id": "penlimit-202501",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "receipt",
+            "expected": "2027-02-26",
+            "actual": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "免除の受理期限表から3月を落とす",
+    "before": "d < '2024-03-01'",
+    "after": "d < '2024-04-01'",
+    "caught": [
+      "penlimit-202403"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202403",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2024-04-30",
+            "actual": null
+          },
+          {
+            "key": "anniversary",
+            "expected": "2026-04-30",
+            "actual": null
+          },
+          {
+            "key": "receipt",
+            "expected": "2026-04-30",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "pension-relief",
+    "title": "免除の受理期限表から末月を落とす",
+    "before": "d > '2025-02-28'",
+    "after": "d > '2025-01-31'",
+    "caught": [
+      "penlimit-202502"
+    ],
+    "differences": [
+      {
+        "id": "penlimit-202502",
+        "rule": "penlimit",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "due",
+            "expected": "2025-03-31",
+            "actual": null
+          },
+          {
+            "key": "anniversary",
+            "expected": "2027-03-31",
+            "actual": null
+          },
+          {
+            "key": "receipt",
+            "expected": "2027-03-31",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "nhi-loss",
     "title": "特定受給資格者から理由11を除外",
     "before": "[11, 12, 21, 22, 31, 32]",

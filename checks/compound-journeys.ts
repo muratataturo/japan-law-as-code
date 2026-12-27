@@ -1,3 +1,4 @@
+import { reliefJourneys } from './pension-relief-consult.ts'
 import { lossJourneys } from './loss-consult.ts'
 import { feeJourneys } from './taito-consult.ts'
 import { digest } from '../src/receipt.ts'
@@ -19,6 +20,7 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   ...lossJourneys,
+  ...reliefJourneys,
   ...feeJourneys,
   {
     id: 'billing-nara',

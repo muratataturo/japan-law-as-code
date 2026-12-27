@@ -1,4 +1,53 @@
 {
+  "penSwitch": {
+    "title": "日本年金機構「国民年金に加入するための手続き」第1号の提出期限と第3号の手続き",
+    "url": "https://www.nenkin.go.jp/service/kokunen/kanyu/20140710-04.html",
+    "sha256": "2e3d4767848433e9de33bb072b650c3b897d4f5f740dd5f1ec37b4fd91ef048f",
+    "bytes": 35363,
+    "checked": "2026-12-27"
+  },
+  "penCriteria": {
+    "title": "日本年金機構　国民年金保険料の免除・納付猶予、失業の証明と所得の審査",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150428.html",
+    "sha256": "5967f32d5e453d1776128acd6d6a74c51997703d399f3f4f9ea2c704e7743406",
+    "bytes": 50405,
+    "checked": "2026-12-27"
+  },
+  "penPeriods": {
+    "title": "日本年金機構　令和8年度の申請期限、所得の年と特例免除の対象期間",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150402-01.html",
+    "sha256": "974194bf20b9d73b24c4c7b3d336c58d4123fe2a885d1d694e366dcaa8c2a0f5",
+    "bytes": 38133,
+    "checked": "2026-12-27"
+  },
+  "penStudy": {
+    "title": "日本年金機構　学生納付特例の対象者・申請時期と証明書類",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150514.html",
+    "sha256": "cefed8451ba8780082a86f98b2426b73ee54018d5fe507f91e542f10386e6ce8",
+    "bytes": 41915,
+    "checked": "2026-12-27"
+  },
+  "penLoss": {
+    "title": "日本年金機構　退職・失業時の特例免除と年度ごとの申請（PDF 1ページ）",
+    "url": "https://www.nenkin.go.jp/service/pamphlet/kokuminnenkin.files/LN07.pdf#page=1",
+    "sha256": "b6748606137a63d61ddf456750d2409352d1076b76b9021937ce1b14544936db",
+    "bytes": 416429,
+    "checked": "2026-12-27"
+  },
+  "penSchoolLoss": {
+    "title": "京都市　学生納付特例申請書の失業等の対象期間（PDF 5ページ）",
+    "url": "https://www.city.kyoto.lg.jp/hokenfukushi/cmsfiles/contents/0000267/267759/R07gakutoku.pdf#page=5",
+    "sha256": "9770b7d867622a4a32b40eec04b90237427c09f5f01d2b666fb1b6c593a61679",
+    "bytes": 1584311,
+    "checked": "2026-12-27"
+  },
+  "penCatch": {
+    "title": "日本年金機構　国民年金保険料の追納制度と加算額",
+    "url": "https://www.nenkin.go.jp/service/kokunen/menjo/20150331.html",
+    "sha256": "d2fe870eb4828b1cd17a330cd63a7a9b24bb4be88dad2c354d32f1f0648248cb",
+    "bytes": 37591,
+    "checked": "2026-12-27"
+  },
   "lossKoto": {
     "title": "江東区　離職による国保料の軽減・期間の2例と再加入",
     "url": "https://www.city.koto.lg.jp/250100/hijihatu.html",
