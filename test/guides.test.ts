@@ -676,7 +676,11 @@ test('手続の案内を再現する。窓口や書類だけなら個別計算�
     assert.ok(question, g.id)
     assert.deepEqual(
       guidesFor(question).map((x) => x.id),
-      ['economic-dismissal', 'dismissal-bans'].includes(g.id) ? ['dismissal-validity', g.id] : [g.id],
+      g.id === 'pass-bicycle'
+        ? [g.id, 'road-yellow-centre']
+        : ['economic-dismissal', 'dismissal-bans'].includes(g.id)
+          ? ['dismissal-validity', g.id]
+          : [g.id],
       question,
     )
     const selected: Record<string, string[]> = {
