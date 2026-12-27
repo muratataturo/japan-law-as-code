@@ -241,6 +241,8 @@
   gap: 5px;
 }
 .pass-samples button {
+  /* Text and background swap colors together. Never blend through low contrast. */
+  transition: none;
   background: white;
   color: var(--pass-main);
   border: 1px solid var(--pass-line);
