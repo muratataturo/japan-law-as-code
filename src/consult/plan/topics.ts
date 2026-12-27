@@ -52,6 +52,7 @@ import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
 import { creditIds, creditRequests, creditContext } from '../../router/credits.ts'
 import { offenceIds, offenceRequests, offenceContext } from '../../router/offences.ts'
+import { phoneRequest } from '../../router/phone-fine.ts'
 import { velocityRequest, speedContext } from '../../router/velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from '../../router/spacing.ts'
 import { passingIds, passingRequests } from '../../router/passing.ts'
@@ -424,6 +425,9 @@ export function topicsFor(question: string): Intake {
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }
+  const phone = phoneRequest(s)
+  if (phone) topics.set('phonefine', phone.word)
+  else if (topics.delete('phonefine')) withheld.push('phonefine')
   const charge = velocityRequest(s)
   if (charge) topics.set('speedfine', charge)
   else if (topics.delete('speedfine')) withheld.push('speedfine')
@@ -782,6 +786,8 @@ export function topicsFor(question: string): Intake {
   )
     notices.splice(notices.indexOf(benefitNotice), 1)
   for (const id of benefits.remove) if (topics.delete(id)) withheld.push(id)
+  if (phone?.conduct && !topics.has('drivephone')) topics.set('drivephone', phone.action)
+  if (phone && !phone.conduct && topics.delete('drivephone')) withheld.push('drivephone')
   for (const id of creditContext(s, credits)) if (topics.delete(id)) withheld.push(id)
   for (const id of offenceContext(s, charges)) if (topics.delete(id)) withheld.push(id)
   for (const id of speedContext(s)) if (topics.delete(id)) withheld.push(id)

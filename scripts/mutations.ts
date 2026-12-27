@@ -9,6 +9,79 @@ import { decide, rules } from '../src/registry.ts'
 
 // Deliberately wrong changes in throwaway copies. No engine fingerprint or snapshot is used to kill them.
 const changes = [
+  ['phone-fine', "f.mobileUse && f.mobileUse !== 'plain'", 'false', '事故などのときにも違反名を要求する'],
+  ['phone-fine', 'if (stale) return invalid', 'if (false) return invalid', '選択後に残った車種を見逃す'],
+  ['phone-fine', "kind === 'holding' || kind === 'compare'", "kind === 'holding'", '比較から保持を落とす'],
+  [
+    'phone-fine',
+    "kind === 'danger' || kind === 'compare'",
+    "kind === 'danger'",
+    '比較から交通の危険を落とす',
+  ],
+  ['phone-fine', "'携帯電話使用等（保持）', v", "'信号無視（赤色等）', v", '保持に赤信号の反則金を使う'],
+  [
+    'phone-fine',
+    "'携帯電話使用等（交通の危険）', v",
+    "'携帯電話使用等（保持）', v",
+    '交通の危険に保持の基礎点数を使う',
+  ],
+  [
+    'phone-fine',
+    'if (exception) return review(exception)',
+    "if (exception) return result('calculated',exception,exception)",
+    '反則者の除外にかかわらず金額を確定する',
+  ],
+  [
+    'phone-fine',
+    'if (p) values.holdingPoints = p.points',
+    'values.holdingPoints = p?.points ?? 3',
+    '自転車の保持にも運転免許の点数を表示する',
+  ],
+  [
+    'phone-fine',
+    'if (p) values.dangerPoints = p.points',
+    'values.dangerPoints = p?.points ?? 0',
+    '自転車の交通の危険を0点の処分と表示する',
+  ],
+  [
+    'phone-fine',
+    'values.holdingMax = 100000',
+    'values.holdingMax = row.fee.yen',
+    '保持の罰金上限を反則金と混同する',
+  ],
+  [
+    'phone-fine',
+    'values.holdingYen = row.fee.yen',
+    'values.holdingYen = 18000',
+    '普通車の反則金を全車種に適用する',
+  ],
+  ['phone-fine', 'values.holdingMonths = 6', 'values.holdingMonths = 12', '保持の拘禁刑を1年とする'],
+  ['phone-fine', 'values.dangerMonths = 12', 'values.dangerMonths = 1', '交通の危険の1年を1か月とする'],
+  [
+    'phone-fine',
+    'values.dangerMax = 300000',
+    'values.dangerMax = 100000',
+    '交通の危険に保持の罰金上限を使う',
+  ],
+  [
+    'phone-fine',
+    'values.dangerMax = 300000',
+    'values.dangerMax = 300000; values.holdingYen = 0',
+    '交通の危険に反則金0円を追加する',
+  ],
+  [
+    'phone-fine',
+    'if (p) values.dangerPoints = p.points',
+    'if (p) values.dangerPoints = p.points + Number(values.holdingPoints??0)',
+    '比較する基礎点数を合算する',
+  ],
+  [
+    'phone-fine',
+    'if (p) values.holdingPoints = p.points',
+    'if (p) values.holdingPoints = 6',
+    '保持を一律6点にする',
+  ],
+  ['phone-fine', "return ['mobileCar']", 'return []', '固定画面の注視のみでも車種を要求する'],
   [
     'credits',
     "f.creditScope === 'break' || f.creditScope === 'special'",

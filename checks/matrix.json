@@ -1,17 +1,17 @@
 {
-  "engineId": "3607a51222300a15b6b7801748e54b499620f9f58675dcee762f6cac1a08d9d1",
-  "overall": 13380676,
+  "engineId": "6728b563fa6d13591aae7b76b400ab9bc208a4c6135db231f42f4e0a3f9f19a7",
+  "overall": 13381022,
   "counts": {
     "unmet": 3078435,
     "met": 3640784,
-    "review": 547728,
-    "missing": 36538,
-    "invalid": 415040,
-    "calculated": 5662151
+    "review": 547739,
+    "missing": 36552,
+    "invalid": 415343,
+    "calculated": 5662169
   },
-  "examples": 5017,
-  "exampleDigest": "1d77f75a1fcf43949d6534e370dfd84b9c12699f0e42146da591651aaa878382",
-  "scenariosHash": "cdfe670de2405839eda32c35dcaa1aaf3c31d1b4855c481804867625e0ca3acf",
+  "examples": 5052,
+  "exampleDigest": "f62bce3a9d0359d0fb81816f8710bec0eaa7e15595ca8f488dbed52322a78033",
+  "scenariosHash": "88c850f6facbe3007281a5eebdf7fe2f23325208230f9f6d51f837079ddf0a68",
   "results": [
     {
       "rule": "wage",
@@ -5459,6 +5459,36 @@
         "safetyCenter.29.1",
         "safetyCenterRules.8.1",
         "trafficOrder.33_2.3"
+      ]
+    },
+    {
+      "rule": "phonefine",
+      "source": "checks/phone-fine.ts",
+      "method": "6車種と対象外、保持・交通の危険・比較・固定画面・不明、通常の1件と6つの除外をすべて交差。非表示になった回答も検査。",
+      "rows": 346,
+      "counts": {
+        "calculated": 18,
+        "review": 11,
+        "missing": 14,
+        "invalid": 303
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 25
+      },
+      "sequenceHash": "7cd7246e26232c9ccc86c9d5c512e5e2de3388ff88bd143e1d348bdc010c7575",
+      "refs": [
+        "traffic.117_4.1",
+        "traffic.118.1",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.128.2",
+        "traffic.71.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
       ]
     },
     {

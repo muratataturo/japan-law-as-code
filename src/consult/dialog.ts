@@ -122,6 +122,7 @@ const priority: Record<string, string[]> = {
   jobqual: ['applicability'],
   pointcarry: ['creditGoal', 'creditScope', 'creditAfter', 'creditOld', 'creditBefore'],
   pointnotice: ['creditNotice', 'creditHistory'],
+  phonefine: ['mobileUse', 'mobileKind'],
   speedfine: ['paceUse', 'paceMode', 'paceOver', 'paceActual', 'paceLimit', 'paceRoad'],
   highgap: ['gapSpeed', 'gapSurface'],
   tramstop: ['tramStop', 'tramZone', 'tramPeople'],

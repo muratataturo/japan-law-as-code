@@ -3,6 +3,7 @@ import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
 import { creditReplies, creditReply } from './credits.ts'
 import { offenceReplies } from './offences.ts'
+import { phoneReplies } from './phone-fine.ts'
 import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
 import { passingReplies } from './passing.ts'
@@ -239,6 +240,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (
       field.type === 'choice' &&
       (Object.hasOwn(offenceReplies, rule.id + '.' + key) ||
+        Object.hasOwn(phoneReplies, rule.id + '.' + key) ||
         Object.hasOwn(speedReplies, rule.id + '.' + key) ||
         Object.hasOwn(spacingReplies, rule.id + '.' + key) ||
         Object.hasOwn(passingReplies, rule.id + '.' + key)) &&
@@ -273,6 +275,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       offenceReplies[rule.id + '.' + key] ??
+      phoneReplies[rule.id + '.' + key] ??
       speedReplies[rule.id + '.' + key] ??
       spacingReplies[rule.id + '.' + key] ??
       passingReplies[rule.id + '.' + key] ??

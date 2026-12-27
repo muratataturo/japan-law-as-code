@@ -1,8 +1,9 @@
 {
   "version": "4.37.0",
-  "theorems": 1194,
-  "rows": 3926372,
+  "theorems": 1208,
+  "rows": 3926708,
   "counts": {
+    "phonefine": 336,
     "pointcarry": 41070,
     "pointnotice": 200,
     "pointdoc": 6,
@@ -698,6 +699,7 @@
     "penwindow": 4384,
     "penyear": 2434,
     "period": 41629,
+    "phonefine": 336,
     "pointcarry": 41070,
     "pointdoc": 6,
     "pointnotice": 200,
@@ -830,6 +832,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "eff4bc9266fe6cb587c74175a994f82cf9c9dc08be8ca4ef4f89e7996a3ccc47",
-  "witnessHash": "d831dfe2dbf6f210fe1c5ce77419c0fcc1c6fce4126f816548ad3a0cf6625746"
+  "proofHash": "948660e69fd36e1595bae1fa607b26d0ba6782542416e781a7f60bef58f46be0",
+  "witnessHash": "fdca4b4e112845c54a3592bdd3fdb2ac4463be4d7746d053b43196cbc2f26457"
 }
