@@ -53,7 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     # CJK fonts and WebKit dependencies share a runner with the tests.
     # Leave room for slow package mirrors without extending the test step.
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,7 +99,7 @@ jobs:
         run: npm run handout:verify
       - run: node scripts/browser-set.ts --run "$SHARD"
         # Preserve the full WebKit run as the example catalog grows.
-        timeout-minutes: 35
+        timeout-minutes: 50
         env:
           SHARD: ${{ matrix.shard }}
           E2E_BROWSER: ${{ matrix.browser }}
