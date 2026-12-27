@@ -139,12 +139,9 @@
     font-size: 8pt;
   }
   /* Keep the log digest and its sources on the same sheet for longer comparisons. */
-  .print-sheet:where(:not([data-rule='rejob'], [data-rule='jobdaily'])):has(thead):has(
-      .sheet-source,
-      .sheet-law + .sheet-law + .sheet-law,
-      tbody tr:nth-child(6),
-      li:nth-child(4)
-    ) {
+  .print-sheet:where(:not([data-rule='rejob'], [data-rule='jobdaily'], [data-rule='speedfine'])):has(
+      thead
+    ):has(.sheet-source, .sheet-law + .sheet-law + .sheet-law, tbody tr:nth-child(6), li:nth-child(4)) {
     font-size: 9.75pt;
     line-height: 1.45;
     & table {
@@ -159,6 +156,7 @@
   }
   /* Keep long comparisons (six fields plus the outcome) and citation-heavy sheets on A4.
      Tighten the rhythm instead of clipping details or shrinking type. */
+  .print-sheet[data-rule='speedfine'],
   .print-sheet[data-rule='jobdaily'],
   .print-sheet[data-rule='rejob'],
   .print-sheet:has(
@@ -184,8 +182,26 @@
       margin-top: 6pt;
     }
   }
+  /* Short speed labels leave room for the two road categories and
+     the reason for each result, even for different input methods. */
+  .print-sheet[data-rule='speedfine'] {
+    & th:first-child {
+      width: 25%;
+    }
+    & li {
+      font-size: 9.5pt;
+      line-height: 1.33;
+    }
+    & li + li {
+      margin-top: 1.5pt;
+    }
+    & .sheet-outcome {
+      padding: 0 0 0 6pt;
+    }
+  }
   /* A comparison with eight or more inputs needs the whole width for
      its heading. Keep all source URLs, notes, table rows and digest. */
+  .print-sheet[data-rule='speedfine'],
   .print-sheet[data-rule='jobdaily'],
   .print-sheet:has(thead + tbody tr:nth-child(9)) {
     & .sheet-title {
