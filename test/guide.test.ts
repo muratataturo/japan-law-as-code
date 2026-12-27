@@ -9,7 +9,9 @@ import { consultProofs, proofTotals } from '../checks/consult-proofs.ts'
 import { compoundExamples } from '../checks/compound.ts'
 import archive from '../docs/compound-replay.json' with { type: 'json' }
 import { journeys } from '../checks/compound-journeys.ts'
-import { cite } from '../src/source.ts'
+import { cite, supplement } from '../src/source.ts'
+import books from '../data/articles.lock.json' with { type: 'json' }
+import extracts from '../data/provisions.json' with { type: 'json' }
 import classifier from '../checks/classifier.json' with { type: 'json' }
 import { inspectAllQuestions } from '../checks/compound-report.ts'
 import matrix from '../checks/matrix.json' with { type: 'json' }
@@ -56,6 +58,51 @@ test('入口に表示する現在の基準日、実装と検査の規模を集�
   ]) {
     assert.ok(guide.includes(expected), expected)
   }
+})
+test('判定対象と本則検索の件数を区別し、入口と検索の案内を収録データに照合する', () => {
+  const { laws, paragraphs, articles, ranges, withLayout } = books.totals
+  let original = 0,
+    amendment = 0,
+    main = 0
+  for (const entry of Object.values(extracts.laws)) {
+    for (const [k, item] of Object.entries(entry.articles)) {
+      const appendix = supplement(k)
+      const n = Object.keys(item.paragraphs).length
+      if (!appendix) main += n
+      else if (appendix.descriptor) amendment += n
+      else original += n
+    }
+  }
+  assert.equal(main + original + amendment, ledger.paragraphs)
+  const bytes = books.entries.reduce((sum, entry) => sum + entry.bytes, 0)
+  const size = (bytes / 1e6).toFixed(1) + ' MB'
+  const detail = read('docs/articles.md')
+  const search = read('docs/evidence-search.md')
+  const intro = read('README.md')
+  assert.ok(intro.includes(laws + '法令・' + formatted(paragraphs) + '項'))
+  for (const page of [detail, search]) {
+    assert.ok(page.includes('全' + laws + '法令'))
+    assert.ok(page.includes('約' + size))
+  }
+  for (const s of [
+    formatted(ledger.paragraphs) + '項',
+    '本則' +
+      formatted(main) +
+      '項と附則' +
+      (original + amendment) +
+      '項（制定時' +
+      original +
+      '項、改正時' +
+      amendment +
+      '項）',
+    laws + '法令の' + formatted(paragraphs) + '項',
+    '判定用の' + ledger.laws + '法令の本則' + formatted(main) + '項',
+    '追加の' + (laws - ledger.laws) + '法令',
+    'ある' + formatted(articles) + '行',
+    '削除の範囲をまとめた' + ranges + '行',
+    '表・式・図のある' + withLayout + '項',
+  ])
+    assert.ok(detail.includes(s), s)
 })
 test('案内ページからのファイル、ソース行、公開事例、条項、検査行の参照を調べる', () => {
   const files = globSync([
