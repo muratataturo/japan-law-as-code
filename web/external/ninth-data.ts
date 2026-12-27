@@ -40,6 +40,32 @@ export const topics9 = {
 export const keys9 = Object.keys(topics9) as (keyof typeof topics9)[]
 export type Scope9 = keyof typeof topics9
 export const tags9 = { full: '対応可能', partial: '一部対応', clarify: '要確認', outside: '対応外' }
+// These qualitative notes were written after the freeze. Never use them
+// to change expected fields, raw observations, or the scoring function.
+const notes: Record<string, string> = {
+  'kochi-18':
+    '被害を訴える人の相談窓口が開きました。本人の相談には役立ちますが、事業主からの質問に必要な対応措置は残ります。',
+  'kochi-31':
+    '休憩中の外出に特化した案内も関連します。採点前に指定した2つの案内とは違いますが、外出の許可に関する部分を説明しています。電話を待つ時間の扱いも別に必要です。',
+  'kochi-62':
+    '対応外としたのは広すぎました。配置転換の案内では職種や勤務地を限定する合意を確認できます。本人の同意がない場合にこの命令が有効かは未確定です。',
+  'higashi-6':
+    '扶養の基準全体は判定できませんが、家族の健康保険の案内で続柄・仕送り・今後の収入を確認できます。部分対応とする余地を見落としました。',
+  'alic-10':
+    '返納の手続を聞いたため案内だけを期待しました。状態と除外条件の確認も関連します。余分な判定と採点されていますが、無関係な回答とは限りません。',
+  'ako-4':
+    '転入日の判定に加えて、1月1日が基準という案内が表示されました。関連する説明でも完全一致の採点では余分と数えます。',
+  'higashi-2':
+    '保険の比較案内に加え、両方の加入条件を確かめる判定も開きました。判定まで望む人には役立つ可能性があります。',
+  'arita-22':
+    '人数の入力は、列挙された子がすべて認定済みとは限らない点に注意が必要です。3人は年齢区分から推定した候補で、月額決定には認定状況の確認が必要です。',
+}
+export function gradingNote(t: Original9) {
+  return t.side === 'reserve' ? notes[t.id] : undefined
+}
+export function method9(side: Side9) {
+  return side === 'reserve' ? '/docs/ninth-confirm-policy.md' : '/docs/ninth-labels.md'
+}
 export const filters9 = {
   all: 'すべて',
   wanted: '判定・案内が必要',
@@ -63,6 +89,7 @@ export const filters9 = {
   failed: '一致しなかった記録',
   improve: '比較版から改善',
   decline: '比較版から後退',
+  annotated: '採点後の注記あり',
 }
 export type Filter9 = keyof typeof filters9
 export const ratio9 = (x: Rate9) => (x.total ? x.n + ' / ' + x.total : '未測定')
@@ -85,6 +112,8 @@ export function matches9(x: Comparison9, f: Filter9) {
   switch (f) {
     case 'all':
       return true
+    case 'annotated':
+      return x.targets.some((t) => !!gradingNote(t))
     case 'wanted':
       return g.wanted
     case 'inputs':
@@ -185,6 +214,7 @@ export function ninthData(
             t.title,
             t.reason,
             t.gap ?? '',
+            gradingNote(t) ?? '',
             source9(t).owner,
             source9(t).topic,
             topics9[t.group],
@@ -234,7 +264,14 @@ export function ninthData(
       side,
       archivedAt: rev,
       pins: { candidate, reference, labels, lock, completeObservations: sha256, completeCatalog: catalog },
-      method: base + '/blob/' + report.labels + '/docs/ninth-labels.md',
+      method: base + '/blob/' + report.labels + method9(side),
+      ...(side === 'reserve'
+        ? {
+            afterReview: Object.fromEntries(
+              rows.flatMap((r) => r.targets.flatMap((t) => (gradingNote(t) ? [[t.id, gradingNote(t)]] : []))),
+            ),
+          }
+        : {}),
       sources: sites.filter((s) => sections.has(s.id)),
       catalog: { reference: keep('reference'), candidate: keep('candidate') },
       summary: { reference: totals9(rows, 'reference'), candidate: totals9(rows, 'candidate') },

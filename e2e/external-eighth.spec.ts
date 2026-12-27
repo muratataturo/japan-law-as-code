@@ -134,7 +134,7 @@ test('別資料での確認では案内だけ必要なときの誤開始を見�
   await page.setViewportSize({ width: 1330, height: 890 })
   await page.goto('./#ask')
   await page.getByRole('link', { name: '初見の質問での評価' }).click()
-  await expect(page.getByLabel('検査を切り替える')).toHaveValue('/ninth')
+  await expect(page.getByLabel('検査を切り替える')).toHaveValue('/ninth-confirm')
   await page.getByLabel('検査を切り替える').selectOption('/eighth-confirm')
   await expect(page.getByLabel('検査を切り替える')).toHaveValue('/eighth-confirm')
   await expect(page.locator('.e8-value')).toContainText('20 / 65 問')
