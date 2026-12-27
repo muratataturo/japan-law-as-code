@@ -1,9 +1,11 @@
+import { movementTitles } from './manoeuvre-consult.ts'
 import { reliefTitles } from './pension-relief-consult.ts'
 import { lossTitles } from './loss-consult.ts'
 import { feeTitles } from './taito-consult.ts'
 export const titles: Record<string, string> = {
   ...lossTitles,
   ...reliefTitles,
+  ...movementTitles,
   ...feeTitles,
   'billing-nara': '国保の対象月と10月末の納期限',
   'billing-nara-pending': '脱退届が未提出、10月末に納期が来る',

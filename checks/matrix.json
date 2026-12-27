@@ -1,17 +1,17 @@
 {
-  "engineId": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
-  "overall": 12835714,
+  "engineId": "d4aee5a57a7d3a7fc4d7804ee4e62ea032b4dceaf27baf62e6848e7e88662985",
+  "overall": 12836940,
   "counts": {
-    "unmet": 3013156,
+    "unmet": 3013160,
     "met": 3640774,
-    "review": 540945,
-    "missing": 31571,
-    "invalid": 367242,
-    "calculated": 5242026
+    "review": 540968,
+    "missing": 31869,
+    "invalid": 367980,
+    "calculated": 5242189
   },
-  "examples": 4091,
-  "exampleDigest": "02544b910c67a5ef0fb25c7e14349fc5f1d9705443bcd04fc4ebda1809649ec3",
-  "scenariosHash": "6e6caf35e1a2d2e451652c6e0af61269931586ca72ddd7c431a5ecc9533ebb8d",
+  "examples": 4238,
+  "exampleDigest": "866de5187eba82e39a79a6fb04dbc281483efc38f80bb2ec6dbb043080c146ec",
+  "scenariosHash": "326c01bfd29f4987a5d9e1e73d19acc13fe303387f9b73c323c87f47f85d1d52",
   "results": [
     {
       "rule": "wage",
@@ -4981,6 +4981,232 @@
         "pension.90.1",
         "pension.90_3.1",
         "pension.91.1"
+      ]
+    },
+    {
+      "rule": "sigturn",
+      "source": "checks/manoeuvres.ts",
+      "method": "動作ごとの合図の方向と起点、30mの組を令21条1項の表から列挙。",
+      "rows": 12,
+      "counts": {
+        "calculated": 5,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 6,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "7b0befc3adcc377abdff68f46f44a7e110d57144f41bfed023e51af9f1d45dec",
+      "refs": [
+        "traffic.53.1",
+        "traffic.53.2",
+        "traffic.53.3",
+        "traffic.53.4",
+        "traffic.70.1",
+        "trafficOrder.21.1"
+      ]
+    },
+    {
+      "rule": "siglane",
+      "source": "checks/manoeuvres.ts",
+      "method": "進路変更する向きによらず3秒前。未確定と表外も確認。",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "cff7181ad03f97fb82fe2f5ba1a712312c85e2298d3b7627bb2d88e23fc1cc51",
+      "refs": [
+        "traffic.53.1",
+        "traffic.53.3",
+        "traffic.53.4",
+        "traffic.70.1",
+        "trafficOrder.21.1"
+      ]
+    },
+    {
+      "rule": "siground",
+      "source": "checks/manoeuvres.ts",
+      "method": "環状交差点の出口を第1、第2以降、比較の3通りと未確定・異常に分ける。",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "15ddb4529ed087ecc13b036e9a04d2d59a79d0a33851abaf0e9942c83f3e4cd2",
+      "refs": [
+        "traffic.37_2.1",
+        "traffic.37_2.2",
+        "traffic.37_2.3",
+        "traffic.4.3",
+        "traffic.53.2",
+        "traffic.53.3",
+        "traffic.53.4",
+        "traffic.70.1",
+        "trafficOrder.21.2"
+      ]
+    },
+    {
+      "rule": "siglamp",
+      "source": "checks/manoeuvres.ts",
+      "method": "令21条の2表の合図の方法を、通常時・環状交差点の出口・徐行・停止・後退で照合。",
+      "rows": 13,
+      "counts": {
+        "calculated": 6,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "95362f9d89d9d4f30f0dec73c29d8cec48da76ca2f04701626d3b1009b851847",
+      "refs": [
+        "traffic.53.1",
+        "traffic.53.2",
+        "traffic.53.3",
+        "traffic.53.4",
+        "traffic.70.1",
+        "trafficOrder.21.1",
+        "trafficOrder.21.2"
+      ]
+    },
+    {
+      "rule": "sigscale",
+      "source": "checks/manoeuvres.ts",
+      "method": "速度を−5から125まで0.5刻み。距離と時間を実数の別式で四捨五入し、3秒間の距離の大小も確認。",
+      "rows": 268,
+      "counts": {
+        "invalid": 146,
+        "calculated": 120,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 13,
+        "missing": 262
+      },
+      "sequenceHash": "bb0516ce645d9d2d88b7e4067a1284e1b2810bba48d094d788c016aff5976cac",
+      "refs": [
+        "traffic.53.1",
+        "traffic.53.3",
+        "trafficOrder.21.1"
+      ]
+    },
+    {
+      "rule": "lanechange",
+      "source": "checks/manoeuvres.ts",
+      "method": "変更の必要性・急操作のおそれ・線の位置・理由の全組と空欄。禁止標示の例外で先に成立する禁止を消さない。不要になった情報が残る場合も検査。",
+      "rows": 685,
+      "counts": {
+        "unmet": 4,
+        "calculated": 7,
+        "review": 7,
+        "missing": 222,
+        "invalid": 445
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 2,
+        "review": 5,
+        "missing": 6,
+        "invalid": 13
+      },
+      "sequenceHash": "36fbe386435d381901aa827c79cda857e48b55874a08a097b8827c01bae19987",
+      "refs": [
+        "traffic.2.1",
+        "traffic.26_2.1",
+        "traffic.26_2.2",
+        "traffic.26_2.3",
+        "traffic.40.1",
+        "traffic.40.2",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "turnpath",
+      "source": "checks/manoeuvres.ts",
+      "method": "場所と方向、指定通行区分、一方通行を未入力も含め直積。交差点の右折と敷地へ出る右折を区別。",
+      "rows": 122,
+      "counts": {
+        "invalid": 76,
+        "calculated": 9,
+        "review": 5,
+        "missing": 32
+      },
+      "firstByStatus": {
+        "invalid": 1,
+        "calculated": 4,
+        "review": 12,
+        "missing": 13
+      },
+      "sequenceHash": "d081acd0eea73d892a6645f400a3a731151ddf20c91cf5f4fa65e9527161ad46",
+      "refs": [
+        "traffic.2.1",
+        "traffic.25.1",
+        "traffic.25.2",
+        "traffic.25_2.1",
+        "traffic.34.1",
+        "traffic.34.2",
+        "traffic.34.4",
+        "traffic.35.1",
+        "traffic.35_2.1",
+        "traffic.35_2.2",
+        "traffic.37_2.1",
+        "traffic.37_2.2",
+        "traffic.37_2.3",
+        "traffic.4.3",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "laneassist",
+      "source": "checks/manoeuvres.ts",
+      "method": "後続車の妨害禁止を前車の動作5通りと合図・急操作の有無、判断保留、空欄の組で検証。",
+      "rows": 106,
+      "counts": {
+        "calculated": 10,
+        "review": 7,
+        "missing": 34,
+        "invalid": 55
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 4,
+        "invalid": 5
+      },
+      "sequenceHash": "17dee89f6cc62377ff40bf49fc88d11dc2c56932976dfe29f2aba7957b4d78f1",
+      "refs": [
+        "traffic.25.3",
+        "traffic.26_2.2",
+        "traffic.34.6",
+        "traffic.35.2",
+        "traffic.53.1",
+        "traffic.70.1"
       ]
     },
     {

@@ -64,6 +64,15 @@ export function articleIntent(question: string): ArticleIntent | undefined {
     // In 憲法59条の3分の2 the 3 is a denominator, not a branch number.
     .replace(new RegExp('(条(?:の' + n + ')*)の(?=' + n + '分の' + n + ')', 'g'), '$1、')
     .replace(new RegExp('(条(?:の' + n + ')*|項)(?:の|、|,)第?(' + n + ')([項号])', 'g'), '$1第$2$3')
+  // A condition such as "法40条に従って寄る" is different from
+  // asking for an article. Keep explicit citations and lookup requests intact.
+  if (
+    /(?:道交法|道路交通法|法)第?40条(?:の規定)?に(?:従|したが)/.test(text) &&
+    /進路変更|車線変更|通行帯|緊急自動車/.test(text) &&
+    !/条文|原文|全文|本則|根拠|引用|解説|読みたい|見せて|条.{0,4}条/.test(text) &&
+    text.split('条').length === 2
+  )
+    return
   // A few single-provision laws have no article numbers. One of their official titles
   // itself contains a citation, which must never be mistaken for a reference to another act.
   const body = volumes.find(

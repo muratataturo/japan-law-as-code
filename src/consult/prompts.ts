@@ -442,6 +442,27 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  sigturn: { indicatorTurn: 'どこで、どの方向へ曲がりますか？ 転回も選べます。' },
+  siglane: { signalLane: '進路を変える向きはどちらですか？' },
+  siground: { ringExit: '環状交差点に入ってから、どの出口で出ますか？' },
+  siglamp: { signalTask: '手や灯火でどの動作を知らせたいですか？' },
+  sigscale: { signalSpeed: 'どの速さで一定と仮定しますか？ 制限速度の質問とは分けて入力してください。' },
+  lanechange: {
+    lanePurpose: 'どのような理由で進路を変えますか？',
+    laneDanger: '移ろうとする先の後続車などに、急な操作をさせるおそれがありますか？',
+    laneLine: '進路を変えたい場所で、自分が走る側の標示はどれですか？',
+    laneException: '進路変更禁止の線を越える事情はどれですか？',
+  },
+  turnpath: {
+    turnPlace: '曲がる場所と向きはどれですか？',
+    turnArrows: '交差点で、進む方向ごとに使う車線の指定がありますか？',
+    turnStreet: '右折する手前の道路は一方通行ですか？',
+  },
+  laneassist: {
+    followMove: '前の車は何のために進路を変えようとしていますか？',
+    followSign: '前の車は手や方向指示器で合図しましたか？',
+    followAbrupt: '譲るには後ろの車が急に速度や方向を変える必要がありますか？',
+  },
   penrelief: {
     reliefClass: '調べたい月の国民年金の加入・納付状況はどれですか？',
     reliefAge: 'その月の末日時点では何歳でしたか？',

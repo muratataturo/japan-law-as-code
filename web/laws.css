@@ -1121,3 +1121,92 @@
 .licence-fees tr > * + * {
   border-left: 1px solid var(--fine);
 }
+
+/* 道路交通法施行令21条。狭い画面では、動作と各列を対にして読める。 */
+.indicator-frame {
+  container-type: inline-size;
+}
+.indicator-table-tools {
+  display: none;
+  gap: 6px 14px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.indicator-table-tools [role='group'] {
+  display: flex;
+  gap: 6px;
+}
+.indicator-table-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: white;
+  color: var(--deep);
+  padding: 6px 8px;
+  border-radius: 9px;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 630;
+}
+.indicator-table-tools button:hover {
+  background: #eff6f0;
+}
+.statute-grid.indicator-table table {
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.statute-grid.indicator-table tr > :first-child {
+  width: 9.5em;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  box-shadow: 1px 0 var(--line);
+}
+.statute-grid.indicator-table tbody th {
+  background: #f1f6f0;
+  font-weight: 650;
+}
+.statute-grid.indicator-table tr > td:nth-child(2) {
+  width: auto;
+  color: inherit;
+  font-weight: 520;
+}
+.statute-grid.indicator-table thead tr > th:last-child,
+.statute-grid.indicator-table tr > td:nth-child(3) {
+  width: 40%;
+  border-left: 1px solid var(--line);
+}
+.statute-grid.indicator-table tr > td:nth-child(3) {
+  background: #fafcf9;
+}
+@container (max-width: 490px) {
+  .indicator-table-tools {
+    display: flex;
+  }
+  .statute-grid.indicator-table table {
+    min-width: max(28em, calc(200cqi - 6.5em));
+  }
+  .statute-grid.indicator-table tr > :first-child {
+    width: 6.5em;
+  }
+  .statute-grid.indicator-table thead tr > th:last-child,
+  .statute-grid.indicator-table tr > td:nth-child(3) {
+    width: calc(50% - 3.25em);
+  }
+}
+@media print {
+  .indicator-table-tools {
+    display: none;
+  }
+  .statute-grid.indicator-table table {
+    min-width: 0;
+    width: 100%;
+  }
+  .statute-grid.indicator-table tr > :first-child {
+    position: static;
+  }
+}

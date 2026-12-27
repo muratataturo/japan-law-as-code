@@ -163,6 +163,36 @@ for (const { rows: group, range } of batches([...provisionIndex().paragraphs], 2
           }
           await checkA11y(page)
         }
+        if (key === 'trafficOrder.21.1' || key === 'trafficOrder.21.2') {
+          const regular = key.endsWith('.1')
+          const grid = page.getByRole('region', { name: c.label + 'の表', exact: true })
+          await expect(grid.locator('thead th')).toHaveText([
+            '合図を行う場合',
+            '合図を行う時期',
+            '合図の方法',
+          ])
+          await expect(grid.locator('tbody tr')).toHaveCount(regular ? 6 : 3)
+          await expect(grid.locator('td[rowspan="2"]')).toHaveCount(regular ? 2 : 0)
+          if (regular) {
+            await expect(grid.locator('td[rowspan="2"]').first()).toHaveAttribute(
+              'headers',
+              'road-signal-col-2 road-signal-row-0 road-signal-row-1',
+            )
+            await expect(grid.locator('td[rowspan="2"]').last()).toHaveAttribute(
+              'headers',
+              'road-signal-col-2 road-signal-row-2 road-signal-row-3',
+            )
+          }
+          const first = grid.locator('tbody th').first()
+          const position = async () => Math.round((await first.boundingBox())!.x)
+          const before = await position()
+          await page.getByRole('button', { name: '方法を見る', exact: true }).click()
+          await expect.poll(() => grid.evaluate((el) => el.scrollLeft)).toBeGreaterThan(5)
+          expect(await position()).toBe(before)
+          await page.getByRole('button', { name: '時期を見る', exact: true }).click()
+          await expect.poll(() => grid.evaluate((el) => el.scrollLeft)).toBe(0)
+          await checkA11y(page)
+        }
         if (key === 'pension.87.3') {
           await expect(page.locator('.statute-text thead th')).toHaveText(['対象月', '改定率を掛ける前の額'])
           await expect(page.locator('.statute-text tbody tr')).toHaveCount(14)

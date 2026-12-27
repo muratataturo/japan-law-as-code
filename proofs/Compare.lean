@@ -652,6 +652,30 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareManoeuvres : IO Unit := do
+  for t in [:6] do
+    emit "sigturn" [t, turnSideCode t, turnBaseCode t, turnMetres t]
+  for d in [:4] do
+    emit "siglane" [d, shiftSideCode d, shiftSeconds d]
+    emit "siground" [d, ringSide d, ringMoment d]
+  for t in [:7] do
+    emit "siglamp" [t, lampCode t, lampMoment t]
+  for v in [1:121] do
+    emit "sigscale" [v, signalDistance v, signalTravelTime v, signalRelation v]
+  for p in [:3] do
+    for d in [:(if p = 0 then 3 else 1)] do
+      for l in [:(if p + d = 0 then 6 else 1)] do
+        for x in [:(if p + d = 0 ∧ l < 2 then 5 else 1)] do
+          emit "lanechange" [p,d,l,x,laneRestriction p d l x]
+  for t in [:6] do
+    for a in [:(if t < 2 then 3 else 1)] do
+      for s in [:(if (t = 1 ∧ a = 0) ∨ t = 3 then 3 else 1)] do
+        emit "turnpath" [t,a,s,turnApproach t a s,turnCourse t a s]
+  for m in [:5] do
+    for s in [:(if m < 3 then 3 else 1)] do
+      for a in [:(if m < 3 ∧ s = 0 then 3 else 1)] do
+        emit "laneassist" [m,s,a,followerDuty m s a]
+
 def comparePensionRelief : IO Unit := do
   for c in [:6] do
     for a in [:(if c = 0 then 4 else 1)] do
@@ -893,6 +917,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareManoeuvres
   comparePensionRelief
   compareLoss
   compareTaito

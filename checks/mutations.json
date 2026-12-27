@@ -1,5 +1,3843 @@
 [
   {
+    "file": "manoeuvres",
+    "title": "距離30mと時間3秒を混同",
+    "before": "metres: 30",
+    "after": "metres: 3",
+    "caught": [
+      "sigturn-left",
+      "sigturn-right",
+      "sigturn-lot-left",
+      "sigturn-lot-right",
+      "sigturn-uturn"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "metres",
+            "expected": 30,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "sigturn-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "metres",
+            "expected": 30,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "sigturn-lot-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "metres",
+            "expected": 30,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "sigturn-lot-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "metres",
+            "expected": 30,
+            "actual": 3
+          }
+        ]
+      },
+      {
+        "id": "sigturn-uturn",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "metres",
+            "expected": 30,
+            "actual": 3
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "右左折の方向を入れ替える",
+    "before": "side: left ? 'left' : 'right'",
+    "after": "side: left ? 'right' : 'left'",
+    "caught": [
+      "sigturn-left",
+      "sigturn-right",
+      "sigturn-lot-left",
+      "sigturn-lot-right",
+      "sigturn-uturn"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-lot-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-lot-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-uturn",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "通常の交差点で側端を使わない",
+    "before": "origin: cross ? 'edge'",
+    "after": "origin: cross ? 'place'",
+    "caught": [
+      "sigturn-left",
+      "sigturn-right"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "origin",
+            "expected": "edge",
+            "actual": "place"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "origin",
+            "expected": "edge",
+            "actual": "place"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "転回の起点を外す",
+    "before": "t === 'uturn' ? 'return'",
+    "after": "t === 'uturn' ? 'place'",
+    "caught": [
+      "sigturn-uturn"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-uturn",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "origin",
+            "expected": "return",
+            "actual": "place"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "道路外への右左折で交差点の側端を使う",
+    "before": "t === 'uturn' ? 'return' : 'place'",
+    "after": "t === 'uturn' ? 'return' : 'edge'",
+    "caught": [
+      "sigturn-lot-left",
+      "sigturn-lot-right"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-lot-left",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "origin",
+            "expected": "place",
+            "actual": "edge"
+          }
+        ]
+      },
+      {
+        "id": "sigturn-lot-right",
+        "rule": "sigturn",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "origin",
+            "expected": "place",
+            "actual": "edge"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "不明な動作で右折の距離を返す",
+    "before": "if (t === 'other')\n      return review('場所と動作",
+    "after": "if (false)\n      return review('場所と動作",
+    "caught": [
+      "sigturn-uncertain"
+    ],
+    "differences": [
+      {
+        "id": "sigturn-uncertain",
+        "rule": "sigturn",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "変更の時期を30秒前にする",
+    "before": "seconds: 3",
+    "after": "seconds: 30",
+    "caught": [
+      "siglane-left",
+      "siglane-right",
+      "siglane-either"
+    ],
+    "differences": [
+      {
+        "id": "siglane-left",
+        "rule": "siglane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "seconds",
+            "expected": 3,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "siglane-right",
+        "rule": "siglane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "seconds",
+            "expected": 3,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "siglane-either",
+        "rule": "siglane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "seconds",
+            "expected": 3,
+            "actual": 30
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "常に左への変更とみなす",
+    "before": "side: l,",
+    "after": "side: 'left',",
+    "caught": [
+      "siglane-right",
+      "siglane-either"
+    ],
+    "differences": [
+      {
+        "id": "siglane-right",
+        "rule": "siglane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "siglane-either",
+        "rule": "siglane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "either",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "動作の区別を確かめず3秒を断定",
+    "before": "if (l === 'other')\n      return review('同じ向き",
+    "after": "if (false)\n      return review('同じ向き",
+    "caught": [
+      "siglane-unsure"
+    ],
+    "differences": [
+      {
+        "id": "siglane-unsure",
+        "rule": "siglane",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "環状交差点から出る合図を右にする",
+    "before": "side: 'left', moment: e",
+    "after": "side: 'right', moment: e",
+    "caught": [
+      "siground-first",
+      "siground-later",
+      "siground-both"
+    ],
+    "differences": [
+      {
+        "id": "siground-first",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "siground-later",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "siground-both",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "最初の出口でも前の出口を待つ",
+    "before": "moment: e }",
+    "after": "moment: 'later' }",
+    "caught": [
+      "siground-first",
+      "siground-both"
+    ],
+    "differences": [
+      {
+        "id": "siground-first",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "first",
+            "actual": "later"
+          }
+        ]
+      },
+      {
+        "id": "siground-both",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "both",
+            "actual": "later"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "出口を問わず進入時に合図",
+    "before": "moment: e }",
+    "after": "moment: 'first' }",
+    "caught": [
+      "siground-later",
+      "siground-both"
+    ],
+    "differences": [
+      {
+        "id": "siground-later",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "later",
+            "actual": "first"
+          }
+        ]
+      },
+      {
+        "id": "siground-both",
+        "rule": "siground",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "both",
+            "actual": "first"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "環状交差点か未確認で時期を決める",
+    "before": "if (e === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "siground-rotary"
+    ],
+    "differences": [
+      {
+        "id": "siground-rotary",
+        "rule": "siground",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "右の手信号を左右逆にする",
+    "before": "lamp = t === 'right'",
+    "after": "lamp = t === 'left'",
+    "caught": [
+      "siglamp-left",
+      "siglamp-right"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-left",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-right",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "環状交差点の出口用の合図をなくす",
+    "before": "exit = t === 'exit'",
+    "after": "exit = false",
+    "caught": [
+      "siglamp-exit"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-exit",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "left",
+            "actual": "brake"
+          },
+          {
+            "key": "moment",
+            "expected": "exit",
+            "actual": "action"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "後退を停止として制動灯を割り当て",
+    "before": "reverse = t === 'back'",
+    "after": "reverse = false",
+    "caught": [
+      "siglamp-back"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-back",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "reverse",
+            "actual": "brake"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "停止と徐行の合図に方向指示器を使う",
+    "before": "reverse ? 'reverse' : 'brake'",
+    "after": "reverse ? 'reverse' : 'left'",
+    "caught": [
+      "siglamp-brake",
+      "siglamp-slow"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-brake",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "brake",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-slow",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lamp",
+            "expected": "brake",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "環状交差点の出口で合図を出す時期が遅い",
+    "before": "moment: exit ? 'exit'",
+    "after": "moment: exit ? 'action'",
+    "caught": [
+      "siglamp-exit"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-exit",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "exit",
+            "actual": "action"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "徐行の時期と右左折の時期を入れ替える",
+    "before": "lateral ? 'turnOrLane' : 'action'",
+    "after": "lateral ? 'action' : 'turnOrLane'",
+    "caught": [
+      "siglamp-left",
+      "siglamp-right",
+      "siglamp-brake",
+      "siglamp-slow",
+      "siglamp-back"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-left",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "turnOrLane",
+            "actual": "action"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-right",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "turnOrLane",
+            "actual": "action"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-brake",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "action",
+            "actual": "turnOrLane"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-slow",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "action",
+            "actual": "turnOrLane"
+          }
+        ]
+      },
+      {
+        "id": "siglamp-back",
+        "rule": "siglamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "moment",
+            "expected": "action",
+            "actual": "turnOrLane"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "不明な動作で制動灯を返す",
+    "before": "if (t === 'other') return review('運転する",
+    "after": "if (false) return review('運転する",
+    "caught": [
+      "siglamp-unknown"
+    ],
+    "differences": [
+      {
+        "id": "siglamp-unknown",
+        "rule": "siglamp",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "進んだ距離を切り捨て",
+    "before": "50 * speed + 3",
+    "after": "50 * speed",
+    "caught": [
+      "sigscale-v2",
+      "sigscale-v5",
+      "sigscale-v20",
+      "sigscale-v35",
+      "sigscale-v38",
+      "sigscale-v50",
+      "sigscale-v65",
+      "sigscale-v80",
+      "sigscale-v95",
+      "sigscale-v110",
+      "sigscale-v119"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v2",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 17,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v5",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 42,
+            "actual": 41
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v20",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 167,
+            "actual": 166
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v35",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 292,
+            "actual": 291
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v38",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 317,
+            "actual": 316
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v50",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 417,
+            "actual": 416
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v65",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 542,
+            "actual": 541
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v80",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 667,
+            "actual": 666
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v95",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 792,
+            "actual": 791
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v110",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 917,
+            "actual": 916
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v119",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 992,
+            "actual": 991
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "時速と秒速を誤換算",
+    "before": "(50 * speed + 3) / 6",
+    "after": "(50 * speed + 3) / 5",
+    "caught": [
+      "sigscale-v1",
+      "sigscale-v2",
+      "sigscale-v3",
+      "sigscale-v5",
+      "sigscale-v6",
+      "sigscale-v9",
+      "sigscale-v10",
+      "sigscale-v12",
+      "sigscale-v15",
+      "sigscale-v18",
+      "sigscale-v20",
+      "sigscale-v25",
+      "sigscale-v30",
+      "sigscale-v33",
+      "sigscale-v34",
+      "sigscale-v35",
+      "sigscale-v36",
+      "sigscale-v37",
+      "sigscale-v38",
+      "sigscale-v40",
+      "sigscale-v45",
+      "sigscale-v48",
+      "sigscale-v50",
+      "sigscale-v55",
+      "sigscale-v60",
+      "sigscale-v65",
+      "sigscale-v70",
+      "sigscale-v72",
+      "sigscale-v75",
+      "sigscale-v80",
+      "sigscale-v85",
+      "sigscale-v90",
+      "sigscale-v95",
+      "sigscale-v99",
+      "sigscale-v100",
+      "sigscale-v108",
+      "sigscale-v110",
+      "sigscale-v118",
+      "sigscale-v119",
+      "sigscale-v120"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v1",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 8,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v2",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 17,
+            "actual": 20
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v3",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 25,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v5",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 42,
+            "actual": 50
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v6",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 50,
+            "actual": 60
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v9",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 75,
+            "actual": 90
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v10",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 83,
+            "actual": 100
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v12",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 100,
+            "actual": 120
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v15",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 125,
+            "actual": 150
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v18",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 150,
+            "actual": 180
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v20",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 167,
+            "actual": 200
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v25",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 208,
+            "actual": 250
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v30",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 250,
+            "actual": 300
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v33",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 275,
+            "actual": 330
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v34",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 283,
+            "actual": 340
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v35",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 292,
+            "actual": 350
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v36",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 300,
+            "actual": 360
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v37",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 308,
+            "actual": 370
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v38",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 317,
+            "actual": 380
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v40",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 333,
+            "actual": 400
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v45",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 375,
+            "actual": 450
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v48",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 400,
+            "actual": 480
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v50",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 417,
+            "actual": 500
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v55",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 458,
+            "actual": 550
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v60",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 500,
+            "actual": 600
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v65",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 542,
+            "actual": 650
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v70",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 583,
+            "actual": 700
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v72",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 600,
+            "actual": 720
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v75",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 625,
+            "actual": 750
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v80",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 667,
+            "actual": 800
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v85",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 708,
+            "actual": 850
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v90",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 750,
+            "actual": 900
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v95",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 792,
+            "actual": 950
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v99",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 825,
+            "actual": 990
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v100",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 833,
+            "actual": 1000
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v108",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 900,
+            "actual": 1080
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v110",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 917,
+            "actual": 1100
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v118",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 983,
+            "actual": 1180
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v119",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 992,
+            "actual": 1190
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v120",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 1000,
+            "actual": 1200
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "所要時間の中央で繰り下げ",
+    "before": "2160 + speed",
+    "after": "2160 + speed - 1",
+    "caught": [
+      "sigscale-v48",
+      "sigscale-v80"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v48",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 23,
+            "actual": 22
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v80",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 14,
+            "actual": 13
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "所要時間を切り捨て",
+    "before": "2160 + speed",
+    "after": "2160",
+    "caught": [
+      "sigscale-v33",
+      "sigscale-v34",
+      "sigscale-v35",
+      "sigscale-v48",
+      "sigscale-v50",
+      "sigscale-v55",
+      "sigscale-v65",
+      "sigscale-v80",
+      "sigscale-v85",
+      "sigscale-v99",
+      "sigscale-v100",
+      "sigscale-v110"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v33",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 33,
+            "actual": 32
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v34",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 32,
+            "actual": 31
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v35",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 31,
+            "actual": 30
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v48",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 23,
+            "actual": 22
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v50",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 22,
+            "actual": 21
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v55",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 20,
+            "actual": 19
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v65",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 17,
+            "actual": 16
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v80",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 14,
+            "actual": 13
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v85",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 13,
+            "actual": 12
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v99",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 11,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v100",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 11,
+            "actual": 10
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v110",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "timeTenths",
+            "expected": 10,
+            "actual": 9
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "距離が同じになる速度を誤る",
+    "before": "speed === 36",
+    "after": "speed === 35",
+    "caught": [
+      "sigscale-v35",
+      "sigscale-v36"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v35",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "equal"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v36",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "equal",
+            "actual": "longer"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "3秒で30m以上進む速度を逆転",
+    "before": "speed < 36 ? 'shorter'",
+    "after": "speed > 36 ? 'shorter'",
+    "caught": [
+      "sigscale-v1",
+      "sigscale-v2",
+      "sigscale-v3",
+      "sigscale-v5",
+      "sigscale-v6",
+      "sigscale-v9",
+      "sigscale-v10",
+      "sigscale-v12",
+      "sigscale-v15",
+      "sigscale-v18",
+      "sigscale-v20",
+      "sigscale-v25",
+      "sigscale-v30",
+      "sigscale-v33",
+      "sigscale-v34",
+      "sigscale-v35",
+      "sigscale-v37",
+      "sigscale-v38",
+      "sigscale-v40",
+      "sigscale-v45",
+      "sigscale-v48",
+      "sigscale-v50",
+      "sigscale-v55",
+      "sigscale-v60",
+      "sigscale-v65",
+      "sigscale-v70",
+      "sigscale-v72",
+      "sigscale-v75",
+      "sigscale-v80",
+      "sigscale-v85",
+      "sigscale-v90",
+      "sigscale-v95",
+      "sigscale-v99",
+      "sigscale-v100",
+      "sigscale-v108",
+      "sigscale-v110",
+      "sigscale-v118",
+      "sigscale-v119",
+      "sigscale-v120"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v1",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v2",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v3",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v5",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v6",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v9",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v10",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v12",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v15",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v18",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v20",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v25",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v30",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v33",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v34",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v35",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": "longer"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v37",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v38",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v40",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v45",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v48",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v50",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v55",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v60",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v65",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v70",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v72",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v75",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v80",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v85",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v90",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v95",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v99",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v100",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v108",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v110",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v118",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v119",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      },
+      {
+        "id": "sigscale-v120",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "relation",
+            "expected": "longer",
+            "actual": "shorter"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "仮定速度の下限を2に引き上げ",
+    "before": "'km/h',\n      1,",
+    "after": "'km/h',\n      2,",
+    "caught": [
+      "sigscale-v1"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-v1",
+        "rule": "sigscale",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "distanceTenths",
+            "expected": 8,
+            "actual": null
+          },
+          {
+            "key": "timeTenths",
+            "expected": 1080,
+            "actual": null
+          },
+          {
+            "key": "relation",
+            "expected": "shorter",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "時速121kmを範囲に含める",
+    "before": "120,\n      '止まって",
+    "after": "121,\n      '止まって",
+    "caught": [
+      "sigscale-excess"
+    ],
+    "differences": [
+      {
+        "id": "sigscale-excess",
+        "rule": "sigscale",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "みだりな進路変更を見落とす",
+    "before": "if (p === 'idle')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-idle"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-idle",
+        "rule": "lanechange",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "idle",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "必要性が不明でも判断",
+    "before": "if (p === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-purpose"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-purpose",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "後方の急な操作のおそれを無視",
+    "before": "if (d === 'danger')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-unsafe"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-unsafe",
+        "rule": "lanechange",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "danger",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "後続の状況が未確認でも判断",
+    "before": "if (d === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-uncertain"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-uncertain",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "規制なしを禁止標示ありとみなす",
+    "before": "if (l === 'none')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-clear"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-clear",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "clear",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "注意喚起の表示で規制を確定",
+    "before": "if (l === 'ahead')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-ahead"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-ahead",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "中央線を同方向の帯の境界と混同",
+    "before": "if (l === 'center')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-center"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-center",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "禁止標示の例外を確認せずに適用",
+    "before": "if (x === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-yellow-check",
+      "lanechange-parallel-check"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-yellow-check",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "lanechange-parallel-check",
+        "rule": "lanechange",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "通常の右折準備を標示の例外にする",
+    "before": "if (x === 'normal')",
+    "after": "if (false)",
+    "caught": [
+      "lanechange-yellow-normal",
+      "lanechange-parallel-normal"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-yellow-normal",
+        "rule": "lanechange",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "line",
+            "actual": "normal"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-parallel-normal",
+        "rule": "lanechange",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "line",
+            "actual": "normal"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "緊急車と復帰を通行不能にまとめる",
+    "before": "reason: x!",
+    "after": "reason: 'blocked'",
+    "caught": [
+      "lanechange-yellow-emergency",
+      "lanechange-yellow-return",
+      "lanechange-parallel-emergency",
+      "lanechange-parallel-return"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-yellow-emergency",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "yield",
+            "actual": "blocked"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-yellow-return",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "return",
+            "actual": "blocked"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-parallel-emergency",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "yield",
+            "actual": "blocked"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-parallel-return",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "return",
+            "actual": "blocked"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "通行不能を通行区分への復帰と混同",
+    "before": "reason: x!",
+    "after": "reason: 'return'",
+    "caught": [
+      "lanechange-yellow-works",
+      "lanechange-yellow-emergency",
+      "lanechange-parallel-works",
+      "lanechange-parallel-emergency"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-yellow-works",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "blocked",
+            "actual": "return"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-yellow-emergency",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "yield",
+            "actual": "return"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-parallel-works",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "blocked",
+            "actual": "return"
+          }
+        ]
+      },
+      {
+        "id": "lanechange-parallel-emergency",
+        "rule": "lanechange",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "reason",
+            "expected": "yield",
+            "actual": "return"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "黄白二重の自車側が黄でも例外を聞かない",
+    "before": "if (l && l !== 'yellow' && l !== 'parallel')",
+    "after": "if (l && l !== 'yellow')",
+    "caught": [
+      "lanechange-no-parallel"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-no-parallel",
+        "rule": "lanechange",
+        "status": {
+          "expected": "missing",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "変更理由を訂正した後の古い回答を許す",
+    "before": "(p !== 'reason' && (d || l || x))",
+    "after": "false",
+    "caught": [
+      "lanechange-old-purpose"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-old-purpose",
+        "rule": "lanechange",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "後続車の危険に変更した後の古い回答を許す",
+    "before": "(d !== 'clear' && (l || x))",
+    "after": "false",
+    "caught": [
+      "lanechange-old-line"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-old-line",
+        "rule": "lanechange",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "禁止標示なしと標示の例外を同時に許す",
+    "before": "(l !== 'yellow' && l !== 'parallel' && x)",
+    "after": "false",
+    "caught": [
+      "lanechange-old-exception"
+    ],
+    "differences": [
+      {
+        "id": "lanechange-old-exception",
+        "rule": "lanechange",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "環状交差点を道路外への右折と混同",
+    "before": "if (t === 'circle')",
+    "after": "if (false)",
+    "caught": [
+      "turnpath-round"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-round",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "left",
+            "actual": "middle"
+          },
+          {
+            "key": "path",
+            "expected": "circle",
+            "actual": "exit"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "指定通行区分を無視",
+    "before": "if (a === 'arrows')",
+    "after": "if (false)",
+    "caught": [
+      "turnpath-left-arrows",
+      "turnpath-right-arrows"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-left-arrows",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "marked",
+            "actual": "left"
+          },
+          {
+            "key": "path",
+            "expected": "marked",
+            "actual": "edge"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-right-arrows",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "marked",
+            "actual": "middle"
+          },
+          {
+            "key": "path",
+            "expected": "marked",
+            "actual": "near"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "指定の有無が不明でも寄せる位置を確定",
+    "before": "if (a === 'other') return review('進行方向",
+    "after": "if (false) return review('進行方向",
+    "caught": [
+      "turnpath-left-unsure",
+      "turnpath-right-unsure"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-left-unsure",
+        "rule": "turnpath",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "turnpath-right-unsure",
+        "rule": "turnpath",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "一方通行の確認を省く",
+    "before": "if (s === 'other') return review('右折",
+    "after": "if (false) return review('右折",
+    "caught": [
+      "turnpath-unknown-street",
+      "turnpath-unknown-out"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-unknown-street",
+        "rule": "turnpath",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "turnpath-unknown-out",
+        "rule": "turnpath",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "一方通行でも中央寄せ",
+    "before": "s === 'one' ? 'right' : 'middle'",
+    "after": "s === 'one' ? 'middle' : 'right'",
+    "caught": [
+      "turnpath-two",
+      "turnpath-one",
+      "turnpath-exit-two",
+      "turnpath-exit-one"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-two",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "middle",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-one",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "right",
+            "actual": "middle"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-exit-two",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "middle",
+            "actual": "right"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-exit-one",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "right",
+            "actual": "middle"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "道路外への右折でも左端沿いに進む",
+    "before": "path = !cross ? 'exit'",
+    "after": "path = !cross ? 'edge'",
+    "caught": [
+      "turnpath-exit-left",
+      "turnpath-exit-two",
+      "turnpath-exit-one"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-exit-left",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exit",
+            "actual": "edge"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-exit-two",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exit",
+            "actual": "edge"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-exit-one",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "exit",
+            "actual": "edge"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "交差点中心の直近の条件を取り違える",
+    "before": "s === 'one' ? 'inside' : 'near'",
+    "after": "s === 'one' ? 'near' : 'inside'",
+    "caught": [
+      "turnpath-two",
+      "turnpath-one"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-two",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "near",
+            "actual": "inside"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-one",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "path",
+            "expected": "inside",
+            "actual": "near"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "指定に関係なく左端に寄る",
+    "before": "approach: 'marked', path: 'marked'",
+    "after": "approach: 'left', path: 'marked'",
+    "caught": [
+      "turnpath-left-arrows",
+      "turnpath-right-arrows"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-left-arrows",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "marked",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "turnpath-right-arrows",
+        "rule": "turnpath",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "approach",
+            "expected": "marked",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "交差点外に残った通行区分の入力を許す",
+    "before": "(!cross && a)",
+    "after": "false",
+    "caught": [
+      "turnpath-old-arrows"
+    ],
+    "differences": [
+      {
+        "id": "turnpath-old-arrows",
+        "rule": "turnpath",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "通常の車線変更で妨害禁止を断定",
+    "before": "if (m === 'ordinary')",
+    "after": "if (false)",
+    "caught": [
+      "laneassist-ordinary"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-ordinary",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "ordinary",
+            "actual": "protect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "前車の行動が不明なのに義務を断定",
+    "before": "if (m === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "laneassist-move"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-move",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "合図要件を省く",
+    "before": "if (s === 'none')",
+    "after": "if (false)",
+    "caught": [
+      "laneassist-cross-none",
+      "laneassist-exit-none",
+      "laneassist-arrow-none"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-cross-none",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "none",
+            "actual": "protect"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-exit-none",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "none",
+            "actual": "protect"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-arrow-none",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "none",
+            "actual": "protect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "合図の有無を確認しない",
+    "before": "if (s === 'other') return review('ウインカー",
+    "after": "if (false) return review('ウインカー",
+    "caught": [
+      "laneassist-cross-unknown",
+      "laneassist-exit-unknown",
+      "laneassist-arrow-unknown"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-cross-unknown",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "laneassist-exit-unknown",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "laneassist-arrow-unknown",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "急操作の例外を無視",
+    "before": "if (a === 'yes')",
+    "after": "if (false)",
+    "caught": [
+      "laneassist-cross-abrupt",
+      "laneassist-exit-abrupt",
+      "laneassist-arrow-abrupt"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-cross-abrupt",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "abrupt",
+            "actual": "protect"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-exit-abrupt",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "abrupt",
+            "actual": "protect"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-arrow-abrupt",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "abrupt",
+            "actual": "protect"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "後続車の操作が不明でも義務を断定",
+    "before": "if (a === 'other') return review('進路を",
+    "after": "if (false) return review('進路を",
+    "caught": [
+      "laneassist-cross-brake",
+      "laneassist-exit-brake",
+      "laneassist-arrow-brake"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-cross-brake",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "laneassist-exit-brake",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "laneassist-arrow-brake",
+        "rule": "laneassist",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "合図して寄る前車に通常の車線変更を適用",
+    "before": "duty: 'protect'",
+    "after": "duty: 'ordinary'",
+    "caught": [
+      "laneassist-cross-seen",
+      "laneassist-exit-seen",
+      "laneassist-arrow-seen"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-cross-seen",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "protect",
+            "actual": "ordinary"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-exit-seen",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "protect",
+            "actual": "ordinary"
+          }
+        ]
+      },
+      {
+        "id": "laneassist-arrow-seen",
+        "rule": "laneassist",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "duty",
+            "expected": "protect",
+            "actual": "ordinary"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "manoeuvres",
+    "title": "合図の有無を変えた後の古い急操作の情報を許す",
+    "before": "(s !== 'seen' && a)",
+    "after": "false",
+    "caught": [
+      "laneassist-old-operation"
+    ],
+    "differences": [
+      {
+        "id": "laneassist-old-operation",
+        "rule": "laneassist",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
     "file": "pension-relief",
     "title": "納付済みの月を含める",
     "before": "if (c === 'paid')",

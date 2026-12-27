@@ -1665,6 +1665,84 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'sigturn': {
+      equal(raw.length, 4)
+      const d = decide(kind, { indicatorTurn: ['left', 'right', 'outLeft', 'outRight', 'uturn', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.side, [undefined, 'left', 'right'][y])
+      equal(d.values.origin, [undefined, 'edge', 'place', 'return'][z])
+      equal(d.values.metres, u || undefined)
+      break
+    }
+    case 'siglane': {
+      equal(raw.length, 3)
+      const d = decide(kind, { signalLane: ['left', 'right', 'either', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.side, [undefined, 'left', 'right', 'either'][y])
+      equal(d.values.seconds, z || undefined)
+      break
+    }
+    case 'siground': {
+      equal(raw.length, 3)
+      const d = decide(kind, { ringExit: ['first', 'later', 'both', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.side, [undefined, 'left'][y])
+      equal(d.values.moment, [undefined, 'first', 'later', 'both'][z])
+      break
+    }
+    case 'siglamp': {
+      equal(raw.length, 3)
+      const d = decide(kind, { signalTask: ['left', 'right', 'exit', 'slow', 'stop', 'back', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.lamp, [undefined, 'left', 'right', 'brake', 'reverse'][y])
+      equal(d.values.moment, [undefined, 'turnOrLane', 'exit', 'action'][z])
+      break
+    }
+    case 'sigscale': {
+      equal(raw.length, 4)
+      const d = decide(kind, { signalSpeed: x })
+      equal(d.status, 'calculated')
+      equal(d.values.distanceTenths, y)
+      equal(d.values.timeTenths, z)
+      equal(d.values.relation, [undefined, 'shorter', 'equal', 'longer'][u])
+      break
+    }
+    case 'lanechange': {
+      equal(raw.length, 5)
+      const f: Facts = { lanePurpose: ['reason', 'idle', 'other'][x] }
+      if (x === 0) f.laneDanger = ['clear', 'danger', 'other'][y]
+      if (x === 0 && y === 0) {
+        f.laneLine = ['yellow', 'parallel', 'none', 'ahead', 'center', 'other'][z]
+        if (z < 2) f.laneException = ['normal', 'blocked', 'yield', 'return', 'other'][u]
+      }
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : v < 4 ? 'unmet' : 'calculated')
+      equal(d.values.reason, [undefined, 'idle', 'danger', 'line', 'clear', 'blocked', 'yield', 'return'][v])
+      break
+    }
+    case 'turnpath': {
+      equal(raw.length, 5)
+      const f: Facts = { turnPlace: ['left', 'right', 'outLeft', 'outRight', 'circle', 'other'][x] }
+      if (x < 2) f.turnArrows = ['plain', 'arrows', 'other'][y]
+      if (x === 3 || (x === 1 && y === 0)) f.turnStreet = ['two', 'one', 'other'][z]
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.approach, [undefined, 'left', 'middle', 'right', 'marked'][u])
+      equal(d.values.path, [undefined, 'edge', 'near', 'inside', 'exit', 'circle', 'marked'][v])
+      break
+    }
+    case 'laneassist': {
+      equal(raw.length, 4)
+      const f: Facts = { followMove: ['cross', 'exit', 'arrow', 'ordinary', 'other'][x] }
+      if (x < 3) {
+        f.followSign = ['seen', 'none', 'other'][y]
+        if (y === 0) f.followAbrupt = ['no', 'yes', 'other'][z]
+      }
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.duty, [undefined, 'protect', 'abrupt', 'none', 'ordinary'][u])
+      break
+    }
     case 'penrelief': {
       equal(raw.length, 7)
       const f: Facts = { reliefClass: ['first', 'study', 'paid', 'voluntary', 'employee', 'other'][x] }
@@ -3765,6 +3843,14 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.sigturn, 6)
+  assert.equal(counts.siglane, 4)
+  assert.equal(counts.siground, 4)
+  assert.equal(counts.siglamp, 7)
+  assert.equal(counts.sigscale, 120)
+  assert.equal(counts.lanechange, 18)
+  assert.equal(counts.turnpath, 14)
+  assert.equal(counts.laneassist, 17)
   assert.equal(counts.penrelief, 4 * 5 * 4 + 4 + 4)
   assert.equal(counts.penwindow, (6 * 365 + 2) * 2)
   assert.equal(counts.penyear, (306 + 365 + 365 + 181) * 2)

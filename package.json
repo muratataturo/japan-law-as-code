@@ -8,6 +8,7 @@
   },
   "scripts": {
     "sources:check": "node scripts/sources.ts && node scripts/transition.ts && node scripts/parking-table.ts && node scripts/garage-tables.ts",
+    "signals:verify": "node scripts/signals-verify.ts",
     "pension:verify": "node scripts/pension-verify.ts",
     "taito:verify": "node scripts/taito-verify.ts",
     "jobdaily:verify": "node scripts/check-basic-simulator.ts",

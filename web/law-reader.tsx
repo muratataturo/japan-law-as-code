@@ -1,6 +1,6 @@
 import { ParkingTable } from './parking-table.tsx'
 import { feeGroups, reductionGroups } from '../src/licence-fee-layout.ts'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   ArrowRight,
   ChevronRight,
@@ -222,9 +222,89 @@ function ResidentReadings({ label, cells }: { label: string; cells: string[][] }
   )
 }
 
+// 令21条の表の第3列。1項は左折と左への進路変更、右折等と
+// 右への進路変更がそれぞれ同じ方法を共有する。原文は一度だけ表示する。
+function SignalTable({ label, rows, ring }: { label: string; rows: string[][]; ring: boolean }) {
+  const grid = useRef<HTMLDivElement>(null)
+  const [headers, ...body] = rows
+  const spans = ring ? [1, 1, 1] : [2, 0, 2, 0, 1, 1]
+  if (
+    headers.length !== 3 ||
+    body.length !== spans.length ||
+    body.some((r, i) => r.length !== (spans[i] ? 3 : 2))
+  )
+    return <p>{rows.map((r) => r.join(' ｜ ')).join('\n')}</p>
+  const id = ring ? 'ring-signal' : 'road-signal'
+  function reveal(method: boolean) {
+    const target = grid.current
+    if (!target) return
+    target.scrollLeft = method ? target.scrollWidth : 0
+  }
+  return (
+    <div className="indicator-frame">
+      <div className="table-guide indicator-table-tools">
+        <span>表は左右にスクロールできます。</span>
+        <div role="group" aria-label="表の列に移動">
+          <button type="button" aria-controls={id} onClick={() => reveal(false)}>
+            <ChevronLeft size={15} aria-hidden />
+            時期を見る
+          </button>
+          <button type="button" aria-controls={id} onClick={() => reveal(true)}>
+            方法を見る
+            <ChevronRight size={15} aria-hidden />
+          </button>
+        </div>
+      </div>
+      <div
+        id={id}
+        ref={grid}
+        tabIndex={0}
+        className="statute-grid indicator-table"
+        role="region"
+        aria-label={label + 'の表'}
+      >
+        <table>
+          <thead>
+            <tr>
+              {headers.map((h, i) => (
+                <th key={i} id={id + '-col-' + i} scope="col">
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {body.map(([action, when, how], i) => {
+              const row = id + '-row-' + i
+              return (
+                <tr key={i}>
+                  <th id={row} scope="row">
+                    {action}
+                  </th>
+                  <td headers={id + '-col-1 ' + row}>{when}</td>
+                  {spans[i] > 0 && (
+                    <td
+                      rowSpan={spans[i]}
+                      headers={id + '-col-2 ' + row + (spans[i] === 2 ? ' ' + id + '-row-' + (i + 1) : '')}
+                    >
+                      {how}
+                    </td>
+                  )}
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+}
+
 function StatuteTable({ entry, lines }: { entry: IndexedParagraph; lines: string[] }) {
   const { key, label } = entry.citation
   const cells = lines.map((s) => s.split(' ｜ '))
+  if (key === 'trafficOrder.21.1' || key === 'trafficOrder.21.2')
+    return <SignalTable label={label} rows={cells} ring={key === 'trafficOrder.21.2'} />
   if (
     (key === 'resident.15_4.5' && cells.map((r) => r.length).join() === '3,3,3,3,3,3,3,3,3,2,2,2,3') ||
     (key === 'resident.20.5' && cells.map((r) => r.length).join() === '3,2,2,2,3,3,2,2,2,3,3,3,3')

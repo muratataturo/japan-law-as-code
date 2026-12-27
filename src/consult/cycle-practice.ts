@@ -127,7 +127,7 @@ export const cyclePractice = {
     limit:
       '一方通行の道路からは、できる限り道路の右側端に寄ります。対面信号に従い、直進・左折する対向車などの進行を妨げないようにします。環状交差点や原付、自転車の方法は別です。',
     refs: ['traffic.34.2', 'traffic.34.4', 'traffic.37.1', 'traffic.36.4'],
-    sources: ['cycleHandbook'],
+    sources: ['cycleHandbook', 'driversTurn'],
   },
   'car-lights': {
     title: '一般道の普通乗用車は、昼間も暗く視界が50m以下なら点灯します',

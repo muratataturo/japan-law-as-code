@@ -42,7 +42,7 @@ export const roadInfrastructure = {
     limit:
       '車両はあらかじめできる限り左端に寄り、交差点の側端に沿って徐行します。通行部分の指定があれば従います。駅前のロータリーなど、形だけで判断しないでください。',
     refs: ['traffic.4.3', 'traffic.35_2', 'traffic.37_2'],
-    sources: ['roadCircle'],
+    sources: ['roadCircle', 'driversCircle'],
   },
   'road-school': {
     title: '通学路は合同点検で危険な箇所を確認します',

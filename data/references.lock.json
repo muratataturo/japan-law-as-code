@@ -4684,14 +4684,40 @@
         "horn-point",
         "jamblock-jam",
         "junction-left",
+        "laneassist-exit-abrupt",
+        "laneassist-exit-seen",
+        "lanechange-clear",
+        "lanechange-parallel-normal",
+        "lanechange-unsafe",
+        "lanechange-yellow-normal",
         "lightphase-cycle",
         "nopark-garage",
         "nostop-crosswalk",
         "railstop-clear",
         "schoolbus-boarding",
         "sidebyside-forbidden",
+        "siglamp-back",
+        "siglamp-brake",
+        "siglamp-exit",
+        "siglamp-left",
+        "siglamp-right",
+        "siglamp-slow",
+        "siglane-either",
+        "siglane-left",
+        "siglane-right",
+        "sigturn-left",
+        "sigturn-lot-left",
+        "sigturn-lot-right",
+        "sigturn-right",
+        "sigturn-uturn",
         "slowzone-blind",
         "stopline-none",
+        "turnpath-exit-left",
+        "turnpath-exit-one",
+        "turnpath-exit-two",
+        "turnpath-left",
+        "turnpath-one",
+        "turnpath-two",
         "unmarked-crossing",
         "walkedge-path"
       ],
@@ -4708,15 +4734,23 @@
         "horn",
         "jamblock",
         "junction",
+        "laneassist",
+        "lanechange",
         "lightphase",
         "nopark",
         "nostop",
         "railstop",
         "schoolbus",
         "sidebyside",
+        "siglamp",
+        "siglane",
+        "siground",
+        "sigscale",
+        "sigturn",
         "slowzone",
         "speedlimit",
         "stopline",
+        "turnpath",
         "unmarked",
         "walkedge"
       ],
@@ -4729,8 +4763,11 @@
         "#page=47",
         "#page=48",
         "#page=51",
+        "#page=52",
         "#page=53",
+        "#page=54",
         "#page=55",
+        "#page=56",
         "#page=57",
         "#page=58",
         "#page=65",
@@ -5007,6 +5044,20 @@
       "bytes": 13429,
       "sha256": "90a63c197603b964930286d70e54a7bd8e0f5b07af652d6203909a13c60b410c",
       "htmlTitle": "マイナンバーカードと運転免許証の一体化・オンライン更新時講習｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/seibi2/kisei/mokuteki/shinnrohennkoukinnshi/shinnrohennkoukinnshi.html",
+      "examples": [
+        "lanechange-ahead"
+      ],
+      "rules": [
+        "lanechange"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 3813,
+      "sha256": "c40826ff929665349a10bd0284aad3807fa78ed29c5500cc4628485f441c6a04",
+      "htmlTitle": "規制標示「進路変更禁止」の注意喚起表示の新設について｜警察庁Webサイト"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/seibi2/shinsei-todokede/hokanbasyo-shinsei.html",
@@ -6684,6 +6735,20 @@
       "htmlTitle": "運転免許更新手続（70歳から74歳の方）／大阪府警本部"
     },
     {
+      "url": "https://www.police.pref.saga.jp/koutsu/jikoboshi/_6705.html",
+      "examples": [
+        "sigscale-v40",
+        "sigscale-v50",
+        "sigscale-v60"
+      ],
+      "rules": [],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21665,
+      "sha256": "b54f133d291c1a50793ea1b94813d6ae9e1b4bae5e25c015d7b142378182d9f6",
+      "htmlTitle": "追突事故を起こさないために ｜ 佐賀県警察本部"
+    },
+    {
       "url": "https://www.police.pref.wakayama.lg.jp/02_koutsu/driverslicense/maina_online/",
       "examples": [
         "lessonready-signature"
@@ -6803,6 +6868,24 @@
       "type": "application/pdf",
       "bytes": 143802,
       "sha256": "80561d0274a2c6a6ad483d1dc84cf62b380b8902bc4a89616bd5164c2b9b8d0f"
+    },
+    {
+      "url": "https://www.pref.nagano.lg.jp/police/anshin/koutsu/roundabout.html",
+      "examples": [
+        "siground-both",
+        "siground-first",
+        "siground-later",
+        "turnpath-round"
+      ],
+      "rules": [
+        "siground",
+        "turnpath"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 13781,
+      "sha256": "6f0bafef3308c7e1313addc7c832358f6e9740b1cff4c31fa4c3343191a1e058",
+      "htmlTitle": "環状交差点（ラウンドアバウト）の交通方法について／長野県警察"
     },
     {
       "url": "https://www.pref.niigata.lg.jp/site/kenkei/tetuzuki-syako-syako-top.html",

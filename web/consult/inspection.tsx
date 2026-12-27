@@ -56,11 +56,22 @@ function Outcome({ row, report }: { row: Trace; report: Inspection }) {
   return (
     <>
       <div className={'trace-outcome tone-' + row.status}>
-        <strong>{refused ? '入力を確定せず、修正を案内' : row.headline}</strong>
+        <strong>
+          {report.inactive
+            ? '画面では入力できない組み合わせ'
+            : refused
+              ? '入力を確定せず、修正を案内'
+              : row.headline}
+        </strong>
         <span role="status">
           <CheckCircle2 size={15} />
           {refused ? '入力検査が一致' : '判定ログが一致'}
         </span>
+        {report.inactive && (
+          <p>
+            回答に合わせて不要な欄が消えたところで、画面の操作を終了しました。別途、古い値を含む事例を判定コードに渡し、入力エラーになることを確認しました。
+          </p>
+        )}
         {refused && <p>{row.message}</p>}
         {incomplete && <p>未回答を空欄のまま残し、判定画面で情報不足を確認しました。</p>}
         {review && <p>この条件では自動で結論を出せないため、ここで質問を終えました。</p>}
@@ -83,6 +94,16 @@ function Outcome({ row, report }: { row: Trace; report: Inspection }) {
           </li>
         ))}
       </ol>
+      {report.inactive && (
+        <div className="trace-omitted" role="group" aria-label="画面に出なかった入力欄">
+          <b>事例にはあっても画面で入力できなかった値</b>
+          {report.inactive.map(({ label, value }) => (
+            <div key={label}>
+              {label}　<strong>{value}</strong>
+            </div>
+          ))}
+        </div>
+      )}
       {report.omitted.length > 0 && (
         <p className="trace-omitted">
           <b>聞かずに済んだ項目</b>
@@ -151,7 +172,9 @@ function TraceSheet({ item }: { item: (typeof items)[number] }) {
               収録時の質問順と、現在のコードで再現した回答を照合しました。
               {state.receipt
                 ? '判定ログは実際に回答した項目だけで再計算します。設例を含む公開ログとはハッシュが異なります。'
-                : '確定前に入力を止めたため、相談の判定ログはありません。'}
+                : state.inactive
+                  ? '画面で別の条件を確定しないため、相談の判定ログはありません。入力エラーの根拠は「事例の公開ログ」で確認できます。'
+                  : '確定前に入力を止めたため、相談の判定ログはありません。'}
             </p>
             {state.receipt && (
               <>

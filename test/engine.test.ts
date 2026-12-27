@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { unreachableInputs } from './inactive-cases.ts'
 import { engineId } from '../scripts/engine-id.ts'
 import { decide, rules, getRule } from '../src/registry.ts'
 import { examples } from '../src/examples/index.ts'
@@ -33,12 +34,30 @@ test('すべてのルールに通常の判定・情報不足・入力エラー�
   }
 })
 
-test('条件分岐で出ない欄を除いても、公開事例は同じ判定に到達できる', () => {
+test('分岐で出ない欄を除くと判定は変わらない。古い回答を混ぜた異常系は拒否し、除去後の結論も照合', () => {
+  const checked = new Set<string>()
   for (const e of examples) {
     const inactive = getRule(e.rule)!.inactive?.(e.facts) ?? []
     const active = Object.fromEntries(Object.entries(e.facts).filter(([key]) => !inactive.includes(key)))
-    assert.equal(decide(e.rule, active).status, e.status, e.id)
+    const clean = decide(e.rule, active)
+    const stale = unreachableInputs.get(e.id)
+    if (!stale) assert.equal(clean.status, e.status, e.id)
+    else {
+      checked.add(e.id)
+      assert.equal(e.status, 'invalid', e.id)
+      assert.deepEqual(
+        Object.keys(e.facts).filter((k) => inactive.includes(k)),
+        stale.hidden,
+        e.id,
+      )
+      const raw = decide(e.rule, e.facts)
+      assert.equal(raw.status, 'invalid', e.id)
+      assert.deepEqual(raw.values, {}, e.id)
+      assert.equal(clean.status, stale.status, e.id)
+      assert.deepEqual(clean.values, stale.values, e.id)
+    }
   }
+  assert.deepEqual(checked, new Set(unreachableInputs.keys()))
 })
 
 test('全設例は一意で、期待値・判定・条文が整合する', () => {

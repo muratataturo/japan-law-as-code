@@ -50,6 +50,7 @@ import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
+import { manoeuvreIds, manoeuvreRequests, parkingTurn } from '../../router/manoeuvres.ts'
 import { roadsideIds, roadsideRequests } from '../../router/roadside.ts'
 import { cargoIds, cargoRequests } from '../../router/cargo.ts'
 import { copiesIds, copiesRequests } from '../../router/copies.ts'
@@ -405,6 +406,27 @@ export function topicsFor(question: string): Intake {
     const hit = garage.get(id)
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
+  }
+  const movements = manoeuvreRequests(s)
+  if (
+    movements.has('laneassist') &&
+    topics.has('hardbrake') &&
+    !/急(?:停止|ブレーキ|減速).{0,15}(?:して|禁止|例外|違反|やむを得|かけ(?:た|ても|る)|踏|許)/.test(s)
+  ) {
+    topics.delete('hardbrake')
+    withheld.push('hardbrake')
+  }
+  for (const id of manoeuvreIds) {
+    const hit = movements.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  if (
+    movements.size &&
+    parkingTurn.test(s) &&
+    !/駐車と停車|駐停車|駐車禁止|駐車(でき|したい|して|になる|にあた)|停車|乗り降り|荷物を|荷下ろし/.test(s)
+  ) {
+    for (const id of ['nopark', 'stoptype']) if (topics.delete(id)) withheld.push(id)
   }
   const roadside = roadsideRequests(s)
   for (const id of roadsideIds) {
