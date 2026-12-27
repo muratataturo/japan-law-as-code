@@ -159,6 +159,22 @@ test('時間帯・灯火・路面の短文で回答できる。曖昧な否定�
     assert.equal(readReply(rule, key, {}, 'あとで').kind, 'skip')
   }
 })
+test('歩行者への水はねを防ぐ相談と、過去にかけた事実の否定を分ける', () => {
+  for (const q of [
+    '水たまりで歩行者に水をはねないための対策は？',
+    'ぬかるみで泥を飛ばさないためにどうすればよい？',
+    '水たまりで汚水をかけないようにする方法は？',
+  ]) {
+    assert.equal(fill(mud, q).sprayWhen, 'before', q)
+  }
+  for (const q of [
+    '昨日水たまりで歩行者に水をはねなかった。対策は必要？',
+    '水たまりで歩行者に水をはねていない場合は？',
+    '水たまりで人に水をかけないようにする対策をしたが昨日かかった。',
+  ]) {
+    assert.notEqual(fill(mud, q).sprayWhen, 'before', q)
+  }
+})
 test('視界・車道幅・光度で単位を分ける。ルーメンやワットは換算しない', () => {
   for (const [id, key, word, value] of [
     [drive, 'darkRange', '0.2km', 200],

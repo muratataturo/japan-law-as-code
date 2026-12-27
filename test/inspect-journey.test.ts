@@ -42,6 +42,22 @@ test('ブラウザで実行した複合相談の記録と、現在のコード�
   }
 })
 
+test('歩行者の状態は質問から読み取り、信号の有無だけを別に確認した記録を表示する', async () => {
+  const row = capture.rows.find((item) => item.id === 'light-walk')!
+  const result = await inspectJourney(row, engineId, consultId)
+  const walk = result.segment.find((s) => s.id === 'crossyield')!
+  assert.equal(walk.questionCount, 1)
+  assert.deepEqual(
+    walk.steps.map((s) => [s.label, s.via]),
+    [
+      ['横断歩道の歩行者', '質問から'],
+      ['横断歩道の信号と手信号', undefined],
+    ],
+  )
+  assert.match(walk.steps[0].value, /渡ろう|横断しよう/)
+  assert.equal(walk.steps[1].value, 'どちらもない')
+  assert.equal(new Set(walk.steps.map((s) => s.key)).size, 2)
+})
 test('内容・質問順・ハッシュ・版が異なるときは一致と表示できない', async () => {
   const ref = capture.rows.find((row) => row.turns[0].questions.length > 1)!
   assert.ok(ref)

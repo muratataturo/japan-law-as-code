@@ -1,3 +1,4 @@
+import { confirmCrossing } from '../src/consult/dialog.ts'
 import { journeys, parts, scenarioDigest } from './compound-journeys.ts'
 import { replayJourney } from './replay-journey.ts'
 import { digest } from '../src/receipt.ts'
@@ -36,7 +37,26 @@ export async function inspectJourney(row: Snapshot, engine: string, consult: str
     const base = { ...start.facts }
     const origin = Object.keys(entry.origins ?? {})
     for (const key of origin) base[key] = e.facts[key]
-    const steps = [...names.filter((k) => k in base), ...turn.questions].map((key) => {
+    const inferred = names.filter((k) => k in base)
+    const steps = [...inferred, ...turn.questions].map((key, index) => {
+      // The proposed state describes the pedestrian. A follow-up using
+      // the same field confirms the absence of traffic control.
+      if (key === 'state' && confirmCrossing(start) && turn.questions.includes(key)) {
+        if (index < inferred.length)
+          return {
+            key: 'state-proposal',
+            label: '横断歩道の歩行者',
+            value: formatValue(entryField(role, key, base), start.facts[key]),
+            via: '質問から',
+          }
+        base[key] = e.facts[key]
+        return {
+          key,
+          label: '横断歩道の信号と手信号',
+          value: e.facts[key] === 'review' ? '信号または手信号がある' : 'どちらもない',
+          via: undefined,
+        }
+      }
       const field = entryField(role, key, base)
       const source = entry.origins?.[key]
       const label = turn.questions.includes(key) ? promptFor(role, key, base) : field.label
