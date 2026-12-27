@@ -1,4 +1,5 @@
 import type { Guidance } from './guides.ts'
+import { offenceRequests, offenceContext, separateGap } from '../router/offences.ts'
 import { spacingRequests, spacingScope, gapWords } from '../router/spacing.ts'
 
 export const spacingGuides = {
@@ -85,8 +86,10 @@ export const spacingGuides = {
 
 export function spacingInformation(q: string) {
   const ids = new Set<keyof typeof spacingGuides>()
+  q = separateGap(q)?.distance ?? q
   if (!spacingScope(q)) return ids
   const r = spacingRequests(q)
+  for (const id of offenceContext(q, offenceRequests(q))) r.delete(id)
   if (gapWords.test(q) && r.size && (r.has('highgap') || r.has('followgap'))) {
     const time = /車間時間|[24二四何]秒/.test(q)
     if (time) ids.add('gap-time')

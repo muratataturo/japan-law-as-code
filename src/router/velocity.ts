@@ -32,8 +32,8 @@ export function velocityRequest(text: string) {
 }
 // If a distinct sentence asks about a following distance, do not treat
 // the reference speed for that question as a limit or a speed in a ticket.
-export function independentGap(text: string) {
-  if (!/(?:車間(?:距離|時間)?|前車との距離)/.test(text) || !velocityRequest(text)) return
+export function independentGap(text: string, requested: (s: string) => unknown = velocityRequest) {
+  if (!/(?:車間(?:距離|時間)?|前車との距離)/.test(text) || !requested(text)) return
   if (/負傷|死傷|事故|追突|あおられ|危険|被害|英訳|翻訳|取締|写真|過失|人身|補償/.test(text)) return
   const parts = text.split(/[。!?！？；;]|それと|それから/).filter(Boolean)
   const distance = parts.filter(
@@ -45,7 +45,7 @@ export function independentGap(text: string) {
   )
   if (distance.length !== 1) return
   const speed = parts.filter((p) => p !== distance[0]).join('。')
-  if (!velocityRequest(speed)) return
+  if (!requested(speed)) return
   return { distance: distance[0], speed }
 }
 export function speedContext(text: string) {

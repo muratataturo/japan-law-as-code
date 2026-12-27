@@ -229,6 +229,12 @@ function paymentFacts(id: string, q: string, dates: Facts): Facts {
     if (facts.loss && /まだ(?:納付)?期限内|現在(?:は)?(?:納付)?期限内/.test(q) && !/切れ|期限後|過ぎ/.test(q))
       facts.timing = 'in'
   }
+  // A tax in another sentence must neither erase an explicit ticket
+  // payment choice nor supply one when the ticket sentence is silent.
+  if (id === 'ticketpay' && /年金|住民税|相続|遺産|納税|住宅ローン|クレジット|保険料/.test(q)) {
+    const ticketParts = q.split(/[。!?;]+/).filter((s) => /(?:反則金|仮納付|本納付)/.test(s))
+    if (ticketParts.length) q = ticketParts.join('。')
+  }
   if (id === 'ticketpay' && !/年金|住民税|相続|遺産|納税|住宅ローン|クレジット|保険料/.test(q)) {
     const both = /仮納付(?:も|と|でも|、)本納付|本納付(?:も|と|でも|、)仮納付/.test(q)
     const kind = one(q, { pre: /仮納付/, full: /本納付|通告(?:書)?後/ })

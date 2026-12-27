@@ -1,0 +1,89 @@
+.rc-mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  color: #06645a;
+  background: #e7f4f1;
+  border-radius: 12px;
+  height: 40px;
+  width: 42px;
+  box-sizing: border-box;
+}
+.rc-mark:is(
+  [data-mark='red'],
+  [data-mark='flash'],
+  [data-mark='sigrate'],
+  [data-mark='sign'],
+  [data-mark='gate'],
+  [data-mark='rail'],
+  [data-mark='express']
+) {
+  background: #eef3fa;
+  color: #255483;
+}
+.rc-mark:is([data-mark='injury'], [data-mark='licence'], [data-mark='drink'], [data-mark='combined']) {
+  color: #954519;
+  background: #fff2df;
+}
+.rc-mark[data-mark='other'] {
+  color: #526271;
+  background: #ecf0f3;
+}
+.ask-options.picker-answers:has(.rc-mark) {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+}
+.ask-options.picker-answers button:has(.rc-mark) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 11px;
+  padding: 10px 12px;
+  align-items: center;
+  justify-items: start;
+  font-size: 0.94rem;
+  line-height: 1.42;
+  border-radius: 14px;
+  text-align: left;
+  color: #173a47;
+  border: 1px solid #c3d5d9;
+  background: white;
+  box-shadow: 0 2px 3px #133e5510;
+}
+.ask-options.picker-answers button:has(.rc-mark) > svg:last-child {
+  color: #467070;
+}
+.ask-options.picker-answers button:has(.rc-mark):is([aria-pressed='true'], :focus-visible) {
+  background: #e7f5f1;
+  color: #084d48;
+  border-color: #17776d;
+  box-shadow: inset 0 0 0 1px #17776d;
+}
+.ask-options.picker-answers button:has(.rc-mark[data-mark='plain']) {
+  border-color: #4a9388;
+  grid-column: 1 / -1;
+  background: #f3fbf8;
+}
+@media (hover: hover) {
+  .ask-options.picker-answers button:has(.rc-mark):hover {
+    border-color: #147567;
+    color: #084d48;
+    background: #f0f8f7;
+  }
+}
+@container (min-width:365px) {
+  .ask-options.picker-answers:has(.rc-mark) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ask-options.picker-answers button:has(.rc-mark):nth-child(odd):last-child {
+    grid-column: 1/-1;
+  }
+}
+@container (max-width:240px) {
+  .ask-options.picker-answers button:has(.rc-mark) {
+    gap: 8px;
+    padding: 8px;
+    font-size: 0.88rem;
+  }
+}

@@ -1,6 +1,9 @@
 // Recognise a sequence of several requested outcomes with a common salary.
 // The second tax in "所得税と住民税の申告" qualifies the return. Only an
 // explicit figure request or a new list item requests monetary estimates.
+// A company name and a worker's occupation can differ by one kana or kanji.
+export const employerAmount =
+  /(?:年収|年俸|年間売上|売上高?|給与収入)[はが:]*[0-9,.零〇一二三四五六七八九十百千万円億]+の(?:会社(?!員)|職場|勤め先|法人|勤務先)/
 const gross =
   /(?:年収|年俸|年間の?給与|給与収入|年間支給額)(?:が|は|の|:|額面|で)?[零一二三四五六七八九十百千万億〇\d]/
 const taxes =
@@ -8,7 +11,7 @@ const taxes =
 const monetary =
   /^(?:各々|それぞれ)?(?:の|は|を|も|が|、|,)?(?:各々の|それぞれの|それぞれ|両方の)?(?:金額|額|内訳|明細|税額|手取り|負担額|いくら|何円|試算|計算して|総額|合計|年額)/
 const enumeration =
-  /^(?:[、,・]|と[、,])(?:それぞれの?|各々の?)?(?:(?:確定)?申告(?:の?要否|の?必要性|が必要|は必要|の?義務)|年末調整|手取り|各税(?:額)?)(?!の?(?:書き方|手続|方法|時期|期限|窓口|申告書))/
+  /^(?:[、,・]|と[、,])(?:それぞれの?|各々の?)?(?:確定申告(?:も|を)?(?:知りたい|教えて|お願い)|(?:確定)?申告(?:の?要否|の?必要性|が必要|は必要|の?義務)|年末調整|手取り|各税(?:額)?)(?!の?(?:書き方|手続|方法|時期|期限|窓口|申告書))/
 const separate =
   /別件|別の質問|妻の|夫の|他の人|家族の|親の|扶養|退職金|分離課税|配当|不動産|会社の売上|非居住者|年金収入|法人|事業所得|個人事業|フリーランス|贈与|相続|年収がな|非課税世帯/
 const needs = /^(?:の|は|が|も)?(?:要否|必要(?:性|か|なの|です)?|不要か|いるか|義務|要るか|すべきか)/
@@ -43,6 +46,7 @@ export function taxList(q: string) {
     if (!/[、,・とや。!?]$|(?:それぞれ|各々)の?$|それと$/.test(before)) continue
     if (
       !needs.test(after) &&
+      !(m[0] === '確定申告' && /^(?:も|を)?(?:知りたい|教えて|お願い)/.test(after)) &&
       !(
         separator.test(after) &&
         /^(?:確定申告|住民税の?申告|所得税の?申告|年末調整|手取り|納付先|普通徴収|給与天引き|ふるさと納税)/.test(

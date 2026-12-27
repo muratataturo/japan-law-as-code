@@ -4,6 +4,7 @@ import { internationalIds, internationalRequest } from './international.ts'
 import { serviceIds, serviceRequests, serviceOverlap } from './services.ts'
 import { enrollmentStops } from './enrollment.ts'
 import { garageIds, garageRequests } from './garage.ts'
+import { offenceIds, offenceRequests, offenceContext } from './offences.ts'
 import { velocityRequest, speedContext } from './velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from './spacing.ts'
 import { passingIds, passingRequests } from './passing.ts'
@@ -102,6 +103,8 @@ export function route(question: string, contextual = true, limit = 3): Routing {
     : undefined
   const recordStop = contextual ? enrollmentStops(question.slice(0, 300)) : undefined
   const garage = contextual ? garageRequests(question.slice(0, 300)) : undefined
+  const charges = contextual ? offenceRequests(question) : undefined
+  const ignoredCharges = charges?.size ? offenceContext(question, charges) : undefined
   const velocity = contextual ? velocityRequest(question) : undefined
   const skipVelocity = velocity ? speedContext(question) : undefined
   const spacing = contextual ? spacingRequests(question) : undefined
@@ -157,6 +160,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
       const requested =
         garage?.get(id) ??
+        charges?.get(id) ??
         (id === 'speedfine' ? velocity : undefined) ??
         spacing?.get(id) ??
         pass?.get(id) ??
@@ -209,6 +213,12 @@ export function route(question: string, contextual = true, limit = 3): Routing {
       }
     })
     .filter((x) => {
+      if (
+        charges &&
+        text !== ruleTitles.get(x.id) &&
+        ((offenceIds.has(x.id) && !charges.has(x.id)) || ignoredCharges?.has(x.id))
+      )
+        return false
       if (recordStop?.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (garage && garageIds.has(x.id) && !garage.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (

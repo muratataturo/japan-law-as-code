@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { offenceSummary, OffenceResult, showOffence, OffenceBadge } from './offences.tsx'
+import { offenceIds } from '../../src/rules/offences.ts'
 import { VelocityResult, showVelocity, VelocityBadge } from './velocity.tsx'
 import { SpacingResult, showSpacing, strictSpacing, SpacingBadge } from './spacing.tsx'
 import { spacingIds } from '../../src/router/spacing.ts'
@@ -329,7 +331,7 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showVelocity(decision)
+          (showVelocity(decision) || showOffence(decision)
             ? 'blue'
             : showSpacing(decision)
               ? strictSpacing(decision)
@@ -352,7 +354,9 @@ function Closing({
                         : statusTone(decision.status))
         }
       >
-        {showVelocity(decision) ? (
+        {showOffence(decision) ? (
+          <OffenceBadge />
+        ) : showVelocity(decision) ? (
           <VelocityBadge d={decision} />
         ) : showSpacing(decision) ? (
           <SpacingBadge d={decision} />
@@ -436,7 +440,9 @@ function Closing({
               '分です。自由に使えたのは' +
               session.facts.rest +
               '分です。'
-            : decision.detail}
+            : showOffence(decision)
+              ? offenceSummary(decision, session.facts)
+              : decision.detail}
         </p>
       </div>
       <CopiesResult rule={rule} d={decision} facts={session.facts} />
@@ -473,6 +479,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <OffenceResult decision={decision} facts={session.facts} />
       <VelocityResult decision={decision} facts={session.facts} />
       <SpacingResult decision={decision} facts={session.facts} />
       <PassingResult decision={decision} facts={session.facts} />
@@ -493,7 +500,8 @@ function Closing({
       <IncidentResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ServiceResult id={rule.id} facts={session.facts} decision={decision} change={change} />
       <ResidentResult decision={decision} facts={session.facts} />
-      {(rule.id === 'speedfine' ||
+      {(offenceIds.has(rule.id) ||
+        rule.id === 'speedfine' ||
         spacingIds.has(rule.id) ||
         manoeuvreIds.has(rule.id) ||
         passingView(rule.id)) &&

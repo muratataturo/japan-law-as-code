@@ -1,5 +1,6 @@
 import { assess, type Facts, type Rule } from '../engine.ts'
 
+import { offencePrompt } from './offences.ts'
 const family = {
   spouse: '法律上の配偶者はいますか？',
   children: '相続するお子さんは何人ですか？',
@@ -1833,6 +1834,8 @@ export function mayLeaveUnconfirmed(rule: Rule, key: string, facts: Facts) {
 }
 
 export function promptFor(rule: Rule, key: string, facts: Facts) {
+  const offence = offencePrompt(rule.id, key)
+  if (offence) return offence
   if (rule.id === 'jobdaily' && key === 'basis') {
     if (typeof facts.monthlyWage === 'number')
       return '月給' + facts.monthlyWage.toLocaleString('ja-JP') + '円は、対象の6か月とも同じでしたか？'

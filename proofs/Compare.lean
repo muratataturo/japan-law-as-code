@@ -652,6 +652,34 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareOffences : IO Unit := do
+  let cases : List (String × List Nat) := [
+    ("sigrate", [0,1]),
+    ("stoprate", [2,3,4]),
+    ("gaprate", [5,6]),
+    ("winkrate", [7,8]),
+    ("walkrate", [9]),
+    ("passrate", [10]),
+    ("cutrate", [11]),
+    ("busrate", [12]),
+    ("tramrate", [13]),
+    ("giverate", [14]),
+    ("lanerate", [15]),
+    ("saferate", [16]),
+    ("sectionrate", [17]),
+    ("bandrate", [18])]
+  for (id, ks) in cases do
+    for u in [1:7] do
+      emit id [u,0,0,offenceAllowed ks.head! 0 u,offenceYen ks.head! 0 u,offenceScore ks.head! 0 u]
+    for v in [:7] do
+      for j in [:ks.length] do
+        let k := ks[j]!
+        emit id [0,v,j,offenceAllowed k v 0,offenceYen k v 0,offenceScore k v 0]
+      if ks.length > 1 then
+        let ok := ks.all (fun k => offenceAllowed k v 0 == 1)
+        let nums := ks.flatMap (fun k => if ok then [offenceYen k v 0,offenceScore k v 0] else [0,0])
+        emit id ([0,v,ks.length,if ok then 1 else 0] ++ nums)
+
 def compareVelocity : IO Unit := do
   for h in [:2] do
     for v in [:6] do
@@ -979,6 +1007,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareOffences
   compareVelocity
   compareSpacing
   comparePassing

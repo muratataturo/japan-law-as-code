@@ -50,6 +50,7 @@ import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
+import { offenceIds, offenceRequests, offenceContext } from '../../router/offences.ts'
 import { velocityRequest, speedContext } from '../../router/velocity.ts'
 import { spacingIds, spacingRequests, spacingContext } from '../../router/spacing.ts'
 import { passingIds, passingRequests } from '../../router/passing.ts'
@@ -407,6 +408,12 @@ export function topicsFor(question: string): Intake {
     topics.delete('nopark')
   for (const id of garageIds) {
     const hit = garage.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  const charges = offenceRequests(s)
+  for (const id of offenceIds) {
+    const hit = charges.get(id)
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }
@@ -768,6 +775,7 @@ export function topicsFor(question: string): Intake {
   )
     notices.splice(notices.indexOf(benefitNotice), 1)
   for (const id of benefits.remove) if (topics.delete(id)) withheld.push(id)
+  for (const id of offenceContext(s, charges)) if (topics.delete(id)) withheld.push(id)
   for (const id of speedContext(s)) if (topics.delete(id)) withheld.push(id)
   for (const id of spacingContext(s, spacing)) if (topics.delete(id)) withheld.push(id)
   const time = workTimeRequest(s)

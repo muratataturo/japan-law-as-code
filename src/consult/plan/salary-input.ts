@@ -1,5 +1,6 @@
 import { separateFeeYear } from '../taito-inputs.ts'
 import { pensionPeriod } from '../../router/collection.ts'
+import { employerAmount } from '../../router/tax-list.ts'
 import { salarySubject } from './context-goals.ts'
 import { partTimeEstimate, residentTax, separateTaxRequests } from './tax-questions.ts'
 import { familyTransfer } from './family-transfer.ts'
@@ -18,6 +19,11 @@ const outside =
 export function salaryIntent(question: string) {
   const s = question.normalize('NFKC').replace(/\s/g, '')
   if (pensionPeriod(s)) return false
+  if (
+    employerAmount.test(s) &&
+    !/(?:父|母|配偶者|親の|私の|自分の|本人の|私が|私も|勤め|働い|給与明細|会社員)/.test(s)
+  )
+    return false
   if (
     outside.test(s) &&
     !specific.test(s) &&
@@ -318,7 +324,7 @@ function salaryYearContext(s: string) {
 }
 
 export function salaryFacts(text: string): Facts {
-  if (text.length > 300) return {}
+  if (text.length > 300 || employerAmount.test(text.normalize('NFKC').replace(/\s/g, ''))) return {}
   const normalized = text.normalize('NFKC')
   if (/\d\s+\d/.test(normalized)) return {}
   // A worker's preference about the separation slip does not qualify
