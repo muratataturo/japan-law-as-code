@@ -1,3 +1,4 @@
+import { laneReplies } from './lanes.ts'
 import { fixedReplies } from './term.ts'
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
@@ -242,6 +243,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (
       field.type === 'choice' &&
       (Object.hasOwn(offenceReplies, rule.id + '.' + key) ||
+        Object.hasOwn(laneReplies, rule.id + '.' + key) ||
         Object.hasOwn(fixedReplies, rule.id + '.' + key) ||
         Object.hasOwn(licenceFineReplies, rule.id + '.' + key) ||
         Object.hasOwn(phoneReplies, rule.id + '.' + key) ||
@@ -282,6 +284,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       offenceReplies[rule.id + '.' + key] ??
+      laneReplies[rule.id + '.' + key] ??
       fixedReplies[rule.id + '.' + key] ??
       licenceFineReplies[rule.id + '.' + key] ??
       phoneReplies[rule.id + '.' + key] ??

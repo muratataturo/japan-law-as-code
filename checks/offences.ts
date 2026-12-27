@@ -20,6 +20,9 @@ const rows: Record<string, Record<string, [number, (number | null)[]]>> = {
   saferate: { safety: [2, A] },
   sectionrate: { section: [2, A] },
   bandrate: { lane: [1, C] },
+  arrowrate: { arrow: [1, [7, 6, 6, 5, 5, null]] },
+  priorityrate: { priority: [1, [7, 6, 6, 5, null, null]] },
+  towrate: { tow: [1, [7, 6, null, null, null, null]] },
 }
 const vehicles = ['large', 'car', 'moto', 'special', 'moped', 'bike']
 const conditions = ['plain', 'injury', 'drink', 'licence', 'minor', 'combined', 'other']

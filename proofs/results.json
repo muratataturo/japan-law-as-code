@@ -1,7 +1,7 @@
 {
   "version": "4.37.0",
-  "theorems": 1248,
-  "rows": 3931273,
+  "theorems": 1273,
+  "rows": 3986892,
   "counts": {
     "phonefine": 336,
     "licfine": 294,
@@ -10,6 +10,9 @@
     "termlong": 60,
     "termcap": 10,
     "termrenew": 60,
+    "buslane": 320,
+    "arrowlane": 720,
+    "towlane": 54540,
     "pointcarry": 41070,
     "pointnotice": 200,
     "pointdoc": 6,
@@ -27,6 +30,9 @@
     "saferate": 13,
     "sectionrate": 13,
     "bandrate": 13,
+    "arrowrate": 13,
+    "priorityrate": 13,
+    "towrate": 13,
     "speedfine": 156300,
     "followgap": 3,
     "highgap": 312,
@@ -430,6 +436,8 @@
     "allowance": 101,
     "amendment": 1000,
     "appeal": 13146,
+    "arrowlane": 720,
+    "arrowrate": 13,
     "assetlimit": 6836,
     "assistcheck": 22650,
     "assistlimit": 600,
@@ -451,6 +459,7 @@
     "blueticket": 126,
     "break": 1441,
     "building": 3600,
+    "buslane": 320,
     "busrate": 13,
     "busstart": 12,
     "cancellation": 35,
@@ -715,6 +724,7 @@
     "pregend": 16,
     "premium": 8,
     "prenatal": 2,
+    "priorityrate": 13,
     "protection": 732,
     "quorum": 3000,
     "railstop": 9,
@@ -810,7 +820,9 @@
     "ticketsend": 16,
     "ticketslip": 30,
     "tobacco": 126,
+    "towlane": 54540,
     "townfile": 24,
+    "towrate": 13,
     "tramrate": 13,
     "tramstop": 10007,
     "turnpath": 14,
@@ -844,6 +856,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "8b18e81dd45babd9c53bfadef2f62c642124832442964efd78e78bd80ece03bf",
-  "witnessHash": "dc22963a89f66ba86276f20796ce5f3cbafb2041125e825a69f48bee720e9ed3"
+  "proofHash": "79a64265cfe4f0f37e5215c3c5b6cdca44dc066322e8276f4a2d0a6b85a73812",
+  "witnessHash": "f7ac7eade9adcc59e4f9937ad579dbd80efa360a297c161b551aa031385f6e86"
 }

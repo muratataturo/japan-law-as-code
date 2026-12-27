@@ -55,5 +55,12 @@ export function phoneRequest(text: string) {
   )
     return
   if (other.test(q) && !label && !/通話|注視|操作|スマホを見/.test(q)) return
-  return { word, conduct: also.test(q), action: device.exec(q)?.[0] ?? word }
+  // A different manoeuvre in a separate question can ask 「していい？」
+  // while the phone question asks solely about the tariff.
+  const separate = q.split(/それとは別に|それと|別件(?:で)?|もう一つ(?:は)?/).filter(Boolean)
+  const conduct =
+    separate.length > 1
+      ? separate.some((p) => (named.test(p) || device.test(p)) && also.test(p))
+      : also.test(q)
+  return { word, conduct, action: device.exec(q)?.[0] ?? word }
 }

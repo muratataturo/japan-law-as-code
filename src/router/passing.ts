@@ -1,3 +1,4 @@
+import { laneRequests, trailerWord } from './lanes.ts'
 export const passingIds = new Set([
   'passkind',
   'passzone',
@@ -131,6 +132,11 @@ export function passingRequests(text: string) {
     ask('passcentre', centre, over, past)
   if (
     keep &&
+    (!trailerWord.test(q) ||
+      !laneRequests(q).has('towlane') ||
+      /一方(?:で)?普通車|一般(?:車|の車)(?:なら|でも|は|だと)|けん引しない(?:車|場合)|通常の車の通行帯/.test(
+        q,
+      )) &&
     !/何(?:km|キロ)(?:毎時|\/h)|時速何|スピードの上限|緊急車両|緊急自動車|救急車|消防車|速度制限|最高速度|最低速度|何キロで|故障|事故|工事中|通行止|渋滞予測|自転車|路面電車|専用レーンの色/.test(
       q,
     )

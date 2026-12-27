@@ -1,5 +1,1390 @@
 [
   {
+    "file": "lanes",
+    "title": "時間外の優先通行帯にも規制を適用",
+    "before": "if (f.busSign === 'off')",
+    "after": "if (false)",
+    "caught": [
+      "buslane-hours"
+    ],
+    "differences": [
+      {
+        "id": "buslane-hours",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "バス優先と専用の規制を逆にする",
+    "before": "const only = f.busSign === 'only'",
+    "after": "const only = f.busSign === 'priority'",
+    "caught": [
+      "buslane-clear",
+      "buslane-coming",
+      "buslane-only",
+      "buslane-small-only",
+      "buslane-small",
+      "buslane-traffic"
+    ],
+    "differences": [
+      {
+        "id": "buslane-clear",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busAvoid",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "buslane-coming",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busExit",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "buslane-only",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busAvoid",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "buslane-small-only",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "buslane-small",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "busExit",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "buslane-traffic",
+        "rule": "buslane",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "優先通行帯で小型特殊を除外",
+    "before": "|| (only && f.busKind === 'small')",
+    "after": "|| f.busKind === 'small'",
+    "caught": [
+      "buslane-small"
+    ],
+    "differences": [
+      {
+        "id": "buslane-small",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "busExit",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "原付・自転車を一般自動車と同じ扱いにする",
+    "before": "if (f.busKind === 'light' ||",
+    "after": "if (false ||",
+    "caught": [
+      "buslane-bike",
+      "buslane-moped"
+    ],
+    "differences": [
+      {
+        "id": "buslane-bike",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "buslane-moped",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "左折で通行が必要な場合の例外を落とす",
+    "before": "if (f.busReason !== 'plain')",
+    "after": "if (f.busReason === 'forced')",
+    "caught": [
+      "buslane-left",
+      "buslane-priority-left"
+    ],
+    "differences": [
+      {
+        "id": "buslane-left",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "buslane-priority-left",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "バスレーンのやむを得ない場合を否定",
+    "before": "busException: 1",
+    "after": "busException: 0",
+    "caught": [
+      "buslane-left",
+      "buslane-work",
+      "buslane-only-work",
+      "buslane-priority-left"
+    ],
+    "differences": [
+      {
+        "id": "buslane-left",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "buslane-work",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "buslane-only-work",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "buslane-priority-left",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busException",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "混雑で出られなくなる前の通行禁止を落とす",
+    "before": "if (f.busFlow === 'blocked')",
+    "after": "if (false)",
+    "caught": [
+      "buslane-blocked"
+    ],
+    "differences": [
+      {
+        "id": "buslane-blocked",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busAvoid",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "バスの接近時に速やかに出なくてよいとする",
+    "before": "busExit: 1",
+    "after": "busExit: 0",
+    "caught": [
+      "buslane-coming",
+      "buslane-small"
+    ],
+    "differences": [
+      {
+        "id": "buslane-coming",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busExit",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "buslane-small",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busExit",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "混雑せず接近もない優先通行帯の通行を禁止",
+    "before": "busAvoid: 0",
+    "after": "busAvoid: 1",
+    "caught": [
+      "buslane-clear"
+    ],
+    "differences": [
+      {
+        "id": "buslane-clear",
+        "rule": "buslane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "busAvoid",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "方向別通行区分の指定がなくても適用",
+    "before": "if (f.arrowSign === 'no')",
+    "after": "if (false)",
+    "caught": [
+      "arrowlane-none"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-none",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "自転車を第35条の対象に含める",
+    "before": "if (f.arrowVehicle === 'cycle' || f.arrowTwo === 'yes')",
+    "after": "if (f.arrowTwo === 'yes')",
+    "caught": [
+      "arrowlane-cycle"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-cycle",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "二段階右折の交差点の左右折の例外を削る",
+    "before": "f.arrowVehicle === 'cycle' || f.arrowTwo === 'yes'",
+    "after": "f.arrowVehicle === 'cycle'",
+    "caught": [
+      "arrowlane-two"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-two",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowApplies",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "道路工事でやむを得ない場合にも指定を強制",
+    "before": "if (f.arrowWhy !== 'none')",
+    "after": "if (f.arrowWhy === 'emergency')",
+    "caught": [
+      "arrowlane-works"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-works",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "直進のみの車線からの左折を不一致にしない",
+    "before": "if (f.arrowMatch === 'different')",
+    "after": "if (f.arrowMatch === 'aligned')",
+    "caught": [
+      "arrowlane-align",
+      "arrowlane-wrong",
+      "arrowlane-direct",
+      "arrowlane-straight"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-align",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "arrowlane-wrong",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "arrowlane-direct",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "arrowlane-straight",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "met",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "進行方向が一致する場合も不一致とする",
+    "before": "arrowFollows: 1",
+    "after": "arrowFollows: 0",
+    "caught": [
+      "arrowlane-align",
+      "arrowlane-straight"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-align",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "arrowlane-straight",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "met",
+          "actual": "met"
+        },
+        "values": [
+          {
+            "key": "arrowFollows",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "車線の表示が不明なまま回答を確定",
+    "before": "if (f.arrowMatch === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "arrowlane-doubt"
+    ],
+    "differences": [
+      {
+        "id": "arrowlane-doubt",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "総重量750kgちょうども重被牽引車に含める",
+    "before": "if (f.trailerGross <= 750)",
+    "after": "if (f.trailerGross < 750)",
+    "caught": [
+      "towlane-equal"
+    ],
+    "differences": [
+      {
+        "id": "towlane-equal",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "751kgでも特則を適用しない",
+    "before": "if (f.trailerGross <= 750)",
+    "after": "if (f.trailerGross <= 751)",
+    "caught": [
+      "towlane-express",
+      "towlane-marked",
+      "towlane-dedicated",
+      "towlane-outside",
+      "towlane-slow",
+      "towlane-keep",
+      "towlane-yield",
+      "towlane-forced",
+      "towlane-place",
+      "towlane-why"
+    ],
+    "differences": [
+      {
+        "id": "towlane-express",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-marked",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towDesignated",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-dedicated",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-outside",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-slow",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towRight",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-keep",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-yield",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-forced",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towHeavy",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "towSpecial",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "towException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-place",
+        "rule": "towlane",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "towlane-why",
+        "rule": "towlane",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "指定区間外でも本線車道の特則を適用",
+    "before": "if (f.towRoad === 'outside')",
+    "after": "if (false)",
+    "caught": [
+      "towlane-outside"
+    ],
+    "differences": [
+      {
+        "id": "towlane-outside",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towSpecial",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "自動車専用道路の指定区間と指定通行帯を混同",
+    "before": "if (f.towRoad === 'marked')",
+    "after": "if (f.towRoad === 'dedicated')",
+    "caught": [
+      "towlane-marked",
+      "towlane-dedicated"
+    ],
+    "differences": [
+      {
+        "id": "towlane-marked",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towDesignated",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-dedicated",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "最低速度未満の車を追い越すときの直近右側を削除",
+    "before": "towRight: 1",
+    "after": "towRight: 0",
+    "caught": [
+      "towlane-slow"
+    ],
+    "differences": [
+      {
+        "id": "towlane-slow",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towRight",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "緊急車両や道路の状況による例外を削除",
+    "before": "if (f.towCase !== 'plain')",
+    "after": "if (f.towCase === 'keep')",
+    "caught": [
+      "towlane-yield",
+      "towlane-forced"
+    ],
+    "differences": [
+      {
+        "id": "towlane-yield",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "towlane-forced",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towException",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "高速自動車国道の第一通行帯の原則を否定",
+    "before": "towFirst: 1",
+    "after": "towFirst: 0",
+    "caught": [
+      "towlane-express",
+      "towlane-max",
+      "towlane-dedicated"
+    ],
+    "differences": [
+      {
+        "id": "towlane-express",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "towlane-max",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "towlane-dedicated",
+        "rule": "towlane",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "towFirst",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lanes",
+    "title": "変更後に不要な車線条件が記録に残っていても通す",
+    "before": "if (key) return invalid",
+    "after": "if (false) return invalid",
+    "caught": [
+      "buslane-stale",
+      "buslane-stale-sign",
+      "arrowlane-stale",
+      "arrowlane-prior",
+      "towlane-stale",
+      "towlane-prior"
+    ],
+    "differences": [
+      {
+        "id": "buslane-stale",
+        "rule": "buslane",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "buslane-stale-sign",
+        "rule": "buslane",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowlane-stale",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowlane-prior",
+        "rule": "arrowlane",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "towlane-stale",
+        "rule": "towlane",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "towlane-prior",
+        "rule": "towlane",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "offences",
+    "title": "指定通行区分の一般原付欄を消す",
+    "before": "applicable: ['car', 'large', 'moto', 'special', 'moped']",
+    "after": "applicable: ['car', 'large', 'moto', 'special']",
+    "caught": [
+      "arrowrate-moped"
+    ],
+    "differences": [
+      {
+        "id": "arrowrate-moped",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "offences",
+    "title": "バス優先通行帯の小特の金額を消す",
+    "before": "applicable: ['car', 'large', 'moto', 'special']",
+    "after": "applicable: ['car', 'large', 'moto']",
+    "caught": [
+      "priorityrate-special"
+    ],
+    "differences": [
+      {
+        "id": "priorityrate-special",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": null
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "offences",
+    "title": "本線車道通行帯違反の大型車欄を消す",
+    "before": "applicable: ['car', 'large']",
+    "after": "applicable: ['car']",
+    "caught": [
+      "towrate-large"
+    ],
+    "differences": [
+      {
+        "id": "towrate-large",
+        "rule": "towrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 7000,
+            "actual": null
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "offences",
+    "title": "指定通行区分の金額を通行区分違反と混同する",
+    "before": "name: '指定通行区分違反'",
+    "after": "name: '通行区分違反'",
+    "caught": [
+      "arrowrate-car",
+      "arrowrate-large",
+      "arrowrate-moto",
+      "arrowrate-special",
+      "arrowrate-moped"
+    ],
+    "differences": [
+      {
+        "id": "arrowrate-car",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 9000
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-large",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 7000,
+            "actual": 12000
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moto",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 7000
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-special",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": 6000
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moped",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": 6000
+          },
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "term",
     "title": "予告の事前の不更新明示を無視",
     "before": "if (f.termPrior === 'yes') return 'excluded'",
@@ -12425,7 +13810,25 @@
       "bandrate-hold-licence",
       "bandrate-hold-minor",
       "bandrate-hold-combined",
-      "bandrate-hold-other"
+      "bandrate-hold-other",
+      "arrowrate-hold-injury",
+      "arrowrate-hold-drink",
+      "arrowrate-hold-licence",
+      "arrowrate-hold-minor",
+      "arrowrate-hold-combined",
+      "arrowrate-hold-other",
+      "priorityrate-hold-injury",
+      "priorityrate-hold-drink",
+      "priorityrate-hold-licence",
+      "priorityrate-hold-minor",
+      "priorityrate-hold-combined",
+      "priorityrate-hold-other",
+      "towrate-hold-injury",
+      "towrate-hold-drink",
+      "towrate-hold-licence",
+      "towrate-hold-minor",
+      "towrate-hold-combined",
+      "towrate-hold-other"
     ],
     "differences": [
       {
@@ -13178,6 +14581,168 @@
       {
         "id": "bandrate-hold-other",
         "rule": "bandrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-injury",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-drink",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-licence",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-minor",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-combined",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "arrowrate-hold-other",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-injury",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-drink",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-licence",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-minor",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-combined",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "priorityrate-hold-other",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-injury",
+        "rule": "towrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-drink",
+        "rule": "towrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-licence",
+        "rule": "towrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-minor",
+        "rule": "towrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-combined",
+        "rule": "towrate",
+        "status": {
+          "expected": "review",
+          "actual": "invalid"
+        },
+        "values": []
+      },
+      {
+        "id": "towrate-hold-other",
+        "rule": "towrate",
         "status": {
           "expected": "review",
           "actual": "invalid"
@@ -14520,7 +16085,18 @@
       "bandrate-moto",
       "bandrate-special",
       "bandrate-moped",
-      "bandrate-bike"
+      "bandrate-bike",
+      "arrowrate-car",
+      "arrowrate-large",
+      "arrowrate-moto",
+      "arrowrate-special",
+      "arrowrate-moped",
+      "priorityrate-car",
+      "priorityrate-large",
+      "priorityrate-moto",
+      "priorityrate-special",
+      "towrate-car",
+      "towrate-large"
     ],
     "differences": [
       {
@@ -16672,6 +18248,171 @@
             "actual": 5
           }
         ]
+      },
+      {
+        "id": "arrowrate-car",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-large",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 7000,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moto",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-special",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moped",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-car",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-large",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 7000,
+            "actual": 7
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-moto",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-special",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 5000,
+            "actual": 5
+          }
+        ]
+      },
+      {
+        "id": "towrate-car",
+        "rule": "towrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 6000,
+            "actual": 6
+          }
+        ]
+      },
+      {
+        "id": "towrate-large",
+        "rule": "towrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "rateYen",
+            "expected": 7000,
+            "actual": 7
+          }
+        ]
       }
     ]
   },
@@ -16793,7 +18534,18 @@
       "bandrate-large",
       "bandrate-moto",
       "bandrate-special",
-      "bandrate-moped"
+      "bandrate-moped",
+      "arrowrate-car",
+      "arrowrate-large",
+      "arrowrate-moto",
+      "arrowrate-special",
+      "arrowrate-moped",
+      "priorityrate-car",
+      "priorityrate-large",
+      "priorityrate-moto",
+      "priorityrate-special",
+      "towrate-car",
+      "towrate-large"
     ],
     "differences": [
       {
@@ -18599,6 +20351,171 @@
       {
         "id": "bandrate-moped",
         "rule": "bandrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-car",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-large",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moto",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-special",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "arrowrate-moped",
+        "rule": "arrowrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-car",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-large",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-moto",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "priorityrate-special",
+        "rule": "priorityrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "towrate-car",
+        "rule": "towrate",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "ratePoints",
+            "expected": 1,
+            "actual": 2
+          }
+        ]
+      },
+      {
+        "id": "towrate-large",
+        "rule": "towrate",
         "status": {
           "expected": "calculated",
           "actual": "calculated"
