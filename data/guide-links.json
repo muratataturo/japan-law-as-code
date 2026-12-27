@@ -1,4 +1,32 @@
 {
+  "driversDistance": {
+    "title": "警察庁「交通の方法に関する教則」停止距離と安全な車間距離（50ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=50"
+  },
+  "driversRoad": {
+    "title": "警察庁「交通の方法に関する教則」停留所で止まっている路面電車（46ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=46"
+  },
+  "driversRouteBus": {
+    "title": "警察庁「交通の方法に関する教則」路線バスなどの優先（45ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=45"
+  },
+  "driversHighwayGap": {
+    "title": "警察庁「交通の方法に関する教則」高速道路での車間距離（73ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=73"
+  },
+  "driversTime": {
+    "title": "神奈川県警察「高速安全走行のポイント」十分な車間距離をとる",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/jiko_boshi/kosoku/mes87006.html"
+  },
+  "driversDanger": {
+    "title": "警察庁「危険！あおり運転はやめましょう」被害を受けたとき",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/aori.html"
+  },
+  "trafficQueueTime": {
+    "title": "NEXCO東日本「前車との間隔を2秒以上あけましょう」混雑してきたときの車間時間",
+    "url": "https://www.driveplaza.com/safetydrive/base/2seconds_distance.html"
+  },
   "driversPass": {
     "title": "警察庁「交通の方法に関する教則」追越しの方法と追越しが終わったとき（55ページ）",
     "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55"
@@ -44,8 +72,8 @@
     "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54"
   },
   "driversArrow": {
-     "title": "警察庁　進路変更禁止の注意喚起表示の概要と矢羽根型の図",
-     "url": "https://www.npa.go.jp/bureau/traffic/seibi2/kisei/mokuteki/shinnrohennkoukinnshi/gaiyo.pdf"
+    "title": "警察庁　進路変更禁止の注意喚起表示の概要と矢羽根型の図",
+    "url": "https://www.npa.go.jp/bureau/traffic/seibi2/kisei/mokuteki/shinnrohennkoukinnshi/gaiyo.pdf"
   },
   "driversAdvance": {
     "title": "警察庁「進路変更禁止」の注意喚起表示の新設について",

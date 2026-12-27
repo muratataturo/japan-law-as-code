@@ -20,6 +20,7 @@ function title(s: Screen): [string, string] {
   }
   if (s.kind === 'choose') {
     const priority = emergency(s.question)
+    if (priority === 'tail-danger') return ['あおり運転への対応', '先に確認']
     if (priority)
       return [priority.startsWith('fraud-') ? '送金や不審な連絡への対応' : '救護・緊急通報', '先に確認']
     if (articleIntent(s.question)?.lookup) return ['条文の確認', '条文を読む']

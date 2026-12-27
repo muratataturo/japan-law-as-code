@@ -1,4 +1,53 @@
 {
+  "driversDistance": {
+    "title": "警察庁「交通の方法に関する教則」停止距離と安全な車間距離（50ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=50",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversRoad": {
+    "title": "警察庁「交通の方法に関する教則」停留所で止まっている路面電車（46ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=46",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversRouteBus": {
+    "title": "警察庁「交通の方法に関する教則」路線バスなどの優先（45ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=45",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversHighwayGap": {
+    "title": "警察庁「交通の方法に関する教則」高速道路での車間距離（73ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=73",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversTime": {
+    "title": "神奈川県警察「高速安全走行のポイント」十分な車間距離をとる",
+    "url": "https://www.police.pref.kanagawa.jp/kotsu/jiko_boshi/kosoku/mes87006.html",
+    "sha256": "e838e0b26b58a6c052e1f85fc96cc7029812f353b2fb29c00f84b55c3a9c67fc",
+    "bytes": 39718,
+    "checked": "2026-12-27"
+  },
+  "driversDanger": {
+    "title": "警察庁「危険！あおり運転はやめましょう」被害を受けたとき",
+    "url": "https://www.npa.go.jp/bureau/traffic/anzen/aori.html",
+    "sha256": "e877479d293a2f15ec457b3a655cfd8ecd792d57e81bd3900b25fd3f9bd8706b",
+    "bytes": 10289,
+    "checked": "2026-12-27"
+  },
+  "trafficQueueTime": {
+    "title": "NEXCO東日本「前車との間隔を2秒以上あけましょう」混雑してきたときの車間時間",
+    "url": "https://www.driveplaza.com/safetydrive/base/2seconds_distance.html",
+    "sha256": "85f24720b0e9573e92f6bd194cde57a2c3c9b8a2be6e1ebefbacbb9ba22bf0f3",
+    "bytes": 82112,
+    "checked": "2026-12-27"
+  },
   "driversPass": {
     "title": "警察庁「交通の方法に関する教則」追越しの方法と追越しが終わったとき（55ページ）",
     "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55",

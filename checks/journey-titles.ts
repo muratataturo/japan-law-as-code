@@ -1,3 +1,4 @@
+import { spacingTitles } from './spacing-consult.ts'
 import { passingTitles } from './passing-consult.ts'
 import { movementTitles } from './manoeuvre-consult.ts'
 import { reliefTitles } from './pension-relief-consult.ts'
@@ -6,6 +7,7 @@ import { feeTitles } from './taito-consult.ts'
 export const titles: Record<string, string> = {
   ...lossTitles,
   ...reliefTitles,
+  ...spacingTitles,
   ...passingTitles,
   ...movementTitles,
   ...feeTitles,

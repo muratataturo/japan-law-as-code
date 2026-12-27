@@ -30,9 +30,9 @@ test('複合質問全件の表記違い。テーマ、全入力候補、確認�
   }
   assert.deepEqual(
     [...ranges.values()].sort((x, y) => x - y),
-    [843, 1078, 1326, 1326, 1583, 1583],
+    [868, 1147, 1407, 1407, 1666, 1666],
   )
-  assert.equal(checked, 7739)
+  assert.equal(checked, 8161)
   assert.equal(checked, unique.size)
 })
 test('挨拶を後置しても分と時を保つ。追加の希望・訂正は読み飛ばさない', () => {
@@ -73,7 +73,7 @@ test('一致判定はテーマだけで決めない。同じ文の変換では�
   })
   assert.equal(r.matched, r.rows.length - 1)
   assert.deepEqual(r.rows.at(-1)?.differences, ['入力候補', '最初に聞き返す項目', '注意書き'])
-  const pay = '年収500万と年収843万の税金を比較したい'
+  const pay = '年収500万と年収868万の税金を比較したい'
   const p = checkVariants(pay, {
     begin,
     planNotices,

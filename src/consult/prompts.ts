@@ -442,6 +442,38 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  followgap: { gapPath: '前の車と同じ進路で、すぐ後ろを走っていますか？' },
+  highgap: {
+    gapSpeed: '高速道路で、自分の車は時速何キロで走る想定ですか？',
+    gapSurface: '路面はどんな状態ですか？',
+    gapTyres: '自分の車のタイヤはどんな状態ですか？',
+  },
+  tramstop: {
+    tramStop: '路面電車はなぜ止まっていますか？',
+    tramZone: '乗客のための安全地帯はありますか？',
+    tramPeople: '今、乗り降りする人はいますか？',
+    tramGap: '路面電車の左側に、どれだけ間隔を保てますか？',
+  },
+  busstart: {
+    busPosition: '自分は、停留所で乗降のため止まっていた乗合自動車の後ろにいますか？',
+    busSignal: 'バスは発進して進路を変えるため、どんな合図をしましたか？',
+    busAbrupt: '発進を妨げないため、急に速度や方向を変える必要がありますか？',
+  },
+  passcut: {
+    queueCause: '前の車や列の先頭が止まる理由は何ですか？',
+    queueState: '横を通る車は、どんな状態ですか？',
+    queueMove: 'その車の横を通った後、どこに進みますか？',
+  },
+  passgain: {
+    rearMaximum: '追い付いた車の法定最高速度は、自分の車より高いですか？',
+    rearSlower: '追い付いた車より遅い速度で、引き続き走りますか？',
+  },
+  yieldpass: {
+    yieldBands: '走っている道路に車両通行帯はありますか？',
+    yieldRoom: '自分と道路中央の間に、相手が通る余地は十分ありますか？ 一方通行では右側端までを考えます。',
+    rearMaximum: '追い付いた車の法定最高速度は、自分の車より高いですか？',
+    rearSlower: '追い付いた車より遅い速度で、引き続き走りますか？',
+  },
   passkind: { passAction: '追い付いたあと、前の車の横をどう通りますか？' },
   passzone: {
     passPlace: '追越しのために進路を変えたり、前車の横を通ったりするのはどこですか？',

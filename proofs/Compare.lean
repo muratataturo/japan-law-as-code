@@ -652,6 +652,36 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareSpacing : IO Unit := do
+  for a in [:3] do
+    emit "followgap" [a, gapRelation a]
+  for v in [1:301] do
+    let domain := v = 80 ∨ v = 100
+    for s in [:(if domain then 3 else 1)] do
+      for t in [:(if domain ∧ s < 2 then 3 else 1)] do
+        emit "highgap" [v,s,t,gapRef v s t]
+  for a in [:3] do
+    for z in [:(if a = 0 then 3 else 1)] do
+      for p in [:(if z = 1 then 3 else 1)] do
+        for d in [:(if p = 1 then 10001 else 1)] do
+          emit "tramstop" [a,z,p,d,tramDuty a z p d]
+  for p in [:3] do
+    for s in [:(if p = 0 then 4 else 1)] do
+      for a in [:(if p = 0 ∧ s < 2 then 4 else 1)] do
+        emit "busstart" [p,s,a,busStartDuty p s a]
+  for c in [:4] do
+    for s in [:(if c = 3 then 1 else 3)] do
+      for a in [:(if c ≤ 2 ∧ s ≤ 1 then 4 else 1)] do
+        emit "passcut" [c,s,a,queueDuty c s a]
+  for m in [:3] do
+    for s in [:(if m = 0 then 1 else 3)] do
+      emit "passgain" [m,s,caughtSpeed m s]
+  for b in [:3] do
+    for r in [:(if b = 1 then 3 else 1)] do
+      for m in [:(if r = 1 then 3 else 1)] do
+        for s in [:(if m = 0 then 1 else 3)] do
+          emit "yieldpass" [b,r,m,s,caughtLeft b r m s]
+
 def comparePassing : IO Unit := do
   for a in [:4] do
     emit "passkind" [a, passingAction a]
@@ -939,6 +969,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareSpacing
   comparePassing
   compareManoeuvres
   comparePensionRelief

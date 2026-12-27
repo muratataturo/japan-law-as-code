@@ -79,6 +79,14 @@ export function passingRequests(text: string) {
       }
     }
   }
+  if (
+    /路面電車(?:の追い?越し|を追い?越す)(?:の)?(?:方向|側|ときの側|と|、)|走行中の路面電車.{0,18}追い?越/.test(
+      q,
+    ) &&
+    /停車中|乗降|停留所/.test(q) &&
+    !/停車中の路面電車を追い?越/.test(q)
+  )
+    ask('passside', /路面電車/)
   const has = over.test(q)
   const lane = overLane.test(q)
   const defin =

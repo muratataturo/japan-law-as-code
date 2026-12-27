@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { spacingIds } from '../../router/spacing.ts'
 import { passingIds } from '../../router/passing.ts'
 import { manoeuvreIds } from '../../router/manoeuvres.ts'
 import { collectionIds } from '../../router/collection.ts'
@@ -528,6 +529,45 @@ const notes: Record<string, Overview> = {
   jobwait: [
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
+  ],
+  followgap: [
+    '同じ進路で前車の直後を走る場合、前車の急停止で追突しないだけの間隔が必要です。法26条に固定のメートル数や秒数はありません。',
+    'traffic.26.1',
+    'traffic.70.1',
+  ],
+  highgap: [
+    '高速道路の教則の目安を走行速度・路面・タイヤから照合します。法定の距離や安全性、速度の適法性の判定は行いません。',
+    'traffic.26.1',
+    'traffic.70.1',
+  ],
+  tramstop: [
+    '乗降のため停車中の路面電車の後ろでは停止が原則です。左を徐行できる条件を安全地帯、乗客、左側の間隔から確認します。',
+    'traffic.31.1',
+    'traffic.2.1',
+    'traffic.70.1',
+  ],
+  busstart: [
+    '停留所で乗降後、発進するため合図をした乗合自動車の進路変更を後ろの車が妨げることは原則禁止です。急な操作が必要かを確認します。',
+    'traffic.31_2.1',
+    'traffic.27.1',
+    'traffic.70.1',
+  ],
+  passcut: [
+    '停止の理由と車列の状態から、側方を通過して前に割り込むことや前を横切ることの禁止を確認します。',
+    'traffic.32.1',
+    'traffic.70.1',
+  ],
+  passgain: [
+    '追い付いた車の法定最高速度と自分が続ける速度から、追越しが終わるまで加速を禁じる条件を確認します。',
+    'traffic.27.1',
+    'traffic.22.1',
+    'traffic.70.1',
+  ],
+  yieldpass: [
+    '車両通行帯の有無、追い付いた車が通れる余地と速度の条件から、できる限り左側端に寄って進路を譲る義務を確認します。',
+    'traffic.27.2',
+    'traffic.27.1',
+    'traffic.70.1',
   ],
   passkind: [
     '前車に追い付いて進路を変え、横を通り前に出るのが追越しです。前に出る側が進路を変えたかを確認します。',
@@ -2353,6 +2393,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    spacingIds.has(id) ||
     passingIds.has(id) ||
     manoeuvreIds.has(id) ||
     wantsExplanation(text)

@@ -58,9 +58,31 @@ export function timingOnly(q: string) {
   return stopOnly.test(q) && !/(何秒前|手前|いつから|何m前|出すタイミング)/.test(q)
 }
 
+// An explicit second driver may ask about their own manoeuvre after the
+// signal of a departing bus. Preserve whole-query exclusions for scope.
+export function manoeuvreSubject(q: string) {
+  if (
+    !/(?:路線バス|路面電車|バス停)/.test(q) ||
+    outside.test(q) ||
+    nonMotorDriver(q.replace(/路線バス|路面電車|バス停/g, ''))
+  )
+    return q
+  const own = q
+    .split(/[。?!！？、]/)
+    .filter(
+      (s) =>
+        /^(?:一方|また|続いて|その時|この時|では|あと)?(?:自分|私|自車|こちら)(?:の車|の普通車)?(?:は|が|の|も)/.test(
+          s,
+        ) &&
+        shiftWord.test(s) &&
+        ordinarySignal(s),
+    )
+  return own.length === 1 ? own[0]! : q
+}
+
 export function manoeuvreRequests(raw: string) {
   const result = new Map<string, string>()
-  const s = raw.slice(0, 300).normalize('NFKC').replace(/\s/g, '')
+  const s = manoeuvreSubject(raw.slice(0, 300).normalize('NFKC').replace(/\s/g, ''))
   // Keep exact snippets for the picker and for the order in a multi-topic question.
   if (
     !indicator.test(s) &&

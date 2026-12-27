@@ -1,3 +1,4 @@
+import { SpaceCue, spacingField, type SpacingField } from './spacing.tsx'
 import { PassCue, pictorial, type PassingField } from './passing.tsx'
 import { RoadCue, type MotionField } from './road-diagrams.tsx'
 import { MobilitySymbol } from './mobility-symbol.tsx'
@@ -66,6 +67,7 @@ export function RoadChoice({
   kind:
     | MotionField
     | PassingField
+    | SpacingField
     | 'slowMode'
     | 'assistKind'
     | 'pedalMotion'
@@ -78,6 +80,14 @@ export function RoadChoice({
   label: string
   checked: boolean
 }) {
+  if (spacingField(kind))
+    return (
+      <>
+        <SpaceCue kind={kind} value={value} />
+        <span>{label}</span>
+        {checked ? <Check aria-hidden size={17} /> : <ChevronRight aria-hidden size={17} />}
+      </>
+    )
   if (pictorial(kind))
     return (
       <>
