@@ -162,7 +162,7 @@ const rows: Row[] = [
   },
   {
     id: 'mobile-payment',
-    title: '違反と青切符の納付期限',
+    title: '普通車の携帯電話使用等と納付期限',
     question: '普通車で携帯電話使用等（保持）の反則金の支払期限と額を教えて',
     cases: ['phonefine-holding-car', 'ticketdays-blue'],
     expected: ['phonefine', 'ticketdays'],
