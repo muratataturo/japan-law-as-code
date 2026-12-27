@@ -1,3 +1,4 @@
+import { TrafficEntrance } from './traffic-grid.tsx'
 import { ParkingTable } from './parking-table.tsx'
 import { feeGroups, reductionGroups } from '../src/licence-fee-layout.ts'
 import { useRef, useState } from 'react'
@@ -529,6 +530,9 @@ export function Reader({ entry, back }: { entry: IndexedParagraph; back: string 
               </button>
             </div>
             <StatuteText entry={entry} />
+            {['traffic.125.3', 'trafficOrder.45.1', 'trafficOrder.33_2.3', 'trafficOrder.38.5'].includes(
+              c.key,
+            ) && <TrafficEntrance small />}
             {c.relatedTable && <ParkingTable table={c.relatedTable} headingAs="h2" />}
             <PeriodChange id={c.key} />
             <div className="page-citation">

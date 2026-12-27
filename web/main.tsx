@@ -152,7 +152,10 @@ function App() {
         nextAudit &&
         previousAudit[1] === nextAudit[1] &&
         (previousAudit[2] ?? 'single') === (nextAudit[2] ?? 'single')
-      if (!withinReport && !withinConsult && !withinAudit) {
+      const grid = /^#laws\/traffic\/(f\d+-\d+)\/[a-z]+$/
+      const priorGrid = grid.exec(new URL(event.oldURL).hash)
+      const switchingVehicle = priorGrid && priorGrid[1] === grid.exec(location.hash)?.[1]
+      if (!withinReport && !withinConsult && !withinAudit && !switchingVehicle) {
         window.scrollTo(0, 0)
         document.querySelector('main')?.focus({ preventScroll: true })
       }
@@ -198,6 +201,10 @@ function App() {
     }
     if (fragment === '#results/audit') {
       document.title = '公開ログの一括照合 | 条文ラボ'
+      return
+    }
+    if (fragment === '#laws/traffic' || fragment.startsWith('#laws/traffic/')) {
+      document.title = '交通違反の点数と反則金 | 条文ラボ'
       return
     }
     if (fragment.startsWith('#laws/article/')) {

@@ -11,6 +11,7 @@ import {
   LibraryBig,
 } from 'lucide-react'
 import manifest from '../data/articles.lock.json' with { type: 'json' }
+import { TrafficGrid, TrafficEntrance } from './traffic-grid.tsx'
 import { ArticleSearch } from './article-search.tsx'
 import { cache, getCatalog } from './catalog-loader.ts'
 import type { CatalogRow } from '../src/catalog.ts'
@@ -408,6 +409,7 @@ function Paragraphs({ rows, form, change, act }: { act?: ActIndex } & ListProps)
 const reset = { q: '', filter: '', page: 0 }
 const blank: CatalogRow[] = []
 export function Laws({ fragment, choose }: { fragment: string; choose: (id: string) => void }) {
+  const tariff = fragment === '#laws/traffic' || fragment.startsWith('#laws/traffic/')
   const full = fragment === '#laws/find' || fragment === '#laws/text' || fragment.startsWith('#laws/text/')
   const [rows, setRows] = useState(cache)
   const [error, setError] = useState(false),
@@ -429,7 +431,7 @@ export function Laws({ fragment, choose }: { fragment: string; choose: (id: stri
     if (key !== undefined) return
     let active = true
     lastList.current = fragment
-    if (full) return
+    if (full || tariff) return
     getCatalog()
       .then((x) => {
         if (active) {
@@ -443,7 +445,7 @@ export function Laws({ fragment, choose }: { fragment: string; choose: (id: stri
     return () => {
       active = false
     }
-  }, [attempt, fragment, key, full])
+  }, [attempt, fragment, key, full, tariff])
   if (key !== undefined)
     return entry ? (
       <div onClickCapture={clearActFilters}>
@@ -452,6 +454,7 @@ export function Laws({ fragment, choose }: { fragment: string; choose: (id: stri
     ) : (
       <NotHere />
     )
+  if (tariff) return <TrafficGrid fragment={fragment} />
   if (actKey !== undefined && !act) return <NotHere />
   return (
     <div className="laws-home" onClickCapture={clearActFilters}>
@@ -481,6 +484,7 @@ export function Laws({ fragment, choose }: { fragment: string; choose: (id: stri
         </nav>
         <Volumes />
       </div>
+      {!full && (!reading || act?.key === 'traffic' || act?.key === 'trafficOrder') && <TrafficEntrance />}
       {error && !full && (
         <div className="index-error" role="alert">
           <p>
