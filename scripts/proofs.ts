@@ -1665,6 +1665,61 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'sigrate':
+    case 'stoprate':
+    case 'gaprate':
+    case 'winkrate':
+    case 'walkrate':
+    case 'passrate':
+    case 'cutrate':
+    case 'busrate':
+    case 'tramrate':
+    case 'giverate':
+    case 'lanerate':
+    case 'saferate':
+    case 'sectionrate':
+    case 'bandrate': {
+      const branches = {
+        sigrate: ['red', 'flash'],
+        stoprate: ['sign', 'rail', 'gate'],
+        gaprate: ['street', 'express'],
+        winkrate: ['omitted', 'misused'],
+        walkrate: ['ped'],
+        passrate: ['pass'],
+        cutrate: ['cut'],
+        busrate: ['bus'],
+        tramrate: ['tram'],
+        giverate: ['give'],
+        lanerate: ['change'],
+        saferate: ['safety'],
+        sectionrate: ['section'],
+        bandrate: ['lane'],
+      }[kind]
+      const compare = branches.length > 1 && z === branches.length
+      const keys = compare ? branches : ['rate']
+      const rateUse = ['plain', 'injury', 'drink', 'licence', 'minor', 'combined', 'other'][x]
+      const rateCar = ['car', 'large', 'moto', 'special', 'moped', 'bike', 'other'][y]
+      const rateScene = compare ? 'compare' : branches[z]
+      const d = decide(
+        kind,
+        x !== 0
+          ? { rateUse }
+          : branches.length === 1
+            ? { rateUse, rateCar }
+            : { rateUse, rateCar, rateScene },
+      )
+      equal(raw.length, 4 + keys.length * 2)
+      equal(d.status, u ? 'calculated' : 'review')
+      const values: Record<string, number> = {}
+      keys.forEach((k, i) => {
+        const money = Number(raw[4 + i * 2]),
+          points = Number(raw[5 + i * 2])
+        if (money) values[k + 'Yen'] = money
+        if (points) values[k + 'Points'] = points
+      })
+      assert.deepEqual({ ...d.values }, values, line)
+      break
+    }
     case 'speedfine': {
       const [mode, a, b, delta, ...outputs] = raw.map(Number)
       if (mode === 0) {
@@ -4010,6 +4065,21 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  for (const id of [
+    'walkrate',
+    'passrate',
+    'cutrate',
+    'busrate',
+    'tramrate',
+    'giverate',
+    'lanerate',
+    'saferate',
+    'sectionrate',
+    'bandrate',
+  ])
+    assert.equal(counts[id], 13)
+  for (const id of ['sigrate', 'gaprate', 'winkrate']) assert.equal(counts[id], 27)
+  for (const id of ['stoprate']) assert.equal(counts[id], 34)
   assert.equal(counts.speedfine, 2 * 6 * 500 + 300 * 501)
   assert.equal(counts.followgap, 3)
   assert.equal(counts.highgap, 298 + 2 * 7)

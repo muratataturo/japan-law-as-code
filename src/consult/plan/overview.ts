@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { offenceIds } from '../../router/offences.ts'
 import { spacingIds } from '../../router/spacing.ts'
 import { passingIds } from '../../router/passing.ts'
 import { manoeuvreIds } from '../../router/manoeuvres.ts'
@@ -529,6 +530,125 @@ const notes: Record<string, Overview> = {
   jobwait: [
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
+  ],
+  sigrate: [
+    '赤色等と点滅は金額が異なります。黄色の灯火でも、安全に停止できない場合などの違反の成否はここでは判断しません。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.7.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  stoprate: [
+    '「止まれ」の指定場所、踏切での停止・確認、遮断・警報時の立入りを区別します。赤の点滅信号に従わなかった場合は信号無視の区分を確認してください。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.43.1',
+    'traffic.33.1',
+    'traffic.33.2',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  gaprate: [
+    '前車の直後で必要な車間を保たなかった違反について、一般道路と高速自動車国道等を分けます。自動車専用道路も高速道路に含みます。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.26.1',
+    'traffic.75_3.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  winkrate: [
+    '必要な合図をしなかった場合と、動作をしないのに合図した場合などを区別します。合図の時期は別に確認します。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.53.1',
+    'traffic.53.2',
+    'traffic.53.4',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  walkrate: [
+    '横断歩道等での歩行者等の優先や、横断歩道のない交差点等で横断中の歩行者に関する違反を扱います。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.38.1',
+    'traffic.38.2',
+    'traffic.38.3',
+    'traffic.38_2.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  passrate: [
+    '追越しの方法、二重追越しや追越し禁止場所の違反が対象です。追い抜きや中央線の規制は個別に確認します。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.28.1',
+    'traffic.28.2',
+    'traffic.28.3',
+    'traffic.28.4',
+    'traffic.29.1',
+    'traffic.30.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  cutrate: [
+    '法令や警察官の命令に従って停止・徐行している列などへの割込みが対象です。単なる合流を一律に扱いません。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.32.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  busrate: [
+    '停留所で発進の合図をした乗合自動車の発進を妨げた違反について確認します。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.31_2.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  tramrate: [
+    '乗降のため停車中の路面電車に追い付いた際の通行方法に関する違反が対象です。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.31.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  giverate: [
+    '追い付かれた側の加速禁止や進路を譲る義務に関する違反です。追い越す側の違反とは区別します。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.27.1',
+    'traffic.27.2',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  lanerate: [
+    '後続車の急な速度・方向変更を招くおそれがある進路変更や、進路変更禁止の標示に関する違反が対象です。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.26_2.2',
+    'traffic.26_2.3',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  saferate: [
+    '操作や安全な速度・方法に関する安全運転義務違反の表です。他の違反と足し合わせません。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.70.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  sectionrate: [
+    '道路交通法17条1項から4項、6項の通行区分に関する違反を扱います。指定通行区分違反や通行帯違反とは違う種別です。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.17.1',
+    'traffic.17.2',
+    'traffic.17.3',
+    'traffic.17.4',
+    'traffic.17.6',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  bandrate: [
+    '車両通行帯の通行方法を定める道路交通法20条に関する違反です。指定通行区分違反などは別に扱います。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
+    'traffic.20.1',
+    'traffic.20.2',
+    'traffic.20.3',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
   ],
   speedfine: [
     '制限を超えた分と道路・車種を分けて確認します。反則金の範囲と基礎点数は別の表を使います。刑事罰の罰金額は算出しません。',
@@ -2400,6 +2520,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    offenceIds.has(id) ||
     id === 'speedfine' ||
     spacingIds.has(id) ||
     passingIds.has(id) ||

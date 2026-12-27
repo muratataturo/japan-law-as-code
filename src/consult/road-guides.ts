@@ -23,6 +23,7 @@ import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
 import { definingBicycles, mobilityAnswers, separateMotor } from '../router/mobility.ts'
+import { offenceRequests } from '../router/offences.ts'
 import { spacingGuides, spacingInformation } from './spacing-guides.ts'
 import { passingGuides, passingInformation } from './passing-guides.ts'
 import { movementGuides, signalInformation } from './manoeuvre-guides.ts'
@@ -398,6 +399,10 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   if (
     !scope.earlier &&
     ticket.test(q) &&
+    (!offenceRequests(q).size ||
+      /納付期限|いつまで|どこで|支払方法|払い方|その場|現金|振り込|詐欺|窓口|期限|手続|払わな|支払わな|納めな|払えな|払う場所/.test(
+        q,
+      )) &&
     (pay.test(q.replace(/納付の?対象/g, '')) || ticketProcess(q)) &&
     (!checks.size ||
       checks.has('ticketdays') ||

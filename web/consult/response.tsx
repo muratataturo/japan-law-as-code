@@ -27,6 +27,7 @@ import { AssistChart } from './assist-chart.tsx'
 import { mobilityReplies } from '../../src/consult/mobility-inputs.ts'
 import { cycleReplies } from '../../src/consult/cycle-inputs.ts'
 import { travelReplies } from '../../src/consult/travel-inputs.ts'
+import { rateField } from './rate-cues.tsx'
 import { RoadChoice } from './road-choice.tsx'
 import { dutyReplies } from '../../src/consult/road-duty-inputs.ts'
 import { acceptsText, entryField } from '../../src/consult/fields.ts'
@@ -154,6 +155,7 @@ export function Response({
   const input = useRef<HTMLInputElement>(null)
   const [today] = useState(japanDay)
   const roadChoice =
+    rateField(id) ||
     spacingField(id) ||
     pictorial(id) ||
     (rule.id === 'lanechange' && id === 'laneLine') ||

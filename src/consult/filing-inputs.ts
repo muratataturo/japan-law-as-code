@@ -1,4 +1,5 @@
 import { fieldError, type Rule, type Facts } from '../engine.ts'
+import { employerAmount } from '../router/tax-list.ts'
 import { filingIds } from '../router/filing.ts'
 import { smallNumbers } from './numbers.ts'
 import { salaryFacts, yenAmount } from './plan/salary-input.ts'
@@ -58,6 +59,7 @@ export function filingFacts(rule: Rule, s: string, facts: Facts) {
     const single = amount(s, '(?:会社の|本業の)?給与年収|給与収入|(?:給与|給料)の?年額|年間の?給与(?:収入)?')
     const assumed = !mixed.test(s) && !separate.test(s) ? salaryFacts(s).gross : undefined
     const gross =
+      !employerAmount.test(s) &&
       !separate.test(s) &&
       !/給与(?:収入|年収).{0,12}(?:給与収入|年収)|給与所得控除後|税引後|手取り年収|非居住者|個人事業の|月給|毎月|月額|社会保険料を引いた/.test(
         s,

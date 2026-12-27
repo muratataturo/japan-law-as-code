@@ -4,6 +4,26 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  ...[
+    'sigrate',
+    'stoprate',
+    'gaprate',
+    'winkrate',
+    'walkrate',
+    'passrate',
+    'cutrate',
+    'busrate',
+    'tramrate',
+    'giverate',
+    'lanerate',
+    'saferate',
+    'sectionrate',
+    'bandrate',
+  ].map((id): [string, Expected] => [id + '-old', { hidden: ['rateCar'], status: 'review', values: {} }]),
+  ...['sigrate', 'stoprate', 'gaprate', 'winkrate'].flatMap((id): [string, Expected][] => [
+    [id + '-prior', { hidden: ['rateCar'], status: 'review', values: {} }],
+    [id + '-removed', { hidden: ['rateScene'], status: 'review', values: {} }],
+  ]),
   [
     'speedfine-stale-over',
     {

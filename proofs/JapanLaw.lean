@@ -6510,6 +6510,127 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 施行令別表第二・第六のうち19種別。k は下記の種別順、v は普通・大型・二輪・小特・一般原付・自転車。
+-- u = 0 が通常の1件。金額・点数の 0 は参照しない場合の符号。違反の成立を仮定している。
+def offenceAllowed (k v u : Nat) : Nat :=
+  if u = 0 ∧ v < 6 ∧ k < 19 ∧ (k ≠ 6 ∨ v < 4) then 1 else 0
+
+def offenceBand (k : Nat) : Nat :=
+  if k = 4 then 12 -- 遮断踏切
+  else if k = 1 ∨ k = 2 ∨ k = 13 then 7 -- 信号点滅、指定場所、路面電車
+  else if k = 0 ∨ k = 3 ∨ k = 6 ∨ k = 9 ∨ k = 10 ∨ k = 16 ∨ k = 17 then 9
+  else 6
+
+def offenceCash (b v : Nat) : Nat :=
+  if b = 12 then (if v = 0 then 12 else if v = 1 then 15 else if v = 2 then 9 else 7)
+  else if b = 9 then (if v = 0 then 9 else if v = 1 then 12 else if v = 2 then 7 else 6)
+  else if b = 7 then (if v = 0 then 7 else if v = 1 then 9 else if v = 2 then 6 else 5)
+  else (if v = 0 ∨ v = 2 then 6 else if v = 1 then 7 else 5)
+
+def offenceYen (k v u : Nat) : Nat :=
+  if offenceAllowed k v u = 1 then offenceCash (offenceBand k) v * 1000 else 0
+def offenceScore (k v u : Nat) : Nat :=
+  if offenceAllowed k v u = 1 ∧ v ≠ 5 then (if offenceBand k = 6 then 1 else 2) else 0
+
+theorem offence_scope (k v u : Nat) :
+    offenceAllowed k v u = 1 ↔ u = 0 ∧ v < 6 ∧ k < 19 ∧ (k ≠ 6 ∨ v < 4) := by
+  unfold offenceAllowed
+  split <;> omega
+theorem offence_held (k v u : Nat) (h : 0 < u) :
+    offenceYen k v u = 0 ∧ offenceScore k v u = 0 := by
+  simp [offenceScore, offenceYen, offenceAllowed, Nat.ne_of_gt h]
+theorem offence_cash_bounds (b v : Nat) :
+    5 ≤ offenceCash b v ∧ offenceCash b v ≤ 15 := by
+  unfold offenceCash
+  repeat' first | split | omega
+theorem offence_iff (k v u : Nat) :
+    0 < offenceYen k v u ↔ offenceAllowed k v u = 1 := by
+  have h := offence_cash_bounds (offenceBand k) v
+  unfold offenceYen
+  split <;> omega
+theorem offence_thousand (k v u : Nat) : offenceYen k v u % 1000 = 0 := by
+  unfold offenceYen
+  split <;> simp
+theorem offence_score_scope (k v u : Nat) :
+    0 < offenceScore k v u ↔ 0 < offenceYen k v u ∧ v ≠ 5 := by
+  rw [offence_iff]
+  unfold offenceScore
+  repeat' first | split | omega
+theorem offence_score_bound (k v u : Nat) : offenceScore k v u ≤ 2 := by
+  unfold offenceScore
+  repeat' first | split | omega
+theorem offence_bike (k u : Nat) : offenceScore k 5 u = 0 := by
+  simp [offenceScore]
+theorem offence_express (v u : Nat) (h : v ≥ 4) :
+    offenceYen 6 v u = 0 ∧ offenceScore 6 v u = 0 := by
+  simp [offenceYen, offenceScore, offenceAllowed, Nat.not_lt.mpr h]
+theorem offence_lights : ∀ v : Fin 6, offenceYen 0 v 0 > offenceYen 1 v 0 ∧
+    offenceScore 0 v 0 = offenceScore 1 v 0 := by decide
+theorem offence_gate : ∀ v : Fin 6, offenceYen 2 v 0 < offenceYen 3 v 0 ∧
+    offenceYen 3 v 0 < offenceYen 4 v 0 := by decide
+theorem offence_gap : ∀ v : Fin 4, offenceYen 5 v 0 < offenceYen 6 v 0 ∧
+    offenceScore 5 v 0 + 1 = offenceScore 6 v 0 := by decide
+theorem offence_signal (v u : Nat) :
+    offenceYen 7 v u = offenceYen 8 v u ∧ offenceScore 7 v u = offenceScore 8 v u := by
+  simp [offenceYen, offenceScore, offenceAllowed, offenceBand]
+theorem offence_row_red : ∀ v : Fin 6,
+    offenceYen 0 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 0 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_flash : ∀ v : Fin 6,
+    offenceYen 1 v 0 = ([7000,9000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 1 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_sign : ∀ v : Fin 6,
+    offenceYen 2 v 0 = ([7000,9000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 2 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_rail : ∀ v : Fin 6,
+    offenceYen 3 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 3 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_gate : ∀ v : Fin 6,
+    offenceYen 4 v 0 = ([12000,15000,9000,7000,7000,7000] : List Nat).getD v 0 ∧
+    offenceScore 4 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_street : ∀ v : Fin 6,
+    offenceYen 5 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 5 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_express : ∀ v : Fin 6,
+    offenceYen 6 v 0 = ([9000,12000,7000,6000,0,0] : List Nat).getD v 0 ∧
+    offenceScore 6 v 0 = ([2,2,2,2,0,0] : List Nat).getD v 0 := by decide
+theorem offence_row_omitted : ∀ v : Fin 6,
+    offenceYen 7 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 7 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_misused : ∀ v : Fin 6,
+    offenceYen 8 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 8 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_ped : ∀ v : Fin 6,
+    offenceYen 9 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 9 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_pass : ∀ v : Fin 6,
+    offenceYen 10 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 10 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_cut : ∀ v : Fin 6,
+    offenceYen 11 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 11 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_bus : ∀ v : Fin 6,
+    offenceYen 12 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 12 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_tram : ∀ v : Fin 6,
+    offenceYen 13 v 0 = ([7000,9000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 13 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_give : ∀ v : Fin 6,
+    offenceYen 14 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 14 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_change : ∀ v : Fin 6,
+    offenceYen 15 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 15 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_safety : ∀ v : Fin 6,
+    offenceYen 16 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 16 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_section : ∀ v : Fin 6,
+    offenceYen 17 v 0 = ([9000,12000,7000,6000,6000,6000] : List Nat).getD v 0 ∧
+    offenceScore 17 v 0 = ([2,2,2,2,2,0] : List Nat).getD v 0 := by decide
+theorem offence_row_lane : ∀ v : Fin 6,
+    offenceYen 18 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
+    offenceScore 18 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+
 -- 速度超過の表。道路 h は一般0・高速1、車種 v は順に普通・大型・二輪・小特・一般原付・自転車。
 -- 値 0 は参照行なしの符号で、0円・0点を意味しない。単独の通常事案と整数 km/h を前提とする。
 def speedDelta (limit actual : Nat) := actual - limit

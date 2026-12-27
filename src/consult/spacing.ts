@@ -1,5 +1,5 @@
 import type { Facts } from '../engine.ts'
-import { independentGap } from '../router/velocity.ts'
+import { separateGap } from '../router/offences.ts'
 import { spacingIds } from '../router/spacing.ts'
 import { centimeters } from './centimeters.ts'
 import { smallNumbers } from './numbers.ts'
@@ -443,7 +443,7 @@ function caughtFacts(q: string, moving: boolean) {
 }
 export function spacingFacts(id: string, text: string): Facts | undefined {
   if (!spacingIds.has(id)) return
-  const q = (independentGap(text)?.distance ?? text).normalize('NFKC').replace(/\s/g, '')
+  const q = (separateGap(text)?.distance ?? text).normalize('NFKC').replace(/\s/g, '')
   if (
     !q ||
     /かわからな|か分からな|かも[し知]れな|写真の|イラストの|選択肢の|決めつけないで|訂正|前言撤回/.test(q)

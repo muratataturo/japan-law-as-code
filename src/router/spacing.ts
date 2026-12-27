@@ -1,4 +1,4 @@
-import { independentGap } from './velocity.ts'
+import { separateGap } from './offences.ts'
 export const spacingIds = new Set([
   'followgap',
   'highgap',
@@ -84,7 +84,7 @@ function gapAsMeasurement(q: string) {
   )
 }
 export function spacingRequests(text: string) {
-  const q = clean(independentGap(text)?.distance ?? text)
+  const q = clean(separateGap(text)?.distance ?? text)
   const map = new Map<string, string>()
   if (!spacingScope(q)) return map
   const add = (id: string, re: RegExp) => {

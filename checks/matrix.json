@@ -1,17 +1,17 @@
 {
-  "engineId": "d8e0ee12e9e72bfcf8c004421abc81497cafac0867ce65092ff5ca9d539b4eed",
-  "overall": 13377202,
+  "engineId": "cebc4da0db92245a6ea60d2fadfafead6c0adf98b7daeb790bfed89a2bf9973e",
+  "overall": 13380189,
   "counts": {
     "unmet": 3078236,
     "met": 3640774,
-    "review": 547597,
-    "missing": 36170,
-    "invalid": 412505,
-    "calculated": 5661920
+    "review": 547712,
+    "missing": 36505,
+    "invalid": 414908,
+    "calculated": 5662054
   },
-  "examples": 4631,
-  "exampleDigest": "fbb11023b5ab5ec8e65c82902078d9e8dbc87a499cdcf1decbef357860fc5ea8",
-  "scenariosHash": "8a1a4a09aa66c771cc322eba06896f24e1a847714f2c5acf35866384e5a67094",
+  "examples": 4957,
+  "exampleDigest": "6f63233d5295f32e4112e0f0f0ff5aa66e27a8a2a87cf632529e6cc5953ca731",
+  "scenariosHash": "90f55752051108411758476655386ea569dc0cdc3c3efc2b637eab08659de36c",
   "results": [
     {
       "rule": "wage",
@@ -4981,6 +4981,405 @@
         "pension.90.1",
         "pension.90_3.1",
         "pension.91.1"
+      ]
+    },
+    {
+      "rule": "sigrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 499,
+      "counts": {
+        "calculated": 18,
+        "review": 10,
+        "missing": 54,
+        "invalid": 417
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "ff8de9358a8c8a8df7b414c209132b6bc85b0bd1c66536a55a95f28092898298",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.7.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "stoprate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 580,
+      "counts": {
+        "calculated": 24,
+        "review": 11,
+        "missing": 63,
+        "invalid": 482
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "b08b23a495c6fe19dfc6576bc54ae192bb938de69844f11438fe72c6ffb967f3",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.33.1",
+        "traffic.33.2",
+        "traffic.43.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "gaprate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 499,
+      "counts": {
+        "calculated": 14,
+        "review": 14,
+        "missing": 54,
+        "invalid": 417
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "cbaec9530f36e2c738c09f82b305411a059907eea4d83897e1aa6f240796dde6",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.26.1",
+        "traffic.75_3.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "winkrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 499,
+      "counts": {
+        "calculated": 18,
+        "review": 10,
+        "missing": 54,
+        "invalid": 417
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "7effce3f402f8973667bd3586d3ac57ee277422cfb7e06dc94a58905e9c99bcb",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.53.1",
+        "traffic.53.2",
+        "traffic.53.4",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "walkrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "a23a5dc2e7a134ed2efe2d194d6253cdcac9a40699b9fb083204476e809ba8b0",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.38.1",
+        "traffic.38.2",
+        "traffic.38.3",
+        "traffic.38_2.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "passrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "a23a5dc2e7a134ed2efe2d194d6253cdcac9a40699b9fb083204476e809ba8b0",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.28.1",
+        "traffic.28.2",
+        "traffic.28.3",
+        "traffic.28.4",
+        "traffic.29.1",
+        "traffic.30.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "cutrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.32.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "busrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.31_2.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "tramrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "0e658385538679eeda5866ec5d1d64277c0128afc258f36935ffa1572ee1525c",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.31.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "giverate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.27.1",
+        "traffic.27.2",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "lanerate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.26_2.2",
+        "traffic.26_2.3",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "saferate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "a23a5dc2e7a134ed2efe2d194d6253cdcac9a40699b9fb083204476e809ba8b0",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.70.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "sectionrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "a23a5dc2e7a134ed2efe2d194d6253cdcac9a40699b9fb083204476e809ba8b0",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.17.1",
+        "traffic.17.2",
+        "traffic.17.3",
+        "traffic.17.4",
+        "traffic.17.6",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
+      ]
+    },
+    {
+      "rule": "bandrate",
+      "source": "checks/offences.ts",
+      "method": "車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。",
+      "rows": 91,
+      "counts": {
+        "calculated": 6,
+        "review": 7,
+        "missing": 11,
+        "invalid": 67
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 7,
+        "missing": 8,
+        "invalid": 9
+      },
+      "sequenceHash": "e9b7f8439df0056e0d1d37e72b782fe2b707700634a12f18c56a835a81165e82",
+      "refs": [
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.20.1",
+        "traffic.20.2",
+        "traffic.20.3",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
       ]
     },
     {

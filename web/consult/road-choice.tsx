@@ -1,3 +1,4 @@
+import { rateField, RateMark, type RateField } from './rate-cues.tsx'
 import { SpaceCue, spacingField, type SpacingField } from './spacing.tsx'
 import { PassCue, pictorial, type PassingField } from './passing.tsx'
 import { RoadCue, type MotionField } from './road-diagrams.tsx'
@@ -65,6 +66,7 @@ export function RoadChoice({
   checked,
 }: {
   kind:
+    | RateField
     | MotionField
     | PassingField
     | SpacingField
@@ -80,6 +82,14 @@ export function RoadChoice({
   label: string
   checked: boolean
 }) {
+  if (rateField(kind))
+    return (
+      <>
+        <RateMark value={value} />
+        <span>{label}</span>
+        {checked ? <Check aria-hidden size={17} /> : <ChevronRight aria-hidden size={17} />}
+      </>
+    )
   if (spacingField(kind))
     return (
       <>

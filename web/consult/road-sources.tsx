@@ -1,3 +1,4 @@
+import { offenceIds } from '../../src/rules/offences.ts'
 import { ListChecks, ChevronDown } from 'lucide-react'
 import type { Decision, Rule } from '../../src/engine.ts'
 import { baseline, DecisionSteps, External, RefLink } from '../ui.tsx'
@@ -6,6 +7,8 @@ import './road-sources.css'
 // Highlight the provision that decided this branch. A scope check can
 // cite the general rule before the relevant paragraph appears.
 function anchor(d: Decision) {
+  if (offenceIds.has(d.rule))
+    return d.steps.find((s) => s.label === '該当する種別')?.refs[0] ?? d.steps.at(-1)?.refs[0]
   switch (d.rule) {
     case 'speedfine':
       return d.status === 'unmet' ? 'traffic.22.1' : 'traffic.125.1'

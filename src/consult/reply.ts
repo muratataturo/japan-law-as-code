@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { offenceReplies } from './offences.ts'
 import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
 import { passingReplies } from './passing.ts'
@@ -236,7 +237,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     // Unknown and deferred are distinct when the question explicitly offers a review.
     if (
       field.type === 'choice' &&
-      (Object.hasOwn(speedReplies, rule.id + '.' + key) ||
+      (Object.hasOwn(offenceReplies, rule.id + '.' + key) ||
+        Object.hasOwn(speedReplies, rule.id + '.' + key) ||
         Object.hasOwn(spacingReplies, rule.id + '.' + key) ||
         Object.hasOwn(passingReplies, rule.id + '.' + key)) &&
       Object.hasOwn(field.choices, 'other')
@@ -263,6 +265,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      offenceReplies[rule.id + '.' + key] ??
       speedReplies[rule.id + '.' + key] ??
       spacingReplies[rule.id + '.' + key] ??
       passingReplies[rule.id + '.' + key] ??

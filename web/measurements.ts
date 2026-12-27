@@ -1,3 +1,4 @@
+import { offences } from '../src/rules/offences.ts'
 import { payFigure } from '../src/rules/month-premium.ts'
 
 // A field name is local to a rule. For example, required can be a duration,
@@ -117,7 +118,19 @@ const entitlement: Row = { met: ['要件充足', '条件'] }
 const income: Row = { base: ['端数処理後', '円'], tax: ['算出額', '円'] }
 const periodBeforeAdjustment: Row = { first: ['起算日', '日付'], end: ['休日調整前の末日', '日付'] }
 const filingPeriod: Row = { ...periodBeforeAdjustment, adjusted: ['申告・納付期限', '日付'] }
+const offenceAmounts: Record<string, Row> = {}
+for (const o of offences) {
+  const labels: Row = { rateYen: ['反則金', '円'], ratePoints: ['基礎点数', '点'] }
+  if (o.rows.length > 1)
+    for (const r of o.rows) {
+      labels[r.key + 'Yen'] = [r.title + 'の反則金', '円']
+      labels[r.key + 'Points'] = [r.title + 'の基礎点数', '点']
+    }
+  offenceAmounts[o.id] = labels
+}
+
 const amounts: Record<string, Row> = {
+  ...offenceAmounts,
   renounce: periodBeforeAdjustment,
   legitime: {
     shortEnd: ['認識から1年', '日付'],

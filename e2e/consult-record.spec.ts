@@ -1,6 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
+import { rules } from '../src/registry.ts'
+import { examples } from '../src/examples/index.ts'
+import { maxLogBytes } from '../src/log-file.ts'
 import { checkA11y } from './support.ts'
 
 test('相談のまとめに確定分だけを残し、保存したログを履歴とCLIで照合できる', async ({ page }) => {
@@ -89,4 +92,32 @@ test('単独の給与試算を訂正すると新しい入力・ハッシュだ�
   expect(await log.locator('.hash').textContent()).not.toBe(old)
   await expect(log).toContainText('21,150,681円')
   await expect(log).not.toContainText('21,989,856円')
+})
+
+test('全テーマと年収5,000万円を一緒に出力したJSONを履歴とCLIで再計算できる', async ({ page }) => {
+  test.setTimeout(120_000)
+  const topics = rules.map(({ id }) => ({
+    id,
+    facts: examples.find((e) => e.rule === id && ['met', 'unmet', 'calculated'].includes(e.status))!.facts,
+  }))
+  topics.push({
+    id: 'salary',
+    facts: { gross: 50_000_000, insurance: 1_500_000, profile: 'example', locality: 'taito' },
+  })
+  const log = execFileSync(process.execPath, ['scripts/law.ts', 'consult', '-'], {
+    input: JSON.stringify(topics),
+    maxBuffer: maxLogBytes,
+  })
+  expect(log.length).toBeLessThanOrEqual(maxLogBytes)
+  expect(JSON.parse(log.toString('utf8')).topics).toHaveLength(topics.length)
+  const answer = execFileSync(process.execPath, ['scripts/law.ts', 'verify', '-'], {
+    input: log,
+    encoding: 'utf8',
+  })
+  expect(JSON.parse(answer)).toMatchObject({ kind: 'consult', result: 'match' })
+  await page.goto('./#logs')
+  await page
+    .locator('.file-check input[type=file]')
+    .setInputFiles({ name: 'all-topics.json', mimeType: 'application/json', buffer: log })
+  await expect(page.locator('.import-result')).toContainText('ハッシュが一致', { timeout: 60_000 })
 })
