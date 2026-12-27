@@ -1,10 +1,14 @@
-import { sagaDelivery, sagaTable } from './saga-cache.ts'
+import { sagaDelivery, sagaTable, sagaSize } from './saga-cache.ts'
 import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import {
   deliveryDigest,
   nakanoEnrollment,
   reviewedEnrollment,
+  accidentApplication,
+  reviewedApplication,
+  reviewedPension,
+  pensionCollection,
   gunmaPermit,
   reviewedPermit,
   publishedPage,
@@ -78,11 +82,17 @@ const comparisonSizes = new Map<string, number>()
 function sameDelivery(base: Row, other: Row) {
   if (base.url === sagaTable && other.url === base.url)
     return (
-      base.bytes === other.bytes &&
+      sagaSize(base.bytes, base.sha256) &&
+      sagaSize(other.bytes, other.sha256) &&
+      base.type === 'text/html' &&
       base.type === other.type &&
       !!base.deliverySha256 &&
       base.deliverySha256 === other.deliverySha256
     )
+  if (base.url === pensionCollection)
+    return base.type === 'text/html' && other.type === base.type && reviewedPension(base, other)
+  if (base.url === accidentApplication)
+    return base.type === 'text/html' && other.type === base.type && reviewedApplication(base, other)
   if (base.url === gunmaPermit) return reviewedPermit(base, other, variants.get(other.url))
   if (base.url === nakanoEnrollment) return reviewedEnrollment(base, other)
   if (base.url === other.url && [accidentFaq, supportPage, gunmaFaq].includes(base.url))
@@ -321,22 +331,28 @@ if (online) {
       deliveries.push(ref.url)
       console.warn(
         ref.url === sagaTable
-          ? '佐賀県警の追突防止の表は末尾の配信時刻だけが異なります。HTML全体には差分'
-          : ref.url === gunmaPermit
-            ? '群馬県警の国外運転免許証の案内は確認済みの別のHTMLです。本文・リンクを照合済み、配信の書式等に差分。'
-            : ref.url === nakanoEnrollment
-              ? '中野区国保の案内で、類似ページ欄だけが異なる確認済みの別版です。HTML全体には差分'
-              : ref.url === gunmaFaq
-                ? '群馬県警のQ&Aは末尾の指定配信タグだけが異なります。HTML全体には差分'
-                : ref.url === accidentFaq
-                  ? 'センターFAQの非表示フォーム値だけが異なります。HTML全体には差分'
-                  : ref.url === supportPage
-                    ? '静岡市の末尾の配信タグだけが異なります。HTML全体には差分'
-                    : ref.url === exitFaq
-                      ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
-                      : workFontPages.has(ref.url)
-                        ? '厚生労働省のフォント定義484件の順序以外は一致。HTML全体には差分'
-                        : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
+          ? ref.bytes === other.bytes
+            ? '佐賀県警の追突防止の表は末尾の配信時刻だけが異なります。HTML全体には差分'
+            : '佐賀県警の表は末尾の配信時刻コメントの有無だけが異なります。HTML全体には差分'
+          : ref.url === pensionCollection
+            ? '西東京市の年金からの特別徴収の案内で、関連FAQ3リンクだけが異なる確認済みの別版です。HTML全体には差分'
+            : ref.url === accidentApplication
+              ? 'センターの交通事故証明書の申請方法は非表示フォーム値だけが異なる確認済みの別版です。HTML全体には差分'
+              : ref.url === gunmaPermit
+                ? '群馬県警の国外運転免許証の案内は確認済みの別のHTMLです。本文・リンクを照合済み、配信の書式等に差分。'
+                : ref.url === nakanoEnrollment
+                  ? '中野区国保の案内で、類似ページ欄だけが異なる確認済みの別版です。HTML全体には差分'
+                  : ref.url === gunmaFaq
+                    ? '群馬県警のQ&Aは末尾の指定配信タグだけが異なります。HTML全体には差分'
+                    : ref.url === accidentFaq
+                      ? 'センターFAQの非表示フォーム値だけが異なります。HTML全体には差分'
+                      : ref.url === supportPage
+                        ? '静岡市の末尾の配信タグだけが異なります。HTML全体には差分'
+                        : ref.url === exitFaq
+                          ? '広島市FAQの連絡先リンク2属性・末尾配信値以外は一致。リンク先は未照合で、HTML全体には差分'
+                          : workFontPages.has(ref.url)
+                            ? '厚生労働省のフォント定義484件の順序以外は一致。HTML全体には差分'
+                            : '協会けんぽの配信ID・時刻以外は一致。HTML全体には差分',
         ref.url,
         other.sha256,
       )

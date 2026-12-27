@@ -93,6 +93,7 @@
     "gallery:compound": "node scripts/compound-gallery.ts",
     "records:check": "node scripts/reissue-examples.ts",
     "records:refresh": "node scripts/reissue-examples.ts --update",
+    "replay:all": "node scripts/replay-all.ts",
     "replay:consult": "node scripts/consult-replay.ts",
     "replay:example": "node scripts/consult-example.ts",
     "replay:compound": "node scripts/compound-replay.ts"
