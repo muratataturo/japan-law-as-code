@@ -6,6 +6,7 @@ import { clarify } from '../../src/consult/clarify.ts'
 import { guidesFor } from '../../src/consult/guides.ts'
 import { articleIntent } from '../../src/consult/articles.ts'
 import { isComplete } from '../../src/consult/plan/index.ts'
+import { trafficLookup } from '../../src/consult/traffic-lookup.ts'
 import { readRequests } from '../../src/consult/plan/requests.ts'
 import type { Conversation, Screen } from './index.tsx'
 import './requests.css'
@@ -24,6 +25,8 @@ function title(s: Screen): [string, string] {
     if (priority)
       return [priority.startsWith('fraud-') ? '送金や不審な連絡への対応' : '救護・緊急通報', '先に確認']
     if (articleIntent(s.question)?.lookup) return ['条文の確認', '条文を読む']
+    const table = trafficLookup(s.question)
+    if (table) return ['交通違反の原表', table.slots.length + '項目']
     const guides = guidesFor(s.question)
     const check = (!guides.length || guides.some((g) => g.id === 'shift-change')) && clarify(s.question)
     if (check) return ['前提を選ぶ', '選択待ち']

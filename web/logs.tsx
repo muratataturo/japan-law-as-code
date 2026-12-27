@@ -13,6 +13,8 @@ import {
   Upload,
 } from 'lucide-react'
 import type { ConsultRecord } from '../src/consult/plan/record.ts'
+import { TrafficReview } from './consult/traffic-lookup.tsx'
+import { trafficLabels, type TrafficRecord } from '../src/traffic-record.ts'
 import { RecordView } from './consult/record.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { replay, replayLabels } from '../src/receipt.ts'
@@ -279,6 +281,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
   const [check, setCheck] = useState<CheckLog>()
   const [article, setArticle] = useState<ArticleRecord | GuideRecord | 'pending' | 'failure' | 'mismatch'>()
   const [consult, setConsult] = useState<ConsultRecord>()
+  const [traffic, setTraffic] = useState<TrafficRecord | keyof typeof trafficLabels>()
   const [generated, setGenerated] = useState(false)
   const [name, setName] = useState('')
   const request = useRef(0)
@@ -289,6 +292,7 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
     setGenerated(false)
     setCheck(undefined)
     setConsult(undefined)
+    setTraffic(undefined)
     setArticle(undefined)
     setResult(undefined)
     setName(name)
@@ -317,6 +321,10 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       if (seq !== request.current) return
       setGenerated(kind === 'check')
       setResult(result)
+      if (kind === 'traffic') {
+        setTraffic(result === 'match' ? json : result)
+        return
+      }
       if (kind === 'consult') {
         if (result === 'match') setConsult(json)
         return
@@ -341,7 +349,8 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
             ログを照合
           </h2>
           <p className="small muted">
-            判定・検査・相談ログ、手続案内や条文の参照記録の JSON（{maxLogBytes / 1_000_000} MB
+            判定・検査・相談ログ、交通違反の原表・手続案内・条文の参照記録の JSON（{maxLogBytes / 1_000_000}{' '}
+            MB
             以内）を端末内で照合します。条文の場合は対応する法令の本文を取得します。レビュー本文は照合対象外です。
           </p>
         </div>
@@ -378,7 +387,13 @@ function VerifyFile({ edit }: { edit: (d: Draft) => void }) {
       {name && (
         <div className="import-result">
           <strong>{name}</strong>
-          {article ? (
+          {traffic ? (
+            typeof traffic === 'string' ? (
+              <p role="alert">{trafficLabels[traffic]}</p>
+            ) : (
+              <TrafficReview file={traffic} />
+            )
+          ) : article ? (
             <div role="status">
               {article === 'pending' ? (
                 '条文の版と本文を照合しています…'

@@ -68,6 +68,7 @@ const ExternalResults = lazy(() =>
     ),
   })),
 )
+const TrafficReport = lazy(() => import('./consult/traffic-report.tsx').catch(compoundFailure))
 const CompoundReport = lazy(() => import('./consult/compound-report.tsx').catch(compoundFailure))
 const JourneyView = lazy(() => import('./consult/journey.tsx').catch(compoundFailure))
 const ConsultInspector = lazy(() =>
@@ -181,6 +182,10 @@ function App() {
     }
     if (/^#results\/unknown(?:\/|$)/.test(fragment)) {
       document.title = assessment(fragment).title + ' | 条文ラボ'
+      return
+    }
+    if (/^#results\/traffic(?:\/|$)/.test(fragment)) {
+      document.title = '反則金・点数の質問を検査する | 条文ラボ'
       return
     }
     if (fragment.startsWith('#results/compound/')) {
@@ -408,6 +413,10 @@ function App() {
         ) : page === 'results' && /^#results\/consult(?:\/|$)/.test(fragment) ? (
           <Suspense fallback={<p role="status">相談の検査記録を読み込み中…</p>}>
             <ConsultInspector id={fragment.split('/')[2]} />
+          </Suspense>
+        ) : page === 'results' && /^#results\/traffic(?:\/|$)/.test(fragment) ? (
+          <Suspense fallback={<p role="status">原表との照合を読み込み中…</p>}>
+            <TrafficReport id={fragment.split('/').slice(2).join('/')} ask={askExample} />
           </Suspense>
         ) : page === 'results' && /^#results\/compound(?:\/|$)/.test(fragment) ? (
           <Suspense fallback={<p role="status">複合質問の検査を読み込み中…</p>}>
