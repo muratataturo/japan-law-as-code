@@ -1,3 +1,4 @@
+import { laneRequests, laneIds } from '../../router/lanes.ts'
 import { termRequests, termIds, uncertainTerm } from '../../router/term.ts'
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
 import { internationalIds, internationalRequest } from '../../router/international.ts'
@@ -809,6 +810,33 @@ export function topicsFor(question: string): Intake {
     notices.includes(overtimeNotice)
   )
     notices.splice(notices.indexOf(overtimeNotice), 1)
+  const lanes = laneRequests(s)
+  for (const id of laneIds) {
+    const word = lanes.get(id)
+    if (word) topics.set(id, word)
+    else if (topics.delete(id)) withheld.push(id)
+  }
+  if (
+    lanes.has('arrowlane') &&
+    !/位置取り|どこに寄|どの位置|右折方法|左折方法|中央に寄|右端か|左端か|一方通行|側端|寄せ方|小回り(?:で|を)する|駐車場/.test(
+      s,
+    ) &&
+    topics.delete('turnpath')
+  )
+    withheld.push('turnpath')
+  if (
+    ['arrowrate', 'priorityrate', 'towrate'].some((id) => charges.has(id)) &&
+    !/何歳|何才|未満|年齢|青切符|制度|いつから|対象年齢|[0-9]+歳/.test(s) &&
+    topics.delete('blueticket')
+  )
+    withheld.push('blueticket')
+  if (
+    lanes.has('arrowlane') &&
+    /緊急自動車に(?:進路|道)を譲るため/.test(s) &&
+    !/どこに|どちらに|どう譲|どのように|寄るべき|左に寄|一時停止|緊急自動車への対応/.test(s) &&
+    topics.delete('emergency')
+  )
+    withheld.push('emergency')
   const fixedTerms = termRequests(s)
   for (const id of termIds) {
     const label = fixedTerms.get(id)

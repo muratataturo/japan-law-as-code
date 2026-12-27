@@ -6874,6 +6874,100 @@ theorem term_neither (a r : Nat) (h : a < 2) : termDeemed a 3 r = 0 := by
 theorem term_unsolved (a r : Nat) : termDeemed a 4 r = 2 := by
   simp [termDeemed]
 
+-- 車両通行帯。0 は個別確認、1 はこの規定の対象外。現場の指定や例外の事実は入力とする。
+-- 優先0・専用1・時間外2・不明3。普通等0・小特1・原付軽車両2・対象バス3・不明4。
+-- 事情は通常、必要、やむを得ない、不明。交通は通常、混雑、接近、不明の順。
+def busLaneAction (s v r f : Nat) : Nat :=
+  if s = 2 then 1 else if s > 2 ∨ v ≥ 4 then 0
+  else if v ≥ 2 ∨ (v = 1 ∧ s = 1) then 1
+  else if r ≥ 3 then 0 else if r ≠ 0 then 2
+  else if s = 1 ∨ f = 1 then 3
+  else if f = 2 then 4 else if f = 0 then 5 else 0
+
+theorem bus_lane_hours (v r f : Nat) : busLaneAction 2 v r f = 1 := by
+  simp [busLaneAction]
+theorem bus_lane_unknown (v r f : Nat) : busLaneAction 3 v r f = 0 := by
+  simp [busLaneAction]
+theorem bus_lane_only (f : Nat) : busLaneAction 1 0 0 f = 3 := by
+  simp [busLaneAction]
+theorem bus_lane_priority : busLaneAction 0 0 0 0 = 5 ∧ busLaneAction 0 0 0 1 = 3 ∧
+    busLaneAction 0 0 0 2 = 4 ∧ busLaneAction 0 0 0 3 = 0 := by decide
+theorem bus_lane_small (r f : Nat) : busLaneAction 1 1 r f = 1 ∧
+    busLaneAction 0 1 r f = busLaneAction 0 0 r f := by
+  simp [busLaneAction]
+theorem bus_lane_exceptions (s r f : Nat) (h : s < 2) (hr : 1 ≤ r ∧ r ≤ 2) :
+    busLaneAction s 0 r f = 2 := by
+  unfold busLaneAction
+  repeat' first | split | omega
+theorem bus_lane_scope (s v r f : Nat) : busLaneAction s v r f = 4 ↔
+    s = 0 ∧ v ≤ 1 ∧ r = 0 ∧ f = 2 := by
+  unfold busLaneAction
+  repeat' first | split | omega
+
+-- 表示あり0、なし1、不明2。車種は自動車0、一般原付直進1・左右折2、軽車両等3、不明4。
+-- t は小回り0・二段階1・不明2。例外の理由は通常0・緊急1・障害2・不明3。
+-- 該当する指定と一致0、不一致1、原則の確認2、不明3。
+def arrowLaneAction (s v t r d : Nat) : Nat :=
+  if s = 1 then 1 else if s ≠ 0 ∨ v ≥ 4 then 0
+  else if v = 3 ∨ (v = 2 ∧ t = 1) then 1
+  else if (v = 2 ∧ t ≥ 2) ∨ r ≥ 3 then 0
+  else if r > 0 then 2
+  else if d = 0 then 3 else if d = 1 then 4 else if d = 2 then 5 else 0
+
+theorem arrow_lane_unmarked (v t r d : Nat) : arrowLaneAction 1 v t r d = 1 := by
+  simp [arrowLaneAction]
+theorem arrow_lane_light (t r d : Nat) : arrowLaneAction 0 3 t r d = 1 := by
+  simp [arrowLaneAction]
+theorem arrow_lane_two (r d : Nat) : arrowLaneAction 0 2 1 r d = 1 := by
+  simp [arrowLaneAction]
+theorem arrow_lane_direct (t r d : Nat) :
+    arrowLaneAction 0 1 t r d = arrowLaneAction 0 0 t r d ∧
+    arrowLaneAction 0 2 0 r d = arrowLaneAction 0 0 t r d := by
+  simp [arrowLaneAction]
+theorem arrow_lane_obstacle (t d : Nat) : arrowLaneAction 0 0 t 1 d = 2 ∧
+    arrowLaneAction 0 0 t 2 d = 2 := by simp [arrowLaneAction]
+theorem arrow_lane_match (t : Nat) : arrowLaneAction 0 0 t 0 0 = 3 ∧
+    arrowLaneAction 0 0 t 0 1 = 4 ∧ arrowLaneAction 0 0 t 0 3 = 0 := by simp [arrowLaneAction]
+theorem arrow_lane_failure (s v t r d : Nat) : arrowLaneAction s v t r d = 4 ↔
+    s = 0 ∧ (v ≤ 1 ∨ (v = 2 ∧ t = 0)) ∧ r = 0 ∧ d = 1 := by
+  unfold arrowLaneAction
+  repeat' first | split | omega
+
+-- けん引車の範囲と重量。0 は確認、1 は重量外、2 は区間外、3～6 が特則の対象。
+-- 道路は国道通常、国道指定、専用道指定区間、区間外、不明の順。
+-- 事情は通常、最低速度未満の車の追越し、維持、緊急、やむを得ない、不明の順。
+def trailerLane (unit kg road why : Nat) : Nat :=
+  if unit ≠ 0 then 0 else if kg ≤ 750 then 1
+  else if road = 3 then 2 else if road > 3 ∨ why ≥ 5 then 0
+  else if why = 1 then 3 else if why ≥ 2 then 4
+  else if road = 1 then 5 else 6
+
+theorem trailer_lane_weight (kg r t : Nat) : trailerLane 0 kg r t = 1 ↔ kg ≤ 750 := by
+  unfold trailerLane
+  repeat' first | split | omega
+theorem trailer_lane_edge : trailerLane 0 749 0 0 = 1 ∧ trailerLane 0 750 0 0 = 1 ∧
+    trailerLane 0 751 0 0 = 6 := by decide
+theorem trailer_lane_not_equipped (u kg r t : Nat) (h : u > 0) : trailerLane u kg r t = 0 := by
+  simp [trailerLane, Nat.ne_of_gt h]
+theorem trailer_lane_outside (kg t : Nat) (h : 750 < kg) : trailerLane 0 kg 3 t = 2 := by
+  simp [trailerLane, Nat.not_le.mpr h]
+theorem trailer_lane_only_right (u kg r t : Nat) : trailerLane u kg r t = 3 ↔
+    u = 0 ∧ kg > 750 ∧ r ≤ 2 ∧ t = 1 := by
+  unfold trailerLane
+  repeat' first | split | omega
+theorem trailer_lane_marked (u kg r t : Nat) : trailerLane u kg r t = 5 ↔
+    u = 0 ∧ kg > 750 ∧ r = 1 ∧ t = 0 := by
+  unfold trailerLane
+  repeat' first | split | omega
+theorem trailer_lane_first (u kg r t : Nat) : trailerLane u kg r t = 6 ↔
+    u = 0 ∧ kg > 750 ∧ (r = 0 ∨ r = 2) ∧ t = 0 := by
+  unfold trailerLane
+  repeat' first | split | omega
+theorem trailer_lane_exception (u kg r t : Nat) : trailerLane u kg r t = 4 ↔
+    u = 0 ∧ kg > 750 ∧ r ≤ 2 ∧ 2 ≤ t ∧ t ≤ 4 := by
+  unfold trailerLane
+  repeat' first | split | omega
+
 -- 免許が有効な通常の2件。b,aは前回直前・直後の確認済み無違反期間（経過した月数）。
 -- 日付から月数への変換、停止・失効・講習などは含まない。0:加算 1:1年 2:軽微な違反。
 def creditKind (b a p : Nat) : Nat :=
@@ -6964,10 +7058,10 @@ theorem point_doc_separate (x y : Nat) (a : x < 4) (b : y < 4) :
     pointDocKind x = pointDocKind y ↔ x = y := by
   simp [pointDocKind, a, b]
 
--- 施行令別表第二・第六のうち19種別。k は下記の種別順、v は普通・大型・二輪・小特・一般原付・自転車。
+-- 施行令別表第二・第六のうち22種別。k は下記の種別順、v は普通・大型・二輪・小特・一般原付・自転車。
 -- u = 0 が通常の1件。金額・点数の 0 は参照しない場合の符号。違反の成立を仮定している。
 def offenceAllowed (k v u : Nat) : Nat :=
-  if u = 0 ∧ v < 6 ∧ k < 19 ∧ (k ≠ 6 ∨ v < 4) then 1 else 0
+  if u = 0 ∧ v < 6 ∧ k < 22 ∧ (k ≠ 6 ∨ v < 4) ∧ (k ≠ 19 ∨ v < 5) ∧ (k ≠ 20 ∨ v < 4) ∧ (k ≠ 21 ∨ v < 2) then 1 else 0
 
 def offenceBand (k : Nat) : Nat :=
   if k = 4 then 12 -- 遮断踏切
@@ -6987,7 +7081,7 @@ def offenceScore (k v u : Nat) : Nat :=
   if offenceAllowed k v u = 1 ∧ v ≠ 5 then (if offenceBand k = 6 then 1 else 2) else 0
 
 theorem offence_scope (k v u : Nat) :
-    offenceAllowed k v u = 1 ↔ u = 0 ∧ v < 6 ∧ k < 19 ∧ (k ≠ 6 ∨ v < 4) := by
+    offenceAllowed k v u = 1 ↔ u = 0 ∧ v < 6 ∧ k < 22 ∧ (k ≠ 6 ∨ v < 4) ∧ (k ≠ 19 ∨ v < 5) ∧ (k ≠ 20 ∨ v < 4) ∧ (k ≠ 21 ∨ v < 2) := by
   unfold offenceAllowed
   split <;> omega
 theorem offence_held (k v u : Nat) (h : 0 < u) :
@@ -7084,6 +7178,16 @@ theorem offence_row_section : ∀ v : Fin 6,
 theorem offence_row_lane : ∀ v : Fin 6,
     offenceYen 18 v 0 = ([6000,7000,6000,5000,5000,5000] : List Nat).getD v 0 ∧
     offenceScore 18 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+
+theorem offence_row_arrow : ∀ v : Fin 6,
+    offenceYen 19 v 0 = ([6000,7000,6000,5000,5000,0] : List Nat).getD v 0 ∧
+    offenceScore 19 v 0 = ([1,1,1,1,1,0] : List Nat).getD v 0 := by decide
+theorem offence_row_priority : ∀ v : Fin 6,
+    offenceYen 20 v 0 = ([6000,7000,6000,5000,0,0] : List Nat).getD v 0 ∧
+    offenceScore 20 v 0 = ([1,1,1,1,0,0] : List Nat).getD v 0 := by decide
+theorem offence_row_tow : ∀ v : Fin 6,
+    offenceYen 21 v 0 = ([6000,7000,0,0,0,0] : List Nat).getD v 0 ∧
+    offenceScore 21 v 0 = ([1,1,0,0,0,0] : List Nat).getD v 0 := by decide
 
 -- 速度超過の表。道路 h は一般0・高速1、車種 v は順に普通・大型・二輪・小特・一般原付・自転車。
 -- 値 0 は参照行なしの符号で、0円・0点を意味しない。単独の通常事案と整数 km/h を前提とする。

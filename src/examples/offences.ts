@@ -53,6 +53,9 @@ const cases: Spec[] = [
   { id: 'saferate', rows: [['safety', '安全運転義務違反', [9000, 12000, 7000, 6000, 6000, 6000], 2]] },
   { id: 'sectionrate', rows: [['section', '通行区分違反', [9000, 12000, 7000, 6000, 6000, 6000], 2]] },
   { id: 'bandrate', rows: [['lane', '通行帯違反', [6000, 7000, 6000, 5000, 5000, 5000], 1]] },
+  { id: 'arrowrate', rows: [['arrow', '指定通行区分違反', [6000, 7000, 6000, 5000, 5000, 0], 1]] },
+  { id: 'priorityrate', rows: [['priority', '路線バス等優先通行帯違反', [6000, 7000, 6000, 5000, 0, 0], 1]] },
+  { id: 'towrate', rows: [['tow', '牽引自動車本線車道通行帯違反', [6000, 7000, 0, 0, 0, 0], 1]] },
 ]
 const vehicles = {
   car: '普通車',
@@ -102,7 +105,13 @@ export const offenceExamples: Example[] = cases.flatMap(({ id, rows }) => {
       const sample = multi ? name + '-' + rateCar : rateCar
       if (!rateYen) {
         anyUnavailable = true
-        add(sample, label + 'は高速道路を通行できない', 'exception', base, 'review')
+        add(
+          sample,
+          name === 'express' ? label + 'は高速道路を通行できない' : label + 'は' + title + 'の金額欄が対象外',
+          'exception',
+          base,
+          'review',
+        )
         continue
       }
       const bike = rateCar === 'bike'

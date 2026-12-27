@@ -1,3 +1,4 @@
+import { laneRequests, laneIds } from './lanes.ts'
 import { termRequests, termIds } from './term.ts'
 import { residentIds, residentRequests } from './resident.ts'
 import { familyIds, familyRequests } from './family.ts'
@@ -111,6 +112,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
   const omitCredits = credits?.size ? creditContext(question, credits) : undefined
   const charges = contextual ? offenceRequests(question) : undefined
   const ignoredCharges = charges?.size ? offenceContext(question, charges) : undefined
+  const lanes = contextual ? laneRequests(question) : undefined
   const fixedTerms = contextual ? termRequests(question) : undefined
   const licenceFine = contextual ? licenceFineRequest(question) : undefined
   const phone = contextual ? phoneRequest(question) : undefined
@@ -172,6 +174,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
         garage?.get(id) ??
         credits?.get(id) ??
         charges?.get(id) ??
+        lanes?.get(id) ??
         fixedTerms?.get(id) ??
         (id === 'licfine' ? licenceFine?.word : undefined) ??
         (id === 'phonefine' ? phone?.word : undefined) ??
@@ -242,6 +245,7 @@ export function route(question: string, contextual = true, limit = 3): Routing {
           (x.id === 'drivephone' && phone && !phone.conduct))
       )
         return false
+      if (lanes && laneIds.has(x.id) && !lanes.has(x.id) && text !== ruleTitles.get(x.id)) return false
       if (fixedTerms && termIds.has(x.id) && !fixedTerms.has(x.id) && text !== ruleTitles.get(x.id))
         return false
       if (credits && creditIds.has(x.id) && !credits.has(x.id) && text !== ruleTitles.get(x.id)) return false

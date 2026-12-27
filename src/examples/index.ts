@@ -30,6 +30,7 @@ import { lectureExamples } from './lecture.ts'
 import { offenceExamples } from './offences.ts'
 import { phoneFineExamples } from './phone-fine.ts'
 import { licFineExamples } from './lic-fine.ts'
+import { laneExamples } from './lanes.ts'
 import { termExamples } from './term.ts'
 import { creditsExamples } from './credits.ts'
 import { velocityExamples } from './velocity.ts'
@@ -96,6 +97,7 @@ export const examples = [
   ...phoneFineExamples,
   ...licFineExamples,
   ...termExamples,
+  ...laneExamples,
   ...velocityExamples,
   ...spacingExamples,
   ...passingExamples,

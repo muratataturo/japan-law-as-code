@@ -25,7 +25,13 @@ import {
 
 // The legal category must be identified before looking up an amount.
 // Keep distinct categories even where the schedule gives identical values.
-export type OffenceVariant = { key: string; title: string; name: string; refs: [string, ...string[]] }
+export type OffenceVariant = {
+  key: string
+  title: string
+  name: string
+  applicable?: VehicleType[]
+  refs: [string, ...string[]]
+}
 export type Offence = {
   id: string
   short: string
@@ -292,10 +298,71 @@ export const offences: Offence[] = [
       },
     ],
   },
+  {
+    id: 'arrowrate',
+    short: '指定通行区分違反',
+    description:
+      '交差点の進行方向別の通行区分です。一般原付の二段階右折の対象交差点での左右折などは別に確認します。',
+    question: '普通車で交差点の指定通行区分違反。反則金と点数は？',
+    label: '',
+    rows: [
+      {
+        key: 'arrow',
+        name: '指定通行区分違反',
+        title: '指定通行区分違反',
+        applicable: ['car', 'large', 'moto', 'special', 'moped'],
+        refs: ['traffic.35.1', 'traffic.34.5'],
+      },
+    ],
+  },
+  {
+    id: 'priorityrate',
+    short: '路線バス等優先通行帯違反',
+    description:
+      '路線バス等の優先通行帯に関する違反です。バス専用通行帯や停留所からの発進妨害とは区別します。',
+    question: 'バス優先レーンの違反で何点、反則金は？',
+    label: '',
+    rows: [
+      {
+        key: 'priority',
+        name: '路線バス等優先通行帯違反',
+        title: '路線バス等優先通行帯違反',
+        applicable: ['car', 'large', 'moto', 'special'],
+        refs: ['traffic.20_2.1', 'trafficOrder.10.1'],
+      },
+    ],
+  },
+  {
+    id: 'towrate',
+    short: '牽引自動車本線車道通行帯違反',
+    description:
+      '重被牽引車をけん引する自動車の本線車道での特則です。通常の通行帯違反やけん引免許の問題は別です。',
+    question: '牽引自動車本線車道通行帯違反の反則金と点数は？',
+    label: '',
+    rows: [
+      {
+        key: 'tow',
+        name: '牽引自動車本線車道通行帯違反',
+        title: '牽引自動車本線車道通行帯違反',
+        applicable: ['car', 'large'],
+        refs: [
+          'traffic.75_8_2.2',
+          'traffic.75_8_2.3',
+          'traffic.75_8_2.4',
+          'traffic.75_8_2.1',
+          'traffic.51_4.1',
+        ],
+      },
+    ],
+  },
 ]
 export const offenceById = new Map(offences.map((o) => [o.id, o]))
 export const offenceIds = new Set(offenceById.keys())
 const general = [law.excluded, law.person, law.limit, law.fee, law.point] as const
+export function lanePenalty(id: string) {
+  if (['arrowrate', 'priorityrate', 'towrate', 'bandrate'].includes(id))
+    return '反則金と別に、道路交通法第120条第1項第3号は罰金の上限を5万円と定めています。過失の場合は同条第3項に規定があります。両方を足す計算はしません。'
+}
 const solo = '通常の単独の違反として、表の金額と基礎点数を示します。'
 const pending = '違反が成立するか、実際の処分や免停、刑事罰の罰金額は判断しません。'
 const inapplicable =
@@ -379,6 +446,16 @@ function ruleFor(o: Offence): Rule {
         step('高速道路の通行制限', inapplicable, law.express, 'traffic.26.1')
         return review(inapplicable)
       }
+      const omitted = variants.find((r) => r.applicable && !r.applicable.includes(v))
+      if (omitted) {
+        const note =
+          vehicleTypes[v] +
+          'は、警視庁の一覧表で「' +
+          omitted.name +
+          '」の反則金額が示されていません。0円とも、他の違反がないとも判断できません。違反名と車両区分を確認してください。'
+        step('車種別の適用範囲', note, omitted.refs[0], ...omitted.refs.slice(1), law.fee)
+        return review(note)
+      }
       const compare = variants.length > 1
       step(
         '確認する範囲',
@@ -412,6 +489,8 @@ function ruleFor(o: Offence): Rule {
             (row.point ? '基礎' + row.point.points + '点' : '免許の点数なし'),
         )
       }
+      const penalty = lanePenalty(o.id)
+      if (penalty) step('刑事罰の法定上限', penalty, 'traffic.120.1', 'traffic.120.3')
       const note =
         v === 'bike'
           ? '16歳以上の自転車です。自動車の運転免許への点数は付きません。危険な違反による停止処分は別です。'
@@ -424,6 +503,7 @@ function ruleFor(o: Offence): Rule {
             '各区分は別の例で、足し合わせません。'
           : vehicleTypes[v] + 'の「' + variants[0].name + '」1件を表で確認した結果です。') +
           note +
+          (penalty ?? '') +
           pending,
         values,
       )

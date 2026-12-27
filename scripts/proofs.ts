@@ -1800,6 +1800,106 @@ function compare(line: string) {
       }
       break
     }
+    case 'buslane': {
+      equal(raw.length, 5)
+      const facts = {
+        busSign: ['priority', 'only', 'off', 'other'][x],
+        ...(x < 2
+          ? {
+              busKind: ['regular', 'small', 'light', 'eligible', 'other'][y],
+              ...(y === 0 || (y === 1 && x === 0)
+                ? {
+                    busReason: ['plain', 'required', 'forced', 'other'][z],
+                    ...(x === 0 && z === 0 ? { busFlow: ['clear', 'blocked', 'coming', 'other'][u] } : {}),
+                  }
+                : {}),
+            }
+          : {}),
+      }
+      const d = decide(kind, facts)
+      equal(d.status, v === 0 ? 'review' : 'calculated')
+      assert.deepEqual(
+        d.values,
+        [
+          {},
+          { busApplies: 0 },
+          { busApplies: 1, busException: 1 },
+          { busApplies: 1, busAvoid: 1 },
+          { busApplies: 1, busExit: 1 },
+          { busApplies: 1, busAvoid: 0 },
+        ][v],
+        line,
+      )
+      break
+    }
+    case 'arrowlane': {
+      equal(raw.length, 6)
+      const facts = {
+        arrowSign: ['yes', 'no', 'other'][x],
+        ...(x === 0
+          ? {
+              arrowVehicle: ['motor', 'straight', 'turn', 'cycle', 'other'][y],
+              ...(y === 2 ? { arrowTwo: ['no', 'yes', 'other'][z] } : {}),
+              ...(y <= 1 || (y === 2 && z === 0)
+                ? {
+                    arrowWhy: ['none', 'emergency', 'works', 'other'][u],
+                    ...(u === 0 ? { arrowMatch: ['aligned', 'different', 'rule', 'other'][v] } : {}),
+                  }
+                : {}),
+            }
+          : {}),
+      }
+      const d = decide(kind, facts)
+      const code = Number(raw[5])
+      equal(d.status, ['review', 'calculated', 'calculated', 'met', 'unmet', 'calculated'][code])
+      assert.deepEqual(
+        d.values,
+        [
+          {},
+          { arrowApplies: 0 },
+          { arrowApplies: 1, arrowException: 1 },
+          { arrowApplies: 1, arrowFollows: 1 },
+          { arrowApplies: 1, arrowFollows: 0 },
+          { arrowApplies: 1 },
+        ][code],
+        line,
+      )
+      break
+    }
+    case 'towlane': {
+      equal(raw.length, 5)
+      const facts = {
+        towUnit: ['equipped', 'different', 'other'][x],
+        ...(x === 0
+          ? {
+              trailerGross: y,
+              ...(y > 750
+                ? {
+                    towRoad: ['express', 'marked', 'dedicated', 'outside', 'other'][z],
+                    ...(z < 3 ? { towCase: ['plain', 'slow', 'keep', 'yield', 'forced', 'other'][u] } : {}),
+                  }
+                : {}),
+            }
+          : {}),
+      }
+      const d = decide(kind, facts)
+      equal(d.status, v === 0 ? 'review' : 'calculated')
+      const a = { towHeavy: 1, towSpecial: 1 }
+      assert.deepEqual(
+        d.values,
+        [
+          {},
+          { towHeavy: 0 },
+          { towHeavy: 1, towSpecial: 0 },
+          { ...a, towRight: 1 },
+          { ...a, towException: 1 },
+          { ...a, towDesignated: 1 },
+          { ...a, towFirst: 1 },
+        ][v],
+        line,
+      )
+      break
+    }
     case 'pointcarry': {
       equal(raw.length, 6)
       const creditAfter = y < 3 ? 'early' : y < 12 ? 'middle' : 'year'
@@ -1867,6 +1967,9 @@ function compare(line: string) {
     case 'lanerate':
     case 'saferate':
     case 'sectionrate':
+    case 'arrowrate':
+    case 'priorityrate':
+    case 'towrate':
     case 'bandrate': {
       const branches = {
         sigrate: ['red', 'flash'],
@@ -1883,6 +1986,9 @@ function compare(line: string) {
         saferate: ['safety'],
         sectionrate: ['section'],
         bandrate: ['lane'],
+        arrowrate: ['arrow'],
+        priorityrate: ['priority'],
+        towrate: ['tow'],
       }[kind]
       const compare = branches.length > 1 && z === branches.length
       const keys = compare ? branches : ['rate']
@@ -4265,6 +4371,9 @@ try {
     'saferate',
     'sectionrate',
     'bandrate',
+    'arrowrate',
+    'priorityrate',
+    'towrate',
   ])
     assert.equal(counts[id], 13)
   for (const id of ['sigrate', 'gaprate', 'winkrate']) assert.equal(counts[id], 27)
@@ -4276,6 +4385,9 @@ try {
   assert.equal(counts.termlong, 3 * 5 * 4)
   assert.equal(counts.termcap, 2 * 5)
   assert.equal(counts.termrenew, 4 * 5 * 3)
+  assert.equal(counts.buslane, 4 * 5 * 4 * 4)
+  assert.equal(counts.arrowlane, 3 * 5 * 3 * 4 * 4)
+  assert.equal(counts.towlane, (3 * 6 * 5 + 3000 * 3) * 6)
   assert.equal(counts.pointcarry, 37 * 37 * 5 * 6)
   assert.equal(counts.pointnotice, 200)
   assert.equal(counts.pointdoc, 6)

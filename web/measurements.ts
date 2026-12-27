@@ -899,6 +899,25 @@ const amounts: Record<string, Row> = {
     noticeFrom: ['通知対象の下限', '点'],
     noticeTo: ['通知対象の上限', '点'],
   },
+  buslane: {
+    busApplies: ['指定と車両の範囲', '条件'],
+    busAvoid: ['通行を避ける', '条件'],
+    busExit: ['速やかに出る', '条件'],
+    busException: ['通行できる例外', '条件'],
+  },
+  arrowlane: {
+    arrowApplies: ['方向別指定の対象', '条件'],
+    arrowException: ['例外あり', '条件'],
+    arrowFollows: ['指定と一致', '条件'],
+  },
+  towlane: {
+    towHeavy: ['重被牽引車', '条件'],
+    towSpecial: ['本線車道の特則', '条件'],
+    towRight: ['追越しは直近の右側', '条件'],
+    towFirst: ['左から第1通行帯', '条件'],
+    towDesignated: ['指定通行帯', '条件'],
+    towException: ['通行帯の例外', '条件'],
+  },
   termnotice: {
     noticeRequired: ['30日前の予告の対象', '条件'],
     noticeDays: ['予告に必要な日数', '日'],

@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { laneIds } from '../../router/lanes.ts'
 import { termIds } from '../../rules/term.ts'
 import { creditIds } from '../../router/credits.ts'
 import { offenceIds } from '../../router/offences.ts'
@@ -649,6 +650,33 @@ const notes: Record<string, Overview> = {
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
   ],
+  arrowrate: [
+    '交差点の進行方向別の通行区分です。一般原付の二段階右折の対象交差点での左右折などは別に確認します。違反の種別を確認済みの通常の単独事例が対象です。',
+    'traffic.35.1',
+    'traffic.34.5',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  priorityrate: [
+    '路線バス等の優先通行帯に関する違反です。バス専用通行帯や停留所からの発進妨害とは区別します。違反の種別を確認済みの通常の単独事例が対象です。',
+    'traffic.20_2.1',
+    'trafficOrder.10.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
+  towrate: [
+    '重被牽引車をけん引する自動車の本線車道での特則です。通常の通行帯違反やけん引免許の問題は別です。違反の種別を確認済みの通常の単独事例が対象です。',
+    'traffic.75_8_2.2',
+    'traffic.75_8_2.3',
+    'traffic.75_8_2.4',
+    'traffic.75_8_2.1',
+    'traffic.51_4.1',
+    'traffic.125.1',
+    'trafficOrder.45.1',
+    'trafficOrder.33_2.3',
+  ],
   sectionrate: [
     '道路交通法17条1項から4項、6項の通行区分に関する違反を扱います。指定通行区分違反や通行帯違反とは違う種別です。通常の単独の違反を前提に、車種別の反則金と基礎点数を確認できます。',
     'traffic.17.1',
@@ -668,6 +696,26 @@ const notes: Record<string, Overview> = {
     'traffic.125.1',
     'trafficOrder.45.1',
     'trafficOrder.33_2.3',
+  ],
+  buslane: [
+    '専用通行帯と優先通行帯で条件が変わります。優先通行帯では、混雑で出られなくなるときは原則として入らず、走行中に後ろから路線バス等が近づいたら、正常な運行を妨げないよう速やかに出ます。',
+    'traffic.20_2.1',
+    'trafficOrder.10.1',
+    'traffic.20.2',
+    'traffic.20.3',
+  ],
+  arrowlane: [
+    '交差点の手前で進行方向別に車線の指定があれば、原則として進む方向に応じた車線を通ります。軽車両・特定小型原付や、二段階右折の交差点で左右折する一般原付などは別です。',
+    'traffic.35.1',
+    'traffic.34.5',
+  ],
+  towlane: [
+    'けん引される車の車両総重量が750kgを超えるときは、けん引の構造・装置、本線車道の種類、標識等による指定を確認します。追越しにも条件があります。',
+    'traffic.75_8_2.1',
+    'traffic.51_4.1',
+    'traffic.75_8_2.2',
+    'traffic.75_8_2.3',
+    'traffic.75_8_2.4',
   ],
   termnotice: [
     '有期契約の更新が3回以上、または継続勤務が1年を超える場合は、原則として満了の30日前までに予告が必要です。あらかじめ更新しないと明示された契約は除きます。',
@@ -2586,6 +2634,7 @@ export function showPrinciple(text: string, id: string) {
     dutyIds.has(id) ||
     creditIds.has(id) ||
     offenceIds.has(id) ||
+    laneIds.has(id) ||
     termIds.has(id) ||
     id === 'licfine' ||
     id === 'phonefine' ||
