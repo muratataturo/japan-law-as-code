@@ -23,6 +23,7 @@ test('外免切替の案内から滞在、発給地、得点の3項目へ進め�
 test('米国は州を聞き返す。知識と技能の特例を分け、判定記録に両方を保存', async ({ page }) => {
   await ask(page, 'アメリカの免許で外免切替。技能確認は免除ですか？', 320)
   await expect(page.locator('.ask-options')).not.toContainText('台湾')
+  await expect(page.getByPlaceholder('例　ハワイ州', { exact: true })).toBeVisible()
   await expect(page.locator('.ask-options button')).toHaveCount(10)
   await reply(page, '米国')
   await expect(page.locator('#ask-error')).toContainText('州によって')

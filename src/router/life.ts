@@ -1,3 +1,5 @@
+import type { BillingGuide } from '../consult/billing-guides.ts'
+import { billingRequest } from './billing.ts'
 import { householdDates } from './households.ts'
 // A family may be asking about several people at once. Keep the payer,
 // the individual moving home and the person leaving coverage distinct.
@@ -42,6 +44,7 @@ const papers =
 const abroad = /国外|海外|帰国|入国|出国|在留|永住|外国籍|国籍|外国|滞在先|転居先が未定/
 
 export type LifeGuide =
+  | BillingGuide
   | 'moving-early'
   | 'moving-mail'
   | 'moving-wedding'
@@ -464,6 +467,9 @@ export function lifeRequests(text: string) {
     for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/)) routePart(part, hints, guides, stop)
   }
   for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/)) householdDates(part, hints, stop)
+  if (/保険|国保|健保/.test(q))
+    for (const part of q.split(/別件|ところで|話は変わ|別の質問|[;]/))
+      billingRequest(part, hints, guides, stop)
   if (hints.has('volend') && /再就職|終了の申出|資格喪失申出|本人の申出/.test(q) && !/[2二]年満了/.test(q))
     guides.delete('after-voluntary')
   for (const id of hints.keys()) stop.delete(id)

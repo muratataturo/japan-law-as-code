@@ -1170,6 +1170,43 @@
       "htmlTitle": "年金を受給されている65歳以上の方の個人住民税（市民税・県民税）の年金特別徴収について｜いわき市役所"
     },
     {
+      "url": "https://www.city.koto.lg.jp/250100/kokuhokanpukin.html",
+      "examples": [
+        "nhibalance-all",
+        "nhibalance-koto",
+        "nhibalance-less"
+      ],
+      "rules": [
+        "nhibalance"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19745,
+      "sha256": "295598d3117150b43edd022f4754e1ff1b92e1cfa00427f4ed8d3b695d23a01a",
+      "htmlTitle": "国民健康保険料還付金について｜江東区"
+    },
+    {
+      "url": "https://www.city.koto.lg.jp/250102/fukushi/kokumin/hokenryo/81679.html",
+      "examples": [
+        "nhibill-senior",
+        "nhimonths-koto-75",
+        "nhimonths-koto-april",
+        "nhimonths-koto-end",
+        "nhimonths-koto-march",
+        "nhimonths-koto-retire"
+      ],
+      "rules": [
+        "nhibalance",
+        "nhibill",
+        "nhimonths"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23648,
+      "sha256": "0b05e777efb21352f9504e94c2fe0eec93cd3ef91c909d402aa9268c1171b774",
+      "htmlTitle": "国民健康保険料が変更になるとき｜江東区"
+    },
+    {
       "url": "https://www.city.kumagaya.lg.jp/kurashi/zeikin/1001912/1007570/1001940.html",
       "examples": [
         "respension-kuma",
@@ -1219,6 +1256,28 @@
       "bytes": 27548,
       "sha256": "28b5212b7dfb334887e4b2a539d3cefed153ee12647bb967d44870e477efd7f1",
       "htmlTitle": "住所等変更登記が義務化されています｜固定資産税｜室蘭市"
+    },
+    {
+      "url": "https://www.city.nara.lg.jp/site/kokuminkenkouhoken/174325.html",
+      "examples": [
+        "nhibill-nara",
+        "nhibill-pending",
+        "nhibill-still",
+        "nhibill-two",
+        "nhimonths-nara-75",
+        "nhimonths-nara-may",
+        "nhimonths-nara-oct",
+        "nhimonths-nara-sep"
+      ],
+      "rules": [
+        "nhibill",
+        "nhimonths"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 45534,
+      "sha256": "33c0a708e4d7ba1ee6b152980cd9b76ef645264b69a4ad3fb13e5568841ad988",
+      "htmlTitle": "よくある質問Q&A【国民健康保険料について】 - 国民健康保険 - 奈良市ホームページ（国保年金課）"
     },
     {
       "url": "https://www.city.nara.lg.jp/soshiki/17/129694.html",
@@ -1368,6 +1427,22 @@
       "htmlTitle": "介護保険の第1号被保険者と第2号被保険者は、どのような違いがありますか？"
     },
     {
+      "url": "https://www.city.setagaya.lg.jp/02060/299.html",
+      "examples": [
+        "nhimonths-seta-nine",
+        "nhimonths-seta-week"
+      ],
+      "rules": [
+        "nhibill",
+        "nhimonths"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 23147,
+      "sha256": "2799078e6ce30d6570ac542e802ff9d0f4b81b9f4e2b606f883fefa0583a2c0b",
+      "htmlTitle": "保険料についての注意 | 世田谷区公式ホームページ"
+    },
+    {
       "url": "https://www.city.setagaya.lg.jp/02060/334.html",
       "examples": [
         "seniorcover-birthday"
@@ -1439,6 +1514,47 @@
       "bytes": 20809,
       "sha256": "76020b08f8fcf641deb885eef35e14781d2f56b224a865160998773c44abb8ad",
       "htmlTitle": "広域交付住民票の写し（静岡市以外の住民票の写し）がほしいとき：静岡市公式ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605100724591.html",
+      "examples": [],
+      "rules": [
+        "nhibill"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 26662,
+      "sha256": "cb3909d8a0a4f92226119798aa1e4bc8c769d50cd86f00af3227a3c03381b925",
+      "htmlTitle": "保険料の賦課について 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20160615.html",
+      "examples": [
+        "nhibill-head",
+        "nhibill-left",
+        "nhimonths-taito-year"
+      ],
+      "rules": [
+        "nhibill",
+        "nhimonths"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 27184,
+      "sha256": "b957e8e7f863f603f566a769ee5e9720e07e703f9a586049baf14267cf772266",
+      "htmlTitle": "保険料 ～質問集～ 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hukakikanseigen.html",
+      "examples": [],
+      "rules": [
+        "nhimonths"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20890,
+      "sha256": "4db9d068d9af7aaf59f6cde8012fc5f2c00958f8ce753a5df70146c39c44d23b",
+      "htmlTitle": "賦課決定・変更の期間制限について 台東区ホームページ"
     },
     {
       "url": "https://www.city.takashima.lg.jp/soshiki/kenkofukushibu/chojukaigoka/1/1/1444.html",

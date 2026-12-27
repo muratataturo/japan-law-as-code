@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 870,
-  "rows": 3206502,
+  "theorems": 898,
+  "rows": 3288925,
   "counts": {
+    "nhimonths": 2880,
+    "nhibill": 36,
+    "nhibalance": 79507,
     "swapstay": 120078,
     "swapcheck": 190,
     "swapmarks": 5303,
@@ -582,7 +585,10 @@
     "napspace": 8,
     "national": 262,
     "nhi": 365,
+    "nhibalance": 79507,
+    "nhibill": 36,
     "nhiexit": 2922,
+    "nhimonths": 2880,
     "nhistart": 2922,
     "nopark": 6005,
     "nostop": 8407,
@@ -728,6 +734,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "da15d78048d5450a696f184d1e7e29151fbf33af132177f1af5fec5830cc70ae",
-  "witnessHash": "6d050c044c26ab11ccf14713745b25685b69ac402a855dd6f6b85ad7964fe946"
+  "proofHash": "f24a0677b27c2efb56325e0423a4fc4c2983eef6171e14844e48a65201f61e50",
+  "witnessHash": "6b8144dd57b3d7d32ac7aac7c2e5fec5c2d3d6c672728e27da0c179c01dab1ad"
 }

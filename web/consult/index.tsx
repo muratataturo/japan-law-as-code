@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
+import { BillingResult, BillingNext } from './billing.tsx'
 import { ExchangeResult, ExchangeNext } from './exchange.tsx'
 import { VisitorNext, VisitorResult } from './visitors.tsx'
 import { PermitResult } from './international.tsx'
@@ -448,6 +449,7 @@ function Closing({
       )}
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
+      <BillingResult facts={session.facts} decision={decision} />
       <ExchangeResult facts={session.facts} decision={decision} />
       <VisitorResult facts={session.facts} decision={decision} />
       <PermitResult facts={session.facts} decision={decision} />
@@ -1030,6 +1032,7 @@ function Single({
                 {!context && !missing && (
                   <>
                     <ExpenseNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
+                    <BillingNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                     <ExchangeNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                     <VisitorNext guides={guides} choose={choose} ask={(q) => go(openQuestions(q))} />
                   </>

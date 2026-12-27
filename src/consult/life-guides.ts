@@ -1,3 +1,4 @@
+import { billingGuides } from './billing-guides.ts'
 import type { Guidance } from './guides.ts'
 import type { LifeGuide } from '../router/life.ts'
 
@@ -35,6 +36,7 @@ export function claimAnswer(id: ClaimPlan) {
 // Procedures can be understood without knowing a date of birth or an address.
 // Save the legal basis and the issuing agency even for these short answers.
 export const lifeGuides: Record<LifeGuide, Guidance> = {
+  ...billingGuides,
   'moving-wedding': {
     title: '婚姻届と転入届は別の手続きです',
     answer:
@@ -176,11 +178,11 @@ export const lifeGuides: Record<LifeGuide, Guidance> = {
     sources: ['nhiOffice', 'joinLocalInsurance'],
   },
   'nhi-employment': {
-    title: '職場の健康保険に入ったら国保の脱退も届け出ます',
+    title: '直前まで国保なら、職場の健康保険とは別に脱退を届け出ます',
     answer:
-      '就職で職場の健康保険に加入したときや、家族の健康保険の被扶養者になったときは、原則として14日以内に世帯主が住所地の市区町村へ国保の脱退を届け出ます。職場での加入手続きやマイナ保険証の利用だけでは済みません。',
+      'まず以前の保険の種類を確認します。市区町村の国保に入っていた人が就職で職場の健康保険に加入したときや、家族の健康保険の被扶養者になったときは、原則として14日以内に世帯主が住所地の市区町村へ国保の脱退を届け出ます。職場での加入手続きやマイナ保険証の利用だけでは済みません。',
     limit:
-      '新しい保険に入った人全員の資格取得日を確認できる書類を用意して窓口に確認します。新しい保険の資格取得日以降に国保で受診した場合も伝えてください。',
+      '以前の保険が国保以外なら、その保険者に手続きを確認してください。国保の場合は新しい保険に入った人全員の資格取得日を確認できる書類を用意して窓口に確認します。新しい保険の資格取得日以降に国保で受診した場合も伝えてください。',
     refs: ['nationalHealth.6.1', 'nationalHealth.8.1', 'nationalHealth.9.1', 'nationalHealthRules.13.1'],
     sources: ['exitLocalInsurance', 'nhiOffice'],
   },

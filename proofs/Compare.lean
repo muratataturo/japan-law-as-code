@@ -646,6 +646,25 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareBilling : IO Unit := do
+  for t in [:5] do
+    for r in [:4] do
+      for a in [:12] do
+        for m in [:12] do
+          let b := if r = 2 then 12 else m
+          let hold := decide (t = 4 ∨ r = 3 ∨ (r = 1 ∧ (t = 1 ∨ t = 2)))
+          let flag := if hold then 2 else if a > b then 1 else 0
+          emit "nhimonths" [t,r,a,m,flag,nhiSpan a b,(a+3)%12+1,(b+2)%12+1]
+  for n in [:4] do
+    for d in [:3] do
+      for m in [:3] do
+        emit "nhibill" [n,d,m,nhiNotice n d m,bit (decide (d = 1))]
+  let samples := List.range 32 ++ [4999,5000,5001,29999,30000,30001,59999,60000,80000,9999999,10000000]
+  for a in samples do
+    for p in samples do
+      for d in samples do
+        emit "nhibalance" [a,p,d,nhiOwing a p,nhiExcess a p,nhiOffset a p d,nhiReturn a p d,nhiRemaining a p d]
+
 def compareExchange : IO Unit := do
   for p in [:3] do
     for n in [:40001] do
@@ -791,6 +810,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareBilling
   compareExchange
   compareVisitors
   compareIDP

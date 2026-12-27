@@ -2302,6 +2302,486 @@ export const wardenExamples: ConsultExample[] = [
   },
 ]
 
+export const billingExamples: ConsultExample[] = [
+  {
+    question:
+      '奈良市。国保は前年度から継続、10月1日から職場の健康保険に加入。国保料は何月分まで？精算前の10月末納期分は払う？国保の脱退届は提出済み。',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'nara',
+        chargeReason: 'employed',
+        chargeStart: 'apr',
+        chargeStop: 'oct',
+      },
+      nhibill: {
+        noticeFor: 'nara',
+        filedExit: 'done',
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '奈良市で4月に国保加入。10月1日から会社の健康保険に加入したが国保の脱退届は未提出。国保料は何月分までで、精算前の10月末期限の納付書はどうする？',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'nara',
+        chargeReason: 'employed',
+        chargeStart: 'apr',
+        chargeStop: 'oct',
+      },
+      nhibill: {
+        noticeFor: 'nara',
+        filedExit: 'pending',
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '江東区。4月1日から職場の健康保険に加入して国保を脱退。国保料は何か月分？変更後の年額0円、納付済みは1円。別の未納はなし。還付はいくら？',
+    expected: ['nhimonths', 'nhibalance'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: 'employed',
+        chargeStart: null,
+        chargeStop: 'apr',
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 0,
+        receivedFee: 1,
+        oldDebt: 0,
+      },
+    },
+  },
+  {
+    question:
+      '江東区で国保に入っていたが3月中旬から職場の健康保険に加入。国保料は何月分まで？国保の脱退届は提出済み、家族は国保のまま。通知が来るのはなぜ？',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: 'employed',
+        chargeStart: null,
+        chargeStop: 'mar',
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'done',
+        familyNhi: 'remain',
+      },
+    },
+  },
+  {
+    question:
+      '世田谷区で7月20日に国保に加入、8月1日に職場の健康保険へ加入。保険料は何か月分？国保の脱退届は届出済みなのに納付書が届いた。',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'seta',
+        chargeReason: 'employed',
+        chargeStart: 'jul',
+        chargeStop: 'aug',
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'done',
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '江東区の国保から職場の保険に切り替えた後も国保料の納付書が来た。国保の脱退届は提出済み。妻は国保のまま。変更後の年額6万円、納付済み8万円で未納5000円なら還付はいくら？',
+    expected: ['nhibill', 'nhibalance'],
+    fields: {
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'done',
+        familyNhi: 'remain',
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 60000,
+        receivedFee: 80000,
+        oldDebt: 5000,
+      },
+    },
+  },
+  {
+    question:
+      '国保の脱退後も国保料の支払いが残っています。国保の脱退届は提出済み。変更後の年額は60000円、納付済みは50000円。差額はいくら？',
+    expected: ['nhibill', 'nhibalance'],
+    fields: {
+      nhibill: {
+        noticeFor: null,
+        filedExit: 'done',
+        familyNhi: null,
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 60000,
+        receivedFee: 50000,
+        oldDebt: null,
+      },
+    },
+  },
+  {
+    question:
+      '江東区で6月に国保加入、10月に75歳の誕生日を迎えます。国保料は何月分まで？家族は国保のまま。後期高齢者医療と両方の納付書が来る理由は？',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: 'senior',
+        chargeStart: 'jun',
+        chargeStop: 'oct',
+      },
+      nhibill: {
+        noticeFor: 'senior',
+        filedExit: null,
+        familyNhi: 'remain',
+      },
+    },
+  },
+  {
+    question:
+      '奈良市で4月から国保加入。1月に75歳になり後期高齢者医療へ。国保料は何か月分？通知が2通届くのは二重払い？国保に残る人はいない。',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'nara',
+        chargeReason: 'senior',
+        chargeStart: 'apr',
+        chargeStop: 'jan',
+      },
+      nhibill: {
+        noticeFor: 'senior',
+        filedExit: null,
+        familyNhi: 'none',
+      },
+    },
+  },
+  {
+    question:
+      '75歳で後期高齢者医療に加入する年齢要件は？後期高齢者医療と国保から両方の保険料の通知が届くのはなぜ？',
+    expected: ['seniorcover', 'nhibill'],
+    fields: {
+      seniorcover: {
+        age: 75,
+        applicability: null,
+      },
+      nhibill: {
+        noticeFor: 'senior',
+        filedExit: null,
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '江東区で2026年4月1日に職場の健康保険に加入。国保で受診できるのはいつまで？国保料の対象月数も教えて。',
+    expected: ['nhiexit', 'nhimonths'],
+    fields: {
+      nhiexit: {
+        applicability: null,
+        joinedOn: '2026-04-01',
+      },
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: 'employed',
+        chargeStart: null,
+        chargeStop: 'apr',
+      },
+    },
+  },
+  {
+    question:
+      '2026年12月31日から職場の健康保険に加入。国保で受診できるのはいつまで？国保料の納付書が届いています。国保の脱退届は未提出です。',
+    expected: ['nhiexit', 'nhibill'],
+    fields: {
+      nhiexit: {
+        applicability: null,
+        joinedOn: '2026-12-31',
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'pending',
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '世田谷区。7月に国保加入、8月1日から会社の健康保険に加入。国保料は何か月分ですか。年収5000万円の税金の内訳も教えて。',
+    expected: ['nhimonths', 'salary'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'seta',
+        chargeReason: 'employed',
+        chargeStart: 'jul',
+        chargeStop: 'aug',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '江東区で国保料の変更後年額6万円、納付済み8万円、ほかに未納5000円。還付の見込みと年収5000万のそれぞれの税金を教えて',
+    expected: ['nhibalance', 'salary'],
+    fields: {
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 60000,
+        receivedFee: 80000,
+        oldDebt: 5000,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '江東区の国保料の対象月と、変更後の年額6万円、納付済み8万円、未納額5000円の還付額を確認したい。年収5000万の税金は？',
+    expected: ['nhimonths', 'nhibalance', 'salary'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: null,
+        chargeStart: null,
+        chargeStop: null,
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 60000,
+        receivedFee: 80000,
+        oldDebt: 5000,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '台東区で12月に国保加入、3月に社保へ加入。国保料は何か月分？年収5千万円の税金も。',
+    expected: ['nhimonths', 'salary'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'taito',
+        chargeReason: 'employed',
+        chargeStart: 'dec',
+        chargeStop: 'mar',
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '国保料は変更後年額5万円、納付済5万円。差額はいくら？年収5000万円の税金も。',
+    expected: ['nhibalance', 'salary'],
+    fields: {
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 50000,
+        receivedFee: 50000,
+        oldDebt: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '就職して職場の健康保険に加入。国保の脱退届は提出済みなのに国保料の納付書が届いた。年収5000万円の税金も知りたい。',
+    expected: ['nhibill', 'salary'],
+    fields: {
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'done',
+        familyNhi: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '年収5000万のそれぞれの税金は？国保料の変更後年額5万円、納付済み8万円、未納3万円なら還付はいくらですか。',
+    expected: ['salary', 'nhibalance'],
+    fields: {
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 50000,
+        receivedFee: 80000,
+        oldDebt: 30000,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question: '国保料の還付額はいくら？年収5000万円の税金の内訳もお願い。',
+    expected: ['nhibalance', 'salary'],
+    fields: {
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: null,
+        receivedFee: null,
+        oldDebt: null,
+      },
+    },
+    gross: 50000000,
+  },
+  {
+    question:
+      '基本手当日額4000円、所定90日残り90日なら再就職手当はいくら？国保料の変更後の年額6万円、納付済み8万円、別の未納5000円で還付額は？',
+    expected: ['rejob', 'nhibalance'],
+    fields: {
+      rejob: {
+        applicability: null,
+        jobDaily: 4000,
+        benefitDays: 90,
+        daysLeft: 90,
+        lossAge: null,
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 60000,
+        receivedFee: 80000,
+        oldDebt: 5000,
+      },
+    },
+  },
+  {
+    question: '国保料は何月分まで？再就職手当は基本手当日額4000円、所定90日、残り90日でいくら？',
+    expected: ['nhimonths', 'rejob'],
+    fields: {
+      nhimonths: {
+        chargeTown: null,
+        chargeReason: null,
+        chargeStart: null,
+        chargeStop: null,
+      },
+      rejob: {
+        applicability: null,
+        jobDaily: 4000,
+        benefitDays: 90,
+        daysLeft: 90,
+        lossAge: null,
+      },
+    },
+  },
+  {
+    question:
+      '外免切替で技能確認70点は基準以上？江東区の国保料は変更後年額5万円、納付済み8万円。未納3万1円ならいくら還付？',
+    expected: ['swapmarks', 'nhibalance'],
+    fields: {
+      swapmarks: {
+        swapPart: 'skill',
+        swapCorrect: null,
+        swapScore: 70,
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 50000,
+        receivedFee: 80000,
+        oldDebt: 30001,
+      },
+    },
+  },
+  {
+    question:
+      'インディアナ州の免許で外免切替の確認は免除？就職後に国保料の通知が届いた。国保の脱退届は未提出です。',
+    expected: ['swapcheck', 'nhibill'],
+    fields: {
+      swapcheck: {
+        swapIssuer: 'in',
+        swapSpecial: null,
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'pending',
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question:
+      '江東区で国保料は何月分まで？就職して職場の健康保険に加入したのに国保の納付書が届いた。国保の脱退届は提出済み。変更後年額12万円、納付済み14万円、未納なし。還付はいくら？',
+    expected: ['nhimonths', 'nhibill', 'nhibalance'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'koto',
+        chargeReason: 'employed',
+        chargeStart: null,
+        chargeStop: null,
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: 'done',
+        familyNhi: null,
+      },
+      nhibalance: {
+        balanceScope: null,
+        adjustedFee: 120000,
+        receivedFee: 140000,
+        oldDebt: 0,
+      },
+    },
+  },
+  {
+    question:
+      '江東区で職場の健康保険に加入したら国保料は何月分まで？脱退後の国保の通知はなぜ届く？国保で受診できるのはいつまで？',
+    expected: ['nhimonths', 'nhibill', 'nhiexit'],
+    fields: {
+      nhimonths: {
+        // 江東区で職場の健康保険に加入 may identify the job, not the issuer.
+        chargeTown: null,
+        chargeReason: 'employed',
+        chargeStart: null,
+        chargeStop: null,
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: null,
+        familyNhi: null,
+      },
+      nhiexit: {
+        applicability: null,
+        joinedOn: null,
+      },
+    },
+  },
+  {
+    question:
+      '世田谷区で7月1日に国保加入、7月31日から職場の健康保険に加入。国保料は何月分？脱退後に納付書が来たのはなぜ？',
+    expected: ['nhimonths', 'nhibill'],
+    fields: {
+      nhimonths: {
+        chargeTown: 'seta',
+        chargeReason: 'employed',
+        chargeStart: 'jul',
+        chargeStop: 'jul',
+      },
+      nhibill: {
+        noticeFor: 'job',
+        filedExit: null,
+        familyNhi: null,
+      },
+    },
+  },
+  {
+    question: '国民健康保険料の月割はどうなりますか？年収5000万円の所得税と住民税も知りたい。',
+    expected: ['nhimonths', 'salary'],
+    fields: {
+      nhimonths: {
+        chargeTown: null,
+        chargeReason: null,
+        chargeStart: null,
+        chargeStop: null,
+      },
+    },
+    gross: 50000000,
+  },
+]
+
 export const exchangeExamples: ConsultExample[] = [
   {
     question: '外免切替でインディアナ州の免許はどの試験が免除？知識確認で50問中45問正解なら足りる？',
@@ -12280,6 +12760,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...billingExamples,
   ...exchangeExamples,
   ...visitorExamples,
   ...internationalExamples,

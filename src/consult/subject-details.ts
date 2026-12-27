@@ -277,9 +277,11 @@ const broadReturn =
 const income =
   /年収|給与|給料|会社|勤務|社員|アルバイト|パート|副業|仕事|収入|個人事業|年金|退職|不動産|医療費|控除|売却|株式|配当|雑所得|所得金額|原稿料|フリーランス|源泉|事業所得|赤字|青色申告|白色申告|還付|非居住|海外|納税|[0-9]+万|無職|扶養|寄付|損失|転職|譲渡|暗号資産/
 
+import { missingPremiumIssuer } from '../router/billing.ts'
 function topic(q: string): SubjectKey | undefined {
   if (unclearEnrollment(q)) return 'recordScheme'
   if (needsParkingPaper(q)) return 'parkingBill'
+  if (missingPremiumIssuer(q)) return 'premium'
   if (missingInsurer(q)) return 'claimPlan'
   if (unnamedEstate(q)) return 'estateBill'
   if (unnamedRefund(q)) return 'refundNotice'

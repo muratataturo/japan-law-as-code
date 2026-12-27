@@ -442,6 +442,23 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  nhimonths: {
+    chargeTown: 'どこに納める国保料ですか？',
+    chargeReason: '年度の途中で、ほかの健康保険に移りましたか？',
+    chargeStart: 'その年度の何月から国保でしたか？',
+    chargeStop: '新しい保険は何月からですか？',
+  },
+  nhibill: {
+    noticeFor: 'どの時点の国保の通知ですか？',
+    filedExit: '市区町村に国保の脱退届を出しましたか？',
+    familyNhi: 'ほかに同じ世帯で国保に残る人はいますか？',
+  },
+  nhibalance: {
+    balanceScope: '江東区の同じ世帯・年度の保険料で、まだ精算前ですか？',
+    adjustedFee: '変更後の国保料は年額いくらですか？',
+    receivedFee: 'その年度分はすでに合計いくら納めましたか？',
+    oldDebt: 'そのほかに、納期限を過ぎた国保料の未納はいくらですか？',
+  },
   swapstay: {
     swapPermit: '今お持ちの外国免許はどれですか？',
     swapClass: '日本で希望する免許の種類は？',

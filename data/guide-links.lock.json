@@ -1,4 +1,53 @@
 {
+  "taitoDecision": {
+    "title": "台東区　国民健康保険料の賦課決定・変更の期間制限",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hukakikanseigen.html",
+    "sha256": "4db9d068d9af7aaf59f6cde8012fc5f2c00958f8ce753a5df70146c39c44d23b",
+    "bytes": 20890,
+    "checked": "2026-12-27"
+  },
+  "naraCharge": {
+    "title": "奈良市　職場の健康保険に加入したときの届出と保険料の精算",
+    "url": "https://www.city.nara.lg.jp/site/kokuminkenkouhoken/174325.html",
+    "sha256": "33c0a708e4d7ba1ee6b152980cd9b76ef645264b69a4ad3fb13e5568841ad988",
+    "bytes": 45534,
+    "checked": "2026-12-27"
+  },
+  "taitoCharge": {
+    "title": "台東区　国民健康保険料の納期と変更の質問集",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20160615.html",
+    "sha256": "b957e8e7f863f603f566a769ee5e9720e07e703f9a586049baf14267cf772266",
+    "bytes": 27184,
+    "checked": "2026-12-27"
+  },
+  "kotoCharge": {
+    "title": "江東区　国民健康保険料が変更になるとき・資格の異動と計算例",
+    "url": "https://www.city.koto.lg.jp/250102/fukushi/kokumin/hokenryo/81679.html",
+    "sha256": "0b05e777efb21352f9504e94c2fe0eec93cd3ef91c909d402aa9268c1171b774",
+    "bytes": 23648,
+    "checked": "2026-12-27"
+  },
+  "setaCharge": {
+    "title": "世田谷区　保険料の注意・加入月数と納付回数",
+    "url": "https://www.city.setagaya.lg.jp/02060/299.html",
+    "sha256": "2799078e6ce30d6570ac542e802ff9d0f4b81b9f4e2b606f883fefa0583a2c0b",
+    "bytes": 23147,
+    "checked": "2026-12-27"
+  },
+  "kotoRefund": {
+    "title": "江東区　国民健康保険料の還付金",
+    "url": "https://www.city.koto.lg.jp/250100/kokuhokanpukin.html",
+    "sha256": "295598d3117150b43edd022f4754e1ff1b92e1cfa00427f4ed8d3b695d23a01a",
+    "bytes": 19745,
+    "checked": "2026-12-27"
+  },
+  "taitoBasis": {
+    "title": "台東区　国民健康保険料の賦課・年度ごとの保険料率",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605100724591.html",
+    "sha256": "cb3909d8a0a4f92226119798aa1e4bc8c769d50cd86f00af3227a3c03381b925",
+    "bytes": 26662,
+    "checked": "2026-12-27"
+  },
   "visitorKanagawa": {
     "title": "神奈川県警察　外国免許切替の発給国滞在90日、必要書類と確認",
     "url": "https://www.police.pref.kanagawa.jp/tetsuzuki/menkyo/mes83046.html",

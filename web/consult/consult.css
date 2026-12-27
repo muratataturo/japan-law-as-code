@@ -819,6 +819,7 @@
   color: #ffc28e;
 }
 .ask-result h2 {
+  text-wrap: balance;
   font-size: clamp(23px, 2vw, 30px);
   margin: 8px 0;
 }

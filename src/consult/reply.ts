@@ -1,5 +1,6 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
+import { billingReplies } from './billing-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { expenseReplies } from './expense-inputs.ts'
 import { wardenReplies } from './warden-inputs.ts'
@@ -133,8 +134,13 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     return fail(
       '国際免許には2つの様式があります。附属書10か附属書9かを原本で確認してください。不確かな場合は「種類や期限が不明」を選べます。',
     )
-  if (/^(?:わからない|分からない|わかりません|分かりません|不明|あとで|スキップ)$/.test(s))
+  if (/^(?:あとで|スキップ)$/.test(s)) return { kind: 'skip' }
+  if (/^(?:わからない|分からない|わかりません|分かりません|不明)$/.test(s)) {
+    // For these two questions, unknown is an explicit answer that leads to a review.
+    if (rule.id === 'nhibill' && (key === 'filedExit' || key === 'familyNhi'))
+      return { kind: 'answer', value: 'unknown' }
     return { kind: 'skip' }
+  }
   let v: Scalar | undefined
   if (field.type === 'choice') {
     v = matchingChoice(field, key, s)
@@ -152,6 +158,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      billingReplies[rule.id + '.' + key] ??
       householdReplies[rule.id + '.' + key] ??
       internationalReplies[rule.id + '.' + key] ??
       basicReplies[rule.id + '.' + key] ??

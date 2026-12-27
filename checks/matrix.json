@@ -1,17 +1,17 @@
 {
-  "engineId": "f1ac8ca989e0f8f3bc8f9983db4cd81ebdce798febeecbd2a6fe0ac31091b9ec",
-  "overall": 12316030,
+  "engineId": "ff1c75e5da3c20ae387e0b7a0001a40020f89142bc6286ea6f127652070e8bac",
+  "overall": 12498010,
   "counts": {
     "unmet": 2904223,
     "met": 3640324,
-    "review": 450004,
-    "missing": 29773,
-    "invalid": 339530,
-    "calculated": 4952176
+    "review": 451595,
+    "missing": 31300,
+    "invalid": 358329,
+    "calculated": 5112239
   },
-  "examples": 3758,
-  "exampleDigest": "0bcf890aebd763b74803f940beb0d48e4bff52f63b4303e6df29fc78c54f587c",
-  "scenariosHash": "b1ff4812a7c86bbcde49caa217df90d5dfb455cb3fb33ccb6ceebfc3daf45df2",
+  "examples": 3824,
+  "exampleDigest": "84970e2010f72179f1de3c63d73211e0570baf69f26e6e5b842199ce624f6284",
+  "scenariosHash": "e04934ca6b3dbb61230effc6c8fd103ddd69aabaf99ce6368e2c88bc937baa61",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,88 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "nhimonths",
+      "source": "checks/billing.ts",
+      "method": "4月始まりの12か月を列挙。加入以後、切替前の各月をひとつずつ拾い、転居・不明や未確認の地域を区別",
+      "rows": 3133,
+      "counts": {
+        "calculated": 1092,
+        "missing": 76,
+        "invalid": 405,
+        "review": 1560
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "missing": 13,
+        "invalid": 14,
+        "review": 469
+      },
+      "sequenceHash": "2a5b08183b398729189946883a5a30ece627589657eb25bf2a00ad721548f454",
+      "refs": [
+        "nationalHealth.6.1",
+        "nationalHealth.76.1",
+        "nationalHealth.76_2.1",
+        "nationalHealth.8.1",
+        "nationalHealth.81.1",
+        "seniorHealth.50.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "nhibill",
+      "source": "checks/billing.ts",
+      "method": "加入先、脱退届、残った世帯員を組み合わせ、不要な情報が入力されても他の判断に混ざらないことを検査",
+      "rows": 74,
+      "counts": {
+        "calculated": 22,
+        "review": 29,
+        "missing": 16,
+        "invalid": 7
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 4,
+        "invalid": 66
+      },
+      "sequenceHash": "19b9967f80cbf5fb7fea5b87394c99bac02786b21cf6f03cdd1d5a1b16b06efc",
+      "refs": [
+        "nationalHealth.76.1",
+        "nationalHealth.76_3.1",
+        "nationalHealth.81.1",
+        "nationalHealth.9.1",
+        "nationalHealthRules.13.1",
+        "seniorHealth.50.1",
+        "seniorHealth.52.1"
+      ]
+    },
+    {
+      "rule": "nhibalance",
+      "source": "checks/billing.ts",
+      "method": "変更前後・充当・残額を1円単位で照合。少額の直積、限度額、同額とその前後、他の通知や未入力を確認",
+      "rows": 178773,
+      "counts": {
+        "calculated": 158949,
+        "invalid": 18387,
+        "missing": 1435,
+        "review": 2
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 55,
+        "missing": 114,
+        "review": 178753
+      },
+      "sequenceHash": "323a6ef46e3427f9eb394435db1880217410dad6d449347ee1fa45a243e902c1",
+      "refs": [
+        "localTax.17.1",
+        "localTax.17_2.1",
+        "nationalHealth.110.1",
+        "nationalHealth.76.1",
+        "nationalHealth.81.1"
       ]
     },
     {
