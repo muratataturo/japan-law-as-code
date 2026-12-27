@@ -442,6 +442,21 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  penrelief: {
+    reliefClass: '調べたい月の国民年金の加入・納付状況はどれですか？',
+    reliefAge: 'その月の末日時点では何歳でしたか？',
+    reliefFamily: 'その月に配偶者はいましたか？ 世帯主はどなたですか？',
+    reliefJob: '本人の失業について、確認できる書類はありますか？',
+  },
+  penwindow: {
+    reliefScheme: '失業の特例を調べる制度はどちらですか？',
+    reliefLeft: '離職票などに記載された離職日はいつですか？',
+  },
+  penyear: {
+    reliefScheme: '対象の月に申請するのはどちらですか？',
+    coveredDay: '何年何月分の保険料を確認しますか？',
+  },
+  penlimit: { coveredDay: '何年何月分の保険料ですか？ 2024年3月分～2025年2月分を照合できます。' },
   nhiloss: {
     lossPaper: '今回の離職について、手元にある書類はどれですか？',
     lossAge: '離職した日の時点で何歳でしたか？',

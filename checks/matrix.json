@@ -1,17 +1,17 @@
 {
-  "engineId": "0a0efcef29b13b6ad31044b5724bdd20529e39896a2c7377ce59b7e599f9478c",
-  "overall": 12813796,
+  "engineId": "eae230105514ca28d972b4da7dbefde4222e6fb89992439505324961b28ea72b",
+  "overall": 12835714,
   "counts": {
-    "unmet": 3013153,
+    "unmet": 3013156,
     "met": 3640774,
-    "review": 533498,
-    "missing": 31325,
-    "invalid": 360242,
-    "calculated": 5234804
+    "review": 540945,
+    "missing": 31571,
+    "invalid": 367242,
+    "calculated": 5242026
   },
-  "examples": 3994,
-  "exampleDigest": "88f55de36cb9ef4f52863fab16e2048e2dabc5835f01c5636b5342a4b122a6d5",
-  "scenariosHash": "9c26113919ba541836c2a758911cc0a616b9926813a635d3462842d8c0ba96f1",
+  "examples": 4091,
+  "exampleDigest": "02544b910c67a5ef0fb25c7e14349fc5f1d9705443bcd04fc4ebda1809649ec3",
+  "scenariosHash": "6e6caf35e1a2d2e451652c6e0af61269931586ca72ddd7c431a5ecc9533ebb8d",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,132 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "penrelief",
+      "source": "checks/pension-relief.ts",
+      "method": "加入と支払の6区分、年齢4区分、世帯5区分、失業資料4区分を未入力も含めて直積。別の世帯主の所得は納付猶予で除外。変更前の不要な情報を含む組み合わせも検査。",
+      "rows": 1063,
+      "counts": {
+        "calculated": 39,
+        "review": 18,
+        "missing": 241,
+        "invalid": 762,
+        "unmet": 3
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 21,
+        "unmet": 450
+      },
+      "sequenceHash": "da97cbd2db24f6a79ed5d9b9537d80c6911536acb92641e64436e2b69e2a9102",
+      "refs": [
+        "age.body.1",
+        "age.body.2",
+        "civil.143.2",
+        "pension.7.1",
+        "pension.88_2.1",
+        "pension.89.1",
+        "pension.90.1",
+        "pension.90_2.1",
+        "pension.90_3.1",
+        "pension.h16n104_19.2",
+        "pension.h16n104_19.5",
+        "pension.h26n64_14.1",
+        "pension.h26n64_14.4",
+        "pensionOrder.6_6.1",
+        "pensionRules.77.2",
+        "pensionRules.77_4.2",
+        "pensionRules.77_5.2",
+        "pensionRules.77_7.1"
+      ]
+    },
+    {
+      "rule": "penwindow",
+      "source": "checks/pension-relief.ts",
+      "method": "2022～2029年の各月の1～31日を全て試す。月末の場合だけ離職月を初月にし、失業年の翌々年まで1か月ずつ進めて申請年度の数と総月数を集計。",
+      "rows": 8937,
+      "counts": {
+        "review": 1461,
+        "invalid": 3090,
+        "calculated": 4384,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 3,
+        "calculated": 1117,
+        "missing": 8930
+      },
+      "sequenceHash": "d3260da57043e06e44bd5a45364486f888519e4e41e1a03d7f83d775beb42d31",
+      "refs": [
+        "pension.102.4",
+        "pension.90.1",
+        "pension.90_3.1",
+        "pension.h16n104_19.2",
+        "pension.h26n64_14.1",
+        "pensionRules.77.2",
+        "pensionRules.77_2.1",
+        "pensionRules.77_4.2",
+        "pensionRules.77_7.1"
+      ]
+    },
+    {
+      "rule": "penyear",
+      "source": "checks/pension-relief.ts",
+      "method": "免除・猶予と学生納付特例で異なる年度表を2022～2029年の全月全日候補と照合。年度の初日と末日、参照する前年を検査。",
+      "rows": 8937,
+      "counts": {
+        "review": 3411,
+        "invalid": 3090,
+        "calculated": 2434,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 3,
+        "calculated": 2419,
+        "missing": 8930
+      },
+      "sequenceHash": "30a5c3d0ca94dcedee0702dc4015b2f2cf3baa364ac770b56e7c111d7109149b",
+      "refs": [
+        "pension.90.1",
+        "pension.90_3.1",
+        "pension.h16n104_19.2",
+        "pension.h26n64_14.1",
+        "pensionRules.77_2.1"
+      ]
+    },
+    {
+      "rule": "penlimit",
+      "source": "checks/pension-relief.ts",
+      "method": "年金機構の表と別に、土日・振替休日・年末年始を除いて納付期限を翌営業日へ、窓口と郵送の受理期限を直前の営業日へ移す。対象月中の全日候補で同じ日になるか照合。",
+      "rows": 2981,
+      "counts": {
+        "review": 2557,
+        "invalid": 58,
+        "calculated": 365,
+        "missing": 1
+      },
+      "firstByStatus": {
+        "review": 1,
+        "invalid": 60,
+        "calculated": 807,
+        "missing": 2977
+      },
+      "sequenceHash": "929d0ee9cd9d9dd000af60d5623f56634cd8202b2a0ddd1309a73f02fb749291",
+      "refs": [
+        "holiday.2.1",
+        "holiday.3.1",
+        "holiday.3.2",
+        "holiday.3.3",
+        "pension.102.4",
+        "pension.90.1",
+        "pension.90_3.1",
+        "pension.91.1"
       ]
     },
     {

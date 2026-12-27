@@ -143,6 +143,10 @@ export function taxMentionOnly(text: string, kind: 'income' | 'salary') {
   const local = residentTax.test(text)
   // Split coordinated goals, not the names in a list of taxes or a number.
   const clauses = text
+    .replace(
+      /((?:免除|軽減|特例|猶予)(?:の)?期間)[、,](?=(?:給与)?年収[はが]?[\d,万億円]+(?:の|で|なら)?(?:所得税|税金|手取り|住民税))/g,
+      '$1。',
+    )
     .split(/[。!?;]/)
     .map((s) => (compareLocalRate(s) ? s : separateTaxRequests(s)))
     .join('。')

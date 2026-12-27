@@ -109,6 +109,8 @@ test('開発例で複数の見方を併記し、質問を勝手に個別の適�
     ['医療費の自己負担割合は', 'health/74', 'nationalHealth/42', 'seniorHealth/67'],
     ['国民健康保険の一部負担金', 'nationalHealth/42'],
     ['国民健康保険法施行令の一部負担金', 'nationalHealthOrder/28'],
+    ['国民年金法施行規則第77条の7', 'pensionRules/77_7'],
+    ['国民年金法施行令第6条の6', 'pensionOrder/6_6'],
     ['残業代と休憩時間の両方について教えてください', 'labor/34', 'labor/37'],
   ]) {
     const keys = index.search(q).map(id)

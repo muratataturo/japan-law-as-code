@@ -16,6 +16,7 @@ import { join } from 'node:path'
 import holidays from '../data/cabinet-holidays.json' with { type: 'json' }
 import wages from '../data/wages.json' with { type: 'json' }
 import manifest from '../proofs/manifest.json' with { type: 'json' }
+import type { Facts } from '../src/engine.ts'
 import { decide as evaluate, getRule, rules } from '../src/registry.ts'
 import { leaveBand } from '../src/rules/labor.ts'
 import { defaultCap, interestCap } from '../src/rules/interest.ts'
@@ -1664,6 +1665,54 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'penrelief': {
+      equal(raw.length, 7)
+      const f: Facts = { reliefClass: ['first', 'study', 'paid', 'voluntary', 'employee', 'other'][x] }
+      if (x === 0) {
+        f.reliefAge = ['young', 'middle', 'senior', 'other'][y]
+        if (y < 3) f.reliefFamily = ['solo', 'head', 'pair', 'three', 'other'][z]
+      }
+      if (x === 1 || (x === 0 && y < 3 && z < 4)) f.reliefJob = ['job', 'pending', 'usual', 'other'][u]
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : v < 4 ? 'calculated' : 'unmet')
+      equal(d.values.path, [undefined, 'both', 'exempt', 'study', 'paid', 'voluntary', 'employee'][v])
+      equal(d.values.familyKey, [undefined, 'solo', 'head', 'pair', 'three'][Number(raw[5])])
+      equal(
+        d.values.waitKey,
+        [v === 2 || v === 3 ? 'off' : undefined, 'solo', undefined, 'pair'][Number(raw[6])],
+      )
+      equal(d.values.evidence, v > 0 && v < 4 ? f.reliefJob : undefined)
+      break
+    }
+    case 'penwindow': {
+      equal(raw.length, 7)
+      const d = decide(kind, { reliefScheme: x ? 'study' : 'regular', reliefLeft: iso(y) })
+      equal(d.status, 'calculated')
+      equal(d.values.lost, iso(z))
+      equal(d.values.from, iso(u))
+      equal(d.values.until, iso(v))
+      equal(d.values.months, Number(raw[5]))
+      equal(d.values.years, Number(raw[6]))
+      break
+    }
+    case 'penyear': {
+      equal(raw.length, 5)
+      const d = decide(kind, { reliefScheme: x ? 'study' : 'regular', coveredDay: iso(y) })
+      equal(d.status, 'calculated')
+      equal(d.values.from, iso(z))
+      equal(d.values.until, iso(u))
+      equal(d.values.incomeYear, v)
+      break
+    }
+    case 'penlimit': {
+      equal(raw.length, 4)
+      const d = decide(kind, { coveredDay: iso(x) })
+      equal(d.status, 'calculated')
+      equal(d.values.due, iso(y))
+      equal(d.values.anniversary, iso(z))
+      equal(d.values.receipt, iso(u))
+      break
+    }
     case 'nhiloss': {
       equal(raw.length, 5)
       const d = decide(kind, {
@@ -3716,6 +3765,10 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.penrelief, 4 * 5 * 4 + 4 + 4)
+  assert.equal(counts.penwindow, (6 * 365 + 2) * 2)
+  assert.equal(counts.penyear, (306 + 365 + 365 + 181) * 2)
+  assert.equal(counts.penlimit, 365)
   assert.equal(counts.nhiloss, 4 * 13 * 90 * 4)
   assert.equal(counts.nhispan, 5 * 365 + 2)
   assert.equal(counts.nhiincome, 2 * 10 * 201)

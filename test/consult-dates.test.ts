@@ -72,6 +72,17 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
   assert.deepEqual(propose('period', '2026/9/1から2か月から4か月の期間計算').amount, undefined)
   const checked = new Set<string>()
   const rows: [string, string, Facts][] = [
+    [
+      'penwindow',
+      '令和8年3月31日に退職した。国民年金の失業特例免除はいつまで？',
+      { reliefScheme: 'regular', reliefLeft: '2026-03-31' },
+    ],
+    [
+      'penyear',
+      '学生納付特例は何年度の所得？2026年5月分です。',
+      { reliefScheme: 'study', coveredDay: '2026-05-01' },
+    ],
+    ['penlimit', '2024年11月分の国民年金、納付猶予はいつまでに申請する？', { coveredDay: '2024-11-01' }],
     ['nhispan', '令和8年3月31日に退職。国保料の離職軽減はいつまで？', { lossDay: '2026-03-31' }],
     [
       'visitperiod',
@@ -335,7 +346,7 @@ test('全ルールの日付欄で、何の日かが明記された値を取り�
       .map(([k]) => r.id + '.' + k),
   )
   assert.deepEqual(checked, new Set(fields))
-  assert.equal(checked.size, 112)
+  assert.equal(checked.size, 115)
 })
 
 test('役割の不明な日、同じ欄の複数の値、時点の食い違いを補わない', () => {

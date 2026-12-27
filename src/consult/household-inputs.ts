@@ -1,4 +1,5 @@
 import type { Facts } from '../engine.ts'
+import { pensionReliefIds } from '../router/pension-relief.ts'
 import { householdIds } from '../router/households.ts'
 import { billingIds } from '../router/billing.ts'
 import { calendar, normalizeDates } from './dates.ts'
@@ -54,7 +55,7 @@ const clues: Record<string, Clues> = {
   },
 }
 export function householdFacts(id: string, raw: string): Facts | undefined {
-  if (!householdIds.has(id) || billingIds.has(id)) return
+  if (!householdIds.has(id) || billingIds.has(id) || pensionReliefIds.has(id)) return
   const normalized = normalizeDates(raw.normalize('NFKC').replace(/\s/g, ''))
   if (
     !normalized ||

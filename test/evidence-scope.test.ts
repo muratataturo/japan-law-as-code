@@ -93,3 +93,13 @@ test('国民健康保険法施行令は国保の本則や規則と同じ2分野�
       assert.ok(scoped.includes(key))
   }
 })
+
+test('国民年金法の施行令と施行規則も年金分野に入り、過去の検索比較に使った先頭の法令順を変えない', () => {
+  const books = pick('insurance').manifest.entries.map((x) => x.key)
+  for (const id of ['pension', 'pensionRate', 'pensionRules', 'pensionOrder']) assert.ok(books.includes(id))
+  assert.equal(manifest.entries[145].key, 'citizenship')
+  assert.deepEqual(
+    manifest.entries.slice(171, 173).map((x) => x.key),
+    ['pensionOrder', 'pensionRules'],
+  )
+})

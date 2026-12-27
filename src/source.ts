@@ -29,6 +29,18 @@ export function supplement(num: string) {
   if (num === 'root_body') return { article: 'body', descriptor: undefined, prefix: '附則' }
   const original = num.match(/^root_(\d+(?:_\d+)*)$/)
   if (original) return { article: original[1], descriptor: undefined, prefix: '附則' }
+  if (num === 'h16n104_19')
+    return {
+      article: '19',
+      descriptor: '平成一六年六月一一日法律第一〇四号',
+      prefix: '附則（平成16年法律第104号）',
+    }
+  if (num === 'h26n64_14')
+    return {
+      article: '14',
+      descriptor: '平成二六年六月一一日法律第六四号',
+      prefix: '附則（平成26年法律第64号）',
+    }
   if (num === 'h18co4_body')
     return {
       article: 'body',

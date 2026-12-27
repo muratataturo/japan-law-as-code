@@ -303,7 +303,7 @@ const pensionstart = rule({
   },
 })
 const coveredDay = date('対象月に含まれる日', 'その月の日付を1日選びます。日付のうち年と月だけを使います。')
-function shiftOpen(value: string, dir: 1 | -1) {
+export function shiftOpen(value: string, dir: 1 | -1) {
   for (let date = value; ; date = dayAfter(date, dir)) {
     const h = holidayOn(date)
     if (h === undefined) return

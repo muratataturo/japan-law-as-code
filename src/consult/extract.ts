@@ -1,5 +1,6 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
+import { reliefFacts } from './pension-relief.ts'
 import { billingFacts } from './billing-inputs.ts'
 import { householdFacts } from './household-inputs.ts'
 import { internationalFacts } from './international-inputs.ts'
@@ -281,6 +282,8 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (average) return average
   const insolvency = insolvencyFacts(rule.id, question === rule.name ? '' : question, today)
   if (insolvency) return insolvency
+  const relief = reliefFacts(rule.id, question === rule.name ? '' : question)
+  if (relief) return relief
   const insurance = billingFacts(rule.id, question === rule.name ? '' : question)
   if (insurance) return insurance
   const household = householdFacts(rule.id, question === rule.name ? '' : question)

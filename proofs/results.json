@@ -1,8 +1,11 @@
 {
   "version": "4.37.0",
-  "theorems": 954,
-  "rows": 3389252,
+  "theorems": 983,
+  "rows": 3396523,
   "counts": {
+    "penrelief": 88,
+    "penwindow": 4384,
+    "penyear": 2434,
     "nhiloss": 18720,
     "nhispan": 1827,
     "nhiincome": 4020,
@@ -166,6 +169,7 @@
     "hireout": 4382,
     "pensionpay": 71,
     "pensiondue": 70,
+    "penlimit": 365,
     "giftfile": 6,
     "lastreturn": 2556,
     "estatefile": 2556,
@@ -623,6 +627,8 @@
     "paylate": 9720,
     "paymonth": 2250,
     "pedaluse": 15,
+    "penlimit": 365,
+    "penrelief": 88,
     "pensionbase": 19680,
     "pensiondue": 70,
     "pensionfee": 4,
@@ -630,6 +636,8 @@
     "pensionpay": 71,
     "pensionstart": 25933,
     "pensionwork": 59040,
+    "penwindow": 4384,
+    "penyear": 2434,
     "period": 41629,
     "postpartum": 1460,
     "powercheck": 27,
@@ -744,6 +752,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "7aa2d7403848d140baf83f5ab0ee90f40f5da9553cac25d9fdba3b40ae9fbbf2",
-  "witnessHash": "3788de591d58397438ed2891e687a1bcd5939d718140dcfa3dca198743c7d52d"
+  "proofHash": "6d79cb1212e8b52bfbfc1c30291962252202c7d717c81ca2ba01781432d62ac4",
+  "witnessHash": "40efd60947fbb9d40e5f64089b28fb625581b16df25f50738d7b9443d624731a"
 }

@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { ReliefNotice } from './pension-relief.tsx'
 import { LossNotice } from './nhi-loss.tsx'
 import { InsurancePaths } from './life.tsx'
 import { LeaveDates, TopUp } from './parent-benefits.tsx'
@@ -200,6 +201,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <ReliefNotice plan={plan} />
       <LossNotice plan={plan} />
       <TaxAgenda plan={plan} choose={choose} />
       {deadlines && <Deadlines rows={deadlines} choose={choose} />}

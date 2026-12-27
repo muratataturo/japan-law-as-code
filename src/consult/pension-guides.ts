@@ -2,6 +2,99 @@ import type { Guidance } from './guides.ts'
 import type { PensionGuideKey } from './plan/pension-context.ts'
 
 export const pensionGuides: Record<PensionGuideKey, Guidance> = {
+  'pension-docs': {
+    title: '国民年金の免除・納付猶予は住所地の窓口や年金事務所、電子申請で',
+    answer:
+      '申請書と基礎年金番号を確認できる書類などを用意します。失業等を理由にする場合、雇用保険の離職票、受給資格者証、受給資格通知の写しなどで失業の事実を示します。以前に同じ失業の資料を提出していれば、通常は再添付は不要です。',
+    limit:
+      '市区町村の国民年金担当または年金事務所へ早めに確認してください。郵送やマイナポータルも利用できます。本人確認方法、廃業・公務員等の書類、所得申告の状況も確認します。ここに番号や画像を送る必要はありません。',
+    refs: [
+      'pension.90.1',
+      'pensionRules.77.1',
+      'pensionRules.77.2',
+      'pensionRules.77_5.2',
+      'pensionRules.77_7.1',
+    ],
+    sources: ['penCriteria', 'penPeriods', 'penLoss'],
+  },
+  'pension-study-docs': {
+    title: '学生納付特例は在学期間の証明と、本人の所得を確認します',
+    answer:
+      '年度ごとに申請します。在学証明書の原本か学生証の写しなどと、基礎年金番号を確認できる書類などを用意します。学生証の裏面に有効期限や入学年月日の記載があれば裏面も確認します。親の所得は審査対象に含みません。',
+    limit:
+      '住所地の市区町村や年金事務所、代行の指定を受けた学校、電子申請などを確認します。失業を理由にする場合は離職票等の証明も必要です。同じ失業について既に提出していれば再添付は原則不要です。番号や画像をここで聞くことはありません。',
+    refs: ['pension.90_3.1', 'pensionOrder.6_6.1', 'pensionRules.77_4.1', 'pensionRules.77_4.2'],
+    sources: ['penStudy', 'penCriteria', 'penSchoolLoss'],
+  },
+  'pension-reapply': {
+    title: '却下を受けた期間でも、事情が変われば再申請できる場合があります',
+    answer:
+      '却下後の所得の修正申告や、離婚・世帯主の変更があった場合などです。失業等の特例が申請の遅れで認められなかった場合も、年金事務所へ早めに相談してください。',
+    limit:
+      '却下の通知、対象月、事情が変わった日を確認します。再申請の可否は個別の審査です。決定への不服申立ては別の手続きです。通知に記載された期限を確認してください。',
+    refs: ['pension.90.1', 'pension.101.1', 'pension.102.4'],
+    sources: ['penPeriods', 'reviewPension'],
+  },
+  'pension-repeat': {
+    title: '失業による特例免除は翌年度も申請します',
+    answer:
+      '免除・納付猶予は7月から翌6月が1年度です。申請は原則毎年度です。全額免除・納付猶予の承認後に希望して継続審査を受ける仕組みがありますが、失業等による特例免除には翌年度の申請が必要です。',
+    limit:
+      '学生納付特例は4月から翌3月で年度を区切ります。継続申請を希望した方の婚姻や離婚など、配偶者の状況が変わった場合は届出も確認します。',
+    refs: [
+      'pension.90.1',
+      'pension.90_3.1',
+      'pensionRules.77.1',
+      'pensionRules.77_2.1',
+      'pensionRules.77_7.1',
+    ],
+    sources: ['penCriteria', 'penStudy', 'penPeriods'],
+  },
+  'pension-retro': {
+    title: '未納付の月ごとに、納付期限から2年が過ぎていないかを確認します',
+    answer:
+      '免除・納付猶予・学生納付特例は、申請時点からおおむね2年1か月前の分までさかのぼれます。納付期限の休日調整や窓口・郵送での受理期限によって境目が変わります。郵送は早めに手配してください。',
+    limit:
+      '既に納付した月は除きます。失業特例の期間の上限とは別の制約です。遅れると障害年金や遺族年金に影響する場合があります。年金事務所へ早めに相談してください。',
+    refs: ['pension.102.4', 'pension.91.1', 'pension.90.1', 'pension.90_3.1'],
+    sources: ['penPeriods', 'penCriteria', 'penStudy'],
+  },
+  'pension-impact': {
+    title: '免除・猶予後の年金額は、承認の種類と残額の納付で変わります',
+    answer:
+      '2009年4月以降の全額免除は、老齢基礎年金額の計算で全額納付の2分の1が反映されます。一部免除は残りの保険料の納付が必要です。納付猶予と学生納付特例は受給資格期間には含まれますが、追納しなければ年金額には反映されません。',
+    limit:
+      '追納の承認月の前10年以内の対象期間を確認します。一部免除で残りが未納のままでは追納できません。翌年度から数えて3年度目以降は加算があります。老齢基礎年金の受給権者などは対象外です。実額は年金事務所で確認してください。',
+    refs: [
+      'pension.5.3',
+      'pension.5.4',
+      'pension.5.5',
+      'pension.5.6',
+      'pension.27.1',
+      'pension.94.1',
+      'pension.94.3',
+    ],
+    sources: ['penCriteria', 'penStudy', 'penCatch'],
+  },
+  'pension-threshold': {
+    title: '年収から直接は決まりません。対象者ごとの所得で確認します',
+    answer:
+      '全額免除と納付猶予の通常の基準は（扶養親族等の数＋1）×35万円＋32万円以下です。4分の3免除は88万円、半額免除は128万円、4分の1免除は168万円に、それぞれ対象の扶養親族等控除額・社会保険料控除額等を加えます。',
+    limit:
+      '学生納付特例は本人のみ、128万円に対象の控除額等を加えます。障害者・寡婦・ひとり親等、失業等の特例は別に確認します。一部免除は残りを納付する必要があります。',
+    refs: [
+      'pension.90.1',
+      'pension.90_2.1',
+      'pension.90_2.2',
+      'pension.90_2.3',
+      'pension.90_3.1',
+      'pensionOrder.6_7.1',
+      'pensionOrder.6_8_2.1',
+      'pensionOrder.6_9.1',
+      'pensionOrder.6_9_2.1',
+    ],
+    sources: ['penCriteria', 'penStudy'],
+  },
   'pension-household': {
     title: '配偶者が退職・転職したら、私も届出が必要？',
     answer:
@@ -79,9 +172,9 @@ export const pensionGuides: Record<PensionGuideKey, Guidance> = {
     answer:
       '国内で20歳以上60歳未満の人が退職で厚生年金を外れ、次の加入まで間が空くときは原則、第1号に切り替えます。第2号の配偶者の扶養に入る場合は第3号を確認します。',
     limit:
-      '前職の資格喪失日と再就職先での資格取得日を確認してください。同じ月に入退社がある場合の保険料や、個別の扶養認定は別に確認が必要です。',
-    refs: ['pension.7', 'pension.12'],
-    sources: ['retired'],
+      '第1号への変更は退職日の翌日から14日以内に住所地の市区町村へ。資格喪失日を示す離職票などを求められる場合があります。第3号は配偶者の勤務先を通じて手続きします。同月の再就職や扶養認定は個別に確認してください。',
+    refs: ['pension.7', 'pension.12', 'pensionRules.6_2.1'],
+    sources: ['retired', 'penSwitch'],
   },
   'pension-spouse': {
     title: '結婚・扶養で国民年金の支払いは変わる？',

@@ -872,6 +872,29 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  penrelief: {
+    path: ['制度の候補', '分類'],
+    familyKey: ['免除・学生特例の審査', '分類'],
+    waitKey: ['納付猶予の審査', '分類'],
+    evidence: ['本人の失業の確認', '分類'],
+  },
+  penwindow: {
+    lost: ['失業日', '日付'],
+    from: ['初月の上限', '月分'],
+    until: ['末日の上限', '日付'],
+    months: ['最長月数', 'か月'],
+    years: ['申請年度の数', '年'],
+  },
+  penyear: {
+    from: ['申請年度の開始', '月分'],
+    until: ['申請年度の末日', '日付'],
+    incomeYear: ['対象所得の年', '年'],
+  },
+  penlimit: {
+    due: ['納付期限', '日付'],
+    anniversary: ['納付期限の2年後', '日付'],
+    receipt: ['窓口・郵送の受理期限', '日付'],
+  },
   nhiloss: { group: ['資格と加入状況', '分類'] },
   nhispan: { from: ['軽減の開始月', '月分'], until: ['期間の末日', '日付'], months: ['最長月数', 'か月'] },
   nhiincome: { salary: ['前年の給与所得', '円'], adjustedSen: ['読み替え後の給与所得', '銭'] },
@@ -1046,7 +1069,26 @@ export function metricValue(rule: string, key: string, val: unknown): string {
   if (unit === '銭' && typeof val === 'number')
     return format(Math.floor(val / 100)) + '円' + (val % 100 ? String(val % 100).padStart(2, '0') + '銭' : '')
   if (rule === 'idpissue' && key === 'category') return '指定欄 ' + s.split('').join('・')
-  if (rule === 'resplace' && key === 'incomeYear') return s + '年'
+  if ((rule === 'resplace' || rule === 'penyear') && key === 'incomeYear') return s + '年'
+  if (rule === 'penrelief' && unit === '分類') {
+    const labels: Record<string, string> = {
+      solo: '本人',
+      head: '本人と世帯主',
+      pair: '本人と配偶者',
+      three: '本人・配偶者・世帯主',
+      off: '対象外',
+      study: '学生納付特例',
+      both: '免除・納付猶予',
+      exempt: '免除',
+      job: '資料あり',
+      pending: '資料を確認中',
+      usual: '失業特例を使わない',
+      paid: '納付済み',
+      voluntary: '任意加入',
+      employee: '第2号・第3号のみ',
+    }
+    return Object.hasOwn(labels, s) ? labels[s] : s
+  }
   if (unit === '持分' && s === '1') return '全部（1）'
   if (unit === '分類') return Object.hasOwn(classes, s) ? classes[s] : s
   if (unit === '時間額' && /^\d+ 円$/.test(s)) return format(Number.parseInt(s, 10)) + '円'

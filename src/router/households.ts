@@ -1,9 +1,11 @@
 // Separate requests for a calendar result from requests for a form or
 // an office. In particular, the day on a certificate need not be the last
 // day worked. Never reuse a retirement date as a loss date.
+import { pensionReliefIds } from './pension-relief.ts'
 import { billingIds } from './billing.ts'
 export const householdIds = new Set([
   ...billingIds,
+  ...pensionReliefIds,
   'careturn',
   'nhistart',
   'nhiexit',

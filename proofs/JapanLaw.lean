@@ -5935,4 +5935,176 @@ theorem loss_gross_cut (g : Nat) :
 
 theorem loss_example_wage : lossDeemedSen (taitoIncome 3200000) = 64800000 := by decide
 
+-- 失業による国民年金の特例。月は西暦年 × 12 + 月 - 1。
+-- 判定 0 要確認、1 免除と猶予、2 免除、3 学生、4～6 その月は対象外。
+def penRoute (c a h j : Nat) : Nat :=
+  if c = 0 then if a < 3 ∧ h < 4 ∧ j < 3 then (if a < 2 then 1 else 2) else 0
+  else if c = 1 then (if j < 3 then 3 else 0)
+  else if c < 5 then c + 2 else 0
+
+-- 所得の審査 0 無し、1 本人、2 本人と世帯主、3 本人と配偶者、4 三者
+def penWho (r h : Nat) : Nat :=
+  if r = 1 ∨ r = 2 then h + 1 else if r = 3 then 1 else 0
+def penWait (r h : Nat) : Nat :=
+  if r = 1 then (if 2 ≤ h then 3 else 1) else 0
+
+theorem pen_both_iff (c a h j : Nat) :
+    penRoute c a h j = 1 ↔ c = 0 ∧ a < 2 ∧ h < 4 ∧ j < 3 := by
+  unfold penRoute
+  repeat' split
+  all_goals omega
+
+theorem pen_older_iff (c a h j : Nat) :
+    penRoute c a h j = 2 ↔ c = 0 ∧ a = 2 ∧ h < 4 ∧ j < 3 := by
+  unfold penRoute
+  repeat' split
+  all_goals omega
+
+theorem pen_student_iff (c a h j : Nat) :
+    penRoute c a h j = 3 ↔ c = 1 ∧ j < 3 := by
+  unfold penRoute
+  repeat' split
+  all_goals omega
+
+theorem pen_exclusions (c a h j : Nat) :
+    4 ≤ penRoute c a h j ↔ 2 ≤ c ∧ c < 5 := by
+  unfold penRoute
+  repeat' split
+  all_goals omega
+
+theorem pen_unclear (c a h j : Nat) (hc : c ≤ 1) (hj : 3 ≤ j) : penRoute c a h j = 0 := by
+  unfold penRoute
+  repeat' split
+  all_goals omega
+
+theorem pen_student_alone (h : Nat) : penWho 3 h = 1 ∧ penWait 3 h = 0 := by
+  simp [penWho, penWait]
+
+theorem pen_who_fixed (h : Nat) : penWho 1 h = h + 1 ∧ penWho 2 h = h + 1 := by
+  simp [penWho]
+
+theorem pen_no_head (h : Nat) (hh : h < 2) : penWait 1 h = 1 := by
+  unfold penWait
+  repeat' split
+  all_goals omega
+
+theorem pen_spouse (h : Nat) (hh : 2 ≤ h) : penWait 1 h = 3 := by
+  simp [penWait, hh]
+
+theorem pen_wait_iff (r h : Nat) : penWait r h ≠ 0 ↔ r = 1 := by
+  unfold penWait
+  repeat' split
+  all_goals omega
+
+def penBoundary (s : Bool) : Nat := if s then 3 else 6
+def penFiscal (i : Nat) (s : Bool) := (i - penBoundary s) / 12
+def penStart (i : Nat) (s : Bool) := penFiscal i s * 12 + penBoundary s
+def penIncome (i : Nat) (s : Bool) := penFiscal i s - 1
+
+theorem pen_year_contains (i : Nat) (s : Bool) (hi : 6 ≤ i) :
+    penStart i s ≤ i ∧ i < penStart i s + 12 := by
+  unfold penStart penFiscal
+  cases s <;> simp [penBoundary] <;> omega
+
+theorem pen_income_preceding (i : Nat) (s : Bool) (hi : 18 ≤ i) :
+    penIncome i s + 1 = penFiscal i s := by
+  unfold penIncome penFiscal
+  cases s <;> simp [penBoundary] <;> omega
+
+theorem pen_same_request (i k : Nat) (s : Bool) (lo : penStart i s ≤ k) (hi : k < penStart i s + 12) :
+    penFiscal k s = penFiscal i s := by
+  unfold penStart at lo hi
+  unfold penFiscal at *
+  omega
+
+theorem pen_income_next_year (i : Nat) (s : Bool) (hi : 18 ≤ i) :
+    penIncome (i+12) s = penIncome i s + 1 := by
+  unfold penIncome penFiscal
+  cases s <;> simp [penBoundary] <;> omega
+
+theorem pen_spring_split (y m : Nat) (hy : 2 ≤ y) (lo : 3 ≤ m) (hi : m < 6) :
+    penIncome (12*y+m) true = penIncome (12*y+m) false + 1 := by
+  simp [penIncome, penFiscal, penBoundary]
+  omega
+
+theorem pen_rest_aligned (y m : Nat) (hy : 2 ≤ y) (hm : m < 12) (h : m < 3 ∨ 6 ≤ m) :
+    penIncome (12*y+m) true = penIncome (12*y+m) false := by
+  simp [penIncome, penFiscal, penBoundary]
+  omega
+
+-- i は離職の翌日を含む月。終端は対象期間の直後。
+def penInitial (i : Nat) := i - 1
+def penExclusive (i : Nat) (s : Bool) := (i / 12 + 2) * 12 + penBoundary s
+def penLength (i : Nat) (s : Bool) := penExclusive i s - penInitial i
+def penYears (i : Nat) (s : Bool) :=
+  penFiscal (penExclusive i s - 1) s - penFiscal (penInitial i) s + 1
+
+theorem pen_last_day (i d : Nat) : penInitial (lossStartMonth i d d) = i := by
+  simp [penInitial, lossStartMonth]
+
+theorem pen_before_last (i d last : Nat) (hd : d < last) :
+    penInitial (lossStartMonth i d last) = i - 1 := by
+  simp [penInitial, lossStartMonth, Nat.ne_of_lt hd]
+
+theorem pen_end_year (i : Nat) (s : Bool) :
+    (penExclusive i s - 1) / 12 = i / 12 + 2 := by
+  cases s <;> simp [penExclusive, penBoundary] <;> omega
+
+theorem pen_end_request (i : Nat) (s : Bool) :
+    penFiscal (penExclusive i s - 1) s = i / 12 + 1 := by
+  cases s <;> simp [penFiscal, penExclusive, penBoundary] <;> omega
+
+theorem pen_span_regular (i : Nat) (hi : 1 ≤ i) :
+    20 ≤ penLength i false ∧ penLength i false ≤ 31 := by
+  simp [penLength, penInitial, penExclusive, penBoundary]
+  omega
+
+theorem pen_span_study (i : Nat) (hi : 1 ≤ i) :
+    17 ≤ penLength i true ∧ penLength i true ≤ 28 := by
+  simp [penLength, penInitial, penExclusive, penBoundary]
+  omega
+
+theorem pen_extra_quarter (i : Nat) :
+    penLength i false = penLength i true + 3 := by
+  simp [penLength, penInitial, penExclusive, penBoundary]
+  omega
+
+theorem pen_cross_december (y : Nat) (s : Bool) :
+    penExclusive (y*12+12) s = penExclusive (y*12+11) s + 12 := by
+  unfold penExclusive
+  omega
+
+theorem pen_two_or_three (i : Nat) (s : Bool) (hi : 12 ≤ i) :
+    2 ≤ penYears i s ∧ penYears i s ≤ 3 := by
+  cases s <;> simp [penYears, penFiscal, penExclusive, penBoundary, penInitial] <;> omega
+
+theorem pen_third_request (i : Nat) (s : Bool) (hi : 12 ≤ i) :
+    penYears i s = 3 ↔ i % 12 ≤ penBoundary s := by
+  cases s <;> simp [penYears, penFiscal, penExclusive, penBoundary, penInitial] <;> omega
+
+-- 休日なら窓口の受理期限を繰り上げる。日付は通算日。
+def penReverse (closed : Nat → Bool) (d fuel : Nat) :=
+  firstOpen (fun k => closed (d-k)) 0 fuel
+
+theorem pen_receipt_latest (closed : Nat → Bool) (d fuel k : Nat)
+    (hd : fuel ≤ d+1) (found : penReverse closed d fuel = some k) :
+    d - k ≤ d ∧ closed (d-k) = false ∧ ∀ x, d-k < x → x ≤ d → closed x = true := by
+  obtain ⟨_, bound, ok, prior⟩ := firstOpen_minimal (fun t => closed (d-t)) 0 fuel k found
+  refine ⟨by omega, ok, ?_⟩
+  intro x lo hi
+  have eq := prior (d-x) (by omega) (by omega)
+  rwa [show d-(d-x) = x by omega] at eq
+
+theorem pen_closed_advance (closed : Nat → Bool) (d fuel k : Nat)
+    (hd : 0 < d) (hc : closed d = true) (found : penReverse closed d fuel = some k) :
+    d - k < d := by
+  obtain ⟨_, _, ok, _⟩ := firstOpen_minimal (fun t => closed (d-t)) 0 fuel k found
+  by_cases hk : k = 0
+  · simp [hk,hc] at ok
+  · omega
+
+theorem pen_open_same_day (closed : Nat → Bool) (d n : Nat) (hc : closed d = false) :
+    penReverse closed d (n+1) = some 0 := by
+  simp [penReverse, firstOpen, hc]
+
 end JapanLaw

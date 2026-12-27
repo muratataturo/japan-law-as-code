@@ -1,3 +1,4 @@
+import { reliefExamples } from './pension-relief-consult.ts'
 import { lossExamples } from './loss-consult.ts'
 import { feeExamples } from './taito-consult.ts'
 export { feeExamples }
@@ -12764,6 +12765,7 @@ export const compoundExamples = [
   ...expiredTripExamples,
   ...parkingExamples,
   ...lossExamples,
+  ...reliefExamples,
   ...feeExamples,
   ...billingExamples,
   ...exchangeExamples,

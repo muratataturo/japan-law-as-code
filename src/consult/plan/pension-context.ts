@@ -1,3 +1,4 @@
+import { pensionReliefRequest } from '../../router/pension-relief.ts'
 import { enrollmentGuides } from '../../router/enrollment.ts'
 import { pensionClauses, pensionPurposes } from './pension-purposes.ts'
 
@@ -101,6 +102,7 @@ function pensionSegment(q: string) {
       /年金/.test(q) &&
       /保険料|払い戻|返[還金]|一時金/.test(q))
   const tags = {
+    ...pensionReliefRequest(q).tags,
     'pension-household': goals.household,
     'pension-coverage': goals.nationalPeople && !goals.overseas,
     'pension-expat': goals.overseas,
@@ -154,6 +156,19 @@ export function pensionContext(q: string) {
     for (const key of Object.keys(context.tags) as PensionGuideKey[]) {
       context.tags[key] = local.some((x) => x.tags[key])
     }
+  }
+  const relief = pensionReliefRequest(q)
+  if (relief.active) {
+    for (const [key, shown] of Object.entries(relief.tags))
+      if (shown) context.tags[key as PensionGuideKey] = true
+    if (
+      /退職|離職|失業|辞め|退社|厚生年金を抜/.test(q) &&
+      /(?:国民)?年金(?:の|に|への?)?(?:加入方法|加入手続き?|切り?替え?(?:期限|手続き?)?)/.test(q) &&
+      !/遺族|障害|死亡|厚生年金の加入|第3号|年金基金|海外|配偶者|任意加入/.test(q)
+    )
+      context.tags['pension-transition'] = true
+    if (!/切り?替|第1号に|届出|加入手続|加入方法|国民年金に入|厚生年金を抜/.test(q))
+      context.tags['pension-transition'] = false
   }
   return context
 }
