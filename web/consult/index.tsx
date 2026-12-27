@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ContextChoices } from './context-choices.tsx'
 import { RoadSources } from './road-sources.tsx'
 import { manoeuvreIds } from '../../src/router/manoeuvres.ts'
+import { LicenceFineBadge, showLicenceFine, LicenceFineResult, licenceSummary } from './lic-fine.tsx'
 import { PhoneBadge, showPhone, PhoneResult, phoneSummary } from './phone-fine.tsx'
 import { creditIds } from '../../src/router/credits.ts'
 import { CreditBadge, CreditsResult, creditSummary, showCredits } from './credits.tsx'
@@ -334,7 +335,11 @@ function Closing({
       <div
         className={
           'ask-result tone-' +
-          (showPhone(decision) || showVelocity(decision) || showOffence(decision) || showCredits(decision)
+          (showLicenceFine(decision) ||
+          showPhone(decision) ||
+          showVelocity(decision) ||
+          showOffence(decision) ||
+          showCredits(decision)
             ? 'blue'
             : showSpacing(decision)
               ? strictSpacing(decision)
@@ -357,7 +362,9 @@ function Closing({
                         : statusTone(decision.status))
         }
       >
-        {showPhone(decision) ? (
+        {showLicenceFine(decision) ? (
+          <LicenceFineBadge />
+        ) : showPhone(decision) ? (
           <PhoneBadge />
         ) : showCredits(decision) ? (
           <CreditBadge d={decision} />
@@ -452,13 +459,15 @@ function Closing({
               '分です。自由に使えたのは' +
               session.facts.rest +
               '分です。'
-            : showPhone(decision)
-              ? phoneSummary(decision)
-              : showCredits(decision)
-                ? creditSummary(decision)
-                : showOffence(decision)
-                  ? offenceSummary(decision, session.facts)
-                  : decision.detail}
+            : showLicenceFine(decision)
+              ? licenceSummary(decision)
+              : showPhone(decision)
+                ? phoneSummary(decision)
+                : showCredits(decision)
+                  ? creditSummary(decision)
+                  : showOffence(decision)
+                    ? offenceSummary(decision, session.facts)
+                    : decision.detail}
         </p>
       </div>
       <CopiesResult rule={rule} d={decision} facts={session.facts} />
@@ -496,6 +505,7 @@ function Closing({
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
       <CreditsResult decision={decision} facts={session.facts} edit={edit} />
+      <LicenceFineResult decision={decision} facts={session.facts} />
       <PhoneResult decision={decision} facts={session.facts} />
       <OffenceResult decision={decision} facts={session.facts} />
       <VelocityResult decision={decision} facts={session.facts} />
@@ -520,6 +530,7 @@ function Closing({
       <ResidentResult decision={decision} facts={session.facts} />
       {(creditIds.has(rule.id) ||
         offenceIds.has(rule.id) ||
+        rule.id === 'licfine' ||
         rule.id === 'phonefine' ||
         rule.id === 'speedfine' ||
         spacingIds.has(rule.id) ||

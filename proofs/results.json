@@ -1,9 +1,10 @@
 {
   "version": "4.37.0",
-  "theorems": 1208,
-  "rows": 3926708,
+  "theorems": 1224,
+  "rows": 3927002,
   "counts": {
     "phonefine": 336,
+    "licfine": 294,
     "pointcarry": 41070,
     "pointnotice": 200,
     "pointdoc": 6,
@@ -612,6 +613,7 @@
     "liccarry": 28,
     "license": 1512,
     "licerasure": 18,
+    "licfine": 294,
     "licfound": 6,
     "licpartial": 182,
     "licproof": 135,
@@ -832,6 +834,6 @@
     "yearadjust": 126,
     "yieldpass": 11
   },
-  "proofHash": "948660e69fd36e1595bae1fa607b26d0ba6782542416e781a7f60bef58f46be0",
-  "witnessHash": "fdca4b4e112845c54a3592bdd3fdb2ac4463be4d7746d053b43196cbc2f26457"
+  "proofHash": "31ec5a4057460f1735c392eb33e564d54d44fc7575a041e2143608e346c9d9c8",
+  "witnessHash": "857c21ab012ecd3fc44730c11d06488da33bfd3f12a533a4e6eeebd50e3eb1d2"
 }

@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { LicenceFineBadge, showLicenceFine } from './lic-fine.tsx'
 import { PhoneBadge, showPhone } from './phone-fine.tsx'
 import { CreditBadge, showCredits } from './credits.tsx'
 import { OffenceBadge, OffenceNotice, showOffence } from './offences.tsx'
@@ -307,7 +308,9 @@ export function PlanBoard({
                     <span className="plan-label">
                       <strong>{rule.name}</strong>
                       {complete ? (
-                        showPhone(decision) ? (
+                        showLicenceFine(decision) ? (
+                          <LicenceFineBadge />
+                        ) : showPhone(decision) ? (
                           <PhoneBadge />
                         ) : showCredits(decision) ? (
                           <CreditBadge d={decision} />

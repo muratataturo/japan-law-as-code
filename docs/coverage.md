@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　421ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　422ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 5052 件のうち、出典付きは 1311 件です。公的設例 73 件、公的資料を基に設定した例 1183 件、公表事例を再構成した例 55 件に分かれます。残り 3741 件は独自に作成しました。出典と補足資料は計 448 点です。
-- 収録した 2924 項のうち 1285 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 13,381,022 件には、項目の欠落 36,552 件、入力エラー 415,343 件、個別確認 547,739 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 1208 件です。TypeScript との比較は 3,926,708 行、延べ 4,167,991 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 1293 種類中 1293 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 5088 件のうち、出典付きは 1331 件です。公的設例 73 件、公的資料を基に設定した例 1203 件、公表事例を再構成した例 55 件に分かれます。残り 3757 件は独自に作成しました。出典と補足資料は計 448 点です。
+- 収録した 2935 項のうち 1289 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 13,381,326 件には、項目の欠落 36,566 件、入力エラー 415,602 件、個別確認 547,750 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 1224 件です。TypeScript との比較は 3,927,002 行、延べ 4,168,285 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 1313 種類中 1313 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -397,6 +397,7 @@
 | [現在の点数と運転記録の調べ方](https://muratataturo.github.io/japan-law-as-code/#rule/pointdoc) | [自動車安全運転センター法施行規則第9条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenterRules.9.1) | [5 / 8](#pointdoc) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/pointdoc) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pointdoc) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pointdoc) |
 | [累積点数通知書の対象と対応](https://muratataturo.github.io/japan-law-as-code/#rule/pointnotice) | [自動車安全運転センター法施行規則第8条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/safetyCenterRules.8.1) | [14 / 23](#pointnotice) | [227](https://muratataturo.github.io/japan-law-as-code/#results/rule/pointnotice) | [7](https://muratataturo.github.io/japan-law-as-code/#results/mutations/pointnotice) | [5](https://muratataturo.github.io/japan-law-as-code/#results/proofs/pointnotice) |
 | [ながらスマホの反則金・点数と罰則](https://muratataturo.github.io/japan-law-as-code/#rule/phonefine) | [道路交通法第71条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.71.1) | [18 / 35](#phonefine) | [346](https://muratataturo.github.io/japan-law-as-code/#results/rule/phonefine) | [18](https://muratataturo.github.io/japan-law-as-code/#results/mutations/phonefine) | [14](https://muratataturo.github.io/japan-law-as-code/#results/proofs/phonefine) |
+| [免許証不携帯・免許条件違反・無免許運転の違い](https://muratataturo.github.io/japan-law-as-code/#rule/licfine) | [道路交通法第95条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.1) | [20 / 36](#licfine) | [304](https://muratataturo.github.io/japan-law-as-code/#results/rule/licfine) | [20](https://muratataturo.github.io/japan-law-as-code/#results/mutations/licfine) | [16](https://muratataturo.github.io/japan-law-as-code/#results/proofs/licfine) |
 | [速度超過の反則金と基礎点数](https://muratataturo.github.io/japan-law-as-code/#rule/speedfine) | [道路交通法第125条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.1) | [34 / 86](#speedfine) | [160,004](https://muratataturo.github.io/japan-law-as-code/#results/rule/speedfine) | [37](https://muratataturo.github.io/japan-law-as-code/#results/mutations/speedfine) | [25](https://muratataturo.github.io/japan-law-as-code/#results/proofs/speedfine) |
 | [前車との車間距離を保つ義務](https://muratataturo.github.io/japan-law-as-code/#rule/followgap) | [道路交通法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.26.1) | [1 / 5](#followgap) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/followgap) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/followgap) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/followgap) |
 | [高速道路の車間距離の目安](https://muratataturo.github.io/japan-law-as-code/#rule/highgap) | [道路交通法第26条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.26.1) | [4 / 35](#highgap) | [4,218](https://muratataturo.github.io/japan-law-as-code/#results/rule/highgap) | [13](https://muratataturo.github.io/japan-law-as-code/#results/mutations/highgap) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/highgap) |
@@ -4481,7 +4482,7 @@
 - 出典付きの例　[普通車の赤色・黄色の灯火など](https://muratataturo.github.io/japan-law-as-code/#logs/public/sigrate-red-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 18](https://muratataturo.github.io/japan-law-as-code/#probe/sigrate/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/sigrate/7)　[情報不足 54](https://muratataturo.github.io/japan-law-as-code/#probe/sigrate/8)　[入力エラー 417](https://muratataturo.github.io/japan-law-as-code/#probe/sigrate/9)
-- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_lights](../proofs/JapanLaw.lean#L6763)　[offence_row_red](../proofs/JapanLaw.lean#L6772)　[offence_row_flash](../proofs/JapanLaw.lean#L6775)
+- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_lights](../proofs/JapanLaw.lean#L6877)　[offence_row_red](../proofs/JapanLaw.lean#L6886)　[offence_row_flash](../proofs/JapanLaw.lean#L6889)
 
 ### stoprate
 
@@ -4493,7 +4494,7 @@
 - 出典付きの例　[普通車の「止まれ」の指定場所](https://muratataturo.github.io/japan-law-as-code/#logs/public/stoprate-sign-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 24](https://muratataturo.github.io/japan-law-as-code/#probe/stoprate/1)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/stoprate/7)　[情報不足 63](https://muratataturo.github.io/japan-law-as-code/#probe/stoprate/8)　[入力エラー 482](https://muratataturo.github.io/japan-law-as-code/#probe/stoprate/9)
-- Lean 照合 34 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_gate](../proofs/JapanLaw.lean#L6765)　[offence_row_sign](../proofs/JapanLaw.lean#L6778)　[offence_row_rail](../proofs/JapanLaw.lean#L6781)　[offence_row_gate](../proofs/JapanLaw.lean#L6784)
+- Lean 照合 34 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_gate](../proofs/JapanLaw.lean#L6879)　[offence_row_sign](../proofs/JapanLaw.lean#L6892)　[offence_row_rail](../proofs/JapanLaw.lean#L6895)　[offence_row_gate](../proofs/JapanLaw.lean#L6898)
 
 ### gaprate
 
@@ -4505,7 +4506,7 @@
 - 出典付きの例　[普通車の一般道路](https://muratataturo.github.io/japan-law-as-code/#logs/public/gaprate-street-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 14](https://muratataturo.github.io/japan-law-as-code/#probe/gaprate/1)　[個別確認 14](https://muratataturo.github.io/japan-law-as-code/#probe/gaprate/7)　[情報不足 54](https://muratataturo.github.io/japan-law-as-code/#probe/gaprate/8)　[入力エラー 417](https://muratataturo.github.io/japan-law-as-code/#probe/gaprate/9)
-- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_express](../proofs/JapanLaw.lean#L6760)　[offence_gap](../proofs/JapanLaw.lean#L6767)　[offence_row_street](../proofs/JapanLaw.lean#L6787)　[offence_row_express](../proofs/JapanLaw.lean#L6790)
+- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_express](../proofs/JapanLaw.lean#L6874)　[offence_gap](../proofs/JapanLaw.lean#L6881)　[offence_row_street](../proofs/JapanLaw.lean#L6901)　[offence_row_express](../proofs/JapanLaw.lean#L6904)
 
 ### winkrate
 
@@ -4517,7 +4518,7 @@
 - 出典付きの例　[普通車の必要な合図をしない](https://muratataturo.github.io/japan-law-as-code/#logs/public/winkrate-omitted-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 18](https://muratataturo.github.io/japan-law-as-code/#probe/winkrate/1)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/winkrate/7)　[情報不足 54](https://muratataturo.github.io/japan-law-as-code/#probe/winkrate/8)　[入力エラー 417](https://muratataturo.github.io/japan-law-as-code/#probe/winkrate/9)
-- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_signal](../proofs/JapanLaw.lean#L6769)　[offence_row_omitted](../proofs/JapanLaw.lean#L6793)　[offence_row_misused](../proofs/JapanLaw.lean#L6796)
+- Lean 照合 27 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_signal](../proofs/JapanLaw.lean#L6883)　[offence_row_omitted](../proofs/JapanLaw.lean#L6907)　[offence_row_misused](../proofs/JapanLaw.lean#L6910)
 
 ### walkrate
 
@@ -4529,7 +4530,7 @@
 - 出典付きの例　[普通車の横断歩行者等妨害等](https://muratataturo.github.io/japan-law-as-code/#logs/public/walkrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/walkrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/walkrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/walkrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/walkrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_ped](../proofs/JapanLaw.lean#L6799)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_ped](../proofs/JapanLaw.lean#L6913)
 
 ### passrate
 
@@ -4541,7 +4542,7 @@
 - 出典付きの例　[普通車の追越し違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/passrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/passrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/passrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/passrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/passrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_pass](../proofs/JapanLaw.lean#L6802)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_pass](../proofs/JapanLaw.lean#L6916)
 
 ### cutrate
 
@@ -4553,7 +4554,7 @@
 - 出典付きの例　[普通車の割込み等](https://muratataturo.github.io/japan-law-as-code/#logs/public/cutrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/cutrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/cutrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/cutrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/cutrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_cut](../proofs/JapanLaw.lean#L6805)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_cut](../proofs/JapanLaw.lean#L6919)
 
 ### busrate
 
@@ -4565,7 +4566,7 @@
 - 出典付きの例　[普通車の乗合自動車発進妨害](https://muratataturo.github.io/japan-law-as-code/#logs/public/busrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/busrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/busrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/busrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/busrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_bus](../proofs/JapanLaw.lean#L6808)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_bus](../proofs/JapanLaw.lean#L6922)
 
 ### tramrate
 
@@ -4577,7 +4578,7 @@
 - 出典付きの例　[普通車の路面電車後方不停止](https://muratataturo.github.io/japan-law-as-code/#logs/public/tramrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/tramrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/tramrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/tramrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/tramrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_tram](../proofs/JapanLaw.lean#L6811)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_tram](../proofs/JapanLaw.lean#L6925)
 
 ### giverate
 
@@ -4589,7 +4590,7 @@
 - 出典付きの例　[普通車の追い付かれた車両の義務違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/giverate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/giverate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/giverate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/giverate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/giverate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_give](../proofs/JapanLaw.lean#L6814)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_give](../proofs/JapanLaw.lean#L6928)
 
 ### lanerate
 
@@ -4601,7 +4602,7 @@
 - 出典付きの例　[普通車の進路変更禁止違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/lanerate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/lanerate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/lanerate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/lanerate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/lanerate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_change](../proofs/JapanLaw.lean#L6817)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_change](../proofs/JapanLaw.lean#L6931)
 
 ### saferate
 
@@ -4613,7 +4614,7 @@
 - 出典付きの例　[普通車の安全運転義務違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/saferate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/saferate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/saferate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/saferate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/saferate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_safety](../proofs/JapanLaw.lean#L6820)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_safety](../proofs/JapanLaw.lean#L6934)
 
 ### sectionrate
 
@@ -4625,7 +4626,7 @@
 - 出典付きの例　[普通車の通行区分違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/sectionrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/sectionrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/sectionrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/sectionrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/sectionrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_section](../proofs/JapanLaw.lean#L6823)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_section](../proofs/JapanLaw.lean#L6937)
 
 ### bandrate
 
@@ -4637,7 +4638,7 @@
 - 出典付きの例　[普通車の通行帯違反](https://muratataturo.github.io/japan-law-as-code/#logs/public/bandrate-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　車種、表を参照する条件、違反種別の選択肢に空欄と未定義の値を加えて全組合せを照合。金額は警視庁の列順で円換算し、点数・対象外・条件の変更で隠れる欄も確認。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/bandrate/1)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/bandrate/7)　[情報不足 11](https://muratataturo.github.io/japan-law-as-code/#probe/bandrate/8)　[入力エラー 67](https://muratataturo.github.io/japan-law-as-code/#probe/bandrate/9)
-- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6731)　[offence_held](../proofs/JapanLaw.lean#L6735)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6738)　[offence_iff](../proofs/JapanLaw.lean#L6742)　[offence_thousand](../proofs/JapanLaw.lean#L6747)　[offence_score_scope](../proofs/JapanLaw.lean#L6750)　[offence_score_bound](../proofs/JapanLaw.lean#L6755)　[offence_bike](../proofs/JapanLaw.lean#L6758)　[offence_row_lane](../proofs/JapanLaw.lean#L6826)
+- Lean 照合 13 回　[offence_scope](../proofs/JapanLaw.lean#L6845)　[offence_held](../proofs/JapanLaw.lean#L6849)　[offence_cash_bounds](../proofs/JapanLaw.lean#L6852)　[offence_iff](../proofs/JapanLaw.lean#L6856)　[offence_thousand](../proofs/JapanLaw.lean#L6861)　[offence_score_scope](../proofs/JapanLaw.lean#L6864)　[offence_score_bound](../proofs/JapanLaw.lean#L6869)　[offence_bike](../proofs/JapanLaw.lean#L6872)　[offence_row_lane](../proofs/JapanLaw.lean#L6940)
 
 ### pointcarry
 
@@ -4649,7 +4650,7 @@
 - 出典付きの例　[何年で計算から外れる？](https://muratataturo.github.io/japan-law-as-code/#logs/public/pointcarry-guide)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/gyosei17.html)
 - 生成方法　前回の1〜5点と今回の1〜5点の全組に、前後の各期間を当てる。警視庁の2つの条件の該当と非該当、期間不明、古い入力の残存を検査。
 - 各区分の件数と先頭の入力　[条件を満たす 6](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/8)　[条件に届かない 4](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/10)　[計算結果 91](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/1)　[個別確認 12](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/2)　[情報不足 26](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/6)　[入力エラー 109](https://muratataturo.github.io/japan-law-as-code/#probe/pointcarry/3)
-- Lean 照合 41,070 回　[credit_year](../proofs/JapanLaw.lean#L6627)　[credit_quarter](../proofs/JapanLaw.lean#L6632)　[credit_early](../proofs/JapanLaw.lean#L6638)　[credit_heavy](../proofs/JapanLaw.lean#L6643)　[credit_one](../proofs/JapanLaw.lean#L6649)　[credit_bound](../proofs/JapanLaw.lean#L6655)　[credit_no_return](../proofs/JapanLaw.lean#L6660)　[credit_older](../proofs/JapanLaw.lean#L6666)　[credit_new](../proofs/JapanLaw.lean#L6672)
+- Lean 照合 41,070 回　[credit_year](../proofs/JapanLaw.lean#L6741)　[credit_quarter](../proofs/JapanLaw.lean#L6746)　[credit_early](../proofs/JapanLaw.lean#L6752)　[credit_heavy](../proofs/JapanLaw.lean#L6757)　[credit_one](../proofs/JapanLaw.lean#L6763)　[credit_bound](../proofs/JapanLaw.lean#L6769)　[credit_no_return](../proofs/JapanLaw.lean#L6774)　[credit_older](../proofs/JapanLaw.lean#L6780)　[credit_new](../proofs/JapanLaw.lean#L6786)
 
 ### pointdoc
 
@@ -4661,7 +4662,7 @@
 - 出典付きの例　[今の累積点数を調べたい](https://muratataturo.github.io/japan-law-as-code/#logs/public/pointdoc-current)　[参照資料](https://www.jsdc.or.jp/certificate/tabid/109/Default.aspx)
 - 生成方法　証明書の3用途、両方、返納後、未確認の全選択肢と入力の欠落・範囲外。
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/pointdoc/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/pointdoc/5)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/pointdoc/7)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/pointdoc/8)
-- Lean 照合 6 回　[point_doc_held](../proofs/JapanLaw.lean#L6702)　[point_doc_separate](../proofs/JapanLaw.lean#L6705)
+- Lean 照合 6 回　[point_doc_held](../proofs/JapanLaw.lean#L6816)　[point_doc_separate](../proofs/JapanLaw.lean#L6819)
 
 ### pointnotice
 
@@ -4673,7 +4674,7 @@
 - 出典付きの例　[累積点数通知書が届いたらどうする？](https://muratataturo.github.io/japan-law-as-code/#logs/public/pointnotice-letter)　[参照資料](https://www.jsdc.or.jp/library/research/tabid/126/Default.aspx)
 - 生成方法　施行規則第8条の表にある2区分と累積1〜99点を全件照合。前歴2回以上、名称不明、対象と対象外の境界、不要欄も確認。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/4)　[条件に届かない 195](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/1)　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/211)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/210)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/100)　[入力エラー 19](https://muratataturo.github.io/japan-law-as-code/#probe/pointnotice/101)
-- Lean 照合 200 回　[point_letter_none](../proofs/JapanLaw.lean#L6681)　[point_letter_once](../proofs/JapanLaw.lean#L6684)　[point_letter_more](../proofs/JapanLaw.lean#L6687)　[point_letter_shift](../proofs/JapanLaw.lean#L6690)　[point_letter_disjoint](../proofs/JapanLaw.lean#L6694)
+- Lean 照合 200 回　[point_letter_none](../proofs/JapanLaw.lean#L6795)　[point_letter_once](../proofs/JapanLaw.lean#L6798)　[point_letter_more](../proofs/JapanLaw.lean#L6801)　[point_letter_shift](../proofs/JapanLaw.lean#L6804)　[point_letter_disjoint](../proofs/JapanLaw.lean#L6808)
 
 ### phonefine
 
@@ -4687,6 +4688,18 @@
 - 各区分の件数と先頭の入力　[計算結果 18](https://muratataturo.github.io/japan-law-as-code/#probe/phonefine/1)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/phonefine/7)　[情報不足 14](https://muratataturo.github.io/japan-law-as-code/#probe/phonefine/8)　[入力エラー 303](https://muratataturo.github.io/japan-law-as-code/#probe/phonefine/25)
 - Lean 照合 336 回　[mobile_scope](../proofs/JapanLaw.lean#L6545)　[mobile_hidden](../proofs/JapanLaw.lean#L6551)　[mobile_fixed](../proofs/JapanLaw.lean#L6557)　[mobile_without](../proofs/JapanLaw.lean#L6562)　[mobile_danger_only](../proofs/JapanLaw.lean#L6566)　[mobile_positive](../proofs/JapanLaw.lean#L6569)　[mobile_car_fee](../proofs/JapanLaw.lean#L6578)　[mobile_vehicles](../proofs/JapanLaw.lean#L6580)　[mobile_bike](../proofs/JapanLaw.lean#L6592)　[mobile_bike_fee](../proofs/JapanLaw.lean#L6595)　[mobile_two_scores](../proofs/JapanLaw.lean#L6597)　[mobile_compare](../proofs/JapanLaw.lean#L6603)　[mobile_penalty](../proofs/JapanLaw.lean#L6609)　[mobile_not_added](../proofs/JapanLaw.lean#L6613)
 
+### licfine
+
+**免許証不携帯・免許条件違反・無免許運転の違い**　[実装](../src/rules/lic-fine.ts#L97)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.95.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+国内の自動車・一般原付について、運転者の通常の単独の違反を扱います。外国免許、事故・飲酒・併発、16歳未満、同乗・車両提供などを除きます。違反の成立、故意・過失、運転できる車種、累積点数、欠格期間、実際の処分は判定しません。
+
+- 公開ログ 36件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/licfine-forgot-car)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/licfine-blank)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/licfine-stale)
+- 出典付きの例　[普通車の免許は有効で、免許証を不携帯](https://muratataturo.github.io/japan-law-as-code/#logs/public/licfine-forgot-car)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
+- 生成方法　免許の3区分、比較・不明・未回答、5車種と対象外・未回答、通常の1件と6つの除外を全交差。不要になった値も残して検査。
+- 各区分の件数と先頭の入力　[計算結果 20](https://muratataturo.github.io/japan-law-as-code/#probe/licfine/1)　[個別確認 11](https://muratataturo.github.io/japan-law-as-code/#probe/licfine/6)　[情報不足 14](https://muratataturo.github.io/japan-law-as-code/#probe/licfine/7)　[入力エラー 259](https://muratataturo.github.io/japan-law-as-code/#probe/licfine/29)
+- Lean 照合 294 回　[licence_scope](../proofs/JapanLaw.lean#L6657)　[licence_hidden](../proofs/JapanLaw.lean#L6663)　[licence_unknown](../proofs/JapanLaw.lean#L6669)　[licence_omitted](../proofs/JapanLaw.lean#L6672)　[licence_withhold](../proofs/JapanLaw.lean#L6677)　[licence_no_points](../proofs/JapanLaw.lean#L6682)　[licence_no_fee](../proofs/JapanLaw.lean#L6686)　[licence_forgot](../proofs/JapanLaw.lean#L6689)　[licence_absent](../proofs/JapanLaw.lean#L6693)　[licence_condition](../proofs/JapanLaw.lean#L6698)　[licence_limits](../proofs/JapanLaw.lean#L6703)　[licence_vehicles](../proofs/JapanLaw.lean#L6708)　[licence_car_fee](../proofs/JapanLaw.lean#L6713)　[licence_fees_differ](../proofs/JapanLaw.lean#L6715)　[licence_compare](../proofs/JapanLaw.lean#L6721)　[licence_three](../proofs/JapanLaw.lean#L6727)
+
 ### speedfine
 
 **速度超過の反則金と基礎点数**　[実装](../src/rules/velocity.ts#L175)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.125.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
@@ -4697,7 +4710,7 @@
 - 出典付きの例　[普通車・一般道路で時速1km超過](https://muratataturo.github.io/japan-law-as-code/#logs/public/speedfine-road1)　[参照資料](https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html)
 - 生成方法　超過幅1〜500km/hの全整数と6車種・道路3通り、最高速度1〜300と走行速度0〜500の全組合せ、金額・点数表の境界、保留、途中で不要になった値を照合する。
 - 各区分の件数と先頭の入力　[条件に届かない 45,451](https://muratataturo.github.io/japan-law-as-code/#probe/speedfine/9613)　[計算結果 112,074](https://muratataturo.github.io/japan-law-as-code/#probe/speedfine/1)　[個別確認 2,073](https://muratataturo.github.io/japan-law-as-code/#probe/speedfine/6943)　[情報不足 10](https://muratataturo.github.io/japan-law-as-code/#probe/speedfine/159974)　[入力エラー 396](https://muratataturo.github.io/japan-law-as-code/#probe/speedfine/2)
-- Lean 照合 156,300 回　[velocity_zero](../proofs/JapanLaw.lean#L6862)　[velocity_recover](../proofs/JapanLaw.lean#L6865)　[velocity_shift](../proofs/JapanLaw.lean#L6868)　[velocity_reverse](../proofs/JapanLaw.lean#L6871)　[velocity_scope](../proofs/JapanLaw.lean#L6874)　[velocity_restricted](../proofs/JapanLaw.lean#L6877)　[velocity_cycle](../proofs/JapanLaw.lean#L6880)　[velocity_band_range](../proofs/JapanLaw.lean#L6882)　[velocity_band_iff](../proofs/JapanLaw.lean#L6885)　[velocity_thousands](../proofs/JapanLaw.lean#L6888)　[velocity_cash_bounds](../proofs/JapanLaw.lean#L6891)　[velocity_cash_iff](../proofs/JapanLaw.lean#L6895)　[velocity_regular_limit](../proofs/JapanLaw.lean#L6910)　[velocity_high_limit](../proofs/JapanLaw.lean#L6914)　[velocity_points_monotone](../proofs/JapanLaw.lean#L6918)　[velocity_top](../proofs/JapanLaw.lean#L6922)　[velocity_six](../proofs/JapanLaw.lean#L6925)　[velocity_three](../proofs/JapanLaw.lean#L6928)　[velocity_two](../proofs/JapanLaw.lean#L6931)　[velocity_one](../proofs/JapanLaw.lean#L6934)　[velocity_different](../proofs/JapanLaw.lean#L6937)　[velocity_fourteen](../proofs/JapanLaw.lean#L6940)　[velocity_thirty](../proofs/JapanLaw.lean#L6942)　[velocity_thirtyfive](../proofs/JapanLaw.lean#L6944)　[velocity_pair](../proofs/JapanLaw.lean#L6946)
+- Lean 照合 156,300 回　[velocity_zero](../proofs/JapanLaw.lean#L6976)　[velocity_recover](../proofs/JapanLaw.lean#L6979)　[velocity_shift](../proofs/JapanLaw.lean#L6982)　[velocity_reverse](../proofs/JapanLaw.lean#L6985)　[velocity_scope](../proofs/JapanLaw.lean#L6988)　[velocity_restricted](../proofs/JapanLaw.lean#L6991)　[velocity_cycle](../proofs/JapanLaw.lean#L6994)　[velocity_band_range](../proofs/JapanLaw.lean#L6996)　[velocity_band_iff](../proofs/JapanLaw.lean#L6999)　[velocity_thousands](../proofs/JapanLaw.lean#L7002)　[velocity_cash_bounds](../proofs/JapanLaw.lean#L7005)　[velocity_cash_iff](../proofs/JapanLaw.lean#L7009)　[velocity_regular_limit](../proofs/JapanLaw.lean#L7024)　[velocity_high_limit](../proofs/JapanLaw.lean#L7028)　[velocity_points_monotone](../proofs/JapanLaw.lean#L7032)　[velocity_top](../proofs/JapanLaw.lean#L7036)　[velocity_six](../proofs/JapanLaw.lean#L7039)　[velocity_three](../proofs/JapanLaw.lean#L7042)　[velocity_two](../proofs/JapanLaw.lean#L7045)　[velocity_one](../proofs/JapanLaw.lean#L7048)　[velocity_different](../proofs/JapanLaw.lean#L7051)　[velocity_fourteen](../proofs/JapanLaw.lean#L7054)　[velocity_thirty](../proofs/JapanLaw.lean#L7056)　[velocity_thirtyfive](../proofs/JapanLaw.lean#L7058)　[velocity_pair](../proofs/JapanLaw.lean#L7060)
 
 ### followgap
 
@@ -4709,7 +4722,7 @@
 - 出典付きの例　[前の車と同じ進路ですぐ後ろを走っている](https://muratataturo.github.io/japan-law-as-code/#logs/public/followgap-direct)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=50)
 - 生成方法　直後、別の進路、不明。メートルや時間で義務の有無を決めない。
 - 各区分の件数と先頭の入力　[計算結果 2](https://muratataturo.github.io/japan-law-as-code/#probe/followgap/4)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/followgap/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/followgap/1)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/followgap/2)
-- Lean 照合 3 回　[gap_relation_direct](../proofs/JapanLaw.lean#L6989)　[gap_relation_other](../proofs/JapanLaw.lean#L6992)
+- Lean 照合 3 回　[gap_relation_direct](../proofs/JapanLaw.lean#L7103)　[gap_relation_other](../proofs/JapanLaw.lean#L7106)
 
 ### highgap
 
@@ -4721,7 +4734,7 @@
 - 出典付きの例　[高速道路で80km/h、乾いた路面で新しいタイヤ](https://muratataturo.github.io/japan-law-as-code/#logs/public/highgap-dry80)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=73)
 - 生成方法　速度1～300km/hの全整数と路面・タイヤの組合せ。教則掲載の2速度4条件以外は数値を出さない。
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/highgap/1118)　[個別確認 308](https://muratataturo.github.io/japan-law-as-code/#probe/highgap/9)　[情報不足 10](https://muratataturo.github.io/japan-law-as-code/#probe/highgap/1)　[入力エラー 3,896](https://muratataturo.github.io/japan-law-as-code/#probe/highgap/2)
-- Lean 照合 312 回　[gap_no_interpolation](../proofs/JapanLaw.lean#L6994)　[gap_conditions](../proofs/JapanLaw.lean#L6996)　[gap_mixed](../proofs/JapanLaw.lean#L7000)　[gap_dry_examples](../proofs/JapanLaw.lean#L7003)　[gap_rain_examples](../proofs/JapanLaw.lean#L7004)　[gap_rain_double](../proofs/JapanLaw.lean#L7005)　[gap_undecided](../proofs/JapanLaw.lean#L7007)
+- Lean 照合 312 回　[gap_no_interpolation](../proofs/JapanLaw.lean#L7108)　[gap_conditions](../proofs/JapanLaw.lean#L7110)　[gap_mixed](../proofs/JapanLaw.lean#L7114)　[gap_dry_examples](../proofs/JapanLaw.lean#L7117)　[gap_rain_examples](../proofs/JapanLaw.lean#L7118)　[gap_rain_double](../proofs/JapanLaw.lean#L7119)　[gap_undecided](../proofs/JapanLaw.lean#L7121)
 
 ### tramstop
 
@@ -4733,7 +4746,7 @@
 - 出典付きの例　[乗客のための安全地帯がある](https://muratataturo.github.io/japan-law-as-code/#logs/public/tramstop-zone)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=46)
 - 生成方法　左側の間隔0〜100mを1cm刻み。乗降中・安全地帯あり・理由不明などの不要になった入力を拒否。
 - 各区分の件数と先頭の入力　[計算結果 10,003](https://muratataturo.github.io/japan-law-as-code/#probe/tramstop/7)　[個別確認 4](https://muratataturo.github.io/japan-law-as-code/#probe/tramstop/2)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/tramstop/1)　[入力エラー 20,026](https://muratataturo.github.io/japan-law-as-code/#probe/tramstop/3)
-- Lean 照合 10,007 回　[tram_purpose](../proofs/JapanLaw.lean#L7010)　[tram_zone](../proofs/JapanLaw.lean#L7011)　[tram_people](../proofs/JapanLaw.lean#L7012)　[tram_equal](../proofs/JapanLaw.lean#L7013)　[tram_slow_iff](../proofs/JapanLaw.lean#L7014)　[tram_stop_iff](../proofs/JapanLaw.lean#L7018)　[tram_unknown_zone](../proofs/JapanLaw.lean#L7022)　[tram_unknown_people](../proofs/JapanLaw.lean#L7025)　[tram_monotone](../proofs/JapanLaw.lean#L7026)
+- Lean 照合 10,007 回　[tram_purpose](../proofs/JapanLaw.lean#L7124)　[tram_zone](../proofs/JapanLaw.lean#L7125)　[tram_people](../proofs/JapanLaw.lean#L7126)　[tram_equal](../proofs/JapanLaw.lean#L7127)　[tram_slow_iff](../proofs/JapanLaw.lean#L7128)　[tram_stop_iff](../proofs/JapanLaw.lean#L7132)　[tram_unknown_zone](../proofs/JapanLaw.lean#L7136)　[tram_unknown_people](../proofs/JapanLaw.lean#L7139)　[tram_monotone](../proofs/JapanLaw.lean#L7140)
 
 ### busstart
 
@@ -4745,7 +4758,7 @@
 - 出典付きの例　[手の合図で急操作なく譲れる](https://muratataturo.github.io/japan-law-as-code/#logs/public/busstart-hand-yield)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=45)
 - 生成方法　手・方向指示器と急な速度変更・方向変更をそれぞれ独立に確認。
 - 各区分の件数と先頭の入力　[計算結果 7](https://muratataturo.github.io/japan-law-as-code/#probe/busstart/7)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/busstart/2)　[情報不足 7](https://muratataturo.github.io/japan-law-as-code/#probe/busstart/1)　[入力エラー 17](https://muratataturo.github.io/japan-law-as-code/#probe/busstart/3)
-- Lean 照合 12 回　[bus_position](../proofs/JapanLaw.lean#L7029)　[bus_signal_equal](../proofs/JapanLaw.lean#L7031)　[bus_no_signal](../proofs/JapanLaw.lean#L7032)　[bus_protect_iff](../proofs/JapanLaw.lean#L7033)　[bus_abrupt_iff](../proofs/JapanLaw.lean#L7036)　[bus_abrupt_equal](../proofs/JapanLaw.lean#L7039)　[bus_abrupt_hold](../proofs/JapanLaw.lean#L7040)
+- Lean 照合 12 回　[bus_position](../proofs/JapanLaw.lean#L7143)　[bus_signal_equal](../proofs/JapanLaw.lean#L7145)　[bus_no_signal](../proofs/JapanLaw.lean#L7146)　[bus_protect_iff](../proofs/JapanLaw.lean#L7147)　[bus_abrupt_iff](../proofs/JapanLaw.lean#L7150)　[bus_abrupt_equal](../proofs/JapanLaw.lean#L7153)　[bus_abrupt_hold](../proofs/JapanLaw.lean#L7154)
 
 ### passcut
 
@@ -4757,7 +4770,7 @@
 - 出典付きの例　[法令で停止、先頭の車の前に割り込む](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcut-law-front-ahead)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
 - 生成方法　停止の理由3種と後続の列、割込みと前の横切りの区別。不明な理由や動作は保留。
 - 各区分の件数と先頭の入力　[条件に届かない 12](https://muratataturo.github.io/japan-law-as-code/#probe/passcut/8)　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/passcut/7)　[個別確認 10](https://muratataturo.github.io/japan-law-as-code/#probe/passcut/2)　[情報不足 13](https://muratataturo.github.io/japan-law-as-code/#probe/passcut/1)　[入力エラー 14](https://muratataturo.github.io/japan-law-as-code/#probe/passcut/39)
-- Lean 照合 28 回　[queue_prohibit](../proofs/JapanLaw.lean#L7043)　[queue_line](../proofs/JapanLaw.lean#L7047)　[queue_causes](../proofs/JapanLaw.lean#L7048)　[queue_unknown](../proofs/JapanLaw.lean#L7049)　[queue_side](../proofs/JapanLaw.lean#L7050)　[queue_hold](../proofs/JapanLaw.lean#L7051)
+- Lean 照合 28 回　[queue_prohibit](../proofs/JapanLaw.lean#L7157)　[queue_line](../proofs/JapanLaw.lean#L7161)　[queue_causes](../proofs/JapanLaw.lean#L7162)　[queue_unknown](../proofs/JapanLaw.lean#L7163)　[queue_side](../proofs/JapanLaw.lean#L7164)　[queue_hold](../proofs/JapanLaw.lean#L7165)
 
 ### passgain
 
@@ -4769,7 +4782,7 @@
 - 出典付きの例　[法定最高速度が高い車に追い付かれた](https://muratataturo.github.io/japan-law-as-code/#logs/public/passgain-higher)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
 - 生成方法　法定最高速度と引き続き進む実際の速度を別に検査。法定最高速度が不明でも遅く進み続ける場合を含む。
 - 各区分の件数と先頭の入力　[条件に届かない 3](https://muratataturo.github.io/japan-law-as-code/#probe/passgain/1)　[計算結果 1](https://muratataturo.github.io/japan-law-as-code/#probe/passgain/3)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/passgain/4)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/passgain/8)　[入力エラー 8](https://muratataturo.github.io/japan-law-as-code/#probe/passgain/11)
-- Lean 照合 7 回　[caught_higher](../proofs/JapanLaw.lean#L7054)　[caught_slower](../proofs/JapanLaw.lean#L7055)　[caught_due](../proofs/JapanLaw.lean#L7056)　[caught_out](../proofs/JapanLaw.lean#L7059)　[caught_hold](../proofs/JapanLaw.lean#L7062)
+- Lean 照合 7 回　[caught_higher](../proofs/JapanLaw.lean#L7168)　[caught_slower](../proofs/JapanLaw.lean#L7169)　[caught_due](../proofs/JapanLaw.lean#L7170)　[caught_out](../proofs/JapanLaw.lean#L7173)　[caught_hold](../proofs/JapanLaw.lean#L7176)
 
 ### yieldpass
 
@@ -4781,7 +4794,7 @@
 - 出典付きの例　[車両通行帯も余地もなく法定最高速度の高い車が来た](https://muratataturo.github.io/japan-law-as-code/#logs/public/yieldpass-higher)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
 - 生成方法　車両通行帯、道路中央等までの余地、追い付いた車との比較の順に確認。加速禁止とは異なる条件。
 - 各区分の件数と先頭の入力　[計算結果 6](https://muratataturo.github.io/japan-law-as-code/#probe/yieldpass/3)　[個別確認 5](https://muratataturo.github.io/japan-law-as-code/#probe/yieldpass/2)　[情報不足 9](https://muratataturo.github.io/japan-law-as-code/#probe/yieldpass/1)　[入力エラー 43](https://muratataturo.github.io/japan-law-as-code/#probe/yieldpass/10)
-- Lean 照合 11 回　[caught_bands](../proofs/JapanLaw.lean#L7066)　[caught_room](../proofs/JapanLaw.lean#L7067)　[caught_left_iff](../proofs/JapanLaw.lean#L7068)　[caught_both](../proofs/JapanLaw.lean#L7072)　[caught_separate](../proofs/JapanLaw.lean#L7074)　[caught_left_speed](../proofs/JapanLaw.lean#L7075)　[caught_road_unknown](../proofs/JapanLaw.lean#L7079)　[caught_left_unknown_max](../proofs/JapanLaw.lean#L7083)
+- Lean 照合 11 回　[caught_bands](../proofs/JapanLaw.lean#L7180)　[caught_room](../proofs/JapanLaw.lean#L7181)　[caught_left_iff](../proofs/JapanLaw.lean#L7182)　[caught_both](../proofs/JapanLaw.lean#L7186)　[caught_separate](../proofs/JapanLaw.lean#L7188)　[caught_left_speed](../proofs/JapanLaw.lean#L7189)　[caught_road_unknown](../proofs/JapanLaw.lean#L7193)　[caught_left_unknown_max](../proofs/JapanLaw.lean#L7197)
 
 ### passkind
 
@@ -4793,7 +4806,7 @@
 - 出典付きの例　[前車に追い付き、進路を変えてその横から前に出る](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkind-move)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
 - 生成方法　法2条の追越しの定義。進路の変更と前方に出る動作を区別。
 - 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/5)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/6)
-- Lean 照合 4 回　[passing_action_exact](../proofs/JapanLaw.lean#L7127)　[passing_action_distinct](../proofs/JapanLaw.lean#L7130)　[passing_action_hold](../proofs/JapanLaw.lean#L7131)
+- Lean 照合 4 回　[passing_action_exact](../proofs/JapanLaw.lean#L7241)　[passing_action_distinct](../proofs/JapanLaw.lean#L7244)　[passing_action_hold](../proofs/JapanLaw.lean#L7245)
 
 ### passzone
 
@@ -4805,7 +4818,7 @@
 - 出典付きの例　[標識等で追越し禁止の区間で乗用車を追い越す](https://muratataturo.github.io/japan-law-as-code/#logs/public/passzone-sign)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
 - 生成方法　交差点・踏切・横断歩道等の0〜1,000mを全て1cm刻みで照合。優先道路の根拠、車種の除外、トンネルの車両通行帯、古い条件を別に検査。
 - 各区分の件数と先頭の入力　[条件に届かない 9,008](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/8)　[計算結果 297,011](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/2)　[個別確認 3,011](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/3)　[情報不足 3,019](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/1)　[入力エラー 65](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/4)
-- Lean 照合 309,030 回　[passing_place_unknown](../proofs/JapanLaw.lean#L7135)　[passing_place_small](../proofs/JapanLaw.lean#L7137)　[passing_small_exact](../proofs/JapanLaw.lean#L7139)　[passing_far_exact](../proofs/JapanLaw.lean#L7143)　[passing_junction_exact](../proofs/JapanLaw.lean#L7147)　[passing_priority_exact](../proofs/JapanLaw.lean#L7150)　[passing_junction_hold](../proofs/JapanLaw.lean#L7154)　[passing_rail_exact](../proofs/JapanLaw.lean#L7158)　[passing_cross_exact](../proofs/JapanLaw.lean#L7160)　[passing_sites_separate](../proofs/JapanLaw.lean#L7162)　[passing_nearer](../proofs/JapanLaw.lean#L7165)　[passing_tunnel_exact](../proofs/JapanLaw.lean#L7174)　[passing_tunnel_bands](../proofs/JapanLaw.lean#L7178)　[passing_fixed_sites](../proofs/JapanLaw.lean#L7180)　[passing_place_range](../proofs/JapanLaw.lean#L7184)
+- Lean 照合 309,030 回　[passing_place_unknown](../proofs/JapanLaw.lean#L7249)　[passing_place_small](../proofs/JapanLaw.lean#L7251)　[passing_small_exact](../proofs/JapanLaw.lean#L7253)　[passing_far_exact](../proofs/JapanLaw.lean#L7257)　[passing_junction_exact](../proofs/JapanLaw.lean#L7261)　[passing_priority_exact](../proofs/JapanLaw.lean#L7264)　[passing_junction_hold](../proofs/JapanLaw.lean#L7268)　[passing_rail_exact](../proofs/JapanLaw.lean#L7272)　[passing_cross_exact](../proofs/JapanLaw.lean#L7274)　[passing_sites_separate](../proofs/JapanLaw.lean#L7276)　[passing_nearer](../proofs/JapanLaw.lean#L7279)　[passing_tunnel_exact](../proofs/JapanLaw.lean#L7288)　[passing_tunnel_bands](../proofs/JapanLaw.lean#L7292)　[passing_fixed_sites](../proofs/JapanLaw.lean#L7294)　[passing_place_range](../proofs/JapanLaw.lean#L7298)
 
 ### passcentre
 
@@ -4817,7 +4830,7 @@
 - 出典付きの例　[追越しのためのはみ出し禁止が自分側にある](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcentre-yellow)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
 - 生成方法　左側部分1〜10,000cmで法17条5項4号を照合。自分側の規制、6m未満、見通し、反対方向の交通、無関係な追加入力の扱い。
 - 各区分の件数と先頭の入力　[条件に届かない 10,600](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/3)　[計算結果 599](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/15)　[個別確認 1,199](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/2)　[情報不足 1,204](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/1)　[入力エラー 20,015](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/5)
-- Lean 照合 12,398 回　[passing_centre_mark](../proofs/JapanLaw.lean#L7188)　[passing_centre_unknown](../proofs/JapanLaw.lean#L7189)　[passing_centre_width](../proofs/JapanLaw.lean#L7193)　[passing_centre_hidden](../proofs/JapanLaw.lean#L7197)　[passing_centre_risk](../proofs/JapanLaw.lean#L7199)　[passing_centre_exact](../proofs/JapanLaw.lean#L7201)　[passing_centre_review](../proofs/JapanLaw.lean#L7205)　[passing_centre_edge](../proofs/JapanLaw.lean#L7208)
+- Lean 照合 12,398 回　[passing_centre_mark](../proofs/JapanLaw.lean#L7302)　[passing_centre_unknown](../proofs/JapanLaw.lean#L7303)　[passing_centre_width](../proofs/JapanLaw.lean#L7307)　[passing_centre_hidden](../proofs/JapanLaw.lean#L7311)　[passing_centre_risk](../proofs/JapanLaw.lean#L7313)　[passing_centre_exact](../proofs/JapanLaw.lean#L7315)　[passing_centre_review](../proofs/JapanLaw.lean#L7319)　[passing_centre_edge](../proofs/JapanLaw.lean#L7322)
 
 ### passside
 
@@ -4829,7 +4842,7 @@
 - 出典付きの例　[進行中の通常の前車の右を通る](https://muratataturo.github.io/japan-law-as-code/#logs/public/passside-normal)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
 - 生成方法　前車が右折のため寄った後と移動前を区別。路面電車の左端の軌道の例外だけから逆側を許可しない。
 - 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/passside/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/passside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passside/7)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passside/8)
-- Lean 照合 6 回　[passing_right_exact](../proofs/JapanLaw.lean#L7210)　[passing_left_exact](../proofs/JapanLaw.lean#L7213)　[passing_side_unknown](../proofs/JapanLaw.lean#L7216)　[passing_tram_edge](../proofs/JapanLaw.lean#L7219)
+- Lean 照合 6 回　[passing_right_exact](../proofs/JapanLaw.lean#L7324)　[passing_left_exact](../proofs/JapanLaw.lean#L7327)　[passing_side_unknown](../proofs/JapanLaw.lean#L7330)　[passing_tram_edge](../proofs/JapanLaw.lean#L7333)
 
 ### passdouble
 
@@ -4841,7 +4854,7 @@
 - 出典付きの例　[自動車を追い越そうとする前車をさらに追い越す](https://muratataturo.github.io/japan-law-as-code/#logs/public/passdouble-car)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
 - 生成方法　前車が追い越す相手で二重追越しの開始禁止を照合。前車の相手が原付・軽車両のときと不明を区別。
 - 各区分の件数と先頭の入力　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/1)　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/3)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/8)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/7)
-- Lean 照合 6 回　[passing_double_exact](../proofs/JapanLaw.lean#L7223)　[passing_double_type](../proofs/JapanLaw.lean#L7226)　[passing_double_other](../proofs/JapanLaw.lean#L7229)
+- Lean 照合 6 回　[passing_double_exact](../proofs/JapanLaw.lean#L7337)　[passing_double_type](../proofs/JapanLaw.lean#L7340)　[passing_double_other](../proofs/JapanLaw.lean#L7343)
 
 ### passkeep
 
@@ -4853,7 +4866,7 @@
 - 出典付きの例　[2通行帯で追越しを終えた後](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkeep-two-finish)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
 - 生成方法　通行帯数・指定、追越しの前後、遅い速度による妨害と未確定の組合せ。通行帯の条件を変えた際に無効となる欄も検査。
 - 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/3)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/4)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/1)　[入力エラー 29](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/5)
-- Lean 照合 14 回　[passing_band_next](../proofs/JapanLaw.lean#L7231)　[passing_band_left](../proofs/JapanLaw.lean#L7235)　[passing_band_slow](../proofs/JapanLaw.lean#L7238)　[passing_band_except](../proofs/JapanLaw.lean#L7242)　[passing_band_hold](../proofs/JapanLaw.lean#L7246)　[passing_band_return](../proofs/JapanLaw.lean#L7250)
+- Lean 照合 14 回　[passing_band_next](../proofs/JapanLaw.lean#L7345)　[passing_band_left](../proofs/JapanLaw.lean#L7349)　[passing_band_slow](../proofs/JapanLaw.lean#L7352)　[passing_band_except](../proofs/JapanLaw.lean#L7356)　[passing_band_hold](../proofs/JapanLaw.lean#L7360)　[passing_band_return](../proofs/JapanLaw.lean#L7364)
 
 ### sigturn
 

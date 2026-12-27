@@ -661,6 +661,14 @@ def compareMobile : IO Unit := do
         emit "phonefine" [u,k,v,mobileState u k v,(mobileCharge u k v).getD 0,
           (mobileBase u k v 0).getD 0,(mobileBase u k v 1).getD 0,h.1,h.2,d.1,d.2]
 
+def compareLicfine : IO Unit := do
+  for u in [:7] do
+    for k in [:6] do
+      for v in [:7] do
+        let fields := [licenceYen,licencePoints,licenceMax,licenceMonths]
+        let outputs := [0,1,2].flatMap fun b => fields.map fun f => (f u k v b).getD 0
+        emit "licfine" ([u,k,v,licenceState u k v] ++ outputs)
+
 def compareCredits : IO Unit := do
   for prior in [:37] do
     for span in [:37] do
@@ -1029,6 +1037,7 @@ def compareMonthPay : IO Unit := do
 
 def main (args : List String) : IO Unit := do
   compareMobile
+  compareLicfine
   compareCredits
   compareOffences
   compareVelocity

@@ -1,3 +1,4 @@
+import { licenceEvidence } from './rules/lic-fine.ts'
 import { phoneEvidence } from './rules/phone-fine.ts'
 import { offenceEvidence } from './rules/offences.ts'
 import { speedEvidence } from './rules/velocity.ts'
@@ -40,7 +41,10 @@ export async function issue(id: string, facts: unknown, engine: string, sampleId
     throw Error('事例のルールまたは入力が一致しません。')
   const decision = decide(id, facts)
   const schedule =
-    speedEvidence(decision, facts) ?? offenceEvidence(decision, facts) ?? phoneEvidence(decision, facts)
+    speedEvidence(decision, facts) ??
+    offenceEvidence(decision, facts) ??
+    phoneEvidence(decision, facts) ??
+    licenceEvidence(decision, facts)
   const record = {
     format: 'jp-law-receipt/v1',
     engine,
