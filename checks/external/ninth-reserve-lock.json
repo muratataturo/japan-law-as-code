@@ -1,0 +1,341 @@
+{
+  "format": "jp-law-ask-ninth-labels/v1",
+  "side": "reserve",
+  "protocol": "0fa601b71bd057eef0a590c3df466ea3b31bf5e8",
+  "selection": "803ebeae8259785ea36554e1d14f1dbcfb4beccf",
+  "candidate": "b9ecd2545812d724b2b0eeb8d3d31d1fbdbc3168",
+  "reference": "d09ce7f724883bfdaff68b4cfdbea9f1676d1330",
+  "hash": "f9cfc43014d757997afc61119ccdebfb8da9a98027bedf452a12a46713df70f7",
+  "instruments": {
+    "checks/external/ninth-grade.ts": "8c9e01e858f075ada6aa3b8efce949ccef64451e9cde14bd5a70ced82fc827cd",
+    "checks/external/ninth-labels.ts": "fc7897614f922489e73f38b25fe0c506a82bc4640afbac6b809e28c69436ea31",
+    "scripts/ninth-version.ts": "d10ea2e57d67c85b5253a9d7dbd41bd38be5bd1b3c3d0faa8809fbc1c582b370",
+    "scripts/replay-ninth.ts": "525962b8f41017539622b9c7958a26e08ed142737ae0ceb2b514fe587fce3523"
+  },
+  "summary": {
+    "single": 212,
+    "byStatus": {
+      "full": 42,
+      "partial": 38,
+      "clarify": 46,
+      "outside": 86
+    },
+    "filled": 11,
+    "blank": 41,
+    "pairs": 39
+  },
+  "pairs": [
+    {
+      "id": "pair-iwade-8-higashi-4",
+      "ids": [
+        "iwade-8",
+        "higashi-4"
+      ],
+      "sha256": "da81dcdabf9feda7e15873997a70566d3aa03d7dee2a9b6369aaf3cca2bcf9f8"
+    },
+    {
+      "id": "pair-ako-3-kochi-21",
+      "ids": [
+        "ako-3",
+        "kochi-21"
+      ],
+      "sha256": "a03dfbec773c5a71ddd503cca8d9bcedce40473c5124414efdd5750a2d63bf11"
+    },
+    {
+      "id": "pair-ako-5-higashi-5",
+      "ids": [
+        "ako-5",
+        "higashi-5"
+      ],
+      "sha256": "a15a77bcb7ccfa9fe125d18e37c0fb65e5ea0849cc8149940bfdc4e38ecc17d7"
+    },
+    {
+      "id": "pair-kaku-6-shibe-6",
+      "ids": [
+        "kaku-6",
+        "shibe-6"
+      ],
+      "sha256": "530b63d9afd47396fe46744d80c79e4eb2df23f770e55f69aa3d5e7997395138"
+    },
+    {
+      "id": "pair-iwade-5-kochi-46",
+      "ids": [
+        "iwade-5",
+        "kochi-46"
+      ],
+      "sha256": "1dac242cdafe5c8bc4b5ce616711253db54d353145e696b2a4a9ac51297eef74"
+    },
+    {
+      "id": "pair-iwade-37-shibe-2",
+      "ids": [
+        "iwade-37",
+        "shibe-2"
+      ],
+      "sha256": "190eed77466a67b0df87dac356f42d30c2245b5d71d9b6e4d73b0094761c81b4"
+    },
+    {
+      "id": "pair-iwade-6-higashi-1",
+      "ids": [
+        "iwade-6",
+        "higashi-1"
+      ],
+      "sha256": "b56752e0f5d61f295ea53de918422865f97e6f74e7822f62d105c08bd5d4ab7b"
+    },
+    {
+      "id": "pair-iwade-16-kochi-53",
+      "ids": [
+        "iwade-16",
+        "kochi-53"
+      ],
+      "sha256": "47d61e9615301b89d697ba29c6f8bc5d01f6b40093f9c84e3798902723653fb4"
+    },
+    {
+      "id": "pair-kaku-3-moka-11",
+      "ids": [
+        "kaku-3",
+        "moka-11"
+      ],
+      "sha256": "f1287e8ff7bfcbace577209f180c13682aa35655ae50b2d358b20adc10f814c8"
+    },
+    {
+      "id": "pair-iwade-3-shibe-4",
+      "ids": [
+        "iwade-3",
+        "shibe-4"
+      ],
+      "sha256": "7a9252f06882329aa864788c8e42f5d7b3779c82db54b7fcc052154acc1fe0c0"
+    },
+    {
+      "id": "pair-ako-2-arita-20",
+      "ids": [
+        "ako-2",
+        "arita-20"
+      ],
+      "sha256": "f05f523377b2ed2baf14528ee45c1c8c31906b9155a943477951934816f4d187"
+    },
+    {
+      "id": "pair-kaku-9-kochi-43",
+      "ids": [
+        "kaku-9",
+        "kochi-43"
+      ],
+      "sha256": "858a960789732ff4206d297831b56bdcbf41445b03c51ccceace6970ea3dd6d5"
+    },
+    {
+      "id": "pair-kaku-12-arita-21",
+      "ids": [
+        "kaku-12",
+        "arita-21"
+      ],
+      "sha256": "15c8f0035b104f8e5ad0b9f5698084130b370bd94009559ac1def597e823d56a"
+    },
+    {
+      "id": "pair-kochi-41-ako-1",
+      "ids": [
+        "kochi-41",
+        "ako-1"
+      ],
+      "sha256": "17520afd1e7ef3d98739cbb32e3c7349a1e0e3d98350ccea71138de9b0854e55"
+    },
+    {
+      "id": "pair-moka-1-hpark-8",
+      "ids": [
+        "moka-1",
+        "hpark-8"
+      ],
+      "sha256": "d2ce8f4ca4bd15fe01bc940d5050125f059e037b6a02927ef6cae6aec02a6b9e"
+    },
+    {
+      "id": "pair-shibe-18-kaku-5",
+      "ids": [
+        "shibe-18",
+        "kaku-5"
+      ],
+      "sha256": "c670b645cf124d94d1e29b3d3cd3fe7763d5e74cc2ad508c1c5313d90c9fe93d"
+    },
+    {
+      "id": "pair-arita-23-alic-6",
+      "ids": [
+        "arita-23",
+        "alic-6"
+      ],
+      "sha256": "abb82215966dd82657267fc2a5da4dfdc24ba610012eb4e6803fe37f906e4598"
+    },
+    {
+      "id": "pair-kochi-6-kaku-2",
+      "ids": [
+        "kochi-6",
+        "kaku-2"
+      ],
+      "sha256": "d3527a58b265e6657ed22a50d2f7664461bf2081e90413c201c796c910548d03"
+    },
+    {
+      "id": "pair-moka-12-sizu-2",
+      "ids": [
+        "moka-12",
+        "sizu-2"
+      ],
+      "sha256": "3aeb63f50d5f66825d97b63b2fb25f91168bcc3be1bdf86ce214a82d42ded6fd"
+    },
+    {
+      "id": "pair-kochi-38-iwade-17",
+      "ids": [
+        "kochi-38",
+        "iwade-17"
+      ],
+      "sha256": "7f3e4db3bf4bcd948e5898d522d7004950c321fe4391f3d16a79ce54f834120b"
+    },
+    {
+      "id": "pair-wako-11-alic-33",
+      "ids": [
+        "wako-11",
+        "alic-33"
+      ],
+      "sha256": "82f14d4413d911a3c1e03e1b1f37b11509790dd72edf73c0ec6ced6147c8aeb6"
+    },
+    {
+      "id": "pair-kochi-8-ako-4",
+      "ids": [
+        "kochi-8",
+        "ako-4"
+      ],
+      "sha256": "cb6b65348d9138ea1ab4d66e5b196d062b12f1702a7a8119dd1a0df0f8bc62b7"
+    },
+    {
+      "id": "pair-moka-14-alic-14",
+      "ids": [
+        "moka-14",
+        "alic-14"
+      ],
+      "sha256": "36321b4c68f721257bc26689b56344b86f5c12048f3365e66991d79fdb1a930c"
+    },
+    {
+      "id": "pair-higashi-3-iwade-11",
+      "ids": [
+        "higashi-3",
+        "iwade-11"
+      ],
+      "sha256": "7c73ab89b058d83f28e06ff9f20cf71ad59f8d22c5a3f02e423ec81b3d3ca450"
+    },
+    {
+      "id": "pair-moka-3-sizu-4",
+      "ids": [
+        "moka-3",
+        "sizu-4"
+      ],
+      "sha256": "8ce080609ceb5d3d88656640ea102f98e4b1d4b6277aa21ed29f932d9f8d7e93"
+    },
+    {
+      "id": "pair-shibe-19-ako-6",
+      "ids": [
+        "shibe-19",
+        "ako-6"
+      ],
+      "sha256": "3e3bbc4276014ef2891996903bb0a07a3ae34fe2fd8aecff213f0008610d5d83"
+    },
+    {
+      "id": "pair-arita-9-hpark-10",
+      "ids": [
+        "arita-9",
+        "hpark-10"
+      ],
+      "sha256": "b99cc8ff19c8f98e5c74e987401ad3479616432c87d0fdd4fcf807b88f45593f"
+    },
+    {
+      "id": "pair-kochi-31-kaku-4",
+      "ids": [
+        "kochi-31",
+        "kaku-4"
+      ],
+      "sha256": "937e0a335677cd7904ed1deca3427d1f368364832001b96dca00fdac82de8df1"
+    },
+    {
+      "id": "pair-arita-10-alic-10",
+      "ids": [
+        "arita-10",
+        "alic-10"
+      ],
+      "sha256": "022d10b52f38abe43d81e113824c1942bfecb44e8cf410d6c31139439ef389b2"
+    },
+    {
+      "id": "pair-kochi-56-iwade-13",
+      "ids": [
+        "kochi-56",
+        "iwade-13"
+      ],
+      "sha256": "e70639eb8d10db692f8420d6dbbf2377256a3307e1d11048230bec8c2388c51c"
+    },
+    {
+      "id": "pair-arita-22-sizu-6",
+      "ids": [
+        "arita-22",
+        "sizu-6"
+      ],
+      "sha256": "354c12b5532233fd8ea0b03f8a6919c3ab18b0c4cf7c88eb0a631f105bd2d366"
+    },
+    {
+      "id": "pair-higashi-2-iwade-24",
+      "ids": [
+        "higashi-2",
+        "iwade-24"
+      ],
+      "sha256": "9dd8389b610c6bc3649b329ef0be777866ac0e3817091829f6e2a09cbac24974"
+    },
+    {
+      "id": "pair-moka-13-sizu-1",
+      "ids": [
+        "moka-13",
+        "sizu-1"
+      ],
+      "sha256": "1ca5da69974f29815f49a1e378035e342aeb959628f236cf598fb2fe6b340008"
+    },
+    {
+      "id": "pair-shibe-23-iwade-2",
+      "ids": [
+        "shibe-23",
+        "iwade-2"
+      ],
+      "sha256": "86ae0f24e6c33eba0790c94e5135c0857d5a0ff1acc1cafbc54f51ef5e16728c"
+    },
+    {
+      "id": "pair-moka-2-advert-12",
+      "ids": [
+        "moka-2",
+        "advert-12"
+      ],
+      "sha256": "a5bdd0790b5526bfc4764eb13bc1132ebc57646d342f9428fb8b8f4a30620715"
+    },
+    {
+      "id": "pair-hpark-9-kochi-11",
+      "ids": [
+        "hpark-9",
+        "kochi-11"
+      ],
+      "sha256": "a98f4834186b4c0b0c7581225dc1f5a27ca328d59af4c51101ccfb629bb6a413"
+    },
+    {
+      "id": "pair-iwade-18-wako-22",
+      "ids": [
+        "iwade-18",
+        "wako-22"
+      ],
+      "sha256": "ca09251967c3e777f510f2539465da76497f88e31a583ff9b2d72f2876ac07be"
+    },
+    {
+      "id": "pair-excl-1-hpark-4",
+      "ids": [
+        "excl-1",
+        "hpark-4"
+      ],
+      "sha256": "34908960acbd401427694c670f75fd369e68bf7fc83a7a7c784cd0b058661fd0"
+    },
+    {
+      "id": "pair-kochi-3-kaku-15",
+      "ids": [
+        "kochi-3",
+        "kaku-15"
+      ],
+      "sha256": "51b8a62252e52bfa807c68e386050058d3e7e38abb343df31e926341bdb90344"
+    }
+  ]
+}
