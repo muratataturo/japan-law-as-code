@@ -1,5 +1,1543 @@
 [
   {
+    "file": "lighting",
+    "title": "高速と一般道の視界の距離を逆にする",
+    "before": "f.lightRoad === 'fast' ? 200 : 50",
+    "after": "f.lightRoad === 'fast' ? 50 : 200",
+    "caught": [
+      "carlamp-plus",
+      "carlamp-fast",
+      "carlamp-tube",
+      "carlamp-dim",
+      "carlamp-stale",
+      "parklamp-day",
+      "lowbeam-fast"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-plus",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-fast",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-tube",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-dim",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-stale",
+        "rule": "carlamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "parklamp-day",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-fast",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "dimSituation",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "昼の暗所で50m・200mちょうどを除く",
+    "before": "dark = f.darkRange <= edge",
+    "after": "dark = f.darkRange < edge",
+    "caught": [
+      "carlamp-fifty",
+      "carlamp-fast",
+      "parklamp-day",
+      "parklamp-fifty",
+      "lowbeam-fast"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-fifty",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-fast",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-day",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-fifty",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lit",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "parkLamp",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-fast",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimSituation",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "夜のトンネル照明の例外で境目を除く",
+    "before": "exception = f.lampAhead >= edge",
+    "after": "exception = f.lampAhead > edge",
+    "caught": [
+      "carlamp-tube",
+      "carlamp-motor"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-tube",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-motor",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "照明があれば前方を確認せずに例外とする",
+    "before": "exception = f.lampAhead >= edge",
+    "after": "exception = true",
+    "caught": [
+      "carlamp-short",
+      "carlamp-dim"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-short",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "carlamp-dim",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lampDuty",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "head",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "side",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "tail",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "plate",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "けん引される側にも前照灯を課す",
+    "before": "head: +!drawn",
+    "after": "head: 1",
+    "caught": [
+      "carlamp-drawn"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-drawn",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "head",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "原付にも車幅灯を課す",
+    "before": "side: +!moped",
+    "after": "side: 1",
+    "caught": [
+      "carlamp-moped"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-moped",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "けん引する自動車の尾灯の除外を忘れる",
+    "before": "tail: +!pull",
+    "after": "tail: 1",
+    "caught": [
+      "carlamp-pull"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-pull",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "tail",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "他の車両を引く側に番号灯を要求",
+    "before": "plate: +(!pull && !moped)",
+    "after": "plate: +!moped",
+    "caught": [
+      "carlamp-pull"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-pull",
+        "rule": "carlamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "plate",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "未確認車種を通常の乗用車として点灯",
+    "before": "if (!f.lampVehicle || f.lampVehicle === 'other')",
+    "after": "if (!f.lampVehicle)",
+    "caught": [
+      "carlamp-bus"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-bus",
+        "rule": "carlamp",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "幅員550cmちょうどの駐停車を除外",
+    "before": "const wide = f.parkWidth >= 550",
+    "after": "const wide = f.parkWidth > 550",
+    "caught": [
+      "parklamp-boundary",
+      "parklamp-tail",
+      "parklamp-motor",
+      "parklamp-day",
+      "parklamp-blink",
+      "parklamp-fifty",
+      "parklamp-road",
+      "parklamp-equipment",
+      "parklamp-place"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-boundary",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-tail",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lit",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "parkLamp",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parklamp-motor",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-day",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-blink",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "lit",
+            "expected": 1,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-fifty",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lit",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "parkLamp",
+            "expected": null,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parklamp-road",
+        "rule": "parklamp",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "parklamp-equipment",
+        "rule": "parklamp",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "parklamp-place",
+        "rule": "parklamp",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "幅員5m台前半で不要な後方の条件を要求",
+    "before": "f.parkWidth !== undefined && f.parkWidth < 550",
+    "after": "f.parkWidth !== undefined && f.parkWidth < 500",
+    "caught": [
+      "parklamp-narrow"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-narrow",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "大型二輪等の駐停車に自動車の条件を適用",
+    "before": "if (f.parkType === 'exempt')",
+    "after": "if (false)",
+    "caught": [
+      "parklamp-two"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-two",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "適合駐車灯でもハザードを要求",
+    "before": "if (f.parkEquip === 'parking')",
+    "after": "if (false)",
+    "caught": [
+      "parklamp-parking"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-parking",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "一般道で照明により後方50mから明瞭な場合を無視",
+    "before": "if (!fast && f.parkPlace === 'lit')",
+    "after": "if (false)",
+    "caught": [
+      "parklamp-light"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-light",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "一般道で所定の表示器材による例外を無視",
+    "before": "if (!fast && f.parkPlace === 'sign')",
+    "after": "if (false)",
+    "caught": [
+      "parklamp-sign"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-sign",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "高速道路で一般道の照明・器材の欄を有効にする",
+    "before": "hold || f.lightRoad === 'fast' ||",
+    "after": "hold || false ||",
+    "caught": [
+      "parklamp-motor",
+      "parklamp-day",
+      "parklamp-wrong"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-motor",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-day",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "missing"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "lit",
+            "expected": 0,
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "parklamp-wrong",
+        "rule": "parklamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "高速道路で点灯中の尾灯を消灯とする",
+    "before": "parkLamp: 1, lit: 1",
+    "after": "parkLamp: 1, lit: 0",
+    "caught": [
+      "parklamp-blink"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-blink",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "lit",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "一般道で点灯中なら例外の有無を確認せず義務を確定する",
+    "before": " : { lit: 1 }",
+    "after": " : { parkLamp: 1, lit: 1 }",
+    "caught": [
+      "parklamp-tail",
+      "parklamp-fifty"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-tail",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": null,
+            "actual": 1
+          }
+        ]
+      },
+      {
+        "id": "parklamp-fifty",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": null,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "駐停車時に消灯なら点灯を求めない",
+    "before": "parkLamp: 1, lit: 0",
+    "after": "parkLamp: 0, lit: 0",
+    "caught": [
+      "parklamp-boundary",
+      "parklamp-motor",
+      "parklamp-day"
+    ],
+    "differences": [
+      {
+        "id": "parklamp-boundary",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parklamp-motor",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "parklamp-day",
+        "rule": "parklamp",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "parkLamp",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "1万カンデラぴったりの前照灯を超過とする",
+    "before": "if (f.beamCd <= 10000)",
+    "after": "if (f.beamCd < 10000)",
+    "caught": [
+      "lowbeam-equal"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-equal",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "below",
+            "actual": "switch"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "1号の装備で走行用前照灯の切り替えを省く",
+    "before": "if (f.beamKit === 'high')",
+    "after": "if (false)",
+    "caught": [
+      "lowbeam-switch",
+      "lowbeam-follow",
+      "lowbeam-fast"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-switch",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": "dip"
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-follow",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": "dip"
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-fast",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": "dip"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "原付に自動車の1号の操作を指示",
+    "before": "if (f.beamKit === 'high')",
+    "after": "if (f.beamKit === 'high'||f.beamKit === 'moped')",
+    "caught": [
+      "lowbeam-moped"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-moped",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "dip",
+            "actual": "switch"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "トロリーバスにも光度の測定を求める",
+    "before": "if (f.beamKit !== 'trolley')",
+    "after": "if (true)",
+    "caught": [
+      "lowbeam-bus"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-bus",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "review"
+        },
+        "values": [
+          {
+            "key": "dimSituation",
+            "expected": 1,
+            "actual": null
+          },
+          {
+            "key": "dimMethod",
+            "expected": "dip",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "直後の走行は灯火操作の対象外とする",
+    "before": "if (!time || f.beamTraffic === 'none'",
+    "after": "if (f.beamTraffic === 'behind' || !time || f.beamTraffic === 'none'",
+    "caught": [
+      "lowbeam-follow",
+      "lowbeam-fast"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-follow",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimSituation",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-fast",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimSituation",
+            "expected": 1,
+            "actual": 0
+          },
+          {
+            "key": "dimMethod",
+            "expected": "switch",
+            "actual": null
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "他車の妨げになるか不明でも妨げないと断定",
+    "before": "|| f.beamTraffic === 'safe')",
+    "after": "|| f.beamTraffic === 'safe' || f.beamTraffic === 'other')",
+    "caught": [
+      "lowbeam-risk"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-risk",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "1万カンデラ以下でも切り替えの対象にする",
+    "before": "dimMethod: 'below'",
+    "after": "dimMethod: 'switch'",
+    "caught": [
+      "lowbeam-equal",
+      "lowbeam-less"
+    ],
+    "differences": [
+      {
+        "id": "lowbeam-equal",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "below",
+            "actual": "switch"
+          }
+        ]
+      },
+      {
+        "id": "lowbeam-less",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "dimMethod",
+            "expected": "below",
+            "actual": "switch"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "ぬかるみを泥はねの義務から外す",
+    "before": "if (f.spraySurface === 'dry')",
+    "after": "if (f.spraySurface === 'dry' || f.spraySurface === 'mud')",
+    "caught": [
+      "mudsplash-mud",
+      "mudsplash-guard",
+      "mudsplash-other"
+    ],
+    "differences": [
+      {
+        "id": "mudsplash-mud",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sprayDuty",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "mudsplash-guard",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sprayDuty",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "mudsplash-other",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "路面不明でも泥はねの義務を確定",
+    "before": "if (f.spraySurface === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "mudsplash-surface"
+    ],
+    "differences": [
+      {
+        "id": "mudsplash-surface",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "すでに泥がかかったときの個別確認を消す",
+    "before": "if (f.sprayWhen === 'happened' || f.sprayWhen === 'other')",
+    "after": "if (f.sprayWhen === 'other')",
+    "caught": [
+      "mudsplash-happened"
+    ],
+    "differences": [
+      {
+        "id": "mudsplash-happened",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "徐行しただけで飛散防止の義務を除外",
+    "before": "sprayDuty: 1",
+    "after": "sprayDuty: +(f.sprayWhen !== 'slowed')",
+    "caught": [
+      "mudsplash-slow",
+      "mudsplash-guard"
+    ],
+    "differences": [
+      {
+        "id": "mudsplash-slow",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sprayDuty",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
+      {
+        "id": "mudsplash-guard",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sprayDuty",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "どちらでもない路面を水たまり扱いする",
+    "before": "sprayDuty: 0",
+    "after": "sprayDuty: 1",
+    "caught": [
+      "mudsplash-dry"
+    ],
+    "differences": [
+      {
+        "id": "mudsplash-dry",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "sprayDuty",
+            "expected": 0,
+            "actual": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "lighting",
+    "title": "分岐を変えて使わなくなった値を受理",
+    "before": "if (old) return invalid(",
+    "after": "if (false && old) return invalid(",
+    "caught": [
+      "carlamp-stale",
+      "carlamp-cross",
+      "parklamp-wrong",
+      "parklamp-after",
+      "lowbeam-stale",
+      "lowbeam-optional",
+      "mudsplash-stale"
+    ],
+    "differences": [
+      {
+        "id": "carlamp-stale",
+        "rule": "carlamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "carlamp-cross",
+        "rule": "carlamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "parklamp-wrong",
+        "rule": "parklamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "parklamp-after",
+        "rule": "parklamp",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "lowbeam-stale",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "lowbeam-optional",
+        "rule": "lowbeam",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      },
+      {
+        "id": "mudsplash-stale",
+        "rule": "mudsplash",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
     "file": "lanes",
     "title": "時間外の優先通行帯にも規制を適用",
     "before": "if (f.busSign === 'off')",
