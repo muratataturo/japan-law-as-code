@@ -13,19 +13,9 @@ import type { Facts } from '../engine.ts'
 import { quantityWords } from './numbers.ts'
 import { unambiguousText } from '../router/inputs.ts'
 
-// Avoid floating-point rounding at an inclusive distance threshold.
-export function centimeters(value: string) {
-  const s = value
-    .toLowerCase()
-    .replaceAll('センチメートル', 'cm')
-    .replaceAll('センチ', 'cm')
-    .replaceAll('メートル', 'm')
-  const cm = /^(\d{1,6})(?:cm)?$/.exec(s)
-  if (cm) return Number(cm[1])
-  const m = /^(\d{1,4})(?:\.(\d{1,2}))?m(?:(\d{1,2})cm)?$/.exec(s)
-  if (!m || (m[2] && m[3])) return
-  return Number(m[1]) * 100 + Number(m[3] ?? (m[2] ?? '').padEnd(2, '0'))
-}
+import { centimeters } from './centimeters.ts'
+import { crossingAlongside } from './passing.ts'
+export { centimeters }
 
 const ageTargets: Record<string, RegExp> = {
   childseat: /チャイルドシート|幼児用補助装置|ベビーシート|ジュニアシート/,
@@ -156,9 +146,15 @@ export function roadFacts(id: string, text: string, ids: string[] = [id]): Facts
     return travelFacts(id, plain)
   }
   if (dutyIds.has(id)) {
-    const raw = unambiguousText(text)
+    const raw = unambiguousText(
+      id === 'crosspass' ? text.replace(/(追い?抜き|追い?越し)(?:は|と)どう違う/g, '$1の違い') : text,
+    )
     const plain = raw && unambiguousText(quantityWords(raw))
     if (!plain) return {}
+    if (id === 'crosspass') {
+      const paired = crossingAlongside(text)
+      if (paired) return paired
+    }
     // One diagram question may repeat 横断歩道 in the description.
     // Keep a single distance tied to this crossing, never pick between two.
     if (id === 'crosspass' && ids.length === 1 && text.includes('\n補足　')) {

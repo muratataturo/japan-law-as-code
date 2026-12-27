@@ -1,4 +1,32 @@
 {
+  "driversPass": {
+    "title": "警察庁「交通の方法に関する教則」追越しの方法と追越しが終わったとき（55ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversPriority": {
+    "title": "警察庁「交通の方法に関する教則」交差点での注意（57ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=57",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversBands": {
+    "title": "警察庁「交通の方法に関する教則」車両通行帯の通り方（44ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=44",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
+  "driversCross": {
+    "title": "警察庁「交通の方法に関する教則」横断歩道と歩行者の保護（47ページ）",
+    "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=47",
+    "sha256": "27e565928439d78360ed1d63362821353a669f8d7c78184f191e476eda923c60",
+    "bytes": 3254852,
+    "checked": "2026-12-27"
+  },
   "driversWalk": {
     "title": "警察庁「交通の方法に関する教則」道路に面した場所に出入りする場合の一時停止（48ページ）",
     "url": "https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=48",

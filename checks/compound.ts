@@ -1,3 +1,4 @@
+import { passingExamples } from './passing-consult.ts'
 import { movementExamples } from './manoeuvre-consult.ts'
 import { reliefExamples } from './pension-relief-consult.ts'
 import { lossExamples } from './loss-consult.ts'
@@ -12767,6 +12768,7 @@ export const compoundExamples = [
   ...parkingExamples,
   ...lossExamples,
   ...reliefExamples,
+  ...passingExamples,
   ...movementExamples,
   ...feeExamples,
   ...billingExamples,

@@ -1,4 +1,5 @@
 import links from '../../../data/guide-links.json' with { type: 'json' }
+import { passingIds } from '../../router/passing.ts'
 import { manoeuvreIds } from '../../router/manoeuvres.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { accidentIds } from '../../router/accident.ts'
@@ -528,6 +529,43 @@ const notes: Record<string, Overview> = {
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
   ],
+  passkind: [
+    '前車に追い付いて進路を変え、横を通り前に出るのが追越しです。前に出る側が進路を変えたかを確認します。',
+    'traffic.2.1',
+    'traffic.30.1',
+    'traffic.38.3',
+  ],
+  passzone: [
+    '交差点・踏切・横断歩道などと手前30m以内は、普通車などを追い越すための進路変更・側方通過が原則禁止です。優先道路の例外は交差点について確認します。',
+    'traffic.30.1',
+    'traffic.18.1',
+    'traffic.36.2',
+  ],
+  passcentre: [
+    '追越しのためにはみ出せるのは、左側部分が6m未満で、右側を見通せ、反対側の交通を妨げるおそれもなく、禁止の標識等もない場合です。',
+    'traffic.17.4',
+    'traffic.17.5',
+    'traffic.28.4',
+  ],
+  passside: [
+    '前車の右側を通るのが原則です。右折で法定の位置に寄った車や、路面電車は別の扱いを確認します。',
+    'traffic.28.1',
+    'traffic.28.2',
+    'traffic.28.3',
+    'traffic.28.4',
+  ],
+  passdouble: [
+    '前車がさらに先の自動車やトロリーバスを追い越そうとしている時は、前車を追い越し始められません。',
+    'traffic.29.1',
+    'traffic.28.4',
+  ],
+  passkeep: [
+    '追越しのために移るのはすぐ右の通行帯です。一番右での追越しが終わったら安全を確認して通常の通行帯に戻ります。',
+    'traffic.20.1',
+    'traffic.20.2',
+    'traffic.20.3',
+    'trafficOrder.9.1',
+  ],
   sigturn: [
     '普通車で通常の交差点を曲がる合図は、交差点の手前の側端から30m手前です。交差点以外での右左折と転回は、その地点の30m手前です。',
     'traffic.53.1',
@@ -902,7 +940,7 @@ const notes: Record<string, Overview> = {
     'traffic.38.2',
   ],
   crosspass: [
-    '横断歩道等の上と手前30m以内では、走行中の普通車の追越しも追抜きも原則禁止です。横断側の信号による除外は追越しには及びません。',
+    '横断歩道等の上と手前30m以内では、走行中の自動車や一般原付の追越しも追抜きも原則禁止です。横断側の信号による除外は追越しには及びません。',
     'traffic.38.3',
     'traffic.38.2',
     'traffic.30.1',
@@ -2315,6 +2353,7 @@ export function showPrinciple(text: string, id: string) {
     cycleIds.has(id) ||
     travelIds.has(id) ||
     dutyIds.has(id) ||
+    passingIds.has(id) ||
     manoeuvreIds.has(id) ||
     wantsExplanation(text)
   )
@@ -2351,6 +2390,14 @@ const comparisons: [string, string, string][] = [
     'lanechange',
     '合図を3秒前に出しても、禁止の標示や後続車への危険がなくなるわけではありません。',
   ],
+  [
+    'passzone',
+    'passcentre',
+    '追越しの禁止場所とはみ出しの禁止は別の規制です。一方の例外に当たっても、もう一方を確認します。',
+  ],
+  ['passzone', 'crosspass', '交差点が優先道路でも、重なる横断歩道や自転車横断帯の禁止は別に残ります。'],
+  ['passzone', 'lanechange', '追越しのための進路変更と、それ以外の車線変更の禁止を分けて確認します。'],
+  ['passcentre', 'bikepass', '中央線の規制と自転車のそばを通るときの間隔・速度を分けて確認します。'],
   ['laneassist', 'lanechange', '進路を変える側の義務と、後ろの車に適用される妨害禁止は別々に確認します。'],
   [
     'maternity',

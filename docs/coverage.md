@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　389ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　395ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 4238 件のうち、出典付きは 1097 件です。公的設例 73 件、公的資料を基に設定した例 969 件、公表事例を再構成した例 55 件に分かれます。残り 3141 件は独自に作成しました。出典と補足資料は計 442 点です。
-- 収録した 2883 項のうち 1256 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,836,940 件には、項目の欠落 31,869 件、入力エラー 367,980 件、個別確認 540,968 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 1038 件です。TypeScript との比較は 3,396,713 行、延べ 3,637,996 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 1068 種類中 1068 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 4391 件のうち、出典付きは 1118 件です。公的設例 73 件、公的資料を基に設定した例 990 件、公表事例を再構成した例 55 件に分かれます。残り 3273 件は独自に作成しました。出典と補足資料は計 442 点です。
+- 収録した 2894 項のうち 1267 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 13,182,756 件には、項目の欠落 36,106 件、入力エラー 388,101 件、個別確認 545,188 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 1077 件です。TypeScript との比較は 3,718,171 行、延べ 3,959,454 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 1127 種類中 1127 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -362,7 +362,7 @@
 | [車が自転車の右側を通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/bikepass) | [道路交通法第18条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.18.3) | [1 / 6](#bikepass) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/bikepass) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/bikepass) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/bikepass) |
 | [横断歩道への接近と歩行者優先](https://muratataturo.github.io/japan-law-as-code/#rule/crossyield) | [道路交通法第38条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.1) | [1 / 7](#crossyield) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/crossyield) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crossyield) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crossyield) |
 | [横断歩道付近の停止車の脇を通るとき](https://muratataturo.github.io/japan-law-as-code/#rule/crossblind) | [道路交通法第38条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.2) | [1 / 5](#crossblind) | [7](https://muratataturo.github.io/japan-law-as-code/#results/rule/crossblind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crossblind) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crossblind) |
-| [横断歩道手前の追越し・追抜き](https://muratataturo.github.io/japan-law-as-code/#rule/crosspass) | [道路交通法第38条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.3) | [1 / 8](#crosspass) | [400,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crosspass) |
+| [横断歩道手前の追越し・追抜き](https://muratataturo.github.io/japan-law-as-code/#rule/crosspass) | [道路交通法第38条第3項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.3) | [1 / 12](#crosspass) | [400,013](https://muratataturo.github.io/japan-law-as-code/#results/rule/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/crosspass) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/crosspass) |
 | [横断歩道のない交差点と歩行者](https://muratataturo.github.io/japan-law-as-code/#rule/unmarked) | [道路交通法第38条の2第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38_2.1) | [1 / 6](#unmarked) | [8](https://muratataturo.github.io/japan-law-as-code/#results/rule/unmarked) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/unmarked) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/unmarked) |
 | [「止まれ」と一時停止の位置](https://muratataturo.github.io/japan-law-as-code/#rule/stopline) | [道路交通法第43条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.43.1) | [1 / 7](#stopline) | [9](https://muratataturo.github.io/japan-law-as-code/#results/rule/stopline) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/stopline) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/stopline) |
 | [徐行の標識・交差点・曲がり角と坂](https://muratataturo.github.io/japan-law-as-code/#rule/slowzone) | [道路交通法第42条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.42.1) | [1 / 9](#slowzone) | [13](https://muratataturo.github.io/japan-law-as-code/#results/rule/slowzone) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/slowzone) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/slowzone) |
@@ -379,6 +379,12 @@
 | [飲酒運転と車・酒の提供、同乗](https://muratataturo.github.io/japan-law-as-code/#rule/drivealcohol) | [道路交通法第65条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.65.1) | [1 / 8](#drivealcohol) | [11](https://muratataturo.github.io/japan-law-as-code/#results/rule/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/drivealcohol) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/drivealcohol) |
 | [急ブレーキの禁止と危険回避](https://muratataturo.github.io/japan-law-as-code/#rule/hardbrake) | [道路交通法第24条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.24.1) | [1 / 7](#hardbrake) | [19](https://muratataturo.github.io/japan-law-as-code/#results/rule/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/hardbrake) | [1](https://muratataturo.github.io/japan-law-as-code/#results/proofs/hardbrake) |
 | [自転車で横に並んで走る条件](https://muratataturo.github.io/japan-law-as-code/#rule/sidebyside) | [道路交通法第19条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.19.1) | [1 / 7](#sidebyside) | [22](https://muratataturo.github.io/japan-law-as-code/#results/rule/sidebyside) | [1](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sidebyside) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sidebyside) |
+| [追越しと追抜きの区別](https://muratataturo.github.io/japan-law-as-code/#rule/passkind) | [道路交通法第2条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1) | [2 / 6](#passkind) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/passkind) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passkind) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passkind) |
+| [追越し禁止の場所と手前30m](https://muratataturo.github.io/japan-law-as-code/#rule/passzone) | [道路交通法第30条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.30.1) | [13 / 72](#passzone) | [312,114](https://muratataturo.github.io/japan-law-as-code/#results/rule/passzone) | [24](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passzone) | [15](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passzone) |
+| [追越しで中央線を越える条件](https://muratataturo.github.io/japan-law-as-code/#rule/passcentre) | [道路交通法第17条第5項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17.5) | [1 / 31](#passcentre) | [33,617](https://muratataturo.github.io/japan-law-as-code/#results/rule/passcentre) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passcentre) | [8](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passcentre) |
+| [追越しで通る側と前車の位置](https://muratataturo.github.io/japan-law-as-code/#rule/passside) | [道路交通法第28条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.28.1) | [3 / 8](#passside) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/passside) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passside) | [4](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passside) |
+| [二重追越しを始めてはいけない場合](https://muratataturo.github.io/japan-law-as-code/#rule/passdouble) | [道路交通法第29条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.29.1) | [1 / 8](#passdouble) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/passdouble) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passdouble) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passdouble) |
+| [追越し車線に出るときと戻る車線](https://muratataturo.github.io/japan-law-as-code/#rule/passkeep) | [道路交通法第20条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.20.1) | [1 / 24](#passkeep) | [51](https://muratataturo.github.io/japan-law-as-code/#results/rule/passkeep) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/passkeep) | [6](https://muratataturo.github.io/japan-law-as-code/#results/proofs/passkeep) |
 | [右左折や転回の合図と距離](https://muratataturo.github.io/japan-law-as-code/#rule/sigturn) | [道路交通法第53条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1) | [5 / 8](#sigturn) | [12](https://muratataturo.github.io/japan-law-as-code/#results/rule/sigturn) | [6](https://muratataturo.github.io/japan-law-as-code/#results/mutations/sigturn) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/sigturn) |
 | [車線変更などの合図と秒数](https://muratataturo.github.io/japan-law-as-code/#rule/siglane) | [道路交通法第53条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.1) | [3 / 6](#siglane) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/siglane) | [3](https://muratataturo.github.io/japan-law-as-code/#results/mutations/siglane) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/siglane) |
 | [環状交差点の出口と左の合図](https://muratataturo.github.io/japan-law-as-code/#rule/siground) | [道路交通法第53条第2項](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.53.2) | [3 / 6](#siground) | [10](https://muratataturo.github.io/japan-law-as-code/#results/rule/siground) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/siground) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/siground) |
@@ -4239,9 +4245,9 @@
 
 **横断歩道手前の追越し・追抜き**　[実装](../src/rules/roadDuties.ts#L473)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.38.3)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
 
-走行中の普通車の側方を通って前に出る場面です。横断歩道・自転車横断帯とその手前だけを確認します。停止車、自転車を抜く場合、通過後は対象外です。
+走行中の自動車・一般原付の側方を通って前に出る場面です。横断歩道・自転車横断帯とその手前だけを確認します。停止車、特定小型原付や自転車などの軽車両を抜く場合、通過後は対象外です。
 
-- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-exact)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-malformed)
+- 公開ログ 12件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-near-ten)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-unspecified)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-malformed)
 - 出典付きの例　[手前ちょうど30mで普通車を追い抜く](https://muratataturo.github.io/japan-law-as-code/#logs/public/crosspass-exact)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=47)
 - 生成方法　横断歩道上から手前1kmまで1cm刻みで、追越し・追抜き・横断禁止信号中の追抜き・保留を全比較
 - 各区分の件数と先頭の入力　[計算結果 300,003](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/1)　[個別確認 100,001](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/400005)　[入力エラー 7](https://muratataturo.github.io/japan-law-as-code/#probe/crosspass/400006)
@@ -4438,6 +4444,78 @@
 - 生成方法　第19条の原則と第63条の5の台数・自転車の種類・指定の例外。情報不足を一部含む
 - 各区分の件数と先頭の入力　[計算結果 9](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/1)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/16)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/sidebyside/17)
 - Lean 照合 15 回　[parallel_only_pair](../proofs/JapanLaw.lean#L1836)　[parallel_exclusion](../proofs/JapanLaw.lean#L1839)
+
+### passkind
+
+**追越しと追抜きの区別**　[実装](../src/rules/passing.ts#L45)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.2.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。前を走る車両等に追い付いた後の動きで、法2条1項21号の「追越し」に当たるかを確認します。
+
+- 公開ログ 6件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkind-move)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkind-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkind-invalid)
+- 出典付きの例　[前車に追い付き、進路を変えてその横から前に出る](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkind-move)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
+- 生成方法　法2条の追越しの定義。進路の変更と前方に出る動作を区別。
+- 各区分の件数と先頭の入力　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/1)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/4)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/5)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passkind/6)
+- Lean 照合 4 回　[passing_action_exact](../proofs/JapanLaw.lean#L6554)　[passing_action_distinct](../proofs/JapanLaw.lean#L6557)　[passing_action_hold](../proofs/JapanLaw.lean#L6558)
+
+### passzone
+
+**追越し禁止の場所と手前30m**　[実装](../src/rules/passing.ts#L116)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.30.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。前を走る車両を追い越すための進路変更・側方通過について、選んだ場所での法30条の規制を確認します。複数の場所や規制が重なるときは一つずつ確認してください。
+
+- 公開ログ 72件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passzone-sign)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passzone-tunnel-info)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passzone-old-target)
+- 出典付きの例　[標識等で追越し禁止の区間で乗用車を追い越す](https://muratataturo.github.io/japan-law-as-code/#logs/public/passzone-sign)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
+- 生成方法　交差点・踏切・横断歩道等の0〜1,000mを全て1cm刻みで照合。優先道路の根拠、車種の除外、トンネルの車両通行帯、古い条件を別に検査。
+- 各区分の件数と先頭の入力　[条件に届かない 9,008](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/8)　[計算結果 297,011](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/2)　[個別確認 3,011](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/3)　[情報不足 3,019](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/1)　[入力エラー 65](https://muratataturo.github.io/japan-law-as-code/#probe/passzone/4)
+- Lean 照合 309,030 回　[passing_place_unknown](../proofs/JapanLaw.lean#L6562)　[passing_place_small](../proofs/JapanLaw.lean#L6564)　[passing_small_exact](../proofs/JapanLaw.lean#L6566)　[passing_far_exact](../proofs/JapanLaw.lean#L6570)　[passing_junction_exact](../proofs/JapanLaw.lean#L6574)　[passing_priority_exact](../proofs/JapanLaw.lean#L6577)　[passing_junction_hold](../proofs/JapanLaw.lean#L6581)　[passing_rail_exact](../proofs/JapanLaw.lean#L6585)　[passing_cross_exact](../proofs/JapanLaw.lean#L6587)　[passing_sites_separate](../proofs/JapanLaw.lean#L6589)　[passing_nearer](../proofs/JapanLaw.lean#L6592)　[passing_tunnel_exact](../proofs/JapanLaw.lean#L6601)　[passing_tunnel_bands](../proofs/JapanLaw.lean#L6605)　[passing_fixed_sites](../proofs/JapanLaw.lean#L6607)　[passing_place_range](../proofs/JapanLaw.lean#L6611)
+
+### passcentre
+
+**追越しで中央線を越える条件**　[実装](../src/rules/passing.ts#L302)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.17.5)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。対面通行の道路で、追越しのために中央から右側部分へはみ出す場合の法17条5項4号だけを調べます。一方通行、工事、駐車車両の回避、同方向の境界線は別です。
+
+- 公開ログ 31件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcentre-yellow)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcentre-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcentre-old-width)
+- 出典付きの例　[追越しのためのはみ出し禁止が自分側にある](https://muratataturo.github.io/japan-law-as-code/#logs/public/passcentre-yellow)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
+- 生成方法　左側部分1〜10,000cmで法17条5項4号を照合。自分側の規制、6m未満、見通し、反対方向の交通、無関係な追加入力の扱い。
+- 各区分の件数と先頭の入力　[条件に届かない 10,600](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/3)　[計算結果 599](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/15)　[個別確認 1,199](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/2)　[情報不足 1,204](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/1)　[入力エラー 20,015](https://muratataturo.github.io/japan-law-as-code/#probe/passcentre/5)
+- Lean 照合 12,398 回　[passing_centre_mark](../proofs/JapanLaw.lean#L6615)　[passing_centre_unknown](../proofs/JapanLaw.lean#L6616)　[passing_centre_width](../proofs/JapanLaw.lean#L6620)　[passing_centre_hidden](../proofs/JapanLaw.lean#L6624)　[passing_centre_risk](../proofs/JapanLaw.lean#L6626)　[passing_centre_exact](../proofs/JapanLaw.lean#L6628)　[passing_centre_review](../proofs/JapanLaw.lean#L6632)　[passing_centre_edge](../proofs/JapanLaw.lean#L6635)
+
+### passside
+
+**追越しで通る側と前車の位置**　[実装](../src/rules/passing.ts#L406)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.28.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。追越し自体が禁止されていない場合の通行側を確認します。停車中の車、乗客が乗降するため停車中の路面電車は別に確認します。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passside-normal)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passside-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passside-bad-position)
+- 出典付きの例　[進行中の通常の前車の右を通る](https://muratataturo.github.io/japan-law-as-code/#logs/public/passside-normal)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
+- 生成方法　前車が右折のため寄った後と移動前を区別。路面電車の左端の軌道の例外だけから逆側を許可しない。
+- 各区分の件数と先頭の入力　[計算結果 4](https://muratataturo.github.io/japan-law-as-code/#probe/passside/1)　[個別確認 2](https://muratataturo.github.io/japan-law-as-code/#probe/passside/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passside/7)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passside/8)
+- Lean 照合 6 回　[passing_right_exact](../proofs/JapanLaw.lean#L6637)　[passing_left_exact](../proofs/JapanLaw.lean#L6640)　[passing_side_unknown](../proofs/JapanLaw.lean#L6643)　[passing_tram_edge](../proofs/JapanLaw.lean#L6646)
+
+### passdouble
+
+**二重追越しを始めてはいけない場合**　[実装](../src/rules/passing.ts#L487)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.29.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。前車をさらに追い越す場面で、法29条の開始禁止を確認します。追越しに当たるか、場所・標示・安全は別に確認します。
+
+- 公開ログ 8件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passdouble-car)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passdouble-missing)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passdouble-tram)
+- 出典付きの例　[自動車を追い越そうとする前車をさらに追い越す](https://muratataturo.github.io/japan-law-as-code/#logs/public/passdouble-car)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=54)
+- 生成方法　前車が追い越す相手で二重追越しの開始禁止を照合。前車の相手が原付・軽車両のときと不明を区別。
+- 各区分の件数と先頭の入力　[条件に届かない 2](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/1)　[計算結果 3](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/3)　[個別確認 1](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/6)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/8)　[入力エラー 4](https://muratataturo.github.io/japan-law-as-code/#probe/passdouble/7)
+- Lean 照合 6 回　[passing_double_exact](../proofs/JapanLaw.lean#L6650)　[passing_double_type](../proofs/JapanLaw.lean#L6653)　[passing_double_other](../proofs/JapanLaw.lean#L6656)
+
+### passkeep
+
+**追越し車線に出るときと戻る車線**　[実装](../src/rules/passing.ts#L540)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/traffic.20.1)　[e-Gov](https://laws.e-gov.go.jp/law/335AC0000000105/20261218_508AC0000000098)　[一覧へ](#ルールから探す)
+
+普通乗用車を運転する場合です。事故の責任や点数は対象外です。車両通行帯がある道路の法20条の原則を確認します。専用通行帯、進行方向別の指定、右左折の準備、緊急時などの事情がない場合です。
+
+- 公開ログ 24件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkeep-two-start)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkeep-two-action)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkeep-old-start)
+- 出典付きの例　[2通行帯で追越しを終えた後](https://muratataturo.github.io/japan-law-as-code/#logs/public/passkeep-two-finish)　[参照資料](https://www.npa.go.jp/bureau/traffic/20261106kyousoku.pdf#page=55)
+- 生成方法　通行帯数・指定、追越しの前後、遅い速度による妨害と未確定の組合せ。通行帯の条件を変えた際に無効となる欄も検査。
+- 各区分の件数と先頭の入力　[計算結果 8](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/3)　[個別確認 6](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/4)　[情報不足 8](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/1)　[入力エラー 29](https://muratataturo.github.io/japan-law-as-code/#probe/passkeep/5)
+- Lean 照合 14 回　[passing_band_next](../proofs/JapanLaw.lean#L6658)　[passing_band_left](../proofs/JapanLaw.lean#L6662)　[passing_band_slow](../proofs/JapanLaw.lean#L6665)　[passing_band_except](../proofs/JapanLaw.lean#L6669)　[passing_band_hold](../proofs/JapanLaw.lean#L6673)　[passing_band_return](../proofs/JapanLaw.lean#L6677)
 
 ### sigturn
 

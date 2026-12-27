@@ -104,11 +104,17 @@ export function dutyRequests(text: string) {
   const { push, riding } = bicycleOnFoot(s)
   // Keep a stopped vehicle next to the question about passing it.
   const together = s.replace(
-    /((?:横断歩道|自転車横断帯|停止車|停止している車|停車中の車)[^。!?;]{0,43})。(?:その)?(?=(?:横|わき|脇|側方)を(?:通|抜))/g,
+    /((?:横断歩道|自転車横断帯|停止車|停止している車|停車中の車)[^。!?;]{0,43})。(?:その)?(?=(?:横|わき|脇|側方)を(?:通|抜)|追い?[越抜])/g,
+    '$1、',
+  )
+  // Only join a short, otherwise unattached question about the gap to
+  // the cyclist explicitly being overtaken, not a gap to another vehicle.
+  const spacing = together.replace(
+    /(自転車を追い?[越こ][^。!?;]{0,18})[。!?](?=(?:そのときの|横の|安全な)?間隔(?:は|を|が|も))/g,
     '$1、',
   )
   // Keep a rider with a governing condition separated by a comma.
-  const connected = together.replace(
+  const connected = spacing.replace(
     /((?:一時停止の?標識|止まれの標識|歩道通行可|歩道を通ることができる)[^。!?;]{0,30}(?:なら|場合は?|場所で(?:も)?|ときは?|と違い))[、,](?=自転車[はもで])/g,
     '$1',
   )
@@ -180,7 +186,7 @@ export function dutyRequests(text: string) {
         !crossing &&
         !outsideCyclePassing.test(q) &&
         !/路側帯|歩行者の横|自転車同士|対向|すれ違|逆走|歩道を走/.test(q) &&
-        /(?:横|脇|わき|側方|右側|追い?[越抜]|追い?[こぬ]|抜く).{0,15}(?:間隔|通過|速度|時速|距離|通る|安全|離|空け|あけ|メートル|cm|減速)|自転車との?(?:側方)?間隔|(?:車|自動車)で?自転車を追い?[抜越]/.test(
+        /(?:横|脇|わき|側方|右側|追い?[越抜]|追い?[こぬ]|抜く).{0,19}(?:間隔|通過|速度|時速|距離|通る|安全|離|空け|あけ|メートル|cm|減速)|自転車との?(?:側方)?間隔|(?:車|自動車)で?自転車を追い?[抜越]/.test(
           q,
         ),
     )
@@ -191,7 +197,7 @@ export function dutyRequests(text: string) {
       !isUnmarked &&
         passing &&
         !carStopped &&
-        !/(?:横断歩道|自転車横断帯)(?:の|を)?(?:通過(?:した)?後|過ぎ|越え|直後|先)|自転車を|原付を|歩行者を|通り抜け|抜けられ|停止中/.test(
+        !/(?:横断歩道|自転車横断帯)(?:の|を)?(?:通過(?:した)?後|過ぎ|越え|直後|先)|(?<!一般原動機付)自転車を|軽車両を|(?<!一般)原付を|歩行者を|通り抜け|抜けられ|停止中/.test(
           q,
         ),
     )

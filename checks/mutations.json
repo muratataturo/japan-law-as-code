@@ -1,5 +1,2851 @@
 [
   {
+    "file": "passing",
+    "title": "動作が不明でも並走扱い",
+    "before": "if (a === 'other') return review('前の車",
+    "after": "if (false) return review('前の車",
+    "caught": [
+      "passkind-parked"
+    ],
+    "differences": [
+      {
+        "id": "passkind-parked",
+        "rule": "passkind",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "追抜きと追越しを逆転",
+    "before": "if (a === 'move') {",
+    "after": "if (a === 'along') {",
+    "caught": [
+      "passkind-move",
+      "passkind-straight"
+    ],
+    "differences": [
+      {
+        "id": "passkind-move",
+        "rule": "passkind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "pass",
+            "actual": "beside"
+          }
+        ]
+      },
+      {
+        "id": "passkind-straight",
+        "rule": "passkind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "along",
+            "actual": "pass"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "並走と追抜きを混同",
+    "before": "return a === 'along'",
+    "after": "return a === 'beside'",
+    "caught": [
+      "passkind-straight",
+      "passkind-beside"
+    ],
+    "differences": [
+      {
+        "id": "passkind-straight",
+        "rule": "passkind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "along",
+            "actual": "beside"
+          }
+        ]
+      },
+      {
+        "id": "passkind-beside",
+        "rule": "passkind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "beside",
+            "actual": "along"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "前に出ても並走扱い",
+    "before": "kind: 'pass'",
+    "after": "kind: 'beside'",
+    "caught": [
+      "passkind-move"
+    ],
+    "differences": [
+      {
+        "id": "passkind-move",
+        "rule": "passkind",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "kind",
+            "expected": "pass",
+            "actual": "beside"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "自転車横断帯等からの距離を調べない",
+    "before": "['junction', 'rail', 'cross']",
+    "after": "['junction', 'rail']",
+    "caught": [
+      "passzone-cross-0",
+      "passzone-cross-1",
+      "passzone-cross-1499",
+      "passzone-cross-2500",
+      "passzone-cross-2999",
+      "passzone-cross-3000",
+      "passzone-cross-3001",
+      "passzone-cross-3100",
+      "passzone-cross-100000",
+      "passzone-cross-distance"
+    ],
+    "differences": [
+      {
+        "id": "passzone-cross-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-1",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3001",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3100",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-100000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "invalid"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": null
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-distance",
+        "rule": "passzone",
+        "status": {
+          "expected": "missing",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "不明な場所に相手の残存値を許す",
+    "before": "p === 'other' && t",
+    "after": "false",
+    "caught": [
+      "passzone-old-target"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-target",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "相手が自転車に変わった後も距離を使用",
+    "before": "t !== 'motor' && (d !== undefined || r || b)",
+    "after": "false",
+    "caught": [
+      "passzone-old-small"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-small",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "トンネルに距離を残す",
+    "before": "!nearPlaces.includes(p) && d !== undefined",
+    "after": "false",
+    "caught": [
+      "passzone-old-distance"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-distance",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "踏切に優先道路の指定を残す",
+    "before": "r && (p !== 'junction' || d! > 3000)",
+    "after": "r && d! > 3000",
+    "caught": [
+      "passzone-old-rail"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-rail",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "30mを超えても優先道路の根拠を要求",
+    "before": "r && (p !== 'junction' || d! > 3000)",
+    "after": "r && p !== 'junction'",
+    "caught": [
+      "passzone-old-priority"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-priority",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "交差点にトンネルの通行帯を残す",
+    "before": "p !== 'tunnel' && b",
+    "after": "false",
+    "caught": [
+      "passzone-old-bands"
+    ],
+    "differences": [
+      {
+        "id": "passzone-old-bands",
+        "rule": "passzone",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "場所不明で禁止を断定",
+    "before": "if (p === 'other') return review('どこで",
+    "after": "if (false) return review('どこで",
+    "caught": [
+      "passzone-other"
+    ],
+    "differences": [
+      {
+        "id": "passzone-other",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "前車の種類が不明でも自動車扱い",
+    "before": "if (t === 'other') return review('自動車",
+    "after": "if (false) return review('自動車",
+    "caught": [
+      "passzone-unknown"
+    ],
+    "differences": [
+      {
+        "id": "passzone-unknown",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "軽車両を法30条の除外から外す",
+    "before": "if (t === 'small') {",
+    "after": "if (false) {",
+    "caught": [
+      "passzone-junction-cycle",
+      "passzone-rail-cycle",
+      "passzone-cross-cycle"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "cross"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "車種と距離の除外を混同",
+    "before": "zone: 'small'",
+    "after": "zone: 'far'",
+    "caught": [
+      "passzone-junction-cycle",
+      "passzone-rail-cycle",
+      "passzone-cross-cycle"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-cycle",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "small",
+            "actual": "far"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "通行帯が不明でも禁止と断定",
+    "before": "if (b === 'other') return review('トンネル",
+    "after": "if (false) return review('トンネル",
+    "caught": [
+      "passzone-maybe-tunnel"
+    ],
+    "differences": [
+      {
+        "id": "passzone-maybe-tunnel",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "トンネルで通行帯の有無を逆転",
+    "before": "return b === 'present'",
+    "after": "return b === 'absent'",
+    "caught": [
+      "passzone-tunnel",
+      "passzone-bands"
+    ],
+    "differences": [
+      {
+        "id": "passzone-tunnel",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "tunnel",
+            "actual": "bands"
+          }
+        ]
+      },
+      {
+        "id": "passzone-bands",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "bands",
+            "actual": "tunnel"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "車両通行帯のないトンネルを踏切扱い",
+    "before": "blocked('tunnel',",
+    "after": "blocked('rail',",
+    "caught": [
+      "passzone-tunnel"
+    ],
+    "differences": [
+      {
+        "id": "passzone-tunnel",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "tunnel",
+            "actual": "rail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "曲がり角も坂も標識による禁止と記録",
+    "before": "return blocked(p, label",
+    "after": "return blocked('sign', label",
+    "caught": [
+      "passzone-corner",
+      "passzone-crest",
+      "passzone-down"
+    ],
+    "differences": [
+      {
+        "id": "passzone-corner",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "corner",
+            "actual": "sign"
+          }
+        ]
+      },
+      {
+        "id": "passzone-crest",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "crest",
+            "actual": "sign"
+          }
+        ]
+      },
+      {
+        "id": "passzone-down",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "down",
+            "actual": "sign"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "30mちょうどを禁止から外す",
+    "before": "if (d! > 3000)",
+    "after": "if (d! >= 3000)",
+    "caught": [
+      "passzone-junction-3000",
+      "passzone-rail-3000",
+      "passzone-cross-3000",
+      "passzone-priority-designated-3000",
+      "passzone-priority-through-3000",
+      "passzone-priority-check"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-check",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "30m1cmも禁止に含める",
+    "before": "if (d! > 3000)",
+    "after": "if (d! > 3001)",
+    "caught": [
+      "passzone-junction-3001",
+      "passzone-rail-3001",
+      "passzone-cross-3001"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-3001",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-3001",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3001",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "far",
+            "actual": "cross"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "交差点内など距離0を除く",
+    "before": "if (d! > 3000)",
+    "after": "if (!d || d > 3000)",
+    "caught": [
+      "passzone-junction-0",
+      "passzone-rail-0",
+      "passzone-cross-0",
+      "passzone-priority-designated-0",
+      "passzone-priority-through-0"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "30mと30cmを混同",
+    "before": "if (d! > 3000)",
+    "after": "if (d! > 30)",
+    "caught": [
+      "passzone-junction-1499",
+      "passzone-junction-2500",
+      "passzone-junction-2999",
+      "passzone-junction-3000",
+      "passzone-rail-1499",
+      "passzone-rail-2500",
+      "passzone-rail-2999",
+      "passzone-rail-3000",
+      "passzone-cross-1499",
+      "passzone-cross-2500",
+      "passzone-cross-2999",
+      "passzone-cross-3000",
+      "passzone-priority-designated-2500",
+      "passzone-priority-designated-2999",
+      "passzone-priority-designated-3000",
+      "passzone-priority-through-2500",
+      "passzone-priority-through-2999",
+      "passzone-priority-through-3000",
+      "passzone-priority-check"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "far"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-check",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "優先道路か不明でも禁止と断定",
+    "before": "if (r === 'other') return review(",
+    "after": "if (false) return review(",
+    "caught": [
+      "passzone-priority-check"
+    ],
+    "differences": [
+      {
+        "id": "passzone-priority-check",
+        "rule": "passzone",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "標識指定の優先道路を除外しない",
+    "before": "if (marks.includes(r!))",
+    "after": "if (r === 'through')",
+    "caught": [
+      "passzone-priority-designated-0",
+      "passzone-priority-designated-2500",
+      "passzone-priority-designated-2999",
+      "passzone-priority-designated-3000"
+    ],
+    "differences": [
+      {
+        "id": "passzone-priority-designated-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-designated-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "交差点内に通行帯がある場合を除外しない",
+    "before": "if (marks.includes(r!))",
+    "after": "if (r === 'designated')",
+    "caught": [
+      "passzone-priority-through-0",
+      "passzone-priority-through-2500",
+      "passzone-priority-through-2999",
+      "passzone-priority-through-3000"
+    ],
+    "differences": [
+      {
+        "id": "passzone-priority-through-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      },
+      {
+        "id": "passzone-priority-through-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "priority",
+            "actual": "junction"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "非優先道路まで例外扱い",
+    "before": "if (marks.includes(r!))",
+    "after": "if (true)",
+    "caught": [
+      "passzone-junction-0",
+      "passzone-junction-1",
+      "passzone-junction-1499",
+      "passzone-junction-2500",
+      "passzone-junction-2999",
+      "passzone-junction-3000"
+    ],
+    "differences": [
+      {
+        "id": "passzone-junction-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-1",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      },
+      {
+        "id": "passzone-junction-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "junction",
+            "actual": "priority"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "踏切と横断歩道を逆に記録",
+    "before": "return p === 'rail'",
+    "after": "return p === 'cross'",
+    "caught": [
+      "passzone-rail-0",
+      "passzone-rail-1",
+      "passzone-rail-1499",
+      "passzone-rail-2500",
+      "passzone-rail-2999",
+      "passzone-rail-3000",
+      "passzone-cross-0",
+      "passzone-cross-1",
+      "passzone-cross-1499",
+      "passzone-cross-2500",
+      "passzone-cross-2999",
+      "passzone-cross-3000"
+    ],
+    "differences": [
+      {
+        "id": "passzone-rail-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-1",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-rail-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "rail",
+            "actual": "cross"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-0",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-1",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-1499",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2500",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-2999",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      },
+      {
+        "id": "passzone-cross-3000",
+        "rule": "passzone",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "zone",
+            "expected": "cross",
+            "actual": "rail"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "はみ出し禁止の側に不要な幅員を残す",
+    "before": "m !== 'free' && (w !== undefined || v || o)",
+    "after": "false",
+    "caught": [
+      "passcentre-old-width"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-old-width",
+        "rule": "passcentre",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "左側部分6m以上でも見通しの残存値を許す",
+    "before": "w !== undefined && w >= 600 && (v || o)",
+    "after": "false",
+    "caught": [
+      "passcentre-old-view"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-old-view",
+        "rule": "passcentre",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "見通しなしでも対向車の回答を残す",
+    "before": "v !== 'visible' && o",
+    "after": "false",
+    "caught": [
+      "passcentre-old-risk"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-old-risk",
+        "rule": "passcentre",
+        "status": {
+          "expected": "invalid",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "規制不明でも禁止なしと扱う",
+    "before": "if (m === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-paint"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-paint",
+        "rule": "passcentre",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "規制によるはみ出し禁止を無視",
+    "before": "if (m === 'forbid')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-yellow"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-yellow",
+        "rule": "passcentre",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "mark",
+            "actual": "narrow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "幅員6mちょうどを例外に含める",
+    "before": "if (w! >= 600)",
+    "after": "if (w! > 600)",
+    "caught": [
+      "passcentre-left-600"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-left-600",
+        "rule": "passcentre",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "width",
+            "actual": "narrow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "幅員5m99cmを例外から外す",
+    "before": "if (w! >= 600)",
+    "after": "if (w! >= 599)",
+    "caught": [
+      "passcentre-left-599",
+      "passcentre-risk",
+      "passcentre-visibility",
+      "passcentre-opposing"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-left-599",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-risk",
+        "rule": "passcentre",
+        "status": {
+          "expected": "unmet",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "risk",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-visibility",
+        "rule": "passcentre",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      },
+      {
+        "id": "passcentre-opposing",
+        "rule": "passcentre",
+        "status": {
+          "expected": "review",
+          "actual": "unmet"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "見通しが不明でも見えるものと扱う",
+    "before": "if (v === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-visibility"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-visibility",
+        "rule": "passcentre",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "右側を見通せない場合を除かない",
+    "before": "if (v === 'hidden')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-hidden"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-hidden",
+        "rule": "passcentre",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "view",
+            "actual": "narrow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "対向車への影響が不明でも支障なしとする",
+    "before": "if (o === 'other')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-opposing"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-opposing",
+        "rule": "passcentre",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "対向車を妨げるおそれを無視",
+    "before": "if (o === 'risk')",
+    "after": "if (false)",
+    "caught": [
+      "passcentre-risk"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-risk",
+        "rule": "passcentre",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "risk",
+            "actual": "narrow"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "はみ出し例外の該当理由を逆転",
+    "before": "centre: 'narrow'",
+    "after": "centre: 'width'",
+    "caught": [
+      "passcentre-left-250",
+      "passcentre-left-399",
+      "passcentre-left-450",
+      "passcentre-left-500",
+      "passcentre-left-550",
+      "passcentre-left-590",
+      "passcentre-left-599"
+    ],
+    "differences": [
+      {
+        "id": "passcentre-left-250",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-399",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-450",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-500",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-550",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-590",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      },
+      {
+        "id": "passcentre-left-599",
+        "rule": "passcentre",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "centre",
+            "expected": "narrow",
+            "actual": "width"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "右に寄ろうとする前車を通常扱い",
+    "before": "if (p === 'moving') {",
+    "after": "if (false) {",
+    "caught": [
+      "passside-moving"
+    ],
+    "differences": [
+      {
+        "id": "passside-moving",
+        "rule": "passside",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "左側端の軌道でも通行側を断定",
+    "before": "if (p === 'edge')\n      return result",
+    "after": "if (false)\n      return result",
+    "caught": [
+      "passside-edge"
+    ],
+    "differences": [
+      {
+        "id": "passside-edge",
+        "rule": "passside",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "exception",
+            "actual": "right"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "右折で寄った前車の右側を指定",
+    "before": "const left = p === 'positioned' || p === 'tram'",
+    "after": "const left = p === 'tram'",
+    "caught": [
+      "passside-moved"
+    ],
+    "differences": [
+      {
+        "id": "passside-moved",
+        "rule": "passside",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "通常の軌道の路面電車を右側から追い越す",
+    "before": "const left = p === 'positioned' || p === 'tram'",
+    "after": "const left = p === 'positioned'",
+    "caught": [
+      "passside-tram"
+    ],
+    "differences": [
+      {
+        "id": "passside-tram",
+        "rule": "passside",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "left",
+            "actual": "right"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "通常の前車でも左を指定",
+    "before": "side: left ? 'left' : 'right'",
+    "after": "side: 'left'",
+    "caught": [
+      "passside-normal"
+    ],
+    "differences": [
+      {
+        "id": "passside-normal",
+        "rule": "passside",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "side",
+            "expected": "right",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "前車の相手が不明でも二重追越し禁止の対象外",
+    "before": "if (t === 'other') return review('どの車",
+    "after": "if (false) return review('どの車",
+    "caught": [
+      "passdouble-unknown"
+    ],
+    "differences": [
+      {
+        "id": "passdouble-unknown",
+        "rule": "passdouble",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "トロリーバスを対象から外す",
+    "before": "if (t === 'car' || t === 'trolley')",
+    "after": "if (t === 'car')",
+    "caught": [
+      "passdouble-trolley"
+    ],
+    "differences": [
+      {
+        "id": "passdouble-trolley",
+        "rule": "passdouble",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "double",
+            "expected": "blocked",
+            "actual": "type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "自動車を対象から外す",
+    "before": "if (t === 'car' || t === 'trolley')",
+    "after": "if (t === 'trolley')",
+    "caught": [
+      "passdouble-car"
+    ],
+    "differences": [
+      {
+        "id": "passdouble-car",
+        "rule": "passdouble",
+        "status": {
+          "expected": "unmet",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "double",
+            "expected": "blocked",
+            "actual": "type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "自転車・原付を法29条の対象に含める",
+    "before": "if (t === 'car' || t === 'trolley')",
+    "after": "if (t !== 'none')",
+    "caught": [
+      "passdouble-moped",
+      "passdouble-cycle"
+    ],
+    "differences": [
+      {
+        "id": "passdouble-moped",
+        "rule": "passdouble",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "double",
+            "expected": "type",
+            "actual": "blocked"
+          }
+        ]
+      },
+      {
+        "id": "passdouble-cycle",
+        "rule": "passdouble",
+        "status": {
+          "expected": "calculated",
+          "actual": "unmet"
+        },
+        "values": [
+          {
+            "key": "double",
+            "expected": "type",
+            "actual": "blocked"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "追越しをしない前車も車種除外",
+    "before": "double: t === 'none' ? 'none' : 'type'",
+    "after": "double: 'type'",
+    "caught": [
+      "passdouble-none"
+    ],
+    "differences": [
+      {
+        "id": "passdouble-none",
+        "rule": "passdouble",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "double",
+            "expected": "none",
+            "actual": "type"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "指定通行区分があっても古い動作を使う",
+    "before": "(b === 'other' || b === 'special') && (a || s)",
+    "after": "false",
+    "caught": [
+      "passkeep-old-start"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-old-start",
+        "rule": "passkeep",
+        "status": {
+          "expected": "invalid",
+          "actual": "review"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "追越し開始時も速度による妨害の残存値を許す",
+    "before": "s && (b !== 'many' || a === 'other' || a === 'start')",
+    "after": "false",
+    "caught": [
+      "passkeep-old-slow"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-old-slow",
+        "rule": "passkeep",
+        "status": {
+          "expected": "invalid",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "別指定や通行帯数が不明でも通行帯を指定",
+    "before": "if (b === 'special' || b === 'other')\n      return review",
+    "after": "if (false)\n      return review",
+    "caught": [
+      "passkeep-special",
+      "passkeep-unclear"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-special",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "passkeep-unclear",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "追越し開始を通常走行扱い",
+    "before": "if (a === 'start')\n      return result",
+    "after": "if (false)\n      return result",
+    "caught": [
+      "passkeep-two-start",
+      "passkeep-many-start"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-two-start",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "next",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-start",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "next",
+            "actual": "except"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "追越しで直近右の原則を外す",
+    "before": "band: 'next'",
+    "after": "band: 'except'",
+    "caught": [
+      "passkeep-two-start",
+      "passkeep-many-start"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-two-start",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "next",
+            "actual": "except"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-start",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "next",
+            "actual": "except"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "2本と3本以上を混同",
+    "before": "if (b === 'two') return result",
+    "after": "if (b === 'many') return result",
+    "caught": [
+      "passkeep-two-finish",
+      "passkeep-many-finish",
+      "passkeep-slow-finish",
+      "passkeep-uncertain-finish",
+      "passkeep-two-cruise",
+      "passkeep-many-cruise",
+      "passkeep-slow-cruise",
+      "passkeep-uncertain-cruise"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-two-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "left",
+            "actual": "except"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-slow-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "slow",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-uncertain-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "passkeep-two-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "left",
+            "actual": "except"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-slow-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "slow",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-uncertain-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "妨害が不明でも最も右以外でよいとする",
+    "before": "if (s === 'other') return review(intro",
+    "after": "if (false) return review(intro",
+    "caught": [
+      "passkeep-uncertain-finish",
+      "passkeep-uncertain-cruise"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-uncertain-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      },
+      {
+        "id": "passkeep-uncertain-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "review",
+          "actual": "calculated"
+        },
+        "values": []
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "低速による妨害の有無を逆にする",
+    "before": "if (s === 'yes')",
+    "after": "if (s === 'no')",
+    "caught": [
+      "passkeep-many-finish",
+      "passkeep-slow-finish",
+      "passkeep-many-cruise",
+      "passkeep-slow-cruise"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-many-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-slow-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "slow",
+            "actual": "except"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "slow"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-slow-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "slow",
+            "actual": "except"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "file": "passing",
+    "title": "3本以上でも常に左端とする",
+    "before": "band: 'except'",
+    "after": "band: 'left'",
+    "caught": [
+      "passkeep-many-finish",
+      "passkeep-many-cruise"
+    ],
+    "differences": [
+      {
+        "id": "passkeep-many-finish",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "left"
+          }
+        ]
+      },
+      {
+        "id": "passkeep-many-cruise",
+        "rule": "passkeep",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "band",
+            "expected": "except",
+            "actual": "left"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "file": "manoeuvres",
     "title": "距離30mと時間3秒を混同",
     "before": "metres: 30",
@@ -55098,9 +57944,25 @@
     "before": "distance <= 3000",
     "after": "distance < 3000",
     "caught": [
+      "crosspass-near-edge",
       "crosspass-exact"
     ],
     "differences": [
+      {
+        "id": "crosspass-near-edge",
+        "rule": "crosspass",
+        "status": {
+          "expected": "calculated",
+          "actual": "calculated"
+        },
+        "values": [
+          {
+            "key": "banned",
+            "expected": 1,
+            "actual": 0
+          }
+        ]
+      },
       {
         "id": "crosspass-exact",
         "rule": "crosspass",

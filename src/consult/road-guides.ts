@@ -23,6 +23,7 @@ import type { Guidance } from './guides.ts'
 import { roadServiceAnswers, roadServices } from './road-services.ts'
 import { mobilityGuides } from './mobility-guides.ts'
 import { definingBicycles, mobilityAnswers, separateMotor } from '../router/mobility.ts'
+import { passingGuides, passingInformation } from './passing-guides.ts'
 import { movementGuides, signalInformation } from './manoeuvre-guides.ts'
 import { manoeuvreRequests } from '../router/manoeuvres.ts'
 import { cyclePractice } from './cycle-practice.ts'
@@ -96,6 +97,7 @@ export const roadAdvice = {
   ...trafficBackground,
   ...mobilityGuides,
   ...cyclePractice,
+  ...passingGuides,
   ...movementGuides,
   ...bicycleGuides,
   'bike-lane': {
@@ -351,6 +353,7 @@ export function roadAnswers(q: string): Set<RoadGuideKey> {
   signAnswers(q, add)
   if (!separateMotor(q) || /^(?:普通)?自転車(?:が|は|も|って).{0,18}(?:原動機付自転車|原付)/.test(q))
     practiceAnswers(q, add)
+  for (const key of passingInformation(q)) add(key)
   for (const key of signalInformation(q)) add(key)
   const moves = manoeuvreRequests(q)
   if (

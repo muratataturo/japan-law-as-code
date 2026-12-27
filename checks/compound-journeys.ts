@@ -1,3 +1,4 @@
+import { passingJourneys } from './passing-consult.ts'
 import { movementJourneys } from './manoeuvre-consult.ts'
 import { reliefJourneys } from './pension-relief-consult.ts'
 import { lossJourneys } from './loss-consult.ts'
@@ -22,6 +23,7 @@ export type Journey = {
 export const journeys: Journey[] = [
   ...lossJourneys,
   ...reliefJourneys,
+  ...passingJourneys,
   ...movementJourneys,
   ...feeJourneys,
   {

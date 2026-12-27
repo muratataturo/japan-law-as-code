@@ -44,8 +44,15 @@ const follower = /前(?:方)?の?(?:車(?!線)|クルマ)|先行車|前走車|�
 const obstruct = /妨げ|邪魔|じゃま|妨害|譲|ゆず|入れ(?:て|る|な|ない)|割り?込ま|優先|待つ|進ませ|応じる|拒ん/
 const allow =
   /でき|出来|して[もは]?いい|して[もは]?良|して[もは]?よい|大丈夫|だめ|ダメ|侵入|かまわない|違反|禁止|可能|認め|許さ|越え|跨|またい|しても平気|可否|ルール|やって[もは]?いい|規制|できな|急(?:な|に|ブレーキ)|通れ|通行でき/
+export function nonMotorDriver(s: string) {
+  const driver = s.replace(
+    /(?:一般原動機付自転車|一般原付|軽車両|特定小型原付|自転車|路面電車)(?=を追い?[越こ](?!され))/g,
+    '前車',
+  )
+  return nonMotor.test(driver)
+}
 export function ordinarySignal(s: string) {
-  return !nonMotor.test(s) && !outside.test(s) && !/(?:違反|罰|点数|手続き)(?:が|は)?いくら/.test(s)
+  return !nonMotorDriver(s) && !outside.test(s) && !/(?:違反|罰|点数|手続き)(?:が|は)?いくら/.test(s)
 }
 export function timingOnly(q: string) {
   return stopOnly.test(q) && !/(何秒前|手前|いつから|何m前|出すタイミング)/.test(q)
@@ -82,6 +89,13 @@ export function manoeuvreRequests(raw: string) {
     }
   }
   const signal = indicator.test(q)
+  if (
+    signal &&
+    /追い?[越こ]し?(?:車線|レーン|を|[しすせそ]|た|時|で)/.test(q) &&
+    !/追い?越され|追い?越してもら|追い?[抜ぬ]|車両の故障|前(?:の車|車)の(?:合図|ウ[ィイ]ンカ)/.test(q) &&
+    !timingOnly(q)
+  )
+    add('siglane', indicator)
   const ring =
     circleWord.test(q) && !/環状交差点(?:の)?(?:設計|設置|工事|導入|歴史|費用|場所|数|信号機)/.test(q)
   const turning = turnWord.test(q)
@@ -204,5 +218,27 @@ export function manoeuvreRequests(raw: string) {
             /指定通行区分|どこに|どっちに|どの車線|どう走|通行区分/.test(q)))))
   )
     add('turnpath', circleWord, parkingTurn, turnWord, /指定通行区分|通行区分|[右左]折専用(?:車線|レーン)/)
+  if (/追い?[越こ]|追い?抜/.test(q)) {
+    // Words describing the forward vehicle cannot stand for the driver's
+    // own intent or make the distance to a junction a turn-signal question.
+    const frontTurn =
+      /(?:右折(?:のため|するため)(?:に)?(?:すでに|既に)?(?:道路の)?(?:中央|右側端|右側|右)に(?:既に|すでに)?寄(?:ってい(?:る|ます)|った|り終えた|ろうとしてい(?:る|ます))(?:(?:普通|乗用|軽自動|自動)?車)|(?:前車|前の車|前方の車)(?:が|は)右折(?:のため|するため|しよう)|右折待ちの車)/
+    if (
+      frontTurn.test(q) &&
+      !/(?:こっち|こちら|私は|自分は|自車は|自分も|私も)(?:も)?(?:左折|右折)|左折するとき|私の右折/.test(q)
+    ) {
+      result.delete('sigturn')
+      result.delete('turnpath')
+    }
+    if (/追い?越し?(?:車線|レーン)/.test(q) && !turning && !ring) result.delete('turnpath')
+    if (
+      /中央線|センターライン|はみ出し/.test(q) &&
+      result.has('siglane') &&
+      !/(?:同じ方向|車線の間|境界|進路変更禁止|車線変更禁止|車線変更は|進路変更は|車線変更(?:して|できる)|進路変更(?:して|できる)|車線を変えて|後続車|車線変更と|進路変更と)/.test(
+        q,
+      )
+    )
+      result.delete('lanechange')
+  }
   return result
 }

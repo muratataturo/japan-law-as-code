@@ -6510,4 +6510,171 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 道路交通法の追越し。距離・幅員は cm。0 の結果は個別確認を表す。
+-- 法2条の動作 0 進路を変えて前に出る、1 変えず前に出る、2 並ぶだけ。
+def passingAction (a : Nat) : Nat := if a < 3 then a+1 else 0
+
+-- 場所 p は交差点・踏切・横断歩道等・トンネル・標識等・曲がり角・上りの頂上・急な下りの順。
+-- 相手 t は自動車等、小型・軽車両、不明。e は交差点の優先道路の根拠かトンネルの通行帯。
+-- p+1 は当該場所で禁止。9 は車種の除外、10 は距離外、11 は優先道路、12 は通行帯あり。
+def passingPlace (p t d e : Nat) : Nat :=
+  if 8 ≤ p ∨ 2 ≤ t then 0
+  else if t = 1 then 9
+  else if p ≤ 2 then
+    if 3000 < d then 10
+    else if p = 0 then
+      if e ≤ 1 then 11 else if e = 2 then 1 else 0
+    else p+1
+  else if p = 3 then
+    if e = 0 then 12 else if e = 1 then 4 else 0
+  else p+1
+
+-- 左側部分の幅員 w。m は禁止・禁止なし、v は見える・見えない、r は妨げなし・おそれあり。
+-- 1〜4 は順に標示等、幅員、見通し、妨害。5 は法17条5項4号の条件に限った該当。
+def passingCentre (m w v r : Nat) : Nat :=
+  if m = 0 then 1 else if m ≠ 1 then 0
+  else if 600 ≤ w then 2
+  else if v = 1 then 3 else if v ≠ 0 then 0
+  else if r = 1 then 4 else if r = 0 then 5 else 0
+
+-- 他車・右折で寄った後・寄ろうとする前・路面電車・左端の軌道。結果は右、左、例外。
+def passingSide (p : Nat) : Nat :=
+  if p = 0 then 1 else if p = 1 ∨ p = 3 then 2 else if p = 4 then 3 else 0
+
+-- 二重追越しは前車が追い越す相手で分類。開始禁止・相手が対象外・前車が追越しをしない。
+def passingDouble (t : Nat) : Nat :=
+  if t < 2 then 1 else if t < 4 then 2 else if t = 4 then 3 else 0
+
+-- b は2本・3本以上・別指定など、a は追越し開始・終了・通常走行、s は低速による妨害。
+-- 結果は直近右、左、低速のため左、最も右以外の順。
+def passingBand (b a s : Nat) : Nat :=
+  if b ≥ 2 ∨ a ≥ 3 then 0 else if a = 0 then 1
+  else if b = 0 then 2 else if s = 0 then 3 else if s = 1 then 4 else 0
+
+theorem passing_action_exact (a : Nat) : passingAction a = 1 ↔ a = 0 := by
+  unfold passingAction
+  split <;> omega
+theorem passing_action_distinct : passingAction 1 = 2 ∧ passingAction 2 = 3 := by decide
+theorem passing_action_hold (a : Nat) : passingAction a = 0 ↔ 3 ≤ a := by
+  unfold passingAction
+  split <;> omega
+
+theorem passing_place_unknown (p t d e : Nat) (h : 8 ≤ p ∨ 2 ≤ t) :
+    passingPlace p t d e = 0 := by simp [passingPlace, h]
+theorem passing_place_small (p d e : Nat) (h : p < 8) :
+    passingPlace p 1 d e = 9 := by simp [passingPlace, Nat.not_le.mpr h]
+theorem passing_small_exact (p t d e : Nat) :
+    passingPlace p t d e = 9 ↔ p < 8 ∧ t = 1 := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_far_exact (p t d e : Nat) :
+    passingPlace p t d e = 10 ↔ p ≤ 2 ∧ t = 0 ∧ 3000 < d := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_junction_exact (d : Nat) :
+    passingPlace 0 0 d 2 = 1 ↔ d ≤ 3000 := by
+  simp [passingPlace]
+theorem passing_priority_exact (p t d e : Nat) :
+    passingPlace p t d e = 11 ↔ p = 0 ∧ t = 0 ∧ d ≤ 3000 ∧ e ≤ 1 := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_junction_hold (d e : Nat) (h : d ≤ 3000) (k : e ≥ 3) :
+    passingPlace 0 0 d e = 0 := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_rail_exact (d e : Nat) :
+    passingPlace 1 0 d e = 2 ↔ d ≤ 3000 := by simp [passingPlace]
+theorem passing_cross_exact (d e : Nat) :
+    passingPlace 2 0 d e = 3 ↔ d ≤ 3000 := by simp [passingPlace]
+theorem passing_sites_separate (j c e : Nat) (h : j ≤ 3000) (k : c ≤ 3000) (u : e ≤ 1) :
+    passingPlace 0 0 j e = 11 ∧ passingPlace 2 0 c e = 3 := by
+  exact ⟨(passing_priority_exact ..).mpr (by omega), (passing_cross_exact ..).mpr k⟩
+theorem passing_nearer (p d d' e : Nat) (h : d' ≤ d)
+    (a : 1 ≤ passingPlace p 0 d e) (b : passingPlace p 0 d e ≤ 8) :
+    passingPlace p 0 d' e = passingPlace p 0 d e := by
+  by_cases k : d ≤ 3000
+  · simp [passingPlace, Nat.not_lt.mpr k, Nat.not_lt.mpr (Nat.le_trans h k)]
+  · have m : 2 < p := by
+      have y := (passing_far_exact p 0 d e)
+      omega
+    simp [passingPlace, Nat.not_le.mpr m]
+theorem passing_tunnel_exact (d e : Nat) :
+    passingPlace 3 0 d e = 4 ↔ e = 1 := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_tunnel_bands (d : Nat) :
+    passingPlace 3 0 d 0 = 12 ∧ passingPlace 3 0 d 2 = 0 := by simp [passingPlace]
+theorem passing_fixed_sites (p d e : Nat) (h : 4 ≤ p) (k : p < 8) :
+    passingPlace p 0 d e = p+1 := by
+  unfold passingPlace
+  repeat' first | split | omega
+theorem passing_place_range (p t d e : Nat) : passingPlace p t d e ≤ 12 := by
+  unfold passingPlace
+  repeat' first | split | omega
+
+theorem passing_centre_mark (w v r : Nat) : passingCentre 0 w v r = 1 := by rfl
+theorem passing_centre_unknown (m w v r : Nat) (h : 2 ≤ m) :
+    passingCentre m w v r = 0 := by
+  unfold passingCentre
+  repeat' first | split | omega
+theorem passing_centre_width (w v r : Nat) :
+    passingCentre 1 w v r = 2 ↔ 600 ≤ w := by
+  unfold passingCentre
+  repeat' first | split | omega
+theorem passing_centre_hidden (w r : Nat) (h : w < 600) :
+    passingCentre 1 w 1 r = 3 := by simp [passingCentre, Nat.not_le.mpr h]
+theorem passing_centre_risk (w : Nat) (h : w < 600) :
+    passingCentre 1 w 0 1 = 4 := by simp [passingCentre, Nat.not_le.mpr h]
+theorem passing_centre_exact (m w v r : Nat) :
+    passingCentre m w v r = 5 ↔ m = 1 ∧ w < 600 ∧ v = 0 ∧ r = 0 := by
+  unfold passingCentre
+  repeat' first | split | omega
+theorem passing_centre_review (w : Nat) (h : w < 600) :
+    passingCentre 1 w 2 0 = 0 ∧ passingCentre 1 w 0 2 = 0 := by
+  simp [passingCentre, Nat.not_le.mpr h]
+theorem passing_centre_edge : passingCentre 1 599 0 0 = 5 ∧ passingCentre 1 600 0 0 = 2 := by decide
+
+theorem passing_right_exact (p : Nat) : passingSide p = 1 ↔ p = 0 := by
+  unfold passingSide
+  repeat' first | split | omega
+theorem passing_left_exact (p : Nat) : passingSide p = 2 ↔ p = 1 ∨ p = 3 := by
+  unfold passingSide
+  repeat' first | split | omega
+theorem passing_side_unknown (p : Nat) : passingSide p = 0 ↔ p = 2 ∨ 5 ≤ p := by
+  unfold passingSide
+  repeat' first | split | omega
+theorem passing_tram_edge (p : Nat) : passingSide p = 3 ↔ p = 4 := by
+  unfold passingSide
+  repeat' first | split | omega
+
+theorem passing_double_exact (t : Nat) : passingDouble t = 1 ↔ t ≤ 1 := by
+  unfold passingDouble
+  repeat' first | split | omega
+theorem passing_double_type (t : Nat) : passingDouble t = 2 ↔ t = 2 ∨ t = 3 := by
+  unfold passingDouble
+  repeat' first | split | omega
+theorem passing_double_other : passingDouble 4 = 3 ∧ passingDouble 5 = 0 := by decide
+
+theorem passing_band_next (b a s : Nat) :
+    passingBand b a s = 1 ↔ b ≤ 1 ∧ a = 0 := by
+  unfold passingBand
+  repeat' first | split | omega
+theorem passing_band_left (a s : Nat) : passingBand 0 a s = 2 ↔ a = 1 ∨ a = 2 := by
+  unfold passingBand
+  repeat' first | split | omega
+theorem passing_band_slow (b a s : Nat) :
+    passingBand b a s = 3 ↔ b = 1 ∧ (a = 1 ∨ a = 2) ∧ s = 0 := by
+  unfold passingBand
+  repeat' first | split | omega
+theorem passing_band_except (b a s : Nat) :
+    passingBand b a s = 4 ↔ b = 1 ∧ (a = 1 ∨ a = 2) ∧ s = 1 := by
+  unfold passingBand
+  repeat' first | split | omega
+theorem passing_band_hold (b a s : Nat) (h : 2 ≤ b ∨ 3 ≤ a) :
+    passingBand b a s = 0 := by
+  unfold passingBand
+  repeat' first | split | omega
+theorem passing_band_return (b s : Nat) : passingBand b 1 s = passingBand b 2 s := by
+  simp [passingBand]
+
 end JapanLaw

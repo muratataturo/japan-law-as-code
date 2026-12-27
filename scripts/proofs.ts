@@ -1665,6 +1665,69 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'passkind': {
+      equal(raw.length, 2)
+      const d = decide(kind, { passAction: ['move', 'along', 'beside', 'other'][x] })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.kind, [undefined, 'pass', 'along', 'beside'][y])
+      break
+    }
+    case 'passzone': {
+      equal(raw.length, 5)
+      const sites = ['junction', 'rail', 'cross', 'tunnel', 'sign', 'corner', 'crest', 'down', 'other']
+      const f: Facts = { passPlace: sites[x] }
+      if (x !== 8) f.passTarget = ['motor', 'small', 'other'][y]
+      if (!y && x <= 2) {
+        f.passDistance = z
+        if (!x && z <= 3000) f.passPriority = ['designated', 'through', 'ordinary', 'other'][u]
+      }
+      if (!y && x === 3) f.tunnelBands = ['present', 'absent', 'other'][u]
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : v <= 8 ? 'unmet' : 'calculated')
+      equal(d.values.zone, [undefined, ...sites.slice(0, 8), 'small', 'far', 'priority', 'bands'][v])
+      break
+    }
+    case 'passcentre': {
+      equal(raw.length, 5)
+      const f: Facts = { centreMark: ['forbid', 'free', 'other'][x] }
+      if (x === 1) {
+        f.leftWidth = y
+        if (y < 600) {
+          f.passView = ['visible', 'hidden', 'other'][z]
+          if (!z) f.passConflict = ['clear', 'risk', 'other'][u]
+        }
+      }
+      const d = decide(kind, f)
+      equal(d.status, v === 0 ? 'review' : v === 5 ? 'calculated' : 'unmet')
+      equal(d.values.centre, [undefined, 'mark', 'width', 'view', 'risk', 'narrow'][v])
+      break
+    }
+    case 'passside': {
+      equal(raw.length, 2)
+      const d = decide(kind, {
+        frontPosition: ['ordinary', 'positioned', 'moving', 'tram', 'edge', 'other'][x],
+      })
+      equal(d.status, y ? 'calculated' : 'review')
+      equal(d.values.side, [undefined, 'right', 'left', 'exception'][y])
+      break
+    }
+    case 'passdouble': {
+      equal(raw.length, 2)
+      const d = decide(kind, { doubleTarget: ['car', 'trolley', 'cycle', 'moped', 'none', 'other'][x] })
+      equal(d.status, !y ? 'review' : y === 1 ? 'unmet' : 'calculated')
+      equal(d.values.double, [undefined, 'blocked', 'type', 'none'][y])
+      break
+    }
+    case 'passkeep': {
+      equal(raw.length, 4)
+      const f: Facts = { passBands: ['two', 'many', 'special', 'other'][x] }
+      if (x < 2) f.bandAction = ['start', 'finish', 'cruise', 'other'][y]
+      if (x === 1 && (y === 1 || y === 2)) f.slowBlock = ['yes', 'no', 'other'][z]
+      const d = decide(kind, f)
+      equal(d.status, u ? 'calculated' : 'review')
+      equal(d.values.band, [undefined, 'next', 'left', 'slow', 'except'][u])
+      break
+    }
     case 'sigturn': {
       equal(raw.length, 4)
       const d = decide(kind, { indicatorTurn: ['left', 'right', 'outLeft', 'outRight', 'uturn', 'other'][x] })
@@ -3843,6 +3906,12 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.passkind, 4)
+  assert.equal(counts.passzone, 3 * 100001 + 3 * 3001 + 16 + 3 + 4 + 1)
+  assert.equal(counts.passcentre, 10000 + 599 * 4 + 2)
+  assert.equal(counts.passside, 6)
+  assert.equal(counts.passdouble, 6)
+  assert.equal(counts.passkeep, 14)
   assert.equal(counts.sigturn, 6)
   assert.equal(counts.siglane, 4)
   assert.equal(counts.siground, 4)

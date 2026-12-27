@@ -80,7 +80,9 @@ export function roadTopics(s: string, topics: Map<string, string>, notices: stri
   if (
     requests.has('crossblind') &&
     parkedAtCrossing.test(s) &&
-    !dutyClauses(s).some((q) => !parkedAtCrossing.test(q) && /駐車|停車|停め|駐停車/.test(q))
+    !dutyClauses(s.replace(/。(?:その)?(?=追い?[越抜])/g, '、')).some(
+      (q) => !parkedAtCrossing.test(q) && /駐車|停車|停め|駐停車/.test(q),
+    )
   )
     topics.delete('nostop')
   if (requests.has('stopline') && bicycleOnFoot(s).push) notices.push(pushingNotice)

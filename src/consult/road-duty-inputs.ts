@@ -44,6 +44,7 @@ export function dutyFacts(
     return {}
   const f: Facts = {}
   if (id === 'crosspass') {
+    if (/交差点|踏切|踏み切り/.test(q) && /横断歩道|自転車横断帯/.test(q)) return {}
     const numbers = [
       ...q.matchAll(
         /(?<![.,+\-\d])(\d{1,6}(?:\.\d{1,2})?(?:cm|センチ(?:メートル)?|m|メートル)(?:\d{1,2}(?:cm|センチ(?:メートル)?))?)(?![\d.a-z])/gi,

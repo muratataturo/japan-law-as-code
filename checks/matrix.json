@@ -1,17 +1,17 @@
 {
-  "engineId": "d4aee5a57a7d3a7fc4d7804ee4e62ea032b4dceaf27baf62e6848e7e88662985",
-  "overall": 12836940,
+  "engineId": "e573bb194429160dc9614ccaef13d23c5a58c2256378a2131237a4f067940864",
+  "overall": 13182756,
   "counts": {
-    "unmet": 3013160,
+    "unmet": 3032770,
     "met": 3640774,
-    "review": 540968,
-    "missing": 31869,
-    "invalid": 367980,
-    "calculated": 5242189
+    "review": 545188,
+    "missing": 36106,
+    "invalid": 388101,
+    "calculated": 5539817
   },
-  "examples": 4238,
-  "exampleDigest": "866de5187eba82e39a79a6fb04dbc281483efc38f80bb2ec6dbb043080c146ec",
-  "scenariosHash": "326c01bfd29f4987a5d9e1e73d19acc13fe303387f9b73c323c87f47f85d1d52",
+  "examples": 4391,
+  "exampleDigest": "ee0c51b567789d0846198fe44ef00cf50dfd1c80d190e0361da889f9ca00e33b",
+  "scenariosHash": "b69d39a5e9f28499190cb73cce0e5c7abff9d51efb6eb9f4d76c807a62a0478d",
   "results": [
     {
       "rule": "wage",
@@ -4981,6 +4981,189 @@
         "pension.90.1",
         "pension.90_3.1",
         "pension.91.1"
+      ]
+    },
+    {
+      "rule": "passkind",
+      "source": "checks/passing.ts",
+      "method": "法2条の追越しの定義。進路の変更と前方に出る動作を区別。",
+      "rows": 10,
+      "counts": {
+        "calculated": 3,
+        "review": 1,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 4,
+        "missing": 5,
+        "invalid": 6
+      },
+      "sequenceHash": "33ee47d02da1fd63235173e6d57d02d878e7187d9c45e1aa55eabf8c80c77024",
+      "refs": [
+        "traffic.2.1",
+        "traffic.26_2.3",
+        "traffic.28.4",
+        "traffic.29.1",
+        "traffic.30.1",
+        "traffic.38.2",
+        "traffic.38.3",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passzone",
+      "source": "checks/passing.ts",
+      "method": "交差点・踏切・横断歩道等の0〜1,000mを全て1cm刻みで照合。優先道路の根拠、車種の除外、トンネルの車両通行帯、古い条件を別に検査。",
+      "rows": 312114,
+      "counts": {
+        "missing": 3019,
+        "calculated": 297011,
+        "review": 3011,
+        "invalid": 65,
+        "unmet": 9008
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 2,
+        "review": 3,
+        "invalid": 4,
+        "unmet": 8
+      },
+      "sequenceHash": "863a989add7531a481ebe827fae11b07d5e12a5a23873c920246b7bed0db7573",
+      "refs": [
+        "traffic.17.4",
+        "traffic.17.5",
+        "traffic.18.1",
+        "traffic.2.1",
+        "traffic.20.3",
+        "traffic.26_2.3",
+        "traffic.28.4",
+        "traffic.30.1",
+        "traffic.36.2",
+        "traffic.38.2",
+        "traffic.38.3",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passcentre",
+      "source": "checks/passing.ts",
+      "method": "左側部分1〜10,000cmで法17条5項4号を照合。自分側の規制、6m未満、見通し、反対方向の交通、無関係な追加入力の扱い。",
+      "rows": 33617,
+      "counts": {
+        "missing": 1204,
+        "review": 1199,
+        "unmet": 10600,
+        "invalid": 20015,
+        "calculated": 599
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "review": 2,
+        "unmet": 3,
+        "invalid": 5,
+        "calculated": 15
+      },
+      "sequenceHash": "e3c96c5735e6d8f988652dcec52db3b4a5cb13fd0f0ce80119813d9a623f83d2",
+      "refs": [
+        "traffic.17.4",
+        "traffic.17.5",
+        "traffic.2.1",
+        "traffic.26_2.3",
+        "traffic.28.4",
+        "traffic.30.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passside",
+      "source": "checks/passing.ts",
+      "method": "前車が右折のため寄った後と移動前を区別。路面電車の左端の軌道の例外だけから逆側を許可しない。",
+      "rows": 12,
+      "counts": {
+        "calculated": 4,
+        "review": 2,
+        "missing": 2,
+        "invalid": 4
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 3,
+        "missing": 7,
+        "invalid": 8
+      },
+      "sequenceHash": "34bffc82e11884d30de9fb67654fcd8c794d947414a681fcc0c20c71b796cebe",
+      "refs": [
+        "traffic.25.2",
+        "traffic.25.3",
+        "traffic.28.1",
+        "traffic.28.2",
+        "traffic.28.3",
+        "traffic.28.4",
+        "traffic.31.1",
+        "traffic.34.2",
+        "traffic.34.4",
+        "traffic.34.6",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passdouble",
+      "source": "checks/passing.ts",
+      "method": "前車が追い越す相手で二重追越しの開始禁止を照合。前車の相手が原付・軽車両のときと不明を区別。",
+      "rows": 12,
+      "counts": {
+        "unmet": 2,
+        "calculated": 3,
+        "review": 1,
+        "invalid": 4,
+        "missing": 2
+      },
+      "firstByStatus": {
+        "unmet": 1,
+        "calculated": 3,
+        "review": 6,
+        "invalid": 7,
+        "missing": 8
+      },
+      "sequenceHash": "fcae5e1f0465b646cbc2b9037d0ae24df1cb45f58ae3bb746bbd84e109e90537",
+      "refs": [
+        "traffic.2.1",
+        "traffic.28.1",
+        "traffic.28.4",
+        "traffic.29.1",
+        "traffic.70.1"
+      ]
+    },
+    {
+      "rule": "passkeep",
+      "source": "checks/passing.ts",
+      "method": "通行帯数・指定、追越しの前後、遅い速度による妨害と未確定の組合せ。通行帯の条件を変えた際に無効となる欄も検査。",
+      "rows": 51,
+      "counts": {
+        "missing": 8,
+        "calculated": 8,
+        "review": 6,
+        "invalid": 29
+      },
+      "firstByStatus": {
+        "missing": 1,
+        "calculated": 3,
+        "review": 4,
+        "invalid": 5
+      },
+      "sequenceHash": "d1fdb0df847e6095dbccf60798f647e6116085e37926657905a1fad348062a14",
+      "refs": [
+        "traffic.2.1",
+        "traffic.20.1",
+        "traffic.20.2",
+        "traffic.20.3",
+        "traffic.26_2.2",
+        "traffic.26_2.3",
+        "traffic.28.4",
+        "trafficOrder.9.1"
       ]
     },
     {
@@ -9975,7 +10158,7 @@
         "missing": 400005,
         "invalid": 400006
       },
-      "sequenceHash": "77e58086810741facc6a8fd1f9f30a9241f1b47f8c1805c1318ab0916b8cbd5c",
+      "sequenceHash": "77ca77d7166d736263407901a0de84b9ee66b84534aaa691a20a03abfe3e26d2",
       "refs": [
         "traffic.2.1",
         "traffic.30.1",

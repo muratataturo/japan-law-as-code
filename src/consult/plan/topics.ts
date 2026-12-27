@@ -50,6 +50,7 @@ import { route } from '../../router/index.ts'
 import { taxList } from '../../router/tax-list.ts'
 import { collectionIds } from '../../router/collection.ts'
 import { garageIds, garageRequests } from '../../router/garage.ts'
+import { passingIds, passingRequests } from '../../router/passing.ts'
 import { manoeuvreIds, manoeuvreRequests, parkingTurn } from '../../router/manoeuvres.ts'
 import { roadsideIds, roadsideRequests } from '../../router/roadside.ts'
 import { cargoIds, cargoRequests } from '../../router/cargo.ts'
@@ -407,7 +408,30 @@ export function topicsFor(question: string): Intake {
     if (hit) topics.set(id, hit)
     else if (topics.delete(id)) withheld.push(id)
   }
+  const pass = passingRequests(s)
+  for (const id of passingIds) {
+    const hit = pass.get(id)
+    if (hit) topics.set(id, hit)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const movements = manoeuvreRequests(s)
+  if (pass.has('passzone')) {
+    const cross = s.match(/横断歩道|自転車横断帯/)?.[0]
+    if (
+      cross &&
+      /交差点|踏切|踏み切り|十字路/.test(s) &&
+      !/駐車|停車|(?<!一般原動機付)自転車を|軽車両を|(?<!一般)原付を|横断歩道を過ぎた|横断歩道の先|横断歩道のない|横断歩道はない|自転車横断帯はない/.test(
+        s,
+      ) &&
+      !topics.has('crosspass')
+    )
+      topics.set('crosspass', cross)
+    if (
+      /(?:車線|進路)変更と追い?越|追い?越しと(?:車線|進路)変更/.test(s) &&
+      /それぞれ|違い|禁止|規制|できる/.test(s)
+    )
+      movements.set('lanechange', s.match(/(?:車線|進路)変更/)![0])
+  }
   if (
     movements.has('laneassist') &&
     topics.has('hardbrake') &&

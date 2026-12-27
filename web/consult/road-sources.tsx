@@ -7,6 +7,30 @@ import './road-sources.css'
 // cite the general rule before the relevant paragraph appears.
 function anchor(d: Decision) {
   switch (d.rule) {
+    case 'passkind':
+      return 'traffic.2.1'
+    case 'passdouble':
+      return 'traffic.29.1'
+    case 'passzone':
+      return d.values.zone === 'priority' ? 'traffic.36.2' : 'traffic.30.1'
+    case 'passcentre':
+      return 'traffic.17.5'
+    case 'crosspass':
+      return d.steps.some((s) => s.label === '追越し目的の進路変更・側方通過')
+        ? 'traffic.30.1'
+        : 'traffic.38.3'
+    case 'passkeep':
+      return ['slow', 'except'].includes(String(d.values.band))
+        ? 'trafficOrder.9.1'
+        : d.values.band === 'next'
+          ? 'traffic.20.3'
+          : 'traffic.20.1'
+    case 'passside':
+      return d.refs.includes('traffic.28.3')
+        ? 'traffic.28.3'
+        : d.values.side === 'left'
+          ? 'traffic.28.2'
+          : 'traffic.28.1'
     case 'siglamp':
       return d.values.moment === 'exit' ? 'trafficOrder.21.2' : 'trafficOrder.21.1'
     case 'siglane':

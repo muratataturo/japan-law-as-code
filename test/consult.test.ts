@@ -127,7 +127,7 @@ test('入力例から回答する全経路で、元の判定と一致するか�
         )
         assert.deepEqual(walk.facts, Object.fromEntries(asked.map((k) => [k, e.facts[k]])), e.id)
         const live = progress(walk)
-        assert.equal(live.stage, 'ready', e.id)
+        assert.equal(live.stage, stale.status === 'review' ? 'review' : 'ready', e.id)
         assert.equal(live.decision.status, stale.status, e.id)
         assert.deepEqual(live.decision.values, stale.values, e.id)
         continue

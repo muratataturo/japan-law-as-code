@@ -65,7 +65,6 @@ test('支払・設置費・位置検索・別の主体・横断歩道を通過�
     '一時停止を無視したら減点は何点？',
     '止まれの標識の設置基準を教えて',
     '自動運転機能で止まれの標識を検出する方法は？',
-    '交差点で追い越しを禁止している範囲は？',
     '高速道路は徐行の義務がありますか？',
     '交差点でどちらが優先かを確認する信号の設置費用はいくら？',
     '交差点で右から来た車の優先関係について過失割合を知りたい',
@@ -86,9 +85,10 @@ test('支払・設置費・位置検索・別の主体・横断歩道を通過�
     '2026年3月の自転車との距離、車が自転車の右側を通過する時の間隔は？',
   ]
   assert.deepEqual(observe('歩行者は赤信号でも横断歩道を渡れる？').selected, ['lightphase'])
-  assert.equal(negatives.length, 56)
+  assert.deepEqual(observe('交差点で追い越しを禁止している範囲は？').selected, ['passzone'])
+  assert.equal(negatives.length, 55)
   for (const q of negatives) assert.deepEqual(observe(q).selected, [], q)
-  for (const i of [6, 24, 26, 27, 44, 46])
+  for (const i of [6, 24, 26, 27, 43, 45])
     assert.deepEqual(
       guidesFor(negatives[i]).filter((g) => ['road-crossing', 'bike-strip', 'bike-passing'].includes(g.id)),
       [],
