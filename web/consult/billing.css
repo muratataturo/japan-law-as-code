@@ -209,3 +209,31 @@
     print-color-adjust: exact;
   }
 }
+.nhi-path {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(218px, 100%), 1fr));
+  gap: 9px;
+}
+.nhi-path button {
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #fff;
+  color: var(--visit-tone);
+  padding: 13px;
+  border: 1px solid var(--visit-line);
+  border-radius: 12px;
+  line-height: 1.55;
+}
+.nhi-path small {
+  display: block;
+  color: var(--visit-note);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.nhi-path button:hover {
+  border-color: var(--visit-tone);
+  background: var(--visit-tint);
+}

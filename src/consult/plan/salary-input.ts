@@ -1,3 +1,4 @@
+import { separateFeeYear } from '../taito-inputs.ts'
 import { pensionPeriod } from '../../router/collection.ts'
 import { salarySubject } from './context-goals.ts'
 import { partTimeEstimate, residentTax, separateTaxRequests } from './tax-questions.ts'
@@ -100,6 +101,16 @@ export const studentSource = 'https://www.nta.go.jp/taxes/shiraberu/taxanswer/sh
 const investments =
   /ストック[・ー]?オプション|株式報酬|譲渡益|売却益|暗号資産|仮想通貨|投資信託|NISA|株(?:式)?(?:の)?(?:売買|売却|取引|投資|利益|損益|配当)|株(?:式)?で(?:[\d,〇零一二三四五六七八九十百千]+[万円億]|プラス|マイナス|儲|もうけ|損|利益|稼)|配当所得|譲渡所得|RSU(?![A-Za-z])/i
 const rent = /家賃収入|賃貸収入|不動産収入|賃料収入|不動産所得/
+// An amount can be used only for the year the tax calculator supports.
+// Keep unrelated dates in other questions, e.g. dates of licence issue,
+// distinct from income years. Guard insurance as well as gross salary.
+const otherIncomeYear =
+  /(?:19\d\d|20(?!26)\d\d|令和(?!0?8年|八年)(?:元|\d+|[一二三四五六七八九十]+)|平成(?:元|\d+))年(?!\d{1,2}月\d{1,2}日)/
+function datedElsewhere(s: string) {
+  if (!otherIncomeYear.test(s)) return false
+  const cleaned = s.replace(/(?:2027|令和(?:9|九))年度の(?:個人)?住民税/g, '翌年度の地域の税')
+  return otherIncomeYear.test(cleaned)
+}
 const otherYear =
   /(?:来年|翌年|昨年|前年|去年)(?:度)?(?:に|は|の)?(?:年収)?[\d,〇零一二三四五六七八九十百千]+[万億円]/
 // Do not merge another person's contribution, a monthly alternative or an
@@ -109,7 +120,10 @@ const uncertainInsurance =
 // A separate question about the definition of a non-taxable household
 // does not turn an explicitly labelled personal salary into joint income.
 function salaryContext(text: string) {
-  const s = salarySubject(text)
+  const s = salarySubject(separateFeeYear(text)).replace(
+    /([万億円])([、,])(?=(?:2026年|令和(?:8|八)年)(?:分)?(?:の|にかかる)?(?:税金|所得税|住民税|税額))/,
+    '$1。',
+  )
   if (!/給与年収|給与収入|給与年額|年間の?給与|(?:私|本人|自分)の年収/.test(s)) return s
   return s
     .split(/([。!?;])/)
@@ -257,20 +271,24 @@ function salaryMentions(s: string) {
 }
 
 export function salaryWarnings(text: string) {
-  const s = text.normalize('NFKC').replace(/\s/g, '')
+  const s = separateFeeYear(text.normalize('NFKC').replace(/\s/g, '')).replace(
+    /([万億円])([、,])(?=(?:2026年|令和(?:8|八)年)(?:分)?(?:の|にかかる)?(?:税金|所得税|住民税|税額))/,
+    '$1。',
+  )
   const notices = salaryScopeWarnings(text)
   if (/ふるさと納税/.test(s)) notices.push('ふるさと納税の上限額や寄附による控除額は計算できません。')
   if (salaryPair(text) === undefined && (salaryMentions(s) > 1 || multipleAmounts(s)))
     notices.push('年収に複数の候補があります。まず一つの年収を選び、結果から別の年収とも比較できます。')
   if (/月給|月収|毎月[0-9,千百万]|月々[0-9,千百万]|月額[0-9,千百万]/.test(s) && !annual.test(s))
     notices.push('月額を12倍せず、賞与などを含めた年間の支払金額を確認します。')
+  const insuranceText = s.replaceAll(/国民健康保険(?:の?保険料|料)?|国保の保険料/g, '国保料')
   const paperOnly =
     /(?:資格)?(?:取得|喪失|転勤|加入)届|離職証明書/.test(s) &&
     !/保険料|社保料|社会保険(?:は|の|を|も)?(?:金額|いくら|試算|計算|内訳|負担)|天引|手取り/.test(s)
   if (
     !paperOnly &&
     /社会保険(?:料)?(?!料?控除)|社保(?!料?控除)|保険料(?:は|も|を|と)?(?:いくら|計算|教え)|年金保険料|健康保険|厚生年金|介護保険|雇用保険|社保(?:料)?(?:は|も|を)?いくら/.test(
-      s,
+      insuranceText,
     )
   )
     notices.push('給与の試算では保険料そのものの算出は対象外です。負担した額を所得控除として入力できます。')
@@ -323,7 +341,7 @@ export function salaryFacts(text: string): Facts {
     )
   )
     return {}
-  if (multipleAmounts(s) || salaryPair(text)) return {}
+  if (datedElsewhere(s) || multipleAmounts(s) || salaryPair(text)) return {}
   const facts: Facts = {}
   if (
     !/(?:娘|息子|子供|子ども|父|母|夫|妻|配偶者|彼女|友人)の(?:パート|(?:アル)?バイト)/.test(s) &&
@@ -332,6 +350,9 @@ export function salaryFacts(text: string): Facts {
       (/給与|給料|会社員|サラリーマン|勤務先|パート|アルバイト/.test(s) &&
         !/年金|事業|不動産|家賃|配当|株|贈与/.test(s))) &&
     !otherYear.test(s) &&
+    !/(?:20(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|\d+|[一二三四五六七八九十]+)年)(?:分|中)?(?:の|は|に)?(?:給与年収|給与収入|額面年収|年間給与|年収|年俸)|(?:給与年収|給与収入|額面年収|年間給与|年収|年俸)(?:は|が|の)?(?:20(?!26)\d{2}年|令和(?!0?8年|八年)(?:元|\d+|[一二三四五六七八九十]+)年)/.test(
+      s,
+    ) &&
     salaryMentions(s) === 1 &&
     !/昨年|去年|前年/.test(salaryYearContext(s)) &&
     !/手取り(?:の|で)?年収|税引き?後(?:の)?(?:年収|給与)|手取り(?:額)?(?:が|は)?[\d,]+万|副業|副収入|売上|事業所得|個人事業|フリーランス|非居住者|年金収入/.test(

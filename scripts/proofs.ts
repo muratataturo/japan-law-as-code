@@ -1664,6 +1664,83 @@ function compare(line: string) {
     case 'childdrop':
       equal(decide(kind, { applicability, changedOn: iso(x) }).values.first, iso(y))
       break
+    case 'taitofee': {
+      equal(raw.length, 24)
+      const [
+        mode,
+        a,
+        b,
+        pair,
+        kids,
+        small,
+        careA,
+        careB,
+        extra,
+        hold,
+        one,
+        two,
+        p,
+        q,
+        base,
+        careBase,
+        level,
+        medical,
+        senior,
+        care,
+        child,
+        annual,
+        first,
+        later,
+      ] = raw.map(Number)
+      const d = decide(kind, {
+        feePeriod: 'whole',
+        feeUnit: pair ? (kids ? 'twoKids' : 'two') : kids ? 'oneKids' : 'solo',
+        feeBasis: mode ? 'net' : 'salary',
+        feeHeadBand: careA ? 'care' : 'younger',
+        ...(mode ? { feeHeadNet: a } : { feeHeadPay: a }),
+        ...(pair
+          ? {
+              feeMateBand: careB ? 'care' : 'younger',
+              ...(mode ? { feeMateNet: b, feeEarners: extra ? 'both' : 'few' } : { feeMatePay: b }),
+            }
+          : {}),
+        ...(kids ? { feeKids: kids, feeSmall: small } : {}),
+      })
+      equal(d.status, hold ? 'review' : 'calculated')
+      if (hold) {
+        equal(Object.keys(d.values).length, 0)
+        break
+      }
+      const values = {
+        headIncome: one,
+        headBase: p,
+        mateIncome: pair ? two : undefined,
+        mateBase: pair ? q : undefined,
+        extra,
+        base,
+        careBase,
+        careCount: careA + careB,
+        level,
+        medical,
+        senior,
+        care,
+        child,
+        annual,
+        first,
+        later,
+      }
+      for (const [key, value] of Object.entries(values)) equal(d.values[key], value)
+      break
+    }
+    case 'taitopay': {
+      equal(raw.length, 7)
+      const d = decide(kind, { payScope: 'ten', payMedical: x, paySenior: y, payCare: z, payChild: u })
+      equal(d.status, 'calculated')
+      equal(d.values.annual, v)
+      equal(d.values.first, Number(raw[5]))
+      equal(d.values.later, Number(raw[6]))
+      break
+    }
     case 'nhimonths': {
       equal(raw.length, 8)
       const months = 'apr may jun jul aug sep oct nov dec jan feb mar'.split(' ')
@@ -3594,6 +3671,8 @@ try {
   assert.equal(counts.ticketnotice, 15)
   assert.equal(counts.ticketsend, 16)
   assert.equal(counts.ticketcredit, 6)
+  assert.equal(counts.taitofee, (31 ** 2 + 23 ** 2) * 4 * 6)
+  assert.equal(counts.taitopay, 100 * 100 * 4)
   assert.equal(counts.nhimonths, 5 * 4 * 12 * 12)
   assert.equal(counts.nhibill, 4 * 3 * 3)
   assert.equal(counts.nhibalance, 43 ** 3)

@@ -1,16 +1,16 @@
 # 条文と検証の対応表
 
-法令基準日 2026-12-18　·　372ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
+法令基準日 2026-12-18　·　374ルール　·　[検証レポート](https://muratataturo.github.io/japan-law-as-code/#results)　·　[公開ログを全件照合](https://muratataturo.github.io/japan-law-as-code/#results/audit)
 
 判定コード、引用する条文、事例、検査結果、証明をルールごとにたどれます。全ルールに通常の計算・判定、情報不足、入力エラーの公開ログと、出典がある事例を収録しました。
 
 ## 数え方
 
-- 公開事例 3824 件のうち、出典付きは 937 件です。公的設例 70 件、公的資料を基に設定した例 812 件、公表事例を再構成した例 55 件に分かれます。残り 2887 件は独自に作成しました。出典と補足資料は計 426 点です。
-- 収録した 2751 項のうち 1206 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
-- [生成した入力](../checks/README.md) 12,498,010 件には、項目の欠落 31,300 件、入力エラー 358,329 件、個別確認 451,595 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
-- [Lean の定理](../proofs/README.md)は 898 件です。TypeScript との比較は 3,288,925 行、延べ 3,530,208 回です。1行で複数のルールを呼ぶ場合があります。
-- 判定コードへの意図的な変更 891 種類中 891 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
+- 公開事例 3920 件のうち、出典付きは 986 件です。公的設例 71 件、公的資料を基に設定した例 860 件、公表事例を再構成した例 55 件に分かれます。残り 2934 件は独自に作成しました。出典と補足資料は計 431 点です。
+- 収録した 2771 項のうち 1215 項が事例ログに現れます。条項を引用することと、その全要件を実装することは異なります。[法令索引](https://muratataturo.github.io/japan-law-as-code/#laws/articles)で引用先を確認できます。
+- [生成した入力](../checks/README.md) 12,603,997 件には、項目の欠落 31,317 件、入力エラー 360,167 件、個別確認 458,155 件が含まれます。行番号のリンクは同じ入力と期待値を再生成します。
+- [Lean の定理](../proofs/README.md)は 926 件です。TypeScript との比較は 3,364,685 行、延べ 3,605,968 回です。1行で複数のルールを呼ぶ場合があります。
+- 判定コードへの意図的な変更 934 種類中 934 種類を検出しました。同じ変更や定理が複数のルールに関係するため、列の合計は総数に一致しません。
 
 この表は検証の範囲を示します。有限のテスト、定理の前提や適用範囲から、個々の法解釈や実際の案件への適用を保証することはできません。
 
@@ -401,6 +401,8 @@
 | [資格喪失日からの国保加入](https://muratataturo.github.io/japan-law-as-code/#rule/nhistart) | [国民健康保険法第7条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.7.1) | [1 / 10](#nhistart) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhistart) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhistart) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhistart) |
 | [就職時に国保で受診できる最終日](https://muratataturo.github.io/japan-law-as-code/#rule/nhiexit) | [国民健康保険法第56条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.56.1) | [1 / 9](#nhiexit) | [63,574](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhiexit) | [2](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhiexit) |
 | [任意継続の最終日と資格喪失日](https://muratataturo.github.io/japan-law-as-code/#rule/volend) | [健康保険法第38条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/health.38.1) | [2 / 15](#volend) | [95,383](https://muratataturo.github.io/japan-law-as-code/#results/rule/volend) | [4](https://muratataturo.github.io/japan-law-as-code/#results/mutations/volend) | [3](https://muratataturo.github.io/japan-law-as-code/#results/proofs/volend) |
+| [台東区の国保料の年額と内訳](https://muratataturo.github.io/japan-law-as-code/#rule/taitofee) | [国民健康保険法施行令第29条の7第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthOrder.29_7.1) | [41 / 75](#taitofee) | [45,960](https://muratataturo.github.io/japan-law-as-code/#results/rule/taitofee) | [41](https://muratataturo.github.io/japan-law-as-code/#results/mutations/taitofee) | [28](https://muratataturo.github.io/japan-law-as-code/#results/proofs/taitofee) |
+| [台東区の国保料を10期で納付](https://muratataturo.github.io/japan-law-as-code/#rule/taitopay) | [国民健康保険法第76条の3第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.76_3.1) | [8 / 21](#taitopay) | [60,027](https://muratataturo.github.io/japan-law-as-code/#results/rule/taitopay) | [5](https://muratataturo.github.io/japan-law-as-code/#results/mutations/taitopay) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/taitopay) |
 | [国保の保険料がかかる月数](https://muratataturo.github.io/japan-law-as-code/#rule/nhimonths) | [国民健康保険法第81条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.81.1) | [12 / 26](#nhimonths) | [3,133](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhimonths) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhimonths) | [10](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhimonths) |
 | [国保を抜けた後の請求と家族分](https://muratataturo.github.io/japan-law-as-code/#rule/nhibill) | [国民健康保険法第76条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.76.1) | [7 / 19](#nhibill) | [74](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhibill) | [12](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhibill) | [7](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhibill) |
 | [国保料の精算と未納への充当](https://muratataturo.github.io/japan-law-as-code/#rule/nhibalance) | [国民健康保険法第110条第1項](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.110.1) | [3 / 21](#nhibalance) | [178,773](https://muratataturo.github.io/japan-law-as-code/#results/rule/nhibalance) | [9](https://muratataturo.github.io/japan-law-as-code/#results/mutations/nhibalance) | [11](https://muratataturo.github.io/japan-law-as-code/#results/proofs/nhibalance) |
@@ -2093,6 +2095,30 @@
 - 生成方法　取消・失効・所定の停止・記録満了と、法令に基づくカード返納の例外を照合。
 - 各区分の件数と先頭の入力　[条件を満たす 4](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/1)　[条件に届かない 8](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/2)　[個別確認 7](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/3)　[情報不足 2](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/20)　[入力エラー 5](https://muratataturo.github.io/japan-law-as-code/#probe/licerasure/21)
 - Lean 照合 18 回　[erase_unless_returned](../proofs/JapanLaw.lean#L3203)
+
+### taitofee
+
+**台東区の国保料の年額と内訳**　[実装](../src/rules/taito.ts#L209)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealthOrder.29_7.1)　[e-Gov](https://laws.e-gov.go.jp/law/333CO0000000362/20260801_508CO0000000240)　[一覧へ](#ルールから探す)
+
+2026年4月から2027年3月まで台東区の国保に世帯全員が加入し、世帯主・加入者・年齢区分が変わらず、必要な所得申告が済んでいる場合です。大人1～2人と、前年所得0円・給与収入55万円以下の子どもが対象です。年金、譲渡所得、専従者、繰越控除、非自発的失業、産前産後、独自の減免、後期高齢者医療に移った人がいる世帯などは個別確認です。
+
+- 公開ログ 75件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitofee-model)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitofee-missing-area)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitofee-below)
+- 出典付きの例　[台東区の3人世帯　42歳・38歳・12歳の公表例](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitofee-model)　[参照資料](https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605104825870.html)
+- 生成方法　別の整数式で給与所得、基礎控除、軽減後の単価、未就学児の半額と4区分の上限を照合。親子と2人の給与の組み合わせを含む
+- 各区分の件数と先頭の入力　[計算結果 37,572](https://muratataturo.github.io/japan-law-as-code/#probe/taitofee/1)　[個別確認 6,557](https://muratataturo.github.io/japan-law-as-code/#probe/taitofee/15416)　[情報不足 12](https://muratataturo.github.io/japan-law-as-code/#probe/taitofee/45912)　[入力エラー 1,819](https://muratataturo.github.io/japan-law-as-code/#probe/taitofee/41749)
+- Lean 照合 35,760 回　[taito_zero_salary](../proofs/JapanLaw.lean#L5633)　[taito_bounded_salary](../proofs/JapanLaw.lean#L5638)　[taito_salary_groups](../proofs/JapanLaw.lean#L5643)　[taito_allowance_monotone](../proofs/JapanLaw.lean#L5649)　[taito_high_income](../proofs/JapanLaw.lean#L5655)　[taito_base_zero](../proofs/JapanLaw.lean#L5660)　[taito_base_monotone](../proofs/JapanLaw.lean#L5665)　[taito_individual_deductions](../proofs/JapanLaw.lean#L5670)　[taito_extra_pair](../proofs/JapanLaw.lean#L5677)　[taito_cut_seven](../proofs/JapanLaw.lean#L5682)　[taito_cut_five](../proofs/JapanLaw.lean#L5688)　[taito_cut_two](../proofs/JapanLaw.lean#L5694)　[taito_cut_none](../proofs/JapanLaw.lean#L5700)　[taito_cut_income](../proofs/JapanLaw.lean#L5706)　[taito_cut_size](../proofs/JapanLaw.lean#L5711)　[taito_cut_extra](../proofs/JapanLaw.lean#L5716)　[taito_child_rounding](../proofs/JapanLaw.lean#L5721)　[taito_preschool](../proofs/JapanLaw.lean#L5727)　[taito_total_bounded](../proofs/JapanLaw.lean#L5734)　[taito_no_care_cap](../proofs/JapanLaw.lean#L5738)　[taito_full_cap](../proofs/JapanLaw.lean#L5742)　[taito_conservation](../proofs/JapanLaw.lean#L5747)　[taito_first_at_least](../proofs/JapanLaw.lean#L5752)　[taito_rounding_bound](../proofs/JapanLaw.lean#L5756)　[taito_later_tens](../proofs/JapanLaw.lean#L5761)　[taito_equal_iff](../proofs/JapanLaw.lean#L5765)　[taito_first_reconstruct](../proofs/JapanLaw.lean#L5771)　[taito_later_not_aggregate](../proofs/JapanLaw.lean#L5776)
+
+### taitopay
+
+**台東区の国保料を10期で納付**　[実装](../src/rules/taito.ts#L445)　[主な根拠](https://muratataturo.github.io/japan-law-as-code/#laws/article/nationalHealth.76_3.1)　[e-Gov](https://laws.e-gov.go.jp/law/333AC0000000192/20261001_507AC0000000087)　[一覧へ](#ルールから探す)
+
+台東区の令和8年度の国保料を普通徴収の10期で納める場合の試算。軽減や上限を適用した4区分それぞれの年額が必要です。納期限日、休日、口座振替日は扱いません。
+
+- 公開ログ 21件　[通常の判定](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitopay-model)　[情報不足](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitopay-miss-payscope)　[入力エラー](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitopay-bad-paymedical)
+- 出典付きの例　[3人世帯の公表年額で通常10回を試算](https://muratataturo.github.io/japan-law-as-code/#logs/public/taitopay-model)　[参照資料](https://www1.g-reiki.net/taito/reiki_honbun/g107RG00000561.html)
+- 生成方法　4区分それぞれの100円未満を初回分に寄せ、後の9回分と足して年額になるよう整数で再構成
+- 各区分の件数と先頭の入力　[計算結果 60,000](https://muratataturo.github.io/japan-law-as-code/#probe/taitopay/1)　[個別確認 3](https://muratataturo.github.io/japan-law-as-code/#probe/taitopay/60001)　[情報不足 5](https://muratataturo.github.io/japan-law-as-code/#probe/taitopay/60004)　[入力エラー 19](https://muratataturo.github.io/japan-law-as-code/#probe/taitopay/60005)
+- Lean 照合 40,000 回　[taito_conservation](../proofs/JapanLaw.lean#L5747)　[taito_first_at_least](../proofs/JapanLaw.lean#L5752)　[taito_rounding_bound](../proofs/JapanLaw.lean#L5756)　[taito_later_tens](../proofs/JapanLaw.lean#L5761)　[taito_equal_iff](../proofs/JapanLaw.lean#L5765)　[taito_first_reconstruct](../proofs/JapanLaw.lean#L5771)　[taito_later_not_aggregate](../proofs/JapanLaw.lean#L5776)
 
 ### nhimonths
 

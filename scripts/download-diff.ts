@@ -474,3 +474,18 @@ export function reviewedEnrollment(a: Fingerprint & { url: string }, b: Fingerpr
     [a, b].every((x) => x.url === nakanoEnrollment && enrollmentVersions.has(x.bytes + '/' + x.sha256))
   )
 }
+
+// Full and compact HTML served for this exact announcement. Reviewed on
+// 2026-12-27. The DOM text and links match, one terminal delivery script
+// is absent. Pin both full responses, never strip text or tags at run time.
+export const gunmaPermit = 'https://www.police.pref.gunma.jp/692944.html'
+const permitVersions = new Set([
+  '26449/75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b',
+  '22499/50476f30751bc643f29f4f2e22aca36254bebebdde6842f0b73108e2edcaf780',
+])
+export function reviewedPermit(a: Fingerprint & { url: string }, b: Fingerprint & { url: string }) {
+  return (
+    a.sha256 !== b.sha256 &&
+    [a, b].every((x) => x.url === gunmaPermit && permitVersions.has(x.bytes + '/' + x.sha256))
+  )
+}

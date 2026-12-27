@@ -6,6 +6,11 @@ import type { Fingerprint } from './download-diff.ts'
 // retaining all surrounding bytes, before comparing the full saved hash.
 const host = 'https://www.keishicho.metro.tokyo.lg.jp'
 const original: Record<string, [string, string][]> = {
+  '/menkyo/menkyo/kokugai/kokugai01.html': [
+    ['/menkyo/menkyo/kokugai/kokugai04.html', 'ジュネーブ条約締約国等に関する情報'],
+    ['/menkyo/shikenjo/shikenjo/shinjuku.html', '新宿運転免許更新センター'],
+    ['/menkyo/shikenjo/shikenjo/kanda.html', '神田運転免許更新センター'],
+  ],
   '/menkyo/menkyo/menkyo_annai/ic.html': [
     ['/menkyo/shikenjo/shikenjo/koto.html', '江東運転免許試験場'],
     ['/menkyo/shikenjo/shikenjo/fuchu.html', '府中運転免許試験場'],

@@ -17,6 +17,20 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  taitofee: {
+    feeHeadPay: [0, 3000000, 4230000, 5000000, 50000000],
+    feeMatePay: [0, 1200000, 2500000, 5000000],
+    feeHeadNet: [0, 430000, 1000000, 2500000, 48050000],
+    feeMateNet: [0, 430000, 1000000, 1670000],
+    feeKids: [1, 2, 3, 4],
+    feeSmall: [0, 1, 2, 3],
+  },
+  taitopay: {
+    payMedical: [47600, 180000, 424605, 670000],
+    paySenior: [17600, 60000, 157867, 260000],
+    payCare: [0, 17800, 78851, 170000],
+    payChild: [0, 1873, 13877, 30000],
+  },
   nhibalance: {
     adjustedFee: [0, 60000, 120000, 240000],
     receivedFee: [0, 50000, 80000, 140000],

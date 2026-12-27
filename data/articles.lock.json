@@ -2,11 +2,11 @@
   "format": "jp-law-articles/v1",
   "asOf": "2026-12-18",
   "totals": {
-    "laws": 170,
-    "articles": 29759,
-    "paragraphs": 75119,
-    "ranges": 166,
-    "withLayout": 547
+    "laws": 171,
+    "articles": 29831,
+    "paragraphs": 75291,
+    "ranges": 168,
+    "withLayout": 574
   },
   "entries": [
     {
@@ -2642,6 +2642,23 @@
       "withLayout": 40,
       "sha256": "2157e14a93af3c96f60c20f7531702cc7496e71a94ac9aca228815d3aea6b31f",
       "bytes": 4665281
+    },
+    {
+      "key": "nationalHealthOrder",
+      "id": "333CO0000000362",
+      "title": "国民健康保険法施行令",
+      "revision": "333CO0000000362_20260801_508CO0000000240",
+      "effectiveFrom": "2026-08-01",
+      "aliases": [
+        "国健保法施行令",
+        "国保法施行令"
+      ],
+      "articles": 72,
+      "paragraphs": 172,
+      "ranges": 2,
+      "withLayout": 27,
+      "sha256": "071329b145848df8749cacd1b1ad89038dd115e9384c40cf72d9643a3b544418",
+      "bytes": 376961
     }
   ]
 }

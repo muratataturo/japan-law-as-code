@@ -1,4 +1,6 @@
+import { feeTitles } from './taito-consult.ts'
 export const titles: Record<string, string> = {
+  ...feeTitles,
   'billing-nara': '国保の対象月と10月末の納期限',
   'billing-nara-pending': '脱退届が未提出、10月末に納期が来る',
   'billing-koto': '国保が0か月の年度と精算',

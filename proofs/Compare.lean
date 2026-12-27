@@ -646,6 +646,44 @@ def compareBenefits : IO Unit := do
         let stop := if d ≤ monthSize (m+36) then m+36 else m+37
         emit "carepension" [fromDay,firstOfMonth (m+gap),pensionBack m stop (m+gap)]
 
+def compareTaito : IO Unit := do
+  let gross := [0,1,550000,550001,650999,651000,1080000,1180000,1650000,1899999,1900000,1903999,1904000,2500000,3599999,3600000,4230000,6599999,6600000,6600001,8499999,8500000,8500001,25950000,25950001,26450000,26450001,26950000,26950001,50000000,330000000]
+  let net := [0,429999,430000,430001,530000,530001,739999,740000,740001,1000000,1000001,1050000,1050001,1570000,1570001,24000000,24000001,24500000,24500001,25000000,25000001,48050000,330000000]
+  for mode in [:2] do
+    let samples := if mode = 0 then gross else net
+    for a in samples do
+      for b in samples do
+        for mask in [:4] do
+          for k in [:3] do
+            for r in [:k+1] do
+              let pair := bit (decide (b ≠ 0 ∨ mask ≥ 2))
+              let n := 1 + pair + k
+              let x := if mode = 0 then taitoIncome a else a
+              let y := if mode = 0 then taitoIncome b else b
+              let extra := if mode = 0 then taitoExtra a b else pair * (mask % 2) * 100000
+              let cut := taitoCut (x+y) n extra
+              let p := taitoBase x
+              let q := taitoBase y
+              let base := p+q
+              let u := mask % 2
+              let v := mask / 2
+              let care := p*u+q*v
+              let m := min 670000 (base*751/10000 + 2380*(10-cut)*(n*2-r))
+              let s := min 260000 (base*280/10000 + 880*(10-cut)*(n*2-r))
+              let c := min 170000 (care*243/10000 + 1780*(10-cut)*(u+v))
+              let d := min 30000 (base*27/10000 + (1+pair)*taitoChild cut)
+              let hold := bit (decide (mode = 0 ∧ k > 0 ∧ max a b > 8500000))
+              emit "taitofee" [mode,a,b,pair,k,r,u,v,extra,hold,x,y,p,q,base,care,cut,m,s,c,d,
+                taitoTotal m s c d,taitoFirst m s c d,taitoLater m s c d]
+  for i in [:100] do
+    for j in [:100] do
+      for k in [0,1,50,99] do
+        let m := 424600 + i
+        let s := 157800 + j
+        let c := 78800 + k
+        let d := 13800 + (i+j*k) % 100
+        emit "taitopay" [m,s,c,d,m+s+c+d,taitoFirst m s c d,taitoLater m s c d]
+
 def compareBilling : IO Unit := do
   for t in [:5] do
     for r in [:4] do
@@ -810,6 +848,7 @@ def compareMonthPay : IO Unit := do
         row 3 0 0 n
 
 def main (args : List String) : IO Unit := do
+  compareTaito
   compareBilling
   compareExchange
   compareVisitors

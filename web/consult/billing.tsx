@@ -1,3 +1,4 @@
+import { TaitoResult } from './taito.tsx'
 import {
   ArrowRight,
   CalendarRange,
@@ -165,6 +166,8 @@ export function showBilling(d: Decision) {
 }
 export function BillingResult(props: Props) {
   if (!showBilling(props.decision)) return null
+  if (props.decision.rule === 'taitofee' || props.decision.rule === 'taitopay')
+    return <TaitoResult {...props} />
   return props.decision.rule === 'nhimonths' ? (
     <Calendar {...props} />
   ) : props.decision.rule === 'nhibalance' ? (
@@ -188,6 +191,34 @@ export function BillingNext({
   choose: (id: string) => void
   ask: (q: string) => void
 }) {
+  if (guides.length === 1 && ['nhi-basis', 'nhi-taito'].includes(guides[0].id))
+    return (
+      <section className="visit-box nhi-box" aria-label="台東区の国保料を試算">
+        <div className="visit-kicker">
+          <CircleDollarSign size={18} aria-hidden />
+          台東区の2026年度を調べる
+        </div>
+        <div className="nhi-foot">
+          台東区での通年加入と、普通徴収が対象です。ほかの自治体や年度にはそのまま使えません。
+        </div>
+        <div className="nhi-path">
+          <button type="button" onClick={() => choose('taitofee')}>
+            <span>
+              <strong>世帯の年額を試算</strong>
+              <small>2025年の収入・人数・年齢から</small>
+            </span>
+            <ArrowRight size={17} aria-hidden />
+          </button>
+          <button type="button" onClick={() => choose('taitopay')}>
+            <span>
+              <strong>初回と残り9回を確認</strong>
+              <small>通知書の4区分の年額から</small>
+            </span>
+            <ArrowRight size={17} aria-hidden />
+          </button>
+        </div>
+      </section>
+    )
   if (
     guides.length !== 1 ||
     !/^nhi-(?:employment|aged|installments|refund|change|assessment)$/.test(guides[0].id)

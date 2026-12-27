@@ -6,6 +6,7 @@ import {
   beforeMaintenance,
   restoreMovingAsset,
 } from '../scripts/city-guides.ts'
+import { gunmaPermit, reviewedPermit } from '../scripts/download-diff.ts'
 import { test } from 'node:test'
 import { restorePoliceLinks } from '../scripts/police-links.ts'
 import assert from 'node:assert/strict'
@@ -881,5 +882,30 @@ test('中野区の類似ページ欄は同一URLの確認済みの二版に限�
   ]) {
     assert.ok(!reviewedEnrollment(a, other))
     assert.ok(!reviewedEnrollment(other, a))
+  }
+})
+test('群馬県警の国外運転免許証の案内は同じURLの確認済みの2つのHTMLだけを区別して認める', () => {
+  const a = {
+    url: gunmaPermit,
+    bytes: 26449,
+    sha256: '75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b',
+  }
+  const b = {
+    url: gunmaPermit,
+    bytes: 22499,
+    sha256: '50476f30751bc643f29f4f2e22aca36254bebebdde6842f0b73108e2edcaf780',
+  }
+  for (const [x, y] of [
+    [a, b],
+    [b, a],
+  ]) {
+    assert.equal(reviewedPermit(x, y), true)
+    assert.equal(reviewedPermit(x, x), false)
+    for (const mismatch of [
+      { ...y, url: y.url + '?alt=1' },
+      { ...y, bytes: x.bytes },
+      { ...y, sha256: 'a'.repeat(64) },
+    ])
+      assert.equal(reviewedPermit(x, mismatch), false)
   }
 })

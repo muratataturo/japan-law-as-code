@@ -1,3 +1,4 @@
+import { feeJourneys } from './taito-consult.ts'
 import { digest } from '../src/receipt.ts'
 import type { Facts } from '../src/engine.ts'
 import { examples } from '../src/examples/index.ts'
@@ -16,6 +17,7 @@ export type Journey = {
 }
 
 export const journeys: Journey[] = [
+  ...feeJourneys,
   {
     id: 'billing-nara',
     question:
