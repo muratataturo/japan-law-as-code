@@ -9,6 +9,148 @@ import { decide, rules } from '../src/registry.ts'
 
 // Deliberately wrong changes in throwaway copies. No engine fingerprint or snapshot is used to kill them.
 const changes = [
+  ['velocity', 'km < 15', 'km <= 15', '15km/hの境界を前の反則金区分に含める'],
+  ['velocity', 'km < 15', 'km < 14', '14km/hから次の反則金区分に含める'],
+  ['velocity', 'km < 20', 'km <= 20', '20km/hの境界を前の反則金区分に含める'],
+  ['velocity', 'km < 20', 'km < 19', '19km/hから次の反則金区分に含める'],
+  ['velocity', 'km < 25', 'km <= 25', '25km/hの境界を前の反則金区分に含める'],
+  ['velocity', 'km < 25', 'km < 24', '24km/hから次の反則金区分に含める'],
+  ['velocity', 'km < 30', 'km <= 30', '30km/hの境界を前の反則金区分に含める'],
+  ['velocity', 'km < 35', 'km <= 35', '35km/hの境界を前の反則金区分に含める'],
+  ['velocity', 'km < 35', 'km < 34', '34km/hから次の反則金区分に含める'],
+  ['velocity', 'km >= 50 ? at50 : at30', 'km > 50 ? at50 : at30', '50km/hちょうどを6点扱いにする'],
+  ['velocity', 'km >= 50 ? at50 : at30', 'km >= 49 ? at50 : at30', '49km/hから12点にする'],
+  [
+    'velocity',
+    'if (km >= cutOff(road))',
+    "if (km >= cutOff(road) && !(road === 'street' && km === 30 && v === 'car'))",
+    '一般道路の普通車で30km/hちょうどに高速道路の表を使う',
+  ],
+  [
+    'velocity',
+    "road === 'express' ? 40 : 30",
+    "road === 'express' ? 41 : 30",
+    '高速道路で40km/h超過に反則金の行を当てる',
+  ],
+  [
+    'velocity',
+    "road === 'express' ? 40 : 30",
+    "road === 'express' ? 39 : 30",
+    '高速道路の39km/h超過を対象外とする',
+  ],
+  [
+    'velocity',
+    "road === 'express' ? 40 : 30",
+    "road === 'express' ? 40 : 29",
+    '一般道路の29km/h超過を対象外とする',
+  ],
+  ['velocity', "road === 'express' ? 40 : 30", '30', '道路区分による境界を無視する'],
+  ['velocity', 'f.paceActual - f.paceLimit', 'f.paceLimit - f.paceActual', '走行と制限速度を逆に引く'],
+  ['velocity', 'f.paceActual - f.paceLimit', 'f.paceActual', '走行速度を超過幅に転記する'],
+  [
+    'velocity',
+    'f.paceActual - f.paceLimit',
+    'Math.abs(f.paceActual-f.paceLimit)',
+    '制限以下も差の絶対値で超過扱いにする',
+  ],
+  [
+    'velocity',
+    'f.paceActual - f.paceLimit',
+    'f.paceActual - f.paceLimit + 1',
+    '制限速度と一致しても1km/h超過にする',
+  ],
+  [
+    'velocity',
+    "values[road + 'Yen'] = c.yen",
+    "values[road + 'Yen'] = c.yen / 1000",
+    '千円単位の数値を円で出す',
+  ],
+  [
+    'velocity',
+    "values[road + 'Points'] = p.points",
+    "values[road + 'Points'] = p.points + 1",
+    '基礎点数に一律1点を加える',
+  ],
+  [
+    'velocity',
+    "if (c?.yen) values[road + 'Yen'] = c.yen",
+    "values[road + 'Yen'] = c?.yen ?? 0",
+    '対象外を0円とする',
+  ],
+  [
+    'velocity',
+    "if (p) values[road + 'Points'] = p.points",
+    "values[road + 'Points'] = p?.points ?? 0",
+    '自転車に免許の点数0点を付ける',
+  ],
+  ['velocity', 'if (stale) return invalid', 'if (false && stale) return invalid', '無効にした欄を保持できる'],
+  [
+    'velocity',
+    "f.paceRoad === 'other') hidden.push('paceCar')",
+    "false) hidden.push('paceCar')",
+    '道路が不明でも車種を要求',
+  ],
+  ['velocity', "const chart = f.paceMode === 'bands'", 'const chart = false', '速度別一覧に固有の速度を要求'],
+  [
+    'velocity',
+    'if (advice) return review(advice)',
+    "if (advice) return result('calculated','通常','',{})",
+    '通常の表を使えない事情を計算済みにする',
+  ],
+  [
+    'velocity',
+    "if (!v || v === 'other')",
+    "if (!v || v === 'other') return result('calculated','車種不明','',{});if (false)",
+    '車種が不明でも標準扱い',
+  ],
+  [
+    'velocity',
+    "const a = readRow('street', km, v, step, values)",
+    "const a = readRow('express', km, v, step, values)",
+    '道路の比較で高速道路の結果を重複させる',
+  ],
+  [
+    'velocity',
+    "const b = readRow('express', km, v, step, values)",
+    "const b = readRow('street', km, v, step, values)",
+    '道路の比較で高速道路を落とす',
+  ],
+  [
+    'velocity',
+    'const row = speedRow(road, km, v)',
+    "const row = speedRow(road, km, 'car')",
+    '大型・二輪・自転車にも普通車の表を使う',
+  ],
+  [
+    'velocity',
+    "values[road + 'From'] = cutoff",
+    "values[road + 'From'] = cutoff - 1",
+    '一覧で対象外の超過幅を1km/h過小表示',
+  ],
+  [
+    'velocity',
+    "f.paceMode === 'other') return",
+    "f.paceMode === 'never') return",
+    '超過幅不明でも数字を要求',
+  ],
+  [
+    'velocity',
+    "if (f.paceUse && f.paceUse !== 'plain')",
+    'if (false)',
+    '事故や無免許の際も通常区分の入力を要求',
+  ],
+  [
+    'velocity',
+    'if (excess !== undefined && excess <= 0)',
+    'if (excess !== undefined && excess < 0)',
+    '超過なしでも道路と車種を必須にする',
+  ],
+  [
+    'velocity',
+    "if (!r || r === 'other')",
+    "if (!r || r === 'other')return result('calculated','不明','',{});if(false)",
+    '有料道路だけで高速区分を確認済みにする',
+  ],
   ['spacing', "return p === 'direct'", "return p === 'another'", '同じ進路の直後と別の進路を入れ替える'],
   ['spacing', '{ applies: 1 }', '{ applies: 0 }', '真後ろでも保持義務を消す'],
   ['spacing', '{ applies: 0 }', '{ applies: 1 }', '別進路を直後に含める'],
@@ -3507,6 +3649,9 @@ async function runBatch(start: number, end: number) {
       cpSync('src', join(dir, 'src'), { recursive: true })
       cpSync('data/provisions.json', join(dir, 'data/provisions.json'))
       cpSync('data/family-transition.json', join(dir, 'data/family-transition.json'))
+      cpSync('data/traffic-tables.json', join(dir, 'data/traffic-tables.json'))
+      mkdirSync(join(dir, 'checks'), { recursive: true })
+      cpSync('checks/traffic-tables.json', join(dir, 'checks/traffic-tables.json'))
       cpSync('data/parking-table.json', join(dir, 'data/parking-table.json'))
       cpSync('data/garage-tables.json', join(dir, 'data/garage-tables.json'))
       cpSync('data/wages.json', join(dir, 'data/wages.json'))

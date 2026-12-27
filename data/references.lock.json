@@ -2604,6 +2604,40 @@
       "htmlTitle": "マイナ免許証に伴う手数料改定 警視庁"
     },
     {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/gyosei16.html",
+      "examples": [],
+      "rules": [
+        "speedfine"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 14560,
+      "sha256": "7ef61dbb32f3c5b65dab63882817ebf7c85332dd05ac33866c4dc568f2e85837",
+      "htmlTitle": "点数計算の原則 警視庁"
+    },
+    {
+      "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/gyosei/seido/tensu.html",
+      "examples": [
+        "speedfine-express40",
+        "speedfine-express49",
+        "speedfine-express50",
+        "speedfine-road30",
+        "speedfine-road39",
+        "speedfine-road40",
+        "speedfine-road49",
+        "speedfine-road50",
+        "speedfine-road51"
+      ],
+      "rules": [
+        "speedfine"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 36794,
+      "sha256": "cd53a08dc25e1ef4e1b42e569db7341c843fb2fc804ab4267011526dbe7420be",
+      "htmlTitle": "交通違反の点数一覧表 警視庁"
+    },
+    {
       "url": "https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html",
       "examples": [
         "parkamount-parking-bike",
@@ -2621,10 +2655,36 @@
         "parkamount-timed-bike",
         "parkamount-timed-car",
         "parkamount-timed-large",
+        "speedfine-bike",
+        "speedfine-express1",
+        "speedfine-express14",
+        "speedfine-express15",
+        "speedfine-express19",
+        "speedfine-express20",
+        "speedfine-express24",
+        "speedfine-express25",
+        "speedfine-express29",
+        "speedfine-express30",
+        "speedfine-express34",
+        "speedfine-express35",
+        "speedfine-express39",
+        "speedfine-large",
+        "speedfine-light",
+        "speedfine-moto",
+        "speedfine-road1",
+        "speedfine-road14",
+        "speedfine-road15",
+        "speedfine-road19",
+        "speedfine-road20",
+        "speedfine-road24",
+        "speedfine-road25",
+        "speedfine-road29",
+        "speedfine-special",
         "ticketperson-sixteen"
       ],
       "rules": [
         "parkamount",
+        "speedfine",
         "ticketperson"
       ],
       "fragments": [],
@@ -4802,6 +4862,7 @@
         "sigscale",
         "sigturn",
         "slowzone",
+        "speedfine",
         "speedlimit",
         "stopline",
         "tramstop",
@@ -4830,6 +4891,7 @@
         "#page=57",
         "#page=58",
         "#page=65",
+        "#page=71",
         "#page=72",
         "#page=73",
         "#page=93",
@@ -4977,6 +5039,18 @@
       "bytes": 8355,
       "sha256": "d72d4d72f98aabe30a166b15d14e24d60a61439c59ca8beef34942d9d549be98",
       "htmlTitle": "駆動補助機付自転車に係る型式認定品について｜警察庁Webサイト"
+    },
+    {
+      "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/faq.html",
+      "examples": [],
+      "rules": [
+        "speedfine"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 21350,
+      "sha256": "02af2976322cf9031914f9cfbf72de2bcdf12b0edf7150f8db9b5ad1bb0aae87",
+      "htmlTitle": "よくある質問｜自転車ポータルサイト"
     },
     {
       "url": "https://www.npa.go.jp/bureau/traffic/bicycle/portal/pdf/guide_traffic-rules.pdf",

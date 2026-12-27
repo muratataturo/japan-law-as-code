@@ -26,6 +26,7 @@ export function bundleFiles() {
     'data/articles.lock.json',
     'data/parking-table.json',
     'data/garage-tables.json',
+    'data/traffic-tables.json',
     'data/wages.json',
     'data/sources.lock.json',
     'data/references.lock.json',
@@ -39,6 +40,7 @@ export function bundleFiles() {
     'proofs/salary-results.json',
   ])
     output.set('data/' + path.split('/').at(-1), readFileSync(path))
+  output.set('data/traffic-comparison.json', readFileSync('checks/traffic-tables.json'))
   for (const volume of volumes.entries) {
     const path = volumePath(volume)
     output.set(path, readFileSync(path))

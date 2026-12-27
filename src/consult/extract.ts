@@ -1,5 +1,6 @@
 import { averageFacts } from './average-inputs.ts'
 import { insolvencyFacts } from './insolvency-inputs.ts'
+import { speedFacts } from './velocity.ts'
 import { spacingFacts } from './spacing.ts'
 import { passingFacts } from './passing.ts'
 import { manoeuvreFacts } from './manoeuvres.ts'
@@ -285,6 +286,7 @@ export function proposals(rule: Rule, question: string, today = japanDay()): Fac
   if (average) return average
   const insolvency = insolvencyFacts(rule.id, question === rule.name ? '' : question, today)
   if (insolvency) return insolvency
+  if (rule.id === 'speedfine') return speedFacts(question === rule.name ? '' : question)
   const distances = spacingFacts(rule.id, question === rule.name ? '' : question)
   if (distances) return distances
   const overtaking = passingFacts(rule.id, question === rule.name ? '' : question)

@@ -89,6 +89,8 @@ if (target !== undefined) {
     'src/shape.ts',
     'data/cabinet-holidays.json',
     'data/wages.json',
+    'data/traffic-tables.json',
+    'checks/traffic-tables.json',
     'data/parking-table.json',
     'data/garage-tables.json',
   ]

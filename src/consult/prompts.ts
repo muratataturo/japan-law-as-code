@@ -442,6 +442,15 @@ const prompts: Record<string, Record<string, string>> = {
     applicability: '65歳未満で働く意思と能力があり、離職理由の区分が確認できていますか？',
   },
   jobwait: { idle: '求職を申し込んだ日から数えて、失業していたのは通算何日ですか？' },
+  speedfine: {
+    paceUse: '通常の1件として反則金と基礎点数の表を見ますか？',
+    paceMode: '最高速度を超えた分が分かりますか？ 2つの速度からも計算できます。',
+    paceOver: '最高速度を時速何キロ超えましたか？ 走行速度とは別です。',
+    paceLimit: 'その車と区間に適用される最高速度は時速何キロですか？',
+    paceActual: '実際の走行速度は時速何キロですか？',
+    paceRoad: '一般道路と高速道路のどちらですか？ 両方を比較することもできます。',
+    paceCar: 'どの車両での速度超過ですか？',
+  },
   followgap: { gapPath: '前の車と同じ進路で、すぐ後ろを走っていますか？' },
   highgap: {
     gapSpeed: '高速道路で、自分の車は時速何キロで走る想定ですか？',

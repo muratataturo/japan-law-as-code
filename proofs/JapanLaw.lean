@@ -6510,6 +6510,125 @@ theorem signal_time_nonincreasing (v w : Nat) (h : 0 < v) (hw : v ≤ w) :
   rw [Nat.le_div_iff_mul_le (by omega), ← Nat.mul_assoc, Nat.mul_comm m 2]
   omega
 
+-- 速度超過の表。道路 h は一般0・高速1、車種 v は順に普通・大型・二輪・小特・一般原付・自転車。
+-- 値 0 は参照行なしの符号で、0円・0点を意味しない。単独の通常事案と整数 km/h を前提とする。
+def speedDelta (limit actual : Nat) := actual - limit
+def speedEdge (h : Nat) := if h = 0 then 30 else 40
+def speedBand (h d : Nat) : Nat :=
+  if d = 0 ∨ speedEdge h ≤ d then 0 else
+  if d ≤ 14 then 1 else if d ≤ 19 then 2 else if d ≤ 24 then 3 else
+  if d ≤ 29 then 4 else if d ≤ 34 then 5 else 6
+
+def speedBase (h d : Nat) : Nat :=
+  if d = 0 then 0 else if 50 ≤ d then 12 else if speedEdge h ≤ d then 6 else
+  if 25 ≤ d then 3 else if 20 ≤ d then 2 else 1
+
+def speedAllowed (h v : Nat) : Nat :=
+  if (h = 0 ∧ v ≤ 5) ∨ (h = 1 ∧ v ≤ 3) then 1 else 0
+
+def speedScore (h v d : Nat) : Nat :=
+  if speedAllowed h v = 1 ∧ v ≠ 5 then speedBase h d else 0
+
+-- 施行令別表第六の表を点数計算と分け、低い区分から千円単位で記す。
+def speedThousands (b v : Nat) : Nat :=
+  if b = 1 then (if v = 1 then 12 else if v = 0 then 9 else if v = 2 then 7 else 6)
+  else if b = 2 then (if v = 1 then 15 else if v = 0 then 12 else if v = 2 then 9 else 7)
+  else if b = 3 then (if v = 1 then 20 else if v = 0 then 15 else if v = 2 then 12 else 10)
+  else if b = 4 then (if v = 1 then 25 else if v = 0 then 18 else if v = 2 then 15 else 12)
+  else if b = 5 then (if v = 1 then 30 else if v = 0 then 25 else if v = 2 then 20 else 15)
+  else if b = 6 then (if v = 1 then 40 else if v = 0 then 35 else if v = 2 then 30 else 20)
+  else 0
+
+def speedYen (h v d : Nat) : Nat :=
+  if speedAllowed h v = 1 then 1000 * speedThousands (speedBand h d) v else 0
+
+theorem velocity_zero (l a : Nat) : speedDelta l a = 0 ↔ a ≤ l := by
+  unfold speedDelta
+  omega
+theorem velocity_recover (l a : Nat) (h : l ≤ a) : l + speedDelta l a = a := by
+  unfold speedDelta
+  omega
+theorem velocity_shift (l a n : Nat) : speedDelta (l+n) (a+n) = speedDelta l a := by
+  unfold speedDelta
+  omega
+theorem velocity_reverse (l m a : Nat) (r : l ≤ m) : speedDelta m a ≤ speedDelta l a := by
+  unfold speedDelta
+  omega
+theorem velocity_scope (h v : Nat) : speedAllowed h v = 1 ↔ (h = 0 ∧ v ≤ 5) ∨ (h = 1 ∧ v ≤ 3) := by
+  unfold speedAllowed
+  repeat' first | split | omega
+theorem velocity_restricted (v d : Nat) (hv : 4 ≤ v) : speedYen 1 v d = 0 ∧ speedScore 1 v d = 0 := by
+  have h : speedAllowed 1 v = 0 := by unfold speedAllowed; repeat' first | split | omega
+  simp [speedYen, speedScore, h]
+theorem velocity_cycle (h d : Nat) : speedScore h 5 d = 0 := by
+  simp [speedScore]
+theorem velocity_band_range (h d : Nat) : speedBand h d ≤ 6 := by
+  unfold speedBand
+  repeat' first | split | omega
+theorem velocity_band_iff (h d : Nat) : speedBand h d = 0 ↔ d = 0 ∨ speedEdge h ≤ d := by
+  unfold speedBand
+  repeat' first | split | omega
+theorem velocity_thousands (h v d : Nat) : speedYen h v d % 1000 = 0 := by
+  unfold speedYen
+  repeat' first | split | omega
+theorem velocity_cash_bounds (b v : Nat) (hb : 1 ≤ b ∧ b ≤ 6) :
+    6 ≤ speedThousands b v ∧ speedThousands b v ≤ 40 := by
+  unfold speedThousands
+  repeat' first | split | omega
+theorem velocity_cash_iff (h v d : Nat) :
+    0 < speedYen h v d ↔ speedAllowed h v = 1 ∧ 0 < d ∧ d < speedEdge h := by
+  have hi := velocity_band_range h d
+  have hc := velocity_band_iff h d
+  unfold speedYen
+  by_cases ha : speedAllowed h v = 1
+  · rw [ite_eq_left ha]
+    by_cases hz : speedBand h d = 0
+    · rw [hz]
+      have ht : speedThousands 0 v = 0 := by simp [speedThousands]
+      omega
+    · have ht := velocity_cash_bounds (speedBand h d) v (by omega)
+      omega
+  · rw [ite_eq_right ha]
+    omega
+theorem velocity_regular_limit (v d : Nat) (h : 30 ≤ d) : speedYen 0 v d = 0 := by
+  have hc := velocity_cash_iff 0 v d
+  simp [speedEdge] at hc
+  omega
+theorem velocity_high_limit (v d : Nat) (h : 40 ≤ d) : speedYen 1 v d = 0 := by
+  have hc := velocity_cash_iff 1 v d
+  simp [speedEdge] at hc
+  omega
+theorem velocity_points_monotone (h a b : Nat) (hab : a ≤ b) :
+    speedBase h a ≤ speedBase h b := by
+  unfold speedBase
+  repeat' first | split | omega
+theorem velocity_top (h d : Nat) : speedBase h d = 12 ↔ 50 ≤ d := by
+  unfold speedBase
+  repeat' first | split | omega
+theorem velocity_six (h d : Nat) : speedBase h d = 6 ↔ speedEdge h ≤ d ∧ d < 50 := by
+  unfold speedBase speedEdge
+  repeat' first | split | omega
+theorem velocity_three (h d : Nat) : speedBase h d = 3 ↔ 25 ≤ d ∧ d < speedEdge h := by
+  unfold speedBase speedEdge
+  repeat' first | split | omega
+theorem velocity_two (h d : Nat) : speedBase h d = 2 ↔ 20 ≤ d ∧ d < 25 := by
+  unfold speedBase speedEdge
+  repeat' first | split | omega
+theorem velocity_one (h d : Nat) : speedBase h d = 1 ↔ 0 < d ∧ d < 20 := by
+  unfold speedBase speedEdge
+  repeat' first | split | omega
+theorem velocity_different (d : Nat) : speedBase 0 d ≠ speedBase 1 d ↔ 30 ≤ d ∧ d < 40 := by
+  unfold speedBase speedEdge
+  repeat' first | split | omega
+theorem velocity_fourteen : speedYen 0 0 14 = 9000 ∧ speedYen 0 0 15 = 12000 ∧
+    speedScore 0 0 14 = 1 ∧ speedScore 0 0 15 = 1 := by decide
+theorem velocity_thirty : speedYen 0 0 30 = 0 ∧ speedScore 0 0 30 = 6 ∧
+    speedYen 1 0 30 = 25000 ∧ speedScore 1 0 30 = 3 := by decide
+theorem velocity_thirtyfive : speedYen 1 0 34 = 25000 ∧ speedYen 1 0 35 = 35000 ∧
+    speedScore 1 0 34 = 3 ∧ speedScore 1 0 35 = 3 := by decide
+theorem velocity_pair : speedYen 0 0 (speedDelta 50 68) = 12000 ∧
+    speedScore 0 0 (speedDelta 50 68) = 1 := by decide
+
 -- 車間距離、乗降、割込みと追い付かれた車。0 は常に個別確認。
 -- 同じ進路の直後は 1、別の進路は 2。
 def gapRelation (a : Nat) : Nat := if a < 2 then a + 1 else 0

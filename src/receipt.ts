@@ -1,3 +1,4 @@
+import { speedEvidence } from './rules/velocity.ts'
 import { decide, getRule } from './registry.ts'
 import { cite } from './source.ts'
 import { examples } from './examples/index.ts'
@@ -36,6 +37,7 @@ export async function issue(id: string, facts: unknown, engine: string, sampleId
   )
     throw Error('事例のルールまたは入力が一致しません。')
   const decision = decide(id, facts)
+  const schedule = speedEvidence(decision, facts)
   const record = {
     format: 'jp-law-receipt/v1',
     engine,
@@ -45,6 +47,7 @@ export async function issue(id: string, facts: unknown, engine: string, sampleId
     decision,
     scope: getRule(id)!.scope,
     citations: decision.refs.map(cite),
+    ...(schedule ? { schedule } : {}),
     reading: getRule(id)!.reading ?? [],
   }
   return { record, sha256: await digest(record) }

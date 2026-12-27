@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react'
+import { VelocityNotice, showVelocity, VelocityBadge } from './velocity.tsx'
 import { SpacingNotice, SpacingBadge, showSpacing } from './spacing.tsx'
 import { PassingNotice, PassingBadge, showPassing } from './passing.tsx'
 import { MovementNotice } from './manoeuvres.tsx'
@@ -207,6 +208,7 @@ export function PlanBoard({
       {(started || (explain && difference && !concise && !benefitPreview)) && (
         <p className="ask-explain">{started ? '各テーマを開くと、回答を見直せます。' : difference}</p>
       )}
+      <VelocityNotice plan={plan} />
       <SpacingNotice plan={plan} choose={choose} />
       <PassingNotice plan={plan} choose={choose} />
       <MovementNotice plan={plan} />
@@ -301,7 +303,9 @@ export function PlanBoard({
                     <span className="plan-label">
                       <strong>{rule.name}</strong>
                       {complete ? (
-                        showSpacing(decision) ? (
+                        showVelocity(decision) ? (
+                          <VelocityBadge d={decision} />
+                        ) : showSpacing(decision) ? (
                           <SpacingBadge d={decision} />
                         ) : showPassing(decision) ? (
                           <PassingBadge d={decision} />

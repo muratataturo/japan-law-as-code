@@ -54,18 +54,26 @@ function canon(name: string) {
 }
 export const isParking = (name: string) => /^(放置駐車|駐停車)違反/.test(name)
 const parkingBase = (name: string) => name.replace(/（高齢運転者等専用場所等(?:以外)?）/, '')
-const officialIndex = (name: string, sheet: 'fines' | 'points') => {
-  const key = canon(name)
-  return data.police[sheet].rows.flatMap(([label], i) => {
+// Build the two crosswalks once. A shared official label (red and
+// flashing signals) must keep both source rows in order.
+function makeIndex(sheet: 'points' | 'fines') {
+  const out = new Map<string, number[]>()
+  for (const [ordinal, [label]] of data.police[sheet].rows.entries()) {
     const expected =
       sheet === 'points'
         ? label
             .replace('交差点右左折方法違反', '自動車等交差点右左折方法違反')
             .replace(/信号無視(?:赤色等|点滅)$/, '信号無視')
         : label
-    return canon(expected) === key ? [i + 1] : []
-  })
+    const key = canon(expected)
+    const rows = out.get(key) ?? []
+    rows.push(ordinal + 1)
+    out.set(key, rows)
+  }
+  return out
 }
+const lookup = { fines: makeIndex('fines'), points: makeIndex('points') }
+const officialIndex = (name: string, sheet: 'points' | 'fines') => lookup[sheet].get(canon(name)) ?? []
 export const pointEntries = data.law.points.groups.flatMap((g) =>
   g.labels.map((name, k) => ({
     code: 'p' + g.part + '-' + g.row + '-' + (k + 1),

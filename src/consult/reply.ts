@@ -1,6 +1,7 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
 import { stableBand } from './taito-inputs.ts'
+import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
 import { passingReplies } from './passing.ts'
 import { manoeuvreReplies } from './manoeuvres.ts'
@@ -235,7 +236,8 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     // Unknown and deferred are distinct when the question explicitly offers a review.
     if (
       field.type === 'choice' &&
-      (Object.hasOwn(spacingReplies, rule.id + '.' + key) ||
+      (Object.hasOwn(speedReplies, rule.id + '.' + key) ||
+        Object.hasOwn(spacingReplies, rule.id + '.' + key) ||
         Object.hasOwn(passingReplies, rule.id + '.' + key)) &&
       Object.hasOwn(field.choices, 'other')
     )
@@ -261,6 +263,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     const replies =
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
+      speedReplies[rule.id + '.' + key] ??
       spacingReplies[rule.id + '.' + key] ??
       passingReplies[rule.id + '.' + key] ??
       manoeuvreReplies[rule.id + '.' + key] ??
@@ -430,6 +433,23 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (rule.id === 'postpartum' && key === 'day') s = s.replace(/^産後/, '').replace(/日目$/, '日')
     if (rule.id === 'income' && key === 'taxable') s = s.replace(/^課税所得(?:は|が)?/, '')
     if (rule.id === 'wage' && key === 'hourly') s = s.replace(/^時給(?:は|が)?/, '')
+    if (rule.id === 'speedfine' && unit === 'km/h') {
+      // Each reply must describe only the quantity currently requested.
+      if (key === 'paceOver')
+        s = s
+          .replace(/^(?:超過(?:分|幅)?|オーバーした分|差)(?:は|が)?/, '')
+          .replace(/(?:の)?(?:オーバー|超過|超えた|超えました)(?:した|しました)?$/, '')
+      if (key === 'paceLimit')
+        s = s.replace(/^(?:制限速度|制限|最高速度|規制速度|法定速度)(?:は|が)?/, '').replace(/制限$/, '')
+      if (key === 'paceActual')
+        s = s
+          .replace(/^(?:実測(?:速度)?|走行速度|実際の速度|実際)(?:は|が)?/, '')
+          .replace(/(?:で走行|で走った|で走りました|出した|出しました)$/, '')
+      if (key === 'paceOver' && measurement(s, 'km/h') === undefined)
+        return fail(
+          '超えた分だけを整数で入力してください。例「18キロオーバー」。実際の速度や制限速度は入力項目を選び直してください。',
+        )
+    }
     if (rule.id === 'salary' && unit === '円') {
       const clean =
         key === 'gross'

@@ -1,3 +1,5 @@
+import { speedConflict } from '../../src/consult/velocity.ts'
+import { VelocityConflict } from './velocity.tsx'
 import { spacingField } from './spacing.tsx'
 import { spacingReplies } from '../../src/consult/spacing.ts'
 import { pictorial } from './passing.tsx'
@@ -189,12 +191,14 @@ export function Response({
             : o.value !== 'example' || (!preview && !offer)),
       )
   const options =
-    id === 'swapIssuer' && /(?:アメリカ|米国|米州|州の免許|USA)/i.test(session.question)
-      ? (['in', 'hi', 'wa', 'or', 'oh', 'md', 'va', 'co', 'other', 'unknown'] as const).map((value) => ({
-          value,
-          label: swapIssuers[value],
-        }))
-      : baseOptions
+    rule.id === 'speedfine' && id === 'paceMode' && speedConflict(session.question)
+      ? baseOptions.filter((o) => o.value !== 'pair' && o.value !== 'over')
+      : id === 'swapIssuer' && /(?:アメリカ|米国|米州|州の免許|USA)/i.test(session.question)
+        ? (['in', 'hi', 'wa', 'or', 'oh', 'md', 'va', 'co', 'other', 'unknown'] as const).map((value) => ({
+            value,
+            label: swapIssuers[value],
+          }))
+        : baseOptions
   const monthGrid = id === 'chargeStart' || id === 'chargeStop'
   const shortRow =
     options.length === 3 &&
@@ -256,6 +260,7 @@ export function Response({
       {rule.id === 'copyentry' && id === 'mark' && (
         <p className="ask-explain">最初に確認する項目を選んでください。判定後にほかの項目も比較できます。</p>
       )}
+      {rule.id === 'speedfine' && <VelocityConflict field={id} text={session.question} reply={reply} />}
       <CargoMeasure id={rule.id} field={id} facts={facts} />
       <DistrictHelp rule={rule.id} name={id} reply={reply} />
       {rule.id === 'garagefit' && id === 'metres' && <StraightLine />}

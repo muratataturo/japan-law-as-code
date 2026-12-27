@@ -1,17 +1,17 @@
 {
-  "engineId": "3cb9bd02897ae2cc86863912b3b5a439e4e48776ec92ce7c7f4c99792bc0f8c5",
-  "overall": 13217198,
+  "engineId": "d8e0ee12e9e72bfcf8c004421abc81497cafac0867ce65092ff5ca9d539b4eed",
+  "overall": 13377202,
   "counts": {
-    "unmet": 3032785,
+    "unmet": 3078236,
     "met": 3640774,
-    "review": 545524,
-    "missing": 36160,
-    "invalid": 412109,
-    "calculated": 5549846
+    "review": 547597,
+    "missing": 36170,
+    "invalid": 412505,
+    "calculated": 5661920
   },
-  "examples": 4545,
-  "exampleDigest": "cb385cbe1c2ab7eec6d4c1e1b4a56cf0ba631e4ee21beeae66c5a2d1dbdae48e",
-  "scenariosHash": "58f60bd2967415f46a39dabb16a73f1473a1db4c796015879f033b10577c6a32",
+  "examples": 4631,
+  "exampleDigest": "fbb11023b5ab5ec8e65c82902078d9e8dbc87a499cdcf1decbef357860fc5ea8",
+  "scenariosHash": "8a1a4a09aa66c771cc322eba06896f24e1a847714f2c5acf35866384e5a67094",
   "results": [
     {
       "rule": "wage",
@@ -4981,6 +4981,38 @@
         "pension.90.1",
         "pension.90_3.1",
         "pension.91.1"
+      ]
+    },
+    {
+      "rule": "speedfine",
+      "source": "checks/velocity.ts",
+      "method": "超過幅1〜500km/hの全整数と6車種・道路3通り、最高速度1〜300と走行速度0〜500の全組合せ、金額・点数表の境界、保留、途中で不要になった値を照合する。",
+      "rows": 160004,
+      "counts": {
+        "calculated": 112074,
+        "invalid": 396,
+        "review": 2073,
+        "unmet": 45451,
+        "missing": 10
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "invalid": 2,
+        "review": 6943,
+        "unmet": 9613,
+        "missing": 159974
+      },
+      "sequenceHash": "8ad0baa02afebee241ad3d47ebecdf4cebc2b5f10a42fffdf5912f402fa274c0",
+      "refs": [
+        "traffic.118.1",
+        "traffic.118.3",
+        "traffic.125.1",
+        "traffic.125.2",
+        "traffic.125.3",
+        "traffic.22.1",
+        "traffic.75_3.1",
+        "trafficOrder.33_2.3",
+        "trafficOrder.45.1"
       ]
     },
     {

@@ -1,4 +1,5 @@
 import { spacingIds } from '../router/spacing.ts'
+import { speedReplies } from './velocity.ts'
 import { spacingReplies } from './spacing.ts'
 import { passingReplies } from './passing.ts'
 import { passingIds } from '../router/passing.ts'
@@ -85,6 +86,7 @@ export function entryField(rule: Rule, key: string, facts: Facts): Field {
 
 export function acceptsText(field: Field, key: string, rule: Rule) {
   if (rule.id === 'svcqual' && key === 'period') return true
+  if (Object.hasOwn(speedReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(spacingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(passingReplies, rule.id + '.' + key)) return true
   if (Object.hasOwn(manoeuvreReplies, rule.id + '.' + key)) return true
@@ -181,6 +183,7 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     for (const k of other) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   if (
+    rule.id === 'speedfine' ||
     spacingIds.has(rule.id) ||
     passingIds.has(rule.id) ||
     manoeuvreIds.has(rule.id) ||

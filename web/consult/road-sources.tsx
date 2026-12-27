@@ -7,6 +7,8 @@ import './road-sources.css'
 // cite the general rule before the relevant paragraph appears.
 function anchor(d: Decision) {
   switch (d.rule) {
+    case 'speedfine':
+      return d.status === 'unmet' ? 'traffic.22.1' : 'traffic.125.1'
     case 'followgap':
     case 'highgap':
       return 'traffic.26.1'
