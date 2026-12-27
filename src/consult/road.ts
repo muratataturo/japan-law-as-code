@@ -37,7 +37,7 @@ const locations: Record<string, Record<string, RegExp>> = {
     bus: /バス停|停留所/,
   },
   nopark: {
-    entrance: /車庫|駐車場の?(?:出入口|入口|出口)/,
+    entrance: /車庫(?!法|証明|代わり)|駐車場の?(?:出入口|入口|出口)/,
     works: /工事区域/,
     hydrant: /消火栓|指定消防水利/,
     alarm: /火災報知機/,

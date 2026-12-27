@@ -1,3 +1,4 @@
+import { lightingRequests, lightingIds } from '../../router/lighting.ts'
 import { laneRequests, laneIds } from '../../router/lanes.ts'
 import { termRequests, termIds, uncertainTerm } from '../../router/term.ts'
 import { phoneDispute, saleToVisitor, solicitedGoods } from '../../router/sales-story.ts'
@@ -489,6 +490,12 @@ export function topicsFor(question: string): Intake {
   ) {
     for (const id of ['nopark', 'stoptype']) if (topics.delete(id)) withheld.push(id)
   }
+  if (
+    /車庫法/.test(s) &&
+    !/消火栓|車庫(?!法)|駐車場の?(?:出入口|入口|出口)|火災報知機|工事区域|防火水槽|駐車禁止/.test(s) &&
+    topics.delete('nopark')
+  )
+    withheld.push('nopark')
   const roadside = roadsideRequests(s)
   for (const id of roadsideIds) {
     const hit = roadside.get(id)
@@ -810,6 +817,12 @@ export function topicsFor(question: string): Intake {
     notices.includes(overtimeNotice)
   )
     notices.splice(notices.indexOf(overtimeNotice), 1)
+  const lamps = lightingRequests(s)
+  for (const id of lightingIds) {
+    const word = lamps.get(id)
+    if (word) topics.set(id, word)
+    else if (topics.delete(id)) withheld.push(id)
+  }
   const lanes = laneRequests(s)
   for (const id of laneIds) {
     const word = lanes.get(id)

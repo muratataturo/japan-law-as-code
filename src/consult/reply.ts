@@ -1,3 +1,4 @@
+import { lightingReplies, candelaWords } from './lighting.ts'
 import { laneReplies } from './lanes.ts'
 import { fixedReplies } from './term.ts'
 import { averageReplies } from './average-inputs.ts'
@@ -243,6 +244,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
     if (
       field.type === 'choice' &&
       (Object.hasOwn(offenceReplies, rule.id + '.' + key) ||
+        Object.hasOwn(lightingReplies, rule.id + '.' + key) ||
         Object.hasOwn(laneReplies, rule.id + '.' + key) ||
         Object.hasOwn(fixedReplies, rule.id + '.' + key) ||
         Object.hasOwn(licenceFineReplies, rule.id + '.' + key) ||
@@ -284,6 +286,7 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       averageReplies[rule.id + '.' + key] ??
       insolvencyReplies[rule.id + '.' + key] ??
       offenceReplies[rule.id + '.' + key] ??
+      lightingReplies[rule.id + '.' + key] ??
       laneReplies[rule.id + '.' + key] ??
       fixedReplies[rule.id + '.' + key] ??
       licenceFineReplies[rule.id + '.' + key] ??
@@ -382,6 +385,16 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       s = s.replace(/名$/, '人')
     }
     if (unit === '円' && s === 'ゼロ') s = '0'
+    if (rule.id === 'lowbeam' || rule.id === 'carlamp' || rule.id === 'parklamp') {
+      if (key === 'darkRange') s = s.replace(/^(?:視界|見通し)(?:は|が|:)?/, '')
+      if (key === 'parkWidth')
+        s = s.replace(/^(?:道路の幅員|車道幅員?|車道の幅員?|道幅|幅員)(?:は|が|:)?/, '')
+      if (key === 'lampAhead')
+        s = s.replace(/^前方(?:は|が|:)?/, '').replace(/まで(?:明瞭に|はっきり)?見える$/, '')
+      if (key === 'beamCd')
+        s = s.replace(/^(?:前照灯の)?光度(?:は|が|:)?/, '').replace(/(?:cd|カンデラ)$/i, 'cd')
+      if (key === 'beamCd') s = candelaWords(s)
+    }
     s = smallNumbers(s)
     if (rule.id === 'resplace' && key === 'fiscal')
       s = s.replace(/^(?:令和|[rR])([1-9]\d?)(?:年度?)?$/, (_, y) => String(Number(y) + 2018) + '年度')
@@ -483,6 +496,14 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
       v = yenAmount(clean)
     } else v = numeric(s, unit)
     if (v === undefined) {
+      if (key === 'beamCd')
+        return fail(
+          '光度を「10,001cd」「1万カンデラ」のように整数で入力してください。ルーメンやワットからは換算できません。',
+        )
+      if (key === 'parkWidth')
+        return fail('車道幅を「550cm」「5.5m」のように入力してください。cm未満は丸めないでください。')
+      if (key === 'darkRange' || key === 'lampAhead')
+        return fail('距離を「50m」「200メートル」のように、メートル単位の整数で入力してください。')
       if (unit === 'mm')
         return fail(
           '「1.8m」「30cm」「300mm」のように、1mm単位で表せる値を一つ入力してください。数字だけならmmです。',

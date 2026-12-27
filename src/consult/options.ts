@@ -17,6 +17,18 @@ const gifts = [0, 1000000, 3000000, 5000000]
 const fees = [0, 10000, 30000, 50000]
 // Editing shortcuts, not official rates or statistical observations. Never initialize a field from this list.
 const values: Record<string, Record<string, number[]>> = {
+  carlamp: {
+    darkRange: [10, 49, 50, 51, 100, 199, 200, 201],
+    lampAhead: [30, 49, 50, 51, 100, 199, 200, 201],
+  },
+  parklamp: {
+    darkRange: [10, 49, 50, 51, 100, 199, 200, 201],
+    parkWidth: [400, 500, 549, 550, 551, 600, 750, 1000],
+  },
+  lowbeam: {
+    darkRange: [10, 49, 50, 51, 100, 199, 200, 201],
+    beamCd: [5000, 9999, 10000, 10001, 20000, 40000],
+  },
   towlane: { trailerGross: [500, 700, 749, 750, 751, 1000, 1500, 2000] },
   termnotice: { termLead: [0, 7, 14, 28, 29, 30, 31, 60] },
   nhiloss: { lossAge: [30, 45, 60, 64, 65], lossCode: [11, 12, 21, 22, 23, 31, 32, 33, 34, 40] },

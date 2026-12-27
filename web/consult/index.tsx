@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { LightingResult, LightingBadge, showLighting } from './lighting.tsx'
 import { LaneResult, LaneBadge, showLane } from './lanes.tsx'
 import { showsTerm, TermBadge, TermResult } from './term.tsx'
 import { ContextChoices } from './context-choices.tsx'
@@ -367,7 +368,9 @@ function Closing({
                         : statusTone(decision.status))
         }
       >
-        {showLane(decision) ? (
+        {showLighting(decision) ? (
+          <LightingBadge d={decision} />
+        ) : showLane(decision) ? (
           <LaneBadge d={decision} />
         ) : showsTerm(decision) ? (
           <TermBadge d={decision} />
@@ -514,6 +517,7 @@ function Closing({
       {householdIds.has(rule.id) && <HouseholdResult facts={session.facts} decision={decision} />}
       <FundResult decision={decision} facts={session.facts} />
       <CreditsResult decision={decision} facts={session.facts} edit={edit} />
+      <LightingResult d={decision} f={session.facts} />
       <LaneResult d={decision} f={session.facts} />
       <TermResult d={decision} f={session.facts} />
       <LicenceFineResult decision={decision} facts={session.facts} />

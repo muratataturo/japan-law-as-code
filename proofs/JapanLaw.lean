@@ -6874,6 +6874,112 @@ theorem term_neither (a r : Nat) (h : a < 2) : termDeemed a 3 r = 0 := by
 theorem term_unsolved (a r : Nat) : termDeemed a 4 r = 2 := by
   simp [termDeemed]
 
+-- 走行中の灯火。0 確認、1 対象外、2 自動車、3 けん引、4 被けん引、5 原付。
+-- t は夜間・昼の暗所・昼の明所・不明・夜間の照明付きトンネル。
+-- n は暗所の視界又は照明で前方が明瞭に見える距離。両者の不等号は同じではない。
+def lampDistance (r : Nat) : Nat := if r = 0 then 50 else 200
+def travelLights (t r n v : Nat) : Nat :=
+  if t = 2 then 1 else if t = 3 ∨ t > 4 ∨ (r > 1 ∧ t ≠ 0) then 0
+  else if (t = 1 ∧ lampDistance r < n) ∨ (t = 4 ∧ lampDistance r ≤ n) then 1
+  else if v < 4 then 2 + v else 0
+
+theorem lights_dark (r n : Nat) (hr : r ≤ 1) :
+    travelLights 1 r n 0 = 2 ↔ n ≤ lampDistance r := by
+  unfold travelLights
+  repeat' first | split | omega
+theorem lights_tunnel (r n : Nat) (hr : r ≤ 1) :
+    travelLights 4 r n 0 = 1 ↔ lampDistance r ≤ n := by
+  unfold travelLights
+  repeat' first | split | omega
+theorem lights_same_distance (r : Nat) (hr : r ≤ 1) :
+    travelLights 1 r (lampDistance r) 0 = 2 ∧ travelLights 4 r (lampDistance r) 0 = 1 := by
+  constructor
+  · exact (lights_dark r _ hr).mpr (Nat.le_refl _)
+  · exact (lights_tunnel r _ hr).mpr (Nat.le_refl _)
+theorem lights_fast_range (n : Nat) :
+    travelLights 1 0 n 0 = 1 ∧ travelLights 1 1 n 0 = 2 ↔ 50 < n ∧ n ≤ 200 := by
+  simp [travelLights, lampDistance]
+theorem lights_night_vehicle (r n v : Nat) (h : v < 4) : travelLights 0 r n v = 2 + v := by
+  simp [travelLights,h]
+theorem lights_day_clear (r n v : Nat) : travelLights 2 r n v = 1 := by
+  simp [travelLights]
+theorem lights_road_unknown (n v : Nat) : travelLights 1 2 n v = 0 ∧ travelLights 4 2 n v = 0 := by
+  simp [travelLights]
+theorem lights_bad_time (r n v : Nat) : travelLights 3 r n v = 0 := by
+  simp [travelLights]
+
+-- 夜間の対象自動車の駐停車。幅員はcm。道路は一般、高速等、不明。
+-- 設備は消灯、点灯、適合駐車灯、不明。後方は例外なし、照明、器材、不明。
+-- 0 確認、1 対象外又は例外、2 要点灯、3 点灯済み。
+def stoppedLights (w r g a : Nat) : Nat :=
+  if w < 550 then 1 else if r > 1 ∨ g > 2 then 0
+  else if g = 2 then 1 else if g = 1 then 3
+  else if r = 1 ∨ a = 0 then 2 else if a < 3 then 1 else 0
+
+theorem stopped_width (w : Nat) : stoppedLights w 0 0 0 = 2 ↔ 550 ≤ w := by
+  unfold stoppedLights
+  repeat' first | split | omega
+theorem stopped_narrow (w r g a : Nat) (h : w < 550) : stoppedLights w r g a = 1 := by
+  simp [stoppedLights,h]
+theorem stopped_motorway (w a : Nat) (h : 550 ≤ w) : stoppedLights w 1 0 a = 2 := by
+  simp [stoppedLights, Nat.not_lt.mpr h]
+theorem stopped_rear (w a : Nat) (h : 550 ≤ w) :
+    stoppedLights w 0 0 a = 1 ↔ a = 1 ∨ a = 2 := by
+  unfold stoppedLights
+  repeat' first | split | omega
+theorem stopped_lamp_signal (w r a : Nat) (h : 550 ≤ w) (hr : r ≤ 1) :
+    stoppedLights w r 1 a = 3 ∧ stoppedLights w r 2 a = 1 := by
+  simp [stoppedLights, Nat.not_lt.mpr h, Nat.not_lt.mpr hr]
+theorem stopped_unknown (w r g a : Nat) (h : 550 ≤ w) (hr : 1 < r) :
+    stoppedLights w r g a = 0 := by
+  simp [stoppedLights, Nat.not_lt.mpr h, hr]
+theorem stopped_only_need (w r g a : Nat) :
+    stoppedLights w r g a = 2 ↔ 550 ≤ w ∧ g = 0 ∧ (r = 1 ∨ (r = 0 ∧ a = 0)) := by
+  unfold stoppedLights
+  repeat' first | split | omega
+
+-- 夜間等の行き違い又は前車直後で妨げのおそれを評価。光度はカンデラ。
+-- 0 確認、1 場面外、2 超えない、3 切替、4 減光又は下向き。
+def beamAction (p k c : Nat) : Nat :=
+  if p ≥ 4 then 0 else if p ≥ 2 then 1 else if k ≥ 4 then 0
+  else if k = 3 then 4 else if c ≤ 10000 then 2 else if k = 0 then 3 else 4
+
+theorem beam_switch (p k c : Nat) : beamAction p k c = 3 ↔ p < 2 ∧ k = 0 ∧ 10000 < c := by
+  unfold beamAction
+  repeat' first | split | omega
+theorem beam_dip (p k c : Nat) : beamAction p k c = 4 ↔
+    p < 2 ∧ (k = 3 ∨ ((k = 1 ∨ k = 2) ∧ 10000 < c)) := by
+  unfold beamAction
+  repeat' first | split | omega
+theorem beam_equal (p k : Nat) (h : p < 2) (hk : k < 3) : beamAction p k 10000 = 2 := by
+  unfold beamAction
+  repeat' first | split | omega
+theorem beam_trolley (p c : Nat) (h : p < 2) : beamAction p 3 c = 4 := by
+  unfold beamAction
+  repeat' first | split | omega
+theorem beam_behind (k c : Nat) : beamAction 0 k c = beamAction 1 k c := by
+  simp [beamAction]
+theorem beam_safe (k c : Nat) : beamAction 2 k c = 1 ∧ beamAction 3 k c = 1 := by
+  simp [beamAction]
+theorem beam_need_info (p k c : Nat) : beamAction p k c = 0 ↔ 4 ≤ p ∨ (p < 2 ∧ 4 ≤ k) := by
+  unfold beamAction
+  repeat' first | split | omega
+
+-- 路面は水たまり、ぬかるみ、その他、不明。対策の照会と事後の認定を分ける。
+def splashAction (s t : Nat) : Nat :=
+  if s = 2 then 1 else if s < 2 ∧ t < 2 then 2 else 0
+
+theorem splash_required (s t : Nat) : splashAction s t = 2 ↔ s < 2 ∧ t < 2 := by
+  unfold splashAction
+  repeat' first | split | omega
+theorem splash_other (t : Nat) : splashAction 2 t = 1 ∧ splashAction 3 t = 0 := by
+  simp [splashAction]
+theorem splash_after (s : Nat) (h : s < 2) : splashAction s 2 = 0 := by
+  unfold splashAction
+  repeat' first | split | omega
+theorem splash_prevention (s : Nat) : splashAction s 0 = splashAction s 1 := by
+  simp [splashAction]
+
 -- 車両通行帯。0 は個別確認、1 はこの規定の対象外。現場の指定や例外の事実は入力とする。
 -- 優先0・専用1・時間外2・不明3。普通等0・小特1・原付軽車両2・対象バス3・不明4。
 -- 事情は通常、必要、やむを得ない、不明。交通は通常、混雑、接近、不明の順。

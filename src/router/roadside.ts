@@ -68,6 +68,12 @@ export function roadsideRequests(raw: string) {
     )
       continue
     const cue = lengthy.exec(q)
+    if (
+      !cue &&
+      /(?:ハザード|非常点滅表示灯|駐車灯|灯火|尾灯)/.test(q) &&
+      !/長時間|時間|駐車でき|何分|一晩|一夜|夜通し|置きっぱなし|連続|路上保管/.test(q)
+    )
+      continue
     if (!road.test(q) && cue && /車庫に|車庫として|保管場所に|保管場所として/.test(cue[0])) continue
     if (/駐車場[にで]|道の駅|隣接する駐車場|空港の?駐車場/.test(q)) continue
     if (!road.test(q) && /月極|私設|民間|商業施設|スーパー|コンビニ|自宅敷地|空き地|駐車場/.test(q)) continue
