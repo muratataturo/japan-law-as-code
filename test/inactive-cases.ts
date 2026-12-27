@@ -4,6 +4,23 @@ import type { Facts, Status } from '../src/engine.ts'
 // Pin both outcomes. A fresh Ask session must never collect the stale values.
 type Expected = { hidden: string[]; status: Status; values: Facts }
 export const unreachableInputs = new Map<string, Expected>([
+  [
+    'speedfine-stale-over',
+    {
+      hidden: ['paceLimit'],
+      status: 'calculated',
+      values: { excess: 20, streetYen: 15000, streetPoints: 2 },
+    },
+  ],
+  [
+    'speedfine-stale-pair',
+    { hidden: ['paceOver'], status: 'calculated', values: { excess: 20, streetYen: 15000, streetPoints: 2 } },
+  ],
+  ['speedfine-stale-zero', { hidden: ['paceRoad', 'paceCar'], status: 'unmet', values: { excess: 0 } }],
+  ['speedfine-stale-list', { hidden: ['paceOver'], status: 'calculated', values: { streetFrom: 30 } }],
+  ['speedfine-stale-aged', { hidden: ['paceCar'], status: 'review', values: {} }],
+  ['speedfine-stale-road', { hidden: ['paceCar'], status: 'review', values: {} }],
+  ['speedfine-stale-mode', { hidden: ['paceOver'], status: 'review', values: {} }],
   ['highgap-old-road', { hidden: ['gapSurface'], status: 'review', values: {} }],
   ['highgap-old-speed', { hidden: ['gapTyres'], status: 'review', values: {} }],
   ['highgap-old-tyre', { hidden: ['gapTyres'], status: 'review', values: {} }],
