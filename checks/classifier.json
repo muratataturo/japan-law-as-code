@@ -10,9 +10,9 @@
   "source": "開発者が用意した合成質問。未知の利用者に対する精度を保証しません。",
   "single": {
     "total": 1129,
-    "first": 1128,
-    "any": 1128,
-    "abstained": 28
+    "first": 1129,
+    "any": 1129,
+    "abstained": 27
   },
   "outside": {
     "total": 20,
@@ -37,15 +37,7 @@
         "state": "outside"
       }
     ],
-    "first": [
-      {
-        "question": "台東区で国保料の第1期の端数はどう計算する？",
-        "id": "taitopay",
-        "state": "outside",
-        "top": null,
-        "found": false
-      }
-    ],
+    "first": [],
     "outside": [],
     "multiple": []
   }

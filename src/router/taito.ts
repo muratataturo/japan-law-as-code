@@ -42,12 +42,12 @@ export function taitoRequest(q: string): 'taitofee' | 'taitopay' | 'basis' | 'ra
       q,
     )
   if (local.test(q)) {
+    if (pay.test(q) && (!/年収|収入|家族|世帯所得|総所得/.test(q) || labelled.test(q))) return 'taitopay'
     if (
       /料率|どう計算|計算方法|決まり方|算定方法|各区分の率|保険料の仕組み|計算式|試算に必要/.test(q) &&
       !/(?:年収|いくら|[0-9]円|各期|試算して)/.test(q)
     )
       return 'rates'
-    if (pay.test(q) && (!/年収|収入|家族|世帯所得|総所得/.test(q) || labelled.test(q))) return 'taitopay'
     if (
       withTax ||
       query.test(q) ||
