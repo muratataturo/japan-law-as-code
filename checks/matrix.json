@@ -1,17 +1,17 @@
 {
-  "engineId": "0ffb1da8e686a26f4098d89e428f60ffa6f7441003654b0edb7fcd48c91139c1",
-  "overall": 12498010,
+  "engineId": "4398ca8be0fc4594577079bebab2ff5b9ce872f162ade560884a07ceae9713ed",
+  "overall": 12603997,
   "counts": {
     "unmet": 2904223,
     "met": 3640324,
-    "review": 451595,
-    "missing": 31300,
-    "invalid": 358329,
-    "calculated": 5112239
+    "review": 458155,
+    "missing": 31317,
+    "invalid": 360167,
+    "calculated": 5209811
   },
-  "examples": 3824,
-  "exampleDigest": "a1bbfd9db8ef2529f4e0d18f3740adfba580b01bc548781dec681a83d2f05bc3",
-  "scenariosHash": "e04934ca6b3dbb61230effc6c8fd103ddd69aabaf99ce6368e2c88bc937baa61",
+  "examples": 3920,
+  "exampleDigest": "0b7280a1d450a6feb6392d5c2904d665b04d8ef18c784fad59f79af4944f0fb2",
+  "scenariosHash": "23c738161f123f5352a258d38a6945837daa6c11b14d773e5ba3977eacbc2318",
   "results": [
     {
       "rule": "wage",
@@ -4855,6 +4855,67 @@
         "labor.41.1",
         "labor.41_2.1",
         "workrules.25_2.1"
+      ]
+    },
+    {
+      "rule": "taitofee",
+      "source": "checks/taito.ts",
+      "method": "別の整数式で給与所得、基礎控除、軽減後の単価、未就学児の半額と4区分の上限を照合。親子と2人の給与の組み合わせを含む",
+      "rows": 45960,
+      "counts": {
+        "calculated": 37572,
+        "review": 6557,
+        "invalid": 1819,
+        "missing": 12
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 15416,
+        "invalid": 41749,
+        "missing": 45912
+      },
+      "sequenceHash": "c60be98ae4921203c9de3103229db319d9f489c0baec2d7a2b07cdc8e4efcc88",
+      "refs": [
+        "income.28.1",
+        "income.28.2",
+        "localTax.313.1",
+        "localTax.314_2.2",
+        "nationalHealth.76.1",
+        "nationalHealth.76_2.1",
+        "nationalHealth.76_3.1",
+        "nationalHealth.81.1",
+        "nationalHealthOrder.29_7.1",
+        "nationalHealthOrder.29_7.2",
+        "nationalHealthOrder.29_7.3",
+        "nationalHealthOrder.29_7.4",
+        "nationalHealthOrder.29_7.5",
+        "nationalHealthOrder.29_7.6",
+        "nationalHealthOrder.29_7_2.1",
+        "nationalHealthOrder.29_7_2.2"
+      ]
+    },
+    {
+      "rule": "taitopay",
+      "source": "checks/taito.ts",
+      "method": "4区分それぞれの100円未満を初回分に寄せ、後の9回分と足して年額になるよう整数で再構成",
+      "rows": 60027,
+      "counts": {
+        "calculated": 60000,
+        "review": 3,
+        "missing": 5,
+        "invalid": 19
+      },
+      "firstByStatus": {
+        "calculated": 1,
+        "review": 60001,
+        "missing": 60004,
+        "invalid": 60005
+      },
+      "sequenceHash": "b30aa0915dd51b0fbff5285dbd8397b665d6a1d92f7a6bedcb471b67edc958c7",
+      "refs": [
+        "nationalHealth.76_3.1",
+        "nationalHealth.81.1",
+        "nationalHealthOrder.29_7.1"
       ]
     },
     {

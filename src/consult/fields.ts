@@ -169,6 +169,8 @@ export function replaceFact(rule: Rule, previous: Facts, key: string, value?: Sc
     for (const k of other) if (Object.hasOwn(facts, k)) cleared.push(k)
   }
   if (
+    rule.id === 'taitofee' ||
+    rule.id === 'taitopay' ||
     rule.id === 'nhimonths' ||
     rule.id === 'nhibill' ||
     rule.id === 'nhibalance' ||

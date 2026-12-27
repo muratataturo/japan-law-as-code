@@ -1,5 +1,6 @@
 import { batches, sameRulePairs } from './batches.ts'
 import { test, expect } from '@playwright/test'
+import { metricValue } from '../web/measurements.ts'
 import { statusNames } from '../src/engine.ts'
 import { getRule } from '../src/registry.ts'
 import { issue } from '../src/receipt.ts'
@@ -20,6 +21,15 @@ for (const { rows: group, range } of batches(examples, 140)) {
       const row = await sheet.filter({ has: page.locator('code', { hasText: sha256 }) }).evaluate(
         (el) => ({
           hashes: [...el.querySelectorAll('code')].map((node) => node.textContent),
+          folios: [...el.querySelectorAll(':scope > .sheet-page')].map((page) => ({
+            id: page.querySelector('.sheet-folio')?.textContent,
+            height: Math.ceil(page.getBoundingClientRect().height),
+            width: page.scrollWidth,
+            digestCount: page.querySelectorAll('code').length,
+          })),
+          amounts: [...el.querySelectorAll<HTMLElement>('[data-amount]')].map(
+            (item) => [item.dataset.amount, item.textContent] as const,
+          ),
           facts: [...el.querySelectorAll('tbody tr')].map((tr) => [
             tr.querySelector('th')?.textContent,
             tr.querySelector('td')?.textContent,
@@ -37,6 +47,18 @@ for (const { rows: group, range } of batches(examples, 140)) {
       )
       expect(row.hashes, e.id).toEqual([sha256])
       expect(row.overflow, e.id).toBe(false)
+      if (e.rule === 'taitofee' && e.status === 'calculated') {
+        expect(row.folios, e.id).toHaveLength(2)
+        for (const [index, x] of row.folios.entries()) {
+          expect(x.height, e.id).toBeLessThanOrEqual(1007)
+          expect(x.width, e.id).toBeLessThanOrEqual(676)
+          expect(x.id, e.id).toContain(sha256.slice(0, 12))
+          expect(x.id, e.id).toContain(index + 1 + ' / 2')
+          expect(x.digestCount, e.id).toBe(index)
+        }
+        const want = Object.entries(record.decision.values).map(([k, v]) => [k, metricValue(e.rule, k, v)])
+        expect([...row.amounts].sort(), e.id).toEqual(want.sort())
+      } else expect(row.folios, e.id).toEqual([])
       expect(row.status, e.id).toBe(statusNames[record.decision.status])
       const fields = Object.entries(getRule(e.rule)!.fields)
       expect(
@@ -124,10 +146,38 @@ for (const { rows: group, range } of batches(sameRulePairs(examples), 500)) {
       const route = './#pair/' + fixed.id + '/' + current.id
       await page.goto(route)
       await expect(sheets.locator('code'), route).toHaveText([hashes.get(current.id)!, hashes.get(fixed.id)!])
-      const size = await sheets.evaluateAll((els) => ({
-        width: document.documentElement.scrollWidth,
-        height: Math.ceil(Math.max(...els.map((el) => el.getBoundingClientRect().height))),
-      }))
+      // A two-page statement is allowed only for a calculated annual NHI
+      // premium. Bound each physical page independently, with no dropped
+      // children and a mandatory break before the second page.
+      const size = await sheets.evaluateAll((els) => {
+        const counts: number[] = [],
+          pages: Element[] = []
+        let complete = true
+        for (const el of els) {
+          const leaves = Array.from(el.querySelectorAll(':scope>.sheet-page'))
+          if (leaves.length) {
+            complete &&=
+              leaves.length === el.children.length && getComputedStyle(leaves[1]).breakBefore === 'page'
+            counts.push(leaves.length)
+            pages.push(...leaves)
+          } else {
+            counts.push(1)
+            pages.push(el)
+          }
+        }
+        return {
+          counts,
+          complete,
+          width: Math.max(document.documentElement.scrollWidth, ...pages.map((p) => p.scrollWidth)),
+          height: Math.ceil(
+            Math.max(...pages.map((p) => Math.max(p.getBoundingClientRect().height, p.scrollHeight))),
+          ),
+        }
+      })
+      expect(size.counts, route).toEqual(
+        [current, fixed].map((e) => (e.rule === 'taitofee' && e.status === 'calculated' ? 2 : 1)),
+      )
+      expect(size.complete, route).toBe(true)
       expect(size.width, route).toBeLessThanOrEqual(678)
       expect(size.height, route).toBeLessThanOrEqual(1007)
     }

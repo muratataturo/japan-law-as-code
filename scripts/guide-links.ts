@@ -4,6 +4,8 @@ import { restorePoliceLinks } from './police-links.ts'
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import {
+  reviewedPermit,
+  gunmaPermit,
   guideFooters,
   insurerDelivery,
   guideContactBytes,
@@ -120,6 +122,7 @@ function isPublisher(u: URL) {
       u.hostname === 'www.city.koto.lg.jp' ||
       u.hostname === 'www.city.nara.lg.jp' ||
       u.hostname === 'www.city.taito.lg.jp' ||
+      (u.hostname === 'www1.g-reiki.net' && u.pathname === '/taito/reiki_honbun/g107RG00000561.html') ||
       u.hostname === 'www.city.yokohama.lg.jp' ||
       u.hostname === 'www.pref.kanagawa.jp' ||
       u.hostname === 'www.pref.saitama.lg.jp' ||
@@ -285,14 +288,21 @@ if (online || update || extend) {
         !raw &&
         maintenance.sha256 === previous.sha256 &&
         maintenance.bytes === previous.bytes
+      const alternate =
+        !!previous &&
+        l.url === gunmaPermit &&
+        reviewedPermit(previous, result[k], withoutTrailingScript(data, l.url))
       const restored =
+        alternate ||
         onlyNotice ||
         restoredAsset ||
         variant === 'police-links' ||
         variant === 'trailing-script' ||
         variant === 'wage-template' ||
         variant === 'break-template'
-      if (onlyNotice)
+      if (alternate)
+        console.log(l.title + '　本文・リンクを確認済みの別のHTMLです。配信の書式等に差分があります。')
+      else if (onlyNotice)
         console.log(l.title + '　転出入届の緊急メンテナンス告知1件を除く全バイトが一致しました。')
       else if (restoredAsset)
         console.log(l.title + '　スクリプト1件の配信パラメータを戻すと全バイトが一致しました。')

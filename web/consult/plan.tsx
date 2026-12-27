@@ -114,7 +114,10 @@ function ReadCandidates({ item }: { item: Part }) {
       }
       const value = formatValue(f, facts[k])
       return {
-        label: f.label,
+        label:
+          rule.id === 'salary' && k === 'gross' && /国保|国民健康保険/.test(question)
+            ? '2026年の給与年収'
+            : f.label,
         value: f.type === 'date' ? value.replace(/^(\d{4})-0?(\d\d?)-0?(\d\d?)$/, '$1年$2月$3日') : value,
       }
     })

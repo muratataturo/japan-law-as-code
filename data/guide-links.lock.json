@@ -1,4 +1,39 @@
 {
+  "feeExample": {
+    "title": "台東区　令和8年度の保険料の計算方法と3人世帯の具体例",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605104825870.html",
+    "sha256": "c222ab4a9c177db6e44131b9680b2f74291bac8fca90ec4734459d1ec42f6564",
+    "bytes": 19755,
+    "checked": "2026-12-27"
+  },
+  "feeCut": {
+    "title": "台東区　令和8年度の低所得世帯と未就学児の均等割軽減",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605110058881.html",
+    "sha256": "6824612cbbd2bf379692d05ab0984c8adba73829a4e499e169f32aa5e4577da5",
+    "bytes": 30537,
+    "checked": "2026-12-27"
+  },
+  "feeTrial": {
+    "title": "台東区　令和8年度の国民健康保険料の試算と注意事項",
+    "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hokenryoushisan.html",
+    "sha256": "8ee3a75c48acbc1dda1cab78917448eb2ff8e02678f76327f6011fcbad3d73d7",
+    "bytes": 20946,
+    "checked": "2026-12-27"
+  },
+  "feeRules": {
+    "title": "東京都台東区国民健康保険条例　第14条の4～第19条の6",
+    "url": "https://www1.g-reiki.net/taito/reiki_honbun/g107RG00000561.html",
+    "sha256": "4cbda3676c0cab08f9c9fa966f4a31ed81470dc48a170eb1634384325fddc5b0",
+    "bytes": 492928,
+    "checked": "2026-12-27"
+  },
+  "feeSalary": {
+    "title": "国税庁　令和7年分の確定申告の手引き・給与所得の計算（11ページ）",
+    "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/001.pdf#page=11",
+    "sha256": "9691e822b247dd06925fc05f50b9734f1d2e70bd306ea62804835f7b7c6d2328",
+    "bytes": 23044322,
+    "checked": "2026-12-27"
+  },
   "taitoDecision": {
     "title": "台東区　国民健康保険料の賦課決定・変更の期間制限",
     "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hukakikanseigen.html",

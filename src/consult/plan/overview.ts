@@ -527,6 +527,17 @@ const notes: Record<string, Overview> = {
     '離職後、最初に求職を申し込んだ日以後の失業日を通算し、7日間は基本手当が出ません。給付制限や振込日とは分けて確認します。',
     'employment.21.1',
   ],
+  taitofee: [
+    '国保料は自治体と前年の所得で変わります。台東区の2026年度について、2025年中の収入や所得、世帯、年齢区分を確認します。',
+    'nationalHealthOrder.29_7.1',
+    'nationalHealth.81.1',
+    'localTax.314_2.2',
+  ],
+  taitopay: [
+    '台東区の通常の10期分は、4つの年額を区分別に分けて端数を初回に集めます。通知書で年額の内訳を確認します。',
+    'nationalHealth.76_3.1',
+    'nationalHealth.81.1',
+  ],
   nhimonths: [
     '1人の国保の加入期間を年度内に区切り、対象の月を確認します。届出月や納付回数と分けて見ます。',
     'nationalHealth.81.1',

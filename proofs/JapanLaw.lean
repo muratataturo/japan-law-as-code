@@ -5595,4 +5595,187 @@ theorem nhi_change_paid (a p q d : Nat) (h : p ≤ q) :
   unfold nhiReturn nhiRemaining nhiExcess
   omega
 
+-- 台東区の令和8年度の公表例。前年に給与のみ、調整控除なしの範囲。
+def taitoIncome (g : Nat) : Nat :=
+  if g < 651000 then 0
+  else if g < 1900000 then g - 650000
+  else if g < 3600000 then g / 4000 * 2800 - 80000
+  else if g < 6600000 then g / 4000 * 3200 - 440000
+  else if g < 8500000 then g * 9 / 10 - 1100000
+  else g - 1950000
+
+def taitoAllowance (x : Nat) : Nat :=
+  if x ≤ 24000000 then 430000 else if x ≤ 24500000 then 290000
+  else if x ≤ 25000000 then 150000 else 0
+
+def taitoBase (x : Nat) : Nat := x - taitoAllowance x
+
+def taitoCut (income pop extra : Nat) : Nat :=
+  if income ≤ 430000 + extra then 7
+  else if income ≤ 430000 + extra + pop * 310000 then 5
+  else if income ≤ 430000 + extra + pop * 570000 then 2 else 0
+
+def taitoExtra (g h : Nat) : Nat :=
+  if 550000 < g ∧ 550000 < h then 100000 else 0
+
+def taitoChild (cut : Nat) : Nat :=
+  if cut = 7 then 561 else if cut = 5 then 936 else if cut = 2 then 1498 else 1873
+
+def taitoTotal (m s c d : Nat) : Nat :=
+  min m 670000 + min s 260000 + min c 170000 + min d 30000
+
+def taitoLater (m s c d : Nat) : Nat :=
+  (m / 100 + s / 100 + c / 100 + d / 100) * 10
+
+def taitoFirst (m s c d : Nat) : Nat :=
+  taitoLater m s c d + m % 100 + s % 100 + c % 100 + d % 100
+
+theorem taito_zero_salary (g : Nat) : taitoIncome g = 0 ↔ g ≤ 650999 := by
+  unfold taitoIncome
+  repeat' split
+  all_goals omega
+
+theorem taito_bounded_salary (g : Nat) : taitoIncome g ≤ g := by
+  unfold taitoIncome
+  repeat' split
+  all_goals omega
+
+theorem taito_salary_groups (a b : Nat) (ha : 1900000 ≤ a) (hb : b < 6600000)
+    (hab : a ≤ b) (he : a / 4000 = b / 4000) : taitoIncome a = taitoIncome b := by
+  unfold taitoIncome
+  repeat' split
+  all_goals omega
+
+theorem taito_allowance_monotone (a b : Nat) (h : a ≤ b) :
+    taitoAllowance b ≤ taitoAllowance a := by
+  unfold taitoAllowance
+  repeat' split
+  all_goals omega
+
+theorem taito_high_income (x : Nat) : taitoAllowance x = 0 ↔ 25000000 < x := by
+  unfold taitoAllowance
+  repeat' split
+  all_goals omega
+
+theorem taito_base_zero (x : Nat) : taitoBase x = 0 ↔ x ≤ 430000 := by
+  unfold taitoBase taitoAllowance
+  repeat' split
+  all_goals omega
+
+theorem taito_base_monotone (a b : Nat) (h : a ≤ b) : taitoBase a ≤ taitoBase b := by
+  have h' := taito_allowance_monotone a b h
+  unfold taitoBase
+  omega
+
+theorem taito_individual_deductions (a b : Nat) :
+    taitoBase a + taitoBase b ≤ taitoBase (a+b) := by
+  have hx := taito_allowance_monotone a (a+b) (by omega)
+  have hy := taito_allowance_monotone b (a+b) (by omega)
+  unfold taitoBase
+  omega
+
+theorem taito_extra_pair (g h : Nat) : taitoExtra g h = 100000 ↔ 550000 < min g h := by
+  unfold taitoExtra
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_seven (x n e : Nat) :
+    taitoCut x n e = 7 ↔ x ≤ 430000 + e := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_five (x n e : Nat) :
+    taitoCut x n e = 5 ↔ 430000 + e < x ∧ x ≤ 430000 + e + n * 310000 := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_two (x n e : Nat) :
+    taitoCut x n e = 2 ↔ 430000 + e + n * 310000 < x ∧ x ≤ 430000 + e + n * 570000 := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_none (x n e : Nat) :
+    taitoCut x n e = 0 ↔ 430000 + e + n * 570000 < x := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_income (x y n e : Nat) (h : x ≤ y) : taitoCut y n e ≤ taitoCut x n e := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_size (x n m e : Nat) (h : n ≤ m) : taitoCut x n e ≤ taitoCut x m e := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_cut_extra (x n a b : Nat) (h : a ≤ b) : taitoCut x n a ≤ taitoCut x n b := by
+  unfold taitoCut
+  repeat' split
+  all_goals omega
+
+theorem taito_child_rounding (x n e : Nat) :
+    taitoChild (taitoCut x n e) = 1873 * (10 - taitoCut x n e) / 10 := by
+  unfold taitoCut
+  repeat' split
+  all_goals decide
+
+theorem taito_preschool (n k unit : Nat) (h : k ≤ n) :
+    unit * (n - k) + unit / 2 * k ≤ unit * n := by
+  have h1 : unit / 2 * k ≤ unit * k := Nat.mul_le_mul_right k (by omega)
+  rw [Nat.mul_sub]
+  have h2 := Nat.mul_le_mul_left unit h
+  omega
+
+theorem taito_total_bounded (m s c d : Nat) : taitoTotal m s c d ≤ 1130000 := by
+  unfold taitoTotal
+  omega
+
+theorem taito_no_care_cap (m s d : Nat) : taitoTotal m s 0 d ≤ 960000 := by
+  unfold taitoTotal
+  omega
+
+theorem taito_full_cap (m s c d : Nat) :
+    taitoTotal m s c d = 1130000 ↔ 670000 ≤ m ∧ 260000 ≤ s ∧ 170000 ≤ c ∧ 30000 ≤ d := by
+  unfold taitoTotal
+  omega
+
+theorem taito_conservation (m s c d : Nat) :
+    taitoFirst m s c d + 9 * taitoLater m s c d = m + s + c + d := by
+  unfold taitoFirst taitoLater
+  omega
+
+theorem taito_first_at_least (m s c d : Nat) : taitoLater m s c d ≤ taitoFirst m s c d := by
+  unfold taitoFirst
+  omega
+
+theorem taito_rounding_bound (m s c d : Nat) :
+    taitoFirst m s c d ≤ taitoLater m s c d + 396 := by
+  unfold taitoFirst
+  omega
+
+theorem taito_later_tens (m s c d : Nat) : taitoLater m s c d % 10 = 0 := by
+  unfold taitoLater
+  omega
+
+theorem taito_equal_iff (m s c d : Nat) :
+    taitoFirst m s c d = taitoLater m s c d ↔
+      m % 100 = 0 ∧ s % 100 = 0 ∧ c % 100 = 0 ∧ d % 100 = 0 := by
+  unfold taitoFirst
+  omega
+
+theorem taito_first_reconstruct (m s c d : Nat) :
+    taitoFirst m s c d = (m+s+c+d) - 9 * taitoLater m s c d := by
+  have h := taito_conservation m s c d
+  omega
+
+theorem taito_later_not_aggregate (m s c d : Nat) :
+    taitoLater m s c d ≤ (m+s+c+d) / 100 * 10 := by
+  unfold taitoLater
+  omega
+
 end JapanLaw

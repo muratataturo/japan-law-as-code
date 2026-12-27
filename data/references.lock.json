@@ -1517,15 +1517,70 @@
     },
     {
       "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605100724591.html",
-      "examples": [],
+      "examples": [
+        "taitofee-ded-24000000",
+        "taitofee-ded-24000001",
+        "taitofee-ded-24500000",
+        "taitofee-ded-24500001",
+        "taitofee-ded-25000000",
+        "taitofee-ded-25000001",
+        "taitofee-max",
+        "taitofee-younger"
+      ],
       "rules": [
-        "nhibill"
+        "nhibill",
+        "taitofee"
       ],
       "fragments": [],
       "type": "text/html",
       "bytes": 26662,
       "sha256": "cb3909d8a0a4f92226119798aa1e4bc8c769d50cd86f00af3227a3c03381b925",
       "htmlTitle": "保険料の賦課について 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605104825870.html",
+      "examples": [
+        "taitofee-model",
+        "taitofee-older"
+      ],
+      "rules": [
+        "taitofee",
+        "taitopay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 19755,
+      "sha256": "c222ab4a9c177db6e44131b9680b2f74291bac8fca90ec4734459d1ec42f6564",
+      "htmlTitle": "保険料の計算方法 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20130605110058881.html",
+      "examples": [
+        "taitofee-cut-1000000",
+        "taitofee-cut-1000001",
+        "taitofee-cut-430000",
+        "taitofee-cut-430001",
+        "taitofee-cut-740000",
+        "taitofee-cut-740001",
+        "taitofee-earner",
+        "taitofee-earners",
+        "taitofee-extra",
+        "taitofee-few",
+        "taitofee-kid-five",
+        "taitofee-kid-full",
+        "taitofee-kid-seven",
+        "taitofee-kid-two",
+        "taitofee-no-pay",
+        "taitofee-none"
+      ],
+      "rules": [
+        "taitofee"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 30537,
+      "sha256": "6824612cbbd2bf379692d05ab0984c8adba73829a4e499e169f32aa5e4577da5",
+      "htmlTitle": "保険料の軽減について 台東区ホームページ"
     },
     {
       "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/20160615.html",
@@ -1536,13 +1591,27 @@
       ],
       "rules": [
         "nhibill",
-        "nhimonths"
+        "nhimonths",
+        "taitopay"
       ],
       "fragments": [],
       "type": "text/html",
       "bytes": 27184,
       "sha256": "b957e8e7f863f603f566a769ee5e9720e07e703f9a586049baf14267cf772266",
       "htmlTitle": "保険料 ～質問集～ 台東区ホームページ"
+    },
+    {
+      "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hokenryoushisan.html",
+      "examples": [],
+      "rules": [
+        "taitofee",
+        "taitopay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 20946,
+      "sha256": "8ee3a75c48acbc1dda1cab78917448eb2ff8e02678f76327f6011fcbad3d73d7",
+      "htmlTitle": "令和8年度 国民健康保険料の試算 台東区ホームページ"
     },
     {
       "url": "https://www.city.taito.lg.jp/kurashi/zeikin/kokuminkenkohoken/hokenryou/hukakikanseigen.html",
@@ -5052,6 +5121,34 @@
       "htmlTitle": "給与所得者と税｜国税庁"
     },
     {
+      "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2025/pdf/001.pdf",
+      "examples": [
+        "taitofee-salary-1899999",
+        "taitofee-salary-1900000",
+        "taitofee-salary-1903999",
+        "taitofee-salary-1904000",
+        "taitofee-salary-3599999",
+        "taitofee-salary-3600000",
+        "taitofee-salary-650999",
+        "taitofee-salary-651000",
+        "taitofee-salary-6599999",
+        "taitofee-salary-6600000",
+        "taitofee-salary-6600001",
+        "taitofee-salary-6600002",
+        "taitofee-salary-8499999",
+        "taitofee-salary-8500000"
+      ],
+      "rules": [
+        "taitofee"
+      ],
+      "fragments": [
+        "#page=11"
+      ],
+      "type": "application/pdf",
+      "bytes": 23044322,
+      "sha256": "9691e822b247dd06925fc05f50b9734f1d2e70bd306ea62804835f7b7c6d2328"
+    },
+    {
       "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tebiki/2026/pdf/008.pdf",
       "examples": [
         "medfile-manual",
@@ -6738,6 +6835,29 @@
       "bytes": 145730,
       "sha256": "44c0ddb19e95ff75693c9c5f3e32e09cdb72d336fce4b8a659c21501ebd7c76b",
       "htmlTitle": "国民健康保険のよくある質問 / 波佐見町ホームページ"
+    },
+    {
+      "url": "https://www1.g-reiki.net/taito/reiki_honbun/g107RG00000561.html",
+      "examples": [
+        "taitofee-two-zero",
+        "taitopay-alone",
+        "taitopay-bucket",
+        "taitopay-childless",
+        "taitopay-distribute",
+        "taitopay-max",
+        "taitopay-model",
+        "taitopay-one",
+        "taitopay-remainder"
+      ],
+      "rules": [
+        "taitofee",
+        "taitopay"
+      ],
+      "fragments": [],
+      "type": "text/html",
+      "bytes": 492928,
+      "sha256": "4cbda3676c0cab08f9c9fa966f4a31ed81470dc48a170eb1634384325fddc5b0",
+      "htmlTitle": "東京都台東区国民健康保険条例"
     },
     {
       "url": "https://www8.cao.go.jp/chosei/shukujitsu/gaiyou.html",

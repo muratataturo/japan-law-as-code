@@ -22,7 +22,7 @@ const groups: Record<string, [string, string]> = {
   ],
   insurance: [
     '年金・社会保険・福祉',
-    'pension pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident accidentRules accidentBenefit workPremium',
+    'pension pensionRate employeePension employeeRules employment employmentRules health healthOrder healthRules nationalHealth nationalHealthOrder nationalHealthRules seniorHealth nursingInsurance socialReview jobReview socialAssistance disability medical workAccident accidentRules accidentBenefit workPremium',
   ],
   tax: [
     '税金',
@@ -50,7 +50,7 @@ const groups: Record<string, [string, string]> = {
   ],
   medicine: [
     '医療・医薬品',
-    'medical medicines medicinesOrder health healthOrder healthRules nationalHealth nationalHealthRules seniorHealth',
+    'medical medicines medicinesOrder health healthOrder healthRules nationalHealth nationalHealthOrder nationalHealthRules seniorHealth',
   ],
   ip: ['著作権・知的財産', 'patent copyright trademark unfair civil'],
 }

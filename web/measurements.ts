@@ -31,6 +31,7 @@ const classes = {
   none: '報告不要',
 } as Record<string, string>
 type Unit =
+  | '割'
   | '円'
   | '銭'
   | '人'
@@ -864,6 +865,41 @@ const amounts: Record<string, Row> = {
   jobcover: { hoursMet: ['週の時間要件を満たす', '条件'], daysMet: ['雇用見込みの要件を満たす', '条件'] },
   jobmonth: { months: ['算入できる期間', 'か月'] },
   jobqual: { required: ['必要な被保険者期間', 'か月'], months: ['確認した月数', 'か月'] },
+  taitofee: {
+    pop: ['加入者数', '人'],
+    kids: ['子ども', '人'],
+    small: ['未就学児', '人'],
+    careCount: ['介護分の対象人数', '人'],
+    level: ['低所得世帯の均等割軽減', '割'],
+    headIncome: ['世帯主の前年所得', '円'],
+    headBase: ['世帯主の賦課のもととなる所得', '円'],
+    mateIncome: ['もう1人の前年所得', '円'],
+    mateBase: ['もう1人の賦課のもととなる所得', '円'],
+    base: ['賦課のもととなる所得の合計', '円'],
+    careBase: ['介護分の対象所得', '円'],
+    combined: ['軽減判定に使う世帯所得', '円'],
+    extra: ['給与収入に応じた軽減基準への加算額', '円'],
+    medical: ['医療分の年額', '円'],
+    medicalShare: ['医療分の所得割（上限適用前）', '円'],
+    medicalFlat: ['医療分の均等割（軽減後）', '円'],
+    senior: ['後期高齢者支援金分の年額', '円'],
+    seniorShare: ['後期高齢者支援金分の所得割（上限適用前）', '円'],
+    seniorFlat: ['後期高齢者支援金分の均等割（軽減後）', '円'],
+    care: ['介護納付金分の年額', '円'],
+    careShare: ['介護納付金分の所得割（上限適用前）', '円'],
+    careFlat: ['介護納付金分の均等割（軽減後）', '円'],
+    child: ['子ども・子育て支援金分の年額', '円'],
+    childShare: ['子ども・子育て支援金分の所得割（上限適用前）', '円'],
+    childFlat: ['子ども・子育て支援金分の均等割（軽減後）', '円'],
+    annual: ['国保料の年額', '円'],
+    first: ['普通徴収の初回の目安', '円'],
+    later: ['2回目以降の1回分の目安', '円'],
+  },
+  taitopay: {
+    annual: ['国保料の年額', '円'],
+    first: ['普通徴収の初回の目安', '円'],
+    later: ['2回目以降の1回分の目安', '円'],
+  },
   nhimonths: {
     chargedMonths: ['保険料の対象月数', 'か月'],
     firstMonth: ['最初の月', '月'],

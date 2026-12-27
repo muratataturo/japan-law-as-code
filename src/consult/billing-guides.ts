@@ -19,6 +19,15 @@ export const billingGuides = {
     refs: [],
     sources: ['kotoRefund', 'fraudATM', 'fraudBank'],
   },
+  'nhi-taito': {
+    title: '台東区の2026年度は4区分の合計です',
+    answer:
+      '前年の所得から1人ずつ基礎控除を引きます。医療分は7.51%と1人47,600円、後期高齢者支援金分は2.80%と17,600円、40～64歳の介護分は2.43%と17,800円です。子ども・子育て支援金分は0.27%と大人1人1,873円で、子どもの均等割は全額軽減です。',
+    limit:
+      '各区分に上限があります。低所得世帯や未就学児には均等割の軽減があります。収入は2025年の源泉徴収票などで確認してください。給与収入と給与所得は別の金額です。年度途中の変更や特例は区に確認してください。',
+    refs: ['nationalHealth.81.1', 'nationalHealthOrder.29_7.1', 'localTax.314_2.2'],
+    sources: ['taitoBasis', 'feeCut', 'feeRules', 'feeSalary', 'feeTrial', 'feeExample'],
+  },
   'nhi-basis': {
     title: '国保の年額には前年の所得と世帯の情報が必要です',
     answer:

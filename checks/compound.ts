@@ -1,3 +1,5 @@
+import { feeExamples } from './taito-consult.ts'
+export { feeExamples }
 import { sharedExamples } from './shared-examples.ts'
 import { everydayExamples } from './everyday-examples.ts'
 import { fieldExamples } from './field-examples.ts'
@@ -12760,6 +12762,7 @@ export const compoundExamples = [
   ...cycleExamples,
   ...expiredTripExamples,
   ...parkingExamples,
+  ...feeExamples,
   ...billingExamples,
   ...exchangeExamples,
   ...visitorExamples,

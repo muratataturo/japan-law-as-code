@@ -1,5 +1,6 @@
 import { averageReplies } from './average-inputs.ts'
 import { insolvencyReplies } from './insolvency-inputs.ts'
+import { stableBand } from './taito-inputs.ts'
 import { billingReplies } from './billing-inputs.ts'
 import { householdReplies } from './household-inputs.ts'
 import { expenseReplies } from './expense-inputs.ts'
@@ -133,6 +134,38 @@ export function readReply(rule: Rule, key: string, facts: Facts, raw: string, to
   )
     return fail(
       '国際免許には2つの様式があります。附属書10か附属書9かを原本で確認してください。不確かな場合は「種類や期限が不明」を選べます。',
+    )
+  if (rule.id === 'taitofee') {
+    if (key === 'feePeriod' && /^(?:東京都)?台東区(?:在住|に住んでいます|に住んでる)?$/.test(s))
+      return fail(
+        '台東区での加入期間も確認します。世帯全員が2026年4月から翌3月まで変更なく国保に加入しているか、下の候補から選んでください。',
+      )
+    if (key === 'feeHeadBand' || key === 'feeMateBand') {
+      const age = /^(?:今|現在)?(\d{2})[歳才]$/.exec(smallNumbers(s))
+      if (age) {
+        const band = stableBand(Number(age[1]))
+        if (band) return { kind: 'answer', value: band }
+        return fail(
+          '年齢だけでは年度を通した区分を確認できません。2026年4月から翌3月までの区分を選んでください。40歳・65歳・75歳に達するなどの場合は「区分が変わる・不明」を選べます。',
+        )
+      }
+    }
+    if (/^fee(?:Head|Mate)(?:Net|Pay)$/.test(key)) {
+      if (/年度|202[46]年|令和(?:[68六八])年|今年|来年|前々年|一昨年/.test(s))
+        return fail(
+          '2026年度の国保料には、2025年1月から12月までの金額が必要です。この年に対応する金額を入力してください。',
+        )
+      const label = key.endsWith('Pay')
+        ? /^(?:給与収入|給与年収|年収|支払金額)(?:は|が|:)?/
+        : /^(?:給与所得|事業所得|所得金額|所得)(?:は|が|:)?/
+      s = s
+        .replace(/^(?:2025年|令和(?:0?7|七)年|去年|昨年|前年)(?:分|中)?(?:の|は|:)?/, '')
+        .replace(label, '')
+    }
+  }
+  if (rule.id === 'taitopay' && key === 'payScope' && /^(?:年額|10回|普通徴収|台東区)$/.test(s))
+    return fail(
+      '自治体と納め方を確認します。台東区の2026年度に普通徴収で全10回のままか、納付書を見て選んでください。',
     )
   if (/^(?:あとで|スキップ)$/.test(s)) return { kind: 'skip' }
   if (/^(?:わからない|分からない|わかりません|分かりません|不明)$/.test(s)) {

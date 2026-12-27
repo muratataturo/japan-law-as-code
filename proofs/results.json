@@ -1,8 +1,10 @@
 {
   "version": "4.37.0",
-  "theorems": 898,
-  "rows": 3288925,
+  "theorems": 926,
+  "rows": 3364685,
   "counts": {
+    "taitofee": 35760,
+    "taitopay": 40000,
     "nhimonths": 2880,
     "nhibill": 36,
     "nhibalance": 79507,
@@ -697,6 +699,8 @@
     "swapcheck": 190,
     "swapmarks": 5303,
     "swapstay": 120078,
+    "taitofee": 35760,
+    "taitopay": 40000,
     "ticketcase": 60,
     "ticketcredit": 6,
     "ticketdays": 93507,
@@ -734,6 +738,6 @@
     "workpenalty": 12,
     "yearadjust": 126
   },
-  "proofHash": "f24a0677b27c2efb56325e0423a4fc4c2983eef6171e14844e48a65201f61e50",
-  "witnessHash": "6b8144dd57b3d7d32ac7aac7c2e5fec5c2d3d6c672728e27da0c179c01dab1ad"
+  "proofHash": "80c5104bfdac4d9668554f667a2bbdb284d9f6010b2424e9ef70da4072dfddaf",
+  "witnessHash": "99d098c7b5eb01fb36147e8dc6297f0aa85bedc9c40a43d391d5c60acef7762a"
 }

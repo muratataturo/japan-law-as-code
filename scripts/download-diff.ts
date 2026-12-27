@@ -52,6 +52,7 @@ export function withoutTrailingScript(bytes: Buffer, url?: string): Fingerprint 
   // delivery resource and its two decimal parameters are an allowed variant.
   if (
     (url === payrollContact ||
+      url === gunmaPermit ||
       (url !== undefined && (gunmaUntagged.has(url) || guideFooters.has(url))) ||
       url === 'https://www.city.shizuoka.lg.jp/s8436/s013606.html' ||
       url === 'https://www.police.pref.gunma.jp/28658.html' ||
@@ -473,4 +474,23 @@ export function reviewedEnrollment(a: Fingerprint & { url: string }, b: Fingerpr
     a.sha256 !== b.sha256 &&
     [a, b].every((x) => x.url === nakanoEnrollment && enrollmentVersions.has(x.bytes + '/' + x.sha256))
   )
+}
+
+// Full and compact HTML served for this exact announcement. Reviewed on
+// 2026-12-27. The DOM text and links match, one terminal delivery script
+// may be absent. Accept a known complete representation, or one of the
+// same byte sequences after removing only the allowlisted terminal delivery tag.
+export const gunmaPermit = 'https://www.police.pref.gunma.jp/692944.html'
+const permitVersions = new Set([
+  '26449/75d611850e1b6ddc556c0094b8f91d703dded5fee2fb5a1681472e37a577f07b',
+  '22499/50476f30751bc643f29f4f2e22aca36254bebebdde6842f0b73108e2edcaf780',
+])
+export function reviewedPermit(
+  a: Fingerprint & { url: string },
+  b: Fingerprint & { url: string },
+  untagged?: Fingerprint,
+) {
+  const pinned = (x: Fingerprint) => permitVersions.has(x.bytes + '/' + x.sha256)
+  if (a.url !== gunmaPermit || b.url !== gunmaPermit || !pinned(a) || a.sha256 === b.sha256) return false
+  return pinned(b) || (!!untagged && untagged.bytes < b.bytes && pinned(untagged))
 }

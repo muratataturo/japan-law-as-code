@@ -1,3 +1,4 @@
+import { TaitoLedger } from './print-taito.tsx'
 import type { Receipt } from '../src/receipt.ts'
 import { statusNames, type Facts } from '../src/engine.ts'
 import { kindNames } from '../src/examples/types.ts'
@@ -20,8 +21,16 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
     group.push('[' + (i + 1) + '] ' + c.label)
     laws.set(c.url, group)
   })
-  return (
-    <article className="print-sheet" data-rule={d.rule}>
+  const annual = d.rule === 'taitofee' && d.status === 'calculated'
+  const header = (n: number) => (
+    <div className="sheet-folio">
+      <b>台東区　国保料 2026年度　{other ? position : '判定記録'}</b>
+      <span>ログ番号 {sha256.slice(0, 12)}</span>
+      <b>{n} / 2</b>
+    </div>
+  )
+  const opening = (
+    <>
       <div className="sheet-meta">
         <b>条文ラボ　／　判定記録</b>
         <span>
@@ -36,14 +45,18 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
       <div className="sheet-outcome">
         <strong>{d.headline}</strong>
         <p>{d.detail}</p>
-        {values.length > 0 && (
-          <div className="sheet-values">
-            {values.map(([key, value]) => (
-              <span key={key}>
-                {metricLabel(d.rule, key)}　<b>{metricValue(d.rule, key, value)}</b>
-              </span>
-            ))}
-          </div>
+        {annual ? (
+          <TaitoLedger values={d.values} />
+        ) : (
+          values.length > 0 && (
+            <div className="sheet-values">
+              {values.map(([key, value]) => (
+                <span key={key}>
+                  {metricLabel(d.rule, key)}　<b>{metricValue(d.rule, key, value)}</b>
+                </span>
+              ))}
+            </div>
+          )
         )}
       </div>
       <h3>判定条件</h3>
@@ -82,6 +95,10 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
           )}
         </tbody>
       </table>
+    </>
+  )
+  const basis = (
+    <>
       {d.steps.length > 0 && (
         <>
           <h3>判定の流れ</h3>
@@ -113,6 +130,27 @@ function Sheet({ entry, other, fixed }: { entry: Item; other?: Item; fixed?: boo
         <b>判定ログ SHA-256</b>　<code>{sha256}</code>
         <p>学習・検証用です。個別の判断には適用条件と最新の原文を確認してください。</p>
       </div>
+    </>
+  )
+  return (
+    <article className="print-sheet" data-rule={d.rule} data-folio={annual ? 'two' : undefined}>
+      {annual ? (
+        <>
+          <div className="sheet-page">
+            {opening}
+            {header(1)}
+          </div>
+          <div className="sheet-page">
+            {header(2)}
+            {basis}
+          </div>
+        </>
+      ) : (
+        <>
+          {opening}
+          {basis}
+        </>
+      )}
     </article>
   )
 }

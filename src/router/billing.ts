@@ -1,5 +1,6 @@
+import { taitoRequest, taitoIds } from './taito.ts'
 import type { LifeGuide } from './life.ts'
-export const billingIds = new Set(['nhimonths', 'nhibill', 'nhibalance'])
+export const billingIds = new Set([...taitoIds, 'nhimonths', 'nhibill', 'nhibalance'])
 const nhi = /国民健康保険(?!組合)|国保(?!組合|連)/
 const workplace =
   /(?:職場|会社|新しい会社|勤め先|勤務先|就職先)(?:の)?(?:健康保険|健保|保険|社保|社会保険)|(?:社会保険|社保|協会けんぽ)/
@@ -78,6 +79,17 @@ export function billingRequest(
     !/扶養|家族|保険料|障害/.test(s)
   )
     guides.add('nhi-aged')
+  const trial = taitoRequest(s)
+  if (trial) {
+    if (trial === 'rates') guides.add('nhi-taito')
+    else if (trial === 'basis') guides.add('nhi-basis')
+    else hints.set(trial, s.match(/国保料|国民健康保険料|国保|国民健康保険/)![0])
+    if (!/国保.{0,8}(?:加入期限|加入手続|14日以内)/.test(s)) {
+      stop.add('nhi')
+      hints.delete('nhi')
+    }
+    return
+  }
   const fee =
     /(?:国保|国民健康保険)(?:の)?(?:対象月|支払い)|国保.{0,6}二重|国保.{0,10}(?:対象は何月|払う月)|加入手続.{0,15}対象月|(?:脱退|やめ|抜け).{0,9}(?:請求|通知書)|何(?:月分|[かヶカ]月分).{0,13}(?:請求|払|納付|納め)|国保料|保険料|過誤納|納めすぎ|払いすぎ|納め過ぎ|納付書|納付済|賦課|充当|未納|滞納|料金の通知|二重払|(?:国保|国民健康保険)(?:から|の)?(?:請求|還付|納期|通知)/.test(
       s,
@@ -159,7 +171,12 @@ export function billingRequest(
     guides.add('nhi-basis')
   if (!transition && /納付書|通知が|保険料の請求/.test(s) && !financial && !changeReason && !askRefund)
     guides.add('insurance-issuer')
-  if (!transition && !askRefund && !financial && /納期限|納期は|いつまでに(?:納付|支払)/.test(s))
+  if (
+    !transition &&
+    !askRefund &&
+    !financial &&
+    /納期限|納期は|いつ(?:までに|から|ごろ)?(?:納付|支払|払う|納め)/.test(s)
+  )
     guides.add('nhi-installments')
   if (filingLimit) guides.add('nhi-assessment')
   if (askRefund && (refundDue || (!financial && !filingLimit))) guides.add('nhi-refund')
