@@ -1,5 +1,7 @@
 # 第9回　初めて見る相談で、何を間違えたか
 
+[別の発行元の212問でも確認した結果](ninth-confirm-results.md)を別に公開しています。
+
 [記録を開く](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth) · [道路・交通](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth/road) · [複合](https://muratataturo.github.io/japan-law-as-code/#results/unknown/ninth/pairs) · [採点基準](ninth-labels.md) · [公的資料と抽出手順](ninth-sample.md)
 
 相談の最初の1回で、どの判定を始め、何を案内し、何を聞き返したかを検査した。対象は公的な質問集等から採った210問と、分野の異なる2問を「別件です。」でつないだ45組。**判定・案内が役立つ90問のうち、対象版が過不足なく選べたのは33問**。うち10問は答えられる部分に限った一致。入力まで合ったのは31問。法的な結論の正しさや、全国の相談に対する正答率を示すものではない。
