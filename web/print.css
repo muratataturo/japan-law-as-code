@@ -209,3 +209,135 @@
     }
   }
 }
+@media print {
+  /* Annual premiums include up to 12 inputs and 31 outputs. Separate
+     the calculations and citations as a second numbered A4 page. */
+  .sheet-page + .sheet-page {
+    break-before: page;
+  }
+  .print-sheet[data-folio='two'] {
+    font-size: 9.75pt;
+    line-height: 1.33;
+    & .sheet-meta {
+      padding-bottom: 3pt;
+    }
+    & .sheet-title {
+      margin-block: 6pt 3pt;
+    }
+    & .sheet-title h2 {
+      font-size: 17pt;
+    }
+    & .sheet-outcome {
+      border-left: 0;
+      padding: 0;
+      margin: 0;
+    }
+    & .sheet-outcome > strong {
+      font-size: 15pt;
+      color: #0e4d40;
+    }
+    & .sheet-outcome > p {
+      margin: 2pt 0 5pt;
+    }
+    & h3 {
+      margin: 6pt 0 3pt;
+      padding-bottom: 1pt;
+    }
+    & table {
+      font-size: 9.5pt;
+    }
+    & :is(th, td) {
+      padding: 1.5pt 4pt;
+    }
+    & th:first-child {
+      width: 34%;
+    }
+    & .sheet-law,
+    & .sheet-source {
+      margin-top: 3pt;
+    }
+    & .sheet-verify {
+      margin-top: 6pt;
+    }
+    & .sheet-page:last-child ol {
+      margin-block: 0;
+    }
+    & .sheet-page:last-child li + li {
+      margin-top: 3pt;
+    }
+  }
+  .sheet-folio {
+    font-size: 9.5pt;
+    color: #15463e;
+    border-block: 1pt solid;
+    padding-block: 4pt;
+    display: flex;
+    gap: 12pt;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sheet-page:first-child .sheet-folio {
+    margin-top: 9pt;
+  }
+  .print-fee {
+    font-size: 9.75pt;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .fee-house,
+  .fee-pay,
+  .fee-rows > div,
+  .fee-bases > div {
+    display: grid;
+    align-items: baseline;
+    gap: 4pt;
+    padding: 2pt 4pt;
+  }
+  .fee-house,
+  .fee-pay {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .fee-house {
+    border-block: 1px solid #718c85;
+  }
+  .fee-rows > div,
+  .fee-bases > div {
+    text-align: right;
+    border-bottom: 0.6pt solid #cedbd5;
+  }
+  .fee-rows > div {
+    grid-template-columns: 1.2fr 1.1fr 1fr 1fr;
+  }
+  .fee-rows > div > :first-child,
+  .fee-bases > div > :first-child {
+    text-align: left;
+  }
+  .fee-rows b,
+  .fee-bases b {
+    font-weight: 580;
+  }
+  .fee-rows > div > :last-child b,
+  .fee-pay b {
+    font-weight: 760;
+  }
+  .fee-column-labels,
+  .fee-bases > div:first-child {
+    color: #355c54;
+    font-weight: 700;
+  }
+  .fee-pay {
+    font-size: 10.25pt;
+    color: #0d4b40;
+    border-block: 1pt solid;
+    margin-bottom: 4pt;
+    padding: 3pt 4pt;
+  }
+  .fee-bases > div {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .fee-notes {
+    padding: 3pt 4pt 0;
+  }
+}
